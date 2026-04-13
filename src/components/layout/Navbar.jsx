@@ -48,28 +48,9 @@ export default function Navbar() {
         }`}
       >
         <div className="w-full px-6 lg:px-12">
-          <div className="flex items-center h-20">
-            {/* Hamburger - RIGHT side */}
-            <button
-              onClick={() => setMobileOpen(!mobileOpen)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  setMobileOpen(!mobileOpen);
-                }
-                if (e.key === 'Escape') {
-                  setMobileOpen(false);
-                }
-              }}
-              aria-label={mobileOpen ? 'إغلاق القائمة' : 'فتح القائمة'}
-              aria-expanded={mobileOpen}
-              className="lg:hidden min-w-[44px] min-h-[44px] p-2 rounded-xl hover:bg-secondary transition mr-auto"
-            >
-              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
-
+          <div className="flex items-center justify-between h-20">
             {/* Brand */}
-            <Logo className="lg:mr-auto" />
+            <Logo />
 
             {/* Desktop Nav */}
             <ul className="hidden lg:flex items-center gap-1">
@@ -145,14 +126,14 @@ export default function Navbar() {
               )}
             </ul>
 
-            {/* CTA */}
-            <div className="hidden lg:flex items-center gap-3 ml-auto">
+            {/* CTA + Hamburger */}
+            <div className="flex items-center gap-3">
               {/* WhatsApp Desktop */}
               <a
                 href="https://wa.me/34604811874?text=مرحباً، أود الاستفسار عن خدماتكم"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#25D366] hover:bg-[#25D366]/10 rounded-full transition-all"
+                className="hidden lg:flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#25D366] hover:bg-[#25D366]/10 rounded-full transition-all"
                 aria-label="تواصل عبر واتساب"
               >
                 <MessageCircle className="w-4 h-4" />
@@ -160,10 +141,29 @@ export default function Navbar() {
               </a>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 px-6 py-2.5 bg-accent text-white text-sm font-semibold rounded-full hover:bg-accent/90 transition-all hover:shadow-lg hover:shadow-accent/25 hover:scale-105 active:scale-95"
+                className="hidden lg:inline-flex items-center gap-2 px-6 py-2.5 bg-accent text-white text-sm font-semibold rounded-full hover:bg-accent/90 transition-all hover:shadow-lg hover:shadow-accent/25 hover:scale-105 active:scale-95"
               >
                 استشارة مجانية
               </Link>
+              
+              {/* Hamburger */}
+              <button
+                onClick={() => setMobileOpen(!mobileOpen)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setMobileOpen(!mobileOpen);
+                  }
+                  if (e.key === 'Escape') {
+                    setMobileOpen(false);
+                  }
+                }}
+                aria-label={mobileOpen ? 'إغلاق القائمة' : 'فتح القائمة'}
+                aria-expanded={mobileOpen}
+                className="lg:hidden min-w-[44px] min-h-[44px] p-2 rounded-xl hover:bg-secondary transition"
+              >
+                {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              </button>
             </div>
           </div>
         </div>
