@@ -17,7 +17,26 @@ export default function WhyUsSection() {
           title="شريك تثق به"
           description="نجمع بين الخبرة القانونية والمتابعة الشخصية لضمان نجاح ملفك."
         />
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        
+        {/* Mobile: Horizontal Scroll */}
+        <div className="md:hidden overflow-x-auto snap-x snap-mandatory scrollbar-hide -mx-6 px-6">
+          <div className="flex gap-4 pb-4" dir="ltr">
+            {reasons.map((r, i) => (
+              <div
+                key={i}
+                className="snap-center shrink-0 w-[85%] group bg-card rounded-2xl border border-border p-8 hover:shadow-lg hover:shadow-black/5 transition-all duration-500"
+                dir="rtl"
+              >
+                <div className="w-10 h-1 bg-accent rounded-full mb-5 group-hover:w-16 transition-all duration-500" />
+                <h3 className="font-changa text-lg font-bold text-primary mb-2">{r.title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{r.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Desktop: Grid */}
+        <div className="hidden md:grid grid-cols-2 gap-5">
           {reasons.map((r, i) => (
             <ScrollReveal key={i} delay={i * 0.1}>
               <div className="group bg-card rounded-2xl border border-border p-8 hover:shadow-lg hover:shadow-black/5 transition-all duration-500">
