@@ -8,7 +8,7 @@ export default function Logo({
 }) {
   const sizes = {
     small: "h-8",
-    default: "h-10 sm:h-14",
+    default: "h-10 sm:h-12",
     large: "h-16 sm:h-20"
   };
 
