@@ -40,12 +40,13 @@ export default function ProcessSection() {
             opts={{
               align: "start",
               loop: true,
+              direction: "rtl",
             }}
             className="w-full"
           >
-            <CarouselContent className="-ml-4" dir="ltr">
+            <CarouselContent className="-mr-4">
               {steps.map((step, i) => (
-                <CarouselItem key={i} className="pl-4 basis-[85%]" dir="rtl">
+                <CarouselItem key={i} className="pr-4 basis-[85%]">
                   <div className="group bg-card rounded-2xl border border-border p-7 hover:shadow-lg hover:shadow-black/5 transition-all duration-500 relative h-full">
                     <span className="font-cairo text-5xl font-black text-accent/10 leading-none block mb-4 group-hover:text-accent/20 transition-colors">
                       {step.num}

@@ -125,12 +125,13 @@ export default function ServicesSection() {
             opts={{
               align: "start",
               loop: true,
+              direction: "rtl",
             }}
             className="w-full"
           >
-            <CarouselContent className="-ml-4" dir="ltr">
+            <CarouselContent className="-mr-4">
               {services.map((s, i) => (
-                <CarouselItem key={i} className="pl-4 basis-[85%]" dir="rtl">
+                <CarouselItem key={i} className="pr-4 basis-[85%]">
                   <ServiceCard s={s} i={i} />
                 </CarouselItem>
               ))}

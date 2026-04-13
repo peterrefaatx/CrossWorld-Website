@@ -44,12 +44,13 @@ export default function WhyUsSection() {
             opts={{
               align: "start",
               loop: true,
+              direction: "rtl",
             }}
             className="w-full"
           >
-            <CarouselContent className="-ml-4" dir="ltr">
+            <CarouselContent className="-mr-4">
               {reasons.map((r, i) => (
-                <CarouselItem key={i} className="pl-4 basis-[85%]" dir="rtl">
+                <CarouselItem key={i} className="pr-4 basis-[85%]">
                   <div className="group bg-card rounded-2xl border border-border p-8 hover:shadow-lg hover:shadow-black/5 transition-all duration-500 h-full">
                     <div className="w-10 h-1 bg-accent rounded-full mb-5 group-hover:w-16 transition-all duration-500" />
                     <h3 className="font-changa text-lg font-bold text-primary mb-2">{r.title}</h3>
