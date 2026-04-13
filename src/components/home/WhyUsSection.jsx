@@ -1,5 +1,11 @@
 import SectionHeader from "../ui/SectionHeader";
 import ScrollReveal from "../ui/ScrollReveal";
+import { useState, useEffect } from "react";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+} from "@/components/ui/carousel";
 
 const reasons = [
   { title: "دعم قانوني متخصص", desc: "فريقنا متخصص في قانون الهجرة الإسباني ويتابع كل تحديثات 2026 بشكل مستمر." },
@@ -9,6 +15,19 @@ const reasons = [
 ];
 
 export default function WhyUsSection() {
+  const [api, setApi] = useState(null);
+  const [current, setCurrent] = useState(0);
+
+  useEffect(() => {
+    if (!api) return;
+
+    setCurrent(api.selectedScrollSnap());
+
+    api.on("select", () => {
+      setCurrent(api.selectedScrollSnap());
+    });
+  }, [api]);
+
   return (
     <section dir="rtl" className="py-12 lg:py-16 bg-secondary/50">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
@@ -18,21 +37,43 @@ export default function WhyUsSection() {
           description="نجمع بين الخبرة القانونية والمتابعة الشخصية لضمان نجاح ملفك."
         />
         
-        {/* Mobile: Horizontal Scroll */}
-        <div className="md:hidden -mx-6">
-          <div className="overflow-x-auto snap-x snap-mandatory scrollbar-hide px-6">
-            <div className="flex gap-4 pb-4" style={{ width: 'max-content' }}>
+        {/* Mobile: Carousel */}
+        <div className="md:hidden relative">
+          <Carousel
+            setApi={setApi}
+            opts={{
+              align: "start",
+              loop: true,
+            }}
+            className="w-full"
+          >
+            <CarouselContent className="-ml-4" dir="ltr">
               {reasons.map((r, i) => (
-                <div
-                  key={i}
-                  className="snap-start shrink-0 w-[85vw] max-w-[400px] group bg-card rounded-2xl border border-border p-8 hover:shadow-lg hover:shadow-black/5 transition-all duration-500"
-                >
-                  <div className="w-10 h-1 bg-accent rounded-full mb-5 group-hover:w-16 transition-all duration-500" />
-                  <h3 className="font-changa text-lg font-bold text-primary mb-2">{r.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{r.desc}</p>
-                </div>
+                <CarouselItem key={i} className="pl-4 basis-[85%]" dir="rtl">
+                  <div className="group bg-card rounded-2xl border border-border p-8 hover:shadow-lg hover:shadow-black/5 transition-all duration-500 h-full">
+                    <div className="w-10 h-1 bg-accent rounded-full mb-5 group-hover:w-16 transition-all duration-500" />
+                    <h3 className="font-changa text-lg font-bold text-primary mb-2">{r.title}</h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{r.desc}</p>
+                  </div>
+                </CarouselItem>
               ))}
-            </div>
+            </CarouselContent>
+          </Carousel>
+          
+          {/* Dots Navigation */}
+          <div className="flex justify-center gap-2 mt-6">
+            {reasons.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => api?.scrollTo(index)}
+                className={`transition-all ${
+                  index === current
+                    ? "w-8 h-2 bg-accent rounded-full"
+                    : "w-2 h-2 bg-border rounded-full hover:bg-accent/50"
+                }`}
+                aria-label={`انتقل إلى السبب ${index + 1}`}
+              />
+            ))}
           </div>
         </div>
 
