@@ -83,20 +83,46 @@ export default function HeroSection() {
           </p>
 
           {/* Buttons */}
-          <div className="flex flex-wrap gap-4 mb-16">
+          <div className="flex flex-wrap gap-4 mb-10">
             <Link
               to="/contact"
-              className="group inline-flex items-center gap-2 px-8 py-4 bg-accent text-white text-sm font-semibold rounded-full hover:bg-accent/90 transition-all shadow-lg shadow-accent/25 hover:shadow-xl hover:shadow-accent/30"
+              className="group inline-flex items-center gap-2 px-10 py-5 bg-accent text-white text-base font-semibold rounded-full hover:bg-accent/90 transition-all shadow-2xl shadow-accent/40 hover:shadow-accent/50 hover:scale-105 active:scale-95"
             >
               ابدأ رحلتك معنا
-              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+              <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
             </Link>
             <a
               href="#services"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-white/60 backdrop-blur text-primary text-sm font-semibold rounded-full border border-border hover:bg-white transition-all"
+              className="inline-flex items-center gap-2 px-8 py-5 text-base text-primary/70 hover:text-primary underline underline-offset-4 decoration-2 hover:decoration-accent transition-all"
             >
               استعرض خدماتنا
             </a>
+          </div>
+
+          {/* Trust Signals */}
+          <div className="flex flex-wrap items-center gap-6 mb-16">
+            <div className="flex -space-x-2">
+              <div className="w-10 h-10 rounded-full border-2 border-white bg-gradient-to-br from-accent to-accent/80 flex items-center justify-center text-white text-xs font-bold">
+                A
+              </div>
+              <div className="w-10 h-10 rounded-full border-2 border-white bg-gradient-to-br from-primary to-primary/80 flex items-center justify-center text-white text-xs font-bold">
+                M
+              </div>
+              <div className="w-10 h-10 rounded-full border-2 border-white bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center text-white text-xs font-bold">
+                S
+              </div>
+              <div className="w-10 h-10 rounded-full border-2 border-white bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white text-xs font-bold">
+                K
+              </div>
+            </div>
+            <div className="text-sm">
+              <div className="flex items-center gap-1 text-yellow-500 mb-1">
+                {'★★★★★'}
+              </div>
+              <p className="text-muted-foreground">
+                <strong className="text-primary">200+</strong> عميل راضٍ عن خدماتنا
+              </p>
+            </div>
           </div>
         </motion.div>
 

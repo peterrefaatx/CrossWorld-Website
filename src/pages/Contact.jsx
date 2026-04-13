@@ -4,30 +4,82 @@ import { api } from "@/api/apiClient";
 import ScrollReveal from "../components/ui/ScrollReveal";
 import { Phone, Mail, MapPin, Send, Loader2, CheckCircle } from "lucide-react";
 import { toast } from "sonner";
+import { CONTACT, VALIDATION } from "@/config/constants";
 
 const contacts = [
-  { icon: Phone, label: "Whatsapp", value: "+34 604 811 874", note: "متاح من 9 صباحاً حتى 6 مساءً (توقيت مدريد)" },
-  { icon: Mail, label: "Email", value: "Info.crossworldspain@gmail.com", note: "نرد خلال 24 ساعة في أيام العمل" },
-  { icon: MapPin, label: "Location", value: "Madrid, España", note: "الاجتماعات بالتنسيق المسبق" },
+  { icon: Phone, label: "Whatsapp", value: CONTACT.whatsapp, note: CONTACT.workingHours },
+  { icon: Mail, label: "Email", value: CONTACT.email, note: `نرد خلال ${CONTACT.responseTime}` },
+  { icon: MapPin, label: "Location", value: CONTACT.location, note: "الاجتماعات بالتنسيق المسبق" },
 ];
 
 export default function Contact() {
   const [form, setForm] = useState({ name: "", phone: "", email: "", service: "", message: "" });
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
+  const [errors, setErrors] = useState({});
+
+  const validateEmail = (email) => {
+    return VALIDATION.email.pattern.test(email);
+  };
+
+  const validatePhone = (phone) => {
+    if (!phone) return true; // Optional field
+    return VALIDATION.phone.pattern.test(phone);
+  };
+
+  const validateForm = () => {
+    const newErrors = {};
+    
+    if (!form.name || form.name.trim().length < VALIDATION.name.minLength) {
+      newErrors.name = `الاسم يجب أن يكون ${VALIDATION.name.minLength} أحرف على الأقل`;
+    }
+    
+    if (!form.email || !validateEmail(form.email)) {
+      newErrors.email = 'البريد الإلكتروني غير صحيح';
+    }
+    
+    if (form.phone && !validatePhone(form.phone)) {
+      newErrors.phone = 'رقم الهاتف غير صحيح';
+    }
+    
+    if (!form.message || form.message.trim().length < VALIDATION.message.minLength) {
+      newErrors.message = `الرسالة يجب أن تكون ${VALIDATION.message.minLength} أحرف على الأقل`;
+    }
+    
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    
+    if (!validateForm()) {
+      toast.error("يرجى تصحيح الأخطاء في النموذج");
+      return;
+    }
+    
     setLoading(true);
     try {
       await api.submissions.create(form);
       setSent(true);
       toast.success("تم إرسال طلبك بنجاح — سنتواصل معك قريباً");
       setForm({ name: "", phone: "", email: "", service: "", message: "" });
+      setErrors({});
+      
+      // Reset success state after 5 seconds
+      setTimeout(() => setSent(false), 5000);
     } catch (error) {
       toast.error("حدث خطأ، يرجى المحاولة مرة أخرى");
     }
     setLoading(false);
+  };
+
+  const handleFieldChange = (field, value) => {
+    setForm({ ...form, [field]: value });
+    // Clear error when user starts typing
+    if (errors[field]) {
+      setErrors({ ...errors, [field]: '' });
+    }
   };
 
   return (
@@ -104,42 +156,104 @@ export default function Contact() {
                 <h3 className="font-changa text-xl font-bold text-primary mb-1">احجز استشارتك المجانية</h3>
                 <p className="text-sm text-muted-foreground mb-8">أرسل لنا تفاصيل وضعك وسنتواصل معك خلال 24 ساعة</p>
                 <form onSubmit={handleSubmit} className="space-y-5">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {/* Limited Time Offer Banner */}
+                  <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-4 mb-6">
+                    <div className="flex items-center gap-2 mb-2">
+                      <span className="text-sm font-bold text-yellow-900">
+                        🎁 عرض محدود — أبريل 2026
+                      </span>
+                    </div>
+                    <p className="text-sm text-yellow-800">
+                      استشارة مجانية + مراجعة ملف كاملة لأول 10 عملاء هذا الشهر
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="text-xs font-medium text-primary mb-1.5 block">الاسم الكامل</label>
+                      <label className="text-xs font-medium text-primary mb-1.5 block">
+                        الاسم الكامل <span className="text-red-500">*</span>
+                      </label>
                       <input
                         type="text"
                         required
                         value={form.name}
-                        onChange={(e) => setForm({ ...form, name: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl border border-border bg-background text-sm focus:border-accent focus:ring-2 focus:ring-accent/10 outline-none transition"
+                        onChange={(e) => handleFieldChange('name', e.target.value)}
+                        onBlur={() => {
+                          if (form.name && form.name.trim().length < 2) {
+                            setErrors({ ...errors, name: 'الاسم يجب أن يكون حرفين على الأقل' });
+                          }
+                        }}
+                        className={`w-full px-4 py-3 rounded-xl border bg-background text-sm focus:border-accent focus:ring-2 focus:ring-accent/10 outline-none transition ${
+                          errors.name ? 'border-red-500' : 'border-border'
+                        }`}
+                        aria-invalid={errors.name ? 'true' : 'false'}
+                        aria-describedby={errors.name ? 'name-error' : undefined}
                       />
+                      {errors.name && (
+                        <p id="name-error" className="text-xs text-red-500 mt-1 flex items-center gap-1">
+                          <span>⚠</span> {errors.name}
+                        </p>
+                      )}
                     </div>
                     <div>
                       <label className="text-xs font-medium text-primary mb-1.5 block">رقم الواتساب</label>
                       <input
                         type="tel"
                         value={form.phone}
-                        onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl border border-border bg-background text-sm focus:border-accent focus:ring-2 focus:ring-accent/10 outline-none transition text-right"
+                        onChange={(e) => handleFieldChange('phone', e.target.value)}
+                        onBlur={() => {
+                          if (form.phone && !validatePhone(form.phone)) {
+                            setErrors({ ...errors, phone: 'رقم الهاتف غير صحيح' });
+                          }
+                        }}
+                        className={`w-full px-4 py-3 rounded-xl border bg-background text-sm focus:border-accent focus:ring-2 focus:ring-accent/10 outline-none transition text-right ${
+                          errors.phone ? 'border-red-500' : 'border-border'
+                        }`}
                         dir="ltr"
+                        placeholder="+34 604 811 874"
+                        aria-invalid={errors.phone ? 'true' : 'false'}
+                        aria-describedby={errors.phone ? 'phone-error' : undefined}
                       />
+                      {errors.phone && (
+                        <p id="phone-error" className="text-xs text-red-500 mt-1 flex items-center gap-1">
+                          <span>⚠</span> {errors.phone}
+                        </p>
+                      )}
                     </div>
                   </div>
                   <div>
-                    <label className="text-xs font-medium text-primary mb-1.5 block">البريد الإلكتروني</label>
+                    <label className="text-xs font-medium text-primary mb-1.5 block">
+                      البريد الإلكتروني <span className="text-red-500">*</span>
+                    </label>
                     <input
                       type="email"
+                      required
                       value={form.email}
-                      onChange={(e) => setForm({ ...form, email: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl border border-border bg-background text-sm focus:border-accent focus:ring-2 focus:ring-accent/10 outline-none transition"
+                      onChange={(e) => handleFieldChange('email', e.target.value)}
+                      onBlur={() => {
+                        if (form.email && !validateEmail(form.email)) {
+                          setErrors({ ...errors, email: 'البريد الإلكتروني غير صحيح' });
+                        }
+                      }}
+                      className={`w-full px-4 py-3 rounded-xl border bg-background text-sm focus:border-accent focus:ring-2 focus:ring-accent/10 outline-none transition ${
+                        errors.email ? 'border-red-500' : 'border-border'
+                      }`}
+                      placeholder="example@email.com"
+                      dir="ltr"
+                      aria-invalid={errors.email ? 'true' : 'false'}
+                      aria-describedby={errors.email ? 'email-error' : undefined}
                     />
+                    {errors.email && (
+                      <p id="email-error" className="text-xs text-red-500 mt-1 flex items-center gap-1">
+                        <span>⚠</span> {errors.email}
+                      </p>
+                    )}
                   </div>
                   <div>
                     <label className="text-xs font-medium text-primary mb-1.5 block">الخدمة المطلوبة</label>
                     <select
                       value={form.service}
-                      onChange={(e) => setForm({ ...form, service: e.target.value })}
+                      onChange={(e) => handleFieldChange('service', e.target.value)}
                       className="w-full px-4 py-3 rounded-xl border border-border bg-background text-sm focus:border-accent focus:ring-2 focus:ring-accent/10 outline-none transition"
                     >
                       <option value="">اختر الخدمة...</option>
@@ -150,21 +264,46 @@ export default function Contact() {
                     </select>
                   </div>
                   <div>
-                    <label className="text-xs font-medium text-primary mb-1.5 block">تفاصيل وضعك</label>
+                    <label className="text-xs font-medium text-primary mb-1.5 block">
+                      تفاصيل وضعك <span className="text-red-500">*</span>
+                    </label>
                     <textarea
+                      required
                       value={form.message}
-                      onChange={(e) => setForm({ ...form, message: e.target.value })}
+                      onChange={(e) => handleFieldChange('message', e.target.value)}
+                      onBlur={() => {
+                        if (form.message && form.message.trim().length < 10) {
+                          setErrors({ ...errors, message: 'الرسالة يجب أن تكون 10 أحرف على الأقل' });
+                        }
+                      }}
                       rows={4}
-                      className="w-full px-4 py-3 rounded-xl border border-border bg-background text-sm focus:border-accent focus:ring-2 focus:ring-accent/10 outline-none transition resize-none"
+                      className={`w-full px-4 py-3 rounded-xl border bg-background text-sm focus:border-accent focus:ring-2 focus:ring-accent/10 outline-none transition resize-none ${
+                        errors.message ? 'border-red-500' : 'border-border'
+                      }`}
+                      placeholder="أخبرنا عن وضعك الحالي وما تحتاج إليه..."
+                      aria-invalid={errors.message ? 'true' : 'false'}
+                      aria-describedby={errors.message ? 'message-error' : undefined}
                     />
+                    {errors.message && (
+                      <p id="message-error" className="text-xs text-red-500 mt-1 flex items-center gap-1">
+                        <span>⚠</span> {errors.message}
+                      </p>
+                    )}
                   </div>
                   <button
                     type="submit"
                     disabled={loading || sent}
-                    className="w-full flex items-center justify-center gap-2 py-4 bg-gradient-to-l from-accent to-accent/90 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-accent/30 hover:-translate-y-0.5 transition-all disabled:opacity-70"
+                    className={`w-full flex items-center justify-center gap-2 py-4 font-semibold rounded-xl transition-all disabled:opacity-70 disabled:cursor-not-allowed ${
+                      sent 
+                        ? 'bg-green-500 text-white' 
+                        : 'bg-gradient-to-l from-accent to-accent/90 text-white hover:shadow-lg hover:shadow-accent/30 hover:scale-105 active:scale-95'
+                    }`}
                   >
                     {loading ? (
-                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        جاري الإرسال...
+                      </>
                     ) : sent ? (
                       <>
                         <CheckCircle className="w-4 h-4" />

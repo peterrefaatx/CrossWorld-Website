@@ -1,0 +1,81 @@
+// API Configuration
+export const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+
+// Contact Information
+export const CONTACT = {
+  whatsapp: '+34604811874',
+  email: 'Info.crossworldspain@gmail.com',
+  location: 'Madrid, España',
+  workingHours: 'من 9 صباحاً حتى 6 مساءً (توقيت مدريد)',
+  responseTime: '24 ساعة في أيام العمل'
+};
+
+// WhatsApp Messages
+export const WHATSAPP_MESSAGES = {
+  default: 'مرحباً، أود الاستفسار عن خدماتكم',
+  digitalNomad: 'مرحباً، أود الاستفسار عن تأشيرة الرحل الرقميين',
+  nonLucrativa: 'مرحباً، أود الاستفسار عن تأشيرة الإقامة غير الربحية',
+  arraigo: 'مرحباً، أود الاستفسار عن إقامة Arraigo Sociolaboral',
+  regularization: 'مرحباً، أود الاستفسار عن التسوية الاستثنائية'
+};
+
+// Social Links
+export const SOCIAL_LINKS = {
+  whatsapp: `https://wa.me/${CONTACT.whatsapp.replace(/\s/g, '')}`,
+  email: `mailto:${CONTACT.email}`
+};
+
+// Services
+export const SERVICES = [
+  {
+    id: 'digital-nomad',
+    name: 'تأشيرة الرحل الرقميين',
+    path: '/nomadas-digitales',
+    description: 'للعاملين عن بُعد والمستقلين'
+  },
+  {
+    id: 'non-lucrativa',
+    name: 'تأشيرة الإقامة غير الربحية',
+    path: '/non-lucrativa',
+    description: 'للمتقاعدين وأصحاب الدخل السلبي'
+  },
+  {
+    id: 'arraigo',
+    name: 'إقامة Arraigo Sociolaboral',
+    path: '/arraigo-sociolaboral',
+    description: 'للمقيمين في إسبانيا لمدة سنتين'
+  },
+  {
+    id: 'regularization',
+    name: 'التسوية الاستثنائية',
+    path: '/regularizacion-excepcional',
+    description: 'برنامج التسوية الحكومي'
+  }
+];
+
+// Stats
+export const STATS = {
+  clientsServed: '200+',
+  yearsExperience: '3',
+  successRate: '95%',
+  location: 'Madrid'
+};
+
+// Form Validation
+export const VALIDATION = {
+  name: {
+    minLength: 2,
+    maxLength: 100,
+    pattern: /^[\u0600-\u06FFa-zA-Z\s]+$/
+  },
+  email: {
+    pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+  },
+  phone: {
+    pattern: /^\+?[0-9\s-]{8,}$/
+  },
+  message: {
+    minLength: 10,
+    maxLength: 2000
+  }
+};
