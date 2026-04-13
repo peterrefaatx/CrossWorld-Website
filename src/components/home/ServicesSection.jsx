@@ -107,24 +107,25 @@ export default function ServicesSection() {
         />
         
         {/* Mobile Carousel */}
-        <div className="md:hidden">
+        <div className="md:hidden relative">
           <Carousel
             opts={{
               align: "start",
               loop: true,
-              direction: "rtl",
             }}
             className="w-full"
           >
-            <CarouselContent className="-ml-4">
+            <CarouselContent className="-ml-4" dir="ltr">
               {services.map((s, i) => (
-                <CarouselItem key={i} className="pl-4 basis-[85%]">
+                <CarouselItem key={i} className="pl-4 basis-[85%]" dir="rtl">
                   <ServiceCard s={s} i={i} />
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <CarouselPrevious className="left-2" />
-            <CarouselNext className="right-2" />
+            <div className="flex justify-center gap-2 mt-6">
+              <CarouselPrevious className="static translate-y-0" />
+              <CarouselNext className="static translate-y-0" />
+            </div>
           </Carousel>
         </div>
 
