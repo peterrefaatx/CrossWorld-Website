@@ -131,19 +131,19 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-row flex-wrap gap-6 sm:gap-0 border-t border-border/50 pt-10"
+          className="flex flex-row gap-4 sm:gap-0 border-t border-border/50 pt-10"
         >
           {stats.map((stat, i) => (
             <div
               key={i}
-              className={`flex-1 min-w-[140px] ${
+              className={`flex-1 text-center sm:text-right ${
                 i > 0 ? "sm:border-r border-border/50 sm:pr-8" : ""
               } ${i < stats.length - 1 ? "sm:pl-8" : ""}`}
             >
-              <div className="font-cairo text-2xl lg:text-3xl font-bold text-accent leading-none mb-2">
+              <div className="font-cairo text-lg sm:text-2xl lg:text-3xl font-bold text-accent leading-none mb-2">
                 {stat.num}
               </div>
-              <div className="text-xs text-muted-foreground">
+              <div className="text-[10px] sm:text-xs text-muted-foreground leading-tight">
                 {stat.label}
               </div>
             </div>
