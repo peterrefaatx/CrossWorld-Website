@@ -48,7 +48,26 @@ export default function Navbar() {
         }`}
       >
         <div className="w-full px-6 lg:px-12">
-          <div className="flex items-center justify-between h-20">
+          <div className="flex items-center justify-between h-20 flex-row-reverse lg:flex-row">
+            {/* Hamburger - First in RTL mobile */}
+            <button
+              onClick={() => setMobileOpen(!mobileOpen)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setMobileOpen(!mobileOpen);
+                }
+                if (e.key === 'Escape') {
+                  setMobileOpen(false);
+                }
+              }}
+              aria-label={mobileOpen ? 'إغلاق القائمة' : 'فتح القائمة'}
+              aria-expanded={mobileOpen}
+              className="lg:hidden min-w-[44px] min-h-[44px] p-2 rounded-xl hover:bg-secondary transition"
+            >
+              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+
             {/* Brand */}
             <Logo />
 
@@ -126,14 +145,14 @@ export default function Navbar() {
               )}
             </ul>
 
-            {/* CTA + Hamburger */}
-            <div className="flex items-center gap-3">
+            {/* CTA + Desktop spacing */}
+            <div className="hidden lg:flex items-center gap-3">
               {/* WhatsApp Desktop */}
               <a
                 href="https://wa.me/34604811874?text=مرحباً، أود الاستفسار عن خدماتكم"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden lg:flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#25D366] hover:bg-[#25D366]/10 rounded-full transition-all"
+                className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#25D366] hover:bg-[#25D366]/10 rounded-full transition-all"
                 aria-label="تواصل عبر واتساب"
               >
                 <MessageCircle className="w-4 h-4" />
@@ -141,27 +160,10 @@ export default function Navbar() {
               </a>
               <Link
                 to="/contact"
-                className="hidden lg:inline-flex items-center gap-2 px-6 py-2.5 bg-accent text-white text-sm font-semibold rounded-full hover:bg-accent/90 transition-all hover:shadow-lg hover:shadow-accent/25 hover:scale-105 active:scale-95"
+                className="inline-flex items-center gap-2 px-6 py-2.5 bg-accent text-white text-sm font-semibold rounded-full hover:bg-accent/90 transition-all hover:shadow-lg hover:shadow-accent/25 hover:scale-105 active:scale-95"
               >
                 استشارة مجانية
               </Link>
-              <button
-                onClick={() => setMobileOpen(!mobileOpen)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    setMobileOpen(!mobileOpen);
-                  }
-                  if (e.key === 'Escape') {
-                    setMobileOpen(false);
-                  }
-                }}
-                aria-label={mobileOpen ? 'إغلاق القائمة' : 'فتح القائمة'}
-                aria-expanded={mobileOpen}
-                className="lg:hidden min-w-[44px] min-h-[44px] p-2 rounded-xl hover:bg-secondary transition"
-              >
-                {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-              </button>
             </div>
           </div>
         </div>
@@ -192,21 +194,21 @@ export default function Navbar() {
               aria-label="القائمة الرئيسية"
               className="fixed top-0 right-0 bottom-0 w-80 bg-white z-50 shadow-2xl flex flex-col"
             >
-              <div className="p-6 border-b border-border">
+              <div className="p-6 border-b border-border flex justify-start">
                 <Logo size="default" linkTo={null} />
               </div>
-              <ul className="flex-1 p-6 space-y-1">
+              <ul className="flex-1 p-6 space-y-1 text-right">
                 {navLinks.map((link) =>
                   link.children ? (
                     <li key={link.label} className="space-y-1">
-                      <span className="block px-4 py-3 text-sm font-semibold text-foreground/60">
+                      <span className="block px-4 py-3 text-sm font-semibold text-foreground/60 text-right">
                         {link.label}
                       </span>
                       {link.children.map((child) => (
                         <Link
                           key={child.label}
                           to={child.disabled ? "#" : child.path}
-                          className={`block pr-8 py-2.5 text-sm rounded-xl transition ${
+                          className={`block pr-8 py-2.5 text-sm rounded-xl transition text-right ${
                             child.disabled
                               ? "text-muted-foreground/40"
                               : "text-foreground/70 hover:text-accent hover:bg-accent/5"
@@ -220,7 +222,7 @@ export default function Navbar() {
                     <li key={link.label}>
                       <Link
                         to={link.path}
-                        className={`block px-4 py-3 text-sm font-medium rounded-xl transition ${
+                        className={`block px-4 py-3 text-sm font-medium rounded-xl transition text-right ${
                           location.pathname === link.path
                             ? "text-accent bg-accent/5"
                             : "text-foreground/70 hover:text-foreground hover:bg-secondary"
