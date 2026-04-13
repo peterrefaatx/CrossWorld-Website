@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, ChevronDown, MessageCircle } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import LogoText from "../LogoText";
+import Logo from "../Logo";
 
 const navLinks = [
   { label: "الرئيسية", path: "/" },
@@ -50,7 +50,7 @@ export default function Navbar() {
         <div className="w-full px-6 lg:px-12">
           <div className="flex items-center justify-between h-20">
             {/* Brand */}
-            <LogoText />
+            <Logo />
 
             {/* Desktop Nav */}
             <ul className="hidden lg:flex items-center gap-1">
@@ -193,7 +193,7 @@ export default function Navbar() {
               className="fixed top-0 right-0 bottom-0 w-80 bg-white z-50 shadow-2xl flex flex-col"
             >
               <div className="p-6 border-b border-border">
-                <LogoText size="default" linkTo={null} />
+                <Logo size="default" linkTo={null} />
               </div>
               <ul className="flex-1 p-6 space-y-1">
                 {navLinks.map((link) =>
