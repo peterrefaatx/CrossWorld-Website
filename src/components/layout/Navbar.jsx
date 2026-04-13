@@ -43,7 +43,7 @@ export default function Navbar() {
         dir="rtl"
         className={`fixed top-0 right-0 left-0 z-50 transition-all duration-500 ${
           scrolled
-            ? "bg-white/80 backdrop-blur-xl shadow-[0_1px_0_0_hsl(var(--border))]"
+            ? "bg-white/80 dark:bg-black/80 backdrop-blur-xl shadow-[0_1px_0_0_hsl(var(--border))]"
             : "bg-transparent"
         }`}
       >
@@ -179,7 +179,7 @@ export default function Navbar() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setMobileOpen(false)}
-              className="fixed inset-0 bg-black/30 backdrop-blur-sm z-40"
+              className="fixed inset-0 bg-black/30 dark:bg-black/60 backdrop-blur-sm z-40"
             />
             <motion.div
               initial={{ x: "100%" }}
@@ -190,7 +190,7 @@ export default function Navbar() {
               role="dialog"
               aria-modal="true"
               aria-label="القائمة الرئيسية"
-              className="fixed top-0 right-0 bottom-0 w-80 bg-white z-50 shadow-2xl flex flex-col"
+              className="fixed top-0 right-0 bottom-0 w-80 bg-white dark:bg-black z-50 shadow-2xl flex flex-col"
             >
               <div className="p-6 border-b border-border">
                 <Logo size="default" linkTo={null} />

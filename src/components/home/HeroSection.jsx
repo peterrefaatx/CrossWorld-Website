@@ -49,13 +49,13 @@ export default function HeroSection() {
           alt="Madrid"
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-l from-white/95 via-white/85 to-white/40" />
-        <div className="absolute inset-0 bg-gradient-to-t from-white/80 via-transparent to-white/20" />
+        <div className="absolute inset-0 bg-gradient-to-l from-white/95 via-white/85 to-white/40 dark:from-black/90 dark:via-black/80 dark:to-black/50" />
+        <div className="absolute inset-0 bg-gradient-to-t from-white/80 via-transparent to-white/20 dark:from-black/70 dark:to-black/30" />
       </div>
 
       {/* Decorative elements */}
-      <div className="absolute top-1/4 right-[10%] w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
-      <div className="absolute bottom-1/4 left-[20%] w-64 h-64 bg-primary/5 rounded-full blur-3xl" />
+      <div className="absolute top-1/4 right-[10%] w-96 h-96 bg-accent/5 rounded-full blur-3xl dark:bg-accent/10" />
+      <div className="absolute bottom-1/4 left-[20%] w-64 h-64 bg-primary/5 rounded-full blur-3xl dark:bg-primary/10" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 pt-32 pb-20 w-full">
         <motion.div
