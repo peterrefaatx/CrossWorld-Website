@@ -87,7 +87,7 @@ export default function Navbar() {
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: 8 }}
                           transition={{ duration: 0.2 }}
-                          className="absolute top-full right-0 mt-2 w-56 bg-white rounded-2xl shadow-2xl border border-border/50 overflow-hidden py-2"
+                          className="absolute top-full right-0 mt-2 w-56 bg-white dark:bg-gray-900 rounded-2xl shadow-2xl border border-border/50 overflow-hidden py-2"
                         >
                           {link.children.map((child) => (
                             <li key={child.label}>

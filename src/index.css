@@ -145,6 +145,13 @@ img[alt*="CrossWorld"] {
   filter: contrast(1.05) brightness(1.02);
 }
 
+/* Dark mode logo adjustment */
+@media (prefers-color-scheme: dark) {
+  img[alt*="CrossWorld"] {
+    filter: contrast(1.1) brightness(1.1);
+  }
+}
+
 /* Smooth logo transitions */
 .logo-container {
   backface-visibility: hidden;

@@ -104,7 +104,7 @@ export default function Article() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.3 }}
           >
-            <div className="bg-white rounded-3xl shadow-sm border border-border p-8 lg:p-12">
+            <div className="bg-white dark:bg-gray-900 rounded-3xl shadow-sm border border-border p-8 lg:p-12">
               <div className="prose prose-lg max-w-none">
                 <div className="text-base lg:text-lg text-foreground leading-relaxed whitespace-pre-wrap font-cairo">
                   {article.content}
