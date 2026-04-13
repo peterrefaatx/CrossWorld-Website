@@ -2,12 +2,11 @@ import { Link } from "react-router-dom";
 import SectionHeader from "../ui/SectionHeader";
 import ScrollReveal from "../ui/ScrollReveal";
 import { ArrowLeft } from "lucide-react";
+import { useState, useEffect } from "react";
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
 } from "@/components/ui/carousel";
 
 const services = [
@@ -46,6 +45,19 @@ const services = [
 ];
 
 export default function ServicesSection() {
+  const [api, setApi] = useState(null);
+  const [current, setCurrent] = useState(0);
+
+  useEffect(() => {
+    if (!api) return;
+
+    setCurrent(api.selectedScrollSnap());
+
+    api.on("select", () => {
+      setCurrent(api.selectedScrollSnap());
+    });
+  }, [api]);
+
   const ServiceCard = ({ s, i }) => (
     <Link
       to={s.active ? s.path : "#"}
@@ -109,6 +121,7 @@ export default function ServicesSection() {
         {/* Mobile Carousel */}
         <div className="md:hidden relative">
           <Carousel
+            setApi={setApi}
             opts={{
               align: "start",
               loop: true,
@@ -122,11 +135,23 @@ export default function ServicesSection() {
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <div className="flex justify-center gap-2 mt-6">
-              <CarouselNext className="static translate-y-0" />
-              <CarouselPrevious className="static translate-y-0" />
-            </div>
           </Carousel>
+          
+          {/* Dots Navigation */}
+          <div className="flex justify-center gap-2 mt-6">
+            {services.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => api?.scrollTo(index)}
+                className={`transition-all ${
+                  index === current
+                    ? "w-8 h-2 bg-accent rounded-full"
+                    : "w-2 h-2 bg-border rounded-full hover:bg-accent/50"
+                }`}
+                aria-label={`انتقل إلى الخدمة ${index + 1}`}
+              />
+            ))}
+          </div>
         </div>
 
         {/* Desktop Grid */}
