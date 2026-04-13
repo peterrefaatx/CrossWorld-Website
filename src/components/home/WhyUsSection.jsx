@@ -19,19 +19,20 @@ export default function WhyUsSection() {
         />
         
         {/* Mobile: Horizontal Scroll */}
-        <div className="md:hidden overflow-x-auto snap-x snap-mandatory scrollbar-hide -mx-6 px-6">
-          <div className="flex gap-4 pb-4" dir="ltr">
-            {reasons.map((r, i) => (
-              <div
-                key={i}
-                className="snap-center shrink-0 w-[85%] group bg-card rounded-2xl border border-border p-8 hover:shadow-lg hover:shadow-black/5 transition-all duration-500"
-                dir="rtl"
-              >
-                <div className="w-10 h-1 bg-accent rounded-full mb-5 group-hover:w-16 transition-all duration-500" />
-                <h3 className="font-changa text-lg font-bold text-primary mb-2">{r.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{r.desc}</p>
-              </div>
-            ))}
+        <div className="md:hidden -mx-6">
+          <div className="overflow-x-auto snap-x snap-mandatory scrollbar-hide px-6">
+            <div className="flex gap-4 pb-4" style={{ width: 'max-content' }}>
+              {reasons.map((r, i) => (
+                <div
+                  key={i}
+                  className="snap-start shrink-0 w-[85vw] max-w-[400px] group bg-card rounded-2xl border border-border p-8 hover:shadow-lg hover:shadow-black/5 transition-all duration-500"
+                >
+                  <div className="w-10 h-1 bg-accent rounded-full mb-5 group-hover:w-16 transition-all duration-500" />
+                  <h3 className="font-changa text-lg font-bold text-primary mb-2">{r.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{r.desc}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
