@@ -27,7 +27,7 @@ export default function Navbar() {
   const location = useLocation();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -39,86 +39,70 @@ export default function Navbar() {
 
   return (
     <>
-      <nav
+      <motion.nav
         dir="rtl"
-        className={`fixed top-0 right-0 left-0 z-50 transition-all duration-500 ${
-          scrolled
-            ? "bg-white/80 backdrop-blur-xl shadow-[0_1px_0_0_hsl(var(--border))]"
-            : "bg-transparent"
-        }`}
+        initial={{ y: -100 }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        className={`fixed top-0 right-0 left-0 z-50 transition-all duration-500 flex justify-center py-4 px-4 sm:px-6 lg:px-12`}
       >
-        <div className="w-full px-6 lg:px-12">
-          <div className="flex items-center justify-between h-20 flex-row-reverse lg:flex-row">
+        <div 
+          className={`w-full max-w-7xl transition-all duration-500 rounded-2xl ${
+            scrolled 
+              ? "bg-white/90 backdrop-blur-2xl shadow-xl shadow-primary/5 border border-white/20 py-2 px-4" 
+              : "bg-transparent py-4 px-2"
+          }`}
+        >
+          <div className="flex items-center justify-between flex-row-reverse lg:flex-row">
             {/* Hamburger - First in RTL mobile */}
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  setMobileOpen(!mobileOpen);
-                }
-                if (e.key === 'Escape') {
-                  setMobileOpen(false);
-                }
-              }}
+              className="lg:hidden relative group min-w-[44px] min-h-[44px] flex items-center justify-center p-2 rounded-xl bg-white/50 backdrop-blur-md border border-white/20 shadow-sm hover:bg-white/80 transition-all"
               aria-label={mobileOpen ? 'إغلاق القائمة' : 'فتح القائمة'}
-              aria-expanded={mobileOpen}
-              className="lg:hidden min-w-[44px] min-h-[44px] p-2 rounded-xl hover:bg-secondary transition"
             >
-              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {mobileOpen ? <X className="w-5 h-5 text-primary" /> : <Menu className="w-5 h-5 text-primary" />}
             </button>
 
             {/* Brand */}
             <Logo />
 
             {/* Desktop Nav */}
-            <ul className="hidden lg:flex items-center gap-1">
+            <ul className="hidden lg:flex items-center gap-1 bg-white/40 backdrop-blur-md border border-white/20 rounded-full px-2 py-1.5 shadow-inner">
               {navLinks.map((link) =>
                 link.children ? (
                   <li key={link.label} className="relative">
                     <button
                       onClick={() => setDropdownOpen(!dropdownOpen)}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                          e.preventDefault();
-                          setDropdownOpen(!dropdownOpen);
-                        }
-                        if (e.key === 'Escape') {
-                          setDropdownOpen(false);
-                        }
-                      }}
-                      aria-expanded={dropdownOpen}
-                      aria-haspopup="true"
-                      aria-label="قائمة الخدمات"
-                      className={`flex items-center gap-1 px-4 py-2 text-sm font-medium rounded-full transition-colors ${
+                      className={`flex items-center gap-1 px-5 py-2.5 text-sm font-semibold rounded-full transition-all duration-300 ${
                         location.pathname.startsWith("/nomadas") || location.pathname.startsWith("/non-lucrativa") || location.pathname.startsWith("/arraigo") || location.pathname.startsWith("/regularizacion")
-                          ? "text-accent"
-                          : "text-foreground/70 hover:text-foreground"
+                          ? "text-accent bg-white shadow-sm"
+                          : "text-primary/70 hover:text-primary hover:bg-white/50"
                       }`}
                     >
                       {link.label}
-                      <ChevronDown className={`w-3.5 h-3.5 transition-transform ${dropdownOpen ? "rotate-180" : ""}`} />
+                      <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${dropdownOpen ? "rotate-180 text-accent" : ""}`} />
                     </button>
                     <AnimatePresence>
                       {dropdownOpen && (
                         <motion.ul
-                          initial={{ opacity: 0, y: 8 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: 8 }}
-                          transition={{ duration: 0.2 }}
-                          className="absolute top-full right-0 mt-2 w-56 bg-white rounded-2xl shadow-2xl border border-border/50 overflow-hidden py-2"
+                          initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={{ opacity: 0, y: 10, scale: 0.95 }}
+                          transition={{ duration: 0.2, ease: "easeOut" }}
+                          className="absolute top-[calc(100%+12px)] right-0 w-64 bg-white/90 backdrop-blur-2xl rounded-2xl shadow-2xl shadow-primary/10 border border-white/50 overflow-hidden py-3"
                         >
                           {link.children.map((child) => (
                             <li key={child.label}>
                               {child.disabled ? (
-                                <span className="block px-5 py-3 text-sm text-muted-foreground/50">
+                                <span className="block px-6 py-3 text-sm text-muted-foreground/40 font-medium">
                                   {child.label}
                                 </span>
                               ) : (
                                 <Link
                                   to={child.path}
-                                  className="block px-5 py-3 text-sm text-foreground/70 hover:text-accent hover:bg-accent/5 transition-colors"
+                                  className="block px-6 py-3 text-sm font-medium text-primary/70 hover:text-accent hover:bg-accent/5 hover:pl-8 transition-all duration-300 relative group"
                                 >
+                                  <span className="absolute right-3 top-1/2 -translate-y-1/2 w-1 h-1 bg-accent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                                   {child.label}
                                 </Link>
                               )}
@@ -132,10 +116,10 @@ export default function Navbar() {
                   <li key={link.label}>
                     <Link
                       to={link.path}
-                      className={`px-4 py-2 text-sm font-medium rounded-full transition-colors ${
+                      className={`px-5 py-2.5 text-sm font-semibold rounded-full transition-all duration-300 ${
                         location.pathname === link.path
-                          ? "text-accent"
-                          : "text-foreground/70 hover:text-foreground"
+                          ? "text-accent bg-white shadow-sm"
+                          : "text-primary/70 hover:text-primary hover:bg-white/50"
                       }`}
                     >
                       {link.label}
@@ -146,31 +130,27 @@ export default function Navbar() {
             </ul>
 
             {/* CTA + Desktop spacing */}
-            <div className="hidden lg:flex items-center gap-3">
-              {/* WhatsApp Desktop */}
+            <div className="hidden lg:flex items-center gap-4">
               <a
                 href="https://wa.me/34604811874?text=مرحباً، أود الاستفسار عن خدماتكم"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#25D366] hover:bg-[#25D366]/10 rounded-full transition-all"
-                aria-label="تواصل عبر واتساب"
+                className="group flex items-center gap-2 px-5 py-2.5 bg-[#25D366]/10 text-[#25D366] text-sm font-semibold rounded-full hover:bg-[#25D366] hover:text-white transition-all duration-300"
               >
-                <MessageCircle className="w-4 h-4" />
+                <MessageCircle className="w-4 h-4 group-hover:scale-110 transition-transform" />
                 واتساب
               </a>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 px-6 py-2.5 bg-accent text-white text-sm font-semibold rounded-full hover:bg-accent/90 transition-all hover:shadow-lg hover:shadow-accent/25 hover:scale-105 active:scale-95"
+                className="relative overflow-hidden inline-flex items-center justify-center gap-2 px-7 py-3 bg-accent text-white text-sm font-bold rounded-full group transition-all duration-300 hover:shadow-xl hover:shadow-accent/30 hover:-translate-y-0.5"
               >
-                استشارة مجانية
+                <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out" />
+                <span className="relative z-10">استشارة مجانية</span>
               </Link>
             </div>
           </div>
         </div>
-
-        {/* Accent line */}
-        <div className="h-[2px] bg-gradient-to-l from-accent via-accent/50 to-transparent" />
-      </nav>
+      </motion.nav>
 
       {/* Mobile Menu */}
       <AnimatePresence>
@@ -181,72 +161,77 @@ export default function Navbar() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setMobileOpen(false)}
-              className="fixed inset-0 bg-black/30 backdrop-blur-sm z-40"
+              className="fixed inset-0 bg-primary/20 backdrop-blur-md z-40"
             />
             <motion.div
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ type: "spring", damping: 25 }}
+              initial={{ x: "100%", borderTopLeftRadius: "50%", borderBottomLeftRadius: "50%" }}
+              animate={{ x: 0, borderTopLeftRadius: "0%", borderBottomLeftRadius: "0%" }}
+              exit={{ x: "100%", borderTopLeftRadius: "50%", borderBottomLeftRadius: "50%" }}
+              transition={{ type: "spring", damping: 25, stiffness: 200 }}
               dir="rtl"
-              role="dialog"
-              aria-modal="true"
-              aria-label="القائمة الرئيسية"
-              className="fixed top-0 right-0 bottom-0 w-80 bg-white z-50 shadow-2xl flex flex-col"
+              className="fixed top-0 right-0 bottom-0 w-[85vw] max-w-sm bg-white/90 backdrop-blur-2xl z-50 shadow-2xl flex flex-col border-l border-white/20"
             >
-              <div className="p-6 border-b border-border flex items-center justify-between">
+              <div className="p-6 flex items-center justify-between">
                 <Logo size="default" linkTo={null} />
                 <button
                   onClick={() => setMobileOpen(false)}
-                  className="min-w-[44px] min-h-[44px] p-2 rounded-xl hover:bg-secondary transition"
-                  aria-label="إغلاق القائمة"
+                  className="p-2 rounded-xl bg-primary/5 hover:bg-primary/10 text-primary transition-colors"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
-              <ul className="flex-1 p-6 space-y-1 text-right">
-                {navLinks.map((link) =>
-                  link.children ? (
-                    <li key={link.label} className="space-y-1">
-                      <span className="block px-4 py-3 text-sm font-semibold text-foreground/60 text-right">
-                        {link.label}
-                      </span>
-                      {link.children.map((child) => (
+              
+              <div className="flex-1 overflow-y-auto px-6 pb-6">
+                <ul className="space-y-2 mt-4">
+                  {navLinks.map((link) =>
+                    link.children ? (
+                      <li key={link.label} className="pt-4 border-t border-primary/5 mt-4">
+                        <span className="block mb-4 text-xs font-bold text-primary/40 uppercase tracking-widest pl-4">
+                          {link.label}
+                        </span>
+                        <div className="space-y-1">
+                          {link.children.map((child) => (
+                            <Link
+                              key={child.label}
+                              to={child.disabled ? "#" : child.path}
+                              onClick={child.disabled ? undefined : () => setMobileOpen(false)}
+                              className={`block px-4 py-3 text-sm font-semibold rounded-2xl transition-all ${
+                                child.disabled
+                                  ? "text-primary/30"
+                                  : "text-primary/70 hover:text-accent hover:bg-accent/5"
+                              }`}
+                            >
+                              {child.label}
+                            </Link>
+                          ))}
+                        </div>
+                      </li>
+                    ) : (
+                      <li key={link.label}>
                         <Link
-                          key={child.label}
-                          to={child.disabled ? "#" : child.path}
-                          className={`block pr-8 py-2.5 text-sm rounded-xl transition text-right ${
-                            child.disabled
-                              ? "text-muted-foreground/40"
-                              : "text-foreground/70 hover:text-accent hover:bg-accent/5"
+                          to={link.path}
+                          onClick={() => setMobileOpen(false)}
+                          className={`block px-4 py-3.5 text-sm font-bold rounded-2xl transition-all ${
+                            location.pathname === link.path
+                              ? "bg-accent/10 text-accent"
+                              : "text-primary/70 hover:bg-primary/5"
                           }`}
                         >
-                          {child.label}
+                          {link.label}
                         </Link>
-                      ))}
-                    </li>
-                  ) : (
-                    <li key={link.label}>
-                      <Link
-                        to={link.path}
-                        className={`block px-4 py-3 text-sm font-medium rounded-xl transition text-right ${
-                          location.pathname === link.path
-                            ? "text-accent bg-accent/5"
-                            : "text-foreground/70 hover:text-foreground hover:bg-secondary"
-                        }`}
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  )
-                )}
-              </ul>
-              <div className="p-6 border-t border-border">
+                      </li>
+                    )
+                  )}
+                </ul>
+              </div>
+              
+              <div className="p-6 bg-primary/5 backdrop-blur-md">
                 <Link
                   to="/contact"
-                  className="block w-full text-center px-6 py-3 bg-accent text-white text-sm font-semibold rounded-full hover:bg-accent/90 transition"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center justify-center w-full py-4 bg-accent text-white font-bold rounded-2xl shadow-lg shadow-accent/25 hover:opacity-90 active:scale-95 transition-all"
                 >
-                  استشارة مجانية
+                  احجز استشارة مجانية
                 </Link>
               </div>
             </motion.div>

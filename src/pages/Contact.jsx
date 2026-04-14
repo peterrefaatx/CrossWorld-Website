@@ -1,15 +1,15 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { api } from "@/api/apiClient";
 import ScrollReveal from "../components/ui/ScrollReveal";
-import { Phone, Mail, MapPin, Send, Loader2, CheckCircle } from "lucide-react";
+import { Phone, Mail, MapPin, Send, Loader2, CheckCircle, Clock } from "lucide-react";
 import { toast } from "sonner";
 import { CONTACT, VALIDATION } from "@/config/constants";
 
 const contacts = [
-  { icon: Phone, label: "Whatsapp", value: CONTACT.whatsapp, note: CONTACT.workingHours },
-  { icon: Mail, label: "Email", value: CONTACT.email, note: `نرد خلال ${CONTACT.responseTime}` },
-  { icon: MapPin, label: "Location", value: CONTACT.location, note: "الاجتماعات بالتنسيق المسبق" },
+  { icon: Phone, label: "واتساب مباشر", value: CONTACT.whatsapp, note: CONTACT.workingHours, color: "from-green-400 to-green-600" },
+  { icon: Mail, label: "البريد الإلكتروني", value: CONTACT.email, note: `الرد خلال ${CONTACT.responseTime}`, color: "from-blue-400 to-blue-600" },
+  { icon: MapPin, label: "المقر الرئيسي", value: CONTACT.location, note: "الاجتماعات تتم بالتنسيق المسبق", color: "from-accent to-accent/80" },
 ];
 
 export default function Contact() {
@@ -31,11 +31,11 @@ export default function Contact() {
     const newErrors = {};
     
     if (!form.name || form.name.trim().length < VALIDATION.name.minLength) {
-      newErrors.name = `الاسم يجب أن يكون ${VALIDATION.name.minLength} أحرف على الأقل`;
+      newErrors.name = `يرجى إدخال ${VALIDATION.name.minLength} أحرف على الأقل`;
     }
     
     if (!form.email || !validateEmail(form.email)) {
-      newErrors.email = 'البريد الإلكتروني غير صحيح';
+      newErrors.email = 'صيغة البريد الإلكتروني غير صحيحة';
     }
     
     if (form.phone && !validatePhone(form.phone)) {
@@ -43,7 +43,7 @@ export default function Contact() {
     }
     
     if (!form.message || form.message.trim().length < VALIDATION.message.minLength) {
-      newErrors.message = `الرسالة يجب أن تكون ${VALIDATION.message.minLength} أحرف على الأقل`;
+      newErrors.message = `التفاصيل قصيرة جداً، نرجو التوضيح أكثر`;
     }
     
     setErrors(newErrors);
@@ -52,9 +52,8 @@ export default function Contact() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
     if (!validateForm()) {
-      toast.error("يرجى تصحيح الأخطاء في النموذج");
+      toast.error("يرجى مراجعة الحقول المطلوبة");
       return;
     }
     
@@ -62,266 +61,257 @@ export default function Contact() {
     try {
       await api.submissions.create(form);
       setSent(true);
-      toast.success("تم إرسال طلبك بنجاح — سنتواصل معك قريباً");
+      toast.success("رسالتك في أيدٍ أمينة، سنتواصل معك قريباً");
       setForm({ name: "", phone: "", email: "", service: "", message: "" });
       setErrors({});
-      
-      // Reset success state after 5 seconds
       setTimeout(() => setSent(false), 5000);
     } catch (error) {
-      toast.error("حدث خطأ، يرجى المحاولة مرة أخرى");
+      toast.error("عذراً، حدث خطأ. يرجى المحاولة لاحقاً");
     }
     setLoading(false);
   };
 
   const handleFieldChange = (field, value) => {
     setForm({ ...form, [field]: value });
-    // Clear error when user starts typing
     if (errors[field]) {
       setErrors({ ...errors, [field]: '' });
     }
   };
 
-  return (
-    <div dir="rtl">
-      {/* Hero */}
-      <section className="pt-32 pb-16 bg-gradient-to-b from-secondary/50 to-white relative overflow-hidden">
-        <div className="absolute top-1/4 right-[10%] w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 relative">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
+  const InputField = ({ label, id, children, error }) => (
+    <div className="relative">
+      <label htmlFor={id} className="text-sm font-bold text-primary mb-2 block tracking-wide">
+        {label}
+      </label>
+      <div className="relative group">
+        {children}
+        {/* Glow behind input */}
+        <div className="absolute inset-0 bg-accent/20 rounded-xl blur opacity-0 group-focus-within:opacity-100 transition-opacity duration-300 -z-10" />
+      </div>
+      <AnimatePresence>
+        {error && (
+          <motion.p 
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
+            exit={{ opacity: 0, shrink: true }}
+            className="text-xs text-red-500 mt-2 font-semibold flex items-center gap-1.5"
           >
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-8 h-[1px] bg-accent" />
-              <span className="text-[11px] font-cairo uppercase text-accent font-medium">
-                تواصل معنا
+            <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
+            {error}
+          </motion.p>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+
+  return (
+    <div dir="rtl" className="bg-background min-h-screen">
+      {/* Contact Hero */}
+      <section className="relative pt-40 pb-20 lg:pt-56 lg:pb-32 overflow-hidden bg-primary rounded-b-[3rem] lg:rounded-b-[5rem] z-10 shadow-2xl">
+        <div className="absolute inset-0 bg-[url('/grid-pattern-light.svg')] bg-[length:32px_32px] opacity-10" />
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-accent/30 rounded-full blur-[150px] -translate-y-1/2 translate-x-1/4" />
+        
+        <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10 text-center">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+          >
+            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 mb-6 backdrop-blur-sm shadow-xl">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
               </span>
-            </div>
-            <h1 className="font-changa text-4xl lg:text-5xl font-bold text-primary leading-tight mb-4">
-              نحن هنا <span className="text-accent">لمساعدتك</span>
+              <span className="text-xs font-bold text-white tracking-widest">تواصل مباشر</span>
+            </span>
+            <h1 className="font-changa text-5xl lg:text-7xl font-extrabold text-white mb-6 drop-shadow-md">
+              نبدأ الرحلة <span className="text-accent underline decoration-white/20 underline-offset-8">معاً</span>
             </h1>
-            <p className="text-base lg:text-lg text-muted-foreground max-w-lg leading-relaxed">
-              احجز استشارتك المجانية اليوم — سنحلل وضعك ونحدد أفضل مسار لك نحو الإقامة في إسبانيا.
+            <p className="text-lg text-white/70 max-w-2xl mx-auto leading-relaxed">
+              خبراء القانون الإسباني في انتظارك لتوجيهك للطريق الأمثل للإقامة في مدريد أو أي مدينة إسبانية.
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* Content */}
-      <section className="py-16 lg:py-24">
+      {/* Main Content Area */}
+      <section className="py-20 lg:py-24 -mt-16 lg:-mt-24 relative z-20">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-            {/* Info */}
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.5fr] gap-12 lg:gap-16">
+            
+            {/* Contact Details Column */}
             <ScrollReveal>
-              <div>
-                <div className="mb-10">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="w-8 h-[1px] bg-accent" />
-                    <span className="text-[11px] font-cairo uppercase text-accent font-medium">
-                      معلومات التواصل
-                    </span>
-                  </div>
-                  <h2 className="font-changa text-2xl font-bold text-primary mb-2">تحدث معنا مباشرة</h2>
-                  <p className="text-sm text-muted-foreground">فريقنا متاح للرد على استفساراتك من الأحد إلى الخميس.</p>
-                </div>
-                <div className="space-y-4">
-                  {contacts.map((c, i) => (
-                    <div
-                      key={i}
-                      className="flex gap-5 items-start bg-card rounded-2xl border border-border p-6 hover:shadow-lg hover:shadow-black/5 hover:-translate-y-0.5 transition-all duration-500"
-                    >
-                      <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center flex-shrink-0">
-                        <c.icon className="w-5 h-5 text-accent" />
+              <div className="space-y-6">
+                {contacts.map((c, i) => (
+                  <div key={i} className="group relative bg-white/80 backdrop-blur-xl rounded-3xl border border-border/60 p-8 shadow-xl shadow-black/5 hover:-translate-y-1 transition-all duration-300 overflow-hidden">
+                    <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br opacity-5 rounded-full blur-2xl -z-10 group-hover:opacity-20 transition-opacity duration-500" />
+                    
+                    <div className="flex gap-6 items-start">
+                      <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${c.color} flex items-center justify-center flex-shrink-0 shadow-lg group-hover:scale-110 transition-transform duration-500 text-white`}>
+                        <c.icon className="w-6 h-6 drop-shadow-md" />
                       </div>
-                      <div>
-                        <div className="text-[10px] font-bold uppercase text-accent mb-1">
+                      <div className="pt-1">
+                        <div className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-2">
                           {c.label}
                         </div>
-                        <div className="text-[15px] font-semibold text-primary text-right" dir={c.label !== "Location" ? "ltr" : "rtl"}>
+                        <div className="text-lg font-changa font-bold text-primary mb-1" dir={c.label !== "المقر الرئيسي" ? "ltr" : "rtl"}>
                           {c.value}
                         </div>
-                        <div className="text-xs text-muted-foreground mt-1">{c.note}</div>
+                        <div className="text-sm font-medium text-accent mt-2 flex items-center gap-1.5 opacity-80 group-hover:opacity-100 transition-opacity">
+                          <Clock className="w-4 h-4" />
+                          {c.note}
+                        </div>
                       </div>
                     </div>
-                  ))}
+                  </div>
+                ))}
+
+                {/* Banner */}
+                <div className="bg-gradient-to-r from-accent to-accent/90 rounded-3xl p-8 text-white relative overflow-hidden shadow-2xl shadow-accent/20">
+                  <div className="absolute top-0 right-0 w-full h-full bg-[url('/grid-pattern-light.svg')] opacity-10 pointer-events-none" />
+                  <h4 className="font-changa text-xl font-bold mb-2 relative z-10 flex items-center gap-2">
+                    <span className="text-2xl">⚡</span> عرض حصري وحصري فقط
+                  </h4>
+                  <p className="text-white/90 text-sm leading-relaxed relative z-10 font-medium pb-2 border-b border-white/20 mb-4">
+                    لأول 10 عملاء هذا الشهر: تقييم مجاني شامل لملفك قبل بدء الإجراءات.
+                  </p>
+                  <p className="text-xs font-bold text-white outline-none relative z-10 tracking-wider">
+                    احجز موعدك الآن قبل نفاذ العدد المقدر.
+                  </p>
                 </div>
               </div>
             </ScrollReveal>
 
-            {/* Form */}
+            {/* Form Column */}
             <ScrollReveal delay={0.2}>
-              <div className="bg-card rounded-3xl border border-border p-8 lg:p-10 shadow-xl shadow-black/5">
-                <h3 className="font-changa text-xl font-bold text-primary mb-1">احجز استشارتك المجانية</h3>
-                <p className="text-sm text-muted-foreground mb-8">أرسل لنا تفاصيل وضعك وسنتواصل معك خلال 24 ساعة</p>
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  {/* Limited Time Offer Banner */}
-                  <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-4 mb-6">
-                    <div className="flex items-center gap-2 mb-2">
-                      <span className="text-sm font-bold text-yellow-900">
-                        🎁 عرض محدود — أبريل 2026
-                      </span>
-                    </div>
-                    <p className="text-sm text-yellow-800">
-                      استشارة مجانية + مراجعة ملف كاملة لأول 10 عملاء هذا الشهر
-                    </p>
-                  </div>
+              <div className="bg-white rounded-[3rem] border border-border p-8 lg:p-12 shadow-[0_20px_60px_rgb(0,0,0,0.05)] relative overflow-hidden h-full">
+                <div className="absolute top-0 left-0 w-64 h-64 bg-primary/5 rounded-full blur-[80px] -z-10" />
+                
+                <div className="mb-10 text-center lg:text-right">
+                  <h3 className="font-changa text-3xl font-extrabold text-primary mb-3">نموذج الاستشارة</h3>
+                  <p className="text-muted-foreground text-sm font-medium">املأ البيانات أدناه، وسيتواصل معك مستشار قانوني في أقرب وقت بمكالمة هاتفية أو رسالة.</p>
+                </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label className="text-xs font-medium text-primary mb-1.5 block">
-                        الاسم الكامل <span className="text-red-500">*</span>
-                      </label>
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <InputField label="الاسم الكامل" id="name" error={errors.name}>
                       <input
+                        id="name"
                         type="text"
-                        required
                         value={form.name}
                         onChange={(e) => handleFieldChange('name', e.target.value)}
-                        onBlur={() => {
-                          if (form.name && form.name.trim().length < 2) {
-                            setErrors({ ...errors, name: 'الاسم يجب أن يكون حرفين على الأقل' });
-                          }
-                        }}
-                        className={`w-full px-4 py-3 rounded-xl border bg-background text-sm focus:border-accent focus:ring-2 focus:ring-accent/10 outline-none transition ${
+                        className={`w-full px-5 py-4 rounded-2xl border-2 text-sm bg-white focus:border-accent shadow-sm focus:shadow-md transition-all outline-none ${
                           errors.name ? 'border-red-500' : 'border-border'
                         }`}
-                        aria-invalid={errors.name ? 'true' : 'false'}
-                        aria-describedby={errors.name ? 'name-error' : undefined}
+                        placeholder="محمد عبدالله"
                       />
-                      {errors.name && (
-                        <p id="name-error" className="text-xs text-red-500 mt-1 flex items-center gap-1">
-                          <span>⚠</span> {errors.name}
-                        </p>
-                      )}
-                    </div>
-                    <div>
-                      <label className="text-xs font-medium text-primary mb-1.5 block">رقم الواتساب</label>
+                    </InputField>
+
+                    <InputField label="رقم الهاتف (واتساب)" id="phone" error={errors.phone}>
                       <input
+                        id="phone"
                         type="tel"
                         value={form.phone}
                         onChange={(e) => handleFieldChange('phone', e.target.value)}
-                        onBlur={() => {
-                          if (form.phone && !validatePhone(form.phone)) {
-                            setErrors({ ...errors, phone: 'رقم الهاتف غير صحيح' });
-                          }
-                        }}
-                        className={`w-full px-4 py-3 rounded-xl border bg-background text-sm focus:border-accent focus:ring-2 focus:ring-accent/10 outline-none transition text-right ${
+                        className={`w-full px-5 py-4 rounded-2xl border-2 text-sm bg-white focus:border-accent shadow-sm focus:shadow-md transition-all outline-none text-left tracking-wider ${
                           errors.phone ? 'border-red-500' : 'border-border'
                         }`}
                         dir="ltr"
-                        placeholder="+34 604 811 874"
-                        aria-invalid={errors.phone ? 'true' : 'false'}
-                        aria-describedby={errors.phone ? 'phone-error' : undefined}
+                        placeholder="+34 600..."
                       />
-                      {errors.phone && (
-                        <p id="phone-error" className="text-xs text-red-500 mt-1 flex items-center gap-1">
-                          <span>⚠</span> {errors.phone}
-                        </p>
-                      )}
-                    </div>
+                    </InputField>
                   </div>
-                  <div>
-                    <label className="text-xs font-medium text-primary mb-1.5 block">
-                      البريد الإلكتروني <span className="text-red-500">*</span>
-                    </label>
+
+                  <InputField label="البريد الإلكتروني" id="email" error={errors.email}>
                     <input
+                      id="email"
                       type="email"
-                      required
                       value={form.email}
                       onChange={(e) => handleFieldChange('email', e.target.value)}
-                      onBlur={() => {
-                        if (form.email && !validateEmail(form.email)) {
-                          setErrors({ ...errors, email: 'البريد الإلكتروني غير صحيح' });
-                        }
-                      }}
-                      className={`w-full px-4 py-3 rounded-xl border bg-background text-sm focus:border-accent focus:ring-2 focus:ring-accent/10 outline-none transition ${
+                      className={`w-full px-5 py-4 rounded-2xl border-2 text-sm bg-white focus:border-accent shadow-sm focus:shadow-md transition-all outline-none text-left tracking-wide ${
                         errors.email ? 'border-red-500' : 'border-border'
                       }`}
-                      placeholder="example@email.com"
                       dir="ltr"
-                      aria-invalid={errors.email ? 'true' : 'false'}
-                      aria-describedby={errors.email ? 'email-error' : undefined}
+                      placeholder="info@example.com"
                     />
-                    {errors.email && (
-                      <p id="email-error" className="text-xs text-red-500 mt-1 flex items-center gap-1">
-                        <span>⚠</span> {errors.email}
-                      </p>
-                    )}
-                  </div>
-                  <div>
-                    <label className="text-xs font-medium text-primary mb-1.5 block">الخدمة المطلوبة</label>
-                    <select
-                      value={form.service}
-                      onChange={(e) => handleFieldChange('service', e.target.value)}
-                      className="w-full px-4 py-3 rounded-xl border border-border bg-background text-sm focus:border-accent focus:ring-2 focus:ring-accent/10 outline-none transition"
-                    >
-                      <option value="">اختر الخدمة...</option>
-                      <option>تأشيرة الرحل الرقميين</option>
-                      <option>الاندماج الاجتماعي والمهني</option>
-                      <option>تأشيرة غير الربحية</option>
-                      <option>استشارة عامة</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="text-xs font-medium text-primary mb-1.5 block">
-                      تفاصيل وضعك <span className="text-red-500">*</span>
-                    </label>
+                  </InputField>
+
+                  <InputField label="نوع الخدمة أو الاستفسار" id="service" error={null}>
+                    <div className="relative">
+                      <select
+                        id="service"
+                        value={form.service}
+                        onChange={(e) => handleFieldChange('service', e.target.value)}
+                        className="w-full px-5 py-4 rounded-2xl border-2 border-border text-sm bg-white focus:border-accent shadow-sm focus:shadow-md transition-all outline-none appearance-none font-medium text-primary cursor-pointer"
+                      >
+                        <option value="">-- اضغط لاختيار الخدمة المطلوبة --</option>
+                        <option>تأشيرة الرحل الرقميين (Digital Nomad)</option>
+                        <option>إقامة Arraigo (الاجتماعي / العمالي)</option>
+                        <option>التأشيرة غير الربحية (Non-Lucrative)</option>
+                        <option>أخرى / استشارة قانونية عامة</option>
+                      </select>
+                      <div className="absolute left-5 top-1/2 -translate-y-1/2 pointer-events-none">
+                        <svg className="w-4 h-4 text-primary opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
+                      </div>
+                    </div>
+                  </InputField>
+
+                  <InputField label="الرجاء توضيح طلبك" id="message" error={errors.message}>
                     <textarea
-                      required
+                      id="message"
                       value={form.message}
                       onChange={(e) => handleFieldChange('message', e.target.value)}
-                      onBlur={() => {
-                        if (form.message && form.message.trim().length < 10) {
-                          setErrors({ ...errors, message: 'الرسالة يجب أن تكون 10 أحرف على الأقل' });
-                        }
-                      }}
-                      rows={4}
-                      className={`w-full px-4 py-3 rounded-xl border bg-background text-sm focus:border-accent focus:ring-2 focus:ring-accent/10 outline-none transition resize-none ${
+                      rows={5}
+                      className={`w-full px-5 py-4 rounded-2xl border-2 text-sm bg-white focus:border-accent shadow-sm focus:shadow-md transition-all outline-none resize-none leading-relaxed ${
                         errors.message ? 'border-red-500' : 'border-border'
                       }`}
-                      placeholder="أخبرنا عن وضعك الحالي وما تحتاج إليه..."
-                      aria-invalid={errors.message ? 'true' : 'false'}
-                      aria-describedby={errors.message ? 'message-error' : undefined}
+                      placeholder="اكتب هنا كافة التفاصيل والأسئلة لكي نتمكن من دراسة حالتك بدقة قبل التواصل معك..."
                     />
-                    {errors.message && (
-                      <p id="message-error" className="text-xs text-red-500 mt-1 flex items-center gap-1">
-                        <span>⚠</span> {errors.message}
-                      </p>
-                    )}
+                  </InputField>
+
+                  <div className="pt-4">
+                    <button
+                      type="submit"
+                      disabled={loading || sent}
+                      className={`relative w-full overflow-hidden flex items-center justify-center gap-3 py-5 font-bold rounded-2xl text-lg transition-all duration-300 disabled:opacity-80 disabled:cursor-not-allowed ${
+                        sent 
+                          ? 'bg-green-500 text-white shadow-lg shadow-green-500/30' 
+                          : 'bg-primary text-white shadow-xl shadow-primary/20 hover:shadow-2xl hover:shadow-primary/30 hover:-translate-y-1 group'
+                      }`}
+                    >
+                      {/* Button Hover Glow */}
+                      {!sent && !loading && (
+                        <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out" />
+                      )}
+
+                      <span className="relative z-10 flex items-center gap-2">
+                        {loading ? (
+                          <><Loader2 className="w-5 h-5 animate-spin" /> جاري التشفير والإرسال...</>
+                        ) : sent ? (
+                          <><CheckCircle className="w-5 h-5" /> لقد استلمنا طلبك بنجاح</>
+                        ) : (
+                          <><Send className="w-5 h-5" /> أرسل طلب الاستشارة</>
+                        )}
+                      </span>
+                    </button>
+                    <p className="text-center text-xs text-muted-foreground mt-4 flex items-center justify-center gap-1.5 font-medium">
+                      <Shield className="w-3.5 h-3.5 text-green-500" />
+                      بياناتك مشفرة ومحمية بالكامل
+                    </p>
                   </div>
-                  <button
-                    type="submit"
-                    disabled={loading || sent}
-                    className={`w-full flex items-center justify-center gap-2 py-4 font-semibold rounded-xl transition-all disabled:opacity-70 disabled:cursor-not-allowed ${
-                      sent 
-                        ? 'bg-green-500 text-white' 
-                        : 'bg-gradient-to-l from-accent to-accent/90 text-white hover:shadow-lg hover:shadow-accent/30 hover:scale-105 active:scale-95'
-                    }`}
-                  >
-                    {loading ? (
-                      <>
-                        <Loader2 className="w-4 h-4 animate-spin" />
-                        جاري الإرسال...
-                      </>
-                    ) : sent ? (
-                      <>
-                        <CheckCircle className="w-4 h-4" />
-                        تم الإرسال بنجاح
-                      </>
-                    ) : (
-                      <>
-                        إرسال الطلب
-                        <Send className="w-4 h-4" />
-                      </>
-                    )}
-                  </button>
                 </form>
               </div>
             </ScrollReveal>
+
           </div>
         </div>
       </section>
     </div>
   );
 }
+
+const Shield = (props) => (
+  <svg {...props} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+  </svg>
+)

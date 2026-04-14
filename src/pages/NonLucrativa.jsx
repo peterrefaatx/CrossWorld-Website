@@ -51,7 +51,9 @@ export default function NonLucrativa() {
   return (
     <div dir="rtl">
       {/* Hero */}
-      <section className="pt-32 pb-16 bg-gradient-to-b from-secondary/50 to-white relative overflow-hidden">
+      <section className="pt-40 pb-24 bg-primary relative overflow-hidden rounded-b-[4rem] shadow-2xl z-10">
+        <div className="absolute inset-0 bg-[url('/grid-pattern-light.svg')] bg-[length:32px_32px] opacity-10" />
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-accent/30 rounded-full blur-[150px] -translate-y-1/2 translate-x-1/4" />
         <div className="absolute top-1/4 right-[10%] w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
         <div className="max-w-7xl mx-auto px-6 lg:px-12 relative">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
@@ -59,17 +61,17 @@ export default function NonLucrativa() {
               <div className="w-8 h-[1px] bg-accent" />
               <span className="text-[11px] font-cairo uppercase text-accent font-medium">خدماتنا</span>
             </div>
-            <h1 className="font-changa text-4xl lg:text-5xl font-bold text-primary leading-tight mb-4">
+            <h1 className="font-changa text-5xl lg:text-6xl font-extrabold text-white leading-[1.2] mb-6 drop-shadow-md">
               تأشيرة الإقامة <span className="text-accent">غير الربحية</span>
             </h1>
-            <p className="text-base lg:text-lg text-muted-foreground max-w-xl leading-relaxed">
+            <p className="text-lg text-white/80 max-w-2xl leading-relaxed mb-10">
               دليل شامل ومحدّث لعام 2026 — المتطلبات الرسمية، الدخل المطلوب، وكيفية الحصول على إقامة قانونية في إسبانيا بدون عمل.
             </p>
-            <div className="flex flex-wrap gap-10 mt-8 pt-7 border-t border-border/50">
+            <div className="flex flex-wrap gap-10 mt-8 pt-7 border-t border-white/10">
               {heroStats.map((s, i) => (
                 <div key={i}>
                   <div className="font-cairo text-2xl font-bold text-accent">{s.value}</div>
-                  <div className="text-xs text-muted-foreground mt-1">{s.label}</div>
+                  <div className="text-xs font-semibold text-white/60 mt-1">{s.label}</div>
                 </div>
               ))}
             </div>
@@ -332,7 +334,8 @@ export default function NonLucrativa() {
             {/* Sidebar */}
             <aside className="space-y-5 lg:sticky lg:top-24 self-start hidden lg:block">
               {/* CTA Card */}
-              <div className="bg-gradient-to-br from-primary to-primary/80 rounded-2xl p-7">
+              <div className="bg-primary rounded-3xl p-8 shadow-2xl relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-accent/20 rounded-full blur-2xl flex-shrink-0 pointer-events-none" />
                 <h3 className="font-changa text-base font-bold text-white mb-3 pb-3 border-b border-white/10">احجز استشارتك</h3>
                 <p className="text-sm text-white/50 leading-relaxed mb-5">فريقنا جاهز لمراجعة ملفك وتحديد فرص نجاحك مجاناً.</p>
                 <Link to="/contact" className="block w-full text-center py-3 bg-accent text-white text-sm font-semibold rounded-xl hover:bg-accent/90 transition mb-2">
