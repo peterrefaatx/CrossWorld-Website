@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import ScrollReveal from "../components/ui/ScrollReveal";
 import CTAStrip from "../components/home/CTAStrip";
-import { AlertTriangle } from "lucide-react";
+import { ArrowLeft, AlertTriangle } from "lucide-react";
 
 const heroStats = [
   { value: "1 سنة", label: "صلاحية الإقامة" },
@@ -51,11 +51,10 @@ export default function NonLucrativa() {
   return (
     <div dir="rtl">
       {/* Hero */}
-      <section className="pt-40 pb-24 bg-primary relative overflow-hidden rounded-b-[4rem] shadow-2xl z-10">
-        <div className="absolute inset-0 bg-[url('/grid-pattern-light.svg')] bg-[length:32px_32px] opacity-10" />
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-accent/30 rounded-full blur-[150px] -translate-y-1/2 translate-x-1/4" />
-        <div className="absolute top-1/4 right-[10%] w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 relative">
+      <section className="pt-40 pb-20 bg-primary relative overflow-hidden border-b-[6px] border-accent z-10">
+        <div className="absolute inset-0 bg-[url('/grid-pattern-light.svg')] bg-[length:32px_32px] opacity-[0.03]" />
+        <div className="absolute inset-0 bg-gradient-to-l from-primary via-primary/95 to-primary/80 z-0" />
+        <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
             <div className="flex items-center gap-3 mb-4">
               <div className="w-8 h-[1px] bg-accent" />
@@ -194,7 +193,7 @@ export default function NonLucrativa() {
                     شروط الأهلية — <span className="text-accent">تحديث 2026</span>
                   </h2>
                   <p className="text-[15px] text-muted-foreground leading-relaxed mb-4">للتأهل، يجب استيفاء شرطين أساسيين: الملاءة المالية + الاستقرار القانوني</p>
-                  
+
                   <h3 className="font-changa text-base font-bold text-primary mb-3">1. المتطلبات المالية</h3>
                   <div className="rounded-2xl border border-border overflow-hidden mb-4">
                     <div className="flex bg-primary text-white text-xs font-semibold">

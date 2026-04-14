@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { api } from "@/api/apiClient";
-import { Calendar, ArrowRight } from "lucide-react";
+import { Calendar, ArrowRight, Phone, Mail } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function Article() {
@@ -50,7 +50,7 @@ export default function Article() {
             <ArrowRight className="w-4 h-4" />
             العودة للرئيسية
           </Link>
-          
+
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -62,14 +62,14 @@ export default function Article() {
               </span>
               <span className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Calendar className="w-4 h-4" />
-                {new Date(article.created_at).toLocaleDateString('ar', { 
-                  year: 'numeric', 
-                  month: 'long', 
-                  day: 'numeric' 
+                {new Date(article.created_at).toLocaleDateString('ar', {
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric'
                 })}
               </span>
             </div>
-            
+
             <h1 className="font-changa text-4xl lg:text-6xl font-bold text-primary leading-tight">
               {article.title}
             </h1>
@@ -86,8 +86,8 @@ export default function Article() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="aspect-video rounded-3xl overflow-hidden shadow-2xl border border-border"
           >
-            <img 
-              src={article.image} 
+            <img
+              src={article.image}
               alt={article.title}
               className="w-full h-full object-cover"
             />
@@ -151,8 +151,8 @@ export default function Article() {
 
         {/* Back to home */}
         <div className="mt-16 text-center">
-          <Link 
-            to="/" 
+          <Link
+            to="/"
             className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-white font-bold rounded-full hover:bg-primary/90 transition-all shadow-lg hover:shadow-xl"
           >
             <ArrowRight className="w-5 h-5" />
