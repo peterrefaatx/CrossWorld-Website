@@ -89,14 +89,11 @@ export default function Contact() {
             transition={{ duration: 0.6 }}
             className="max-w-3xl"
           >
-            <span className="inline-block px-4 py-1.5 bg-accent/10 text-accent text-sm font-semibold rounded-full mb-6">
-              تواصل معنا
-            </span>
             <h1 className="font-changa text-5xl lg:text-6xl font-bold text-primary mb-6">
-              استشارة قانونية متخصصة
+              تواصل معنا
             </h1>
             <p className="text-xl text-muted-foreground leading-relaxed">
-              نقدم لك تقييماً شاملاً لحالتك ونحدد أفضل مسار قانوني للحصول على الإقامة في إسبانيا
+              نقدم لك استشارة قانونية متخصصة وتقييماً شاملاً لحالتك لتحديد أفضل مسار للحصول على الإقامة في إسبانيا
             </p>
           </motion.div>
         </div>
