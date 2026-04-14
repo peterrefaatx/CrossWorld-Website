@@ -7,9 +7,9 @@ import { toast } from "sonner";
 import { CONTACT, VALIDATION } from "@/config/constants";
 
 const contacts = [
-  { icon: Phone, label: "واتساب مباشر", value: CONTACT.whatsapp, note: CONTACT.workingHours, color: "from-green-400 to-green-600" },
-  { icon: Mail, label: "البريد الإلكتروني", value: CONTACT.email, note: `الرد خلال ${CONTACT.responseTime}`, color: "from-blue-400 to-blue-600" },
-  { icon: MapPin, label: "المقر الرئيسي", value: CONTACT.location, note: "الاجتماعات تتم بالتنسيق المسبق", color: "from-accent to-accent/80" },
+  { icon: Phone, label: "Whatsapp", value: CONTACT.whatsapp, note: CONTACT.workingHours, color: "from-green-400 to-green-600" },
+  { icon: Mail, label: "Email", value: CONTACT.email, note: `نرد خلال ${CONTACT.responseTime}`, color: "from-blue-400 to-blue-600" },
+  { icon: MapPin, label: "Location", value: CONTACT.location, note: "الاجتماعات بالتنسيق المسبق", color: "from-accent to-accent/80" },
 ];
 
 export default function Contact() {
@@ -122,13 +122,13 @@ export default function Contact() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
               </span>
-              <span className="text-xs font-bold text-white tracking-widest">تواصل مباشر</span>
+              <span className="text-xs font-bold text-white tracking-widest">تواصل معنا</span>
             </span>
             <h1 className="font-changa text-5xl lg:text-7xl font-extrabold text-white mb-6 drop-shadow-md">
-              نبدأ الرحلة <span className="text-accent underline decoration-white/20 underline-offset-8">معاً</span>
+              نحن هنا <span className="text-accent underline decoration-white/20 underline-offset-8">لمساعدتك</span>
             </h1>
             <p className="text-lg text-white/70 max-w-2xl mx-auto leading-relaxed">
-              خبراء القانون الإسباني في انتظارك لتوجيهك للطريق الأمثل للإقامة في مدريد أو أي مدينة إسبانية.
+              احجز استشارتك المجانية اليوم — سنحلل وضعك ونحدد أفضل مسار لك نحو الإقامة في إسبانيا.
             </p>
           </motion.div>
         </div>
@@ -154,7 +154,7 @@ export default function Contact() {
                         <div className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-2">
                           {c.label}
                         </div>
-                        <div className="text-lg font-changa font-bold text-primary mb-1" dir={c.label !== "المقر الرئيسي" ? "ltr" : "rtl"}>
+                        <div className="text-lg font-changa font-bold text-primary mb-1" dir={c.label !== "Location" ? "ltr" : "rtl"}>
                           {c.value}
                         </div>
                         <div className="text-sm font-medium text-accent mt-2 flex items-center gap-1.5 opacity-80 group-hover:opacity-100 transition-opacity">

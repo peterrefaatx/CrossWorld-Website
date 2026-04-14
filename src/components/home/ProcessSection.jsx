@@ -9,10 +9,10 @@ import {
 import { MoveLeft } from "lucide-react";
 
 const steps = [
-  { num: "01", title: "تقييم الحالة", desc: "نحلل وضعك المهني والمالي ونحدد أفضل مسار لك عبر استشارة مجانية." },
-  { num: "02", title: "تجهيز الملف", desc: "نرشدك لجمع الوثائق المطلوبة وترجمتها وتصديقها ونراجعها بدقة تامة." },
-  { num: "03", title: "تقديم الطلب", desc: "نتولى تقديم ملفك الكامل للجهات الإسبانية المختصة عبر القنوات الرسمية." },
-  { num: "04", title: "المتابعة حتى القرار", desc: "نتابع ملفك ونبلغك بكل تحديث حتى صدور الموافقة واستلام بطاقة الإقامة." },
+  { num: "01", title: "تقييم الحالة", desc: "نحلل وضعك المهني والمالي ونحدد أفضل مسار لك." },
+  { num: "02", title: "تجهيز الملف", desc: "نرشدك لجمع الوثائق المطلوبة ونراجعها بدقة." },
+  { num: "03", title: "تقديم الطلب", desc: "نتولى تقديم ملفك الكامل للجهات الإسبانية المختصة." },
+  { num: "04", title: "المتابعة حتى القرار", desc: "نتابع ملفك ونبلغك بكل تحديث حتى صدور الموافقة." },
 ];
 
 export default function ProcessSection() {
@@ -39,15 +39,13 @@ export default function ProcessSection() {
             <div className="max-w-2xl">
               <span className="inline-block text-accent font-bold tracking-wider mb-3 items-center">
                 <span className="w-8 h-[2px] bg-accent inline-block ml-3 align-middle"></span>
-                العملية خطوة بخطوة
+                كيف نعمل
               </span>
               <h2 className="font-changa text-3xl md:text-5xl font-extrabold text-white">
-                طريقك إلى إسبانيا واضح ومعلوم
+                العملية خطوة بخطوة
               </h2>
             </div>
-            <p className="text-white/60 max-w-md text-sm md:text-base leading-relaxed">
-              لقد قمنا بتبسيط العملية القانونية المعقدة إلى 4 خطوات واضحة، لتكون على دراية تامة بكل مرحلة من مراحل طلبك.
-            </p>
+
           </div>
         </ScrollReveal>
         

@@ -16,7 +16,7 @@ export default function Footer() {
           <div className="space-y-6">
             <h4 className="font-changa text-2xl font-bold text-white tracking-wide">CrossWorld</h4>
             <p className="text-sm text-white/60 leading-relaxed max-w-sm">
-              شريكك القانوني الموثوق في إسبانيا. نصحبك خطوة بخطوة في رحلتك للحصول على الإقامة، وبناء حياة جديدة في قلب أوروبا بطريقة قانونية وآمنة.
+              CrossWorld هي شركة متخصصة في تقديم الاستشارات القانونية وخدمات الهجرة والإقامة في إسبانيا. نساعدك في تحقيق حلمك بالعيش والعمل في إسبانيا بطريقة قانونية وآمنة.
             </p>
             <div className="flex items-center gap-3 pt-2">
               <a 
@@ -40,7 +40,7 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-changa text-sm font-bold tracking-wider mb-6 text-white/90">روابط سريعة</h4>
+            <h4 className="font-changa text-sm font-bold tracking-wider mb-6 text-white/90">روابط</h4>
             <ul className="space-y-4">
               {[
                 { label: "الرئيسية", path: "/" },
@@ -85,7 +85,7 @@ export default function Footer() {
 
           {/* Contact Info */}
           <div>
-            <h4 className="font-changa text-sm font-bold tracking-wider mb-6 text-white/90">معلومات التواصل</h4>
+            <h4 className="font-changa text-sm font-bold tracking-wider mb-6 text-white/90">تواصل</h4>
             <div className="space-y-5">
               <a href="mailto:Info.crossworldspain@gmail.com" className="flex items-start gap-4 group">
                 <div className="mt-1 w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-accent/20 group-hover:text-accent transition-colors">

@@ -61,8 +61,8 @@ export default function HeroSection() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-accent"></span>
               </span>
-              <span className="text-xs font-semibold text-accent tracking-wide">
-                البوابة الأولى للمحترفين والعائلات
+              <span className="text-xs font-semibold text-accent tracking-wide" style={{ letterSpacing: '0.3em' }}>
+                CROSSWORLD SPAIN SERVICES
               </span>
             </div>
 
@@ -83,7 +83,7 @@ export default function HeroSection() {
               >
                 <div className="absolute inset-0 bg-accent translate-y-[100%] group-hover:translate-y-[0%] transition-transform duration-300 ease-out" />
                 <span className="relative z-10 flex items-center gap-2">
-                  ابدأ الاستشارة الآن
+                  ابدأ رحلتك معنا
                   <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
                 </span>
               </Link>
@@ -92,7 +92,7 @@ export default function HeroSection() {
                 href="#services"
                 className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-4 text-base font-bold text-primary/80 hover:text-primary bg-secondary hover:bg-secondary/80 rounded-full transition-colors"
               >
-                استعرض الخدمات
+                استعرض خدماتنا
               </a>
             </div>
             

@@ -109,7 +109,7 @@ export default function ServicesSection() {
           <div className="overflow-hidden border-t border-white/10 pt-6">
             {s.active ? (
               <span className="inline-flex items-center gap-2 text-sm font-bold text-accent group-hover:text-white transition-colors duration-300">
-                اقرأ التفاصيل
+                اعرف أكثر
                 <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white/20 transition-colors group-hover:translate-x-[-4px] transform">
                   <ArrowLeft className="w-4 h-4 ml-0.5" />
                 </div>
@@ -134,9 +134,9 @@ export default function ServicesSection() {
         <ScrollReveal>
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
             <SectionHeader
-              tag="ما نقدمه من خبرات"
-              title="خدماتنا القانونية"
-              description="دعم قانوني متكامل يرافقك في كل مراحل رحلتك نحو الإقامة في إسبانيا، مصمم ليناسب احتياجاتك بدقة."
+              tag="ما نقدمه"
+              title="خدماتنا"
+              description="دعم قانوني متكامل لكل مراحل رحلتك نحو الإقامة في إسبانيا."
             />
             <div className="hidden md:block">
               <Link to="/contact" className="inline-flex items-center gap-2 px-8 py-4 bg-white text-primary border border-border shadow-md rounded-full font-bold hover:shadow-lg hover:border-accent hover:text-accent transition-all duration-300">

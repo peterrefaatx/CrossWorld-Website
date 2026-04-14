@@ -6,15 +6,15 @@ import { CheckCircle, Shield, Users, Clock, ArrowLeft } from "lucide-react";
 
 const storyStats = [
   { num: "+200", label: "ملف تم معالجته بنجاح" },
-  { num: "3", label: "سنوات خبرة في إسبانيا" },
+  { num: "3 سنوات", label: "خبرة في الهجرة الإسبانية" },
   { num: "98%", label: "نسبة نجاح الملفات" },
 ];
 
 const values = [
-  { icon: CheckCircle, title: "الشفافية الكاملة", desc: "نواجهك بالحقيقة، نخبرك بالإيجابيات والسلبيات قبل أي خطوة قانونية." },
-  { icon: Shield, title: "الأمانة المهنية", desc: "نرفض الملفات التي تفتقر لمقومات النجاح، مصلحتك وحمايتك أولويتنا." },
-  { icon: Users, title: "الدعم الشخصي", desc: "أنت لست رقماً، سيرافقك مستشار شخصي خطوة بخطوة حتى تحقيق الهدف." },
-  { icon: Clock, title: "الالتزام بالمواعيد", desc: "الوقت عامل حاسم. نلتزم بجداول زمنية صارمة لضمان معالجة سريعة وفعّالة." },
+  { icon: CheckCircle, title: "الشفافية الكاملة", desc: "نخبرك بكل شيء — الإيجابيات والسلبيات — قبل أن تتخذ أي قرار." },
+  { icon: Shield, title: "الأمانة المهنية", desc: "لا نقبل ملفات لا نؤمن بنجاحها — مصلحتك فوق كل اعتبار." },
+  { icon: Users, title: "الدعم الشخصي", desc: "لست مجرد ملف — لديك مستشار شخصي يتابع حالتك من البداية للنهاية." },
+  { icon: Clock, title: "الالتزام بالمواعيد", desc: "نعرف أن الوقت حاسم في ملفات الهجرة — نلتزم بكل موعد ونحترم وقتك." },
 ];
 
 export default function About() {
@@ -36,14 +36,14 @@ export default function About() {
             <div className="flex items-center gap-4 mb-6">
               <div className="w-12 h-[2px] bg-accent" />
               <span className="text-sm font-cairo tracking-wider text-accent font-bold">
-                عـن شـركـتـنـا
+                من نحن
               </span>
             </div>
             <h1 className="font-changa text-5xl sm:text-6xl lg:text-7xl font-extrabold text-white leading-[1.1] mb-8">
-              نحن الجسر نحو <br/> <span className="text-accent underline decoration-white/20 underline-offset-8">حياتك الجديدة</span>
+              نحن <br/> <span className="text-accent underline decoration-white/20 underline-offset-8">CrossWorld</span>
             </h1>
             <p className="text-lg lg:text-xl text-white/70 max-w-xl leading-relaxed">
-              فريق قانوني متخصص في مدريد، شغفه الأول مساعدة الكفاءات والعائلات على الاستقرار بإسبانيا بأمان وموثوقية عالية.
+              فريق متخصص في قانون الهجرة الإسبانية، نعمل من مدريد لمساعدة العرب والمسلمين على الاستقرار في إسبانيا بشكل قانوني وآمن.
             </p>
           </motion.div>
         </div>
@@ -56,11 +56,11 @@ export default function About() {
             <ScrollReveal>
               <div className="relative">
                 <div className="absolute -top-10 -right-10 w-32 h-32 bg-secondary/50 rounded-full blur-2xl -z-10" />
-                <SectionHeader tag="قصة التأسيس" title="كيف بدأنا CrossWorld" />
+                <SectionHeader tag="قصتنا" title="لماذا أسسنا CrossWorld" />
                 <div className="space-y-6 text-base text-muted-foreground leading-relaxed">
-                  <p className="text-lg font-medium text-primary leading-relaxed">من رحم المعاناة والتجربة الشخصية، وُلدت فكرة شركتنا لتكون الملاذ الآمن لكل راغب في بدء حياة جديدة بإسبانيا.</p>
-                  <p>لقد رأينا كيف يضيع الكثير من الجهد والوقت بسبب الإجراءات القانونية الإسبانية المعقدة واختلاف اللغة والثقافة. كان الخيار واضحاً: هناك حاجة ماسة لكيان يجمع بين المهنية القانونية الإسبانية والفهم العميق لثقافة مجتمعنا العربي.</p>
-                  <p>واليوم، نفخر بأننا صنعنا فارقاً حقيقياً في حياة المئات، وأصبحنا الوكيل القانوني المفضل لمن يبحث عن الحقيقة والكفاءة.</p>
+                  <p className="text-lg font-medium text-primary leading-relaxed">بدأت CrossWorld Spain Services من تجربة شخصية — رأينا كيف يعاني كثير من العرب والمسلمين في التعامل مع المنظومة القانونية الإسبانية المعقدة.</p>
+                  <p>قررنا أن نكون الجسر الموثوق بين المجتمع العربي والنظام القانوني الإسباني — بلغتهم، بثقافتهم، وبمعرفة عميقة بالقانون الإسباني.</p>
+                  <p>اليوم، ساعدنا أكثر من 200 عائلة ومحترف على تحقيق حلمهم في الإقامة القانونية بإسبانيا.</p>
                 </div>
               </div>
             </ScrollReveal>
@@ -90,8 +90,8 @@ export default function About() {
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <ScrollReveal>
              <div className="text-center max-w-3xl mx-auto mb-20">
-               <span className="text-accent font-bold tracking-wider mb-4 block">الأسس والمبادئ</span>
-               <h2 className="font-changa text-4xl lg:text-5xl font-extrabold text-primary mb-6">قـيـمـنـا الثـابـتـة</h2>
+               <span className="text-accent font-bold tracking-wider mb-4 block">ما يميزنا</span>
+               <h2 className="font-changa text-4xl lg:text-5xl font-extrabold text-primary mb-6">قيمنا</h2>
                <p className="text-muted-foreground text-lg">لم نبني سمعتنا على الوعود الوهمية، بل على التزامنا الصارم بهذه المبادئ الأربعة في كل تفاعل وفي كل ملف.</p>
              </div>
           </ScrollReveal>
@@ -112,7 +112,7 @@ export default function About() {
         </div>
       </section>
 
-      <CTAStrip title="هل أنت مستعد لبدء مسيرة" highlight="حياتك الجديدة؟" buttonText="تواصل معنا واكتشف مسارك" />
+      <CTAStrip title="هل أنت مستعد لبدء" highlight="رحلتك؟" buttonText="تواصل معنا الآن" />
     </div>
   );
 }
