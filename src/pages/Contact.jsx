@@ -81,7 +81,7 @@ export default function Contact() {
   return (
     <div dir="rtl" className="bg-white min-h-screen">
       {/* Hero */}
-      <section className="pt-40 pb-20 lg:pt-48 lg:pb-24 bg-secondary/20">
+      <section className="pt-40 pb-20 lg:pt-48 lg:pb-24 bg-primary">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -89,10 +89,10 @@ export default function Contact() {
             transition={{ duration: 0.6 }}
             className="max-w-3xl"
           >
-            <h1 className="font-changa text-5xl lg:text-6xl font-bold text-primary mb-6">
+            <h1 className="font-changa text-5xl lg:text-6xl font-bold text-white mb-6">
               تواصل معنا
             </h1>
-            <p className="text-xl text-muted-foreground leading-relaxed">
+            <p className="text-xl text-white/80 leading-relaxed">
               نقدم لك استشارة قانونية متخصصة وتقييماً شاملاً لحالتك لتحديد أفضل مسار للحصول على الإقامة في إسبانيا
             </p>
           </motion.div>
