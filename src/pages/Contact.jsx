@@ -175,10 +175,10 @@ export default function Contact() {
                           type="text"
                           value={form.name}
                           onChange={(e) => handleFieldChange('name', e.target.value)}
-                          className={`w-full px-4 py-3 rounded-lg border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all ${
+                          dir="rtl"
+                          className={`w-full px-4 py-3 rounded-lg border bg-white text-sm text-right focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all ${
                             errors.name ? 'border-red-500' : 'border-border'
                           }`}
-                          placeholder="محمد عبدالله"
                         />
                         <AnimatePresence>
                           {errors.name && (
@@ -203,11 +203,10 @@ export default function Contact() {
                           type="tel"
                           value={form.phone}
                           onChange={(e) => handleFieldChange('phone', e.target.value)}
-                          className={`w-full px-4 py-3 rounded-lg border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all ${
+                          dir="rtl"
+                          className={`w-full px-4 py-3 rounded-lg border bg-white text-sm text-right focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all ${
                             errors.phone ? 'border-red-500' : 'border-border'
                           }`}
-                          dir="ltr"
-                          placeholder="+34 600 000 000"
                         />
                         <AnimatePresence>
                           {errors.phone && (
@@ -233,11 +232,10 @@ export default function Contact() {
                         type="email"
                         value={form.email}
                         onChange={(e) => handleFieldChange('email', e.target.value)}
-                        className={`w-full px-4 py-3 rounded-lg border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all ${
+                        dir="rtl"
+                        className={`w-full px-4 py-3 rounded-lg border bg-white text-sm text-right focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all ${
                           errors.email ? 'border-red-500' : 'border-border'
                         }`}
-                        dir="ltr"
-                        placeholder="info@example.com"
                       />
                       <AnimatePresence>
                         {errors.email && (
@@ -261,7 +259,8 @@ export default function Contact() {
                         id="service"
                         value={form.service}
                         onChange={(e) => handleFieldChange('service', e.target.value)}
-                        className="w-full px-4 py-3 rounded-lg border border-border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all"
+                        dir="rtl"
+                        className="w-full px-4 py-3 rounded-lg border border-border bg-white text-sm text-right focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all"
                       >
                         <option value="">اختر الخدمة</option>
                         <option>تأشيرة الرحل الرقميين</option>
@@ -281,10 +280,10 @@ export default function Contact() {
                         value={form.message}
                         onChange={(e) => handleFieldChange('message', e.target.value)}
                         rows={5}
-                        className={`w-full px-4 py-3 rounded-lg border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all resize-none ${
+                        dir="rtl"
+                        className={`w-full px-4 py-3 rounded-lg border bg-white text-sm text-right focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all resize-none ${
                           errors.message ? 'border-red-500' : 'border-border'
                         }`}
-                        placeholder="اكتب تفاصيل استفسارك هنا..."
                       />
                       <AnimatePresence>
                         {errors.message && (
