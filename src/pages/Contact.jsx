@@ -2,14 +2,14 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { api } from "@/api/apiClient";
 import ScrollReveal from "../components/ui/ScrollReveal";
-import { Phone, Mail, MapPin, Send, Loader2, CheckCircle, Clock } from "lucide-react";
+import { Phone, Mail, MapPin, Send, Loader2, CheckCircle } from "lucide-react";
 import { toast } from "sonner";
 import { CONTACT, VALIDATION } from "@/config/constants";
 
 const contacts = [
-  { icon: Phone, label: "Whatsapp", value: CONTACT.whatsapp, note: CONTACT.workingHours, color: "from-green-400 to-green-600" },
-  { icon: Mail, label: "Email", value: CONTACT.email, note: `نرد خلال ${CONTACT.responseTime}`, color: "from-blue-400 to-blue-600" },
-  { icon: MapPin, label: "Location", value: CONTACT.location, note: "الاجتماعات بالتنسيق المسبق", color: "from-accent to-accent/80" },
+  { icon: Phone, label: "هاتف", value: CONTACT.whatsapp, note: CONTACT.workingHours },
+  { icon: Mail, label: "بريد إلكتروني", value: CONTACT.email, note: `نرد خلال ${CONTACT.responseTime}` },
+  { icon: MapPin, label: "العنوان", value: CONTACT.location, note: "الاجتماعات بالتنسيق المسبق" },
 ];
 
 export default function Contact() {
@@ -23,7 +23,7 @@ export default function Contact() {
   };
 
   const validatePhone = (phone) => {
-    if (!phone) return true; // Optional field
+    if (!phone) return true;
     return VALIDATION.phone.pattern.test(phone);
   };
 
@@ -61,7 +61,7 @@ export default function Contact() {
     try {
       await api.submissions.create(form);
       setSent(true);
-      toast.success("رسالتك في أيدٍ أمينة، سنتواصل معك قريباً");
+      toast.success("تم إرسال رسالتك بنجاح");
       setForm({ name: "", phone: "", email: "", service: "", message: "" });
       setErrors({});
       setTimeout(() => setSent(false), 5000);
@@ -78,230 +78,252 @@ export default function Contact() {
     }
   };
 
-  const InputField = ({ label, id, children, error }) => (
-    <div className="relative">
-      <label htmlFor={id} className="text-sm font-bold text-primary mb-2 block tracking-wide">
-        {label}
-      </label>
-      <div className="relative group">
-        {children}
-        {/* Glow behind input */}
-        <div className="absolute inset-0 bg-accent/20 rounded-xl blur opacity-0 group-focus-within:opacity-100 transition-opacity duration-300 -z-10" />
-      </div>
-      <AnimatePresence>
-        {error && (
-          <motion.p 
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, shrink: true }}
-            className="text-xs text-red-500 mt-2 font-semibold flex items-center gap-1.5"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
-            {error}
-          </motion.p>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-
   return (
-    <div dir="rtl" className="bg-background min-h-screen">
-      {/* Contact Hero */}
-      <section className="relative pt-40 pb-20 lg:pt-56 lg:pb-32 overflow-hidden bg-primary rounded-b-[3rem] lg:rounded-b-[5rem] z-10 shadow-2xl">
-        <div className="absolute inset-0 bg-[url('/grid-pattern-light.svg')] bg-[length:32px_32px] opacity-10" />
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-accent/30 rounded-full blur-[150px] -translate-y-1/2 translate-x-1/4" />
-        
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10 text-center">
+    <div dir="rtl" className="bg-white min-h-screen">
+      {/* Hero */}
+      <section className="pt-40 pb-20 lg:pt-48 lg:pb-24 bg-secondary/20">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="max-w-3xl"
           >
-            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 mb-6 backdrop-blur-sm shadow-xl">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
-              </span>
-              <span className="text-xs font-bold text-white tracking-widest">تواصل معنا</span>
+            <span className="inline-block px-4 py-1.5 bg-accent/10 text-accent text-sm font-semibold rounded-full mb-6">
+              تواصل معنا
             </span>
-            <h1 className="font-changa text-5xl lg:text-7xl font-extrabold text-white mb-6 drop-shadow-md">
-              نحن هنا <span className="text-accent underline decoration-white/20 underline-offset-8">لمساعدتك</span>
+            <h1 className="font-changa text-5xl lg:text-6xl font-bold text-primary mb-6">
+              استشارة قانونية متخصصة
             </h1>
-            <p className="text-lg text-white/70 max-w-2xl mx-auto leading-relaxed">
-              احجز استشارتك المجانية اليوم — سنحلل وضعك ونحدد أفضل مسار لك نحو الإقامة في إسبانيا.
+            <p className="text-xl text-muted-foreground leading-relaxed">
+              نقدم لك تقييماً شاملاً لحالتك ونحدد أفضل مسار قانوني للحصول على الإقامة في إسبانيا
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* Main Content Area */}
-      <section className="py-20 lg:py-24 -mt-16 lg:-mt-24 relative z-20">
+      {/* Main Content */}
+      <section className="py-20 lg:py-24">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.5fr] gap-12 lg:gap-16">
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-16">
             
-            {/* Contact Details Column */}
-            <ScrollReveal>
-              <div className="space-y-6">
-                {contacts.map((c, i) => (
-                  <div key={i} className="group relative bg-white/80 backdrop-blur-xl rounded-3xl border border-border/60 p-8 shadow-xl shadow-black/5 hover:-translate-y-1 transition-all duration-300 overflow-hidden">
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br opacity-5 rounded-full blur-2xl -z-10 group-hover:opacity-20 transition-opacity duration-500" />
-                    
-                    <div className="flex gap-6 items-start">
-                      <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${c.color} flex items-center justify-center flex-shrink-0 shadow-lg group-hover:scale-110 transition-transform duration-500 text-white`}>
-                        <c.icon className="w-6 h-6 drop-shadow-md" />
+            {/* Contact Info */}
+            <div className="lg:col-span-2">
+              <ScrollReveal>
+                <div className="space-y-8">
+                  <div>
+                    <h2 className="font-changa text-2xl font-bold text-primary mb-6">
+                      معلومات التواصل
+                    </h2>
+                    <div className="space-y-6">
+                      {contacts.map((c, i) => (
+                        <div key={i} className="flex gap-4">
+                          <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center text-accent">
+                            <c.icon className="w-5 h-5" />
+                          </div>
+                          <div>
+                            <div className="text-sm font-semibold text-muted-foreground mb-1">
+                              {c.label}
+                            </div>
+                            <div className="text-base font-bold text-primary mb-1" dir={c.label !== "العنوان" ? "ltr" : "rtl"}>
+                              {c.value}
+                            </div>
+                            <div className="text-sm text-muted-foreground">
+                              {c.note}
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="pt-8 border-t border-border">
+                    <h3 className="font-changa text-lg font-bold text-primary mb-4">
+                      ساعات العمل
+                    </h3>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-muted-foreground">الأحد - الخميس</span>
+                        <span className="font-semibold text-primary">9:00 - 18:00</span>
                       </div>
-                      <div className="pt-1">
-                        <div className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-2">
-                          {c.label}
-                        </div>
-                        <div className="text-lg font-changa font-bold text-primary mb-1" dir={c.label !== "Location" ? "ltr" : "rtl"}>
-                          {c.value}
-                        </div>
-                        <div className="text-sm font-medium text-accent mt-2 flex items-center gap-1.5 opacity-80 group-hover:opacity-100 transition-opacity">
-                          <Clock className="w-4 h-4" />
-                          {c.note}
-                        </div>
+                      <div className="flex justify-between">
+                        <span className="text-muted-foreground">الجمعة - السبت</span>
+                        <span className="font-semibold text-primary">مغلق</span>
                       </div>
                     </div>
                   </div>
-                ))}
-
-                {/* Banner */}
-                <div className="bg-gradient-to-r from-accent to-accent/90 rounded-3xl p-8 text-white relative overflow-hidden shadow-2xl shadow-accent/20">
-                  <div className="absolute top-0 right-0 w-full h-full bg-[url('/grid-pattern-light.svg')] opacity-10 pointer-events-none" />
-                  <h4 className="font-changa text-xl font-bold mb-2 relative z-10 flex items-center gap-2">
-                    <span className="text-2xl">⚡</span> عرض حصري وحصري فقط
-                  </h4>
-                  <p className="text-white/90 text-sm leading-relaxed relative z-10 font-medium pb-2 border-b border-white/20 mb-4">
-                    لأول 10 عملاء هذا الشهر: تقييم مجاني شامل لملفك قبل بدء الإجراءات.
-                  </p>
-                  <p className="text-xs font-bold text-white outline-none relative z-10 tracking-wider">
-                    احجز موعدك الآن قبل نفاذ العدد المقدر.
-                  </p>
                 </div>
-              </div>
-            </ScrollReveal>
+              </ScrollReveal>
+            </div>
 
-            {/* Form Column */}
-            <ScrollReveal delay={0.2}>
-              <div className="bg-white rounded-[3rem] border border-border p-8 lg:p-12 shadow-[0_20px_60px_rgb(0,0,0,0.05)] relative overflow-hidden h-full">
-                <div className="absolute top-0 left-0 w-64 h-64 bg-primary/5 rounded-full blur-[80px] -z-10" />
-                
-                <div className="mb-10 text-center lg:text-right">
-                  <h3 className="font-changa text-3xl font-extrabold text-primary mb-3">نموذج الاستشارة</h3>
-                  <p className="text-muted-foreground text-sm font-medium">املأ البيانات أدناه، وسيتواصل معك مستشار قانوني في أقرب وقت بمكالمة هاتفية أو رسالة.</p>
-                </div>
+            {/* Form */}
+            <div className="lg:col-span-3">
+              <ScrollReveal delay={0.2}>
+                <div className="bg-white rounded-xl border border-border p-8 lg:p-10">
+                  <h2 className="font-changa text-2xl font-bold text-primary mb-2">
+                    احجز استشارتك المجانية
+                  </h2>
+                  <p className="text-muted-foreground mb-8">
+                    املأ النموذج وسنتواصل معك خلال 24 ساعة
+                  </p>
 
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <InputField label="الاسم الكامل" id="name" error={errors.name}>
+                  <form onSubmit={handleSubmit} className="space-y-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div>
+                        <label htmlFor="name" className="block text-sm font-semibold text-primary mb-2">
+                          الاسم الكامل *
+                        </label>
+                        <input
+                          id="name"
+                          type="text"
+                          value={form.name}
+                          onChange={(e) => handleFieldChange('name', e.target.value)}
+                          className={`w-full px-4 py-3 rounded-lg border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all ${
+                            errors.name ? 'border-red-500' : 'border-border'
+                          }`}
+                          placeholder="محمد عبدالله"
+                        />
+                        <AnimatePresence>
+                          {errors.name && (
+                            <motion.p 
+                              initial={{ opacity: 0, y: -10 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              exit={{ opacity: 0 }}
+                              className="text-xs text-red-500 mt-2"
+                            >
+                              {errors.name}
+                            </motion.p>
+                          )}
+                        </AnimatePresence>
+                      </div>
+
+                      <div>
+                        <label htmlFor="phone" className="block text-sm font-semibold text-primary mb-2">
+                          رقم الهاتف
+                        </label>
+                        <input
+                          id="phone"
+                          type="tel"
+                          value={form.phone}
+                          onChange={(e) => handleFieldChange('phone', e.target.value)}
+                          className={`w-full px-4 py-3 rounded-lg border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all ${
+                            errors.phone ? 'border-red-500' : 'border-border'
+                          }`}
+                          dir="ltr"
+                          placeholder="+34 600 000 000"
+                        />
+                        <AnimatePresence>
+                          {errors.phone && (
+                            <motion.p 
+                              initial={{ opacity: 0, y: -10 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              exit={{ opacity: 0 }}
+                              className="text-xs text-red-500 mt-2"
+                            >
+                              {errors.phone}
+                            </motion.p>
+                          )}
+                        </AnimatePresence>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label htmlFor="email" className="block text-sm font-semibold text-primary mb-2">
+                        البريد الإلكتروني *
+                      </label>
                       <input
-                        id="name"
-                        type="text"
-                        value={form.name}
-                        onChange={(e) => handleFieldChange('name', e.target.value)}
-                        className={`w-full px-5 py-4 rounded-2xl border-2 text-sm bg-white focus:border-accent shadow-sm focus:shadow-md transition-all outline-none ${
-                          errors.name ? 'border-red-500' : 'border-border'
-                        }`}
-                        placeholder="محمد عبدالله"
-                      />
-                    </InputField>
-
-                    <InputField label="رقم الهاتف (واتساب)" id="phone" error={errors.phone}>
-                      <input
-                        id="phone"
-                        type="tel"
-                        value={form.phone}
-                        onChange={(e) => handleFieldChange('phone', e.target.value)}
-                        className={`w-full px-5 py-4 rounded-2xl border-2 text-sm bg-white focus:border-accent shadow-sm focus:shadow-md transition-all outline-none text-left tracking-wider ${
-                          errors.phone ? 'border-red-500' : 'border-border'
+                        id="email"
+                        type="email"
+                        value={form.email}
+                        onChange={(e) => handleFieldChange('email', e.target.value)}
+                        className={`w-full px-4 py-3 rounded-lg border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all ${
+                          errors.email ? 'border-red-500' : 'border-border'
                         }`}
                         dir="ltr"
-                        placeholder="+34 600..."
+                        placeholder="info@example.com"
                       />
-                    </InputField>
-                  </div>
+                      <AnimatePresence>
+                        {errors.email && (
+                          <motion.p 
+                            initial={{ opacity: 0, y: -10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0 }}
+                            className="text-xs text-red-500 mt-2"
+                          >
+                            {errors.email}
+                          </motion.p>
+                        )}
+                      </AnimatePresence>
+                    </div>
 
-                  <InputField label="البريد الإلكتروني" id="email" error={errors.email}>
-                    <input
-                      id="email"
-                      type="email"
-                      value={form.email}
-                      onChange={(e) => handleFieldChange('email', e.target.value)}
-                      className={`w-full px-5 py-4 rounded-2xl border-2 text-sm bg-white focus:border-accent shadow-sm focus:shadow-md transition-all outline-none text-left tracking-wide ${
-                        errors.email ? 'border-red-500' : 'border-border'
-                      }`}
-                      dir="ltr"
-                      placeholder="info@example.com"
-                    />
-                  </InputField>
-
-                  <InputField label="نوع الخدمة أو الاستفسار" id="service" error={null}>
-                    <div className="relative">
+                    <div>
+                      <label htmlFor="service" className="block text-sm font-semibold text-primary mb-2">
+                        نوع الخدمة
+                      </label>
                       <select
                         id="service"
                         value={form.service}
                         onChange={(e) => handleFieldChange('service', e.target.value)}
-                        className="w-full px-5 py-4 rounded-2xl border-2 border-border text-sm bg-white focus:border-accent shadow-sm focus:shadow-md transition-all outline-none appearance-none font-medium text-primary cursor-pointer"
+                        className="w-full px-4 py-3 rounded-lg border border-border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all"
                       >
-                        <option value="">-- اضغط لاختيار الخدمة المطلوبة --</option>
-                        <option>تأشيرة الرحل الرقميين (Digital Nomad)</option>
-                        <option>إقامة Arraigo (الاجتماعي / العمالي)</option>
-                        <option>التأشيرة غير الربحية (Non-Lucrative)</option>
-                        <option>أخرى / استشارة قانونية عامة</option>
+                        <option value="">اختر الخدمة</option>
+                        <option>تأشيرة الرحل الرقميين</option>
+                        <option>إقامة Arraigo Sociolaboral</option>
+                        <option>التأشيرة غير الربحية</option>
+                        <option>التسوية الاستثنائية</option>
+                        <option>استشارة عامة</option>
                       </select>
-                      <div className="absolute left-5 top-1/2 -translate-y-1/2 pointer-events-none">
-                        <svg className="w-4 h-4 text-primary opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
-                      </div>
                     </div>
-                  </InputField>
 
-                  <InputField label="الرجاء توضيح طلبك" id="message" error={errors.message}>
-                    <textarea
-                      id="message"
-                      value={form.message}
-                      onChange={(e) => handleFieldChange('message', e.target.value)}
-                      rows={5}
-                      className={`w-full px-5 py-4 rounded-2xl border-2 text-sm bg-white focus:border-accent shadow-sm focus:shadow-md transition-all outline-none resize-none leading-relaxed ${
-                        errors.message ? 'border-red-500' : 'border-border'
-                      }`}
-                      placeholder="اكتب هنا كافة التفاصيل والأسئلة لكي نتمكن من دراسة حالتك بدقة قبل التواصل معك..."
-                    />
-                  </InputField>
+                    <div>
+                      <label htmlFor="message" className="block text-sm font-semibold text-primary mb-2">
+                        تفاصيل الاستفسار *
+                      </label>
+                      <textarea
+                        id="message"
+                        value={form.message}
+                        onChange={(e) => handleFieldChange('message', e.target.value)}
+                        rows={5}
+                        className={`w-full px-4 py-3 rounded-lg border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all resize-none ${
+                          errors.message ? 'border-red-500' : 'border-border'
+                        }`}
+                        placeholder="اكتب تفاصيل استفسارك هنا..."
+                      />
+                      <AnimatePresence>
+                        {errors.message && (
+                          <motion.p 
+                            initial={{ opacity: 0, y: -10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0 }}
+                            className="text-xs text-red-500 mt-2"
+                          >
+                            {errors.message}
+                          </motion.p>
+                        )}
+                      </AnimatePresence>
+                    </div>
 
-                  <div className="pt-4">
                     <button
                       type="submit"
                       disabled={loading || sent}
-                      className={`relative w-full overflow-hidden flex items-center justify-center gap-3 py-5 font-bold rounded-2xl text-lg transition-all duration-300 disabled:opacity-80 disabled:cursor-not-allowed ${
+                      className={`w-full flex items-center justify-center gap-2 py-4 font-semibold rounded-lg text-base transition-all ${
                         sent 
-                          ? 'bg-green-500 text-white shadow-lg shadow-green-500/30' 
-                          : 'bg-primary text-white shadow-xl shadow-primary/20 hover:shadow-2xl hover:shadow-primary/30 hover:-translate-y-1 group'
-                      }`}
+                          ? 'bg-green-500 text-white' 
+                          : 'bg-accent text-white hover:bg-accent/90 hover:shadow-lg'
+                      } disabled:opacity-70 disabled:cursor-not-allowed`}
                     >
-                      {/* Button Hover Glow */}
-                      {!sent && !loading && (
-                        <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out" />
+                      {loading ? (
+                        <><Loader2 className="w-5 h-5 animate-spin" /> جاري الإرسال...</>
+                      ) : sent ? (
+                        <><CheckCircle className="w-5 h-5" /> تم الإرسال بنجاح</>
+                      ) : (
+                        <><Send className="w-5 h-5" /> إرسال الطلب</>
                       )}
-
-                      <span className="relative z-10 flex items-center gap-2">
-                        {loading ? (
-                          <><Loader2 className="w-5 h-5 animate-spin" /> جاري التشفير والإرسال...</>
-                        ) : sent ? (
-                          <><CheckCircle className="w-5 h-5" /> لقد استلمنا طلبك بنجاح</>
-                        ) : (
-                          <><Send className="w-5 h-5" /> أرسل طلب الاستشارة</>
-                        )}
-                      </span>
                     </button>
-                    <p className="text-center text-xs text-muted-foreground mt-4 flex items-center justify-center gap-1.5 font-medium">
-                      <Shield className="w-3.5 h-3.5 text-green-500" />
-                      بياناتك مشفرة ومحمية بالكامل
-                    </p>
-                  </div>
-                </form>
-              </div>
-            </ScrollReveal>
+                  </form>
+                </div>
+              </ScrollReveal>
+            </div>
 
           </div>
         </div>
@@ -309,9 +331,3 @@ export default function Contact() {
     </div>
   );
 }
-
-const Shield = (props) => (
-  <svg {...props} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
-  </svg>
-)
