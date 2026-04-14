@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
-import SectionHeader from "../ui/SectionHeader";
 import ScrollReveal from "../ui/ScrollReveal";
-import { ArrowLeft, Briefcase, Building, GraduationCap, Map } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { useState, useEffect } from "react";
 import {
   Carousel,
@@ -15,7 +14,6 @@ const services = [
     title: "تأشيرة الرحل الرقميين",
     desc: "للعاملين عن بُعد والمستقلين — إقامة قانونية في إسبانيا مع الاحتفاظ بعملائك خارجها.",
     path: "/nomadas-digitales",
-    icon: <Map className="w-8 h-8" />,
     image: "/images/service-nomadas.png",
     active: true,
   },
@@ -24,7 +22,6 @@ const services = [
     title: "تأشيرة الإقامة غير الربحية",
     desc: "للمقيمين بدخل ثابت من خارج إسبانيا دون الحاجة للعمل داخلها.",
     path: "/non-lucrativa",
-    icon: <Building className="w-8 h-8" />,
     image: "/images/service-nolucrativa.jpg",
     active: true,
   },
@@ -33,7 +30,6 @@ const services = [
     title: "إقامة Arraigo Sociolaboral",
     desc: "للمقيمين في إسبانيا — تسوية الوضع القانوني من خلال عقد عمل واندماج اجتماعي.",
     path: "/arraigo-sociolaboral",
-    icon: <Briefcase className="w-8 h-8" />,
     image: "/images/service-arraigo.jpg",
     active: true,
   },
@@ -42,7 +38,6 @@ const services = [
     title: "التسوية الاستثنائية",
     desc: "فرصة محدودة لتقنين الأوضاع — شروط مبسطة ومعالجة سريعة (في حال التطبيق).",
     path: "/regularizacion-excepcional",
-    icon: <GraduationCap className="w-8 h-8" />,
     image: "/images/regur.jpg",
     active: true,
   },
@@ -54,98 +49,68 @@ export default function ServicesSection() {
 
   useEffect(() => {
     if (!api) return;
-
     setCurrent(api.selectedScrollSnap());
-
     api.on("select", () => {
       setCurrent(api.selectedScrollSnap());
     });
   }, [api]);
 
-  const ServiceCard = ({ s, i }) => (
+  const ServiceCard = ({ s }) => (
     <Link
       to={s.active ? s.path : "#"}
-      className={`group relative block h-[450px] w-full rounded-3xl overflow-hidden isolation-auto focus:outline-none ${!s.active ? "opacity-60 pointer-events-none" : ""
-        }`}
+      className={`group relative bg-white rounded-xl border border-border overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 h-full ${
+        !s.active ? "opacity-50 pointer-events-none" : ""
+      }`}
     >
-      {/* Background Image / Overlay */}
-      {s.image ? (
-        <div className="absolute inset-0 z-0">
+      {s.image && (
+        <div className="relative h-48 overflow-hidden bg-secondary">
           <img
             src={s.image}
             alt={s.title}
-            className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/70 to-primary/10 group-hover:from-primary group-hover:via-primary/80 transition-all duration-500" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+          <div className="absolute top-4 right-4">
+            <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-accent text-white font-bold text-sm">
+              {s.num}
+            </span>
+          </div>
         </div>
-      ) : (
-        <div className="absolute inset-0 z-0 bg-primary" />
       )}
 
-      {/* Hover Glow Effect */}
-      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-[radial-gradient(circle_at_50%_0%,rgba(var(--accent),0.3)_0%,transparent_70%)] z-10" />
-
-      {/* Content */}
-      <div className="relative z-20 flex flex-col h-full p-8 md:p-10 justify-end">
-        {/* Top Number & Icon */}
-        <div className="absolute top-8 left-8 right-8 flex justify-between items-start">
-          <span className="text-white/30 font-cairo text-6xl font-black leading-none drop-shadow-lg group-hover:text-white/50 transition-colors duration-500">
-            {s.num}
+      <div className="p-6">
+        <h3 className="font-changa text-xl font-bold text-primary mb-3 group-hover:text-accent transition-colors">
+          {s.title}
+        </h3>
+        <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+          {s.desc}
+        </p>
+        {s.active && (
+          <span className="inline-flex items-center gap-2 text-sm font-semibold text-accent">
+            اعرف أكثر
+            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
           </span>
-          <div className="w-14 h-14 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white group-hover:scale-110 transition-all duration-500 shadow-xl">
-            {s.icon}
-          </div>
-        </div>
-
-        <div>
-          <h3 className="font-changa text-2xl md:text-3xl font-bold text-white mb-4 drop-shadow-md">
-            {s.title}
-          </h3>
-          <p className="text-base text-white/70 leading-relaxed mb-8 opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 ease-out delay-75 line-clamp-3">
-            {s.desc}
-          </p>
-
-          <div className="overflow-hidden border-t border-white/10 pt-6">
-            {s.active ? (
-              <span className="inline-flex items-center gap-2 text-sm font-bold text-accent group-hover:text-white transition-colors duration-300">
-                اعرف أكثر
-                <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white/20 transition-colors group-hover:translate-x-[-4px] transform">
-                  <ArrowLeft className="w-4 h-4 ml-0.5" />
-                </div>
-              </span>
-            ) : (
-              <span className="inline-flex py-1.5 px-4 rounded-full bg-white/10 text-xs font-bold text-white/50 border border-white/10 backdrop-blur-sm">
-                قريباً
-              </span>
-            )}
-          </div>
-        </div>
+        )}
       </div>
     </Link>
   );
 
   return (
-    <section dir="rtl" id="services" className="relative py-24 bg-secondary/30 overflow-hidden">
-      {/* Decorative Blob */}
-      <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-accent/5 rounded-full blur-[100px] -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
-        <ScrollReveal>
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
-            <SectionHeader
-              tag="ما نقدمه"
-              title="خدماتنا"
-              description="دعم قانوني متكامل لكل مراحل رحلتك نحو الإقامة في إسبانيا."
-            />
-            <div className="hidden md:block">
-              <Link to="/contact" className="inline-flex items-center gap-2 px-8 py-4 bg-white text-primary border border-border shadow-md rounded-full font-bold hover:shadow-lg hover:border-accent hover:text-accent transition-all duration-300">
-                تواصل للاستشارة المخصصة
-                <ArrowLeft className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-        </ScrollReveal>
-
+    <section dir="rtl" id="services" className="py-20 bg-white">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12">
+        {/* Section Header */}
+        <div className="text-center mb-16">
+          <span className="inline-block px-4 py-1.5 bg-accent/10 text-accent text-sm font-semibold rounded-full mb-4">
+            خدماتنا
+          </span>
+          <h2 className="font-changa text-4xl lg:text-5xl font-bold text-primary mb-4">
+            حلول متكاملة للإقامة في إسبانيا
+          </h2>
+          <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
+            نقدم استشارات قانونية متخصصة ودعم شامل لجميع أنواع التأشيرات والإقامات
+          </p>
+        </div>
+        
         {/* Mobile Carousel */}
         <div className="md:hidden relative">
           <Carousel
@@ -160,38 +125,37 @@ export default function ServicesSection() {
             <CarouselContent className="-mr-4">
               {services.map((s, i) => (
                 <CarouselItem key={i} className="pr-4 basis-[85%]">
-                  <ServiceCard s={s} i={i} />
+                  <ServiceCard s={s} />
                 </CarouselItem>
               ))}
             </CarouselContent>
           </Carousel>
-
-          {/* Dots Navigation */}
-          <div className="flex justify-center gap-2 mt-8">
+          
+          <div className="flex justify-center gap-2 mt-6">
             {services.map((_, index) => (
               <button
                 key={index}
                 onClick={() => api?.scrollTo(index)}
-                className={`transition-all duration-300 ${index === current
-                    ? "w-8 h-2.5 bg-accent rounded-full shadow-md"
-                    : "w-2.5 h-2.5 bg-border rounded-full hover:bg-accent/50"
-                  }`}
+                className={`transition-all ${
+                  index === current
+                    ? "w-8 h-2 bg-accent rounded-full"
+                    : "w-2 h-2 bg-border rounded-full hover:bg-accent/50"
+                }`}
                 aria-label={`انتقل إلى الخدمة ${index + 1}`}
               />
             ))}
           </div>
         </div>
 
-        {/* Desktop Grid Layout */}
-        <div className="hidden md:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+        {/* Desktop Grid */}
+        <div className="hidden md:grid grid-cols-2 lg:grid-cols-4 gap-6">
           {services.map((s, i) => (
             <ScrollReveal key={i} delay={i * 0.1}>
-              <ServiceCard s={s} i={i} />
+              <ServiceCard s={s} />
             </ScrollReveal>
           ))}
         </div>
       </div>
     </section>
   );
-} );
 }
