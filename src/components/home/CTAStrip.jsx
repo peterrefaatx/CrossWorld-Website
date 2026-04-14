@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, Sparkles } from "lucide-react";
-import { motion } from "framer-motion";
 
 export default function CTAStrip({ title, highlight, buttonText = "احجز استشارتك المجانية" }) {
   return (
@@ -8,10 +7,7 @@ export default function CTAStrip({ title, highlight, buttonText = "احجز اس
       <div className="max-w-7xl mx-auto">
         <div className="relative rounded-[2.5rem] bg-primary overflow-hidden shadow-2xl shadow-primary/20 p-10 lg:p-16 flex flex-col lg:flex-row items-center justify-between gap-10">
           
-          {/* Vibrant Gradients */}
-          <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-accent rounded-full blur-[150px] opacity-20 -translate-y-1/2 translate-x-1/4 pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-blue-500 rounded-full blur-[120px] opacity-20 translate-y-1/4 -translate-x-1/4 pointer-events-none" />
-          
+          {/* Clean Background */}          
           <div className="relative z-10 max-w-2xl text-center lg:text-right">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 mb-6 backdrop-blur-sm">
               <Sparkles className="w-4 h-4 text-accent" />

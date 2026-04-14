@@ -1,5 +1,5 @@
 import { MessageCircle } from "lucide-react";
-import { CONTACT, WHATSAPP_MESSAGES, SOCIAL_LINKS } from "@/config/constants";
+import { WHATSAPP_MESSAGES, SOCIAL_LINKS } from "@/config/constants";
 
 export default function WhatsAppButton() {
   const whatsappUrl = `${SOCIAL_LINKS.whatsapp}?text=${encodeURIComponent(WHATSAPP_MESSAGES.default)}`;

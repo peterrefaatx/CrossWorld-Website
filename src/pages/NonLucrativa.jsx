@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import ScrollReveal from "../components/ui/ScrollReveal";
 import CTAStrip from "../components/home/CTAStrip";
-import { ArrowLeft, AlertTriangle } from "lucide-react";
+import { AlertTriangle } from "lucide-react";
 
 const heroStats = [
   { value: "1 سنة", label: "صلاحية الإقامة" },

@@ -1,14 +1,11 @@
 import { Link } from "react-router-dom";
-import { Mail, Phone, MapPin, Facebook, Users, ArrowUpRight } from "lucide-react";
-import Logo from "../Logo"; // Assuming Logo works well in dark context if not we can add logic
+import { Mail, Phone, MapPin, Facebook, Users } from "lucide-react";
+// Assuming Logo works well in dark context if not we can add logic
 
 export default function Footer() {
   return (
     <footer dir="rtl" className="relative bg-primary text-white overflow-hidden pt-24 pb-8">
-      {/* Abstract Background Elements */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-accent/20 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/3 pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-blue-500/10 rounded-full blur-[100px] translate-y-1/3 -translate-x-1/3 pointer-events-none" />
-
+      {/* Clean Background */}
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
         <div className="grid grid-cols-1 md:grid-cols-[1.5fr_1fr_1fr_1fr] gap-12 lg:gap-8 mb-20">
           

@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { api } from "@/api/apiClient";
-import { Calendar, ArrowRight, Phone, Mail } from "lucide-react";
+import { Calendar, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function Article() {

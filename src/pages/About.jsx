@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import SectionHeader from "../components/ui/SectionHeader";
 import ScrollReveal from "../components/ui/ScrollReveal";
 import CTAStrip from "../components/home/CTAStrip";
-import { CheckCircle, Shield, Users, Clock, ArrowLeft } from "lucide-react";
+import { CheckCircle, Shield, Users, Clock } from "lucide-react";
 
 const storyStats = [
   { num: "+200", label: "ملف تم معالجته بنجاح" },

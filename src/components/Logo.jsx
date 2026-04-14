@@ -19,7 +19,7 @@ export default function Logo({
         alt="CrossWorld Spain Services - خدمات الهجرة والإقامة في إسبانيا" 
         className={`${sizes[size]} w-auto object-contain transition-all ${className}`}
         loading="eager"
-        fetchpriority="high"
+        fetchPriority="high"
       />
       {showText && (
         <div className="flex flex-col" dir="rtl">
