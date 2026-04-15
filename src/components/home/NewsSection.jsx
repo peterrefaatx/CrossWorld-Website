@@ -51,10 +51,10 @@ export default function NewsSection() {
     const isLeftSwipe = distance > 50;
     const isRightSwipe = distance < -50;
 
-    if (isLeftSwipe && mobileIndex < articles.length - 1) {
+    if (isRightSwipe && mobileIndex < articles.length - 1) {
       setMobileIndex((prev) => prev + 1);
     }
-    if (isRightSwipe && mobileIndex > 0) {
+    if (isLeftSwipe && mobileIndex > 0) {
       setMobileIndex((prev) => prev - 1);
     }
 
