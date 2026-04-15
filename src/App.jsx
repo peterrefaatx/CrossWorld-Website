@@ -53,13 +53,13 @@ const AuthenticatedApp = () => {
           <Route path="*" element={<PageNotFound />} />
         </Route>
         <Route path="/admin/login" element={<Login />} />
-        <Route path="/admin/migrate" element={<Migrate />} />
         <Route path="/admin" element={<ProtectedRoute><AdminLayout /></ProtectedRoute>}>
           <Route index element={<Dashboard />} />
           <Route path="articles" element={<Articles />} />
           <Route path="testimonials" element={<Testimonials />} />
           <Route path="submissions" element={<Submissions />} />
           <Route path="settings" element={<AdminSettings />} />
+          <Route path="migrate" element={<Migrate />} />
         </Route>
       </Routes>
     </>
