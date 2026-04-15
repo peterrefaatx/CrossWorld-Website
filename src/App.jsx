@@ -22,6 +22,7 @@ import Testimonials from './pages/admin/Testimonials';
 import Submissions from './pages/admin/Submissions';
 import AdminSettings from './pages/admin/AdminSettings';
 import Login from './pages/admin/Login';
+import Migrate from './pages/admin/Migrate';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth } = useAuth();
@@ -52,6 +53,7 @@ const AuthenticatedApp = () => {
           <Route path="*" element={<PageNotFound />} />
         </Route>
         <Route path="/admin/login" element={<Login />} />
+        <Route path="/admin/migrate" element={<Migrate />} />
         <Route path="/admin" element={<ProtectedRoute><AdminLayout /></ProtectedRoute>}>
           <Route index element={<Dashboard />} />
           <Route path="articles" element={<Articles />} />
