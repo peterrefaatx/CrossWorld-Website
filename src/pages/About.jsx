@@ -21,7 +21,7 @@ export default function About() {
   return (
     <div dir="rtl" className="bg-background">
       {/* Premium Hero */}
-      <section className="relative pt-40 pb-24 lg:pt-56 lg:pb-32 overflow-hidden bg-primary min-h-[60vh] flex items-center">
+      <section className="relative pt-40 pb-24 lg:pt-56 lg:pb-32 overflow-hidden bg-[#1a1d29] min-h-[60vh] flex items-center">
         {/* Abstract Background Elements */}
         <div className="absolute top-0 right-0 w-full h-[1px] bg-gradient-to-l from-transparent via-white/20 to-transparent" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-accent/20 rounded-full blur-[200px] pointer-events-none" />
@@ -116,3 +116,5 @@ export default function About() {
     </div>
   );
 }
+
+

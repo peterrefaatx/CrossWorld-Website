@@ -81,7 +81,7 @@ export default function Contact() {
   return (
     <div dir="rtl" className="bg-background min-h-screen">
       {/* Hero */}
-      <section className="pt-40 pb-20 lg:pt-48 lg:pb-24 bg-primary">
+      <section className="pt-40 pb-20 lg:pt-48 lg:pb-24 bg-[#1a1d29]">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -327,5 +327,7 @@ export default function Contact() {
     </div>
   );
 }
+
+
 
 

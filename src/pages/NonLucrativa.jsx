@@ -51,9 +51,9 @@ export default function NonLucrativa() {
   return (
     <div dir="rtl">
       {/* Hero */}
-      <section className="pt-40 pb-20 bg-primary relative overflow-hidden border-b-[6px] border-accent z-10">
+      <section className="pt-40 pb-20 bg-[#1a1d29] relative overflow-hidden border-b-[6px] border-accent z-10">
         <div className="absolute inset-0 bg-[url('/grid-pattern-light.svg')] bg-[length:32px_32px] opacity-[0.03]" />
-        <div className="absolute inset-0 bg-gradient-to-l from-primary via-primary/95 to-primary/80 z-0" />
+        <div className="absolute inset-0 bg-gradient-to-l from-[#1a1d29] via-[#1a1d29]/95 to-[#1a1d29]/80 z-0" />
         <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
             <div className="flex items-center gap-3 mb-4">
@@ -383,4 +383,6 @@ export default function NonLucrativa() {
     </div>
   );
 }
+
+
 
