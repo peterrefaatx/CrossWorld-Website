@@ -117,24 +117,24 @@ export default function HeroSection() {
             className="relative"
           >
             {/* Main Image Base */}
-            <div className="relative rounded-[2rem] overflow-hidden shadow-2xl shadow-primary/20 aspect-[4/5] sm:aspect-square lg:aspect-[4/5] border-8 border-white/50 bg-card">
+            <div className="relative rounded-[2rem] overflow-hidden shadow-2xl shadow-primary/20 aspect-[4/5] sm:aspect-square lg:aspect-[4/5] border-8 border-border/30 bg-card">
               <img
                 src="/images/headerhome.jpg"
                 alt="Madrid City"
                 className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-1000"
               />
-              {/* Image Gradient Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent" />
+              {/* Dark Overlay for Dark Mode */}
+              <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
               
               {/* Bottom Card Inside Image */}
               <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
-                <div className="bg-card/10 backdrop-blur-md border border-white/20 p-5 rounded-2xl flex items-center gap-4">
+                <div className="bg-card/80 backdrop-blur-md border border-border p-5 rounded-2xl flex items-center gap-4">
                   <div className="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center shrink-0">
                     <Earth className="w-6 h-6 text-accent" />
                   </div>
                   <div>
-                    <h4 className="text-white font-bold text-lg leading-none mb-1">مدريد، إسبانيا</h4>
-                    <p className="text-white/70 text-sm">مقرنا الرئيسي لخدمتك</p>
+                    <h4 className="text-foreground font-bold text-lg leading-none mb-1">مدريد، إسبانيا</h4>
+                    <p className="text-muted-foreground text-sm">مقرنا الرئيسي لخدمتك</p>
                   </div>
                 </div>
               </div>
