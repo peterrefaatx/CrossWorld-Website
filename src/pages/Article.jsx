@@ -104,7 +104,7 @@ export default function Article() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.3 }}
           >
-            <div className="bg-white rounded-3xl shadow-sm border border-border p-8 lg:p-12">
+            <div className="bg-card rounded-3xl shadow-sm border border-border p-8 lg:p-12">
               <div className="prose prose-lg max-w-none">
                 <div className="text-base lg:text-lg text-foreground leading-relaxed whitespace-pre-wrap font-cairo">
                   {article.content}
@@ -127,7 +127,7 @@ export default function Article() {
               <Link to="/contact" className="block w-full text-center py-3 bg-accent text-white text-sm font-semibold rounded-xl hover:bg-accent/90 transition mb-2">
                 استشارة مجانية ←
               </Link>
-              <a href="https://wa.me/34604811874" target="_blank" rel="noopener noreferrer" className="block w-full text-center py-3 bg-white/10 border border-white/20 text-white text-sm font-semibold rounded-xl hover:bg-white/15 transition">
+              <a href="https://wa.me/34604811874" target="_blank" rel="noopener noreferrer" className="block w-full text-center py-3 bg-card/10 border border-white/20 text-white text-sm font-semibold rounded-xl hover:bg-card/15 transition">
                 واتساب مباشر
               </a>
             </div>
@@ -163,3 +163,5 @@ export default function Article() {
     </div>
   );
 }
+
+

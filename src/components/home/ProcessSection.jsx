@@ -26,7 +26,7 @@ export default function ProcessSection() {
   }, [api]);
 
   return (
-    <section dir="rtl" className="py-20 bg-white">
+    <section dir="rtl" className="py-20 bg-card">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         {/* Section Header */}
         <div className="text-center mb-16">
@@ -55,7 +55,7 @@ export default function ProcessSection() {
             <CarouselContent className="-mr-4">
               {steps.map((step, i) => (
                 <CarouselItem key={i} className="pr-4 basis-[85%]">
-                  <div className="group bg-white rounded-xl border border-border p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 h-full">
+                  <div className="group bg-card rounded-xl border border-border p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 h-full">
                     <div className="mb-4">
                       <span className="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-accent/10 text-accent font-bold text-lg">
                         {step.num}
@@ -93,7 +93,7 @@ export default function ProcessSection() {
         <div className="hidden sm:grid grid-cols-2 lg:grid-cols-4 gap-6">
           {steps.map((step, i) => (
             <ScrollReveal key={i} delay={i * 0.1}>
-              <div className="group bg-white rounded-xl border border-border p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 h-full">
+              <div className="group bg-card rounded-xl border border-border p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 h-full">
                 <div className="mb-4">
                   <span className="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-accent/10 text-accent font-bold text-lg">
                     {step.num}
@@ -113,3 +113,4 @@ export default function ProcessSection() {
     </section>
   );
 }
+

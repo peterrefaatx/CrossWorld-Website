@@ -127,7 +127,7 @@ export default function HeroSection() {
             className="relative"
           >
             {/* Main Image Base */}
-            <div className="relative rounded-[2rem] overflow-hidden shadow-2xl shadow-primary/20 aspect-[4/5] sm:aspect-square lg:aspect-[4/5] border-8 border-white/50 bg-white">
+            <div className="relative rounded-[2rem] overflow-hidden shadow-2xl shadow-primary/20 aspect-[4/5] sm:aspect-square lg:aspect-[4/5] border-8 border-white/50 bg-card">
               <img
                 src="/images/headerhome.jpg"
                 alt="Madrid City"
@@ -138,7 +138,7 @@ export default function HeroSection() {
               
               {/* Bottom Card Inside Image */}
               <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
-                <div className="bg-white/10 backdrop-blur-md border border-white/20 p-5 rounded-2xl flex items-center gap-4">
+                <div className="bg-card/10 backdrop-blur-md border border-white/20 p-5 rounded-2xl flex items-center gap-4">
                   <div className="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center shrink-0">
                     <Earth className="w-6 h-6 text-accent" />
                   </div>
@@ -154,7 +154,7 @@ export default function HeroSection() {
             <motion.div 
               animate={{ y: [0, -10, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -top-6 -right-6 sm:-right-12 bg-white p-4 rounded-2xl shadow-xl shadow-black/5 border border-border flex items-center gap-3 z-20"
+              className="absolute -top-6 -right-6 sm:-right-12 bg-card p-4 rounded-2xl shadow-xl shadow-black/5 border border-border flex items-center gap-3 z-20"
             >
               <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center shrink-0">
                 <CheckCircle2 className="w-5 h-5 text-green-600" />
@@ -169,7 +169,7 @@ export default function HeroSection() {
             <motion.div 
               animate={{ y: [0, 10, 0] }}
               transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-              className="absolute top-1/3 -left-6 sm:-left-12 bg-white p-4 rounded-2xl shadow-xl shadow-black/5 border border-border flex items-center gap-3 z-20"
+              className="absolute top-1/3 -left-6 sm:-left-12 bg-card p-4 rounded-2xl shadow-xl shadow-black/5 border border-border flex items-center gap-3 z-20"
             >
               <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center shrink-0">
                 <ShieldCheck className="w-5 h-5 text-blue-600" />

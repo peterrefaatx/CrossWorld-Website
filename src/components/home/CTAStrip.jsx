@@ -27,3 +27,4 @@ export default function CTAStrip({ title, highlight, buttonText = "احجز اس
     </section>
   );
 }
+

@@ -58,7 +58,7 @@ export default function ServicesSection() {
   const ServiceCard = ({ s }) => (
     <Link
       to={s.active ? s.path : "#"}
-      className={`group relative bg-white rounded-xl border border-border/50 overflow-hidden transition-all duration-300 hover:shadow-xl hover:border-accent/30 hover:-translate-y-1 h-full ${
+      className={`group relative bg-card rounded-xl border border-border/50 overflow-hidden transition-all duration-300 hover:shadow-xl hover:border-accent/30 hover:-translate-y-1 h-full ${
         !s.active ? "opacity-50 pointer-events-none" : ""
       }`}
     >
@@ -96,7 +96,7 @@ export default function ServicesSection() {
   );
 
   return (
-    <section dir="rtl" id="services" className="py-20 bg-white">
+    <section dir="rtl" id="services" className="py-20 bg-card">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         {/* Section Header */}
         <div className="text-center mb-16">
@@ -159,3 +159,4 @@ export default function ServicesSection() {
     </section>
   );
 }
+

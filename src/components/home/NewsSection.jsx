@@ -97,7 +97,7 @@ export default function NewsSection() {
   // Show loading state
   if (loading) {
     return (
-      <section dir="rtl" className="py-20 bg-white" id="news">
+      <section dir="rtl" className="py-20 bg-card" id="news">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="text-center py-12">
             <div className="inline-block w-8 h-8 border-4 border-accent border-t-transparent rounded-full animate-spin"></div>
@@ -111,7 +111,7 @@ export default function NewsSection() {
   // Show error state
   if (error) {
     return (
-      <section dir="rtl" className="py-20 bg-white" id="news">
+      <section dir="rtl" className="py-20 bg-card" id="news">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="text-center py-12">
             <p className="text-sm text-red-500">حدث خطأ في تحميل الأخبار: {error}</p>
@@ -128,7 +128,7 @@ export default function NewsSection() {
   }
 
   return (
-    <section dir="rtl" className="py-20 bg-white" id="news">
+    <section dir="rtl" className="py-20 bg-card" id="news">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         {/* Section Header */}
         <div className="text-center mb-16">
@@ -159,7 +159,7 @@ export default function NewsSection() {
                 <div key={article.id} className="w-full flex-shrink-0 px-2">
                   <Link
                     to={`/article/${article.id}`}
-                    className="group bg-white rounded-xl border border-border overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 h-full flex flex-col"
+                    className="group bg-card rounded-xl border border-border overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 h-full flex flex-col"
                   >
                     <div className="aspect-video overflow-hidden bg-secondary relative">
                       {article.image ? (
@@ -241,7 +241,7 @@ export default function NewsSection() {
                     <ScrollReveal delay={(i % 3) * 0.1}>
                       <Link
                         to={`/article/${article.id}`}
-                        className="group bg-white rounded-xl border border-border overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 h-full flex flex-col"
+                        className="group bg-card rounded-xl border border-border overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 h-full flex flex-col"
                       >
                         {/* Image */}
                         <div className="aspect-video overflow-hidden bg-secondary relative">
@@ -319,3 +319,5 @@ export default function NewsSection() {
     </section>
   );
 }
+
+

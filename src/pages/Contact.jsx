@@ -79,7 +79,7 @@ export default function Contact() {
   };
 
   return (
-    <div dir="rtl" className="bg-white min-h-screen">
+    <div dir="rtl" className="bg-background min-h-screen">
       {/* Hero */}
       <section className="pt-40 pb-20 lg:pt-48 lg:pb-24 bg-primary">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
@@ -156,7 +156,7 @@ export default function Contact() {
             {/* Form */}
             <div className="lg:col-span-3">
               <ScrollReveal delay={0.2}>
-                <div className="bg-white rounded-xl border border-border p-8 lg:p-10">
+                <div className="bg-card rounded-xl border border-border p-8 lg:p-10">
                   <h2 className="font-changa text-2xl font-bold text-primary mb-2">
                     احجز استشارتك المجانية
                   </h2>
@@ -176,7 +176,7 @@ export default function Contact() {
                           value={form.name}
                           onChange={(e) => handleFieldChange('name', e.target.value)}
                           dir="rtl"
-                          className={`w-full px-4 py-3 rounded-lg border bg-white text-sm text-right focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all ${
+                          className={`w-full px-4 py-3 rounded-lg border bg-card text-sm text-right focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all ${
                             errors.name ? 'border-red-500' : 'border-border'
                           }`}
                         />
@@ -204,7 +204,7 @@ export default function Contact() {
                           value={form.phone}
                           onChange={(e) => handleFieldChange('phone', e.target.value)}
                           dir="rtl"
-                          className={`w-full px-4 py-3 rounded-lg border bg-white text-sm text-right focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all ${
+                          className={`w-full px-4 py-3 rounded-lg border bg-card text-sm text-right focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all ${
                             errors.phone ? 'border-red-500' : 'border-border'
                           }`}
                         />
@@ -233,7 +233,7 @@ export default function Contact() {
                         value={form.email}
                         onChange={(e) => handleFieldChange('email', e.target.value)}
                         dir="rtl"
-                        className={`w-full px-4 py-3 rounded-lg border bg-white text-sm text-right focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all ${
+                        className={`w-full px-4 py-3 rounded-lg border bg-card text-sm text-right focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all ${
                           errors.email ? 'border-red-500' : 'border-border'
                         }`}
                       />
@@ -260,7 +260,7 @@ export default function Contact() {
                         value={form.service}
                         onChange={(e) => handleFieldChange('service', e.target.value)}
                         dir="rtl"
-                        className="w-full px-4 py-3 rounded-lg border border-border bg-white text-sm text-right focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all"
+                        className="w-full px-4 py-3 rounded-lg border border-border bg-card text-sm text-right focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all"
                       >
                         <option value="">اختر الخدمة</option>
                         <option>تأشيرة الرحل الرقميين</option>
@@ -281,7 +281,7 @@ export default function Contact() {
                         onChange={(e) => handleFieldChange('message', e.target.value)}
                         rows={5}
                         dir="rtl"
-                        className={`w-full px-4 py-3 rounded-lg border bg-white text-sm text-right focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all resize-none ${
+                        className={`w-full px-4 py-3 rounded-lg border bg-card text-sm text-right focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all resize-none ${
                           errors.message ? 'border-red-500' : 'border-border'
                         }`}
                       />
@@ -327,3 +327,5 @@ export default function Contact() {
     </div>
   );
 }
+
+
