@@ -6,7 +6,8 @@
     "dev": "nodemon server.js",
     "start": "node server.js",
     "create-admin": "node scripts/createAdmin.js",
-    "migrate": "node scripts/migrateToMongoDB.js"
+    "migrate": "node scripts/migrateToMongoDB.js",
+    "test-mongo": "node scripts/testMongoDB.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
