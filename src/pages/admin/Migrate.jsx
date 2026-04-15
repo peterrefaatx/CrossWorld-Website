@@ -1,10 +1,7 @@
 import { useState } from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Alert, AlertDescription } from '@/components/ui/alert';
 import apiClient from '@/api/apiClient';
 
-export default function Migrate() {
+function Migrate() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
   const [error, setError] = useState(null);
@@ -26,47 +23,42 @@ export default function Migrate() {
 
   return (
     <div className="container mx-auto p-6">
-      <Card>
-        <CardHeader>
-          <CardTitle>Migrate Data to MongoDB</CardTitle>
-          <CardDescription>
-            This will copy all data from the JSON file to MongoDB database.
-            Run this once after setting up MongoDB.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <Button 
-            onClick={runMigration} 
-            disabled={loading}
-            size="lg"
-          >
-            {loading ? 'Migrating...' : 'Run Migration'}
-          </Button>
+      <div className="bg-card rounded-lg border p-6">
+        <h1 className="text-2xl font-bold mb-2">Migrate Data to MongoDB</h1>
+        <p className="text-muted-foreground mb-6">
+          This will copy all data from the JSON file to MongoDB database.
+          Run this once after setting up MongoDB.
+        </p>
+        
+        <button 
+          onClick={runMigration} 
+          disabled={loading}
+          className="px-6 py-3 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 disabled:opacity-50"
+        >
+          {loading ? 'Migrating...' : 'Run Migration'}
+        </button>
 
-          {result && (
-            <Alert className="bg-green-500/10 border-green-500">
-              <AlertDescription>
-                <div className="font-semibold mb-2">✅ Migration Successful!</div>
-                <div className="space-y-1 text-sm">
-                  <div>Users: {result.migrated.users}</div>
-                  <div>Articles: {result.migrated.articles}</div>
-                  <div>Testimonials: {result.migrated.testimonials}</div>
-                  <div>Submissions: {result.migrated.submissions}</div>
-                </div>
-              </AlertDescription>
-            </Alert>
-          )}
+        {result && (
+          <div className="mt-6 p-4 bg-green-500/10 border border-green-500 rounded-md">
+            <div className="font-semibold mb-2">✅ Migration Successful!</div>
+            <div className="space-y-1 text-sm">
+              <div>Users: {result.migrated.users}</div>
+              <div>Articles: {result.migrated.articles}</div>
+              <div>Testimonials: {result.migrated.testimonials}</div>
+              <div>Submissions: {result.migrated.submissions}</div>
+            </div>
+          </div>
+        )}
 
-          {error && (
-            <Alert className="bg-red-500/10 border-red-500">
-              <AlertDescription>
-                <div className="font-semibold mb-2">❌ Migration Failed</div>
-                <div className="text-sm">{error}</div>
-              </AlertDescription>
-            </Alert>
-          )}
-        </CardContent>
-      </Card>
+        {error && (
+          <div className="mt-6 p-4 bg-red-500/10 border border-red-500 rounded-md">
+            <div className="font-semibold mb-2">❌ Migration Failed</div>
+            <div className="text-sm">{error}</div>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
+
+export default Migrate;
