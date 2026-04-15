@@ -2,8 +2,6 @@
   "root": "dist",
   "clean_urls": true,
   "routes": {
-    "/admin/login": "/index.html",
-    "/admin/*": "/index.html",
     "/*": "/index.html"
   }
 }
