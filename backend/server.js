@@ -11,6 +11,7 @@ import testimonialRoutes from './routes/testimonials.js';
 import submissionRoutes from './routes/submissions.js';
 import uploadRoutes from './routes/upload.js';
 import settingsRoutes from './routes/settings.js';
+import migrateRoutes from './routes/migrate.js';
 
 dotenv.config();
 
@@ -44,6 +45,7 @@ app.use('/api/testimonials', testimonialRoutes);
 app.use('/api/submissions', submissionRoutes);
 app.use('/api/upload', uploadRoutes);
 app.use('/api/settings', settingsRoutes);
+app.use('/api/migrate', migrateRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {
