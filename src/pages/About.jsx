@@ -40,7 +40,7 @@ export default function About() {
               </span>
             </div>
             <h1 className="font-changa text-5xl sm:text-6xl lg:text-7xl font-extrabold text-white leading-[1.1] mb-8">
-              نحن <br/> <span className="text-accent underline decoration-white/20 underline-offset-8">CrossWorld</span>
+              We are <br/> <span className="text-accent underline decoration-white/20 underline-offset-8">CrossWorld</span>
             </h1>
             <p className="text-lg lg:text-xl text-white/70 max-w-xl leading-relaxed">
               فريق متخصص في قانون الهجرة الإسبانية، نعمل من مدريد لمساعدة العرب والمسلمين على الاستقرار في إسبانيا بشكل قانوني وآمن.

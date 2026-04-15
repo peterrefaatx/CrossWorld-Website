@@ -2,19 +2,14 @@ import { useState, useEffect } from "react";
 import { api } from "@/api/apiClient";
 import { Link } from "react-router-dom";
 import ScrollReveal from "../ui/ScrollReveal";
-import { Calendar } from "lucide-react";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-} from "@/components/ui/carousel";
+import { Calendar, ChevronLeft, ChevronRight } from "lucide-react";
 
 export default function NewsSection() {
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [api2, setApi2] = useState(null);
-  const [current, setCurrent] = useState(0);
+  const [mobileIndex, setMobileIndex] = useState(0);
+  const [desktopPage, setDesktopPage] = useState(0);
 
   useEffect(() => {
     setLoading(true);
@@ -22,7 +17,7 @@ export default function NewsSection() {
       .then(data => {
         console.log('Articles loaded successfully:', data);
         if (data && data.length > 0) {
-          setArticles(data.slice(0, 9)); // Show up to 9 articles
+          setArticles(data.slice(0, 9));
         } else {
           console.warn('No articles returned from API');
         }
@@ -38,13 +33,33 @@ export default function NewsSection() {
       });
   }, []);
 
-  useEffect(() => {
-    if (!api2) return;
-    setCurrent(api2.selectedScrollSnap());
-    api2.on("select", () => {
-      setCurrent(api2.selectedScrollSnap());
-    });
-  }, [api2]);
+  // Mobile navigation - one article at a time
+  const nextMobile = () => {
+    if (mobileIndex < articles.length - 1) {
+      setMobileIndex((prev) => prev + 1);
+    }
+  };
+
+  const prevMobile = () => {
+    if (mobileIndex > 0) {
+      setMobileIndex((prev) => prev - 1);
+    }
+  };
+
+  // Desktop navigation - one page (3 articles) at a time
+  const totalPages = Math.ceil(articles.length / 3);
+  
+  const nextDesktop = () => {
+    if (desktopPage < totalPages - 1) {
+      setDesktopPage((prev) => prev + 1);
+    }
+  };
+
+  const prevDesktop = () => {
+    if (desktopPage > 0) {
+      setDesktopPage((prev) => prev - 1);
+    }
+  };
 
   // Show loading state
   if (loading) {
@@ -97,23 +112,17 @@ export default function NewsSection() {
 
         {/* Mobile Carousel */}
         <div className="sm:hidden relative">
-          <Carousel
-            setApi={setApi2}
-            opts={{
-              align: "start",
-              loop: true,
-              direction: "rtl",
-            }}
-            className="w-full"
-          >
-            <CarouselContent className="-mr-4">
+          <div className="overflow-hidden">
+            <div 
+              className="flex transition-transform duration-500 ease-out"
+              style={{ transform: `translateX(${mobileIndex * 100}%)` }}
+            >
               {articles.map((article) => (
-                <CarouselItem key={article.id} className="pr-4 basis-[85%]">
+                <div key={article.id} className="w-full flex-shrink-0 px-2">
                   <Link
                     to={`/article/${article.id}`}
                     className="group bg-white rounded-xl border border-border overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 h-full flex flex-col"
                   >
-                    {/* Image */}
                     <div className="aspect-video overflow-hidden bg-secondary relative">
                       {article.image ? (
                         <img 
@@ -131,7 +140,6 @@ export default function NewsSection() {
                       </div>
                     </div>
 
-                    {/* Body */}
                     <div className="p-6 flex-1 flex flex-col">
                       <div className="flex items-center gap-2 text-xs text-muted-foreground mb-3">
                         <Calendar className="w-4 h-4" />
@@ -160,19 +168,19 @@ export default function NewsSection() {
                       </div>
                     </div>
                   </Link>
-                </CarouselItem>
+                </div>
               ))}
-            </CarouselContent>
-          </Carousel>
+            </div>
+          </div>
           
-          {/* Dots for Mobile */}
+          {/* Dots */}
           <div className="flex justify-center gap-2 mt-6">
             {articles.map((_, index) => (
               <button
                 key={index}
-                onClick={() => api2?.scrollTo(index)}
+                onClick={() => setMobileIndex(index)}
                 className={`transition-all ${
-                  index === current
+                  index === mobileIndex
                     ? "w-8 h-2 bg-accent rounded-full"
                     : "w-2 h-2 bg-border rounded-full hover:bg-accent/50"
                 }`}
@@ -182,72 +190,90 @@ export default function NewsSection() {
           </div>
         </div>
 
-        {/* Desktop Grid - Show 3 at a time */}
+        {/* Desktop Grid with Carousel */}
         <div className="hidden sm:block">
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-            {articles.slice(0, 3).map((article, i) => (
-              <ScrollReveal key={article.id} delay={i * 0.1}>
-                <Link
-                  to={`/article/${article.id}`}
-                  className="group bg-white rounded-xl border border-border overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 h-full flex flex-col"
-                >
-                  {/* Image */}
-                  <div className="aspect-video overflow-hidden bg-secondary relative">
-                    {article.image ? (
-                      <img 
-                        src={article.image} 
-                        alt={article.title} 
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
-                      />
-                    ) : (
-                      <div className="w-full h-full bg-gradient-to-br from-secondary to-muted" />
-                    )}
-                    <div className="absolute top-4 right-4">
-                      <span className="bg-accent text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">
-                        أخبار
-                      </span>
-                    </div>
-                  </div>
+          <div className="relative">
+            <div className="overflow-hidden">
+              <div 
+                className="flex transition-transform duration-500 ease-out gap-6"
+                style={{ transform: `translateX(${desktopPage * 100}%)` }}
+              >
+                {articles.map((article, i) => (
+                  <div key={article.id} className="w-[calc(33.333%-16px)] flex-shrink-0">
+                    <ScrollReveal delay={(i % 3) * 0.1}>
+                      <Link
+                        to={`/article/${article.id}`}
+                        className="group bg-white rounded-xl border border-border overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 h-full flex flex-col"
+                      >
+                        {/* Image */}
+                        <div className="aspect-video overflow-hidden bg-secondary relative">
+                          {article.image ? (
+                            <img 
+                              src={article.image} 
+                              alt={article.title} 
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                            />
+                          ) : (
+                            <div className="w-full h-full bg-gradient-to-br from-secondary to-muted" />
+                          )}
+                          <div className="absolute top-4 right-4">
+                            <span className="bg-accent text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">
+                              أخبار
+                            </span>
+                          </div>
+                        </div>
 
-                  {/* Body */}
-                  <div className="p-6 flex-1 flex flex-col">
-                    <div className="flex items-center gap-2 text-xs text-muted-foreground mb-3">
-                      <Calendar className="w-4 h-4" />
-                      <span>{new Date(article.created_at).toLocaleDateString('ar-SA', { 
-                        year: 'numeric', 
-                        month: 'long', 
-                        day: 'numeric' 
-                      })}</span>
-                    </div>
-                    
-                    <h3 className="font-changa text-xl font-bold text-primary leading-snug mb-3 line-clamp-2 group-hover:text-accent transition-colors">
-                      {article.title}
-                    </h3>
-                    
-                    <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3 mb-4 flex-1">
-                      {article.content?.substring(0, 150)}...
-                    </p>
-                    
-                    <div className="pt-4 border-t border-border">
-                      <span className="text-sm font-semibold text-accent group-hover:gap-2 inline-flex items-center gap-1 transition-all">
-                        اقرأ المزيد
-                        <svg className="w-4 h-4 group-hover:-translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                        </svg>
-                      </span>
-                    </div>
+                        {/* Body */}
+                        <div className="p-6 flex-1 flex flex-col">
+                          <div className="flex items-center gap-2 text-xs text-muted-foreground mb-3">
+                            <Calendar className="w-4 h-4" />
+                            <span>{new Date(article.created_at).toLocaleDateString('ar-SA', { 
+                              year: 'numeric', 
+                              month: 'long', 
+                              day: 'numeric' 
+                            })}</span>
+                          </div>
+                          
+                          <h3 className="font-changa text-xl font-bold text-primary leading-snug mb-3 line-clamp-2 group-hover:text-accent transition-colors">
+                            {article.title}
+                          </h3>
+                          
+                          <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3 mb-4 flex-1">
+                            {article.content?.substring(0, 150)}...
+                          </p>
+                          
+                          <div className="pt-4 border-t border-border">
+                            <span className="text-sm font-semibold text-accent group-hover:gap-2 inline-flex items-center gap-1 transition-all">
+                              اقرأ المزيد
+                              <svg className="w-4 h-4 group-hover:-translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                              </svg>
+                            </span>
+                          </div>
+                        </div>
+                      </Link>
+                    </ScrollReveal>
                   </div>
-                </Link>
-              </ScrollReveal>
-            ))}
+                ))}
+              </div>
+            </div>
           </div>
 
-          {/* View All Button if more than 3 articles */}
+          {/* Dots for Desktop - Show pages of 3 */}
           {articles.length > 3 && (
-            <div className="text-center">
-              <p className="text-sm text-muted-foreground">
-                يوجد {articles.length} مقالات - يتم عرض أحدث 3 مقالات
-              </p>
+            <div className="flex justify-center gap-2 mt-8">
+              {Array.from({ length: totalPages }).map((_, pageIndex) => (
+                <button
+                  key={pageIndex}
+                  onClick={() => setDesktopPage(pageIndex)}
+                  className={`transition-all ${
+                    pageIndex === desktopPage
+                      ? "w-8 h-2 bg-accent rounded-full"
+                      : "w-2 h-2 bg-border rounded-full hover:bg-accent/50"
+                  }`}
+                  aria-label={`انتقل إلى الصفحة ${pageIndex + 1}`}
+                />
+              ))}
             </div>
           )}
         </div>
