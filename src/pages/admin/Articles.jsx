@@ -94,11 +94,12 @@ export default function Articles() {
     setUploading(true);
     try {
       const url = await api.upload.image(file);
-      const baseUrl = import.meta.env.VITE_API_URL?.replace('/api', '') || 'http://localhost:5000';
-      setForm({ ...form, image: `${baseUrl}${url}` });
+      // Cloudinary returns full URL, no need to prepend backend URL
+      setForm({ ...form, image: url });
       toast.success('تم رفع الصورة بنجاح');
     } catch (error) {
       toast.error('فشل رفع الصورة');
+      console.error('Upload error:', error);
     }
     setUploading(false);
   };
