@@ -157,7 +157,7 @@ export default function Contact() {
             <div className="lg:col-span-3">
               <ScrollReveal delay={0.2}>
                 <div className="bg-card rounded-xl border border-border p-8 lg:p-10">
-                  <h2 className="font-changa text-2xl font-bold text-primary mb-2">
+                  <h2 className="font-changa text-2xl font-bold text-foreground mb-2">
                     احجز استشارتك المجانية
                   </h2>
                   <p className="text-muted-foreground mb-8">
