@@ -56,16 +56,6 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 mb-8 mx-auto lg:mx-0 shadow-sm">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-accent"></span>
-              </span>
-              <span className="text-xs font-semibold text-accent tracking-wide" style={{ letterSpacing: '0.3em' }}>
-                CROSSWORLD SPAIN SERVICES
-              </span>
-            </div>
-
             <h1 className="font-changa text-5xl sm:text-6xl lg:text-7xl font-extrabold text-primary mb-6 leading-[1.2]">
               <span className="block mb-2">{highlightText(heroSettings.title_line1, heroSettings.accent_word)}</span>
               <span className="block">{highlightText(heroSettings.title_line2, heroSettings.accent_word)}</span>
