@@ -7,7 +7,7 @@ const router = express.Router();
 // Get all articles (public)
 router.get('/', async (req, res) => {
   try {
-    const articles = database.articles.findPublished();
+    const articles = await database.articles.findPublished();
     res.json(articles);
   } catch (error) {
     res.status(500).json({ message: error.message });
@@ -17,7 +17,7 @@ router.get('/', async (req, res) => {
 // Get all articles (admin - includes unpublished)
 router.get('/admin', authenticateToken, async (req, res) => {
   try {
-    const articles = database.articles.findAll();
+    const articles = await database.articles.findAll();
     res.json(articles);
   } catch (error) {
     res.status(500).json({ message: error.message });
@@ -27,7 +27,7 @@ router.get('/admin', authenticateToken, async (req, res) => {
 // Get single article
 router.get('/:id', async (req, res) => {
   try {
-    const article = database.articles.findById(req.params.id);
+    const article = await database.articles.findById(req.params.id);
     if (!article) {
       return res.status(404).json({ message: 'Article not found' });
     }
@@ -40,7 +40,7 @@ router.get('/:id', async (req, res) => {
 // Create article
 router.post('/', authenticateToken, async (req, res) => {
   try {
-    const article = database.articles.create(req.body);
+    const article = await database.articles.create(req.body);
     res.status(201).json(article);
   } catch (error) {
     res.status(500).json({ message: error.message });
@@ -50,7 +50,7 @@ router.post('/', authenticateToken, async (req, res) => {
 // Update article
 router.put('/:id', authenticateToken, async (req, res) => {
   try {
-    const article = database.articles.update(req.params.id, req.body);
+    const article = await database.articles.update(req.params.id, req.body);
     if (!article) {
       return res.status(404).json({ message: 'Article not found' });
     }
@@ -63,7 +63,7 @@ router.put('/:id', authenticateToken, async (req, res) => {
 // Delete article
 router.delete('/:id', authenticateToken, async (req, res) => {
   try {
-    const deleted = database.articles.delete(req.params.id);
+    const deleted = await database.articles.delete(req.params.id);
     if (!deleted) {
       return res.status(404).json({ message: 'Article not found' });
     }

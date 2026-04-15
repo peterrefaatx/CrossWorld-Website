@@ -7,7 +7,7 @@ const router = express.Router();
 // Get all testimonials (public)
 router.get('/', async (req, res) => {
   try {
-    const testimonials = database.testimonials.findPublished();
+    const testimonials = await database.testimonials.findPublished();
     res.json(testimonials);
   } catch (error) {
     res.status(500).json({ message: error.message });
@@ -17,7 +17,7 @@ router.get('/', async (req, res) => {
 // Get all testimonials (admin)
 router.get('/admin', authenticateToken, async (req, res) => {
   try {
-    const testimonials = database.testimonials.findAll();
+    const testimonials = await database.testimonials.findAll();
     res.json(testimonials);
   } catch (error) {
     res.status(500).json({ message: error.message });
@@ -27,7 +27,7 @@ router.get('/admin', authenticateToken, async (req, res) => {
 // Create testimonial
 router.post('/', authenticateToken, async (req, res) => {
   try {
-    const testimonial = database.testimonials.create(req.body);
+    const testimonial = await database.testimonials.create(req.body);
     res.status(201).json(testimonial);
   } catch (error) {
     res.status(500).json({ message: error.message });
@@ -37,7 +37,7 @@ router.post('/', authenticateToken, async (req, res) => {
 // Update testimonial
 router.put('/:id', authenticateToken, async (req, res) => {
   try {
-    const testimonial = database.testimonials.update(req.params.id, req.body);
+    const testimonial = await database.testimonials.update(req.params.id, req.body);
     if (!testimonial) {
       return res.status(404).json({ message: 'Testimonial not found' });
     }
@@ -50,7 +50,7 @@ router.put('/:id', authenticateToken, async (req, res) => {
 // Delete testimonial
 router.delete('/:id', authenticateToken, async (req, res) => {
   try {
-    const deleted = database.testimonials.delete(req.params.id);
+    const deleted = await database.testimonials.delete(req.params.id);
     if (!deleted) {
       return res.status(404).json({ message: 'Testimonial not found' });
     }
