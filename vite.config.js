@@ -15,7 +15,7 @@ export default defineConfig({
   },
   build: {
     outDir: 'dist',
-    // Ensure assets are properly referenced
     assetsDir: 'assets',
   },
+  publicDir: 'public', // This ensures _redirects is copied
 });
