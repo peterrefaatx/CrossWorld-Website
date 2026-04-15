@@ -94,7 +94,8 @@ export default function Articles() {
     setUploading(true);
     try {
       const url = await api.upload.image(file);
-      setForm({ ...form, image: `http://localhost:5000${url}` });
+      const baseUrl = import.meta.env.VITE_API_URL?.replace('/api', '') || 'http://localhost:5000';
+      setForm({ ...form, image: `${baseUrl}${url}` });
       toast.success('تم رفع الصورة بنجاح');
     } catch (error) {
       toast.error('فشل رفع الصورة');
