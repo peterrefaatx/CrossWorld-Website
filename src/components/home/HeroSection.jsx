@@ -79,9 +79,9 @@ export default function HeroSection() {
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-14">
               <Link
                 to="/contact"
-                className="w-full sm:w-auto group relative flex items-center justify-center gap-3 px-8 py-4 bg-primary text-white text-base font-bold rounded-full overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:shadow-primary/30 transition-all duration-300 hover:-translate-y-1"
+                className="w-full sm:w-auto group relative flex items-center justify-center gap-3 px-8 py-4 bg-accent text-white text-base font-bold rounded-full overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:shadow-accent/30 transition-all duration-300 hover:-translate-y-1"
               >
-                <div className="absolute inset-0 bg-accent translate-y-[100%] group-hover:translate-y-[0%] transition-transform duration-300 ease-out" />
+                <div className="absolute inset-0 bg-accent/80 translate-y-[100%] group-hover:translate-y-[0%] transition-transform duration-300 ease-out" />
                 <span className="relative z-10 flex items-center gap-2">
                   ابدأ رحلتك معنا
                   <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
@@ -90,7 +90,7 @@ export default function HeroSection() {
               
               <a
                 href="#services"
-                className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-4 text-base font-bold text-primary/80 hover:text-primary bg-secondary hover:bg-secondary/80 rounded-full transition-colors"
+                className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-4 text-base font-bold text-foreground/80 hover:text-foreground bg-secondary hover:bg-secondary/80 rounded-full transition-colors"
               >
                 استعرض خدماتنا
               </a>
