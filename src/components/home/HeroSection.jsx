@@ -88,21 +88,17 @@ export default function HeroSection() {
             
             {/* Trust Metrics */}
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-8 pt-6 border-t border-border/50">
-              <div className="relative">
-                {/* Avatar circles */}
-                <div className="flex -space-x-3 space-x-reverse">
-                  {[1, 2, 3, 4].map((i) => (
-                    <div key={i} className="w-10 h-10 rounded-full border-2 border-background overflow-hidden relative bg-muted">
-                      <img 
-                        src={`https://randomuser.me/api/portraits/${i % 2 === 0 ? 'women' : 'men'}/${i * 10}.jpg`} 
-                        alt="Client" 
-                        className="w-full h-full object-cover" 
-                      />
-                    </div>
-                  ))}
-                </div>
-                {/* +99 badge on top */}
-                <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full border-2 border-background bg-accent flex items-center justify-center text-[10px] font-bold text-white shadow-lg">
+              <div className="flex -space-x-2 space-x-reverse">
+                {[1, 2, 3, 4].map((i) => (
+                  <div key={i} className="w-10 h-10 rounded-full border-2 border-background overflow-hidden relative bg-muted">
+                    <img 
+                      src={`https://randomuser.me/api/portraits/${i % 2 === 0 ? 'women' : 'men'}/${i * 10}.jpg`} 
+                      alt="Client" 
+                      className="w-full h-full object-cover" 
+                    />
+                  </div>
+                ))}
+                <div className="w-10 h-10 rounded-full border-2 border-background bg-accent flex items-center justify-center text-[10px] font-bold text-white">
                   99+
                 </div>
               </div>
