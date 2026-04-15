@@ -191,8 +191,11 @@ export const upload = {
               filename: file.name,
             }),
           });
+          console.log('API response:', result);
+          console.log('URL from response:', result.url);
           resolve(result.url);
         } catch (error) {
+          console.error('API request failed:', error);
           reject(error);
         }
       };
