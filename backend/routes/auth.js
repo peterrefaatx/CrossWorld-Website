@@ -11,13 +11,13 @@ router.post('/register', async (req, res) => {
   try {
     const { email, password, full_name } = req.body;
 
-    const existingUser = database.users.findByEmail(email);
+    const existingUser = await database.users.findByEmail(email);
     if (existingUser) {
       return res.status(400).json({ message: 'User already exists' });
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
-    const user = database.users.create({
+    const user = await database.users.create({
       email,
       password: hashedPassword,
       full_name,
@@ -35,7 +35,7 @@ router.post('/login', async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    const user = database.users.findByEmail(email);
+    const user = await database.users.findByEmail(email);
     if (!user) {
       return res.status(401).json({ message: 'Invalid credentials' });
     }
@@ -68,7 +68,7 @@ router.post('/login', async (req, res) => {
 // Get current user
 router.get('/me', authenticateToken, async (req, res) => {
   try {
-    const user = database.users.findById(req.user.id);
+    const user = await database.users.findById(req.user.id);
     if (!user) {
       return res.status(404).json({ message: 'User not found' });
     }
@@ -85,7 +85,7 @@ router.get('/users', authenticateToken, async (req, res) => {
     if (req.user.role !== 'admin') {
       return res.status(403).json({ message: 'Access denied' });
     }
-    const users = database.users.findAll();
+    const users = await database.users.findAll();
     const usersWithoutPasswords = users.map(({ password, ...user }) => user);
     res.json(usersWithoutPasswords);
   } catch (error) {
@@ -102,13 +102,13 @@ router.post('/users', authenticateToken, async (req, res) => {
 
     const { email, password, full_name, role } = req.body;
 
-    const existingUser = database.users.findByEmail(email);
+    const existingUser = await database.users.findByEmail(email);
     if (existingUser) {
       return res.status(400).json({ message: 'User already exists' });
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
-    const user = database.users.create({
+    const user = await database.users.create({
       email,
       password: hashedPassword,
       full_name,
@@ -137,7 +137,7 @@ router.put('/users/:id', authenticateToken, async (req, res) => {
       updateData.password = await bcrypt.hash(password, 10);
     }
 
-    const user = database.users.update(parseInt(id), updateData);
+    const user = await database.users.update(parseInt(id), updateData);
     if (!user) {
       return res.status(404).json({ message: 'User not found' });
     }
@@ -163,7 +163,7 @@ router.delete('/users/:id', authenticateToken, async (req, res) => {
       return res.status(400).json({ message: 'Cannot delete your own account' });
     }
 
-    const success = database.users.delete(parseInt(id));
+    const success = await database.users.delete(parseInt(id));
     if (!success) {
       return res.status(404).json({ message: 'User not found' });
     }
