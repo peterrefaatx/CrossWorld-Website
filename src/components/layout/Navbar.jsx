@@ -50,7 +50,7 @@ export default function Navbar() {
           className={`w-full max-w-7xl transition-all duration-500 rounded-2xl ${
             scrolled 
               ? "bg-card/90 backdrop-blur-2xl shadow-xl shadow-black/20 border border-border py-2 px-4" 
-              : "bg-transparent py-4 px-2"
+              : "bg-card/50 backdrop-blur-md border border-border/50 py-4 px-2"
           }`}
         >
           <div className="flex items-center justify-between flex-row-reverse lg:flex-row">
@@ -60,7 +60,7 @@ export default function Navbar() {
               className="lg:hidden relative group min-w-[44px] min-h-[44px] flex items-center justify-center p-2 rounded-xl bg-card/80 backdrop-blur-md border border-border shadow-sm hover:bg-card transition-all"
               aria-label={mobileOpen ? 'إغلاق القائمة' : 'فتح القائمة'}
             >
-              {mobileOpen ? <X className="w-5 h-5 text-primary" /> : <Menu className="w-5 h-5 text-primary" />}
+              {mobileOpen ? <X className="w-5 h-5 text-foreground" /> : <Menu className="w-5 h-5 text-foreground" />}
             </button>
 
             {/* Brand */}
