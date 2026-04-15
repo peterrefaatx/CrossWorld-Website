@@ -1,6 +1,42 @@
 # Deployment Guide
 
-## Frontend Deployment (Vercel)
+## Frontend Deployment (Render)
+
+### Step 1: Push to GitHub
+Your code is already on GitHub at: https://github.com/peterrefaatx/CrossWorld-Website
+
+### Step 2: Deploy to Render
+
+1. Go to [Render](https://render.com) and sign in with GitHub
+2. Click "New +" → "Static Site"
+3. Connect your repository: `peterrefaatx/CrossWorld-Website`
+4. Configure the project:
+   - **Name**: crossworld-frontend
+   - **Root Directory**: `./` (leave as root)
+   - **Build Command**: `npm install && npm run build`
+   - **Publish Directory**: `dist`
+
+5. Add Environment Variable:
+   - Key: `VITE_API_URL`
+   - Value: `https://your-backend-url.onrender.com/api`
+
+6. **IMPORTANT - Fix SPA Routing (404 on /admin)**:
+   - After deployment, go to your service → **Redirects/Rewrites**
+   - Add a rewrite rule:
+     - **Source**: `/*`
+     - **Destination**: `/index.html`
+     - **Action**: Rewrite
+   
+   OR use the `render.yaml` file included in the project root.
+
+7. Click "Create Static Site"
+
+### Alternative: Use render.yaml
+The project includes a `render.yaml` file that automatically configures the rewrite rules. Render will detect and use this configuration.
+
+---
+
+## Frontend Deployment (Vercel - Alternative)
 
 ### Step 1: Push to GitHub
 Your code is already on GitHub at: https://github.com/peterrefaatx/CrossWorld-Website
