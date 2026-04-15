@@ -333,7 +333,7 @@ export default function NonLucrativa() {
             {/* Sidebar */}
             <aside className="space-y-5 lg:sticky lg:top-24 self-start hidden lg:block">
               {/* CTA Card */}
-              <div className="bg-primary rounded-3xl p-8 shadow-2xl relative overflow-hidden">
+              <div className="bg-[#1a1d29] rounded-3xl p-8 shadow-2xl relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-accent/20 rounded-full blur-2xl flex-shrink-0 pointer-events-none" />
                 <h3 className="font-changa text-base font-bold text-white mb-3 pb-3 border-b border-white/10">احجز استشارتك</h3>
                 <p className="text-sm text-white/50 leading-relaxed mb-5">فريقنا جاهز لمراجعة ملفك وتحديد فرص نجاحك مجاناً.</p>
@@ -347,7 +347,7 @@ export default function NonLucrativa() {
 
               {/* TOC */}
               <div className="bg-card rounded-2xl border border-border p-6">
-                <h3 className="font-changa text-sm font-bold text-primary mb-4 pb-3 border-b-2 border-accent">محتويات الصفحة</h3>
+                <h3 className="font-changa text-sm font-bold text-foreground mb-4 pb-3 border-b-2 border-accent">محتويات الصفحة</h3>
                 <ul className="space-y-1">
                   {tocItems.map((item) => (
                     <li key={item.id}>
@@ -362,11 +362,11 @@ export default function NonLucrativa() {
 
               {/* Contact Mini */}
               <div className="bg-card rounded-2xl border border-border p-6">
-                <h3 className="font-changa text-sm font-bold text-primary mb-4 pb-3 border-b-2 border-accent">تواصل معنا</h3>
+                <h3 className="font-changa text-sm font-bold text-foreground mb-4 pb-3 border-b-2 border-accent">تواصل معنا</h3>
                 <div className="space-y-3">
                   <div>
                     <div className="text-[9px] font-bold uppercase text-accent mb-1">Whatsapp</div>
-                    <div className="text-xs font-semibold text-primary text-right" dir="ltr">+34 604 811 874</div>
+                    <div className="text-xs font-semibold text-foreground text-right" dir="ltr">+34 604 811 874</div>
                   </div>
                   <div>
                     <div className="text-[9px] font-bold uppercase text-accent mb-1">Email</div>
@@ -383,6 +383,8 @@ export default function NonLucrativa() {
     </div>
   );
 }
+
+
 
 
 

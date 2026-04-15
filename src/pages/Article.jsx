@@ -134,11 +134,11 @@ export default function Article() {
 
             {/* Contact Card - تواصل معنا */}
             <div className="bg-card rounded-2xl border border-border p-6">
-              <h3 className="font-changa text-sm font-bold text-primary mb-4 pb-3 border-b-2 border-accent">تواصل معنا</h3>
+              <h3 className="font-changa text-sm font-bold text-foreground mb-4 pb-3 border-b-2 border-accent">تواصل معنا</h3>
               <div className="space-y-3">
                 <div>
                   <div className="text-[9px] font-bold uppercase text-accent mb-1">Whatsapp</div>
-                  <div className="text-xs font-semibold text-primary text-right" dir="ltr">+34 604 811 874</div>
+                  <div className="text-xs font-semibold text-foreground text-right" dir="ltr">+34 604 811 874</div>
                 </div>
                 <div>
                   <div className="text-[9px] font-bold uppercase text-accent mb-1">Email</div>
@@ -163,6 +163,8 @@ export default function Article() {
     </div>
   );
 }
+
+
 
 
 
