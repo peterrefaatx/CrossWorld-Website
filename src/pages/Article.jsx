@@ -42,7 +42,7 @@ export default function Article() {
   }
 
   return (
-    <div dir="rtl" className="min-h-screen bg-gradient-to-b from-secondary/30 to-white">
+    <div dir="rtl" className="min-h-screen bg-gradient-to-b from-secondary/30 to-background">
       {/* Header */}
       <div className="bg-gradient-to-b from-secondary/50 to-transparent pt-32 pb-12">
         <div className="max-w-[90%] mx-auto px-6 lg:px-12">
@@ -153,7 +153,7 @@ export default function Article() {
         <div className="mt-16 text-center">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-white font-bold rounded-full hover:bg-primary/90 transition-all shadow-lg hover:shadow-xl"
+            className="inline-flex items-center gap-2 px-8 py-4 bg-accent text-white font-bold rounded-full hover:bg-accent/90 transition-all shadow-lg hover:shadow-xl"
           >
             <ArrowRight className="w-5 h-5" />
             العودة للرئيسية
