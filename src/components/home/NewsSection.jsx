@@ -10,6 +10,8 @@ export default function NewsSection() {
   const [error, setError] = useState(null);
   const [mobileIndex, setMobileIndex] = useState(0);
   const [desktopPage, setDesktopPage] = useState(0);
+  const [touchStart, setTouchStart] = useState(0);
+  const [touchEnd, setTouchEnd] = useState(0);
 
   useEffect(() => {
     setLoading(true);
@@ -32,6 +34,33 @@ export default function NewsSection() {
         setLoading(false);
       });
   }, []);
+
+  // Touch handlers for mobile swipe
+  const handleTouchStart = (e) => {
+    setTouchStart(e.targetTouches[0].clientX);
+  };
+
+  const handleTouchMove = (e) => {
+    setTouchEnd(e.targetTouches[0].clientX);
+  };
+
+  const handleTouchEnd = () => {
+    if (!touchStart || !touchEnd) return;
+    
+    const distance = touchStart - touchEnd;
+    const isLeftSwipe = distance > 50;
+    const isRightSwipe = distance < -50;
+
+    if (isLeftSwipe && mobileIndex < articles.length - 1) {
+      setMobileIndex((prev) => prev + 1);
+    }
+    if (isRightSwipe && mobileIndex > 0) {
+      setMobileIndex((prev) => prev - 1);
+    }
+
+    setTouchStart(0);
+    setTouchEnd(0);
+  };
 
   // Mobile navigation - one article at a time
   const nextMobile = () => {
@@ -112,7 +141,12 @@ export default function NewsSection() {
 
         {/* Mobile Carousel */}
         <div className="sm:hidden relative">
-          <div className="overflow-hidden">
+          <div 
+            className="overflow-hidden"
+            onTouchStart={handleTouchStart}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={handleTouchEnd}
+          >
             <div 
               className="flex transition-transform duration-500 ease-out"
               style={{ transform: `translateX(${mobileIndex * 100}%)` }}
