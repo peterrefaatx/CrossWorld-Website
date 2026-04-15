@@ -81,4 +81,42 @@ router.post('/run', async (req, res) => {
   }
 });
 
+// Quick endpoint to create just admin users
+router.post('/users-only', async (req, res) => {
+  try {
+    console.log('📖 Reading JSON data...');
+    const jsonData = JSON.parse(readFileSync(dbPath, 'utf8'));
+
+    const existingUsers = await UserModel.find();
+    if (existingUsers.length > 0) {
+      return res.json({
+        success: true,
+        message: 'Users already exist',
+        count: existingUsers.length
+      });
+    }
+
+    let count = 0;
+    for (const user of jsonData.users) {
+      const { id, ...userData } = user;
+      await UserModel.create(userData);
+      count++;
+      console.log(`  ✓ Created user: ${user.email}`);
+    }
+
+    res.json({
+      success: true,
+      message: 'Admin users created successfully',
+      count: count
+    });
+  } catch (error) {
+    console.error('❌ Failed:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to create users',
+      error: error.message
+    });
+  }
+});
+
 export default router;
