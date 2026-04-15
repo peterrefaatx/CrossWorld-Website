@@ -42,6 +42,10 @@ export default function NewsSection() {
 
   const handleTouchMove = (e) => {
     setTouchEnd(e.targetTouches[0].clientX);
+    // Prevent page scroll while swiping horizontally
+    if (Math.abs(touchStart - e.targetTouches[0].clientX) > 10) {
+      e.preventDefault();
+    }
   };
 
   const handleTouchEnd = () => {
@@ -142,7 +146,7 @@ export default function NewsSection() {
         {/* Mobile Carousel */}
         <div className="sm:hidden relative">
           <div 
-            className="overflow-hidden"
+            className="overflow-hidden touch-pan-y"
             onTouchStart={handleTouchStart}
             onTouchMove={handleTouchMove}
             onTouchEnd={handleTouchEnd}
