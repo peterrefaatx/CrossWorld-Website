@@ -49,7 +49,7 @@ export default function Navbar() {
         <div 
           className={`w-full max-w-7xl transition-all duration-500 rounded-2xl ${
             scrolled 
-              ? "bg-white/90 backdrop-blur-2xl shadow-xl shadow-primary/5 border border-white/20 py-2 px-4" 
+              ? "bg-card/90 backdrop-blur-2xl shadow-xl shadow-black/20 border border-border py-2 px-4" 
               : "bg-transparent py-4 px-2"
           }`}
         >
@@ -57,7 +57,7 @@ export default function Navbar() {
             {/* Hamburger - First in RTL mobile */}
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="lg:hidden relative group min-w-[44px] min-h-[44px] flex items-center justify-center p-2 rounded-xl bg-white/50 backdrop-blur-md border border-white/20 shadow-sm hover:bg-white/80 transition-all"
+              className="lg:hidden relative group min-w-[44px] min-h-[44px] flex items-center justify-center p-2 rounded-xl bg-card/80 backdrop-blur-md border border-border shadow-sm hover:bg-card transition-all"
               aria-label={mobileOpen ? 'إغلاق القائمة' : 'فتح القائمة'}
             >
               {mobileOpen ? <X className="w-5 h-5 text-primary" /> : <Menu className="w-5 h-5 text-primary" />}
@@ -67,7 +67,7 @@ export default function Navbar() {
             <Logo />
 
             {/* Desktop Nav */}
-            <ul className="hidden lg:flex items-center gap-1 bg-white/40 backdrop-blur-md border border-white/20 rounded-full px-2 py-1.5 shadow-inner">
+            <ul className="hidden lg:flex items-center gap-1 bg-card/60 backdrop-blur-md border border-border rounded-full px-2 py-1.5 shadow-inner">
               {navLinks.map((link) =>
                 link.children ? (
                   <li key={link.label} className="relative">
@@ -75,8 +75,8 @@ export default function Navbar() {
                       onClick={() => setDropdownOpen(!dropdownOpen)}
                       className={`flex items-center gap-1 px-5 py-2.5 text-sm font-semibold rounded-full transition-all duration-300 ${
                         location.pathname.startsWith("/nomadas") || location.pathname.startsWith("/non-lucrativa") || location.pathname.startsWith("/arraigo") || location.pathname.startsWith("/regularizacion")
-                          ? "text-accent bg-white shadow-sm"
-                          : "text-primary/70 hover:text-primary hover:bg-white/50"
+                          ? "text-accent bg-card shadow-sm"
+                          : "text-foreground/70 hover:text-foreground hover:bg-card/80"
                       }`}
                     >
                       {link.label}
@@ -89,7 +89,7 @@ export default function Navbar() {
                           animate={{ opacity: 1, y: 0, scale: 1 }}
                           exit={{ opacity: 0, y: 10, scale: 0.95 }}
                           transition={{ duration: 0.2, ease: "easeOut" }}
-                          className="absolute top-[calc(100%+12px)] right-0 w-64 bg-white/90 backdrop-blur-2xl rounded-2xl shadow-2xl shadow-primary/10 border border-white/50 overflow-hidden py-3"
+                          className="absolute top-[calc(100%+12px)] right-0 w-64 bg-card/95 backdrop-blur-2xl rounded-2xl shadow-2xl shadow-black/20 border border-border overflow-hidden py-3"
                         >
                           {link.children.map((child) => (
                             <li key={child.label}>
@@ -100,7 +100,7 @@ export default function Navbar() {
                               ) : (
                                 <Link
                                   to={child.path}
-                                  className="block px-6 py-3 text-sm font-medium text-primary/70 hover:text-accent hover:bg-accent/5 hover:pl-8 transition-all duration-300 relative group"
+                                  className="block px-6 py-3 text-sm font-medium text-foreground/70 hover:text-accent hover:bg-accent/5 hover:pl-8 transition-all duration-300 relative group"
                                 >
                                   <span className="absolute right-3 top-1/2 -translate-y-1/2 w-1 h-1 bg-accent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                                   {child.label}
@@ -118,8 +118,8 @@ export default function Navbar() {
                       to={link.path}
                       className={`px-5 py-2.5 text-sm font-semibold rounded-full transition-all duration-300 ${
                         location.pathname === link.path
-                          ? "text-accent bg-white shadow-sm"
-                          : "text-primary/70 hover:text-primary hover:bg-white/50"
+                          ? "text-accent bg-card shadow-sm"
+                          : "text-foreground/70 hover:text-foreground hover:bg-card/80"
                       }`}
                     >
                       {link.label}
@@ -161,7 +161,7 @@ export default function Navbar() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setMobileOpen(false)}
-              className="fixed inset-0 bg-primary/20 backdrop-blur-md z-40"
+              className="fixed inset-0 bg-black/60 backdrop-blur-md z-40"
             />
             <motion.div
               initial={{ x: "100%", borderTopLeftRadius: "50%", borderBottomLeftRadius: "50%" }}
@@ -169,13 +169,13 @@ export default function Navbar() {
               exit={{ x: "100%", borderTopLeftRadius: "50%", borderBottomLeftRadius: "50%" }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
               dir="rtl"
-              className="fixed top-0 right-0 bottom-0 w-[85vw] max-w-sm bg-white/90 backdrop-blur-2xl z-50 shadow-2xl flex flex-col border-l border-white/20"
+              className="fixed top-0 right-0 bottom-0 w-[85vw] max-w-sm bg-card/95 backdrop-blur-2xl z-50 shadow-2xl flex flex-col border-l border-border"
             >
               <div className="p-6 flex items-center justify-between">
                 <Logo size="default" linkTo={null} />
                 <button
                   onClick={() => setMobileOpen(false)}
-                  className="p-2 rounded-xl bg-primary/5 hover:bg-primary/10 text-primary transition-colors"
+                  className="p-2 rounded-xl bg-muted hover:bg-muted/80 text-foreground transition-colors"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -185,8 +185,8 @@ export default function Navbar() {
                 <ul className="space-y-2 mt-4">
                   {navLinks.map((link) =>
                     link.children ? (
-                      <li key={link.label} className="pt-4 border-t border-primary/5 mt-4">
-                        <span className="block mb-4 text-xs font-bold text-primary/40 uppercase tracking-widest pl-4">
+                      <li key={link.label} className="pt-4 border-t border-border mt-4">
+                        <span className="block mb-4 text-xs font-bold text-muted-foreground uppercase tracking-widest pl-4">
                           {link.label}
                         </span>
                         <div className="space-y-1">
@@ -197,8 +197,8 @@ export default function Navbar() {
                               onClick={child.disabled ? undefined : () => setMobileOpen(false)}
                               className={`block px-4 py-3 text-sm font-semibold rounded-2xl transition-all ${
                                 child.disabled
-                                  ? "text-primary/30"
-                                  : "text-primary/70 hover:text-accent hover:bg-accent/5"
+                                  ? "text-muted-foreground/50"
+                                  : "text-foreground/70 hover:text-accent hover:bg-accent/5"
                               }`}
                             >
                               {child.label}
@@ -214,7 +214,7 @@ export default function Navbar() {
                           className={`block px-4 py-3.5 text-sm font-bold rounded-2xl transition-all ${
                             location.pathname === link.path
                               ? "bg-accent/10 text-accent"
-                              : "text-primary/70 hover:bg-primary/5"
+                              : "text-foreground/70 hover:bg-muted"
                           }`}
                         >
                           {link.label}
@@ -225,7 +225,7 @@ export default function Navbar() {
                 </ul>
               </div>
               
-              <div className="p-6 bg-primary/5 backdrop-blur-md">
+              <div className="p-6 bg-muted/50 backdrop-blur-md">
                 <Link
                   to="/contact"
                   onClick={() => setMobileOpen(false)}
