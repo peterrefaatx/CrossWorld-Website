@@ -22,7 +22,6 @@ import Testimonials from './pages/admin/Testimonials';
 import Submissions from './pages/admin/Submissions';
 import AdminSettings from './pages/admin/AdminSettings';
 import Login from './pages/admin/Login';
-import Migrate from './pages/admin/Migrate';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth } = useAuth();
@@ -59,7 +58,6 @@ const AuthenticatedApp = () => {
           <Route path="testimonials" element={<Testimonials />} />
           <Route path="submissions" element={<Submissions />} />
           <Route path="settings" element={<AdminSettings />} />
-          <Route path="migrate" element={<Migrate />} />
         </Route>
       </Routes>
     </>
