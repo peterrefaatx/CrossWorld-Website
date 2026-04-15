@@ -163,7 +163,7 @@ export default function NomadasDigitales() {
                   <div className="rounded-2xl border border-border overflow-hidden">
                     {quickFacts.map((f, i) => (
                       <div key={i} className={`flex ${i < quickFacts.length - 1 ? "border-b border-border" : ""}`}>
-                        <div className="w-1/3 p-4 bg-primary text-white text-sm font-semibold">{f.label}</div>
+                        <div className="w-1/3 p-4 bg-[#1a1d29] text-white text-sm font-semibold">{f.label}</div>
                         <div className="flex-1 p-4 text-sm text-muted-foreground">{f.value}</div>
                       </div>
                     ))}
@@ -185,7 +185,7 @@ export default function NomadasDigitales() {
                   </ul>
                   <h3 className="font-changa text-base font-bold text-primary mb-3">2. المتطلبات المالية</h3>
                   <div className="rounded-2xl border border-border overflow-hidden mb-4">
-                    <div className="flex bg-primary text-white text-xs font-semibold">
+                    <div className="flex bg-[#1a1d29] text-white text-xs font-semibold">
                       <div className="flex-1 p-3 text-center">تكوين الأسرة</div>
                       <div className="flex-1 p-3 text-center">المتطلب الشهري</div>
                       <div className="flex-1 p-3 text-center">الإجمالي السنوي</div>
@@ -196,7 +196,7 @@ export default function NomadasDigitales() {
                       ["+ كل طفل", "+ €356", "+ €4,272"],
                     ].map((row, i) => (
                       <div key={i} className={`flex text-sm ${i % 2 === 0 ? "bg-secondary/30" : ""}`}>
-                        <div className="flex-1 p-3 text-center text-primary font-medium">{row[0]}</div>
+                        <div className="flex-1 p-3 text-center text-foreground font-medium">{row[0]}</div>
                         <div className="flex-1 p-3 text-center text-accent font-bold">{row[1]}</div>
                         <div className="flex-1 p-3 text-center text-accent font-bold">{row[2]}</div>
                       </div>
@@ -343,6 +343,8 @@ export default function NomadasDigitales() {
     </div>
   );
 }
+
+
 
 
 

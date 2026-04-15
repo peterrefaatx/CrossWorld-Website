@@ -157,7 +157,7 @@ export default function ArraigoSociolaboral() {
                   <div className="rounded-2xl border border-border overflow-hidden">
                     {quickFacts.map((f, i) => (
                       <div key={i} className={`flex ${i < quickFacts.length - 1 ? "border-b border-border" : ""}`}>
-                        <div className="w-1/3 p-4 bg-primary text-white text-sm font-semibold">{f.label}</div>
+                        <div className="w-1/3 p-4 bg-[#1a1d29] text-white text-sm font-semibold">{f.label}</div>
                         <div className="flex-1 p-4 text-sm text-muted-foreground">{f.value}</div>
                       </div>
                     ))}
@@ -389,6 +389,8 @@ export default function ArraigoSociolaboral() {
     </div>
   );
 }
+
+
 
 
 
