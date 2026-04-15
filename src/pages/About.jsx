@@ -73,7 +73,7 @@ export default function About() {
                 {storyStats.map((stat, i) => (
                   <div
                     key={i}
-                    className={`bg-white rounded-3xl p-8 border border-border shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-xl transition-all duration-300 ${i === 2 ? "sm:col-span-2 text-center bg-primary" : ""}`}
+                    className={`bg-card rounded-3xl p-8 border border-border shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-xl transition-all duration-300 ${i === 2 ? "sm:col-span-2 text-center bg-[#1a1d29]" : ""}`}
                   >
                     <div className={`font-cairo text-5xl lg:text-6xl font-black mb-2 ${i === 2 ? 'text-white' : 'text-accent'}`}>{stat.num}</div>
                     <div className={`text-sm font-bold ${i === 2 ? 'text-white/60' : 'text-muted-foreground'}`}>{stat.label}</div>
@@ -99,11 +99,11 @@ export default function About() {
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
             {values.map((v, i) => (
               <ScrollReveal key={i} delay={i * 0.1}>
-                <div className="group bg-white rounded-[2rem] border border-border/50 p-8 hover:shadow-2xl hover:shadow-black/5 hover:-translate-y-2 transition-all duration-500 h-full flex flex-col">
+                <div className="group bg-card rounded-[2rem] border border-border/50 p-8 hover:shadow-2xl hover:shadow-black/5 hover:-translate-y-2 transition-all duration-500 h-full flex flex-col">
                   <div className="w-16 h-16 rounded-2xl bg-secondary flex items-center justify-center mb-8 group-hover:bg-accent group-hover:scale-110 transition-all duration-500 shadow-sm">
-                    <v.icon className="w-7 h-7 text-primary group-hover:text-white transition-colors" />
+                    <v.icon className="w-7 h-7 text-foreground group-hover:text-white transition-colors" />
                   </div>
-                  <h3 className="font-changa text-xl font-bold text-primary mb-4">{v.title}</h3>
+                  <h3 className="font-changa text-xl font-bold text-foreground mb-4">{v.title}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed flex-1">{v.desc}</p>
                 </div>
               </ScrollReveal>
