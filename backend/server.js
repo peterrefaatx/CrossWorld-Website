@@ -3,6 +3,8 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
+import connectDB from './config/database.js';
+import { setMongoDBStatus } from './db/database.js';
 import authRoutes from './routes/auth.js';
 import articleRoutes from './routes/articles.js';
 import testimonialRoutes from './routes/testimonials.js';
@@ -17,6 +19,10 @@ const __dirname = dirname(__filename);
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+
+// Connect to MongoDB
+const mongoConnected = await connectDB();
+setMongoDBStatus(mongoConnected);
 
 // Middleware
 app.use(cors({

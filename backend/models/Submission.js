@@ -13,17 +13,16 @@ const submissionSchema = new mongoose.Schema({
     type: String,
     default: ''
   },
+  service: {
+    type: String,
+    default: ''
+  },
   message: {
     type: String,
     required: true
-  },
-  status: {
-    type: String,
-    enum: ['new', 'read', 'replied'],
-    default: 'new'
   }
 }, {
-  timestamps: true
+  timestamps: { createdAt: 'created_at', updatedAt: false }
 });
 
 export default mongoose.model('Submission', submissionSchema);

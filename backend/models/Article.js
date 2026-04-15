@@ -18,7 +18,7 @@ const articleSchema = new mongoose.Schema({
     default: true
   }
 }, {
-  timestamps: true
+  timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' }
 });
 
 export default mongoose.model('Article', articleSchema);

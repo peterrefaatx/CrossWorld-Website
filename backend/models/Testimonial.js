@@ -24,7 +24,7 @@ const testimonialSchema = new mongoose.Schema({
     default: true
   }
 }, {
-  timestamps: true
+  timestamps: { createdAt: 'created_at', updatedAt: false }
 });
 
 export default mongoose.model('Testimonial', testimonialSchema);

@@ -1,184 +1,212 @@
-import { readFileSync, writeFileSync, existsSync } from 'fs';
-import { fileURLToPath } from 'url';
-import { dirname, join } from 'path';
+import mongoose from 'mongoose';
+import { memoryDatabase } from './memoryDb.js';
+import UserModel from '../models/mongoose/User.js';
+import ArticleModel from '../models/Article.js';
+import TestimonialModel from '../models/Testimonial.js';
+import SubmissionModel from '../models/Submission.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-const dbPath = join(__dirname, 'data.json');
+let useMongoDB = false;
 
-// Initialize database
-let db = {
-  users: [],
-  articles: [],
-  testimonials: [],
-  submissions: [],
-  settings: {
-    hero: {
-      title_line1: "شريكك القانوني",
-      title_line2: "للإقامة في إسبانيا",
-      description: "نساعد المحترفين والعائلات على الانتقال والاستقرار في إسبانيا بشكل قانوني — من تأشيرة الرحل الرقميين إلى الإقامة الدائمة.",
-      accent_word: "إسبانيا"
-    }
-  },
-  _counters: { users: 1, articles: 1, testimonials: 1, submissions: 1 }
+// Check if MongoDB is connected
+export const setMongoDBStatus = (status) => {
+  useMongoDB = status;
+  console.log(`📊 Database mode: ${useMongoDB ? 'MongoDB' : 'JSON file'}`);
 };
 
-// Load existing data
-if (existsSync(dbPath)) {
-  try {
-    db = JSON.parse(readFileSync(dbPath, 'utf8'));
-  } catch (error) {
-    console.error('Error loading database:', error.message);
+// Helper to convert Mongoose doc to plain object with id
+const toPlainObject = (doc) => {
+  if (!doc) return null;
+  const obj = doc.toObject ? doc.toObject() : doc;
+  if (obj._id) {
+    obj.id = obj._id.toString();
+    delete obj._id;
+    delete obj.__v;
   }
-}
-
-// Save data
-const save = () => {
-  try {
-    writeFileSync(dbPath, JSON.stringify(db, null, 2));
-  } catch (error) {
-    console.error('Error saving database:', error.message);
-  }
+  return obj;
 };
 
-// Database operations
+// Database operations with MongoDB/JSON fallback
 export const database = {
   // Users
   users: {
-    findByEmail: (email) => db.users.find(u => u.email === email),
-    findById: (id) => db.users.find(u => u.id === id),
-    findAll: () => db.users,
-    create: (user) => {
-      const newUser = { ...user, id: db._counters.users++, created_at: new Date().toISOString() };
-      db.users.push(newUser);
-      save();
-      return newUser;
+    findByEmail: async (email) => {
+      if (useMongoDB) {
+        const user = await UserModel.findOne({ email });
+        return toPlainObject(user);
+      }
+      return memoryDatabase.users.findByEmail(email);
     },
-    update: (id, data) => {
-      const index = db.users.findIndex(u => u.id === parseInt(id));
-      if (index === -1) return null;
-      db.users[index] = { ...db.users[index], ...data };
-      save();
-      return db.users[index];
+    findById: async (id) => {
+      if (useMongoDB) {
+        const user = await UserModel.findById(id);
+        return toPlainObject(user);
+      }
+      return memoryDatabase.users.findById(id);
     },
-    delete: (id) => {
-      const index = db.users.findIndex(u => u.id === parseInt(id));
-      if (index === -1) return false;
-      db.users.splice(index, 1);
-      save();
-      return true;
+    findAll: async () => {
+      if (useMongoDB) {
+        const users = await UserModel.find();
+        return users.map(toPlainObject);
+      }
+      return memoryDatabase.users.findAll();
+    },
+    create: async (user) => {
+      if (useMongoDB) {
+        const newUser = await UserModel.create(user);
+        return toPlainObject(newUser);
+      }
+      return memoryDatabase.users.create(user);
+    },
+    update: async (id, data) => {
+      if (useMongoDB) {
+        const user = await UserModel.findByIdAndUpdate(id, data, { new: true });
+        return toPlainObject(user);
+      }
+      return memoryDatabase.users.update(id, data);
+    },
+    delete: async (id) => {
+      if (useMongoDB) {
+        const result = await UserModel.findByIdAndDelete(id);
+        return !!result;
+      }
+      return memoryDatabase.users.delete(id);
     }
   },
 
   // Articles
   articles: {
-    findAll: () => db.articles.sort((a, b) => new Date(b.created_at) - new Date(a.created_at)),
-    findPublished: () => db.articles.filter(a => a.published).sort((a, b) => new Date(b.created_at) - new Date(a.created_at)),
-    findById: (id) => db.articles.find(a => a.id === parseInt(id)),
-    create: (article) => {
-      const newArticle = {
-        ...article,
-        id: db._counters.articles++,
-        created_at: new Date().toISOString(),
-        updated_at: new Date().toISOString()
-      };
-      db.articles.push(newArticle);
-      save();
-      return newArticle;
+    findAll: async () => {
+      if (useMongoDB) {
+        const articles = await ArticleModel.find().sort({ created_at: -1 });
+        return articles.map(toPlainObject);
+      }
+      return memoryDatabase.articles.findAll();
     },
-    update: (id, data) => {
-      const index = db.articles.findIndex(a => a.id === parseInt(id));
-      if (index === -1) return null;
-      db.articles[index] = { ...db.articles[index], ...data, updated_at: new Date().toISOString() };
-      save();
-      return db.articles[index];
+    findPublished: async () => {
+      if (useMongoDB) {
+        const articles = await ArticleModel.find({ published: true }).sort({ created_at: -1 });
+        return articles.map(toPlainObject);
+      }
+      return memoryDatabase.articles.findPublished();
     },
-    delete: (id) => {
-      const index = db.articles.findIndex(a => a.id === parseInt(id));
-      if (index === -1) return false;
-      db.articles.splice(index, 1);
-      save();
-      return true;
+    findById: async (id) => {
+      if (useMongoDB) {
+        const article = await ArticleModel.findById(id);
+        return toPlainObject(article);
+      }
+      return memoryDatabase.articles.findById(id);
+    },
+    create: async (article) => {
+      if (useMongoDB) {
+        const newArticle = await ArticleModel.create(article);
+        return toPlainObject(newArticle);
+      }
+      return memoryDatabase.articles.create(article);
+    },
+    update: async (id, data) => {
+      if (useMongoDB) {
+        const article = await ArticleModel.findByIdAndUpdate(id, data, { new: true });
+        return toPlainObject(article);
+      }
+      return memoryDatabase.articles.update(id, data);
+    },
+    delete: async (id) => {
+      if (useMongoDB) {
+        const result = await ArticleModel.findByIdAndDelete(id);
+        return !!result;
+      }
+      return memoryDatabase.articles.delete(id);
     }
   },
 
   // Testimonials
   testimonials: {
-    findAll: () => db.testimonials.sort((a, b) => new Date(b.created_at) - new Date(a.created_at)),
-    findPublished: () => db.testimonials.filter(t => t.published).sort((a, b) => new Date(b.created_at) - new Date(a.created_at)),
-    findById: (id) => db.testimonials.find(t => t.id === parseInt(id)),
-    create: (testimonial) => {
-      const newTestimonial = {
-        ...testimonial,
-        id: db._counters.testimonials++,
-        created_at: new Date().toISOString()
-      };
-      db.testimonials.push(newTestimonial);
-      save();
-      return newTestimonial;
+    findAll: async () => {
+      if (useMongoDB) {
+        const testimonials = await TestimonialModel.find().sort({ created_at: -1 });
+        return testimonials.map(toPlainObject);
+      }
+      return memoryDatabase.testimonials.findAll();
     },
-    update: (id, data) => {
-      const index = db.testimonials.findIndex(t => t.id === parseInt(id));
-      if (index === -1) return null;
-      db.testimonials[index] = { ...db.testimonials[index], ...data };
-      save();
-      return db.testimonials[index];
+    findPublished: async () => {
+      if (useMongoDB) {
+        const testimonials = await TestimonialModel.find({ published: true }).sort({ created_at: -1 });
+        return testimonials.map(toPlainObject);
+      }
+      return memoryDatabase.testimonials.findPublished();
     },
-    delete: (id) => {
-      const index = db.testimonials.findIndex(t => t.id === parseInt(id));
-      if (index === -1) return false;
-      db.testimonials.splice(index, 1);
-      save();
-      return true;
+    findById: async (id) => {
+      if (useMongoDB) {
+        const testimonial = await TestimonialModel.findById(id);
+        return toPlainObject(testimonial);
+      }
+      return memoryDatabase.testimonials.findById(id);
+    },
+    create: async (testimonial) => {
+      if (useMongoDB) {
+        const newTestimonial = await TestimonialModel.create(testimonial);
+        return toPlainObject(newTestimonial);
+      }
+      return memoryDatabase.testimonials.create(testimonial);
+    },
+    update: async (id, data) => {
+      if (useMongoDB) {
+        const testimonial = await TestimonialModel.findByIdAndUpdate(id, data, { new: true });
+        return toPlainObject(testimonial);
+      }
+      return memoryDatabase.testimonials.update(id, data);
+    },
+    delete: async (id) => {
+      if (useMongoDB) {
+        const result = await TestimonialModel.findByIdAndDelete(id);
+        return !!result;
+      }
+      return memoryDatabase.testimonials.delete(id);
     }
   },
 
   // Submissions
   submissions: {
-    findAll: () => db.submissions.sort((a, b) => new Date(b.created_at) - new Date(a.created_at)),
-    findById: (id) => db.submissions.find(s => s.id === parseInt(id)),
-    create: (submission) => {
-      const newSubmission = {
-        ...submission,
-        id: db._counters.submissions++,
-        created_at: new Date().toISOString()
-      };
-      db.submissions.push(newSubmission);
-      save();
-      return newSubmission;
+    findAll: async () => {
+      if (useMongoDB) {
+        const submissions = await SubmissionModel.find().sort({ created_at: -1 });
+        return submissions.map(toPlainObject);
+      }
+      return memoryDatabase.submissions.findAll();
     },
-    update: (id, data) => {
-      const index = db.submissions.findIndex(s => s.id === parseInt(id));
-      if (index === -1) return null;
-      db.submissions[index] = { ...db.submissions[index], ...data };
-      save();
-      return db.submissions[index];
+    findById: async (id) => {
+      if (useMongoDB) {
+        const submission = await SubmissionModel.findById(id);
+        return toPlainObject(submission);
+      }
+      return memoryDatabase.submissions.findById(id);
     },
-    delete: (id) => {
-      const index = db.submissions.findIndex(s => s.id === parseInt(id));
-      if (index === -1) return false;
-      db.submissions.splice(index, 1);
-      save();
-      return true;
+    create: async (submission) => {
+      if (useMongoDB) {
+        const newSubmission = await SubmissionModel.create(submission);
+        return toPlainObject(newSubmission);
+      }
+      return memoryDatabase.submissions.create(submission);
+    },
+    update: async (id, data) => {
+      if (useMongoDB) {
+        const submission = await SubmissionModel.findByIdAndUpdate(id, data, { new: true });
+        return toPlainObject(submission);
+      }
+      return memoryDatabase.submissions.update(id, data);
+    },
+    delete: async (id) => {
+      if (useMongoDB) {
+        const result = await SubmissionModel.findByIdAndDelete(id);
+        return !!result;
+      }
+      return memoryDatabase.submissions.delete(id);
     }
   },
 
-  // Settings
+  // Settings (JSON only for now)
   settings: {
-    get: () => db.settings || {
-      hero: {
-        title_line1: "شريكك القانوني",
-        title_line2: "للإقامة في إسبانيا",
-        description: "نساعد المحترفين والعائلات على الانتقال والاستقرار في إسبانيا بشكل قانوني — من تأشيرة الرحل الرقميين إلى الإقامة الدائمة.",
-        accent_word: "إسبانيا"
-      }
-    },
-    update: (data) => {
-      db.settings = { ...db.settings, ...data };
-      save();
-      return db.settings;
-    }
+    get: () => memoryDatabase.settings.get(),
+    update: (data) => memoryDatabase.settings.update(data)
   }
 };
-
-console.log('✅ JSON database initialized');
