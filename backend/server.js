@@ -5,6 +5,7 @@ import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import connectDB from './config/database.js';
 import { setMongoDBStatus } from './db/database.js';
+import { createDefaultAdmin } from './scripts/initDefaultUser.js';
 import authRoutes from './routes/auth.js';
 import articleRoutes from './routes/articles.js';
 import testimonialRoutes from './routes/testimonials.js';
@@ -24,6 +25,11 @@ const PORT = process.env.PORT || 5000;
 // Connect to MongoDB
 const mongoConnected = await connectDB();
 setMongoDBStatus(mongoConnected);
+
+// Create default admin if MongoDB is connected and empty
+if (mongoConnected) {
+  await createDefaultAdmin();
+}
 
 // Middleware
 app.use(cors({
