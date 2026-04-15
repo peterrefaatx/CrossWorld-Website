@@ -93,13 +93,15 @@ export default function Articles() {
 
     setUploading(true);
     try {
+      console.log('Uploading image:', file.name);
       const url = await api.upload.image(file);
+      console.log('Upload successful, URL:', url);
       // Cloudinary returns full URL, no need to prepend backend URL
       setForm({ ...form, image: url });
       toast.success('تم رفع الصورة بنجاح');
     } catch (error) {
-      toast.error('فشل رفع الصورة');
       console.error('Upload error:', error);
+      toast.error('فشل رفع الصورة: ' + (error.message || 'خطأ غير معروف'));
     }
     setUploading(false);
   };
