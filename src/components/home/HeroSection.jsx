@@ -141,11 +141,7 @@ export default function HeroSection() {
             </div>
 
             {/* Floating Card 1 */}
-            <motion.div 
-              animate={{ y: [0, -10, 0] }}
-              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -top-6 -right-6 sm:-right-12 bg-card p-4 rounded-2xl shadow-xl shadow-black/5 border border-border flex items-center gap-3 z-20"
-            >
+            <div className="absolute -top-6 -right-6 sm:-right-12 bg-card p-4 rounded-2xl shadow-xl shadow-black/5 border border-border flex items-center gap-3 z-20 animate-float">
               <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center shrink-0">
                 <CheckCircle2 className="w-5 h-5 text-green-600" />
               </div>
@@ -153,14 +149,10 @@ export default function HeroSection() {
                 <p className="text-sm font-bold text-primary">نسبة نجاح 98%</p>
                 <p className="text-xs text-muted-foreground">لطلبات الإقامة</p>
               </div>
-            </motion.div>
+            </div>
 
             {/* Floating Card 2 */}
-            <motion.div 
-              animate={{ y: [0, 10, 0] }}
-              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-              className="absolute top-1/3 -left-6 sm:-left-12 bg-card p-4 rounded-2xl shadow-xl shadow-black/5 border border-border flex items-center gap-3 z-20"
-            >
+            <div className="absolute top-1/3 -left-6 sm:-left-12 bg-card p-4 rounded-2xl shadow-xl shadow-black/5 border border-border flex items-center gap-3 z-20 animate-float-delayed">
               <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center shrink-0">
                 <ShieldCheck className="w-5 h-5 text-blue-600" />
               </div>
@@ -168,7 +160,7 @@ export default function HeroSection() {
                 <p className="text-sm font-bold text-primary">معتمد قانونياً</p>
                 <p className="text-xs text-muted-foreground">خبراء هجرة معتمدون</p>
               </div>
-            </motion.div>
+            </div>
 
           </motion.div>
         </div>
