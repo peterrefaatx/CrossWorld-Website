@@ -88,7 +88,7 @@ export default function HeroSection() {
             
             {/* Trust Metrics */}
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-8 pt-6 border-t border-border/50">
-              <div className="flex -space-x-1.5">
+              <div className="flex -space-x-3">
                 {[1, 2, 3, 4].map((i) => (
                   <div key={i} className="w-10 h-10 rounded-full border-2 border-background overflow-hidden relative bg-muted">
                     <img 
@@ -98,7 +98,7 @@ export default function HeroSection() {
                     />
                   </div>
                 ))}
-                <div className="w-10 h-10 rounded-full border-2 border-background bg-accent flex items-center justify-center text-[10px] font-bold text-white z-10">
+                <div className="w-10 h-10 rounded-full border-2 border-background bg-accent flex items-center justify-center text-[10px] font-bold text-white">
                   99+
                 </div>
               </div>
