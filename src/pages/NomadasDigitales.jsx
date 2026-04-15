@@ -262,7 +262,7 @@ export default function NomadasDigitales() {
                       <div className="font-cairo text-4xl font-bold text-primary mb-2">30-45%</div>
                       <p className="text-xs text-muted-foreground leading-relaxed">ضريبة تصاعدية على الدخل العالمي + ضريبة ثروة + نموذج 720</p>
                     </div>
-                    <div className="bg-gradient-to-br from-primary to-primary/80 rounded-2xl p-6">
+                    <div className="bg-gradient-to-br from-[#1a1d29] to-[#1a1d29]/80 rounded-2xl p-6">
                       <span className="text-[10px] font-bold uppercase text-accent block mb-3">قانون بيكهام (DNV)</span>
                       <div className="font-cairo text-4xl font-bold text-white mb-2">24%</div>
                       <p className="text-xs text-white/50 leading-relaxed">ضريبة ثابتة، إعفاء من الثروة، لا نموذج 720، مضمون 6 سنوات</p>
@@ -343,5 +343,6 @@ export default function NomadasDigitales() {
     </div>
   );
 }
+
 
 

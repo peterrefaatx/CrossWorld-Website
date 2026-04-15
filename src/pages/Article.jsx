@@ -121,7 +121,7 @@ export default function Article() {
             className="space-y-5 lg:sticky lg:top-24 self-start hidden lg:block"
           >
             {/* CTA Card - احجز استشارتك */}
-            <div className="bg-gradient-to-br from-primary to-primary/80 rounded-2xl p-7">
+            <div className="bg-gradient-to-br from-[#1a1d29] to-[#1a1d29]/80 rounded-2xl p-7">
               <h3 className="font-changa text-base font-bold text-white mb-3 pb-3 border-b border-white/10">احجز استشارتك</h3>
               <p className="text-sm text-white/50 leading-relaxed mb-5">فريقنا جاهز لمراجعة ملفك وتحديد فرص نجاحك مجاناً.</p>
               <Link to="/contact" className="block w-full text-center py-3 bg-accent text-white text-sm font-semibold rounded-xl hover:bg-accent/90 transition mb-2">
@@ -163,6 +163,7 @@ export default function Article() {
     </div>
   );
 }
+
 
 
 
