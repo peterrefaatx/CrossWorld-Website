@@ -91,13 +91,10 @@ export default function ServicesSection() {
   );
 
   return (
-    <section dir="rtl" id="services" className="py-20 bg-background">
+    <section dir="rtl" id="services" className="py-12 bg-background">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <span className="inline-block px-4 py-1.5 bg-accent/10 text-accent text-sm font-semibold rounded-full mb-4">
-            خدماتنا
-          </span>
           <h2 className="font-changa text-4xl lg:text-5xl font-bold text-primary mb-4">
             حلول متكاملة للإقامة في إسبانيا
           </h2>

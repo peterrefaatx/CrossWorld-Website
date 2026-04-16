@@ -85,7 +85,7 @@ export default function Navbar() {
 
             {/* Desktop Nav - Centered */}
             <div className="hidden lg:flex flex-1 justify-center">
-              <ul className="flex items-center gap-1 bg-card/60 backdrop-blur-md border border-border rounded-full px-2 py-1.5 shadow-inner">
+              <ul className="flex items-center gap-1">
               {navLinks.map((link) =>
                 link.megaMenu ? (
                   <li key={link.label} className="relative">

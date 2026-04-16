@@ -24,7 +24,6 @@ export default function TestimonialsSection() {
     <section dir="rtl" className="py-12 lg:py-16 bg-background">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <SectionHeader
-          tag="آراء عملائنا"
           title="ماذا يقولون عنا"
           description="أكثر من 200 عميل وثقوا بنا رحلتهم نحو الإقامة في إسبانيا."
           center
