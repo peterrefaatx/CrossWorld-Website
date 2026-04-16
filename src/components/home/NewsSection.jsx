@@ -97,7 +97,7 @@ export default function NewsSection() {
   // Show loading state
   if (loading) {
     return (
-      <section dir="rtl" className="py-20 bg-card" id="news">
+      <section dir="rtl" className="py-20 bg-background" id="news">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="text-center py-12">
             <div className="inline-block w-8 h-8 border-4 border-accent border-t-transparent rounded-full animate-spin"></div>
@@ -111,7 +111,7 @@ export default function NewsSection() {
   // Show error state
   if (error) {
     return (
-      <section dir="rtl" className="py-20 bg-card" id="news">
+      <section dir="rtl" className="py-20 bg-background" id="news">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="text-center py-12">
             <p className="text-sm text-red-500">حدث خطأ في تحميل الأخبار: {error}</p>
@@ -128,7 +128,7 @@ export default function NewsSection() {
   }
 
   return (
-    <section dir="rtl" className="py-20 bg-card" id="news">
+    <section dir="rtl" className="py-20 bg-background" id="news">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         {/* Section Header */}
         <div className="text-center mb-16">

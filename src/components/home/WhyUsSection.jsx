@@ -43,7 +43,7 @@ export default function WhyUsSection() {
   }, [api]);
 
   return (
-    <section dir="rtl" className="py-20 bg-secondary/30">
+    <section dir="rtl" className="py-20 bg-background">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         {/* Section Header */}
         <div className="text-center mb-16">

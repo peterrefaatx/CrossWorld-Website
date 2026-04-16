@@ -21,7 +21,7 @@ export default function TestimonialsSection() {
   if (!testimonials.length) return null;
 
   return (
-    <section dir="rtl" className="py-12 lg:py-16 bg-secondary/50">
+    <section dir="rtl" className="py-12 lg:py-16 bg-background">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <SectionHeader
           tag="آراء عملائنا"
