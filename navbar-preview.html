@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navbar Design Preview</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0f0f12;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .preview-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      color: #fff;
+      font-size: 24px;
+      margin: 40px 0 20px;
+      border-bottom: 2px solid #e67e22;
+      padding-bottom: 10px;
+    }
+
+    .navbar-preview {
+      background: #1a1d29;
+      padding: 40px 20px;
+      margin-bottom: 40px;
+      border-radius: 12px;
+    }
+
+    .navbar-preview h3 {
+      color: #fff;
+      margin-bottom: 20px;
+      font-size: 16px;
+      color: #888;
+    }
+
+    /* Navbar 1: Minimal Glassmorphism */
+    .navbar-1 {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 20px 0;
+    }
+
+    .navbar-1 .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+    }
+
+    .navbar-1 .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .navbar-1 .menu {
+      display: flex;
+      gap: 30px;
+    }
+
+    .navbar-1 .menu a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      padding: 10px 20px;
+      border-radius: 20px;
+      transition: all 0.3s;
+    }
+
+    .navbar-1 .menu a:hover {
+      background: rgba(230, 126, 34, 0.2);
+      color: #e67e22;
+    }
+
+    .navbar-1 .cta {
+      background: #e67e22;
+      color: #fff;
+      padding: 12px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+
+    .navbar-1 .cta:hover {
+      background: #d35400;
+      transform: translateY(-2px);
+    }
+
+    /* Navbar 2: Centered Container */
+    .navbar-2 {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(20, 20, 25, 0.95);
+      backdrop-filter: blur(20px);
+      border-radius: 0 0 20px 20px;
+      padding: 15px 0;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .navbar-2 .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 30px;
+    }
+
+    .navbar-2 .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .navbar-2 .menu {
+      display: flex;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 8px;
+      border-radius: 30px;
+    }
+
+    .navbar-2 .menu a {
+      color: #aaa;
+      text-decoration: none;
+      font-size: 14px;
+      padding: 10px 20px;
+      border-radius: 20px;
+      transition: all 0.3s;
+    }
+
+    .navbar-2 .menu a:hover, .navbar-2 .menu a.active {
+      color: #e67e22;
+      background: rgba(230, 126, 34, 0.1);
+    }
+
+    .navbar-2 .cta {
+      background: #e67e22;
+      color: #fff;
+      padding: 12px 25px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+
+    .navbar-2 .cta:hover {
+      background: #d35400;
+      transform: translateY(-2px);
+    }
+
+    /* Navbar 3: Floating Pill */
+    .navbar-3 {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      background: rgba(20, 20, 25, 0.95);
+      backdrop-filter: blur(20px);
+      padding: 15px 40px;
+      border-radius: 50px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .navbar-3 .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .navbar-3 .logo {
+      font-size: 20px;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .navbar-3 .menu {
+      display: flex;
+      gap: 20px;
+    }
+
+    .navbar-3 .menu a {
+      color: #aaa;
+      text-decoration: none;
+      font-size: 13px;
+      padding: 8px 15px;
+      border-radius: 20px;
+      transition: all 0.3s;
+    }
+
+    .navbar-3 .menu a:hover, .navbar-3 .menu a.active {
+      color: #e67e22;
+      background: rgba(230, 126, 34, 0.1);
+    }
+
+    .navbar-3 .cta {
+      background: #e67e22;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 13px;
+      transition: all 0.3s;
+    }
+
+    .navbar-3 .cta:hover {
+      background: #d35400;
+      transform: translateY(-2px);
+    }
+
+    /* Navbar 4: Split Layout */
+    .navbar-4 {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(20, 20, 25, 0.95);
+      backdrop-filter: blur(20px);
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .navbar-4 .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 40px;
+    }
+
+    .navbar-4 .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .navbar-4 .menu {
+      display: flex;
+      gap: 40px;
+    }
+
+    .navbar-4 .menu a {
+      color: #aaa;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+
+    .navbar-4 .menu a:hover, .navbar-4 .menu a.active {
+      color: #e67e22;
+    }
+
+    .navbar-4 .cta-container {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .navbar-4 .cta {
+      background: #e67e22;
+      color: #fff;
+      padding: 12px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+
+    .navbar-4 .cta:hover {
+      background: #d35400;
+      transform: translateY(-2px);
+    }
+
+    .navbar-4 .whatsapp {
+      color: #25D366;
+      font-size: 20px;
+      transition: all 0.3s;
+    }
+
+    .navbar-4 .whatsapp:hover {
+      transform: scale(1.1);
+    }
+
+    /* Navbar 5: Gradient */
+    .navbar-5 {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: linear-gradient(135deg, #1a1d29 0%, #1f2230 100%);
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(230, 126, 34, 0.2);
+    }
+
+    .navbar-5 .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 30px;
+    }
+
+    .navbar-5 .logo {
+      font-size: 24px;
+      font-weight: bold;
+      background: linear-gradient(135deg, #e67e22, #f39c12);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .navbar-5 .menu {
+      display: flex;
+      gap: 30px;
+    }
+
+    .navbar-5 .menu a {
+      color: #aaa;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+
+    .navbar-5 .menu a:hover, .navbar-5 .menu a.active {
+      color: #e67e22;
+    }
+
+    .navbar-5 .cta {
+      background: linear-gradient(135deg, #e67e22, #f39c12);
+      color: #fff;
+      padding: 12px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+
+    .navbar-5 .cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(230, 126, 34, 0.4);
+    }
+
+    /* Navbar 6: Bordered Container */
+    .navbar-6 {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(20, 20, 25, 0.98);
+      backdrop-filter: blur(20px);
+      padding: 15px 0;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      margin: 10px;
+    }
+
+    .navbar-6 .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 30px;
+    }
+
+    .navbar-6 .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .navbar-6 .menu {
+      display: flex;
+      gap: 15px;
+    }
+
+    .navbar-6 .menu a {
+      color: #aaa;
+      text-decoration: none;
+      font-size: 14px;
+      padding: 10px 20px;
+      border-radius: 20px;
+      transition: all 0.3s;
+    }
+
+    .navbar-6 .menu a:hover, .navbar-6 .menu a.active {
+      color: #e67e22;
+      background: rgba(230, 126, 34, 0.1);
+      border: 1px solid rgba(230, 126, 34, 0.3);
+    }
+
+    .navbar-6 .cta {
+      background: #e67e22;
+      color: #fff;
+      padding: 12px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: all 0.3s;
+      border: 2px solid #e67e22;
+    }
+
+    .navbar-6 .cta:hover {
+      background: transparent;
+      color: #e67e22;
+      transform: translateY(-2px);
+    }
+
+    /* Content for demo */
+    .content {
+      margin-top: 100px;
+      padding: 40px 20px;
+      color: #aaa;
+      line-height: 1.6;
+    }
+
+    .content h2 {
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    .content p {
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-container">
+    <h1 class="section-title">Navbar Design Preview</h1>
+
+    <!-- Navbar 1: Minimal Glassmorphism -->
+    <div class="navbar-preview">
+      <h3>1. Minimal Glassmorphism</h3>
+      <div class="navbar-1">
+        <div class="container">
+          <div class="logo">CrossWorld</div>
+          <div class="menu">
+            <a href="#">الرئيسية</a>
+            <a href="#">من نحن</a>
+            <a href="#">خدماتنا</a>
+            <a href="#">تواصل معنا</a>
+          </div>
+          <a href="#" class="cta">استشارة مجانية</a>
+        </div>
+      </div>
+      <div class="content">
+        <h2>Minimal Glassmorphism</h2>
+        <p>Transparent bar with blur effect. Clean and modern look.</p>
+      </div>
+    </div>
+
+    <!-- Navbar 2: Centered Container -->
+    <div class="navbar-preview">
+      <h3>2. Centered Container (Current Style Improved)</h3>
+      <div class="navbar-2">
+        <div class="container">
+          <div class="logo">CrossWorld</div>
+          <div class="menu">
+            <a href="#">الرئيسية</a>
+            <a href="#">من نحن</a>
+            <a href="#" class="active">خدماتنا</a>
+            <a href="#">تواصل معنا</a>
+          </div>
+          <a href="#" class="cta">استشارة مجانية</a>
+        </div>
+      </div>
+      <div class="content">
+        <h2>Centered Container</h2>
+        <p>Refined version of your current style with better spacing.</p>
+      </div>
+    </div>
+
+    <!-- Navbar 3: Floating Pill -->
+    <div class="navbar-preview">
+      <h3>3. Floating Pill</h3>
+      <div class="navbar-3">
+        <div class="container">
+          <div class="logo">CrossWorld</div>
+          <div class="menu">
+            <a href="#">الرئيسية</a>
+            <a href="#">من نحن</a>
+            <a href="#">خدماتنا</a>
+            <a href="#">تواصل معنا</a>
+          </div>
+          <a href="#" class="cta">استشارة مجانية</a>
+        </div>
+      </div>
+      <div class="content">
+        <h2>Floating Pill</h2>
+        <p>Compact pill shape floating at top. Modern app-like feel.</p>
+      </div>
+    </div>
+
+    <!-- Navbar 4: Split Layout -->
+    <div class="navbar-preview">
+      <h3>4. Split Layout</h3>
+      <div class="navbar-4">
+        <div class="container">
+          <div class="logo">CrossWorld</div>
+          <div class="menu">
+            <a href="#">الرئيسية</a>
+            <a href="#">من نحن</a>
+            <a href="#">خدماتنا</a>
+            <a href="#">تواصل معنا</a>
+          </div>
+          <div class="cta-container">
+            <a href="#" class="whatsapp">💬</a>
+            <a href="#" class="cta">استشارة مجانية</a>
+          </div>
+        </div>
+      </div>
+      <div class="content">
+        <h2>Split Layout</h2>
+        <p>Logo on left, menu center, CTA on right. Balanced look.</p>
+      </div>
+    </div>
+
+    <!-- Navbar 5: Gradient -->
+    <div class="navbar-preview">
+      <h3>5. Gradient</h3>
+      <div class="navbar-5">
+        <div class="container">
+          <div class="logo">CrossWorld</div>
+          <div class="menu">
+            <a href="#">الرئيسية</a>
+            <a href="#">من نحن</a>
+            <a href="#">خدماتنا</a>
+            <a href="#">تواصل معنا</a>
+          </div>
+          <a href="#" class="cta">استشارة مجانية</a>
+        </div>
+      </div>
+      <div class="content">
+        <h2>Gradient</h2>
+        <p>Subtle gradient background. Modern and vibrant.</p>
+      </div>
+    </div>
+
+    <!-- Navbar 6: Bordered Container -->
+    <div class="navbar-preview">
+      <h3>6. Bordered Container</h3>
+      <div class="navbar-6">
+        <div class="container">
+          <div class="logo">CrossWorld</div>
+          <div class="menu">
+            <a href="#">الرئيسية</a>
+            <a href="#">من نحن</a>
+            <a href="#">خدماتنا</a>
+            <a href="#">تواصل معنا</a>
+          </div>
+          <a href="#" class="cta">استشارة مجانية</a>
+        </div>
+      </div>
+      <div class="content">
+        <h2>Bordered Container</h2>
+        <p>Thick border around navbar. Bold and confident look.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
