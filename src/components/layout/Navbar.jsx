@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, ChevronDown, MessageCircle } from "lucide-react";
+import { Menu, X, ChevronDown, MessageCircle, ArrowLeft } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Logo from "../Logo";
 
@@ -9,12 +9,27 @@ const navLinks = [
   { label: "من نحن", path: "/about" },
   {
     label: "خدماتنا",
-    children: [
-      { label: "تأشيرة الرحل الرقميين", path: "/nomadas-digitales" },
-      { label: "تأشيرة الإقامة غير الربحية", path: "/non-lucrativa" },
-      { label: "إقامة Arraigo Sociolaboral", path: "/arraigo-sociolaboral" },
-      { label: "التسوية الاستثنائية", path: "/regularizacion-excepcional" },
-      { label: "قريباً — خدمات أخرى", path: "#", disabled: true },
+    megaMenu: [
+      { 
+        label: "تأشيرة الرحل الرقميين", 
+        path: "/nomadas-digitales",
+        desc: "للعاملين عن بُعد والمستقلين — إقامة قانونية في إسبانيا"
+      },
+      { 
+        label: "تأشيرة الإقامة غير الربحية", 
+        path: "/non-lucrativa",
+        desc: "للمقيمين بدخل ثابت من خارج إسبانيا دون الحاجة للعمل"
+      },
+      { 
+        label: "إقامة Arraigo Sociolaboral", 
+        path: "/arraigo-sociolaboral",
+        desc: "تسوية الوضع القانوني من خلال عقد عمل واندماج اجتماعي"
+      },
+      { 
+        label: "التسوية الاستثنائية", 
+        path: "/regularizacion-excepcional",
+        desc: "فرصة محدودة لتقنين الأوضاع — شروط مبسطة ومعالجة سريعة"
+      },
     ],
   },
   { label: "تواصل معنا", path: "/contact" },
@@ -71,7 +86,7 @@ export default function Navbar() {
             {/* Desktop Nav */}
             <ul className="hidden lg:flex items-center gap-1 bg-card/60 backdrop-blur-md border border-border rounded-full px-2 py-1.5 shadow-inner">
               {navLinks.map((link) =>
-                link.children ? (
+                link.megaMenu ? (
                   <li key={link.label} className="relative">
                     <button
                       onClick={() => setDropdownOpen(!dropdownOpen)}
@@ -86,31 +101,33 @@ export default function Navbar() {
                     </button>
                     <AnimatePresence>
                       {dropdownOpen && (
-                        <motion.ul
+                        <motion.div
                           initial={{ opacity: 0, y: 10, scale: 0.95 }}
                           animate={{ opacity: 1, y: 0, scale: 1 }}
                           exit={{ opacity: 0, y: 10, scale: 0.95 }}
                           transition={{ duration: 0.2, ease: "easeOut" }}
-                          className="absolute top-[calc(100%+12px)] right-0 w-64 bg-card/95 backdrop-blur-2xl rounded-2xl shadow-2xl shadow-black/20 border border-border overflow-hidden py-3"
+                          className="absolute top-[calc(100%+12px)] right-0 w-[600px] bg-card/95 backdrop-blur-2xl rounded-2xl shadow-2xl shadow-black/20 border border-border overflow-hidden p-4"
                         >
-                          {link.children.map((child) => (
-                            <li key={child.label}>
-                              {child.disabled ? (
-                                <span className="block px-6 py-3 text-sm text-muted-foreground/40 font-medium">
-                                  {child.label}
-                                </span>
-                              ) : (
-                                <Link
-                                  to={child.path}
-                                  className="block px-6 py-3 text-sm font-medium text-foreground/70 hover:text-accent hover:bg-accent/5 hover:pl-8 transition-all duration-300 relative group"
-                                >
-                                  <span className="absolute right-3 top-1/2 -translate-y-1/2 w-1 h-1 bg-accent rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
-                                  {child.label}
-                                </Link>
-                              )}
-                            </li>
-                          ))}
-                        </motion.ul>
+                          <div className="grid grid-cols-2 gap-3">
+                            {link.megaMenu.map((item) => (
+                              <Link
+                                key={item.label}
+                                to={item.path}
+                                className="group p-4 rounded-xl hover:bg-accent/5 border border-transparent hover:border-accent/20 transition-all duration-300"
+                              >
+                                <div className="flex items-start justify-between gap-3 mb-2">
+                                  <h3 className="font-changa text-base font-bold text-primary group-hover:text-accent transition-colors">
+                                    {item.label}
+                                  </h3>
+                                  <ArrowLeft className="w-4 h-4 text-muted-foreground group-hover:text-accent group-hover:-translate-x-1 transition-all flex-shrink-0 mt-1" />
+                                </div>
+                                <p className="text-xs text-muted-foreground leading-relaxed">
+                                  {item.desc}
+                                </p>
+                              </Link>
+                            ))}
+                          </div>
+                        </motion.div>
                       )}
                     </AnimatePresence>
                   </li>
@@ -186,24 +203,20 @@ export default function Navbar() {
               <div className="flex-1 overflow-y-auto px-6 pb-6">
                 <ul className="space-y-2 mt-4">
                   {navLinks.map((link) =>
-                    link.children ? (
+                    link.megaMenu ? (
                       <li key={link.label} className="pt-4 border-t border-border mt-4">
                         <span className="block mb-4 text-xs font-bold text-muted-foreground uppercase tracking-widest pl-4">
                           {link.label}
                         </span>
                         <div className="space-y-1">
-                          {link.children.map((child) => (
+                          {link.megaMenu.map((item) => (
                             <Link
-                              key={child.label}
-                              to={child.disabled ? "#" : child.path}
-                              onClick={child.disabled ? undefined : () => setMobileOpen(false)}
-                              className={`block px-4 py-3 text-sm font-semibold rounded-2xl transition-all ${
-                                child.disabled
-                                  ? "text-muted-foreground/50"
-                                  : "text-foreground/70 hover:text-accent hover:bg-accent/5"
-                              }`}
+                              key={item.label}
+                              to={item.path}
+                              onClick={() => setMobileOpen(false)}
+                              className="block px-4 py-3 text-sm font-semibold rounded-2xl transition-all text-foreground/70 hover:text-accent hover:bg-accent/5"
                             >
-                              {child.label}
+                              {item.label}
                             </Link>
                           ))}
                         </div>
