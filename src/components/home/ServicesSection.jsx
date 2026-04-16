@@ -58,20 +58,20 @@ export default function ServicesSection() {
   const ServiceCard = ({ s }) => (
     <Link
       to={s.active ? s.path : "#"}
-      className={`group relative card-glass rounded-2xl overflow-hidden h-full ${
+      className={`group relative bg-card rounded-xl border border-border/50 overflow-hidden transition-all duration-300 hover:shadow-xl hover:border-accent/30 hover:-translate-y-1 h-full ${
         !s.active ? "opacity-50 pointer-events-none" : ""
       }`}
     >
       {s.image && (
-        <div className="relative h-48 overflow-hidden">
+        <div className="relative h-48 overflow-hidden bg-secondary">
           <img
             src={s.image}
             alt={s.title}
-            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
           <div className="absolute top-4 right-4">
-            <span className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-br from-accent to-orange-600 text-white font-bold text-sm shadow-lg shadow-accent/30">
+            <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-accent text-white font-bold text-sm shadow-lg">
               {s.num}
             </span>
           </div>
@@ -86,7 +86,7 @@ export default function ServicesSection() {
           {s.desc}
         </p>
         {s.active && (
-          <span className="inline-flex items-center gap-2 text-sm font-semibold text-accent group-hover:gap-3 transition-all">
+          <span className="inline-flex items-center gap-2 text-sm font-semibold text-accent">
             اعرف أكثر
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
           </span>
@@ -96,13 +96,10 @@ export default function ServicesSection() {
   );
 
   return (
-    <section dir="rtl" id="services" className="relative py-20 bg-background overflow-hidden">
-      {/* Subtle gradient orb */}
-      <div className="absolute top-0 left-1/2 w-[600px] h-[600px] bg-accent/5 rounded-full blur-[120px] opacity-50 pointer-events-none" />
-      
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
+    <section dir="rtl" id="services" className="py-20 bg-card">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12">
         {/* Section Header */}
-        <div className="text-center mb-16 reveal">
+        <div className="text-center mb-16">
           <span className="inline-block px-4 py-1.5 bg-accent/10 text-accent text-sm font-semibold rounded-full mb-4">
             خدماتنا
           </span>
@@ -151,9 +148,11 @@ export default function ServicesSection() {
         </div>
 
         {/* Desktop Grid */}
-        <div className="hidden md:grid grid-cols-2 lg:grid-cols-4 gap-6 reveal-stagger">
+        <div className="hidden md:grid grid-cols-2 lg:grid-cols-4 gap-6">
           {services.map((s, i) => (
-            <ServiceCard key={i} s={s} />
+            <ScrollReveal key={i} delay={i * 0.1}>
+              <ServiceCard s={s} />
+            </ScrollReveal>
           ))}
         </div>
       </div>

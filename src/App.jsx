@@ -6,7 +6,6 @@ import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import ScrollToTop from './components/ScrollToTop';
-import { useScrollReveal } from './hooks/useScrollReveal';
 import Layout from './components/layout/Layout';
 import Home from './pages/Home';
 import About from './pages/About';
@@ -26,9 +25,6 @@ import Login from './pages/admin/Login';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth } = useAuth();
-  
-  // Initialize scroll reveal animations
-  useScrollReveal();
 
   // Show loading spinner while checking auth
   if (isLoadingAuth) {

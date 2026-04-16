@@ -40,10 +40,9 @@ export default function HeroSection() {
 
   return (
     <section dir="rtl" className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-background">
-      {/* Animated Gradient Orbs */}
-      <div className="gradient-orb orb-1" />
-      <div className="gradient-orb orb-2" />
-      <div className="gradient-orb orb-3" />
+      {/* Background Decor Elements */}
+      <div className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] bg-accent/5 rounded-full blur-[100px] opacity-70 pointer-events-none" />
+      <div className="absolute top-[20%] left-[-10%] w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
       
       {/* Background Mesh */}
       <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] bg-[length:32px_32px] opacity-[0.03] pointer-events-none" />
@@ -51,7 +50,7 @@ export default function HeroSection() {
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 flex flex-col lg:flex-row items-center gap-16">
         
         {/* Text Content */}
-        <div className="flex-1 text-center lg:text-right reveal">
+        <div className="flex-1 text-center lg:text-right">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -70,8 +69,9 @@ export default function HeroSection() {
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-14">
               <Link
                 to="/contact"
-                className="w-full sm:w-auto btn-premium flex items-center justify-center gap-3"
+                className="w-full sm:w-auto group relative flex items-center justify-center gap-3 px-8 py-4 bg-accent text-white text-base font-bold rounded-full overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:shadow-accent/30 transition-all duration-300 hover:-translate-y-1"
               >
+                <div className="absolute inset-0 bg-accent/80 translate-y-[100%] group-hover:translate-y-[0%] transition-transform duration-300 ease-out" />
                 <span className="relative z-10 flex items-center gap-2">
                   ابدأ رحلتك معنا
                   <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
@@ -80,7 +80,7 @@ export default function HeroSection() {
               
               <a
                 href="#services"
-                className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-4 text-base font-bold text-foreground/80 hover:text-foreground bg-secondary hover:bg-secondary/80 rounded-full transition-all hover:scale-105"
+                className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-4 text-base font-bold text-foreground/80 hover:text-foreground bg-secondary hover:bg-secondary/80 rounded-full transition-colors"
               >
                 استعرض خدماتنا
               </a>
@@ -113,7 +113,7 @@ export default function HeroSection() {
         </div>
 
         {/* Visual Content / Images */}
-        <div className="flex-1 relative w-full max-w-lg lg:max-w-none mx-auto reveal">
+        <div className="flex-1 relative w-full max-w-lg lg:max-w-none mx-auto">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -132,7 +132,7 @@ export default function HeroSection() {
               
               {/* Bottom Card Inside Image */}
               <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
-                <div className="card-glass p-5 rounded-2xl flex items-center gap-4">
+                <div className="bg-card/80 backdrop-blur-md border border-border p-5 rounded-2xl flex items-center gap-4">
                   <div className="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center shrink-0">
                     <Earth className="w-6 h-6 text-accent" />
                   </div>
@@ -145,7 +145,7 @@ export default function HeroSection() {
             </div>
 
             {/* Floating Card 1 */}
-            <div className="absolute -top-6 -right-6 sm:-right-12 card-glass p-4 rounded-2xl flex items-center gap-3 z-20 animate-float">
+            <div className="absolute -top-6 -right-6 sm:-right-12 bg-card p-4 rounded-2xl shadow-xl shadow-black/5 border border-border flex items-center gap-3 z-20 animate-float">
               <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center shrink-0">
                 <CheckCircle2 className="w-5 h-5 text-green-600" />
               </div>
@@ -156,7 +156,7 @@ export default function HeroSection() {
             </div>
 
             {/* Floating Card 2 */}
-            <div className="absolute top-1/3 -left-6 sm:-left-12 card-glass p-4 rounded-2xl flex items-center gap-3 z-20 animate-float-delayed">
+            <div className="absolute top-1/3 -left-6 sm:-left-12 bg-card p-4 rounded-2xl shadow-xl shadow-black/5 border border-border flex items-center gap-3 z-20 animate-float-delayed">
               <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center shrink-0">
                 <ShieldCheck className="w-5 h-5 text-blue-600" />
               </div>
