@@ -28,7 +28,7 @@ export default function About() {
             className="max-w-3xl"
           >
             <h1 className="font-changa text-5xl sm:text-6xl lg:text-7xl font-extrabold text-primary leading-[1.1] mb-8">
-              من نحن
+              نحن CrossWorld
             </h1>
             <p className="text-lg lg:text-xl text-muted-foreground max-w-xl leading-relaxed">
               فريق متخصص في قانون الهجرة الإسبانية، نعمل من مدريد لمساعدة العرب والمسلمين على الاستقرار في إسبانيا بشكل قانوني وآمن.
