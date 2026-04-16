@@ -70,11 +70,6 @@ export default function ServicesSection() {
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-          <div className="absolute top-4 right-4">
-            <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-accent text-white font-bold text-sm shadow-lg">
-              {s.num}
-            </span>
-          </div>
         </div>
       )}
 
