@@ -52,11 +52,11 @@ export default function ProcessSection() {
             <CarouselContent className="-mr-4">
               {steps.map((step, i) => (
                 <CarouselItem key={i} className="pr-4 basis-[85%]">
-                  <div className="group bg-card rounded-xl border border-border p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 h-full">
-                    <div className="mb-4">
-                      <span className="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-accent/10 text-accent font-bold text-lg">
+                  <div className="group text-center h-full">
+                    <div className="flex justify-center mb-4">
+                      <div className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center text-accent font-bold text-xl group-hover:bg-accent group-hover:text-white transition-all duration-300">
                         {step.num}
-                      </span>
+                      </div>
                     </div>
                     <h3 className="font-changa text-xl font-bold text-primary mb-3">
                       {step.title}
@@ -87,14 +87,14 @@ export default function ProcessSection() {
         </div>
 
         {/* Desktop Grid */}
-        <div className="hidden sm:grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="hidden sm:grid grid-cols-2 lg:grid-cols-4 gap-8">
           {steps.map((step, i) => (
             <ScrollReveal key={i} delay={i * 0.1}>
-              <div className="group bg-card rounded-xl border border-border p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 h-full">
-                <div className="mb-4">
-                  <span className="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-accent/10 text-accent font-bold text-lg">
+              <div className="group text-center">
+                <div className="flex justify-center mb-4">
+                  <div className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center text-accent font-bold text-xl group-hover:bg-accent group-hover:text-white transition-all duration-300">
                     {step.num}
-                  </span>
+                  </div>
                 </div>
                 <h3 className="font-changa text-xl font-bold text-primary mb-3">
                   {step.title}

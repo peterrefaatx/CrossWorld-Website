@@ -69,9 +69,9 @@ export default function WhyUsSection() {
             <CarouselContent className="-mr-4">
               {reasons.map((r, i) => (
                 <CarouselItem key={i} className="pr-4 basis-[85%]">
-                  <div className="group bg-card rounded-xl border border-border p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 h-full">
-                    <div className="flex items-start gap-4 mb-4">
-                      <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center text-accent">
+                  <div className="group text-center h-full">
+                    <div className="flex justify-center mb-4">
+                      <div className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white transition-all duration-300">
                         {r.icon}
                       </div>
                     </div>
@@ -104,12 +104,12 @@ export default function WhyUsSection() {
         </div>
 
         {/* Desktop Grid */}
-        <div className="hidden md:grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="hidden md:grid grid-cols-2 lg:grid-cols-4 gap-8">
           {reasons.map((r, i) => (
             <ScrollReveal key={i} delay={i * 0.1}>
-              <div className="group bg-card rounded-xl border border-border p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 h-full">
-                <div className="flex items-start gap-4 mb-4">
-                  <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center text-accent">
+              <div className="group text-center">
+                <div className="flex justify-center mb-4">
+                  <div className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white transition-all duration-300">
                     {r.icon}
                   </div>
                 </div>

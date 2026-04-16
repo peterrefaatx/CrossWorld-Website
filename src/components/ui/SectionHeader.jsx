@@ -14,7 +14,7 @@ export default function SectionHeader({ tag, title, description, center = false 
           {title}
         </h2>
         {description && (
-          <p className="mt-3 text-muted-foreground text-base lg:text-lg max-w-xl leading-relaxed">
+          <p className={`mt-3 text-muted-foreground text-base lg:text-lg max-w-xl leading-relaxed ${center ? "mx-auto" : ""}`}>
             {description}
           </p>
         )}
