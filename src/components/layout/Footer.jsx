@@ -4,7 +4,7 @@ import Logo from "../Logo"; // Assuming Logo works well in dark context if not w
 
 export default function Footer() {
   return (
-    <footer dir="rtl" className="relative bg-background text-white overflow-hidden pt-20 pb-8 border-t border-border/50">
+    <footer dir="rtl" className="relative bg-secondary/20 text-white overflow-hidden pt-20 pb-8 border-t border-border/50">
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
         <div className="grid grid-cols-1 md:grid-cols-[1.5fr_1fr_1fr_1fr] gap-12 lg:gap-8 mb-20">
 
