@@ -36,26 +36,24 @@
       padding: 40px 20px;
       margin-bottom: 40px;
       border-radius: 12px;
+      position: relative;
+      min-height: 150px;
     }
 
     .navbar-preview h3 {
-      color: #fff;
-      margin-bottom: 20px;
-      font-size: 16px;
       color: #888;
+      font-size: 16px;
+      margin-bottom: 20px;
     }
 
     /* Navbar 1: Minimal Glassmorphism */
     .navbar-1 {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
+      position: relative;
       background: rgba(255, 255, 255, 0.05);
       backdrop-filter: blur(20px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       padding: 20px 0;
+      border-radius: 10px;
     }
 
     .navbar-1 .container {
@@ -104,16 +102,11 @@
 
     .navbar-1 .cta:hover {
       background: #d35400;
-      transform: translateY(-2px);
     }
 
     /* Navbar 2: Centered Container */
     .navbar-2 {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
+      position: relative;
       background: rgba(20, 20, 25, 0.95);
       backdrop-filter: blur(20px);
       border-radius: 0 0 20px 20px;
@@ -170,22 +163,19 @@
 
     .navbar-2 .cta:hover {
       background: #d35400;
-      transform: translateY(-2px);
     }
 
     /* Navbar 3: Floating Pill */
     .navbar-3 {
-      position: fixed;
-      top: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 100;
+      position: relative;
       background: rgba(20, 20, 25, 0.95);
       backdrop-filter: blur(20px);
       padding: 15px 40px;
       border-radius: 50px;
       box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
       border: 1px solid rgba(255, 255, 255, 0.1);
+      display: inline-block;
+      margin: 0 auto;
     }
 
     .navbar-3 .container {
@@ -233,16 +223,11 @@
 
     .navbar-3 .cta:hover {
       background: #d35400;
-      transform: translateY(-2px);
     }
 
     /* Navbar 4: Split Layout */
     .navbar-4 {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
+      position: relative;
       background: rgba(20, 20, 25, 0.95);
       backdrop-filter: blur(20px);
       padding: 20px 0;
@@ -299,7 +284,6 @@
 
     .navbar-4 .cta:hover {
       background: #d35400;
-      transform: translateY(-2px);
     }
 
     .navbar-4 .whatsapp {
@@ -308,17 +292,9 @@
       transition: all 0.3s;
     }
 
-    .navbar-4 .whatsapp:hover {
-      transform: scale(1.1);
-    }
-
     /* Navbar 5: Gradient */
     .navbar-5 {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
+      position: relative;
       background: linear-gradient(135deg, #1a1d29 0%, #1f2230 100%);
       padding: 20px 0;
       border-bottom: 1px solid rgba(230, 126, 34, 0.2);
@@ -370,23 +346,17 @@
     }
 
     .navbar-5 .cta:hover {
-      transform: translateY(-2px);
       box-shadow: 0 10px 30px rgba(230, 126, 34, 0.4);
     }
 
     /* Navbar 6: Bordered Container */
     .navbar-6 {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
+      position: relative;
       background: rgba(20, 20, 25, 0.98);
       backdrop-filter: blur(20px);
       padding: 15px 0;
       border: 2px solid rgba(255, 255, 255, 0.1);
       border-radius: 15px;
-      margin: 10px;
     }
 
     .navbar-6 .container {
@@ -438,24 +408,23 @@
     .navbar-6 .cta:hover {
       background: transparent;
       color: #e67e22;
-      transform: translateY(-2px);
     }
 
     /* Content for demo */
     .content {
-      margin-top: 100px;
-      padding: 40px 20px;
+      margin-top: 20px;
+      padding: 20px;
       color: #aaa;
       line-height: 1.6;
     }
 
     .content h2 {
       color: #fff;
-      margin-bottom: 20px;
+      margin-bottom: 10px;
     }
 
     .content p {
-      margin-bottom: 15px;
+      margin-bottom: 10px;
     }
   </style>
 </head>
