@@ -68,7 +68,7 @@ export default function Navbar() {
               : "bg-card/50 backdrop-blur-md border border-border/50 py-4 px-2"
           }`}
         >
-          <div className="flex items-center justify-between flex-row-reverse lg:flex-row">
+          <div className="flex items-center justify-between flex-row-reverse lg:flex-row lg:justify-center">
             {/* Hamburger - First in RTL mobile */}
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
@@ -79,7 +79,7 @@ export default function Navbar() {
             </button>
 
             {/* Brand */}
-            <div className="mr-4">
+            <div className="flex items-center mr-4">
               <Logo />
             </div>
 
