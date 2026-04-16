@@ -68,7 +68,7 @@ export default function Navbar() {
               : "bg-card/50 backdrop-blur-md border border-border/50 py-4 px-2"
           }`}
         >
-          <div className="flex items-center justify-between flex-row-reverse lg:flex-row lg:justify-center">
+          <div className="flex items-center justify-between flex-row-reverse lg:flex-row">
             {/* Hamburger - First in RTL mobile */}
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
@@ -83,8 +83,9 @@ export default function Navbar() {
               <Logo />
             </div>
 
-            {/* Desktop Nav */}
-            <ul className="hidden lg:flex items-center gap-1 bg-card/60 backdrop-blur-md border border-border rounded-full px-2 py-1.5 shadow-inner">
+            {/* Desktop Nav - Centered */}
+            <div className="hidden lg:flex flex-1 justify-center">
+              <ul className="flex items-center gap-1 bg-card/60 backdrop-blur-md border border-border rounded-full px-2 py-1.5 shadow-inner">
               {navLinks.map((link) =>
                 link.megaMenu ? (
                   <li key={link.label} className="relative">
@@ -147,6 +148,7 @@ export default function Navbar() {
                 )
               )}
             </ul>
+            </div>
 
             {/* CTA + Desktop spacing */}
             <div className="hidden lg:flex items-center gap-4">
