@@ -64,7 +64,9 @@ export default function Navbar() {
             </button>
 
             {/* Brand */}
-            <Logo />
+            <div className="mr-4">
+              <Logo />
+            </div>
 
             {/* Desktop Nav */}
             <ul className="hidden lg:flex items-center gap-1 bg-card/60 backdrop-blur-md border border-border rounded-full px-2 py-1.5 shadow-inner">
