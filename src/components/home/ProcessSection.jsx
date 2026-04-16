@@ -52,18 +52,18 @@ export default function ProcessSection() {
             <CarouselContent className="-mr-4">
               {steps.map((step, i) => (
                 <CarouselItem key={i} className="pr-4 basis-[85%]">
-                  <div className="group text-center h-full">
-                    <div className="flex justify-center mb-4">
-                      <div className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center text-accent font-bold text-xl group-hover:bg-accent group-hover:text-white transition-all duration-300">
-                        {step.num}
-                      </div>
+                  <div className="group relative overflow-hidden h-full p-6">
+                    <div className="absolute top-0 right-0 text-[120px] font-bold text-accent/5 leading-none select-none">
+                      {step.num}
                     </div>
-                    <h3 className="font-changa text-xl font-bold text-primary mb-3">
-                      {step.title}
-                    </h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
-                      {step.desc}
-                    </p>
+                    <div className="relative z-10">
+                      <h3 className="font-changa text-2xl font-bold text-primary mb-3">
+                        {step.title}
+                      </h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        {step.desc}
+                      </p>
+                    </div>
                   </div>
                 </CarouselItem>
               ))}
@@ -90,18 +90,18 @@ export default function ProcessSection() {
         <div className="hidden sm:grid grid-cols-2 lg:grid-cols-4 gap-8">
           {steps.map((step, i) => (
             <ScrollReveal key={i} delay={i * 0.1}>
-              <div className="group text-center">
-                <div className="flex justify-center mb-4">
-                  <div className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center text-accent font-bold text-xl group-hover:bg-accent group-hover:text-white transition-all duration-300">
-                    {step.num}
-                  </div>
+              <div className="group relative overflow-hidden h-full p-6">
+                <div className="absolute top-0 right-0 text-[120px] font-bold text-accent/5 leading-none select-none group-hover:text-accent/10 transition-colors duration-300">
+                  {step.num}
                 </div>
-                <h3 className="font-changa text-xl font-bold text-primary mb-3">
-                  {step.title}
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {step.desc}
-                </p>
+                <div className="relative z-10">
+                  <h3 className="font-changa text-2xl font-bold text-primary mb-3">
+                    {step.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {step.desc}
+                  </p>
+                </div>
               </div>
             </ScrollReveal>
           ))}
