@@ -15,7 +15,7 @@ export default function Logo({
   const LogoImage = () => (
     <div className="flex items-center gap-3">
       <img 
-        src="/images/logo favicon.png" 
+        src="/images/logo png.png" 
         alt="CrossWorld Spain Services - خدمات الهجرة والإقامة في إسبانيا" 
         className={`${sizes[size]} w-auto object-contain transition-all ${className}`}
         loading="eager"
