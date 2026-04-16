@@ -58,7 +58,7 @@ export default function ServicesSection() {
   const ServiceCard = ({ s }) => (
     <Link
       to={s.active ? s.path : "#"}
-      className={`group relative bg-card rounded-xl border border-border/50 overflow-hidden transition-all duration-300 hover:shadow-xl hover:border-accent/30 hover:-translate-y-1 h-full ${
+      className={`group relative bg-card rounded-xl overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 h-full ${
         !s.active ? "opacity-50 pointer-events-none" : ""
       }`}
     >
