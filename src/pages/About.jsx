@@ -1,7 +1,5 @@
 import { motion } from "framer-motion";
-import SectionHeader from "../components/ui/SectionHeader";
 import ScrollReveal from "../components/ui/ScrollReveal";
-import CTAStrip from "../components/home/CTAStrip";
 import { CheckCircle, Shield, Users, Clock } from "lucide-react";
 
 const storyStats = [
@@ -110,13 +108,6 @@ export default function About() {
           </div>
         </div>
       </section>
-
-      {/* Separator */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        <div className="border-t border-border/50"></div>
-      </div>
-
-      <CTAStrip title="هل أنت مستعد لبدء" highlight="رحلتك؟" buttonText="تواصل معنا الآن" />
     </div>
   );
 }
