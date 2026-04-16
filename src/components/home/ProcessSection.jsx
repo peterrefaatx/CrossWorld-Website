@@ -53,7 +53,7 @@ export default function ProcessSection() {
               {steps.map((step, i) => (
                 <CarouselItem key={i} className="pr-4 basis-[85%]">
                   <div className="group relative overflow-hidden h-full p-6">
-                    <div className="absolute top-0 right-0 text-[120px] font-bold text-accent/5 leading-none select-none">
+                    <div className="absolute top-0 right-0 text-[120px] font-bold text-accent/10 leading-none select-none">
                       {step.num}
                     </div>
                     <div className="relative z-10">
@@ -91,7 +91,7 @@ export default function ProcessSection() {
           {steps.map((step, i) => (
             <ScrollReveal key={i} delay={i * 0.1}>
               <div className="group relative overflow-hidden h-full p-6">
-                <div className="absolute top-0 right-0 text-[120px] font-bold text-accent/5 leading-none select-none group-hover:text-accent/10 transition-colors duration-300">
+                <div className="absolute top-0 right-0 text-[120px] font-bold text-accent/10 leading-none select-none group-hover:text-accent/15 transition-colors duration-300">
                   {step.num}
                 </div>
                 <div className="relative z-10">
