@@ -1,6 +1,5 @@
 import HeroSection from "../components/home/HeroSection";
 import ServicesSection from "../components/home/ServicesSection";
-import WhyUsSection from "../components/home/WhyUsSection";
 import ProcessSection from "../components/home/ProcessSection";
 import TestimonialsSection from "../components/home/TestimonialsSection";
 import NewsSection from "../components/home/NewsSection";
@@ -18,10 +17,6 @@ export default function Home() {
         <div className="border-t border-border/50"></div>
       </div>
       <ServicesSection />
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        <div className="border-t border-border/50"></div>
-      </div>
-      <WhyUsSection />
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <div className="border-t border-border/50"></div>
       </div>
