@@ -59,9 +59,9 @@ export default function ArraigoSociolaboral() {
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
             <div className="flex items-center gap-3 mb-4">
               <div className="w-8 h-[1px] bg-accent" />
-              <span className="text-[11px] font-cairo uppercase text-accent font-medium">خدماتنا</span>
+              <span className="text-[11px] font-sans uppercase text-accent font-medium">خدماتنا</span>
             </div>
-            <h1 className="font-changa text-5xl lg:text-6xl font-extrabold text-white leading-[1.2] mb-6 drop-shadow-md">
+            <h1 className="font-sans text-5xl lg:text-6xl font-extrabold text-white leading-[1.2] mb-6 drop-shadow-md">
               إقامة <span className="text-accent">Arraigo Sociolaboral</span>
             </h1>
             <p className="text-lg text-white/80 max-w-2xl leading-relaxed mb-10">
@@ -70,7 +70,7 @@ export default function ArraigoSociolaboral() {
             <div className="flex flex-wrap gap-10 mt-8 pt-7 border-t border-white/10">
               {heroStats.map((s, i) => (
                 <div key={i}>
-                  <div className="font-cairo text-2xl font-bold text-accent">{s.value}</div>
+                  <div className="font-sans text-2xl font-bold text-accent">{s.value}</div>
                   <div className="text-xs font-semibold text-white/60 mt-1">{s.label}</div>
                 </div>
               ))}
@@ -88,7 +88,7 @@ export default function ArraigoSociolaboral() {
               {/* What is Arraigo Sociolaboral */}
               <ScrollReveal>
                 <div id="what-is">
-                  <h2 className="font-changa text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">
+                  <h2 className="font-sans text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">
                     ما هي إقامة <span className="text-accent">Arraigo Sociolaboral</span>؟
                   </h2>
                   <div className="space-y-4 text-[15px] text-muted-foreground leading-relaxed">
@@ -108,9 +108,9 @@ export default function ArraigoSociolaboral() {
               {/* Benefits */}
               <ScrollReveal>
                 <div id="benefits">
-                  <h2 className="font-changa text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">المميزات</h2>
+                  <h2 className="font-sans text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">المميزات</h2>
                   <div className="bg-secondary/50 rounded-xl p-5">
-                    <h3 className="font-changa text-base font-bold text-primary mb-3">تشمل المزايا:</h3>
+                    <h3 className="font-sans text-base font-bold text-primary mb-3">تشمل المزايا:</h3>
                     <ul className="space-y-2 text-sm text-muted-foreground">
                       <li className="flex items-start gap-2">
                         <span className="text-accent mt-1">•</span>
@@ -151,7 +151,7 @@ export default function ArraigoSociolaboral() {
               {/* Quick Facts */}
               <ScrollReveal>
                 <div id="facts">
-                  <h2 className="font-changa text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">
+                  <h2 className="font-sans text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">
                     نظرة سريعة — <span className="text-accent">2026</span>
                   </h2>
                   <div className="rounded-2xl border border-border overflow-hidden">
@@ -168,14 +168,14 @@ export default function ArraigoSociolaboral() {
               {/* Eligibility */}
               <ScrollReveal>
                 <div id="eligibility">
-                  <h2 className="font-changa text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">
+                  <h2 className="font-sans text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">
                     شروط الأهلية — <span className="text-accent">تحديث 2026</span>
                   </h2>
                   <p className="text-[15px] text-muted-foreground leading-relaxed mb-6">للتأهل، يجب استيفاء 3 شروط أساسية:</p>
                   
                   <div className="space-y-6">
                     <div className="border border-border rounded-2xl p-6 border-t-4 border-t-accent">
-                      <h3 className="font-changa text-base font-bold text-primary mb-3">1. الإقامة داخل إسبانيا</h3>
+                      <h3 className="font-sans text-base font-bold text-primary mb-3">1. الإقامة داخل إسبانيا</h3>
                       <ul className="space-y-2 text-sm text-muted-foreground">
                         <li className="flex items-start gap-2">
                           <span className="text-accent mt-1">•</span>
@@ -189,7 +189,7 @@ export default function ArraigoSociolaboral() {
                     </div>
 
                     <div className="border border-border rounded-2xl p-6 border-t-4 border-t-primary">
-                      <h3 className="font-changa text-base font-bold text-primary mb-3">2. عقد العمل</h3>
+                      <h3 className="font-sans text-base font-bold text-primary mb-3">2. عقد العمل</h3>
                       <ul className="space-y-2 text-sm text-muted-foreground">
                         <li className="flex items-start gap-2">
                           <span className="text-accent mt-1">•</span>
@@ -207,7 +207,7 @@ export default function ArraigoSociolaboral() {
                     </div>
 
                     <div className="border border-border rounded-2xl p-6 border-t-4 border-t-accent">
-                      <h3 className="font-changa text-base font-bold text-primary mb-3">3. السجل القانوني</h3>
+                      <h3 className="font-sans text-base font-bold text-primary mb-3">3. السجل القانوني</h3>
                       <ul className="space-y-2 text-sm text-muted-foreground">
                         <li className="flex items-start gap-2">
                           <span className="text-accent mt-1">•</span>
@@ -226,7 +226,7 @@ export default function ArraigoSociolaboral() {
               {/* Steps */}
               <ScrollReveal>
                 <div id="checklist">
-                  <h2 className="font-changa text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">خطوات التقديم</h2>
+                  <h2 className="font-sans text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">خطوات التقديم</h2>
                   <div className="space-y-4">
                     {steps.map((step, i) => (
                       <div key={i} className="flex gap-4 items-start">
@@ -246,11 +246,11 @@ export default function ArraigoSociolaboral() {
               {/* After Getting Residency */}
               <ScrollReveal>
                 <div id="after">
-                  <h2 className="font-changa text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">
+                  <h2 className="font-sans text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">
                     بعد الحصول على <span className="text-accent">الإقامة</span>
                   </h2>
                   <div className="bg-gradient-to-br from-primary/5 to-accent/5 rounded-2xl p-6 border border-border">
-                    <h3 className="font-changa text-base font-bold text-primary mb-4">بعد سنة:</h3>
+                    <h3 className="font-sans text-base font-bold text-primary mb-4">بعد سنة:</h3>
                     <ul className="space-y-3 text-sm text-muted-foreground">
                       <li className="flex items-start gap-3">
                         <span className="text-accent text-lg flex-shrink-0">✓</span>
@@ -272,7 +272,7 @@ export default function ArraigoSociolaboral() {
               {/* Important Notes */}
               <ScrollReveal>
                 <div id="notes">
-                  <h2 className="font-changa text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">ملاحظات مهمة</h2>
+                  <h2 className="font-sans text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">ملاحظات مهمة</h2>
                   <div className="space-y-3">
                     <div className="flex items-start gap-3 p-4 bg-secondary/30 rounded-xl">
                       <span className="text-accent text-lg flex-shrink-0">•</span>
@@ -297,20 +297,20 @@ export default function ArraigoSociolaboral() {
               {/* Comparison */}
               <ScrollReveal>
                 <div id="comparison">
-                  <h2 className="font-changa text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">
+                  <h2 className="font-sans text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">
                     الفرق بينها وبين أنواع <span className="text-accent">Arraigo</span> الأخرى
                   </h2>
                   <div className="space-y-3">
                     <div className="border border-border rounded-xl p-5 bg-accent/5">
-                      <h4 className="font-changa text-sm font-bold text-primary mb-2">Arraigo Sociolaboral</h4>
+                      <h4 className="font-sans text-sm font-bold text-primary mb-2">Arraigo Sociolaboral</h4>
                       <p className="text-sm text-muted-foreground">يعتمد على عقد عمل</p>
                     </div>
                     <div className="border border-border rounded-xl p-5">
-                      <h4 className="font-changa text-sm font-bold text-primary mb-2">Arraigo Social</h4>
+                      <h4 className="font-sans text-sm font-bold text-primary mb-2">Arraigo Social</h4>
                       <p className="text-sm text-muted-foreground">يعتمد على روابط اجتماعية + عقد</p>
                     </div>
                     <div className="border border-border rounded-xl p-5">
-                      <h4 className="font-changa text-sm font-bold text-primary mb-2">Arraigo Familiar</h4>
+                      <h4 className="font-sans text-sm font-bold text-primary mb-2">Arraigo Familiar</h4>
                       <p className="text-sm text-muted-foreground">يعتمد على وجود أقارب إسبان</p>
                     </div>
                   </div>
@@ -320,13 +320,13 @@ export default function ArraigoSociolaboral() {
               {/* FAQ */}
               <ScrollReveal>
                 <div id="faq">
-                  <h2 className="font-changa text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">الأسئلة الشائعة</h2>
+                  <h2 className="font-sans text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">الأسئلة الشائعة</h2>
                   <div className="space-y-0">
                     {faqs.map((f, i) => (
                       <div key={i} className="border-b border-border py-5">
                         <div className="flex items-start gap-3 mb-2">
                           <div className="w-7 h-7 rounded-full bg-accent/10 text-accent flex items-center justify-center text-xs font-bold flex-shrink-0">؟</div>
-                          <h3 className="font-changa text-base font-bold text-primary">{f.q}</h3>
+                          <h3 className="font-sans text-base font-bold text-primary">{f.q}</h3>
                         </div>
                         <p className="text-sm text-muted-foreground leading-relaxed pr-10">{f.a}</p>
                       </div>
@@ -341,7 +341,7 @@ export default function ArraigoSociolaboral() {
               {/* CTA Card */}
               <div className="bg-[#1a1d29] rounded-3xl p-8 shadow-2xl relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-accent/20 rounded-full blur-2xl flex-shrink-0 pointer-events-none" />
-                <h3 className="font-changa text-base font-bold text-white mb-3 pb-3 border-b border-white/10">احجز استشارتك</h3>
+                <h3 className="font-sans text-base font-bold text-white mb-3 pb-3 border-b border-white/10">احجز استشارتك</h3>
                 <p className="text-sm text-white/50 leading-relaxed mb-5">فريقنا جاهز لمراجعة ملفك وتحديد فرص نجاحك مجاناً.</p>
                 <Link to="/contact" className="block w-full text-center py-3 bg-accent text-white text-sm font-semibold rounded-xl hover:bg-accent/90 transition mb-2">
                   استشارة مجانية ←
@@ -353,7 +353,7 @@ export default function ArraigoSociolaboral() {
 
               {/* TOC */}
               <div className="bg-card rounded-2xl border border-border p-6">
-                <h3 className="font-changa text-sm font-bold text-foreground mb-4 pb-3 border-b-2 border-accent">محتويات الصفحة</h3>
+                <h3 className="font-sans text-sm font-bold text-foreground mb-4 pb-3 border-b-2 border-accent">محتويات الصفحة</h3>
                 <ul className="space-y-1">
                   {tocItems.map((item) => (
                     <li key={item.id}>
@@ -368,7 +368,7 @@ export default function ArraigoSociolaboral() {
 
               {/* Contact Mini */}
               <div className="bg-card rounded-2xl border border-border p-6">
-                <h3 className="font-changa text-sm font-bold text-foreground mb-4 pb-3 border-b-2 border-accent">تواصل معنا</h3>
+                <h3 className="font-sans text-sm font-bold text-foreground mb-4 pb-3 border-b-2 border-accent">تواصل معنا</h3>
                 <div className="space-y-3">
                   <div>
                     <div className="text-[9px] font-bold uppercase text-accent mb-1">Whatsapp</div>

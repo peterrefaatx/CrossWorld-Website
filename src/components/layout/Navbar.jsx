@@ -64,8 +64,8 @@ export default function Navbar() {
         <div 
           className={`w-full max-w-7xl transition-all duration-500 rounded-2xl ${
             scrolled 
-              ? "bg-card/90 backdrop-blur-2xl shadow-xl shadow-black/20 border border-border py-2 px-4" 
-              : "bg-card/50 backdrop-blur-md border border-border/50 py-4 px-2"
+              ? "bg-background/80 backdrop-blur-xl border border-border/50 py-2 px-4 shadow-[0_8px_32px_rgba(0,0,0,0.3)]" 
+              : "bg-transparent py-4 px-2"
           }`}
         >
           <div className="flex items-center justify-between flex-row-reverse lg:flex-row">
@@ -93,8 +93,8 @@ export default function Navbar() {
                       onClick={() => setDropdownOpen(!dropdownOpen)}
                       className={`flex items-center gap-1 px-5 py-2.5 text-sm font-semibold rounded-full transition-all duration-300 ${
                         location.pathname.startsWith("/nomadas") || location.pathname.startsWith("/non-lucrativa") || location.pathname.startsWith("/arraigo") || location.pathname.startsWith("/regularizacion")
-                          ? "text-accent bg-card shadow-sm"
-                          : "text-foreground/70 hover:text-foreground hover:bg-card/80"
+                          ? "text-foreground bg-accent/10 border border-accent/20"
+                          : "text-muted-foreground hover:text-foreground hover:bg-white/5"
                       }`}
                     >
                       {link.label}
@@ -107,7 +107,7 @@ export default function Navbar() {
                           animate={{ opacity: 1, y: 0, scale: 1 }}
                           exit={{ opacity: 0, y: 10, scale: 0.95 }}
                           transition={{ duration: 0.2, ease: "easeOut" }}
-                          className="absolute top-[calc(100%+12px)] right-0 w-[600px] bg-card/95 backdrop-blur-2xl rounded-2xl shadow-2xl shadow-black/20 border border-border overflow-hidden p-4"
+                          className="absolute top-[calc(100%+12px)] right-0 w-[600px] bg-background/95 backdrop-blur-2xl rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.3)] border border-border/50 overflow-hidden p-4"
                         >
                           <div className="grid grid-cols-2 gap-3">
                             {link.megaMenu.map((item) => (
@@ -117,7 +117,7 @@ export default function Navbar() {
                                 className="group p-4 rounded-xl hover:bg-accent/5 border border-transparent hover:border-accent/20 transition-all duration-300"
                               >
                                 <div className="flex items-start justify-between gap-3 mb-2">
-                                  <h3 className="font-changa text-base font-bold text-primary group-hover:text-accent transition-colors">
+                                  <h3 className="font-sans text-base font-bold text-primary group-hover:text-accent transition-colors">
                                     {item.label}
                                   </h3>
                                   <ArrowLeft className="w-4 h-4 text-muted-foreground group-hover:text-accent group-hover:-translate-x-1 transition-all flex-shrink-0 mt-1" />
@@ -138,8 +138,8 @@ export default function Navbar() {
                       to={link.path}
                       className={`px-5 py-2.5 text-sm font-semibold rounded-full transition-all duration-300 ${
                         location.pathname === link.path
-                          ? "text-accent bg-card shadow-sm"
-                          : "text-foreground/70 hover:text-foreground hover:bg-card/80"
+                          ? "text-foreground bg-accent/10 border border-accent/20"
+                          : "text-muted-foreground hover:text-foreground hover:bg-white/5"
                       }`}
                     >
                       {link.label}

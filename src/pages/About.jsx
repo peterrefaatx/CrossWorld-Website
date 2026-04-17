@@ -27,7 +27,7 @@ export default function About() {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="max-w-3xl"
           >
-            <h1 className="font-changa text-5xl sm:text-6xl lg:text-7xl font-extrabold text-primary leading-[1.1] mb-8">
+            <h1 className="font-sans text-5xl sm:text-6xl lg:text-7xl font-extrabold text-primary leading-[1.1] mb-8">
               نحن CrossWorld
             </h1>
             <p className="text-lg lg:text-xl text-muted-foreground max-w-xl leading-relaxed">
@@ -48,7 +48,7 @@ export default function About() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
             <ScrollReveal>
               <div>
-                <h2 className="font-changa text-4xl lg:text-5xl font-bold text-primary mb-8">
+                <h2 className="font-sans text-4xl lg:text-5xl font-bold text-primary mb-8">
                   لماذا أسسنا CrossWorld
                 </h2>
                 <div className="space-y-6 text-base text-muted-foreground leading-relaxed">
@@ -66,7 +66,7 @@ export default function About() {
                     key={i}
                     className={`bg-card rounded-xl p-8 ${i === 2 ? "sm:col-span-2 text-center" : ""}`}
                   >
-                    <div className="font-cairo text-5xl lg:text-6xl font-black mb-2 text-accent">{stat.num}</div>
+                    <div className="font-sans text-5xl lg:text-6xl font-black mb-2 text-accent">{stat.num}</div>
                     <div className="text-sm font-bold text-muted-foreground">{stat.label}</div>
                   </div>
                 ))}
@@ -86,7 +86,7 @@ export default function About() {
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <ScrollReveal>
              <div className="text-center max-w-3xl mx-auto mb-20">
-               <h2 className="font-changa text-4xl lg:text-5xl font-extrabold text-primary mb-6">قيمنا</h2>
+               <h2 className="font-sans text-4xl lg:text-5xl font-extrabold text-primary mb-6">قيمنا</h2>
                <p className="text-muted-foreground text-lg">لم نبني سمعتنا على الوعود الوهمية، بل على التزامنا الصارم بهذه المبادئ الأربعة في كل تفاعل وفي كل ملف.</p>
              </div>
           </ScrollReveal>
@@ -100,7 +100,7 @@ export default function About() {
                       <v.icon className="w-7 h-7 text-accent group-hover:text-white transition-colors" />
                     </div>
                   </div>
-                  <h3 className="font-changa text-xl font-bold text-primary mb-4">{v.title}</h3>
+                  <h3 className="font-sans text-xl font-bold text-primary mb-4">{v.title}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">{v.desc}</p>
                 </div>
               </ScrollReveal>

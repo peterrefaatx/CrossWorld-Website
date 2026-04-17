@@ -47,7 +47,7 @@ export default function WhyUsSection() {
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <h2 className="font-changa text-4xl lg:text-5xl font-bold text-primary mb-4">
+          <h2 className="font-sans text-4xl lg:text-5xl font-bold text-primary mb-4">
             شريك تثق به
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
@@ -75,7 +75,7 @@ export default function WhyUsSection() {
                         {r.icon}
                       </div>
                     </div>
-                    <h3 className="font-changa text-xl font-bold text-primary mb-3">
+                    <h3 className="font-sans text-xl font-bold text-primary mb-3">
                       {r.title}
                     </h3>
                     <p className="text-sm text-muted-foreground leading-relaxed">
@@ -113,7 +113,7 @@ export default function WhyUsSection() {
                     {r.icon}
                   </div>
                 </div>
-                <h3 className="font-changa text-xl font-bold text-primary mb-3">
+                <h3 className="font-sans text-xl font-bold text-primary mb-3">
                   {r.title}
                 </h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">

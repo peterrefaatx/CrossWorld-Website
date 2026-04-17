@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=Tajawal:wght@300;400;500;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,29 +6,27 @@
 
 @layer base {
   :root {
-    --font-cairo: 'Tajawal', sans-serif;
-    --font-changa: 'Alexandria', sans-serif;
 
-    --background: 220 20% 6%;
+    --background: 240 10% 4%;
     --foreground: 0 0% 98%;
-    --card: 220 20% 8%;
+    --card: 240 10% 6%;
     --card-foreground: 0 0% 98%;
-    --popover: 220 20% 8%;
+    --popover: 240 10% 6%;
     --popover-foreground: 0 0% 98%;
     --primary: 0 0% 98%;
-    --primary-foreground: 218 45% 20%;
-    --secondary: 220 14% 14%;
+    --primary-foreground: 240 6% 10%;
+    --secondary: 240 5% 12%;
     --secondary-foreground: 0 0% 98%;
-    --muted: 220 14% 14%;
-    --muted-foreground: 220 8% 64%;
-    --accent: 28 80% 52%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 84% 60%;
+    --muted: 240 5% 12%;
+    --muted-foreground: 240 5% 65%;
+    --accent: 240 5% 16%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 63% 31%;
     --destructive-foreground: 0 0% 98%;
-    --border: 220 14% 18%;
-    --input: 220 14% 18%;
-    --ring: 28 80% 52%;
-    --radius: 0.75rem;
+    --border: 240 5% 16%;
+    --input: 240 5% 16%;
+    --ring: 240 5% 84%;
+    --radius: 0.5rem;
 
     --chart-1: 28 80% 52%;
     --chart-2: 218 45% 60%;
@@ -52,7 +50,7 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground font-cairo;
+    @apply bg-background text-foreground font-sans leading-relaxed tracking-wide antialiased selection:bg-white/20;
   }
   html {
     scroll-behavior: smooth;
@@ -62,12 +60,12 @@
   input,
   textarea,
   select {
-    @apply text-gray-900 bg-white;
+    @apply bg-background text-foreground border border-border rounded-md px-3 py-2;
   }
   
   input::placeholder,
   textarea::placeholder {
-    @apply text-gray-400;
+    @apply text-muted-foreground;
   }
   
   /* Focus styles for accessibility */

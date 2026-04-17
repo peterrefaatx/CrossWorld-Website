@@ -65,7 +65,7 @@ export default function ProfessionalCard({
           </span>
         )}
         
-        <h3 className="font-changa text-xl font-bold text-primary mb-3 group-hover:text-accent transition-colors">
+        <h3 className="font-sans text-xl font-bold text-primary mb-3 group-hover:text-accent transition-colors">
           {title}
         </h3>
         

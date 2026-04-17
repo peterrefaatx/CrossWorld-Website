@@ -58,7 +58,7 @@ export default function ServicesSection() {
   const ServiceCard = ({ s }) => (
     <Link
       to={s.active ? s.path : "#"}
-      className={`group relative bg-card rounded-xl overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 h-full ${
+      className={`group relative bg-card/40 border border-border/50 rounded-xl overflow-hidden transition-all duration-300 hover:shadow-2xl hover:shadow-accent/5 hover:-translate-y-1 hover:border-accent/30 h-full ${
         !s.active ? "opacity-50 pointer-events-none" : ""
       }`}
     >
@@ -73,7 +73,7 @@ export default function ServicesSection() {
       )}
 
       <div className="p-6">
-        <h3 className="font-changa text-xl font-bold text-primary mb-3 group-hover:text-accent transition-colors">
+        <h3 className="font-sans text-xl font-bold text-foreground mb-3 group-hover:text-accent transition-colors">
           {s.title}
         </h3>
         <p className="text-sm text-muted-foreground leading-relaxed mb-4">
@@ -94,7 +94,7 @@ export default function ServicesSection() {
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <h2 className="font-changa text-4xl lg:text-5xl font-bold text-primary mb-4">
+          <h2 className="font-sans text-4xl lg:text-5xl font-extrabold tracking-tight text-foreground mb-4">
             حلول متكاملة للإقامة في إسبانيا
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto text-lg">

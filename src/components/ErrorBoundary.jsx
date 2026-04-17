@@ -24,7 +24,7 @@ class ErrorBoundary extends React.Component {
             <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
               <AlertTriangle className="w-8 h-8 text-red-500" />
             </div>
-            <h1 className="text-2xl font-changa font-bold text-primary mb-2">
+            <h1 className="text-2xl font-sans font-bold text-primary mb-2">
               حدث خطأ غير متوقع
             </h1>
             <p className="text-muted-foreground mb-6">

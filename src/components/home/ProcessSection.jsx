@@ -30,7 +30,7 @@ export default function ProcessSection() {
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <h2 className="font-changa text-4xl lg:text-5xl font-bold text-primary mb-4">
+          <h2 className="font-sans text-4xl lg:text-5xl font-bold text-primary mb-4">
             العملية خطوة بخطوة
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
@@ -57,7 +57,7 @@ export default function ProcessSection() {
                       {step.num}
                     </div>
                     <div className="relative z-10">
-                      <h3 className="font-changa text-2xl font-bold text-primary mb-3">
+                      <h3 className="font-sans text-2xl font-bold text-primary mb-3">
                         {step.title}
                       </h3>
                       <p className="text-sm text-muted-foreground leading-relaxed">
@@ -95,7 +95,7 @@ export default function ProcessSection() {
                   {step.num}
                 </div>
                 <div className="relative z-10">
-                  <h3 className="font-changa text-2xl font-bold text-primary mb-3">
+                  <h3 className="font-sans text-2xl font-bold text-primary mb-3">
                     {step.title}
                   </h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
