@@ -7,7 +7,7 @@ export default function CTAStrip({ title, highlight, buttonText = "احجز اس
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-8 text-center lg:text-right">
           <div className="max-w-2xl">
-            <h2 className="font-sans text-3xl lg:text-4xl font-bold text-white mb-4">
+            <h2 className="font-changa text-3xl lg:text-4xl font-bold text-white mb-4">
               {title}{" "}
               <span className="text-accent">{highlight}</span>
             </h2>

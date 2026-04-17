@@ -89,7 +89,7 @@ export default function Contact() {
             transition={{ duration: 0.6 }}
             className="max-w-3xl"
           >
-            <h1 className="font-sans text-5xl lg:text-6xl font-bold text-white mb-6">
+            <h1 className="font-changa text-5xl lg:text-6xl font-bold text-white mb-6">
               تواصل معنا
             </h1>
             <p className="text-xl text-white/80 leading-relaxed">
@@ -109,7 +109,7 @@ export default function Contact() {
               <ScrollReveal>
                 <div className="space-y-8">
                   <div>
-                    <h2 className="font-sans text-2xl font-bold text-primary mb-6">
+                    <h2 className="font-changa text-2xl font-bold text-primary mb-6">
                       معلومات التواصل
                     </h2>
                     <div className="space-y-6">
@@ -135,7 +135,7 @@ export default function Contact() {
                   </div>
 
                   <div className="pt-8 border-t border-border">
-                    <h3 className="font-sans text-lg font-bold text-primary mb-4">
+                    <h3 className="font-changa text-lg font-bold text-primary mb-4">
                       ساعات العمل
                     </h3>
                     <div className="space-y-2 text-sm">
@@ -157,7 +157,7 @@ export default function Contact() {
             <div className="lg:col-span-3">
               <ScrollReveal delay={0.2}>
                 <div className="bg-card rounded-xl border border-border p-8 lg:p-10">
-                  <h2 className="font-sans text-2xl font-bold text-foreground mb-2">
+                  <h2 className="font-changa text-2xl font-bold text-foreground mb-2">
                     احجز استشارتك المجانية
                   </h2>
                   <p className="text-muted-foreground mb-8">

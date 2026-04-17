@@ -4,13 +4,13 @@ import Logo from "../Logo"; // Assuming Logo works well in dark context if not w
 
 export default function Footer() {
   return (
-    <footer dir="rtl" className="relative bg-background text-foreground overflow-hidden pt-20 pb-8 border-t border-border/50">
+    <footer dir="rtl" className="relative bg-secondary/20 text-white overflow-hidden pt-20 pb-8 border-t border-border/50">
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
         <div className="grid grid-cols-1 md:grid-cols-[1.5fr_1fr_1fr_1fr] gap-12 lg:gap-8 mb-20">
 
           {/* Brand & About */}
           <div className="space-y-6">
-            <h4 className="font-sans text-2xl font-bold text-primary tracking-wide">CrossWorld</h4>
+            <h4 className="font-changa text-2xl font-bold text-primary tracking-wide">CrossWorld</h4>
             <p className="text-sm text-muted-foreground leading-relaxed max-w-sm">
               CrossWorld هي شركة متخصصة في تقديم الاستشارات القانونية وخدمات الهجرة والإقامة في إسبانيا. نساعدك في تحقيق حلمك بالعيش والعمل في إسبانيا بطريقة قانونية وآمنة.
             </p>
@@ -36,7 +36,7 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-sans text-sm font-bold tracking-wider mb-6 text-primary">روابط</h4>
+            <h4 className="font-changa text-sm font-bold tracking-wider mb-6 text-primary">روابط</h4>
             <ul className="space-y-4">
               {[
                 { label: "الرئيسية", path: "/" },
@@ -58,7 +58,7 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h4 className="font-sans text-sm font-bold tracking-wider mb-6 text-primary">خدماتنا</h4>
+            <h4 className="font-changa text-sm font-bold tracking-wider mb-6 text-primary">خدماتنا</h4>
             <ul className="space-y-4">
               {[
                 { label: "تأشيرة الرحل الرقميين", path: "/nomadas-digitales" },
@@ -81,7 +81,7 @@ export default function Footer() {
 
           {/* Contact Info */}
           <div>
-            <h4 className="font-sans text-sm font-bold tracking-wider mb-6 text-primary">تواصل</h4>
+            <h4 className="font-changa text-sm font-bold tracking-wider mb-6 text-primary">تواصل</h4>
             <div className="space-y-5">
               <a href="mailto:Info.crossworldspain@gmail.com" className="flex items-start gap-4 group">
                 <div className="mt-1 w-8 h-8 rounded-full bg-secondary flex items-center justify-center group-hover:bg-accent/20 group-hover:text-accent transition-colors">

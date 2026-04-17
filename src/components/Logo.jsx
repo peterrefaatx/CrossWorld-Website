@@ -23,7 +23,7 @@ export default function Logo({
       />
       {showText && (
         <div className="flex flex-col" dir="rtl">
-          <span className="font-sans text-lg font-bold text-primary leading-tight">
+          <span className="font-changa text-lg font-bold text-primary leading-tight">
             CrossWorld
           </span>
           <span className="text-xs text-muted-foreground">

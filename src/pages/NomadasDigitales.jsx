@@ -64,9 +64,9 @@ export default function NomadasDigitales() {
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
             <div className="flex items-center gap-3 mb-4">
               <div className="w-8 h-[1px] bg-accent" />
-              <span className="text-[11px] font-sans uppercase text-accent font-medium">خدماتنا</span>
+              <span className="text-[11px] font-cairo uppercase text-accent font-medium">خدماتنا</span>
             </div>
-            <h1 className="font-sans text-5xl lg:text-6xl font-extrabold text-white leading-[1.2] mb-6 drop-shadow-md">
+            <h1 className="font-changa text-5xl lg:text-6xl font-extrabold text-white leading-[1.2] mb-6 drop-shadow-md">
               تأشيرة الرحل <span className="text-accent">الرقميين</span>
             </h1>
             <p className="text-lg text-white/80 max-w-2xl leading-relaxed mb-10">
@@ -75,7 +75,7 @@ export default function NomadasDigitales() {
             <div className="flex flex-wrap gap-10 mt-8 pt-7 border-t border-white/10">
               {heroStats.map((s, i) => (
                 <div key={i}>
-                  <div className="font-sans text-2xl font-bold text-accent">{s.value}</div>
+                  <div className="font-cairo text-2xl font-bold text-accent">{s.value}</div>
                   <div className="text-xs font-semibold text-white/60 mt-1">{s.label}</div>
                 </div>
               ))}
@@ -93,7 +93,7 @@ export default function NomadasDigitales() {
               {/* What is Digital Nomad Visa */}
               <ScrollReveal>
                 <div id="what-is">
-                  <h2 className="font-sans text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">
+                  <h2 className="font-changa text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">
                     ما هي فيزا ال <span className="text-accent">Digital Nomad</span>؟
                   </h2>
                   <div className="space-y-4 text-[15px] text-muted-foreground leading-relaxed">
@@ -108,7 +108,7 @@ export default function NomadasDigitales() {
                     </p>
 
                     <div className="bg-secondary/50 rounded-xl p-5 mt-6">
-                      <h3 className="font-sans text-base font-bold text-primary mb-3">تشمل المزايا:</h3>
+                      <h3 className="font-changa text-base font-bold text-primary mb-3">تشمل المزايا:</h3>
                       <ul className="space-y-2 text-sm">
                         <li className="flex items-start gap-2">
                           <span className="text-accent mt-1">•</span>
@@ -157,7 +157,7 @@ export default function NomadasDigitales() {
               {/* Quick Facts */}
               <ScrollReveal>
                 <div id="facts">
-                  <h2 className="font-sans text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">
+                  <h2 className="font-changa text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">
                     نظرة سريعة — <span className="text-accent">2026</span>
                   </h2>
                   <div className="rounded-2xl border border-border overflow-hidden">
@@ -174,16 +174,16 @@ export default function NomadasDigitales() {
               {/* Eligibility */}
               <ScrollReveal>
                 <div id="eligibility">
-                  <h2 className="font-sans text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">
+                  <h2 className="font-changa text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">
                     شروط الأهلية — <span className="text-accent">تحديث 2026</span>
                   </h2>
                   <p className="text-[15px] text-muted-foreground leading-relaxed mb-4">للتأهل يجب استيفاء ثلاثة محاور: الملف المهني، استقرار الشركة، والملاءة المالية.</p>
-                  <h3 className="font-sans text-base font-bold text-primary mb-2">1. الملف المهني والخبرة</h3>
+                  <h3 className="font-changa text-base font-bold text-primary mb-2">1. الملف المهني والخبرة</h3>
                   <ul className="list-disc pr-6 space-y-2 text-sm text-muted-foreground leading-relaxed mb-6">
                     <li>شهادة جامعية معترف بها، <strong className="text-primary">أو</strong> 3 سنوات خبرة في مجالك الحالي.</li>
                     <li>إثبات العمل مع شركتك أو عملائك لمدة لا تقل عن 3 أشهر قبل التقديم.</li>
                   </ul>
-                  <h3 className="font-sans text-base font-bold text-primary mb-3">2. المتطلبات المالية</h3>
+                  <h3 className="font-changa text-base font-bold text-primary mb-3">2. المتطلبات المالية</h3>
                   <div className="rounded-2xl border border-border overflow-hidden mb-4">
                     <div className="flex bg-[#1a1d29] text-white text-xs font-semibold">
                       <div className="flex-1 p-3 text-center">تكوين الأسرة</div>
@@ -211,16 +211,16 @@ export default function NomadasDigitales() {
               {/* Paths */}
               <ScrollReveal>
                 <div id="paths">
-                  <h2 className="font-sans text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">مسارا التقديم</h2>
+                  <h2 className="font-changa text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">مسارا التقديم</h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="border border-border rounded-2xl p-6 border-t-4 border-t-accent">
                       <span className="text-[10px] font-bold uppercase text-accent mb-2 block">المسار أ</span>
-                      <h4 className="font-sans text-base font-bold text-primary mb-2">عبر القنصلية (سنة واحدة)</h4>
+                      <h4 className="font-changa text-base font-bold text-primary mb-2">عبر القنصلية (سنة واحدة)</h4>
                       <p className="text-sm text-muted-foreground leading-relaxed">يُقدَّم في القنصلية الإسبانية في بلدك. الأفضل لمن يريد راحة البال قبل السفر.</p>
                     </div>
                     <div className="border border-border rounded-2xl p-6 border-t-4 border-t-primary">
                       <span className="text-[10px] font-bold uppercase text-primary mb-2 block">المسار ب</span>
-                      <h4 className="font-sans text-base font-bold text-primary mb-2">من داخل إسبانيا (3 سنوات)</h4>
+                      <h4 className="font-changa text-base font-bold text-primary mb-2">من داخل إسبانيا (3 سنوات)</h4>
                       <p className="text-sm text-muted-foreground leading-relaxed">الدخول كسائح والتقديم عبر بوابة UGE-CE. معالجة أسرع وإقامة 3 سنوات فورية.</p>
                     </div>
                   </div>
@@ -230,7 +230,7 @@ export default function NomadasDigitales() {
               {/* Steps */}
               <ScrollReveal>
                 <div id="checklist">
-                  <h2 className="font-sans text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">خطوات التقديم</h2>
+                  <h2 className="font-changa text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">خطوات التقديم</h2>
                   <div className="space-y-4">
                     {steps.map((step, i) => (
                       <div key={i} className="flex gap-4 items-start">
@@ -250,7 +250,7 @@ export default function NomadasDigitales() {
               {/* Taxes */}
               <ScrollReveal>
                 <div id="taxes">
-                  <h2 className="font-sans text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">
+                  <h2 className="font-changa text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">
                     الضرائب وقانون <span className="text-accent">بيكهام</span>
                   </h2>
                   <p className="text-[15px] text-muted-foreground leading-relaxed mb-5">
@@ -259,12 +259,12 @@ export default function NomadasDigitales() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="bg-secondary rounded-2xl p-6 border border-border">
                       <span className="text-[10px] font-bold uppercase text-muted-foreground/50 block mb-3">مقيم عادي (IRPF)</span>
-                      <div className="font-sans text-4xl font-bold text-primary mb-2">30-45%</div>
+                      <div className="font-cairo text-4xl font-bold text-primary mb-2">30-45%</div>
                       <p className="text-xs text-muted-foreground leading-relaxed">ضريبة تصاعدية على الدخل العالمي + ضريبة ثروة + نموذج 720</p>
                     </div>
                     <div className="bg-gradient-to-br from-[#1a1d29] to-[#1a1d29]/80 rounded-2xl p-6">
                       <span className="text-[10px] font-bold uppercase text-accent block mb-3">قانون بيكهام (DNV)</span>
-                      <div className="font-sans text-4xl font-bold text-white mb-2">24%</div>
+                      <div className="font-cairo text-4xl font-bold text-white mb-2">24%</div>
                       <p className="text-xs text-white/50 leading-relaxed">ضريبة ثابتة، إعفاء من الثروة، لا نموذج 720، مضمون 6 سنوات</p>
                     </div>
                   </div>
@@ -274,13 +274,13 @@ export default function NomadasDigitales() {
               {/* FAQ */}
               <ScrollReveal>
                 <div id="faq">
-                  <h2 className="font-sans text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">الأسئلة الشائعة</h2>
+                  <h2 className="font-changa text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">الأسئلة الشائعة</h2>
                   <div className="space-y-0">
                     {faqs.map((f, i) => (
                       <div key={i} className="border-b border-border py-5">
                         <div className="flex items-start gap-3 mb-2">
                           <div className="w-7 h-7 rounded-full bg-accent/10 text-accent flex items-center justify-center text-xs font-bold flex-shrink-0">؟</div>
-                          <h3 className="font-sans text-base font-bold text-primary">{f.q}</h3>
+                          <h3 className="font-changa text-base font-bold text-primary">{f.q}</h3>
                         </div>
                         <p className="text-sm text-muted-foreground leading-relaxed pr-10">{f.a}</p>
                       </div>
@@ -295,7 +295,7 @@ export default function NomadasDigitales() {
               {/* CTA Card */}
               <div className="bg-[#1a1d29] rounded-3xl p-8 shadow-2xl relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-accent/20 rounded-full blur-2xl flex-shrink-0 pointer-events-none" />
-                <h3 className="font-sans text-base font-bold text-white mb-3 pb-3 border-b border-white/10">احجز استشارتك</h3>
+                <h3 className="font-changa text-base font-bold text-white mb-3 pb-3 border-b border-white/10">احجز استشارتك</h3>
                 <p className="text-sm text-white/50 leading-relaxed mb-5">فريقنا جاهز لمراجعة ملفك وتحديد فرص نجاحك مجاناً.</p>
                 <Link to="/contact" className="block w-full text-center py-3 bg-accent text-white text-sm font-semibold rounded-xl hover:bg-accent/90 transition mb-2">
                   استشارة مجانية ←
@@ -307,7 +307,7 @@ export default function NomadasDigitales() {
 
               {/* TOC */}
               <div className="bg-card rounded-2xl border border-border p-6">
-                <h3 className="font-sans text-sm font-bold text-foreground mb-4 pb-3 border-b-2 border-accent">محتويات الصفحة</h3>
+                <h3 className="font-changa text-sm font-bold text-foreground mb-4 pb-3 border-b-2 border-accent">محتويات الصفحة</h3>
                 <ul className="space-y-1">
                   {tocItems.map((item) => (
                     <li key={item.id}>
@@ -322,7 +322,7 @@ export default function NomadasDigitales() {
 
               {/* Contact Mini */}
               <div className="bg-card rounded-2xl border border-border p-6">
-                <h3 className="font-sans text-sm font-bold text-foreground mb-4 pb-3 border-b-2 border-accent">تواصل معنا</h3>
+                <h3 className="font-changa text-sm font-bold text-foreground mb-4 pb-3 border-b-2 border-accent">تواصل معنا</h3>
                 <div className="space-y-3">
                   <div>
                     <div className="text-[9px] font-bold uppercase text-accent mb-1">Whatsapp</div>
