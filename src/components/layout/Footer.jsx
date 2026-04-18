@@ -10,10 +10,6 @@ export default function Footer() {
 
           {/* Brand & About */}
           <div className="space-y-6">
-            <h4 className="font-changa text-2xl font-bold text-primary tracking-wide">CrossWorld</h4>
-            <p className="text-sm text-muted-foreground leading-relaxed max-w-sm">
-              CrossWorld هي شركة متخصصة في تقديم الاستشارات القانونية وخدمات الهجرة والإقامة في إسبانيا. نساعدك في تحقيق حلمك بالعيش والعمل في إسبانيا بطريقة قانونية وآمنة.
-            </p>
             <div className="flex items-center gap-3 pt-2">
               <a
                 href="https://www.facebook.com/crossworldspain/"
