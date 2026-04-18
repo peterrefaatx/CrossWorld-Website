@@ -26,7 +26,7 @@ export default function ProcessSection() {
   }, [api]);
 
   return (
-    <section dir="rtl" className="py-20 bg-gradient-to-b from-[#04365a] to-[#05406c]">
+    <section dir="rtl" className="py-20 bg-[#032c48]">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         {/* Section Header */}
         <div className="text-center mb-16">
@@ -53,7 +53,7 @@ export default function ProcessSection() {
               {steps.map((step, i) => (
                 <CarouselItem key={i} className="pr-4 basis-[85%]">
                   <div className="group relative overflow-hidden h-full p-6">
-                    <div className="absolute top-0 right-0 text-[120px] font-bold text-accent/10 leading-none select-none">
+                    <div className="absolute top-0 right-0 text-[120px] font-bold text-accent/20 leading-none select-none">
                       {step.num}
                     </div>
                     <div className="relative z-10">
@@ -91,7 +91,7 @@ export default function ProcessSection() {
           {steps.map((step, i) => (
             <ScrollReveal key={i} delay={i * 0.1}>
               <div className="group relative overflow-hidden h-full p-6">
-                <div className="absolute top-0 right-0 text-[120px] font-bold text-accent/10 leading-none select-none group-hover:text-accent/15 transition-colors duration-300">
+                <div className="absolute top-0 right-0 text-[120px] font-bold text-accent/20 leading-none select-none group-hover:text-accent/30 transition-colors duration-300">
                   {step.num}
                 </div>
                 <div className="relative z-10">
