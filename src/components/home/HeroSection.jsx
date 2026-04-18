@@ -58,8 +58,8 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           >
-            <h1 className="font-changa text-5xl sm:text-6xl lg:text-7xl font-extrabold text-white mb-6 leading-[1.4]">
-              <span className="block mb-8">{highlightText(heroSettings.title_line1, heroSettings.accent_word)}</span>
+            <h1 className="font-changa text-5xl sm:text-6xl lg:text-7xl font-extrabold text-white mb-6 leading-[1.2]">
+              <span className="block mb-12">{highlightText(heroSettings.title_line1, heroSettings.accent_word)}</span>
               <span className="block">{highlightText(heroSettings.title_line2, heroSettings.accent_word)}</span>
             </h1>
 
