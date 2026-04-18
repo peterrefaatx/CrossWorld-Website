@@ -52,9 +52,9 @@ export default function ArraigoSociolaboral() {
   return (
     <div dir="rtl">
       {/* Hero */}
-      <section className="pt-40 pb-20 bg-[#1a1d29] relative overflow-hidden border-b-[6px] border-accent z-10">
+      <section className="pt-40 pb-20 bg-[#032c48] relative overflow-hidden border-b-[6px] border-accent z-10">
         <div className="absolute inset-0 bg-[url('/grid-pattern-light.svg')] bg-[length:32px_32px] opacity-[0.03]" />
-        <div className="absolute inset-0 bg-gradient-to-l from-[#1a1d29] via-[#1a1d29]/95 to-[#1a1d29]/80 z-0" />
+        <div className="absolute inset-0 bg-gradient-to-l from-[#032c48] via-[#032c48]/95 to-[#032c48]/80 z-0" />
         <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
             <div className="flex items-center gap-3 mb-4">
@@ -80,7 +80,7 @@ export default function ArraigoSociolaboral() {
       </section>
 
       {/* Layout */}
-      <section className="py-12 lg:py-16">
+      <section className="py-12 lg:py-16 bg-[#04365a]">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-12">
             {/* Content */}
@@ -157,7 +157,7 @@ export default function ArraigoSociolaboral() {
                   <div className="rounded-2xl border border-border overflow-hidden">
                     {quickFacts.map((f, i) => (
                       <div key={i} className={`flex ${i < quickFacts.length - 1 ? "border-b border-border" : ""}`}>
-                        <div className="w-1/3 p-4 bg-[#1a1d29] text-white text-sm font-semibold">{f.label}</div>
+                        <div className="w-1/3 p-4 bg-[#032c48] text-white text-sm font-semibold">{f.label}</div>
                         <div className="flex-1 p-4 text-sm text-muted-foreground">{f.value}</div>
                       </div>
                     ))}
@@ -339,7 +339,7 @@ export default function ArraigoSociolaboral() {
             {/* Sidebar */}
             <aside className="space-y-5 lg:sticky lg:top-24 self-start hidden lg:block">
               {/* CTA Card */}
-              <div className="bg-[#1a1d29] rounded-3xl p-8 shadow-2xl relative overflow-hidden">
+              <div className="bg-[#032c48] rounded-3xl p-8 shadow-2xl relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-accent/20 rounded-full blur-2xl flex-shrink-0 pointer-events-none" />
                 <h3 className="font-changa text-base font-bold text-white mb-3 pb-3 border-b border-white/10">احجز استشارتك</h3>
                 <p className="text-sm text-white/50 leading-relaxed mb-5">فريقنا جاهز لمراجعة ملفك وتحديد فرص نجاحك مجاناً.</p>
