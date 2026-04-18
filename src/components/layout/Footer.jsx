@@ -10,22 +10,28 @@ export default function Footer() {
 
           {/* Brand & About */}
           <div className="space-y-6">
-            <div className="flex items-center gap-3 pt-2">
+            <div className="space-y-4">
               <a
                 href="https://www.facebook.com/crossworldspain/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-secondary border border-border hover:bg-accent hover:border-accent flex items-center justify-center transition-all duration-300 group"
+                className="flex items-center gap-3 group"
               >
-                <Facebook className="w-4 h-4 text-muted-foreground group-hover:text-white group-hover:scale-110 transition-all" />
+                <div className="w-10 h-10 rounded-full bg-secondary border border-border hover:bg-accent hover:border-accent flex items-center justify-center transition-all duration-300">
+                  <Facebook className="w-4 h-4 text-muted-foreground group-hover:text-white group-hover:scale-110 transition-all" />
+                </div>
+                <span className="text-sm text-muted-foreground group-hover:text-accent transition-colors">صفحة الفيسبوك</span>
               </a>
               <a
                 href="https://www.facebook.com/groups/808772868210091"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-secondary border border-border hover:bg-accent hover:border-accent flex items-center justify-center transition-all duration-300 group"
+                className="flex items-center gap-3 group"
               >
-                <Users className="w-4 h-4 text-muted-foreground group-hover:text-white group-hover:scale-110 transition-all" />
+                <div className="w-10 h-10 rounded-full bg-secondary border border-border hover:bg-accent hover:border-accent flex items-center justify-center transition-all duration-300">
+                  <Users className="w-4 h-4 text-muted-foreground group-hover:text-white group-hover:scale-110 transition-all" />
+                </div>
+                <span className="text-sm text-muted-foreground group-hover:text-accent transition-colors">مجموعة الفيسبوك</span>
               </a>
             </div>
           </div>
