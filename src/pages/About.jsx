@@ -17,9 +17,9 @@ const values = [
 
 export default function About() {
   return (
-    <div dir="rtl" className="bg-background">
+    <div dir="rtl" className="bg-[#032c48]">
       {/* Hero */}
-      <section className="relative pt-40 pb-24 lg:pt-56 lg:pb-32 overflow-hidden bg-background">
+      <section className="relative pt-40 pb-24 lg:pt-56 lg:pb-32 overflow-hidden bg-[#032c48]">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10 w-full">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -37,13 +37,8 @@ export default function About() {
         </div>
       </section>
 
-      {/* Separator */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        <div className="border-t border-border/50"></div>
-      </div>
-
       {/* Story + Stats */}
-      <section className="py-24 lg:py-32 bg-background">
+      <section className="py-24 lg:py-32 bg-[#04365a]">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
             <ScrollReveal>
@@ -76,13 +71,8 @@ export default function About() {
         </div>
       </section>
 
-      {/* Separator */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        <div className="border-t border-border/50"></div>
-      </div>
-
       {/* Values Section */}
-      <section className="py-24 lg:py-32 bg-background">
+      <section className="py-24 lg:py-32 bg-[#05406c]">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <ScrollReveal>
              <div className="text-center max-w-3xl mx-auto mb-20">

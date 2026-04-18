@@ -79,9 +79,9 @@ export default function Contact() {
   };
 
   return (
-    <div dir="rtl" className="bg-background min-h-screen">
+    <div dir="rtl" className="bg-[#032c48] min-h-screen">
       {/* Hero */}
-      <section className="pt-40 pb-20 lg:pt-48 lg:pb-24 bg-[#1a1d29]">
+      <section className="pt-40 pb-20 lg:pt-48 lg:pb-24 bg-[#032c48]">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -100,7 +100,7 @@ export default function Contact() {
       </section>
 
       {/* Main Content */}
-      <section className="py-20 lg:py-24">
+      <section className="py-20 lg:py-24 bg-[#04365a]">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-16">
             
