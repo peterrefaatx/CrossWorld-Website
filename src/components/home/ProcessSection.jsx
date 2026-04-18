@@ -26,7 +26,7 @@ export default function ProcessSection() {
   }, [api]);
 
   return (
-    <section dir="rtl" className="py-20 bg-background">
+    <section dir="rtl" className="py-20 bg-gradient-to-b from-[#04365a] to-[#05406c]">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         {/* Section Header */}
         <div className="text-center mb-16">

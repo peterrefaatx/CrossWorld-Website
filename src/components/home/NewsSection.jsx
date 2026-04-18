@@ -128,7 +128,7 @@ export default function NewsSection() {
   }
 
   return (
-    <section dir="rtl" className="py-20 bg-background" id="news">
+    <section dir="rtl" className="py-20 bg-gradient-to-b from-[#032c48] to-[#04365a]" id="news">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         {/* Section Header */}
         <div className="text-center mb-16">

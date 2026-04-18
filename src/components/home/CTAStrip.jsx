@@ -3,7 +3,7 @@ import { ArrowLeft } from "lucide-react";
 
 export default function CTAStrip({ title, highlight, buttonText = "احجز استشارتك المجانية" }) {
   return (
-    <section dir="rtl" className="py-20 bg-background">
+    <section dir="rtl" className="py-20 bg-gradient-to-b from-[#05406c] to-[#032c48]">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-8 text-center lg:text-right">
           <div className="max-w-2xl">

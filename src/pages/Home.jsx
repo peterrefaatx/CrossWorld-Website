@@ -9,25 +9,10 @@ export default function Home() {
   return (
     <div>
       <HeroSection />
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        <div className="border-t border-border/50"></div>
-      </div>
       <NewsSection />
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        <div className="border-t border-border/50"></div>
-      </div>
       <ServicesSection />
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        <div className="border-t border-border/50"></div>
-      </div>
       <ProcessSection />
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        <div className="border-t border-border/50"></div>
-      </div>
       <TestimonialsSection />
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        <div className="border-t border-border/50"></div>
-      </div>
       <CTAStrip title="مستعد للانطلاق نحو" highlight="إسبانيا؟" />
     </div>
   );
