@@ -1,26 +1,14 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft, Star } from "lucide-react";
-import { useState, useEffect } from "react";
-import { api } from "@/api/apiClient";
 
 export default function HeroSection() {
-  const [heroSettings, setHeroSettings] = useState({
+  const heroSettings = {
     title_line1: "شريكك القانوني",
     title_line2: "للإقامة في إسبانيا",
     description: "نساعد المحترفين والعائلات على الانتقال والاستقرار في إسبانيا بشكل قانوني.",
     accent_word: "إسبانيا"
-  });
-
-  useEffect(() => {
-    api.settings.get()
-      .then(data => {
-        if (data.hero) {
-          setHeroSettings(data.hero);
-        }
-      })
-      .catch(err => console.error('Failed to load settings:', err));
-  }, []);
+  };
 
   const highlightText = (text, accentWord) => {
     if (!accentWord) return text;
