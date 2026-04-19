@@ -69,12 +69,9 @@ export default function About() {
             <ScrollReveal delay={0.2}>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-8 sm:gap-0 sm:divide-x sm:divide-x-reverse sm:divide-border">
                 {storyStats.map((stat, i) => (
-                  <div key={i} className="group relative flex flex-col items-center sm:px-6 lg:px-8">
-                    <div className="relative">
-                      <div className="absolute inset-0 text-[100px] font-bold text-accent/5 leading-none select-none flex items-center justify-center transition-all duration-300 group-hover:text-accent/10 group-hover:scale-105">
-                        {stat.num}
-                      </div>
-                      <div className="font-cairo text-5xl lg:text-6xl font-black text-accent relative z-10 transition-transform duration-300 group-hover:-translate-y-1">{stat.num}</div>
+                  <div key={i} className="group relative flex flex-col items-center sm:px-6 lg:px-8 min-w-[120px]">
+                    <div className="relative text-center">
+                      <div className="font-cairo text-5xl lg:text-6xl font-black text-accent relative z-10 transition-all duration-300 group-hover:text-primary group-hover:scale-110">{stat.num}</div>
                     </div>
                     <div className="text-sm font-bold text-muted-foreground text-center max-w-[100px] mt-3 transition-colors duration-300 group-hover:text-primary">{stat.label}</div>
                   </div>
