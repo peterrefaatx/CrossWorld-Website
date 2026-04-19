@@ -94,7 +94,7 @@ export default function ServicesSection() {
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <h2 className="font-changa text-4xl lg:text-5xl font-bold text-primary mb-4">
+          <h2 className="font-changa text-4xl lg:text-5xl font-bold text-primary mb-8">
             حلول متكاملة للإقامة في إسبانيا
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
