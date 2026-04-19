@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import ScrollReveal from "../components/ui/ScrollReveal";
-import Breadcrumb from "../components/ui/Breadcrumb";
+import CustomBreadcrumb from "../components/ui/CustomBreadcrumb";
 import ServiceHero from "../components/ServiceHero";
 import PageTOC from "../components/PageTOC";
 import SidebarCTA from "../components/SidebarCTA";
@@ -59,7 +59,7 @@ export default function NonLucrativa() {
         <div className="absolute inset-0 bg-[url('/grid-pattern-light.svg')] bg-[length:32px_32px] opacity-[0.03]" />
         <div className="absolute inset-0 bg-gradient-to-l from-[#032c48] via-[#032c48]/95 to-[#032c48]/80 z-0" />
         <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
-          <Breadcrumb items={[
+          <CustomBreadcrumb items={[
             { label: "الرئيسية", path: "/" },
             { label: "خدماتنا", path: null },
             { label: "تأشيرة الإقامة غير الربحية", path: null }
