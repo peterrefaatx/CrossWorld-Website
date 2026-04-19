@@ -6,12 +6,6 @@ import toast from "react-hot-toast";
 
 export default function AdminSettings() {
   const { user, logout } = useAuth();
-  const [heroSettings, setHeroSettings] = useState({
-    title_line1: "",
-    title_line2: "",
-    description: "",
-    accent_word: ""
-  });
   const [users, setUsers] = useState([]);
   const [showUserModal, setShowUserModal] = useState(false);
   const [editingUser, setEditingUser] = useState(null);
@@ -24,22 +18,10 @@ export default function AdminSettings() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    loadSettings();
     if (user?.role === 'admin') {
       loadUsers();
     }
   }, [user]);
-
-  const loadSettings = async () => {
-    try {
-      const data = await api.settings.get();
-      if (data.hero) {
-        setHeroSettings(data.hero);
-      }
-    } catch (error) {
-      console.error('Failed to load settings:', error);
-    }
-  };
 
   const loadUsers = async () => {
     try {
@@ -47,19 +29,6 @@ export default function AdminSettings() {
       setUsers(data);
     } catch (error) {
       console.error('Failed to load users:', error);
-    }
-  };
-
-  const handleSaveHero = async () => {
-    setLoading(true);
-    try {
-      await api.settings.update({ hero: heroSettings });
-      toast.success('تم حفظ الإعدادات بنجاح');
-    } catch (error) {
-      toast.error('فشل حفظ الإعدادات');
-      console.error('Failed to save settings:', error);
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -164,65 +133,6 @@ export default function AdminSettings() {
                 </div>
               ))}
             </div>
-          </div>
-        </div>
-      )}
-
-      {/* Hero Section Settings - Admin Only */}
-      {user?.role === 'admin' && (
-        <div className="bg-white rounded-2xl shadow-[0_1px_3px_rgba(0,0,0,0.06)] overflow-hidden">
-          <div className="px-6 py-4 border-b border-gray-50 text-xs font-semibold text-gray-300 uppercase">Hero Section</div>
-          <div className="p-5 space-y-4">
-            <div>
-              <label className="block text-xs font-medium text-gray-400 mb-2">السطر الأول من العنوان</label>
-              <input
-                type="text"
-                value={heroSettings.title_line1}
-                onChange={(e) => setHeroSettings({ ...heroSettings, title_line1: e.target.value })}
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-[#e67e22]/20 focus:border-[#e67e22]"
-                dir="rtl"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-gray-400 mb-2">السطر الثاني من العنوان</label>
-              <input
-                type="text"
-                value={heroSettings.title_line2}
-                onChange={(e) => setHeroSettings({ ...heroSettings, title_line2: e.target.value })}
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-[#e67e22]/20 focus:border-[#e67e22]"
-                dir="rtl"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-gray-400 mb-2">الوصف</label>
-              <textarea
-                value={heroSettings.description}
-                onChange={(e) => setHeroSettings({ ...heroSettings, description: e.target.value })}
-                rows={3}
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-[#e67e22]/20 focus:border-[#e67e22] resize-none"
-                dir="rtl"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-gray-400 mb-2">الكلمة الملونة (باللون البرتقالي)</label>
-              <input
-                type="text"
-                value={heroSettings.accent_word}
-                onChange={(e) => setHeroSettings({ ...heroSettings, accent_word: e.target.value })}
-                placeholder="مثال: إسبانيا"
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-[#e67e22]/20 focus:border-[#e67e22]"
-                dir="rtl"
-              />
-              <p className="text-xs text-gray-400 mt-1.5">اكتب الكلمة التي تريد تلوينها باللون البرتقالي في العنوان</p>
-            </div>
-            <button
-              onClick={handleSaveHero}
-              disabled={loading}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#e67e22] text-white hover:bg-[#d35400] transition text-sm font-medium disabled:opacity-50"
-            >
-              <Save className="w-4 h-4" />
-              {loading ? 'جاري الحفظ...' : 'حفظ التغييرات'}
-            </button>
           </div>
         </div>
       )}
