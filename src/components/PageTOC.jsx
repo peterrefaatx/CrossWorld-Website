@@ -5,19 +5,27 @@ export default function PageTOC({ items }) {
   const [activeId, setActiveId] = useState(null);
 
   useEffect(() => {
+    let scrollTimeout;
+    
     const handleScroll = () => {
-      const sections = items.map(item => document.getElementById(item.id)).filter(Boolean);
-      
-      for (let section of sections) {
-        const rect = section.getBoundingClientRect();
-        if (rect.top <= 100) {
-          setActiveId(section.id);
+      clearTimeout(scrollTimeout);
+      scrollTimeout = setTimeout(() => {
+        const sections = items.map(item => document.getElementById(item.id)).filter(Boolean);
+        
+        for (let section of sections) {
+          const rect = section.getBoundingClientRect();
+          if (rect.top <= 100) {
+            setActiveId(section.id);
+          }
         }
-      }
+      }, 100); // Debounce scroll events
     };
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      clearTimeout(scrollTimeout);
+    };
   }, [items]);
 
   const handleClick = (id) => {
