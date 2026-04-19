@@ -20,6 +20,18 @@ export default function About() {
     <div dir="rtl" className="bg-[#032c48]">
       {/* Hero */}
       <section className="relative pt-40 pb-24 lg:pt-56 lg:pb-32 overflow-hidden bg-[#032c48] border-b-[3px] border-accent">
+        {/* Hexagonal Pattern Background */}
+        <div className="absolute inset-0 opacity-5">
+          <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="hexagons" x="0" y="0" width="60" height="52" patternUnits="userSpaceOnUse">
+                <polygon points="30,2 52,15 52,37 30,50 8,37 8,15" fill="none" stroke="currentColor" strokeWidth="1"/>
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#hexagons)" className="text-white"/>
+          </svg>
+        </div>
+        
         {/* Decorative Logo Background */}
         <div className="absolute left-0 top-1/2 -translate-y-1/2 pointer-events-none">
           <img
@@ -40,7 +52,7 @@ export default function About() {
               نحن CrossWorld
             </h1>
             <p className="text-lg lg:text-xl text-muted-foreground max-w-xl leading-relaxed">
-              نعمل مع فريق متخصص في قانون الهجرة الإسبانية من اسبانيا لمساعدة المهاجرين على الاستقرار في إسبانيا بشكل قانوني وآمن.
+              نعمل مع نخبة من المختصين في قانون الهجرة الإسبانية من إسبانيا لمساعدة المهاجرين على الإستقرار في إسبانيا بشكل قانوني وآمن.
             </p>
           </motion.div>
         </div>
