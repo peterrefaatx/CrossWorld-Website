@@ -71,7 +71,10 @@ export default function About() {
                 {storyStats.map((stat, i) => (
                   <div key={i} className="group relative flex flex-col items-center sm:px-6 lg:px-8 min-w-[120px]">
                     <div className="relative text-center">
-                      <div className="font-cairo text-5xl lg:text-6xl font-black text-accent relative z-10 transition-all duration-300 group-hover:text-primary group-hover:scale-110">{stat.num}</div>
+                      <div className="font-cairo text-5xl lg:text-6xl font-black text-accent relative z-10 transition-all duration-300 group-hover:text-primary group-hover:scale-110">
+                        <span className="inline-block">{stat.num.replace(" سنوات", "")}</span>
+                        <span className="inline-block text-3xl lg:text-4xl font-medium"> سنوات</span>
+                      </div>
                     </div>
                     <div className="text-sm font-bold text-muted-foreground text-center max-w-[100px] mt-3 transition-colors duration-300 group-hover:text-primary">{stat.label}</div>
                   </div>
