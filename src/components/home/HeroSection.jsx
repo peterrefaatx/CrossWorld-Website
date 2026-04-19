@@ -60,7 +60,7 @@ export default function HeroSection() {
               <span className="block">{highlightText(heroSettings.title_line2, heroSettings.accent_word)}</span>
             </h1>
 
-            <p className="text-lg sm:text-xl text-white/80 max-w-2xl mx-auto leading-relaxed mb-10 mt-4">
+            <p className="text-lg sm:text-xl text-white/80 max-w-2xl mx-auto leading-relaxed mb-10 mt-8">
               {heroSettings.description}
             </p>
 
