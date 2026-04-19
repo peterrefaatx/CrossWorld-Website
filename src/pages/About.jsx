@@ -72,8 +72,14 @@ export default function About() {
                   <div key={i} className="group relative flex flex-col items-center sm:px-6 lg:px-8 min-w-[120px]">
                     <div className="relative text-center">
                       <div className="font-cairo text-5xl lg:text-6xl font-black text-accent relative z-10 transition-all duration-300 group-hover:text-primary group-hover:scale-110">
-                        <span className="inline-block">{stat.num.replace(" سنوات", "")}</span>
-                        <span className="inline-block text-2xl lg:text-3xl font-normal opacity-80"> سنوات</span>
+                        {stat.num.includes("سنوات") ? (
+                          <>
+                            <span className="inline-block">{stat.num.split(" ")[0]}</span>
+                            <span className="inline-block text-2xl lg:text-3xl font-normal opacity-80"> سنوات</span>
+                          </>
+                        ) : (
+                          <span className="inline-block">{stat.num}</span>
+                        )}
                       </div>
                     </div>
                     <div className="text-sm font-bold text-muted-foreground text-center max-w-[100px] mt-3 transition-colors duration-300 group-hover:text-primary">{stat.label}</div>
