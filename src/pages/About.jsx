@@ -21,11 +21,11 @@ export default function About() {
       {/* Hero */}
       <section className="relative pt-40 pb-24 lg:pt-56 lg:pb-32 overflow-hidden bg-[#032c48] border-b-[6px] border-accent">
         {/* Decorative Logo Background */}
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+        <div className="absolute left-0 top-1/2 -translate-y-1/2 pointer-events-none">
           <img
             src="/images/logo favicon.png"
             alt=""
-            className="w-96 h-96 lg:w-[500px] lg:h-[500px] opacity-5 object-contain"
+            className="w-96 h-96 lg:w-[500px] lg:h-[500px] opacity-15 object-contain"
           />
         </div>
         
