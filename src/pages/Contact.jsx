@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { api } from "@/api/apiClient";
 import ScrollReveal from "../components/ui/ScrollReveal";
-import Breadcrumb from "../components/ui/Breadcrumb";
+import CustomBreadcrumb from "../components/ui/CustomBreadcrumb";
 import { Phone, Mail, MapPin, Send, Loader2, CheckCircle } from "lucide-react";
 import { toast } from "sonner";
 import { CONTACT } from "@/config/constants";
@@ -69,7 +69,7 @@ export default function Contact() {
       {/* Hero */}
       <section className="pt-40 pb-20 lg:pt-48 lg:pb-24 bg-[#032c48]">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <Breadcrumb items={[
+          <CustomBreadcrumb items={[
             { label: "الرئيسية", path: "/" },
             { label: "تواصل معنا", path: null }
           ]} />

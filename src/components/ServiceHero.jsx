@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import Breadcrumb from "./ui/Breadcrumb";
+import CustomBreadcrumb from "./ui/CustomBreadcrumb";
 
 export default function ServiceHero({ 
   title, 
@@ -13,7 +13,7 @@ export default function ServiceHero({
       <div className="absolute inset-0 bg-[url('/grid-pattern-light.svg')] bg-[length:32px_32px] opacity-[0.03]" />
       <div className="absolute inset-0 bg-gradient-to-l from-[#032c48] via-[#032c48]/95 to-[#032c48]/80 z-0" />
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
-        {breadcrumbs && <Breadcrumb items={breadcrumbs} />}
+        {breadcrumbs && <CustomBreadcrumb items={breadcrumbs} />}
         <motion.div 
           initial={{ opacity: 0, y: 20 }} 
           animate={{ opacity: 1, y: 0 }} 
