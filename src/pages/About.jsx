@@ -32,15 +32,6 @@ export default function About() {
           </svg>
         </div>
         
-        {/* Decorative Logo Background */}
-        <div className="absolute left-0 top-1/2 -translate-y-1/2 pointer-events-none">
-          <img
-            src="/images/logo favicon.png"
-            alt=""
-            className="w-96 h-96 lg:w-[500px] lg:h-[500px] opacity-15 object-contain"
-          />
-        </div>
-        
         <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10 w-full">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
