@@ -104,57 +104,6 @@ export default function Contact() {
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-16">
             
-            {/* Contact Info */}
-            <div className="lg:col-span-2">
-              <ScrollReveal>
-                <div className="space-y-8">
-                  <div>
-                    <h2 className="font-changa text-2xl font-bold text-primary mb-6">
-                      معلومات التواصل
-                    </h2>
-                    <div className="space-y-6">
-                      {contacts.map((c, i) => (
-                        <div key={i} className="flex flex-col gap-2">
-                          <div className="flex items-center gap-4 flex-row-reverse">
-                            <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center text-accent">
-                              <c.icon className="w-5 h-5" />
-                            </div>
-                            <div className="text-right">
-                              <div className="text-sm font-semibold text-muted-foreground mb-1">
-                                {c.label}
-                              </div>
-                              <div className="text-base font-bold text-primary mb-1" dir="ltr">
-                                {c.value}
-                              </div>
-                              <div className="text-sm text-muted-foreground">
-                                {c.note}
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="pt-8 border-t border-border">
-                    <h3 className="font-changa text-lg font-bold text-primary mb-4">
-                      ساعات العمل
-                    </h3>
-                    <div className="space-y-2 text-sm">
-                      <div className="flex justify-between">
-                        <span className="text-muted-foreground">الأحد - الخميس</span>
-                        <span className="font-semibold text-primary">9:00 - 18:00</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-muted-foreground">الجمعة - السبت</span>
-                        <span className="font-semibold text-primary">مغلق</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </ScrollReveal>
-            </div>
-
             {/* Form */}
             <div className="lg:col-span-3">
               <ScrollReveal delay={0.2}>
@@ -323,18 +272,60 @@ export default function Contact() {
               </ScrollReveal>
             </div>
 
+            {/* Contact Info */}
+            <div className="lg:col-span-2">
+              <ScrollReveal>
+                <div className="space-y-8">
+                  <div>
+                    <h2 className="font-changa text-2xl font-bold text-primary mb-6">
+                      معلومات التواصل
+                    </h2>
+                    <div className="space-y-6">
+                      {contacts.map((c, i) => (
+                        <div key={i} className="flex flex-col gap-2">
+                          <div className="flex items-center gap-4 flex-row-reverse">
+                            <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center text-accent">
+                              <c.icon className="w-5 h-5" />
+                            </div>
+                            <div className="text-right">
+                              <div className="text-sm font-semibold text-muted-foreground mb-1">
+                                {c.label}
+                              </div>
+                              <div className="text-base font-bold text-primary mb-1" dir="ltr">
+                                {c.value}
+                              </div>
+                              <div className="text-sm text-muted-foreground">
+                                {c.note}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="pt-8 border-t border-border">
+                    <h3 className="font-changa text-lg font-bold text-primary mb-4">
+                      ساعات العمل
+                    </h3>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-muted-foreground">الأحد - الخميس</span>
+                        <span className="font-semibold text-primary">9:00 - 18:00</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-muted-foreground">الجمعة - السبت</span>
+                        <span className="font-semibold text-primary">مغلق</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </ScrollReveal>
+            </div>
+
           </div>
         </div>
       </section>
     </div>
   );
 }
-
-
-
-
-
-
-
-
-
