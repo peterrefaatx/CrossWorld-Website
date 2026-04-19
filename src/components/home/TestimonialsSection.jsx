@@ -25,7 +25,7 @@ export default function TestimonialsSection() {
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <SectionHeader
           title="ماذا يقولون عنا"
-          description="أكثر من 200 عميل وثقوا بنا رحلتهم نحو الإقامة في إسبانيا."
+          description="أكثر من 50 عميل وثقوا بنا في رحلتهم نحو الإقامة في إسبانيا."
           center
         />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
