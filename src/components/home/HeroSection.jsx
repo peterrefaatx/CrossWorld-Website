@@ -29,10 +29,7 @@ export default function HeroSection() {
       <span key={i}>
         {part}
         {i < parts.length - 1 && (
-          <span className="relative inline-block text-accent px-1">
-            <span className="relative z-10">{accentWord}</span>
-            <span className="absolute bottom-1 sm:bottom-2 left-0 w-full h-[35%] bg-accent/30 -rotate-1 z-0" />
-          </span>
+          <span className="text-accent">{accentWord}</span>
         )}
       </span>
     ));
