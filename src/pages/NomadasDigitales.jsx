@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
 import ScrollReveal from "../components/ui/ScrollReveal";
-import Breadcrumb from "../components/ui/Breadcrumb";
+import ServiceHero from "../components/ServiceHero";
+import PageTOC from "../components/PageTOC";
+import SidebarCTA from "../components/SidebarCTA";
 import CTAStrip from "../components/home/CTAStrip";
 import { ArrowLeft, AlertTriangle, Phone, Mail } from "lucide-react";
 
@@ -58,37 +59,17 @@ export default function NomadasDigitales() {
   return (
     <div dir="rtl">
       {/* Hero */}
-      <section className="pt-40 pb-20 bg-[#032c48] relative overflow-hidden border-b-[6px] border-accent z-10">
-        <div className="absolute inset-0 bg-[url('/grid-pattern-light.svg')] bg-[length:32px_32px] opacity-[0.03]" />
-        <div className="absolute inset-0 bg-gradient-to-l from-[#032c48] via-[#032c48]/95 to-[#032c48]/80 z-0" />
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
-          <Breadcrumb items={[
-            { label: "الرئيسية", path: "/" },
-            { label: "خدماتنا", path: null },
-            { label: "تأشيرة الرحل الرقميين", path: null }
-          ]} />
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-8 h-[1px] bg-accent" />
-              <span className="text-[11px] font-cairo uppercase text-accent font-medium">خدماتنا</span>
-            </div>
-            <h1 className="font-changa text-5xl lg:text-6xl font-extrabold text-white leading-[1.2] mb-6 drop-shadow-md">
-              تأشيرة الرحل <span className="text-accent">الرقميين</span>
-            </h1>
-            <p className="text-lg text-white/80 max-w-2xl leading-relaxed mb-10">
-              دليل شامل ومحدّث لعام 2026 — المتطلبات الرسمية، الضرائب، وكيفية الحصول على إقامة 3 سنوات في إسبانيا.
-            </p>
-            <div className="flex flex-wrap gap-10 mt-8 pt-7 border-t border-white/10">
-              {heroStats.map((s, i) => (
-                <div key={i}>
-                  <div className="font-cairo text-2xl font-bold text-accent">{s.value}</div>
-                  <div className="text-xs font-semibold text-white/60 mt-1">{s.label}</div>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-        </div>
-      </section>
+      <ServiceHero
+        title="تأشيرة الرحل"
+        subtitle="الرقميين"
+        description="دليل شامل ومحدّث لعام 2026 — المتطلبات الرسمية، الضرائب، وكيفية الحصول على إقامة 3 سنوات في إسبانيا."
+        stats={heroStats}
+        breadcrumbs={[
+          { label: "الرئيسية", path: "/" },
+          { label: "خدماتنا", path: null },
+          { label: "تأشيرة الرحل الرقميين", path: null }
+        ]}
+      />
 
       {/* Layout */}
       <section className="py-12 lg:py-16 bg-[#04365a]">
@@ -96,6 +77,10 @@ export default function NomadasDigitales() {
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-12">
             {/* Content */}
             <div className="min-w-0 space-y-12">
+              {/* TOC */}
+              <div className="hidden lg:block">
+                <PageTOC items={tocItems} />
+              </div>
               {/* What is Digital Nomad Visa */}
               <ScrollReveal>
                 <div id="what-is">
@@ -297,49 +282,8 @@ export default function NomadasDigitales() {
             </div>
 
             {/* Sidebar */}
-            <aside className="space-y-5 lg:sticky lg:top-24 self-start hidden lg:block">
-              {/* CTA Card */}
-              <div className="bg-[#032c48] rounded-3xl p-8 shadow-2xl relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-accent/20 rounded-full blur-2xl flex-shrink-0 pointer-events-none" />
-                <h3 className="font-changa text-base font-bold text-white mb-3 pb-3 border-b border-white/10">احجز استشارتك</h3>
-                <p className="text-sm text-white/50 leading-relaxed mb-5">فريقنا جاهز لمراجعة ملفك وتحديد فرص نجاحك مجاناً.</p>
-                <Link to="/contact" className="block w-full text-center py-3 bg-accent text-white text-sm font-semibold rounded-xl hover:bg-accent/90 transition mb-2">
-                  استشارة مجانية ←
-                </Link>
-                <a href="https://wa.me/34604811874" target="_blank" rel="noopener noreferrer" className="block w-full text-center py-3 bg-white/10 border border-white/20 text-white text-sm font-semibold rounded-xl hover:bg-white/15 transition">
-                  واتساب مباشر
-                </a>
-              </div>
-
-              {/* TOC */}
-              <div className="bg-card rounded-2xl border border-border p-6">
-                <h3 className="font-changa text-sm font-bold text-foreground mb-4 pb-3 border-b-2 border-accent">محتويات الصفحة</h3>
-                <ul className="space-y-1">
-                  {tocItems.map((item) => (
-                    <li key={item.id}>
-                      <a href={`#${item.id}`} className="flex items-center gap-2.5 px-3 py-2 text-xs text-muted-foreground hover:text-accent hover:bg-accent/5 rounded-lg transition">
-                        <span className="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" />
-                        {item.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Contact Mini */}
-              <div className="bg-card rounded-2xl border border-border p-6">
-                <h3 className="font-changa text-sm font-bold text-foreground mb-4 pb-3 border-b-2 border-accent">تواصل معنا</h3>
-                <div className="space-y-3">
-                  <div>
-                    <div className="text-[9px] font-bold uppercase text-accent mb-1">Whatsapp</div>
-                    <div className="text-xs font-semibold text-foreground text-right" dir="ltr">+34 604 811 874</div>
-                  </div>
-                  <div>
-                    <div className="text-[9px] font-bold uppercase text-accent mb-1">Email</div>
-                    <div className="text-[11px] font-semibold text-primary text-right" dir="ltr">Info.crossworldspain@gmail.com</div>
-                  </div>
-                </div>
-              </div>
+            <aside className="hidden lg:block">
+              <SidebarCTA />
             </aside>
           </div>
         </div>
