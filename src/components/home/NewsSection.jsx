@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { api } from "@/api/apiClient";
 import { Link } from "react-router-dom";
 import ScrollReveal from "../ui/ScrollReveal";
-import LoadingSpinner from "../ui/LoadingSpinner";
 import { Calendar, ChevronLeft, ChevronRight } from "lucide-react";
 
 export default function NewsSection() {
@@ -100,7 +99,10 @@ export default function NewsSection() {
     return (
       <section dir="rtl" className="py-20 bg-[#032c48]" id="news">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <LoadingSpinner text="جاري تحميل الأخبار..." />
+          <div className="text-center py-12">
+            <div className="inline-block w-8 h-8 border-4 border-accent border-t-transparent rounded-full animate-spin"></div>
+            <p className="mt-4 text-sm text-muted-foreground">جاري تحميل الأخبار...</p>
+          </div>
         </div>
       </section>
     );

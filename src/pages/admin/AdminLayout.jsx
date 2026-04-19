@@ -31,7 +31,7 @@ export default function AdminLayout() {
   return (
     <div className="min-h-screen bg-[#f5f5f7] font-cairo" dir="rtl">
       {/* ── Sidebar ── */}
-      <aside className={`fixed top-0 right-0 bottom-0 w-60 bg-[#1c1c1e] z-50 flex flex-col transition-transform duration-300 ease-out ${
+      <aside className={`fixed top-0 right-0 bottom-0 w-60 bg-[#1c1c1e] z-50 flex flex-col transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] ${
         sidebarOpen ? "translate-x-0" : "translate-x-full lg:translate-x-0"
       }`}>
         {/* Brand */}

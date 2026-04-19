@@ -6,7 +6,6 @@ import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import ScrollToTop from './components/ScrollToTop';
-import ErrorBoundary from './components/ErrorBoundary';
 import Layout from './components/layout/Layout';
 import Home from './pages/Home';
 import About from './pages/About';
@@ -38,7 +37,7 @@ const AuthenticatedApp = () => {
 
   // Render the main app
   return (
-    <ErrorBoundary>
+    <>
       <ScrollToTop />
       <Routes>
         <Route element={<Layout />}>
@@ -61,7 +60,7 @@ const AuthenticatedApp = () => {
           <Route path="settings" element={<AdminSettings />} />
         </Route>
       </Routes>
-    </ErrorBoundary>
+    </>
   );
 };
 

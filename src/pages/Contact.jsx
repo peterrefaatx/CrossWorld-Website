@@ -2,11 +2,9 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { api } from "@/api/apiClient";
 import ScrollReveal from "../components/ui/ScrollReveal";
-import CustomBreadcrumb from "../components/ui/CustomBreadcrumb";
 import { Phone, Mail, MapPin, Send, Loader2, CheckCircle } from "lucide-react";
 import { toast } from "sonner";
-import { CONTACT } from "@/config/constants";
-import { contactFormSchema } from "@/config/validation";
+import { CONTACT, VALIDATION } from "@/config/constants";
 
 const contacts = [
   { icon: Phone, label: "هاتف", value: CONTACT.whatsapp, note: CONTACT.workingHours },
@@ -20,20 +18,36 @@ export default function Contact() {
   const [sent, setSent] = useState(false);
   const [errors, setErrors] = useState({});
 
+  const validateEmail = (email) => {
+    return VALIDATION.email.pattern.test(email);
+  };
+
+  const validatePhone = (phone) => {
+    if (!phone) return true;
+    return VALIDATION.phone.pattern.test(phone);
+  };
+
   const validateForm = () => {
-    try {
-      contactFormSchema.parse(form);
-      setErrors({});
-      return true;
-    } catch (error) {
-      const newErrors = {};
-      error.errors.forEach(err => {
-        const field = err.path[0];
-        newErrors[field] = err.message;
-      });
-      setErrors(newErrors);
-      return false;
+    const newErrors = {};
+    
+    if (!form.name || form.name.trim().length < VALIDATION.name.minLength) {
+      newErrors.name = `يرجى إدخال ${VALIDATION.name.minLength} أحرف على الأقل`;
     }
+    
+    if (!form.email || !validateEmail(form.email)) {
+      newErrors.email = 'صيغة البريد الإلكتروني غير صحيحة';
+    }
+    
+    if (form.phone && !validatePhone(form.phone)) {
+      newErrors.phone = 'رقم الهاتف غير صحيح';
+    }
+    
+    if (!form.message || form.message.trim().length < VALIDATION.message.minLength) {
+      newErrors.message = `التفاصيل قصيرة جداً، نرجو التوضيح أكثر`;
+    }
+    
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
   };
 
   const handleSubmit = async (e) => {
@@ -69,10 +83,6 @@ export default function Contact() {
       {/* Hero */}
       <section className="pt-40 pb-20 lg:pt-48 lg:pb-24 bg-[#032c48]">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <CustomBreadcrumb items={[
-            { label: "الرئيسية", path: "/" },
-            { label: "تواصل معنا", path: null }
-          ]} />
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
