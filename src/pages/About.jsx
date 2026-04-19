@@ -56,12 +56,12 @@ export default function About() {
             <ScrollReveal>
               <div>
                 <h2 className="font-changa text-4xl lg:text-5xl font-bold text-primary mb-8">
-                  لماذا أسسنا CrossWorld
+                  لماذا تأسست CrossWorld؟
                 </h2>
                 <div className="space-y-6 text-base text-muted-foreground leading-relaxed">
-                  <p className="text-lg font-medium text-primary leading-relaxed">بدأت CrossWorld Spain Services من تجربة شخصية — رأينا كيف يعاني كثير من العرب والمسلمين في التعامل مع المنظومة القانونية الإسبانية المعقدة.</p>
-                  <p>قررنا أن نكون الجسر الموثوق بين المجتمع العربي والنظام القانوني الإسباني — بلغتهم، بثقافتهم، وبمعرفة عميقة بالقانون الإسباني.</p>
-                  <p>اليوم، ساعدنا أكثر من 200 عائلة ومحترف على تحقيق حلمهم في الإقامة القانونية بإسبانيا.</p>
+                  <p className="text-lg font-medium text-primary leading-relaxed">بدأت CrossWorld Spain Services من عدة تجارب شخصية، رأينا كيف يعاني كثير من المهاجرين في التعامل مع المنظومة القانونية الإسبانية المعقدة.</p>
+                  <p>قررنا أن نكون الجسر الموثوق بين المهاجرين والنظام القانوني الإسباني — بلغتهم، بثقافتهم، وبمعرفة عميقة بالقانون الإسباني.</p>
+                  <p>اليوم، ساعدنا أكثر من 50 عائلة ومحترف على تحقيق حلمهم في الإقامة القانونية بإسبانيا.</p>
                 </div>
               </div>
             </ScrollReveal>
