@@ -19,7 +19,7 @@ export default function About() {
   return (
     <div dir="rtl" className="bg-[#032c48]">
       {/* Hero */}
-      <section className="relative pt-40 pb-24 lg:pt-56 lg:pb-32 overflow-hidden bg-[#032c48] border-b-[6px] border-accent">
+      <section className="relative pt-40 pb-24 lg:pt-56 lg:pb-32 overflow-hidden bg-[#032c48] border-b-[3px] border-accent">
         {/* Decorative Logo Background */}
         <div className="absolute left-0 top-1/2 -translate-y-1/2 pointer-events-none">
           <img
@@ -40,7 +40,7 @@ export default function About() {
               نحن CrossWorld
             </h1>
             <p className="text-lg lg:text-xl text-muted-foreground max-w-xl leading-relaxed">
-              فريق متخصص في قانون الهجرة الإسبانية، نعمل من مدريد لمساعدة العرب والمسلمين على الاستقرار في إسبانيا بشكل قانوني وآمن.
+              نعمل مع فريق متخصص في قانون الهجرة الإسبانية من اسبانيا لمساعدة المهاجرين على الاستقرار في إسبانيا بشكل قانوني وآمن.
             </p>
           </motion.div>
         </div>
