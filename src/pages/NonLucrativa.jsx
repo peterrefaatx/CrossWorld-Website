@@ -2,6 +2,9 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import ScrollReveal from "../components/ui/ScrollReveal";
 import Breadcrumb from "../components/ui/Breadcrumb";
+import ServiceHero from "../components/ServiceHero";
+import PageTOC from "../components/PageTOC";
+import SidebarCTA from "../components/SidebarCTA";
 import CTAStrip from "../components/home/CTAStrip";
 import { ArrowLeft, AlertTriangle } from "lucide-react";
 
