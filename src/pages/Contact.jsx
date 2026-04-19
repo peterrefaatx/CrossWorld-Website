@@ -283,11 +283,11 @@ export default function Contact() {
                     <div className="space-y-6">
                       {contacts.map((c, i) => (
                         <div key={i} className="flex flex-col gap-2">
-                          <div className="flex items-center gap-4 flex-row-reverse">
+                          <div className="flex items-center gap-4">
                             <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center text-accent">
                               <c.icon className="w-5 h-5" />
                             </div>
-                            <div className="text-right">
+                            <div className="text-right flex-1">
                               <div className="text-sm font-semibold text-muted-foreground mb-1">
                                 {c.label}
                               </div>
