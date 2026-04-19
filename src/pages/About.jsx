@@ -19,7 +19,16 @@ export default function About() {
   return (
     <div dir="rtl" className="bg-[#032c48]">
       {/* Hero */}
-      <section className="relative pt-40 pb-24 lg:pt-56 lg:pb-32 overflow-hidden bg-[#032c48]">
+      <section className="relative pt-40 pb-24 lg:pt-56 lg:pb-32 overflow-hidden bg-[#032c48] border-b-[6px] border-accent">
+        {/* Decorative Logo Background */}
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <img
+            src="/images/logo favicon.png"
+            alt=""
+            className="w-96 h-96 lg:w-[500px] lg:h-[500px] opacity-5 object-contain"
+          />
+        </div>
+        
         <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10 w-full">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
