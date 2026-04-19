@@ -5,6 +5,7 @@ import ProcessSection from "../components/home/ProcessSection";
 import TestimonialsSection from "../components/home/TestimonialsSection";
 import NewsSection from "../components/home/NewsSection";
 import CTAStrip from "../components/home/CTAStrip";
+import LoadingSpinner from "../components/ui/LoadingSpinner";
 import { api } from "@/api/apiClient";
 
 export default function Home() {
@@ -32,11 +33,8 @@ export default function Home() {
 
   if (isLoading) {
     return (
-      <div className="w-full h-screen bg-[#032c48] flex items-center justify-center">
-        <div className="text-center">
-          <div className="inline-block w-12 h-12 border-4 border-accent border-t-transparent rounded-full animate-spin mb-4"></div>
-          <p className="text-white text-lg">جاري تحميل الصفحة...</p>
-        </div>
+      <div className="w-full min-h-screen bg-[#032c48] flex items-center justify-center">
+        <LoadingSpinner text="جاري تحميل الصفحة..." />
       </div>
     );
   }

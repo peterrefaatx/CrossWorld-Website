@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import ScrollReveal from "../components/ui/ScrollReveal";
+import Breadcrumb from "../components/ui/Breadcrumb";
 import CTAStrip from "../components/home/CTAStrip";
 import { ArrowLeft, AlertTriangle } from "lucide-react";
 
@@ -51,10 +52,15 @@ export default function NonLucrativa() {
   return (
     <div dir="rtl">
       {/* Hero */}
-      <section className="pt-40 pb-20 bg-[#1a1d29] relative overflow-hidden border-b-[6px] border-accent z-10">
+      <section className="pt-40 pb-20 bg-[#032c48] relative overflow-hidden border-b-[6px] border-accent z-10">
         <div className="absolute inset-0 bg-[url('/grid-pattern-light.svg')] bg-[length:32px_32px] opacity-[0.03]" />
-        <div className="absolute inset-0 bg-gradient-to-l from-[#1a1d29] via-[#1a1d29]/95 to-[#1a1d29]/80 z-0" />
+        <div className="absolute inset-0 bg-gradient-to-l from-[#032c48] via-[#032c48]/95 to-[#032c48]/80 z-0" />
         <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+          <Breadcrumb items={[
+            { label: "الرئيسية", path: "/" },
+            { label: "خدماتنا", path: null },
+            { label: "تأشيرة الإقامة غير الربحية", path: null }
+          ]} />
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
             <div className="flex items-center gap-3 mb-4">
               <div className="w-8 h-[1px] bg-accent" />

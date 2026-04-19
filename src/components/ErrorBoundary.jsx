@@ -1,7 +1,8 @@
-import React from 'react';
-import { AlertTriangle } from 'lucide-react';
+import { Component } from 'react';
+import { AlertTriangle, Home } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
-class ErrorBoundary extends React.Component {
+class ErrorBoundary extends Component {
   constructor(props) {
     super(props);
     this.state = { hasError: false, error: null };
@@ -13,47 +14,46 @@ class ErrorBoundary extends React.Component {
 
   componentDidCatch(error, errorInfo) {
     console.error('Error caught by boundary:', error, errorInfo);
-    // You can log to error tracking service here (Sentry, etc.)
   }
 
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen flex items-center justify-center bg-secondary/30 px-6" dir="rtl">
-            <div className="max-w-md w-full bg-white rounded-2xl shadow-xl p-8 text-center">
-            <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <AlertTriangle className="w-8 h-8 text-red-500" />
+        <div dir="rtl" className="min-h-screen bg-[#032c48] flex items-center justify-center px-6">
+          <div className="max-w-md w-full text-center">
+            <div className="flex justify-center mb-6">
+              <div className="w-16 h-16 rounded-full bg-red-500/10 flex items-center justify-center">
+                <AlertTriangle className="w-8 h-8 text-red-500" />
+              </div>
             </div>
-            <h1 className="text-2xl font-changa font-bold text-primary mb-2">
-              حدث خطأ غير متوقع
-            </h1>
-            <p className="text-muted-foreground mb-6">
-              نعتذر عن الإزعاج. يرجى تحديث الصفحة أو المحاولة مرة أخرى لاحقاً.
+            
+            <h1 className="text-3xl font-bold text-white mb-3">حدث خطأ</h1>
+            <p className="text-muted-foreground mb-2">
+              عذراً، حدث خطأ غير متوقع. يرجى محاولة تحديث الصفحة.
             </p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            {process.env.NODE_ENV === 'development' && (
+              <div className="mt-4 p-4 bg-red-500/10 rounded-lg text-left">
+                <p className="text-xs text-red-400 font-mono break-words">
+                  {this.state.error?.message}
+                </p>
+              </div>
+            )}
+            
+            <div className="flex gap-3 mt-8">
               <button
                 onClick={() => window.location.reload()}
-                className="px-6 py-3 bg-accent text-white font-semibold rounded-xl hover:bg-accent/90 transition"
+                className="flex-1 px-4 py-3 bg-accent text-white rounded-lg hover:bg-accent/90 transition-colors font-medium"
               >
-                إعادة تحميل الصفحة
+                تحديث الصفحة
               </button>
-              <a
-                href="/"
-                className="px-6 py-3 bg-secondary text-primary font-semibold rounded-xl hover:bg-secondary/80 transition"
+              <Link
+                to="/"
+                className="flex-1 px-4 py-3 bg-white/10 text-white rounded-lg hover:bg-white/20 transition-colors font-medium flex items-center justify-center gap-2"
               >
-                العودة للرئيسية
-              </a>
+                <Home className="w-4 h-4" />
+                الرئيسية
+              </Link>
             </div>
-            {process.env.NODE_ENV === 'development' && this.state.error && (
-              <details className="mt-6 text-left">
-                <summary className="text-sm text-muted-foreground cursor-pointer hover:text-primary">
-                  تفاصيل الخطأ (للمطورين)
-                </summary>
-                <pre className="mt-2 p-4 bg-gray-100 rounded text-xs overflow-auto">
-                  {this.state.error.toString()}
-                </pre>
-              </details>
-            )}
           </div>
         </div>
       );
