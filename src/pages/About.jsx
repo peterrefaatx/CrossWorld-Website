@@ -67,14 +67,16 @@ export default function About() {
             </ScrollReveal>
 
             <ScrollReveal delay={0.2}>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-12 sm:gap-8">
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-12 sm:gap-0 sm:divide-x sm:divide-x-reverse sm:divide-border">
                 {storyStats.map((stat, i) => (
-                  <div key={i} className="flex flex-col items-center">
-                    <div className="font-cairo text-5xl lg:text-6xl font-black mb-3 text-accent">{stat.num}</div>
-                    <div className="text-sm font-bold text-muted-foreground text-center max-w-[120px]">{stat.label}</div>
-                    {i < storyStats.length - 1 && (
-                      <div className="hidden sm:block absolute w-[1px] h-16 bg-border ml-12" />
-                    )}
+                  <div key={i} className="group relative flex flex-col items-center sm:px-8 lg:px-12">
+                    <div className="relative">
+                      <div className="absolute inset-0 text-[120px] font-bold text-accent/10 leading-none select-none group-hover:text-accent/20 transition-colors duration-300 flex items-center justify-center">
+                        {stat.num}
+                      </div>
+                      <div className="font-cairo text-5xl lg:text-6xl font-black text-accent relative z-10">{stat.num}</div>
+                    </div>
+                    <div className="text-sm font-bold text-muted-foreground text-center max-w-[120px] mt-3">{stat.label}</div>
                   </div>
                 ))}
               </div>
