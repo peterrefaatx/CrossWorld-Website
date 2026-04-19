@@ -8,7 +8,7 @@ export default function HeroSection() {
   const [heroSettings, setHeroSettings] = useState({
     title_line1: "شريكك القانوني",
     title_line2: "للإقامة في إسبانيا",
-    description: "نساعد المحترفين والعائلات على الانتقال والاستقرار في إسبانيا بشكل قانوني — من تأشيرة الرحل الرقميين إلى الإقامة الدائمة.",
+    description: "نساعد المحترفين والعائلات على الانتقال والاستقرار في إسبانيا بشكل قانوني.",
     accent_word: "إسبانيا"
   });
 
