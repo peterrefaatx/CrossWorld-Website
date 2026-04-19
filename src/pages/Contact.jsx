@@ -114,19 +114,21 @@ export default function Contact() {
                     </h2>
                     <div className="space-y-6">
                       {contacts.map((c, i) => (
-                        <div key={i} className="flex gap-4">
-                          <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center text-accent">
-                            <c.icon className="w-5 h-5" />
-                          </div>
-                          <div>
-                            <div className="text-sm font-semibold text-muted-foreground mb-1">
-                              {c.label}
+                        <div key={i} className="flex flex-col gap-2">
+                          <div className="flex items-center gap-4">
+                            <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center text-accent">
+                              <c.icon className="w-5 h-5" />
                             </div>
-                            <div className="text-base font-bold text-primary mb-1" dir={c.label !== "العنوان" ? "ltr" : "rtl"}>
-                              {c.value}
-                            </div>
-                            <div className="text-sm text-muted-foreground">
-                              {c.note}
+                            <div>
+                              <div className="text-sm font-semibold text-muted-foreground mb-1">
+                                {c.label}
+                              </div>
+                              <div className="text-base font-bold text-primary mb-1" dir="ltr">
+                                {c.value}
+                              </div>
+                              <div className="text-sm text-muted-foreground">
+                                {c.note}
+                              </div>
                             </div>
                           </div>
                         </div>
