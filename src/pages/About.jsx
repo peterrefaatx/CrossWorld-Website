@@ -3,7 +3,7 @@ import ScrollReveal from "../components/ui/ScrollReveal";
 import { CheckCircle, Shield, Users, Clock } from "lucide-react";
 
 const storyStats = [
-  { num: "+200", label: "ملف تم معالجته بنجاح" },
+  { num: "50+", label: "ملف تم معالجته بنجاح" },
   { num: "3 سنوات", label: "خبرة في الهجرة الإسبانية" },
   { num: "98%", label: "نسبة نجاح الملفات" },
 ];
@@ -67,14 +67,14 @@ export default function About() {
             </ScrollReveal>
 
             <ScrollReveal delay={0.2}>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-12 sm:gap-8">
                 {storyStats.map((stat, i) => (
-                  <div
-                    key={i}
-                    className={`bg-card rounded-xl p-8 ${i === 2 ? "sm:col-span-2 text-center" : ""}`}
-                  >
-                    <div className="font-cairo text-5xl lg:text-6xl font-black mb-2 text-accent">{stat.num}</div>
-                    <div className="text-sm font-bold text-muted-foreground">{stat.label}</div>
+                  <div key={i} className="flex flex-col items-center">
+                    <div className="font-cairo text-5xl lg:text-6xl font-black mb-3 text-accent">{stat.num}</div>
+                    <div className="text-sm font-bold text-muted-foreground text-center max-w-[120px]">{stat.label}</div>
+                    {i < storyStats.length - 1 && (
+                      <div className="hidden sm:block absolute w-[1px] h-16 bg-border ml-12" />
+                    )}
                   </div>
                 ))}
               </div>
