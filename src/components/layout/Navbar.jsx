@@ -106,18 +106,10 @@ export default function Navbar() {
                   <li key={link.label} className="relative">
                     <button
                       onClick={() => setDropdownOpen(!dropdownOpen)}
-                      className={`relative flex items-center gap-1 px-5 py-2.5 text-sm font-semibold rounded-full transition-all duration-300 group ${
-                        location.pathname.startsWith("/nomadas") || location.pathname.startsWith("/non-lucrativa") || location.pathname.startsWith("/arraigo") || location.pathname.startsWith("/regularizacion")
-                          ? "text-accent bg-accent/10 shadow-lg shadow-accent/20"
-                          : "text-foreground/70 hover:text-foreground hover:bg-accent/5"
-                      }`}
+                      className="flex items-center gap-1 px-5 py-2.5 text-sm font-semibold rounded-full transition-all duration-300 text-foreground/70 hover:text-accent"
                     >
                       {link.label}
                       <ChevronDown className={`w-4 h-4 transition-all duration-300 ${dropdownOpen ? "rotate-180 text-accent" : ""}`} />
-                      {/* Underline animation */}
-                      <span className={`absolute bottom-1 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-accent to-transparent transition-all duration-300 ${
-                        dropdownOpen || location.pathname.startsWith("/nomadas") || location.pathname.startsWith("/non-lucrativa") || location.pathname.startsWith("/arraigo") || location.pathname.startsWith("/regularizacion") ? "opacity-100 scale-x-100" : "opacity-0 scale-x-0 group-hover:opacity-100 group-hover:scale-x-100"
-                      }`} />
                     </button>
                     <AnimatePresence>
                       {dropdownOpen && (
@@ -155,17 +147,9 @@ export default function Navbar() {
                   <li key={link.label}>
                     <Link
                       to={link.path}
-                      className={`relative px-5 py-2.5 text-sm font-semibold rounded-full transition-all duration-300 group ${
-                        location.pathname === link.path
-                          ? "text-accent bg-accent/10 shadow-lg shadow-accent/20"
-                          : "text-foreground/70 hover:text-foreground hover:bg-accent/5"
-                      }`}
+                      className="px-5 py-2.5 text-sm font-semibold rounded-full transition-all duration-300 text-foreground/70 hover:text-accent"
                     >
                       {link.label}
-                      {/* Underline animation */}
-                      <span className={`absolute bottom-1 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-accent to-transparent transition-all duration-300 ${
-                        location.pathname === link.path ? "opacity-100 scale-x-100" : "opacity-0 scale-x-0 group-hover:opacity-100 group-hover:scale-x-100"
-                      }`} />
                     </Link>
                   </li>
                 )
