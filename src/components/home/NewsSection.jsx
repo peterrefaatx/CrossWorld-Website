@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import ScrollReveal from "../ui/ScrollReveal";
-import { Calendar } from "lucide-react";
+import { Calendar, ChevronLeft, ChevronRight } from "lucide-react";
 import articles from "@/data/articles";
 
 export default function NewsSection() {
@@ -42,7 +42,14 @@ export default function NewsSection() {
   };
 
   // Desktop navigation - one page (3 articles) at a time
-  const totalPages = Math.ceil(articles.length / 3);
+  const cardsPerPage = 3;
+  const totalPages = Math.ceil(articles.length / cardsPerPage);
+  
+  // Get articles for current page
+  const getCurrentPageArticles = () => {
+    const startIndex = desktopPage * cardsPerPage;
+    return articles.slice(startIndex, startIndex + cardsPerPage);
+  };
 
   return (
     <section dir="rtl" className="py-20 bg-gradient-to-b from-[#032c48] to-[#04365a]" id="news">
@@ -144,74 +151,89 @@ export default function NewsSection() {
           </div>
         </div>
 
-        {/* Desktop Grid with Carousel */}
+        {/* Desktop Grid - Show only current page */}
         <div className="hidden sm:block">
           <div className="relative">
-            <div className="overflow-hidden">
-              <div 
-                className="flex transition-transform duration-500 ease-out gap-6"
-                style={{ transform: `translateX(${desktopPage * -100}%)` }}
+            {/* Right Arrow (Previous in RTL) */}
+            {desktopPage > 0 && (
+              <button
+                onClick={() => setDesktopPage(prev => prev - 1)}
+                className="absolute right-0 top-1/2 -translate-y-1/2 -translate-x-1/2 z-10 bg-accent hover:bg-accent/90 text-white rounded-full p-3 shadow-lg transition-all hover:scale-110"
+                aria-label="الصفحة السابقة"
               >
-                {articles.map((article, i) => (
-                  <div key={article.id} className="min-w-[calc((100%-48px)/3)] flex-shrink-0">
-                    <ScrollReveal delay={(i % 3) * 0.1}>
-                      <Link
-                        to={`/article/${article.id}`}
-                        className="group bg-card rounded-xl border border-border overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-[450px]"
-                      >
-                        {/* Image */}
-                        <div className="aspect-video overflow-hidden bg-secondary relative">
-                          {article.image ? (
-                            <img 
-                              src={article.image} 
-                              alt={article.title} 
-                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                              loading="lazy"
-                              decoding="async"
-                            />
-                          ) : (
-                            <div className="w-full h-full bg-gradient-to-br from-secondary to-muted" />
-                          )}
-                          <div className="absolute top-4 right-4">
-                            <span className="bg-accent text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">
-                              أخبار
-                            </span>
-                          </div>
-                        </div>
+                <ChevronRight className="w-6 h-6" />
+              </button>
+            )}
 
-                        {/* Body */}
-                        <div className="p-6 flex-1 flex flex-col">
-                          <div className="flex items-center gap-2 text-xs text-muted-foreground mb-3">
-                            <Calendar className="w-4 h-4" />
-                            <span>{new Date(article.created_at).toLocaleDateString('ar-SA', { 
-                              year: 'numeric', 
-                              month: 'long', 
-                              day: 'numeric' 
-                            })}</span>
-                          </div>
-                          
-                          <h3 className="font-changa text-xl font-bold text-primary leading-snug mb-3 line-clamp-2 group-hover:text-accent transition-colors">
-                            {article.title}
-                          </h3>
-                          
-                          <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3 mb-4 flex-1">
-                            {article.content?.substring(0, 150)}...
-                          </p>
-                          
-                          <div className="pt-4 border-t border-border">
-                            <span className="text-sm font-semibold text-accent group-hover:gap-2 inline-flex items-center gap-1 transition-all">
-                              اقرأ المزيد
-                              <svg className="w-4 h-4 group-hover:-translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                              </svg>
-                            </span>
-                          </div>
-                        </div>
-                      </Link>
-                    </ScrollReveal>
-                  </div>
-                ))}
-              </div>
+            {/* Left Arrow (Next in RTL) */}
+            {desktopPage < totalPages - 1 && (
+              <button
+                onClick={() => setDesktopPage(prev => prev + 1)}
+                className="absolute left-0 top-1/2 -translate-y-1/2 translate-x-1/2 z-10 bg-accent hover:bg-accent/90 text-white rounded-full p-3 shadow-lg transition-all hover:scale-110"
+                aria-label="الصفحة التالية"
+              >
+                <ChevronLeft className="w-6 h-6" />
+              </button>
+            )}
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {getCurrentPageArticles().map((article, i) => (
+                <ScrollReveal key={article.id} delay={i * 0.1}>
+                  <Link
+                    to={`/article/${article.id}`}
+                    className="group bg-card rounded-xl border border-border overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-[450px]"
+                  >
+                    {/* Image */}
+                    <div className="aspect-video overflow-hidden bg-secondary relative">
+                      {article.image ? (
+                        <img 
+                          src={article.image} 
+                          alt={article.title} 
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      ) : (
+                        <div className="w-full h-full bg-gradient-to-br from-secondary to-muted" />
+                      )}
+                      <div className="absolute top-4 right-4">
+                        <span className="bg-accent text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">
+                          أخبار
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Body */}
+                    <div className="p-6 flex-1 flex flex-col">
+                      <div className="flex items-center gap-2 text-xs text-muted-foreground mb-3">
+                        <Calendar className="w-4 h-4" />
+                        <span>{new Date(article.created_at).toLocaleDateString('ar-SA', { 
+                          year: 'numeric', 
+                          month: 'long', 
+                          day: 'numeric' 
+                        })}</span>
+                      </div>
+                      
+                      <h3 className="font-changa text-xl font-bold text-primary leading-snug mb-3 line-clamp-2 group-hover:text-accent transition-colors">
+                        {article.title}
+                      </h3>
+                      
+                      <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3 mb-4 flex-1">
+                        {article.content?.substring(0, 150)}...
+                      </p>
+                      
+                      <div className="pt-4 border-t border-border">
+                        <span className="text-sm font-semibold text-accent group-hover:gap-2 inline-flex items-center gap-1 transition-all">
+                          اقرأ المزيد
+                          <svg className="w-4 h-4 group-hover:-translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                          </svg>
+                        </span>
+                      </div>
+                    </div>
+                  </Link>
+                </ScrollReveal>
+              ))}
             </div>
           </div>
 
