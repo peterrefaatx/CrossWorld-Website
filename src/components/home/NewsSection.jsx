@@ -73,7 +73,7 @@ export default function NewsSection() {
                 <div key={article.id} className="w-full flex-shrink-0 px-2">
                   <Link
                     to={`/article/${article.id}`}
-                    className="group bg-card rounded-xl border border-border overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 h-full flex flex-col"
+                    className="group bg-card rounded-xl border border-border overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-[450px]"
                   >
                     <div className="aspect-video overflow-hidden bg-secondary relative">
                       {article.image ? (
@@ -157,7 +157,7 @@ export default function NewsSection() {
                     <ScrollReveal delay={(i % 3) * 0.1}>
                       <Link
                         to={`/article/${article.id}`}
-                        className="group bg-card rounded-xl border border-border overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 h-full flex flex-col"
+                        className="group bg-card rounded-xl border border-border overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-[450px]"
                       >
                         {/* Image */}
                         <div className="aspect-video overflow-hidden bg-secondary relative">
