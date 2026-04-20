@@ -1,39 +1,14 @@
-import { useState, useEffect } from "react";
-import { api } from "@/api/apiClient";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import ScrollReveal from "../ui/ScrollReveal";
-import { Calendar, ChevronLeft, ChevronRight } from "lucide-react";
+import { Calendar } from "lucide-react";
+import articles from "@/data/articles";
 
 export default function NewsSection() {
-  const [articles, setArticles] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
   const [mobileIndex, setMobileIndex] = useState(0);
   const [desktopPage, setDesktopPage] = useState(0);
   const [touchStart, setTouchStart] = useState(0);
   const [touchEnd, setTouchEnd] = useState(0);
-
-  useEffect(() => {
-    setLoading(true);
-    api.articles.getAll()
-      .then(data => {
-        console.log('Articles loaded successfully:', data);
-        if (data && data.length > 0) {
-          setArticles(data.slice(0, 9));
-        } else {
-          console.warn('No articles returned from API');
-        }
-        setLoading(false);
-      })
-      .catch(err => {
-        console.error('Failed to load articles:', err);
-        const errorMsg = err.status 
-          ? `HTTP ${err.status}: ${err.message}` 
-          : err.message || 'Unknown error';
-        setError(errorMsg);
-        setLoading(false);
-      });
-  }, []);
 
   // Touch handlers for mobile swipe
   const handleTouchStart = (e) => {
@@ -66,66 +41,8 @@ export default function NewsSection() {
     setTouchEnd(0);
   };
 
-  // Mobile navigation - one article at a time
-  const nextMobile = () => {
-    if (mobileIndex < articles.length - 1) {
-      setMobileIndex((prev) => prev + 1);
-    }
-  };
-
-  const prevMobile = () => {
-    if (mobileIndex > 0) {
-      setMobileIndex((prev) => prev - 1);
-    }
-  };
-
   // Desktop navigation - one page (3 articles) at a time
   const totalPages = Math.ceil(articles.length / 3);
-  
-  const nextDesktop = () => {
-    if (desktopPage < totalPages - 1) {
-      setDesktopPage((prev) => prev + 1);
-    }
-  };
-
-  const prevDesktop = () => {
-    if (desktopPage > 0) {
-      setDesktopPage((prev) => prev - 1);
-    }
-  };
-
-  // Show loading state
-  if (loading) {
-    return (
-      <section dir="rtl" className="py-20 bg-[#032c48]" id="news">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="text-center py-12">
-            <div className="inline-block w-8 h-8 border-4 border-accent border-t-transparent rounded-full animate-spin"></div>
-            <p className="mt-4 text-sm text-muted-foreground">جاري تحميل الأخبار...</p>
-          </div>
-        </div>
-      </section>
-    );
-  }
-
-  // Show error state
-  if (error) {
-    return (
-      <section dir="rtl" className="py-20 bg-[#032c48]" id="news">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="text-center py-12">
-            <p className="text-sm text-red-500">حدث خطأ في تحميل الأخبار: {error}</p>
-          </div>
-        </div>
-      </section>
-    );
-  }
-
-  // Don't render if no articles
-  if (!articles || articles.length === 0) {
-    console.log('No articles to display - component will not render');
-    return null;
-  }
 
   return (
     <section dir="rtl" className="py-20 bg-gradient-to-b from-[#032c48] to-[#04365a]" id="news">
@@ -320,5 +237,3 @@ export default function NewsSection() {
     </section>
   );
 }
-
-

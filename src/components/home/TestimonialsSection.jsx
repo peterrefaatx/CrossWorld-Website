@@ -1,25 +1,9 @@
-import { useState, useEffect } from "react";
-import { api } from "@/api/apiClient";
+import { Star } from "lucide-react";
 import SectionHeader from "../ui/SectionHeader";
 import ScrollReveal from "../ui/ScrollReveal";
-import { Star } from "lucide-react";
+import testimonials from "@/data/testimonials";
 
 export default function TestimonialsSection() {
-  const [testimonials, setTestimonials] = useState([]);
-
-  useEffect(() => {
-    api.testimonials.getAll()
-      .then(data => {
-        console.log('Testimonials loaded:', data);
-        setTestimonials(data.slice(0, 6));
-      })
-      .catch(err => {
-        console.error('Failed to load testimonials:', err);
-      });
-  }, []);
-
-  if (!testimonials.length) return null;
-
   return (
     <section dir="rtl" className="py-12 lg:py-16 bg-[#05406c]">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">

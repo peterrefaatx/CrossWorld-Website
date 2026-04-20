@@ -1,34 +1,18 @@
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
-import { api } from "@/api/apiClient";
-import { Calendar, ArrowRight, Phone, Mail } from "lucide-react";
+import { Calendar, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
+import articles from "@/data/articles";
 
 export default function Article() {
   const { id } = useParams();
   const [article, setArticle] = useState(null);
-  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const loadArticle = async () => {
-      try {
-        const data = await api.articles.getById(id);
-        setArticle(data);
-      } catch (error) {
-        console.error('Failed to load article:', error);
-      }
-      setLoading(false);
-    };
-    loadArticle();
+    // Find article from static data
+    const found = articles.find(a => a.id === parseInt(id));
+    setArticle(found);
   }, [id]);
-
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin"></div>
-      </div>
-    );
-  }
 
   if (!article) {
     return (
