@@ -1,5 +1,6 @@
 import express from 'express';
 import cors from 'cors';
+import compression from 'compression';
 import dotenv from 'dotenv';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
@@ -32,6 +33,7 @@ if (mongoConnected) {
 }
 
 // Middleware
+app.use(compression()); // Enable gzip compression
 app.use(cors({
   origin: '*',
   credentials: true,
@@ -40,6 +42,14 @@ app.use(cors({
 }));
 app.use(express.json({ limit: '10mb' })); // Increase limit for base64 images
 app.use(express.urlencoded({ limit: '10mb', extended: true }));
+
+// Cache headers for static assets
+app.use((req, res, next) => {
+  if (req.path.startsWith('/uploads')) {
+    res.set('Cache-Control', 'public, max-age=86400'); // 24 hours
+  }
+  next();
+});
 
 // Serve uploaded files
 app.use('/uploads', express.static(join(__dirname, 'uploads')));

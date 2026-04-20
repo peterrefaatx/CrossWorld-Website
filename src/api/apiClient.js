@@ -1,5 +1,9 @@
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
+// Simple cache for GET requests
+const cache = new Map();
+const CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
+
 // Get token from localStorage
 const getToken = () => localStorage.getItem('auth_token');
 
@@ -9,7 +13,7 @@ const setToken = (token) => localStorage.setItem('auth_token', token);
 // Remove token from localStorage
 const removeToken = () => localStorage.removeItem('auth_token');
 
-// API request helper
+// API request helper with caching
 const apiRequest = async (endpoint, options = {}) => {
   const token = getToken();
   const headers = {
@@ -17,6 +21,14 @@ const apiRequest = async (endpoint, options = {}) => {
     ...(token && { Authorization: `Bearer ${token}` }),
     ...options.headers,
   };
+
+  // Check cache for GET requests
+  if (options.method === 'GET' || !options.method) {
+    const cached = cache.get(endpoint);
+    if (cached && Date.now() - cached.timestamp < CACHE_DURATION) {
+      return cached.data;
+    }
+  }
 
   const response = await fetch(`${API_URL}${endpoint}`, {
     ...options,
@@ -28,7 +40,14 @@ const apiRequest = async (endpoint, options = {}) => {
     throw { status: response.status, message: error.message, data: error };
   }
 
-  return response.json();
+  const data = await response.json();
+
+  // Cache GET responses
+  if (options.method === 'GET' || !options.method) {
+    cache.set(endpoint, { data, timestamp: Date.now() });
+  }
+
+  return data;
 };
 
 // Auth API

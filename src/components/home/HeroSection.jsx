@@ -31,6 +31,8 @@ export default function HeroSection() {
           src="/images/headerhome.jpg"
           alt="Madrid City"
           className="w-full h-full object-cover"
+          loading="eager"
+          decoding="async"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#032c48]/95 via-[#032c48]/90 to-[#032c48]/95" />
         <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] bg-[length:32px_32px] opacity-[0.05]" />

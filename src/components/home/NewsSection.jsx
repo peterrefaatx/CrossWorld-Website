@@ -163,7 +163,9 @@ export default function NewsSection() {
                         <img 
                           src={article.image} 
                           alt={article.title} 
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          loading="lazy"
+                          decoding="async"
                         />
                       ) : (
                         <div className="w-full h-full bg-gradient-to-br from-secondary to-muted" />
@@ -246,7 +248,9 @@ export default function NewsSection() {
                             <img 
                               src={article.image} 
                               alt={article.title} 
-                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                              loading="lazy"
+                              decoding="async"
                             />
                           ) : (
                             <div className="w-full h-full bg-gradient-to-br from-secondary to-muted" />
