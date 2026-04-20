@@ -59,13 +59,13 @@ export default function Navbar() {
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className={`fixed top-0 right-0 left-0 z-50 transition-all duration-500 flex justify-center py-4 px-4 sm:px-6 lg:px-12`}
+        className={`fixed top-0 right-0 left-0 z-50 transition-all duration-500 w-full`}
       >
         <div 
-          className={`w-full max-w-7xl transition-all duration-500 rounded-2xl ${
+          className={`w-full transition-all duration-500 ${
             scrolled 
-              ? "bg-card/90 backdrop-blur-2xl shadow-xl shadow-black/20 border border-border py-2 px-4" 
-              : "bg-card/50 backdrop-blur-md border border-border/50 py-4 px-2"
+              ? "bg-card/90 backdrop-blur-2xl shadow-xl shadow-black/20 border-b border-border py-2 px-4 sm:px-6 lg:px-12" 
+              : "bg-card/50 backdrop-blur-md border-b border-border/50 py-4 px-4 sm:px-6 lg:px-12"
           }`}
         >
           <div className="flex items-center justify-between flex-row-reverse lg:flex-row">
