@@ -150,10 +150,10 @@ export default function NewsSection() {
             <div className="overflow-hidden">
               <div 
                 className="flex transition-transform duration-500 ease-out gap-6"
-                style={{ transform: `translateX(${desktopPage * 100}%)` }}
+                style={{ transform: `translateX(calc(${desktopPage} * -100%))` }}
               >
                 {articles.map((article, i) => (
-                  <div key={article.id} className="w-[calc(33.333%-16px)] flex-shrink-0">
+                  <div key={article.id} className="w-full sm:w-[calc(33.333%-16px)] flex-shrink-0">
                     <ScrollReveal delay={(i % 3) * 0.1}>
                       <Link
                         to={`/article/${article.id}`}
