@@ -103,18 +103,10 @@ export const auth = {
   },
 };
 
-// Articles API
+// Articles API - Kept for admin panel only
 export const articles = {
-  getAll: async () => {
-    return apiRequest('/articles');
-  },
-
   getAllAdmin: async () => {
     return apiRequest('/articles/admin');
-  },
-
-  getById: async (id) => {
-    return apiRequest(`/articles/${id}`);
   },
 
   create: async (article) => {
@@ -138,12 +130,8 @@ export const articles = {
   },
 };
 
-// Testimonials API
+// Testimonials API - Kept for admin panel only
 export const testimonials = {
-  getAll: async () => {
-    return apiRequest('/testimonials');
-  },
-
   getAllAdmin: async () => {
     return apiRequest('/testimonials/admin');
   },
