@@ -61,13 +61,24 @@ export default function Navbar() {
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className={`fixed top-0 right-0 left-0 z-50 transition-all duration-500 w-full`}
       >
+        {/* Gradient Background */}
+        <div className="absolute inset-0 bg-gradient-to-b from-accent/5 via-transparent to-transparent pointer-events-none" />
+        
         <div 
-          className={`w-full transition-all duration-500 ${
+          className={`w-full transition-all duration-500 relative ${
             scrolled 
-              ? "bg-card/90 backdrop-blur-2xl shadow-xl shadow-black/20 border-b border-border py-2 px-4 sm:px-6 lg:px-12" 
-              : "bg-card/50 backdrop-blur-md border-b border-border/50 py-4 px-4 sm:px-6 lg:px-12"
+              ? "bg-gradient-to-r from-card/95 via-card/90 to-card/95 backdrop-blur-2xl shadow-2xl shadow-black/30 border-b border-accent/20 py-2 px-4 sm:px-6 lg:px-12" 
+              : "bg-gradient-to-r from-card/40 via-card/30 to-card/40 backdrop-blur-md border-b border-accent/10 py-4 px-4 sm:px-6 lg:px-12"
           }`}
         >
+          {/* Accent line on scroll */}
+          {scrolled && (
+            <motion.div 
+              layoutId="navbar-accent"
+              className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-accent to-transparent"
+            />
+          )}
+          
           <div className="flex items-center justify-between flex-row-reverse lg:flex-row">
             {/* Hamburger - First in RTL mobile */}
             <button
@@ -79,8 +90,12 @@ export default function Navbar() {
             </button>
 
             {/* Brand */}
-            <div className="flex items-center mr-4">
-              <Logo />
+            <div className="flex items-center mr-4 group">
+              <div className="relative">
+                {/* Glow effect */}
+                <div className="absolute -inset-2 bg-gradient-to-r from-accent/0 via-accent/20 to-accent/0 rounded-lg blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <Logo />
+              </div>
             </div>
 
             {/* Desktop Nav - Centered */}
@@ -91,14 +106,18 @@ export default function Navbar() {
                   <li key={link.label} className="relative">
                     <button
                       onClick={() => setDropdownOpen(!dropdownOpen)}
-                      className={`flex items-center gap-1 px-5 py-2.5 text-sm font-semibold rounded-full transition-all duration-300 ${
+                      className={`relative flex items-center gap-1 px-5 py-2.5 text-sm font-semibold rounded-full transition-all duration-300 group ${
                         location.pathname.startsWith("/nomadas") || location.pathname.startsWith("/non-lucrativa") || location.pathname.startsWith("/arraigo") || location.pathname.startsWith("/regularizacion")
-                          ? "text-accent bg-card shadow-sm"
-                          : "text-foreground/70 hover:text-foreground hover:bg-card/80"
+                          ? "text-accent bg-accent/10 shadow-lg shadow-accent/20"
+                          : "text-foreground/70 hover:text-foreground hover:bg-accent/5"
                       }`}
                     >
                       {link.label}
-                      <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${dropdownOpen ? "rotate-180 text-accent" : ""}`} />
+                      <ChevronDown className={`w-4 h-4 transition-all duration-300 ${dropdownOpen ? "rotate-180 text-accent" : ""}`} />
+                      {/* Underline animation */}
+                      <span className={`absolute bottom-1 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-accent to-transparent transition-all duration-300 ${
+                        dropdownOpen || location.pathname.startsWith("/nomadas") || location.pathname.startsWith("/non-lucrativa") || location.pathname.startsWith("/arraigo") || location.pathname.startsWith("/regularizacion") ? "opacity-100 scale-x-100" : "opacity-0 scale-x-0 group-hover:opacity-100 group-hover:scale-x-100"
+                      }`} />
                     </button>
                     <AnimatePresence>
                       {dropdownOpen && (
@@ -136,13 +155,17 @@ export default function Navbar() {
                   <li key={link.label}>
                     <Link
                       to={link.path}
-                      className={`px-5 py-2.5 text-sm font-semibold rounded-full transition-all duration-300 ${
+                      className={`relative px-5 py-2.5 text-sm font-semibold rounded-full transition-all duration-300 group ${
                         location.pathname === link.path
-                          ? "text-accent bg-card shadow-sm"
-                          : "text-foreground/70 hover:text-foreground hover:bg-card/80"
+                          ? "text-accent bg-accent/10 shadow-lg shadow-accent/20"
+                          : "text-foreground/70 hover:text-foreground hover:bg-accent/5"
                       }`}
                     >
                       {link.label}
+                      {/* Underline animation */}
+                      <span className={`absolute bottom-1 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-accent to-transparent transition-all duration-300 ${
+                        location.pathname === link.path ? "opacity-100 scale-x-100" : "opacity-0 scale-x-0 group-hover:opacity-100 group-hover:scale-x-100"
+                      }`} />
                     </Link>
                   </li>
                 )
@@ -156,16 +179,22 @@ export default function Navbar() {
                 href="https://wa.me/34604811874?text=مرحباً، أود الاستفسار عن خدماتكم"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center gap-2 px-5 py-2.5 bg-[#25D366]/10 text-[#25D366] text-sm font-semibold rounded-full hover:bg-[#25D366] hover:text-white transition-all duration-300"
+                className="group relative flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-[#25D366]/20 to-[#25D366]/10 text-[#25D366] text-sm font-semibold rounded-full hover:from-[#25D366]/30 hover:to-[#25D366]/20 transition-all duration-300 border border-[#25D366]/20 hover:border-[#25D366]/40 hover:shadow-lg hover:shadow-[#25D366]/20"
               >
-                <MessageCircle className="w-4 h-4 group-hover:scale-110 transition-transform" />
-                واتساب
+                <div className="absolute -inset-1 bg-gradient-to-r from-[#25D366]/0 via-[#25D366]/10 to-[#25D366]/0 rounded-full blur opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <MessageCircle className="w-4 h-4 group-hover:scale-110 transition-transform relative z-10" />
+                <span className="relative z-10">واتساب</span>
               </a>
               <Link
                 to="/contact"
-                className="relative overflow-hidden inline-flex items-center justify-center gap-2 px-7 py-3 bg-accent text-white text-sm font-bold rounded-full group transition-all duration-300 hover:shadow-xl hover:shadow-accent/30 hover:-translate-y-0.5"
+                className="group relative overflow-hidden inline-flex items-center justify-center gap-2 px-7 py-3 bg-gradient-to-r from-accent via-accent to-accent/80 text-white text-sm font-bold rounded-full transition-all duration-300 hover:shadow-2xl hover:shadow-accent/40 hover:-translate-y-0.5 border border-accent/50 hover:border-accent"
               >
-                <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out" />
+                {/* Glow effect */}
+                <div className="absolute -inset-1 bg-gradient-to-r from-accent/0 via-accent/50 to-accent/0 rounded-full blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                
+                {/* Shine effect */}
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-500" />
+                
                 <span className="relative z-10">استشارة مجانية</span>
               </Link>
             </div>
