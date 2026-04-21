@@ -7,17 +7,18 @@ export default function Logo({
   linkTo = "/"
 }) {
   const sizes = {
-    small: "h-8",
-    default: "h-10 sm:h-12",
-    large: "h-16 sm:h-20"
+    small: "h-7",
+    default: "h-8 sm:h-10",
+    large: "h-14 sm:h-16"
   };
 
   const LogoImage = () => (
     <div className="flex items-center gap-3">
       <img 
-        src="/images/logo png.png" 
+        src="/images/logo full.svg" 
         alt="CrossWorld Spain Services - خدمات الهجرة والإقامة في إسبانيا" 
         className={`${sizes[size]} w-auto object-contain transition-all ${className}`}
+        style={{ imageRendering: 'crisp-edges' }}
         loading="eager"
         fetchPriority="high"
       />
