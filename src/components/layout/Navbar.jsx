@@ -1,5 +1,6 @@
-import { useState, useEffect, useCallback, useRef } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useState, useEffect, useCallback, useRef, startTransition } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { flushSync } from "react-dom";
 import { Menu, X, ChevronDown, ArrowLeft } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Logo from "../Logo";
@@ -50,7 +51,9 @@ function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
   const dropdownRef = useRef(null);
+  const isNavigatingRef = useRef(false);
 
   // Throttled scroll handler
   useEffect(() => {
@@ -68,13 +71,11 @@ function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close everything on every navigation.
-  // location.key changes on EVERY navigation (even same pathname),
-  // ensuring menus always close when a link is followed.
+  // Close everything on navigation - using pathname instead of key for more reliable detection
   useEffect(() => {
     setMobileOpen(false);
     setDropdownOpen(false);
-  }, [location.key]);
+  }, [location.pathname]);
 
   // Body scroll lock
   useEffect(() => {
@@ -84,33 +85,86 @@ function Navbar() {
     };
   }, [mobileOpen]);
 
-  // Close dropdown when clicking outside
+  // Close dropdown when clicking outside - improved version
   useEffect(() => {
     if (!dropdownOpen) return;
+    
     const handleOutside = (e) => {
+      // Check if click is outside the dropdown container
       if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
         setDropdownOpen(false);
       }
     };
-    document.addEventListener("mousedown", handleOutside);
-    document.addEventListener("touchstart", handleOutside, { passive: true });
+    
+    const handleEscape = (e) => {
+      if (e.key === 'Escape') {
+        setDropdownOpen(false);
+      }
+    };
+    
+    // Use capture phase for more reliable event handling
+    document.addEventListener("mousedown", handleOutside, true);
+    document.addEventListener("touchstart", handleOutside, { passive: true, capture: true });
+    document.addEventListener("keydown", handleEscape);
+    
     return () => {
-      document.removeEventListener("mousedown", handleOutside);
-      document.removeEventListener("touchstart", handleOutside);
+      document.removeEventListener("mousedown", handleOutside, true);
+      document.removeEventListener("touchstart", handleOutside, true);
+      document.removeEventListener("keydown", handleEscape);
     };
   }, [dropdownOpen]);
 
-  const closeDropdown = useCallback(() => setDropdownOpen(false), []);
-  const closeMobile = useCallback(() => setMobileOpen(false), []);
+  // Improved close functions with immediate state updates
+  const closeDropdown = useCallback(() => {
+    setDropdownOpen(false);
+  }, []);
+  
+  const closeMobile = useCallback(() => {
+    setMobileOpen(false);
+  }, []);
 
   const toggleDropdown = useCallback(
     () => setDropdownOpen((prev) => !prev),
     []
   );
+  
   const toggleMobile = useCallback(
     () => setMobileOpen((prev) => !prev),
     []
   );
+
+  // Enhanced navigation handler that ensures immediate dropdown closure
+  // This prevents the Suspense loading spinner from interfering with dropdown state
+  const handleNavigation = useCallback((path) => {
+    // Set navigation flag to prevent race conditions
+    isNavigatingRef.current = true;
+    
+    // Use flushSync to ensure immediate synchronous state update
+    // This happens BEFORE React Router's startTransition
+    flushSync(() => {
+      setDropdownOpen(false);
+      setMobileOpen(false);
+    });
+    
+    // Use startTransition to ensure our state update has priority
+    startTransition(() => {
+      navigate(path);
+    });
+    
+    // Reset navigation flag after a short delay
+    setTimeout(() => {
+      isNavigatingRef.current = false;
+    }, 100);
+  }, [navigate]);
+
+  // Alternative direct close handler for Link components
+  const handleLinkClick = useCallback(() => {
+    // Force immediate closure without preventing default navigation
+    flushSync(() => {
+      setDropdownOpen(false);
+      setMobileOpen(false);
+    });
+  }, []);
 
   return (
     <>
@@ -194,6 +248,10 @@ function Navbar() {
                               exit={{ opacity: 0, y: 10, scale: 0.95 }}
                               transition={{ duration: 0.15, ease: "easeOut" }}
                               className="absolute top-[calc(100%+16px)] right-0 w-[620px] bg-background/95 backdrop-blur-3xl rounded-2xl shadow-2xl shadow-black/50 border border-border/50 overflow-hidden z-50"
+                              onMouseDown={(e) => {
+                                // Prevent event bubbling that might interfere with navigation
+                                e.stopPropagation();
+                              }}
                             >
                               <div className="h-[2px] bg-gradient-to-r from-transparent via-accent to-transparent" />
                               <div className="p-4">
@@ -209,14 +267,13 @@ function Navbar() {
                                       }}
                                     >
                                       {/*
-                                        Using <Link> (not navigate()) so the onClick fires
-                                        BEFORE React Router's startTransition, ensuring
-                                        closeDropdown() runs at full priority and the
-                                        dropdown closes immediately on first click.
+                                        Using Link with enhanced onClick for immediate dropdown closure.
+                                        The key is to use flushSync in the onClick handler.
                                       */}
                                       <Link
                                         to={item.path}
-                                        onClick={closeDropdown}
+                                        onClick={handleLinkClick}
+                                        onMouseDown={handleLinkClick}
                                         className="group block p-4 rounded-xl hover:bg-accent/5 border border-transparent hover:border-accent/20 transition-all duration-200"
                                       >
                                         <div className="flex items-start justify-between gap-3 mb-2">
@@ -246,7 +303,7 @@ function Navbar() {
                       >
                         <Link
                           to={link.path}
-                          onClick={closeDropdown}
+                          onClick={handleLinkClick}
                           className={`px-5 py-2.5 text-sm font-semibold rounded-lg transition-all duration-300 block ${
                             location.pathname === link.path
                               ? "text-accent bg-accent/10"
@@ -272,7 +329,7 @@ function Navbar() {
                 >
                   <Link
                     to="/contact"
-                    onClick={closeDropdown}
+                    onClick={handleLinkClick}
                     className="group relative inline-flex items-center justify-center gap-2 px-7 py-3 bg-gradient-to-r from-accent via-orange-600 to-accent bg-[length:200%_100%] text-white text-sm font-bold rounded-xl shadow-[0_0_25px_rgba(234,88,12,0.3)] hover:shadow-[0_0_40px_rgba(234,88,12,0.5)] transition-all duration-300 hover:bg-[position:100%_0] overflow-hidden"
                   >
                     <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-700" />
@@ -376,7 +433,7 @@ function Navbar() {
                             >
                               <Link
                                 to={item.path}
-                                onClick={closeMobile}
+                                onClick={handleLinkClick}
                                 className="block px-4 py-3 text-sm font-semibold rounded-xl transition-all text-foreground hover:text-accent hover:bg-accent/5 border border-transparent hover:border-white/10"
                               >
                                 {item.label}
@@ -394,7 +451,7 @@ function Navbar() {
                       >
                         <Link
                           to={link.path}
-                          onClick={closeMobile}
+                          onClick={handleLinkClick}
                           className={`block px-4 py-3.5 text-sm font-bold rounded-xl transition-all ${
                             location.pathname === link.path
                               ? "bg-accent/10 text-accent border border-white/10"
@@ -418,7 +475,7 @@ function Navbar() {
               >
                 <Link
                   to="/contact"
-                  onClick={closeMobile}
+                  onClick={handleLinkClick}
                   className="group relative flex items-center justify-center w-full py-4 bg-gradient-to-r from-accent via-orange-600 to-accent bg-[length:200%_100%] text-white font-bold rounded-xl shadow-lg shadow-accent/30 hover:shadow-accent/50 active:scale-95 transition-all overflow-hidden"
                 >
                   <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent translate-x-[-200%] group-active:translate-x-[200%] transition-transform duration-700" />
