@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { ArrowLeft, Star } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import { TrustSignals } from "@/components/ui/trust-signals";
 
 export default function HeroSection() {
   const heroSettings = {
@@ -92,27 +93,20 @@ export default function HeroSection() {
             </div>
             
             {/* Trust Metrics */}
-            <div className="flex flex-wrap items-center justify-center gap-8 pt-8 border-t border-white/20">
-              <div className="flex -space-x-2 space-x-reverse">
-                {[1, 2, 3, 4].map((i) => (
-                  <div key={i} className="w-12 h-12 rounded-full border-2 border-background overflow-hidden relative bg-muted shadow-lg">
-                    <img 
-                      src={`https://randomuser.me/api/portraits/${i % 2 === 0 ? 'women' : 'men'}/${i * 10}.jpg`} 
-                      alt="Client" 
-                      className="w-full h-full object-cover" 
-                    />
-                  </div>
-                ))}
-                <div className="w-12 h-12 rounded-full border-2 border-background bg-accent flex items-center justify-center text-xs font-bold text-white shadow-[0_0_15px_rgba(234,88,12,0.4)]">
-                  99+
-                </div>
-              </div>
-              <div className="text-center">
-                <div className="flex gap-1 text-[#FFB800] mb-1 justify-center">
-                  {[...Array(5)].map((_, i) => <Star key={i} className="w-5 h-5 fill-current" />)}
-                </div>
-                <span className="text-sm font-semibold text-white">عملاء موثقون بـ 5 نجوم</span>
-              </div>
+            <div className="flex items-center justify-center pt-8 border-t border-white/20">
+              <TrustSignals
+                users={[
+                  { id: 1, name: "أحمد محمد", image: "https://i.pravatar.cc/150?img=12" },
+                  { id: 2, name: "فاطمة علي", image: "https://i.pravatar.cc/150?img=5" },
+                  { id: 3, name: "محمد حسن", image: "https://i.pravatar.cc/150?img=33" },
+                  { id: 4, name: "سارة أحمد", image: "https://i.pravatar.cc/150?img=9" },
+                ]}
+                rating={5}
+                totalUsers="99+"
+                maxVisible={4}
+                size={48}
+                overlap={14}
+              />
             </div>
           </motion.div>
         </div>
