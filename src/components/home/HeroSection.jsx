@@ -134,9 +134,12 @@ function HeroSection() {
                 initial={{ opacity: 1, backgroundColor: 'rgba(255, 255, 255, 0.05)' }}
                 animate={{ opacity: 1, backgroundColor: 'rgba(255, 255, 255, 0.05)' }}
                 whileHover={{ scale: 1.02, y: -2 }}
-                whileTap={{ scale: 0.98 }}
-                style={{ backgroundColor: 'rgba(255, 255, 255, 0.05)' }}
-                className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-lg font-bold text-white backdrop-blur-sm rounded-xl border-2 border-white/30 hover:bg-white/10 hover:border-white/50 shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_30px_rgba(255,255,255,0.2)] transition-all duration-300"
+                whileTap={{ scale: 0.98, backgroundColor: 'rgba(255, 255, 255, 0.05)' }}
+                style={{ 
+                  backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                  WebkitTapHighlightColor: 'transparent'
+                }}
+                className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-lg font-bold text-white backdrop-blur-sm rounded-xl border-2 border-white/30 hover:bg-white/10 hover:border-white/50 shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_30px_rgba(255,255,255,0.2)] transition-all duration-300 [&:active]:bg-white/5 [&:focus]:bg-white/5 [&:visited]:bg-white/5"
               >
                 <span className="relative flex items-center gap-2">
                   استعرض خدماتنا
