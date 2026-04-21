@@ -280,10 +280,6 @@ export default function ArraigoSociolaboral() {
                     </div>
                     <div className="flex items-start gap-3 p-4 bg-secondary/30 rounded-xl">
                       <span className="text-accent text-lg flex-shrink-0">•</span>
-                      <p className="text-sm text-muted-foreground">لازم تثبت اندماجك في المجتمع</p>
-                    </div>
-                    <div className="flex items-start gap-3 p-4 bg-secondary/30 rounded-xl">
-                      <span className="text-accent text-lg flex-shrink-0">•</span>
                       <p className="text-sm text-muted-foreground">الإقامة تبدأ من تاريخ الموافقة</p>
                     </div>
                   </div>
