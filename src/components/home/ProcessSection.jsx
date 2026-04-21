@@ -43,7 +43,7 @@ export default function ProcessSection() {
         </div>
         
         {/* Mobile Carousel */}
-        <div className="sm:hidden relative">
+        <div className="sm:hidden relative px-4">
           <Carousel
             setApi={setApi}
             opts={{
@@ -53,9 +53,9 @@ export default function ProcessSection() {
             }}
             className="w-full"
           >
-            <CarouselContent className="-mr-4 py-4">
+            <CarouselContent className="-mr-2 py-4">
               {steps.map((step, i) => (
-                <CarouselItem key={i} className="pr-4 basis-[85%]">
+                <CarouselItem key={i} className="pr-2 basis-[90%]">
                   <div className="group relative overflow-hidden h-full p-8 glass-card rounded-2xl luxury-border">
                     <div className="absolute top-0 right-0 text-[120px] font-bold text-accent/10 leading-none select-none">
                       {step.num}

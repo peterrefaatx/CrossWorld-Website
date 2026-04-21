@@ -60,7 +60,7 @@ export default function WhyUsSection() {
         </div>
         
         {/* Mobile Carousel */}
-        <div className="md:hidden relative">
+        <div className="md:hidden relative px-4">
           <Carousel
             setApi={setApi}
             opts={{
@@ -70,9 +70,9 @@ export default function WhyUsSection() {
             }}
             className="w-full"
           >
-            <CarouselContent className="-mr-4 py-4">
+            <CarouselContent className="-mr-2 py-4">
               {reasons.map((r, i) => (
-                <CarouselItem key={i} className="pr-4 basis-[85%]">
+                <CarouselItem key={i} className="pr-2 basis-[90%]">
                   <div className="group text-center h-full glass-card p-8 rounded-3xl luxury-border">
                     <div className="flex justify-center mb-6">
                       <div className="w-20 h-20 rounded-2xl bg-accent/10 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white transition-all duration-300 shadow-[0_0_15px_rgba(234,88,12,0.2)]">

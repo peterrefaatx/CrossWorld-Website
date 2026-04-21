@@ -51,7 +51,7 @@ const Gallery4 = ({
         </div>
       </div>
 
-      <div className="w-full">
+      <div className="w-full px-4 sm:px-6 lg:px-8">
         <Carousel
           setApi={setCarouselApi}
           opts={{
@@ -65,11 +65,11 @@ const Gallery4 = ({
             },
           }}
         >
-          <CarouselContent className="-ml-4" dir="rtl">
+          <CarouselContent className="-ml-2 sm:-ml-4" dir="rtl">
             {items.map((item) => (
               <CarouselItem
                 key={item.id}
-                className="pl-4 basis-full sm:basis-1/2 lg:basis-1/3 xl:basis-1/4"
+                className="pl-2 sm:pl-4 basis-[90%] sm:basis-1/2 lg:basis-1/3 xl:basis-1/4"
               >
                 <a href={item.href} className="group block rounded-xl">
                   <div className="group relative h-full min-h-[27rem] max-w-full overflow-hidden rounded-xl">
