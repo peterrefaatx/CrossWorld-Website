@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { AnimatedH2 } from "@/components/ui/animated-title";
 import { TestimonialsColumn } from "@/components/ui/testimonials-columns";
 import testimonials from "@/data/testimonials";
 import { memo, useMemo } from "react";
@@ -13,13 +14,11 @@ function TestimonialsSection() {
 
   return (
     <section className="bg-gradient-to-b from-background via-background/98 to-background/95 py-20 relative overflow-hidden">
-      {/* Subtle ambient lighting */}
-      <div className="absolute inset-0 bg-gradient-to-tr from-accent/3 via-transparent to-transparent pointer-events-none" />
       <div className="container z-10 mx-auto relative">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
           viewport={{ once: true }}
           className="flex flex-col items-center justify-center max-w-[540px] mx-auto"
         >
@@ -28,9 +27,12 @@ function TestimonialsSection() {
               آراء العملاء
             </div>
           </div>
-          <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold tracking-tighter mt-5 font-changa">
+          <AnimatedH2 
+            variant="scale-bounce"
+            className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold tracking-tighter mt-5 font-changa text-white drop-shadow-lg"
+          >
             ماذا يقولون عنا
-          </h2>
+          </AnimatedH2>
           <p className="text-center mt-5 opacity-75 text-muted-foreground">
             أكثر من 50 عميل وثقوا بنا في رحلتهم نحو الإقامة في إسبانيا
           </p>

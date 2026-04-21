@@ -51,8 +51,6 @@ function WhyUsSection() {
 
   return (
     <section dir="rtl" className="py-24 bg-gradient-to-b from-card via-background/95 to-background relative overflow-hidden">
-      {/* Smooth gradient transition layer */}
-      <div className="absolute inset-0 bg-gradient-to-b from-card/30 via-transparent to-transparent pointer-events-none" />
       {/* Background Decorators */}
       <div className="absolute left-[-10%] top-[20%] w-[500px] h-[500px] bg-accent/5 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute right-[-10%] bottom-[-10%] w-[300px] h-[300px] bg-white/5 rounded-full blur-[100px] pointer-events-none" />
@@ -120,15 +118,15 @@ function WhyUsSection() {
         <div className="hidden md:grid grid-cols-2 lg:grid-cols-4 gap-8">
           {reasons.map((r, i) => (
             <ScrollReveal key={i} delay={i * 0.1}>
-              <div className="group text-center h-full glass-card p-8 rounded-3xl luxury-border transition-all duration-500 hover:-translate-y-3 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="group text-center h-full glass-card p-8 rounded-3xl luxury-border transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_15px_30px_rgba(0,0,0,0.3)] relative overflow-hidden">
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 
                 <div className="flex justify-center mb-6 relative z-10">
-                  <div className="w-20 h-20 rounded-2xl bg-accent/10 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white group-hover:shadow-[0_0_25px_rgba(234,88,12,0.6)] transition-all duration-500 group-hover:scale-110">
+                  <div className="w-20 h-20 rounded-2xl bg-accent/10 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white group-hover:shadow-[0_0_20px_rgba(234,88,12,0.4)] transition-all duration-300 group-hover:scale-105">
                     {r.icon}
                   </div>
                 </div>
-                <h3 className="font-changa text-2xl font-bold text-white mb-4 relative z-10 group-hover:text-accent transition-colors duration-300">
+                <h3 className="font-changa text-2xl font-bold text-white mb-4 relative z-10 group-hover:text-accent transition-colors duration-200">
                   {r.title}
                 </h3>
                 <p className="text-base text-muted-foreground leading-relaxed relative z-10">

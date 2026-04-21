@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 import { TrustSignals } from "@/components/ui/trust-signals";
 import { useState, useEffect, useMemo, memo } from "react";
@@ -99,36 +99,81 @@ function HeroSection() {
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 w-full">
         <div className="max-w-4xl mx-auto text-center">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 0.5 }}
           >
-            <h1 className="font-changa text-5xl sm:text-6xl lg:text-7xl font-extrabold text-white mb-12 leading-[1.2]">
-              <span className="block mb-4 sm:mb-8 lg:mb-12">{highlightText(heroSettings.title_line1, heroSettings.accent_word)}</span>
-              <span className="block">{highlightText(heroSettings.title_line2, heroSettings.accent_word)}</span>
-            </h1>
+            {/* Ultra-fast Animated Title */}
+            <motion.h1 
+              className="font-changa text-5xl sm:text-6xl lg:text-7xl font-extrabold text-white mb-12 leading-[1.2]"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+            >
+              <motion.span 
+                className="block mb-2 sm:mb-4 lg:mb-6"
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5, delay: 0.4 }}
+              >
+                شريكك القانوني
+              </motion.span>
+              <motion.span 
+                className="block"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5, delay: 0.5 }}
+              >
+                للإقامة في <span className="text-accent">إسبانيا</span>
+              </motion.span>
+            </motion.h1>
 
-            <p className="text-lg sm:text-xl text-white/80 max-w-2xl mx-auto leading-relaxed mb-10">
-              {heroSettings.description}
-            </p>
+            {/* Fast Description */}
+            <motion.p
+              className="text-lg sm:text-xl text-white/80 max-w-2xl mx-auto leading-relaxed mb-10"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.7, duration: 0.5 }}
+            >
+              نساعد المحترفين والعائلات على الانتقال والاستقرار في إسبانيا بشكل قانوني.
+            </motion.p>
 
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-6 mb-16">
-              {/* Primary CTA Button */}
+            {/* Fast CTA Buttons */}
+            <motion.div
+              className="flex flex-col sm:flex-row items-center justify-center gap-6 mb-16"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.9, duration: 0.5 }}
+            >
+              {/* Primary CTA Button with Simplified Animation */}
               <motion.a
                 href="/contact"
-                whileHover={{ scale: 1.02, y: -2 }}
+                whileHover={{ 
+                  scale: 1.02, 
+                  y: -2
+                }}
                 whileTap={{ scale: 0.98 }}
-                className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-lg font-bold text-white bg-gradient-to-r from-accent via-orange-600 to-accent bg-[length:200%_100%] bg-[position:0%_0] rounded-xl shadow-[0_0_30px_rgba(234,88,12,0.3)] hover:shadow-[0_0_40px_rgba(234,88,12,0.5)] transition-all duration-300 hover:bg-[position:100%_0] overflow-hidden"
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 1.1, duration: 0.4, type: "spring" }}
+                className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-lg font-bold text-white bg-gradient-to-r from-accent via-orange-600 to-accent bg-[length:200%_100%] bg-[position:0%_0] rounded-xl shadow-[0_0_30px_rgba(234,88,12,0.3)] hover:shadow-[0_0_40px_rgba(234,88,12,0.5)] transition-all duration-200 hover:bg-[position:100%_0] overflow-hidden"
               >
-                <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-700" />
-                <span className="relative flex items-center gap-2">
+                <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-500" />
+                <motion.span 
+                  className="relative flex items-center gap-2"
+                  whileHover={{ x: -1 }}
+                >
                   ابدأ رحلتك معنا
-                  <ArrowLeft className="w-5 h-5 group-hover:translate-x-[-4px] transition-transform duration-300" />
-                </span>
+                  <motion.div
+                    whileHover={{ x: -2 }}
+                    transition={{ type: "spring", stiffness: 400 }}
+                  >
+                    <ArrowLeft className="w-5 h-5" />
+                  </motion.div>
+                </motion.span>
               </motion.a>
               
-              {/* Secondary Outline Button */}
+              {/* Secondary Button with Simplified Glass Effect */}
               <motion.button
                 onClick={() => {
                   const servicesSection = document.getElementById('services');
@@ -137,36 +182,51 @@ function HeroSection() {
                   }
                 }}
                 type="button"
-                whileHover={{ scale: 1.02, y: -2 }}
+                whileHover={{ 
+                  scale: 1.02, 
+                  y: -2
+                }}
                 whileTap={{ scale: 0.98 }}
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 1.3, duration: 0.4, type: "spring" }}
                 style={{ 
                   backgroundColor: 'rgba(1, 20, 32, 0.8)',
                   WebkitTapHighlightColor: 'transparent',
                   touchAction: 'manipulation',
-                  transition: 'transform 0.3s, box-shadow 0.3s, border-color 0.3s',
                   backdropFilter: 'blur(12px)',
                   WebkitBackdropFilter: 'blur(12px)'
                 }}
-                className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-lg font-bold text-white backdrop-blur-sm rounded-xl border-2 border-white/30 hover:bg-white/10 hover:border-white/50 shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_30px_rgba(255,255,255,0.2)] cursor-pointer z-10"
+                className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-lg font-bold text-white backdrop-blur-sm rounded-xl border-2 border-white/30 hover:border-white/50 shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_30px_rgba(255,255,255,0.2)] cursor-pointer z-10 transition-all duration-200"
               >
-                <span className="relative flex items-center gap-2">
+                <motion.span 
+                  className="relative flex items-center gap-2"
+                  whileHover={{ x: 1 }}
+                >
                   استعرض خدماتنا
-                  <svg 
-                    className="w-5 h-5 group-hover:rotate-90 transition-transform duration-300" 
+                  <motion.svg 
+                    className="w-5 h-5" 
                     fill="none" 
                     viewBox="0 0 24 24" 
                     stroke="currentColor"
+                    whileHover={{ rotate: 45, scale: 1.05 }}
+                    transition={{ type: "spring", stiffness: 400 }}
                   >
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                  </svg>
-                </span>
+                  </motion.svg>
+                </motion.span>
               </motion.button>
-            </div>
+            </motion.div>
             
-            {/* Trust Metrics */}
-            <div className="flex items-center justify-center pt-8 border-t border-white/20">
+            {/* Fast Trust Metrics */}
+            <motion.div
+              className="flex items-center justify-center pt-8 border-t border-white/20"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1.5, duration: 0.5 }}
+            >
               <TrustSignals {...trustSignalsData} />
-            </div>
+            </motion.div>
           </motion.div>
         </div>
       </div>

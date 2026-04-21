@@ -1,4 +1,5 @@
 import { lazy, Suspense } from "react";
+import { motion } from "framer-motion";
 import HeroSection from "../components/home/HeroSection";
 
 // Lazy load below-the-fold sections for instant page load
@@ -8,7 +9,7 @@ const ProcessSection = lazy(() => import("../components/home/ProcessSection"));
 const TestimonialsSection = lazy(() => import("../components/home/TestimonialsSection"));
 const CTAStrip = lazy(() => import("../components/home/CTAStrip"));
 
-// Lightweight loading placeholder
+// Enhanced loading placeholder with animation
 const SectionLoader = () => (
   <div className="w-full h-32 flex items-center justify-center">
     <div className="w-6 h-6 border-2 border-accent/20 border-t-accent rounded-full animate-spin" />

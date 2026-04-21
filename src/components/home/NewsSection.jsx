@@ -16,8 +16,6 @@ function NewsSection() {
 
   return (
     <div className="bg-gradient-to-b from-background via-background/95 to-card/50 relative overflow-hidden">
-      {/* Smooth transition overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-card/20 to-card/40 pointer-events-none" />
       <Gallery4
         title="أخبار ومستجدات"
         description="آخر التحديثات القانونية والمعلومات المهمة لعام 2026"

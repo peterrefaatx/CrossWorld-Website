@@ -85,9 +85,29 @@
   }
   body {
     @apply bg-background text-foreground font-cairo;
+    /* Performance optimizations */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
   html {
     scroll-behavior: smooth;
+    /* Performance optimizations */
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+  }
+  
+  /* Performance optimizations for all elements */
+  * {
+    box-sizing: border-box;
+  }
+  
+  /* Optimize animations and transitions */
+  *,
+  *::before,
+  *::after {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
   }
   
   /* Prevent mobile browser default styling for links and buttons */
@@ -128,7 +148,7 @@
     scroll-margin-top: 100px;
   }
   
-  /* Respect reduced motion preference */
+  /* Respect reduced motion preference - Ultra fast fallback */
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -136,7 +156,25 @@
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
     }
+  }
+  
+  /* Performance optimizations for images */
+  img {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: optimize-contrast;
+    backface-visibility: hidden;
+    transform: translateZ(0);
+  }
+  
+  /* GPU acceleration for animated elements */
+  .animate-float,
+  .animate-float-delayed,
+  [class*="motion-"],
+  [class*="animate-"] {
+    transform: translateZ(0);
+    will-change: transform;
   }
 }
 
@@ -155,26 +193,28 @@
   display: none;
 }
 
-/* Floating animations - optimized with CSS */
+/* Floating animations - Ultra-fast optimized with CSS */
 @keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
+  0%, 100% { transform: translateY(0px) translateZ(0); }
+  50% { transform: translateY(-8px) translateZ(0); }
 }
 
 @keyframes float-delayed {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(10px); }
+  0%, 100% { transform: translateY(0px) translateZ(0); }
+  50% { transform: translateY(8px) translateZ(0); }
 }
 
 .animate-float {
-  animation: float 4s ease-in-out infinite;
+  animation: float 3s ease-in-out infinite;
   will-change: transform;
+  transform: translateZ(0);
 }
 
 .animate-float-delayed {
-  animation: float-delayed 5s ease-in-out infinite;
-  animation-delay: 1s;
+  animation: float-delayed 4s ease-in-out infinite;
+  animation-delay: 0.5s;
   will-change: transform;
+  transform: translateZ(0);
 }
 
 /* Logo optimization */
