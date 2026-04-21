@@ -7,7 +7,7 @@ import { AlertTriangle } from "lucide-react";
 const heroStats = [
   { value: "1 سنة", label: "صلاحية الإقامة" },
   { value: "عقد عمل", label: "شرط أساسي" },
-  { value: "30 ساعة", label: "حد أدنى للعمل" },
+  { value: "2 سنة", label: "حد أدنى للتواجد" },
   { value: "داخل إسبانيا", label: "مكان التقديم" },
 ];
 
