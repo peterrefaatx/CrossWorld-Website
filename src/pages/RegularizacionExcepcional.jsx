@@ -85,7 +85,7 @@ export default function RegularizacionExcepcional() {
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
             <motion.h1 
-              className="font-changa text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-white leading-[1.1] mb-8 drop-shadow-lg"
+              className="font-changa text-5xl sm:text-6xl lg:text-6xl xl:text-7xl font-extrabold text-white leading-[1.1] mb-8 drop-shadow-lg text-center lg:text-right"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
@@ -95,7 +95,7 @@ export default function RegularizacionExcepcional() {
             </motion.h1>
             
             <motion.p 
-              className="text-lg lg:text-xl text-white/80 max-w-3xl leading-relaxed mb-12 font-light"
+              className="text-xl lg:text-xl text-white/80 max-w-3xl leading-relaxed mb-12 font-light text-center lg:text-right mx-auto lg:mx-0"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.3 }}
@@ -104,7 +104,7 @@ export default function RegularizacionExcepcional() {
             </motion.p>
             
             <motion.div 
-              className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 mt-12 pt-8 border-t border-white/20"
+              className="flex flex-col lg:grid lg:grid-cols-4 gap-8 lg:gap-12 mt-12 pt-8 border-t border-white/20"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
