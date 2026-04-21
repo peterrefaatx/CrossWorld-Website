@@ -54,7 +54,7 @@ export default function ArraigoSegundaOportunidad() {
   return (
     <div dir="rtl" className="bg-background">
       {/* Hero Section */}
-      <section className="relative pt-32 pb-32 lg:pt-48 lg:pb-40 overflow-hidden bg-background min-h-[85vh] flex items-center">
+      <section className="relative pt-32 pb-16 lg:pt-48 lg:pb-24 overflow-hidden bg-background h-[75vh] lg:h-[85vh] flex items-center">
         {/* Background decorations */}
         <div className="absolute inset-0 bg-gradient-to-b from-background via-background/95 to-card/30 pointer-events-none" />
         <div className="absolute left-[-10%] top-[20%] w-[500px] h-[500px] bg-accent/5 rounded-full blur-[120px] pointer-events-none" />
@@ -79,7 +79,7 @@ export default function ArraigoSegundaOportunidad() {
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
             <motion.h1 
-              className="font-changa text-6xl lg:text-7xl xl:text-8xl font-extrabold text-white leading-[1.1] mb-8 drop-shadow-lg"
+              className="font-changa text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-white leading-[1.1] mb-6 drop-shadow-lg"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
@@ -89,7 +89,7 @@ export default function ArraigoSegundaOportunidad() {
             </motion.h1>
             
             <motion.p 
-              className="text-xl lg:text-2xl text-white/80 max-w-3xl leading-relaxed mb-12 font-light"
+              className="text-lg lg:text-xl text-white/80 max-w-2xl leading-relaxed mb-8 font-light"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.3 }}
@@ -98,7 +98,7 @@ export default function ArraigoSegundaOportunidad() {
             </motion.p>
             
             <motion.div 
-              className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 mt-12 pt-8 border-t border-white/20"
+              className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-12 mt-8 pt-6 border-t border-white/20"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
@@ -106,21 +106,21 @@ export default function ArraigoSegundaOportunidad() {
               {heroStats.map((s, i) => (
                 <motion.div 
                   key={i}
-                  className="text-center lg:text-right"
+                  className="text-center"
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.6, delay: 0.5 + i * 0.1 }}
                   whileHover={{ scale: 1.05 }}
                 >
                   <motion.div 
-                    className="font-tajawal text-3xl lg:text-4xl font-bold text-accent drop-shadow-[0_0_20px_rgba(234,88,12,0.6)] mb-2"
+                    className="font-tajawal text-2xl lg:text-3xl font-bold text-accent drop-shadow-[0_0_20px_rgba(234,88,12,0.6)] mb-2"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ duration: 1, delay: 0.6 + i * 0.1 }}
                   >
                     {s.value}
                   </motion.div>
-                  <div className="text-sm lg:text-base font-tajawal font-medium text-white leading-tight">{s.label}</div>
+                  <div className="text-xs lg:text-sm font-tajawal font-medium text-white leading-tight">{s.label}</div>
                 </motion.div>
               ))}
             </motion.div>

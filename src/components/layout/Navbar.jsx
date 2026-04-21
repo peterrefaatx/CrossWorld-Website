@@ -55,7 +55,6 @@ const MegaMenuDropdown = memo(({ items, isOpen, onClose }) => (
         exit={{ opacity: 0, y: 10, scale: 0.95 }}
         transition={{ duration: 0.15, ease: "easeOut" }}
         className="absolute top-[calc(100%+16px)] right-0 w-[620px] bg-background/95 backdrop-blur-3xl rounded-2xl shadow-2xl shadow-black/50 border border-border/50 overflow-hidden z-50"
-        onClick={(e) => e.stopPropagation()}
       >
         {/* Gradient top border */}
         <div className="h-[2px] bg-gradient-to-r from-transparent via-accent to-transparent" />
@@ -71,10 +70,7 @@ const MegaMenuDropdown = memo(({ items, isOpen, onClose }) => (
               >
                 <Link
                   to={item.path}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onClose();
-                  }}
+                  onClick={() => onClose()}
                   className="group block p-4 rounded-xl hover:bg-accent/5 border border-transparent hover:border-accent/20 transition-all duration-200"
                 >
                   <div className="flex items-start justify-between gap-3 mb-2">
@@ -154,6 +150,21 @@ function Navbar() {
     };
   }, [dropdownOpen]);
 
+  // Control body scroll lock based on mobile menu state
+  useEffect(() => {
+    if (mobileOpen) {
+      document.body.style.overflow = 'hidden';
+      document.body.style.touchAction = 'none';
+    } else {
+      document.body.style.overflow = '';
+      document.body.style.touchAction = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+      document.body.style.touchAction = '';
+    };
+  }, [mobileOpen]);
+
   // Close mobile menu when clicking outside
   useEffect(() => {
     if (!mobileOpen) return;
@@ -162,7 +173,7 @@ function Navbar() {
       const mobileMenu = document.querySelector('.mobile-menu-container');
       const hamburgerButton = event.target.closest('button[aria-label*="القائمة"]');
       
-      // Don't close if clicking the hamburger button (it has its own toggle)
+      // Don't close if clicking the hamburger/toggle button
       if (hamburgerButton) return;
       
       // Close if clicking outside the mobile menu
@@ -171,19 +182,12 @@ function Navbar() {
       }
     };
 
-    // Prevent body scroll when mobile menu is open
-    document.body.style.overflow = 'hidden';
-    document.body.style.touchAction = 'none';
-    
-    // Add event listeners
     document.addEventListener('mousedown', handleClickOutside);
     document.addEventListener('touchstart', handleClickOutside, { passive: true });
 
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
       document.removeEventListener('touchstart', handleClickOutside);
-      document.body.style.overflow = 'unset';
-      document.body.style.touchAction = 'auto';
     };
   }, [mobileOpen]);
 
@@ -192,8 +196,7 @@ function Navbar() {
     setDropdownOpen(prev => !prev);
   }, []);
 
-  const closeDropdown = useCallback((e) => {
-    if (e) e.stopPropagation();
+  const closeDropdown = useCallback(() => {
     setDropdownOpen(false);
   }, []);
 
@@ -426,10 +429,7 @@ function Navbar() {
                             >
                           <Link
                             to={item.path}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              closeMobile();
-                            }}
+                            onClick={() => closeMobile()}
                             className="block px-4 py-3 text-sm font-semibold rounded-xl transition-all text-foreground hover:text-accent hover:bg-accent/5 border border-transparent hover:border-white/10"
                           >
                             {item.label}
@@ -447,10 +447,7 @@ function Navbar() {
                       >
                         <Link
                           to={link.path}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            closeMobile();
-                          }}
+                          onClick={() => closeMobile()}
                           className={`block px-4 py-3.5 text-sm font-bold rounded-xl transition-all ${
                             location.pathname === link.path
                               ? "bg-accent/10 text-accent border border-white/10"
@@ -474,10 +471,7 @@ function Navbar() {
               >
                 <Link
                   to="/contact"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    closeMobile();
-                  }}
+                  onClick={() => closeMobile()}
                   className="group relative flex items-center justify-center w-full py-4 bg-gradient-to-r from-accent via-orange-600 to-accent bg-[length:200%_100%] text-white font-bold rounded-xl shadow-lg shadow-accent/30 hover:shadow-accent/50 active:scale-95 transition-all overflow-hidden"
                 >
                   {/* Shine effect */}
