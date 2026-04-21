@@ -1,16 +1,8 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, ArrowLeft } from "lucide-react";
+import { Menu, X, ChevronDown, ArrowLeft } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Logo from "../Logo";
-import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuTrigger,
-} from "@/components/ui/navigation-menu";
 
 const navLinks = [
   { label: "الرئيسية", path: "/" },
@@ -46,6 +38,7 @@ const navLinks = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
@@ -56,6 +49,7 @@ export default function Navbar() {
 
   useEffect(() => {
     setMobileOpen(false);
+    setDropdownOpen(false);
   }, [location]);
 
   return (
@@ -104,53 +98,63 @@ export default function Navbar() {
               </div>
             </div>
 
-            {/* Desktop Nav - Centered with NavigationMenu */}
+            {/* Desktop Nav - Centered */}
             <div className="hidden lg:flex flex-1 justify-center">
-              <NavigationMenu dir="rtl">
-                <NavigationMenuList>
-                  {navLinks.map((link) =>
-                    link.megaMenu ? (
-                      <NavigationMenuItem key={link.label}>
-                        <NavigationMenuTrigger className="text-sm font-semibold text-foreground/70 hover:text-accent data-[state=open]:text-accent">
-                          {link.label}
-                        </NavigationMenuTrigger>
-                        <NavigationMenuContent dir="rtl">
-                          <ul className="grid w-[600px] gap-3 p-4 md:grid-cols-2">
+              <ul className="flex items-center gap-1">
+              {navLinks.map((link) =>
+                link.megaMenu ? (
+                  <li key={link.label} className="relative">
+                    <button
+                      onClick={() => setDropdownOpen(!dropdownOpen)}
+                      className="flex items-center gap-1 px-5 py-2.5 text-sm font-semibold rounded-full transition-all duration-300 text-foreground/70 hover:text-accent"
+                    >
+                      {link.label}
+                      <ChevronDown className={`w-4 h-4 transition-all duration-300 ${dropdownOpen ? "rotate-180 text-accent" : ""}`} />
+                    </button>
+                    <AnimatePresence>
+                      {dropdownOpen && (
+                        <motion.div
+                          initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={{ opacity: 0, y: 10, scale: 0.95 }}
+                          transition={{ duration: 0.2, ease: "easeOut" }}
+                          className="absolute top-[calc(100%+12px)] right-0 w-[600px] bg-card/95 backdrop-blur-2xl rounded-2xl shadow-2xl shadow-black/20 border border-border overflow-hidden p-4"
+                        >
+                          <div className="grid grid-cols-2 gap-3">
                             {link.megaMenu.map((item) => (
-                              <li key={item.label}>
-                                <NavigationMenuLink asChild>
-                                  <Link
-                                    to={item.path}
-                                    className="group block select-none space-y-1 rounded-xl p-4 leading-none no-underline outline-none transition-colors hover:bg-accent/5 hover:text-accent focus:bg-accent/5 focus:text-accent border border-transparent hover:border-accent/20"
-                                  >
-                                    <div className="flex items-start justify-between gap-3 mb-2">
-                                      <div className="font-changa text-base font-bold leading-none text-primary group-hover:text-accent transition-colors">
-                                        {item.label}
-                                      </div>
-                                      <ArrowLeft className="w-4 h-4 text-muted-foreground group-hover:text-accent group-hover:-translate-x-1 transition-all flex-shrink-0 mt-0.5" />
-                                    </div>
-                                    <p className="text-xs leading-snug text-muted-foreground">
-                                      {item.desc}
-                                    </p>
-                                  </Link>
-                                </NavigationMenuLink>
-                              </li>
+                              <Link
+                                key={item.label}
+                                to={item.path}
+                                className="group p-4 rounded-xl hover:bg-accent/5 border border-transparent hover:border-accent/20 transition-all duration-300"
+                              >
+                                <div className="flex items-start justify-between gap-3 mb-2">
+                                  <h3 className="font-changa text-base font-bold text-primary group-hover:text-accent transition-colors">
+                                    {item.label}
+                                  </h3>
+                                  <ArrowLeft className="w-4 h-4 text-muted-foreground group-hover:text-accent group-hover:-translate-x-1 transition-all flex-shrink-0 mt-1" />
+                                </div>
+                                <p className="text-xs text-muted-foreground leading-relaxed">
+                                  {item.desc}
+                                </p>
+                              </Link>
                             ))}
-                          </ul>
-                        </NavigationMenuContent>
-                      </NavigationMenuItem>
-                    ) : (
-                      <NavigationMenuItem key={link.label}>
-                        <Link to={link.path}>
-                          <NavigationMenuLink className="group inline-flex h-10 w-max items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-accent/5 hover:text-accent focus:bg-accent/5 focus:text-accent focus:outline-none disabled:pointer-events-none disabled:opacity-50 text-foreground/70">
-                            {link.label}
-                          </NavigationMenuLink>
-                        </Link>
-                      </NavigationMenuItem>
-                    )
-                  )}
-                </NavigationMenuList>
-              </NavigationMenu>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </li>
+                ) : (
+                  <li key={link.label}>
+                    <Link
+                      to={link.path}
+                      className="px-5 py-2.5 text-sm font-semibold rounded-full transition-all duration-300 text-foreground/70 hover:text-accent"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                )
+              )}
+            </ul>
             </div>
 
             {/* CTA + Desktop spacing */}
