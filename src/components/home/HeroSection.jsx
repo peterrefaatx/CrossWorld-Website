@@ -129,18 +129,22 @@ function HeroSection() {
               </motion.a>
               
               {/* Secondary Outline Button */}
-              <motion.a
-                href="#services"
-                initial={{ opacity: 1 }}
-                animate={{ opacity: 1 }}
+              <motion.button
+                onClick={() => {
+                  const servicesSection = document.getElementById('services');
+                  if (servicesSection) {
+                    servicesSection.scrollIntoView({ behavior: 'smooth' });
+                  }
+                }}
+                type="button"
                 whileHover={{ scale: 1.02, y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 style={{ 
-                  backgroundColor: 'rgba(255, 255, 255, 0.05) !important',
+                  backgroundColor: 'rgba(255, 255, 255, 0.05)',
                   WebkitTapHighlightColor: 'transparent',
                   touchAction: 'manipulation'
                 }}
-                className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-lg font-bold text-white !bg-white/5 backdrop-blur-sm rounded-xl border-2 border-white/30 hover:!bg-white/10 hover:border-white/50 shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_30px_rgba(255,255,255,0.2)] transition-all duration-300"
+                className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-lg font-bold text-white bg-white/5 backdrop-blur-sm rounded-xl border-2 border-white/30 hover:bg-white/10 hover:border-white/50 shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_30px_rgba(255,255,255,0.2)] transition-all duration-300 cursor-pointer"
               >
                 <span className="relative flex items-center gap-2">
                   استعرض خدماتنا
@@ -153,7 +157,7 @@ function HeroSection() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                   </svg>
                 </span>
-              </motion.a>
+              </motion.button>
             </div>
             
             {/* Trust Metrics */}

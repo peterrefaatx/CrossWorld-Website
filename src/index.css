@@ -76,19 +76,6 @@
   .luxury-border {
     @apply border border-white/10 hover:border-white/20 transition-colors duration-300;
   }
-  
-  /* Force transparent background for secondary buttons */
-  a[href="#services"] {
-    background-color: rgba(255, 255, 255, 0.05) !important;
-  }
-  a[href="#services"]:hover {
-    background-color: rgba(255, 255, 255, 0.1) !important;
-  }
-  a[href="#services"]:active,
-  a[href="#services"]:focus,
-  a[href="#services"]:visited {
-    background-color: rgba(255, 255, 255, 0.05) !important;
-  }
 }
 
 @layer base {
