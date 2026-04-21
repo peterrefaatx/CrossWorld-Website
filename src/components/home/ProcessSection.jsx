@@ -1,4 +1,6 @@
 import ScrollReveal from "../ui/ScrollReveal";
+import { TiltCard } from "@/components/ui/tilt-card";
+import { LivingOrigamiBg } from "@/components/ui/living-origami-bg";
 import { useState, useEffect } from "react";
 import {
   Carousel,
@@ -26,14 +28,16 @@ export default function ProcessSection() {
   }, [api]);
 
   return (
-    <section dir="rtl" className="py-20 bg-[#032c48]">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
+    <section dir="rtl" className="py-24 bg-card relative overflow-hidden">
+      <LivingOrigamiBg />
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-accent/5 rounded-full blur-[100px] pointer-events-none" />
+      <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
         {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 className="font-changa text-4xl lg:text-5xl font-bold text-primary mb-4">
+        <div className="text-center mb-20">
+          <h2 className="font-changa text-4xl lg:text-5xl font-bold text-white mb-4 drop-shadow-md">
             العملية خطوة بخطوة
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
+          <p className="text-muted-foreground max-w-2xl mx-auto text-xl">
             نرافقك في كل مرحلة من رحلتك نحو الإقامة القانونية في إسبانيا
           </p>
         </div>
@@ -49,18 +53,19 @@ export default function ProcessSection() {
             }}
             className="w-full"
           >
-            <CarouselContent className="-mr-4">
+            <CarouselContent className="-mr-4 py-4">
               {steps.map((step, i) => (
                 <CarouselItem key={i} className="pr-4 basis-[85%]">
-                  <div className="group relative overflow-hidden h-full p-6">
-                    <div className="absolute top-0 right-0 text-[120px] font-bold text-accent/20 leading-none select-none">
+                  <div className="group relative overflow-hidden h-full p-8 glass-card rounded-2xl luxury-border">
+                    <div className="absolute top-0 right-0 text-[120px] font-bold text-accent/10 leading-none select-none">
                       {step.num}
                     </div>
                     <div className="relative z-10">
-                      <h3 className="font-changa text-2xl font-bold text-primary mb-3">
+                      <h3 className="font-changa text-2xl font-bold text-white mb-4 flex items-center gap-2">
+                        <span className="w-8 h-1 bg-accent rounded-full inline-block"></span>
                         {step.title}
                       </h3>
-                      <p className="text-sm text-muted-foreground leading-relaxed">
+                      <p className="text-base text-muted-foreground leading-relaxed">
                         {step.desc}
                       </p>
                     </div>
@@ -70,15 +75,15 @@ export default function ProcessSection() {
             </CarouselContent>
           </Carousel>
           
-          <div className="flex justify-center gap-2 mt-6">
+          <div className="flex justify-center gap-3 mt-8">
             {steps.map((_, index) => (
               <button
                 key={index}
                 onClick={() => api?.scrollTo(index)}
-                className={`transition-all ${
+                className={`transition-all duration-300 ${
                   index === current
-                    ? "w-8 h-2 bg-accent rounded-full"
-                    : "w-2 h-2 bg-border rounded-full hover:bg-accent/50"
+                    ? "w-10 h-2 bg-accent rounded-full shadow-[0_0_10px_rgba(234,88,12,0.5)]"
+                    : "w-2 h-2 bg-white/20 rounded-full hover:bg-accent/50"
                 }`}
                 aria-label={`انتقل إلى الخطوة ${index + 1}`}
               />
@@ -90,19 +95,23 @@ export default function ProcessSection() {
         <div className="hidden sm:grid grid-cols-2 lg:grid-cols-4 gap-8">
           {steps.map((step, i) => (
             <ScrollReveal key={i} delay={i * 0.1}>
-              <div className="group relative overflow-hidden h-full p-6">
-                <div className="absolute top-0 right-0 text-[120px] font-bold text-accent/20 leading-none select-none group-hover:text-accent/30 transition-colors duration-300">
-                  {step.num}
+              <TiltCard className="h-full">
+                <div className="group relative overflow-hidden h-full p-8 glass-card rounded-2xl luxury-border transition-all duration-500 hover:shadow-[0_15px_40px_rgba(0,0,0,0.5)]">
+                  <div className="absolute top-0 right-0 text-[140px] font-bold text-accent/5 leading-none select-none group-hover:text-accent/15 transition-colors duration-500 -mt-4 -mr-4">
+                    {step.num}
+                  </div>
+                  
+                  <div className="relative z-10">
+                    <h3 className="font-changa text-2xl font-bold text-white mb-4 flex flex-col gap-3">
+                      <span className="w-12 h-1 bg-accent rounded-full inline-block group-hover:w-16 transition-all duration-300 shadow-[0_0_10px_rgba(234,88,12,0.3)]"></span>
+                      {step.title}
+                    </h3>
+                    <p className="text-base text-muted-foreground leading-relaxed">
+                      {step.desc}
+                    </p>
+                  </div>
                 </div>
-                <div className="relative z-10">
-                  <h3 className="font-changa text-2xl font-bold text-primary mb-3">
-                    {step.title}
-                  </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {step.desc}
-                  </p>
-                </div>
-              </div>
+              </TiltCard>
             </ScrollReveal>
           ))}
         </div>

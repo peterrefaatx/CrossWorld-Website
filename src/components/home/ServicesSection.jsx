@@ -1,153 +1,46 @@
-import { Link } from "react-router-dom";
-import ScrollReveal from "../ui/ScrollReveal";
-import { ArrowLeft } from "lucide-react";
-import { useState, useEffect } from "react";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-} from "@/components/ui/carousel";
+import { Gallery4 } from "@/components/ui/gallery4";
+import { LivingOrigamiBgLarge } from "@/components/ui/living-origami-bg-large";
 
-const services = [
+const servicesData = [
   {
-    num: "01",
+    id: "nomadas-digitales",
     title: "تأشيرة الرحل الرقميين",
-    desc: "للعاملين عن بُعد والمستقلين — إقامة قانونية في إسبانيا مع الاحتفاظ بعملائك خارجها.",
-    path: "/nomadas-digitales",
+    description: "للعاملين عن بُعد والمستقلين — إقامة قانونية في إسبانيا مع الاحتفاظ بعملائك خارجها.",
+    href: "/nomadas-digitales",
     image: "/images/service-nomadas.png",
-    active: true,
   },
   {
-    num: "02",
+    id: "non-lucrativa",
     title: "تأشيرة الإقامة غير الربحية",
-    desc: "للمقيمين بدخل ثابت من خارج إسبانيا دون الحاجة للعمل داخلها.",
-    path: "/non-lucrativa",
+    description: "للمقيمين بدخل ثابت من خارج إسبانيا دون الحاجة للعمل داخلها.",
+    href: "/non-lucrativa",
     image: "/images/service-nolucrativa.jpg",
-    active: true,
   },
   {
-    num: "03",
+    id: "arraigo-sociolaboral",
     title: "إقامة Arraigo Sociolaboral",
-    desc: "للمقيمين في إسبانيا — تسوية الوضع القانوني من خلال عقد عمل واندماج اجتماعي.",
-    path: "/arraigo-sociolaboral",
+    description: "للمقيمين في إسبانيا — تسوية الوضع القانوني من خلال عقد عمل واندماج اجتماعي.",
+    href: "/arraigo-sociolaboral",
     image: "/images/service-arraigo.jpg",
-    active: true,
   },
   {
-    num: "04",
+    id: "regularizacion-excepcional",
     title: "التسوية الاستثنائية",
-    desc: "فرصة محدودة لتقنين الأوضاع — شروط مبسطة ومعالجة سريعة (في حال التطبيق).",
-    path: "/regularizacion-excepcional",
+    description: "فرصة محدودة لتقنين الأوضاع — شروط مبسطة ومعالجة سريعة (في حال التطبيق).",
+    href: "/regularizacion-excepcional",
     image: "/images/regur.jpg",
-    active: true,
   },
 ];
 
 export default function ServicesSection() {
-  const [api, setApi] = useState(null);
-  const [current, setCurrent] = useState(0);
-
-  useEffect(() => {
-    if (!api) return;
-    setCurrent(api.selectedScrollSnap());
-    api.on("select", () => {
-      setCurrent(api.selectedScrollSnap());
-    });
-  }, [api]);
-
-  const ServiceCard = ({ s }) => (
-    <Link
-      to={s.active ? s.path : "#"}
-      className={`group relative bg-card rounded-xl overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 h-full ${
-        !s.active ? "opacity-50 pointer-events-none" : ""
-      }`}
-    >
-      {s.image && (
-        <div className="relative h-48 overflow-hidden bg-secondary">
-          <img
-            src={s.image}
-            alt={s.title}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-          />
-        </div>
-      )}
-
-      <div className="p-6">
-        <h3 className="font-changa text-xl font-bold text-primary mb-3 group-hover:text-accent transition-colors">
-          {s.title}
-        </h3>
-        <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-          {s.desc}
-        </p>
-        {s.active && (
-          <span className="inline-flex items-center gap-2 text-sm font-semibold text-accent">
-            اعرف أكثر
-            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-          </span>
-        )}
-      </div>
-    </Link>
-  );
-
   return (
-    <section dir="rtl" id="services" className="py-20 bg-[#04365a]">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 className="font-changa text-4xl lg:text-5xl font-bold text-primary mb-8">
-            حلول متكاملة للإقامة في إسبانيا
-          </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-            نساعدك في الحصول علي الاستشارات القانونية المتخصصة و دعم شامل لجميع أنواع التأشيرات والإقامات
-          </p>
-        </div>
-        
-        {/* Mobile Carousel */}
-        <div className="md:hidden relative">
-          <Carousel
-            setApi={setApi}
-            opts={{
-              align: "start",
-              loop: true,
-              direction: "rtl",
-            }}
-            className="w-full"
-          >
-            <CarouselContent className="-mr-4">
-              {services.map((s, i) => (
-                <CarouselItem key={i} className="pr-4 basis-[85%]">
-                  <ServiceCard s={s} />
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-          </Carousel>
-          
-          <div className="flex justify-center gap-2 mt-6">
-            {services.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => api?.scrollTo(index)}
-                className={`transition-all ${
-                  index === current
-                    ? "w-8 h-2 bg-accent rounded-full"
-                    : "w-2 h-2 bg-border rounded-full hover:bg-accent/50"
-                }`}
-                aria-label={`انتقل إلى الخدمة ${index + 1}`}
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* Desktop Grid */}
-        <div className="hidden md:grid grid-cols-2 lg:grid-cols-4 gap-6">
-          {services.map((s, i) => (
-            <ScrollReveal key={i} delay={i * 0.1}>
-              <ServiceCard s={s} />
-            </ScrollReveal>
-          ))}
-        </div>
-      </div>
-    </section>
+    <div className="bg-background relative overflow-hidden">
+      <LivingOrigamiBgLarge />
+      <Gallery4
+        title="حلول متكاملة للإقامة في إسبانيا"
+        description="نساعدك في الحصول على الاستشارات القانونية المتخصصة ودعم شامل لجميع أنواع التأشيرات والإقامات"
+        items={servicesData}
+      />
+    </div>
   );
 }
-

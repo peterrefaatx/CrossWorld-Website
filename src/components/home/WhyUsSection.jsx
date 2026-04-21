@@ -43,15 +43,19 @@ export default function WhyUsSection() {
   }, [api]);
 
   return (
-    <section dir="rtl" className="py-20 bg-background">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
+    <section dir="rtl" className="py-24 bg-background relative overflow-hidden">
+      {/* Background Decorators */}
+      <div className="absolute left-[-10%] top-[20%] w-[500px] h-[500px] bg-accent/5 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute right-[-10%] bottom-[-10%] w-[300px] h-[300px] bg-white/5 rounded-full blur-[100px] pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
         {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 className="font-changa text-4xl lg:text-5xl font-bold text-primary mb-4">
-            شريك تثق به
+        <div className="text-center mb-20">
+          <h2 className="font-changa text-4xl lg:text-5xl font-bold text-white mb-6 drop-shadow-sm">
+            شريك <span className="text-accent text-glow">تثق به</span>
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-            نجمع بين الخبرة القانونية والمتابعة الشخصية لضمان نجاح ملفك
+          <p className="text-muted-foreground max-w-2xl mx-auto text-xl">
+            نجمع بين الخبرة القانونية والمتابعة الشخصية لضمان نجاح ملفك وتأمين مستقبلك
           </p>
         </div>
         
@@ -66,19 +70,19 @@ export default function WhyUsSection() {
             }}
             className="w-full"
           >
-            <CarouselContent className="-mr-4">
+            <CarouselContent className="-mr-4 py-4">
               {reasons.map((r, i) => (
                 <CarouselItem key={i} className="pr-4 basis-[85%]">
-                  <div className="group text-center h-full">
-                    <div className="flex justify-center mb-4">
-                      <div className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white transition-all duration-300">
+                  <div className="group text-center h-full glass-card p-8 rounded-3xl luxury-border">
+                    <div className="flex justify-center mb-6">
+                      <div className="w-20 h-20 rounded-2xl bg-accent/10 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white transition-all duration-300 shadow-[0_0_15px_rgba(234,88,12,0.2)]">
                         {r.icon}
                       </div>
                     </div>
-                    <h3 className="font-changa text-xl font-bold text-primary mb-3">
+                    <h3 className="font-changa text-2xl font-bold text-white mb-4">
                       {r.title}
                     </h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
+                    <p className="text-base text-muted-foreground leading-relaxed">
                       {r.desc}
                     </p>
                   </div>
@@ -87,15 +91,15 @@ export default function WhyUsSection() {
             </CarouselContent>
           </Carousel>
           
-          <div className="flex justify-center gap-2 mt-6">
+          <div className="flex justify-center gap-3 mt-8">
             {reasons.map((_, index) => (
               <button
                 key={index}
                 onClick={() => api?.scrollTo(index)}
-                className={`transition-all ${
+                className={`transition-all duration-300 ${
                   index === current
-                    ? "w-8 h-2 bg-accent rounded-full"
-                    : "w-2 h-2 bg-border rounded-full hover:bg-accent/50"
+                    ? "w-10 h-2 bg-accent rounded-full shadow-[0_0_10px_rgba(234,88,12,0.5)]"
+                    : "w-2 h-2 bg-white/20 rounded-full hover:bg-accent/50"
                 }`}
                 aria-label={`انتقل إلى السبب ${index + 1}`}
               />
@@ -107,16 +111,18 @@ export default function WhyUsSection() {
         <div className="hidden md:grid grid-cols-2 lg:grid-cols-4 gap-8">
           {reasons.map((r, i) => (
             <ScrollReveal key={i} delay={i * 0.1}>
-              <div className="group text-center">
-                <div className="flex justify-center mb-4">
-                  <div className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white transition-all duration-300">
+              <div className="group text-center h-full glass-card p-8 rounded-3xl luxury-border transition-all duration-500 hover:-translate-y-3 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] relative overflow-hidden">
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                
+                <div className="flex justify-center mb-6 relative z-10">
+                  <div className="w-20 h-20 rounded-2xl bg-accent/10 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white group-hover:shadow-[0_0_25px_rgba(234,88,12,0.6)] transition-all duration-500 group-hover:scale-110">
                     {r.icon}
                   </div>
                 </div>
-                <h3 className="font-changa text-xl font-bold text-primary mb-3">
+                <h3 className="font-changa text-2xl font-bold text-white mb-4 relative z-10 group-hover:text-accent transition-colors duration-300">
                   {r.title}
                 </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
+                <p className="text-base text-muted-foreground leading-relaxed relative z-10">
                   {r.desc}
                 </p>
               </div>

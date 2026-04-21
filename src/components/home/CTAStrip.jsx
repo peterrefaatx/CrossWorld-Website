@@ -1,27 +1,29 @@
-import { Link } from "react-router-dom";
+import { AnimatedButton } from "@/components/ui/animated-button";
 import { ArrowLeft } from "lucide-react";
 
 export default function CTAStrip({ title, highlight, buttonText = "احجز استشارتك المجانية" }) {
   return (
-    <section dir="rtl" className="py-20 bg-gradient-to-b from-[#05406c] to-[#032c48]">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-8 text-center lg:text-right">
-          <div className="max-w-2xl">
-            <h2 className="font-changa text-3xl lg:text-4xl font-bold text-white mb-4">
+    <section dir="rtl" className="py-20 bg-gradient-to-b from-background to-card relative overflow-hidden">
+      <div className="absolute inset-0 bg-radial-glow opacity-50"></div>
+      <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-8 text-center lg:text-right relative">
+          
+          <div className="max-w-2xl relative z-10">
+            <h2 className="font-changa text-2xl lg:text-4xl font-bold text-white mb-4 leading-tight">
               {title}{" "}
-              <span className="text-accent">{highlight}</span>
+              <span className="text-accent text-glow">{highlight}</span>
             </h2>
-            <p className="text-white/80 text-lg">
+            <p className="text-muted-foreground text-base lg:text-lg">
               لا تدع الإجراءات القانونية تعيق حلمك. تواصل معنا اليوم واحصل على استشارة مجانية
             </p>
           </div>
-          <Link
-            to="/contact"
-            className="group inline-flex items-center gap-2 px-8 py-4 bg-accent text-white text-base font-semibold rounded-full hover:bg-accent/90 transition-all shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 flex-shrink-0"
-          >
-            {buttonText}
-            <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
-          </Link>
+          
+          <AnimatedButton href="/contact" className="text-lg font-bold px-10 py-5">
+            <span className="flex items-center gap-2">
+              {buttonText}
+              <ArrowLeft className="w-5 h-5" />
+            </span>
+          </AnimatedButton>
         </div>
       </div>
     </section>

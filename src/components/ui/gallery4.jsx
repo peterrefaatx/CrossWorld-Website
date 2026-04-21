@@ -1,0 +1,118 @@
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+} from "@/components/ui/carousel";
+
+const Gallery4 = ({
+  title = "خدماتنا",
+  description = "نقدم حلولاً متكاملة للحصول على الإقامة في إسبانيا",
+  items = [],
+}) => {
+  const [carouselApi, setCarouselApi] = useState(null);
+  const [canScrollPrev, setCanScrollPrev] = useState(false);
+  const [canScrollNext, setCanScrollNext] = useState(false);
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  useEffect(() => {
+    if (!carouselApi) {
+      return;
+    }
+
+    const updateSelection = () => {
+      setCanScrollPrev(carouselApi.canScrollPrev());
+      setCanScrollNext(carouselApi.canScrollNext());
+      setCurrentSlide(carouselApi.selectedScrollSnap());
+    };
+
+    updateSelection();
+    carouselApi.on("select", updateSelection);
+
+    return () => {
+      carouselApi.off("select", updateSelection);
+    };
+  }, [carouselApi]);
+
+  return (
+    <section className="py-32" dir="rtl">
+      <div className="container mx-auto">
+        <div className="mb-8 flex flex-col items-center justify-center text-center md:mb-14 lg:mb-16">
+          <div className="flex flex-col gap-4 max-w-3xl">
+            <h2 className="text-3xl font-bold md:text-4xl lg:text-5xl font-changa whitespace-nowrap">
+              {title}
+            </h2>
+            <p className="text-muted-foreground text-lg">
+              {description}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div className="w-full">
+        <Carousel
+          setApi={setCarouselApi}
+          opts={{
+            align: "start",
+            loop: false,
+            direction: "rtl",
+            breakpoints: {
+              "(max-width: 768px)": {
+                dragFree: true,
+              },
+            },
+          }}
+        >
+          <CarouselContent className="-ml-4" dir="rtl">
+            {items.map((item) => (
+              <CarouselItem
+                key={item.id}
+                className="pl-4 basis-full sm:basis-1/2 lg:basis-1/3 xl:basis-1/4"
+              >
+                <a href={item.href} className="group block rounded-xl">
+                  <div className="group relative h-full min-h-[27rem] max-w-full overflow-hidden rounded-xl">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="absolute h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 h-full bg-gradient-to-t from-black/90 via-black/50 to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 flex flex-col items-end p-6 text-white md:p-8">
+                      <div className="mb-2 pt-4 text-xl font-bold md:mb-3 md:pt-4 lg:pt-4 text-right font-changa">
+                        {item.title}
+                      </div>
+                      <div className="mb-8 line-clamp-2 md:mb-12 lg:mb-9 text-right text-white/90">
+                        {item.description}
+                      </div>
+                      <div className="flex items-center text-sm font-medium text-accent">
+                        اقرأ المزيد{" "}
+                        <ArrowLeft className="mr-2 size-5 transition-transform group-hover:-translate-x-1" />
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+        </Carousel>
+
+        <div className="mt-8 flex justify-center gap-2">
+          {items.map((_, index) => (
+            <button
+              key={index}
+              className={`h-2 w-2 rounded-full transition-all duration-300 cursor-pointer hover:scale-125 ${
+                currentSlide === index ? "bg-accent w-8" : "bg-accent/20"
+              }`}
+              onClick={() => carouselApi?.scrollTo(index)}
+              aria-label={`الانتقال إلى الشريحة ${index + 1}`}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export { Gallery4 };

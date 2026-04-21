@@ -1,45 +1,48 @@
-import { Star } from "lucide-react";
-import SectionHeader from "../ui/SectionHeader";
-import ScrollReveal from "../ui/ScrollReveal";
+import { motion } from "motion/react";
+import { TestimonialsColumn } from "@/components/ui/testimonials-columns";
 import testimonials from "@/data/testimonials";
+
+// Split testimonials into 3 columns
+const firstColumn = testimonials.slice(0, 2);
+const secondColumn = testimonials.slice(2, 4);
+const thirdColumn = testimonials.slice(4, 6);
 
 export default function TestimonialsSection() {
   return (
-    <section dir="rtl" className="py-12 lg:py-16 bg-[#05406c]">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        <SectionHeader
-          title="ماذا يقولون عنا"
-          description="أكثر من 50 عميل وثقوا بنا في رحلتهم نحو الإقامة في إسبانيا."
-          center
-        />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {testimonials.map((t, i) => (
-            <ScrollReveal key={t.id} delay={i * 0.1}>
-              <div className="bg-card rounded-2xl border border-border p-7 flex flex-col gap-5 hover:shadow-lg hover:shadow-black/5 transition-all duration-500 h-full min-h-[240px]">
-                {/* Stars */}
-                <div className="flex gap-1">
-                  {Array.from({ length: 5 }).map((_, j) => (
-                    <Star
-                      key={j}
-                      className={`w-4 h-4 ${j < (t.rating || 5) ? "fill-accent text-accent" : "text-border"}`}
-                    />
-                  ))}
-                </div>
-                {/* Text */}
-                <p className="text-sm text-muted-foreground leading-relaxed flex-1 line-clamp-6">"{t.text}"</p>
-                {/* Author */}
-                <div className="flex items-center gap-3 pt-4 border-t border-border">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-primary/70 flex items-center justify-center text-white text-xs font-bold">
-                    {t.name?.slice(0, 2)}
-                  </div>
-                  <div>
-                    <div className="text-sm font-semibold text-primary">{t.name}</div>
-                    {t.country && <div className="text-xs text-muted-foreground">{t.country}</div>}
-                  </div>
-                </div>
-              </div>
-            </ScrollReveal>
-          ))}
+    <section className="bg-background py-20 relative">
+      <div className="container z-10 mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          viewport={{ once: true }}
+          className="flex flex-col items-center justify-center max-w-[540px] mx-auto"
+        >
+          <div className="flex justify-center">
+            <div className="border border-border py-1 px-4 rounded-lg text-sm">
+              آراء العملاء
+            </div>
+          </div>
+          <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold tracking-tighter mt-5 font-changa">
+            ماذا يقولون عنا
+          </h2>
+          <p className="text-center mt-5 opacity-75 text-muted-foreground">
+            أكثر من 50 عميل وثقوا بنا في رحلتهم نحو الإقامة في إسبانيا
+          </p>
+        </motion.div>
+
+        <div className="flex justify-center gap-6 mt-10 [mask-image:linear-gradient(to_bottom,transparent,black_25%,black_75%,transparent)] max-h-[740px] overflow-hidden">
+          <TestimonialsColumn testimonials={firstColumn} duration={15} />
+          <TestimonialsColumn
+            testimonials={secondColumn}
+            className="hidden md:block"
+            duration={19}
+          />
+          <TestimonialsColumn
+            testimonials={thirdColumn}
+            className="hidden lg:block"
+            duration={17}
+          />
         </div>
       </div>
     </section>

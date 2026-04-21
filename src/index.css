@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=Tajawal:wght@300;400;500;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Tajawal:wght@300;400;500;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -7,43 +7,74 @@
 @layer base {
   :root {
     --font-cairo: 'Tajawal', sans-serif;
-    --font-changa: 'Alexandria', sans-serif;
+    --font-changa: 'Cairo', sans-serif;
 
-    --background: 210 60% 15%;
-    --foreground: 0 0% 98%;
-    --card: 210 50% 20%;
+    /* Premium Deep Navy & Orange Theme */
+    --background: 204 92% 8%; /* Ultra deep navy #011420 */
+    --foreground: 0 0% 98%;   /* Crisp white */
+    
+    --card: 204 92% 15%;      /* The original #032c48 for cards/elements */
     --card-foreground: 0 0% 98%;
-    --popover: 210 50% 20%;
+    
+    --popover: 204 92% 12%; 
     --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 210 60% 15%;
-    --secondary: 210 45% 25%;
+    
+    --primary: 28 90% 55%;    /* Rich Orange */
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 204 30% 20%; 
     --secondary-foreground: 0 0% 98%;
-    --muted: 210 45% 25%;
-    --muted-foreground: 210 20% 70%;
-    --accent: 28 80% 52%;
+    
+    --muted: 204 30% 18%;
+    --muted-foreground: 210 20% 75%; /* Lighter gray for readable paragraphs */
+    
+    --accent: 28 90% 55%;     /* The same Rich Orange */
     --accent-foreground: 0 0% 100%;
+    
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
-    --border: 210 40% 30%;
-    --input: 210 40% 30%;
-    --ring: 28 80% 52%;
-    --radius: 0.75rem;
+    
+    --border: 204 30% 25%;    /* Elegant thin borders */
+    --input: 204 30% 25%;
+    --ring: 28 90% 55%;
+    
+    --radius: 1rem;           /* Slightly more rounded for modern luxury feel */
 
-    --chart-1: 28 80% 52%;
-    --chart-2: 210 60% 60%;
+    --chart-1: 28 90% 55%;
+    --chart-2: 204 92% 30%;
     --chart-3: 173 58% 49%;
     --chart-4: 43 74% 66%;
     --chart-5: 197 37% 44%;
 
-    --sidebar-background: 210 60% 12%;
+    --sidebar-background: 204 92% 10%;
     --sidebar-foreground: 0 0% 95%;
-    --sidebar-primary: 210 60% 48%;
+    --sidebar-primary: 28 90% 55%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 210 50% 18%;
+    --sidebar-accent: 204 92% 15%;
     --sidebar-accent-foreground: 0 0% 95%;
-    --sidebar-border: 210 40% 25%;
-    --sidebar-ring: 28 80% 52%;
+    --sidebar-border: 204 30% 25%;
+    --sidebar-ring: 28 90% 55%;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.36)];
+  }
+  .glass-panel {
+    @apply bg-[#032c48]/40 backdrop-blur-lg border border-white/5;
+  }
+  .text-glow {
+    text-shadow: 0 0 25px rgba(234, 88, 12, 0.5);
+  }
+  .bg-radial-glow {
+    background: radial-gradient(circle at center, rgba(3, 44, 72, 0.8) 0%, rgba(1, 20, 32, 1) 100%);
+  }
+  .bg-radial-orange {
+    background: radial-gradient(circle at center, rgba(234, 88, 12, 0.12) 0%, transparent 60%);
+  }
+  .luxury-border {
+    @apply border border-white/10 hover:border-white/20 transition-colors duration-300;
   }
 }
 
@@ -149,4 +180,32 @@ img[alt*="CrossWorld"] {
   backface-visibility: hidden;
   -webkit-font-smoothing: antialiased;
   transform: translateZ(0);
+}
+
+/* Living Origami Background Animations */
+@keyframes bob {
+  0%, 100% {
+    transform: translateY(-10px);
+  }
+  50% {
+    transform: translateY(10px);
+  }
+}
+
+@keyframes flap-left {
+  0%, 100% {
+    transform: translateZ(15px) rotateY(-90deg) skewX(20deg) rotateX(10deg);
+  }
+  50% {
+    transform: translateZ(15px) rotateY(-90deg) skewX(20deg) rotateX(-20deg);
+  }
+}
+
+@keyframes flap-right {
+  0%, 100% {
+    transform: translateZ(15px) rotateY(90deg) skewX(-20deg) rotateX(10deg);
+  }
+  50% {
+    transform: translateZ(15px) rotateY(90deg) skewX(-20deg) rotateX(-20deg);
+  }
 }
