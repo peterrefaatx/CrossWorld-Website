@@ -16,7 +16,7 @@ const navLinks = [
         desc: "للعاملين عن بُعد والمستقلين — إقامة قانونية في إسبانيا"
       },
       { 
-        label: "تأشيرة Non-Lucrativa", 
+        label: "إقامة Non-Lucrativa", 
         path: "/non-lucrativa",
         desc: "للمقيمين بدخل ثابت من خارج إسبانيا دون الحاجة للعمل"
       },
@@ -36,7 +36,7 @@ const navLinks = [
         desc: "فرصة ثانية لمن فقدوا إقامتهم السابقة في إسبانيا"
       },
       { 
-        label: "إقامة Regularización Excepcional", 
+        label: "التسوية الاستثنائية Regularización Excepcional", 
         path: "/regularizacion-excepcional",
         desc: "فرصة محدودة لتقنين الأوضاع — شروط مبسطة ومعالجة سريعة"
       },
@@ -53,8 +53,9 @@ const MegaMenuDropdown = memo(({ items, isOpen, onClose }) => (
         initial={{ opacity: 0, y: 10, scale: 0.95 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 10, scale: 0.95 }}
-        transition={{ duration: 0.2, ease: "easeOut" }}
+        transition={{ duration: 0.15, ease: "easeOut" }}
         className="absolute top-[calc(100%+16px)] right-0 w-[620px] bg-background/95 backdrop-blur-3xl rounded-2xl shadow-2xl shadow-black/50 border border-border/50 overflow-hidden z-50"
+        onClick={(e) => e.stopPropagation()}
       >
         {/* Gradient top border */}
         <div className="h-[2px] bg-gradient-to-r from-transparent via-accent to-transparent" />
@@ -66,12 +67,15 @@ const MegaMenuDropdown = memo(({ items, isOpen, onClose }) => (
                 key={item.label}
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: idx * 0.05 }}
+                transition={{ delay: idx * 0.03, duration: 0.2 }}
               >
                 <Link
                   to={item.path}
-                  onClick={onClose}
-                  className="group block p-4 rounded-xl hover:bg-accent/5 border border-transparent hover:border-accent/20 transition-all duration-300"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onClose();
+                  }}
+                  className="group block p-4 rounded-xl hover:bg-accent/5 border border-transparent hover:border-accent/20 transition-all duration-200"
                 >
                   <div className="flex items-start justify-between gap-3 mb-2">
                     <h3 className="font-changa text-base font-bold text-primary group-hover:text-accent transition-colors">
@@ -138,19 +142,63 @@ function Navbar() {
       }
     };
 
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    if (dropdownOpen) {
+      // Use capture phase for better performance
+      document.addEventListener('mousedown', handleClickOutside, true);
+      document.addEventListener('touchstart', handleClickOutside, true);
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside, true);
+      document.removeEventListener('touchstart', handleClickOutside, true);
+    };
   }, [dropdownOpen]);
 
-  const toggleDropdown = useCallback(() => {
+  // Close mobile menu when clicking outside
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const handleClickOutside = (event) => {
+      const mobileMenu = document.querySelector('.mobile-menu-container');
+      const hamburgerButton = event.target.closest('button[aria-label*="القائمة"]');
+      
+      // Don't close if clicking the hamburger button (it has its own toggle)
+      if (hamburgerButton) return;
+      
+      // Close if clicking outside the mobile menu
+      if (mobileMenu && !mobileMenu.contains(event.target)) {
+        setMobileOpen(false);
+      }
+    };
+
+    // Prevent body scroll when mobile menu is open
+    document.body.style.overflow = 'hidden';
+    document.body.style.touchAction = 'none';
+    
+    // Add event listeners
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('touchstart', handleClickOutside, { passive: true });
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('touchstart', handleClickOutside);
+      document.body.style.overflow = 'unset';
+      document.body.style.touchAction = 'auto';
+    };
+  }, [mobileOpen]);
+
+  const toggleDropdown = useCallback((e) => {
+    e.stopPropagation();
     setDropdownOpen(prev => !prev);
   }, []);
 
-  const closeDropdown = useCallback(() => {
+  const closeDropdown = useCallback((e) => {
+    if (e) e.stopPropagation();
     setDropdownOpen(false);
   }, []);
 
-  const toggleMobile = useCallback(() => {
+  const toggleMobile = useCallback((e) => {
+    e.stopPropagation();
     setMobileOpen(prev => !prev);
   }, []);
 
@@ -218,7 +266,7 @@ function Navbar() {
                           className={`flex items-center gap-1.5 px-5 py-2.5 text-sm font-semibold rounded-lg transition-all duration-300 ${
                             dropdownOpen 
                               ? "text-accent bg-accent/10" 
-                              : "text-foreground/70 hover:text-accent hover:bg-accent/5"
+                              : "text-foreground hover:text-accent hover:bg-accent/5"
                           }`}
                         >
                           {link.label}
@@ -248,7 +296,7 @@ function Navbar() {
                           className={`px-5 py-2.5 text-sm font-semibold rounded-lg transition-all duration-300 ${
                             location.pathname === link.path
                               ? "text-accent bg-accent/10"
-                              : "text-foreground/70 hover:text-accent hover:bg-accent/5"
+                              : "text-foreground hover:text-accent hover:bg-accent/5"
                           }`}
                         >
                           {link.label}
@@ -312,7 +360,10 @@ function Navbar() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.3 }}
-              onClick={closeMobile}
+              onClick={(e) => {
+                e.stopPropagation();
+                closeMobile();
+              }}
               className="fixed inset-0 bg-black/70 backdrop-blur-sm z-40"
             />
             
@@ -323,10 +374,10 @@ function Navbar() {
               exit={{ x: "100%", opacity: 0 }}
               transition={{ type: "spring", damping: 30, stiffness: 300 }}
               dir="rtl"
-              className="fixed top-0 right-0 bottom-0 w-[85vw] max-w-sm bg-background/98 backdrop-blur-2xl z-50 shadow-2xl flex flex-col border-l-2 border-accent/20"
+              className="mobile-menu-container fixed top-0 right-0 bottom-0 w-[85vw] max-w-sm bg-background/98 backdrop-blur-2xl z-50 shadow-2xl flex flex-col border-l border-white/10"
             >
               {/* Gradient top border */}
-              <div className="h-[2px] bg-gradient-to-r from-transparent via-accent to-transparent" />
+              <div className="h-[2px] bg-gradient-to-r from-transparent via-white/20 to-transparent" />
               
               {/* Header */}
               <div className="p-6 flex items-center justify-between border-b border-border">
@@ -338,7 +389,10 @@ function Navbar() {
                   <Logo size="default" linkTo={null} />
                 </motion.div>
                 <motion.button
-                  onClick={closeMobile}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    closeMobile();
+                  }}
                   className="p-2 rounded-xl bg-muted hover:bg-accent/10 text-foreground hover:text-accent transition-all"
                   whileHover={{ scale: 1.1, rotate: 90 }}
                   whileTap={{ scale: 0.9 }}
@@ -370,13 +424,16 @@ function Navbar() {
                               animate={{ opacity: 1, x: 0 }}
                               transition={{ delay: (index * 0.1) + (idx * 0.05) }}
                             >
-                              <Link
-                                to={item.path}
-                                onClick={closeMobile}
-                                className="block px-4 py-3 text-sm font-semibold rounded-xl transition-all text-foreground/70 hover:text-accent hover:bg-accent/5 border border-transparent hover:border-accent/20"
-                              >
-                                {item.label}
-                              </Link>
+                          <Link
+                            to={item.path}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              closeMobile();
+                            }}
+                            className="block px-4 py-3 text-sm font-semibold rounded-xl transition-all text-foreground hover:text-accent hover:bg-accent/5 border border-transparent hover:border-white/10"
+                          >
+                            {item.label}
+                          </Link>
                             </motion.div>
                           ))}
                         </div>
@@ -390,11 +447,14 @@ function Navbar() {
                       >
                         <Link
                           to={link.path}
-                          onClick={closeMobile}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            closeMobile();
+                          }}
                           className={`block px-4 py-3.5 text-sm font-bold rounded-xl transition-all ${
                             location.pathname === link.path
-                              ? "bg-accent/10 text-accent border border-accent/20"
-                              : "text-foreground/70 hover:bg-muted hover:text-accent"
+                              ? "bg-accent/10 text-accent border border-white/10"
+                              : "text-foreground hover:bg-muted hover:text-accent"
                           }`}
                         >
                           {link.label}
@@ -414,7 +474,10 @@ function Navbar() {
               >
                 <Link
                   to="/contact"
-                  onClick={closeMobile}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    closeMobile();
+                  }}
                   className="group relative flex items-center justify-center w-full py-4 bg-gradient-to-r from-accent via-orange-600 to-accent bg-[length:200%_100%] text-white font-bold rounded-xl shadow-lg shadow-accent/30 hover:shadow-accent/50 active:scale-95 transition-all overflow-hidden"
                 >
                   {/* Shine effect */}

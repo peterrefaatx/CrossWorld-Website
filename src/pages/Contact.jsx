@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useState, useEffect, memo, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { api } from "@/api/apiClient";
 import ScrollReveal from "../components/ui/ScrollReveal";
-import { Phone, Mail, MapPin, Send, Loader2, CheckCircle } from "lucide-react";
+import { Phone, Mail, MapPin, Send, Loader2, CheckCircle, ChevronDown } from "lucide-react";
 import { toast } from "sonner";
 import { CONTACT, VALIDATION } from "@/config/constants";
 
@@ -12,22 +12,87 @@ const contacts = [
   { icon: MapPin, label: "العنوان", value: CONTACT.location, note: "الاجتماعات بالتنسيق المسبق" },
 ];
 
-export default function Contact() {
+const serviceOptions = [
+  { value: "", label: "اختر الخدمة", disabled: true },
+  { value: "digital-nomad", label: "إقامة Digital Nomad", desc: "للعاملين عن بُعد والمستقلين" },
+  { value: "non-lucrativa", label: "إقامة Non-Lucrativa", desc: "للمقيمين بدخل ثابت من خارج إسبانيا" },
+  { value: "arraigo-sociolaboral", label: "إقامة Arraigo Sociolaboral", desc: "تسوية الوضع من خلال عقد عمل" },
+  { value: "arraigo-socioformativo", label: "إقامة Arraigo Socioformativo", desc: "إقامة من خلال التكوين الرسمي" },
+  { value: "arraigo-segunda", label: "إقامة Arraigo Segunda Oportunidad", desc: "فرصة ثانية لمن فقدوا إقامتهم" },
+  { value: "regularizacion", label: "التسوية الاستثنائية", desc: "فرصة محدودة لتقنين الأوضاع" },
+  { value: "general", label: "استشارة عامة", desc: "استشارة شاملة حول خيارات الإقامة" },
+];
+
+// Memoized contact info component
+const ContactInfo = memo(() => (
+  <ScrollReveal>
+    <div className="space-y-8">
+      <div>
+        <h2 className="font-changa text-2xl font-bold text-white mb-6">
+          معلومات التواصل
+        </h2>
+        <div className="space-y-6">
+          {contacts.map((c, i) => (
+            <div key={i} className="flex flex-col gap-2">
+              <div className="flex items-center gap-4">
+                <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center text-accent">
+                  <c.icon className="w-5 h-5" />
+                </div>
+                <div className="text-right flex-1">
+                  <div className="text-sm font-semibold text-white/70 mb-1">
+                    {c.label}
+                  </div>
+                  <div className="text-base font-bold text-white mb-1" dir="ltr">
+                    {c.value}
+                  </div>
+                  <div className="text-sm text-white/60">
+                    {c.note}
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="pt-8 border-t border-white/10">
+        <h3 className="font-changa text-lg font-bold text-white mb-4">
+          ساعات العمل
+        </h3>
+        <div className="space-y-2 text-sm">
+          <div className="flex justify-between">
+            <span className="text-white/70">الأحد - الخميس</span>
+            <span className="font-semibold text-white">9:00 - 18:00</span>
+          </div>
+          <div className="flex justify-between">
+            <span className="text-white/70">الجمعة - السبت</span>
+            <span className="font-semibold text-white">مغلق</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ScrollReveal>
+));
+
+ContactInfo.displayName = 'ContactInfo';
+
+function Contact() {
   const [form, setForm] = useState({ name: "", phone: "", email: "", service: "", message: "" });
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
   const [errors, setErrors] = useState({});
+  const [serviceDropdownOpen, setServiceDropdownOpen] = useState(false);
 
-  const validateEmail = (email) => {
+  const validateEmail = useCallback((email) => {
     return VALIDATION.email.pattern.test(email);
-  };
+  }, []);
 
-  const validatePhone = (phone) => {
+  const validatePhone = useCallback((phone) => {
     if (!phone) return true;
     return VALIDATION.phone.pattern.test(phone);
-  };
+  }, []);
 
-  const validateForm = () => {
+  const validateForm = useCallback(() => {
     const newErrors = {};
     
     if (!form.name || form.name.trim().length < VALIDATION.name.minLength) {
@@ -48,9 +113,9 @@ export default function Contact() {
     
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
-  };
+  }, [form, validateEmail, validatePhone]);
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = useCallback(async (e) => {
     e.preventDefault();
     if (!validateForm()) {
       toast.error("يرجى مراجعة الحقول المطلوبة");
@@ -59,7 +124,11 @@ export default function Contact() {
     
     setLoading(true);
     try {
-      await api.submissions.create(form);
+      // Convert service value to label for submission
+      const serviceLabel = form.service ? serviceOptions.find(opt => opt.value === form.service)?.label : "";
+      const submissionData = { ...form, service: serviceLabel };
+      
+      await api.submissions.create(submissionData);
       setSent(true);
       toast.success("تم إرسال رسالتك بنجاح");
       setForm({ name: "", phone: "", email: "", service: "", message: "" });
@@ -69,56 +138,105 @@ export default function Contact() {
       toast.error("عذراً، حدث خطأ. يرجى المحاولة لاحقاً");
     }
     setLoading(false);
-  };
+  }, [form, validateForm]);
 
-  const handleFieldChange = (field, value) => {
-    setForm({ ...form, [field]: value });
+  const handleFieldChange = useCallback((field, value) => {
+    setForm(prev => ({ ...prev, [field]: value }));
     if (errors[field]) {
-      setErrors({ ...errors, [field]: '' });
+      setErrors(prev => ({ ...prev, [field]: '' }));
     }
-  };
+  }, [errors]);
+
+  // Close dropdown when clicking outside
+  const handleClickOutside = useCallback((e) => {
+    if (serviceDropdownOpen && !e.target.closest('.service-dropdown')) {
+      setServiceDropdownOpen(false);
+    }
+  }, [serviceDropdownOpen]);
+
+  // Add event listener for click outside
+  useEffect(() => {
+    if (serviceDropdownOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+      return () => document.removeEventListener('mousedown', handleClickOutside);
+    }
+  }, [serviceDropdownOpen, handleClickOutside]);
 
   return (
-    <div dir="rtl" className="bg-[#032c48] min-h-screen">
+    <div dir="rtl" className="bg-background">
       {/* Hero */}
-      <section className="pt-40 pb-20 lg:pt-48 lg:pb-24 bg-[#032c48]">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
+      <section className="relative pt-32 pb-32 lg:pt-48 lg:pb-40 overflow-hidden bg-background min-h-[85vh] flex items-center">
+        {/* Background decorations */}
+        <div className="absolute inset-0 bg-gradient-to-b from-background via-background/95 to-card/30 pointer-events-none" />
+        <div className="absolute left-[-10%] top-[20%] w-[500px] h-[500px] bg-accent/5 rounded-full blur-[120px] pointer-events-none" />
+        <div className="absolute right-[-10%] bottom-[-10%] w-[300px] h-[300px] bg-white/5 rounded-full blur-[100px] pointer-events-none" />
+        
+        {/* Grid Pattern Background */}
+        <div className="absolute inset-0 opacity-[0.02]">
+          <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="hexagons" x="0" y="0" width="60" height="52" patternUnits="userSpaceOnUse">
+                <polygon points="30,2 52,15 52,37 30,50 8,37 8,15" fill="none" stroke="currentColor" strokeWidth="1"/>
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#hexagons)" className="text-white"/>
+          </svg>
+        </div>
+        
+        <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10 w-full">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="max-w-3xl"
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="max-w-4xl"
           >
-            <h1 className="font-changa text-5xl lg:text-6xl font-bold text-white mb-6">
+            <motion.h1 
+              className="font-changa text-6xl lg:text-7xl xl:text-8xl font-extrabold text-white leading-[1.1] mb-8 drop-shadow-lg"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+            >
               تواصل معنا
-            </h1>
-            <p className="text-xl text-white/80 leading-relaxed">
+            </motion.h1>
+            <motion.p 
+              className="text-xl lg:text-2xl text-white/80 max-w-3xl leading-relaxed font-light"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.3 }}
+            >
               نقدم لك استشارة قانونية متخصصة وتقييماً شاملاً لحالتك من خلال المختصين لتحديد أفضل مسار للحصول على الإقامة في إسبانيا
-            </p>
+            </motion.p>
           </motion.div>
         </div>
       </section>
 
       {/* Main Content */}
-      <section className="py-20 lg:py-24 bg-[#04365a]">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
+      <section className="py-24 lg:py-32 bg-gradient-to-b from-card/30 via-card to-background/80 relative overflow-hidden">
+        {/* Smooth ambient glow */}
+        <div className="absolute inset-0 bg-gradient-to-br from-accent/5 via-transparent to-background/20 pointer-events-none" />
+        <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-16">
             
-            {/* Form */}
-            <div className="lg:col-span-3">
+            {/* Contact Info - Mobile First (shows above form on mobile) */}
+            <div className="lg:col-span-2 lg:order-2">
+              <ContactInfo />
+            </div>
+
+            {/* Form - Desktop First (shows after contact info on mobile) */}
+            <div className="lg:col-span-3 lg:order-1">
               <ScrollReveal delay={0.2}>
-                <div className="bg-card rounded-xl border border-border p-8 lg:p-10">
-                  <h2 className="font-changa text-2xl font-bold text-foreground mb-2">
+                <div className="glass-card rounded-2xl border border-white/10 p-8 lg:p-10">
+                  <h2 className="font-changa text-2xl font-bold text-white mb-2">
                     احجز استشارتك المجانية
                   </h2>
-                  <p className="text-muted-foreground mb-8">
+                  <p className="text-white/70 mb-8">
                     املأ النموذج وسنتواصل معك خلال 24 ساعة
                   </p>
 
                   <form onSubmit={handleSubmit} className="space-y-6">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div>
-                        <label htmlFor="name" className="block text-sm font-semibold text-primary mb-2">
+                        <label htmlFor="name" className="block text-sm font-semibold text-white mb-2">
                           الاسم الكامل *
                         </label>
                         <input
@@ -127,8 +245,8 @@ export default function Contact() {
                           value={form.name}
                           onChange={(e) => handleFieldChange('name', e.target.value)}
                           dir="rtl"
-                          className={`w-full px-4 py-3 rounded-lg border bg-card text-sm text-right focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all ${
-                            errors.name ? 'border-red-500' : 'border-border'
+                          className={`w-full px-4 py-3 rounded-lg border bg-card/50 backdrop-blur-sm text-white text-sm text-right focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all ${
+                            errors.name ? 'border-red-500' : 'border-white/20'
                           }`}
                         />
                         <AnimatePresence>
@@ -146,7 +264,7 @@ export default function Contact() {
                       </div>
 
                       <div>
-                        <label htmlFor="phone" className="block text-sm font-semibold text-primary mb-2">
+                        <label htmlFor="phone" className="block text-sm font-semibold text-white mb-2">
                           رقم الهاتف
                         </label>
                         <input
@@ -155,8 +273,8 @@ export default function Contact() {
                           value={form.phone}
                           onChange={(e) => handleFieldChange('phone', e.target.value)}
                           dir="rtl"
-                          className={`w-full px-4 py-3 rounded-lg border bg-card text-sm text-right focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all ${
-                            errors.phone ? 'border-red-500' : 'border-border'
+                          className={`w-full px-4 py-3 rounded-lg border bg-card/50 backdrop-blur-sm text-white text-sm text-right focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all ${
+                            errors.phone ? 'border-red-500' : 'border-white/20'
                           }`}
                         />
                         <AnimatePresence>
@@ -175,7 +293,7 @@ export default function Contact() {
                     </div>
 
                     <div>
-                      <label htmlFor="email" className="block text-sm font-semibold text-primary mb-2">
+                      <label htmlFor="email" className="block text-sm font-semibold text-white mb-2">
                         البريد الإلكتروني *
                       </label>
                       <input
@@ -184,8 +302,8 @@ export default function Contact() {
                         value={form.email}
                         onChange={(e) => handleFieldChange('email', e.target.value)}
                         dir="rtl"
-                        className={`w-full px-4 py-3 rounded-lg border bg-card text-sm text-right focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all ${
-                          errors.email ? 'border-red-500' : 'border-border'
+                        className={`w-full px-4 py-3 rounded-lg border bg-card/50 backdrop-blur-sm text-white text-sm text-right focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all ${
+                          errors.email ? 'border-red-500' : 'border-white/20'
                         }`}
                       />
                       <AnimatePresence>
@@ -202,28 +320,76 @@ export default function Contact() {
                       </AnimatePresence>
                     </div>
 
-                    <div>
-                      <label htmlFor="service" className="block text-sm font-semibold text-primary mb-2">
+                    <div className="relative service-dropdown">
+                      <label htmlFor="service" className="block text-sm font-semibold text-white mb-2">
                         نوع الخدمة
                       </label>
-                      <select
-                        id="service"
-                        value={form.service}
-                        onChange={(e) => handleFieldChange('service', e.target.value)}
-                        dir="rtl"
-                        className="w-full px-4 py-3 rounded-lg border border-border bg-card text-sm text-right focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all"
-                      >
-                        <option value="">اختر الخدمة</option>
-                        <option>إقامة الرحل الرقميين</option>
-                        <option>إقامة Arraigo Sociolaboral</option>
-                        <option>التأشيرة غير الربحية</option>
-                        <option>التسوية الاستثنائية</option>
-                        <option>استشارة عامة</option>
-                      </select>
+                      <div className="relative">
+                        <button
+                          type="button"
+                          onClick={() => setServiceDropdownOpen(!serviceDropdownOpen)}
+                          className="w-full px-4 py-3 rounded-lg border border-white/20 bg-card/50 backdrop-blur-sm text-white text-sm text-right focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all flex items-center justify-between"
+                        >
+                          <span className={form.service ? "text-white" : "text-white/60"}>
+                            {form.service ? serviceOptions.find(opt => opt.value === form.service)?.label : "اختر الخدمة"}
+                          </span>
+                          <motion.div
+                            animate={{ rotate: serviceDropdownOpen ? 180 : 0 }}
+                            transition={{ duration: 0.2 }}
+                          >
+                            <ChevronDown className="w-4 h-4 text-white/60" />
+                          </motion.div>
+                        </button>
+                        
+                        <AnimatePresence>
+                          {serviceDropdownOpen && (
+                            <motion.div
+                              initial={{ opacity: 0, y: -10, scale: 0.95 }}
+                              animate={{ opacity: 1, y: 0, scale: 1 }}
+                              exit={{ opacity: 0, y: -10, scale: 0.95 }}
+                              transition={{ duration: 0.15, ease: "easeOut" }}
+                              className="absolute top-full left-0 right-0 mt-2 bg-card/95 backdrop-blur-xl rounded-xl border border-white/20 shadow-2xl z-50 overflow-hidden"
+                            >
+                              <div className="max-h-64 overflow-y-auto">
+                                {serviceOptions.map((option, index) => (
+                                  <motion.button
+                                    key={option.value}
+                                    type="button"
+                                    disabled={option.disabled}
+                                    onClick={() => {
+                                      if (!option.disabled) {
+                                        handleFieldChange('service', option.value);
+                                        setServiceDropdownOpen(false);
+                                      }
+                                    }}
+                                    className={`w-full px-4 py-3 text-right transition-all ${
+                                      option.disabled 
+                                        ? "text-white/40 cursor-not-allowed" 
+                                        : form.service === option.value
+                                          ? "bg-accent/20 text-accent"
+                                          : "text-white hover:bg-white/5 hover:text-accent"
+                                    }`}
+                                    initial={{ opacity: 0, x: -10 }}
+                                    animate={{ opacity: 1, x: 0 }}
+                                    transition={{ delay: index * 0.02, duration: 0.2 }}
+                                  >
+                                    <div className="flex flex-col items-end">
+                                      <span className="text-sm font-semibold">{option.label}</span>
+                                      {option.desc && !option.disabled && (
+                                        <span className="text-xs text-white/60 mt-1">{option.desc}</span>
+                                      )}
+                                    </div>
+                                  </motion.button>
+                                ))}
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
                     </div>
 
                     <div>
-                      <label htmlFor="message" className="block text-sm font-semibold text-primary mb-2">
+                      <label htmlFor="message" className="block text-sm font-semibold text-white mb-2">
                         تفاصيل الاستفسار *
                       </label>
                       <textarea
@@ -232,8 +398,8 @@ export default function Contact() {
                         onChange={(e) => handleFieldChange('message', e.target.value)}
                         rows={5}
                         dir="rtl"
-                        className={`w-full px-4 py-3 rounded-lg border bg-card text-sm text-right focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all resize-none ${
-                          errors.message ? 'border-red-500' : 'border-border'
+                        className={`w-full px-4 py-3 rounded-lg border bg-card/50 backdrop-blur-sm text-white text-sm text-right focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all resize-none ${
+                          errors.message ? 'border-red-500' : 'border-white/20'
                         }`}
                       />
                       <AnimatePresence>
@@ -272,60 +438,11 @@ export default function Contact() {
               </ScrollReveal>
             </div>
 
-            {/* Contact Info */}
-            <div className="lg:col-span-2">
-              <ScrollReveal>
-                <div className="space-y-8">
-                  <div>
-                    <h2 className="font-changa text-2xl font-bold text-primary mb-6">
-                      معلومات التواصل
-                    </h2>
-                    <div className="space-y-6">
-                      {contacts.map((c, i) => (
-                        <div key={i} className="flex flex-col gap-2">
-                          <div className="flex items-center gap-4">
-                            <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center text-accent">
-                              <c.icon className="w-5 h-5" />
-                            </div>
-                            <div className="text-right flex-1">
-                              <div className="text-sm font-semibold text-muted-foreground mb-1">
-                                {c.label}
-                              </div>
-                              <div className="text-base font-bold text-primary mb-1" dir="ltr">
-                                {c.value}
-                              </div>
-                              <div className="text-sm text-muted-foreground">
-                                {c.note}
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="pt-8 border-t border-border">
-                    <h3 className="font-changa text-lg font-bold text-primary mb-4">
-                      ساعات العمل
-                    </h3>
-                    <div className="space-y-2 text-sm">
-                      <div className="flex justify-between">
-                        <span className="text-muted-foreground">الأحد - الخميس</span>
-                        <span className="font-semibold text-primary">9:00 - 18:00</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-muted-foreground">الجمعة - السبت</span>
-                        <span className="font-semibold text-primary">مغلق</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </ScrollReveal>
-            </div>
-
           </div>
         </div>
       </section>
     </div>
   );
 }
+
+export default memo(Contact);

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import { memo, useMemo } from "react";
 import ScrollReveal from "../components/ui/ScrollReveal";
 import CTAStrip from "../components/home/CTAStrip";
 import { AlertTriangle } from "lucide-react";
@@ -27,7 +28,7 @@ const faqs = [
 ];
 
 const tocItems = [
-  { id: "what-is", label: "ما هي فيزا ال Digital Nomad؟" },
+  { id: "what-is", label: "ما هي إقامة ال Digital Nomad؟" },
   { id: "facts", label: "نظرة سريعة" },
   { id: "eligibility", label: "شروط الأهلية" },
   { id: "paths", label: "مسارا التقديم" },
@@ -35,11 +36,72 @@ const tocItems = [
   { id: "faq", label: "الأسئلة الشائعة" },
 ];
 
-export default function NomadasDigitales() {
+// Memoized sidebar component
+const Sidebar = memo(() => (
+  <aside className="space-y-5 lg:sticky lg:top-24 self-start hidden lg:block">
+    {/* CTA Card */}
+    <div className="glass-card rounded-3xl p-8 shadow-2xl relative overflow-hidden border border-accent/20">
+      <div className="absolute top-0 right-0 w-32 h-32 bg-accent/20 rounded-full blur-2xl flex-shrink-0 pointer-events-none" />
+      <h3 className="font-changa text-base font-bold text-white mb-3 pb-3 border-b border-white/10">احجز استشارتك</h3>
+      <p className="text-sm text-white/60 leading-relaxed mb-5">فريقنا جاهز لمراجعة ملفك وتحديد فرص نجاحك مجاناً.</p>
+      <Link to="/contact" className="block w-full text-center py-3 bg-accent text-white text-sm font-semibold rounded-xl hover:bg-accent/90 transition mb-2">
+        استشارة مجانية ←
+      </Link>
+      <a href="https://wa.me/34604811874" target="_blank" rel="noopener noreferrer" className="block w-full text-center py-3 bg-white/10 border border-white/20 text-white text-sm font-semibold rounded-xl hover:bg-white/15 transition">
+        واتساب مباشر
+      </a>
+    </div>
+
+    {/* TOC */}
+    <div className="glass-card rounded-2xl p-6 border border-white/10">
+      <h3 className="font-changa text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent">محتويات الصفحة</h3>
+      <ul className="space-y-1">
+        {tocItems.map((item) => (
+          <li key={item.id}>
+            <a href={`#${item.id}`} className="flex items-center gap-2.5 px-3 py-2 text-xs text-white/60 hover:text-accent hover:bg-accent/5 rounded-lg transition">
+              <span className="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" />
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    {/* Contact Mini */}
+    <div className="glass-card rounded-2xl p-6 border border-white/10">
+      <h3 className="font-changa text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent">تواصل معنا</h3>
+      <div className="space-y-3">
+        <div>
+          <div className="text-[9px] font-bold uppercase text-accent mb-1">Whatsapp</div>
+          <div className="text-xs font-semibold text-white text-right" dir="ltr">+34 604 811 874</div>
+        </div>
+        <div>
+          <div className="text-[9px] font-bold uppercase text-accent mb-1">Email</div>
+          <div className="text-[11px] font-semibold text-white text-right" dir="ltr">Info.crossworldspain@gmail.com</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+));
+
+Sidebar.displayName = 'Sidebar';
+
+function NomadasDigitales() {
+  // Memoize the quick facts table to prevent re-renders
+  const quickFactsTable = useMemo(() => (
+    <div className="rounded-2xl border border-white/10 overflow-hidden">
+      {quickFacts.map((f, i) => (
+        <div key={i} className={`flex ${i < quickFacts.length - 1 ? "border-b border-white/10" : ""}`}>
+          <div className="w-1/3 p-4 bg-card/80 backdrop-blur-sm text-white text-sm font-semibold">{f.label}</div>
+          <div className="flex-1 p-4 text-sm text-white/70">{f.value}</div>
+        </div>
+      ))}
+    </div>
+  ), []);
   return (
     <div dir="rtl" className="bg-background">
       {/* Hero Section */}
-      <section className="relative pt-40 pb-24 lg:pt-56 lg:pb-32 overflow-hidden bg-background">
+      <section className="relative pt-32 pb-32 lg:pt-48 lg:pb-40 overflow-hidden bg-background min-h-[85vh] flex items-center">
         {/* Background decorations */}
         <div className="absolute inset-0 bg-gradient-to-b from-background via-background/95 to-card/30 pointer-events-none" />
         <div className="absolute left-[-10%] top-[20%] w-[500px] h-[500px] bg-accent/5 rounded-full blur-[120px] pointer-events-none" />
@@ -57,26 +119,58 @@ export default function NomadasDigitales() {
           </svg>
         </div>
         
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-8 h-[1px] bg-accent" />
-              <span className="text-[11px] font-cairo uppercase text-accent font-medium">خدماتنا</span>
-            </div>
-            <h1 className="font-changa text-5xl lg:text-6xl font-extrabold text-white leading-[1.2] mb-6 drop-shadow-md">
-              إقامة <span className="text-accent">Digital Nomad</span>
-            </h1>
-            <p className="text-lg text-white/80 max-w-2xl leading-relaxed mb-10">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10 w-full">
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }} 
+            animate={{ opacity: 1, y: 0 }} 
+            transition={{ duration: 0.8, ease: "easeOut" }}
+          >
+            <motion.h1 
+              className="font-changa text-6xl lg:text-7xl xl:text-8xl font-extrabold text-white leading-[1.1] mb-8 drop-shadow-lg"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+            >
+              إقامة <br />
+              <span className="text-accent">Digital Nomad</span>
+            </motion.h1>
+            
+            <motion.p 
+              className="text-xl lg:text-2xl text-white/80 max-w-3xl leading-relaxed mb-12 font-light"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.3 }}
+            >
               دليل شامل ومحدّث لعام 2026 — المتطلبات الرسمية، الضرائب، وكيفية الحصول على إقامة 3 سنوات في إسبانيا.
-            </p>
-            <div className="flex flex-wrap gap-10 mt-8 pt-7 border-t border-white/10">
+            </motion.p>
+            
+            <motion.div 
+              className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12 mt-12 pt-8 border-t border-white/20"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+            >
               {heroStats.map((s, i) => (
-                <div key={i}>
-                  <div className="font-cairo text-2xl font-bold text-accent drop-shadow-[0_0_15px_rgba(234,88,12,0.5)]">{s.value}</div>
-                  <div className="text-xs font-semibold text-white/60 mt-1">{s.label}</div>
-                </div>
+                <motion.div 
+                  key={i}
+                  className="text-center lg:text-right"
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.6, delay: 0.5 + i * 0.1 }}
+                  whileHover={{ scale: 1.05 }}
+                >
+                  <motion.div 
+                    className="font-tajawal text-3xl lg:text-4xl font-bold text-accent drop-shadow-[0_0_20px_rgba(234,88,12,0.6)] mb-2"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 1, delay: 0.6 + i * 0.1 }}
+                  >
+                    {s.value}
+                  </motion.div>
+                  <div className="text-sm lg:text-base font-tajawal font-medium text-white leading-tight">{s.label}</div>
+                </motion.div>
               ))}
-            </div>
+            </motion.div>
           </motion.div>
         </div>
       </section>
@@ -93,7 +187,7 @@ export default function NomadasDigitales() {
               <ScrollReveal>
                 <div id="what-is">
                   <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20">
-                    ما هي فيزا ال <span className="text-accent">Digital Nomad</span>؟
+                    ما هي إقامة ال <span className="text-accent">Digital Nomad</span>؟
                   </h2>
                   <div className="space-y-4 text-[15px] text-white/70 leading-relaxed">
                     <p>
@@ -159,14 +253,7 @@ export default function NomadasDigitales() {
                   <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20">
                     نظرة سريعة — <span className="text-accent">2026</span>
                   </h2>
-                  <div className="rounded-2xl border border-white/10 overflow-hidden">
-                    {quickFacts.map((f, i) => (
-                      <div key={i} className={`flex ${i < quickFacts.length - 1 ? "border-b border-white/10" : ""}`}>
-                        <div className="w-1/3 p-4 bg-card/80 backdrop-blur-sm text-white text-sm font-semibold">{f.label}</div>
-                        <div className="flex-1 p-4 text-sm text-white/70">{f.value}</div>
-                      </div>
-                    ))}
-                  </div>
+                  {quickFactsTable}
                 </div>
               </ScrollReveal>
 
@@ -265,50 +352,7 @@ export default function NomadasDigitales() {
             </div>
 
             {/* Sidebar */}
-            <aside className="space-y-5 lg:sticky lg:top-24 self-start hidden lg:block">
-              {/* CTA Card */}
-              <div className="glass-card rounded-3xl p-8 shadow-2xl relative overflow-hidden border border-accent/20">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-accent/20 rounded-full blur-2xl flex-shrink-0 pointer-events-none" />
-                <h3 className="font-changa text-base font-bold text-white mb-3 pb-3 border-b border-white/10">احجز استشارتك</h3>
-                <p className="text-sm text-white/60 leading-relaxed mb-5">فريقنا جاهز لمراجعة ملفك وتحديد فرص نجاحك مجاناً.</p>
-                <Link to="/contact" className="block w-full text-center py-3 bg-accent text-white text-sm font-semibold rounded-xl hover:bg-accent/90 transition mb-2">
-                  استشارة مجانية ←
-                </Link>
-                <a href="https://wa.me/34604811874" target="_blank" rel="noopener noreferrer" className="block w-full text-center py-3 bg-white/10 border border-white/20 text-white text-sm font-semibold rounded-xl hover:bg-white/15 transition">
-                  واتساب مباشر
-                </a>
-              </div>
-
-              {/* TOC */}
-              <div className="glass-card rounded-2xl p-6 border border-white/10">
-                <h3 className="font-changa text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent">محتويات الصفحة</h3>
-                <ul className="space-y-1">
-                  {tocItems.map((item) => (
-                    <li key={item.id}>
-                      <a href={`#${item.id}`} className="flex items-center gap-2.5 px-3 py-2 text-xs text-white/60 hover:text-accent hover:bg-accent/5 rounded-lg transition">
-                        <span className="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" />
-                        {item.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Contact Mini */}
-              <div className="glass-card rounded-2xl p-6 border border-white/10">
-                <h3 className="font-changa text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent">تواصل معنا</h3>
-                <div className="space-y-3">
-                  <div>
-                    <div className="text-[9px] font-bold uppercase text-accent mb-1">Whatsapp</div>
-                    <div className="text-xs font-semibold text-white text-right" dir="ltr">+34 604 811 874</div>
-                  </div>
-                  <div>
-                    <div className="text-[9px] font-bold uppercase text-accent mb-1">Email</div>
-                    <div className="text-[11px] font-semibold text-white text-right" dir="ltr">Info.crossworldspain@gmail.com</div>
-                  </div>
-                </div>
-              </div>
-            </aside>
+            <Sidebar />
           </div>
         </div>
       </section>
@@ -317,6 +361,8 @@ export default function NomadasDigitales() {
     </div>
   );
 }
+
+export default memo(NomadasDigitales);
 
 
 
