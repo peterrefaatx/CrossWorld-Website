@@ -60,7 +60,7 @@ export default function RegularizacionExcepcional() {
   return (
     <div dir="rtl" className="bg-background">
       {/* Hero Section */}
-      <section className="relative pt-32 pb-32 lg:pt-48 lg:pb-40 overflow-hidden bg-background h-[75vh] lg:h-[85vh] flex items-center">
+      <section className="relative pt-32 pb-32 lg:pt-48 lg:pb-40 overflow-hidden bg-background h-screen flex items-center">
         {/* Background decorations */}
         <div className="absolute inset-0 bg-gradient-to-b from-background via-background/95 to-card/30 pointer-events-none" />
         <div className="absolute left-[-10%] top-[20%] w-[500px] h-[500px] bg-accent/5 rounded-full blur-[120px] pointer-events-none" />
