@@ -31,6 +31,13 @@ const servicesData = [
     image: "/images/service-arraigo.jpg",
   },
   {
+    id: "arraigo-segunda-oportunidad",
+    title: "إقامة Arraigo Segunda Oportunidad",
+    description: "فرصة ثانية لمن فقدوا إقامتهم السابقة — مسارات متعددة للحصول على إقامة جديدة.",
+    href: "/arraigo-segunda-oportunidad",
+    image: "/images/service-arraigo.jpg",
+  },
+  {
     id: "regularizacion-excepcional",
     title: "التسوية الاستثنائية",
     description: "فرصة محدودة لتقنين الأوضاع — شروط مبسطة ومعالجة سريعة (في حال التطبيق).",

@@ -31,6 +31,11 @@ const navLinks = [
         desc: "إقامة قانونية من خلال التكوين الرسمي والعمل الجزئي"
       },
       { 
+        label: "إقامة Arraigo Segunda Oportunidad", 
+        path: "/arraigo-segunda-oportunidad",
+        desc: "فرصة ثانية لمن فقدوا إقامتهم السابقة في إسبانيا"
+      },
+      { 
         label: "التسوية الاستثنائية", 
         path: "/regularizacion-excepcional",
         desc: "فرصة محدودة لتقنين الأوضاع — شروط مبسطة ومعالجة سريعة"

@@ -14,6 +14,7 @@ import NomadasDigitales from './pages/NomadasDigitales';
 import NonLucrativa from './pages/NonLucrativa';
 import ArraigoSociolaboral from './pages/ArraigoSociolaboral';
 import ArraigoSocioformativo from './pages/ArraigoSocioformativo';
+import ArraigoSegundaOportunidad from './pages/ArraigoSegundaOportunidad';
 import RegularizacionExcepcional from './pages/RegularizacionExcepcional';
 import Article from './pages/Article';
 import AdminLayout from './pages/admin/AdminLayout';
@@ -49,6 +50,7 @@ const AuthenticatedApp = () => {
           <Route path="/non-lucrativa" element={<NonLucrativa />} />
           <Route path="/arraigo-sociolaboral" element={<ArraigoSociolaboral />} />
           <Route path="/arraigo-socioformativo" element={<ArraigoSocioformativo />} />
+          <Route path="/arraigo-segunda-oportunidad" element={<ArraigoSegundaOportunidad />} />
           <Route path="/regularizacion-excepcional" element={<RegularizacionExcepcional />} />
           <Route path="/article/:id" element={<Article />} />
           <Route path="*" element={<PageNotFound />} />
