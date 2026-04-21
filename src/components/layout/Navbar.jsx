@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, ChevronDown, MessageCircle, ArrowLeft } from "lucide-react";
+import { Menu, X, ChevronDown, ArrowLeft } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Logo from "../Logo";
 
@@ -159,28 +159,25 @@ export default function Navbar() {
 
             {/* CTA + Desktop spacing */}
             <div className="hidden lg:flex items-center gap-4">
-              <a
-                href="https://wa.me/34604811874?text=مرحباً، أود الاستفسار عن خدماتكم"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group relative flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-[#25D366]/20 to-[#25D366]/10 text-[#25D366] text-sm font-semibold rounded-full hover:from-[#25D366]/30 hover:to-[#25D366]/20 transition-all duration-300 border border-[#25D366]/20 hover:border-[#25D366]/40 hover:shadow-lg hover:shadow-[#25D366]/20"
+              {/* Free Consultation Button - Premium Design */}
+              <motion.div
+                whileHover={{ scale: 1.05, y: -2 }}
+                whileTap={{ scale: 0.95 }}
               >
-                <div className="absolute -inset-1 bg-gradient-to-r from-[#25D366]/0 via-[#25D366]/10 to-[#25D366]/0 rounded-full blur opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <MessageCircle className="w-4 h-4 group-hover:scale-110 transition-transform relative z-10" />
-                <span className="relative z-10">واتساب</span>
-              </a>
-              <Link
-                to="/contact"
-                className="group relative overflow-hidden inline-flex items-center justify-center gap-2 px-7 py-3 bg-gradient-to-r from-accent via-accent to-accent/80 text-white text-sm font-bold rounded-full transition-all duration-300 hover:shadow-2xl hover:shadow-accent/40 hover:-translate-y-0.5 border border-accent/50 hover:border-accent"
-              >
-                {/* Glow effect */}
-                <div className="absolute -inset-1 bg-gradient-to-r from-accent/0 via-accent/50 to-accent/0 rounded-full blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                
-                {/* Shine effect */}
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-500" />
-                
-                <span className="relative z-10">استشارة مجانية</span>
-              </Link>
+                <Link
+                  to="/contact"
+                  className="group relative inline-flex items-center justify-center gap-2 px-7 py-3 bg-gradient-to-r from-accent via-orange-600 to-accent bg-[length:200%_100%] text-white text-sm font-bold rounded-xl shadow-[0_0_25px_rgba(234,88,12,0.3)] hover:shadow-[0_0_35px_rgba(234,88,12,0.5)] transition-all duration-300 hover:bg-[position:100%_0] overflow-hidden"
+                >
+                  {/* Shine effect */}
+                  <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-700" />
+                  
+                  {/* Glow pulse */}
+                  <span className="absolute -inset-1 bg-gradient-to-r from-accent/0 via-accent/40 to-accent/0 rounded-xl blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  
+                  <span className="relative z-10">استشارة مجانية</span>
+                  <ArrowLeft className="w-4 h-4 relative z-10 group-hover:translate-x-[-3px] transition-transform duration-300" />
+                </Link>
+              </motion.div>
             </div>
           </div>
         </div>

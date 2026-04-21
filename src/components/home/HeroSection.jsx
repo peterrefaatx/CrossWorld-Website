@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft, Star } from "lucide-react";
 
@@ -24,7 +23,7 @@ export default function HeroSection() {
   };
 
   return (
-    <section dir="rtl" className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-[#032c48] min-h-[85vh] flex items-center">
+    <section dir="rtl" className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-background min-h-[85vh] flex items-center">
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
         <img
@@ -34,8 +33,9 @@ export default function HeroSection() {
           loading="eager"
           decoding="async"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#032c48]/95 via-[#032c48]/90 to-[#032c48]/95" />
-        <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] bg-[length:32px_32px] opacity-[0.05]" />
+        <div className="absolute inset-0 bg-background/80" />
+        <div className="absolute inset-0 bg-radial-glow opacity-80" />
+        <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] bg-[length:32px_32px] opacity-[0.03]" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 w-full">
@@ -56,30 +56,46 @@ export default function HeroSection() {
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
-              <Link
-                to="/contact"
-                className="w-full sm:w-auto group relative flex items-center justify-center gap-3 px-10 py-5 bg-accent text-white text-lg font-bold rounded-full overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.3)] hover:shadow-accent/40 transition-all duration-300 hover:-translate-y-1 hover:scale-105"
+              {/* Primary CTA Button */}
+              <motion.a
+                href="/contact"
+                whileHover={{ scale: 1.02, y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-lg font-bold text-white bg-gradient-to-r from-accent via-orange-600 to-accent bg-[length:200%_100%] rounded-xl shadow-[0_0_30px_rgba(234,88,12,0.3)] hover:shadow-[0_0_40px_rgba(234,88,12,0.5)] transition-all duration-300 hover:bg-[position:100%_0] overflow-hidden"
               >
-                <div className="absolute inset-0 bg-white/10 translate-y-[100%] group-hover:translate-y-[0%] transition-transform duration-300 ease-out" />
-                <span className="relative z-10 flex items-center gap-2">
+                <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-700" />
+                <span className="relative flex items-center gap-2">
                   ابدأ رحلتك معنا
-                  <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
+                  <ArrowLeft className="w-5 h-5 group-hover:translate-x-[-4px] transition-transform duration-300" />
                 </span>
-              </Link>
+              </motion.a>
               
-              <a
+              {/* Secondary Outline Button */}
+              <motion.a
                 href="#services"
-                className="w-full sm:w-auto flex items-center justify-center gap-2 px-10 py-5 text-lg font-bold text-white bg-white/10 hover:bg-white/20 backdrop-blur-sm border-2 border-white/20 rounded-full transition-all duration-300"
+                whileHover={{ scale: 1.02, y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-lg font-bold text-white bg-white/5 backdrop-blur-sm rounded-xl border-2 border-white/30 hover:bg-white/10 hover:border-white/50 shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_30px_rgba(255,255,255,0.2)] transition-all duration-300"
               >
-                استعرض خدماتنا
-              </a>
+                <span className="relative flex items-center gap-2">
+                  استعرض خدماتنا
+                  <svg 
+                    className="w-5 h-5 group-hover:rotate-90 transition-transform duration-300" 
+                    fill="none" 
+                    viewBox="0 0 24 24" 
+                    stroke="currentColor"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </span>
+              </motion.a>
             </div>
             
             {/* Trust Metrics */}
             <div className="flex flex-wrap items-center justify-center gap-8 pt-8 border-t border-white/20">
               <div className="flex -space-x-2 space-x-reverse">
                 {[1, 2, 3, 4].map((i) => (
-                  <div key={i} className="w-12 h-12 rounded-full border-2 border-[#032c48] overflow-hidden relative bg-muted">
+                  <div key={i} className="w-12 h-12 rounded-full border-2 border-background overflow-hidden relative bg-muted shadow-lg">
                     <img 
                       src={`https://randomuser.me/api/portraits/${i % 2 === 0 ? 'women' : 'men'}/${i * 10}.jpg`} 
                       alt="Client" 
@@ -87,7 +103,7 @@ export default function HeroSection() {
                     />
                   </div>
                 ))}
-                <div className="w-12 h-12 rounded-full border-2 border-[#032c48] bg-accent flex items-center justify-center text-xs font-bold text-white">
+                <div className="w-12 h-12 rounded-full border-2 border-background bg-accent flex items-center justify-center text-xs font-bold text-white shadow-[0_0_15px_rgba(234,88,12,0.4)]">
                   99+
                 </div>
               </div>
