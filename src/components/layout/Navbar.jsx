@@ -383,16 +383,15 @@ function Navbar() {
               exit={{ x: "100%", opacity: 0 }}
               transition={{ type: "spring", damping: 30, stiffness: 300 }}
               dir="rtl"
-              className="mobile-menu-container fixed top-0 right-0 bottom-0 w-[85vw] max-w-sm bg-background/98 backdrop-blur-2xl z-50 shadow-2xl flex flex-col border-l border-white/10"
+              className="mobile-menu-container fixed top-0 right-0 bottom-0 w-[85vw] max-w-sm bg-background/98 backdrop-blur-2xl z-50 shadow-2xl flex flex-col"
               onMouseDown={(e) => {
                 // Prevent event bubbling that might interfere with navigation
                 e.stopPropagation();
               }}
             >
-              <div className="h-[2px] bg-gradient-to-r from-transparent via-white/20 to-transparent" />
 
               {/* Header */}
-              <div className="p-6 flex items-center justify-between border-b border-border">
+              <div className="p-6 flex items-center justify-between">
                 <motion.div
                   initial={{ scale: 0.8, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
@@ -418,7 +417,7 @@ function Navbar() {
                     link.megaMenu ? (
                       <motion.li
                         key={link.label}
-                        className="pt-4 border-t border-border"
+                        className="pt-4"
                         initial={{ opacity: 0, x: 20 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: index * 0.1 }}
@@ -475,7 +474,7 @@ function Navbar() {
 
               {/* CTA Footer */}
               <motion.div
-                className="p-6 bg-gradient-to-t from-accent/5 to-transparent border-t border-border"
+                className="p-6 bg-gradient-to-t from-accent/5 to-transparent"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
