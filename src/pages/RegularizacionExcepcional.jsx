@@ -100,7 +100,7 @@ export default function RegularizacionExcepcional() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.3 }}
             >
-              دليل شامل ومحدّث لعام 2026 — الشروط المتوقعة، الفئات المستفيدة، وكيف تحصل على إقامة قانونية بشكل استثنائي.
+              
             </motion.p>
             
             <motion.div 
