@@ -1,13 +1,16 @@
 import { motion } from "motion/react";
 import { TestimonialsColumn } from "@/components/ui/testimonials-columns";
 import testimonials from "@/data/testimonials";
+import { memo, useMemo } from "react";
 
-// Split testimonials into 3 columns
-const firstColumn = testimonials.slice(0, 2);
-const secondColumn = testimonials.slice(2, 4);
-const thirdColumn = testimonials.slice(4, 6);
+function TestimonialsSection() {
+  // Memoize column splits to prevent recalculation
+  const columns = useMemo(() => ({
+    first: testimonials.slice(0, 2),
+    second: testimonials.slice(2, 4),
+    third: testimonials.slice(4, 6)
+  }), []);
 
-export default function TestimonialsSection() {
   return (
     <section className="bg-background py-20 relative">
       <div className="container z-10 mx-auto">
@@ -32,14 +35,14 @@ export default function TestimonialsSection() {
         </motion.div>
 
         <div className="flex justify-center gap-6 mt-10 [mask-image:linear-gradient(to_bottom,transparent,black_25%,black_75%,transparent)] max-h-[740px] overflow-hidden">
-          <TestimonialsColumn testimonials={firstColumn} duration={15} />
+          <TestimonialsColumn testimonials={columns.first} duration={15} />
           <TestimonialsColumn
-            testimonials={secondColumn}
+            testimonials={columns.second}
             className="hidden md:block"
             duration={19}
           />
           <TestimonialsColumn
-            testimonials={thirdColumn}
+            testimonials={columns.third}
             className="hidden lg:block"
             duration={17}
           />
@@ -48,3 +51,5 @@ export default function TestimonialsSection() {
     </section>
   );
 }
+
+export default memo(TestimonialsSection);
