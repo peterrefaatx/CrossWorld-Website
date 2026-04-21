@@ -166,6 +166,13 @@ function Navbar() {
     });
   }, []);
 
+  // Enhanced mobile close handler
+  const handleMobileClose = useCallback(() => {
+    flushSync(() => {
+      setMobileOpen(false);
+    });
+  }, []);
+
   return (
     <>
       <motion.nav
@@ -372,7 +379,7 @@ function Navbar() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.3 }}
-              onClick={closeMobile}
+              onClick={handleMobileClose}
               className="fixed inset-0 bg-black/70 backdrop-blur-sm z-40"
             />
 
@@ -384,6 +391,10 @@ function Navbar() {
               transition={{ type: "spring", damping: 30, stiffness: 300 }}
               dir="rtl"
               className="mobile-menu-container fixed top-0 right-0 bottom-0 w-[85vw] max-w-sm bg-background/98 backdrop-blur-2xl z-50 shadow-2xl flex flex-col border-l border-white/10"
+              onMouseDown={(e) => {
+                // Prevent event bubbling that might interfere with navigation
+                e.stopPropagation();
+              }}
             >
               <div className="h-[2px] bg-gradient-to-r from-transparent via-white/20 to-transparent" />
 
@@ -397,7 +408,8 @@ function Navbar() {
                   <Logo size="default" linkTo={null} />
                 </motion.div>
                 <motion.button
-                  onClick={closeMobile}
+                  onClick={handleMobileClose}
+                  onMouseDown={handleMobileClose}
                   className="p-2 rounded-xl bg-muted hover:bg-accent/10 text-foreground hover:text-accent transition-all"
                   whileHover={{ scale: 1.1, rotate: 90 }}
                   whileTap={{ scale: 0.9 }}
@@ -434,6 +446,7 @@ function Navbar() {
                               <Link
                                 to={item.path}
                                 onClick={handleLinkClick}
+                                onMouseDown={handleLinkClick}
                                 className="block px-4 py-3 text-sm font-semibold rounded-xl transition-all text-foreground hover:text-accent hover:bg-accent/5 border border-transparent hover:border-white/10"
                               >
                                 {item.label}
@@ -452,6 +465,7 @@ function Navbar() {
                         <Link
                           to={link.path}
                           onClick={handleLinkClick}
+                          onMouseDown={handleLinkClick}
                           className={`block px-4 py-3.5 text-sm font-bold rounded-xl transition-all ${
                             location.pathname === link.path
                               ? "bg-accent/10 text-accent border border-white/10"
@@ -476,6 +490,7 @@ function Navbar() {
                 <Link
                   to="/contact"
                   onClick={handleLinkClick}
+                  onMouseDown={handleLinkClick}
                   className="group relative flex items-center justify-center w-full py-4 bg-gradient-to-r from-accent via-orange-600 to-accent bg-[length:200%_100%] text-white font-bold rounded-xl shadow-lg shadow-accent/30 hover:shadow-accent/50 active:scale-95 transition-all overflow-hidden"
                 >
                   <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent translate-x-[-200%] group-active:translate-x-[200%] transition-transform duration-700" />

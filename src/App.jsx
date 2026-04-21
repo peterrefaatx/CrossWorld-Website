@@ -2,7 +2,8 @@ import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
-import { Suspense, lazy } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
@@ -30,15 +31,41 @@ const Submissions = lazy(() => import('./pages/admin/Submissions'));
 const AdminSettings = lazy(() => import('./pages/admin/AdminSettings'));
 const Login = lazy(() => import('./pages/admin/Login'));
 
-// Loading component
-const PageLoader = () => (
-  <div className="fixed inset-0 flex items-center justify-center bg-background">
-    <div className="flex flex-col items-center gap-4">
-      <div className="w-8 h-8 border-4 border-accent/20 border-t-accent rounded-full animate-spin"></div>
-      <p className="text-sm text-muted-foreground">جاري التحميل...</p>
+// Custom Suspense wrapper that doesn't interfere with navbar state
+const NavbarFriendlySuspense = ({ children, fallback }) => {
+  return (
+    <Suspense fallback={fallback}>
+      {children}
+    </Suspense>
+  );
+};
+
+// Enhanced loading component that doesn't interfere with navbar
+const PageLoader = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  
+  useEffect(() => {
+    // Delay showing the loader to prevent interference with navbar state
+    const timer = setTimeout(() => {
+      flushSync(() => {
+        setIsVisible(true);
+      });
+    }, 50);
+    
+    return () => clearTimeout(timer);
+  }, []);
+  
+  if (!isVisible) return null;
+  
+  return (
+    <div className="fixed inset-0 flex items-center justify-center bg-background z-30 pointer-events-none">
+      <div className="flex flex-col items-center gap-4 pointer-events-auto">
+        <div className="w-8 h-8 border-4 border-accent/20 border-t-accent rounded-full animate-spin"></div>
+        <p className="text-sm text-muted-foreground">جاري التحميل...</p>
+      </div>
     </div>
-  </div>
-);
+  );
+};
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth } = useAuth();
@@ -52,7 +79,7 @@ const AuthenticatedApp = () => {
   return (
     <>
       <ScrollToTop />
-      <Suspense fallback={<PageLoader />}>
+      <NavbarFriendlySuspense fallback={<PageLoader />}>
         <Routes>
           <Route element={<Layout />}>
             <Route path="/" element={<Home />} />
@@ -76,7 +103,7 @@ const AuthenticatedApp = () => {
             <Route path="settings" element={<AdminSettings />} />
           </Route>
         </Routes>
-      </Suspense>
+      </NavbarFriendlySuspense>
     </>
   );
 };
