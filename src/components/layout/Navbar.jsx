@@ -11,12 +11,12 @@ const navLinks = [
     label: "خدماتنا",
     megaMenu: [
       { 
-        label: "إقامة الرحل الرقميين", 
+        label: "إقامة Digital Nomad", 
         path: "/nomadas-digitales",
         desc: "للعاملين عن بُعد والمستقلين — إقامة قانونية في إسبانيا"
       },
       { 
-        label: "تأشيرة الإقامة غير الربحية", 
+        label: "تأشيرة Non-Lucrativa", 
         path: "/non-lucrativa",
         desc: "للمقيمين بدخل ثابت من خارج إسبانيا دون الحاجة للعمل"
       },
@@ -36,7 +36,7 @@ const navLinks = [
         desc: "فرصة ثانية لمن فقدوا إقامتهم السابقة في إسبانيا"
       },
       { 
-        label: "التسوية الاستثنائية", 
+        label: "إقامة Regularización Excepcional", 
         path: "/regularizacion-excepcional",
         desc: "فرصة محدودة لتقنين الأوضاع — شروط مبسطة ومعالجة سريعة"
       },
@@ -54,7 +54,7 @@ const MegaMenuDropdown = memo(({ items, isOpen, onClose }) => (
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 10, scale: 0.95 }}
         transition={{ duration: 0.2, ease: "easeOut" }}
-        className="absolute top-[calc(100%+16px)] right-0 w-[620px] bg-background/98 backdrop-blur-2xl rounded-2xl shadow-2xl shadow-black/30 border border-border overflow-hidden"
+        className="absolute top-[calc(100%+16px)] right-0 w-[620px] bg-background/95 backdrop-blur-3xl rounded-2xl shadow-2xl shadow-black/50 border border-border/50 overflow-hidden z-50"
       >
         {/* Gradient top border */}
         <div className="h-[2px] bg-gradient-to-r from-transparent via-accent to-transparent" />
@@ -130,6 +130,18 @@ function Navbar() {
     setDropdownOpen(false);
   }, [location]);
 
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownOpen && !event.target.closest('.dropdown-container')) {
+        setDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [dropdownOpen]);
+
   const toggleDropdown = useCallback(() => {
     setDropdownOpen(prev => !prev);
   }, []);
@@ -196,7 +208,7 @@ function Navbar() {
                     link.megaMenu ? (
                       <motion.li 
                         key={link.label} 
-                        className="relative"
+                        className="relative dropdown-container"
                         initial={{ opacity: 0, y: -20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: index * 0.1, duration: 0.5 }}

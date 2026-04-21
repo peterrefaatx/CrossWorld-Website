@@ -6,14 +6,14 @@ import { memo } from "react";
 const servicesData = [
   {
     id: "nomadas-digitales",
-    title: "إقامة الرحل الرقميين",
+    title: "إقامة Digital Nomad",
     description: "للعاملين عن بُعد والمستقلين — إقامة قانونية في إسبانيا مع الاحتفاظ بعملائك خارجها.",
     href: "/nomadas-digitales",
     image: "/images/service-nomadas.png",
   },
   {
     id: "non-lucrativa",
-    title: "تأشيرة الإقامة غير الربحية",
+    title: "تأشيرة Non-Lucrativa",
     description: "للمقيمين بدخل ثابت من خارج إسبانيا دون الحاجة للعمل داخلها.",
     href: "/non-lucrativa",
     image: "/images/service-nolucrativa.jpg",
@@ -41,7 +41,7 @@ const servicesData = [
   },
   {
     id: "regularizacion-excepcional",
-    title: "التسوية الاستثنائية",
+    title: "إقامة Regularización Excepcional",
     description: "فرصة محدودة لتقنين الأوضاع — شروط مبسطة ومعالجة سريعة (في حال التطبيق).",
     href: "/regularizacion-excepcional",
     image: "/images/regur.jpg",
