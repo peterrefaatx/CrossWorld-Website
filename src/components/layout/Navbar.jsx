@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Menu, X, ChevronDown, ArrowLeft } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Logo from "../Logo";
@@ -50,7 +50,6 @@ function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const location = useLocation();
-  const navigate = useNavigate();
   const dropdownRef = useRef(null);
 
   // Throttled scroll handler
@@ -69,25 +68,23 @@ function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close everything when route changes
+  // Close everything on every navigation.
+  // location.key changes on EVERY navigation (even same pathname),
+  // ensuring menus always close when a link is followed.
   useEffect(() => {
     setMobileOpen(false);
     setDropdownOpen(false);
-  }, [location.pathname]);
+  }, [location.key]);
 
-  // Body scroll lock when mobile menu is open
+  // Body scroll lock
   useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
   }, [mobileOpen]);
 
-  // Close dropdown on outside click
+  // Close dropdown when clicking outside
   useEffect(() => {
     if (!dropdownOpen) return;
     const handleOutside = (e) => {
@@ -103,31 +100,17 @@ function Navbar() {
     };
   }, [dropdownOpen]);
 
-  // Navigate and close dropdown (desktop services menu)
-  const handleDropdownNav = useCallback(
-    (path) => {
-      setDropdownOpen(false);
-      navigate(path);
-    },
-    [navigate]
+  const closeDropdown = useCallback(() => setDropdownOpen(false), []);
+  const closeMobile = useCallback(() => setMobileOpen(false), []);
+
+  const toggleDropdown = useCallback(
+    () => setDropdownOpen((prev) => !prev),
+    []
   );
-
-  // Navigate and close mobile sidebar
-  const handleMobileNav = useCallback(
-    (path) => {
-      setMobileOpen(false);
-      navigate(path);
-    },
-    [navigate]
+  const toggleMobile = useCallback(
+    () => setMobileOpen((prev) => !prev),
+    []
   );
-
-  const toggleDropdown = useCallback(() => {
-    setDropdownOpen((prev) => !prev);
-  }, []);
-
-  const toggleMobile = useCallback(() => {
-    setMobileOpen((prev) => !prev);
-  }, []);
 
   return (
     <>
@@ -138,7 +121,6 @@ function Navbar() {
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         className="fixed top-0 right-0 left-0 z-50 w-full"
       >
-        {/* Background with gradient */}
         <div
           className={`w-full transition-all duration-500 ${
             scrolled
@@ -166,7 +148,7 @@ function Navbar() {
                 whileHover={{ scale: 1.05 }}
                 transition={{ duration: 0.2 }}
               >
-                <Link to="/" className="relative group">
+                <Link to="/" className="relative group" onClick={closeDropdown}>
                   <div className="absolute -inset-3 bg-gradient-to-r from-accent/0 via-accent/30 to-accent/0 rounded-lg blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                   <Logo />
                 </Link>
@@ -185,6 +167,7 @@ function Navbar() {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: index * 0.1, duration: 0.5 }}
                       >
+                        {/* Services toggle button */}
                         <button
                           onClick={toggleDropdown}
                           className={`flex items-center gap-1.5 px-5 py-2.5 text-sm font-semibold rounded-lg transition-all duration-300 ${
@@ -202,6 +185,7 @@ function Navbar() {
                           </motion.div>
                         </button>
 
+                        {/* Mega menu dropdown */}
                         <AnimatePresence>
                           {dropdownOpen && (
                             <motion.div
@@ -224,11 +208,16 @@ function Navbar() {
                                         duration: 0.2,
                                       }}
                                     >
-                                      <button
-                                        onClick={() =>
-                                          handleDropdownNav(item.path)
-                                        }
-                                        className="group w-full text-right p-4 rounded-xl hover:bg-accent/5 border border-transparent hover:border-accent/20 transition-all duration-200"
+                                      {/*
+                                        Using <Link> (not navigate()) so the onClick fires
+                                        BEFORE React Router's startTransition, ensuring
+                                        closeDropdown() runs at full priority and the
+                                        dropdown closes immediately on first click.
+                                      */}
+                                      <Link
+                                        to={item.path}
+                                        onClick={closeDropdown}
+                                        className="group block p-4 rounded-xl hover:bg-accent/5 border border-transparent hover:border-accent/20 transition-all duration-200"
                                       >
                                         <div className="flex items-start justify-between gap-3 mb-2">
                                           <h3 className="font-changa text-base font-bold text-primary group-hover:text-accent transition-colors">
@@ -239,7 +228,7 @@ function Navbar() {
                                         <p className="text-xs text-muted-foreground leading-relaxed">
                                           {item.desc}
                                         </p>
-                                      </button>
+                                      </Link>
                                     </motion.div>
                                   ))}
                                 </div>
@@ -257,6 +246,7 @@ function Navbar() {
                       >
                         <Link
                           to={link.path}
+                          onClick={closeDropdown}
                           className={`px-5 py-2.5 text-sm font-semibold rounded-lg transition-all duration-300 block ${
                             location.pathname === link.path
                               ? "text-accent bg-accent/10"
@@ -282,6 +272,7 @@ function Navbar() {
                 >
                   <Link
                     to="/contact"
+                    onClick={closeDropdown}
                     className="group relative inline-flex items-center justify-center gap-2 px-7 py-3 bg-gradient-to-r from-accent via-orange-600 to-accent bg-[length:200%_100%] text-white text-sm font-bold rounded-xl shadow-[0_0_25px_rgba(234,88,12,0.3)] hover:shadow-[0_0_40px_rgba(234,88,12,0.5)] transition-all duration-300 hover:bg-[position:100%_0] overflow-hidden"
                   >
                     <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-700" />
@@ -324,11 +315,11 @@ function Navbar() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.3 }}
-              onClick={() => setMobileOpen(false)}
+              onClick={closeMobile}
               className="fixed inset-0 bg-black/70 backdrop-blur-sm z-40"
             />
 
-            {/* Mobile Menu Panel */}
+            {/* Sidebar Panel */}
             <motion.div
               initial={{ x: "100%", opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
@@ -349,7 +340,7 @@ function Navbar() {
                   <Logo size="default" linkTo={null} />
                 </motion.div>
                 <motion.button
-                  onClick={() => setMobileOpen(false)}
+                  onClick={closeMobile}
                   className="p-2 rounded-xl bg-muted hover:bg-accent/10 text-foreground hover:text-accent transition-all"
                   whileHover={{ scale: 1.1, rotate: 90 }}
                   whileTap={{ scale: 0.9 }}
@@ -383,12 +374,13 @@ function Navbar() {
                                 delay: index * 0.1 + idx * 0.05,
                               }}
                             >
-                              <button
-                                onClick={() => handleMobileNav(item.path)}
-                                className="w-full text-right block px-4 py-3 text-sm font-semibold rounded-xl transition-all text-foreground hover:text-accent hover:bg-accent/5 border border-transparent hover:border-white/10"
+                              <Link
+                                to={item.path}
+                                onClick={closeMobile}
+                                className="block px-4 py-3 text-sm font-semibold rounded-xl transition-all text-foreground hover:text-accent hover:bg-accent/5 border border-transparent hover:border-white/10"
                               >
                                 {item.label}
-                              </button>
+                              </Link>
                             </motion.div>
                           ))}
                         </div>
@@ -400,16 +392,17 @@ function Navbar() {
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: index * 0.1 }}
                       >
-                        <button
-                          onClick={() => handleMobileNav(link.path)}
-                          className={`w-full text-right block px-4 py-3.5 text-sm font-bold rounded-xl transition-all ${
+                        <Link
+                          to={link.path}
+                          onClick={closeMobile}
+                          className={`block px-4 py-3.5 text-sm font-bold rounded-xl transition-all ${
                             location.pathname === link.path
                               ? "bg-accent/10 text-accent border border-white/10"
                               : "text-foreground hover:bg-muted hover:text-accent"
                           }`}
                         >
                           {link.label}
-                        </button>
+                        </Link>
                       </motion.li>
                     )
                   )}
@@ -423,8 +416,9 @@ function Navbar() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
               >
-                <button
-                  onClick={() => handleMobileNav("/contact")}
+                <Link
+                  to="/contact"
+                  onClick={closeMobile}
                   className="group relative flex items-center justify-center w-full py-4 bg-gradient-to-r from-accent via-orange-600 to-accent bg-[length:200%_100%] text-white font-bold rounded-xl shadow-lg shadow-accent/30 hover:shadow-accent/50 active:scale-95 transition-all overflow-hidden"
                 >
                   <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent translate-x-[-200%] group-active:translate-x-[200%] transition-transform duration-700" />
@@ -432,7 +426,7 @@ function Navbar() {
                     احجز استشارة مجانية
                     <ArrowLeft className="w-4 h-4" />
                   </span>
-                </button>
+                </Link>
               </motion.div>
             </motion.div>
           </>
