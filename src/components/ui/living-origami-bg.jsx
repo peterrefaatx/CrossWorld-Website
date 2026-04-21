@@ -1,14 +1,33 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState, memo } from 'react';
 
-export const LivingOrigamiBg = () => {
+export const LivingOrigamiBg = memo(() => {
   const containerRef = useRef(null);
+  const [isVisible, setIsVisible] = useState(false);
+  const rafRef = useRef();
 
   useEffect(() => {
-    if (!containerRef.current) return;
+    // Only animate when visible
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsVisible(entry.isIntersecting),
+      { threshold: 0.1, rootMargin: '50px' }
+    );
+
+    if (containerRef.current) {
+      observer.observe(containerRef.current);
+    }
+
+    return () => {
+      observer.disconnect();
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!containerRef.current || !isVisible) return;
 
     const circles = [];
     
-    // Create 2 huge circles
+    // Create 2 optimized circles
     const positions = [
       { x: '20%', y: '30%' },
       { x: '70%', y: '60%' }
@@ -16,55 +35,69 @@ export const LivingOrigamiBg = () => {
 
     positions.forEach((pos, i) => {
       const circle = document.createElement('div');
-      circle.style.position = 'absolute';
-      circle.style.width = '400px';
-      circle.style.height = '400px';
-      circle.style.background = 'radial-gradient(circle, rgba(59, 130, 246, 0.15), rgba(59, 130, 246, 0.05))';
-      circle.style.borderRadius = '50%';
-      circle.style.boxShadow = '0 0 100px rgba(59, 130, 246, 0.3)';
-      circle.style.left = pos.x;
-      circle.style.top = pos.y;
-      circle.style.transform = 'translate(-50%, -50%)';
-      circle.style.pointerEvents = 'none';
-      circle.style.filter = 'blur(40px)';
+      circle.style.cssText = `
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(circle, rgba(59, 130, 246, 0.15), rgba(59, 130, 246, 0.05));
+        border-radius: 50%;
+        left: ${pos.x};
+        top: ${pos.y};
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+        filter: blur(40px);
+        will-change: transform;
+      `;
       
       containerRef.current.appendChild(circle);
       circles.push(circle);
 
-      // Animate floating in place
+      // Throttled animation
       animateFloat(circle, i);
     });
 
     function animateFloat(circle, index) {
       const startTime = Date.now();
-      const duration = 8000 + index * 2000; // Different speeds
-      const amplitude = 30; // Movement range
+      const duration = 8000 + index * 2000;
+      const amplitude = 30;
+      let lastUpdate = 0;
       
-      function animate() {
+      function animate(timestamp) {
+        if (!isVisible) return;
+        
+        // Throttle to 30fps
+        if (timestamp - lastUpdate < 33) {
+          rafRef.current = requestAnimationFrame(animate);
+          return;
+        }
+        lastUpdate = timestamp;
+        
         const elapsed = Date.now() - startTime;
         const progress = (elapsed % duration) / duration;
         
-        // Circular motion
         const x = Math.cos(progress * Math.PI * 2) * amplitude;
         const y = Math.sin(progress * Math.PI * 2) * amplitude;
         
         circle.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
         
-        requestAnimationFrame(animate);
+        rafRef.current = requestAnimationFrame(animate);
       }
       
-      animate();
+      rafRef.current = requestAnimationFrame(animate);
     }
 
     return () => {
       circles.forEach(circle => circle.remove());
     };
-  }, []);
+  }, [isVisible]);
 
   return (
     <div 
       ref={containerRef}
       className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0"
+      style={{ contain: 'layout style paint' }}
     />
   );
-};
+});
+
+LivingOrigamiBg.displayName = 'LivingOrigamiBg';

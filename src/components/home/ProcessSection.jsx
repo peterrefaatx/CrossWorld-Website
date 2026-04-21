@@ -1,7 +1,7 @@
 import ScrollReveal from "../ui/ScrollReveal";
 import { TiltCard } from "@/components/ui/tilt-card";
 import { LivingOrigamiBg } from "@/components/ui/living-origami-bg";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback, memo } from "react";
 import {
   Carousel,
   CarouselContent,
@@ -15,21 +15,37 @@ const steps = [
   { num: "04", title: "المتابعة حتى القرار", desc: "نتابع ملفك ونبلغك بكل تحديث حتى صدور الموافقة." },
 ];
 
-export default function ProcessSection() {
+function ProcessSection() {
   const [api, setApi] = useState(null);
   const [current, setCurrent] = useState(0);
 
+  // Memoized scroll handler
+  const scrollToSlide = useCallback((index) => {
+    if (api) {
+      api.scrollTo(index);
+    }
+  }, [api]);
+
   useEffect(() => {
     if (!api) return;
-    setCurrent(api.selectedScrollSnap());
-    api.on("select", () => {
+    
+    const updateCurrent = () => {
       setCurrent(api.selectedScrollSnap());
-    });
+    };
+    
+    updateCurrent();
+    api.on("select", updateCurrent);
+    
+    return () => {
+      api.off("select", updateCurrent);
+    };
   }, [api]);
 
   return (
-    <section dir="rtl" className="py-24 bg-card relative overflow-hidden">
+    <section dir="rtl" className="py-24 bg-gradient-to-b from-background/80 via-card/90 to-card relative overflow-hidden">
       <LivingOrigamiBg />
+      {/* Smooth ambient glow */}
+      <div className="absolute inset-0 bg-gradient-to-br from-accent/5 via-transparent to-background/20 pointer-events-none" />
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-accent/5 rounded-full blur-[100px] pointer-events-none" />
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
         {/* Section Header */}
@@ -79,7 +95,7 @@ export default function ProcessSection() {
             {steps.map((_, index) => (
               <button
                 key={index}
-                onClick={() => api?.scrollTo(index)}
+                onClick={() => scrollToSlide(index)}
                 className={`transition-all duration-300 ${
                   index === current
                     ? "w-10 h-2 bg-accent rounded-full shadow-[0_0_10px_rgba(234,88,12,0.5)]"
@@ -119,4 +135,6 @@ export default function ProcessSection() {
     </section>
   );
 }
+
+export default memo(ProcessSection);
 

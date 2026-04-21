@@ -50,8 +50,10 @@ const servicesData = [
 
 function ServicesSection() {
   return (
-    <div className="bg-background relative overflow-hidden">
+    <div className="bg-gradient-to-b from-card/50 via-card to-background/80 relative overflow-hidden">
       <LivingOrigamiBgLarge />
+      {/* Smooth gradient overlay for depth */}
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/10 to-background/30 pointer-events-none" />
       <Gallery4
         title="حلول متكاملة للإقامة في إسبانيا"
         description="نساعدك في الحصول على الاستشارات القانونية المتخصصة ودعم شامل لجميع أنواع التأشيرات والإقامات"

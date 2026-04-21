@@ -1,5 +1,5 @@
 import ScrollReveal from "../ui/ScrollReveal";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback, memo } from "react";
 import {
   Carousel,
   CarouselContent,
@@ -7,6 +7,7 @@ import {
 } from "@/components/ui/carousel";
 import { ShieldCheck, FileSearch, RefreshCcw, Landmark } from "lucide-react";
 
+// Move static data outside component to prevent recreation
 const reasons = [
   {
     title: "دعم قانوني متخصص",
@@ -30,20 +31,28 @@ const reasons = [
   },
 ];
 
-export default function WhyUsSection() {
+function WhyUsSection() {
   const [api, setApi] = useState(null);
   const [current, setCurrent] = useState(0);
 
-  useEffect(() => {
-    if (!api) return;
-    setCurrent(api.selectedScrollSnap());
-    api.on("select", () => {
+  // Memoize update function
+  const updateCurrent = useCallback(() => {
+    if (api) {
       setCurrent(api.selectedScrollSnap());
-    });
+    }
   }, [api]);
 
+  useEffect(() => {
+    if (!api) return;
+    updateCurrent();
+    api.on("select", updateCurrent);
+    return () => api.off("select", updateCurrent);
+  }, [api, updateCurrent]);
+
   return (
-    <section dir="rtl" className="py-24 bg-background relative overflow-hidden">
+    <section dir="rtl" className="py-24 bg-gradient-to-b from-card via-background/95 to-background relative overflow-hidden">
+      {/* Smooth gradient transition layer */}
+      <div className="absolute inset-0 bg-gradient-to-b from-card/30 via-transparent to-transparent pointer-events-none" />
       {/* Background Decorators */}
       <div className="absolute left-[-10%] top-[20%] w-[500px] h-[500px] bg-accent/5 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute right-[-10%] bottom-[-10%] w-[300px] h-[300px] bg-white/5 rounded-full blur-[100px] pointer-events-none" />
@@ -133,4 +142,6 @@ export default function WhyUsSection() {
     </section>
   );
 }
+
+export default memo(WhyUsSection);
 

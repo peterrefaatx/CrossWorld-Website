@@ -1,36 +1,68 @@
 import { motion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 import { TrustSignals } from "@/components/ui/trust-signals";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo, memo } from "react";
 
-export default function HeroSection() {
+// Memoize static hero settings
+const heroSettings = {
+  title_line1: "شريكك القانوني",
+  title_line2: "للإقامة في إسبانيا",
+  description: "نساعد المحترفين والعائلات على الانتقال والاستقرار في إسبانيا بشكل قانوني.",
+  accent_word: "إسبانيا"
+};
+
+// Memoize trust signals data
+const trustSignalsData = {
+  users: [
+    { id: 1, image: "https://i.pravatar.cc/150?img=12" },
+    { id: 2, image: "https://i.pravatar.cc/150?img=5" },
+    { id: 3, image: "https://i.pravatar.cc/150?img=33" },
+    { id: 4, image: "https://i.pravatar.cc/150?img=9" },
+  ],
+  rating: 5,
+  totalUsers: "99+",
+  maxVisible: 4,
+  size: 48,
+  overlap: 14
+};
+
+function HeroSection() {
   const [imageLoaded, setImageLoaded] = useState(false);
-  
-  const heroSettings = {
-    title_line1: "شريكك القانوني",
-    title_line2: "للإقامة في إسبانيا",
-    description: "نساعد المحترفين والعائلات على الانتقال والاستقرار في إسبانيا بشكل قانوني.",
-    accent_word: "إسبانيا"
-  };
 
-  const highlightText = (text: string, accentWord: string) => {
-    if (!accentWord) return text;
-    const parts = text.split(accentWord);
-    return parts.map((part: string, i: number) => (
-      <span key={i}>
-        {part}
-        {i < parts.length - 1 && (
-          <span className="text-accent">{accentWord}</span>
-        )}
-      </span>
-    ));
-  };
+  // Memoize highlight text function
+  const highlightText = useMemo(() => {
+    return (text, accentWord) => {
+      if (!accentWord) return text;
+      const parts = text.split(accentWord);
+      return parts.map((part, i) => (
+        <span key={i}>
+          {part}
+          {i < parts.length - 1 && (
+            <span className="text-accent">{accentWord}</span>
+          )}
+        </span>
+      ));
+    };
+  }, []);
 
-  // Preload critical image
+  // Optimized image preload with priority hint
   useEffect(() => {
+    const link = document.createElement('link');
+    link.rel = 'preload';
+    link.as = 'image';
+    link.href = '/images/headerhome.jpg';
+    link.fetchPriority = 'high';
+    document.head.appendChild(link);
+    
     const img = new Image();
     img.onload = () => setImageLoaded(true);
-    img.src = "/images/headerhome.jpg";
+    img.src = '/images/headerhome.jpg';
+    
+    return () => {
+      if (link.parentNode) {
+        link.parentNode.removeChild(link);
+      }
+    };
   }, []);
 
   return (
@@ -119,19 +151,7 @@ export default function HeroSection() {
             
             {/* Trust Metrics */}
             <div className="flex items-center justify-center pt-8 border-t border-white/20">
-              <TrustSignals
-                users={[
-                  { id: 1, image: "https://i.pravatar.cc/150?img=12" },
-                  { id: 2, image: "https://i.pravatar.cc/150?img=5" },
-                  { id: 3, image: "https://i.pravatar.cc/150?img=33" },
-                  { id: 4, image: "https://i.pravatar.cc/150?img=9" },
-                ]}
-                rating={5}
-                totalUsers="99+"
-                maxVisible={4}
-                size={48}
-                overlap={14}
-              />
+              <TrustSignals {...trustSignalsData} />
             </div>
           </motion.div>
         </div>
@@ -139,3 +159,5 @@ export default function HeroSection() {
     </section>
   );
 }
+
+export default memo(HeroSection);

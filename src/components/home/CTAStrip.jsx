@@ -1,10 +1,13 @@
 import { AnimatedButton } from "@/components/ui/animated-button";
 import { ArrowLeft } from "lucide-react";
+import { memo } from "react";
 
-export default function CTAStrip({ title, highlight, buttonText = "احجز استشارتك المجانية" }) {
+function CTAStrip({ title, highlight, buttonText = "احجز استشارتك المجانية" }) {
   return (
-    <section dir="rtl" className="py-20 bg-gradient-to-b from-background to-card relative overflow-hidden">
+    <section dir="rtl" className="py-20 bg-gradient-to-b from-background/95 via-card/60 to-card relative overflow-hidden">
       <div className="absolute inset-0 bg-radial-glow opacity-50"></div>
+      {/* Enhanced depth with layered gradients */}
+      <div className="absolute inset-0 bg-gradient-to-r from-accent/5 via-transparent to-accent/5 pointer-events-none"></div>
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-8 text-center lg:text-right relative">
           
@@ -29,4 +32,6 @@ export default function CTAStrip({ title, highlight, buttonText = "احجز اس
     </section>
   );
 }
+
+export default memo(CTAStrip);
 

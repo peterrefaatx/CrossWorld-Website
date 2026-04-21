@@ -18,6 +18,7 @@ const CarouselItemMemo = memo(({ item }) => (
           className="absolute h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
           loading="lazy"
           decoding="async"
+          fetchpriority="low"
           style={{
             contentVisibility: 'auto',
             containIntrinsicSize: '300px 432px'

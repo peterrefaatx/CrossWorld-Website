@@ -12,8 +12,10 @@ function TestimonialsSection() {
   }), []);
 
   return (
-    <section className="bg-background py-20 relative">
-      <div className="container z-10 mx-auto">
+    <section className="bg-gradient-to-b from-background via-background/98 to-background/95 py-20 relative overflow-hidden">
+      {/* Subtle ambient lighting */}
+      <div className="absolute inset-0 bg-gradient-to-tr from-accent/3 via-transparent to-transparent pointer-events-none" />
+      <div className="container z-10 mx-auto relative">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

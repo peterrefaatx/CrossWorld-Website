@@ -1,17 +1,15 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, memo } from 'react';
 
-export const LivingOrigamiBgLarge = () => {
+export const LivingOrigamiBgLarge = memo(() => {
   const containerRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
-  const animationFrameRef = useRef();
+  const rafRef = useRef();
 
   useEffect(() => {
     // Intersection Observer to only animate when visible
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        setIsVisible(entry.isIntersecting);
-      },
-      { threshold: 0.1 }
+      ([entry]) => setIsVisible(entry.isIntersecting),
+      { threshold: 0.1, rootMargin: '100px' }
     );
 
     if (containerRef.current) {
@@ -20,9 +18,7 @@ export const LivingOrigamiBgLarge = () => {
 
     return () => {
       observer.disconnect();
-      if (animationFrameRef.current) {
-        cancelAnimationFrame(animationFrameRef.current);
-      }
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
   }, []);
 
@@ -62,36 +58,36 @@ export const LivingOrigamiBgLarge = () => {
 
     function animateFloat(circle, index) {
       const startTime = Date.now();
-      const duration = 6000 + index * 2000; // Slower, less frequent updates
-      const amplitude = 40; // Reduced movement
+      const duration = 6000 + index * 2000;
+      const amplitude = 40;
+      let lastUpdate = 0;
       
-      function animate() {
-        if (!isVisible) return; // Stop animation when not visible
+      function animate(timestamp) {
+        if (!isVisible) return;
+        
+        // Throttle to 30fps for better performance
+        if (timestamp - lastUpdate < 33) {
+          rafRef.current = requestAnimationFrame(animate);
+          return;
+        }
+        lastUpdate = timestamp;
         
         const elapsed = Date.now() - startTime;
         const progress = (elapsed % duration) / duration;
         
-        // Simplified circular motion
         const x = Math.cos(progress * Math.PI * 2) * amplitude;
         const y = Math.sin(progress * Math.PI * 2) * amplitude;
         
         circle.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
         
-        // Throttle animation to 30fps instead of 60fps
-        setTimeout(() => {
-          animationFrameRef.current = requestAnimationFrame(animate);
-        }, 33);
+        rafRef.current = requestAnimationFrame(animate);
       }
       
-      animate();
+      rafRef.current = requestAnimationFrame(animate);
     }
 
     return () => {
-      circles.forEach(circle => {
-        if (circle.parentNode) {
-          circle.parentNode.removeChild(circle);
-        }
-      });
+      circles.forEach(circle => circle.remove());
     };
   }, [isVisible]);
 
@@ -99,7 +95,9 @@ export const LivingOrigamiBgLarge = () => {
     <div 
       ref={containerRef}
       className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0"
-      style={{ contain: 'layout style paint' }} // CSS containment for better performance
+      style={{ contain: 'layout style paint' }}
     />
   );
-};
+});
+
+LivingOrigamiBgLarge.displayName = 'LivingOrigamiBgLarge';

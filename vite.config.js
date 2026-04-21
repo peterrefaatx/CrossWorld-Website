@@ -4,9 +4,12 @@ import path from 'path'
 
 // https://vite.dev/config/
 export default defineConfig({
-  logLevel: 'error', // Suppress warnings, only show errors
+  logLevel: 'error',
   plugins: [
-    react(),
+    react({
+      // Enable Fast Refresh
+      fastRefresh: true,
+    }),
   ],
   resolve: {
     alias: {
@@ -22,7 +25,8 @@ export default defineConfig({
         manualChunks: {
           // Vendor chunks for better caching
           'react-vendor': ['react', 'react-dom', 'react-router-dom'],
-          'ui-vendor': ['framer-motion', 'lucide-react'],
+          'motion-vendor': ['framer-motion', 'motion'],
+          'ui-vendor': ['lucide-react'],
           'radix-vendor': [
             '@radix-ui/react-accordion',
             '@radix-ui/react-dialog',
@@ -35,7 +39,20 @@ export default defineConfig({
           ],
           'form-vendor': ['react-hook-form', '@hookform/resolvers', 'zod'],
           'query-vendor': ['@tanstack/react-query']
-        }
+        },
+        // Optimize asset file names
+        assetFileNames: (assetInfo) => {
+          const info = assetInfo.name.split('.');
+          const ext = info[info.length - 1];
+          if (/png|jpe?g|svg|gif|tiff|bmp|ico/i.test(ext)) {
+            return `assets/images/[name]-[hash][extname]`;
+          } else if (/woff|woff2/.test(ext)) {
+            return `assets/fonts/[name]-[hash][extname]`;
+          }
+          return `assets/[name]-[hash][extname]`;
+        },
+        chunkFileNames: 'assets/js/[name]-[hash].js',
+        entryFileNames: 'assets/js/[name]-[hash].js',
       }
     },
     // Optimize chunk size
@@ -44,15 +61,26 @@ export default defineConfig({
     minify: 'terser',
     terserOptions: {
       compress: {
-        drop_console: true, // Remove console.logs in production
-        drop_debugger: true
+        drop_console: true,
+        drop_debugger: true,
+        pure_funcs: ['console.log', 'console.info'],
+        passes: 2
+      },
+      mangle: {
+        safari10: true
       }
-    }
+    },
+    // Enable CSS code splitting
+    cssCodeSplit: true,
+    // Source maps for production debugging (optional)
+    sourcemap: false,
+    // Optimize asset inlining
+    assetsInlineLimit: 4096, // 4kb
   },
   // Optimize dev server
   server: {
     hmr: {
-      overlay: false // Disable error overlay for better performance
+      overlay: false
     }
   },
   // Enable build optimizations
@@ -62,9 +90,11 @@ export default defineConfig({
       'react-dom',
       'react-router-dom',
       'framer-motion',
+      'motion',
       'lucide-react',
       '@tanstack/react-query'
-    ]
+    ],
+    exclude: ['@radix-ui/react-icons']
   },
-  publicDir: 'public', // This ensures _redirects is copied
+  publicDir: 'public',
 });
