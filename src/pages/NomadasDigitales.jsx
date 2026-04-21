@@ -216,7 +216,7 @@ export default function NomadasDigitales() {
                     الضرائب وقانون <span className="text-accent">بيكهام</span>
                   </h2>
                   <p className="text-[15px] text-muted-foreground leading-relaxed mb-5">
-                    حاملو تأشيرة الرحل الرقميين مؤهلون للاستفادة من قانون بيكهام — ضريبة ثابتة 24% بدلاً من الشرائح التصاعدية.
+                    حاملو إقامة الرحل الرقميين مؤهلون للاستفادة من قانون بيكهام — ضريبة ثابتة 24% بدلاً من الشرائح التصاعدية.
                   </p>
                   <div className="max-w-md">
                     <div className="bg-gradient-to-br from-[#032c48] to-[#032c48]/80 rounded-2xl p-6">

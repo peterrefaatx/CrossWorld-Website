@@ -13,7 +13,7 @@ export const CONTACT = {
 // WhatsApp Messages
 export const WHATSAPP_MESSAGES = {
   default: 'مرحباً، أود الاستفسار عن خدماتكم',
-  digitalNomad: 'مرحباً، أود الاستفسار عن تأشيرة الرحل الرقميين',
+  digitalNomad: 'مرحباً، أود الاستفسار عن إقامة الرحل الرقميين',
   nonLucrativa: 'مرحباً، أود الاستفسار عن تأشيرة الإقامة غير الربحية',
   arraigo: 'مرحباً، أود الاستفسار عن إقامة Arraigo Sociolaboral',
   regularization: 'مرحباً، أود الاستفسار عن التسوية الاستثنائية'
@@ -29,7 +29,7 @@ export const SOCIAL_LINKS = {
 export const SERVICES = [
   {
     id: 'digital-nomad',
-    name: 'تأشيرة الرحل الرقميين',
+    name: 'إقامة الرحل الرقميين',
     path: '/nomadas-digitales',
     description: 'للعاملين عن بُعد والمستقلين'
   },

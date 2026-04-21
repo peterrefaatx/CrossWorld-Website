@@ -4,7 +4,7 @@ import { LivingOrigamiBgLarge } from "@/components/ui/living-origami-bg-large";
 const servicesData = [
   {
     id: "nomadas-digitales",
-    title: "تأشيرة الرحل الرقميين",
+    title: "إقامة الرحل الرقميين",
     description: "للعاملين عن بُعد والمستقلين — إقامة قانونية في إسبانيا مع الاحتفاظ بعملائك خارجها.",
     href: "/nomadas-digitales",
     image: "/images/service-nomadas.png",

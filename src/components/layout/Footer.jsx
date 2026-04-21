@@ -66,7 +66,7 @@ export default function Footer() {
              <h4 className="font-changa text-sm font-bold tracking-wider mb-6 text-white text-glow">خدماتنا</h4>
             <ul className="space-y-4">
               {[
-                { label: "تأشيرة الرحل الرقميين", path: "/nomadas-digitales" },
+                { label: "إقامة الرحل الرقميين", path: "/nomadas-digitales" },
                 { label: "تأشيرة الإقامة غير الربحية", path: "/non-lucrativa" },
                 { label: "إقامة Arraigo", path: "/arraigo-sociolaboral" },
                 { label: "التسوية الاستثنائية", path: "/regularizacion-excepcional" },

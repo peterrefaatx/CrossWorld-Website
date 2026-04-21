@@ -11,7 +11,7 @@ const navLinks = [
     label: "خدماتنا",
     megaMenu: [
       { 
-        label: "تأشيرة الرحل الرقميين", 
+        label: "إقامة الرحل الرقميين", 
         path: "/nomadas-digitales",
         desc: "للعاملين عن بُعد والمستقلين — إقامة قانونية في إسبانيا"
       },

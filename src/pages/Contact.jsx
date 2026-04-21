@@ -214,7 +214,7 @@ export default function Contact() {
                         className="w-full px-4 py-3 rounded-lg border border-border bg-card text-sm text-right focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all"
                       >
                         <option value="">اختر الخدمة</option>
-                        <option>تأشيرة الرحل الرقميين</option>
+                        <option>إقامة الرحل الرقميين</option>
                         <option>إقامة Arraigo Sociolaboral</option>
                         <option>التأشيرة غير الربحية</option>
                         <option>التسوية الاستثنائية</option>

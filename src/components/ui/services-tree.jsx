@@ -13,7 +13,7 @@ const items = {
     children: ["digital-nomad", "non-lucrative"],
   },
   "digital-nomad": {
-    name: "تأشيرة الرحل الرقميين",
+    name: "إقامة الرحل الرقميين",
     href: "/nomadas-digitales",
     description: "للعاملين عن بُعد والمستقلين",
   },
