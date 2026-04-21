@@ -38,13 +38,13 @@ const Gallery4 = ({
 
   return (
     <section className="py-32" dir="rtl">
-      <div className="container mx-auto">
+      <div className="container mx-auto px-4">
         <div className="mb-8 flex flex-col items-center justify-center text-center md:mb-14 lg:mb-16">
-          <div className="flex flex-col gap-4 max-w-3xl">
-            <h2 className="text-3xl font-bold md:text-4xl lg:text-5xl font-changa whitespace-nowrap">
+          <div className="flex flex-col gap-4 max-w-3xl w-full px-4">
+            <h2 className="text-2xl font-bold md:text-4xl lg:text-5xl font-changa leading-tight">
               {title}
             </h2>
-            <p className="text-muted-foreground text-lg">
+            <p className="text-muted-foreground text-base md:text-lg leading-relaxed">
               {description}
             </p>
           </div>
