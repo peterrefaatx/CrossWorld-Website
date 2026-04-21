@@ -189,13 +189,7 @@ function Navbar() {
               : "bg-background/60 backdrop-blur-md"
           }`}
         >
-          {/* Animated gradient line */}
-          <motion.div
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: scrolled ? 1 : 0 }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-            className="h-[2px] bg-gradient-to-r from-transparent via-accent to-transparent origin-center"
-          />
+
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
             <div
@@ -209,8 +203,7 @@ function Navbar() {
                 whileHover={{ scale: 1.05 }}
                 transition={{ duration: 0.2 }}
               >
-                <Link to="/" className="relative group" onClick={closeDropdown}>
-                  <div className="absolute -inset-3 bg-gradient-to-r from-accent/0 via-accent/30 to-accent/0 rounded-lg blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <Link to="/" onClick={closeDropdown}>
                   <Logo />
                 </Link>
               </motion.div>
