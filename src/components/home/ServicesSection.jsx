@@ -50,7 +50,7 @@ const servicesData = [
 
 function ServicesSection() {
   return (
-    <div className="bg-gradient-to-b from-card/50 via-card to-background/80 relative overflow-hidden">
+    <div id="services" className="bg-gradient-to-b from-card/50 via-card to-background/80 relative overflow-hidden">
       <LivingOrigamiBgLarge />
       {/* Smooth gradient overlay for depth */}
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/10 to-background/30 pointer-events-none" />
