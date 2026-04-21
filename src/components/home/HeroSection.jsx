@@ -142,9 +142,10 @@ function HeroSection() {
                 style={{ 
                   backgroundColor: 'rgba(255, 255, 255, 0.05)',
                   WebkitTapHighlightColor: 'transparent',
-                  touchAction: 'manipulation'
+                  touchAction: 'manipulation',
+                  transition: 'transform 0.3s, box-shadow 0.3s, border-color 0.3s'
                 }}
-                className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-lg font-bold text-white bg-white/5 backdrop-blur-sm rounded-xl border-2 border-white/30 hover:bg-white/10 hover:border-white/50 shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_30px_rgba(255,255,255,0.2)] transition-all duration-300 cursor-pointer"
+                className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-lg font-bold text-white bg-white/5 backdrop-blur-sm rounded-xl border-2 border-white/30 hover:bg-white/10 hover:border-white/50 shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_30px_rgba(255,255,255,0.2)] cursor-pointer"
               >
                 <span className="relative flex items-center gap-2">
                   استعرض خدماتنا
