@@ -19,17 +19,7 @@ const quickFacts = [
   { label: "التحويل لإقامة أخرى", value: "ممكن بعد سنة" },
 ];
 
-const steps = [
-  { title: "جمع الوثائق والأبوستيل", desc: "شهادات السجل الجنائي + ترجمة معتمدة + تصديق رسمي" },
-  { title: "إثبات الموارد المالية", desc: "كشف حساب بنكي أو إثبات دخل ثابت" },
-  { title: "التأمين الصحي", desc: "وثيقة تأمين إسبانية بدون مشاركة في التكاليف" },
-  { title: "تقديم الطلب", desc: "تقديم الملف في القنصلية الإسبانية" },
-  { title: "استلام الفيزا والسفر", desc: "الدخول إلى إسبانيا خلال مدة صلاحية الفيزا" },
-  { title: "بصمة الإقامة (TIE)", desc: "حجز موعد واستخراج بطاقة الإقامة" },
-];
-
 const faqs = [
-  { q: "هل يمكنني العمل عن بُعد؟", a: "لا، هذه الفيزا لا تسمح بأي نوع من العمل، سواء داخل أو خارج إسبانيا." },
   { q: "هل يمكن إضافة أفراد الأسرة؟", a: "نعم، يمكن إضافة الزوج/الزوجة والأطفال مع زيادة متطلبات الدخل." },
   { q: "هل يمكن تحويلها إلى إقامة عمل؟", a: "نعم، يمكن التحويل بعد السنة الأولى وفق شروط معينة." },
   { q: "هل أحتاج حساب بنكي إسباني؟", a: "ليس شرطًا للتقديم، لكنه مفيد جدًا بعد الوصول." },
@@ -40,8 +30,6 @@ const tocItems = [
   { id: "facts", label: "نظرة سريعة" },
   { id: "eligibility", label: "شروط الأهلية" },
   { id: "paths", label: "مسار التقديم" },
-  { id: "checklist", label: "خطوات التقديم" },
-  { id: "taxes", label: "الضرائب" },
   { id: "notes", label: "ملاحظات مهمة" },
   { id: "faq", label: "الأسئلة الشائعة" },
 ];
@@ -211,7 +199,7 @@ export default function NonLucrativa() {
                     ))}
                   </div>
                   <div className="bg-secondary border-r-4 border-r-primary rounded-lg p-4 mb-6">
-                    <p className="text-sm text-muted-foreground"><strong className="text-primary">نصيحة:</strong> يُفضل إظهار دخل أعلى من الحد الأدنى (مثلاً €2,700+) لزيادة فرص القبول.</p>
+                    <p className="text-sm text-muted-foreground"><strong className="text-primary">نصيحة:</strong> يُفضل إظهار دخل أعلى من الحد الأدنى لزيادة فرص القبول.</p>
                   </div>
 
                   <h3 className="font-changa text-base font-bold text-primary mb-2">2. المتطلبات الأساسية</h3>
@@ -239,46 +227,6 @@ export default function NonLucrativa() {
                     <span className="text-[10px] font-bold uppercase text-primary mb-2 block">المسار الوحيد</span>
                     <h4 className="font-changa text-base font-bold text-primary mb-2">عبر القنصلية الإسبانية</h4>
                     <p className="text-sm text-muted-foreground leading-relaxed">يتم التقديم في القنصلية الإسبانية في بلدك، والحصول على فيزا لمدة سنة، ثم السفر إلى إسبانيا واستخراج بطاقة الإقامة.</p>
-                  </div>
-                </div>
-              </ScrollReveal>
-
-              {/* Steps */}
-              <ScrollReveal>
-                <div id="checklist">
-                  <h2 className="font-changa text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">خطوات التقديم</h2>
-                  <div className="space-y-4">
-                    {steps.map((step, i) => (
-                      <div key={i} className="flex gap-4 items-start">
-                        <div className="w-9 h-9 rounded-full bg-accent text-white flex items-center justify-center text-sm font-bold flex-shrink-0 mt-0.5">
-                          {i + 1}
-                        </div>
-                        <div>
-                          <strong className="text-primary text-[15px] block mb-1">{step.title}</strong>
-                          <span className="text-sm text-muted-foreground leading-relaxed">{step.desc}</span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </ScrollReveal>
-
-              {/* Taxes */}
-              <ScrollReveal>
-                <div id="taxes">
-                  <h2 className="font-changa text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">
-                    الضرائب في <span className="text-accent">إسبانيا</span>
-                  </h2>
-                  <p className="text-[15px] text-muted-foreground leading-relaxed mb-5">
-                    حاملو هذه الفيزا يصبحون مقيمين ضريبيين في إسبانيا إذا أقاموا أكثر من 183 يومًا في السنة.
-                  </p>
-                  <div className="bg-secondary rounded-2xl p-6 border border-border">
-                    <span className="text-[10px] font-bold uppercase text-muted-foreground/50 block mb-3">مقيم عادي (IRPF)</span>
-                    <div className="font-cairo text-4xl font-bold text-primary mb-2">20% - 45%</div>
-                    <p className="text-xs text-muted-foreground leading-relaxed mb-4">ضريبة تصاعدية على الدخل العالمي</p>
-                    <div className="bg-accent/5 border border-accent/20 rounded-lg p-3">
-                      <p className="text-xs text-muted-foreground">⚠️ لا ينطبق قانون بيكهام على هذه الفيزا</p>
-                    </div>
                   </div>
                 </div>
               </ScrollReveal>
