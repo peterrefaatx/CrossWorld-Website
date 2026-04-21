@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import ScrollReveal from "../components/ui/ScrollReveal";
 import CTAStrip from "../components/home/CTAStrip";
-import { ArrowLeft, AlertTriangle, Phone, Mail } from "lucide-react";
+import { AlertTriangle } from "lucide-react";
 
 const heroStats = [
   { value: "3 سنوات", label: "صلاحية الإقامة" },
@@ -20,22 +20,6 @@ const quickFacts = [
   { label: "العملاء الإسبان", value: "مسموح (حتى 20% من إجمالي الدخل)" },
 ];
 
-const steps = [
-  { title: "جمع الوثائق والأبوستيل", desc: "شهادات السجل الجنائي من كل دولة أقمت فيها خلال آخر 5 سنوات، مع الأبوستيل والترجمة المعتمدة." },
-  { title: "التأمين الصحي", desc: "وثيقة من مزود إسباني (Sanitas أو Adeslas) بدون مشاركة في التكاليف وبدون فترات انتظار." },
-  { title: "الشهادة الرقمية", desc: "للتقديم من داخل إسبانيا، احصل على Certificado Digital — توقيعك الرقمي لبوابة UGE-CE." },
-  { title: "تقديم الملف", desc: "رفع ملفك الكامل. الحكومة ملزمة قانونياً بالرد خلال 20 يوم عمل." },
-  { title: "موعد بصمة الأصابع (TIE)", desc: "بعد الموافقة، احجز موعد Toma de Huellas في مركز الشرطة للحصول على بطاقة الإقامة." },
-];
-
-const costs = [
-  { item: "رسوم التأشيرة (Tasa 790-038)", cost: "€73 – €90" },
-  { item: "الترجمات المعتمدة", cost: "€40 – €60 / وثيقة" },
-  { item: "خدمات الأبوستيل", cost: "$25 – $100" },
-  { item: "التأمين الصحي الخاص", cost: "€50 – €90 / شهر" },
-  { item: "رسوم بطاقة TIE", cost: "€16.50" },
-];
-
 const faqs = [
   { q: "هل يمكنني العمل مع عملاء إسبان؟", a: "نعم، يُسمح بالعمل مع عملاء إسبان بشرط ألا يتجاوز دخلهم 20% من إجمالي دخلك السنوي." },
   { q: "هل يمكن إضافة أفراد الأسرة؟", a: "نعم، يمكن إضافة الزوج/الزوجة والأطفال القاصرين كمعالين مع زيادة متطلبات الدخل." },
@@ -48,7 +32,6 @@ const tocItems = [
   { id: "facts", label: "نظرة سريعة" },
   { id: "eligibility", label: "شروط الأهلية" },
   { id: "paths", label: "مسارا التقديم" },
-  { id: "checklist", label: "خطوات التقديم" },
   { id: "taxes", label: "الضرائب" },
   { id: "faq", label: "الأسئلة الشائعة" },
 ];
@@ -227,26 +210,6 @@ export default function NomadasDigitales() {
                 </div>
               </ScrollReveal>
 
-              {/* Steps */}
-              <ScrollReveal>
-                <div id="checklist">
-                  <h2 className="font-changa text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">خطوات التقديم</h2>
-                  <div className="space-y-4">
-                    {steps.map((step, i) => (
-                      <div key={i} className="flex gap-4 items-start">
-                        <div className="w-9 h-9 rounded-full bg-accent text-white flex items-center justify-center text-sm font-bold flex-shrink-0 mt-0.5">
-                          {i + 1}
-                        </div>
-                        <div>
-                          <strong className="text-primary text-[15px] block mb-1">{step.title}</strong>
-                          <span className="text-sm text-muted-foreground leading-relaxed">{step.desc}</span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </ScrollReveal>
-
               {/* Taxes */}
               <ScrollReveal>
                 <div id="taxes">
@@ -256,12 +219,7 @@ export default function NomadasDigitales() {
                   <p className="text-[15px] text-muted-foreground leading-relaxed mb-5">
                     حاملو تأشيرة الرحل الرقميين مؤهلون للاستفادة من قانون بيكهام — ضريبة ثابتة 24% بدلاً من الشرائح التصاعدية.
                   </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="bg-secondary rounded-2xl p-6 border border-border">
-                      <span className="text-[10px] font-bold uppercase text-muted-foreground/50 block mb-3">مقيم عادي (IRPF)</span>
-                      <div className="font-cairo text-4xl font-bold text-primary mb-2">30-45%</div>
-                      <p className="text-xs text-muted-foreground leading-relaxed">ضريبة تصاعدية على الدخل العالمي + ضريبة ثروة + نموذج 720</p>
-                    </div>
+                  <div className="max-w-md">
                     <div className="bg-gradient-to-br from-[#032c48] to-[#032c48]/80 rounded-2xl p-6">
                       <span className="text-[10px] font-bold uppercase text-accent block mb-3">قانون بيكهام (DNV)</span>
                       <div className="font-cairo text-4xl font-bold text-white mb-2">24%</div>
