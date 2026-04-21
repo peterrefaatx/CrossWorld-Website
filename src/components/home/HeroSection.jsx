@@ -96,10 +96,10 @@ export default function HeroSection() {
             <div className="flex items-center justify-center pt-8 border-t border-white/20">
               <TrustSignals
                 users={[
-                  { id: 1, name: "أحمد محمد", image: "https://i.pravatar.cc/150?img=12" },
-                  { id: 2, name: "فاطمة علي", image: "https://i.pravatar.cc/150?img=5" },
-                  { id: 3, name: "محمد حسن", image: "https://i.pravatar.cc/150?img=33" },
-                  { id: 4, name: "سارة أحمد", image: "https://i.pravatar.cc/150?img=9" },
+                  { id: 1, image: "https://i.pravatar.cc/150?img=12" },
+                  { id: 2, image: "https://i.pravatar.cc/150?img=5" },
+                  { id: 3, image: "https://i.pravatar.cc/150?img=33" },
+                  { id: 4, image: "https://i.pravatar.cc/150?img=9" },
                 ]}
                 rating={5}
                 totalUsers="99+"
