@@ -18,7 +18,7 @@ const values = [
 
 // Memoized components for better performance
 const HeroSection = memo(() => (
-  <section className="relative pt-40 pb-24 lg:pt-56 lg:pb-32 overflow-hidden bg-background">
+  <section className="relative pt-40 pb-24 lg:pt-56 lg:pb-32 overflow-hidden bg-background h-screen flex items-center">
     {/* Background decorations */}
     <div className="absolute inset-0 bg-gradient-to-b from-background via-background/95 to-card/30 pointer-events-none" />
     <div className="absolute left-[-10%] top-[20%] w-[500px] h-[500px] bg-accent/5 rounded-full blur-[120px] pointer-events-none" />
