@@ -66,7 +66,7 @@ function HeroSection() {
   }, []);
 
   return (
-    <section dir="rtl" className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-background min-h-[85vh] flex items-center">
+    <section dir="rtl" className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-background h-screen flex items-center">
       {/* Background Image with Overlay - Optimized Loading */}
       <div className="absolute inset-0 z-0">
         {/* Placeholder background while image loads */}
