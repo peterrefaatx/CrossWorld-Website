@@ -1,16 +1,19 @@
 import { Gallery4 } from "@/components/ui/gallery4";
+import { useMemo } from "react";
 import articles from "@/data/articles";
 
-// Transform articles data to Gallery4 format
-const articlesData = articles.map((article) => ({
-  id: article.id.toString(),
-  title: article.title,
-  description: article.content.substring(0, 150) + "...", // Truncate to 150 chars
-  href: `/article/${article.id}`,
-  image: article.image,
-}));
-
 export default function NewsSection() {
+  // Memoize articles transformation to prevent recalculation on every render
+  const articlesData = useMemo(() => 
+    articles.map((article) => ({
+      id: article.id.toString(),
+      title: article.title,
+      description: article.content.substring(0, 150) + "...", // Truncate to 150 chars
+      href: `/article/${article.id}`,
+      image: article.image,
+    })), []
+  );
+
   return (
     <div className="bg-card">
       <Gallery4

@@ -1,11 +1,47 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback, memo } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel";
+
+// Memoized carousel item to prevent unnecessary re-renders
+const CarouselItemMemo = memo(({ item }) => (
+  <CarouselItem className="pl-2 sm:pl-4 basis-[90%] sm:basis-1/2 lg:basis-1/3 xl:basis-1/4">
+    <a href={item.href} className="group block rounded-xl">
+      <div className="group relative h-full min-h-[27rem] max-w-full overflow-hidden rounded-xl">
+        <img
+          src={item.image}
+          alt={item.title}
+          className="absolute h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+          loading="lazy"
+          decoding="async"
+          style={{
+            contentVisibility: 'auto',
+            containIntrinsicSize: '300px 432px'
+          }}
+        />
+        <div className="absolute inset-0 h-full bg-gradient-to-t from-black/90 via-black/50 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 flex flex-col items-end p-6 text-white md:p-8">
+          <div className="mb-2 pt-4 text-xl font-bold md:mb-3 md:pt-4 lg:pt-4 text-right font-changa">
+            {item.title}
+          </div>
+          <div className="mb-8 line-clamp-2 md:mb-12 lg:mb-9 text-right text-white/90">
+            {item.description}
+          </div>
+          <div className="flex items-center text-sm font-medium text-accent">
+            اقرأ المزيد{" "}
+            <ArrowLeft className="mr-2 size-5 transition-transform group-hover:-translate-x-1" />
+          </div>
+        </div>
+      </div>
+    </a>
+  </CarouselItem>
+));
+
+CarouselItemMemo.displayName = 'CarouselItemMemo';
 
 const Gallery4 = ({
   title = "خدماتنا",
@@ -17,16 +53,16 @@ const Gallery4 = ({
   const [canScrollNext, setCanScrollNext] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
 
-  useEffect(() => {
-    if (!carouselApi) {
-      return;
-    }
+  // Memoized update function to prevent recreation
+  const updateSelection = useCallback(() => {
+    if (!carouselApi) return;
+    setCanScrollPrev(carouselApi.canScrollPrev());
+    setCanScrollNext(carouselApi.canScrollNext());
+    setCurrentSlide(carouselApi.selectedScrollSnap());
+  }, [carouselApi]);
 
-    const updateSelection = () => {
-      setCanScrollPrev(carouselApi.canScrollPrev());
-      setCanScrollNext(carouselApi.canScrollNext());
-      setCurrentSlide(carouselApi.selectedScrollSnap());
-    };
+  useEffect(() => {
+    if (!carouselApi) return;
 
     updateSelection();
     carouselApi.on("select", updateSelection);
@@ -34,6 +70,11 @@ const Gallery4 = ({
     return () => {
       carouselApi.off("select", updateSelection);
     };
+  }, [carouselApi, updateSelection]);
+
+  // Memoized scroll handler
+  const scrollToSlide = useCallback((index) => {
+    carouselApi?.scrollTo(index);
   }, [carouselApi]);
 
   return (
@@ -67,33 +108,7 @@ const Gallery4 = ({
         >
           <CarouselContent className="-ml-2 sm:-ml-4" dir="rtl">
             {items.map((item) => (
-              <CarouselItem
-                key={item.id}
-                className="pl-2 sm:pl-4 basis-[90%] sm:basis-1/2 lg:basis-1/3 xl:basis-1/4"
-              >
-                <a href={item.href} className="group block rounded-xl">
-                  <div className="group relative h-full min-h-[27rem] max-w-full overflow-hidden rounded-xl">
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className="absolute h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 h-full bg-gradient-to-t from-black/90 via-black/50 to-transparent" />
-                    <div className="absolute inset-x-0 bottom-0 flex flex-col items-end p-6 text-white md:p-8">
-                      <div className="mb-2 pt-4 text-xl font-bold md:mb-3 md:pt-4 lg:pt-4 text-right font-changa">
-                        {item.title}
-                      </div>
-                      <div className="mb-8 line-clamp-2 md:mb-12 lg:mb-9 text-right text-white/90">
-                        {item.description}
-                      </div>
-                      <div className="flex items-center text-sm font-medium text-accent">
-                        اقرأ المزيد{" "}
-                        <ArrowLeft className="mr-2 size-5 transition-transform group-hover:-translate-x-1" />
-                      </div>
-                    </div>
-                  </div>
-                </a>
-              </CarouselItem>
+              <CarouselItemMemo key={item.id} item={item} />
             ))}
           </CarouselContent>
         </Carousel>
@@ -105,7 +120,7 @@ const Gallery4 = ({
               className={`h-2 w-2 rounded-full transition-all duration-300 cursor-pointer hover:scale-125 ${
                 currentSlide === index ? "bg-accent w-8" : "bg-accent/20"
               }`}
-              onClick={() => carouselApi?.scrollTo(index)}
+              onClick={() => scrollToSlide(index)}
               aria-label={`الانتقال إلى الشريحة ${index + 1}`}
             />
           ))}

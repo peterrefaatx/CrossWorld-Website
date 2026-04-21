@@ -1,6 +1,8 @@
 import { Gallery4 } from "@/components/ui/gallery4";
 import { LivingOrigamiBgLarge } from "@/components/ui/living-origami-bg-large";
+import { memo } from "react";
 
+// Memoize services data to prevent recreation on every render
 const servicesData = [
   {
     id: "nomadas-digitales",
@@ -46,7 +48,7 @@ const servicesData = [
   },
 ];
 
-export default function ServicesSection() {
+function ServicesSection() {
   return (
     <div className="bg-background relative overflow-hidden">
       <LivingOrigamiBgLarge />
@@ -58,3 +60,5 @@ export default function ServicesSection() {
     </div>
   );
 }
+
+export default memo(ServicesSection);

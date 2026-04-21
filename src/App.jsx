@@ -2,75 +2,86 @@ import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import { Suspense, lazy } from 'react';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import ScrollToTop from './components/ScrollToTop';
 import Layout from './components/layout/Layout';
-import Home from './pages/Home';
-import About from './pages/About';
-import Contact from './pages/Contact';
-import NomadasDigitales from './pages/NomadasDigitales';
-import NonLucrativa from './pages/NonLucrativa';
-import ArraigoSociolaboral from './pages/ArraigoSociolaboral';
-import ArraigoSocioformativo from './pages/ArraigoSocioformativo';
-import ArraigoSegundaOportunidad from './pages/ArraigoSegundaOportunidad';
-import RegularizacionExcepcional from './pages/RegularizacionExcepcional';
-import Article from './pages/Article';
-import AdminLayout from './pages/admin/AdminLayout';
-import Dashboard from './pages/admin/Dashboard';
-import Articles from './pages/admin/Articles';
-import Testimonials from './pages/admin/Testimonials';
-import Submissions from './pages/admin/Submissions';
-import AdminSettings from './pages/admin/AdminSettings';
-import Login from './pages/admin/Login';
+
+// Lazy load pages for better performance
+const Home = lazy(() => import('./pages/Home'));
+const About = lazy(() => import('./pages/About'));
+const Contact = lazy(() => import('./pages/Contact'));
+const NomadasDigitales = lazy(() => import('./pages/NomadasDigitales'));
+const NonLucrativa = lazy(() => import('./pages/NonLucrativa'));
+const ArraigoSociolaboral = lazy(() => import('./pages/ArraigoSociolaboral'));
+const ArraigoSocioformativo = lazy(() => import('./pages/ArraigoSocioformativo'));
+const ArraigoSegundaOportunidad = lazy(() => import('./pages/ArraigoSegundaOportunidad'));
+const RegularizacionExcepcional = lazy(() => import('./pages/RegularizacionExcepcional'));
+const Article = lazy(() => import('./pages/Article'));
+
+// Admin pages - separate chunk
+const AdminLayout = lazy(() => import('./pages/admin/AdminLayout'));
+const Dashboard = lazy(() => import('./pages/admin/Dashboard'));
+const Articles = lazy(() => import('./pages/admin/Articles'));
+const Testimonials = lazy(() => import('./pages/admin/Testimonials'));
+const Submissions = lazy(() => import('./pages/admin/Submissions'));
+const AdminSettings = lazy(() => import('./pages/admin/AdminSettings'));
+const Login = lazy(() => import('./pages/admin/Login'));
+
+// Loading component
+const PageLoader = () => (
+  <div className="fixed inset-0 flex items-center justify-center bg-background">
+    <div className="flex flex-col items-center gap-4">
+      <div className="w-8 h-8 border-4 border-accent/20 border-t-accent rounded-full animate-spin"></div>
+      <p className="text-sm text-muted-foreground">جاري التحميل...</p>
+    </div>
+  </div>
+);
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth } = useAuth();
 
   // Show loading spinner while checking auth
   if (isLoadingAuth) {
-    return (
-      <div className="fixed inset-0 flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin"></div>
-      </div>
-    );
+    return <PageLoader />;
   }
 
   // Render the main app
   return (
     <>
       <ScrollToTop />
-      <Routes>
-        <Route element={<Layout />}>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/nomadas-digitales" element={<NomadasDigitales />} />
-          <Route path="/non-lucrativa" element={<NonLucrativa />} />
-          <Route path="/arraigo-sociolaboral" element={<ArraigoSociolaboral />} />
-          <Route path="/arraigo-socioformativo" element={<ArraigoSocioformativo />} />
-          <Route path="/arraigo-segunda-oportunidad" element={<ArraigoSegundaOportunidad />} />
-          <Route path="/regularizacion-excepcional" element={<RegularizacionExcepcional />} />
-          <Route path="/article/:id" element={<Article />} />
-          <Route path="*" element={<PageNotFound />} />
-        </Route>
-        <Route path="/admin/login" element={<Login />} />
-        <Route path="/admin" element={<ProtectedRoute><AdminLayout /></ProtectedRoute>}>
-          <Route index element={<Dashboard />} />
-          <Route path="articles" element={<Articles />} />
-          <Route path="testimonials" element={<Testimonials />} />
-          <Route path="submissions" element={<Submissions />} />
-          <Route path="settings" element={<AdminSettings />} />
-        </Route>
-      </Routes>
+      <Suspense fallback={<PageLoader />}>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/nomadas-digitales" element={<NomadasDigitales />} />
+            <Route path="/non-lucrativa" element={<NonLucrativa />} />
+            <Route path="/arraigo-sociolaboral" element={<ArraigoSociolaboral />} />
+            <Route path="/arraigo-socioformativo" element={<ArraigoSocioformativo />} />
+            <Route path="/arraigo-segunda-oportunidad" element={<ArraigoSegundaOportunidad />} />
+            <Route path="/regularizacion-excepcional" element={<RegularizacionExcepcional />} />
+            <Route path="/article/:id" element={<Article />} />
+            <Route path="*" element={<PageNotFound />} />
+          </Route>
+          <Route path="/admin/login" element={<Login />} />
+          <Route path="/admin" element={<ProtectedRoute><AdminLayout /></ProtectedRoute>}>
+            <Route index element={<Dashboard />} />
+            <Route path="articles" element={<Articles />} />
+            <Route path="testimonials" element={<Testimonials />} />
+            <Route path="submissions" element={<Submissions />} />
+            <Route path="settings" element={<AdminSettings />} />
+          </Route>
+        </Routes>
+      </Suspense>
     </>
   );
 };
 
-
 function App() {
-
   return (
     <AuthProvider>
       <QueryClientProvider client={queryClientInstance}>

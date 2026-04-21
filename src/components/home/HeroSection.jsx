@@ -1,8 +1,11 @@
 import { motion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 import { TrustSignals } from "@/components/ui/trust-signals";
+import { useState, useEffect } from "react";
 
 export default function HeroSection() {
+  const [imageLoaded, setImageLoaded] = useState(false);
+  
   const heroSettings = {
     title_line1: "شريكك القانوني",
     title_line2: "للإقامة في إسبانيا",
@@ -10,10 +13,10 @@ export default function HeroSection() {
     accent_word: "إسبانيا"
   };
 
-  const highlightText = (text, accentWord) => {
+  const highlightText = (text: string, accentWord: string) => {
     if (!accentWord) return text;
     const parts = text.split(accentWord);
-    return parts.map((part, i) => (
+    return parts.map((part: string, i: number) => (
       <span key={i}>
         {part}
         {i < parts.length - 1 && (
@@ -23,17 +26,39 @@ export default function HeroSection() {
     ));
   };
 
+  // Preload critical image
+  useEffect(() => {
+    const img = new Image();
+    img.onload = () => setImageLoaded(true);
+    img.src = "/images/headerhome.jpg";
+  }, []);
+
   return (
     <section dir="rtl" className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-background min-h-[85vh] flex items-center">
-      {/* Background Image with Overlay */}
+      {/* Background Image with Overlay - Optimized Loading */}
       <div className="absolute inset-0 z-0">
+        {/* Placeholder background while image loads */}
+        <div className="w-full h-full bg-gradient-to-br from-background via-background/90 to-background/80" />
+        
+        {/* Actual image with lazy loading optimization */}
         <img
           src="/images/headerhome.jpg"
           alt="Madrid City"
-          className="w-full h-full object-cover"
+          className={`w-full h-full object-cover transition-opacity duration-700 ${
+            imageLoaded ? 'opacity-100' : 'opacity-0'
+          }`}
           loading="eager"
           decoding="async"
+          fetchPriority="high"
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: '100%',
+            height: '100%'
+          }}
         />
+        
         <div className="absolute inset-0 bg-background/80" />
         <div className="absolute inset-0 bg-radial-glow opacity-80" />
         <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] bg-[length:32px_32px] opacity-[0.03]" />
