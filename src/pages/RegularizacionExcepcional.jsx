@@ -58,11 +58,26 @@ const tocItems = [
 
 export default function RegularizacionExcepcional() {
   return (
-    <div dir="rtl">
-      {/* Hero */}
-      <section className="pt-40 pb-20 bg-[#1a1d29] relative overflow-hidden border-b-[6px] border-accent z-10">
-        <div className="absolute inset-0 bg-[url('/grid-pattern-light.svg')] bg-[length:32px_32px] opacity-[0.03]" />
-        <div className="absolute inset-0 bg-gradient-to-l from-[#1a1d29] via-[#1a1d29]/95 to-[#1a1d29]/80 z-0" />
+    <div dir="rtl" className="bg-background">
+      {/* Hero Section */}
+      <section className="relative pt-40 pb-24 lg:pt-56 lg:pb-32 overflow-hidden bg-background">
+        {/* Background decorations */}
+        <div className="absolute inset-0 bg-gradient-to-b from-background via-background/95 to-card/30 pointer-events-none" />
+        <div className="absolute left-[-10%] top-[20%] w-[500px] h-[500px] bg-accent/5 rounded-full blur-[120px] pointer-events-none" />
+        <div className="absolute right-[-10%] bottom-[-10%] w-[300px] h-[300px] bg-white/5 rounded-full blur-[100px] pointer-events-none" />
+        
+        {/* Grid Pattern Background */}
+        <div className="absolute inset-0 opacity-[0.02]">
+          <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="hexagons" x="0" y="0" width="60" height="52" patternUnits="userSpaceOnUse">
+                <polygon points="30,2 52,15 52,37 30,50 8,37 8,15" fill="none" stroke="currentColor" strokeWidth="1"/>
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#hexagons)" className="text-white"/>
+          </svg>
+        </div>
+        
         <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
             <div className="flex items-center gap-3 mb-4">
@@ -70,7 +85,7 @@ export default function RegularizacionExcepcional() {
               <span className="text-[11px] font-cairo uppercase text-accent font-medium">خدماتنا</span>
             </div>
             <h1 className="font-changa text-5xl lg:text-6xl font-extrabold text-white leading-[1.2] mb-6 drop-shadow-md">
-              التسوية <span className="text-accent">الاستثنائية</span> في إسبانيا
+              إقامة <span className="text-accent">Regularización Excepcional</span> في إسبانيا
             </h1>
             <p className="text-lg text-white/80 max-w-2xl leading-relaxed mb-10">
               دليل شامل ومحدّث لعام 2026 — الشروط المتوقعة، الفئات المستفيدة، وكيف تحصل على إقامة قانونية بشكل استثنائي.
@@ -78,7 +93,7 @@ export default function RegularizacionExcepcional() {
             <div className="flex flex-wrap gap-10 mt-8 pt-7 border-t border-white/10">
               {heroStats.map((s, i) => (
                 <div key={i}>
-                  <div className="font-cairo text-2xl font-bold text-accent">{s.value}</div>
+                  <div className="font-cairo text-2xl font-bold text-accent drop-shadow-[0_0_15px_rgba(234,88,12,0.5)]">{s.value}</div>
                   <div className="text-xs font-semibold text-white/60 mt-1">{s.label}</div>
                 </div>
               ))}
@@ -87,8 +102,10 @@ export default function RegularizacionExcepcional() {
         </div>
       </section>
 
-      {/* Layout */}
-      <section className="py-12 lg:py-16">
+      {/* Content Section */}
+      <section className="py-24 lg:py-32 bg-gradient-to-b from-card/30 via-card to-background/80 relative overflow-hidden">
+        {/* Smooth ambient glow */}
+        <div className="absolute inset-0 bg-gradient-to-br from-accent/5 via-transparent to-background/20 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-12">
             {/* Content */}
@@ -96,10 +113,10 @@ export default function RegularizacionExcepcional() {
               {/* What is */}
               <ScrollReveal>
                 <div id="what-is">
-                  <h2 className="font-changa text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">
+                  <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10">
                     ما هي <span className="text-accent">التسوية الاستثنائية</span>؟
                   </h2>
-                  <div className="space-y-4 text-[15px] text-muted-foreground leading-relaxed">
+                  <div className="space-y-4 text-[15px] text-white/70 leading-relaxed">
                     <p>
                       التسوية الاستثنائية في إسبانيا هي إجراء قانوني خاص تقوم به الحكومة في حالات معينة، بهدف تقنين أوضاع عدد كبير من المهاجرين غير النظاميين ومنحهم إقامة قانونية دون الحاجة إلى استيفاء جميع الشروط التقليدية.
                     </p>
@@ -116,10 +133,10 @@ export default function RegularizacionExcepcional() {
               {/* Benefits */}
               <ScrollReveal>
                 <div id="benefits">
-                  <h2 className="font-changa text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">المميزات</h2>
-                  <div className="bg-secondary/50 rounded-xl p-5">
-                    <h3 className="font-changa text-base font-bold text-primary mb-3">تشمل المزايا:</h3>
-                    <ul className="space-y-2 text-sm text-muted-foreground">
+                  <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10">المميزات</h2>
+                  <div className="bg-card/50 backdrop-blur-sm border border-white/10 rounded-xl p-5">
+                    <h3 className="font-changa text-base font-bold text-white mb-3">تشمل المزايا:</h3>
+                    <ul className="space-y-2 text-sm text-white/70">
                       <li className="flex items-start gap-2">
                         <span className="text-accent mt-1">•</span>
                         <span>إمكانية الحصول على إقامة بدون تعقيدات كبيرة</span>
@@ -146,12 +163,12 @@ export default function RegularizacionExcepcional() {
               </ScrollReveal>
 
               {/* Alert */}
-              <div className="bg-accent/5 border border-accent/20 border-r-4 border-r-accent rounded-xl p-5">
+              <div className="bg-accent/10 border border-accent/30 border-r-4 border-r-accent rounded-xl p-5">
                 <div className="flex items-center gap-2 mb-2">
                   <AlertTriangle className="w-4 h-4 text-accent" />
                   <span className="text-[10px] font-bold uppercase text-accent">تنبيه قانوني — 2026</span>
                 </div>
-                <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+                <p className="text-sm text-white/70 leading-relaxed mb-3">
                   حتى الآن، لم يتم الإعلان رسميًا عن تطبيق التسوية الاستثنائية لعام 2026، وكل ما يتم تداوله هو مقترحات أو مناقشات قانونية.
                 </p>
                 <p className="text-sm font-semibold text-accent">
@@ -162,14 +179,14 @@ export default function RegularizacionExcepcional() {
               {/* Quick Facts */}
               <ScrollReveal>
                 <div id="facts">
-                  <h2 className="font-changa text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">
+                  <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10">
                     نظرة سريعة — <span className="text-accent">في حال التطبيق</span>
                   </h2>
-                  <div className="rounded-2xl border border-border overflow-hidden">
+                  <div className="rounded-2xl border border-white/10 overflow-hidden">
                     {quickFacts.map((f, i) => (
-                      <div key={i} className={`flex ${i < quickFacts.length - 1 ? "border-b border-border" : ""}`}>
-                        <div className="w-1/3 p-4 bg-[#1a1d29] text-white text-sm font-semibold">{f.label}</div>
-                        <div className="flex-1 p-4 text-sm text-muted-foreground">{f.value}</div>
+                      <div key={i} className={`flex ${i < quickFacts.length - 1 ? "border-b border-white/10" : ""}`}>
+                        <div className="w-1/3 p-4 bg-card/80 backdrop-blur-sm text-white text-sm font-semibold">{f.label}</div>
+                        <div className="flex-1 p-4 text-sm text-white/70">{f.value}</div>
                       </div>
                     ))}
                   </div>
@@ -179,17 +196,17 @@ export default function RegularizacionExcepcional() {
               {/* Target Groups */}
               <ScrollReveal>
                 <div id="target">
-                  <h2 className="font-changa text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">
+                  <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10">
                     الفئات المستفيدة <span className="text-accent">(متوقعة)</span>
                   </h2>
-                  <p className="text-[15px] text-muted-foreground leading-relaxed mb-5">في حال صدور القرار، قد تشمل:</p>
+                  <p className="text-[15px] text-white/70 leading-relaxed mb-5">في حال صدور القرار، قد تشمل:</p>
                   <div className="grid grid-cols-1 gap-3">
                     {targetGroups.map((group, i) => (
-                      <div key={i} className="flex items-start gap-3 p-4 bg-secondary/30 rounded-xl border border-border">
+                      <div key={i} className="flex items-start gap-3 p-4 bg-card/30 border border-white/10 rounded-xl border border-white/10">
                         <div className="w-8 h-8 rounded-full bg-accent/10 text-accent flex items-center justify-center text-sm font-bold flex-shrink-0">
                           {i + 1}
                         </div>
-                        <p className="text-sm text-muted-foreground pt-1">{group}</p>
+                        <p className="text-sm text-white/70 pt-1">{group}</p>
                       </div>
                     ))}
                   </div>
@@ -199,7 +216,7 @@ export default function RegularizacionExcepcional() {
               {/* Requirements */}
               <ScrollReveal>
                 <div id="requirements">
-                  <h2 className="font-changa text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">
+                  <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10">
                     الشروط المتوقعة — <span className="text-accent">2026</span>
                   </h2>
                   <div className="bg-amber-50 border border-amber-200 border-r-4 border-r-amber-500 rounded-xl p-5 mb-6">
@@ -210,9 +227,9 @@ export default function RegularizacionExcepcional() {
                   </div>
 
                   <div className="space-y-6">
-                    <div className="border border-border rounded-2xl p-6 border-t-4 border-t-accent">
-                      <h3 className="font-changa text-base font-bold text-primary mb-3">1. إثبات التواجد داخل إسبانيا</h3>
-                      <ul className="space-y-2 text-sm text-muted-foreground">
+                    <div className="border border-white/10 rounded-2xl p-6 border-t-4 border-t-accent">
+                      <h3 className="font-changa text-base font-bold text-white mb-3">1. إثبات التواجد داخل إسبانيا</h3>
+                      <ul className="space-y-2 text-sm text-white/70">
                         <li className="flex items-start gap-2">
                           <span className="text-accent mt-1">•</span>
                           <span>إثبات الدخول قبل تاريخ محدد</span>
@@ -224,9 +241,9 @@ export default function RegularizacionExcepcional() {
                       </ul>
                     </div>
 
-                    <div className="border border-border rounded-2xl p-6 border-t-4 border-t-primary">
-                      <h3 className="font-changa text-base font-bold text-primary mb-3">2. السجل الجنائي</h3>
-                      <ul className="space-y-2 text-sm text-muted-foreground">
+                    <div className="border border-white/10 rounded-2xl p-6 border-t-4 border-t-white/30">
+                      <h3 className="font-changa text-base font-bold text-white mb-3">2. السجل الجنائي</h3>
+                      <ul className="space-y-2 text-sm text-white/70">
                         <li className="flex items-start gap-2">
                           <span className="text-accent mt-1">•</span>
                           <span>سجل نظيف داخل وخارج إسبانيا</span>
@@ -234,9 +251,9 @@ export default function RegularizacionExcepcional() {
                       </ul>
                     </div>
 
-                    <div className="border border-border rounded-2xl p-6 border-t-4 border-t-accent">
-                      <h3 className="font-changa text-base font-bold text-primary mb-3">3. الاندماج المجتمعي</h3>
-                      <ul className="space-y-2 text-sm text-muted-foreground">
+                    <div className="border border-white/10 rounded-2xl p-6 border-t-4 border-t-accent">
+                      <h3 className="font-changa text-base font-bold text-white mb-3">3. الاندماج المجتمعي</h3>
+                      <ul className="space-y-2 text-sm text-white/70">
                         <li className="flex items-start gap-2">
                           <span className="text-accent mt-1">•</span>
                           <span>إثبات وجودك داخل المجتمع (سكن – علاقات – نشاط)</span>
@@ -244,9 +261,9 @@ export default function RegularizacionExcepcional() {
                       </ul>
                     </div>
 
-                    <div className="border border-border rounded-2xl p-6 border-t-4 border-t-primary">
-                      <h3 className="font-changa text-base font-bold text-primary mb-3">4. متطلبات إضافية (قد تُطلب)</h3>
-                      <ul className="space-y-2 text-sm text-muted-foreground">
+                    <div className="border border-white/10 rounded-2xl p-6 border-t-4 border-t-white/30">
+                      <h3 className="font-changa text-base font-bold text-white mb-3">4. متطلبات إضافية (قد تُطلب)</h3>
+                      <ul className="space-y-2 text-sm text-white/70">
                         <li className="flex items-start gap-2">
                           <span className="text-accent mt-1">•</span>
                           <span>عرض عمل (اختياري في بعض الحالات)</span>
@@ -264,7 +281,7 @@ export default function RegularizacionExcepcional() {
               {/* Steps */}
               <ScrollReveal>
                 <div id="checklist">
-                  <h2 className="font-changa text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">
+                  <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10">
                     خطوات التقديم <span className="text-accent">(في حال فتح البرنامج)</span>
                   </h2>
                   <div className="space-y-4">
@@ -274,8 +291,8 @@ export default function RegularizacionExcepcional() {
                           {i + 1}
                         </div>
                         <div>
-                          <strong className="text-primary text-[15px] block mb-1">{step.title}</strong>
-                          <span className="text-sm text-muted-foreground leading-relaxed">{step.desc}</span>
+                          <strong className="text-white text-[15px] block mb-1">{step.title}</strong>
+                          <span className="text-sm text-white/70 leading-relaxed">{step.desc}</span>
                         </div>
                       </div>
                     ))}
@@ -286,11 +303,11 @@ export default function RegularizacionExcepcional() {
               {/* After Getting Residency */}
               <ScrollReveal>
                 <div id="after">
-                  <h2 className="font-changa text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">
+                  <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10">
                     بعد الحصول على <span className="text-accent">الإقامة</span>
                   </h2>
-                  <div className="bg-gradient-to-br from-primary/5 to-accent/5 rounded-2xl p-6 border border-border">
-                    <ul className="space-y-3 text-sm text-muted-foreground">
+                  <div className="bg-gradient-to-br from-primary/5 to-accent/5 rounded-2xl p-6 border border-white/10">
+                    <ul className="space-y-3 text-sm text-white/70">
                       <li className="flex items-start gap-3">
                         <span className="text-accent text-lg flex-shrink-0">✓</span>
                         <span>إمكانية التحويل إلى إقامة عمل</span>
@@ -311,23 +328,23 @@ export default function RegularizacionExcepcional() {
               {/* Important Notes */}
               <ScrollReveal>
                 <div id="notes">
-                  <h2 className="font-changa text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">ملاحظات مهمة</h2>
+                  <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10">ملاحظات مهمة</h2>
                   <div className="space-y-3">
-                    <div className="flex items-start gap-3 p-4 bg-secondary/30 rounded-xl">
+                    <div className="flex items-start gap-3 p-4 bg-card/30 border border-white/10 rounded-xl">
                       <span className="text-accent text-lg flex-shrink-0">•</span>
-                      <p className="text-sm text-muted-foreground">البرنامج غير مؤكد حتى الآن</p>
+                      <p className="text-sm text-white/70">البرنامج غير مؤكد حتى الآن</p>
                     </div>
-                    <div className="flex items-start gap-3 p-4 bg-secondary/30 rounded-xl">
+                    <div className="flex items-start gap-3 p-4 bg-card/30 border border-white/10 rounded-xl">
                       <span className="text-accent text-lg flex-shrink-0">•</span>
-                      <p className="text-sm text-muted-foreground">في حال صدوره، سيكون لفترة محدودة جدًا</p>
+                      <p className="text-sm text-white/70">في حال صدوره، سيكون لفترة محدودة جدًا</p>
                     </div>
-                    <div className="flex items-start gap-3 p-4 bg-secondary/30 rounded-xl">
+                    <div className="flex items-start gap-3 p-4 bg-card/30 border border-white/10 rounded-xl">
                       <span className="text-accent text-lg flex-shrink-0">•</span>
-                      <p className="text-sm text-muted-foreground">الطلبات ستكون عالية والمنافسة كبيرة</p>
+                      <p className="text-sm text-white/70">الطلبات ستكون عالية والمنافسة كبيرة</p>
                     </div>
-                    <div className="flex items-start gap-3 p-4 bg-secondary/30 rounded-xl">
+                    <div className="flex items-start gap-3 p-4 bg-card/30 border border-white/10 rounded-xl">
                       <span className="text-accent text-lg flex-shrink-0">•</span>
-                      <p className="text-sm text-muted-foreground">تجهيز الأوراق مسبقًا يعطيك أفضلية</p>
+                      <p className="text-sm text-white/70">تجهيز الأوراق مسبقًا يعطيك أفضلية</p>
                     </div>
                   </div>
                 </div>
@@ -336,15 +353,15 @@ export default function RegularizacionExcepcional() {
               {/* FAQ */}
               <ScrollReveal>
                 <div id="faq">
-                  <h2 className="font-changa text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">الأسئلة الشائعة</h2>
+                  <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10">الأسئلة الشائعة</h2>
                   <div className="space-y-0">
                     {faqs.map((f, i) => (
-                      <div key={i} className="border-b border-border py-5">
+                      <div key={i} className="border-b border-white/10 py-5">
                         <div className="flex items-start gap-3 mb-2">
                           <div className="w-7 h-7 rounded-full bg-accent/10 text-accent flex items-center justify-center text-xs font-bold flex-shrink-0">؟</div>
-                          <h3 className="font-changa text-base font-bold text-primary">{f.q}</h3>
+                          <h3 className="font-changa text-base font-bold text-white">{f.q}</h3>
                         </div>
-                        <p className="text-sm text-muted-foreground leading-relaxed pr-10">{f.a}</p>
+                        <p className="text-sm text-white/70 leading-relaxed pr-10">{f.a}</p>
                       </div>
                     ))}
                   </div>
@@ -355,10 +372,10 @@ export default function RegularizacionExcepcional() {
             {/* Sidebar */}
             <aside className="space-y-5 lg:sticky lg:top-24 self-start hidden lg:block">
               {/* CTA Card */}
-              <div className="bg-[#1a1d29] rounded-3xl p-8 shadow-2xl relative overflow-hidden">
+              <div className="glass-card rounded-3xl p-8 shadow-2xl relative overflow-hidden border border-accent/20">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-accent/20 rounded-full blur-2xl flex-shrink-0 pointer-events-none" />
                 <h3 className="font-changa text-base font-bold text-white mb-3 pb-3 border-b border-white/10">احجز استشارتك</h3>
-                <p className="text-sm text-white/50 leading-relaxed mb-5">فريقنا جاهز لمراجعة ملفك وتحديد فرص نجاحك مجاناً.</p>
+                <p className="text-sm text-white/60 leading-relaxed mb-5">فريقنا جاهز لمراجعة ملفك وتحديد فرص نجاحك مجاناً.</p>
                 <Link to="/contact" className="block w-full text-center py-3 bg-accent text-white text-sm font-semibold rounded-xl hover:bg-accent/90 transition mb-2">
                   استشارة مجانية ←
                 </Link>
@@ -368,12 +385,12 @@ export default function RegularizacionExcepcional() {
               </div>
 
               {/* TOC */}
-              <div className="bg-card rounded-2xl border border-border p-6">
-                <h3 className="font-changa text-sm font-bold text-foreground mb-4 pb-3 border-b-2 border-accent">محتويات الصفحة</h3>
+              <div className="glass-card rounded-2xl p-6 border border-white/10">
+                <h3 className="font-changa text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent">محتويات الصفحة</h3>
                 <ul className="space-y-1">
                   {tocItems.map((item) => (
                     <li key={item.id}>
-                      <a href={`#${item.id}`} className="flex items-center gap-2.5 px-3 py-2 text-xs text-muted-foreground hover:text-accent hover:bg-accent/5 rounded-lg transition">
+                      <a href={`#${item.id}`} className="flex items-center gap-2.5 px-3 py-2 text-xs text-white/60 hover:text-accent hover:bg-accent/5 rounded-lg transition">
                         <span className="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" />
                         {item.label}
                       </a>
@@ -383,16 +400,16 @@ export default function RegularizacionExcepcional() {
               </div>
 
               {/* Contact Mini */}
-              <div className="bg-card rounded-2xl border border-border p-6">
-                <h3 className="font-changa text-sm font-bold text-foreground mb-4 pb-3 border-b-2 border-accent">تواصل معنا</h3>
+              <div className="glass-card rounded-2xl p-6 border border-white/10">
+                <h3 className="font-changa text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent">تواصل معنا</h3>
                 <div className="space-y-3">
                   <div>
                     <div className="text-[9px] font-bold uppercase text-accent mb-1">Whatsapp</div>
-                    <div className="text-xs font-semibold text-foreground text-right" dir="ltr">+34 604 811 874</div>
+                    <div className="text-xs font-semibold text-white text-right" dir="ltr">+34 604 811 874</div>
                   </div>
                   <div>
                     <div className="text-[9px] font-bold uppercase text-accent mb-1">Email</div>
-                    <div className="text-[11px] font-semibold text-primary text-right" dir="ltr">Info.crossworldspain@gmail.com</div>
+                    <div className="text-[11px] font-semibold text-white text-right" dir="ltr">Info.crossworldspain@gmail.com</div>
                   </div>
                 </div>
               </div>
