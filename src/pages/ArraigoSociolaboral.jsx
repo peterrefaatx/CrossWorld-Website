@@ -20,6 +20,15 @@ const quickFacts = [
   { label: "مكان التقديم", value: "داخل إسبانيا فقط" },
 ];
 
+const steps = [
+  { title: "جمع إثباتات الإقامة", desc: "مثل شهادة السكن (Empadronamiento) وأي مستند يثبت التواجد" },
+  { title: "الحصول على عقد العمل", desc: "التأكد من أن العقد مطابق للشروط القانونية" },
+  { title: "إعداد الملف", desc: "جواز سفر – سجل جنائي – عقد العمل – إثبات الإقامة" },
+  { title: "تقديم الطلب", desc: "في مكتب الهجرة داخل إسبانيا" },
+  { title: "انتظار القرار", desc: "عادة خلال 3 إلى 6 أشهر" },
+  { title: "الحصول على الإقامة", desc: "واستخراج بطاقة TIE" },
+];
+
 const faqs = [
   { q: "هل يمكنني التقديم بدون عقد عمل؟", a: "لا، عقد العمل شرط أساسي في هذا النوع." },
   { q: "هل يمكن تغيير صاحب العمل؟", a: "نعم بعد الحصول على الإقامة، وفق القوانين." },
@@ -32,6 +41,7 @@ const tocItems = [
   { id: "benefits", label: "المميزات" },
   { id: "facts", label: "نظرة سريعة" },
   { id: "eligibility", label: "شروط الأهلية" },
+  { id: "checklist", label: "خطوات التقديم" },
   { id: "after", label: "بعد الحصول على الإقامة" },
   { id: "notes", label: "ملاحظات مهمة" },
   { id: "comparison", label: "الفرق بين أنواع Arraigo" },
@@ -193,7 +203,7 @@ export default function ArraigoSociolaboral() {
                     </div>
 
                     <div className="border border-border rounded-2xl p-6 border-t-4 border-t-accent">
-                      <h3 className="font-changa text-base font-bold text-primary mb-3">3. السجل القانوني</h3>
+                      <h3 className="font-changa text-base font-bold text-primary mb-3">3. السجل الجنائي</h3>
                       <ul className="space-y-2 text-sm text-muted-foreground">
                         <li className="flex items-start gap-2">
                           <span className="text-accent mt-1">•</span>
@@ -205,6 +215,26 @@ export default function ArraigoSociolaboral() {
                         </li>
                       </ul>
                     </div>
+                  </div>
+                </div>
+              </ScrollReveal>
+
+              {/* Steps */}
+              <ScrollReveal>
+                <div id="checklist">
+                  <h2 className="font-changa text-xl font-bold text-primary mb-5 pb-3 border-b-2 border-border">خطوات التقديم</h2>
+                  <div className="space-y-4">
+                    {steps.map((step, i) => (
+                      <div key={i} className="flex gap-4 items-start">
+                        <div className="w-9 h-9 rounded-full bg-accent text-white flex items-center justify-center text-sm font-bold flex-shrink-0 mt-0.5">
+                          {i + 1}
+                        </div>
+                        <div>
+                          <strong className="text-primary text-[15px] block mb-1">{step.title}</strong>
+                          <span className="text-sm text-muted-foreground leading-relaxed">{step.desc}</span>
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 </div>
               </ScrollReveal>
