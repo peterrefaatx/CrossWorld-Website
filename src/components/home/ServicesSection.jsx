@@ -24,6 +24,13 @@ const servicesData = [
     image: "/images/service-arraigo.jpg",
   },
   {
+    id: "arraigo-socioformativo",
+    title: "إقامة Arraigo Socioformativo",
+    description: "إقامة قانونية من خلال التكوين الرسمي — فرصة للدراسة والعمل الجزئي في إسبانيا.",
+    href: "/arraigo-socioformativo",
+    image: "/images/service-arraigo.jpg",
+  },
+  {
     id: "regularizacion-excepcional",
     title: "التسوية الاستثنائية",
     description: "فرصة محدودة لتقنين الأوضاع — شروط مبسطة ومعالجة سريعة (في حال التطبيق).",

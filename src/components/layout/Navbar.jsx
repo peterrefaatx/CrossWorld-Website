@@ -26,6 +26,11 @@ const navLinks = [
         desc: "تسوية الوضع القانوني من خلال عقد عمل واندماج اجتماعي"
       },
       { 
+        label: "إقامة Arraigo Socioformativo", 
+        path: "/arraigo-socioformativo",
+        desc: "إقامة قانونية من خلال التكوين الرسمي والعمل الجزئي"
+      },
+      { 
         label: "التسوية الاستثنائية", 
         path: "/regularizacion-excepcional",
         desc: "فرصة محدودة لتقنين الأوضاع — شروط مبسطة ومعالجة سريعة"
