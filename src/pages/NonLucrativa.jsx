@@ -6,7 +6,7 @@ import { ArrowLeft, AlertTriangle } from "lucide-react";
 
 const heroStats = [
   { value: "1 سنة", label: "صلاحية الإقامة" },
-  { value: "€2,400", label: "الحد الأدنى للدخل" },
+  { value: "€28,800", label: "الحد الأدنى للدخل" },
   { value: "0%", label: "مسموح بالعمل" },
   { value: "29 دولة", label: "حرية التنقل" },
 ];
@@ -14,8 +14,7 @@ const heroStats = [
 const quickFacts = [
   { label: "صلاحية أولية", value: "سنة واحدة" },
   { label: "التجديد", value: "سنتين + سنتين (حتى 5 سنوات)" },
-  { label: "الحد الأدنى للدخل", value: "€2,400 شهريًا (400% من IPREM)" },
-  { label: "وقت المعالجة", value: "30 إلى 90 يوم" },
+  { label: "الحد الأدنى للدخل", value: "€28,800 سنويًا (400% من IPREM)" },
   { label: "العمل داخل إسبانيا", value: "غير مسموح" },
   { label: "التحويل لإقامة أخرى", value: "ممكن بعد سنة" },
 ];
@@ -198,18 +197,16 @@ export default function NonLucrativa() {
                   <div className="rounded-2xl border border-border overflow-hidden mb-4">
                     <div className="flex bg-[#1a1d29] text-white text-xs font-semibold">
                       <div className="flex-1 p-3 text-center">تكوين الأسرة</div>
-                      <div className="flex-1 p-3 text-center">المتطلب الشهري</div>
-                      <div className="flex-1 p-3 text-center">الإجمالي السنوي</div>
+                      <div className="flex-1 p-3 text-center">المتطلب السنوي</div>
                     </div>
                     {[
-                      ["المتقدم الرئيسي فقط", "€2,400", "€28,800"],
-                      ["زوج/شريك", "€3,000", "€36,000"],
-                      ["كل طفل", "+ €600", "+ €7,200"],
+                      ["المتقدم الرئيسي فقط", "€28,800"],
+                      ["زوج/شريك", "€7,200"],
+                      ["كل طفل", "+ €7,200"],
                     ].map((row, i) => (
                       <div key={i} className={`flex text-sm ${i % 2 === 0 ? "bg-secondary/30" : ""}`}>
                         <div className="flex-1 p-3 text-center text-foreground font-medium">{row[0]}</div>
                         <div className="flex-1 p-3 text-center text-accent font-bold">{row[1]}</div>
-                        <div className="flex-1 p-3 text-center text-accent font-bold">{row[2]}</div>
                       </div>
                     ))}
                   </div>
