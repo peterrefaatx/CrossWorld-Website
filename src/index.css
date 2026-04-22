@@ -204,6 +204,11 @@
   50% { transform: translateY(8px) translateZ(0); }
 }
 
+@keyframes shimmer {
+  0% { transform: translateX(-200%); }
+  100% { transform: translateX(200%); }
+}
+
 .animate-float {
   animation: float 3s ease-in-out infinite;
   will-change: transform;
@@ -215,6 +220,10 @@
   animation-delay: 0.5s;
   will-change: transform;
   transform: translateZ(0);
+}
+
+.animate-shimmer {
+  animation: shimmer 8s ease-in-out infinite;
 }
 
 /* Logo optimization */

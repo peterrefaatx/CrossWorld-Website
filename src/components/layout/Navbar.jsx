@@ -182,8 +182,16 @@ function Navbar() {
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         className="fixed top-0 right-0 left-0 z-50 w-full"
       >
+        {/* Premium gradient border at bottom */}
+        <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-accent/50 to-transparent" />
+        
+        {/* Animated shimmer effect */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent translate-x-[-200%] animate-shimmer" />
+        </div>
+        
         <div
-          className={`w-full transition-all duration-500 ${
+          className={`w-full transition-all duration-500 relative ${
             scrolled
               ? "bg-background/95 backdrop-blur-2xl shadow-2xl shadow-black/20"
               : "bg-background/60 backdrop-blur-md"
@@ -300,16 +308,19 @@ function Navbar() {
                         initial={{ opacity: 0, y: -20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: index * 0.1, duration: 0.5 }}
+                        whileHover={{ y: -2 }}
                       >
                         <Link
                           to={link.path}
                           onClick={handleLinkClick}
-                          className={`px-5 py-2.5 text-sm font-semibold rounded-lg transition-all duration-300 block ${
+                          className={`relative px-5 py-2.5 text-sm font-semibold rounded-lg transition-all duration-300 block group ${
                             location.pathname === link.path
                               ? "text-accent bg-accent/10"
                               : "text-foreground hover:text-accent hover:bg-accent/5"
                           }`}
                         >
+                          {/* Premium gradient underline on hover */}
+                          <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-gradient-to-r from-transparent via-accent to-transparent group-hover:w-full transition-all duration-300" />
                           {link.label}
                         </Link>
                       </motion.li>
