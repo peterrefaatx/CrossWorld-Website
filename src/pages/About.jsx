@@ -83,7 +83,27 @@ const HeroSection = memo(() => (
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
         >
-          نحن <span className="text-white font-['Cormorant_Garamond'] text-5xl sm:text-6xl lg:text-7xl xl:text-8xl drop-shadow-none mr-1">Cross</span><span className="bg-gradient-to-r from-accent via-orange-600 to-accent bg-clip-text text-transparent font-['Cormorant_Garamond'] text-5xl sm:text-6xl lg:text-7xl xl:text-8xl drop-shadow-none mr-4">World</span>
+          نحن <motion.span 
+            className="text-white font-['Josefin_Sans'] text-5xl sm:text-6xl lg:text-7xl xl:text-8xl drop-shadow-none mr-1"
+            animate={{ 
+              color: ["#FFFFFF", "#F5F5F5", "#FFFFFF"]
+            }}
+            transition={{ 
+              duration: 3,
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
+          >Cross</motion.span><motion.span 
+            className="text-accent font-['Josefin_Sans'] text-5xl sm:text-6xl lg:text-7xl xl:text-8xl drop-shadow-none mr-4"
+            animate={{ 
+              color: ["#EA580C", "#F97316", "#EA580C"]
+            }}
+            transition={{ 
+              duration: 3,
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
+          >World</motion.span>
         </motion.h1>
         
         <motion.div 
@@ -108,7 +128,7 @@ const HeroSection = memo(() => (
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.6 }}
-          className="grid grid-cols-1 sm:grid-cols-3 gap-8 max-w-3xl mx-auto"
+          className="grid grid-cols-3 gap-4 sm:gap-8 max-w-3xl mx-auto"
         >
           {storyStats.map((stat, i) => (
             <motion.div
