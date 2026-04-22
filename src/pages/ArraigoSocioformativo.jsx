@@ -284,6 +284,10 @@ function ArraigoSocioformativo() {
                           <span className="text-accent mt-1">•</span>
                           <span>عدم وجود حظر دخول إلى إسبانيا أو أوروبا</span>
                         </li>
+                        <li className="flex items-start gap-2">
+                          <span className="text-accent mt-1">•</span>
+                          <span>عدم وجود أمر ترحيل نشط</span>
+                        </li>
                       </ul>
                     </div>
                   </div>

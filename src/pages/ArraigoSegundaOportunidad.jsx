@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { memo, useMemo, useEffect } from "react";
+import { useEffect } from "react";
 import ScrollReveal from "../components/ui/ScrollReveal";
 import CTAStrip from "../components/home/CTAStrip";
 import { AlertTriangle } from "lucide-react";
@@ -9,33 +9,30 @@ import ParticleBackground from "../components/ui/ParticleBackground";
 const heroStats = [
   { value: "1 سنة", label: "صلاحية الإقامة" },
   { value: "إقامة سابقة", label: "شرط أساسي" },
-  { value: "12 شهر", label: "حد أدنى بعد انتهاء الإقامة" },
   { value: "داخل إسبانيا", label: "مكان التقديم" },
 ];
 
 const quickFacts = [
   { label: "صلاحية الإقامة", value: "سنة واحدة" },
-  { label: "التجديد", value: "عامين إضافيين" },
+  { label: "التجديد", value: "تحويل إلى إقامة عمل" },
   { label: "مدة التواجد المطلوبة", value: "12 شهراً بعد انتهاء الإقامة السابقة" },
   { label: "العمل", value: "مسموح (حسب المسار)" },
-  { label: "وقت المعالجة", value: "3 أشهر" },
+  { label: "وقت المعالجة", value: "3 إلى 6 شهور" },
   { label: "مكان التقديم", value: "داخل إسبانيا فقط" },
 ];
 
 const steps = [
-  { title: "جمع الوثائق", desc: "جواز سفر – سجل جنائي – إثبات الإقامة السابقة والحالية" },
-  { title: "اختيار المسار", desc: "اندماج اجتماعي، عقد عمل، أو تكوين مهني" },
-  { title: "إعداد الملف", desc: "تقرير الاندماج أو عقد العمل أو تسجيل التكوين" },
-  { title: "تقديم الطلب", desc: "في مكتب الهجرة المختص أو عبر البريد" },
-  { title: "دفع الرسوم", desc: "حوالي 37 يورو وتقديم بصمات إذا طُلب" },
-  { title: "انتظار القرار", desc: "خلال 3 أشهر (الصمت = رفض)" },
-  { title: "التسجيل في الضمان الاجتماعي", desc: "خلال شهر من الموافقة" },
+  { title: "جمع إثباتات الإقامة", desc: "مثل شهادة السكن (Empadronamiento) وأي مستند يثبت التواجد" },
+  { title: "الحصول على عقد العمل", desc: "التأكد من أن العقد مطابق للشروط القانونية" },
+  { title: "إعداد الملف", desc: "جواز سفر – سجل جنائي – عقد العمل – إثبات الإقامة" },
+  { title: "تقديم الطلب", desc: "في مكتب الهجرة داخل إسبانيا" },
+  { title: "انتظار القرار", desc: "عادة خلال 3 إلى 6 أشهر" },
+  { title: "الحصول على الإقامة", desc: "واستخراج بطاقة TIE" },
 ];
 
 const faqs = [
-  { q: "هل يمكنني التقديم إذا انتهت إقامتي منذ سنوات؟", a: "نعم، طالما مر عام واحد على الأقل بعد انتهاء الإقامة السابقة." },
+  { q: "هل يمكنني التقديم إذا انتهت إقامتي منذ سنوات؟", a: "نعم، طالما مر عامين على الأقل من الإقامة في اسبانيا." },
   { q: "ما هي أنواع الإقامة السابقة المقبولة؟", a: "أي نوع من الإقامة القانونية السابقة في إسبانيا (دراسة، عمل، إقامة مؤقتة، إلخ)." },
-  { q: "هل يمكن التقديم بدون عقد عمل؟", a: "نعم، يمكن التقديم عبر مسار الاندماج الاجتماعي أو التكوين المهني." },
   { q: "هل يمكن إضافة الأسرة؟", a: "نعم، بعد عام من الإقامة المستمرة يمكن لم شمل العائلة." },
 ];
 
@@ -44,9 +41,7 @@ const tocItems = [
   { id: "benefits", label: "المميزات" },
   { id: "facts", label: "نظرة سريعة" },
   { id: "eligibility", label: "شروط الأهلية" },
-  { id: "paths", label: "المسارات المتاحة" },
   { id: "checklist", label: "خطوات التقديم" },
-  { id: "after", label: "التجديد والمزايا" },
   { id: "notes", label: "ملاحظات مهمة" },
   { id: "faq", label: "الأسئلة الشائعة" },
 ];
@@ -129,7 +124,7 @@ export default function ArraigoSegundaOportunidad() {
                   </h2>
                   <div className="space-y-4 text-[15px] text-white/70 leading-relaxed">
                     <p>
-                      الإقامة بسبب الفرصة الثانية هي تصريح إقامة مؤقت للأجانب الذين كانت لديهم إقامة سابقة في إسبانيا وفقدوها، ويعيشون بشكل غير منتظم لمدة عام على الأقل بعد انتهاء الإقامة السابقة.
+                      الإقامة بسبب الفرصة الثانية هي تصريح إقامة مؤقت للأجانب الذين كانت لديهم إقامة سابقة في إسبانيا وفقدوها، ويعيشون بشكل غير منتظم بعد انتهاء الإقامة السابقة.
                     </p>
                     <p>
                       يُمنح لمن يثبتون اندماجاً اجتماعياً أو يحصلون على عرض عمل، ويسمح بالإقامة والعمل لمدة عام (قابل للتجديد). تم إدخاله ضمن إصلاحات الهجرة 2025 لإعطاء فرصة ثانية لمن كانوا مقيمين سابقاً.
@@ -159,10 +154,6 @@ export default function ArraigoSegundaOportunidad() {
                       </li>
                       <li className="flex items-start gap-2">
                         <span className="text-accent mt-1">•</span>
-                        <span>إمكانية التجديد لعامين إضافيين</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <span className="text-accent mt-1">•</span>
                         <span>مسار نحو الإقامة طويلة الأمد والجنسية</span>
                       </li>
                       <li className="flex items-start gap-2">
@@ -181,7 +172,7 @@ export default function ArraigoSegundaOportunidad() {
                   <span className="text-[10px] font-bold uppercase text-accent">تنبيه قانوني — 2026</span>
                 </div>
                 <p className="text-sm text-white/70 leading-relaxed">
-                  يجب إثبات الإقامة السابقة بوثائق رسمية (بطاقة NIE، قرارات إقامة سابقة). الصمت الإداري لمدة 3 أشهر يُعتبر رفضاً صريحاً.
+                  يجب إثبات الإقامة السابقة بوثائق رسمية (بطاقة NIE، قرارات إقامة سابقة).
                 </p>
               </div>
 
@@ -210,7 +201,7 @@ export default function ArraigoSegundaOportunidad() {
                   </h2>
                   
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                    <div className="border border-white/10 rounded-2xl p-6 border-t-4 border-t-accent">
+                    <div className="border border-white/10 rounded-2xl p-6">
                       <h3 className="font-changa text-base font-bold text-white mb-3">1. الإقامة السابقة</h3>
                       <ul className="space-y-2 text-sm text-white/70">
                         <li className="flex items-start gap-2">
@@ -224,21 +215,17 @@ export default function ArraigoSegundaOportunidad() {
                       </ul>
                     </div>
 
-                    <div className="border border-white/10 rounded-2xl p-6 border-t-4 border-t-white/30">
+                    <div className="border border-white/10 rounded-2xl p-6">
                       <h3 className="font-changa text-base font-bold text-white mb-3">2. الإقامة الحالية</h3>
                       <ul className="space-y-2 text-sm text-white/70">
                         <li className="flex items-start gap-2">
                           <span className="text-accent mt-1">•</span>
-                          <span>12 شهراً على الأقل بعد انتهاء الإقامة السابقة</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <span className="text-accent mt-1">•</span>
-                          <span>إثبات التواجد المستمر (تقارير، فواتير)</span>
+                          <span>إثبات التواجد المستمر (تقارير، فواتير, شهادة سكن, الخ) لمدة عامين</span>
                         </li>
                       </ul>
                     </div>
 
-                    <div className="border border-white/10 rounded-2xl p-6 border-t-4 border-t-accent md:col-span-2">
+                    <div className="border border-white/10 rounded-2xl p-6 md:col-span-2">
                       <h3 className="font-changa text-base font-bold text-white mb-3">3. السجل الجنائي</h3>
                       <ul className="space-y-2 text-sm text-white/70">
                         <li className="flex items-start gap-2">
@@ -249,38 +236,11 @@ export default function ArraigoSegundaOportunidad() {
                           <span className="text-accent mt-1">•</span>
                           <span>عدم وجود حظر دخول إلى إسبانيا أو الفضاء شينغن</span>
                         </li>
+                        <li className="flex items-start gap-2">
+                          <span className="text-accent mt-1">•</span>
+                          <span>عدم وجود أمر ترحيل نشط</span>
+                        </li>
                       </ul>
-                    </div>
-                  </div>
-                </div>
-              </ScrollReveal>
-
-              {/* Available Paths */}
-              <ScrollReveal>
-                <div id="paths">
-                  <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10">
-                    المسارات <span className="text-accent">المتاحة</span>
-                  </h2>
-                  <div className="space-y-4">
-                    <div className="border border-white/10 rounded-2xl p-6">
-                      <h3 className="font-changa text-base font-bold text-white mb-3">1. مسار الاندماج الاجتماعي</h3>
-                      <p className="text-sm text-white/70 leading-relaxed">
-                        تقرير من الكثير البلدي يثبت الروابط العائلية، العمل التطوعي، أو الاندماج الاجتماعي.
-                      </p>
-                    </div>
-
-                    <div className="border border-white/10 rounded-2xl p-6">
-                      <h3 className="font-changa text-base font-bold text-white mb-3">2. مسار العمل</h3>
-                      <p className="text-sm text-white/70 leading-relaxed">
-                        عقد عمل بأجر لا يقل عن الحد الأدنى للساعة (7.82 يورو/ساعة في 2026).
-                      </p>
-                    </div>
-
-                    <div className="border border-white/10 rounded-2xl p-6">
-                      <h3 className="font-changa text-base font-bold text-white mb-3">3. مسار التكوين</h3>
-                      <p className="text-sm text-white/70 leading-relaxed">
-                        التسجيل في تكوين مهني معترف به مع إمكانية عمل 30 ساعة أسبوعياً.
-                      </p>
                     </div>
                   </div>
                 </div>
@@ -306,32 +266,6 @@ export default function ArraigoSegundaOportunidad() {
                 </div>
               </ScrollReveal>
 
-              {/* After Getting Residency */}
-              <ScrollReveal>
-                <div id="after">
-                  <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10">
-                    التجديد و<span className="text-accent">المزايا</span>
-                  </h2>
-                  <div className="bg-gradient-to-br from-primary/5 to-accent/5 rounded-2xl p-6 border border-white/10">
-                    <h3 className="font-changa text-base font-bold text-white mb-4">بعد الحصول على الإقامة:</h3>
-                    <ul className="space-y-3 text-sm text-white/70">
-                      <li className="flex items-start gap-3">
-                        <span className="text-accent text-xl lg:text-2xl flex-shrink-0">✓</span>
-                        <span>يتجدد لمدة عامين إضافيين إذا استمرت شروط العمل أو الاندماج</span>
-                      </li>
-                      <li className="flex items-start gap-3">
-                        <span className="text-accent text-xl lg:text-2xl flex-shrink-0">✓</span>
-                        <span>بعد عامين، يمكن التقدم لإقامة طويلة الأمد أو الجنسية</span>
-                      </li>
-                      <li className="flex items-start gap-3">
-                        <span className="text-accent text-xl lg:text-2xl flex-shrink-0">✓</span>
-                        <span>يسمح للعائلة بالانضمام بعد عام من الإقامة المستمرة</span>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </ScrollReveal>
-
               {/* Important Notes */}
               <ScrollReveal>
                 <div id="notes">
@@ -344,14 +278,6 @@ export default function ArraigoSegundaOportunidad() {
                     <div className="flex items-start gap-3 p-4 bg-card/30 border border-white/10 rounded-xl">
                       <span className="text-accent text-xl lg:text-2xl flex-shrink-0">•</span>
                       <p className="text-sm text-white/70">يجب إثبات الإقامة السابقة بوثائق رسمية</p>
-                    </div>
-                    <div className="flex items-start gap-3 p-4 bg-card/30 border border-white/10 rounded-xl">
-                      <span className="text-accent text-xl lg:text-2xl flex-shrink-0">•</span>
-                      <p className="text-sm text-white/70">الصمت الإداري لمدة 3 أشهر = رفض صريح</p>
-                    </div>
-                    <div className="flex items-start gap-3 p-4 bg-card/30 border border-white/10 rounded-xl">
-                      <span className="text-accent text-xl lg:text-2xl flex-shrink-0">•</span>
-                      <p className="text-sm text-white/70">يجب التسجيل في الضمان الاجتماعي خلال شهر من الموافقة</p>
                     </div>
                   </div>
                 </div>
