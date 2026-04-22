@@ -33,10 +33,13 @@ export default function Footer() {
               href="https://www.facebook.com/crossworldspain/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm text-white/70 hover:text-accent transition-colors block"
+              className="flex items-start gap-2 text-sm text-white/70 hover:text-accent transition-colors"
             >
-              CrossWorld Spain Services<br />
-              <span className="text-xs text-white/50">الخدمات الإسبانية</span>
+              <Facebook className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
+              <div>
+                CrossWorld Spain Services<br />
+                <span className="text-xs text-white/50">الخدمات الإسبانية</span>
+              </div>
             </a>
           </div>
 
@@ -47,10 +50,13 @@ export default function Footer() {
               href="https://www.facebook.com/groups/808772868210091"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm text-white/70 hover:text-accent transition-colors block"
+              className="flex items-start gap-2 text-sm text-white/70 hover:text-accent transition-colors"
             >
-              الإقامة في إسبانيا<br />
-              <span className="text-xs text-white/50">Digital Nomad & Spain Residency</span>
+              <Users className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
+              <div>
+                الإقامة في إسبانيا<br />
+                <span className="text-xs text-white/50">Digital Nomad & Spain Residency</span>
+              </div>
             </a>
           </div>
 
