@@ -80,7 +80,7 @@ function HeroSection() {
               transition={{ duration: 0.5, delay: 0.2 }}
             >
               <motion.span 
-                className="block mb-3 sm:mb-4 lg:mb-5"
+                className="block mb-2 sm:mb-4 lg:mb-5"
                 initial={{ opacity: 0, y: 30, filter: "blur(10px)" }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 transition={{ 
@@ -92,7 +92,7 @@ function HeroSection() {
                 ابدأ رحلتك
               </motion.span>
               <motion.span 
-                className="block"
+                className="block leading-[1.4]"
                 initial={{ opacity: 0, y: 30, filter: "blur(10px)" }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 transition={{ 
@@ -101,7 +101,8 @@ function HeroSection() {
                   ease: [0.25, 0.4, 0.25, 1]
                 }}
               >
-                للإقامة في <span className="text-accent">إسبانيا</span> بثقة
+                للإقامة في <br className="sm:hidden" />
+                <span className="text-accent">إسبانيا</span> بثقة
               </motion.span>
             </motion.h1>
 

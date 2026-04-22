@@ -119,7 +119,7 @@ export default function ArraigoSociolaboral() {
         <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-12">
             {/* Content */}
-            <div className="min-w-0 space-y-12">
+            <div className="min-w-0 space-y-6">
               {/* What is Arraigo Sociolaboral */}
               <ScrollReveal>
                 <div id="what-is">
