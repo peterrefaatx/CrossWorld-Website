@@ -4,6 +4,7 @@ import { memo, useMemo, useEffect } from "react";
 import ScrollReveal from "../components/ui/ScrollReveal";
 import CTAStrip from "../components/home/CTAStrip";
 import { AlertTriangle } from "lucide-react";
+import ParticleBackground from "../components/ui/ParticleBackground";
 
 const heroStats = [
   { value: "1 سنة", label: "صلاحية الإقامة" },
@@ -58,23 +59,12 @@ export default function ArraigoSegundaOportunidad() {
   return (
     <div dir="rtl" className="bg-background">
       {/* Hero Section */}
-      <section className="relative pt-32 pb-16 lg:pt-48 lg:pb-24 overflow-hidden bg-background h-screen flex items-center">
-        {/* Background decorations */}
-        <div className="absolute inset-0 bg-gradient-to-b from-background via-background/95 to-card/30 pointer-events-none" />
-        <div className="absolute left-[-10%] top-[20%] w-[500px] h-[500px] bg-accent/5 rounded-full blur-[120px] pointer-events-none" />
-        <div className="absolute right-[-10%] bottom-[-10%] w-[300px] h-[300px] bg-white/5 rounded-full blur-[100px] pointer-events-none" />
-        
-        {/* Grid Pattern Background */}
-        <div className="absolute inset-0 opacity-[0.02]">
-          <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern id="hexagons" x="0" y="0" width="60" height="52" patternUnits="userSpaceOnUse">
-                <polygon points="30,2 52,15 52,37 30,50 8,37 8,15" fill="none" stroke="currentColor" strokeWidth="1"/>
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#hexagons)" className="text-white"/>
-          </svg>
-        </div>
+      <section className="relative pt-32 pb-16 lg:pt-48 lg:pb-24 overflow-hidden h-screen flex items-center">
+        {/* Particle Background */}
+        <ParticleBackground 
+          imageUrl="/services pic/Hopeful_person_standing_202604220537.jpeg" 
+          intensity="medium"
+        />
         
         <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10 w-full">
           <motion.div 
@@ -83,23 +73,14 @@ export default function ArraigoSegundaOportunidad() {
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
             <motion.h1 
-              className="font-changa text-5xl sm:text-6xl lg:text-6xl xl:text-7xl font-extrabold text-white leading-[1.1] mb-6 drop-shadow-lg text-center lg:text-right"
+              className="font-changa text-6xl sm:text-7xl lg:text-8xl xl:text-9xl font-extrabold text-white leading-[1.1] mb-8 drop-shadow-lg text-center"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
             >
               إقامة <br />
-              <span className="text-accent">Arraigo Segunda Oportunidad</span>
+              <span className="text-accent inline-block mt-6">Arraigo Segunda Oportunidad</span>
             </motion.h1>
-            
-            <motion.p 
-              className="text-xl lg:text-xl text-white/80 max-w-2xl leading-relaxed mb-8 font-light text-center lg:text-right mx-auto lg:mx-0"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-            >
-              دليل شامل ومحدّث لعام 2026 — فرصة لمن فقدوا إقامتهم السابقة للحصول على إقامة جديدة من داخل إسبانيا.
-            </motion.p>
             
             <motion.div 
               className="flex flex-col lg:grid lg:grid-cols-4 gap-6 lg:gap-12 mt-8 pt-6 border-t border-white/20"
@@ -194,7 +175,7 @@ export default function ArraigoSegundaOportunidad() {
               </ScrollReveal>
 
               {/* Alert */}
-              <div className="bg-accent/10 border border-accent/30 border-r-4 border-r-accent rounded-xl p-5">
+              <div className="bg-accent/10 border border-accent/30 rounded-xl p-5">
                 <div className="flex items-center gap-2 mb-2">
                   <AlertTriangle className="w-4 h-4 text-accent" />
                   <span className="text-[10px] font-bold uppercase text-accent">تنبيه قانوني — 2026</span>
@@ -281,21 +262,21 @@ export default function ArraigoSegundaOportunidad() {
                     المسارات <span className="text-accent">المتاحة</span>
                   </h2>
                   <div className="space-y-4">
-                    <div className="border border-white/10 rounded-2xl p-6 border-r-4 border-r-accent">
+                    <div className="border border-white/10 rounded-2xl p-6">
                       <h3 className="font-changa text-base font-bold text-white mb-3">1. مسار الاندماج الاجتماعي</h3>
                       <p className="text-sm text-white/70 leading-relaxed">
                         تقرير من الكثير البلدي يثبت الروابط العائلية، العمل التطوعي، أو الاندماج الاجتماعي.
                       </p>
                     </div>
 
-                    <div className="border border-white/10 rounded-2xl p-6 border-r-4 border-r-primary">
+                    <div className="border border-white/10 rounded-2xl p-6">
                       <h3 className="font-changa text-base font-bold text-white mb-3">2. مسار العمل</h3>
                       <p className="text-sm text-white/70 leading-relaxed">
                         عقد عمل بأجر لا يقل عن الحد الأدنى للساعة (7.82 يورو/ساعة في 2026).
                       </p>
                     </div>
 
-                    <div className="border border-white/10 rounded-2xl p-6 border-r-4 border-r-accent">
+                    <div className="border border-white/10 rounded-2xl p-6">
                       <h3 className="font-changa text-base font-bold text-white mb-3">3. مسار التكوين</h3>
                       <p className="text-sm text-white/70 leading-relaxed">
                         التسجيل في تكوين مهني معترف به مع إمكانية عمل 30 ساعة أسبوعياً.

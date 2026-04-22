@@ -105,36 +105,32 @@ function HeroSection() {
           >
             {/* Enhanced Text Reveal Animation */}
             <motion.h1 
-              className="font-changa text-5xl sm:text-6xl lg:text-7xl font-extrabold text-white mb-12 leading-[1.2] overflow-hidden"
+              className="font-changa text-5xl sm:text-6xl lg:text-7xl font-extrabold text-white mb-10 leading-[1.3]"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.2 }}
             >
               <motion.span 
-                className="block mb-2 sm:mb-4 lg:mb-6"
-                initial={{ opacity: 0, y: 50, rotateX: -90 }}
-                animate={{ opacity: 1, y: 0, rotateX: 0 }}
+                className="block mb-3 sm:mb-4 lg:mb-5"
+                initial={{ opacity: 0, y: 30, filter: "blur(10px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 transition={{ 
                   duration: 0.8, 
                   delay: 0.3,
-                  type: "spring",
-                  stiffness: 100
+                  ease: [0.25, 0.4, 0.25, 1]
                 }}
-                style={{ transformOrigin: "bottom" }}
               >
                 شريكك القانوني
               </motion.span>
               <motion.span 
                 className="block"
-                initial={{ opacity: 0, y: 50, rotateX: -90 }}
-                animate={{ opacity: 1, y: 0, rotateX: 0 }}
+                initial={{ opacity: 0, y: 30, filter: "blur(10px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 transition={{ 
                   duration: 0.8, 
-                  delay: 0.5,
-                  type: "spring",
-                  stiffness: 100
+                  delay: 0.6,
+                  ease: [0.25, 0.4, 0.25, 1]
                 }}
-                style={{ transformOrigin: "bottom" }}
               >
                 للإقامة في <span className="text-accent">إسبانيا</span>
               </motion.span>
@@ -142,10 +138,14 @@ function HeroSection() {
 
             {/* Fast Description */}
             <motion.p
-              className="text-lg sm:text-xl text-white/80 max-w-2xl mx-auto leading-relaxed mb-10"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.7, duration: 0.5 }}
+              className="text-lg sm:text-xl text-white/80 max-w-2xl mx-auto leading-relaxed mb-8"
+              initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ 
+                delay: 0.9, 
+                duration: 0.6,
+                ease: [0.25, 0.4, 0.25, 1]
+              }}
             >
               نساعد المحترفين والعائلات على الانتقال والاستقرار في إسبانيا بشكل قانوني.
             </motion.p>

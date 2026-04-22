@@ -7,6 +7,7 @@ module.exports = {
       fontFamily: {
         cairo: ['var(--font-cairo)'],
         changa: ['var(--font-changa)'],
+        english: ['var(--font-english)'],
       },
       borderRadius: {
         lg: 'var(--radius)',

@@ -4,6 +4,7 @@ import { memo, useMemo, useEffect } from "react";
 import ScrollReveal from "../components/ui/ScrollReveal";
 import CTAStrip from "../components/home/CTAStrip";
 import { ArrowLeft, AlertTriangle } from "lucide-react";
+import ParticleBackground from "../components/ui/ParticleBackground";
 
 const heroStats = [
   { value: "1 سنة", label: "صلاحية الإقامة" },
@@ -104,23 +105,12 @@ function NonLucrativa() {
   return (
     <div dir="rtl" className="bg-background">
       {/* Hero Section */}
-      <section className="relative pt-32 pb-16 lg:pt-48 lg:pb-24 overflow-hidden bg-background h-screen flex items-center">
-        {/* Background decorations */}
-        <div className="absolute inset-0 bg-gradient-to-b from-background via-background/95 to-card/30 pointer-events-none" />
-        <div className="absolute left-[-10%] top-[20%] w-[500px] h-[500px] bg-accent/5 rounded-full blur-[120px] pointer-events-none" />
-        <div className="absolute right-[-10%] bottom-[-10%] w-[300px] h-[300px] bg-white/5 rounded-full blur-[100px] pointer-events-none" />
-        
-        {/* Grid Pattern Background */}
-        <div className="absolute inset-0 opacity-[0.02]">
-          <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern id="hexagons" x="0" y="0" width="60" height="52" patternUnits="userSpaceOnUse">
-                <polygon points="30,2 52,15 52,37 30,50 8,37 8,15" fill="none" stroke="currentColor" strokeWidth="1"/>
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#hexagons)" className="text-white"/>
-          </svg>
-        </div>
+      <section className="relative pt-32 pb-16 lg:pt-48 lg:pb-24 overflow-hidden h-screen flex items-center">
+        {/* Particle Background */}
+        <ParticleBackground 
+          imageUrl="/services pic/Elegant_retired_couple_202604220537.jpeg" 
+          intensity="medium"
+        />
         
         <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10 w-full">
           <motion.div 
@@ -129,23 +119,14 @@ function NonLucrativa() {
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
             <motion.h1 
-              className="font-changa text-5xl sm:text-6xl lg:text-6xl xl:text-7xl font-extrabold text-white leading-[1.1] mb-6 drop-shadow-lg text-center lg:text-right"
+              className="font-changa text-6xl sm:text-7xl lg:text-8xl xl:text-9xl font-extrabold text-white mb-8 drop-shadow-lg text-center"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
             >
               إقامة <br />
-              <span className="text-accent">Non-Lucrativa</span>
+              <span className="text-accent inline-block mt-6">Non-Lucrativa</span>
             </motion.h1>
-            
-            <motion.p 
-              className="text-xl lg:text-xl text-white/80 max-w-2xl leading-relaxed mb-8 font-light text-center lg:text-right mx-auto lg:mx-0"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-            >
-              دليل شامل ومحدّث لعام 2026 — المتطلبات الرسمية، الدخل المطلوب، وكيفية الحصول على إقامة قانونية في إسبانيا بدون عمل.
-            </motion.p>
             
             <motion.div 
               className="flex flex-col lg:grid lg:grid-cols-4 gap-6 lg:gap-12 mt-8 pt-6 border-t border-white/20"
@@ -261,7 +242,7 @@ function NonLucrativa() {
               </ScrollReveal>
 
               {/* Alert */}
-              <div className="bg-accent/10 border border-accent/30 border-r-4 border-r-accent rounded-xl p-5">
+              <div className="bg-accent/10 border border-accent/30 rounded-xl p-5">
                 <div className="flex items-center gap-2 mb-2">
                   <AlertTriangle className="w-4 h-4 text-accent" />
                   <span className="text-[10px] font-bold uppercase text-accent">تنبيه قانوني — 2026</span>
@@ -306,7 +287,7 @@ function NonLucrativa() {
                       </div>
                     ))}
                   </div>
-                  <div className="bg-card/50 backdrop-blur-sm border-r-4 border-r-accent rounded-lg p-4 mb-6 border border-white/10">
+                  <div className="bg-card/50 backdrop-blur-sm rounded-lg p-4 mb-6 border border-white/10">
                     <p className="text-sm text-white/70"><strong className="text-white">نصيحة:</strong> يُفضل إظهار دخل أعلى من الحد الأدنى لزيادة فرص القبول.</p>
                   </div>
 
@@ -325,7 +306,7 @@ function NonLucrativa() {
               <ScrollReveal>
                 <div id="paths">
                   <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20">مسار التقديم</h2>
-                  <div className="bg-accent/10 border border-accent/30 border-r-4 border-r-accent rounded-xl p-5 mb-4">
+                  <div className="bg-accent/10 border border-accent/30 rounded-xl p-5 mb-4">
                     <div className="flex items-center gap-2 mb-2">
                       <AlertTriangle className="w-4 h-4 text-accent" />
                       <span className="text-sm font-bold text-accent">هذه الفيزا تُقدّم فقط من خارج إسبانيا</span>

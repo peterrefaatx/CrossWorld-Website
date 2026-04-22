@@ -182,22 +182,11 @@ function Navbar() {
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         className="fixed top-0 right-0 left-0 z-50 w-full"
       >
-        {/* Strong gradient border at bottom */}
-        <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-accent to-transparent animate-navbar-glow" />
-        
-        {/* Animated shimmer effect - highly visible */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-accent/30 to-transparent translate-x-[-200%] animate-shimmer" />
-        </div>
-        
-        {/* Strong gradient overlay on background with pulsing effect */}
-        <div className="absolute inset-0 bg-gradient-to-r from-accent/20 via-blue-500/10 to-accent/20 pointer-events-none animate-navbar-glow" />
-        
         <div
           className={`w-full transition-all duration-500 relative ${
             scrolled
-              ? "bg-gradient-to-r from-[#011420] via-[#032c48] to-[#011420] backdrop-blur-2xl shadow-2xl shadow-accent/10"
-              : "bg-gradient-to-r from-background/70 via-card/60 to-background/70 backdrop-blur-md"
+              ? "bg-background backdrop-blur-2xl shadow-2xl shadow-accent/10"
+              : "bg-background/70 backdrop-blur-md"
           }`}
         >
 
@@ -316,14 +305,12 @@ function Navbar() {
                         <Link
                           to={link.path}
                           onClick={handleLinkClick}
-                          className={`relative px-5 py-2.5 text-sm font-semibold rounded-lg transition-all duration-300 block group ${
+                          className={`px-5 py-2.5 text-sm font-semibold rounded-lg transition-all duration-300 block ${
                             location.pathname === link.path
-                              ? "text-accent bg-accent/10"
-                              : "text-foreground hover:text-accent hover:bg-accent/5"
+                              ? "text-accent"
+                              : "text-foreground hover:text-accent"
                           }`}
                         >
-                          {/* Premium gradient underline on hover */}
-                          <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-gradient-to-r from-transparent via-accent to-transparent group-hover:w-full transition-all duration-300" />
                           {link.label}
                         </Link>
                       </motion.li>
