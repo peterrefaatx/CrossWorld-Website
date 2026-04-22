@@ -5,8 +5,8 @@ import { useMemo, memo } from "react";
 
 // Memoize static hero settings
 const heroSettings = {
-  title_line1: "شريكك القانوني",
-  title_line2: "للإقامة في إسبانيا",
+  title_line1: "ابدأ رحلتك القانونية",
+  title_line2: "للإقامة في إسبانيا بثقة",
   description: "نساعد المحترفين والعائلات على الانتقال والاستقرار في إسبانيا بشكل قانوني.",
   accent_word: "إسبانيا"
 };
@@ -89,7 +89,7 @@ function HeroSection() {
                   ease: [0.25, 0.4, 0.25, 1]
                 }}
               >
-                شريكك القانوني
+                ابدأ رحلتك القانونية
               </motion.span>
               <motion.span 
                 className="block"
@@ -101,7 +101,7 @@ function HeroSection() {
                   ease: [0.25, 0.4, 0.25, 1]
                 }}
               >
-                للإقامة في <span className="text-accent">إسبانيا</span>
+                للإقامة في <span className="text-accent">إسبانيا</span> بثقة
               </motion.span>
             </motion.h1>
 
