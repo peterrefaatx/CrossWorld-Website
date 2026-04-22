@@ -247,7 +247,7 @@ function Navbar() {
                               animate={{ opacity: 1, y: 0 }}
                               exit={{ opacity: 0, y: 5 }}
                               transition={{ duration: 0.15, ease: "easeOut" }}
-                              className="absolute top-[calc(100%+16px)] right-0 w-[620px] bg-background/98 backdrop-blur-sm rounded-2xl shadow-xl border border-border/50 overflow-hidden z-50"
+                              className="absolute top-[calc(100%+16px)] right-0 w-[620px] bg-background backdrop-blur-md rounded-2xl shadow-xl border border-border/50 overflow-hidden z-50"
                               onMouseDown={(e) => {
                                 e.stopPropagation();
                               }}
