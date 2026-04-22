@@ -209,6 +209,11 @@
   100% { transform: translateX(200%); }
 }
 
+@keyframes navbarGlow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+
 .animate-float {
   animation: float 3s ease-in-out infinite;
   will-change: transform;
@@ -223,7 +228,11 @@
 }
 
 .animate-shimmer {
-  animation: shimmer 8s ease-in-out infinite;
+  animation: shimmer 6s ease-in-out infinite;
+}
+
+.animate-navbar-glow {
+  animation: navbarGlow 4s ease-in-out infinite;
 }
 
 /* Logo optimization */
