@@ -18,7 +18,7 @@ const quickFacts = [
   { label: "التجديد", value: "سنة إضافية" },
   { label: "مدة التواجد المطلوبة", value: "24 شهراً داخل إسبانيا" },
   { label: "العمل", value: "مسموح (30 ساعة أسبوعياً كحد أقصى)" },
-  { label: "وقت المعالجة", value: "3 أشهر" },
+  { label: "وقت المعالجة", value: "3 أشهر ل 6 اشهر" },
   { label: "مكان التقديم", value: "داخل إسبانيا فقط" },
 ];
 
@@ -27,14 +27,12 @@ const steps = [
   { title: "إثبات التسجيل في التكوين", desc: "التزام أو تسجيل في تكوين رسمي معترف به" },
   { title: "تقديم الطلب", desc: "في مكتب الأجانب أو عبر البريد المسجل" },
   { title: "موعد المقابلة", desc: "للتحقق من الوثائق (إذا لزم الأمر)" },
-  { title: "انتظار القرار", desc: "خلال 3 أشهر (الصمت يُعتبر رفضاً)" },
-  { title: "التسجيل في التكوين", desc: "خلال 3 أشهر من الموافقة وإرسال الإثبات" },
+  { title: "انتظار القرار", desc: "خلال 3 أشهر ل 6 اشهر" },
 ];
 
 const faqs = [
   { q: "هل يمكنني العمل أثناء الدراسة؟", a: "نعم، يُسمح بالعمل بحد أقصى 30 ساعة أسبوعياً أثناء التكوين." },
-  { q: "ما هي أنواع التكوين المقبولة؟", a: "البكالوريا، التكوين المهني، شهادات المهنية من المستوى 1-3، تعليم أساسي للبالغين." },
-  { q: "هل يمكن التحويل لإقامة عمل؟", a: "نعم، بعد عام يمكن التحويل إلى إقامة عمل أو sociolaboral إذا توفر عقد عمل." },
+  { q: "هل يمكن التحويل لإقامة عمل؟", a: "نعم، بعد عام يمكن التحويل إلى إقامة عمل إذا توفر عقد عمل." },
   { q: "ماذا يحدث إذا أنهيت التكوين مبكراً؟", a: "يجب إثبات البحث عن عمل للحفاظ على الإقامة." },
 ];
 
@@ -44,7 +42,6 @@ const tocItems = [
   { id: "facts", label: "نظرة سريعة" },
   { id: "eligibility", label: "شروط الأهلية" },
   { id: "checklist", label: "خطوات التقديم" },
-  { id: "after", label: "التجديد والانتقال" },
   { id: "notes", label: "ملاحظات مهمة" },
   { id: "faq", label: "الأسئلة الشائعة" },
 ];
@@ -236,7 +233,7 @@ function ArraigoSocioformativo() {
                   <span className="text-[10px] font-bold uppercase text-accent">تنبيه قانوني — 2026</span>
                 </div>
                 <p className="text-sm text-white/80 leading-relaxed">
-                  يجب الالتحاق بتكوين رسمي معترف به والتسجيل خلال 3 أشهر من الموافقة، وإلا قد يتم إلغاء التصريح.
+                  يجب التسجيل بتكوين مهني رسمي معترف به قبل التقديم، وإلا قد يتم رفض الطلب.
                 </p>
               </div>
 
@@ -258,12 +255,12 @@ function ArraigoSocioformativo() {
                   </h2>
                   
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                    <div className="bg-card/50 backdrop-blur-sm border border-white/10 rounded-2xl p-6 border-t-4 border-t-accent">
+                    <div className="bg-card/50 backdrop-blur-sm border border-white/10 rounded-2xl p-6">
                       <h3 className="font-changa text-base font-bold text-white mb-3">1. الشروط العامة</h3>
                       <ul className="space-y-2 text-sm text-white/70">
                         <li className="flex items-start gap-2">
                           <span className="text-accent mt-1">•</span>
-                          <span>عدم كون المتقدم مواطناً في الاتحاد الأوروبي</span>
+                          <span>الا يكون المتقدم مواطناً في الاتحاد الأوروبي</span>
                         </li>
                         <li className="flex items-start gap-2">
                           <span className="text-accent mt-1">•</span>
@@ -271,31 +268,13 @@ function ArraigoSocioformativo() {
                         </li>
                         <li className="flex items-start gap-2">
                           <span className="text-accent mt-1">•</span>
-                          <span>عدم مغادرة البلاد لأكثر من 90 يوماً</span>
+                          <span>التسجيل بتكوين مهني رسمي معترف به</span>
                         </li>
                       </ul>
                     </div>
 
-                    <div className="bg-card/50 backdrop-blur-sm border border-white/10 rounded-2xl p-6 border-t-4 border-t-white/30">
-                      <h3 className="font-changa text-base font-bold text-white mb-3">2. التكوين المطلوب</h3>
-                      <ul className="space-y-2 text-sm text-white/70">
-                        <li className="flex items-start gap-2">
-                          <span className="text-accent mt-1">•</span>
-                          <span>البكالوريا أو التكوين المهني</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <span className="text-accent mt-1">•</span>
-                          <span>شهادات المهنية (المستوى 1، 2، أو 3)</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <span className="text-accent mt-1">•</span>
-                          <span>تعليم أساسي للبالغين</span>
-                        </li>
-                      </ul>
-                    </div>
-
-                    <div className="bg-card/50 backdrop-blur-sm border border-white/10 rounded-2xl p-6 border-t-4 border-t-accent md:col-span-2">
-                      <h3 className="font-changa text-base font-bold text-white mb-3">3. السجل الجنائي</h3>
+                    <div className="bg-card/50 backdrop-blur-sm border border-white/10 rounded-2xl p-6">
+                      <h3 className="font-changa text-base font-bold text-white mb-3">2. السجل الجنائي</h3>
                       <ul className="space-y-2 text-sm text-white/70">
                         <li className="flex items-start gap-2">
                           <span className="text-accent mt-1">•</span>
@@ -331,32 +310,6 @@ function ArraigoSocioformativo() {
                 </div>
               </ScrollReveal>
 
-              {/* After Getting Residency */}
-              <ScrollReveal>
-                <div id="after">
-                  <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20">
-                    التجديد و<span className="text-accent">الانتقال</span>
-                  </h2>
-                  <div className="bg-card/50 backdrop-blur-sm rounded-2xl p-6 border border-white/10">
-                    <h3 className="font-changa text-base font-bold text-white mb-4">بعد سنة:</h3>
-                    <ul className="space-y-3 text-sm text-white/70">
-                      <li className="flex items-start gap-3">
-                        <span className="text-accent text-xl lg:text-2xl flex-shrink-0">✓</span>
-                        <span>يتجدد لمدة عام إضافي إذا تم التقدم في التكوين</span>
-                      </li>
-                      <li className="flex items-start gap-3">
-                        <span className="text-accent text-xl lg:text-2xl flex-shrink-0">✓</span>
-                        <span>يمكن التحويل إلى إقامة عمل أو sociolaboral إذا توفر عقد عمل</span>
-                      </li>
-                      <li className="flex items-start gap-3">
-                        <span className="text-accent text-xl lg:text-2xl flex-shrink-0">✓</span>
-                        <span>إذا انتهى التكوين مبكراً، يجب إثبات البحث عن عمل</span>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </ScrollReveal>
-
               {/* Important Notes */}
               <ScrollReveal>
                 <div id="notes">
@@ -368,11 +321,7 @@ function ArraigoSocioformativo() {
                     </div>
                     <div className="flex items-start gap-3 p-4 bg-card/30 rounded-xl border border-white/10">
                       <span className="text-accent text-xl lg:text-2xl flex-shrink-0">•</span>
-                      <p className="text-sm text-white/70">يجب التسجيل في التكوين خلال 3 أشهر من الموافقة</p>
-                    </div>
-                    <div className="flex items-start gap-3 p-4 bg-card/30 rounded-xl border border-white/10">
-                      <span className="text-accent text-xl lg:text-2xl flex-shrink-0">•</span>
-                      <p className="text-sm text-white/70">الصمت الإداري لمدة 3 أشهر يُعتبر رفضاً</p>
+                      <p className="text-sm text-white/70">يجب التسجيل في التكوين المهني قبل التقديم</p>
                     </div>
                     <div className="flex items-start gap-3 p-4 bg-card/30 rounded-xl border border-white/10">
                       <span className="text-accent text-xl lg:text-2xl flex-shrink-0">•</span>
