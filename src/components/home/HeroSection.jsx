@@ -1,7 +1,7 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 import { TrustSignals } from "@/components/ui/trust-signals";
-import { useState, useEffect, useMemo, memo } from "react";
+import { useMemo, memo } from "react";
 
 // Memoize static hero settings
 const heroSettings = {
@@ -27,8 +27,6 @@ const trustSignalsData = {
 };
 
 function HeroSection() {
-  const [imageLoaded, setImageLoaded] = useState(true); // Start as true for immediate display
-
   // Memoize highlight text function
   const highlightText = useMemo(() => {
     return (text, accentWord) => {
@@ -45,36 +43,21 @@ function HeroSection() {
     };
   }, []);
 
-  // Image is preloaded in index.html, no need for additional preload logic
-  useEffect(() => {
-    // Just set loaded to true immediately since preload is in HTML
-    setImageLoaded(true);
-  }, []);
-
   return (
     <section dir="rtl" className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-background h-screen flex items-center">
       {/* Background Image with Overlay - Optimized Loading */}
       <div className="absolute inset-0 z-0">
-        {/* Placeholder background while image loads */}
-        <div className="w-full h-full bg-gradient-to-br from-background via-background/90 to-background/80" />
+        {/* Solid color placeholder - instant load */}
+        <div className="absolute inset-0 bg-[#0a1929]" />
         
-        {/* Actual image with lazy loading optimization */}
+        {/* Actual image with progressive loading */}
         <img
           src="/images/headerhome.jpg"
           alt="Madrid City"
-          className={`w-full h-full object-cover transition-opacity duration-700 ${
-            imageLoaded ? 'opacity-100' : 'opacity-0'
-          }`}
+          className="absolute inset-0 w-full h-full object-cover"
           loading="eager"
           decoding="async"
           fetchPriority="high"
-          style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            width: '100%',
-            height: '100%'
-          }}
         />
         
         <div className="absolute inset-0 bg-background/80" />
