@@ -5,23 +5,23 @@ export default function Footer() {
     <footer dir="rtl" className="bg-card/50 border-t border-white/10">
       <div className="max-w-7xl mx-auto px-6 lg:px-12 py-12">
         
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8 text-center">
           
           {/* Contact Info */}
-          <div dir="ltr" className="text-right">
+          <div>
             <h4 className="text-sm font-bold text-white mb-4 uppercase tracking-wider">تواصل معنا</h4>
             <div className="space-y-3 text-sm text-white/70">
-              <a href="mailto:Info.crossworldspain@gmail.com" className="flex items-center justify-end gap-2 hover:text-accent transition-colors">
-                <span>Info.crossworldspain@gmail.com</span>
+              <a href="mailto:Info.crossworldspain@gmail.com" className="flex items-center justify-center gap-2 hover:text-accent transition-colors">
                 <Mail className="w-4 h-4 text-accent" />
+                <span>Info.crossworldspain@gmail.com</span>
               </a>
-              <a href="tel:+34604811874" className="flex items-center justify-end gap-2 hover:text-accent transition-colors font-english">
-                <span>+34 604 811 874</span>
+              <a href="tel:+34604811874" className="flex items-center justify-center gap-2 hover:text-accent transition-colors font-english">
                 <Phone className="w-4 h-4 text-accent" />
+                <span>+34 604 811 874</span>
               </a>
-              <p className="flex items-center justify-end gap-2">
-                <span>Madrid, España</span>
+              <p className="flex items-center justify-center gap-2">
                 <MapPin className="w-4 h-4 text-accent" />
+                <span>Madrid, España</span>
               </p>
             </div>
           </div>
@@ -33,7 +33,7 @@ export default function Footer() {
               href="https://www.facebook.com/crossworldspain/"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-start gap-2 text-sm text-white/70 hover:text-accent transition-colors"
+              className="flex items-start justify-center gap-2 text-sm text-white/70 hover:text-accent transition-colors"
             >
               <Facebook className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
               <div>
@@ -50,7 +50,7 @@ export default function Footer() {
               href="https://www.facebook.com/groups/808772868210091"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-start gap-2 text-sm text-white/70 hover:text-accent transition-colors"
+              className="flex items-start justify-center gap-2 text-sm text-white/70 hover:text-accent transition-colors"
             >
               <Users className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
               <div>
