@@ -4,6 +4,52 @@ import { motion, AnimatePresence } from "framer-motion";
 function SlideHero({ slides = [], autoPlayDuration = 7000 }) {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
+  const [imagesLoaded, setImagesLoaded] = useState({});
+
+  // Preload all slide images
+  useEffect(() => {
+    // Add preload links to document head for priority loading
+    const preloadLinks = slides.map((slide, index) => {
+      const link = document.createElement('link');
+      link.rel = 'preload';
+      link.as = 'image';
+      link.href = slide.image;
+      if (index === 0) {
+        link.fetchPriority = 'high'; // First image gets highest priority
+      }
+      document.head.appendChild(link);
+      return link;
+    });
+
+    const preloadImages = async () => {
+      const loadPromises = slides.map((slide, index) => {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            setImagesLoaded(prev => ({ ...prev, [index]: true }));
+            resolve();
+          };
+          img.onerror = () => resolve(); // Continue even if image fails
+          img.src = slide.image;
+        });
+      });
+      
+      await Promise.all(loadPromises);
+    };
+
+    if (slides.length > 0) {
+      preloadImages();
+    }
+
+    // Cleanup preload links on unmount
+    return () => {
+      preloadLinks.forEach(link => {
+        if (link.parentNode) {
+          link.parentNode.removeChild(link);
+        }
+      });
+    };
+  }, [slides]);
 
   useEffect(() => {
     if (!isPlaying) return;
@@ -39,11 +85,19 @@ function SlideHero({ slides = [], autoPlayDuration = 7000 }) {
           transition={{ duration: 1 }}
           className="absolute inset-0"
         >
-          {/* Background Image */}
+          {/* Background Image with optimized loading */}
           <div 
-            className="absolute inset-0 bg-cover bg-center"
-            style={{ backgroundImage: `url(${slide.image})` }}
+            className="absolute inset-0 bg-cover bg-center transition-opacity duration-300"
+            style={{ 
+              backgroundImage: `url(${slide.image})`,
+              opacity: imagesLoaded[currentSlide] ? 1 : 0
+            }}
           />
+          
+          {/* Loading placeholder */}
+          {!imagesLoaded[currentSlide] && (
+            <div className="absolute inset-0 bg-background/90 animate-pulse" />
+          )}
           
           {/* Overlay */}
           <div className="absolute inset-0 bg-background/80" />

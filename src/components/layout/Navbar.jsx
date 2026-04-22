@@ -185,8 +185,8 @@ function Navbar() {
         <div
           className={`w-full transition-all duration-500 relative ${
             scrolled
-              ? "bg-background backdrop-blur-2xl shadow-2xl shadow-accent/10"
-              : "bg-background/70 backdrop-blur-md"
+              ? "bg-background/60 backdrop-blur-sm shadow-lg shadow-black/5"
+              : "bg-transparent"
           }`}
         >
 
