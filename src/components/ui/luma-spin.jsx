@@ -7,8 +7,8 @@ export const LumaSpin = ({ size = "md", className = "" }) => {
 
   return (
     <div className={`relative ${sizes[size]} aspect-square ${className}`}>
-      <span className="absolute rounded-[50px] animate-loaderAnim shadow-[inset_0_0_0_3px] shadow-accent" />
-      <span className="absolute rounded-[50px] animate-loaderAnim [animation-delay:-1.25s] shadow-[inset_0_0_0_3px] shadow-accent" />
+      <span className="absolute inset-0 rounded-[50px] animate-loaderAnim shadow-[inset_0_0_0_3px] shadow-accent" />
+      <span className="absolute inset-0 rounded-[50px] animate-loaderAnim [animation-delay:-1.25s] shadow-[inset_0_0_0_3px] shadow-accent" />
     </div>
   );
 };
