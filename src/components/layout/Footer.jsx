@@ -14,7 +14,7 @@ export default function Footer() {
               <a href="mailto:Info.crossworldspain@gmail.com" className="block hover:text-accent transition-colors">
                 Info.crossworldspain@gmail.com
               </a>
-              <a href="tel:+34604811874" className="block hover:text-accent transition-colors">
+              <a href="tel:+34604811874" className="block hover:text-accent transition-colors font-english">
                 +34 604 811 874
               </a>
               <p>Madrid, España</p>
