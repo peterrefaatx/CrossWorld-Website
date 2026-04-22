@@ -1,16 +1,84 @@
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
 import { useEffect } from "react";
 import ScrollReveal from "../components/ui/ScrollReveal";
 import CTAStrip from "../components/home/CTAStrip";
 import { AlertTriangle } from "lucide-react";
-import ParticleBackground from "../components/ui/ParticleBackground";
+import SlideHero from "../components/ui/SlideHero";
 
-const heroStats = [
-  { value: "500,000", label: "مستفيد متوقع" },
-  { value: "16 أبريل - 30 يونيو", label: "فترة التقديم" },
-  { value: "5 أشهر", label: "الحد الأدنى للإقامة" },
-  { value: "سنة واحدة", label: "صلاحية الإقامة" },
+const slides = [
+  {
+    image: "/images/slides/slide-1.jpeg",
+    title: 'التسوية الاستثنائية<br><span class="text-accent">2026</span>',
+    description: "أكبر عملية تقنين جماعي منذ 20 عاماً - فرصة تاريخية لـ 500,000 مهاجر",
+    stats: [
+      { value: "500,000", label: "مستفيد متوقع" },
+      { value: "5 أشهر", label: "الحد الأدنى للإقامة" },
+      { value: "16 أبريل - 30 يونيو", label: "فترة التقديم" }
+    ]
+  },
+  {
+    image: "/images/slides/slide-2.jpeg",
+    title: 'ما هي<br><span class="text-accent">التسوية</span>؟',
+    bullets: [
+      "إقامة وعمل لسنة واحدة قابلة للتجديد لـ 5 سنوات",
+      "شروط مبسطة: 5 أشهر إقامة فقط",
+      "لا يشترط عقد عمل للتقديم",
+      "مبادرة شعبية بـ 700,000 توقيع"
+    ]
+  },
+  {
+    image: "/images/slides/slide-3.png",
+    title: 'الشروط<br><span class="text-accent">الأساسية</span>',
+    bullets: [
+      "5 أشهر مستمرة في إسبانيا قبل الطلب",
+      "دخول إسبانيا قبل 31 ديسمبر 2025",
+      "خلو من الجرائم الخطيرة",
+      "بدون إقامة قانونية حالية"
+    ]
+  },
+  {
+    image: "/images/slides/slide-4.png",
+    title: 'الوثائق<br><span class="text-accent">المطلوبة</span>',
+    bullets: [
+      "نموذج الطلب (مجاني من البوابة الرسمية)",
+      "جواز سفر ساري 6 أشهر+",
+      "3 إثباتات إقامة مختلفة",
+      "شهادة عدم محكومية + 3 صور + رسوم 37€"
+    ]
+  },
+  {
+    image: "/images/slides/slide-5.png",
+    title: 'الجدول<br><span class="text-accent">الزمني</span>',
+    sections: [
+      {
+        label: "16 أبريل 2026",
+        text: "بدء التقديم - قدم فوراً!"
+      },
+      {
+        label: "30 يونيو 2026",
+        text: "نهاية الفترة - آخر أيام"
+      },
+      {
+        label: "3 أشهر",
+        text: "قرار الطلب (الصمت = رفض)"
+      }
+    ]
+  },
+  {
+    image: "/images/slides/slide-6.png",
+    title: 'المزايا<br><span class="text-accent">الفورية</span>',
+    bullets: [
+      "العمل في أي قطاع قانوني من اليوم الأول",
+      "الضمان الاجتماعي والرعاية الصحية الكاملة",
+      "تسجيل الأبناء في المدارس",
+      "خطوة نحو الإقامة الدائمة والجنسية"
+    ]
+  },
+  {
+    image: "/images/slides/slide-7.png",
+    title: 'ابدأ رحلتك<br><span class="text-accent">معنا اليوم</span>',
+    description: "نساعدك في مراجعة الوثائق، تعبئة النموذج، حجز موعد البصمات، ومتابعة طلبك حتى استلام TIE."
+  }
 ];
 
 const quickFacts = [
@@ -44,60 +112,8 @@ export default function RegularizacionExcepcional() {
 
   return (
     <div dir="rtl" className="bg-background">
-      {/* Hero Section */}
-      <section className="relative pt-32 pb-32 lg:pt-48 lg:pb-40 overflow-hidden h-screen flex items-center">
-        {/* Particle Background */}
-        <ParticleBackground 
-          imageUrl="/images/Diverse_group_of_202604220537.jpeg" 
-          intensity="medium"
-        />
-        
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10 w-full">
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }} 
-            animate={{ opacity: 1, y: 0 }} 
-            transition={{ duration: 0.8, ease: "easeOut" }}
-          >
-            <motion.h1 
-              className="font-changa text-6xl sm:text-7xl lg:text-8xl xl:text-9xl font-extrabold text-white leading-[1.1] mb-8 drop-shadow-lg text-center"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-            >
-              التسوية الاستثنائية <br />
-              <span className="text-accent inline-block mt-6">Regularización Excepcional</span>
-            </motion.h1>
-            
-            <motion.div 
-              className="flex flex-col lg:grid lg:grid-cols-4 gap-8 lg:gap-12 mt-12 pt-8 border-t border-white/20"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-            >
-              {heroStats.map((s, i) => (
-                <motion.div 
-                  key={i}
-                  className="text-center"
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.6, delay: 0.5 + i * 0.1 }}
-                  whileHover={{ scale: 1.05 }}
-                >
-                  <motion.div 
-                    className="font-tajawal text-2xl lg:text-3xl font-bold text-accent drop-shadow-[0_0_20px_rgba(234,88,12,0.6)] mb-2"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 1, delay: 0.6 + i * 0.1 }}
-                  >
-                    {s.value}
-                  </motion.div>
-                  <div className="text-xs lg:text-sm font-tajawal font-medium text-white leading-tight">{s.label}</div>
-                </motion.div>
-              ))}
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
+      {/* Hero Section with Slides */}
+      <SlideHero slides={slides} />
 
       {/* Content Section */}
       <section className="py-24 lg:py-32 bg-gradient-to-b from-card/30 via-card to-background/80 relative overflow-hidden">
