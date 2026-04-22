@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, MapPin } from "lucide-react";
 import { TrustSignals } from "@/components/ui/trust-signals";
 import { useMemo, memo } from "react";
 
@@ -107,7 +107,7 @@ function HeroSection() {
 
             {/* Fast Description */}
             <motion.p
-              className="text-lg sm:text-xl text-white/80 max-w-2xl mx-auto leading-relaxed mb-8"
+              className="text-lg sm:text-xl text-white/80 max-w-2xl mx-auto leading-relaxed mb-4"
               initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               transition={{ 
@@ -118,6 +118,17 @@ function HeroSection() {
             >
               نساعد المحترفين والعائلات على الانتقال والاستقرار في إسبانيا بشكل قانوني.
             </motion.p>
+
+            {/* Location */}
+            <motion.div
+              className="flex items-center justify-center gap-2 text-white/60 mb-8"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1.0, duration: 0.5 }}
+            >
+              <MapPin className="w-4 h-4 text-accent" />
+              <span className="text-sm">Madrid, España</span>
+            </motion.div>
 
             {/* Fast CTA Buttons */}
             <motion.div

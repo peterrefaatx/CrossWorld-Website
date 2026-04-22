@@ -19,10 +19,6 @@ export default function Footer() {
                 <Phone className="w-4 h-4 text-accent" />
                 <span>+34 604 811 874</span>
               </a>
-              <p className="flex items-center justify-center gap-2">
-                <MapPin className="w-4 h-4 text-accent" />
-                <span>Madrid, España</span>
-              </p>
             </div>
           </div>
 
