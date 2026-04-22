@@ -430,7 +430,7 @@ function Contact() {
                       } disabled:opacity-70 disabled:cursor-not-allowed`}
                     >
                       {loading ? (
-                        <><Loader2 className="w-5 h-5 animate-spin" /> جاري الإرسال...</>
+                        <><Loader2 className="w-5 h-5 animate-spin will-change-transform" /> جاري الإرسال...</>
                       ) : sent ? (
                         <><CheckCircle className="w-5 h-5" /> تم الإرسال بنجاح</>
                       ) : (

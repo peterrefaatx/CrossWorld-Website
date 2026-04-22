@@ -243,50 +243,37 @@ function Navbar() {
                         <AnimatePresence>
                           {dropdownOpen && (
                             <motion.div
-                              initial={{ opacity: 0, y: 10, scale: 0.95 }}
-                              animate={{ opacity: 1, y: 0, scale: 1 }}
-                              exit={{ opacity: 0, y: 10, scale: 0.95 }}
+                              initial={{ opacity: 0, y: 5 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              exit={{ opacity: 0, y: 5 }}
                               transition={{ duration: 0.15, ease: "easeOut" }}
-                              className="absolute top-[calc(100%+16px)] right-0 w-[620px] bg-background/95 backdrop-blur-3xl rounded-2xl shadow-2xl shadow-black/50 border border-border/50 overflow-hidden z-50"
+                              className="absolute top-[calc(100%+16px)] right-0 w-[620px] bg-background/98 backdrop-blur-sm rounded-2xl shadow-xl border border-border/50 overflow-hidden z-50"
                               onMouseDown={(e) => {
-                                // Prevent event bubbling that might interfere with navigation
                                 e.stopPropagation();
                               }}
                             >
                               <div className="h-[2px] bg-gradient-to-r from-transparent via-accent to-transparent" />
                               <div className="p-4">
                                 <div className="grid grid-cols-2 gap-3">
-                                  {link.megaMenu.map((item, idx) => (
-                                    <motion.div
-                                      key={item.label}
-                                      initial={{ opacity: 0, x: -10 }}
-                                      animate={{ opacity: 1, x: 0 }}
-                                      transition={{
-                                        delay: idx * 0.03,
-                                        duration: 0.2,
-                                      }}
-                                    >
-                                      {/*
-                                        Using Link with enhanced onClick for immediate dropdown closure.
-                                        The key is to use flushSync in the onClick handler.
-                                      */}
+                                  {link.megaMenu.map((item) => (
+                                    <div key={item.label}>
                                       <Link
                                         to={item.path}
                                         onClick={handleLinkClick}
                                         onMouseDown={handleLinkClick}
-                                        className="group block p-4 rounded-xl hover:bg-accent/5 border border-transparent hover:border-accent/20 transition-all duration-200"
+                                        className="group block p-4 rounded-xl hover:bg-accent/5 border border-transparent hover:border-accent/20 transition-colors duration-150"
                                       >
                                         <div className="flex items-start justify-between gap-3 mb-2">
                                           <h3 className="font-changa text-base font-bold text-primary group-hover:text-accent transition-colors">
                                             {item.label}
                                           </h3>
-                                          <ArrowLeft className="w-4 h-4 text-muted-foreground group-hover:text-accent group-hover:-translate-x-1 transition-all flex-shrink-0 mt-1" />
+                                          <ArrowLeft className="w-4 h-4 text-muted-foreground group-hover:text-accent transition-colors flex-shrink-0 mt-1" />
                                         </div>
                                         <p className="text-xs text-muted-foreground leading-relaxed">
                                           {item.desc}
                                         </p>
                                       </Link>
-                                    </motion.div>
+                                    </div>
                                   ))}
                                 </div>
                               </div>

@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect } from "react";
 import { motion } from "framer-motion";
 import HeroSection from "../components/home/HeroSection";
+import { LumaSpin } from "@/components/ui/luma-spin";
 
 // Lazy load below-the-fold sections for instant page load
 const NewsSection = lazy(() => import("../components/home/NewsSection"));
@@ -9,10 +10,10 @@ const ProcessSection = lazy(() => import("../components/home/ProcessSection"));
 const TestimonialsSection = lazy(() => import("../components/home/TestimonialsSection"));
 const CTAStrip = lazy(() => import("../components/home/CTAStrip"));
 
-// Enhanced loading placeholder with animation
+// Optimized loading placeholder with modern Luma spinner
 const SectionLoader = () => (
   <div className="w-full h-32 flex items-center justify-center">
-    <div className="w-6 h-6 border-2 border-accent/20 border-t-accent rounded-full animate-spin" />
+    <LumaSpin size="sm" />
   </div>
 );
 
