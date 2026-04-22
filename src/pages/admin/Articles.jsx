@@ -240,7 +240,7 @@ export default function Articles() {
                   <div className="flex items-center gap-2 mt-0.5">
                     <span className="text-[10px] text-gray-300">{new Date(a.created_at).toLocaleDateString('ar')}</span>
                     <span className={`text-[10px] font-semibold ${a.published ? "text-emerald-500" : "text-gray-300"}`}>
-                      {a.published ? "● منشور" : "○ مسودة"}
+                      {a.published ? "� � منشور" : "� � مسودة"}
                     </span>
                   </div>
                 </div>

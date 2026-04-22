@@ -644,27 +644,27 @@ export default function RegularizacionExcepcional() {
                 </h2>
                 <div className="space-y-3">
                   <div className="flex items-start gap-3 p-4 bg-red-500/10 border border-red-500/30 rounded-xl">
-                    <span className="text-red-500 text-lg flex-shrink-0">✗</span>
+                    <span className="text-red-500 text-lg flex-shrink-0">� </span>
                     <p className="text-sm text-white/70">وثيقة واحدة فقط للإقامة</p>
                   </div>
                   <div className="flex items-start gap-3 p-4 bg-red-500/10 border border-red-500/30 rounded-xl">
-                    <span className="text-red-500 text-lg flex-shrink-0">✗</span>
+                    <span className="text-red-500 text-lg flex-shrink-0">� </span>
                     <p className="text-sm text-white/70">صور قديمة أو غير واضحة</p>
                   </div>
                   <div className="flex items-start gap-3 p-4 bg-red-500/10 border border-red-500/30 rounded-xl">
-                    <span className="text-red-500 text-lg flex-shrink-0">✗</span>
+                    <span className="text-red-500 text-lg flex-shrink-0">� </span>
                     <p className="text-sm text-white/70">عدم دفع الرسوم في الوقت</p>
                   </div>
                   <div className="flex items-start gap-3 p-4 bg-red-500/10 border border-red-500/30 rounded-xl">
-                    <span className="text-red-500 text-lg flex-shrink-0">✗</span>
+                    <span className="text-red-500 text-lg flex-shrink-0">� </span>
                     <p className="text-sm text-white/70">شهادة عدم محكومية منتهية</p>
                   </div>
                   <div className="flex items-start gap-3 p-4 bg-red-500/10 border border-red-500/30 rounded-xl">
-                    <span className="text-red-500 text-lg flex-shrink-0">✗</span>
+                    <span className="text-red-500 text-lg flex-shrink-0">� </span>
                     <p className="text-sm text-white/70">طلب مكرر (يُلغى تلقائياً)</p>
                   </div>
                   <div className="flex items-start gap-3 p-4 bg-red-500/10 border border-red-500/30 rounded-xl">
-                    <span className="text-red-500 text-lg flex-shrink-0">✗</span>
+                    <span className="text-red-500 text-lg flex-shrink-0">� </span>
                     <p className="text-sm text-white/70">معلومات غير متطابقة</p>
                   </div>
                 </div>
