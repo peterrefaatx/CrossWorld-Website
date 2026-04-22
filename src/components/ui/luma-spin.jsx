@@ -22,18 +22,20 @@ export const LumaSpin = ({ size = "md", className = "" }) => {
       `}</style>
       <div className={`relative ${sizes[size]} aspect-square ${className}`}>
         <span 
-          className="absolute inset-0 rounded-md shadow-[inset_0_0_0_3px] shadow-accent" 
+          className="absolute rounded-lg bg-accent"
           style={{ 
             animation: 'loaderAnim 2.5s infinite ease-in-out',
-            willChange: 'inset'
+            willChange: 'inset',
+            inset: '0 35px 35px 0'
           }}
         />
         <span 
-          className="absolute inset-0 rounded-md shadow-[inset_0_0_0_3px] shadow-accent" 
+          className="absolute rounded-lg bg-accent"
           style={{ 
             animation: 'loaderAnim 2.5s infinite ease-in-out',
             animationDelay: '-1.25s',
-            willChange: 'inset'
+            willChange: 'inset',
+            inset: '0 35px 35px 0'
           }}
         />
       </div>
