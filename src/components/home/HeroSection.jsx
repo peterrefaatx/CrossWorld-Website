@@ -27,7 +27,7 @@ const trustSignalsData = {
 };
 
 function HeroSection() {
-  const [imageLoaded, setImageLoaded] = useState(false);
+  const [imageLoaded, setImageLoaded] = useState(true); // Start as true for immediate display
 
   // Memoize highlight text function
   const highlightText = useMemo(() => {
@@ -45,24 +45,10 @@ function HeroSection() {
     };
   }, []);
 
-  // Optimized image preload with priority hint
+  // Image is preloaded in index.html, no need for additional preload logic
   useEffect(() => {
-    const link = document.createElement('link');
-    link.rel = 'preload';
-    link.as = 'image';
-    link.href = '/images/headerhome.jpg';
-    link.fetchPriority = 'high';
-    document.head.appendChild(link);
-    
-    const img = new Image();
-    img.onload = () => setImageLoaded(true);
-    img.src = '/images/headerhome.jpg';
-    
-    return () => {
-      if (link.parentNode) {
-        link.parentNode.removeChild(link);
-      }
-    };
+    // Just set loaded to true immediately since preload is in HTML
+    setImageLoaded(true);
   }, []);
 
   return (
