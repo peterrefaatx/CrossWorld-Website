@@ -7,16 +7,6 @@ import SlideHero from "../components/ui/SlideHero";
 
 const slides = [
   {
-    image: "/images/slides/slide-1.jpeg",
-    title: 'إقامة<br><span class="text-accent">Digital Nomad</span>',
-    description: "اعمل من إسبانيا واستمتع بالحياة الأوروبية",
-    stats: [
-      { value: "3 سنوات", label: "صلاحية الإقامة" },
-      { value: "€2,850", label: "الحد الأدنى للدخل" },
-      { value: "29 دولة", label: "حرية التنقل" }
-    ]
-  },
-  {
     image: "/images/slides/slide-2.jpeg",
     title: 'ما هي إقامة<br><span class="text-accent">Digital Nomad</span>؟',
     bullets: [
