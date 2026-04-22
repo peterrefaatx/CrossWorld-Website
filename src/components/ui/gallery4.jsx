@@ -26,10 +26,10 @@ const CarouselItemMemo = memo(({ item }) => (
         />
         <div className="absolute inset-0 h-full bg-gradient-to-t from-black/90 via-black/50 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 flex flex-col items-end p-6 text-white md:p-8">
-          <div className="mb-2 pt-4 text-xl font-bold md:mb-3 md:pt-4 lg:pt-4 text-right font-changa">
+          <div className="mb-2 pt-4 text-xl font-bold md:mb-3 md:pt-4 lg:pt-4 text-right font-changa w-full">
             {item.title}
           </div>
-          <div className="mb-8 line-clamp-2 md:mb-12 lg:mb-9 text-right text-white/90">
+          <div className="mb-8 line-clamp-2 md:mb-12 lg:mb-9 text-right text-white/90 w-full">
             {item.description}
           </div>
           <div className="flex items-center text-sm font-medium text-accent">

@@ -2,8 +2,11 @@ import { Mail, Phone, MapPin, Facebook, Users } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer dir="rtl" className="bg-card/50 border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 py-12">
+    <footer dir="rtl" className="relative bg-gradient-to-b from-background via-card/30 to-slate-950 border-t border-white/5 overflow-hidden">
+      {/* Subtle ambient glow */}
+      <div className="absolute inset-0 bg-gradient-to-tr from-accent/5 via-transparent to-transparent pointer-events-none" />
+      
+      <div className="max-w-7xl mx-auto px-6 lg:px-12 py-12 relative z-10">
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8 text-center">
           
@@ -15,9 +18,9 @@ export default function Footer() {
                 <Mail className="w-4 h-4 text-accent" />
                 <span>Info.crossworldspain@gmail.com</span>
               </a>
-              <a href="tel:+34604811874" className="flex items-center justify-center gap-2 hover:text-accent transition-colors font-english">
-                <Phone className="w-4 h-4 text-accent" />
+              <a href="tel:+34604811874" className="flex items-center justify-center gap-2 hover:text-accent transition-colors font-english" dir="ltr">
                 <span>+34 604 811 874</span>
+                <Phone className="w-4 h-4 text-accent" />
               </a>
             </div>
           </div>
