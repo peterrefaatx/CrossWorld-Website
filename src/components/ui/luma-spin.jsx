@@ -6,9 +6,22 @@ export const LumaSpin = ({ size = "md", className = "" }) => {
   };
 
   return (
-    <div className={`relative ${sizes[size]} aspect-square ${className}`}>
-      <span className="absolute inset-0 rounded-[50px] animate-loaderAnim shadow-[inset_0_0_0_3px] shadow-accent" />
-      <span className="absolute inset-0 rounded-[50px] animate-loaderAnim [animation-delay:-1.25s] shadow-[inset_0_0_0_3px] shadow-accent" />
+    <div className={`relative ${sizes[size]} aspect-square ${className}`} style={{ willChange: 'auto' }}>
+      <span 
+        className="absolute inset-0 rounded-[50px] shadow-[inset_0_0_0_3px] shadow-accent" 
+        style={{ 
+          animation: 'loaderAnim 2.5s infinite ease-in-out',
+          willChange: 'inset'
+        }}
+      />
+      <span 
+        className="absolute inset-0 rounded-[50px] shadow-[inset_0_0_0_3px] shadow-accent" 
+        style={{ 
+          animation: 'loaderAnim 2.5s infinite ease-in-out',
+          animationDelay: '-1.25s',
+          willChange: 'inset'
+        }}
+      />
     </div>
   );
 };
