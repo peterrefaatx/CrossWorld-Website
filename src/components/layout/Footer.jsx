@@ -8,7 +8,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           
           {/* Contact Info */}
-          <div dir="ltr">
+          <div dir="ltr" className="text-right">
             <h4 className="text-sm font-bold text-white mb-4 uppercase tracking-wider">تواصل معنا</h4>
             <div className="space-y-3 text-sm text-white/70">
               <a href="mailto:Info.crossworldspain@gmail.com" className="block hover:text-accent transition-colors">
