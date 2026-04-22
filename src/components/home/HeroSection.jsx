@@ -14,13 +14,14 @@ const heroSettings = {
 // Memoize trust signals data
 const trustSignalsData = {
   users: [
-    { id: 1, image: "https://i.pravatar.cc/150?img=12" },
-    { id: 2, image: "https://i.pravatar.cc/150?img=5" },
-    { id: 3, image: "https://i.pravatar.cc/150?img=33" },
-    { id: 4, image: "https://i.pravatar.cc/150?img=9" },
+    { id: 1, image: "/images/trust-signals/algerian.JPG" },
+    { id: 2, image: "/images/trust-signals/egy girl 1.JPG" },
+    { id: 3, image: "/images/trust-signals/egy girl 2.JPG" },
+    { id: 4, image: "/images/trust-signals/qatarian man 1.JPG" },
+    { id: 5, image: "/images/trust-signals/saudi 1.JPG" },
   ],
   rating: 5,
-  totalUsers: "99+",
+  totalUsers: "50+",
   maxVisible: 4,
   size: 48,
   overlap: 14

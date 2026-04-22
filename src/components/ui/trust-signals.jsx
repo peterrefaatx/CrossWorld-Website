@@ -93,11 +93,11 @@ const TrustSignals = ({
         <div className="flex -space-x-3" style={{ direction: "ltr" }}>
           {/* Animated total users badge */}
           <motion.div
-            className="flex items-center justify-center bg-accent text-white font-bold rounded-full shadow-[0_0_15px_rgba(234,88,12,0.4)]"
+            className="flex items-center justify-center bg-gradient-to-br from-accent via-orange-600 to-orange-700 text-white font-bold rounded-full shadow-[0_0_15px_rgba(234,88,12,0.4)]"
             style={{
               width: size,
               height: size,
-              zIndex: 0,
+              zIndex: visibleAvatars.length + 1,
               fontSize: size * 0.32,
             }}
             initial={{ opacity: 0, scale: 0 }}
