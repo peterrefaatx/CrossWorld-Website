@@ -109,7 +109,7 @@ function NomadasDigitales() {
       <section className="relative pt-32 pb-16 lg:pt-48 lg:pb-24 overflow-hidden h-screen flex items-center">
         {/* Particle Background */}
         <ParticleBackground 
-          imageUrl="/services pic/Modern_digital_nomad_202604220537.jpeg" 
+          imageUrl="/images/Modern_digital_nomad_202604220537.jpeg" 
           intensity="medium"
         />
         

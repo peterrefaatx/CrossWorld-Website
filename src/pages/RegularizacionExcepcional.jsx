@@ -69,7 +69,7 @@ export default function RegularizacionExcepcional() {
       <section className="relative pt-32 pb-32 lg:pt-48 lg:pb-40 overflow-hidden h-screen flex items-center">
         {/* Particle Background */}
         <ParticleBackground 
-          imageUrl="/services pic/Diverse_group_of_202604220537.jpeg" 
+          imageUrl="/images/Diverse_group_of_202604220537.jpeg" 
           intensity="medium"
         />
         

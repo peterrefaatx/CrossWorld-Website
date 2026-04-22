@@ -61,7 +61,7 @@ export default function ArraigoSociolaboral() {
       <section className="relative pt-32 pb-32 lg:pt-48 lg:pb-40 overflow-hidden h-screen flex items-center">
         {/* Particle Background */}
         <ParticleBackground 
-          imageUrl="/services pic/Professional_diverse_workers_202604220537.jpeg" 
+          imageUrl="/images/Professional_diverse_workers_202604220537.jpeg" 
           intensity="medium"
         />
         

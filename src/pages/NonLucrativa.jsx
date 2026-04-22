@@ -108,7 +108,7 @@ function NonLucrativa() {
       <section className="relative pt-32 pb-16 lg:pt-48 lg:pb-24 overflow-hidden h-screen flex items-center">
         {/* Particle Background */}
         <ParticleBackground 
-          imageUrl="/services pic/Elegant_retired_couple_202604220537.jpeg" 
+          imageUrl="/images/Elegant_retired_couple_202604220537.jpeg" 
           intensity="medium"
         />
         
