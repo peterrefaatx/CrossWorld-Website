@@ -50,7 +50,7 @@ function ProcessSection() {
         <div className="text-center mb-20">
           <AnimatedH2 
             variant="zoom-blur"
-            className="font-changa text-4xl lg:text-5xl font-bold text-white mb-4 drop-shadow-md"
+            className="font-changa text-4xl lg:text-5xl font-bold text-white mb-4 drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
           >
             العملية خطوة بخطوة
           </AnimatedH2>

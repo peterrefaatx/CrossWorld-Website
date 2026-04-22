@@ -95,7 +95,7 @@ const Gallery4 = ({
             <AnimatedH2 
               variant="zoom-blur"
               delay={0.1}
-              className="text-2xl font-bold md:text-4xl lg:text-5xl font-changa leading-tight text-white drop-shadow-lg"
+              className="text-2xl font-bold md:text-4xl lg:text-5xl font-changa leading-tight text-white drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
             >
               {title}
             </AnimatedH2>

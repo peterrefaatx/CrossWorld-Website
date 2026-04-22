@@ -13,7 +13,7 @@ function CTAStrip({ title, highlight, buttonText = "احجز استشارتك ا
           <div className="max-w-2xl relative z-10">
             <AnimatedH2 
               variant="zoom-blur"
-              className="font-changa text-2xl lg:text-4xl font-bold text-white mb-4 leading-tight"
+              className="font-changa text-2xl lg:text-4xl font-bold text-white mb-4 leading-tight drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
             >
               {title}{" "}
               <span className="text-accent text-glow">{highlight}</span>

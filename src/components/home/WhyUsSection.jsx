@@ -58,7 +58,7 @@ function WhyUsSection() {
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
         {/* Section Header */}
         <div className="text-center mb-20">
-          <h2 className="font-changa text-4xl lg:text-5xl font-bold text-white mb-6 drop-shadow-sm">
+          <h2 className="font-changa text-4xl lg:text-5xl font-bold text-white mb-6 drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]">
             شريك <span className="text-accent text-glow">تثق به</span>
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto text-xl">

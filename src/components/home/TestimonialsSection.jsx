@@ -29,7 +29,7 @@ function TestimonialsSection() {
           </div>
           <AnimatedH2 
             variant="scale-bounce"
-            className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold tracking-tighter mt-5 font-changa text-white drop-shadow-lg"
+            className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold tracking-tighter mt-5 font-changa text-white drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
           >
             ماذا يقولون عنا
           </AnimatedH2>
