@@ -344,7 +344,7 @@ function Navbar() {
               {/* Mobile Menu Button */}
               <button
                 onClick={toggleMobile}
-                className="lg:hidden relative group min-w-[44px] min-h-[44px] flex items-center justify-center p-2 rounded-xl bg-card/80 backdrop-blur-md border border-border shadow-sm hover:bg-card transition-all"
+                className="lg:hidden relative group min-w-[44px] min-h-[44px] flex items-center justify-center p-2 transition-all"
                 aria-label={mobileOpen ? "إغلاق القائمة" : "فتح القائمة"}
               >
                 <motion.div
@@ -352,9 +352,9 @@ function Navbar() {
                   transition={{ duration: 0.3 }}
                 >
                   {mobileOpen ? (
-                    <X className="w-5 h-5 text-foreground" />
+                    <X className="w-6 h-6 text-foreground" />
                   ) : (
-                    <Menu className="w-5 h-5 text-foreground" />
+                    <Menu className="w-6 h-6 text-foreground" />
                   )}
                 </motion.div>
               </button>
@@ -400,15 +400,6 @@ function Navbar() {
                 >
                   <Logo size="default" linkTo={null} />
                 </motion.div>
-                <motion.button
-                  onClick={handleMobileClose}
-                  onMouseDown={handleMobileClose}
-                  className="p-2 rounded-xl bg-muted hover:bg-accent/10 text-foreground hover:text-accent transition-all"
-                  whileHover={{ scale: 1.1, rotate: 90 }}
-                  whileTap={{ scale: 0.9 }}
-                >
-                  <X className="w-5 h-5" />
-                </motion.button>
               </div>
 
               {/* Menu Items */}
