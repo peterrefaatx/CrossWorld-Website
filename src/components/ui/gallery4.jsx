@@ -1,26 +1,19 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { useEffect, useState, useCallback, memo } from "react";
+import { useEffect, useState, useCallback, memo, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { AnimatedH2 } from "@/components/ui/animated-title";
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel";
 
-// Ultra-fast memoized carousel item to prevent unnecessary re-renders
+// Ultra-fast memoized carousel item without animations
 const CarouselItemMemo = memo(({ item }) => (
   <CarouselItem className="pl-2 sm:pl-4 basis-[90%] sm:basis-1/2 lg:basis-1/3 xl:basis-1/4">
-    <motion.a 
+    <a 
       href={item.href} 
       className="group block rounded-xl"
-      initial={{ opacity: 0, y: 15 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.4, ease: "easeOut" }}
-      whileHover={{ y: -3 }}
     >
       <div className="group relative h-full min-h-[27rem] max-w-full overflow-hidden rounded-xl">
         <img
@@ -49,7 +42,7 @@ const CarouselItemMemo = memo(({ item }) => (
           </div>
         </div>
       </div>
-    </motion.a>
+    </a>
   </CarouselItem>
 ));
 
@@ -89,23 +82,11 @@ const Gallery4 = ({
     carouselApi?.scrollTo(index);
   }, [carouselApi]);
 
-  // Animation refs and states
-  const headerRef = useRef(null);
-  const isHeaderInView = useInView(headerRef, { 
-    once: true, 
-    threshold: 0.3,
-    margin: "-50px 0px"
-  });
-
   return (
     <section className="py-32" dir="rtl">
       <div className="container mx-auto px-4">
-        <motion.div 
-          ref={headerRef}
+        <div 
           className="mb-8 flex flex-col items-center justify-center text-center md:mb-14 lg:mb-16"
-          initial={{ opacity: 0, y: 15 }}
-          animate={isHeaderInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
-          transition={{ duration: 0.4, ease: "easeOut" }}
         >
           <div className="flex flex-col gap-4 max-w-3xl w-full px-4">
             <AnimatedH2 
@@ -115,24 +96,17 @@ const Gallery4 = ({
             >
               {title}
             </AnimatedH2>
-            <motion.p 
+            <p 
               className="text-muted-foreground text-base md:text-lg leading-relaxed text-white/80"
-              initial={{ opacity: 0, y: 10 }}
-              animate={isHeaderInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
-              transition={{ duration: 0.4, delay: 0.1, ease: "easeOut" }}
             >
               {description}
-            </motion.p>
+            </p>
           </div>
-        </motion.div>
+        </div>
       </div>
 
       <div className="w-full px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isHeaderInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.4, delay: 0.2, ease: "easeOut" }}
-        >
+        <div>
           <Carousel
             setApi={setCarouselApi}
             opts={{
@@ -153,11 +127,8 @@ const Gallery4 = ({
             </CarouselContent>
           </Carousel>
 
-          <motion.div 
+          <div 
             className="mt-8 flex justify-center gap-2"
-            initial={{ opacity: 0 }}
-            animate={isHeaderInView ? { opacity: 1 } : { opacity: 0 }}
-            transition={{ duration: 0.3, delay: 0.3 }}
           >
             {items.map((_, index) => (
               <button
@@ -169,8 +140,8 @@ const Gallery4 = ({
                 aria-label={`الانتقال إلى الشريحة ${index + 1}`}
               />
             ))}
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
       </div>
     </section>
   );
