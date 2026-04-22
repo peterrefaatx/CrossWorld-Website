@@ -190,16 +190,8 @@ function HeroSection() {
                 whileTap={{ scale: 0.98 }}
                 className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-lg font-bold text-white bg-card/80 backdrop-blur-sm rounded-xl border-2 border-white/30 hover:border-white/50 shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_30px_rgba(255,255,255,0.2)] cursor-pointer z-10 transition-all duration-200 [-webkit-tap-highlight-color:transparent] [touch-action:manipulation] isolate"
               >
-                <span className="relative flex items-center gap-2">
+                <span className="relative">
                   استعرض خدماتنا
-                  <svg 
-                    className="w-5 h-5 transition-transform group-hover:rotate-45 group-hover:scale-105" 
-                    fill="none" 
-                    viewBox="0 0 24 24" 
-                    stroke="currentColor"
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                  </svg>
                 </span>
               </motion.button>
             </motion.div>
