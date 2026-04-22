@@ -152,7 +152,7 @@ function HeroSection() {
 
             {/* Fast CTA Buttons */}
             <motion.div
-              className="flex flex-col sm:flex-row items-center justify-center gap-6 mb-16"
+              className="flex flex-col-reverse sm:flex-row items-center justify-center gap-6 mb-16"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1.1, duration: 0.5 }}
