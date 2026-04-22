@@ -11,13 +11,18 @@ export default function Footer() {
           <div dir="ltr" className="text-right">
             <h4 className="text-sm font-bold text-white mb-4 uppercase tracking-wider">تواصل معنا</h4>
             <div className="space-y-3 text-sm text-white/70">
-              <a href="mailto:Info.crossworldspain@gmail.com" className="block hover:text-accent transition-colors">
-                Info.crossworldspain@gmail.com
+              <a href="mailto:Info.crossworldspain@gmail.com" className="flex items-center justify-end gap-2 hover:text-accent transition-colors">
+                <span>Info.crossworldspain@gmail.com</span>
+                <Mail className="w-4 h-4 text-accent" />
               </a>
-              <a href="tel:+34604811874" className="block hover:text-accent transition-colors font-english">
-                +34 604 811 874
+              <a href="tel:+34604811874" className="flex items-center justify-end gap-2 hover:text-accent transition-colors font-english">
+                <span>+34 604 811 874</span>
+                <Phone className="w-4 h-4 text-accent" />
               </a>
-              <p>Madrid, España</p>
+              <p className="flex items-center justify-end gap-2">
+                <span>Madrid, España</span>
+                <MapPin className="w-4 h-4 text-accent" />
+              </p>
             </div>
           </div>
 
