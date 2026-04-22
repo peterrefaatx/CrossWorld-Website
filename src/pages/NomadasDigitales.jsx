@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { memo, useMemo } from "react";
+import { memo, useMemo, useEffect } from "react";
 import ScrollReveal from "../components/ui/ScrollReveal";
 import CTAStrip from "../components/home/CTAStrip";
 import { AlertTriangle } from "lucide-react";
@@ -87,6 +87,10 @@ const Sidebar = memo(() => (
 Sidebar.displayName = 'Sidebar';
 
 function NomadasDigitales() {
+  useEffect(() => {
+    document.title = "CrossWorld | Digital Nomad Visa";
+  }, []);
+
   // Memoize the quick facts table to prevent re-renders
   const quickFactsTable = useMemo(() => (
     <div className="rounded-2xl border border-white/10 overflow-hidden">

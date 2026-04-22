@@ -12,6 +12,13 @@ export default function Article() {
     // Find article from static data
     const found = articles.find(a => a.id === parseInt(id));
     setArticle(found);
+    
+    // Set page title
+    if (found) {
+      document.title = `CrossWorld | ${found.title}`;
+    } else {
+      document.title = "CrossWorld | Article Not Found";
+    }
   }, [id]);
 
   if (!article) {

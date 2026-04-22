@@ -103,26 +103,38 @@ function HeroSection() {
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 0.5 }}
           >
-            {/* Ultra-fast Animated Title */}
+            {/* Enhanced Text Reveal Animation */}
             <motion.h1 
-              className="font-changa text-5xl sm:text-6xl lg:text-7xl font-extrabold text-white mb-12 leading-[1.2]"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
+              className="font-changa text-5xl sm:text-6xl lg:text-7xl font-extrabold text-white mb-12 leading-[1.2] overflow-hidden"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
             >
               <motion.span 
                 className="block mb-2 sm:mb-4 lg:mb-6"
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5, delay: 0.4 }}
+                initial={{ opacity: 0, y: 50, rotateX: -90 }}
+                animate={{ opacity: 1, y: 0, rotateX: 0 }}
+                transition={{ 
+                  duration: 0.8, 
+                  delay: 0.3,
+                  type: "spring",
+                  stiffness: 100
+                }}
+                style={{ transformOrigin: "bottom" }}
               >
                 شريكك القانوني
               </motion.span>
               <motion.span 
                 className="block"
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5, delay: 0.5 }}
+                initial={{ opacity: 0, y: 50, rotateX: -90 }}
+                animate={{ opacity: 1, y: 0, rotateX: 0 }}
+                transition={{ 
+                  duration: 0.8, 
+                  delay: 0.5,
+                  type: "spring",
+                  stiffness: 100
+                }}
+                style={{ transformOrigin: "bottom" }}
               >
                 للإقامة في <span className="text-accent">إسبانيا</span>
               </motion.span>

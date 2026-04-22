@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { memo, useMemo } from "react";
+import { memo, useMemo, useEffect } from "react";
 import ScrollReveal from "../components/ui/ScrollReveal";
 import CTAStrip from "../components/home/CTAStrip";
 import { AlertTriangle } from "lucide-react";
@@ -51,6 +51,10 @@ const tocItems = [
 ];
 
 export default function ArraigoSegundaOportunidad() {
+  useEffect(() => {
+    document.title = "CrossWorld | Arraigo Segunda Oportunidad";
+  }, []);
+
   return (
     <div dir="rtl" className="bg-background">
       {/* Hero Section */}

@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { motion } from "framer-motion";
 import HeroSection from "../components/home/HeroSection";
 
@@ -17,6 +17,10 @@ const SectionLoader = () => (
 );
 
 export default function Home() {
+  useEffect(() => {
+    document.title = "CrossWorld";
+  }, []);
+
   return (
     <div>
       {/* Hero loads immediately - critical above-the-fold content */}

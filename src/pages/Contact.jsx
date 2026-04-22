@@ -83,6 +83,10 @@ function Contact() {
   const [errors, setErrors] = useState({});
   const [serviceDropdownOpen, setServiceDropdownOpen] = useState(false);
 
+  useEffect(() => {
+    document.title = "CrossWorld | Contact Us";
+  }, []);
+
   const validateEmail = useCallback((email) => {
     return VALIDATION.email.pattern.test(email);
   }, []);

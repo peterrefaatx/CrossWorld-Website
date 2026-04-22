@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { memo } from "react";
+import { memo, useEffect } from "react";
 import ScrollReveal from "../components/ui/ScrollReveal";
 import { CheckCircle, Shield, Users, Clock } from "lucide-react";
 
@@ -158,6 +158,10 @@ const ValuesSection = memo(() => (
 ValuesSection.displayName = 'ValuesSection';
 
 function About() {
+  useEffect(() => {
+    document.title = "CrossWorld | About Us";
+  }, []);
+
   return (
     <div dir="rtl" className="bg-background">
       <HeroSection />
