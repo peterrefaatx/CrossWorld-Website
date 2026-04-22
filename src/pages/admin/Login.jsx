@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/lib/AuthContext';
 import { LogIn } from 'lucide-react';
-import { LumaSpin } from '@/components/ui/luma-spin';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -77,7 +76,7 @@ export default function Login() {
               className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-[#e67e22] text-white font-semibold rounded-xl hover:bg-[#d35400] transition disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? (
-                <LumaSpin size="sm" />
+                <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
               ) : (
                 <>
                   <LogIn className="w-4 h-4" />

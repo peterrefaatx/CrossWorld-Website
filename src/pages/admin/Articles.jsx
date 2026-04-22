@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { api } from "@/api/apiClient";
 import { Plus, Pencil, Trash2, Eye, EyeOff, Newspaper, ChevronLeft } from "lucide-react";
 import { toast } from "sonner";
-import { LumaSpin } from "@/components/ui/luma-spin";
 
 export default function Articles() {
   const [articles, setArticles] = useState([]);
@@ -174,7 +173,7 @@ export default function Articles() {
                   >
                     {uploading ? (
                       <>
-                        <LumaSpin size="sm" />
+                        <div className="w-4 h-4 border-2 border-gray-300 border-t-[#e67e22] rounded-full animate-spin" />
                         <span className="mr-2">جاري الرفع...</span>
                       </>
                     ) : (

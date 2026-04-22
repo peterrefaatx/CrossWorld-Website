@@ -3,13 +3,11 @@ import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import { Suspense, lazy } from 'react';
-import { flushSync } from 'react-dom';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import ScrollToTop from './components/ScrollToTop';
 import Layout from './components/layout/Layout';
-import { LumaSpin } from '@/components/ui/luma-spin';
 
 // Lazy load pages for better performance
 const Home = lazy(() => import('./pages/Home'));
@@ -41,12 +39,12 @@ const NavbarFriendlySuspense = ({ children, fallback }) => {
   );
 };
 
-// Optimized loading component with modern Luma spinner
+// Optimized loading component with simple spinner
 const PageLoader = () => {
   return (
     <div className="fixed inset-0 flex items-center justify-center bg-background z-30">
-      <div className="flex flex-col items-center gap-4">
-        <LumaSpin size="md" />
+      <div className="flex flex-col items-center gap-3">
+        <div className="w-8 h-8 border-3 border-accent/20 border-t-accent rounded-full animate-spin"></div>
         <p className="text-sm text-muted-foreground animate-pulse">جاري التحميل...</p>
       </div>
     </div>
