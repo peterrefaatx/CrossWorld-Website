@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useEffect } from "react";
 import ScrollReveal from "../components/ui/ScrollReveal";
@@ -19,6 +20,21 @@ const quickFacts = [
   { label: "تاريخ الدخول", value: "قبل 31 ديسمبر 2025" },
   { label: "العمل", value: "مسموح" },
   { label: "فترة التقديم", value: "16 أبريل - 30 يونيو 2026" },
+];
+
+const tocItems = [
+  { id: "what-is", label: "ما هي التسوية الاستثنائية؟" },
+  { id: "benefits", label: "المميزات" },
+  { id: "facts", label: "نظرة سريعة" },
+  { id: "eligibility", label: "الشروط الكاملة" },
+  { id: "documents", label: "الوثائق المطلوبة" },
+  { id: "proofs", label: "إثباتات الإقامة" },
+  { id: "steps", label: "خطوات التقديم" },
+  { id: "timeline", label: "الجدول الزمني" },
+  { id: "benefits-after", label: "المزايا بعد الموافقة" },
+  { id: "mistakes", label: "الأخطاء الشائعة" },
+  { id: "updates", label: "آخر التحديثات" },
+  { id: "faq", label: "الأسئلة الشائعة" },
 ];
 
 export default function RegularizacionExcepcional() {
@@ -87,7 +103,9 @@ export default function RegularizacionExcepcional() {
       <section className="py-24 lg:py-32 bg-gradient-to-b from-card/30 via-card to-background/80 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-accent/5 via-transparent to-background/20 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="min-w-0 space-y-12">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-12">
+            {/* Content */}
+            <div className="min-w-0 space-y-12">
             {/* What is */}
             <ScrollReveal>
               <div id="what-is">
@@ -761,6 +779,53 @@ export default function RegularizacionExcepcional() {
                 </div>
               </div>
             </ScrollReveal>
+            </div>
+
+            {/* Sidebar */}
+            <aside className="space-y-5 lg:sticky lg:top-24 self-start hidden lg:block">
+              {/* CTA Card */}
+              <div className="glass-card rounded-3xl p-8 shadow-2xl relative overflow-hidden border border-accent/20">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-accent/20 rounded-full blur-2xl flex-shrink-0 pointer-events-none" />
+                <h3 className="font-changa text-base font-bold text-white mb-3 pb-3 border-b border-white/10">احجز استشارتك</h3>
+                <p className="text-sm text-white/60 leading-relaxed mb-5">فريقنا جاهز لمراجعة ملفك وتحديد فرص نجاحك مجاناً.</p>
+                <Link to="/contact" className="block w-full text-center py-3 bg-accent text-white text-sm font-semibold rounded-xl hover:bg-accent/90 transition mb-2">
+                  استشارة مجانية ←
+                </Link>
+                <a href="https://wa.me/34604811874" target="_blank" rel="noopener noreferrer" className="block w-full text-center py-3 bg-white/10 border border-white/20 text-white text-sm font-semibold rounded-xl hover:bg-white/15 transition">
+                  واتساب مباشر
+                </a>
+              </div>
+
+              {/* TOC */}
+              <div className="glass-card rounded-2xl p-6 border border-white/10">
+                <h3 className="font-changa text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent">محتويات الصفحة</h3>
+                <ul className="space-y-1">
+                  {tocItems.map((item) => (
+                    <li key={item.id}>
+                      <a href={`#${item.id}`} className="flex items-center gap-2.5 px-3 py-2 text-xs text-white/60 hover:text-accent hover:bg-accent/5 rounded-lg transition">
+                        <span className="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" />
+                        {item.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Contact Mini */}
+              <div className="glass-card rounded-2xl p-6 border border-white/10">
+                <h3 className="font-changa text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent">تواصل معنا</h3>
+                <div className="space-y-3">
+                  <div>
+                    <div className="text-[9px] font-bold uppercase text-accent mb-1">Whatsapp</div>
+                    <div className="text-xs font-semibold text-white text-right" dir="ltr">+34 604 811 874</div>
+                  </div>
+                  <div>
+                    <div className="text-[9px] font-bold uppercase text-accent mb-1">Email</div>
+                    <div className="text-[11px] font-semibold text-white text-right" dir="ltr">Info.crossworldspain@gmail.com</div>
+                  </div>
+                </div>
+              </div>
+            </aside>
           </div>
         </div>
       </section>
