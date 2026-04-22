@@ -10,11 +10,11 @@ export default function Footer() {
           {/* Contact Info */}
           <div>
             <h4 className="text-sm font-bold text-white mb-4 uppercase tracking-wider">تواصل معنا</h4>
-            <div className="space-y-3 text-sm text-white/70">
+            <div className="space-y-3 text-sm text-white/70" dir="ltr">
               <a href="mailto:Info.crossworldspain@gmail.com" className="block hover:text-accent transition-colors">
                 Info.crossworldspain@gmail.com
               </a>
-              <a href="tel:+34604811874" className="block hover:text-accent transition-colors font-english" dir="ltr">
+              <a href="tel:+34604811874" className="block hover:text-accent transition-colors font-english">
                 +34 604 811 874
               </a>
               <p>Madrid, España</p>
