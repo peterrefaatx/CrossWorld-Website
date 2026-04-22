@@ -9,7 +9,7 @@ const navLinks = [
   { label: "الرئيسية", path: "/" },
   { label: "من نحن", path: "/about" },
   {
-    label: "خدماتنا",
+    label: "الإقامات",
     megaMenu: [
       {
         label: "إقامة Digital Nomad",
