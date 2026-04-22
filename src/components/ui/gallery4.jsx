@@ -57,6 +57,7 @@ const Gallery4 = ({
   const [canScrollPrev, setCanScrollPrev] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [scrollSnaps, setScrollSnaps] = useState([]);
 
   // Memoized update function to prevent recreation
   const updateSelection = useCallback(() => {
@@ -69,8 +70,14 @@ const Gallery4 = ({
   useEffect(() => {
     if (!carouselApi) return;
 
+    // Get the actual scroll snap points (pages)
+    setScrollSnaps(carouselApi.scrollSnapList());
     updateSelection();
     carouselApi.on("select", updateSelection);
+    carouselApi.on("reInit", () => {
+      setScrollSnaps(carouselApi.scrollSnapList());
+      updateSelection();
+    });
 
     return () => {
       carouselApi.off("select", updateSelection);
@@ -130,7 +137,7 @@ const Gallery4 = ({
           <div 
             className="mt-8 flex justify-center gap-2"
           >
-            {items.map((_, index) => (
+            {scrollSnaps.map((_, index) => (
               <button
                 key={index}
                 className={`h-2 w-2 rounded-full transition-all duration-300 cursor-pointer hover:scale-125 ${

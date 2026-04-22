@@ -105,7 +105,7 @@ function HeroSection() {
           >
             {/* Enhanced Text Reveal Animation */}
             <motion.h1 
-              className="font-changa text-5xl sm:text-6xl lg:text-7xl font-extrabold text-white mb-10 leading-[1.3]"
+              className="font-cairo text-5xl sm:text-6xl lg:text-7xl font-extrabold text-white mb-10 leading-[1.3]"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.2 }}
@@ -153,9 +153,9 @@ function HeroSection() {
             {/* Fast CTA Buttons */}
             <motion.div
               className="flex flex-col sm:flex-row items-center justify-center gap-6 mb-16"
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.9, duration: 0.5 }}
+              transition={{ delay: 1.1, duration: 0.5 }}
             >
               {/* Primary CTA Button with Simplified Animation */}
               <motion.a
@@ -165,24 +165,13 @@ function HeroSection() {
                   y: -2
                 }}
                 whileTap={{ scale: 0.98 }}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 1.1, duration: 0.4, type: "spring" }}
                 className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-lg font-bold text-white bg-gradient-to-r from-accent via-orange-600 to-accent bg-[length:200%_100%] bg-[position:0%_0] rounded-xl shadow-[0_0_30px_rgba(234,88,12,0.3)] hover:shadow-[0_0_40px_rgba(234,88,12,0.5)] transition-all duration-200 hover:bg-[position:100%_0] overflow-hidden"
               >
                 <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-500" />
-                <motion.span 
-                  className="relative flex items-center gap-2"
-                  whileHover={{ x: -1 }}
-                >
+                <span className="relative flex items-center gap-2">
                   ابدأ رحلتك معنا
-                  <motion.div
-                    whileHover={{ x: -2 }}
-                    transition={{ type: "spring", stiffness: 400 }}
-                  >
-                    <ArrowLeft className="w-5 h-5" />
-                  </motion.div>
-                </motion.span>
+                  <ArrowLeft className="w-5 h-5 transition-transform group-hover:-translate-x-1" />
+                </span>
               </motion.a>
               
               {/* Secondary Button with Simplified Glass Effect */}
@@ -199,9 +188,6 @@ function HeroSection() {
                   y: -2
                 }}
                 whileTap={{ scale: 0.98 }}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 1.3, duration: 0.4, type: "spring" }}
                 style={{ 
                   backgroundColor: 'rgba(1, 20, 32, 0.8)',
                   WebkitTapHighlightColor: 'transparent',
@@ -211,22 +197,17 @@ function HeroSection() {
                 }}
                 className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-lg font-bold text-white backdrop-blur-sm rounded-xl border-2 border-white/30 hover:border-white/50 shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_30px_rgba(255,255,255,0.2)] cursor-pointer z-10 transition-all duration-200"
               >
-                <motion.span 
-                  className="relative flex items-center gap-2"
-                  whileHover={{ x: 1 }}
-                >
+                <span className="relative flex items-center gap-2">
                   استعرض خدماتنا
-                  <motion.svg 
-                    className="w-5 h-5" 
+                  <svg 
+                    className="w-5 h-5 transition-transform group-hover:rotate-45 group-hover:scale-105" 
                     fill="none" 
                     viewBox="0 0 24 24" 
                     stroke="currentColor"
-                    whileHover={{ rotate: 45, scale: 1.05 }}
-                    transition={{ type: "spring", stiffness: 400 }}
                   >
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                  </motion.svg>
-                </motion.span>
+                  </svg>
+                </span>
               </motion.button>
             </motion.div>
             

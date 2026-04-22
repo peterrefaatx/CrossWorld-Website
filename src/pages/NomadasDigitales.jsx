@@ -1,10 +1,76 @@
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
 import { memo, useMemo, useEffect } from "react";
 import ScrollReveal from "../components/ui/ScrollReveal";
 import CTAStrip from "../components/home/CTAStrip";
 import { AlertTriangle } from "lucide-react";
-import ParticleBackground from "../components/ui/ParticleBackground";
+import SlideHero from "../components/ui/SlideHero";
+
+const slides = [
+  {
+    image: "/images/slides/slide-1.jpeg",
+    title: 'إقامة<br><span class="text-accent">Digital Nomad</span>',
+    description: "اعمل من إسبانيا واستمتع بالحياة الأوروبية",
+    stats: [
+      { value: "3 سنوات", label: "صلاحية الإقامة" },
+      { value: "€2,850", label: "الحد الأدنى للدخل" },
+      { value: "29 دولة", label: "حرية التنقل" }
+    ]
+  },
+  {
+    image: "/images/slides/slide-2.jpeg",
+    title: 'ما هي إقامة<br><span class="text-accent">Digital Nomad</span>؟',
+    bullets: [
+      "إقامة قانونية تصل إلى 3 سنوات",
+      "العمل عن بُعد لصالح شركات خارج إسبانيا",
+      "حرية التنقل في منطقة الشنغن",
+      "إمكانية إضافة أفراد العائلة"
+    ]
+  },
+  {
+    image: "/images/slides/slide-3.png",
+    title: 'الحد الأدنى<br><span class="text-accent">للدخل الشهري</span>',
+    bullets: [
+      "€2,850 شهرياً للمتقدم الرئيسي",
+      "€3,889 شهرياً مع الزوج/الشريك",
+      "+€356 شهرياً لكل طفل إضافي",
+      "إثبات دخل ثابت ومستمر"
+    ]
+  },
+  {
+    image: "/images/slides/slide-4.png",
+    title: 'المتطلبات<br><span class="text-accent">الأساسية</span>',
+    bullets: [
+      "شهادة جامعية أو 3 سنوات خبرة",
+      "عقد عمل أو عملاء خارج إسبانيا",
+      "تأمين صحي ساري المفعول",
+      "سجل جنائي نظيف"
+    ]
+  },
+  {
+    image: "/images/slides/slide-5.png",
+    title: 'طريقتان<br><span class="text-accent">للحصول على الإقامة</span>',
+    sections: [
+      {
+        label: "عبر القنصلية",
+        text: "إقامة سنة واحدة - التقديم من بلدك"
+      },
+      {
+        label: "من داخل إسبانيا",
+        text: "إقامة 3 سنوات - معالجة أسرع (20 يوم عمل)"
+      }
+    ]
+  },
+  {
+    image: "/images/slides/slide-6.png",
+    title: 'قانون بيكهام<br><span class="text-accent">ضريبة ثابتة 24%</span>',
+    description: "بدلاً من الشرائح التصاعدية، استفد من ضريبة ثابتة 24% لمدة 6 سنوات مع إعفاء من ضريبة الثروة."
+  },
+  {
+    image: "/images/slides/slide-7.png",
+    title: 'ابدأ رحلتك<br><span class="text-accent">معنا اليوم</span>',
+    description: "نساعدك في تقييم ملفك، تجهيز المستندات، ومتابعة طلبك حتى الموافقة النهائية."
+  }
+];
 
 const heroStats = [
   { value: "3 سنوات", label: "صلاحية الإقامة" },
@@ -105,60 +171,8 @@ function NomadasDigitales() {
   ), []);
   return (
     <div dir="rtl" className="bg-background">
-      {/* Hero Section */}
-      <section className="relative pt-32 pb-16 lg:pt-48 lg:pb-24 overflow-hidden h-screen flex items-center">
-        {/* Particle Background */}
-        <ParticleBackground 
-          imageUrl="/images/Modern_digital_nomad_202604220537.jpeg" 
-          intensity="medium"
-        />
-        
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10 w-full">
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }} 
-            animate={{ opacity: 1, y: 0 }} 
-            transition={{ duration: 0.8, ease: "easeOut" }}
-          >
-            <motion.h1 
-              className="font-changa text-6xl sm:text-7xl lg:text-8xl xl:text-9xl font-extrabold text-white mb-8 drop-shadow-lg text-center"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-            >
-              إقامة <br className="mb-4" />
-              <span className="text-accent inline-block mt-6">Digital Nomad</span>
-            </motion.h1>
-            
-            <motion.div 
-              className="flex flex-col lg:grid lg:grid-cols-3 gap-6 lg:gap-12 mt-8 pt-6 border-t border-white/20"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-            >
-              {heroStats.map((s, i) => (
-                <motion.div 
-                  key={i}
-                  className="text-center"
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.6, delay: 0.5 + i * 0.1 }}
-                  whileHover={{ scale: 1.05 }}
-                >
-                  <motion.div 
-                    className="font-tajawal text-2xl lg:text-3xl font-bold text-accent drop-shadow-[0_0_20px_rgba(234,88,12,0.6)] mb-2"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 1, delay: 0.6 + i * 0.1 }}
-                  >
-                    {s.value}
-                  </motion.div>
-                  <div className="text-xs lg:text-sm font-tajawal font-medium text-white leading-tight">{s.label}</div>
-                </motion.div>
-              ))}
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
+      {/* Slide Hero */}
+      <SlideHero slides={slides} autoPlayDuration={7000} />
 
       {/* Content Section */}
       <section className="py-24 lg:py-32 bg-gradient-to-b from-card/30 via-card to-background/80 relative overflow-hidden">
