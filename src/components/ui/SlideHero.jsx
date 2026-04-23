@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import ParticleBackground from "./ParticleBackground";
 
 function SlideHero({ slides = [], autoPlayDuration = 7000 }) {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -86,24 +87,16 @@ function SlideHero({ slides = [], autoPlayDuration = 7000 }) {
           transition={{ duration: 1 }}
           className="absolute inset-0"
         >
-          {/* Background Image with optimized loading */}
-          <div 
-            className="absolute inset-0 bg-cover bg-center transition-opacity duration-300"
-            style={{ 
-              backgroundImage: `url(${slide.image})`,
-              opacity: imagesLoaded[currentSlide] ? 1 : 0
-            }}
+          {/* Particle Background */}
+          <ParticleBackground 
+            imageUrl={slide.image}
+            intensity="medium"
           />
           
           {/* Loading placeholder */}
           {!imagesLoaded[currentSlide] && (
-            <div className="absolute inset-0 bg-background/90 animate-pulse" />
+            <div className="absolute inset-0 bg-background/90 animate-pulse z-10" />
           )}
-          
-          {/* Overlay */}
-          <div className="absolute inset-0 bg-background/80" />
-          <div className="absolute inset-0 bg-radial-glow opacity-80" />
-          <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] bg-[length:32px_32px] opacity-[0.03]" />
 
           {/* Content */}
           <div className={`relative z-20 h-full flex items-center justify-center px-4 sm:px-6 lg:px-12 ${isHeroSlide ? 'py-32 sm:py-48' : 'py-20 sm:py-24 lg:py-32'}`}>
@@ -176,7 +169,7 @@ function SlideHero({ slides = [], autoPlayDuration = 7000 }) {
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.6, duration: 0.6 }}
-                    className={`${isHeroSlide ? 'mt-8 sm:mt-12 pt-6 border-t border-white/20' : 'mt-8 sm:mt-12'} grid ${isHeroSlide ? `grid-cols-${slide.stats.length}` : 'grid-cols-1 sm:grid-cols-3'} gap-6 ${isHeroSlide ? 'sm:gap-12' : 'sm:gap-8'} ${isHeroSlide ? '' : 'max-w-4xl mx-auto'}`}
+                    className={`${isHeroSlide ? 'mt-8 sm:mt-12 pt-6 border-t border-white/20' : 'mt-8 sm:mt-12'} grid ${isHeroSlide ? 'grid-cols-4 gap-6 sm:gap-12' : 'grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 max-w-4xl mx-auto'}`}
                   >
                     {slide.stats.map((stat, i) => (
                       <motion.div
