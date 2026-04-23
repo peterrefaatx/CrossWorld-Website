@@ -106,7 +106,7 @@ function SlideHero({ slides = [], autoPlayDuration = 7000 }) {
                   initial={{ opacity: 0, y: 30, filter: "blur(10px)" }}
                   animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                   transition={{ delay: 0.3, duration: 0.8, ease: [0.25, 0.4, 0.25, 1] }}
-                  className={`font-cairo ${isHeroSlide ? 'text-6xl sm:text-7xl lg:text-8xl xl:text-9xl' : 'text-3xl sm:text-5xl lg:text-7xl xl:text-8xl'} font-extrabold text-white mb-6 sm:mb-8 drop-shadow-2xl`}
+                  className={`font-cairo ${isHeroSlide ? 'text-6xl sm:text-7xl lg:text-8xl xl:text-9xl' : 'text-5xl sm:text-5xl lg:text-7xl xl:text-8xl'} font-extrabold text-white mb-6 sm:mb-8 drop-shadow-2xl`}
                   style={{ lineHeight: '1.3' }}
                   dangerouslySetInnerHTML={{ __html: slide.title }}
                 />
@@ -116,7 +116,7 @@ function SlideHero({ slides = [], autoPlayDuration = 7000 }) {
                     initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
                     animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                     transition={{ delay: 0.5, duration: 0.6, ease: [0.25, 0.4, 0.25, 1] }}
-                    className="text-base sm:text-lg lg:text-2xl text-white/80 leading-relaxed max-w-3xl mx-auto"
+                    className="text-xl sm:text-lg lg:text-2xl text-white/80 leading-relaxed max-w-3xl mx-auto"
                   >
                     {slide.description}
                   </motion.p>
@@ -134,7 +134,7 @@ function SlideHero({ slides = [], autoPlayDuration = 7000 }) {
                           className="flex items-start gap-3 sm:gap-4 text-right"
                         >
                           <div className="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-accent mt-2 sm:mt-2.5 flex-shrink-0 shadow-[0_0_12px_rgba(234,88,12,0.8)]" />
-                          <div className="text-sm sm:text-lg lg:text-xl text-white font-medium leading-relaxed drop-shadow-lg">
+                          <div className="text-lg sm:text-lg lg:text-xl text-white font-medium leading-relaxed drop-shadow-lg">
                             {bullet}
                           </div>
                         </motion.div>
@@ -153,10 +153,10 @@ function SlideHero({ slides = [], autoPlayDuration = 7000 }) {
                         transition={{ delay: 0.6 + i * 0.2, duration: 0.6 }}
                         className="text-center"
                       >
-                        <div className="text-xs sm:text-sm font-bold uppercase tracking-widest text-accent mb-3 sm:mb-4 drop-shadow-[0_0_10px_rgba(234,88,12,0.6)]">
+                        <div className="text-sm sm:text-sm font-bold uppercase tracking-widest text-accent mb-3 sm:mb-4 drop-shadow-[0_0_10px_rgba(234,88,12,0.6)]">
                           {section.label}
                         </div>
-                        <div className="text-base sm:text-lg lg:text-xl text-white font-medium leading-relaxed drop-shadow-lg">
+                        <div className="text-lg sm:text-lg lg:text-xl text-white font-medium leading-relaxed drop-shadow-lg">
                           {section.text}
                         </div>
                       </motion.div>
@@ -169,7 +169,7 @@ function SlideHero({ slides = [], autoPlayDuration = 7000 }) {
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.6, duration: 0.6 }}
-                    className={`${isHeroSlide ? 'mt-8 sm:mt-12 pt-6 border-t border-white/20' : 'mt-8 sm:mt-12'} grid ${isHeroSlide ? 'grid-cols-4 gap-6 sm:gap-12' : 'grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 max-w-4xl mx-auto'}`}
+                    className={`${isHeroSlide ? 'mt-8 sm:mt-12 pt-6 border-t border-white/20' : 'mt-8 sm:mt-12'} grid ${isHeroSlide ? 'grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-12' : 'grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 max-w-4xl mx-auto'}`}
                   >
                     {slide.stats.map((stat, i) => (
                       <motion.div
@@ -181,14 +181,14 @@ function SlideHero({ slides = [], autoPlayDuration = 7000 }) {
                         className="text-center"
                       >
                         <motion.div 
-                          className={`font-tajawal ${isHeroSlide ? 'text-2xl lg:text-3xl' : 'text-2xl sm:text-3xl lg:text-4xl'} font-bold text-accent mb-2 sm:mb-3 drop-shadow-[0_0_20px_rgba(234,88,12,0.6)]`}
+                          className={`font-tajawal ${isHeroSlide ? 'text-3xl lg:text-3xl' : 'text-2xl sm:text-3xl lg:text-4xl'} font-bold text-accent mb-2 sm:mb-3 drop-shadow-[0_0_20px_rgba(234,88,12,0.6)]`}
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
                           transition={{ duration: 1, delay: 0.6 + i * 0.1 }}
                         >
                           {stat.value}
                         </motion.div>
-                        <div className={`${isHeroSlide ? 'text-xs lg:text-sm' : 'text-sm sm:text-base lg:text-lg'} font-tajawal font-medium text-white leading-tight drop-shadow-lg`}>
+                        <div className={`${isHeroSlide ? 'text-sm lg:text-sm' : 'text-sm sm:text-base lg:text-lg'} font-tajawal font-medium text-white leading-tight drop-shadow-lg`}>
                           {stat.label}
                         </div>
                       </motion.div>
