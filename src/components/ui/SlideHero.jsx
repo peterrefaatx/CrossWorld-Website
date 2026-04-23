@@ -176,7 +176,7 @@ function SlideHero({ slides = [], autoPlayDuration = 7000 }) {
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.6, duration: 0.6 }}
-                    className={`${isHeroSlide ? 'mt-8 sm:mt-12 pt-6 border-t border-white/20' : 'mt-8 sm:mt-12'} grid grid-cols-1 sm:grid-cols-${slide.stats.length >= 4 ? '4' : '3'} gap-6 sm:gap-12 ${isHeroSlide ? '' : 'max-w-4xl mx-auto'}`}
+                    className={`${isHeroSlide ? 'mt-8 sm:mt-12 pt-6 border-t border-white/20' : 'mt-8 sm:mt-12'} grid ${isHeroSlide ? `grid-cols-${slide.stats.length}` : 'grid-cols-1 sm:grid-cols-3'} gap-6 ${isHeroSlide ? 'sm:gap-12' : 'sm:gap-8'} ${isHeroSlide ? '' : 'max-w-4xl mx-auto'}`}
                   >
                     {slide.stats.map((stat, i) => (
                       <motion.div
