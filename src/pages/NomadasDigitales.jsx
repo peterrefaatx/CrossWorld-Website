@@ -7,6 +7,17 @@ import SlideHero from "../components/ui/SlideHero";
 
 const slides = [
   {
+    image: "/images/Modern_digital_nomad_202604220537.jpeg",
+    isHero: true,
+    title: 'إقامة<br><span class="text-accent">Digital Nomad</span>',
+    stats: [
+      { value: "3 سنوات", label: "صلاحية الإقامة" },
+      { value: "€34,200", label: "الحد الأدنى للدخل السنوي" },
+      { value: "29 دولة", label: "حرية التنقل" },
+      { value: "24%", label: "ضريبة ثابتة" }
+    ]
+  },
+  {
     image: "/images/slides/slide-2.jpeg",
     title: 'ما هي إقامة<br><span class="text-accent">Digital Nomad</span>؟',
     bullets: [
