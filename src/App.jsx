@@ -8,6 +8,7 @@ import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import ScrollToTop from './components/ScrollToTop';
 import Layout from './components/layout/Layout';
+import PageLoader from './components/PageLoader';
 
 // Lazy load pages for better performance
 const Home = lazy(() => import('./pages/Home'));
@@ -39,8 +40,8 @@ const NavbarFriendlySuspense = ({ children, fallback }) => {
   );
 };
 
-// Optimized loading component with simple spinner
-const PageLoader = () => {
+// Simple loading component for route transitions
+const RouteLoader = () => {
   return (
     <div className="fixed inset-0 flex items-center justify-center bg-background z-30">
       <div className="flex flex-col items-center gap-3">
@@ -56,14 +57,14 @@ const AuthenticatedApp = () => {
 
   // Show loading spinner while checking auth
   if (isLoadingAuth) {
-    return <PageLoader />;
+    return <RouteLoader />;
   }
 
   // Render the main app
   return (
     <>
       <ScrollToTop />
-      <NavbarFriendlySuspense fallback={<PageLoader />}>
+      <NavbarFriendlySuspense fallback={<RouteLoader />}>
         <Routes>
           <Route element={<Layout />}>
             <Route path="/" element={<Home />} />
@@ -97,6 +98,7 @@ function App() {
     <AuthProvider>
       <QueryClientProvider client={queryClientInstance}>
         <Router>
+          <PageLoader />
           <AuthenticatedApp />
         </Router>
         <Toaster />

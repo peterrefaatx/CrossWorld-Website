@@ -216,7 +216,7 @@ function SlideHero({ slides = [], autoPlayDuration = 7000 }) {
           </div>
 
           {/* Scroll Down Indicator */}
-          <div className="absolute bottom-8 left-0 right-0 z-30 flex justify-center">
+          <div className="absolute bottom-16 sm:bottom-8 left-0 right-0 z-30 flex justify-center">
             <motion.div
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
