@@ -214,6 +214,29 @@ function SlideHero({ slides = [], autoPlayDuration = 7000 }) {
               </div>
             </div>
           </div>
+
+          {/* Scroll Down Indicator */}
+          <div className="absolute bottom-8 left-0 right-0 z-30 flex justify-center">
+            <motion.div
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1, duration: 0.8, repeat: Infinity, repeatType: "reverse", repeatDelay: 0.5 }}
+              className="flex flex-col items-center gap-2"
+            >
+              <div className="text-white/60 text-sm font-medium">مرر للأسفل للتفاصيل الكاملة</div>
+              <svg 
+                className="w-6 h-6 text-white/60" 
+                fill="none" 
+                strokeLinecap="round" 
+                strokeLinejoin="round" 
+                strokeWidth="2" 
+                viewBox="0 0 24 24" 
+                stroke="currentColor"
+              >
+                <path d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+              </svg>
+            </motion.div>
+          </div>
         </motion.div>
       </AnimatePresence>
     </section>
