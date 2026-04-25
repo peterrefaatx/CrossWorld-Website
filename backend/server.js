@@ -6,6 +6,7 @@ import rateLimit from 'express-rate-limit';
 import dotenv from 'dotenv';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
+import logger from './config/logger.js';
 import connectDB from './config/database.js';
 import { setMongoDBStatus } from './db/database.js';
 import { createDefaultAdmin } from './scripts/initDefaultUser.js';
@@ -24,6 +25,23 @@ const __dirname = dirname(__filename);
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+
+// Environment validation
+const requiredEnvVars = ['JWT_SECRET'];
+const missingEnvVars = requiredEnvVars.filter(varName => !process.env[varName]);
+
+if (missingEnvVars.length > 0 && process.env.NODE_ENV === 'production') {
+  logger.error('Missing required environment variables', { 
+    missing: missingEnvVars 
+  });
+  process.exit(1);
+}
+
+if (missingEnvVars.length > 0) {
+  logger.warn('Missing environment variables (development mode)', { 
+    missing: missingEnvVars 
+  });
+}
 
 // Connect to MongoDB
 const mongoConnected = await connectDB();
@@ -114,6 +132,24 @@ app.use('/api/', apiLimiter);
 app.use('/api/auth/login', authLimiter);
 app.use('/api/auth/register', authLimiter);
 
+// Request logging
+app.use((req, res, next) => {
+  const start = Date.now();
+  
+  res.on('finish', () => {
+    const duration = Date.now() - start;
+    logger.info('Request completed', {
+      method: req.method,
+      path: req.path,
+      status: res.statusCode,
+      duration: `${duration}ms`,
+      ip: req.ip
+    });
+  });
+  
+  next();
+});
+
 // Cache headers for static assets
 app.use((req, res, next) => {
   if (req.path.startsWith('/uploads')) {
@@ -135,8 +171,21 @@ app.use('/api/settings', settingsRoutes);
 app.use('/api/migrate', migrateRoutes);
 
 // Health check
-app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', message: 'CrossWorld API is running' });
+app.get('/api/health', async (req, res) => {
+  const health = {
+    status: 'ok',
+    timestamp: new Date().toISOString(),
+    uptime: process.uptime(),
+    environment: process.env.NODE_ENV || 'development',
+    services: {
+      api: 'healthy',
+      database: mongoConnected ? 'healthy' : 'degraded',
+      cloudinary: process.env.CLOUDINARY_CLOUD_NAME ? 'configured' : 'not configured'
+    }
+  };
+  
+  const statusCode = mongoConnected ? 200 : 503;
+  res.status(statusCode).json(health);
 });
 
 // 404 handler - must be after all routes
@@ -149,8 +198,13 @@ app.use((req, res) => {
 
 // Global error handler - must be last
 app.use((err, req, res, next) => {
-  // Log error (we'll add proper logging later)
-  console.error('Error:', err);
+  logger.error('Error occurred', {
+    error: err.message,
+    stack: err.stack,
+    path: req.path,
+    method: req.method,
+    ip: req.ip
+  });
   
   // Don't leak error details in production
   const message = process.env.NODE_ENV === 'production' 
@@ -169,5 +223,21 @@ app.use((err, req, res, next) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`🚀 Server running on http://localhost:${PORT}`);
+  logger.info(`Server running on port ${PORT}`, {
+    port: PORT,
+    nodeEnv: process.env.NODE_ENV || 'development',
+    mongoConnected
+  });
 });
+
+// Graceful shutdown
+const gracefulShutdown = async (signal) => {
+  logger.info(`${signal} received, starting graceful shutdown`);
+  
+  // Close server
+  process.exit(0);
+};
+
+process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));
+process.on('SIGINT', () => gracefulShutdown('SIGINT'));
+

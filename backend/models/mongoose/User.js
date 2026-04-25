@@ -24,4 +24,9 @@ const userSchema = new mongoose.Schema({
   timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' },
 });
 
+// Indexes for performance
+userSchema.index({ email: 1 }, { unique: true });
+userSchema.index({ created_at: -1 });
+userSchema.index({ role: 1 });
+
 export default mongoose.model('User', userSchema);
