@@ -4,6 +4,7 @@ import { flushSync } from "react-dom";
 import { Menu, X, ChevronDown, ArrowLeft } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Logo from "../Logo";
+import ThemeToggle from "../ThemeToggle";
 
 const navLinks = [
   { label: "الرئيسية", path: "/" },
@@ -306,8 +307,9 @@ function Navbar() {
                 </ul>
               </div>
 
-              {/* CTA Button */}
-              <div className="hidden lg:flex items-center gap-4">
+              {/* CTA Button & Theme Toggle */}
+              <div className="hidden lg:flex items-center gap-3">
+                <ThemeToggle />
                 <motion.div
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
@@ -387,6 +389,7 @@ function Navbar() {
                 >
                   <Logo size="default" linkTo={null} />
                 </motion.div>
+                <ThemeToggle />
               </div>
 
               {/* Menu Items */}
