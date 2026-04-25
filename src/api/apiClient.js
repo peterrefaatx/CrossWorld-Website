@@ -8,6 +8,9 @@ if (!API_URL) {
   );
 }
 
+// API version
+const API_VERSION = '/v1';
+
 // Simple cache for GET requests
 const cache = new Map();
 const CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
@@ -67,7 +70,7 @@ const apiRequest = async (endpoint, options = {}) => {
     }
   }
 
-  const response = await fetch(`${API_URL}${endpoint}`, {
+  const response = await fetch(`${API_URL}${API_VERSION}${endpoint}`, {
     ...options,
     headers,
   });

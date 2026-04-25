@@ -3,6 +3,7 @@ import cors from 'cors';
 import compression from 'compression';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
+import { v4 as uuidv4 } from 'uuid';
 import dotenv from 'dotenv';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
@@ -132,6 +133,13 @@ app.use('/api/', apiLimiter);
 app.use('/api/auth/login', authLimiter);
 app.use('/api/auth/register', authLimiter);
 
+// Request ID tracking
+app.use((req, res, next) => {
+  req.id = uuidv4();
+  res.setHeader('X-Request-ID', req.id);
+  next();
+});
+
 // Request logging
 app.use((req, res, next) => {
   const start = Date.now();
@@ -139,6 +147,7 @@ app.use((req, res, next) => {
   res.on('finish', () => {
     const duration = Date.now() - start;
     logger.info('Request completed', {
+      requestId: req.id,
       method: req.method,
       path: req.path,
       status: res.statusCode,
@@ -161,17 +170,17 @@ app.use((req, res, next) => {
 // Serve uploaded files
 app.use('/uploads', express.static(join(__dirname, 'uploads')));
 
-// Routes
-app.use('/api/auth', authRoutes);
-app.use('/api/articles', articleRoutes);
-app.use('/api/testimonials', testimonialRoutes);
-app.use('/api/submissions', submissionRoutes);
-app.use('/api/upload', uploadRoutes);
-app.use('/api/settings', settingsRoutes);
-app.use('/api/migrate', migrateRoutes);
+// API v1 Routes
+app.use('/api/v1/auth', authRoutes);
+app.use('/api/v1/articles', articleRoutes);
+app.use('/api/v1/testimonials', testimonialRoutes);
+app.use('/api/v1/submissions', submissionRoutes);
+app.use('/api/v1/upload', uploadRoutes);
+app.use('/api/v1/settings', settingsRoutes);
+app.use('/api/v1/migrate', migrateRoutes);
 
-// Health check
-app.get('/api/health', async (req, res) => {
+// Health check (v1)
+app.get('/api/v1/health', async (req, res) => {
   const health = {
     status: 'ok',
     timestamp: new Date().toISOString(),
@@ -188,17 +197,36 @@ app.get('/api/health', async (req, res) => {
   res.status(statusCode).json(health);
 });
 
+// Legacy routes (redirect to v1) - for backward compatibility
+app.use('/api/auth', (req, res) => res.redirect(308, `/api/v1/auth${req.url}`));
+app.use('/api/articles', (req, res) => res.redirect(308, `/api/v1/articles${req.url}`));
+app.use('/api/testimonials', (req, res) => res.redirect(308, `/api/v1/testimonials${req.url}`));
+app.use('/api/submissions', (req, res) => res.redirect(308, `/api/v1/submissions${req.url}`));
+app.use('/api/upload', (req, res) => res.redirect(308, `/api/v1/upload${req.url}`));
+app.use('/api/settings', (req, res) => res.redirect(308, `/api/v1/settings${req.url}`));
+app.use('/api/migrate', (req, res) => res.redirect(308, `/api/v1/migrate${req.url}`));
+app.get('/api/health', (req, res) => res.redirect(308, '/api/v1/health'));
+
 // 404 handler - must be after all routes
 app.use((req, res) => {
+  logger.warn('Route not found', {
+    requestId: req.id,
+    path: req.path,
+    method: req.method,
+    ip: req.ip
+  });
+  
   res.status(404).json({ 
     error: 'Route not found',
-    path: req.path 
+    path: req.path,
+    requestId: req.id
   });
 });
 
 // Global error handler - must be last
 app.use((err, req, res, next) => {
   logger.error('Error occurred', {
+    requestId: req.id,
     error: err.message,
     stack: err.stack,
     path: req.path,
@@ -215,6 +243,7 @@ app.use((err, req, res, next) => {
   
   res.status(statusCode).json({
     error: message,
+    requestId: req.id,
     ...(process.env.NODE_ENV !== 'production' && { 
       stack: err.stack,
       details: err 
