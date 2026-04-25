@@ -7,6 +7,11 @@ function PageLoader() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
+    // Maximum timeout to prevent infinite loading
+    const maxTimeout = setTimeout(() => {
+      setIsLoading(false);
+    }, 3000); // Force hide after 3 seconds max
+
     // Wait for all resources to load
     const handleLoad = () => {
       // Add a small delay to ensure smooth transition
@@ -19,8 +24,23 @@ function PageLoader() {
       handleLoad();
     } else {
       window.addEventListener("load", handleLoad);
-      return () => window.removeEventListener("load", handleLoad);
+      
+      // Also listen for DOMContentLoaded as a fallback
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", () => {
+          setTimeout(() => {
+            setIsLoading(false);
+          }, 1000);
+        });
+      }
+      
+      return () => {
+        window.removeEventListener("load", handleLoad);
+        clearTimeout(maxTimeout);
+      };
     }
+
+    return () => clearTimeout(maxTimeout);
   }, []);
 
   return (
