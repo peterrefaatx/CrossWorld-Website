@@ -106,8 +106,14 @@ function HeroSection() {
                   ease: [0.25, 0.4, 0.25, 1]
                 }}
               >
-                {t('hero.title2')} <br className="sm:hidden" />
-                <span className="text-accent">{t('hero.title3')}</span> {t('hero.title4')}
+                {t('hero.title3') ? (
+                  <>
+                    {t('hero.title2')} <br className="sm:hidden" />
+                    <span className="text-accent">{t('hero.title3')}</span> {t('hero.title4')}
+                  </>
+                ) : (
+                  <span className="text-accent">{t('hero.title2')}</span>
+                )}
               </motion.span>
             </motion.h1>
 
