@@ -84,7 +84,18 @@ if (process.env.NODE_ENV === 'production') {
 }
 
 // Middleware
-app.use(compression()); // Enable gzip compression
+app.use(compression({
+  level: 6, // Compression level (0-9, 6 is good balance)
+  threshold: 1024, // Only compress responses larger than 1KB
+  filter: (req, res) => {
+    // Don't compress if client doesn't support it
+    if (req.headers['x-no-compression']) {
+      return false;
+    }
+    // Use compression for all compressible responses
+    return compression.filter(req, res);
+  }
+}));
 
 // CORS configuration - only allow your frontend
 const allowedOrigins = process.env.NODE_ENV === 'production' 
