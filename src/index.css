@@ -15,36 +15,82 @@
     --font-changa: 'Almarai', sans-serif;
     --font-english: 'Almarai', sans-serif;
 
-    /* Premium Deep Navy & Orange Theme */
-    --background: 204 92% 8%; /* Ultra deep navy #011420 */
-    --foreground: 0 0% 98%;   /* Crisp white */
+    /* Light Mode - Clean & Professional */
+    --background: 0 0% 100%;      /* Pure white */
+    --foreground: 222 47% 11%;    /* Dark navy text */
     
-    --card: 204 92% 15%;      /* The original #032c48 for cards/elements */
+    --card: 0 0% 100%;            /* White cards */
+    --card-foreground: 222 47% 11%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    
+    --primary: 28 90% 55%;        /* Rich Orange */
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 210 40% 96%;     /* Light gray */
+    --secondary-foreground: 222 47% 11%;
+    
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    
+    --accent: 28 90% 55%;         /* Rich Orange */
+    --accent-foreground: 0 0% 100%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    
+    --border: 214 32% 91%;        /* Light borders */
+    --input: 214 32% 91%;
+    --ring: 28 90% 55%;
+    
+    --radius: 1rem;
+
+    --chart-1: 28 90% 55%;
+    --chart-2: 204 92% 30%;
+    --chart-3: 173 58% 49%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 197 37% 44%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 222 47% 11%;
+    --sidebar-primary: 28 90% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 40% 96%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border: 214 32% 91%;
+    --sidebar-ring: 28 90% 55%;
+  }
+
+  .dark {
+    /* Dark Mode - Premium Deep Navy & Orange Theme */
+    --background: 204 92% 8%;     /* Ultra deep navy #011420 */
+    --foreground: 0 0% 98%;       /* Crisp white */
+    
+    --card: 204 92% 15%;          /* The original #032c48 for cards/elements */
     --card-foreground: 0 0% 98%;
     
     --popover: 204 92% 12%; 
     --popover-foreground: 0 0% 98%;
     
-    --primary: 28 90% 55%;    /* Rich Orange */
+    --primary: 28 90% 55%;        /* Rich Orange */
     --primary-foreground: 0 0% 100%;
     
     --secondary: 204 30% 20%; 
     --secondary-foreground: 0 0% 98%;
     
     --muted: 204 30% 18%;
-    --muted-foreground: 210 20% 75%; /* Lighter gray for readable paragraphs */
+    --muted-foreground: 210 20% 75%;
     
-    --accent: 28 90% 55%;     /* The same Rich Orange */
+    --accent: 28 90% 55%;         /* Rich Orange */
     --accent-foreground: 0 0% 100%;
     
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
     
-    --border: 204 30% 25%;    /* Elegant thin borders */
+    --border: 204 30% 25%;        /* Elegant thin borders */
     --input: 204 30% 25%;
     --ring: 28 90% 55%;
-    
-    --radius: 1rem;           /* Slightly more rounded for modern luxury feel */
 
     --chart-1: 28 90% 55%;
     --chart-2: 204 92% 30%;
@@ -64,23 +110,65 @@
 }
 
 @layer utilities {
+  /* Glass card - light mode uses light glass, dark mode uses dark glass */
   .glass-card {
-    @apply bg-white/5 backdrop-blur-md border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.36)];
+    @apply backdrop-blur-md shadow-lg;
   }
+  
+  :not(.dark) .glass-card {
+    @apply bg-white/90 border border-gray-200;
+  }
+  
+  .dark .glass-card {
+    @apply bg-white/5 border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.36)];
+  }
+  
+  /* Glass panel */
   .glass-panel {
-    @apply bg-[#032c48]/40 backdrop-blur-lg border border-white/5;
+    @apply backdrop-blur-lg;
   }
+  
+  :not(.dark) .glass-panel {
+    @apply bg-gray-50/80 border border-gray-200;
+  }
+  
+  .dark .glass-panel {
+    @apply bg-[#032c48]/40 border border-white/5;
+  }
+  
+  /* Text glow - works in both modes */
   .text-glow {
     text-shadow: 0 0 25px rgba(234, 88, 12, 0.5);
   }
+  
+  /* Radial glow backgrounds */
   .bg-radial-glow {
+    background: radial-gradient(circle at center, rgba(249, 250, 251, 0.8) 0%, rgba(255, 255, 255, 1) 100%);
+  }
+  
+  .dark .bg-radial-glow {
     background: radial-gradient(circle at center, rgba(3, 44, 72, 0.8) 0%, rgba(1, 20, 32, 1) 100%);
   }
+  
   .bg-radial-orange {
+    background: radial-gradient(circle at center, rgba(234, 88, 12, 0.05) 0%, transparent 60%);
+  }
+  
+  .dark .bg-radial-orange {
     background: radial-gradient(circle at center, rgba(234, 88, 12, 0.12) 0%, transparent 60%);
   }
+  
+  /* Luxury borders */
   .luxury-border {
-    @apply border border-white/10 hover:border-white/20 transition-colors duration-300;
+    @apply border transition-colors duration-300;
+  }
+  
+  :not(.dark) .luxury-border {
+    @apply border-gray-200 hover:border-gray-300;
+  }
+  
+  .dark .luxury-border {
+    @apply border-white/10 hover:border-white/20;
   }
 }
 
@@ -125,16 +213,66 @@
     user-select: none;
   }
   
-  /* Input fields should have dark text on light background */
+  /* Input fields styling */
   input,
   textarea,
   select {
-    @apply text-gray-900 bg-white;
+    @apply bg-white text-gray-900 border-gray-300;
+  }
+  
+  .dark input,
+  .dark textarea,
+  .dark select {
+    @apply bg-gray-800 text-white border-gray-700;
   }
   
   input::placeholder,
   textarea::placeholder {
     @apply text-gray-400;
+  }
+  
+  .dark input::placeholder,
+  .dark textarea::placeholder {
+    @apply text-gray-500;
+  }
+  
+  /* Theme-aware text colors - Smart conversion */
+  /* Convert text-white to dark text in light mode, except on colored backgrounds */
+  :not(.dark) .text-white:not([class*="bg-accent"]):not([class*="bg-gradient"]):not([class*="bg-orange"]):not([class*="bg-card"]):not([class*="bg-slate"]):not([class*="bg-gray-9"]) {
+    color: rgb(17 24 39) !important; /* gray-900 */
+  }
+  
+  /* Convert text-white/70 (muted) in light mode */
+  :not(.dark) [class*="text-white/70"]:not([class*="bg-accent"]):not([class*="bg-gradient"]):not([class*="bg-orange"]):not([class*="bg-card"]) {
+    color: rgb(75 85 99) !important; /* gray-600 */
+  }
+  
+  :not(.dark) [class*="text-white/80"]:not([class*="bg-accent"]):not([class*="bg-gradient"]):not([class*="bg-orange"]):not([class*="bg-card"]) {
+    color: rgb(55 65 81) !important; /* gray-700 */
+  }
+  
+  :not(.dark) [class*="text-white/90"]:not([class*="bg-accent"]):not([class*="bg-gradient"]):not([class*="bg-orange"]):not([class*="bg-card"]) {
+    color: rgb(31 41 55) !important; /* gray-800 */
+  }
+  
+  /* Convert border-white in light mode */
+  :not(.dark) .border-white\/10:not([class*="bg-accent"]):not([class*="bg-gradient"]) {
+    border-color: rgb(229 231 235) !important; /* gray-200 */
+  }
+  
+  :not(.dark) .border-white\/20:not([class*="bg-accent"]):not([class*="bg-gradient"]) {
+    border-color: rgb(209 213 219) !important; /* gray-300 */
+  }
+  
+  :not(.dark) .border-white\/30:not([class*="bg-accent"]):not([class*="bg-gradient"]) {
+    border-color: rgb(156 163 175) !important; /* gray-400 */
+  }
+  
+  /* Keep white text on accent/gradient backgrounds in both modes */
+  [class*="bg-accent"] .text-white,
+  [class*="bg-gradient"] .text-white,
+  [class*="bg-orange"] .text-white {
+    color: white !important;
   }
   
   /* Focus styles for accessibility */
