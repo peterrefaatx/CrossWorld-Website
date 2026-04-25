@@ -3,8 +3,11 @@ import { AnimatedH2 } from "@/components/ui/animated-title";
 import { TestimonialsColumn } from "@/components/ui/testimonials-columns";
 import testimonials from "@/data/testimonials";
 import { memo, useMemo } from "react";
+import { useTranslation } from 'react-i18next';
 
 function TestimonialsSection() {
+  const { t } = useTranslation();
+  
   // Memoize column splits to prevent recalculation
   const columns = useMemo(() => ({
     first: testimonials.slice(0, 2),
@@ -13,7 +16,7 @@ function TestimonialsSection() {
   }), []);
 
   return (
-    <section className="bg-gradient-to-b from-background via-background/98 to-background/95 py-20 relative overflow-hidden">
+    <section className="bg-gradient-to-b from-background via-background/98 to-background/95 py-16 relative overflow-hidden">
       <div className="container z-10 mx-auto relative">
         <motion.div
           initial={{ opacity: 0, y: 15 }}
@@ -24,17 +27,17 @@ function TestimonialsSection() {
         >
           <div className="flex justify-center">
             <div className="border border-border py-1 px-4 rounded-lg text-sm">
-              آراء العملاء
+              {t('testimonials.label')}
             </div>
           </div>
           <AnimatedH2 
             variant="scale-bounce"
-            className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold tracking-tighter mt-5 font-changa text-white drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
+            className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold tracking-tighter mt-5 font-changa text-[#032c48] dark:text-white drop-shadow-[0_2px_8px_rgba(255,255,255,0.8)] dark:drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
           >
-            ماذا يقولون عنا
+            {t('testimonials.title')}
           </AnimatedH2>
-          <p className="text-center mt-5 opacity-75 text-muted-foreground">
-            أكثر من 50 عميل وثقوا بنا في رحلتهم نحو الإقامة في إسبانيا
+          <p className="text-center mt-5 opacity-75 text-[#0a5a8a] dark:text-muted-foreground">
+            {t('testimonials.description')}
           </p>
         </motion.div>
 

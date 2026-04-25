@@ -79,15 +79,15 @@ export default function AdminLayout() {
       {/* ── Main ── */}
       <div className="min-h-screen flex flex-col lg:mr-60">
         {/* Topbar */}
-        <header className="bg-white/80 backdrop-blur-xl border-b border-black/[0.06] px-6 py-0 flex items-center gap-3 sticky top-0 z-20 h-14">
+        <header className="bg-card text-card-foreground/80 backdrop-blur-xl border-b border-black/[0.06] px-6 py-0 flex items-center gap-3 sticky top-0 z-20 h-14">
           <button className="lg:hidden p-1.5 rounded-lg hover:bg-black/5 transition" onClick={() => setSidebarOpen(!sidebarOpen)}>
-            {sidebarOpen ? <X className="w-4 h-4 text-gray-600" /> : <Menu className="w-4 h-4 text-gray-600" />}
+            {sidebarOpen ? <X className="w-4 h-4 text-card-foreground" /> : <Menu className="w-4 h-4 text-card-foreground" />}
           </button>
           <div>
-            <span className="text-sm font-semibold text-[#1c1c1e]">{currentPage?.labelAr || "Admin"}</span>
+            <span className="text-sm font-semibold text-card-foreground">{currentPage?.labelAr || "Admin"}</span>
           </div>
           <div className="mr-auto flex items-center gap-2">
-            <Link to="/" target="_blank" className="flex items-center gap-1.5 text-xs text-gray-400 hover:text-gray-700 transition px-3 py-1.5 rounded-lg hover:bg-black/5">
+            <Link to="/" target="_blank" className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-card-foreground transition px-3 py-1.5 rounded-lg hover:bg-black/5">
               <ExternalLink className="w-3 h-3" />
               عرض الموقع
             </Link>
@@ -117,8 +117,8 @@ function SideNavItem({ item, active, onClick }) {
       onClick={onClick}
       className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium transition-all ${
         active
-          ? "bg-white/10 text-white"
-          : "text-white/40 hover:text-white/70 hover:bg-white/5"
+          ? "bg-card text-card-foreground/10 text-white"
+          : "text-white/40 hover:text-white/70 hover:bg-card text-card-foreground/5"
       }`}
     >
       <item.icon className={`w-4 h-4 flex-shrink-0 ${active ? "text-[#e67e22]" : ""}`} />

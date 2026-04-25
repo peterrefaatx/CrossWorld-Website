@@ -1,53 +1,58 @@
 import { useState, useEffect, useCallback, useRef, startTransition } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { flushSync } from "react-dom";
-import { Menu, X, ChevronDown, ArrowLeft } from "lucide-react";
+import { Menu, X, ChevronDown, ArrowLeft, ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Logo from "../Logo";
-import ThemeToggle from "../ThemeToggle";
+import LanguageSwitcher from "../LanguageSwitcher";
+import { useTranslation } from 'react-i18next';
 
-const navLinks = [
-  { label: "الرئيسية", path: "/" },
-  { label: "من نحن", path: "/about" },
+// Navigation links will be generated from translations
+const getNavLinks = (t) => [
+  { label: t('nav.home'), path: "/" },
+  { label: t('nav.about'), path: "/about" },
   {
-    label: "الإقامات",
+    label: t('nav.residencies'),
     megaMenu: [
       {
-        label: "إقامة Digital Nomad",
+        label: t('services.digitalNomad.title'),
         path: "/nomadas-digitales",
-        desc: "للعاملين عن بُعد والمستقلين — إقامة قانونية في إسبانيا",
+        desc: t('services.digitalNomad.description'),
       },
       {
-        label: "إقامة Non-Lucrativa",
+        label: t('services.nonLucrativa.title'),
         path: "/non-lucrativa",
-        desc: "للمقيمين بدخل ثابت من خارج إسبانيا دون الحاجة للعمل",
+        desc: t('services.nonLucrativa.description'),
       },
       {
-        label: "إقامة Arraigo Sociolaboral",
+        label: t('services.arraigoSociolaboral.title'),
         path: "/arraigo-sociolaboral",
-        desc: "تسوية الوضع القانوني من خلال عقد عمل واندماج اجتماعي",
+        desc: t('services.arraigoSociolaboral.description'),
       },
       {
-        label: "إقامة Arraigo Socioformativo",
+        label: t('services.arraigoSocioformativo.title'),
         path: "/arraigo-socioformativo",
-        desc: "إقامة قانونية من خلال التكوين الرسمي والعمل الجزئي",
+        desc: t('services.arraigoSocioformativo.description'),
       },
       {
-        label: "إقامة Arraigo Segunda Oportunidad",
+        label: t('services.arraigoSegunda.title'),
         path: "/arraigo-segunda-oportunidad",
-        desc: "فرصة ثانية لمن فقدوا إقامتهم السابقة في إسبانيا",
+        desc: t('services.arraigoSegunda.description'),
       },
       {
-        label: "التسوية الاستثنائية Regularización Excepcional",
+        label: t('services.regularizacion.title'),
         path: "/regularizacion-excepcional",
-        desc: "فرصة محدودة لتقنين الأوضاع — شروط مبسطة ومعالجة سريعة",
+        desc: t('services.regularizacion.description'),
       },
     ],
   },
-  { label: "تواصل معنا", path: "/contact" },
+  { label: t('nav.contact'), path: "/contact" },
 ];
 
 function Navbar() {
+  const { t, i18n } = useTranslation();
+  const isRTL = i18n.language === 'ar';
+  const navLinks = getNavLinks(t);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -177,7 +182,7 @@ function Navbar() {
   return (
     <>
       <motion.nav
-        dir="rtl"
+        dir={isRTL ? "rtl" : "ltr"}
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
@@ -307,9 +312,9 @@ function Navbar() {
                 </ul>
               </div>
 
-              {/* CTA Button & Theme Toggle */}
+              {/* CTA Button & Language Switcher */}
               <div className="hidden lg:flex items-center gap-3">
-                <ThemeToggle />
+                <LanguageSwitcher />
                 <motion.div
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
@@ -320,12 +325,16 @@ function Navbar() {
                   <Link
                     to="/contact"
                     onClick={handleLinkClick}
-                    className="group relative inline-flex items-center justify-center gap-2 px-7 py-3 bg-gradient-to-r from-accent via-orange-600 to-accent bg-[length:200%_100%] bg-[position:0%_0] text-white text-sm font-bold rounded-xl shadow-[0_0_25px_rgba(234,88,12,0.3)] hover:shadow-[0_0_40px_rgba(234,88,12,0.5)] transition-all duration-300 hover:bg-[position:100%_0] overflow-hidden"
+                    className="group relative inline-flex items-center justify-center gap-2 px-7 py-3 bg-gradient-to-r from-accent via-orange-600 to-accent bg-[length:200%_100%] bg-[position:0%_0] text-white text-sm font-bold rounded-xl shadow-glow hover:shadow-glow-hover transition-all duration-300 hover:bg-[position:100%_0] overflow-hidden"
                   >
                     <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-700" />
                     <span className="absolute -inset-1 bg-gradient-to-r from-accent/0 via-accent/50 to-accent/0 rounded-xl blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                    <span className="relative z-10">استشارة مجانية</span>
-                    <ArrowLeft className="w-4 h-4 relative z-10 group-hover:translate-x-[-3px] transition-transform duration-300" />
+                    <span className="relative z-10">{t('nav.freeConsultation')}</span>
+                    {isRTL ? (
+                      <ArrowLeft className="w-4 h-4 relative z-10 group-hover:translate-x-[-3px] transition-transform duration-300" />
+                    ) : (
+                      <ArrowRight className="w-4 h-4 relative z-10 group-hover:translate-x-[3px] transition-transform duration-300" />
+                    )}
                   </Link>
                 </motion.div>
               </div>
@@ -368,12 +377,12 @@ function Navbar() {
 
             {/* Sidebar Panel */}
             <motion.div
-              initial={{ x: "100%", opacity: 0 }}
+              initial={{ x: isRTL ? "100%" : "-100%", opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
-              exit={{ x: "100%", opacity: 0 }}
+              exit={{ x: isRTL ? "100%" : "-100%", opacity: 0 }}
               transition={{ type: "spring", damping: 30, stiffness: 300 }}
-              dir="rtl"
-              className="mobile-menu-container fixed top-0 right-0 bottom-0 w-[85vw] max-w-sm bg-background/98 backdrop-blur-2xl z-50 shadow-2xl flex flex-col"
+              dir={isRTL ? "rtl" : "ltr"}
+              className={`mobile-menu-container fixed top-0 ${isRTL ? 'right-0' : 'left-0'} bottom-0 w-[85vw] max-w-sm bg-background/98 backdrop-blur-2xl z-50 shadow-2xl flex flex-col`}
               onMouseDown={(e) => {
                 // Prevent event bubbling that might interfere with navigation
                 e.stopPropagation();
@@ -389,7 +398,7 @@ function Navbar() {
                 >
                   <Logo size="default" linkTo={null} />
                 </motion.div>
-                <ThemeToggle />
+                <LanguageSwitcher />
               </div>
 
               {/* Menu Items */}
@@ -469,8 +478,12 @@ function Navbar() {
                 >
                   <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent translate-x-[-200%] group-active:translate-x-[200%] transition-transform duration-700" />
                   <span className="relative flex items-center gap-2">
-                    احجز استشارة مجانية
-                    <ArrowLeft className="w-4 h-4" />
+                    {t('nav.freeConsultation')}
+                    {isRTL ? (
+                      <ArrowLeft className="w-4 h-4" />
+                    ) : (
+                      <ArrowRight className="w-4 h-4" />
+                    )}
                   </span>
                 </Link>
               </motion.div>

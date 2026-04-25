@@ -64,8 +64,8 @@ export default function Dashboard() {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-bold text-[#1c1c1e]">لوحة التحكم</h1>
-        <p className="text-sm text-gray-400 mt-0.5">
+        <h1 className="text-2xl font-bold text-card-foreground">لوحة التحكم</h1>
+        <p className="text-sm text-muted-foreground mt-0.5">
           {new Date().toLocaleDateString("ar-SA", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}
         </p>
       </div>
@@ -73,15 +73,15 @@ export default function Dashboard() {
       {/* Stat Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {cards.map((c, i) => (
-          <div key={i} className="bg-white rounded-2xl p-5 shadow-[0_1px_3px_rgba(0,0,0,0.06),0_1px_2px_rgba(0,0,0,0.04)]">
+          <div key={i} className="bg-card text-card-foreground rounded-2xl p-5 shadow-[0_1px_3px_rgba(0,0,0,0.06),0_1px_2px_rgba(0,0,0,0.04)]">
             <div className={`w-9 h-9 rounded-xl ${c.bg} flex items-center justify-center mb-4`}>
               <c.icon className={`w-4 h-4 ${c.color}`} />
             </div>
-            <div className="text-[28px] font-bold text-[#1c1c1e] leading-none mb-1">
-              {loading ? <span className="text-gray-200 animate-pulse">—</span> : c.value}
+            <div className="text-[28px] font-bold text-card-foreground leading-none mb-1">
+              {loading ? <span className="text-muted-foreground/60 animate-pulse">—</span> : c.value}
             </div>
-            <div className="text-xs font-medium text-[#1c1c1e]/60">{c.label}</div>
-            <div className="text-[10px] text-gray-300 mt-0.5">{c.sub}</div>
+            <div className="text-xs font-medium text-card-foreground/60">{c.label}</div>
+            <div className="text-[10px] text-muted-foreground/80 mt-0.5">{c.sub}</div>
           </div>
         ))}
       </div>
@@ -89,40 +89,40 @@ export default function Dashboard() {
       {/* Main Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         {/* Recent Submissions */}
-        <div className="lg:col-span-2 bg-white rounded-2xl shadow-[0_1px_3px_rgba(0,0,0,0.06),0_1px_2px_rgba(0,0,0,0.04)] overflow-hidden">
-          <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100/80">
-            <span className="text-sm font-semibold text-[#1c1c1e]">آخر الطلبات</span>
+        <div className="lg:col-span-2 bg-card text-card-foreground rounded-2xl shadow-[0_1px_3px_rgba(0,0,0,0.06),0_1px_2px_rgba(0,0,0,0.04)] overflow-hidden">
+          <div className="flex items-center justify-between px-6 py-4 border-b border-border">
+            <span className="text-sm font-semibold text-card-foreground">آخر الطلبات</span>
             <Link to="/admin/submissions" className="flex items-center gap-1 text-[11px] text-[#e67e22] hover:opacity-70 transition font-medium">
               عرض الكل <ChevronLeft className="w-3 h-3" />
             </Link>
           </div>
           <div>
             {loading ? (
-              <div className="p-5 space-y-3">{[1,2,3].map(i => <div key={i} className="h-11 bg-gray-50 rounded-xl animate-pulse" />)}</div>
+              <div className="p-5 space-y-3">{[1,2,3].map(i => <div key={i} className="h-11 bg-muted rounded-xl animate-pulse" />)}</div>
             ) : recentSubs.length ? recentSubs.map((s, i) => (
-              <div key={s.id} className={`flex items-center gap-4 px-6 py-3.5 ${i < recentSubs.length - 1 ? "border-b border-gray-50" : ""}`}>
+              <div key={s.id} className={`flex items-center gap-4 px-6 py-3.5 ${i < recentSubs.length - 1 ? "border-b border-border" : ""}`}>
                 <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#1a2a4a] to-[#2c4a7c] text-white text-[11px] font-bold flex items-center justify-center flex-shrink-0">
                   {s.name?.slice(0,1)}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="text-sm font-medium text-[#1c1c1e] truncate">{s.name}</div>
-                  <div className="text-[11px] text-gray-400">{s.service || "استشارة عامة"}</div>
+                  <div className="text-sm font-medium text-card-foreground truncate">{s.name}</div>
+                  <div className="text-[11px] text-muted-foreground">{s.service || "استشارة عامة"}</div>
                 </div>
                 <div className="flex items-center gap-3 flex-shrink-0">
-                  <span className="text-[10px] text-gray-300">{s.created_date?.slice(0,10)}</span>
+                  <span className="text-[10px] text-muted-foreground/80">{s.created_date?.slice(0,10)}</span>
                   <StatusBadge status={s.status} />
                 </div>
               </div>
             )) : (
-              <p className="text-center py-10 text-sm text-gray-300">لا توجد طلبات بعد</p>
+              <p className="text-center py-10 text-sm text-muted-foreground/80">لا توجد طلبات بعد</p>
             )}
           </div>
         </div>
 
         {/* Quick Actions */}
-        <div className="bg-white rounded-2xl shadow-[0_1px_3px_rgba(0,0,0,0.06),0_1px_2px_rgba(0,0,0,0.04)]">
-          <div className="px-6 py-4 border-b border-gray-100/80">
-            <span className="text-sm font-semibold text-[#1c1c1e]">إجراءات سريعة</span>
+        <div className="bg-card text-card-foreground rounded-2xl shadow-[0_1px_3px_rgba(0,0,0,0.06),0_1px_2px_rgba(0,0,0,0.04)]">
+          <div className="px-6 py-4 border-b border-border">
+            <span className="text-sm font-semibold text-card-foreground">إجراءات سريعة</span>
           </div>
           <div className="p-3 space-y-1.5">
             {quickActions.map((a, i) => (
@@ -131,10 +131,10 @@ export default function Dashboard() {
                   <a.icon className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-xs font-semibold text-[#1c1c1e]">{a.label}</div>
-                  <div className="text-[10px] text-gray-400">{a.sub}</div>
+                  <div className="text-xs font-semibold text-card-foreground">{a.label}</div>
+                  <div className="text-[10px] text-muted-foreground">{a.sub}</div>
                 </div>
-                <ChevronLeft className="w-3.5 h-3.5 text-gray-200 mr-auto group-hover:text-gray-400 transition" />
+                <ChevronLeft className="w-3.5 h-3.5 text-muted-foreground/60 mr-auto group-hover:text-muted-foreground transition" />
               </Link>
             ))}
           </div>

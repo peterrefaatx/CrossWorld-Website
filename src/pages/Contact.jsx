@@ -5,31 +5,25 @@ import ScrollReveal from "../components/ui/ScrollReveal";
 import { Phone, Mail, MapPin, Send, Loader2, CheckCircle, ChevronDown } from "lucide-react";
 import { toast } from "sonner";
 import { CONTACT, VALIDATION } from "@/config/constants";
-
-const contacts = [
-  { icon: Phone, label: "هاتف", value: CONTACT.whatsapp, note: CONTACT.workingHours },
-  { icon: Mail, label: "بريد إلكتروني", value: CONTACT.email, note: `نرد خلال ${CONTACT.responseTime}` },
-  { icon: MapPin, label: "العنوان", value: CONTACT.location, note: "الاجتماعات بالتنسيق المسبق" },
-];
-
-const serviceOptions = [
-  { value: "", label: "اختر الخدمة", disabled: true },
-  { value: "digital-nomad", label: "إقامة Digital Nomad", desc: "للعاملين عن بُعد والمستقلين" },
-  { value: "non-lucrativa", label: "إقامة Non-Lucrativa", desc: "للمقيمين بدخل ثابت من خارج إسبانيا" },
-  { value: "arraigo-sociolaboral", label: "إقامة Arraigo Sociolaboral", desc: "تسوية الوضع من خلال عقد عمل" },
-  { value: "arraigo-socioformativo", label: "إقامة Arraigo Socioformativo", desc: "إقامة من خلال التكوين الرسمي" },
-  { value: "arraigo-segunda", label: "إقامة Arraigo Segunda Oportunidad", desc: "فرصة ثانية لمن فقدوا إقامتهم" },
-  { value: "regularizacion", label: "التسوية الاستثنائية", desc: "فرصة محدودة لتقنين الأوضاع" },
-  { value: "general", label: "استشارة عامة", desc: "استشارة شاملة حول خيارات الإقامة" },
-];
+import { useTranslation } from 'react-i18next';
 
 // Memoized contact info component
-const ContactInfo = memo(() => (
+const ContactInfo = memo(() => {
+  const { t, i18n } = useTranslation();
+  const isRTL = i18n.language === 'ar';
+  
+  const contacts = [
+    { icon: Phone, label: t('contact.info.phone'), value: CONTACT.whatsapp, note: t('contact.info.phoneNote') },
+    { icon: Mail, label: t('contact.info.email'), value: CONTACT.email, note: t('contact.info.emailNote') },
+    { icon: MapPin, label: t('contact.info.address'), value: CONTACT.location, note: t('contact.info.addressNote') },
+  ];
+  
+  return (
   <ScrollReveal>
     <div className="space-y-8">
       <div>
         <h2 className="font-changa text-2xl font-bold text-white mb-6">
-          معلومات التواصل
+          {t('contact.info.title')}
         </h2>
         <div className="space-y-6">
           {contacts.map((c, i) => (
@@ -38,7 +32,7 @@ const ContactInfo = memo(() => (
                 <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center text-accent">
                   <c.icon className="w-5 h-5" />
                 </div>
-                <div className="text-right flex-1">
+                <div className={`${isRTL ? 'text-right' : 'text-left'} flex-1`}>
                   <div className="text-sm font-semibold text-white/70 mb-1">
                     {c.label}
                   </div>
@@ -57,31 +51,45 @@ const ContactInfo = memo(() => (
 
       <div className="pt-8 border-t border-white/10">
         <h3 className="font-changa text-lg font-bold text-white mb-4">
-          ساعات العمل
+          {t('contact.hours.title')}
         </h3>
         <div className="space-y-2 text-sm">
           <div className="flex justify-between">
-            <span className="text-white/70">الأحد - الخميس</span>
-            <span className="font-semibold text-white">9:00 - 18:00</span>
+            <span className="text-white/70">{t('contact.hours.weekdays')}</span>
+            <span className="font-semibold text-white">{t('contact.hours.weekdaysTime')}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-white/70">الجمعة - السبت</span>
-            <span className="font-semibold text-white">مغلق</span>
+            <span className="text-white/70">{t('contact.hours.weekend')}</span>
+            <span className="font-semibold text-white">{t('contact.hours.weekendTime')}</span>
           </div>
         </div>
       </div>
     </div>
   </ScrollReveal>
-));
+);
+});
 
 ContactInfo.displayName = 'ContactInfo';
 
 function Contact() {
+  const { t, i18n } = useTranslation();
+  const isRTL = i18n.language === 'ar';
   const [form, setForm] = useState({ name: "", phone: "", email: "", service: "", message: "" });
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
   const [errors, setErrors] = useState({});
   const [serviceDropdownOpen, setServiceDropdownOpen] = useState(false);
+  
+  const serviceOptions = [
+    { value: "", label: t('contact.form.selectService'), disabled: true },
+    { value: "digital-nomad", label: t('services.digitalNomad.title'), desc: t('services.digitalNomad.description') },
+    { value: "non-lucrativa", label: t('services.nonLucrativa.title'), desc: t('services.nonLucrativa.description') },
+    { value: "arraigo-sociolaboral", label: t('services.arraigoSociolaboral.title'), desc: t('services.arraigoSociolaboral.description') },
+    { value: "arraigo-socioformativo", label: t('services.arraigoSocioformativo.title'), desc: t('services.arraigoSocioformativo.description') },
+    { value: "arraigo-segunda", label: t('services.arraigoSegunda.title'), desc: t('services.arraigoSegunda.description') },
+    { value: "regularizacion", label: t('services.regularizacion.title'), desc: t('services.regularizacion.description') },
+    { value: "general", label: isRTL ? "استشارة عامة" : "General Consultation", desc: isRTL ? "استشارة شاملة حول خيارات الإقامة" : "Comprehensive consultation on residency options" },
+  ];
 
   useEffect(() => {
     document.title = "CrossWorld | Contact Us";
@@ -100,29 +108,29 @@ function Contact() {
     const newErrors = {};
     
     if (!form.name || form.name.trim().length < VALIDATION.name.minLength) {
-      newErrors.name = `يرجى إدخال ${VALIDATION.name.minLength} أحرف على الأقل`;
+      newErrors.name = t('contact.form.errors.nameShort');
     }
     
     if (!form.email || !validateEmail(form.email)) {
-      newErrors.email = 'صيغة البريد الإلكتروني غير صحيحة';
+      newErrors.email = t('contact.form.errors.emailInvalid');
     }
     
     if (form.phone && !validatePhone(form.phone)) {
-      newErrors.phone = 'رقم الهاتف غير صحيح';
+      newErrors.phone = t('contact.form.errors.phoneInvalid');
     }
     
     if (!form.message || form.message.trim().length < VALIDATION.message.minLength) {
-      newErrors.message = `التفاصيل قصيرة جداً، نرجو التوضيح أكثر`;
+      newErrors.message = t('contact.form.errors.messageShort');
     }
     
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
-  }, [form, validateEmail, validatePhone]);
+  }, [form, validateEmail, validatePhone, t]);
 
   const handleSubmit = useCallback(async (e) => {
     e.preventDefault();
     if (!validateForm()) {
-      toast.error("يرجى مراجعة الحقول المطلوبة");
+      toast.error(t('contact.form.toast.validation'));
       return;
     }
     
@@ -134,15 +142,15 @@ function Contact() {
       
       await api.submissions.create(submissionData);
       setSent(true);
-      toast.success("تم إرسال رسالتك بنجاح");
+      toast.success(t('contact.form.toast.success'));
       setForm({ name: "", phone: "", email: "", service: "", message: "" });
       setErrors({});
       setTimeout(() => setSent(false), 5000);
     } catch (error) {
-      toast.error("عذراً، حدث خطأ. يرجى المحاولة لاحقاً");
+      toast.error(t('contact.form.toast.error'));
     }
     setLoading(false);
-  }, [form, validateForm]);
+  }, [form, validateForm, serviceOptions, t]);
 
   const handleFieldChange = useCallback((field, value) => {
     setForm(prev => ({ ...prev, [field]: value }));
@@ -167,7 +175,7 @@ function Contact() {
   }, [serviceDropdownOpen, handleClickOutside]);
 
   return (
-    <div dir="rtl" className="bg-background">
+    <div dir={isRTL ? "rtl" : "ltr"} className="bg-background">
       {/* Hero */}
       <section className="relative pt-32 pb-32 lg:pt-48 lg:pb-40 overflow-hidden bg-background h-screen flex items-center">
         {/* Background decorations */}
@@ -200,7 +208,7 @@ function Contact() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
             >
-              تواصل معنا
+              {t('contact.title')}
             </motion.h1>
             <motion.p 
               className="text-xl lg:text-2xl text-white/80 max-w-3xl leading-relaxed font-light"
@@ -208,7 +216,7 @@ function Contact() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.3 }}
             >
-              نقدم لك استشارة قانونية متخصصة وتقييماً شاملاً لحالتك من خلال المختصين لتحديد أفضل مسار للحصول على الإقامة في إسبانيا
+              {t('contact.subtitle')}
             </motion.p>
           </motion.div>
         </div>
@@ -231,25 +239,25 @@ function Contact() {
               <ScrollReveal delay={0.2}>
                 <div className="glass-card rounded-2xl border border-white/10 p-8 lg:p-10">
                   <h2 className="font-changa text-2xl font-bold text-white mb-2">
-                    احجز استشارتك المجانية
+                    {t('contact.form.title')}
                   </h2>
                   <p className="text-white/70 mb-8">
-                    املأ النموذج وسنتواصل معك خلال 24 ساعة
+                    {t('contact.form.subtitle')}
                   </p>
 
                   <form onSubmit={handleSubmit} className="space-y-6">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div>
                         <label htmlFor="name" className="block text-sm font-semibold text-white mb-2">
-                          الاسم الكامل *
+                          {t('contact.form.name')} {t('contact.form.required')}
                         </label>
                         <input
                           id="name"
                           type="text"
                           value={form.name}
                           onChange={(e) => handleFieldChange('name', e.target.value)}
-                          dir="rtl"
-                          className={`w-full px-4 py-3 rounded-lg border bg-card/50 backdrop-blur-sm text-white text-sm text-right focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all ${
+                          dir={isRTL ? "rtl" : "ltr"}
+                          className={`w-full px-4 py-3 rounded-lg border bg-card/50 backdrop-blur-sm text-white text-sm ${isRTL ? 'text-right' : 'text-left'} focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all ${
                             errors.name ? 'border-red-500' : 'border-white/20'
                           }`}
                         />
@@ -269,15 +277,15 @@ function Contact() {
 
                       <div>
                         <label htmlFor="phone" className="block text-sm font-semibold text-white mb-2">
-                          رقم الهاتف
+                          {t('contact.form.phone')}
                         </label>
                         <input
                           id="phone"
                           type="tel"
                           value={form.phone}
                           onChange={(e) => handleFieldChange('phone', e.target.value)}
-                          dir="rtl"
-                          className={`w-full px-4 py-3 rounded-lg border bg-card/50 backdrop-blur-sm text-white text-sm text-right focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all ${
+                          dir={isRTL ? "rtl" : "ltr"}
+                          className={`w-full px-4 py-3 rounded-lg border bg-card/50 backdrop-blur-sm text-white text-sm ${isRTL ? 'text-right' : 'text-left'} focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all ${
                             errors.phone ? 'border-red-500' : 'border-white/20'
                           }`}
                         />
@@ -298,15 +306,15 @@ function Contact() {
 
                     <div>
                       <label htmlFor="email" className="block text-sm font-semibold text-white mb-2">
-                        البريد الإلكتروني *
+                        {t('contact.form.email')} {t('contact.form.required')}
                       </label>
                       <input
                         id="email"
                         type="email"
                         value={form.email}
                         onChange={(e) => handleFieldChange('email', e.target.value)}
-                        dir="rtl"
-                        className={`w-full px-4 py-3 rounded-lg border bg-card/50 backdrop-blur-sm text-white text-sm text-right focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all ${
+                        dir={isRTL ? "rtl" : "ltr"}
+                        className={`w-full px-4 py-3 rounded-lg border bg-card/50 backdrop-blur-sm text-white text-sm ${isRTL ? 'text-right' : 'text-left'} focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all ${
                           errors.email ? 'border-red-500' : 'border-white/20'
                         }`}
                       />
@@ -326,16 +334,16 @@ function Contact() {
 
                     <div className="relative service-dropdown">
                       <label htmlFor="service" className="block text-sm font-semibold text-white mb-2">
-                        نوع الخدمة
+                        {t('contact.form.service')}
                       </label>
                       <div className="relative">
                         <button
                           type="button"
                           onClick={() => setServiceDropdownOpen(!serviceDropdownOpen)}
-                          className="w-full px-4 py-3 rounded-lg border border-white/20 bg-card/50 backdrop-blur-sm text-white text-sm text-right focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all flex items-center justify-between"
+                          className={`w-full px-4 py-3 rounded-lg border border-white/20 bg-card/50 backdrop-blur-sm text-white text-sm ${isRTL ? 'text-right' : 'text-left'} focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all flex items-center justify-between`}
                         >
                           <span className={form.service ? "text-white" : "text-white/60"}>
-                            {form.service ? serviceOptions.find(opt => opt.value === form.service)?.label : "اختر الخدمة"}
+                            {form.service ? serviceOptions.find(opt => opt.value === form.service)?.label : t('contact.form.selectService')}
                           </span>
                           <motion.div
                             animate={{ rotate: serviceDropdownOpen ? 180 : 0 }}
@@ -366,7 +374,7 @@ function Contact() {
                                         setServiceDropdownOpen(false);
                                       }
                                     }}
-                                    className={`w-full px-4 py-3 text-right transition-all ${
+                                    className={`w-full px-4 py-3 ${isRTL ? 'text-right' : 'text-left'} transition-all ${
                                       option.disabled 
                                         ? "text-white/40 cursor-not-allowed" 
                                         : form.service === option.value
@@ -377,7 +385,7 @@ function Contact() {
                                     animate={{ opacity: 1, x: 0 }}
                                     transition={{ delay: index * 0.02, duration: 0.2 }}
                                   >
-                                    <div className="flex flex-col items-end">
+                                    <div className={`flex flex-col ${isRTL ? 'items-end' : 'items-start'}`}>
                                       <span className="text-sm font-semibold">{option.label}</span>
                                       {option.desc && !option.disabled && (
                                         <span className="text-xs text-white/60 mt-1">{option.desc}</span>
@@ -394,15 +402,15 @@ function Contact() {
 
                     <div>
                       <label htmlFor="message" className="block text-sm font-semibold text-white mb-2">
-                        تفاصيل الاستفسار *
+                        {t('contact.form.message')} {t('contact.form.required')}
                       </label>
                       <textarea
                         id="message"
                         value={form.message}
                         onChange={(e) => handleFieldChange('message', e.target.value)}
                         rows={5}
-                        dir="rtl"
-                        className={`w-full px-4 py-3 rounded-lg border bg-card/50 backdrop-blur-sm text-white text-sm text-right focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all resize-none ${
+                        dir={isRTL ? "rtl" : "ltr"}
+                        className={`w-full px-4 py-3 rounded-lg border bg-card/50 backdrop-blur-sm text-white text-sm ${isRTL ? 'text-right' : 'text-left'} focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all resize-none ${
                           errors.message ? 'border-red-500' : 'border-white/20'
                         }`}
                       />
@@ -430,11 +438,11 @@ function Contact() {
                       } disabled:opacity-70 disabled:cursor-not-allowed`}
                     >
                       {loading ? (
-                        <><Loader2 className="w-5 h-5 animate-spin will-change-transform" /> جاري الإرسال...</>
+                        <><Loader2 className="w-5 h-5 animate-spin will-change-transform" /> {t('contact.form.sending')}</>
                       ) : sent ? (
-                        <><CheckCircle className="w-5 h-5" /> تم الإرسال بنجاح</>
+                        <><CheckCircle className="w-5 h-5" /> {t('contact.form.sent')}</>
                       ) : (
-                        <><Send className="w-5 h-5" /> إرسال الطلب</>
+                        <><Send className="w-5 h-5" /> {t('contact.form.submit')}</>
                       )}
                     </button>
                   </form>

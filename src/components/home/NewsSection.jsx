@@ -1,8 +1,12 @@
 import { Gallery4 } from "@/components/ui/gallery4";
+import { LivingOrigamiBgLarge } from "@/components/ui/living-origami-bg-large";
 import { useMemo, memo } from "react";
 import articles from "@/data/articles";
+import { useTranslation } from 'react-i18next';
 
 function NewsSection() {
+  const { t } = useTranslation();
+  
   // Memoize articles transformation - only first 6 for performance
   const articlesData = useMemo(() => 
     articles.slice(0, 6).map((article) => ({
@@ -15,10 +19,11 @@ function NewsSection() {
   );
 
   return (
-    <div className="bg-gradient-to-b from-background via-background/95 to-card/50 relative overflow-hidden">
+    <div className="bg-gradient-to-b from-card/50 via-card to-background/80 relative overflow-hidden">
+      <LivingOrigamiBgLarge />
       <Gallery4
-        title="أخبار ومستجدات"
-        description="آخر التحديثات القانونية والمعلومات المهمة لعام 2026"
+        title={t('news.title')}
+        description={t('news.description')}
         items={articlesData}
       />
     </div>

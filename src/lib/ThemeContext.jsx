@@ -3,20 +3,8 @@ import { createContext, useContext, useEffect, useState } from 'react';
 const ThemeContext = createContext();
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(() => {
-    // Check localStorage first
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme) {
-      return savedTheme;
-    }
-    
-    // Check system preference
-    if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      return 'dark';
-    }
-    
-    return 'light';
-  });
+  // Light theme temporarily disabled - always use dark mode
+  const [theme, setTheme] = useState('dark');
 
   useEffect(() => {
     const root = window.document.documentElement;
@@ -24,19 +12,20 @@ export function ThemeProvider({ children }) {
     // Remove both classes first
     root.classList.remove('light', 'dark');
     
-    // Add the current theme
-    root.classList.add(theme);
+    // Always add dark theme
+    root.classList.add('dark');
     
     // Save to localStorage
-    localStorage.setItem('theme', theme);
+    localStorage.setItem('theme', 'dark');
   }, [theme]);
 
   const toggleTheme = () => {
-    setTheme(prevTheme => prevTheme === 'light' ? 'dark' : 'light');
+    // Disabled - always stay in dark mode
+    // setTheme(prevTheme => prevTheme === 'light' ? 'dark' : 'light');
   };
 
   const value = {
-    theme,
+    theme: 'dark', // Always return dark
     setTheme,
     toggleTheme,
   };

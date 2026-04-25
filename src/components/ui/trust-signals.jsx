@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Star } from "lucide-react";
 import { motion } from "framer-motion";
+import { useTranslation } from 'react-i18next';
 
 const TrustSignals = ({
   users = [
@@ -16,6 +17,9 @@ const TrustSignals = ({
   size = 48,
   overlap = 14,
 }) => {
+  const { t, i18n } = useTranslation();
+  const isRTL = i18n.language === 'ar';
+  
   const visibleAvatars = users.slice(0, maxVisible);
 
   // Ultra-fast animation variants
@@ -84,16 +88,20 @@ const TrustSignals = ({
   return (
     <motion.div 
       className="flex items-center gap-4 flex-wrap justify-center" 
-      dir="rtl"
+      dir={isRTL ? "rtl" : "ltr"}
       variants={containerVariants}
       initial="hidden"
       animate="visible"
     >
-      <div className="flex items-center gap-3">
-        <div className="flex -space-x-3" style={{ direction: "ltr" }}>
+      {/* Avatars Section */}
+      <motion.div 
+        className={`flex items-center gap-3 ${isRTL ? 'border-l pl-4' : 'border-r pr-4'} border-gray-300 dark:border-white/20`}
+        variants={containerVariants}
+      >
+        <div className={`flex ${isRTL ? '-space-x-reverse' : ''} -space-x-3`} style={{ direction: isRTL ? "rtl" : "ltr" }}>
           {/* Animated total users badge */}
           <motion.div
-            className="flex items-center justify-center bg-gradient-to-br from-accent via-orange-600 to-orange-700 text-white font-bold rounded-full shadow-[0_0_15px_rgba(234,88,12,0.4)]"
+            className="flex items-center justify-center bg-gradient-to-br from-accent via-orange-600 to-orange-700 text-white font-bold rounded-full shadow-glow"
             style={{
               width: size,
               height: size,
@@ -124,7 +132,6 @@ const TrustSignals = ({
                 width: size,
                 height: size,
                 zIndex: visibleAvatars.length - idx,
-                marginLeft: -overlap,
               }}
               variants={avatarVariants}
               custom={idx}
@@ -156,10 +163,11 @@ const TrustSignals = ({
             </motion.div>
           ))}
         </div>
-      </div>
+      </motion.div>
       
+      {/* Stars and Text Section */}
       <motion.div 
-        className="flex items-center gap-3 border-r border-white/20 pr-3"
+        className="flex items-center gap-3"
         variants={containerVariants}
       >
         <div>
@@ -182,10 +190,10 @@ const TrustSignals = ({
           
           {/* Animated text */}
           <motion.p 
-            className="text-sm font-semibold text-white mt-1"
+            className="text-sm font-semibold text-[#032c48] dark:text-white mt-1"
             variants={textVariants}
           >
-            عملاء موثقون بـ {rating} نجوم
+            {t('hero.trustedClients', { rating })}
           </motion.p>
         </div>
       </motion.div>

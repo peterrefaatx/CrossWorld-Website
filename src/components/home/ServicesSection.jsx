@@ -1,60 +1,61 @@
 import { Gallery4 } from "@/components/ui/gallery4";
-import { LivingOrigamiBgLarge } from "@/components/ui/living-origami-bg-large";
 import { memo } from "react";
-
-// Memoize services data to prevent recreation on every render
-const servicesData = [
-  {
-    id: "nomadas-digitales",
-    title: "إقامة Digital Nomad",
-    description: "للعاملين عن بُعد والمستقلين — إقامة قانونية في إسبانيا مع الاحتفاظ بعملائك خارجها.",
-    href: "/nomadas-digitales",
-    image: "/images/Modern_digital_nomad_202604220537.jpeg",
-  },
-  {
-    id: "non-lucrativa",
-    title: "تأشيرة Non-Lucrativa",
-    description: "للمقيمين بدخل ثابت من خارج إسبانيا دون الحاجة للعمل داخلها.",
-    href: "/non-lucrativa",
-    image: "/images/Elegant_retired_couple_202604220537.jpeg",
-  },
-  {
-    id: "arraigo-sociolaboral",
-    title: "إقامة Arraigo Sociolaboral",
-    description: "للمقيمين في إسبانيا — تسوية الوضع القانوني من خلال عقد عمل واندماج اجتماعي.",
-    href: "/arraigo-sociolaboral",
-    image: "/images/Professional_diverse_workers_202604220537.jpeg",
-  },
-  {
-    id: "arraigo-socioformativo",
-    title: "إقامة Arraigo Socioformativo",
-    description: "إقامة قانونية من خلال التكوين الرسمي — فرصة للدراسة والعمل الجزئي في إسبانيا.",
-    href: "/arraigo-socioformativo",
-    image: "/images/Young_professional_student_202604220537.jpeg",
-  },
-  {
-    id: "arraigo-segunda-oportunidad",
-    title: "إقامة Arraigo Segunda Oportunidad",
-    description: "فرصة ثانية لمن فقدوا إقامتهم السابقة — مسارات متعددة للحصول على إقامة جديدة.",
-    href: "/arraigo-segunda-oportunidad",
-    image: "/images/Hopeful_person_standing_202604220537.jpeg",
-  },
-  {
-    id: "regularizacion-excepcional",
-    title: "إقامة Regularización Excepcional",
-    description: "فرصة محدودة لتقنين الأوضاع — شروط مبسطة ومعالجة سريعة (في حال التطبيق).",
-    href: "/regularizacion-excepcional",
-    image: "/images/Diverse_group_of_202604220537.jpeg",
-  },
-];
+import { useTranslation } from 'react-i18next';
 
 function ServicesSection() {
+  const { t } = useTranslation();
+  
+  // Memoize services data to prevent recreation on every render
+  const servicesData = [
+    {
+      id: "nomadas-digitales",
+      title: t('services.digitalNomad.title'),
+      description: t('services.digitalNomad.description'),
+      href: "/nomadas-digitales",
+      image: "/images/Modern_digital_nomad_202604220537.jpeg",
+    },
+    {
+      id: "non-lucrativa",
+      title: t('services.nonLucrativa.title'),
+      description: t('services.nonLucrativa.description'),
+      href: "/non-lucrativa",
+      image: "/images/Elegant_retired_couple_202604220537.jpeg",
+    },
+    {
+      id: "arraigo-sociolaboral",
+      title: t('services.arraigoSociolaboral.title'),
+      description: t('services.arraigoSociolaboral.description'),
+      href: "/arraigo-sociolaboral",
+      image: "/images/Professional_diverse_workers_202604220537.jpeg",
+    },
+    {
+      id: "arraigo-socioformativo",
+      title: t('services.arraigoSocioformativo.title'),
+      description: t('services.arraigoSocioformativo.description'),
+      href: "/arraigo-socioformativo",
+      image: "/images/Young_professional_student_202604220537.jpeg",
+    },
+    {
+      id: "arraigo-segunda-oportunidad",
+      title: t('services.arraigoSegunda.title'),
+      description: t('services.arraigoSegunda.description'),
+      href: "/arraigo-segunda-oportunidad",
+      image: "/images/Hopeful_person_standing_202604220537.jpeg",
+    },
+    {
+      id: "regularizacion-excepcional",
+      title: t('services.regularizacion.title'),
+      description: t('services.regularizacion.description'),
+      href: "/regularizacion-excepcional",
+      image: "/images/Diverse_group_of_202604220537.jpeg",
+    },
+  ];
+
   return (
-    <div id="services" className="bg-gradient-to-b from-card/50 via-card to-background/80 relative overflow-hidden">
-      <LivingOrigamiBgLarge />
+    <div id="services" className="bg-gradient-to-b from-background via-background/95 to-card/50 relative overflow-hidden">
       <Gallery4
-        title="حلول متكاملة للإقامة في إسبانيا"
-        description="نساعدك في الحصول على الاستشارات القانونية المتخصصة ودعم شامل لجميع أنواع التأشيرات والإقامات"
+        title={t('services.title')}
+        description={t('services.description')}
         items={servicesData}
       />
     </div>

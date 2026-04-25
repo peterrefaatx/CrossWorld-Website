@@ -20,7 +20,7 @@ class ErrorBoundary extends React.Component {
     if (this.state.hasError) {
       return (
         <div className="min-h-screen flex items-center justify-center bg-secondary/30 px-6" dir="rtl">
-            <div className="max-w-md w-full bg-white rounded-2xl shadow-xl p-8 text-center">
+            <div className="max-w-md w-full bg-card text-card-foreground rounded-2xl shadow-xl p-8 text-center">
             <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
               <AlertTriangle className="w-8 h-8 text-red-500" />
             </div>
@@ -49,7 +49,7 @@ class ErrorBoundary extends React.Component {
                 <summary className="text-sm text-muted-foreground cursor-pointer hover:text-primary">
                   تفاصيل الخطأ (للمطورين)
                 </summary>
-                <pre className="mt-2 p-4 bg-gray-100 rounded text-xs overflow-auto">
+                <pre className="mt-2 p-4 bg-muted/80 rounded text-xs overflow-auto">
                   {this.state.error.toString()}
                 </pre>
               </details>

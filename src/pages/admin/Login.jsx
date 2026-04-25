@@ -29,15 +29,15 @@ export default function Login() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#1c1c1e] to-[#2c2c2e] flex items-center justify-center p-6">
       <div className="w-full max-w-md">
-        <div className="bg-white rounded-2xl shadow-2xl p-8">
+        <div className="bg-card text-card-foreground rounded-2xl shadow-2xl p-8">
           <div className="flex items-center justify-center mb-8">
             <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#e67e22] to-[#f39c12] flex items-center justify-center">
               <span className="text-white text-lg font-black">CW</span>
             </div>
           </div>
           
-          <h1 className="text-2xl font-bold text-center text-[#1c1c1e] mb-2">Admin Login</h1>
-          <p className="text-center text-gray-500 text-sm mb-8">Sign in to access the admin panel</p>
+          <h1 className="text-2xl font-bold text-center text-card-foreground mb-2">Admin Login</h1>
+          <p className="text-center text-muted-foreground text-sm mb-8">Sign in to access the admin panel</p>
 
           {error && (
             <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl text-red-600 text-sm">
@@ -47,24 +47,24 @@ export default function Login() {
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Email</label>
+              <label className="block text-sm font-medium text-card-foreground mb-2">Email</label>
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#e67e22] focus:border-transparent transition"
+                className="w-full px-4 py-3 border border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-[#e67e22] focus:border-transparent transition"
                 placeholder="admin@crossworld.com"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Password</label>
+              <label className="block text-sm font-medium text-card-foreground mb-2">Password</label>
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#e67e22] focus:border-transparent transition"
+                className="w-full px-4 py-3 border border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-[#e67e22] focus:border-transparent transition"
                 placeholder="••••••••"
                 required
               />
@@ -86,7 +86,7 @@ export default function Login() {
             </button>
           </form>
 
-          <div className="mt-6 text-center text-xs text-gray-400">
+          <div className="mt-6 text-center text-xs text-muted-foreground">
             Default credentials: admin@crossworld.com / admin123
           </div>
         </div>

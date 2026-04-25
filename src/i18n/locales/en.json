@@ -1,0 +1,359 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About Us",
+    "residencies": "Residencies",
+    "contact": "Contact Us",
+    "freeConsultation": "Free Consultation"
+  },
+  "hero": {
+    "title1": "Start Your Journey",
+    "title2": "to Spain",
+    "title3": "Residency",
+    "title4": "",
+    "description": "We help professionals and families relocate and settle in Spain legally.",
+    "location": "Madrid, Spain",
+    "startJourney": "Start Your Journey",
+    "exploreServices": "Explore Our Services",
+    "trustedClients": "{{rating}}-star trusted clients"
+  },
+  "services": {
+    "title": "Comprehensive Solutions for Residency in Spain",
+    "description": "We help you obtain specialized legal consultations and comprehensive support for all types of visas and residencies",
+    "digitalNomad": {
+      "title": "Digital Nomad Residence",
+      "description": "For remote workers and freelancers — legal residence in Spain while keeping your clients abroad."
+    },
+    "nonLucrativa": {
+      "title": "Non-Lucrativa Visa",
+      "description": "For residents with stable income from outside Spain without needing to work inside."
+    },
+    "arraigoSociolaboral": {
+      "title": "Arraigo Sociolaboral Residence",
+      "description": "For residents in Spain — regularize legal status through employment contract and social integration."
+    },
+    "arraigoSocioformativo": {
+      "title": "Arraigo Socioformativo Residence",
+      "description": "Legal residence through official training — opportunity to study and work part-time in Spain."
+    },
+    "arraigoSegunda": {
+      "title": "Arraigo Segunda Oportunidad Residence",
+      "description": "Second chance for those who lost their previous residence — multiple pathways to obtain new residence."
+    },
+    "regularizacion": {
+      "title": "Regularización Excepcional Residence",
+      "description": "Limited opportunity to regularize status — simplified conditions and fast processing (if applicable)."
+    },
+    "readMore": "Read More"
+  },
+  "news": {
+    "title": "News & Updates",
+    "description": "Latest legal updates and important information for 2026"
+  },
+  "process": {
+    "title": "Step-by-Step Process",
+    "description": "We accompany you through every stage of your journey to legal residency in Spain",
+    "step1": {
+      "title": "Case Assessment",
+      "description": "We analyze your professional and financial situation and determine the best path for you through elite specialists."
+    },
+    "step2": {
+      "title": "File Preparation",
+      "description": "We guide you to collect required documents and review them carefully."
+    },
+    "step3": {
+      "title": "Application Submission",
+      "description": "We handle submitting your complete file to the relevant Spanish authorities through elite specialists."
+    },
+    "step4": {
+      "title": "Follow-up Until Decision",
+      "description": "We track your file and keep you updated with every development until approval is issued."
+    }
+  },
+  "whyUs": {
+    "title": "A Partner You Can",
+    "titleHighlight": "Trust",
+    "description": "We combine legal expertise with personal follow-up to ensure your file's success and secure your future",
+    "reason1": {
+      "title": "Specialized Legal Support",
+      "description": "Our team specializes in Spanish immigration law and continuously follows all 2026 updates."
+    },
+    "reason2": {
+      "title": "Complete File Review",
+      "description": "We review every document before submission to ensure all requirements are met and avoid rejection."
+    },
+    "reason3": {
+      "title": "Step-by-Step Follow-up",
+      "description": "From first document to final decision — we keep you constantly informed of every update."
+    },
+    "reason4": {
+      "title": "European Market Expertise",
+      "description": "Based in Madrid, we understand the European market from within — we open the right doors for you."
+    }
+  },
+  "testimonials": {
+    "title": "What They Say About Us",
+    "description": "More than 50 clients trusted us on their journey to residency in Spain",
+    "label": "Client Reviews"
+  },
+  "cta": {
+    "title": "Ready to Start Your Journey to",
+    "highlight": "Spain?",
+    "description": "Don't let legal procedures hinder your dream. Contact us today and get a free consultation",
+    "button": "Book Your Free Consultation"
+  },
+  "footer": {
+    "contactUs": "Contact Us",
+    "facebookPage": "Facebook Page",
+    "facebookGroup": "Facebook Group",
+    "rights": "All Rights Reserved"
+  },
+  "about": {
+    "title": "We are CrossWorld",
+    "intro1": "CrossWorld started from several personal experiences, we saw how many immigrants struggle dealing with the complex Spanish legal system.",
+    "intro2": "We decided to be the trusted bridge between immigrants and the Spanish legal system in their language, their culture, and with deep knowledge of Spanish law.",
+    "intro3": "Today, we have helped more than 50 families and professionals achieve their dream of legal residency in Spain.",
+    "stats": {
+      "files": "Successfully Processed Files",
+      "years": "years",
+      "experience": "Experience in Spanish Immigration",
+      "success": "File Success Rate"
+    },
+    "servicesTitle": "Our Services",
+    "servicesDesc": "We provide a comprehensive range of services to facilitate your journey in Spain",
+    "services": {
+      "guidance": {
+        "title": "Guidance on Immigration and Residency Procedures",
+        "desc": "Accurate information to help you understand available options."
+      },
+      "property": {
+        "title": "Buying or Renting Properties",
+        "desc": "Supporting you in finding the right place and communicating with relevant parties."
+      },
+      "collaboration": {
+        "title": "Collaboration with Translation Offices, Lawyers, and Gestores",
+        "desc": "We provide the right lawyer or Gestor for each case, and follow up with you on all legal and administrative procedures."
+      },
+      "general": {
+        "title": "General Services for Immigrants",
+        "desc": "Guidance and support in all matters such as company registration, residency application, status adjustment, citizenship, study, digital nomad residency, and residency renewal."
+      },
+      "coordination": {
+        "title": "Coordination of Access to Experts",
+        "desc": "We provide the ability to communicate with qualified specialists to complete all procedures."
+      },
+      "specialized": {
+        "title": "Specialized and Comprehensive Solutions",
+        "desc": "Following all procedures step by step to facilitate your life in Spain."
+      }
+    },
+    "missionTitle": "Our Goal",
+    "missionDesc": "To make your journey in Spain easier, safer, and more organized from the moment of arrival until achieving complete stability.",
+    "valuesTitle": "Our Values",
+    "valuesDesc": "We didn't build our reputation on empty promises, but on our strict commitment to these four principles in every interaction and every file.",
+    "values": {
+      "transparency": {
+        "title": "Complete Transparency",
+        "desc": "We tell you everything - the positives and negatives - before you make any decision."
+      },
+      "integrity": {
+        "title": "Professional Integrity",
+        "desc": "We don't accept files we don't believe will succeed - your interest comes first."
+      },
+      "support": {
+        "title": "Personal Support",
+        "desc": "You're not just a file - you have a personal consultant who follows your case from start to finish."
+      },
+      "commitment": {
+        "title": "Commitment to Deadlines",
+        "desc": "We know time is critical in immigration files - we commit to every deadline and respect your time."
+      }
+    }
+  },
+  "contact": {
+    "title": "Contact Us",
+    "subtitle": "We provide you with specialized legal consultation and comprehensive assessment of your case through specialists to determine the best path to obtain residency in Spain",
+    "info": {
+      "title": "Contact Information",
+      "phone": "Phone",
+      "email": "Email",
+      "address": "Address",
+      "phoneNote": "Available 9 AM - 6 PM",
+      "emailNote": "We reply within 24 hours",
+      "addressNote": "Meetings by prior arrangement"
+    },
+    "hours": {
+      "title": "Working Hours",
+      "weekdays": "Sunday - Thursday",
+      "weekdaysTime": "9:00 - 18:00",
+      "weekend": "Friday - Saturday",
+      "weekendTime": "Closed"
+    },
+    "form": {
+      "title": "Book Your Free Consultation",
+      "subtitle": "Fill out the form and we'll contact you within 24 hours",
+      "name": "Full Name",
+      "phone": "Phone Number",
+      "email": "Email",
+      "service": "Service Type",
+      "message": "Inquiry Details",
+      "selectService": "Choose Service",
+      "required": "*",
+      "submit": "Send Request",
+      "sending": "Sending...",
+      "sent": "Sent Successfully",
+      "errors": {
+        "nameShort": "Please enter at least 2 characters",
+        "emailInvalid": "Invalid email format",
+        "phoneInvalid": "Invalid phone number",
+        "messageShort": "Details are too short, please clarify more"
+      },
+      "toast": {
+        "success": "Your message has been sent successfully",
+        "error": "Sorry, an error occurred. Please try again later",
+        "validation": "Please review the required fields"
+      }
+    }
+  },
+  "digitalNomad": {
+    "title": "Digital Nomad Residence",
+    "hero": {
+      "stats": {
+        "validity": "Residence Validity",
+        "income": "Minimum Annual Income",
+        "freedom": "Freedom of Movement",
+        "tax": "Fixed Tax"
+      },
+      "years": "years",
+      "countries": "countries"
+    },
+    "whatIs": {
+      "title": "What is Digital Nomad Residence?",
+      "intro1": "The Digital Nomad visa in Spain is a residence program designed for non-EU citizens, allowing them to live legally in Spain while working remotely for companies or clients outside the country.",
+      "intro2": "This visa was launched under the Startup Law to attract international talent and support the modern internet-based work style. It is one of the best options for people who want to combine remote work with stability in an advanced European environment.",
+      "intro3": "This visa offers great flexibility in application, as you can apply from outside Spain through the consulate, or from within Spain while on a tourist visa. It also allows adding family members and enjoying a high standard of living and strong infrastructure.",
+      "benefits": {
+        "title": "Benefits include:",
+        "legal": "Legal residence in Spain",
+        "remote": "Ability to work remotely officially",
+        "duration": "Residence period up to 3 years (depending on application method)",
+        "renewal": "Possibility of renewal and conversion to permanent residence",
+        "family": "Ability to bring family members"
+      },
+      "requirements": "To obtain the visa, you must prove remote work for an entity outside Spain, provide stable income, in addition to valid health insurance.",
+      "conclusion": "Spain provides an ideal environment for digital nomads, thanks to quality of life, internet speed, and city diversity, making it a distinguished destination for work and living at the same time."
+    },
+    "alert": {
+      "title": "Legal Notice — 2026",
+      "text": "The Spanish government now strictly enforces the monthly income requirement of €2,849 and social coverage certificates."
+    },
+    "quickFacts": {
+      "title": "Quick Overview — 2026",
+      "validity": "Initial Validity",
+      "validityValue": "1 year (consulate) or 3 years (within Spain)",
+      "renewal": "Renewal",
+      "renewalValue": "Extendable up to 5 years",
+      "minIncome": "Minimum Income",
+      "minIncomeValue": "€2,850+ monthly (200% of minimum wage)",
+      "taxBenefit": "Tax Benefit",
+      "taxBenefitValue": "Eligible for Beckham Law (24% fixed tax)",
+      "processing": "Processing Time",
+      "processingValue": "20 working days from within Spain to 45 days (consulate)",
+      "spanishClients": "Spanish Clients",
+      "spanishClientsValue": "Allowed (up to 20% of total income)"
+    },
+    "eligibility": {
+      "title": "Eligibility Requirements — 2026 Update",
+      "intro": "To qualify, you must meet three axes: professional profile, company stability, and financial solvency.",
+      "professional": {
+        "title": "1. Professional Profile and Experience",
+        "degree": "Recognized university degree, or 3 years of experience in your current field.",
+        "proof": "Proof of working with your company or clients for at least 3 months before application."
+      },
+      "financial": {
+        "title": "2. Financial Requirements",
+        "tableHeaders": {
+          "family": "Family Composition",
+          "monthly": "Monthly Requirement",
+          "annual": "Annual Total"
+        },
+        "rows": {
+          "main": "Main Applicant Only",
+          "spouse": "+ Spouse/Partner",
+          "child": "+ Each Child"
+        },
+        "tip": "Tip: We recommend showing at least €3,000 monthly to ensure smooth approval."
+      }
+    },
+    "paths": {
+      "title": "Application Paths",
+      "pathA": {
+        "label": "Path A",
+        "title": "Via Consulate (1 Year)",
+        "desc": "Applied at the Spanish consulate in your country. Best for those who want peace of mind before traveling."
+      },
+      "pathB": {
+        "label": "Path B",
+        "title": "From Within Spain (3 Years)",
+        "desc": "Enter as a tourist and apply via UGE-CE portal. Faster processing and immediate 3-year residence."
+      }
+    },
+    "taxes": {
+      "title": "Taxes and Beckham Law",
+      "intro": "Digital nomad residence holders are eligible for the Beckham Law — a fixed 24% tax instead of progressive brackets.",
+      "beckham": {
+        "label": "Beckham Law (DNV)",
+        "rate": "24%",
+        "desc": "Fixed tax, wealth exemption, no form 720, guaranteed 6 years"
+      }
+    },
+    "faq": {
+      "title": "Frequently Asked Questions",
+      "q1": {
+        "q": "Can I work with Spanish clients?",
+        "a": "Yes, working with Spanish clients is allowed provided their income does not exceed 20% of your total annual income."
+      },
+      "q2": {
+        "q": "Can I add family members?",
+        "a": "Yes, you can add spouse and minor children as dependents with increased income requirements."
+      },
+      "q3": {
+        "q": "What happens after 3 years?",
+        "a": "The residence can be renewed for an additional 2 years, and after 5 years you can apply for permanent residence."
+      },
+      "q4": {
+        "q": "Do I need a Spanish bank account?",
+        "a": "Not a requirement for application, but practically necessary for daily life and some administrative procedures."
+      }
+    },
+    "sidebar": {
+      "cta": {
+        "title": "Book Your Consultation",
+        "desc": "Our team is ready to review your file and determine your success opportunities for free.",
+        "button": "Free Consultation →",
+        "whatsapp": "Direct WhatsApp"
+      },
+      "toc": {
+        "title": "Page Contents",
+        "whatIs": "What is Digital Nomad Residence?",
+        "facts": "Quick Overview",
+        "eligibility": "Eligibility Requirements",
+        "paths": "Application Paths",
+        "taxes": "Taxes",
+        "faq": "Frequently Asked Questions"
+      },
+      "contact": {
+        "title": "Contact Us",
+        "whatsapp": "Whatsapp",
+        "email": "Email"
+      }
+    },
+    "cta": {
+      "title": "Ready to Start? We're Here",
+      "highlight": "to Help You"
+    }
+  },
+  "common": {
+    "loading": "Loading..."
+  }
+}

@@ -28,11 +28,11 @@ export default function Home() {
       
       {/* Below-the-fold sections lazy load as user scrolls */}
       <Suspense fallback={<SectionLoader />}>
-        <NewsSection />
+        <ServicesSection />
       </Suspense>
       
       <Suspense fallback={<SectionLoader />}>
-        <ServicesSection />
+        <NewsSection />
       </Suspense>
       
       <Suspense fallback={<SectionLoader />}>
@@ -44,7 +44,7 @@ export default function Home() {
       </Suspense>
       
       <Suspense fallback={<SectionLoader />}>
-        <CTAStrip title="مستعد للانطلاق نحو" highlight="إسبانيا؟" />
+        <CTAStrip />
       </Suspense>
     </div>
   );

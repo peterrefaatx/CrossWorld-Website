@@ -3,20 +3,23 @@ import { AnimatedH2 } from "@/components/ui/animated-title";
 import { TiltCard } from "@/components/ui/tilt-card";
 import { LivingOrigamiBg } from "@/components/ui/living-origami-bg";
 import { useState, useEffect, useCallback, memo } from "react";
+import { useTranslation } from 'react-i18next';
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel";
 
-const steps = [
-  { num: "01", title: "تقييم الحالة", desc: "نحلل وضعك المهني والمالي ونحدد أفضل مسار لك من خلال نخبة من المختصين." },
-  { num: "02", title: "تجهيز الملف", desc: "نرشدك لجمع الوثائق المطلوبة ونراجعها بدقة." },
-  { num: "03", title: "تقديم الطلب", desc: "نتولى تقديم ملفك الكامل للجهات الإسبانية المختصة من خلال نخبة من المختصين." },
-  { num: "04", title: "المتابعة حتى القرار", desc: "نتابع ملفك ونبلغك بكل تحديث حتى صدور الموافقة." },
-];
-
 function ProcessSection() {
+  const { t, i18n } = useTranslation();
+  const isRTL = i18n.language === 'ar';
+  
+  const steps = [
+    { num: "01", title: t('process.step1.title'), desc: t('process.step1.description') },
+    { num: "02", title: t('process.step2.title'), desc: t('process.step2.description') },
+    { num: "03", title: t('process.step3.title'), desc: t('process.step3.description') },
+    { num: "04", title: t('process.step4.title'), desc: t('process.step4.description') },
+  ];
   const [api, setApi] = useState(null);
   const [current, setCurrent] = useState(0);
 
@@ -43,19 +46,19 @@ function ProcessSection() {
   }, [api]);
 
   return (
-    <section dir="rtl" className="py-24 bg-gradient-to-b from-background/80 via-card/90 to-card relative overflow-hidden">
+    <section dir={isRTL ? "rtl" : "ltr"} className="py-16 bg-gradient-to-b from-background/80 via-card/90 to-card relative overflow-hidden">
       <LivingOrigamiBg />
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
         {/* Section Header */}
         <div className="text-center mb-20">
           <AnimatedH2 
             variant="zoom-blur"
-            className="font-changa text-4xl lg:text-5xl font-bold text-white mb-4 drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
+            className="font-changa text-4xl lg:text-5xl font-bold text-[#032c48] dark:text-white mb-4 drop-shadow-[0_2px_8px_rgba(255,255,255,0.8)] dark:drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
           >
-            العملية خطوة بخطوة
+            {t('process.title')}
           </AnimatedH2>
-          <p className="text-muted-foreground max-w-2xl mx-auto text-xl">
-            نرافقك في كل مرحلة من رحلتك نحو الإقامة القانونية في إسبانيا
+          <p className="text-[#0a5a8a] dark:text-muted-foreground max-w-2xl mx-auto text-xl">
+            {t('process.description')}
           </p>
         </div>
         
@@ -66,7 +69,7 @@ function ProcessSection() {
             opts={{
               align: "start",
               loop: true,
-              direction: "rtl",
+              direction: isRTL ? "rtl" : "ltr",
             }}
             className="w-full"
           >
@@ -78,11 +81,11 @@ function ProcessSection() {
                       {step.num}
                     </div>
                     <div className="relative z-10">
-                      <h3 className="font-changa text-2xl font-bold text-white mb-4 flex items-center gap-2">
+                    <h3 className="font-changa text-2xl font-bold text-[#032c48] dark:text-white mb-4 flex items-center gap-2">
                         <span className="w-8 h-1 bg-accent rounded-full inline-block"></span>
                         {step.title}
                       </h3>
-                      <p className="text-base text-muted-foreground leading-relaxed">
+                      <p className="text-base text-[#0a5a8a] dark:text-muted-foreground leading-relaxed">
                         {step.desc}
                       </p>
                     </div>
@@ -99,8 +102,8 @@ function ProcessSection() {
                 onClick={() => scrollToSlide(index)}
                 className={`transition-all duration-300 ${
                   index === current
-                    ? "w-10 h-2 bg-accent rounded-full shadow-[0_0_10px_rgba(234,88,12,0.5)]"
-                    : "w-2 h-2 bg-white/20 rounded-full hover:bg-accent/50"
+                    ? "w-10 h-2 bg-accent rounded-full shadow-glow"
+                    : "w-2 h-2 bg-gray-300 dark:bg-white/20 rounded-full hover:bg-accent/50"
                 }`}
                 aria-label={`انتقل إلى الخطوة ${index + 1}`}
               />
@@ -119,11 +122,11 @@ function ProcessSection() {
                   </div>
                   
                   <div className="relative z-10">
-                    <h3 className="font-changa text-2xl font-bold text-white mb-4 flex flex-col gap-3">
-                      <span className="w-12 h-1 bg-accent rounded-full inline-block group-hover:w-16 transition-all duration-200 shadow-[0_0_10px_rgba(234,88,12,0.3)]"></span>
+                    <h3 className="font-changa text-2xl font-bold text-[#032c48] dark:text-white mb-4 flex flex-col gap-3">
+                      <span className="w-12 h-1 bg-accent rounded-full inline-block group-hover:w-16 transition-all duration-200 shadow-glow"></span>
                       {step.title}
                     </h3>
-                    <p className="text-base text-muted-foreground leading-relaxed">
+                    <p className="text-base text-[#0a5a8a] dark:text-muted-foreground leading-relaxed">
                       {step.desc}
                     </p>
                   </div>

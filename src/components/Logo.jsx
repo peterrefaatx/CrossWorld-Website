@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useTheme } from "@/lib/ThemeContext";
 
 export default function Logo({ 
   size = "default", 
@@ -6,16 +7,22 @@ export default function Logo({
   showText = false,
   linkTo = "/"
 }) {
+  const { theme } = useTheme();
+  
   const sizes = {
     small: "h-7",
     default: "h-8 sm:h-10",
     large: "h-14 sm:h-16"
   };
 
+  // Use dark logo in light mode, regular logo in dark mode
+  // Light theme disabled - always use light logo for dark mode
+  const logoSrc = "/images/logo full.svg";
+
   const LogoImage = () => (
     <div className="flex items-center gap-3">
       <img 
-        src="/images/logo full.svg" 
+        src={logoSrc}
         alt="CrossWorld Spain Services - خدمات الهجرة والإقامة في إسبانيا" 
         className={`${sizes[size]} w-auto object-contain transition-all ${className}`}
         style={{ imageRendering: 'crisp-edges' }}

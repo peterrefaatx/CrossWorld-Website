@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { useEffect, useState, useCallback, memo, useRef } from "react";
-import { Button } from "@/components/ui/button";
+import { useEffect, useState, useCallback, memo } from "react";
 import { AnimatedH2 } from "@/components/ui/animated-title";
+import { useTranslation } from 'react-i18next';
 import {
   Carousel,
   CarouselContent,
@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/carousel";
 
 // Ultra-fast memoized carousel item without animations
-const CarouselItemMemo = memo(({ item }) => (
+const CarouselItemMemo = memo(({ item, isRTL, t }) => (
   <CarouselItem className="pl-2 sm:pl-4 basis-[90%] sm:basis-1/2 lg:basis-1/3 xl:basis-1/4">
     <a 
       href={item.href} 
@@ -22,19 +22,28 @@ const CarouselItemMemo = memo(({ item }) => (
           className="absolute h-full w-full object-cover object-center transition-transform duration-200 group-hover:scale-105"
           loading="eager"
           decoding="async"
-          fetchpriority="high"
+          fetchPriority="high"
         />
         <div className="absolute inset-0 h-full bg-gradient-to-t from-black/90 via-black/50 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 flex flex-col items-end p-6 text-white md:p-8">
-          <div className="mb-2 pt-4 text-xl font-bold md:mb-3 md:pt-4 lg:pt-4 text-right font-changa w-full">
+        <div className={`absolute inset-x-0 bottom-0 flex flex-col p-6 text-white md:p-8 ${isRTL ? 'items-end' : 'items-start'}`}>
+          <div className={`mb-2 pt-4 text-xl font-bold md:mb-3 md:pt-4 lg:pt-4 font-changa w-full ${isRTL ? 'text-right' : 'text-left'}`}>
             {item.title}
           </div>
-          <div className="mb-8 line-clamp-2 md:mb-12 lg:mb-9 text-right text-white/90 w-full">
+          <div className={`mb-8 line-clamp-2 md:mb-12 lg:mb-9 text-white/90 w-full ${isRTL ? 'text-right' : 'text-left'}`}>
             {item.description}
           </div>
           <div className="flex items-center text-sm font-medium text-accent">
-            اقرأ المزيد{" "}
-            <ArrowLeft className="mr-2 size-5 transition-transform group-hover:-translate-x-1" />
+            {isRTL ? (
+              <>
+                {t('services.readMore')}{" "}
+                <ArrowLeft className="mr-2 size-5 transition-transform group-hover:-translate-x-1" />
+              </>
+            ) : (
+              <>
+                {t('services.readMore')}{" "}
+                <ArrowRight className="ml-2 size-5 transition-transform group-hover:translate-x-1" />
+              </>
+            )}
           </div>
         </div>
       </div>
@@ -49,17 +58,16 @@ const Gallery4 = ({
   description = "نقدم حلولاً متكاملة للحصول على الإقامة في إسبانيا",
   items = [],
 }) => {
+  const { i18n, t } = useTranslation();
+  const isRTL = i18n.language === 'ar';
+  
   const [carouselApi, setCarouselApi] = useState(null);
-  const [canScrollPrev, setCanScrollPrev] = useState(false);
-  const [canScrollNext, setCanScrollNext] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [scrollSnaps, setScrollSnaps] = useState([]);
 
   // Memoized update function to prevent recreation
   const updateSelection = useCallback(() => {
     if (!carouselApi) return;
-    setCanScrollPrev(carouselApi.canScrollPrev());
-    setCanScrollNext(carouselApi.canScrollNext());
     setCurrentSlide(carouselApi.selectedScrollSnap());
   }, [carouselApi]);
 
@@ -86,7 +94,7 @@ const Gallery4 = ({
   }, [carouselApi]);
 
   return (
-    <section className="py-32" dir="rtl">
+    <section className="py-20" dir={isRTL ? "rtl" : "ltr"}>
       <div className="container mx-auto px-4">
         <div 
           className="mb-8 flex flex-col items-center justify-center text-center md:mb-14 lg:mb-16"
@@ -95,12 +103,12 @@ const Gallery4 = ({
             <AnimatedH2 
               variant="zoom-blur"
               delay={0.1}
-              className="text-2xl font-bold md:text-4xl lg:text-5xl font-changa leading-tight text-white drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
+              className="text-2xl font-bold md:text-4xl lg:text-5xl font-changa leading-tight text-[#032c48] dark:text-white drop-shadow-[0_2px_8px_rgba(255,255,255,0.8)] dark:drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
             >
               {title}
             </AnimatedH2>
             <p 
-              className="text-muted-foreground text-base md:text-lg leading-relaxed text-white/80"
+              className="text-[#0a5a8a] dark:text-muted-foreground text-base md:text-lg leading-relaxed dark:text-white/80"
             >
               {description}
             </p>
@@ -115,7 +123,7 @@ const Gallery4 = ({
             opts={{
               align: "start",
               loop: false,
-              direction: "rtl",
+              direction: isRTL ? "rtl" : "ltr",
               breakpoints: {
                 "(max-width: 768px)": {
                   dragFree: true,
@@ -123,9 +131,9 @@ const Gallery4 = ({
               },
             }}
           >
-            <CarouselContent className="-ml-2 sm:-ml-4" dir="rtl">
+            <CarouselContent className="-ml-2 sm:-ml-4" dir={isRTL ? "rtl" : "ltr"}>
               {items.map((item) => (
-                <CarouselItemMemo key={item.id} item={item} />
+                <CarouselItemMemo key={item.id} item={item} isRTL={isRTL} t={t} />
               ))}
             </CarouselContent>
           </Carousel>
@@ -133,14 +141,14 @@ const Gallery4 = ({
           <div 
             className="mt-8 flex justify-center gap-2"
           >
-            {scrollSnaps.map((_, index) => (
+            {scrollSnaps.map((snap, index) => (
               <button
                 key={index}
                 className={`h-2 w-2 rounded-full transition-all duration-300 cursor-pointer hover:scale-125 ${
                   currentSlide === index ? "bg-accent w-8" : "bg-accent/20"
                 }`}
                 onClick={() => scrollToSlide(index)}
-                aria-label={`الانتقال إلى الشريحة ${index + 1}`}
+                aria-label={isRTL ? `الانتقال إلى الشريحة ${index + 1}` : `Go to slide ${index + 1}`}
               />
             ))}
           </div>

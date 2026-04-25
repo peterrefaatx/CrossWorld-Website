@@ -3,7 +3,25 @@ import { useEffect, useRef, useState, memo } from 'react';
 export const LivingOrigamiBgLarge = memo(() => {
   const containerRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
+  const [isDark, setIsDark] = useState(false);
   const rafRef = useRef();
+
+  useEffect(() => {
+    // Check initial theme
+    setIsDark(document.documentElement.classList.contains('dark'));
+    
+    // Watch for theme changes
+    const observer = new MutationObserver(() => {
+      setIsDark(document.documentElement.classList.contains('dark'));
+    });
+    
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class']
+    });
+    
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     // Intersection Observer to only animate when visible
@@ -33,13 +51,17 @@ export const LivingOrigamiBgLarge = memo(() => {
       { x: '70%', y: '60%' }
     ];
 
+    // Theme-aware colors - Light theme disabled, always use dark gradient
+    const darkGradient = 'radial-gradient(circle, rgba(59, 130, 246, 0.15), rgba(59, 130, 246, 0.05))';
+
     positions.forEach((pos, i) => {
       const circle = document.createElement('div');
+      circle.className = 'living-origami-circle-large';
       circle.style.cssText = `
         position: absolute;
         width: 600px;
         height: 600px;
-        background: radial-gradient(circle, rgba(59, 130, 246, 0.15), rgba(59, 130, 246, 0.05));
+        background: ${darkGradient};
         border-radius: 50%;
         left: ${pos.x};
         top: ${pos.y};
@@ -47,6 +69,7 @@ export const LivingOrigamiBgLarge = memo(() => {
         pointer-events: none;
         filter: blur(60px);
         will-change: transform;
+        transition: background 0.3s ease;
       `;
       
       containerRef.current.appendChild(circle);
@@ -89,7 +112,7 @@ export const LivingOrigamiBgLarge = memo(() => {
     return () => {
       circles.forEach(circle => circle.remove());
     };
-  }, [isVisible]);
+  }, [isVisible, isDark]);
 
   return (
     <div 

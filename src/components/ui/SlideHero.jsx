@@ -1,8 +1,11 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import ParticleBackground from "./ParticleBackground";
+import { useTranslation } from 'react-i18next';
 
 function SlideHero({ slides = [], autoPlayDuration = 7000 }) {
+  const { t, i18n } = useTranslation();
+  const isRTL = i18n.language === 'ar';
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [imagesLoaded, setImagesLoaded] = useState({});
@@ -75,7 +78,7 @@ function SlideHero({ slides = [], autoPlayDuration = 7000 }) {
     <section 
       className="relative h-screen overflow-hidden cursor-pointer"
       onClick={handleSlideClick}
-      dir="rtl"
+      dir={isRTL ? "rtl" : "ltr"}
     >
       {/* Slides */}
       <AnimatePresence mode="wait">
@@ -106,7 +109,7 @@ function SlideHero({ slides = [], autoPlayDuration = 7000 }) {
                   initial={{ opacity: 0, y: 30, filter: "blur(10px)" }}
                   animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                   transition={{ delay: 0.3, duration: 0.8, ease: [0.25, 0.4, 0.25, 1] }}
-                  className={`font-cairo ${isHeroSlide ? 'text-6xl sm:text-7xl lg:text-8xl xl:text-9xl' : 'text-5xl sm:text-5xl lg:text-7xl xl:text-8xl'} font-extrabold text-white mb-6 sm:mb-8 drop-shadow-2xl`}
+                  className={`font-cairo ${isHeroSlide ? 'text-6xl sm:text-7xl lg:text-8xl xl:text-9xl' : 'text-5xl sm:text-5xl lg:text-7xl xl:text-8xl'} font-extrabold text-white mb-6 sm:mb-8 drop-shadow-2xl line-clamp-2`}
                   style={{ lineHeight: '1.3' }}
                   dangerouslySetInnerHTML={{ __html: slide.title }}
                 />
@@ -128,10 +131,10 @@ function SlideHero({ slides = [], autoPlayDuration = 7000 }) {
                       {slide.bullets.map((bullet, i) => (
                         <motion.div
                           key={i}
-                          initial={{ opacity: 0, x: -30 }}
+                          initial={{ opacity: 0, x: isRTL ? -30 : 30 }}
                           animate={{ opacity: 1, x: 0 }}
                           transition={{ delay: 0.6 + i * 0.15, duration: 0.6 }}
-                          className="flex items-start gap-3 sm:gap-4 text-right"
+                          className={`flex items-start gap-3 sm:gap-4 ${isRTL ? 'text-right' : 'text-left'}`}
                         >
                           <div className="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-accent mt-2 sm:mt-2.5 flex-shrink-0 shadow-[0_0_12px_rgba(234,88,12,0.8)]" />
                           <div className="text-lg sm:text-lg lg:text-xl text-white font-medium leading-relaxed drop-shadow-lg">
@@ -223,7 +226,9 @@ function SlideHero({ slides = [], autoPlayDuration = 7000 }) {
               transition={{ delay: 1, duration: 0.8, repeat: Infinity, repeatType: "reverse", repeatDelay: 0.5 }}
               className="flex flex-col items-center gap-2"
             >
-              <div className="text-white/60 text-sm font-medium">مرر للأسفل للتفاصيل الكاملة</div>
+              <div className="text-white/60 text-sm font-medium">
+                {isRTL ? 'مرر للأسفل للتفاصيل الكاملة' : 'Scroll down for full details'}
+              </div>
               <svg 
                 className="w-6 h-6 text-white/60" 
                 fill="none" 

@@ -1,7 +1,8 @@
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowLeft, MapPin } from "lucide-react";
+import { ArrowLeft, ArrowRight, MapPin } from "lucide-react";
 import { TrustSignals } from "@/components/ui/trust-signals";
 import { useMemo, memo } from "react";
+import { useTranslation } from 'react-i18next';
 
 // Memoize static hero settings
 const heroSettings = {
@@ -28,6 +29,9 @@ const trustSignalsData = {
 };
 
 function HeroSection() {
+  const { t, i18n } = useTranslation();
+  const isRTL = i18n.language === 'ar';
+  
   // Memoize highlight text function
   const highlightText = useMemo(() => {
     return (text, accentWord) => {
@@ -45,7 +49,7 @@ function HeroSection() {
   }, []);
 
   return (
-    <section dir="rtl" className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-background h-screen flex items-center">
+    <section dir={isRTL ? "rtl" : "ltr"} className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-background h-screen flex items-center">
       {/* Background Image with Overlay - Optimized Loading */}
       <div className="absolute inset-0 z-0">
         {/* Solid color placeholder - instant load */}
@@ -61,7 +65,7 @@ function HeroSection() {
           fetchPriority="high"
         />
         
-        <div className="absolute inset-0 bg-background/80" />
+        <div className="absolute inset-0 bg-white/40 dark:bg-background/80" />
         <div className="absolute inset-0 bg-radial-glow opacity-80" />
         <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] bg-[length:32px_32px] opacity-[0.03]" />
       </div>
@@ -75,7 +79,7 @@ function HeroSection() {
           >
             {/* Enhanced Text Reveal Animation */}
             <motion.h1 
-              className="font-cairo text-5xl sm:text-6xl lg:text-7xl font-extrabold text-white mb-10 leading-[1.3]"
+              className="font-cairo text-5xl sm:text-6xl lg:text-7xl font-extrabold text-[#032c48] dark:text-white mb-10 leading-[1.3]"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.2 }}
@@ -90,7 +94,7 @@ function HeroSection() {
                   ease: [0.25, 0.4, 0.25, 1]
                 }}
               >
-                ابدأ رحلتك
+                {t('hero.title1')}
               </motion.span>
               <motion.span 
                 className="block leading-[1.4]"
@@ -102,14 +106,14 @@ function HeroSection() {
                   ease: [0.25, 0.4, 0.25, 1]
                 }}
               >
-                للإقامة في <br className="sm:hidden" />
-                <span className="text-accent">إسبانيا</span> بثقة
+                {t('hero.title2')} <br className="sm:hidden" />
+                <span className="text-accent">{t('hero.title3')}</span> {t('hero.title4')}
               </motion.span>
             </motion.h1>
 
             {/* Fast Description */}
             <motion.p
-              className="text-lg sm:text-xl text-white/80 max-w-2xl mx-auto leading-relaxed mb-4"
+              className="text-lg sm:text-xl text-[#0a5a8a] dark:text-white/80 max-w-2xl mx-auto leading-relaxed mb-4"
               initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               transition={{ 
@@ -118,18 +122,18 @@ function HeroSection() {
                 ease: [0.25, 0.4, 0.25, 1]
               }}
             >
-              نساعد المحترفين والعائلات على الانتقال والاستقرار في إسبانيا بشكل قانوني.
+              {t('hero.description')}
             </motion.p>
 
             {/* Location */}
             <motion.div
-              className="flex items-center justify-center gap-2 text-white/60 mb-8"
+              className="flex items-center justify-center gap-2 text-[#0a5a8a] dark:text-white/60 mb-8"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 1.0, duration: 0.5 }}
             >
               <MapPin className="w-4 h-4 text-accent" />
-              <span className="text-sm">Madrid, España</span>
+              <span className="text-sm">{t('hero.location')}</span>
             </motion.div>
 
             {/* Fast CTA Buttons */}
@@ -147,12 +151,16 @@ function HeroSection() {
                   y: -2
                 }}
                 whileTap={{ scale: 0.98 }}
-                className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-lg font-bold text-white bg-gradient-to-r from-accent via-orange-600 to-accent bg-[length:200%_100%] bg-[position:0%_0] rounded-xl shadow-[0_0_20px_rgba(234,88,12,0.2)] hover:shadow-[0_0_30px_rgba(234,88,12,0.4)] transition-all duration-200 hover:bg-[position:100%_0] overflow-hidden isolate"
+                className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-lg font-bold text-white bg-gradient-to-r from-accent via-orange-600 to-accent bg-[length:200%_100%] bg-[position:0%_0] rounded-xl shadow-glow hover:shadow-glow-hover transition-all duration-200 hover:bg-[position:100%_0] overflow-hidden isolate"
               >
                 <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-500" />
                 <span className="relative flex items-center gap-2">
-                  ابدأ رحلتك معنا
-                  <ArrowLeft className="w-5 h-5 transition-transform group-hover:-translate-x-1" />
+                  {t('hero.startJourney')}
+                  {isRTL ? (
+                    <ArrowLeft className="w-5 h-5 transition-transform group-hover:-translate-x-1" />
+                  ) : (
+                    <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+                  )}
                 </span>
               </motion.a>
               
@@ -170,17 +178,17 @@ function HeroSection() {
                   y: -2
                 }}
                 whileTap={{ scale: 0.98 }}
-                className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-lg font-bold text-white bg-card/80 backdrop-blur-sm rounded-xl border-2 border-white/30 hover:border-white/50 shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_30px_rgba(255,255,255,0.2)] cursor-pointer z-10 transition-all duration-200 [-webkit-tap-highlight-color:transparent] [touch-action:manipulation] isolate"
+                className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-lg font-bold text-gray-900 dark:text-white bg-white/90 dark:bg-card/80 backdrop-blur-sm rounded-xl border-2 border-gray-300 dark:border-white/30 hover:border-gray-400 dark:hover:border-white/50 shadow-lg hover:shadow-xl cursor-pointer z-10 transition-all duration-200 [-webkit-tap-highlight-color:transparent] [touch-action:manipulation] isolate"
               >
                 <span className="relative">
-                  استعرض خدماتنا
+                  {t('hero.exploreServices')}
                 </span>
               </motion.button>
             </motion.div>
             
             {/* Fast Trust Metrics */}
             <motion.div
-              className="flex items-center justify-center pt-8 border-t border-white/20"
+              className="flex items-center justify-center pt-8 border-t border-gray-300 dark:border-white/20"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1.5, duration: 0.5 }}
