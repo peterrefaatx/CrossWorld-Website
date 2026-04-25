@@ -1,13 +1,43 @@
 import express from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
+import { body, validationResult } from 'express-validator';
 import { database } from '../db/database.js';
 import { authenticateToken } from '../middleware/auth.js';
 
 const router = express.Router();
 
+// Validation middleware
+const validate = (req, res, next) => {
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+    return res.status(400).json({ 
+      message: 'Validation failed', 
+      errors: errors.array() 
+    });
+  }
+  next();
+};
+
 // Register (create first admin user)
-router.post('/register', async (req, res) => {
+router.post('/register',
+  [
+    body('email')
+      .isEmail()
+      .normalizeEmail()
+      .withMessage('Valid email is required'),
+    body('password')
+      .isLength({ min: 8 })
+      .withMessage('Password must be at least 8 characters')
+      .matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]/)
+      .withMessage('Password must contain: uppercase, lowercase, number, and special character (@$!%*?&)'),
+    body('full_name')
+      .trim()
+      .isLength({ min: 2, max: 100 })
+      .withMessage('Full name must be 2-100 characters'),
+    validate
+  ],
+  async (req, res) => {
   try {
     const { email, password, full_name } = req.body;
 
@@ -31,7 +61,18 @@ router.post('/register', async (req, res) => {
 });
 
 // Login
-router.post('/login', async (req, res) => {
+router.post('/login',
+  [
+    body('email')
+      .isEmail()
+      .normalizeEmail()
+      .withMessage('Valid email is required'),
+    body('password')
+      .isLength({ min: 6 })
+      .withMessage('Password must be at least 6 characters'),
+    validate
+  ],
+  async (req, res) => {
   try {
     const { email, password } = req.body;
 
@@ -94,7 +135,28 @@ router.get('/users', authenticateToken, async (req, res) => {
 });
 
 // Create user (admin only)
-router.post('/users', authenticateToken, async (req, res) => {
+router.post('/users', authenticateToken,
+  [
+    body('email')
+      .isEmail()
+      .normalizeEmail()
+      .withMessage('Valid email is required'),
+    body('password')
+      .isLength({ min: 8 })
+      .withMessage('Password must be at least 8 characters')
+      .matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]/)
+      .withMessage('Password must contain: uppercase, lowercase, number, and special character'),
+    body('full_name')
+      .trim()
+      .isLength({ min: 2, max: 100 })
+      .withMessage('Full name must be 2-100 characters'),
+    body('role')
+      .optional()
+      .isIn(['admin', 'editor'])
+      .withMessage('Role must be admin or editor'),
+    validate
+  ],
+  async (req, res) => {
   try {
     if (req.user.role !== 'admin') {
       return res.status(403).json({ message: 'Access denied' });

@@ -1,21 +1,58 @@
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const API_URL = import.meta.env.VITE_API_URL;
+
+// Fail fast if API URL is not configured
+if (!API_URL) {
+  throw new Error(
+    'VITE_API_URL environment variable is required. ' +
+    'Please create a .env file with VITE_API_URL=your_api_url'
+  );
+}
 
 // Simple cache for GET requests
 const cache = new Map();
 const CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
 
-// Get token from localStorage
-const getToken = () => localStorage.getItem('auth_token');
+// Get token from localStorage and check expiry
+const getToken = () => {
+  const token = localStorage.getItem('auth_token');
+  const expiry = localStorage.getItem('token_expiry');
+  
+  if (!token || !expiry) {
+    return null;
+  }
+  
+  // Check if token is expired
+  if (Date.now() > parseInt(expiry)) {
+    removeToken();
+    return null;
+  }
+  
+  return token;
+};
 
-// Set token in localStorage
-const setToken = (token) => localStorage.setItem('auth_token', token);
+// Set token in localStorage with expiry
+const setToken = (token) => {
+  const expiry = Date.now() + (7 * 24 * 60 * 60 * 1000); // 7 days
+  localStorage.setItem('auth_token', token);
+  localStorage.setItem('token_expiry', expiry.toString());
+};
 
 // Remove token from localStorage
-const removeToken = () => localStorage.removeItem('auth_token');
+const removeToken = () => {
+  localStorage.removeItem('auth_token');
+  localStorage.removeItem('token_expiry');
+};
 
 // API request helper with caching
 const apiRequest = async (endpoint, options = {}) => {
   const token = getToken();
+  
+  // If token is expired, redirect to login
+  if (!token && localStorage.getItem('auth_token')) {
+    window.location.href = '/admin/login';
+    throw new Error('Session expired');
+  }
+  
   const headers = {
     'Content-Type': 'application/json',
     ...(token && { Authorization: `Bearer ${token}` }),
