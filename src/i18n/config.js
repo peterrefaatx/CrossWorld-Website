@@ -20,8 +20,7 @@ i18n
   .use(initReactI18next) // Pass i18n to react-i18next
   .init({
     resources,
-    fallbackLng: 'ar', // Default language
-    lng: 'ar', // Initial language
+    fallbackLng: 'ar', // Default language if detection fails
     debug: false,
     
     interpolation: {
@@ -29,8 +28,10 @@ i18n
     },
     
     detection: {
-      order: ['localStorage', 'navigator'],
-      caches: ['localStorage']
+      order: ['localStorage', 'navigator', 'htmlTag'],
+      lookupLocalStorage: 'i18nextLng',
+      caches: ['localStorage'],
+      excludeCacheFor: ['cimode']
     }
   });
 

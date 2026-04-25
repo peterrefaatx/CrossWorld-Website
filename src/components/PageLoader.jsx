@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useTranslation } from 'react-i18next';
 
 function PageLoader() {
+  const { t } = useTranslation();
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -50,7 +52,7 @@ function PageLoader() {
               transition={{ delay: 0.2 }}
               className="text-sm text-white/60 font-medium"
             >
-              جاري التحميل...
+              {t('common.loading')}
             </motion.p>
           </div>
         </motion.div>
