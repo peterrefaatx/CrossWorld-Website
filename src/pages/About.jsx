@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { memo, useEffect } from "react";
+import { memo, useEffect, useState } from "react";
 import ScrollReveal from "../components/ui/ScrollReveal";
 import { CheckCircle, Shield, Users, Clock } from "lucide-react";
 
@@ -44,17 +44,37 @@ const values = [
 ];
 
 // Memoized components for better performance
-const HeroSection = memo(() => (
+const HeroSection = memo(() => {
+  const [imageLoaded, setImageLoaded] = useState(false);
+
+  useEffect(() => {
+    const img = new Image();
+    img.src = "/images/picabout.jpeg";
+    img.onload = () => setImageLoaded(true);
+  }, []);
+
+  if (!imageLoaded) {
+    return (
+      <div className="fixed inset-0 flex items-center justify-center bg-background z-50">
+        <div className="flex flex-col items-center gap-3">
+          <div className="w-12 h-12 border-4 border-accent/20 border-t-accent rounded-full animate-spin"></div>
+          <p className="text-sm text-white/60 font-medium">جاري التحميل...</p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
   <section className="relative pt-40 pb-24 lg:pt-48 lg:pb-32 overflow-hidden bg-background min-h-screen flex items-center">
     {/* Background Image with Overlay */}
     <div className="absolute inset-0 z-0">
       {/* Solid color placeholder - instant load */}
       <div className="absolute inset-0 bg-[#0a1929]" />
       
-      {/* Spain flag background image */}
+      {/* About background image */}
       <img
-        src="/images/Spainflag.jpg"
-        alt="Spain Flag"
+        src="/images/picabout.jpeg"
+        alt="About CrossWorld"
         className="absolute inset-0 w-full h-full object-cover"
         loading="eager"
         decoding="async"
@@ -78,32 +98,12 @@ const HeroSection = memo(() => (
         className="max-w-4xl mx-auto text-center"
       >
         <motion.h1 
-          className="font-changa text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-extrabold text-white leading-[1.1] mb-8 drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
+          className="font-changa text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-white leading-[1.1] mb-8"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
         >
-          نحن <motion.span 
-            className="text-white font-['Josefin_Sans'] text-5xl sm:text-6xl lg:text-7xl xl:text-8xl drop-shadow-none mr-1"
-            animate={{ 
-              color: ["#FFFFFF", "#F5F5F5", "#FFFFFF"]
-            }}
-            transition={{ 
-              duration: 3,
-              repeat: Infinity,
-              ease: "easeInOut"
-            }}
-          >Cross</motion.span><motion.span 
-            className="text-accent font-['Josefin_Sans'] text-5xl sm:text-6xl lg:text-7xl xl:text-8xl drop-shadow-none mr-4"
-            animate={{ 
-              color: ["#EA580C", "#F97316", "#EA580C"]
-            }}
-            transition={{ 
-              duration: 3,
-              repeat: Infinity,
-              ease: "easeInOut"
-            }}
-          >World</motion.span>
+          نحن <span className="text-white font-['Josefin_Sans']">Cross</span><span className="text-accent font-['Josefin_Sans']">World</span>
         </motion.h1>
         
         <motion.div 
@@ -157,7 +157,8 @@ const HeroSection = memo(() => (
       </motion.div>
     </div>
   </section>
-));
+  );
+});
 
 HeroSection.displayName = 'HeroSection';
 
