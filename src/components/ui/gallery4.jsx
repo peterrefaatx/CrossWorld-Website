@@ -31,7 +31,7 @@ const CarouselItemMemo = memo(({ item, isRTL, t }) => (
       href={item.href} 
       className="group block rounded-xl"
     >
-      <div className="group relative h-full min-h-[27rem] max-w-full overflow-hidden rounded-xl bg-gray-900">
+      <div className="relative h-full min-h-[27rem] max-w-full overflow-hidden rounded-xl bg-gray-900">
         <img
           src={item.image}
           alt={item.title}
