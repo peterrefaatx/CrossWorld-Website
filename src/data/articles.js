@@ -34,7 +34,7 @@ export const articles = [
 • Granada Acoge - https://www.granadaacoge.com
 
 و ايضا هذا الملف يحتوي علي كافة الجمعيات المتاحة مع الروابط و يمكنكم البحث ايضا علي الخريطة:
-https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZ.../view
+https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
 
 نقطة مهمة:
 القائمة بتتحدث بشكل سريع، وده معناه إن الفرص بتزيد، لكن كمان لازم تتحرك بسرعة عشان تستفيد.`,
