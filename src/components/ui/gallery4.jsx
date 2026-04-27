@@ -35,12 +35,12 @@ const CarouselItemMemo = memo(({ item, isRTL, t }) => (
         <img
           src={item.image}
           alt={item.title}
-          className="absolute h-full w-full object-cover object-center transition-transform duration-200 group-hover:scale-105"
+          className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-200 group-hover:scale-105 z-0"
           loading="lazy"
           decoding="async"
         />
-        <div className="absolute inset-0 h-full bg-gradient-to-t from-black/90 via-black/50 to-transparent" />
-        <div className={`absolute inset-x-0 bottom-0 flex flex-col p-6 text-white md:p-8 ${isRTL ? 'items-end' : 'items-start'}`}>
+        <div className="absolute inset-0 h-full bg-gradient-to-t from-black/90 via-black/50 to-transparent z-10" />
+        <div className={`absolute inset-x-0 bottom-0 flex flex-col p-6 text-white md:p-8 z-20 ${isRTL ? 'items-end' : 'items-start'}`}>
           <div className={`mb-2 text-xl font-bold md:mb-3 font-changa w-full ${isRTL ? 'text-right' : 'text-left'}`}>
             {item.title}
           </div>
