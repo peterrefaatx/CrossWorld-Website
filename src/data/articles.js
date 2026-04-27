@@ -39,7 +39,7 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
 نقطة مهمة:
 القائمة بتتحدث بشكل سريع، وده معناه إن الفرص بتزيد، لكن كمان لازم تتحرك بسرعة عشان تستفيد.`,
     image: "/images/sspp11.jpeg",
-    created_at: new Date("2026-04-26"),
+    created_at: new Date("2026-04-26T09:15:00"),
     published: true,
   },
   {
@@ -89,7 +89,7 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
 
 لا تفوت هذه الفرصة الرائعة للمساهمة في المجتمع وتطوير مهاراتك!`,
     image: "/images/volu.jpeg",
-    created_at: new Date("2026-04-27"),
+    created_at: new Date("2026-04-27T14:30:00"),
     published: true,
   },
   {
@@ -141,7 +141,7 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
 
 هذه مجرد البداية، والأسابيع القادمة ستكشف المزيد عن نجاح هذه المبادرة التاريخية.`,
     image: "/images/regularization.jpeg",
-    created_at: new Date("2026-04-27"),
+    created_at: new Date("2026-04-27T11:45:00"),
     published: true,
   },
   {
@@ -196,7 +196,7 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
 
 الخطة الجديدة تهدف إلى تقليل أوقات الانتظار وتحسين كفاءة معالجة الطلبات.`,
     image: "/images/Spanish_passport.jpeg",
-    created_at: new Date("2026-04-27"),
+    created_at: new Date("2026-04-27T16:20:00"),
     published: true,
   },
 ];
