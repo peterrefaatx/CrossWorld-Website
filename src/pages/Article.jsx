@@ -84,7 +84,7 @@ export default function Article() {
               </span>
             </div>
 
-            <h1 className="font-changa text-4xl lg:text-6xl font-bold text-primary leading-tight">
+            <h1 className="font-changa text-4xl lg:text-6xl font-bold text-white leading-relaxed lg:leading-relaxed">
               {article.title}
             </h1>
           </motion.div>
