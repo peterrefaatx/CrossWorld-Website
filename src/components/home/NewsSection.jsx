@@ -1,5 +1,4 @@
 import { Gallery4 } from "@/components/ui/gallery4";
-import { LivingOrigamiBgLarge } from "@/components/ui/living-origami-bg-large";
 import { useMemo, memo } from "react";
 import articles from "@/data/articles";
 import { useTranslation } from 'react-i18next';
@@ -21,14 +20,11 @@ function NewsSection() {
 
   return (
     <div className="bg-gradient-to-b from-card/50 via-card to-background/80 relative overflow-hidden">
-      <LivingOrigamiBgLarge />
-      <div className="relative z-10">
-        <Gallery4
-          title={t('news.title')}
-          description={t('news.description')}
-          items={articlesData}
-        />
-      </div>
+      <Gallery4
+        title={t('news.title')}
+        description={t('news.description')}
+        items={articlesData}
+      />
     </div>
   );
 }
