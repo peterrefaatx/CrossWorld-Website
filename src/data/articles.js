@@ -16,22 +16,22 @@ export const articles = [
 أمثلة على الجمعيات المعتمدة:
 
 مدريد:
-• CEAR - https://www.cear.es/
-• ACCEM - https://www.accem.es/
-• Red Acoge - https://redacoge.org/
+• CEAR - https://www.cear.es
+• ACCEM - https://www.accem.es
+• Red Acoge - https://redacoge.org
 
 برشلونة:
-• Cáritas - https://caritas.barcelona/es/
-• Migra Studium - https://www.migrastudium.org/
+• Cáritas - https://caritas.barcelona/es
+• Migra Studium - https://www.migrastudium.org
 
 مالقة:
-• Málaga Acoge - https://malaga.acoge.org/
+• Málaga Acoge - https://malaga.acoge.org
 
 إشبيلية:
-• Andalucía Acoge - https://acoge.org/
+• Andalucía Acoge - https://acoge.org
 
 غرناطة:
-• Granada Acoge - https://www.granadaacoge.com/
+• Granada Acoge - https://www.granadaacoge.com
 
 و ايضا هذا الملف يحتوي علي كافة الجمعيات المتاحة مع الروابط و يمكنكم البحث ايضا علي الخريطة:
 https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZ.../view
