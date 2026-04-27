@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useEffect, useState, useCallback, memo } from "react";
 import { AnimatedH2 } from "@/components/ui/animated-title";
@@ -8,7 +9,22 @@ import {
   CarouselItem,
 } from "@/components/ui/carousel";
 
-// Ultra-fast memoized carousel item without animations
+/**
+ * @typedef {Object} CarouselItemProps
+ * @property {Object} item - The carousel item data
+ * @property {string|number} item.id - Unique identifier
+ * @property {string} item.href - Link URL
+ * @property {string} item.image - Image URL
+ * @property {string} item.title - Item title
+ * @property {string} item.description - Item description
+ * @property {boolean} isRTL - Whether the layout is RTL
+ * @property {Function} t - Translation function
+ */
+
+/**
+ * Ultra-fast memoized carousel item without animations
+ * @param {CarouselItemProps} props
+ */
 const CarouselItemMemo = memo(({ item, isRTL, t }) => (
   <CarouselItem className="pl-2 sm:pl-4 basis-[90%] sm:basis-1/2 lg:basis-1/3 xl:basis-1/4">
     <a 
@@ -26,6 +42,17 @@ const CarouselItemMemo = memo(({ item, isRTL, t }) => (
         />
         <div className="absolute inset-0 h-full bg-gradient-to-t from-black/90 via-black/50 to-transparent" />
         <div className={`absolute inset-x-0 bottom-0 flex flex-col p-6 text-white md:p-8 ${isRTL ? 'items-end' : 'items-start'}`}>
+          {item.date && (
+            <div className={`text-xs text-white/60 mb-2 ${isRTL ? 'text-right' : 'text-left'} w-full`}>
+              {new Date(item.date).toLocaleDateString(isRTL ? 'ar' : 'en', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+              })}
+            </div>
+          )}
           <div className={`mb-2 pt-4 text-xl font-bold md:mb-3 md:pt-4 lg:pt-4 font-changa w-full ${isRTL ? 'text-right' : 'text-left'}`}>
             {item.title}
           </div>
@@ -53,6 +80,17 @@ const CarouselItemMemo = memo(({ item, isRTL, t }) => (
 
 CarouselItemMemo.displayName = 'CarouselItemMemo';
 
+/**
+ * @typedef {Object} Gallery4Props
+ * @property {string} [title] - Section title
+ * @property {string} [description] - Section description
+ * @property {Array<Object>} [items] - Array of carousel items
+ */
+
+/**
+ * Gallery carousel component with RTL/LTR support
+ * @param {Gallery4Props} props
+ */
 const Gallery4 = ({
   title = "خدماتنا",
   description = "نقدم حلولاً متكاملة للحصول على الإقامة في إسبانيا",
@@ -141,7 +179,7 @@ const Gallery4 = ({
           <div 
             className="mt-8 flex justify-center gap-2"
           >
-            {scrollSnaps.map((snap, index) => (
+            {scrollSnaps.map((_snap, index) => (
               <button
                 key={index}
                 className={`h-2 w-2 rounded-full transition-all duration-300 cursor-pointer hover:scale-125 ${

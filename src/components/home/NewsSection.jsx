@@ -15,6 +15,7 @@ function NewsSection() {
       description: article.content.substring(0, 120) + "...", // Reduced to 120 chars
       href: `/article/${article.id}`,
       image: article.image,
+      date: article.created_at,
     })), []
   );
 
