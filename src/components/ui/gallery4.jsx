@@ -42,8 +42,11 @@ const CarouselItemMemo = memo(({ item, isRTL, t }) => (
         />
         <div className="absolute inset-0 h-full bg-gradient-to-t from-black/90 via-black/50 to-transparent" />
         <div className={`absolute inset-x-0 bottom-0 flex flex-col p-6 text-white md:p-8 ${isRTL ? 'items-end' : 'items-start'}`}>
+          <div className={`mb-2 text-xl font-bold md:mb-3 font-changa w-full ${isRTL ? 'text-right' : 'text-left'}`}>
+            {item.title}
+          </div>
           {item.date && (
-            <div className={`text-xs text-white/60 mb-1 ${isRTL ? 'text-right' : 'text-left'} w-full`}>
+            <div className={`text-xs text-white/60 mb-3 ${isRTL ? 'text-right' : 'text-left'} w-full`}>
               {new Date(item.date).toLocaleDateString(isRTL ? 'ar' : 'en', {
                 year: 'numeric',
                 month: 'long',
@@ -53,9 +56,6 @@ const CarouselItemMemo = memo(({ item, isRTL, t }) => (
               })}
             </div>
           )}
-          <div className={`mb-2 text-xl font-bold md:mb-3 font-changa w-full ${isRTL ? 'text-right' : 'text-left'}`}>
-            {item.title}
-          </div>
           <div className={`mb-8 line-clamp-2 md:mb-12 lg:mb-9 text-white/90 w-full ${isRTL ? 'text-right' : 'text-left'}`}>
             {item.description}
           </div>
