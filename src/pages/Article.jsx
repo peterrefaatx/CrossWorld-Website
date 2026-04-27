@@ -21,6 +21,29 @@ export default function Article() {
     }
   }, [id]);
 
+  // Function to convert URLs in text to clickable links
+  const renderContentWithLinks = (text) => {
+    const urlRegex = /(https?:\/\/[^\s]+)/g;
+    const parts = text.split(urlRegex);
+    
+    return parts.map((part, index) => {
+      if (part.match(urlRegex)) {
+        return (
+          <a
+            key={index}
+            href={part}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-accent hover:text-accent/80 underline font-semibold break-all"
+          >
+            {part}
+          </a>
+        );
+      }
+      return <span key={index}>{part}</span>;
+    });
+  };
+
   if (!article) {
     return (
       <div className="min-h-screen flex items-center justify-center" dir="rtl">
@@ -98,7 +121,7 @@ export default function Article() {
             <div className="bg-card rounded-3xl shadow-sm border border-border p-8 lg:p-12">
               <div className="prose prose-lg max-w-none">
                 <div className="text-base lg:text-lg text-foreground leading-relaxed whitespace-pre-wrap font-cairo">
-                  {article.content}
+                  {renderContentWithLinks(article.content)}
                 </div>
               </div>
             </div>
