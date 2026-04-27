@@ -88,7 +88,7 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
 • شهادة يوث باس: https://www.youthpass.eu
 
 لا تفوت هذه الفرصة الرائعة للمساهمة في المجتمع وتطوير مهاراتك!`,
-    image: "/images/volu.jpg",
+    image: "/images/volu.jpeg",
     created_at: new Date("2026-04-27"),
     published: true,
   },
