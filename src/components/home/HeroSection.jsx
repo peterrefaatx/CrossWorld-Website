@@ -79,7 +79,11 @@ function HeroSection() {
           >
             {/* Enhanced Text Reveal Animation */}
             <motion.h1 
-              className="font-cairo text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#032c48] dark:text-white mb-10 leading-[1.3]"
+              className={`font-cairo font-extrabold text-[#032c48] dark:text-white mb-10 leading-[1.3] ${
+                isRTL 
+                  ? 'text-5xl sm:text-6xl lg:text-7xl' 
+                  : 'text-4xl sm:text-5xl lg:text-6xl'
+              }`}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.2 }}
