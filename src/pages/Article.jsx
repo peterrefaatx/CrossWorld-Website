@@ -135,19 +135,19 @@ export default function Article() {
             className="space-y-5 lg:sticky lg:top-24 self-start hidden lg:block"
           >
             {/* CTA Card - احجز استشارتك */}
-            <div className="bg-gradient-to-br from-[#1a1d29] to-[#1a1d29]/80 rounded-2xl p-7">
-              <h3 className="font-changa text-base font-bold text-white mb-3 pb-3 border-b border-white/10">احجز استشارتك</h3>
-              <p className="text-sm text-white/50 leading-relaxed mb-5">فريقنا جاهز لمراجعة ملفك وتحديد فرص نجاحك مجاناً.</p>
-              <Link to="/contact" className="block w-full text-center py-3 bg-accent text-white text-sm font-semibold rounded-xl hover:bg-accent/90 transition mb-2">
+            <div className="bg-gradient-to-br from-accent via-orange-600 to-accent rounded-2xl p-7 shadow-glow">
+              <h3 className="font-changa text-base font-bold text-white mb-3 pb-3 border-b border-white/20">احجز استشارتك</h3>
+              <p className="text-sm text-white/90 leading-relaxed mb-5">فريقنا جاهز لمراجعة ملفك وتحديد فرص نجاحك مجاناً.</p>
+              <Link to="/contact" className="block w-full text-center py-3 bg-white text-accent text-sm font-semibold rounded-xl hover:bg-white/90 transition mb-2 shadow-md">
                 استشارة مجانية ←
               </Link>
-              <a href="https://wa.me/34604811874" target="_blank" rel="noopener noreferrer" className="block w-full text-center py-3 bg-card/10 border border-white/20 text-white text-sm font-semibold rounded-xl hover:bg-card/15 transition">
+              <a href="https://wa.me/34604811874" target="_blank" rel="noopener noreferrer" className="block w-full text-center py-3 bg-white/10 backdrop-blur-sm border border-white/30 text-white text-sm font-semibold rounded-xl hover:bg-white/20 transition">
                 واتساب مباشر
               </a>
             </div>
 
             {/* Contact Card - تواصل معنا */}
-            <div className="bg-card rounded-2xl border border-border p-6">
+            <div className="bg-card rounded-2xl border border-border p-6 shadow-sm">
               <h3 className="font-changa text-sm font-bold text-foreground mb-4 pb-3 border-b-2 border-accent">تواصل معنا</h3>
               <div className="space-y-3">
                 <div>
@@ -156,7 +156,7 @@ export default function Article() {
                 </div>
                 <div>
                   <div className="text-[9px] font-bold uppercase text-accent mb-1">Email</div>
-                  <div className="text-[11px] font-semibold text-primary text-right" dir="ltr">Info.crossworldspain@gmail.com</div>
+                  <div className="text-[11px] font-semibold text-foreground text-right break-all" dir="ltr">Info.crossworldspain@gmail.com</div>
                 </div>
               </div>
             </div>
