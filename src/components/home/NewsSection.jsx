@@ -22,11 +22,13 @@ function NewsSection() {
   return (
     <div className="bg-gradient-to-b from-card/50 via-card to-background/80 relative overflow-hidden">
       <LivingOrigamiBgLarge />
-      <Gallery4
-        title={t('news.title')}
-        description={t('news.description')}
-        items={articlesData}
-      />
+      <div className="relative z-10">
+        <Gallery4
+          title={t('news.title')}
+          description={t('news.description')}
+          items={articlesData}
+        />
+      </div>
     </div>
   );
 }
