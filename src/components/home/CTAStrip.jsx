@@ -3,9 +3,11 @@ import { AnimatedH2 } from "@/components/ui/animated-title";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { memo } from "react";
 import { useTranslation } from 'react-i18next';
+import { useParams } from 'react-router-dom';
 
 function CTAStrip({ title, highlight, buttonText }) {
   const { t, i18n } = useTranslation();
+  const { lang } = useParams();
   const isRTL = i18n.language === 'ar';
   
   // Use translation if no props provided
@@ -32,7 +34,7 @@ function CTAStrip({ title, highlight, buttonText }) {
             </p>
           </div>
           
-          <AnimatedButton href="/contact" className="text-lg font-bold px-10 py-5">
+          <AnimatedButton to={`/${lang}/contact`} className="text-lg font-bold px-10 py-5">
             <span className="flex items-center gap-2">
               {finalButtonText}
               {isRTL ? (

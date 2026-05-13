@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, MapPin } from "lucide-react";
 import { TrustSignals } from "@/components/ui/trust-signals";
 import { useMemo, memo } from "react";
 import { useTranslation } from 'react-i18next';
+import { Link, useParams } from 'react-router-dom';
 
 // Memoize static hero settings
 const heroSettings = {
@@ -30,6 +31,7 @@ const trustSignalsData = {
 
 function HeroSection() {
   const { t, i18n } = useTranslation();
+  const { lang } = useParams();
   const isRTL = i18n.language === 'ar';
   
   // Memoize highlight text function
@@ -162,25 +164,28 @@ function HeroSection() {
               transition={{ delay: 1.1, duration: 0.5 }}
             >
               {/* Primary CTA Button with Simplified Animation */}
-              <motion.a
-                href="/contact"
+              <motion.div
                 whileHover={{ 
                   scale: 1.02, 
                   y: -2
                 }}
                 whileTap={{ scale: 0.98 }}
-                className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-lg font-bold text-white bg-gradient-to-r from-accent via-orange-600 to-accent bg-[length:200%_100%] bg-[position:0%_0] rounded-xl shadow-glow hover:shadow-glow-hover transition-all duration-200 hover:bg-[position:100%_0] overflow-hidden isolate"
               >
-                <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-500" />
-                <span className="relative flex items-center gap-2">
-                  {t('hero.startJourney')}
-                  {isRTL ? (
-                    <ArrowLeft className="w-5 h-5 transition-transform group-hover:-translate-x-1" />
-                  ) : (
-                    <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
-                  )}
-                </span>
-              </motion.a>
+                <Link
+                  to={`/${lang}/contact`}
+                  className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-lg font-bold text-white bg-gradient-to-r from-accent via-orange-600 to-accent bg-[length:200%_100%] bg-[position:0%_0] rounded-xl shadow-glow hover:shadow-glow-hover transition-all duration-200 hover:bg-[position:100%_0] overflow-hidden isolate"
+                >
+                  <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-500" />
+                  <span className="relative flex items-center gap-2">
+                    {t('hero.startJourney')}
+                    {isRTL ? (
+                      <ArrowLeft className="w-5 h-5 transition-transform group-hover:-translate-x-1" />
+                    ) : (
+                      <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+                    )}
+                  </span>
+                </Link>
+              </motion.div>
               
               {/* Secondary Button with Transparent Glass Effect */}
               <motion.button
