@@ -57,7 +57,7 @@ function HeroSection() {
         
         {/* Actual image with progressive loading */}
         <img
-          src="/images/headerhome.jpg"
+          src="/images/qweee.jpg"
           alt="Madrid City"
           className="absolute inset-0 w-full h-full object-cover"
           loading="eager"
@@ -65,12 +65,12 @@ function HeroSection() {
           fetchPriority="high"
         />
         
-        <div className="absolute inset-0 bg-white/40 dark:bg-background/80" />
-        <div className="absolute inset-0 bg-radial-glow opacity-80" />
-        <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] bg-[length:32px_32px] opacity-[0.03]" />
+        <div className="absolute inset-0 bg-white/20 dark:bg-background/50" />
+        <div className="absolute inset-0 bg-radial-glow opacity-40" />
+        <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] bg-[length:32px_32px] opacity-[0.02]" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 w-full">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 w-full mt-20">
         <div className="max-w-4xl mx-auto text-center">
           <motion.div
             initial={{ opacity: 0 }}
@@ -79,17 +79,17 @@ function HeroSection() {
           >
             {/* Enhanced Text Reveal Animation */}
             <motion.h1 
-              className={`font-cairo font-extrabold text-[#032c48] dark:text-white mb-10 leading-[1.3] ${
+              className={`font-cairo font-extrabold text-[#032c48] dark:text-white mb-10 leading-[1.1] ${
                 isRTL 
                   ? 'text-5xl sm:text-6xl lg:text-7xl' 
-                  : 'text-4xl sm:text-5xl lg:text-6xl'
+                  : 'text-[2.69rem] sm:text-[3.44rem] lg:text-[4.19rem]'
               }`}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.2 }}
             >
               <motion.span 
-                className="block mb-2 sm:mb-4 lg:mb-5"
+                className="block mb-1 sm:mb-2 lg:mb-3"
                 initial={{ opacity: 0, y: 30, filter: "blur(10px)" }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 transition={{ 
@@ -101,7 +101,7 @@ function HeroSection() {
                 {t('hero.title1')}
               </motion.span>
               <motion.span 
-                className="block leading-[1.4]"
+                className="block leading-[1.2]"
                 initial={{ opacity: 0, y: 30, filter: "blur(10px)" }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 transition={{ 
@@ -110,13 +110,21 @@ function HeroSection() {
                   ease: [0.25, 0.4, 0.25, 1]
                 }}
               >
-                {t('hero.title3') ? (
-                  <>
-                    {t('hero.title2')} <br className="sm:hidden" />
-                    <span className="text-accent">{t('hero.title3')}</span> {t('hero.title4')}
-                  </>
+                {isRTL ? (
+                  // Arabic: "للإقامة في إسبانيا بثقة" with إسبانيا in orange
+                  t('hero.title3') ? (
+                    <>
+                      {t('hero.title2')} <br className="sm:hidden" />
+                      <span className="text-accent">{t('hero.title3')}</span> {t('hero.title4')}
+                    </>
+                  ) : (
+                    <span className="text-accent">{t('hero.title2')}</span>
+                  )
                 ) : (
-                  <span className="text-accent">{t('hero.title2')}</span>
+                  // English: "to Spain Residency Confidently" with only Spain in orange
+                  <>
+                    <span className="text-accent">Spain</span> Residency Confidently
+                  </>
                 )}
               </motion.span>
             </motion.h1>
@@ -174,7 +182,7 @@ function HeroSection() {
                 </span>
               </motion.a>
               
-              {/* Secondary Button with Simplified Glass Effect */}
+              {/* Secondary Button with Transparent Glass Effect */}
               <motion.button
                 onClick={() => {
                   const servicesSection = document.getElementById('services');
@@ -188,7 +196,7 @@ function HeroSection() {
                   y: -2
                 }}
                 whileTap={{ scale: 0.98 }}
-                className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-lg font-bold text-gray-900 dark:text-white bg-white/90 dark:bg-card/80 backdrop-blur-sm rounded-xl border-2 border-gray-300 dark:border-white/30 hover:border-gray-400 dark:hover:border-white/50 shadow-lg hover:shadow-xl cursor-pointer z-10 transition-all duration-200 [-webkit-tap-highlight-color:transparent] [touch-action:manipulation] isolate"
+                className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-lg font-bold text-gray-900 dark:text-white bg-transparent backdrop-blur-sm rounded-xl border-2 border-gray-900 dark:border-white hover:bg-gray-900/10 dark:hover:bg-white/10 shadow-lg hover:shadow-xl cursor-pointer z-10 transition-all duration-200 [-webkit-tap-highlight-color:transparent] [touch-action:manipulation] isolate"
               >
                 <span className="relative">
                   {t('hero.exploreServices')}

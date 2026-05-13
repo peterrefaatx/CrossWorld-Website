@@ -1,117 +1,168 @@
-import { Link } from "react-router-dom";
-import { useEffect } from "react";
+import { Link, useParams } from "react-router-dom";
+import { useEffect, useMemo } from "react";
 import ScrollReveal from "../components/ui/ScrollReveal";
 import CTAStrip from "../components/home/CTAStrip";
 import { AlertTriangle } from "lucide-react";
 import SlideHero from "../components/ui/SlideHero";
+import { useTranslation } from 'react-i18next';
 
-const slides = [
-  {
-    image: "/images/slides/slide-1.jpeg",
-    title: 'التسوية الاستثنائية<br><span class="text-accent">2026</span>',
-    description: "أكبر عملية تقنين جماعي منذ 20 عاماً - فرصة تاريخية لـ 500,000 مهاجر",
-    stats: [
-      { value: "500,000", label: "مستفيد متوقع" },
-      { value: "5 أشهر", label: "الحد الأدنى للإقامة" },
-      { value: "16 أبريل - 30 يونيو", label: "فترة التقديم" }
-    ]
-  },
-  {
-    image: "/images/slides/slide-2.jpeg",
-    title: 'ما هي<br><span class="text-accent">التسوية</span>؟',
-    bullets: [
-      "إقامة وعمل لسنة واحدة قابلة للتجديد لـ 5 سنوات",
-      "شروط مبسطة: 5 أشهر إقامة فقط",
-      "لا يشترط عقد عمل للتقديم",
-      "مبادرة شعبية بـ 700,000 توقيع"
-    ]
-  },
-  {
-    image: "/images/slides/slide-3.png",
-    title: 'الشروط<br><span class="text-accent">الأساسية</span>',
-    bullets: [
-      "5 أشهر مستمرة في إسبانيا قبل الطلب",
-      "دخول إسبانيا قبل 31 ديسمبر 2025",
-      "خلو من الجرائم الخطيرة",
-      "بدون إقامة قانونية حالية"
-    ]
-  },
-  {
-    image: "/images/slides/slide-4.png",
-    title: 'الوثائق<br><span class="text-accent">المطلوبة</span>',
-    bullets: [
-      "نموذج الطلب (مجاني من البوابة الرسمية)",
-      "جواز سفر ساري 6 أشهر+",
-      "3 إثباتات إقامة مختلفة",
-      "شهادة عدم محكومية + 3 صور + رسوم 37€"
-    ]
-  },
-  {
-    image: "/images/slides/slide-5.png",
-    title: 'الجدول<br><span class="text-accent">الزمني</span>',
-    sections: [
-      {
-        label: "16 أبريل 2026",
-        text: "بدء التقديم - قدم فوراً!"
-      },
-      {
-        label: "30 يونيو 2026",
-        text: "نهاية الفترة - آخر أيام"
-      },
-      {
-        label: "3 أشهر",
-        text: "قرار الطلب (الصمت = رفض)"
-      }
-    ]
-  },
-  {
-    image: "/images/slides/slide-6.png",
-    title: 'المزايا<br><span class="text-accent">الفورية</span>',
-    bullets: [
-      "العمل في أي قطاع قانوني من اليوم الأول",
-      "الضمان الاجتماعي والرعاية الصحية الكاملة",
-      "تسجيل الأبناء في المدارس",
-      "خطوة نحو الإقامة الدائمة والجنسية"
-    ]
-  },
-  {
-    image: "/images/slides/slide-7.png",
-    title: 'ابدأ رحلتك<br><span class="text-accent">معنا اليوم</span>',
-    description: "نساعدك في مراجعة الوثائق، تعبئة النموذج، حجز موعد البصمات، ومتابعة طلبك حتى استلام TIE."
-  }
-];
+// Sidebar component
+const Sidebar = ({ isRTL, t, lang }) => {
+  const tocItems = [
+    { id: "what-is", label: t('regularizacionExcepcionalPage.sidebar.toc.whatIs') },
+    { id: "benefits", label: t('regularizacionExcepcionalPage.sidebar.toc.benefits') },
+    { id: "facts", label: t('regularizacionExcepcionalPage.sidebar.toc.facts') },
+    { id: "eligibility", label: t('regularizacionExcepcionalPage.sidebar.toc.eligibility') },
+    { id: "documents", label: t('regularizacionExcepcionalPage.sidebar.toc.documents') },
+    { id: "proofs", label: t('regularizacionExcepcionalPage.sidebar.toc.proofs') },
+    { id: "steps", label: t('regularizacionExcepcionalPage.sidebar.toc.steps') },
+    { id: "timeline", label: t('regularizacionExcepcionalPage.sidebar.toc.timeline') },
+  ];
 
-const quickFacts = [
-  { label: "صلاحية الإقامة", value: "سنة واحدة" },
-  { label: "التجديد", value: "قابلة للتجديد لـ 5 سنوات" },
-  { label: "الحد الأدنى للإقامة", value: "5 أشهر مستمرة قبل الطلب" },
-  { label: "تاريخ الدخول", value: "قبل 31 ديسمبر 2025" },
-  { label: "العمل", value: "مسموح" },
-  { label: "فترة التقديم", value: "16 أبريل - 30 يونيو 2026" },
-];
+  return (
+    <aside className="space-y-5 lg:sticky lg:top-24 self-start hidden lg:block">
+      {/* CTA Card */}
+      <div className="glass-card rounded-3xl p-8 shadow-2xl relative overflow-hidden border border-accent/20">
+        <div className="absolute top-0 right-0 w-32 h-32 bg-accent/20 rounded-full blur-2xl flex-shrink-0 pointer-events-none" />
+        <h3 className="font-changa text-base font-bold text-white mb-3 pb-3 border-b border-white/10">{t('regularizacionExcepcionalPage.sidebar.cta.title')}</h3>
+        <p className="text-sm text-white/60 leading-relaxed mb-5">{t('regularizacionExcepcionalPage.sidebar.cta.desc')}</p>
+        <Link to={`/${lang}/contact`} className="block w-full text-center py-3 bg-accent text-white text-sm font-semibold rounded-xl hover:bg-accent/90 transition mb-2">
+          {t('regularizacionExcepcionalPage.sidebar.cta.button')}
+        </Link>
+        <a href="https://wa.me/34604811874" target="_blank" rel="noopener noreferrer" className="block w-full text-center py-3 bg-white/10 border border-white/20 text-white text-sm font-semibold rounded-xl hover:bg-white/15 transition">
+          {t('regularizacionExcepcionalPage.sidebar.cta.whatsapp')}
+        </a>
+      </div>
 
-const tocItems = [
-  { id: "what-is", label: "ما هي التسوية الاستثنائية؟" },
-  { id: "benefits", label: "المميزات" },
-  { id: "facts", label: "نظرة سريعة" },
-  { id: "eligibility", label: "الشروط الكاملة" },
-  { id: "documents", label: "الوثائق المطلوبة" },
-  { id: "proofs", label: "إثباتات الإقامة" },
-  { id: "steps", label: "خطوات التقديم" },
-  { id: "timeline", label: "الجدول الزمني" },
-  { id: "benefits-after", label: "المزايا بعد الموافقة" },
-  { id: "mistakes", label: "الأخطاء الشائعة" },
-  { id: "updates", label: "آخر التحديثات" },
-  { id: "faq", label: "الأسئلة الشائعة" },
-];
+      {/* TOC */}
+      <div className="glass-card rounded-2xl p-6 border border-white/10">
+        <h3 className="font-changa text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent">{t('regularizacionExcepcionalPage.sidebar.toc.title')}</h3>
+        <ul className="space-y-1">
+          {tocItems.map((item) => (
+            <li key={item.id}>
+              <a href={`#${item.id}`} className="flex items-center gap-2.5 px-3 py-2 text-xs text-white/60 hover:text-accent hover:bg-accent/5 rounded-lg transition">
+                <span className="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" />
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Contact Mini */}
+      <div className="glass-card rounded-2xl p-6 border border-white/10">
+        <h3 className="font-changa text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent">{t('regularizacionExcepcionalPage.sidebar.contact.title')}</h3>
+        <div className="space-y-3">
+          <div>
+            <div className={`text-[9px] font-bold uppercase text-accent mb-1 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.sidebar.contact.whatsapp')}</div>
+            <div className={`text-xs font-semibold text-white ${isRTL ? 'text-right' : 'text-left'}`} dir="ltr">+34 604 811 874</div>
+          </div>
+          <div>
+            <div className={`text-[9px] font-bold uppercase text-accent mb-1 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.sidebar.contact.email')}</div>
+            <div className={`text-[11px] font-semibold text-white ${isRTL ? 'text-right' : 'text-left'}`} dir="ltr">Info.crossworldspain@gmail.com</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  );
+};
 
 export default function RegularizacionExcepcional() {
+  const { t, i18n } = useTranslation();
+  const { lang } = useParams();
+  const isRTL = i18n.language === 'ar';
+
   useEffect(() => {
     document.title = "CrossWorld | Regularización Excepcional";
   }, []);
 
+  const slides = useMemo(() => [
+    {
+      image: "/images/slides/slide-1.jpeg",
+      title: t('regularizacionExcepcionalPage.slides.slide1.title'),
+      description: t('regularizacionExcepcionalPage.slides.slide1.description'),
+      stats: [
+        { value: "500,000", label: t('regularizacionExcepcionalPage.slides.slide1.stats.beneficiaries') },
+        { value: isRTL ? "5 أشهر" : "5 months", label: t('regularizacionExcepcionalPage.slides.slide1.stats.minStay') },
+        { value: isRTL ? "16 أبريل - 30 يونيو" : "April 16 - June 30", label: t('regularizacionExcepcionalPage.slides.slide1.stats.period') }
+      ]
+    },
+    {
+      image: "/images/slides/slide-2.jpeg",
+      title: t('regularizacionExcepcionalPage.slides.slide2.title'),
+      bullets: [
+        t('regularizacionExcepcionalPage.slides.slide2.bullets.b1'),
+        t('regularizacionExcepcionalPage.slides.slide2.bullets.b2'),
+        t('regularizacionExcepcionalPage.slides.slide2.bullets.b3'),
+        t('regularizacionExcepcionalPage.slides.slide2.bullets.b4')
+      ]
+    },
+    {
+      image: "/images/slides/slide-3.png",
+      title: t('regularizacionExcepcionalPage.slides.slide3.title'),
+      bullets: [
+        t('regularizacionExcepcionalPage.slides.slide3.bullets.b1'),
+        t('regularizacionExcepcionalPage.slides.slide3.bullets.b2'),
+        t('regularizacionExcepcionalPage.slides.slide3.bullets.b3'),
+        t('regularizacionExcepcionalPage.slides.slide3.bullets.b4')
+      ]
+    },
+    {
+      image: "/images/slides/slide-4.png",
+      title: t('regularizacionExcepcionalPage.slides.slide4.title'),
+      bullets: [
+        t('regularizacionExcepcionalPage.slides.slide4.bullets.b1'),
+        t('regularizacionExcepcionalPage.slides.slide4.bullets.b2'),
+        t('regularizacionExcepcionalPage.slides.slide4.bullets.b3'),
+        t('regularizacionExcepcionalPage.slides.slide4.bullets.b4')
+      ]
+    },
+    {
+      image: "/images/slides/slide-5.png",
+      title: t('regularizacionExcepcionalPage.slides.slide5.title'),
+      sections: [
+        {
+          label: t('regularizacionExcepcionalPage.slides.slide5.sections.s1.label'),
+          text: t('regularizacionExcepcionalPage.slides.slide5.sections.s1.text')
+        },
+        {
+          label: t('regularizacionExcepcionalPage.slides.slide5.sections.s2.label'),
+          text: t('regularizacionExcepcionalPage.slides.slide5.sections.s2.text')
+        },
+        {
+          label: t('regularizacionExcepcionalPage.slides.slide5.sections.s3.label'),
+          text: t('regularizacionExcepcionalPage.slides.slide5.sections.s3.text')
+        }
+      ]
+    },
+    {
+      image: "/images/slides/slide-6.png",
+      title: t('regularizacionExcepcionalPage.slides.slide6.title'),
+      bullets: [
+        t('regularizacionExcepcionalPage.slides.slide6.bullets.b1'),
+        t('regularizacionExcepcionalPage.slides.slide6.bullets.b2'),
+        t('regularizacionExcepcionalPage.slides.slide6.bullets.b3'),
+        t('regularizacionExcepcionalPage.slides.slide6.bullets.b4')
+      ]
+    },
+    {
+      image: "/images/slides/slide-7.png",
+      title: t('regularizacionExcepcionalPage.slides.slide7.title'),
+      description: t('regularizacionExcepcionalPage.slides.slide7.description')
+    }
+  ], [t, isRTL]);
+
+  const quickFacts = useMemo(() => [
+    { label: t('regularizacionExcepcionalPage.quickFacts.validity'), value: t('regularizacionExcepcionalPage.quickFacts.validityValue') },
+    { label: t('regularizacionExcepcionalPage.quickFacts.renewal'), value: t('regularizacionExcepcionalPage.quickFacts.renewalValue') },
+    { label: t('regularizacionExcepcionalPage.quickFacts.minStay'), value: t('regularizacionExcepcionalPage.quickFacts.minStayValue') },
+    { label: t('regularizacionExcepcionalPage.quickFacts.entryDate'), value: t('regularizacionExcepcionalPage.quickFacts.entryDateValue') },
+    { label: t('regularizacionExcepcionalPage.quickFacts.work'), value: t('regularizacionExcepcionalPage.quickFacts.workValue') },
+    { label: t('regularizacionExcepcionalPage.quickFacts.period'), value: t('regularizacionExcepcionalPage.quickFacts.periodValue') },
+  ], [t]);
+
   return (
-    <div dir="rtl" className="bg-background">
+    <div dir={isRTL ? "rtl" : "ltr"} className="bg-background">
       {/* Hero Section with Slides */}
       <SlideHero slides={slides} />
 
@@ -125,22 +176,12 @@ export default function RegularizacionExcepcional() {
             {/* What is */}
             <ScrollReveal>
               <div id="what-is">
-                <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10">
-                  ما هي <span className="text-accent">التسوية الاستثنائية 2026</span>؟
-                </h2>
-                <div className="space-y-4 text-[15px] text-white/70 leading-relaxed">
-                  <p>
-                    <strong className="text-white">التسوية الاستثنائية 2026</strong> هي أكبر عملية تقنين جماعي في إسبانيا منذ 20 عاماً، تمنح <strong className="text-accent">إقامة وعمل</strong> لـ <strong className="text-accent">500,000 مهاجر</strong> عاشوا في إسبانيا قبل 31 ديسمبر 2025.
-                  </p>
-                  <p>
-                    وافقت الحكومة الإسبانية على هذه المبادرة في يناير 2026 بعد <strong className="text-white">مبادرة شعبية</strong> حصلت على 700,000 توقيع، وهي تهدف إلى تقنين أوضاع المهاجرين غير النظاميين الذين يعيشون ويعملون في إسبانيا.
-                  </p>
-                  <p>
-                    <strong className="text-white">الفترة:</strong> من 16 أبريل إلى 30 يونيو 2026 (مع تمديد محتمل حتى أكتوبر لشهادة حسن السيرة)
-                  </p>
-                  <p>
-                    <strong className="text-white">المدة:</strong> إقامة وعمل لسنة واحدة قابلة للتجديد لـ 5 سنوات
-                  </p>
+                <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10" dangerouslySetInnerHTML={{ __html: t('regularizacionExcepcionalPage.whatIs.title') }} />
+                <div className={`space-y-4 text-[15px] text-white/70 leading-relaxed ${isRTL ? 'text-right' : 'text-left'}`}>
+                  <p dangerouslySetInnerHTML={{ __html: t('regularizacionExcepcionalPage.whatIs.intro1') }} />
+                  <p dangerouslySetInnerHTML={{ __html: t('regularizacionExcepcionalPage.whatIs.intro2') }} />
+                  <p dangerouslySetInnerHTML={{ __html: t('regularizacionExcepcionalPage.whatIs.intro3') }} />
+                  <p dangerouslySetInnerHTML={{ __html: t('regularizacionExcepcionalPage.whatIs.intro4') }} />
                 </div>
               </div>
             </ScrollReveal>
@@ -148,33 +189,33 @@ export default function RegularizacionExcepcional() {
             {/* Benefits */}
             <ScrollReveal>
               <div id="benefits">
-                <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10">المميزات</h2>
+                <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10">{t('regularizacionExcepcionalPage.benefits.title')}</h2>
                 <div className="bg-card/50 backdrop-blur-sm border border-white/10 rounded-xl p-5">
-                  <h3 className="font-changa text-base font-bold text-white mb-3">تشمل المزايا:</h3>
+                  <h3 className="font-changa text-base font-bold text-white mb-3">{t('regularizacionExcepcionalPage.benefits.intro')}</h3>
                   <ul className="space-y-2 text-sm text-white/70">
                     <li className="flex items-start gap-2">
                       <span className="text-accent mt-1">•</span>
-                      <span>إقامة قانونية وتصريح عمل لمدة سنة</span>
+                      <span className={isRTL ? 'text-right' : 'text-left'}>{t('regularizacionExcepcionalPage.benefits.legal')}</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-accent mt-1">•</span>
-                      <span>قابلة للتجديد لـ 5 سنوات</span>
+                      <span className={isRTL ? 'text-right' : 'text-left'}>{t('regularizacionExcepcionalPage.benefits.renewable')}</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-accent mt-1">•</span>
-                      <span>شروط مبسطة (5 أشهر إقامة فقط)</span>
+                      <span className={isRTL ? 'text-right' : 'text-left'}>{t('regularizacionExcepcionalPage.benefits.simplified')}</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-accent mt-1">•</span>
-                      <span>لا يشترط عقد عمل للتقديم</span>
+                      <span className={isRTL ? 'text-right' : 'text-left'}>{t('regularizacionExcepcionalPage.benefits.noContract')}</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-accent mt-1">•</span>
-                      <span>إمكانية ضم الأسرة (الزوج/الزوجة والأبناء)</span>
+                      <span className={isRTL ? 'text-right' : 'text-left'}>{t('regularizacionExcepcionalPage.benefits.family')}</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-accent mt-1">•</span>
-                      <span>مسار نحو الإقامة الدائمة والجنسية</span>
+                      <span className={isRTL ? 'text-right' : 'text-left'}>{t('regularizacionExcepcionalPage.benefits.permanent')}</span>
                     </li>
                   </ul>
                 </div>
@@ -185,27 +226,25 @@ export default function RegularizacionExcepcional() {
             <div className="bg-accent/10 border border-accent/30 rounded-xl p-5">
               <div className="flex items-center gap-2 mb-2">
                 <AlertTriangle className="w-4 h-4 text-accent" />
-                <span className="text-[10px] font-bold uppercase text-accent">تنبيه هام — 2026</span>
+                <span className="text-[10px] font-bold uppercase text-accent">{t('regularizacionExcepcionalPage.alert.title')}</span>
               </div>
-              <p className="text-sm text-white/70 leading-relaxed mb-3">
-                الفترة محدودة من 16 أبريل إلى 30 يونيو 2026. يجب التقديم خلال هذه الفترة فقط.
+              <p className={`text-sm text-white/70 leading-relaxed mb-3 ${isRTL ? 'text-right' : 'text-left'}`}>
+                {t('regularizacionExcepcionalPage.alert.text')}
               </p>
-              <p className="text-sm font-semibold text-accent">
-                ⚠️ هذه فرصة استثنائية قد لا تتكرر - ننصح بالتحضير المبكر
+              <p className={`text-sm font-semibold text-accent ${isRTL ? 'text-right' : 'text-left'}`}>
+                {t('regularizacionExcepcionalPage.alert.warning')}
               </p>
             </div>
 
             {/* Quick Facts */}
             <ScrollReveal>
               <div id="facts">
-                <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10">
-                  نظرة سريعة — <span className="text-accent">2026</span>
-                </h2>
+                <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10" dangerouslySetInnerHTML={{ __html: t('regularizacionExcepcionalPage.quickFacts.title') }} />
                 <div className="rounded-2xl border border-white/10 overflow-hidden">
                   {quickFacts.map((f, i) => (
                     <div key={i} className={`flex ${i < quickFacts.length - 1 ? "border-b border-white/10" : ""}`}>
-                      <div className="w-1/3 p-4 bg-card/80 backdrop-blur-sm text-white text-sm font-semibold">{f.label}</div>
-                      <div className="flex-1 p-4 text-sm text-white/70">{f.value}</div>
+                      <div className={`w-1/3 p-4 bg-card/80 backdrop-blur-sm text-white text-sm font-semibold ${isRTL ? 'text-right' : 'text-left'}`}>{f.label}</div>
+                      <div className={`flex-1 p-4 text-sm text-white/70 ${isRTL ? 'text-right' : 'text-left'}`}>{f.value}</div>
                     </div>
                   ))}
                 </div>
@@ -215,110 +254,108 @@ export default function RegularizacionExcepcional() {
             {/* Eligibility */}
             <ScrollReveal>
               <div id="eligibility">
-                <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10">
-                  الشروط الكاملة — <span className="text-accent">من يحق له التقديم؟</span>
-                </h2>
+                <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10" dangerouslySetInnerHTML={{ __html: t('regularizacionExcepcionalPage.eligibility.title') }} />
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                   <div className="border border-white/10 rounded-2xl p-6">
-                    <h3 className="font-changa text-base font-bold text-white mb-3">1. الإقامة</h3>
+                    <h3 className="font-changa text-base font-bold text-white mb-3">{t('regularizacionExcepcionalPage.eligibility.residence.title')}</h3>
                     <ul className="space-y-2 text-sm text-white/70">
                       <li className="flex items-start gap-2">
                         <span className="text-accent mt-1">•</span>
-                        <span>5 أشهر مستمرة في إسبانيا قبل تقديم الطلب</span>
+                        <span className={isRTL ? 'text-right' : 'text-left'}>{t('regularizacionExcepcionalPage.eligibility.residence.continuous')}</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <span className="text-accent mt-1">•</span>
-                        <span>دخول إسبانيا قبل 31 ديسمبر 2025</span>
+                        <span className={isRTL ? 'text-right' : 'text-left'}>{t('regularizacionExcepcionalPage.eligibility.residence.entry')}</span>
                       </li>
                     </ul>
                   </div>
 
                   <div className="border border-white/10 rounded-2xl p-6">
-                    <h3 className="font-changa text-base font-bold text-white mb-3">2. السجل الجنائي</h3>
+                    <h3 className="font-changa text-base font-bold text-white mb-3">{t('regularizacionExcepcionalPage.eligibility.criminal.title')}</h3>
                     <ul className="space-y-2 text-sm text-white/70">
                       <li className="flex items-start gap-2">
                         <span className="text-accent mt-1">•</span>
-                        <span>خلو من الجرائم الخطيرة</span>
+                        <span className={isRTL ? 'text-right' : 'text-left'}>{t('regularizacionExcepcionalPage.eligibility.criminal.clean')}</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <span className="text-accent mt-1">•</span>
-                        <span>تم التمديد لتقديم شهادة حسن السيرة</span>
+                        <span className={isRTL ? 'text-right' : 'text-left'}>{t('regularizacionExcepcionalPage.eligibility.criminal.extension')}</span>
                       </li>
                     </ul>
                   </div>
 
                   <div className="border border-white/10 rounded-2xl p-6">
-                    <h3 className="font-changa text-base font-bold text-white mb-3">3. الحالة القانونية</h3>
+                    <h3 className="font-changa text-base font-bold text-white mb-3">{t('regularizacionExcepcionalPage.eligibility.legal.title')}</h3>
                     <ul className="space-y-2 text-sm text-white/70">
                       <li className="flex items-start gap-2">
                         <span className="text-accent mt-1">•</span>
-                        <span>بدون إقامة قانونية حالية</span>
+                        <span className={isRTL ? 'text-right' : 'text-left'}>{t('regularizacionExcepcionalPage.eligibility.legal.noResidence')}</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <span className="text-accent mt-1">•</span>
-                        <span>استثناء: الأوكرانيون المستفيدون من الحماية المؤقتة</span>
+                        <span className={isRTL ? 'text-right' : 'text-left'}>{t('regularizacionExcepcionalPage.eligibility.legal.exception')}</span>
                       </li>
                     </ul>
                   </div>
 
                   <div className="border border-white/10 rounded-2xl p-6">
-                    <h3 className="font-changa text-base font-bold text-white mb-3">4. السن والأسرة</h3>
+                    <h3 className="font-changa text-base font-bold text-white mb-3">{t('regularizacionExcepcionalPage.eligibility.age.title')}</h3>
                     <ul className="space-y-2 text-sm text-white/70">
                       <li className="flex items-start gap-2">
                         <span className="text-accent mt-1">•</span>
-                        <span>18 سنة فأكثر</span>
+                        <span className={isRTL ? 'text-right' : 'text-left'}>{t('regularizacionExcepcionalPage.eligibility.age.adult')}</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <span className="text-accent mt-1">•</span>
-                        <span>إمكانية ضم الأبناء القاصرين/المعاقين والزوج/الزوجة</span>
+                        <span className={isRTL ? 'text-right' : 'text-left'}>{t('regularizacionExcepcionalPage.eligibility.age.family')}</span>
                       </li>
                     </ul>
                   </div>
                 </div>
 
                 <div className="mt-6">
-                  <h3 className="font-changa text-base font-bold text-white mb-4">الاستثناءات</h3>
+                  <h3 className="font-changa text-base font-bold text-white mb-4">{t('regularizacionExcepcionalPage.eligibility.exceptions.title')}</h3>
                   <div className="rounded-2xl border border-white/10 overflow-hidden">
                     <div className="grid grid-cols-2">
                       {/* Header */}
-                      <div className="p-4 bg-accent/20 border-b border-r border-white/10 text-white text-sm font-semibold text-center">
-                        مؤهل للتقديم
+                      <div className={`p-4 bg-accent/20 border-b border-r border-white/10 text-white text-sm font-semibold text-center ${isRTL ? 'border-l' : 'border-r'}`}>
+                        {t('regularizacionExcepcionalPage.eligibility.exceptions.eligible')}
                       </div>
                       <div className="p-4 bg-card/80 border-b border-white/10 text-white text-sm font-semibold text-center">
-                        غير مؤهل للتقديم
+                        {t('regularizacionExcepcionalPage.eligibility.exceptions.notEligible')}
                       </div>
                       
                       {/* Row 1 */}
-                      <div className="p-4 bg-accent/5 border-b border-r border-white/10 text-sm text-white/70 text-center">
-                        مقيمون غير نظاميين
+                      <div className={`p-4 bg-accent/5 border-b ${isRTL ? 'border-l' : 'border-r'} border-white/10 text-sm text-white/70 text-center`}>
+                        {t('regularizacionExcepcionalPage.eligibility.exceptions.irregular')}
                       </div>
                       <div className="p-4 bg-card/30 border-b border-white/10 text-sm text-white/70 text-center">
-                        حاملي إقامة حالية
+                        {t('regularizacionExcepcionalPage.eligibility.exceptions.current')}
                       </div>
                       
                       {/* Row 2 */}
-                      <div className="p-4 bg-accent/5 border-b border-r border-white/10 text-sm text-white/70 text-center">
-                        جميع الجنسيات الأخرى
+                      <div className={`p-4 bg-accent/5 border-b ${isRTL ? 'border-l' : 'border-r'} border-white/10 text-sm text-white/70 text-center`}>
+                        {t('regularizacionExcepcionalPage.eligibility.exceptions.allNationalities')}
                       </div>
                       <div className="p-4 bg-card/30 border-b border-white/10 text-sm text-white/70 text-center">
-                        الحماية الأوكرانية
+                        {t('regularizacionExcepcionalPage.eligibility.exceptions.ukrainian')}
                       </div>
                       
                       {/* Row 3 */}
-                      <div className="p-4 bg-accent/5 border-b border-r border-white/10 text-sm text-white/70 text-center">
-                        مخالفات مرورية بسيطة
+                      <div className={`p-4 bg-accent/5 border-b ${isRTL ? 'border-l' : 'border-r'} border-white/10 text-sm text-white/70 text-center`}>
+                        {t('regularizacionExcepcionalPage.eligibility.exceptions.minor')}
                       </div>
                       <div className="p-4 bg-card/30 border-b border-white/10 text-sm text-white/70 text-center">
-                        جرائم خطيرة
+                        {t('regularizacionExcepcionalPage.eligibility.exceptions.serious')}
                       </div>
                       
                       {/* Row 4 */}
-                      <div className="p-4 bg-accent/5 border-r border-white/10 text-sm text-white/70 text-center">
-                        دخول قبل 31/12/2025
+                      <div className={`p-4 bg-accent/5 ${isRTL ? 'border-l' : 'border-r'} border-white/10 text-sm text-white/70 text-center`}>
+                        {t('regularizacionExcepcionalPage.eligibility.exceptions.entryBefore')}
                       </div>
                       <div className="p-4 bg-card/30 text-sm text-white/70 text-center">
-                        دخول بعد 2025
+                        {t('regularizacionExcepcionalPage.eligibility.exceptions.entryAfter')}
                       </div>
                     </div>
                   </div>
@@ -329,57 +366,55 @@ export default function RegularizacionExcepcional() {
             {/* Required Documents */}
             <ScrollReveal>
               <div id="documents">
-                <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10">
-                  الوثائق المطلوبة — <span className="text-accent">قائمة شاملة</span>
-                </h2>
+                <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10" dangerouslySetInnerHTML={{ __html: t('regularizacionExcepcionalPage.documents.title') }} />
                 <div className="rounded-2xl border border-white/10 overflow-hidden">
                   {/* Header */}
                   <div className="grid grid-cols-3 bg-card/80 backdrop-blur-sm border-b border-white/10">
-                    <div className="p-4 text-white text-sm font-semibold border-r border-white/10">الوثيقة</div>
-                    <div className="p-4 text-white text-sm font-semibold border-r border-white/10">كيفية الحصول</div>
-                    <div className="p-4 text-white text-sm font-semibold">ملاحظات</div>
+                    <div className={`p-4 text-white text-sm font-semibold ${isRTL ? 'border-l' : 'border-r'} border-white/10 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.documents.headers.document')}</div>
+                    <div className={`p-4 text-white text-sm font-semibold ${isRTL ? 'border-l' : 'border-r'} border-white/10 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.documents.headers.howToGet')}</div>
+                    <div className={`p-4 text-white text-sm font-semibold ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.documents.headers.notes')}</div>
                   </div>
                   
                   {/* Row 1 */}
                   <div className="grid grid-cols-3 border-b border-white/10">
-                    <div className="p-4 text-sm text-white/70 border-r border-white/10">نموذج الطلب</div>
-                    <div className="p-4 text-sm text-white/70 border-r border-white/10">البوابة الرسمية</div>
-                    <div className="p-4 text-sm text-accent font-semibold">مجاني</div>
+                    <div className={`p-4 text-sm text-white/70 ${isRTL ? 'border-l' : 'border-r'} border-white/10 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.documents.rows.form.doc')}</div>
+                    <div className={`p-4 text-sm text-white/70 ${isRTL ? 'border-l' : 'border-r'} border-white/10 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.documents.rows.form.how')}</div>
+                    <div className={`p-4 text-sm text-accent font-semibold ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.documents.rows.form.note')}</div>
                   </div>
                   
                   {/* Row 2 */}
                   <div className="grid grid-cols-3 border-b border-white/10">
-                    <div className="p-4 text-sm text-white/70 border-r border-white/10">جواز سفر</div>
-                    <div className="p-4 text-sm text-white/70 border-r border-white/10">ساري 6 أشهر+</div>
-                    <div className="p-4 text-sm text-white/70">أو بطاقة هوية</div>
+                    <div className={`p-4 text-sm text-white/70 ${isRTL ? 'border-l' : 'border-r'} border-white/10 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.documents.rows.passport.doc')}</div>
+                    <div className={`p-4 text-sm text-white/70 ${isRTL ? 'border-l' : 'border-r'} border-white/10 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.documents.rows.passport.how')}</div>
+                    <div className={`p-4 text-sm text-white/70 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.documents.rows.passport.note')}</div>
                   </div>
                   
                   {/* Row 3 */}
                   <div className="grid grid-cols-3 border-b border-white/10">
-                    <div className="p-4 text-sm text-white/70 border-r border-white/10">إثبات إقامة</div>
-                    <div className="p-4 text-sm text-white/70 border-r border-white/10">3 أنواع مختلفة</div>
-                    <div className="p-4 text-sm text-accent font-semibold">شرط أساسي</div>
+                    <div className={`p-4 text-sm text-white/70 ${isRTL ? 'border-l' : 'border-r'} border-white/10 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.documents.rows.proof.doc')}</div>
+                    <div className={`p-4 text-sm text-white/70 ${isRTL ? 'border-l' : 'border-r'} border-white/10 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.documents.rows.proof.how')}</div>
+                    <div className={`p-4 text-sm text-accent font-semibold ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.documents.rows.proof.note')}</div>
                   </div>
                   
                   {/* Row 4 */}
                   <div className="grid grid-cols-3 border-b border-white/10">
-                    <div className="p-4 text-sm text-white/70 border-r border-white/10">شهادة عدم محكومية</div>
-                    <div className="p-4 text-sm text-white/70 border-r border-white/10">إسبانيا + بلد المنشأ</div>
-                    <div className="p-4 text-sm text-white/70">تمديد حتى أكتوبر</div>
+                    <div className={`p-4 text-sm text-white/70 ${isRTL ? 'border-l' : 'border-r'} border-white/10 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.documents.rows.criminal.doc')}</div>
+                    <div className={`p-4 text-sm text-white/70 ${isRTL ? 'border-l' : 'border-r'} border-white/10 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.documents.rows.criminal.how')}</div>
+                    <div className={`p-4 text-sm text-white/70 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.documents.rows.criminal.note')}</div>
                   </div>
                   
                   {/* Row 5 */}
                   <div className="grid grid-cols-3 border-b border-white/10">
-                    <div className="p-4 text-sm text-white/70 border-r border-white/10">3 صور شخصية</div>
-                    <div className="p-4 text-sm text-white/70 border-r border-white/10">خلفية بيضاء</div>
-                    <div className="p-4 text-sm text-white/70">حديثة</div>
+                    <div className={`p-4 text-sm text-white/70 ${isRTL ? 'border-l' : 'border-r'} border-white/10 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.documents.rows.photos.doc')}</div>
+                    <div className={`p-4 text-sm text-white/70 ${isRTL ? 'border-l' : 'border-r'} border-white/10 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.documents.rows.photos.how')}</div>
+                    <div className={`p-4 text-sm text-white/70 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.documents.rows.photos.note')}</div>
                   </div>
                   
                   {/* Row 6 */}
                   <div className="grid grid-cols-3">
-                    <div className="p-4 text-sm text-white/70 border-r border-white/10">إيصال رسوم</div>
-                    <div className="p-4 text-sm text-white/70 border-r border-white/10">37.56 يورو</div>
-                    <div className="p-4 text-sm text-white/70">عبر البنك</div>
+                    <div className={`p-4 text-sm text-white/70 ${isRTL ? 'border-l' : 'border-r'} border-white/10 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.documents.rows.fee.doc')}</div>
+                    <div className={`p-4 text-sm text-white/70 ${isRTL ? 'border-l' : 'border-r'} border-white/10 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.documents.rows.fee.how')}</div>
+                    <div className={`p-4 text-sm text-white/70 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.documents.rows.fee.note')}</div>
                   </div>
                 </div>
               </div>
@@ -388,33 +423,31 @@ export default function RegularizacionExcepcional() {
             {/* Strongest Residence Proofs */}
             <ScrollReveal>
               <div id="proofs">
-                <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10">
-                  أقوى إثباتات الإقامة — <span className="text-accent">مرتبة حسب القوة</span>
-                </h2>
+                <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10" dangerouslySetInnerHTML={{ __html: t('regularizacionExcepcionalPage.proofs.title') }} />
                 <div className="space-y-3">
                   <div className="flex items-start gap-3 p-4 bg-accent/10 border border-accent/30 rounded-xl">
                     <div className="w-8 h-8 rounded-full bg-accent text-white flex items-center justify-center text-sm font-bold flex-shrink-0">1</div>
-                    <p className="text-sm text-white/90 pt-1">تقارير الشرطة (Certificado de empadronamiento)</p>
+                    <p className={`text-sm text-white/90 pt-1 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.proofs.p1')}</p>
                   </div>
                   <div className="flex items-start gap-3 p-4 bg-card/30 border border-white/10 rounded-xl">
                     <div className="w-8 h-8 rounded-full bg-accent/20 text-accent flex items-center justify-center text-sm font-bold flex-shrink-0">2</div>
-                    <p className="text-sm text-white/70 pt-1">فواتير كهرباء/غاز/ماء باسمك</p>
+                    <p className={`text-sm text-white/70 pt-1 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.proofs.p2')}</p>
                   </div>
                   <div className="flex items-start gap-3 p-4 bg-card/30 border border-white/10 rounded-xl">
                     <div className="w-8 h-8 rounded-full bg-accent/20 text-accent flex items-center justify-center text-sm font-bold flex-shrink-0">3</div>
-                    <p className="text-sm text-white/70 pt-1">عقود عمل أو كشوف رواتب</p>
+                    <p className={`text-sm text-white/70 pt-1 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.proofs.p3')}</p>
                   </div>
                   <div className="flex items-start gap-3 p-4 bg-card/30 border border-white/10 rounded-xl">
                     <div className="w-8 h-8 rounded-full bg-accent/20 text-accent flex items-center justify-center text-sm font-bold flex-shrink-0">4</div>
-                    <p className="text-sm text-white/70 pt-1">إيصالات بنكية/تحويلات</p>
+                    <p className={`text-sm text-white/70 pt-1 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.proofs.p4')}</p>
                   </div>
                   <div className="flex items-start gap-3 p-4 bg-card/30 border border-white/10 rounded-xl">
                     <div className="w-8 h-8 rounded-full bg-accent/20 text-accent flex items-center justify-center text-sm font-bold flex-shrink-0">5</div>
-                    <p className="text-sm text-white/70 pt-1">تقارير طبية/مستشفيات</p>
+                    <p className={`text-sm text-white/70 pt-1 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.proofs.p5')}</p>
                   </div>
                   <div className="flex items-start gap-3 p-4 bg-card/30 border border-white/10 rounded-xl">
                     <div className="w-8 h-8 rounded-full bg-accent/20 text-accent flex items-center justify-center text-sm font-bold flex-shrink-0">6</div>
-                    <p className="text-sm text-white/70 pt-1">شهادات دراسة أبناء</p>
+                    <p className={`text-sm text-white/70 pt-1 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.proofs.p6')}</p>
                   </div>
                 </div>
               </div>
@@ -423,31 +456,29 @@ export default function RegularizacionExcepcional() {
             {/* Application Steps */}
             <ScrollReveal>
               <div id="steps">
-                <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10">
-                  خطوات التقديم التفصيلية — <span className="text-accent">لا تفوت أي خطوة</span>
-                </h2>
+                <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10" dangerouslySetInnerHTML={{ __html: t('regularizacionExcepcionalPage.steps.title') }} />
                 <div className="space-y-6">
                   {/* Step 1 */}
                   <div className="border border-white/10 rounded-2xl p-6 bg-card/30">
                     <div className="flex items-start gap-4 mb-4">
                       <div className="w-10 h-10 rounded-full bg-accent text-white flex items-center justify-center text-base font-bold flex-shrink-0">1</div>
                       <div>
-                        <h3 className="font-changa text-base font-bold text-white mb-1">التحضير</h3>
-                        <p className="text-xs text-accent">الأسبوع الأول</p>
+                        <h3 className={`font-changa text-base font-bold text-white mb-1 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.steps.step1.title')}</h3>
+                        <p className={`text-xs text-accent ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.steps.step1.time')}</p>
                       </div>
                     </div>
-                    <ul className="space-y-2 text-sm text-white/70 pr-14">
+                    <ul className={`space-y-2 text-sm text-white/70 ${isRTL ? 'pr-14' : 'pl-14'}`}>
                       <li className="flex items-start gap-2">
                         <span className="text-accent mt-1">•</span>
-                        <span>جمع 3 إثباتات إقامة مختلفة</span>
+                        <span className={isRTL ? 'text-right' : 'text-left'}>{t('regularizacionExcepcionalPage.steps.step1.tasks.t1')}</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <span className="text-accent mt-1">•</span>
-                        <span>طلب شهادة عدم محكومية</span>
+                        <span className={isRTL ? 'text-right' : 'text-left'}>{t('regularizacionExcepcionalPage.steps.step1.tasks.t2')}</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <span className="text-accent mt-1">•</span>
-                        <span>تحضير صور + جواز سفر</span>
+                        <span className={isRTL ? 'text-right' : 'text-left'}>{t('regularizacionExcepcionalPage.steps.step1.tasks.t3')}</span>
                       </li>
                     </ul>
                   </div>
@@ -457,22 +488,22 @@ export default function RegularizacionExcepcional() {
                     <div className="flex items-start gap-4 mb-4">
                       <div className="w-10 h-10 rounded-full bg-accent text-white flex items-center justify-center text-base font-bold flex-shrink-0">2</div>
                       <div>
-                        <h3 className="font-changa text-base font-bold text-white mb-1">التقديم الإلكتروني</h3>
-                        <p className="text-xs text-accent">15 دقيقة</p>
+                        <h3 className={`font-changa text-base font-bold text-white mb-1 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.steps.step2.title')}</h3>
+                        <p className={`text-xs text-accent ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.steps.step2.time')}</p>
                       </div>
                     </div>
-                    <ul className="space-y-2 text-sm text-white/70 pr-14">
+                    <ul className={`space-y-2 text-sm text-white/70 ${isRTL ? 'pr-14' : 'pl-14'}`}>
                       <li className="flex items-start gap-2">
                         <span className="text-accent mt-1">•</span>
-                        <span>دخول البوابة: [رابط البوابة]</span>
+                        <span className={isRTL ? 'text-right' : 'text-left'}>{t('regularizacionExcepcionalPage.steps.step2.tasks.t1')}</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <span className="text-accent mt-1">•</span>
-                        <span>تعبئة النموذج EX-00</span>
+                        <span className={isRTL ? 'text-right' : 'text-left'}>{t('regularizacionExcepcionalPage.steps.step2.tasks.t2')}</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <span className="text-accent mt-1">•</span>
-                        <span>رفع المستندات الممسوحة</span>
+                        <span className={isRTL ? 'text-right' : 'text-left'}>{t('regularizacionExcepcionalPage.steps.step2.tasks.t3')}</span>
                       </li>
                     </ul>
                   </div>
@@ -482,18 +513,18 @@ export default function RegularizacionExcepcional() {
                     <div className="flex items-start gap-4 mb-4">
                       <div className="w-10 h-10 rounded-full bg-accent text-white flex items-center justify-center text-base font-bold flex-shrink-0">3</div>
                       <div>
-                        <h3 className="font-changa text-base font-bold text-white mb-1">التحقق</h3>
-                        <p className="text-xs text-accent">يوم واحد</p>
+                        <h3 className={`font-changa text-base font-bold text-white mb-1 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.steps.step3.title')}</h3>
+                        <p className={`text-xs text-accent ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.steps.step3.time')}</p>
                       </div>
                     </div>
-                    <ul className="space-y-2 text-sm text-white/70 pr-14">
+                    <ul className={`space-y-2 text-sm text-white/70 ${isRTL ? 'pr-14' : 'pl-14'}`}>
                       <li className="flex items-start gap-2">
                         <span className="text-accent mt-1">•</span>
-                        <span>دفع 37.56 يورو في أي بنك</span>
+                        <span className={isRTL ? 'text-right' : 'text-left'}>{t('regularizacionExcepcionalPage.steps.step3.tasks.t1')}</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <span className="text-accent mt-1">•</span>
-                        <span>رفع إيصال الدفع</span>
+                        <span className={isRTL ? 'text-right' : 'text-left'}>{t('regularizacionExcepcionalPage.steps.step3.tasks.t2')}</span>
                       </li>
                     </ul>
                   </div>
@@ -503,18 +534,18 @@ export default function RegularizacionExcepcional() {
                     <div className="flex items-start gap-4 mb-4">
                       <div className="w-10 h-10 rounded-full bg-accent text-white flex items-center justify-center text-base font-bold flex-shrink-0">4</div>
                       <div>
-                        <h3 className="font-changa text-base font-bold text-white mb-1">البصمات</h3>
-                        <p className="text-xs text-accent">أسبوع</p>
+                        <h3 className={`font-changa text-base font-bold text-white mb-1 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.steps.step4.title')}</h3>
+                        <p className={`text-xs text-accent ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.steps.step4.time')}</p>
                       </div>
                     </div>
-                    <ul className="space-y-2 text-sm text-white/70 pr-14">
+                    <ul className={`space-y-2 text-sm text-white/70 ${isRTL ? 'pr-14' : 'pl-14'}`}>
                       <li className="flex items-start gap-2">
                         <span className="text-accent mt-1">•</span>
-                        <span>موعد في مكتب الهجرة</span>
+                        <span className={isRTL ? 'text-right' : 'text-left'}>{t('regularizacionExcepcionalPage.steps.step4.tasks.t1')}</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <span className="text-accent mt-1">•</span>
-                        <span>استلام recibo مؤقت</span>
+                        <span className={isRTL ? 'text-right' : 'text-left'}>{t('regularizacionExcepcionalPage.steps.step4.tasks.t2')}</span>
                       </li>
                     </ul>
                   </div>
@@ -524,18 +555,18 @@ export default function RegularizacionExcepcional() {
                     <div className="flex items-start gap-4 mb-4">
                       <div className="w-10 h-10 rounded-full bg-accent text-white flex items-center justify-center text-base font-bold flex-shrink-0">5</div>
                       <div>
-                        <h3 className="font-changa text-base font-bold text-white mb-1">القرار</h3>
-                        <p className="text-xs text-accent">3 أشهر</p>
+                        <h3 className={`font-changa text-base font-bold text-white mb-1 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.steps.step5.title')}</h3>
+                        <p className={`text-xs text-accent ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.steps.step5.time')}</p>
                       </div>
                     </div>
-                    <ul className="space-y-2 text-sm text-white/70 pr-14">
+                    <ul className={`space-y-2 text-sm text-white/70 ${isRTL ? 'pr-14' : 'pl-14'}`}>
                       <li className="flex items-start gap-2">
                         <span className="text-accent mt-1">•</span>
-                        <span>موافقة = TIE في 30 يوم</span>
+                        <span className={isRTL ? 'text-right' : 'text-left'}>{t('regularizacionExcepcionalPage.steps.step5.tasks.t1')}</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <span className="text-accent mt-1">•</span>
-                        <span>رفض = إمكانية الاستئناف</span>
+                        <span className={isRTL ? 'text-right' : 'text-left'}>{t('regularizacionExcepcionalPage.steps.step5.tasks.t2')}</span>
                       </li>
                     </ul>
                   </div>
@@ -547,49 +578,49 @@ export default function RegularizacionExcepcional() {
             <ScrollReveal>
               <div id="timeline">
                 <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10">
-                  الجدول الزمني الرسمي
+                  {t('regularizacionExcepcionalPage.timeline.title')}
                 </h2>
                 <div className="rounded-2xl border border-white/10 overflow-hidden">
                   {/* Header */}
                   <div className="grid grid-cols-3 bg-card/80 backdrop-blur-sm border-b border-white/10">
-                    <div className="p-4 text-white text-sm font-semibold border-r border-white/10">التاريخ</div>
-                    <div className="p-4 text-white text-sm font-semibold border-r border-white/10">الحدث</div>
-                    <div className="p-4 text-white text-sm font-semibold">الإجراء المطلوب</div>
+                    <div className={`p-4 text-white text-sm font-semibold ${isRTL ? 'border-l' : 'border-r'} border-white/10 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.timeline.headers.date')}</div>
+                    <div className={`p-4 text-white text-sm font-semibold ${isRTL ? 'border-l' : 'border-r'} border-white/10 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.timeline.headers.event')}</div>
+                    <div className={`p-4 text-white text-sm font-semibold ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.timeline.headers.action')}</div>
                   </div>
                   
                   {/* Row 1 */}
                   <div className="grid grid-cols-3 border-b border-white/10 bg-accent/5">
-                    <div className="p-4 text-sm text-white/70 border-r border-white/10">16 أبريل 2026</div>
-                    <div className="p-4 text-sm text-white/70 border-r border-white/10">بدء التقديم</div>
-                    <div className="p-4 text-sm text-accent font-semibold">قدم فوراً!</div>
+                    <div className={`p-4 text-sm text-white/70 ${isRTL ? 'border-l' : 'border-r'} border-white/10 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.timeline.rows.r1.date')}</div>
+                    <div className={`p-4 text-sm text-white/70 ${isRTL ? 'border-l' : 'border-r'} border-white/10 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.timeline.rows.r1.event')}</div>
+                    <div className={`p-4 text-sm text-accent font-semibold ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.timeline.rows.r1.action')}</div>
                   </div>
                   
                   {/* Row 2 */}
                   <div className="grid grid-cols-3 border-b border-white/10">
-                    <div className="p-4 text-sm text-white/70 border-r border-white/10">30 يونيو 2026</div>
-                    <div className="p-4 text-sm text-white/70 border-r border-white/10">نهاية الفترة</div>
-                    <div className="p-4 text-sm text-accent font-semibold">آخر أيام</div>
+                    <div className={`p-4 text-sm text-white/70 ${isRTL ? 'border-l' : 'border-r'} border-white/10 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.timeline.rows.r2.date')}</div>
+                    <div className={`p-4 text-sm text-white/70 ${isRTL ? 'border-l' : 'border-r'} border-white/10 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.timeline.rows.r2.event')}</div>
+                    <div className={`p-4 text-sm text-accent font-semibold ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.timeline.rows.r2.action')}</div>
                   </div>
                   
                   {/* Row 3 */}
                   <div className="grid grid-cols-3 border-b border-white/10">
-                    <div className="p-4 text-sm text-white/70 border-r border-white/10">أكتوبر 2026</div>
-                    <div className="p-4 text-sm text-white/70 border-r border-white/10">تمديد شهادة</div>
-                    <div className="p-4 text-sm text-white/70">للحالات الاستثنائية</div>
+                    <div className={`p-4 text-sm text-white/70 ${isRTL ? 'border-l' : 'border-r'} border-white/10 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.timeline.rows.r3.date')}</div>
+                    <div className={`p-4 text-sm text-white/70 ${isRTL ? 'border-l' : 'border-r'} border-white/10 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.timeline.rows.r3.event')}</div>
+                    <div className={`p-4 text-sm text-white/70 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.timeline.rows.r3.action')}</div>
                   </div>
                   
                   {/* Row 4 */}
                   <div className="grid grid-cols-3 border-b border-white/10">
-                    <div className="p-4 text-sm text-white/70 border-r border-white/10">3 أشهر</div>
-                    <div className="p-4 text-sm text-white/70 border-r border-white/10">قرار الطلب</div>
-                    <div className="p-4 text-sm text-white/70">الصمت = رفض</div>
+                    <div className={`p-4 text-sm text-white/70 ${isRTL ? 'border-l' : 'border-r'} border-white/10 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.timeline.rows.r4.date')}</div>
+                    <div className={`p-4 text-sm text-white/70 ${isRTL ? 'border-l' : 'border-r'} border-white/10 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.timeline.rows.r4.event')}</div>
+                    <div className={`p-4 text-sm text-white/70 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.timeline.rows.r4.action')}</div>
                   </div>
                   
                   {/* Row 5 */}
                   <div className="grid grid-cols-3">
-                    <div className="p-4 text-sm text-white/70 border-r border-white/10">30 يوم</div>
-                    <div className="p-4 text-sm text-white/70 border-r border-white/10">استلام TIE</div>
-                    <div className="p-4 text-sm text-white/70">تسجيل الضمان الاجتماعي</div>
+                    <div className={`p-4 text-sm text-white/70 ${isRTL ? 'border-l' : 'border-r'} border-white/10 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.timeline.rows.r5.date')}</div>
+                    <div className={`p-4 text-sm text-white/70 ${isRTL ? 'border-l' : 'border-r'} border-white/10 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.timeline.rows.r5.event')}</div>
+                    <div className={`p-4 text-sm text-white/70 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.timeline.rows.r5.action')}</div>
                   </div>
                 </div>
               </div>
@@ -599,37 +630,37 @@ export default function RegularizacionExcepcional() {
             <ScrollReveal>
               <div id="benefits-after">
                 <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10">
-                  المزايا الفورية بعد الموافقة
+                  {t('regularizacionExcepcionalPage.benefitsAfter.title')}
                 </h2>
                 <div className="bg-gradient-to-br from-accent/10 to-accent/5 rounded-2xl p-6 border border-accent/30">
                   <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-white/90">
                     <li className="flex items-start gap-3">
                       <span className="text-accent text-lg flex-shrink-0">✓</span>
-                      <span>العمل في أي قطاع قانوني (من اليوم الأول)</span>
+                      <span className={isRTL ? 'text-right' : 'text-left'}>{t('regularizacionExcepcionalPage.benefitsAfter.b1')}</span>
                     </li>
                     <li className="flex items-start gap-3">
                       <span className="text-accent text-lg flex-shrink-0">✓</span>
-                      <span>الضمان الاجتماعي الكامل</span>
+                      <span className={isRTL ? 'text-right' : 'text-left'}>{t('regularizacionExcepcionalPage.benefitsAfter.b2')}</span>
                     </li>
                     <li className="flex items-start gap-3">
                       <span className="text-accent text-lg flex-shrink-0">✓</span>
-                      <span>الرعاية الصحية العامة</span>
+                      <span className={isRTL ? 'text-right' : 'text-left'}>{t('regularizacionExcepcionalPage.benefitsAfter.b3')}</span>
                     </li>
                     <li className="flex items-start gap-3">
                       <span className="text-accent text-lg flex-shrink-0">✓</span>
-                      <span>تسجيل الأبناء في المدارس</span>
+                      <span className={isRTL ? 'text-right' : 'text-left'}>{t('regularizacionExcepcionalPage.benefitsAfter.b4')}</span>
                     </li>
                     <li className="flex items-start gap-3">
                       <span className="text-accent text-lg flex-shrink-0">✓</span>
-                      <span>تجديد لـ 5 سنوات</span>
+                      <span className={isRTL ? 'text-right' : 'text-left'}>{t('regularizacionExcepcionalPage.benefitsAfter.b5')}</span>
                     </li>
                     <li className="flex items-start gap-3">
                       <span className="text-accent text-lg flex-shrink-0">✓</span>
-                      <span>إمكانية لم الشمل العائلي</span>
+                      <span className={isRTL ? 'text-right' : 'text-left'}>{t('regularizacionExcepcionalPage.benefitsAfter.b6')}</span>
                     </li>
                     <li className="flex items-start gap-3 md:col-span-2">
                       <span className="text-accent text-lg flex-shrink-0">✓</span>
-                      <span>خطوة نحو الإقامة الدائمة</span>
+                      <span className={isRTL ? 'text-right' : 'text-left'}>{t('regularizacionExcepcionalPage.benefitsAfter.b7')}</span>
                     </li>
                   </ul>
                 </div>
@@ -640,32 +671,32 @@ export default function RegularizacionExcepcional() {
             <ScrollReveal>
               <div id="mistakes">
                 <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10">
-                  الأخطاء الشائعة التي تؤدي للرفض
+                  {t('regularizacionExcepcionalPage.mistakes.title')}
                 </h2>
                 <div className="space-y-3">
                   <div className="flex items-start gap-3 p-4 bg-red-500/10 border border-red-500/30 rounded-xl">
-                    <span className="text-red-500 text-lg flex-shrink-0">� </span>
-                    <p className="text-sm text-white/70">وثيقة واحدة فقط للإقامة</p>
+                    <span className="text-red-500 text-lg flex-shrink-0">✗</span>
+                    <p className={`text-sm text-white/70 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.mistakes.m1')}</p>
                   </div>
                   <div className="flex items-start gap-3 p-4 bg-red-500/10 border border-red-500/30 rounded-xl">
-                    <span className="text-red-500 text-lg flex-shrink-0">� </span>
-                    <p className="text-sm text-white/70">صور قديمة أو غير واضحة</p>
+                    <span className="text-red-500 text-lg flex-shrink-0">✗</span>
+                    <p className={`text-sm text-white/70 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.mistakes.m2')}</p>
                   </div>
                   <div className="flex items-start gap-3 p-4 bg-red-500/10 border border-red-500/30 rounded-xl">
-                    <span className="text-red-500 text-lg flex-shrink-0">� </span>
-                    <p className="text-sm text-white/70">عدم دفع الرسوم في الوقت</p>
+                    <span className="text-red-500 text-lg flex-shrink-0">✗</span>
+                    <p className={`text-sm text-white/70 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.mistakes.m3')}</p>
                   </div>
                   <div className="flex items-start gap-3 p-4 bg-red-500/10 border border-red-500/30 rounded-xl">
-                    <span className="text-red-500 text-lg flex-shrink-0">� </span>
-                    <p className="text-sm text-white/70">شهادة عدم محكومية منتهية</p>
+                    <span className="text-red-500 text-lg flex-shrink-0">✗</span>
+                    <p className={`text-sm text-white/70 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.mistakes.m4')}</p>
                   </div>
                   <div className="flex items-start gap-3 p-4 bg-red-500/10 border border-red-500/30 rounded-xl">
-                    <span className="text-red-500 text-lg flex-shrink-0">� </span>
-                    <p className="text-sm text-white/70">طلب مكرر (يُلغى تلقائياً)</p>
+                    <span className="text-red-500 text-lg flex-shrink-0">✗</span>
+                    <p className={`text-sm text-white/70 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.mistakes.m5')}</p>
                   </div>
                   <div className="flex items-start gap-3 p-4 bg-red-500/10 border border-red-500/30 rounded-xl">
-                    <span className="text-red-500 text-lg flex-shrink-0">� </span>
-                    <p className="text-sm text-white/70">معلومات غير متطابقة</p>
+                    <span className="text-red-500 text-lg flex-shrink-0">✗</span>
+                    <p className={`text-sm text-white/70 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.mistakes.m6')}</p>
                   </div>
                 </div>
               </div>
@@ -674,33 +705,23 @@ export default function RegularizacionExcepcional() {
             {/* Latest Updates */}
             <ScrollReveal>
               <div id="updates">
-                <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10">
-                  آخر التحديثات الرسمية — <span className="text-accent">أبريل 2026</span>
-                </h2>
+                <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10" dangerouslySetInnerHTML={{ __html: t('regularizacionExcepcionalPage.updates.title') }} />
                 <div className="space-y-4">
                   <div className="flex items-start gap-3 p-4 bg-card/30 border border-white/10 rounded-xl">
                     <span className="text-accent text-xl lg:text-2xl flex-shrink-0">•</span>
-                    <p className="text-sm text-white/70">
-                      <strong className="text-white">تمديد شهادة حسن السيرة</strong> حتى أكتوبر 2026
-                    </p>
+                    <p className={`text-sm text-white/70 ${isRTL ? 'text-right' : 'text-left'}`} dangerouslySetInnerHTML={{ __html: t('regularizacionExcepcionalPage.updates.u1') }} />
                   </div>
                   <div className="flex items-start gap-3 p-4 bg-card/30 border border-white/10 rounded-xl">
                     <span className="text-accent text-xl lg:text-2xl flex-shrink-0">•</span>
-                    <p className="text-sm text-white/70">
-                      <strong className="text-white">500,000 هدف حكومي</strong> (لكن الطلبات تتجاوز المليون)
-                    </p>
+                    <p className={`text-sm text-white/70 ${isRTL ? 'text-right' : 'text-left'}`} dangerouslySetInnerHTML={{ __html: t('regularizacionExcepcionalPage.updates.u2') }} />
                   </div>
                   <div className="flex items-start gap-3 p-4 bg-card/30 border border-white/10 rounded-xl">
                     <span className="text-accent text-xl lg:text-2xl flex-shrink-0">•</span>
-                    <p className="text-sm text-white/70">
-                      <strong className="text-white">تسريع معالجة الطلبات</strong> في المدن الكبرى
-                    </p>
+                    <p className={`text-sm text-white/70 ${isRTL ? 'text-right' : 'text-left'}`} dangerouslySetInnerHTML={{ __html: t('regularizacionExcepcionalPage.updates.u3') }} />
                   </div>
                   <div className="flex items-start gap-3 p-4 bg-card/30 border border-white/10 rounded-xl">
                     <span className="text-accent text-xl lg:text-2xl flex-shrink-0">•</span>
-                    <p className="text-sm text-white/70">
-                      <strong className="text-white">مكاتب بريد مفتوحة</strong> أيام السبت
-                    </p>
+                    <p className={`text-sm text-white/70 ${isRTL ? 'text-right' : 'text-left'}`} dangerouslySetInnerHTML={{ __html: t('regularizacionExcepcionalPage.updates.u4') }} />
                   </div>
                 </div>
               </div>
@@ -709,144 +730,33 @@ export default function RegularizacionExcepcional() {
             {/* FAQ */}
             <ScrollReveal>
               <div id="faq">
-                <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10">
-                  الأسئلة الشائعة — <span className="text-accent">التسوية الاستثنائية 2026</span>
-                </h2>
+                <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10" dangerouslySetInnerHTML={{ __html: t('regularizacionExcepcionalPage.faq.title') }} />
                 <div className="space-y-0">
-                  <div className="border-b border-white/10 py-5">
-                    <div className="flex items-start gap-3 mb-2">
-                      <div className="w-7 h-7 rounded-full bg-accent/10 text-accent flex items-center justify-center text-xs font-bold flex-shrink-0">؟</div>
-                      <h3 className="font-changa text-base font-bold text-white">هل أحق لي بالتقديم؟</h3>
+                  {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((num, index) => (
+                    <div key={num} className={`${index < 9 ? 'border-b border-white/10' : ''} py-5`}>
+                      <div className="flex items-start gap-3 mb-2">
+                        <div className="w-7 h-7 rounded-full bg-accent/10 text-accent flex items-center justify-center text-xs font-bold flex-shrink-0">{isRTL ? '؟' : '?'}</div>
+                        <h3 className={`font-changa text-base font-bold text-white ${isRTL ? 'text-right' : 'text-left'}`}>{t(`regularizacionExcepcionalPage.faq.q${num}.q`)}</h3>
+                      </div>
+                      <p className={`text-sm text-white/70 leading-relaxed ${isRTL ? 'pr-10 text-right' : 'pl-10 text-left'}`}>{t(`regularizacionExcepcionalPage.faq.q${num}.a`)}</p>
                     </div>
-                    <p className="text-sm text-white/70 leading-relaxed pr-10">نعم إذا عشت في إسبانيا قبل 31/12/2025 ولديك 5 أشهر إقامة.</p>
-                  </div>
-
-                  <div className="border-b border-white/10 py-5">
-                    <div className="flex items-start gap-3 mb-2">
-                      <div className="w-7 h-7 rounded-full bg-accent/10 text-accent flex items-center justify-center text-xs font-bold flex-shrink-0">؟</div>
-                      <h3 className="font-changa text-base font-bold text-white">متى آخر أجل؟</h3>
-                    </div>
-                    <p className="text-sm text-white/70 leading-relaxed pr-10">30 يونيو 2026 (تمديد أكتوبر لشهادة حسن السيرة).</p>
-                  </div>
-
-                  <div className="border-b border-white/10 py-5">
-                    <div className="flex items-start gap-3 mb-2">
-                      <div className="w-7 h-7 rounded-full bg-accent/10 text-accent flex items-center justify-center text-xs font-bold flex-shrink-0">؟</div>
-                      <h3 className="font-changa text-base font-bold text-white">هل أحتاج عقد عمل؟</h3>
-                    </div>
-                    <p className="text-sm text-white/70 leading-relaxed pr-10">لا، الإقامة تسمح بالعمل فور الموافقة.</p>
-                  </div>
-
-                  <div className="border-b border-white/10 py-5">
-                    <div className="flex items-start gap-3 mb-2">
-                      <div className="w-7 h-7 rounded-full bg-accent/10 text-accent flex items-center justify-center text-xs font-bold flex-shrink-0">؟</div>
-                      <h3 className="font-changa text-base font-bold text-white">كم تكلف؟</h3>
-                    </div>
-                    <p className="text-sm text-white/70 leading-relaxed pr-10">37 يورو رسوم حكومية فقط.</p>
-                  </div>
-
-                  <div className="border-b border-white/10 py-5">
-                    <div className="flex items-start gap-3 mb-2">
-                      <div className="w-7 h-7 rounded-full bg-accent/10 text-accent flex items-center justify-center text-xs font-bold flex-shrink-0">؟</div>
-                      <h3 className="font-changa text-base font-bold text-white">كم تستغرق النتيجة؟</h3>
-                    </div>
-                    <p className="text-sm text-white/70 leading-relaxed pr-10">3 أشهر كحد أقصى.</p>
-                  </div>
-
-                  <div className="border-b border-white/10 py-5">
-                    <div className="flex items-start gap-3 mb-2">
-                      <div className="w-7 h-7 rounded-full bg-accent/10 text-accent flex items-center justify-center text-xs font-bold flex-shrink-0">؟</div>
-                      <h3 className="font-changa text-base font-bold text-white">ماذا لو رُفض طلبي؟</h3>
-                    </div>
-                    <p className="text-sm text-white/70 leading-relaxed pr-10">يمكن الاستئناف خلال شهر.</p>
-                  </div>
-
-                  <div className="border-b border-white/10 py-5">
-                    <div className="flex items-start gap-3 mb-2">
-                      <div className="w-7 h-7 rounded-full bg-accent/10 text-accent flex items-center justify-center text-xs font-bold flex-shrink-0">؟</div>
-                      <h3 className="font-changa text-base font-bold text-white">هل يشمل الأطفال؟</h3>
-                    </div>
-                    <p className="text-sm text-white/70 leading-relaxed pr-10">نعم القاصرين والمعاقين.</p>
-                  </div>
-
-                  <div className="border-b border-white/10 py-5">
-                    <div className="flex items-start gap-3 mb-2">
-                      <div className="w-7 h-7 rounded-full bg-accent/10 text-accent flex items-center justify-center text-xs font-bold flex-shrink-0">؟</div>
-                      <h3 className="font-changa text-base font-bold text-white">أين أقدم؟</h3>
-                    </div>
-                    <p className="text-sm text-white/70 leading-relaxed pr-10">إلكترونياً أو مكاتب بريد/ضمان اجتماعي.</p>
-                  </div>
-
-                  <div className="border-b border-white/10 py-5">
-                    <div className="flex items-start gap-3 mb-2">
-                      <div className="w-7 h-7 rounded-full bg-accent/10 text-accent flex items-center justify-center text-xs font-bold flex-shrink-0">؟</div>
-                      <h3 className="font-changa text-base font-bold text-white">هل أحتاج محامي؟</h3>
-                    </div>
-                    <p className="text-sm text-white/70 leading-relaxed pr-10">مستحسن لتجنب الأخطاء (خدماتنا 99-299€).</p>
-                  </div>
-
-                  <div className="py-5">
-                    <div className="flex items-start gap-3 mb-2">
-                      <div className="w-7 h-7 rounded-full bg-accent/10 text-accent flex items-center justify-center text-xs font-bold flex-shrink-0">؟</div>
-                      <h3 className="font-changa text-base font-bold text-white">ماذا بعد الموافقة؟</h3>
-                    </div>
-                    <p className="text-sm text-white/70 leading-relaxed pr-10">TIE + تسجيل ضمان اجتماعي + عمل قانوني.</p>
-                  </div>
+                  ))}
                 </div>
               </div>
             </ScrollReveal>
             </div>
 
             {/* Sidebar */}
-            <aside className="space-y-5 lg:sticky lg:top-24 self-start hidden lg:block">
-              {/* CTA Card */}
-              <div className="glass-card rounded-3xl p-8 shadow-2xl relative overflow-hidden border border-accent/20">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-accent/20 rounded-full blur-2xl flex-shrink-0 pointer-events-none" />
-                <h3 className="font-changa text-base font-bold text-white mb-3 pb-3 border-b border-white/10">احجز استشارتك</h3>
-                <p className="text-sm text-white/60 leading-relaxed mb-5">فريقنا جاهز لمراجعة ملفك وتحديد فرص نجاحك مجاناً.</p>
-                <Link to="/contact" className="block w-full text-center py-3 bg-accent text-white text-sm font-semibold rounded-xl hover:bg-accent/90 transition mb-2">
-                  استشارة مجانية ←
-                </Link>
-                <a href="https://wa.me/34604811874" target="_blank" rel="noopener noreferrer" className="block w-full text-center py-3 bg-white/10 border border-white/20 text-white text-sm font-semibold rounded-xl hover:bg-white/15 transition">
-                  واتساب مباشر
-                </a>
-              </div>
-
-              {/* TOC */}
-              <div className="glass-card rounded-2xl p-6 border border-white/10">
-                <h3 className="font-changa text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent">محتويات الصفحة</h3>
-                <ul className="space-y-1">
-                  {tocItems.map((item) => (
-                    <li key={item.id}>
-                      <a href={`#${item.id}`} className="flex items-center gap-2.5 px-3 py-2 text-xs text-white/60 hover:text-accent hover:bg-accent/5 rounded-lg transition">
-                        <span className="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" />
-                        {item.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Contact Mini */}
-              <div className="glass-card rounded-2xl p-6 border border-white/10">
-                <h3 className="font-changa text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent">تواصل معنا</h3>
-                <div className="space-y-3">
-                  <div>
-                    <div className="text-[9px] font-bold uppercase text-accent mb-1">Whatsapp</div>
-                    <div className="text-xs font-semibold text-white text-right" dir="ltr">+34 604 811 874</div>
-                  </div>
-                  <div>
-                    <div className="text-[9px] font-bold uppercase text-accent mb-1">Email</div>
-                    <div className="text-[11px] font-semibold text-white text-right" dir="ltr">Info.crossworldspain@gmail.com</div>
-                  </div>
-                </div>
-              </div>
-            </aside>
+            <Sidebar isRTL={isRTL} t={t} lang={lang} />
           </div>
         </div>
       </section>
 
-      <CTAStrip title="جاهز للبدء؟ نحن هنا" highlight="لمساعدتك" />
+      <CTAStrip 
+        title={t('regularizacionExcepcionalPage.cta.title')} 
+        highlight={t('regularizacionExcepcionalPage.cta.highlight')} 
+        buttonText={t('cta.button')}
+      />
     </div>
   );
 }

@@ -15,6 +15,20 @@ const resources = {
   }
 };
 
+// Custom language detector for URL path
+const pathLanguageDetector = {
+  name: 'path',
+  lookup() {
+    const path = window.location.pathname;
+    const match = path.match(/^\/(ar|en)/);
+    return match ? match[1] : null;
+  },
+  cacheUserLanguage(lng) {
+    // Cache in localStorage
+    localStorage.setItem('i18nextLng', lng);
+  }
+};
+
 i18n
   .use(LanguageDetector) // Detect user language
   .use(initReactI18next) // Pass i18n to react-i18next
@@ -28,11 +42,14 @@ i18n
     },
     
     detection: {
-      order: ['localStorage', 'navigator', 'htmlTag'],
+      order: ['path', 'localStorage', 'navigator', 'htmlTag'],
       lookupLocalStorage: 'i18nextLng',
       caches: ['localStorage'],
       excludeCacheFor: ['cimode']
     }
   });
+
+// Add custom detector
+i18n.services.languageDetector.addDetector(pathLanguageDetector);
 
 export default i18n;

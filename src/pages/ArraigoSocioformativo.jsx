@@ -1,76 +1,48 @@
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { memo, useMemo, useEffect } from "react";
 import ScrollReveal from "../components/ui/ScrollReveal";
 import CTAStrip from "../components/home/CTAStrip";
 import { AlertTriangle } from "lucide-react";
 import ParticleBackground from "../components/ui/ParticleBackground";
+import { useTranslation } from 'react-i18next';
 
-const heroStats = [
-  { value: "1 سنة", label: "صلاحية الإقامة" },
-  { value: "تكوين رسمي", label: "شرط أساسي" },
-  { value: "2 سنة", label: "حد أدنى للتواجد" },
-  { value: "30 ساعة", label: "حد أقصى للعمل" },
-];
+// Sidebar component
+function Sidebar({ isRTL, t, lang }) {
+  const tocItems = [
+    { id: "what-is", label: t('arraigoSocioformativoPage.sidebar.toc.whatIs') },
+    { id: "benefits", label: t('arraigoSocioformativoPage.sidebar.toc.benefits') },
+    { id: "facts", label: t('arraigoSocioformativoPage.sidebar.toc.facts') },
+    { id: "eligibility", label: t('arraigoSocioformativoPage.sidebar.toc.eligibility') },
+    { id: "checklist", label: t('arraigoSocioformativoPage.sidebar.toc.checklist') },
+    { id: "notes", label: t('arraigoSocioformativoPage.sidebar.toc.notes') },
+    { id: "faq", label: t('arraigoSocioformativoPage.sidebar.toc.faq') },
+  ];
 
-const quickFacts = [
-  { label: "صلاحية الإقامة", value: "سنة واحدة" },
-  { label: "التجديد", value: "سنة إضافية" },
-  { label: "مدة التواجد المطلوبة", value: "24 شهراً داخل إسبانيا" },
-  { label: "العمل", value: "مسموح (30 ساعة أسبوعياً كحد أقصى)" },
-  { label: "وقت المعالجة", value: "3 أشهر ل 6 اشهر" },
-  { label: "مكان التقديم", value: "داخل إسبانيا فقط" },
-];
-
-const steps = [
-  { title: "جمع الوثائق", desc: "جواز سفر – سجل جنائي – إثبات الإقامة لعامين" },
-  { title: "إثبات التسجيل في التكوين", desc: "التزام أو تسجيل في تكوين رسمي معترف به" },
-  { title: "تقديم الطلب", desc: "في مكتب الأجانب أو عبر البريد المسجل" },
-  { title: "موعد المقابلة", desc: "للتحقق من الوثائق (إذا لزم الأمر)" },
-  { title: "انتظار القرار", desc: "خلال 3 أشهر ل 6 اشهر" },
-];
-
-const faqs = [
-  { q: "هل يمكنني العمل أثناء الدراسة؟", a: "نعم، يُسمح بالعمل بحد أقصى 30 ساعة أسبوعياً أثناء التكوين." },
-  { q: "هل يمكن التحويل لإقامة عمل؟", a: "نعم، بعد عام يمكن التحويل إلى إقامة عمل إذا توفر عقد عمل." },
-  { q: "ماذا يحدث إذا أنهيت التكوين مبكراً؟", a: "يجب إثبات البحث عن عمل للحفاظ على الإقامة." },
-];
-
-const tocItems = [
-  { id: "what-is", label: "ما هي الإقامة الاجتماعية التكوينية؟" },
-  { id: "benefits", label: "المميزات" },
-  { id: "facts", label: "نظرة سريعة" },
-  { id: "eligibility", label: "شروط الأهلية" },
-  { id: "checklist", label: "خطوات التقديم" },
-  { id: "notes", label: "ملاحظات مهمة" },
-  { id: "faq", label: "الأسئلة الشائعة" },
-];
-
-// Memoized sidebar component
-const Sidebar = memo(() => (
+  return (
   <aside className="space-y-5 lg:sticky lg:top-24 self-start hidden lg:block">
     {/* CTA Card */}
     <div className="glass-card rounded-3xl p-8 shadow-2xl relative overflow-hidden border border-accent/20">
       <div className="absolute top-0 right-0 w-32 h-32 bg-accent/20 rounded-full blur-2xl flex-shrink-0 pointer-events-none" />
-      <h3 className="font-changa text-base font-bold text-white mb-3 pb-3 border-b border-white/10">احجز استشارتك</h3>
-      <p className="text-sm text-white/60 leading-relaxed mb-5">فريقنا جاهز لمراجعة ملفك وتحديد فرص نجاحك مجاناً.</p>
-      <Link to="/contact" className="block w-full text-center py-3 bg-accent text-white text-sm font-semibold rounded-xl hover:bg-accent/90 transition mb-2">
-        استشارة مجانية ←
+      <h3 className={`font-changa text-base font-bold text-white mb-3 pb-3 border-b border-white/10 ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSocioformativoPage.sidebar.cta.title')}</h3>
+      <p className={`text-sm text-white/60 leading-relaxed mb-5 ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSocioformativoPage.sidebar.cta.desc')}</p>
+      <Link to={`/${lang}/contact`} className="block w-full text-center py-3 bg-accent text-white text-sm font-semibold rounded-xl hover:bg-accent/90 transition mb-2">
+        {t('arraigoSocioformativoPage.sidebar.cta.button')}
       </Link>
       <a href="https://wa.me/34604811874" target="_blank" rel="noopener noreferrer" className="block w-full text-center py-3 bg-white/10 border border-white/20 text-white text-sm font-semibold rounded-xl hover:bg-white/15 transition">
-        واتساب مباشر
+        {t('arraigoSocioformativoPage.sidebar.cta.whatsapp')}
       </a>
     </div>
 
     {/* TOC */}
     <div className="glass-card rounded-2xl p-6 border border-white/10">
-      <h3 className="font-changa text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent">محتويات الصفحة</h3>
+      <h3 className={`font-changa text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSocioformativoPage.sidebar.toc.title')}</h3>
       <ul className="space-y-1">
         {tocItems.map((item) => (
           <li key={item.id}>
-            <a href={`#${item.id}`} className="flex items-center gap-2.5 px-3 py-2 text-xs text-white/60 hover:text-accent hover:bg-accent/5 rounded-lg transition">
+            <a href={`#${item.id}`} className={`flex items-center gap-2.5 px-3 py-2 text-xs text-white/60 hover:text-accent hover:bg-accent/5 rounded-lg transition ${isRTL ? '' : 'flex-row'}`}>
               <span className="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" />
-              {item.label}
+              <span className={isRTL ? 'text-right' : 'text-left'}>{item.label}</span>
             </a>
           </li>
         ))}
@@ -79,41 +51,75 @@ const Sidebar = memo(() => (
 
     {/* Contact Mini */}
     <div className="glass-card rounded-2xl p-6 border border-white/10">
-      <h3 className="font-changa text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent">تواصل معنا</h3>
+      <h3 className={`font-changa text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSocioformativoPage.sidebar.contact.title')}</h3>
       <div className="space-y-3">
         <div>
-          <div className="text-[9px] font-bold uppercase text-accent mb-1">Whatsapp</div>
-          <div className="text-sm lg:text-base font-cairo font-medium text-white text-right" dir="ltr">+34 604 811 874</div>
+          <div className={`text-[9px] font-bold uppercase text-accent mb-1 ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSocioformativoPage.sidebar.contact.whatsapp')}</div>
+          <div className={`text-xs font-semibold text-white ${isRTL ? 'text-right' : 'text-left'}`} dir="ltr">+34 604 811 874</div>
         </div>
         <div>
-          <div className="text-[9px] font-bold uppercase text-accent mb-1">Email</div>
-          <div className="text-[11px] font-semibold text-white text-right" dir="ltr">Info.crossworldspain@gmail.com</div>
+          <div className={`text-[9px] font-bold uppercase text-accent mb-1 ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSocioformativoPage.sidebar.contact.email')}</div>
+          <div className={`text-[11px] font-semibold text-white ${isRTL ? 'text-right' : 'text-left'}`} dir="ltr">Info.crossworldspain@gmail.com</div>
         </div>
       </div>
     </div>
   </aside>
-));
-
-Sidebar.displayName = 'Sidebar';
+);
+}
 
 function ArraigoSocioformativo() {
+  const { t, i18n } = useTranslation();
+  const { lang } = useParams();
+  const isRTL = i18n.language === 'ar';
+
   useEffect(() => {
     document.title = "CrossWorld | Arraigo Socioformativo";
   }, []);
+
+  const heroStats = [
+    { value: isRTL ? "1 سنة" : "1 year", label: t('arraigoSocioformativoPage.hero.stats.validity') },
+    { value: t('arraigoSocioformativoPage.hero.training'), label: t('arraigoSocioformativoPage.hero.stats.requirement') },
+    { value: isRTL ? "2 سنة" : "2 years", label: t('arraigoSocioformativoPage.hero.stats.presence') },
+    { value: isRTL ? "30 ساعة" : "30 hours", label: t('arraigoSocioformativoPage.hero.stats.work') },
+  ];
+
+  const quickFacts = [
+    { label: t('arraigoSocioformativoPage.quickFacts.validity'), value: t('arraigoSocioformativoPage.quickFacts.validityValue') },
+    { label: t('arraigoSocioformativoPage.quickFacts.renewal'), value: t('arraigoSocioformativoPage.quickFacts.renewalValue') },
+    { label: t('arraigoSocioformativoPage.quickFacts.presence'), value: t('arraigoSocioformativoPage.quickFacts.presenceValue') },
+    { label: t('arraigoSocioformativoPage.quickFacts.work'), value: t('arraigoSocioformativoPage.quickFacts.workValue') },
+    { label: t('arraigoSocioformativoPage.quickFacts.processing'), value: t('arraigoSocioformativoPage.quickFacts.processingValue') },
+    { label: t('arraigoSocioformativoPage.quickFacts.location'), value: t('arraigoSocioformativoPage.quickFacts.locationValue') },
+  ];
+
+  const steps = [
+    { title: t('arraigoSocioformativoPage.steps.step1.title'), desc: t('arraigoSocioformativoPage.steps.step1.desc') },
+    { title: t('arraigoSocioformativoPage.steps.step2.title'), desc: t('arraigoSocioformativoPage.steps.step2.desc') },
+    { title: t('arraigoSocioformativoPage.steps.step3.title'), desc: t('arraigoSocioformativoPage.steps.step3.desc') },
+    { title: t('arraigoSocioformativoPage.steps.step4.title'), desc: t('arraigoSocioformativoPage.steps.step4.desc') },
+    { title: t('arraigoSocioformativoPage.steps.step5.title'), desc: t('arraigoSocioformativoPage.steps.step5.desc') },
+  ];
+
+  const faqs = [
+    { q: t('arraigoSocioformativoPage.faq.q1.q'), a: t('arraigoSocioformativoPage.faq.q1.a') },
+    { q: t('arraigoSocioformativoPage.faq.q2.q'), a: t('arraigoSocioformativoPage.faq.q2.a') },
+    { q: t('arraigoSocioformativoPage.faq.q3.q'), a: t('arraigoSocioformativoPage.faq.q3.a') },
+  ];
 
   // Memoize the quick facts table to prevent re-renders
   const quickFactsTable = useMemo(() => (
     <div className="rounded-2xl border border-white/10 overflow-hidden">
       {quickFacts.map((f, i) => (
         <div key={i} className={`flex ${i < quickFacts.length - 1 ? "border-b border-white/10" : ""}`}>
-          <div className="w-1/3 p-4 bg-card/80 backdrop-blur-sm text-white text-sm font-semibold">{f.label}</div>
-          <div className="flex-1 p-4 text-sm text-white/70">{f.value}</div>
+          <div className={`w-1/3 p-4 bg-card/80 backdrop-blur-sm text-white text-sm font-semibold ${isRTL ? 'text-right' : 'text-left'}`}>{f.label}</div>
+          <div className={`flex-1 p-4 text-sm text-white/70 ${isRTL ? 'text-right' : 'text-left'}`}>{f.value}</div>
         </div>
       ))}
     </div>
-  ), []);
+  ), [quickFacts, isRTL]);
+
   return (
-    <div dir="rtl" className="bg-background">
+    <div dir={isRTL ? "rtl" : "ltr"} className="bg-background">
       {/* Hero Section */}
       <section className="relative pt-32 pb-16 lg:pt-48 lg:pb-24 overflow-hidden h-screen flex items-center">
         {/* Particle Background */}
@@ -134,8 +140,17 @@ function ArraigoSocioformativo() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
             >
-              إقامة <br />
-              <span className="text-accent inline-block mt-6">Arraigo Socioformativo</span>
+              {isRTL ? (
+                <>
+                  إقامة <br />
+                  <span className="text-accent inline-block mt-6">Arraigo Socioformativo</span>
+                </>
+              ) : (
+                <>
+                  <span className="text-accent inline-block">Arraigo Socioformativo</span> <br />
+                  Residence
+                </>
+              )}
             </motion.h1>
             
             <motion.div 
@@ -180,16 +195,10 @@ function ArraigoSocioformativo() {
               {/* What is Arraigo Socioformativo */}
               <ScrollReveal>
                 <div id="what-is">
-                  <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20">
-                    ما هي <span className="text-accent">الإقامة الاجتماعية التكوينية</span>؟
-                  </h2>
-                  <div className="space-y-4 text-[15px] text-white/70 leading-relaxed">
-                    <p>
-                      الإقامة الاجتماعية التكوينية هي تصريح إقامة مؤقت بسبب ظروف استثنائية في إسبانيا، يُمنح للأجانب الذين عاشوا في البلاد بشكل غير منتظم لمدة عامين على الأقل، ويُقررون الالتحاق بتكوين رسمي معترف به.
-                    </p>
-                    <p>
-                      يسمح هذا التصريح بالإقامة لمدة عام (قابل للتجديد)، والعمل بـ30 ساعة أسبوعياً كحد أقصى أثناء الدراسة. تم إدخاله رسمياً في مايو 2025 كجزء من إصلاح قوانين الهجرة.
-                    </p>
+                  <h2 className={`font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20 ${isRTL ? 'text-right' : 'text-left'}`} dangerouslySetInnerHTML={{ __html: t('arraigoSocioformativoPage.whatIs.title') }} />
+                  <div className={`space-y-4 text-[15px] text-white/70 leading-relaxed ${isRTL ? 'text-right' : 'text-left'}`}>
+                    <p>{t('arraigoSocioformativoPage.whatIs.intro1')}</p>
+                    <p>{t('arraigoSocioformativoPage.whatIs.intro2')}</p>
                   </div>
                 </div>
               </ScrollReveal>
@@ -197,29 +206,29 @@ function ArraigoSocioformativo() {
               {/* Benefits */}
               <ScrollReveal>
                 <div id="benefits">
-                  <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20">المميزات</h2>
+                  <h2 className={`font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20 ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSocioformativoPage.benefits.title')}</h2>
                   <div className="bg-card/50 backdrop-blur-sm rounded-xl p-5 border border-white/10">
-                    <h3 className="font-changa text-base font-bold text-white mb-3">تشمل المزايا:</h3>
+                    <h3 className={`font-changa text-base font-bold text-white mb-3 ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSocioformativoPage.benefits.intro')}</h3>
                     <ul className="space-y-2 text-sm text-white/70">
-                      <li className="flex items-start gap-2">
-                        <span className="text-accent mt-1">•</span>
-                        <span>إقامة قانونية في إسبانيا</span>
+                      <li className={`flex gap-2 items-start ${isRTL ? '' : 'flex-row'}`}>
+                        <span className={`text-accent mt-1 ${isRTL ? '' : 'order-first'}`}>•</span>
+                        <span className={isRTL ? 'text-right' : 'text-left'}>{t('arraigoSocioformativoPage.benefits.legal')}</span>
                       </li>
-                      <li className="flex items-start gap-2">
-                        <span className="text-accent mt-1">•</span>
-                        <span>تصريح عمل جزئي (30 ساعة أسبوعياً)</span>
+                      <li className={`flex gap-2 items-start ${isRTL ? '' : 'flex-row'}`}>
+                        <span className={`text-accent mt-1 ${isRTL ? '' : 'order-first'}`}>•</span>
+                        <span className={isRTL ? 'text-right' : 'text-left'}>{t('arraigoSocioformativoPage.benefits.work')}</span>
                       </li>
-                      <li className="flex items-start gap-2">
-                        <span className="text-accent mt-1">•</span>
-                        <span>فرصة للتكوين والتطوير المهني</span>
+                      <li className={`flex gap-2 items-start ${isRTL ? '' : 'flex-row'}`}>
+                        <span className={`text-accent mt-1 ${isRTL ? '' : 'order-first'}`}>•</span>
+                        <span className={isRTL ? 'text-right' : 'text-left'}>{t('arraigoSocioformativoPage.benefits.training')}</span>
                       </li>
-                      <li className="flex items-start gap-2">
-                        <span className="text-accent mt-1">•</span>
-                        <span>إمكانية التجديد والتحويل لإقامة عمل</span>
+                      <li className={`flex gap-2 items-start ${isRTL ? '' : 'flex-row'}`}>
+                        <span className={`text-accent mt-1 ${isRTL ? '' : 'order-first'}`}>•</span>
+                        <span className={isRTL ? 'text-right' : 'text-left'}>{t('arraigoSocioformativoPage.benefits.renewal')}</span>
                       </li>
-                      <li className="flex items-start gap-2">
-                        <span className="text-accent mt-1">•</span>
-                        <span>فرصة لتسوية الوضع بدون مغادرة إسبانيا</span>
+                      <li className={`flex gap-2 items-start ${isRTL ? '' : 'flex-row'}`}>
+                        <span className={`text-accent mt-1 ${isRTL ? '' : 'order-first'}`}>•</span>
+                        <span className={isRTL ? 'text-right' : 'text-left'}>{t('arraigoSocioformativoPage.benefits.regularize')}</span>
                       </li>
                     </ul>
                   </div>
@@ -228,21 +237,19 @@ function ArraigoSocioformativo() {
 
               {/* Alert */}
               <div className="bg-accent/10 border border-accent/30 rounded-xl p-5">
-                <div className="flex items-center gap-2 mb-2">
+                <div className={`flex items-center gap-2 mb-2 ${isRTL ? '' : 'flex-row-reverse justify-end'}`}>
                   <AlertTriangle className="w-4 h-4 text-accent" />
-                  <span className="text-[10px] font-bold uppercase text-accent">تنبيه قانوني — 2026</span>
+                  <span className="text-[10px] font-bold uppercase text-accent">{t('arraigoSocioformativoPage.alert.title')}</span>
                 </div>
-                <p className="text-sm text-white/80 leading-relaxed">
-                  يجب التسجيل بتكوين مهني رسمي معترف به قبل التقديم، وإلا قد يتم رفض الطلب.
+                <p className={`text-sm text-white/80 leading-relaxed ${isRTL ? 'text-right' : 'text-left'}`}>
+                  {t('arraigoSocioformativoPage.alert.text')}
                 </p>
               </div>
 
               {/* Quick Facts */}
               <ScrollReveal>
                 <div id="facts">
-                  <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20">
-                    نظرة سريعة — <span className="text-accent">2026</span>
-                  </h2>
+                  <h2 className={`font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20 ${isRTL ? 'text-right' : 'text-left'}`} dangerouslySetInnerHTML={{ __html: t('arraigoSocioformativoPage.quickFacts.title') }} />
                   {quickFactsTable}
                 </div>
               </ScrollReveal>
@@ -250,43 +257,41 @@ function ArraigoSocioformativo() {
               {/* Eligibility */}
               <ScrollReveal>
                 <div id="eligibility">
-                  <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20">
-                    شروط الأهلية — <span className="text-accent">تحديث 2026</span>
-                  </h2>
+                  <h2 className={`font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20 ${isRTL ? 'text-right' : 'text-left'}`} dangerouslySetInnerHTML={{ __html: t('arraigoSocioformativoPage.eligibility.title') }} />
                   
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                     <div className="bg-card/50 backdrop-blur-sm border border-white/10 rounded-2xl p-6">
-                      <h3 className="font-changa text-base font-bold text-white mb-3">1. الشروط العامة</h3>
+                      <h3 className={`font-changa text-base font-bold text-white mb-3 ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSocioformativoPage.eligibility.general.title')}</h3>
                       <ul className="space-y-2 text-sm text-white/70">
-                        <li className="flex items-start gap-2">
-                          <span className="text-accent mt-1">•</span>
-                          <span>الا يكون المتقدم مواطناً في الاتحاد الأوروبي</span>
+                        <li className={`flex gap-2 items-start ${isRTL ? '' : 'flex-row'}`}>
+                          <span className={`text-accent mt-1 ${isRTL ? '' : 'order-first'}`}>•</span>
+                          <span className={isRTL ? 'text-right' : 'text-left'}>{t('arraigoSocioformativoPage.eligibility.general.notEU')}</span>
                         </li>
-                        <li className="flex items-start gap-2">
-                          <span className="text-accent mt-1">•</span>
-                          <span>إثبات الإقامة المستمرة لمدة 24 شهراً</span>
+                        <li className={`flex gap-2 items-start ${isRTL ? '' : 'flex-row'}`}>
+                          <span className={`text-accent mt-1 ${isRTL ? '' : 'order-first'}`}>•</span>
+                          <span className={isRTL ? 'text-right' : 'text-left'}>{t('arraigoSocioformativoPage.eligibility.general.presence')}</span>
                         </li>
-                        <li className="flex items-start gap-2">
-                          <span className="text-accent mt-1">•</span>
-                          <span>التسجيل بتكوين مهني رسمي معترف به</span>
+                        <li className={`flex gap-2 items-start ${isRTL ? '' : 'flex-row'}`}>
+                          <span className={`text-accent mt-1 ${isRTL ? '' : 'order-first'}`}>•</span>
+                          <span className={isRTL ? 'text-right' : 'text-left'}>{t('arraigoSocioformativoPage.eligibility.general.training')}</span>
                         </li>
                       </ul>
                     </div>
 
                     <div className="bg-card/50 backdrop-blur-sm border border-white/10 rounded-2xl p-6">
-                      <h3 className="font-changa text-base font-bold text-white mb-3">2. السجل الجنائي</h3>
+                      <h3 className={`font-changa text-base font-bold text-white mb-3 ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSocioformativoPage.eligibility.criminal.title')}</h3>
                       <ul className="space-y-2 text-sm text-white/70">
-                        <li className="flex items-start gap-2">
-                          <span className="text-accent mt-1">•</span>
-                          <span>خلو السجل الجنائي في إسبانيا وبلدان الإقامة السابقة</span>
+                        <li className={`flex gap-2 items-start ${isRTL ? '' : 'flex-row'}`}>
+                          <span className={`text-accent mt-1 ${isRTL ? '' : 'order-first'}`}>•</span>
+                          <span className={isRTL ? 'text-right' : 'text-left'}>{t('arraigoSocioformativoPage.eligibility.criminal.clean')}</span>
                         </li>
-                        <li className="flex items-start gap-2">
-                          <span className="text-accent mt-1">•</span>
-                          <span>عدم وجود حظر دخول إلى إسبانيا أو أوروبا</span>
+                        <li className={`flex gap-2 items-start ${isRTL ? '' : 'flex-row'}`}>
+                          <span className={`text-accent mt-1 ${isRTL ? '' : 'order-first'}`}>•</span>
+                          <span className={isRTL ? 'text-right' : 'text-left'}>{t('arraigoSocioformativoPage.eligibility.criminal.noBan')}</span>
                         </li>
-                        <li className="flex items-start gap-2">
-                          <span className="text-accent mt-1">•</span>
-                          <span>عدم وجود أمر ترحيل نشط</span>
+                        <li className={`flex gap-2 items-start ${isRTL ? '' : 'flex-row'}`}>
+                          <span className={`text-accent mt-1 ${isRTL ? '' : 'order-first'}`}>•</span>
+                          <span className={isRTL ? 'text-right' : 'text-left'}>{t('arraigoSocioformativoPage.eligibility.criminal.noDeportation')}</span>
                         </li>
                       </ul>
                     </div>
@@ -297,16 +302,16 @@ function ArraigoSocioformativo() {
               {/* Steps */}
               <ScrollReveal>
                 <div id="checklist">
-                  <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20">خطوات التقديم</h2>
+                  <h2 className={`font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20 ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSocioformativoPage.steps.title')}</h2>
                   <div className="space-y-4">
                     {steps.map((step, i) => (
-                      <div key={i} className="flex gap-4 items-start">
+                      <div key={i} className={`flex gap-4 items-start ${isRTL ? '' : 'flex-row'}`}>
                         <div className="w-9 h-9 rounded-full bg-accent text-white flex items-center justify-center text-sm font-bold flex-shrink-0 mt-0.5">
                           {i + 1}
                         </div>
                         <div>
-                          <strong className="text-white text-[15px] block mb-1">{step.title}</strong>
-                          <span className="text-sm text-white/70 leading-relaxed">{step.desc}</span>
+                          <strong className={`text-white text-[15px] block mb-1 ${isRTL ? 'text-right' : 'text-left'}`}>{step.title}</strong>
+                          <span className={`text-sm text-white/70 leading-relaxed ${isRTL ? 'text-right' : 'text-left'}`}>{step.desc}</span>
                         </div>
                       </div>
                     ))}
@@ -317,19 +322,19 @@ function ArraigoSocioformativo() {
               {/* Important Notes */}
               <ScrollReveal>
                 <div id="notes">
-                  <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20">ملاحظات مهمة</h2>
+                  <h2 className={`font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20 ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSocioformativoPage.notes.title')}</h2>
                   <div className="space-y-3">
                     <div className="flex items-start gap-3 p-4 bg-card/30 rounded-xl border border-white/10">
                       <span className="text-accent text-xl lg:text-2xl flex-shrink-0">•</span>
-                      <p className="text-sm text-white/70">لا يمكن التقديم من خارج إسبانيا</p>
+                      <p className={`text-sm text-white/70 ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSocioformativoPage.notes.outside')}</p>
                     </div>
                     <div className="flex items-start gap-3 p-4 bg-card/30 rounded-xl border border-white/10">
                       <span className="text-accent text-xl lg:text-2xl flex-shrink-0">•</span>
-                      <p className="text-sm text-white/70">يجب التسجيل في التكوين المهني قبل التقديم</p>
+                      <p className={`text-sm text-white/70 ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSocioformativoPage.notes.training')}</p>
                     </div>
                     <div className="flex items-start gap-3 p-4 bg-card/30 rounded-xl border border-white/10">
                       <span className="text-accent text-xl lg:text-2xl flex-shrink-0">•</span>
-                      <p className="text-sm text-white/70">العمل محدود بـ30 ساعة أسبوعياً كحد أقصى</p>
+                      <p className={`text-sm text-white/70 ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSocioformativoPage.notes.workLimit')}</p>
                     </div>
                   </div>
                 </div>
@@ -338,15 +343,15 @@ function ArraigoSocioformativo() {
               {/* FAQ */}
               <ScrollReveal>
                 <div id="faq">
-                  <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20">الأسئلة الشائعة</h2>
+                  <h2 className={`font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20 ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSocioformativoPage.faq.title')}</h2>
                   <div className="space-y-0">
                     {faqs.map((f, i) => (
                       <div key={i} className="border-b border-white/10 py-5">
-                        <div className="flex items-start gap-3 mb-2">
-                          <div className="w-7 h-7 rounded-full bg-accent/10 text-accent flex items-center justify-center text-xs font-bold flex-shrink-0">؟</div>
-                          <h3 className="font-changa text-base font-bold text-white">{f.q}</h3>
+                        <div className={`flex gap-3 mb-2 items-start ${isRTL ? '' : 'flex-row'}`}>
+                          <div className="w-7 h-7 rounded-full bg-accent/10 text-accent flex items-center justify-center text-xs font-bold flex-shrink-0">{isRTL ? '؟' : '?'}</div>
+                          <h3 className={`font-changa text-base font-bold text-white ${isRTL ? 'text-right' : 'text-left'}`}>{f.q}</h3>
                         </div>
-                        <p className="text-sm text-white/70 leading-relaxed pr-10">{f.a}</p>
+                        <p className={`text-sm text-white/70 leading-relaxed ${isRTL ? 'pr-10 text-right' : 'pl-10 text-left'}`}>{f.a}</p>
                       </div>
                     ))}
                   </div>
@@ -354,12 +359,16 @@ function ArraigoSocioformativo() {
               </ScrollReveal>
             </div>
 
-            <Sidebar />
+            <Sidebar isRTL={isRTL} t={t} lang={lang} />
           </div>
         </div>
       </section>
 
-      <CTAStrip title="جاهز للبدء؟ نحن هنا" highlight="لمساعدتك" />
+      <CTAStrip 
+        title={t('arraigoSocioformativoPage.cta.title')} 
+        highlight={t('arraigoSocioformativoPage.cta.highlight')}
+        buttonText={t('cta.button')}
+      />
     </div>
   );
 }

@@ -192,7 +192,7 @@ const ServicesSection = memo(() => {
             <div className="group h-full glass-card p-6 rounded-2xl luxury-border transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_15px_30px_rgba(0,0,0,0.3)] relative overflow-hidden">
               <div className="absolute inset-0 bg-gradient-to-b from-transparent to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               
-              <div className={`flex items-start gap-3 mb-3 ${isRTL ? '' : 'flex-row-reverse'}`}>
+              <div className={`flex items-start gap-3 mb-3 ${isRTL ? 'flex-row' : 'flex-row'}`}>
                 <CheckCircle className="w-5 h-5 text-accent flex-shrink-0 mt-1" />
                 <h3 className={`font-changa text-lg font-bold text-[#032c48] dark:text-white relative z-10 group-hover:text-accent transition-colors duration-300 ${isRTL ? 'text-right' : 'text-left'}`}>
                   {service.title}
@@ -210,7 +210,7 @@ const ServicesSection = memo(() => {
       <ScrollReveal delay={0.3}>
         <div className="glass-card p-8 lg:p-10 rounded-2xl luxury-border mt-12">
           <div className={`flex flex-col lg:flex-row items-center justify-between gap-4 ${isRTL ? 'lg:text-right' : 'lg:text-left'}`}>
-            <h2 className="font-changa text-3xl lg:text-4xl font-extrabold bg-gradient-to-r from-accent via-orange-600 to-accent bg-clip-text text-transparent drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)] flex-shrink-0">
+            <h2 className="font-changa text-3xl lg:text-4xl font-extrabold text-accent drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)] flex-shrink-0">
               {t('about.missionTitle')}
             </h2>
             <p className={`text-base lg:text-lg text-[#0a5a8a] dark:text-white/80 leading-relaxed text-center ${isRTL ? 'lg:text-right' : 'lg:text-left'}`}>

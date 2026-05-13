@@ -1,15 +1,26 @@
 import { useTranslation } from 'react-i18next';
+import { useNavigate, useLocation, useParams } from 'react-router-dom';
 import { Globe } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export default function LanguageSwitcher() {
   const { i18n } = useTranslation();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { lang } = useParams();
 
   const toggleLanguage = () => {
     const newLang = i18n.language === 'ar' ? 'en' : 'ar';
-    i18n.changeLanguage(newLang);
     
-    // Update document direction
+    // Get current path without language prefix
+    const currentPath = location.pathname.replace(/^\/(ar|en)/, '');
+    
+    // Navigate to new language path
+    const newPath = `/${newLang}${currentPath}${location.search}${location.hash}`;
+    navigate(newPath);
+    
+    // Update i18n and document
+    i18n.changeLanguage(newLang);
     document.documentElement.dir = newLang === 'ar' ? 'rtl' : 'ltr';
     document.documentElement.lang = newLang;
   };

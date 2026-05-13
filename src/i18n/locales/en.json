@@ -25,7 +25,7 @@
       "description": "For remote workers and freelancers — legal residence in Spain while keeping your clients abroad."
     },
     "nonLucrativa": {
-      "title": "Non-Lucrativa Residency",
+      "title": "Non-Lucrative Residency",
       "description": "For residents with stable income from outside Spain without needing to work inside."
     },
     "arraigoSociolaboral": {
@@ -340,6 +340,960 @@
         "eligibility": "Eligibility Requirements",
         "paths": "Application Paths",
         "taxes": "Taxes",
+        "faq": "Frequently Asked Questions"
+      },
+      "contact": {
+        "title": "Contact Us",
+        "whatsapp": "Whatsapp",
+        "email": "Email"
+      }
+    },
+    "cta": {
+      "title": "Ready to Start? We're Here",
+      "highlight": "to Help You"
+    }
+  },
+  "nonLucrativa": {
+    "title": "Non-Lucrative Residence",
+    "hero": {
+      "stats": {
+        "validity": "Residence Validity",
+        "income": "Minimum Income",
+        "work": "Work Allowed",
+        "freedom": "Freedom of Movement"
+      },
+      "year": "year",
+      "countries": "countries"
+    },
+    "whatIs": {
+      "title": "What is Non-Lucrativa Residence?",
+      "intro1": "The Non-Lucrativa residence visa in Spain is a residence program designed for non-EU citizens, allowing them to live in Spain legally without needing to work inside the country.",
+      "intro2": "This visa is based on proving financial capacity, and is ideal for people who have stable income from outside Spain such as:",
+      "types": {
+        "savings": "People with savings",
+        "investors": "Investors",
+        "retirees": "Retirees",
+        "passive": "People with passive income"
+      },
+      "conclusion": "This visa is one of the oldest and easiest ways to obtain residence in Spain, as it does not require an employment contract or professional activity inside the country."
+    },
+    "benefits": {
+      "title": "Benefits",
+      "intro": "Benefits include:",
+      "legal": "Legal residence in Spain",
+      "noWork": "No need for work or employment contract",
+      "renewal": "Possibility of renewal and conversion to permanent residence",
+      "schengen": "Freedom of movement within the Schengen area",
+      "family": "Ability to add family members",
+      "conversion": "Possibility of later conversion to work residence"
+    },
+    "alert": {
+      "title": "Legal Notice — 2026",
+      "text": "Spanish authorities strictly enforce the no-work condition inside Spain, and any violation may lead to renewal rejection or residence cancellation."
+    },
+    "quickFacts": {
+      "title": "Quick Overview — 2026",
+      "validity": "Initial Validity",
+      "validityValue": "One year",
+      "renewal": "Renewal",
+      "renewalValue": "Two years + two years (up to 5 years)",
+      "minIncome": "Minimum Income",
+      "minIncomeValue": "€28,800 annually (400% of IPREM)",
+      "work": "Work Inside Spain",
+      "workValue": "Not allowed",
+      "conversion": "Conversion to Other Residence",
+      "conversionValue": "Possible after one year"
+    },
+    "eligibility": {
+      "title": "Eligibility Requirements — 2026 Update",
+      "intro": "To qualify, you must meet two basic conditions: financial solvency + legal stability",
+      "financial": {
+        "title": "1. Financial Requirements",
+        "tableHeaders": {
+          "family": "Family Composition",
+          "annual": "Annual Requirement"
+        },
+        "rows": {
+          "main": "Main Applicant Only",
+          "spouse": "Spouse/Partner",
+          "child": "Each Child"
+        },
+        "tip": "Tip: It's preferable to show income higher than the minimum to increase acceptance chances."
+      },
+      "basic": {
+        "title": "2. Basic Requirements",
+        "passport": "Valid passport",
+        "income": "Proof of sufficient income or savings",
+        "insurance": "Private health insurance in Spain",
+        "criminal": "Clean criminal record",
+        "medical": "Medical certificate proving freedom from infectious diseases"
+      }
+    },
+    "paths": {
+      "title": "Application Path",
+      "alert": "This visa is only applied for from outside Spain",
+      "only": {
+        "label": "The Only Path",
+        "title": "Via Spanish Consulate",
+        "desc": "Application is made at the Spanish consulate in your country, obtaining a one-year visa, then traveling to Spain and obtaining the residence card."
+      }
+    },
+    "notes": {
+      "title": "Important Notes",
+      "noWork": "Working inside Spain or remote work for foreign companies is not allowed",
+      "conversion": "Can be converted later to work or business residence",
+      "maintain": "Must maintain income level throughout residence period",
+      "permanent": "Residence leads to permanent residence after 5 years"
+    },
+    "faq": {
+      "title": "Frequently Asked Questions",
+      "q1": {
+        "q": "Can I add family members?",
+        "a": "Yes, you can add spouse and children with increased income requirements."
+      },
+      "q2": {
+        "q": "Can it be converted to work residence?",
+        "a": "Yes, it can be converted after the first year under certain conditions."
+      },
+      "q3": {
+        "q": "Do I need a Spanish bank account?",
+        "a": "Not a requirement for application, but very useful after arrival."
+      }
+    },
+    "sidebar": {
+      "cta": {
+        "title": "Book Your Consultation",
+        "desc": "Our team is ready to review your file and determine your success opportunities for free.",
+        "button": "Free Consultation →",
+        "whatsapp": "Direct WhatsApp"
+      },
+      "toc": {
+        "title": "Page Contents",
+        "whatIs": "What is Non-Lucrativa Residence?",
+        "facts": "Quick Overview",
+        "eligibility": "Eligibility Requirements",
+        "paths": "Application Path",
+        "notes": "Important Notes",
+        "faq": "Frequently Asked Questions"
+      },
+      "contact": {
+        "title": "Contact Us",
+        "whatsapp": "Whatsapp",
+        "email": "Email"
+      }
+    },
+    "cta": {
+      "title": "Ready to Start? We're Here",
+      "highlight": "to Help You"
+    }
+  },
+  "arraigoSociolaboralPage": {
+    "title": "Arraigo Sociolaboral Residence",
+    "hero": {
+      "stats": {
+        "validity": "Residence Validity",
+        "requirement": "Basic Requirement",
+        "presence": "Minimum Presence",
+        "location": "Application Location"
+      },
+      "year": "year",
+      "years": "years",
+      "contract": "Employment Contract",
+      "insideSpain": "Inside Spain"
+    },
+    "whatIs": {
+      "title": "What is <span class=\"text-accent\">Arraigo Sociolaboral</span> Residence?",
+      "intro1": "Arraigo Sociolaboral residence is one of the types of status regularization (Arraigo) in Spain, granted to people residing inside Spain illegally for a minimum of two years, provided they prove social integration and obtain an employment contract.",
+      "intro2": "This residence aims to provide a legal opportunity for people who have lived in Spain for a certain period, to start a stable life through official employment.",
+      "intro3": "This method is one of the most important and popular regularization methods in Spain, especially for those who have a real job opportunity."
+    },
+    "benefits": {
+      "title": "Benefits",
+      "intro": "Benefits include:",
+      "legal": "Legal residence in Spain",
+      "work": "Official work permit",
+      "renewal": "Possibility of later renewal",
+      "permanent": "Beginning of permanent residence path",
+      "regularize": "Opportunity to regularize status without leaving Spain"
+    },
+    "alert": {
+      "title": "Legal Notice — 2026",
+      "text": "Spanish authorities emphasize the necessity of submitting a real and verifiable employment contract, and any manipulation may lead to application rejection or legal problems."
+    },
+    "quickFacts": {
+      "title": "Quick Overview — <span class=\"text-accent\">2026</span>",
+      "validity": "Residence Validity",
+      "validityValue": "One year",
+      "renewal": "Renewal",
+      "renewalValue": "Convert to work residence",
+      "presence": "Required Presence Duration",
+      "presenceValue": "Two years inside Spain",
+      "work": "Work",
+      "workValue": "Allowed (with official contract)",
+      "processing": "Processing Time",
+      "processingValue": "3 to 6 months",
+      "location": "Application Location",
+      "locationValue": "Inside Spain only"
+    },
+    "eligibility": {
+      "title": "Eligibility Requirements — <span class=\"text-accent\">2026 Update</span>",
+      "intro": "To qualify, 3 basic conditions must be met:",
+      "residence": {
+        "title": "1. Residence Inside Spain",
+        "proof": "Proof of presence inside Spain for at least two years",
+        "continuity": "Proof of continuity (Empadronamiento, transfers, bills...)"
+      },
+      "contract": {
+        "title": "2. Employment Contract",
+        "legal": "Legal employment contract",
+        "requirements": "Must be an indefinite contract, with minimum wages"
+      },
+      "criminal": {
+        "title": "3. Criminal Record",
+        "clean": "Clean criminal record inside and outside Spain",
+        "noDeportation": "No active deportation order"
+      }
+    },
+    "steps": {
+      "title": "Application Steps",
+      "step1": {
+        "title": "Gather Residence Proofs",
+        "desc": "Such as residence certificate (Empadronamiento) and any document proving presence"
+      },
+      "step2": {
+        "title": "Obtain Employment Contract",
+        "desc": "Ensure the contract complies with legal requirements"
+      },
+      "step3": {
+        "title": "Prepare File",
+        "desc": "Passport – criminal record – employment contract – residence proof"
+      },
+      "step4": {
+        "title": "Submit Application",
+        "desc": "At the immigration office inside Spain"
+      },
+      "step5": {
+        "title": "Wait for Decision",
+        "desc": "Usually within 3 to 6 months"
+      },
+      "step6": {
+        "title": "Obtain Residence",
+        "desc": "And issue TIE card"
+      }
+    },
+    "after": {
+      "title": "After Obtaining <span class=\"text-accent\">Residence</span>",
+      "subtitle": "After one year:",
+      "convert": "Can convert residence to regular work residence",
+      "continue": "Continue working legally",
+      "count": "Count the year towards permanent residence"
+    },
+    "notes": {
+      "title": "Important Notes",
+      "outside": "Cannot apply from outside Spain",
+      "fake": "Fake contract = direct rejection",
+      "start": "Residence starts from approval date"
+    },
+    "comparison": {
+      "title": "Difference Between It and Other <span class=\"text-accent\">Arraigo</span> Types",
+      "sociolaboral": {
+        "title": "Arraigo Sociolaboral",
+        "desc": "Based on employment contract"
+      },
+      "social": {
+        "title": "Arraigo Social",
+        "desc": "Based on social ties + contract"
+      },
+      "familiar": {
+        "title": "Arraigo Familiar",
+        "desc": "Based on having Spanish relatives"
+      }
+    },
+    "faq": {
+      "title": "Frequently Asked Questions",
+      "q1": {
+        "q": "Can I apply without an employment contract?",
+        "a": "No, employment contract is a basic requirement in this type."
+      },
+      "q2": {
+        "q": "Can I change employer?",
+        "a": "Yes, after obtaining residence, according to laws."
+      },
+      "q3": {
+        "q": "Can I add family?",
+        "a": "Not directly, but possible after converting to work residence."
+      },
+      "q4": {
+        "q": "Does it count towards permanent residence?",
+        "a": "Yes, it counts within legal residence period."
+      }
+    },
+    "sidebar": {
+      "cta": {
+        "title": "Book Your Consultation",
+        "desc": "Our team is ready to review your file and determine your success opportunities for free.",
+        "button": "Free Consultation →",
+        "whatsapp": "Direct WhatsApp"
+      },
+      "toc": {
+        "title": "Page Contents",
+        "whatIs": "What is Arraigo Sociolaboral Residence?",
+        "benefits": "Benefits",
+        "facts": "Quick Overview",
+        "eligibility": "Eligibility Requirements",
+        "checklist": "Application Steps",
+        "after": "After Obtaining Residence",
+        "notes": "Important Notes",
+        "comparison": "Difference Between Arraigo Types",
+        "faq": "Frequently Asked Questions"
+      },
+      "contact": {
+        "title": "Contact Us",
+        "whatsapp": "Whatsapp",
+        "email": "Email"
+      }
+    },
+    "cta": {
+      "title": "Ready to Start? We're Here",
+      "highlight": "to Help You"
+    }
+  },
+  "arraigoSocioformativoPage": {
+    "title": "Arraigo Socioformativo Residence",
+    "hero": {
+      "stats": {
+        "validity": "Residence Validity",
+        "requirement": "Basic Requirement",
+        "presence": "Minimum Presence",
+        "work": "Maximum Work Hours"
+      },
+      "year": "year",
+      "training": "Official Training",
+      "years": "years",
+      "hours": "hours"
+    },
+    "whatIs": {
+      "title": "What is <span class=\"text-accent\">Arraigo Socioformativo</span> Residence?",
+      "intro1": "Arraigo Socioformativo is a temporary residence permit due to exceptional circumstances in Spain, granted to foreigners who have lived in the country irregularly for at least two years and decide to enroll in recognized official training.",
+      "intro2": "This permit allows residence for one year (renewable), and work up to 30 hours per week while studying. It was officially introduced in May 2025 as part of immigration law reform."
+    },
+    "benefits": {
+      "title": "Benefits",
+      "intro": "Benefits include:",
+      "legal": "Legal residence in Spain",
+      "work": "Part-time work permit (30 hours weekly)",
+      "training": "Opportunity for training and professional development",
+      "renewal": "Possibility of renewal and conversion to work residence",
+      "regularize": "Opportunity to regularize status without leaving Spain"
+    },
+    "alert": {
+      "title": "Legal Notice — 2026",
+      "text": "You must register for recognized official vocational training before applying, otherwise the application may be rejected."
+    },
+    "quickFacts": {
+      "title": "Quick Overview — <span class=\"text-accent\">2026</span>",
+      "validity": "Residence Validity",
+      "validityValue": "One year",
+      "renewal": "Renewal",
+      "renewalValue": "One additional year",
+      "presence": "Required Presence Duration",
+      "presenceValue": "24 months inside Spain",
+      "work": "Work",
+      "workValue": "Allowed (30 hours weekly maximum)",
+      "processing": "Processing Time",
+      "processingValue": "3 to 6 months",
+      "location": "Application Location",
+      "locationValue": "Inside Spain only"
+    },
+    "eligibility": {
+      "title": "Eligibility Requirements — <span class=\"text-accent\">2026 Update</span>",
+      "general": {
+        "title": "1. General Requirements",
+        "notEU": "Not be a European Union citizen",
+        "presence": "Proof of continuous residence for 24 months",
+        "training": "Registration in recognized official vocational training"
+      },
+      "criminal": {
+        "title": "2. Criminal Record",
+        "clean": "Clean criminal record in Spain and previous countries of residence",
+        "noBan": "No entry ban to Spain or Europe",
+        "noDeportation": "No active deportation order"
+      }
+    },
+    "steps": {
+      "title": "Application Steps",
+      "step1": {
+        "title": "Gather Documents",
+        "desc": "Passport – criminal record – proof of residence for two years"
+      },
+      "step2": {
+        "title": "Proof of Training Registration",
+        "desc": "Commitment or registration in recognized official training"
+      },
+      "step3": {
+        "title": "Submit Application",
+        "desc": "At the foreigners office or via registered mail"
+      },
+      "step4": {
+        "title": "Interview Appointment",
+        "desc": "To verify documents (if necessary)"
+      },
+      "step5": {
+        "title": "Wait for Decision",
+        "desc": "Within 3 to 6 months"
+      }
+    },
+    "notes": {
+      "title": "Important Notes",
+      "outside": "Cannot apply from outside Spain",
+      "training": "Must register for vocational training before applying",
+      "workLimit": "Work limited to 30 hours weekly maximum"
+    },
+    "faq": {
+      "title": "Frequently Asked Questions",
+      "q1": {
+        "q": "Can I work while studying?",
+        "a": "Yes, work is allowed up to 30 hours per week during training."
+      },
+      "q2": {
+        "q": "Can it be converted to work residence?",
+        "a": "Yes, after one year it can be converted to work residence if an employment contract is available."
+      },
+      "q3": {
+        "q": "What happens if I finish training early?",
+        "a": "You must prove job search to maintain residence."
+      }
+    },
+    "sidebar": {
+      "cta": {
+        "title": "Book Your Consultation",
+        "desc": "Our team is ready to review your file and determine your success opportunities for free.",
+        "button": "Free Consultation →",
+        "whatsapp": "Direct WhatsApp"
+      },
+      "toc": {
+        "title": "Page Contents",
+        "whatIs": "What is Arraigo Socioformativo Residence?",
+        "benefits": "Benefits",
+        "facts": "Quick Overview",
+        "eligibility": "Eligibility Requirements",
+        "checklist": "Application Steps",
+        "notes": "Important Notes",
+        "faq": "Frequently Asked Questions"
+      },
+      "contact": {
+        "title": "Contact Us",
+        "whatsapp": "Whatsapp",
+        "email": "Email"
+      }
+    },
+    "cta": {
+      "title": "Ready to Start? We're Here",
+      "highlight": "to Help You"
+    }
+  },
+  "arraigoSegundaPage": {
+    "title": "Arraigo Segunda Oportunidad Residence",
+    "hero": {
+      "stats": {
+        "validity": "Residence Validity",
+        "requirement": "Basic Requirement",
+        "location": "Application Location"
+      },
+      "year": "year",
+      "previousResidence": "Previous Residence",
+      "insideSpain": "Inside Spain"
+    },
+    "whatIs": {
+      "title": "What is <span class=\"text-accent\">Segunda Oportunidad</span> Residence?",
+      "intro1": "Segunda Oportunidad residence is a temporary residence permit for foreigners who had previous residence in Spain and lost it, living irregularly after the previous residence expired.",
+      "intro2": "It is granted to those who prove social integration or obtain a job offer, and allows residence and work for one year (renewable). It was introduced in the 2025 immigration reforms to give a second chance to former residents."
+    },
+    "benefits": {
+      "title": "Benefits",
+      "intro": "Benefits include:",
+      "legal": "Legal residence in Spain",
+      "work": "Work permit (depending on chosen path)",
+      "renewal": "Possibility of renewal and conversion to work residence",
+      "permanent": "Beginning of permanent residence path",
+      "regularize": "Opportunity to regularize status without leaving Spain"
+    },
+    "alert": {
+      "title": "Legal Notice — 2026",
+      "text": "You must prove you had previous legal residence in Spain and have been present for at least 12 months after it expired."
+    },
+    "quickFacts": {
+      "title": "Quick Overview — <span class=\"text-accent\">2026</span>",
+      "validity": "Residence Validity",
+      "validityValue": "One year",
+      "renewal": "Renewal",
+      "renewalValue": "Convert to work residence",
+      "presence": "Required Presence Duration",
+      "presenceValue": "12 months after previous residence expired",
+      "work": "Work",
+      "workValue": "Allowed (depending on path)",
+      "processing": "Processing Time",
+      "processingValue": "3 to 6 months",
+      "location": "Application Location",
+      "locationValue": "Inside Spain only"
+    },
+    "eligibility": {
+      "title": "Eligibility Requirements — <span class=\"text-accent\">2026 Update</span>",
+      "intro": "To qualify, 3 basic conditions must be met:",
+      "previous": {
+        "title": "1. Previous Residence",
+        "had": "Must have had previous legal residence in Spain",
+        "expired": "Residence must have expired",
+        "presence": "Proof of presence for 12 months after expiration"
+      },
+      "integration": {
+        "title": "2. Social Integration or Employment",
+        "contract": "Employment contract, or",
+        "ties": "Proof of social ties (family, studies, community involvement)"
+      },
+      "criminal": {
+        "title": "3. Criminal Record",
+        "clean": "Clean criminal record in Spain and abroad",
+        "noDeportation": "No active deportation order"
+      }
+    },
+    "steps": {
+      "title": "Application Steps",
+      "step1": {
+        "title": "Gather Residence Proofs",
+        "desc": "Such as residence certificate (Empadronamiento) and any document proving presence"
+      },
+      "step2": {
+        "title": "Obtain Employment Contract",
+        "desc": "Ensure the contract complies with legal requirements"
+      },
+      "step3": {
+        "title": "Prepare File",
+        "desc": "Passport – criminal record – employment contract – residence proof"
+      },
+      "step4": {
+        "title": "Submit Application",
+        "desc": "At the immigration office inside Spain"
+      },
+      "step5": {
+        "title": "Wait for Decision",
+        "desc": "Usually within 3 to 6 months"
+      },
+      "step6": {
+        "title": "Obtain Residence",
+        "desc": "And issue TIE card"
+      }
+    },
+    "notes": {
+      "title": "Important Notes",
+      "outside": "Cannot apply from outside Spain",
+      "previous": "Must prove previous legal residence",
+      "time": "12 months minimum after previous residence expired"
+    },
+    "faq": {
+      "title": "Frequently Asked Questions",
+      "q1": {
+        "q": "Can I apply if my residence expired years ago?",
+        "a": "Yes, as long as at least two years have passed living in Spain."
+      },
+      "q2": {
+        "q": "What types of previous residence are accepted?",
+        "a": "Any type of previous legal residence in Spain (study, work, temporary residence, etc.)."
+      },
+      "q3": {
+        "q": "Can I add family members?",
+        "a": "Yes, after one year of continuous residence, family reunification is possible."
+      }
+    },
+    "sidebar": {
+      "cta": {
+        "title": "Book Your Consultation",
+        "desc": "Our team is ready to review your file and determine your success opportunities for free.",
+        "button": "Free Consultation →",
+        "whatsapp": "Direct WhatsApp"
+      },
+      "toc": {
+        "title": "Page Contents",
+        "whatIs": "What is Segunda Oportunidad Residence?",
+        "benefits": "Benefits",
+        "facts": "Quick Overview",
+        "eligibility": "Eligibility Requirements",
+        "checklist": "Application Steps",
+        "notes": "Important Notes",
+        "faq": "Frequently Asked Questions"
+      },
+      "contact": {
+        "title": "Contact Us",
+        "whatsapp": "Whatsapp",
+        "email": "Email"
+      }
+    },
+    "cta": {
+      "title": "Ready to Start? We're Here",
+      "highlight": "to Help You"
+    }
+  },
+  "regularizacionExcepcionalPage": {
+    "title": "Regularización Excepcional 2026",
+    "slides": {
+      "slide1": {
+        "title": "Regularización Excepcional<br><span class=\"text-accent\">2026</span>",
+        "description": "Largest mass regularization in 20 years - historic opportunity for 500,000 immigrants",
+        "stats": {
+          "beneficiaries": "Expected Beneficiaries",
+          "minStay": "Minimum Stay",
+          "period": "Application Period"
+        }
+      },
+      "slide2": {
+        "title": "What is<br><span class=\"text-accent\">Regularización</span>?",
+        "bullets": {
+          "b1": "Residence and work for one year renewable for 5 years",
+          "b2": "Simplified conditions: only 5 months residence",
+          "b3": "No employment contract required for application",
+          "b4": "Popular initiative with 700,000 signatures"
+        }
+      },
+      "slide3": {
+        "title": "Basic<br><span class=\"text-accent\">Requirements</span>",
+        "bullets": {
+          "b1": "5 continuous months in Spain before application",
+          "b2": "Entry to Spain before December 31, 2025",
+          "b3": "Free from serious crimes",
+          "b4": "Without current legal residence"
+        }
+      },
+      "slide4": {
+        "title": "Required<br><span class=\"text-accent\">Documents</span>",
+        "bullets": {
+          "b1": "Application form (free from official portal)",
+          "b2": "Valid passport 6+ months",
+          "b3": "3 different residence proofs",
+          "b4": "Criminal record certificate + 3 photos + €37 fee"
+        }
+      },
+      "slide5": {
+        "title": "Official<br><span class=\"text-accent\">Timeline</span>",
+        "sections": {
+          "s1": {
+            "label": "April 16, 2026",
+            "text": "Application starts - Apply immediately!"
+          },
+          "s2": {
+            "label": "June 30, 2026",
+            "text": "Period ends - Last days"
+          },
+          "s3": {
+            "label": "3 months",
+            "text": "Application decision (silence = rejection)"
+          }
+        }
+      },
+      "slide6": {
+        "title": "Immediate<br><span class=\"text-accent\">Benefits</span>",
+        "bullets": {
+          "b1": "Work in any legal sector from day one",
+          "b2": "Full social security and healthcare",
+          "b3": "Register children in schools",
+          "b4": "Step towards permanent residence and citizenship"
+        }
+      },
+      "slide7": {
+        "title": "Start Your Journey<br><span class=\"text-accent\">With Us Today</span>",
+        "description": "We help you review documents, fill out the form, book fingerprint appointment, and follow up on your application until receiving TIE."
+      }
+    },
+    "quickFacts": {
+      "title": "Quick Overview — <span class=\"text-accent\">2026</span>",
+      "validity": "Residence Validity",
+      "validityValue": "One year",
+      "renewal": "Renewal",
+      "renewalValue": "Renewable for 5 years",
+      "minStay": "Minimum Stay",
+      "minStayValue": "5 continuous months before application",
+      "entryDate": "Entry Date",
+      "entryDateValue": "Before December 31, 2025",
+      "work": "Work",
+      "workValue": "Allowed",
+      "period": "Application Period",
+      "periodValue": "April 16 - June 30, 2026"
+    },
+    "whatIs": {
+      "title": "What is <span class=\"text-accent\">Regularización Excepcional 2026</span>?",
+      "intro1": "<strong class=\"text-white\">Regularización Excepcional 2026</strong> is the largest mass regularization operation in Spain in 20 years, granting <strong class=\"text-accent\">residence and work</strong> to <strong class=\"text-accent\">500,000 immigrants</strong> who lived in Spain before December 31, 2025.",
+      "intro2": "The Spanish government approved this initiative in January 2026 after a <strong class=\"text-white\">popular initiative</strong> collected 700,000 signatures, aiming to regularize the status of irregular immigrants living and working in Spain.",
+      "intro3": "<strong class=\"text-white\">Period:</strong> From April 16 to June 30, 2026 (with possible extension until October for good conduct certificate)",
+      "intro4": "<strong class=\"text-white\">Duration:</strong> Residence and work for one year renewable for 5 years"
+    },
+    "benefits": {
+      "title": "Benefits",
+      "intro": "Benefits include:",
+      "legal": "Legal residence and work permit for one year",
+      "renewable": "Renewable for 5 years",
+      "simplified": "Simplified conditions (only 5 months residence)",
+      "noContract": "No employment contract required for application",
+      "family": "Possibility to include family (spouse and children)",
+      "permanent": "Path towards permanent residence and citizenship"
+    },
+    "alert": {
+      "title": "Important Notice — 2026",
+      "text": "The period is limited from April 16 to June 30, 2026. Application must be submitted during this period only.",
+      "warning": "⚠️ This is an exceptional opportunity that may not repeat - we recommend early preparation"
+    },
+    "eligibility": {
+      "title": "Complete Requirements — <span class=\"text-accent\">Who Can Apply?</span>",
+      "residence": {
+        "title": "1. Residence",
+        "continuous": "5 continuous months in Spain before application",
+        "entry": "Entry to Spain before December 31, 2025"
+      },
+      "criminal": {
+        "title": "2. Criminal Record",
+        "clean": "Free from serious crimes",
+        "extension": "Extension granted for good conduct certificate"
+      },
+      "legal": {
+        "title": "3. Legal Status",
+        "noResidence": "Without current legal residence",
+        "exception": "Exception: Ukrainians benefiting from temporary protection"
+      },
+      "age": {
+        "title": "4. Age and Family",
+        "adult": "18 years or older",
+        "family": "Possibility to include minor/disabled children and spouse"
+      },
+      "exceptions": {
+        "title": "Exceptions",
+        "eligible": "Eligible to Apply",
+        "notEligible": "Not Eligible to Apply",
+        "irregular": "Irregular residents",
+        "current": "Current residence holders",
+        "allNationalities": "All other nationalities",
+        "ukrainian": "Ukrainian protection",
+        "minor": "Minor traffic violations",
+        "serious": "Serious crimes",
+        "entryBefore": "Entry before 31/12/2025",
+        "entryAfter": "Entry after 2025"
+      }
+    },
+    "documents": {
+      "title": "Required Documents — <span class=\"text-accent\">Complete List</span>",
+      "headers": {
+        "document": "Document",
+        "howToGet": "How to Obtain",
+        "notes": "Notes"
+      },
+      "rows": {
+        "form": {
+          "doc": "Application Form",
+          "how": "Official Portal",
+          "note": "Free"
+        },
+        "passport": {
+          "doc": "Passport",
+          "how": "Valid 6+ months",
+          "note": "Or ID card"
+        },
+        "proof": {
+          "doc": "Residence Proof",
+          "how": "3 different types",
+          "note": "Essential requirement"
+        },
+        "criminal": {
+          "doc": "Criminal Record Certificate",
+          "how": "Spain + country of origin",
+          "note": "Extension until October"
+        },
+        "photos": {
+          "doc": "3 Photos",
+          "how": "White background",
+          "note": "Recent"
+        },
+        "fee": {
+          "doc": "Fee Receipt",
+          "how": "€37.56",
+          "note": "Via bank"
+        }
+      }
+    },
+    "proofs": {
+      "title": "Strongest Residence Proofs — <span class=\"text-accent\">Ranked by Strength</span>",
+      "p1": "Police reports (Certificado de empadronamiento)",
+      "p2": "Electricity/gas/water bills in your name",
+      "p3": "Employment contracts or payslips",
+      "p4": "Bank receipts/transfers",
+      "p5": "Medical/hospital reports",
+      "p6": "Children's school certificates"
+    },
+    "steps": {
+      "title": "Detailed Application Steps — <span class=\"text-accent\">Don't Miss Any Step</span>",
+      "step1": {
+        "title": "Preparation",
+        "time": "First Week",
+        "tasks": {
+          "t1": "Collect 3 different residence proofs",
+          "t2": "Request criminal record certificate",
+          "t3": "Prepare photos + passport"
+        }
+      },
+      "step2": {
+        "title": "Online Application",
+        "time": "15 minutes",
+        "tasks": {
+          "t1": "Enter portal: [Portal Link]",
+          "t2": "Fill out form EX-00",
+          "t3": "Upload scanned documents"
+        }
+      },
+      "step3": {
+        "title": "Verification",
+        "time": "One day",
+        "tasks": {
+          "t1": "Pay €37.56 at any bank",
+          "t2": "Upload payment receipt"
+        }
+      },
+      "step4": {
+        "title": "Fingerprints",
+        "time": "One week",
+        "tasks": {
+          "t1": "Appointment at immigration office",
+          "t2": "Receive temporary recibo"
+        }
+      },
+      "step5": {
+        "title": "Decision",
+        "time": "3 months",
+        "tasks": {
+          "t1": "Approval = TIE in 30 days",
+          "t2": "Rejection = possibility to appeal"
+        }
+      }
+    },
+    "timeline": {
+      "title": "Official Timeline",
+      "headers": {
+        "date": "Date",
+        "event": "Event",
+        "action": "Required Action"
+      },
+      "rows": {
+        "r1": {
+          "date": "April 16, 2026",
+          "event": "Application starts",
+          "action": "Apply immediately!"
+        },
+        "r2": {
+          "date": "June 30, 2026",
+          "event": "Period ends",
+          "action": "Last days"
+        },
+        "r3": {
+          "date": "October 2026",
+          "event": "Certificate extension",
+          "action": "For exceptional cases"
+        },
+        "r4": {
+          "date": "3 months",
+          "event": "Application decision",
+          "action": "Silence = rejection"
+        },
+        "r5": {
+          "date": "30 days",
+          "event": "Receive TIE",
+          "action": "Register social security"
+        }
+      }
+    },
+    "benefitsAfter": {
+      "title": "Immediate Benefits After Approval",
+      "b1": "Work in any legal sector (from day one)",
+      "b2": "Full social security",
+      "b3": "Public healthcare",
+      "b4": "Register children in schools",
+      "b5": "Renewable for 5 years",
+      "b6": "Possibility of family reunification",
+      "b7": "Step towards permanent residence"
+    },
+    "mistakes": {
+      "title": "Common Mistakes Leading to Rejection",
+      "m1": "Only one residence document",
+      "m2": "Old or unclear photos",
+      "m3": "Not paying fees on time",
+      "m4": "Expired criminal record certificate",
+      "m5": "Duplicate application (automatically cancelled)",
+      "m6": "Mismatched information"
+    },
+    "updates": {
+      "title": "Latest Official Updates — <span class=\"text-accent\">April 2026</span>",
+      "u1": "<strong class=\"text-white\">Good conduct certificate extension</strong> until October 2026",
+      "u2": "<strong class=\"text-white\">500,000 government target</strong> (but applications exceed one million)",
+      "u3": "<strong class=\"text-white\">Accelerated application processing</strong> in major cities",
+      "u4": "<strong class=\"text-white\">Post offices open</strong> on Saturdays"
+    },
+    "faq": {
+      "title": "Frequently Asked Questions — <span class=\"text-accent\">Regularización Excepcional 2026</span>",
+      "q1": {
+        "q": "Am I eligible to apply?",
+        "a": "Yes if you lived in Spain before 31/12/2025 and have 5 months residence."
+      },
+      "q2": {
+        "q": "When is the deadline?",
+        "a": "June 30, 2026 (October extension for good conduct certificate)."
+      },
+      "q3": {
+        "q": "Do I need an employment contract?",
+        "a": "No, residence allows work immediately upon approval."
+      },
+      "q4": {
+        "q": "How much does it cost?",
+        "a": "€37 government fees only."
+      },
+      "q5": {
+        "q": "How long for the result?",
+        "a": "Maximum 3 months."
+      },
+      "q6": {
+        "q": "What if my application is rejected?",
+        "a": "You can appeal within one month."
+      },
+      "q7": {
+        "q": "Does it include children?",
+        "a": "Yes, minors and disabled."
+      },
+      "q8": {
+        "q": "Where do I apply?",
+        "a": "Online or post offices/social security offices."
+      },
+      "q9": {
+        "q": "Do I need a lawyer?",
+        "a": "Recommended to avoid mistakes (our services €99-299)."
+      },
+      "q10": {
+        "q": "What after approval?",
+        "a": "TIE + social security registration + legal work."
+      }
+    },
+    "sidebar": {
+      "cta": {
+        "title": "Book Your Consultation",
+        "desc": "Our team is ready to review your file and determine your success opportunities for free.",
+        "button": "Free Consultation →",
+        "whatsapp": "Direct WhatsApp"
+      },
+      "toc": {
+        "title": "Page Contents",
+        "whatIs": "What is Regularización Excepcional?",
+        "benefits": "Benefits",
+        "facts": "Quick Overview",
+        "eligibility": "Complete Requirements",
+        "documents": "Required Documents",
+        "proofs": "Residence Proofs",
+        "steps": "Application Steps",
+        "timeline": "Official Timeline",
+        "benefitsAfter": "Benefits After Approval",
+        "mistakes": "Common Mistakes",
+        "updates": "Latest Updates",
         "faq": "Frequently Asked Questions"
       },
       "contact": {

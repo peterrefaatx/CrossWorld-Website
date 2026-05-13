@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef, startTransition } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { flushSync } from "react-dom";
 import { Menu, X, ChevronDown, ArrowLeft, ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -8,51 +8,53 @@ import LanguageSwitcher from "../LanguageSwitcher";
 import { useTranslation } from 'react-i18next';
 
 // Navigation links will be generated from translations
-const getNavLinks = (t) => [
-  { label: t('nav.home'), path: "/" },
-  { label: t('nav.about'), path: "/about" },
+const getNavLinks = (t, lang) => [
+  { label: t('nav.home'), path: `/${lang}` },
+  { label: t('nav.about'), path: `/${lang}/about` },
   {
     label: t('nav.residencies'),
     megaMenu: [
       {
         label: t('services.digitalNomad.title'),
-        path: "/nomadas-digitales",
+        path: `/${lang}/nomadas-digitales`,
         desc: t('services.digitalNomad.description'),
       },
       {
         label: t('services.nonLucrativa.title'),
-        path: "/non-lucrativa",
+        path: `/${lang}/non-lucrativa`,
         desc: t('services.nonLucrativa.description'),
       },
       {
         label: t('services.arraigoSociolaboral.title'),
-        path: "/arraigo-sociolaboral",
+        path: `/${lang}/arraigo-sociolaboral`,
         desc: t('services.arraigoSociolaboral.description'),
       },
       {
         label: t('services.arraigoSocioformativo.title'),
-        path: "/arraigo-socioformativo",
+        path: `/${lang}/arraigo-socioformativo`,
         desc: t('services.arraigoSocioformativo.description'),
       },
       {
         label: t('services.arraigoSegunda.title'),
-        path: "/arraigo-segunda-oportunidad",
+        path: `/${lang}/arraigo-segunda-oportunidad`,
         desc: t('services.arraigoSegunda.description'),
       },
       {
         label: t('services.regularizacion.title'),
-        path: "/regularizacion-excepcional",
+        path: `/${lang}/regularizacion-excepcional`,
         desc: t('services.regularizacion.description'),
       },
     ],
   },
-  { label: t('nav.contact'), path: "/contact" },
+  { label: t('nav.contact'), path: `/${lang}/contact` },
 ];
 
 function Navbar() {
   const { t, i18n } = useTranslation();
-  const isRTL = i18n.language === 'ar';
-  const navLinks = getNavLinks(t);
+  const { lang } = useParams();
+  const currentLang = lang || i18n.language || 'ar';
+  const isRTL = currentLang === 'ar';
+  const navLinks = getNavLinks(t, currentLang);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -197,7 +199,7 @@ function Navbar() {
         >
 
 
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+          <div className="mx-auto px-4 sm:px-6 lg:px-12 w-full">
             <div
               className={`flex items-center justify-between transition-all duration-500 ${
                 scrolled ? "py-3" : "py-5"
@@ -205,16 +207,16 @@ function Navbar() {
             >
               {/* Logo */}
               <motion.div
-                className="flex items-center"
+                className="flex items-center flex-1"
                 whileHover={{ scale: 1.05 }}
                 transition={{ duration: 0.2 }}
               >
-                <Link to="/" onClick={closeDropdown}>
+                <Link to={`/${currentLang}`} onClick={closeDropdown}>
                   <Logo />
                 </Link>
               </motion.div>
 
-              {/* Desktop Nav */}
+              {/* Desktop Nav - Centered */}
               <div className="hidden lg:flex flex-1 justify-center">
                 <ul className="flex items-center gap-2">
                   {navLinks.map((link, index) =>
@@ -273,7 +275,11 @@ function Navbar() {
                                           <h3 className="font-changa text-base font-bold text-primary group-hover:text-accent transition-colors">
                                             {item.label}
                                           </h3>
-                                          <ArrowLeft className="w-4 h-4 text-muted-foreground group-hover:text-accent transition-colors flex-shrink-0 mt-1" />
+                                          {isRTL ? (
+                                            <ArrowLeft className="w-4 h-4 text-muted-foreground group-hover:text-accent transition-colors flex-shrink-0 mt-1" />
+                                          ) : (
+                                            <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-accent transition-colors flex-shrink-0 mt-1" />
+                                          )}
                                         </div>
                                         <p className="text-xs text-muted-foreground leading-relaxed">
                                           {item.desc}
@@ -313,7 +319,7 @@ function Navbar() {
               </div>
 
               {/* CTA Button & Language Switcher */}
-              <div className="hidden lg:flex items-center gap-3">
+              <div className="hidden lg:flex items-center gap-3 flex-1 justify-end">
                 <LanguageSwitcher />
                 <motion.div
                   initial={{ opacity: 0, scale: 0.8 }}
@@ -323,7 +329,7 @@ function Navbar() {
                   whileTap={{ scale: 0.95 }}
                 >
                   <Link
-                    to="/contact"
+                    to={`/${currentLang}/contact`}
                     onClick={handleLinkClick}
                     className="group relative inline-flex items-center justify-center gap-2 px-7 py-3 bg-gradient-to-r from-accent via-orange-600 to-accent bg-[length:200%_100%] bg-[position:0%_0] text-white text-sm font-bold rounded-xl shadow-glow hover:shadow-glow-hover transition-all duration-300 hover:bg-[position:100%_0] overflow-hidden"
                   >
@@ -471,7 +477,7 @@ function Navbar() {
                 transition={{ delay: 0.4 }}
               >
                 <Link
-                  to="/contact"
+                  to={`/${currentLang}/contact`}
                   onClick={handleLinkClick}
                   onMouseDown={handleLinkClick}
                   className="group relative flex items-center justify-center w-full py-4 bg-gradient-to-r from-accent via-orange-600 to-accent bg-[length:200%_100%] bg-[position:0%_0] text-white font-bold rounded-xl shadow-lg shadow-accent/30 hover:shadow-accent/50 active:scale-95 transition-all overflow-hidden"

@@ -1,62 +1,68 @@
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useEffect } from "react";
 import ScrollReveal from "../components/ui/ScrollReveal";
 import CTAStrip from "../components/home/CTAStrip";
 import { AlertTriangle } from "lucide-react";
 import ParticleBackground from "../components/ui/ParticleBackground";
+import { useTranslation } from 'react-i18next';
 
-const heroStats = [
-  { value: "1 سنة", label: "صلاحية الإقامة" },
-  { value: "عقد عمل", label: "شرط أساسي" },
-  { value: "2 سنة", label: "حد أدنى للتواجد" },
-  { value: "داخل إسبانيا", label: "مكان التقديم" },
-];
-
-const quickFacts = [
-  { label: "صلاحية الإقامة", value: "سنة واحدة" },
-  { label: "التجديد", value: "تحويل إلى إقامة عمل" },
-  { label: "مدة التواجد المطلوبة", value: "سنتين داخل إسبانيا" },
-  { label: "العمل", value: "مسموح (بعقد رسمي)" },
-  { label: "وقت المعالجة", value: "3 إلى 6 شهور" },
-  { label: "مكان التقديم", value: "داخل إسبانيا فقط" },
-];
-
-const steps = [
-  { title: "جمع إثباتات الإقامة", desc: "مثل شهادة السكن (Empadronamiento) وأي مستند يثبت التواجد" },
-  { title: "الحصول على عقد العمل", desc: "التأكد من أن العقد مطابق للشروط القانونية" },
-  { title: "إعداد الملف", desc: "جواز سفر – سجل جنائي – عقد العمل – إثبات الإقامة" },
-  { title: "تقديم الطلب", desc: "في مكتب الهجرة داخل إسبانيا" },
-  { title: "انتظار القرار", desc: "عادة خلال 3 إلى 6 أشهر" },
-  { title: "الحصول على الإقامة", desc: "واستخراج بطاقة TIE" },
-];
-
-const faqs = [
-  { q: "هل يمكنني التقديم بدون عقد عمل؟", a: "لا، عقد العمل شرط أساسي في هذا النوع." },
-  { q: "هل يمكن تغيير صاحب العمل؟", a: "نعم بعد الحصول على الإقامة، وفق القوانين." },
-  { q: "هل يمكن إضافة الأسرة؟", a: "ليس مباشرة، لكن ممكن بعد التحويل لإقامة عمل." },
-  { q: "هل تحتسب للإقامة الدائمة؟", a: "نعم، تحتسب ضمن مدة الإقامة القانونية." },
-];
-
-const tocItems = [
-  { id: "what-is", label: "ما هي إقامة Arraigo Sociolaboral؟" },
-  { id: "benefits", label: "المميزات" },
-  { id: "facts", label: "نظرة سريعة" },
-  { id: "eligibility", label: "شروط الأهلية" },
-  { id: "checklist", label: "خطوات التقديم" },
-  { id: "after", label: "بعد الحصول على الإقامة" },
-  { id: "notes", label: "ملاحظات مهمة" },
-  { id: "comparison", label: "الفرق بين أنواع Arraigo" },
-  { id: "faq", label: "الأسئلة الشائعة" },
-];
 
 export default function ArraigoSociolaboral() {
+  const { t, i18n } = useTranslation();
+  const { lang } = useParams();
+  const isRTL = i18n.language === 'ar';
+
   useEffect(() => {
     document.title = "CrossWorld | Arraigo Sociolaboral";
   }, []);
 
+  const heroStats = [
+    { value: isRTL ? "1 سنة" : "1 year", label: t('arraigoSociolaboralPage.hero.stats.validity') },
+    { value: t('arraigoSociolaboralPage.hero.contract'), label: t('arraigoSociolaboralPage.hero.stats.requirement') },
+    { value: isRTL ? "2 سنة" : "2 years", label: t('arraigoSociolaboralPage.hero.stats.presence') },
+    { value: t('arraigoSociolaboralPage.hero.insideSpain'), label: t('arraigoSociolaboralPage.hero.stats.location') },
+  ];
+
+  const quickFacts = [
+    { label: t('arraigoSociolaboralPage.quickFacts.validity'), value: t('arraigoSociolaboralPage.quickFacts.validityValue') },
+    { label: t('arraigoSociolaboralPage.quickFacts.renewal'), value: t('arraigoSociolaboralPage.quickFacts.renewalValue') },
+    { label: t('arraigoSociolaboralPage.quickFacts.presence'), value: t('arraigoSociolaboralPage.quickFacts.presenceValue') },
+    { label: t('arraigoSociolaboralPage.quickFacts.work'), value: t('arraigoSociolaboralPage.quickFacts.workValue') },
+    { label: t('arraigoSociolaboralPage.quickFacts.processing'), value: t('arraigoSociolaboralPage.quickFacts.processingValue') },
+    { label: t('arraigoSociolaboralPage.quickFacts.location'), value: t('arraigoSociolaboralPage.quickFacts.locationValue') },
+  ];
+
+  const steps = [
+    { title: t('arraigoSociolaboralPage.steps.step1.title'), desc: t('arraigoSociolaboralPage.steps.step1.desc') },
+    { title: t('arraigoSociolaboralPage.steps.step2.title'), desc: t('arraigoSociolaboralPage.steps.step2.desc') },
+    { title: t('arraigoSociolaboralPage.steps.step3.title'), desc: t('arraigoSociolaboralPage.steps.step3.desc') },
+    { title: t('arraigoSociolaboralPage.steps.step4.title'), desc: t('arraigoSociolaboralPage.steps.step4.desc') },
+    { title: t('arraigoSociolaboralPage.steps.step5.title'), desc: t('arraigoSociolaboralPage.steps.step5.desc') },
+    { title: t('arraigoSociolaboralPage.steps.step6.title'), desc: t('arraigoSociolaboralPage.steps.step6.desc') },
+  ];
+
+  const faqs = [
+    { q: t('arraigoSociolaboralPage.faq.q1.q'), a: t('arraigoSociolaboralPage.faq.q1.a') },
+    { q: t('arraigoSociolaboralPage.faq.q2.q'), a: t('arraigoSociolaboralPage.faq.q2.a') },
+    { q: t('arraigoSociolaboralPage.faq.q3.q'), a: t('arraigoSociolaboralPage.faq.q3.a') },
+    { q: t('arraigoSociolaboralPage.faq.q4.q'), a: t('arraigoSociolaboralPage.faq.q4.a') },
+  ];
+
+  const tocItems = [
+    { id: "what-is", label: t('arraigoSociolaboralPage.sidebar.toc.whatIs') },
+    { id: "benefits", label: t('arraigoSociolaboralPage.sidebar.toc.benefits') },
+    { id: "facts", label: t('arraigoSociolaboralPage.sidebar.toc.facts') },
+    { id: "eligibility", label: t('arraigoSociolaboralPage.sidebar.toc.eligibility') },
+    { id: "checklist", label: t('arraigoSociolaboralPage.sidebar.toc.checklist') },
+    { id: "after", label: t('arraigoSociolaboralPage.sidebar.toc.after') },
+    { id: "notes", label: t('arraigoSociolaboralPage.sidebar.toc.notes') },
+    { id: "comparison", label: t('arraigoSociolaboralPage.sidebar.toc.comparison') },
+    { id: "faq", label: t('arraigoSociolaboralPage.sidebar.toc.faq') },
+  ];
+
   return (
-    <div dir="rtl" className="bg-background">
+    <div dir={isRTL ? "rtl" : "ltr"} className="bg-background">
       {/* Hero Section */}
       <section className="relative pt-32 pb-32 lg:pt-48 lg:pb-40 overflow-hidden h-screen flex items-center">
         {/* Particle Background */}
@@ -77,8 +83,17 @@ export default function ArraigoSociolaboral() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
             >
-              إقامة <br />
-              <span className="text-accent inline-block mt-6">Arraigo Sociolaboral</span>
+              {isRTL ? (
+                <>
+                  إقامة <br />
+                  <span className="text-accent inline-block mt-6">Arraigo Sociolaboral</span>
+                </>
+              ) : (
+                <>
+                  <span className="text-accent inline-block">Arraigo Sociolaboral</span> <br />
+                  Residence
+                </>
+              )}
             </motion.h1>
             
             <motion.div 
@@ -123,19 +138,11 @@ export default function ArraigoSociolaboral() {
               {/* What is Arraigo Sociolaboral */}
               <ScrollReveal>
                 <div id="what-is">
-                  <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20">
-                    ما هي إقامة <span className="text-accent">Arraigo Sociolaboral</span>؟
-                  </h2>
-                  <div className="space-y-4 text-[15px] text-white/70 leading-relaxed">
-                    <p>
-                      إقامة Arraigo Sociolaboral هي أحد أنواع تسوية الأوضاع (Arraigo) في إسبانيا، وتُمنح للأشخاص المتواجدين داخل إسبانيا بشكل غير قانوني لمدة عامين بحد أدنى، بشرط إثبات الاندماج في المجتمع والحصول على عقد عمل.
-                    </p>
-                    <p>
-                      تهدف هذه الإقامة إلى منح فرصة قانونية للأشخاص الذين عاشوا في إسبانيا لفترة معينة، لبدء حياة مستقرة من خلال العمل بشكل رسمي.
-                    </p>
-                    <p>
-                      تُعد هذه الطريقة من أهم وأشهر طرق التسوية في إسبانيا، خاصة لمن لديهم فرصة عمل حقيقية.
-                    </p>
+                  <h2 className={`font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20 ${isRTL ? 'text-right' : 'text-left'}`} dangerouslySetInnerHTML={{ __html: t('arraigoSociolaboralPage.whatIs.title') }} />
+                  <div className={`space-y-4 text-[15px] text-white/70 leading-relaxed ${isRTL ? 'text-right' : 'text-left'}`}>
+                    <p>{t('arraigoSociolaboralPage.whatIs.intro1')}</p>
+                    <p>{t('arraigoSociolaboralPage.whatIs.intro2')}</p>
+                    <p>{t('arraigoSociolaboralPage.whatIs.intro3')}</p>
                   </div>
                 </div>
               </ScrollReveal>
@@ -143,29 +150,29 @@ export default function ArraigoSociolaboral() {
               {/* Benefits */}
               <ScrollReveal>
                 <div id="benefits">
-                  <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20">المميزات</h2>
+                  <h2 className={`font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20 ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSociolaboralPage.benefits.title')}</h2>
                   <div className="bg-card/50 backdrop-blur-sm rounded-xl p-5 border border-white/10">
-                    <h3 className="font-changa text-base font-bold text-white mb-3">تشمل المزايا:</h3>
+                    <h3 className={`font-changa text-base font-bold text-white mb-3 ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSociolaboralPage.benefits.intro')}</h3>
                     <ul className="space-y-2 text-sm text-white/70">
-                      <li className="flex items-start gap-2">
-                        <span className="text-accent mt-1">•</span>
-                        <span>إقامة قانونية في إسبانيا</span>
+                      <li className={`flex gap-2 items-start ${isRTL ? '' : 'flex-row'}`}>
+                        <span className={`text-accent mt-1 ${isRTL ? '' : 'order-first'}`}>•</span>
+                        <span className={isRTL ? 'text-right' : 'text-left'}>{t('arraigoSociolaboralPage.benefits.legal')}</span>
                       </li>
-                      <li className="flex items-start gap-2">
-                        <span className="text-accent mt-1">•</span>
-                        <span>تصريح عمل رسمي</span>
+                      <li className={`flex gap-2 items-start ${isRTL ? '' : 'flex-row'}`}>
+                        <span className={`text-accent mt-1 ${isRTL ? '' : 'order-first'}`}>•</span>
+                        <span className={isRTL ? 'text-right' : 'text-left'}>{t('arraigoSociolaboralPage.benefits.work')}</span>
                       </li>
-                      <li className="flex items-start gap-2">
-                        <span className="text-accent mt-1">•</span>
-                        <span>إمكانية التجديد لاحقًا</span>
+                      <li className={`flex gap-2 items-start ${isRTL ? '' : 'flex-row'}`}>
+                        <span className={`text-accent mt-1 ${isRTL ? '' : 'order-first'}`}>•</span>
+                        <span className={isRTL ? 'text-right' : 'text-left'}>{t('arraigoSociolaboralPage.benefits.renewal')}</span>
                       </li>
-                      <li className="flex items-start gap-2">
-                        <span className="text-accent mt-1">•</span>
-                        <span>بداية مسار الإقامة الدائمة</span>
+                      <li className={`flex gap-2 items-start ${isRTL ? '' : 'flex-row'}`}>
+                        <span className={`text-accent mt-1 ${isRTL ? '' : 'order-first'}`}>•</span>
+                        <span className={isRTL ? 'text-right' : 'text-left'}>{t('arraigoSociolaboralPage.benefits.permanent')}</span>
                       </li>
-                      <li className="flex items-start gap-2">
-                        <span className="text-accent mt-1">•</span>
-                        <span>فرصة لتسوية الوضع بدون مغادرة إسبانيا</span>
+                      <li className={`flex gap-2 items-start ${isRTL ? '' : 'flex-row'}`}>
+                        <span className={`text-accent mt-1 ${isRTL ? '' : 'order-first'}`}>•</span>
+                        <span className={isRTL ? 'text-right' : 'text-left'}>{t('arraigoSociolaboralPage.benefits.regularize')}</span>
                       </li>
                     </ul>
                   </div>
@@ -174,26 +181,24 @@ export default function ArraigoSociolaboral() {
 
               {/* Alert */}
               <div className="bg-accent/10 border border-accent/30 rounded-xl p-5">
-                <div className="flex items-center gap-2 mb-2">
+                <div className={`flex items-center gap-2 mb-2 ${isRTL ? '' : 'flex-row-reverse justify-end'}`}>
                   <AlertTriangle className="w-4 h-4 text-accent" />
-                  <span className="text-[10px] font-bold uppercase text-accent">تنبيه قانوني — 2026</span>
+                  <span className="text-[10px] font-bold uppercase text-accent">{t('arraigoSociolaboralPage.alert.title')}</span>
                 </div>
-                <p className="text-sm text-white/80 leading-relaxed">
-                  تُشدد السلطات الإسبانية على ضرورة تقديم عقد عمل حقيقي وقابل للتحقق، وأي تلاعب قد يؤدي إلى رفض الطلب أو مشاكل قانونية.
+                <p className={`text-sm text-white/80 leading-relaxed ${isRTL ? 'text-right' : 'text-left'}`}>
+                  {t('arraigoSociolaboralPage.alert.text')}
                 </p>
               </div>
 
               {/* Quick Facts */}
               <ScrollReveal>
                 <div id="facts">
-                  <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20">
-                    نظرة سريعة — <span className="text-accent">2026</span>
-                  </h2>
+                  <h2 className={`font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20 ${isRTL ? 'text-right' : 'text-left'}`} dangerouslySetInnerHTML={{ __html: t('arraigoSociolaboralPage.quickFacts.title') }} />
                   <div className="rounded-2xl border border-white/10 overflow-hidden">
                     {quickFacts.map((f, i) => (
                       <div key={i} className={`flex ${i < quickFacts.length - 1 ? "border-b border-white/10" : ""}`}>
-                        <div className="w-1/3 p-4 bg-card/80 backdrop-blur-sm text-white text-sm font-semibold">{f.label}</div>
-                        <div className="flex-1 p-4 text-sm text-white/70">{f.value}</div>
+                        <div className={`w-1/3 p-4 bg-card/80 backdrop-blur-sm text-white text-sm font-semibold ${isRTL ? 'text-right' : 'text-left'}`}>{f.label}</div>
+                        <div className={`flex-1 p-4 text-sm text-white/70 ${isRTL ? 'text-right' : 'text-left'}`}>{f.value}</div>
                       </div>
                     ))}
                   </div>
@@ -203,50 +208,48 @@ export default function ArraigoSociolaboral() {
               {/* Eligibility */}
               <ScrollReveal>
                 <div id="eligibility">
-                  <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20">
-                    شروط الأهلية — <span className="text-accent">تحديث 2026</span>
-                  </h2>
-                  <p className="text-[15px] text-white/70 leading-relaxed mb-6">للتأهل، يجب استيفاء 3 شروط أساسية:</p>
+                  <h2 className={`font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20 ${isRTL ? 'text-right' : 'text-left'}`} dangerouslySetInnerHTML={{ __html: t('arraigoSociolaboralPage.eligibility.title') }} />
+                  <p className={`text-[15px] text-white/70 leading-relaxed mb-6 ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSociolaboralPage.eligibility.intro')}</p>
                   
                   <div className="space-y-6">
                     <div className="bg-card/50 backdrop-blur-sm border border-white/10 rounded-2xl p-6 border-t-4 border-t-accent">
-                      <h3 className="font-changa text-base font-bold text-white mb-3">1. الإقامة داخل إسبانيا</h3>
+                      <h3 className={`font-changa text-base font-bold text-white mb-3 ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSociolaboralPage.eligibility.residence.title')}</h3>
                       <ul className="space-y-2 text-sm text-white/70">
-                        <li className="flex items-start gap-2">
-                          <span className="text-accent mt-1">•</span>
-                          <span>إثبات التواجد داخل إسبانيا لمدة لا تقل عن سنتين</span>
+                        <li className={`flex gap-2 items-start ${isRTL ? '' : 'flex-row'}`}>
+                          <span className={`text-accent mt-1 ${isRTL ? '' : 'order-first'}`}>•</span>
+                          <span className={isRTL ? 'text-right' : 'text-left'}>{t('arraigoSociolaboralPage.eligibility.residence.proof')}</span>
                         </li>
-                        <li className="flex items-start gap-2">
-                          <span className="text-accent mt-1">•</span>
-                          <span>إثبات الاستمرارية (Empadronamiento، تحويلات، فواتير...)</span>
+                        <li className={`flex gap-2 items-start ${isRTL ? '' : 'flex-row'}`}>
+                          <span className={`text-accent mt-1 ${isRTL ? '' : 'order-first'}`}>•</span>
+                          <span className={isRTL ? 'text-right' : 'text-left'}>{t('arraigoSociolaboralPage.eligibility.residence.continuity')}</span>
                         </li>
                       </ul>
                     </div>
 
                     <div className="bg-card/50 backdrop-blur-sm border border-white/10 rounded-2xl p-6 border-t-4 border-t-white/30">
-                      <h3 className="font-changa text-base font-bold text-white mb-3">2. عقد العمل</h3>
+                      <h3 className={`font-changa text-base font-bold text-white mb-3 ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSociolaboralPage.eligibility.contract.title')}</h3>
                       <ul className="space-y-2 text-sm text-white/70">
-                        <li className="flex items-start gap-2">
-                          <span className="text-accent mt-1">•</span>
-                          <span>عقد عمل قانوني</span>
+                        <li className={`flex gap-2 items-start ${isRTL ? '' : 'flex-row'}`}>
+                          <span className={`text-accent mt-1 ${isRTL ? '' : 'order-first'}`}>•</span>
+                          <span className={isRTL ? 'text-right' : 'text-left'}>{t('arraigoSociolaboralPage.eligibility.contract.legal')}</span>
                         </li>
-                        <li className="flex items-start gap-2">
-                          <span className="text-accent mt-1">•</span>
-                          <span>يجب أن يكون عقداً غير محدد المدة، بحد أدنى للأجور</span>
+                        <li className={`flex gap-2 items-start ${isRTL ? '' : 'flex-row'}`}>
+                          <span className={`text-accent mt-1 ${isRTL ? '' : 'order-first'}`}>•</span>
+                          <span className={isRTL ? 'text-right' : 'text-left'}>{t('arraigoSociolaboralPage.eligibility.contract.requirements')}</span>
                         </li>
                       </ul>
                     </div>
 
                     <div className="bg-card/50 backdrop-blur-sm border border-white/10 rounded-2xl p-6 border-t-4 border-t-accent">
-                      <h3 className="font-changa text-base font-bold text-white mb-3">3. السجل الجنائي</h3>
+                      <h3 className={`font-changa text-base font-bold text-white mb-3 ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSociolaboralPage.eligibility.criminal.title')}</h3>
                       <ul className="space-y-2 text-sm text-white/70">
-                        <li className="flex items-start gap-2">
-                          <span className="text-accent mt-1">•</span>
-                          <span>سجل جنائي نظيف داخل إسبانيا وخارجها</span>
+                        <li className={`flex gap-2 items-start ${isRTL ? '' : 'flex-row'}`}>
+                          <span className={`text-accent mt-1 ${isRTL ? '' : 'order-first'}`}>•</span>
+                          <span className={isRTL ? 'text-right' : 'text-left'}>{t('arraigoSociolaboralPage.eligibility.criminal.clean')}</span>
                         </li>
-                        <li className="flex items-start gap-2">
-                          <span className="text-accent mt-1">•</span>
-                          <span>عدم وجود أمر ترحيل نشط</span>
+                        <li className={`flex gap-2 items-start ${isRTL ? '' : 'flex-row'}`}>
+                          <span className={`text-accent mt-1 ${isRTL ? '' : 'order-first'}`}>•</span>
+                          <span className={isRTL ? 'text-right' : 'text-left'}>{t('arraigoSociolaboralPage.eligibility.criminal.noDeportation')}</span>
                         </li>
                       </ul>
                     </div>
@@ -257,16 +260,16 @@ export default function ArraigoSociolaboral() {
               {/* Steps */}
               <ScrollReveal>
                 <div id="checklist">
-                  <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20">خطوات التقديم</h2>
+                  <h2 className={`font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20 ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSociolaboralPage.steps.title')}</h2>
                   <div className="space-y-4">
                     {steps.map((step, i) => (
-                      <div key={i} className="flex gap-4 items-start">
+                      <div key={i} className={`flex gap-4 items-start ${isRTL ? '' : 'flex-row'}`}>
                         <div className="w-9 h-9 rounded-full bg-accent text-white flex items-center justify-center text-sm font-bold flex-shrink-0 mt-0.5">
                           {i + 1}
                         </div>
                         <div>
-                          <strong className="text-white text-[15px] block mb-1">{step.title}</strong>
-                          <span className="text-sm text-white/70 leading-relaxed">{step.desc}</span>
+                          <strong className={`text-white text-[15px] block mb-1 ${isRTL ? 'text-right' : 'text-left'}`}>{step.title}</strong>
+                          <span className={`text-sm text-white/70 leading-relaxed ${isRTL ? 'text-right' : 'text-left'}`}>{step.desc}</span>
                         </div>
                       </div>
                     ))}
@@ -277,23 +280,21 @@ export default function ArraigoSociolaboral() {
               {/* After Getting Residency */}
               <ScrollReveal>
                 <div id="after">
-                  <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20">
-                    بعد الحصول على <span className="text-accent">الإقامة</span>
-                  </h2>
+                  <h2 className={`font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20 ${isRTL ? 'text-right' : 'text-left'}`} dangerouslySetInnerHTML={{ __html: t('arraigoSociolaboralPage.after.title') }} />
                   <div className="bg-card/50 backdrop-blur-sm rounded-2xl p-6 border border-white/10">
-                    <h3 className="font-changa text-base font-bold text-white mb-4">بعد سنة:</h3>
+                    <h3 className={`font-changa text-base font-bold text-white mb-4 ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSociolaboralPage.after.subtitle')}</h3>
                     <ul className="space-y-3 text-sm text-white/70">
-                      <li className="flex items-start gap-3">
+                      <li className={`flex gap-3 items-start ${isRTL ? '' : 'flex-row'}`}>
                         <span className="text-accent text-lg flex-shrink-0">✓</span>
-                        <span>يمكن تحويل الإقامة إلى إقامة عمل عادية</span>
+                        <span className={isRTL ? 'text-right' : 'text-left'}>{t('arraigoSociolaboralPage.after.convert')}</span>
                       </li>
-                      <li className="flex items-start gap-3">
+                      <li className={`flex gap-3 items-start ${isRTL ? '' : 'flex-row'}`}>
                         <span className="text-accent text-lg flex-shrink-0">✓</span>
-                        <span>الاستمرار في العمل بشكل قانوني</span>
+                        <span className={isRTL ? 'text-right' : 'text-left'}>{t('arraigoSociolaboralPage.after.continue')}</span>
                       </li>
-                      <li className="flex items-start gap-3">
+                      <li className={`flex gap-3 items-start ${isRTL ? '' : 'flex-row'}`}>
                         <span className="text-accent text-lg flex-shrink-0">✓</span>
-                        <span>احتساب السنة ضمن الإقامة الدائمة</span>
+                        <span className={isRTL ? 'text-right' : 'text-left'}>{t('arraigoSociolaboralPage.after.count')}</span>
                       </li>
                     </ul>
                   </div>
@@ -303,19 +304,19 @@ export default function ArraigoSociolaboral() {
               {/* Important Notes */}
               <ScrollReveal>
                 <div id="notes">
-                  <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20">ملاحظات مهمة</h2>
+                  <h2 className={`font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20 ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSociolaboralPage.notes.title')}</h2>
                   <div className="space-y-3">
                     <div className="flex items-start gap-3 p-4 bg-card/30 rounded-xl border border-white/10">
                       <span className="text-accent text-lg flex-shrink-0">•</span>
-                      <p className="text-sm text-white/70">لا يمكن التقديم من خارج إسبانيا</p>
+                      <p className={`text-sm text-white/70 ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSociolaboralPage.notes.outside')}</p>
                     </div>
                     <div className="flex items-start gap-3 p-4 bg-card/30 rounded-xl border border-white/10">
                       <span className="text-accent text-lg flex-shrink-0">•</span>
-                      <p className="text-sm text-white/70">العقد الوهمي = رفض مباشر</p>
+                      <p className={`text-sm text-white/70 ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSociolaboralPage.notes.fake')}</p>
                     </div>
                     <div className="flex items-start gap-3 p-4 bg-card/30 rounded-xl border border-white/10">
                       <span className="text-accent text-lg flex-shrink-0">•</span>
-                      <p className="text-sm text-white/70">الإقامة تبدأ من تاريخ الموافقة</p>
+                      <p className={`text-sm text-white/70 ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSociolaboralPage.notes.start')}</p>
                     </div>
                   </div>
                 </div>
@@ -324,21 +325,19 @@ export default function ArraigoSociolaboral() {
               {/* Comparison */}
               <ScrollReveal>
                 <div id="comparison">
-                  <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20">
-                    الفرق بينها وبين أنواع <span className="text-accent">Arraigo</span> الأخرى
-                  </h2>
+                  <h2 className={`font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20 ${isRTL ? 'text-right' : 'text-left'}`} dangerouslySetInnerHTML={{ __html: t('arraigoSociolaboralPage.comparison.title') }} />
                   <div className="space-y-3">
                     <div className="bg-card/50 backdrop-blur-sm border border-white/10 rounded-xl p-5 bg-accent/10">
-                      <h4 className="font-changa text-sm font-bold text-white mb-2">Arraigo Sociolaboral</h4>
-                      <p className="text-sm text-white/70">يعتمد على عقد عمل</p>
+                      <h4 className={`font-changa text-sm font-bold text-white mb-2 ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSociolaboralPage.comparison.sociolaboral.title')}</h4>
+                      <p className={`text-sm text-white/70 ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSociolaboralPage.comparison.sociolaboral.desc')}</p>
                     </div>
                     <div className="bg-card/50 backdrop-blur-sm border border-white/10 rounded-xl p-5">
-                      <h4 className="font-changa text-sm font-bold text-white mb-2">Arraigo Social</h4>
-                      <p className="text-sm text-white/70">يعتمد على روابط اجتماعية + عقد</p>
+                      <h4 className={`font-changa text-sm font-bold text-white mb-2 ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSociolaboralPage.comparison.social.title')}</h4>
+                      <p className={`text-sm text-white/70 ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSociolaboralPage.comparison.social.desc')}</p>
                     </div>
                     <div className="bg-card/50 backdrop-blur-sm border border-white/10 rounded-xl p-5">
-                      <h4 className="font-changa text-sm font-bold text-white mb-2">Arraigo Familiar</h4>
-                      <p className="text-sm text-white/70">يعتمد على وجود أقارب إسبان</p>
+                      <h4 className={`font-changa text-sm font-bold text-white mb-2 ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSociolaboralPage.comparison.familiar.title')}</h4>
+                      <p className={`text-sm text-white/70 ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSociolaboralPage.comparison.familiar.desc')}</p>
                     </div>
                   </div>
                 </div>
@@ -347,15 +346,15 @@ export default function ArraigoSociolaboral() {
               {/* FAQ */}
               <ScrollReveal>
                 <div id="faq">
-                  <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20">الأسئلة الشائعة</h2>
+                  <h2 className={`font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20 ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSociolaboralPage.faq.title')}</h2>
                   <div className="space-y-0">
                     {faqs.map((f, i) => (
                       <div key={i} className="border-b border-white/10 py-5">
-                        <div className="flex items-start gap-3 mb-2">
-                          <div className="w-7 h-7 rounded-full bg-accent/10 text-accent flex items-center justify-center text-xs font-bold flex-shrink-0">؟</div>
-                          <h3 className="font-changa text-base font-bold text-white">{f.q}</h3>
+                        <div className={`flex gap-3 mb-2 items-start ${isRTL ? '' : 'flex-row'}`}>
+                          <div className="w-7 h-7 rounded-full bg-accent/10 text-accent flex items-center justify-center text-xs font-bold flex-shrink-0">{isRTL ? '؟' : '?'}</div>
+                          <h3 className={`font-changa text-base font-bold text-white ${isRTL ? 'text-right' : 'text-left'}`}>{f.q}</h3>
                         </div>
-                        <p className="text-sm text-white/70 leading-relaxed pr-10">{f.a}</p>
+                        <p className={`text-sm text-white/70 leading-relaxed ${isRTL ? 'pr-10 text-right' : 'pl-10 text-left'}`}>{f.a}</p>
                       </div>
                     ))}
                   </div>
@@ -368,25 +367,25 @@ export default function ArraigoSociolaboral() {
               {/* CTA Card */}
               <div className="glass-card rounded-3xl p-8 shadow-2xl relative overflow-hidden border border-accent/20">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-accent/20 rounded-full blur-2xl flex-shrink-0 pointer-events-none" />
-                <h3 className="font-changa text-base font-bold text-white mb-3 pb-3 border-b border-white/10">احجز استشارتك</h3>
-                <p className="text-sm text-white/60 leading-relaxed mb-5">فريقنا جاهز لمراجعة ملفك وتحديد فرص نجاحك مجاناً.</p>
-                <Link to="/contact" className="block w-full text-center py-3 bg-accent text-white text-sm font-semibold rounded-xl hover:bg-accent/90 transition mb-2">
-                  استشارة مجانية ←
+                <h3 className={`font-changa text-base font-bold text-white mb-3 pb-3 border-b border-white/10 ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSociolaboralPage.sidebar.cta.title')}</h3>
+                <p className={`text-sm text-white/60 leading-relaxed mb-5 ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSociolaboralPage.sidebar.cta.desc')}</p>
+                <Link to={`/${lang}/contact`} className="block w-full text-center py-3 bg-accent text-white text-sm font-semibold rounded-xl hover:bg-accent/90 transition mb-2">
+                  {t('arraigoSociolaboralPage.sidebar.cta.button')}
                 </Link>
                 <a href="https://wa.me/34604811874" target="_blank" rel="noopener noreferrer" className="block w-full text-center py-3 bg-white/10 border border-white/20 text-white text-sm font-semibold rounded-xl hover:bg-white/15 transition">
-                  واتساب مباشر
+                  {t('arraigoSociolaboralPage.sidebar.cta.whatsapp')}
                 </a>
               </div>
 
               {/* TOC */}
               <div className="glass-card rounded-2xl p-6 border border-white/10">
-                <h3 className="font-changa text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent">محتويات الصفحة</h3>
+                <h3 className={`font-changa text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSociolaboralPage.sidebar.toc.title')}</h3>
                 <ul className="space-y-1">
                   {tocItems.map((item) => (
                     <li key={item.id}>
-                      <a href={`#${item.id}`} className="flex items-center gap-2.5 px-3 py-2 text-xs text-white/60 hover:text-accent hover:bg-accent/5 rounded-lg transition">
+                      <a href={`#${item.id}`} className={`flex items-center gap-2.5 px-3 py-2 text-xs text-white/60 hover:text-accent hover:bg-accent/5 rounded-lg transition ${isRTL ? '' : 'flex-row'}`}>
                         <span className="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" />
-                        {item.label}
+                        <span className={isRTL ? 'text-right' : 'text-left'}>{item.label}</span>
                       </a>
                     </li>
                   ))}
@@ -395,15 +394,15 @@ export default function ArraigoSociolaboral() {
 
               {/* Contact Mini */}
               <div className="glass-card rounded-2xl p-6 border border-white/10">
-                <h3 className="font-changa text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent">تواصل معنا</h3>
+                <h3 className={`font-changa text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSociolaboralPage.sidebar.contact.title')}</h3>
                 <div className="space-y-3">
                   <div>
-                    <div className="text-[9px] font-bold uppercase text-accent mb-1">Whatsapp</div>
-                    <div className="text-xs font-semibold text-white text-right" dir="ltr">+34 604 811 874</div>
+                    <div className={`text-[9px] font-bold uppercase text-accent mb-1 ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSociolaboralPage.sidebar.contact.whatsapp')}</div>
+                    <div className={`text-xs font-semibold text-white ${isRTL ? 'text-right' : 'text-left'}`} dir="ltr">+34 604 811 874</div>
                   </div>
                   <div>
-                    <div className="text-[9px] font-bold uppercase text-accent mb-1">Email</div>
-                    <div className="text-[11px] font-semibold text-white text-right" dir="ltr">Info.crossworldspain@gmail.com</div>
+                    <div className={`text-[9px] font-bold uppercase text-accent mb-1 ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSociolaboralPage.sidebar.contact.email')}</div>
+                    <div className={`text-[11px] font-semibold text-white ${isRTL ? 'text-right' : 'text-left'}`} dir="ltr">Info.crossworldspain@gmail.com</div>
                   </div>
                 </div>
               </div>
@@ -412,7 +411,11 @@ export default function ArraigoSociolaboral() {
         </div>
       </section>
 
-      <CTAStrip title="جاهز للبدء؟ نحن هنا" highlight="لمساعدتك" />
+      <CTAStrip 
+        title={t('arraigoSociolaboralPage.cta.title')} 
+        highlight={t('arraigoSociolaboralPage.cta.highlight')}
+        buttonText={t('cta.button')}
+      />
     </div>
   );
 }

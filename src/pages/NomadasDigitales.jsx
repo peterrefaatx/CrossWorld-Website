@@ -55,12 +55,12 @@ const Sidebar = memo(() => {
       <h3 className="font-changa text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent">{t('digitalNomad.sidebar.contact.title')}</h3>
       <div className="space-y-3">
         <div>
-          <div className="text-[9px] font-bold uppercase text-accent mb-1">{t('digitalNomad.sidebar.contact.whatsapp')}</div>
-          <div className="text-xs font-semibold text-white text-right" dir="ltr">+34 604 811 874</div>
+          <div className={`text-[9px] font-bold uppercase text-accent mb-1 ${isRTL ? 'text-right' : 'text-left'}`}>{t('digitalNomad.sidebar.contact.whatsapp')}</div>
+          <div className={`text-xs font-semibold text-white ${isRTL ? 'text-right' : 'text-left'}`} dir="ltr">+34 604 811 874</div>
         </div>
         <div>
-          <div className="text-[9px] font-bold uppercase text-accent mb-1">{t('digitalNomad.sidebar.contact.email')}</div>
-          <div className="text-[11px] font-semibold text-white text-right" dir="ltr">Info.crossworldspain@gmail.com</div>
+          <div className={`text-[9px] font-bold uppercase text-accent mb-1 ${isRTL ? 'text-right' : 'text-left'}`}>{t('digitalNomad.sidebar.contact.email')}</div>
+          <div className={`text-[11px] font-semibold text-white ${isRTL ? 'text-right' : 'text-left'}`} dir="ltr">Info.crossworldspain@gmail.com</div>
         </div>
       </div>
     </div>

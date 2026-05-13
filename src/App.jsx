@@ -1,7 +1,7 @@
 import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes, Navigate, useParams, useNavigate } from 'react-router-dom';
 import { Suspense, lazy, useEffect } from 'react';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
@@ -55,8 +55,33 @@ const RouteLoader = () => {
   );
 };
 
+// Language wrapper component that syncs URL with i18n
+const LanguageWrapper = ({ children }) => {
+  const { lang } = useParams();
+  const { i18n } = useTranslation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    // Validate language parameter
+    const validLangs = ['ar', 'en'];
+    if (lang && validLangs.includes(lang)) {
+      if (i18n.language !== lang) {
+        i18n.changeLanguage(lang);
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        document.documentElement.lang = lang;
+      }
+    } else if (lang && !validLangs.includes(lang)) {
+      // Invalid language, redirect to default
+      navigate('/ar', { replace: true });
+    }
+  }, [lang, i18n, navigate]);
+
+  return children;
+};
+
 const AuthenticatedApp = () => {
   const { isLoadingAuth } = useAuth();
+  const { i18n } = useTranslation();
 
   // Show loading spinner while checking auth
   if (isLoadingAuth) {
@@ -69,19 +94,24 @@ const AuthenticatedApp = () => {
       <ScrollToTop />
       <NavbarFriendlySuspense fallback={<RouteLoader />}>
         <Routes>
-          <Route element={<Layout />}>
-            <Route path="/" element={<Home />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/nomadas-digitales" element={<NomadasDigitales />} />
-            <Route path="/non-lucrativa" element={<NonLucrativa />} />
-            <Route path="/arraigo-sociolaboral" element={<ArraigoSociolaboral />} />
-            <Route path="/arraigo-socioformativo" element={<ArraigoSocioformativo />} />
-            <Route path="/arraigo-segunda-oportunidad" element={<ArraigoSegundaOportunidad />} />
-            <Route path="/regularizacion-excepcional" element={<RegularizacionExcepcional />} />
-            <Route path="/article/:id" element={<Article />} />
-            <Route path="*" element={<PageNotFound />} />
+          {/* Redirect root to default language */}
+          <Route path="/" element={<Navigate to={`/${i18n.language || 'ar'}`} replace />} />
+          
+          {/* Language-prefixed routes */}
+          <Route path="/:lang" element={<LanguageWrapper><Layout /></LanguageWrapper>}>
+            <Route index element={<Home />} />
+            <Route path="about" element={<About />} />
+            <Route path="contact" element={<Contact />} />
+            <Route path="nomadas-digitales" element={<NomadasDigitales />} />
+            <Route path="non-lucrativa" element={<NonLucrativa />} />
+            <Route path="arraigo-sociolaboral" element={<ArraigoSociolaboral />} />
+            <Route path="arraigo-socioformativo" element={<ArraigoSocioformativo />} />
+            <Route path="arraigo-segunda-oportunidad" element={<ArraigoSegundaOportunidad />} />
+            <Route path="regularizacion-excepcional" element={<RegularizacionExcepcional />} />
+            <Route path="article/:id" element={<Article />} />
           </Route>
+
+          {/* Admin routes (no language prefix) */}
           <Route path="/admin/login" element={<Login />} />
           <Route path="/admin" element={<ProtectedRoute><AdminLayout /></ProtectedRoute>}>
             <Route index element={<Dashboard />} />
@@ -90,6 +120,9 @@ const AuthenticatedApp = () => {
             <Route path="submissions" element={<Submissions />} />
             <Route path="settings" element={<AdminSettings />} />
           </Route>
+
+          {/* 404 for unmatched routes */}
+          <Route path="*" element={<PageNotFound />} />
         </Routes>
       </NavbarFriendlySuspense>
     </>
