@@ -45,11 +45,13 @@ const NavbarFriendlySuspense = ({ children, fallback }) => {
 
 // Simple loading component for route transitions
 const RouteLoader = () => {
+  const { t } = useTranslation();
+  
   return (
     <div className="fixed inset-0 flex items-center justify-center bg-background z-30">
       <div className="flex flex-col items-center gap-3">
         <div className="w-8 h-8 border-4 border-accent/20 border-t-accent rounded-full animate-spin"></div>
-        <p className="text-sm text-muted-foreground animate-pulse">جاري التحميل...</p>
+        <p className="text-sm text-muted-foreground animate-pulse">{t('common.loading')}</p>
       </div>
     </div>
   );
