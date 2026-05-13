@@ -158,7 +158,7 @@ function HeroSection() {
 
             {/* Fast CTA Buttons */}
             <motion.div
-              className="flex flex-col-reverse sm:flex-row items-center justify-center gap-6 mb-16 isolate"
+              className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-center gap-4 mb-16 isolate w-full sm:w-auto"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1.1, duration: 0.5 }}
@@ -170,10 +170,11 @@ function HeroSection() {
                   y: -2
                 }}
                 whileTap={{ scale: 0.98 }}
+                className="w-full sm:w-auto"
               >
                 <Link
                   to={`/${lang}/contact`}
-                  className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-lg font-bold text-white bg-gradient-to-r from-accent via-orange-600 to-accent bg-[length:200%_100%] bg-[position:0%_0] rounded-xl shadow-glow hover:shadow-glow-hover transition-all duration-200 hover:bg-[position:100%_0] overflow-hidden isolate"
+                  className="group relative w-full inline-flex items-center justify-center gap-3 px-8 py-4 text-lg font-bold text-white bg-gradient-to-r from-accent via-orange-600 to-accent bg-[length:200%_100%] bg-[position:0%_0] rounded-xl shadow-glow hover:shadow-glow-hover transition-all duration-200 hover:bg-[position:100%_0] overflow-hidden isolate"
                 >
                   <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-500" />
                   <span className="relative flex items-center gap-2">
