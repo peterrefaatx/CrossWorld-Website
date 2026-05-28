@@ -4,7 +4,8 @@ import articles from "@/data/articles";
 import { useTranslation } from 'react-i18next';
 
 function NewsSection() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const currentLang = i18n.language || 'ar';
   
   // Memoize articles transformation - only first 6 for performance
   const articlesData = useMemo(() => 
@@ -12,10 +13,10 @@ function NewsSection() {
       id: article.id.toString(),
       title: article.title,
       description: article.content.substring(0, 120) + "...", // Reduced to 120 chars
-      href: `/article/${article.id}`,
+      href: `/${currentLang}/article/${article.id}`,
       image: article.image,
       date: article.created_at,
-    })), []
+    })), [currentLang]
   );
 
   return (

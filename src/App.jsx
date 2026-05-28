@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
 import { BrowserRouter as Router, Route, Routes, Navigate, useParams, useNavigate } from 'react-router-dom';
-import { Suspense, lazy, useEffect } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import { ThemeProvider } from '@/lib/ThemeContext';
@@ -46,13 +46,23 @@ const NavbarFriendlySuspense = ({ children, fallback }) => {
 // Simple loading component for route transitions
 const RouteLoader = () => {
   const { t } = useTranslation();
-  
+  const [showSpinner, setShowSpinner] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowSpinner(true);
+    }, 400); // Delay spinner by 400ms to prevent duplicate/flashing loaders on fast operations or initial load
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <div className="fixed inset-0 flex items-center justify-center bg-background z-30">
-      <div className="flex flex-col items-center gap-3">
-        <div className="w-8 h-8 border-4 border-accent/20 border-t-accent rounded-full animate-spin"></div>
-        <p className="text-sm text-muted-foreground animate-pulse">{t('common.loading')}</p>
-      </div>
+      {showSpinner && (
+        <div className="flex flex-col items-center gap-3">
+          <div className="w-8 h-8 border-4 border-accent/20 border-t-accent rounded-full animate-spin"></div>
+          <p className="text-sm text-muted-foreground animate-pulse">{t('common.loading')}</p>
+        </div>
+      )}
     </div>
   );
 };

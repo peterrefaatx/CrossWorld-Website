@@ -40,7 +40,7 @@ const CarouselItemMemo = memo(({ item, isRTL, t }) => (
           fetchpriority="high"
           style={{ display: 'block' }}
         />
-        <div className="absolute inset-0 h-full bg-gradient-to-t from-black/90 via-black/50 to-transparent pointer-events-none" />
+        <div className="absolute -inset-px bg-gradient-to-t from-black/90 via-black/50 to-transparent pointer-events-none" />
         <div className={`absolute inset-x-0 bottom-0 flex flex-col p-6 text-white md:p-8 ${isRTL ? 'items-end' : 'items-start'}`}>
           <div className={`mb-2 text-xl font-bold md:mb-3 font-changa w-full ${isRTL ? 'text-right' : 'text-left'}`}>
             {item.title}

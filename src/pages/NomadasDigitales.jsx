@@ -10,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 const Sidebar = memo(() => {
   const { t, i18n } = useTranslation();
   const isRTL = i18n.language === 'ar';
+  const currentLang = i18n.language || 'ar';
   
   const tocItems = [
     { id: "what-is", label: t('digitalNomad.sidebar.toc.whatIs') },
@@ -27,7 +28,7 @@ const Sidebar = memo(() => {
       <div className="absolute top-0 right-0 w-32 h-32 bg-accent/20 rounded-full blur-2xl flex-shrink-0 pointer-events-none" />
       <h3 className="font-changa text-base font-bold text-white mb-3 pb-3 border-b border-white/10">{t('digitalNomad.sidebar.cta.title')}</h3>
       <p className="text-sm text-white/60 leading-relaxed mb-5">{t('digitalNomad.sidebar.cta.desc')}</p>
-      <Link to="/contact" className="block w-full text-center py-3 bg-accent text-white text-sm font-semibold rounded-xl hover:bg-accent/90 transition mb-2">
+      <Link to={`/${currentLang}/contact`} className="block w-full text-center py-3 bg-accent text-white text-sm font-semibold rounded-xl hover:bg-accent/90 transition mb-2">
         {t('digitalNomad.sidebar.cta.button')}
       </Link>
       <a href="https://wa.me/34604811874" target="_blank" rel="noopener noreferrer" className="block w-full text-center py-3 bg-white/10 border border-white/20 text-white text-sm font-semibold rounded-xl hover:bg-white/15 transition">

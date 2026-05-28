@@ -5,7 +5,8 @@ import { motion } from "framer-motion";
 import articles from "@/data/articles";
 
 export default function Article() {
-  const { id } = useParams();
+  const { id, lang } = useParams();
+  const currentLang = lang || 'ar';
   const [article, setArticle] = useState(null);
 
   useEffect(() => {
@@ -49,7 +50,7 @@ export default function Article() {
       <div className="min-h-screen flex items-center justify-center" dir="rtl">
         <div className="text-center">
           <h1 className="text-2xl font-bold text-gray-800 mb-4">المقال غير موجود</h1>
-          <Link to="/" className="text-accent hover:underline">العودة للرئيسية</Link>
+          <Link to={`/${currentLang}`} className="text-accent hover:underline">العودة للرئيسية</Link>
         </div>
       </div>
     );
@@ -60,7 +61,7 @@ export default function Article() {
       {/* Header */}
       <div className="bg-gradient-to-b from-secondary/50 to-transparent pt-32 pb-12">
         <div className="max-w-[90%] mx-auto px-6 lg:px-12">
-          <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-accent transition mb-8">
+          <Link to={`/${currentLang}`} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-accent transition mb-8">
             <ArrowRight className="w-4 h-4" />
             العودة للرئيسية
           </Link>
@@ -139,7 +140,7 @@ export default function Article() {
               <div className="absolute top-0 right-0 w-32 h-32 bg-accent/20 rounded-full blur-2xl flex-shrink-0 pointer-events-none" />
               <h3 className="font-changa text-base font-bold text-white mb-3 pb-3 border-b border-white/10">احجز استشارتك</h3>
               <p className="text-sm text-white/60 leading-relaxed mb-5">فريقنا جاهز لمراجعة ملفك وتحديد فرص نجاحك مجاناً.</p>
-              <Link to="/contact" className="block w-full text-center py-3 bg-accent text-white text-sm font-semibold rounded-xl hover:bg-accent/90 transition mb-2">
+              <Link to={`/${currentLang}/contact`} className="block w-full text-center py-3 bg-accent text-white text-sm font-semibold rounded-xl hover:bg-accent/90 transition mb-2">
                 استشارة مجانية ←
               </Link>
               <a href="https://wa.me/34604811874" target="_blank" rel="noopener noreferrer" className="block w-full text-center py-3 bg-white/10 border border-white/20 text-white text-sm font-semibold rounded-xl hover:bg-white/15 transition">
@@ -167,7 +168,7 @@ export default function Article() {
         {/* Back to home */}
         <div className="mt-16 text-center">
           <Link
-            to="/"
+            to={`/${currentLang}`}
             className="inline-flex items-center gap-2 px-8 py-4 bg-accent text-white font-bold rounded-full hover:bg-accent/90 transition-all shadow-lg hover:shadow-xl"
           >
             <ArrowRight className="w-5 h-5" />

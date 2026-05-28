@@ -218,7 +218,7 @@ function Navbar() {
 
               {/* Desktop Nav - Centered */}
               <div className="hidden lg:flex flex-1 justify-center">
-                <ul className="flex items-center gap-2">
+                <ul className="flex items-center gap-1">
                   {navLinks.map((link, index) =>
                     link.megaMenu ? (
                       <motion.li
@@ -232,7 +232,7 @@ function Navbar() {
                         {/* Services toggle button */}
                         <button
                           onClick={toggleDropdown}
-                          className={`flex items-center gap-1.5 px-5 py-2.5 text-sm font-semibold rounded-lg transition-all duration-300 ${
+                          className={`flex items-center gap-1.5 px-3.5 py-2.5 text-sm font-semibold rounded-lg transition-all duration-300 whitespace-nowrap ${
                             dropdownOpen
                               ? "text-accent bg-accent/10"
                               : "text-foreground hover:text-accent hover:bg-accent/5"
@@ -304,7 +304,7 @@ function Navbar() {
                         <Link
                           to={link.path}
                           onClick={handleLinkClick}
-                          className={`px-5 py-2.5 text-sm font-semibold rounded-lg transition-all duration-300 block ${
+                          className={`px-3.5 py-2.5 text-sm font-semibold rounded-lg transition-all duration-300 block whitespace-nowrap ${
                             location.pathname === link.path
                               ? "text-accent"
                               : "text-foreground hover:text-accent"

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, Suspense } from "react";
 import { Outlet, Link, useLocation } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
 import {
@@ -103,7 +103,13 @@ export default function AdminLayout() {
 
         {/* Page content */}
         <main className="flex-1 p-6 lg:p-8 max-w-6xl w-full mx-auto">
-          <Outlet />
+          <Suspense fallback={
+            <div className="w-full min-h-[50vh] flex flex-col items-center justify-center bg-transparent">
+              <div className="w-8 h-8 border-4 border-[#e67e22]/20 border-t-[#e67e22] rounded-full animate-spin"></div>
+            </div>
+          }>
+            <Outlet />
+          </Suspense>
         </main>
       </div>
     </div>
