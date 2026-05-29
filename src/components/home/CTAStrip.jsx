@@ -27,7 +27,7 @@ function CTAStrip({ title, highlight, buttonText }) {
           <div className="max-w-2xl relative z-10">
             <AnimatedH2 
               variant="zoom-blur"
-              className="font-changa text-2xl lg:text-4xl font-bold text-foreground dark:text-white mb-4 leading-tight drop-shadow-[0_2px_8px_rgba(255,255,255,0.8)] dark:drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
+              className="font-heading text-2xl lg:text-4xl font-bold text-foreground dark:text-white mb-4 leading-tight drop-shadow-[0_2px_8px_rgba(255,255,255,0.8)] dark:drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
             >
               {finalTitle}{" "}
               <span className="text-accent">{finalHighlight}</span>

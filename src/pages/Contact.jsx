@@ -22,7 +22,7 @@ const ContactInfo = memo(() => {
   <ScrollReveal>
     <div className="space-y-8">
       <div>
-        <h2 className="font-changa text-2xl font-bold text-white mb-6">
+        <h2 className="font-heading text-2xl font-bold text-white mb-6">
           {t('contact.info.title')}
         </h2>
         <div className="space-y-6">
@@ -50,7 +50,7 @@ const ContactInfo = memo(() => {
       </div>
 
       <div className="pt-8 border-t border-white/10">
-        <h3 className="font-changa text-lg font-bold text-white mb-4">
+        <h3 className="font-heading text-lg font-bold text-white mb-4">
           {t('contact.hours.title')}
         </h3>
         <div className="space-y-2 text-sm">
@@ -203,7 +203,7 @@ function Contact() {
             className="max-w-4xl"
           >
             <motion.h1 
-              className="font-changa text-6xl lg:text-7xl xl:text-8xl font-extrabold text-white leading-[1.1] mb-8 drop-shadow-lg"
+              className="font-heading text-6xl lg:text-7xl xl:text-8xl font-extrabold text-white leading-[1.1] mb-8 drop-shadow-lg"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
@@ -238,7 +238,7 @@ function Contact() {
             <div className="lg:col-span-3 lg:order-1">
               <ScrollReveal delay={0.2}>
                 <div className="glass-card rounded-2xl border border-white/10 p-8 lg:p-10">
-                  <h2 className="font-changa text-2xl font-bold text-white mb-2">
+                  <h2 className="font-heading text-2xl font-bold text-white mb-2">
                     {t('contact.form.title')}
                   </h2>
                   <p className="text-white/70 mb-8">

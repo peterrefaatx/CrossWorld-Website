@@ -109,7 +109,7 @@ function SlideHero({ slides = [], autoPlayDuration = 7000 }) {
                   initial={{ opacity: 0, y: 30, filter: "blur(10px)" }}
                   animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                   transition={{ delay: 0.3, duration: 0.8, ease: [0.25, 0.4, 0.25, 1] }}
-                  className={`font-cairo ${isHeroSlide ? 'text-6xl sm:text-7xl lg:text-8xl xl:text-9xl' : 'text-5xl sm:text-5xl lg:text-7xl xl:text-8xl'} font-extrabold text-white mb-6 sm:mb-8 drop-shadow-2xl line-clamp-2`}
+                  className={`font-heading ${isHeroSlide ? 'text-6xl sm:text-7xl lg:text-8xl xl:text-9xl' : 'text-5xl sm:text-5xl lg:text-7xl xl:text-8xl'} font-extrabold text-white mb-6 sm:mb-8 drop-shadow-2xl line-clamp-2`}
                   style={{ lineHeight: '1.3' }}
                   dangerouslySetInnerHTML={{ __html: slide.title }}
                 />

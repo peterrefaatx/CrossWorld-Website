@@ -26,7 +26,7 @@ const Sidebar = memo(() => {
     {/* CTA Card */}
     <div className="glass-card rounded-3xl p-8 shadow-2xl relative overflow-hidden border border-accent/20">
       <div className="absolute top-0 right-0 w-32 h-32 bg-accent/20 rounded-full blur-2xl flex-shrink-0 pointer-events-none" />
-      <h3 className="font-changa text-base font-bold text-white mb-3 pb-3 border-b border-white/10">{t('digitalNomad.sidebar.cta.title')}</h3>
+      <h3 className="font-heading text-base font-bold text-white mb-3 pb-3 border-b border-white/10">{t('digitalNomad.sidebar.cta.title')}</h3>
       <p className="text-sm text-white/60 leading-relaxed mb-5">{t('digitalNomad.sidebar.cta.desc')}</p>
       <Link to={`/${currentLang}/contact`} className="block w-full text-center py-3 bg-accent text-white text-sm font-semibold rounded-xl hover:bg-accent/90 transition mb-2">
         {t('digitalNomad.sidebar.cta.button')}
@@ -38,7 +38,7 @@ const Sidebar = memo(() => {
 
     {/* TOC */}
     <div className="glass-card rounded-2xl p-6 border border-white/10">
-      <h3 className="font-changa text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent">{t('digitalNomad.sidebar.toc.title')}</h3>
+      <h3 className="font-heading text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent">{t('digitalNomad.sidebar.toc.title')}</h3>
       <ul className="space-y-1">
         {tocItems.map((item) => (
           <li key={item.id}>
@@ -53,7 +53,7 @@ const Sidebar = memo(() => {
 
     {/* Contact Mini */}
     <div className="glass-card rounded-2xl p-6 border border-white/10">
-      <h3 className="font-changa text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent">{t('digitalNomad.sidebar.contact.title')}</h3>
+      <h3 className="font-heading text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent">{t('digitalNomad.sidebar.contact.title')}</h3>
       <div className="space-y-3">
         <div>
           <div className={`text-[9px] font-bold uppercase text-accent mb-1 ${isRTL ? 'text-right' : 'text-left'}`}>{t('digitalNomad.sidebar.contact.whatsapp')}</div>
@@ -233,7 +233,7 @@ function NomadasDigitales() {
               {/* What is Digital Nomad Visa */}
               <ScrollReveal>
                 <div id="what-is">
-                  <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20">
+                  <h2 className="font-heading text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20">
                     {t('digitalNomad.whatIs.title')}
                   </h2>
                   <div className={`space-y-4 text-[15px] text-white/70 leading-relaxed ${isRTL ? 'text-right' : 'text-left'}`}>
@@ -242,7 +242,7 @@ function NomadasDigitales() {
                     <p>{t('digitalNomad.whatIs.intro3')}</p>
 
                     <div className="bg-card/50 backdrop-blur-sm rounded-xl p-5 mt-6 border border-white/10">
-                      <h3 className={`font-changa text-base font-bold text-white mb-3 ${isRTL ? 'text-right' : 'text-left'}`}>{t('digitalNomad.whatIs.benefits.title')}</h3>
+                      <h3 className={`font-heading text-base font-bold text-white mb-3 ${isRTL ? 'text-right' : 'text-left'}`}>{t('digitalNomad.whatIs.benefits.title')}</h3>
                       <ul className="space-y-2 text-sm text-white/70">
                         <li className={`flex gap-2 items-start ${isRTL ? '' : 'flex-row'}`}>
                           <span className={`text-accent mt-1 ${isRTL ? '' : 'order-first'}`}>•</span>
@@ -287,7 +287,7 @@ function NomadasDigitales() {
               {/* Quick Facts */}
               <ScrollReveal>
                 <div id="facts">
-                  <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20">
+                  <h2 className="font-heading text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20">
                     {t('digitalNomad.quickFacts.title')}
                   </h2>
                   {quickFactsTable}
@@ -297,16 +297,16 @@ function NomadasDigitales() {
               {/* Eligibility */}
               <ScrollReveal>
                 <div id="eligibility">
-                  <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20">
+                  <h2 className="font-heading text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20">
                     {t('digitalNomad.eligibility.title')}
                   </h2>
                   <p className={`text-[15px] text-white/70 leading-relaxed mb-4 ${isRTL ? 'text-right' : 'text-left'}`}>{t('digitalNomad.eligibility.intro')}</p>
-                  <h3 className="font-changa text-base font-bold text-white mb-2">{t('digitalNomad.eligibility.professional.title')}</h3>
+                  <h3 className="font-heading text-base font-bold text-white mb-2">{t('digitalNomad.eligibility.professional.title')}</h3>
                   <ul className={`list-disc space-y-2 text-sm text-white/70 leading-relaxed mb-6 ${isRTL ? 'pr-6' : 'pl-6'}`}>
                     <li>{t('digitalNomad.eligibility.professional.degree')}</li>
                     <li>{t('digitalNomad.eligibility.professional.proof')}</li>
                   </ul>
-                  <h3 className="font-changa text-base font-bold text-white mb-3">{t('digitalNomad.eligibility.financial.title')}</h3>
+                  <h3 className="font-heading text-base font-bold text-white mb-3">{t('digitalNomad.eligibility.financial.title')}</h3>
                   <div className="rounded-2xl border border-white/10 overflow-hidden mb-4">
                     <div className="flex bg-card/80 backdrop-blur-sm text-white text-xs font-semibold">
                       <div className="flex-1 p-3 text-center">{t('digitalNomad.eligibility.financial.tableHeaders.family')}</div>
@@ -334,16 +334,16 @@ function NomadasDigitales() {
               {/* Paths */}
               <ScrollReveal>
                 <div id="paths">
-                  <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20">{t('digitalNomad.paths.title')}</h2>
+                  <h2 className="font-heading text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20">{t('digitalNomad.paths.title')}</h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="glass-card border-t-4 border-t-accent rounded-2xl p-6">
                       <span className="text-[10px] font-bold uppercase text-accent mb-2 block">{t('digitalNomad.paths.pathA.label')}</span>
-                      <h4 className="font-changa text-base font-bold text-white mb-2">{t('digitalNomad.paths.pathA.title')}</h4>
+                      <h4 className="font-heading text-base font-bold text-white mb-2">{t('digitalNomad.paths.pathA.title')}</h4>
                       <p className={`text-sm text-white/70 leading-relaxed ${isRTL ? 'text-right' : 'text-left'}`}>{t('digitalNomad.paths.pathA.desc')}</p>
                     </div>
                     <div className="glass-card border-t-4 border-t-white/30 rounded-2xl p-6">
                       <span className="text-[10px] font-bold uppercase text-white/70 mb-2 block">{t('digitalNomad.paths.pathB.label')}</span>
-                      <h4 className="font-changa text-base font-bold text-white mb-2">{t('digitalNomad.paths.pathB.title')}</h4>
+                      <h4 className="font-heading text-base font-bold text-white mb-2">{t('digitalNomad.paths.pathB.title')}</h4>
                       <p className={`text-sm text-white/70 leading-relaxed ${isRTL ? 'text-right' : 'text-left'}`}>{t('digitalNomad.paths.pathB.desc')}</p>
                     </div>
                   </div>
@@ -353,7 +353,7 @@ function NomadasDigitales() {
               {/* Taxes */}
               <ScrollReveal>
                 <div id="taxes">
-                  <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20">
+                  <h2 className="font-heading text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20">
                     {t('digitalNomad.taxes.title')}
                   </h2>
                   <p className={`text-[15px] text-white/70 leading-relaxed mb-5 ${isRTL ? 'text-right' : 'text-left'}`}>
@@ -362,7 +362,7 @@ function NomadasDigitales() {
                   <div className="max-w-md">
                     <div className="glass-card rounded-2xl p-6 border border-accent/20">
                       <span className="text-[10px] font-bold uppercase text-accent block mb-3">{t('digitalNomad.taxes.beckham.label')}</span>
-                      <div className="font-changa text-4xl font-bold text-white mb-2">{t('digitalNomad.taxes.beckham.rate')}</div>
+                      <div className="font-heading text-4xl font-bold text-white mb-2">{t('digitalNomad.taxes.beckham.rate')}</div>
                       <p className={`text-xs text-white/50 leading-relaxed ${isRTL ? 'text-right' : 'text-left'}`}>{t('digitalNomad.taxes.beckham.desc')}</p>
                     </div>
                   </div>
@@ -372,13 +372,13 @@ function NomadasDigitales() {
               {/* FAQ */}
               <ScrollReveal>
                 <div id="faq">
-                  <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20">{t('digitalNomad.faq.title')}</h2>
+                  <h2 className="font-heading text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20">{t('digitalNomad.faq.title')}</h2>
                   <div className="space-y-0">
                     {faqs.map((f, i) => (
                       <div key={i} className="border-b border-white/10 py-5">
                         <div className={`flex gap-3 mb-2 items-start ${isRTL ? '' : 'flex-row'}`}>
                           <div className="w-7 h-7 rounded-full bg-accent/10 text-accent flex items-center justify-center text-xs font-bold flex-shrink-0">{isRTL ? '؟' : '?'}</div>
-                          <h3 className="font-changa text-base font-bold text-white">{f.q}</h3>
+                          <h3 className="font-heading text-base font-bold text-white">{f.q}</h3>
                         </div>
                         <p className={`text-sm text-white/70 leading-relaxed ${isRTL ? 'pr-10' : 'pl-10'}`}>{f.a}</p>
                       </div>

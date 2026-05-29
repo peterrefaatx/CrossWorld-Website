@@ -29,10 +29,10 @@ export default function LogoText({
         </div>
       )}
       <div className="flex flex-col" dir="ltr">
-        <span className={`font-changa ${sizes[size]} font-bold text-primary leading-tight tracking-tight`}>
+        <span className={`font-heading ${sizes[size]} font-bold text-primary leading-tight tracking-tight`}>
           Cross<span className="text-accent">World</span>
         </span>
-        <span className="text-[10px] sm:text-xs text-muted-foreground font-cairo -mt-1" dir="rtl">
+        <span className="text-[10px] sm:text-xs text-muted-foreground font-heading -mt-1" dir="rtl">
           خدمات الهجرة في إسبانيا
         </span>
       </div>

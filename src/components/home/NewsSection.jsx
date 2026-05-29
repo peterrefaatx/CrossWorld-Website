@@ -42,7 +42,7 @@ function NewsSection() {
         <AnimatedH2
           variant="zoom-blur"
           delay={0.1}
-          className="text-2xl font-bold md:text-4xl lg:text-5xl font-changa leading-tight text-[#032c48] dark:text-white drop-shadow-[0_2px_8px_rgba(255,255,255,0.8)] dark:drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
+          className="text-2xl font-bold md:text-4xl lg:text-5xl font-heading leading-tight text-[#032c48] dark:text-white drop-shadow-[0_2px_8px_rgba(255,255,255,0.8)] dark:drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
         >
           {t('news.title')}
         </AnimatedH2>
@@ -79,7 +79,7 @@ function NewsSection() {
                   <Calendar className="w-3.5 h-3.5" />
                   {formatDate(featured.date)}
                 </div>
-                <h3 className="font-changa text-xl md:text-2xl lg:text-3xl font-bold mb-3 leading-snug line-clamp-2">
+                <h3 className="font-heading text-xl md:text-2xl lg:text-3xl font-bold mb-3 leading-snug line-clamp-2">
                   {featured.title}
                 </h3>
                 <p className="text-white/80 text-sm md:text-base line-clamp-2 mb-4 max-w-2xl">
@@ -119,7 +119,7 @@ function NewsSection() {
                     <Calendar className="w-3 h-3" />
                     {formatDate(article.date)}
                   </div>
-                  <h3 className="font-changa text-lg font-bold text-foreground dark:text-white leading-snug mb-2 line-clamp-2 group-hover:text-accent transition-colors duration-200">
+                  <h3 className="font-heading text-lg font-bold text-foreground dark:text-white leading-snug mb-2 line-clamp-2 group-hover:text-accent transition-colors duration-200">
                     {article.title}
                   </h3>
                   <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3 flex-1">

@@ -5,9 +5,8 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        cairo: ['var(--font-cairo)'],
-        changa: ['var(--font-changa)'],
-        english: ['var(--font-english)'],
+        sans: ['var(--font-sans)', 'sans-serif'],
+        heading: ['var(--font-heading)', 'sans-serif'],
       },
       borderRadius: {
         lg: 'var(--radius)',

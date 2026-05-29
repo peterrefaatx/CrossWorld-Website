@@ -4,7 +4,7 @@ import { Star } from "lucide-react";
 
 // Memoized testimonial card component
 const TestimonialCard = memo(({ testimonial }) => {
-  const { text, name, country, rating, id } = testimonial;
+  const { text, name, role, country, rating, id } = testimonial;
   
   return (
     <div
@@ -39,8 +39,8 @@ const TestimonialCard = memo(({ testimonial }) => {
           <div className="font-medium tracking-tight leading-5 text-foreground">
             {name}
           </div>
-          <div className="leading-5 opacity-60 tracking-tight text-sm">
-            {country}
+          <div className="leading-5 opacity-60 tracking-tight text-sm mt-0.5">
+            {role ? `${role} • ` : ''}{country}
           </div>
         </div>
       </div>

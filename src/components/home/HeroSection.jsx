@@ -59,7 +59,7 @@ function HeroSection() {
         
         {/* Actual image with progressive loading */}
         <img
-          src="/images/qweee.jpg"
+          src="/images/spain_hero_bg.png"
           alt="Madrid City"
           className="absolute inset-0 w-full h-full object-cover"
           loading="eager"
@@ -81,7 +81,7 @@ function HeroSection() {
           >
             {/* Enhanced Text Reveal Animation */}
             <motion.h1 
-              className={`font-changa font-extrabold text-foreground dark:text-white mb-10 leading-[1.1] ${
+              className={`font-heading font-extrabold text-foreground dark:text-white mb-10 leading-[1.1] ${
                 isRTL 
                   ? 'text-5xl sm:text-6xl lg:text-7xl' 
                   : 'text-[2.69rem] sm:text-[3.44rem] lg:text-[4.19rem]'

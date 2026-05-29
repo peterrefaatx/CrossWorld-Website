@@ -56,7 +56,7 @@ const HeroSection = memo(() => {
         className="max-w-4xl mx-auto text-center"
       >
         <motion.h1 
-          className="font-changa text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-[#032c48] dark:text-white leading-[1.1] mb-8"
+          className="font-heading text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-[#032c48] dark:text-white leading-[1.1] mb-8"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
@@ -94,7 +94,7 @@ const HeroSection = memo(() => {
             transition={{ duration: 0.5, delay: 0.7 }}
             className="text-center group"
           >
-            <div className="font-cairo text-4xl lg:text-5xl font-black text-accent mb-2 transition-transform duration-300 group-hover:scale-110">
+            <div className="font-heading text-4xl lg:text-5xl font-black text-accent mb-2 transition-transform duration-300 group-hover:scale-110">
               50+
             </div>
             <div className="text-sm font-bold text-[#0a5a8a] dark:text-white/60 transition-colors duration-300 group-hover:text-accent dark:group-hover:text-white">
@@ -108,7 +108,7 @@ const HeroSection = memo(() => {
             transition={{ duration: 0.5, delay: 0.8 }}
             className="text-center group"
           >
-            <div className="font-cairo text-4xl lg:text-5xl font-black text-accent mb-2 transition-transform duration-300 group-hover:scale-110">
+            <div className="font-heading text-4xl lg:text-5xl font-black text-accent mb-2 transition-transform duration-300 group-hover:scale-110">
               <span className="inline-block">3</span>
               <span className="inline-block text-xl lg:text-2xl font-normal opacity-80"> {t('about.stats.years')}</span>
             </div>
@@ -123,7 +123,7 @@ const HeroSection = memo(() => {
             transition={{ duration: 0.5, delay: 0.9 }}
             className="text-center group"
           >
-            <div className="font-cairo text-4xl lg:text-5xl font-black text-accent mb-2 transition-transform duration-300 group-hover:scale-110">
+            <div className="font-heading text-4xl lg:text-5xl font-black text-accent mb-2 transition-transform duration-300 group-hover:scale-110">
               98%
             </div>
             <div className="text-sm font-bold text-[#0a5a8a] dark:text-white/60 transition-colors duration-300 group-hover:text-accent dark:group-hover:text-white">
@@ -177,7 +177,7 @@ const ServicesSection = memo(() => {
     <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
       <ScrollReveal>
          <div className="text-center max-w-3xl mx-auto mb-20">
-           <h2 className="font-changa text-4xl lg:text-5xl font-extrabold text-[#032c48] dark:text-white mb-6 drop-shadow-[0_2px_8px_rgba(255,255,255,0.8)] dark:drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]">
+           <h2 className="font-heading text-4xl lg:text-5xl font-extrabold text-[#032c48] dark:text-white mb-6 drop-shadow-[0_2px_8px_rgba(255,255,255,0.8)] dark:drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]">
              {t('about.servicesTitle')}
            </h2>
            <p className="text-[#0a5a8a] dark:text-white/70 text-lg">
@@ -194,7 +194,7 @@ const ServicesSection = memo(() => {
               
               <div className={`flex items-start gap-3 mb-3 ${isRTL ? 'flex-row' : 'flex-row'}`}>
                 <CheckCircle className="w-5 h-5 text-accent flex-shrink-0 mt-1" />
-                <h3 className={`font-changa text-lg font-bold text-[#032c48] dark:text-white relative z-10 group-hover:text-accent transition-colors duration-300 ${isRTL ? 'text-right' : 'text-left'}`}>
+                <h3 className={`font-heading text-lg font-bold text-[#032c48] dark:text-white relative z-10 group-hover:text-accent transition-colors duration-300 ${isRTL ? 'text-right' : 'text-left'}`}>
                   {service.title}
                 </h3>
               </div>
@@ -210,7 +210,7 @@ const ServicesSection = memo(() => {
       <ScrollReveal delay={0.3}>
         <div className="glass-card p-8 lg:p-10 rounded-2xl luxury-border mt-12">
           <div className={`flex flex-col lg:flex-row items-center justify-between gap-4 ${isRTL ? 'lg:text-right' : 'lg:text-left'}`}>
-            <h2 className="font-changa text-3xl lg:text-4xl font-extrabold text-accent drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)] flex-shrink-0">
+            <h2 className="font-heading text-3xl lg:text-4xl font-extrabold text-accent drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)] flex-shrink-0">
               {t('about.missionTitle')}
             </h2>
             <p className={`text-base lg:text-lg text-[#0a5a8a] dark:text-white/80 leading-relaxed text-center ${isRTL ? 'lg:text-right' : 'lg:text-left'}`}>
@@ -244,7 +244,7 @@ const ValuesSection = memo(() => {
     <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
       <ScrollReveal>
          <div className="text-center max-w-3xl mx-auto mb-20">
-           <h2 className="font-changa text-4xl lg:text-5xl font-extrabold text-[#032c48] dark:text-white mb-6 drop-shadow-[0_2px_8px_rgba(255,255,255,0.8)] dark:drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]">
+           <h2 className="font-heading text-4xl lg:text-5xl font-extrabold text-[#032c48] dark:text-white mb-6 drop-shadow-[0_2px_8px_rgba(255,255,255,0.8)] dark:drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]">
              {t('about.valuesTitle')}
            </h2>
            <p className="text-[#0a5a8a] dark:text-white/70 text-lg">
@@ -259,7 +259,7 @@ const ValuesSection = memo(() => {
             <div className="group text-center h-full glass-card p-8 rounded-3xl luxury-border transition-all duration-500 hover:-translate-y-3 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] relative overflow-hidden">
               <div className="absolute inset-0 bg-gradient-to-b from-transparent to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               
-              <h3 className="font-changa text-2xl font-bold text-[#032c48] dark:text-white mb-4 relative z-10 group-hover:text-accent transition-colors duration-300">
+              <h3 className="font-heading text-2xl font-bold text-[#032c48] dark:text-white mb-4 relative z-10 group-hover:text-accent transition-colors duration-300">
                 {v.title}
               </h3>
               <p className="text-base text-[#0a5a8a] dark:text-white/70 leading-relaxed relative z-10">

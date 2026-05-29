@@ -24,7 +24,7 @@ const Sidebar = ({ isRTL, t, lang }) => {
       {/* CTA Card */}
       <div className="glass-card rounded-3xl p-8 shadow-2xl relative overflow-hidden border border-accent/20">
         <div className="absolute top-0 right-0 w-32 h-32 bg-accent/20 rounded-full blur-2xl flex-shrink-0 pointer-events-none" />
-        <h3 className="font-changa text-base font-bold text-white mb-3 pb-3 border-b border-white/10">{t('regularizacionExcepcionalPage.sidebar.cta.title')}</h3>
+        <h3 className="font-heading text-base font-bold text-white mb-3 pb-3 border-b border-white/10">{t('regularizacionExcepcionalPage.sidebar.cta.title')}</h3>
         <p className="text-sm text-white/60 leading-relaxed mb-5">{t('regularizacionExcepcionalPage.sidebar.cta.desc')}</p>
         <Link to={`/${lang}/contact`} className="block w-full text-center py-3 bg-accent text-white text-sm font-semibold rounded-xl hover:bg-accent/90 transition mb-2">
           {t('regularizacionExcepcionalPage.sidebar.cta.button')}
@@ -36,7 +36,7 @@ const Sidebar = ({ isRTL, t, lang }) => {
 
       {/* TOC */}
       <div className="glass-card rounded-2xl p-6 border border-white/10">
-        <h3 className="font-changa text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent">{t('regularizacionExcepcionalPage.sidebar.toc.title')}</h3>
+        <h3 className="font-heading text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent">{t('regularizacionExcepcionalPage.sidebar.toc.title')}</h3>
         <ul className="space-y-1">
           {tocItems.map((item) => (
             <li key={item.id}>
@@ -51,7 +51,7 @@ const Sidebar = ({ isRTL, t, lang }) => {
 
       {/* Contact Mini */}
       <div className="glass-card rounded-2xl p-6 border border-white/10">
-        <h3 className="font-changa text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent">{t('regularizacionExcepcionalPage.sidebar.contact.title')}</h3>
+        <h3 className="font-heading text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent">{t('regularizacionExcepcionalPage.sidebar.contact.title')}</h3>
         <div className="space-y-3">
           <div>
             <div className={`text-[9px] font-bold uppercase text-accent mb-1 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.sidebar.contact.whatsapp')}</div>
@@ -176,7 +176,7 @@ export default function RegularizacionExcepcional() {
             {/* What is */}
             <ScrollReveal>
               <div id="what-is">
-                <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10" dangerouslySetInnerHTML={{ __html: t('regularizacionExcepcionalPage.whatIs.title') }} />
+                <h2 className="font-heading text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10" dangerouslySetInnerHTML={{ __html: t('regularizacionExcepcionalPage.whatIs.title') }} />
                 <div className={`space-y-4 text-[15px] text-white/70 leading-relaxed ${isRTL ? 'text-right' : 'text-left'}`}>
                   <p dangerouslySetInnerHTML={{ __html: t('regularizacionExcepcionalPage.whatIs.intro1') }} />
                   <p dangerouslySetInnerHTML={{ __html: t('regularizacionExcepcionalPage.whatIs.intro2') }} />
@@ -189,9 +189,9 @@ export default function RegularizacionExcepcional() {
             {/* Benefits */}
             <ScrollReveal>
               <div id="benefits">
-                <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10">{t('regularizacionExcepcionalPage.benefits.title')}</h2>
+                <h2 className="font-heading text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10">{t('regularizacionExcepcionalPage.benefits.title')}</h2>
                 <div className="bg-card/50 backdrop-blur-sm border border-white/10 rounded-xl p-5">
-                  <h3 className="font-changa text-base font-bold text-white mb-3">{t('regularizacionExcepcionalPage.benefits.intro')}</h3>
+                  <h3 className="font-heading text-base font-bold text-white mb-3">{t('regularizacionExcepcionalPage.benefits.intro')}</h3>
                   <ul className="space-y-2 text-sm text-white/70">
                     <li className="flex items-start gap-2">
                       <span className="text-accent mt-1">•</span>
@@ -239,7 +239,7 @@ export default function RegularizacionExcepcional() {
             {/* Quick Facts */}
             <ScrollReveal>
               <div id="facts">
-                <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10" dangerouslySetInnerHTML={{ __html: t('regularizacionExcepcionalPage.quickFacts.title') }} />
+                <h2 className="font-heading text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10" dangerouslySetInnerHTML={{ __html: t('regularizacionExcepcionalPage.quickFacts.title') }} />
                 <div className="rounded-2xl border border-white/10 overflow-hidden">
                   {quickFacts.map((f, i) => (
                     <div key={i} className={`flex ${i < quickFacts.length - 1 ? "border-b border-white/10" : ""}`}>
@@ -254,11 +254,11 @@ export default function RegularizacionExcepcional() {
             {/* Eligibility */}
             <ScrollReveal>
               <div id="eligibility">
-                <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10" dangerouslySetInnerHTML={{ __html: t('regularizacionExcepcionalPage.eligibility.title') }} />
+                <h2 className="font-heading text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10" dangerouslySetInnerHTML={{ __html: t('regularizacionExcepcionalPage.eligibility.title') }} />
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                   <div className="border border-white/10 rounded-2xl p-6">
-                    <h3 className="font-changa text-base font-bold text-white mb-3">{t('regularizacionExcepcionalPage.eligibility.residence.title')}</h3>
+                    <h3 className="font-heading text-base font-bold text-white mb-3">{t('regularizacionExcepcionalPage.eligibility.residence.title')}</h3>
                     <ul className="space-y-2 text-sm text-white/70">
                       <li className="flex items-start gap-2">
                         <span className="text-accent mt-1">•</span>
@@ -272,7 +272,7 @@ export default function RegularizacionExcepcional() {
                   </div>
 
                   <div className="border border-white/10 rounded-2xl p-6">
-                    <h3 className="font-changa text-base font-bold text-white mb-3">{t('regularizacionExcepcionalPage.eligibility.criminal.title')}</h3>
+                    <h3 className="font-heading text-base font-bold text-white mb-3">{t('regularizacionExcepcionalPage.eligibility.criminal.title')}</h3>
                     <ul className="space-y-2 text-sm text-white/70">
                       <li className="flex items-start gap-2">
                         <span className="text-accent mt-1">•</span>
@@ -286,7 +286,7 @@ export default function RegularizacionExcepcional() {
                   </div>
 
                   <div className="border border-white/10 rounded-2xl p-6">
-                    <h3 className="font-changa text-base font-bold text-white mb-3">{t('regularizacionExcepcionalPage.eligibility.legal.title')}</h3>
+                    <h3 className="font-heading text-base font-bold text-white mb-3">{t('regularizacionExcepcionalPage.eligibility.legal.title')}</h3>
                     <ul className="space-y-2 text-sm text-white/70">
                       <li className="flex items-start gap-2">
                         <span className="text-accent mt-1">•</span>
@@ -300,7 +300,7 @@ export default function RegularizacionExcepcional() {
                   </div>
 
                   <div className="border border-white/10 rounded-2xl p-6">
-                    <h3 className="font-changa text-base font-bold text-white mb-3">{t('regularizacionExcepcionalPage.eligibility.age.title')}</h3>
+                    <h3 className="font-heading text-base font-bold text-white mb-3">{t('regularizacionExcepcionalPage.eligibility.age.title')}</h3>
                     <ul className="space-y-2 text-sm text-white/70">
                       <li className="flex items-start gap-2">
                         <span className="text-accent mt-1">•</span>
@@ -315,7 +315,7 @@ export default function RegularizacionExcepcional() {
                 </div>
 
                 <div className="mt-6">
-                  <h3 className="font-changa text-base font-bold text-white mb-4">{t('regularizacionExcepcionalPage.eligibility.exceptions.title')}</h3>
+                  <h3 className="font-heading text-base font-bold text-white mb-4">{t('regularizacionExcepcionalPage.eligibility.exceptions.title')}</h3>
                   <div className="rounded-2xl border border-white/10 overflow-hidden">
                     <div className="grid grid-cols-2">
                       {/* Header */}
@@ -366,7 +366,7 @@ export default function RegularizacionExcepcional() {
             {/* Required Documents */}
             <ScrollReveal>
               <div id="documents">
-                <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10" dangerouslySetInnerHTML={{ __html: t('regularizacionExcepcionalPage.documents.title') }} />
+                <h2 className="font-heading text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10" dangerouslySetInnerHTML={{ __html: t('regularizacionExcepcionalPage.documents.title') }} />
                 <div className="rounded-2xl border border-white/10 overflow-hidden">
                   {/* Header */}
                   <div className="grid grid-cols-3 bg-card/80 backdrop-blur-sm border-b border-white/10">
@@ -423,7 +423,7 @@ export default function RegularizacionExcepcional() {
             {/* Strongest Residence Proofs */}
             <ScrollReveal>
               <div id="proofs">
-                <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10" dangerouslySetInnerHTML={{ __html: t('regularizacionExcepcionalPage.proofs.title') }} />
+                <h2 className="font-heading text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10" dangerouslySetInnerHTML={{ __html: t('regularizacionExcepcionalPage.proofs.title') }} />
                 <div className="space-y-3">
                   <div className="flex items-start gap-3 p-4 bg-accent/10 border border-accent/30 rounded-xl">
                     <div className="w-8 h-8 rounded-full bg-accent text-white flex items-center justify-center text-sm font-bold flex-shrink-0">1</div>
@@ -456,14 +456,14 @@ export default function RegularizacionExcepcional() {
             {/* Application Steps */}
             <ScrollReveal>
               <div id="steps">
-                <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10" dangerouslySetInnerHTML={{ __html: t('regularizacionExcepcionalPage.steps.title') }} />
+                <h2 className="font-heading text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10" dangerouslySetInnerHTML={{ __html: t('regularizacionExcepcionalPage.steps.title') }} />
                 <div className="space-y-6">
                   {/* Step 1 */}
                   <div className="border border-white/10 rounded-2xl p-6 bg-card/30">
                     <div className="flex items-start gap-4 mb-4">
                       <div className="w-10 h-10 rounded-full bg-accent text-white flex items-center justify-center text-base font-bold flex-shrink-0">1</div>
                       <div>
-                        <h3 className={`font-changa text-base font-bold text-white mb-1 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.steps.step1.title')}</h3>
+                        <h3 className={`font-heading text-base font-bold text-white mb-1 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.steps.step1.title')}</h3>
                         <p className={`text-xs text-accent ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.steps.step1.time')}</p>
                       </div>
                     </div>
@@ -488,7 +488,7 @@ export default function RegularizacionExcepcional() {
                     <div className="flex items-start gap-4 mb-4">
                       <div className="w-10 h-10 rounded-full bg-accent text-white flex items-center justify-center text-base font-bold flex-shrink-0">2</div>
                       <div>
-                        <h3 className={`font-changa text-base font-bold text-white mb-1 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.steps.step2.title')}</h3>
+                        <h3 className={`font-heading text-base font-bold text-white mb-1 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.steps.step2.title')}</h3>
                         <p className={`text-xs text-accent ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.steps.step2.time')}</p>
                       </div>
                     </div>
@@ -513,7 +513,7 @@ export default function RegularizacionExcepcional() {
                     <div className="flex items-start gap-4 mb-4">
                       <div className="w-10 h-10 rounded-full bg-accent text-white flex items-center justify-center text-base font-bold flex-shrink-0">3</div>
                       <div>
-                        <h3 className={`font-changa text-base font-bold text-white mb-1 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.steps.step3.title')}</h3>
+                        <h3 className={`font-heading text-base font-bold text-white mb-1 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.steps.step3.title')}</h3>
                         <p className={`text-xs text-accent ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.steps.step3.time')}</p>
                       </div>
                     </div>
@@ -534,7 +534,7 @@ export default function RegularizacionExcepcional() {
                     <div className="flex items-start gap-4 mb-4">
                       <div className="w-10 h-10 rounded-full bg-accent text-white flex items-center justify-center text-base font-bold flex-shrink-0">4</div>
                       <div>
-                        <h3 className={`font-changa text-base font-bold text-white mb-1 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.steps.step4.title')}</h3>
+                        <h3 className={`font-heading text-base font-bold text-white mb-1 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.steps.step4.title')}</h3>
                         <p className={`text-xs text-accent ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.steps.step4.time')}</p>
                       </div>
                     </div>
@@ -555,7 +555,7 @@ export default function RegularizacionExcepcional() {
                     <div className="flex items-start gap-4 mb-4">
                       <div className="w-10 h-10 rounded-full bg-accent text-white flex items-center justify-center text-base font-bold flex-shrink-0">5</div>
                       <div>
-                        <h3 className={`font-changa text-base font-bold text-white mb-1 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.steps.step5.title')}</h3>
+                        <h3 className={`font-heading text-base font-bold text-white mb-1 ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.steps.step5.title')}</h3>
                         <p className={`text-xs text-accent ${isRTL ? 'text-right' : 'text-left'}`}>{t('regularizacionExcepcionalPage.steps.step5.time')}</p>
                       </div>
                     </div>
@@ -577,7 +577,7 @@ export default function RegularizacionExcepcional() {
             {/* Official Timeline */}
             <ScrollReveal>
               <div id="timeline">
-                <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10">
+                <h2 className="font-heading text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10">
                   {t('regularizacionExcepcionalPage.timeline.title')}
                 </h2>
                 <div className="rounded-2xl border border-white/10 overflow-hidden">
@@ -629,7 +629,7 @@ export default function RegularizacionExcepcional() {
             {/* Immediate Benefits */}
             <ScrollReveal>
               <div id="benefits-after">
-                <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10">
+                <h2 className="font-heading text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10">
                   {t('regularizacionExcepcionalPage.benefitsAfter.title')}
                 </h2>
                 <div className="bg-gradient-to-br from-accent/10 to-accent/5 rounded-2xl p-6 border border-accent/30">
@@ -670,7 +670,7 @@ export default function RegularizacionExcepcional() {
             {/* Common Mistakes */}
             <ScrollReveal>
               <div id="mistakes">
-                <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10">
+                <h2 className="font-heading text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10">
                   {t('regularizacionExcepcionalPage.mistakes.title')}
                 </h2>
                 <div className="space-y-3">
@@ -705,7 +705,7 @@ export default function RegularizacionExcepcional() {
             {/* Latest Updates */}
             <ScrollReveal>
               <div id="updates">
-                <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10" dangerouslySetInnerHTML={{ __html: t('regularizacionExcepcionalPage.updates.title') }} />
+                <h2 className="font-heading text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10" dangerouslySetInnerHTML={{ __html: t('regularizacionExcepcionalPage.updates.title') }} />
                 <div className="space-y-4">
                   <div className="flex items-start gap-3 p-4 bg-card/30 border border-white/10 rounded-xl">
                     <span className="text-accent text-xl lg:text-2xl flex-shrink-0">•</span>
@@ -730,13 +730,13 @@ export default function RegularizacionExcepcional() {
             {/* FAQ */}
             <ScrollReveal>
               <div id="faq">
-                <h2 className="font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10" dangerouslySetInnerHTML={{ __html: t('regularizacionExcepcionalPage.faq.title') }} />
+                <h2 className="font-heading text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/10" dangerouslySetInnerHTML={{ __html: t('regularizacionExcepcionalPage.faq.title') }} />
                 <div className="space-y-0">
                   {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((num, index) => (
                     <div key={num} className={`${index < 9 ? 'border-b border-white/10' : ''} py-5`}>
                       <div className="flex items-start gap-3 mb-2">
                         <div className="w-7 h-7 rounded-full bg-accent/10 text-accent flex items-center justify-center text-xs font-bold flex-shrink-0">{isRTL ? '؟' : '?'}</div>
-                        <h3 className={`font-changa text-base font-bold text-white ${isRTL ? 'text-right' : 'text-left'}`}>{t(`regularizacionExcepcionalPage.faq.q${num}.q`)}</h3>
+                        <h3 className={`font-heading text-base font-bold text-white ${isRTL ? 'text-right' : 'text-left'}`}>{t(`regularizacionExcepcionalPage.faq.q${num}.q`)}</h3>
                       </div>
                       <p className={`text-sm text-white/70 leading-relaxed ${isRTL ? 'pr-10 text-right' : 'pl-10 text-left'}`}>{t(`regularizacionExcepcionalPage.faq.q${num}.a`)}</p>
                     </div>

@@ -61,7 +61,7 @@ function WhyUsSection() {
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
         {/* Section Header */}
         <div className="text-center mb-20">
-          <h2 className="font-changa text-4xl lg:text-5xl font-bold text-foreground dark:text-white mb-6 drop-shadow-[0_2px_8px_rgba(255,255,255,0.8)] dark:drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]">
+          <h2 className="font-heading text-4xl lg:text-5xl font-bold text-foreground dark:text-white mb-6 drop-shadow-[0_2px_8px_rgba(255,255,255,0.8)] dark:drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]">
             {t('whyUs.title')} <span className="text-accent text-glow">{t('whyUs.titleHighlight')}</span>
           </h2>
           <p className="text-muted-foreground dark:text-muted-foreground max-w-2xl mx-auto text-xl">
@@ -93,7 +93,7 @@ function WhyUsSection() {
                         {React.cloneElement(r.icon, { className: 'w-8 h-8' })}
                       </div>
                     </div>
-                    <h3 className="font-changa text-2xl font-bold text-foreground dark:text-white mb-4 relative z-10">
+                    <h3 className="font-heading text-2xl font-bold text-foreground dark:text-white mb-4 relative z-10">
                       {r.title}
                     </h3>
                     <p className="text-base text-muted-foreground dark:text-muted-foreground leading-relaxed relative z-10">
@@ -137,7 +137,7 @@ function WhyUsSection() {
                     {React.cloneElement(r.icon, { className: 'w-8 h-8' })}
                   </div>
                 </div>
-                <h3 className="font-changa text-2xl font-bold text-foreground dark:text-white mb-4 relative z-10 group-hover:text-accent transition-colors duration-200">
+                <h3 className="font-heading text-2xl font-bold text-foreground dark:text-white mb-4 relative z-10 group-hover:text-accent transition-colors duration-200">
                   {r.title}
                 </h3>
                 <p className="text-base text-muted-foreground dark:text-muted-foreground leading-relaxed relative z-10">

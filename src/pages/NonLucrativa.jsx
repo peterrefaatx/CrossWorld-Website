@@ -24,7 +24,7 @@ function Sidebar({ isRTL, t, lang }) {
     {/* CTA Card */}
     <div className="glass-card rounded-3xl p-8 shadow-2xl relative overflow-hidden border border-accent/20">
       <div className="absolute top-0 right-0 w-32 h-32 bg-accent/20 rounded-full blur-2xl flex-shrink-0 pointer-events-none" />
-      <h3 className="font-changa text-base font-bold text-white mb-3 pb-3 border-b border-white/10">{t('nonLucrativa.sidebar.cta.title')}</h3>
+      <h3 className="font-heading text-base font-bold text-white mb-3 pb-3 border-b border-white/10">{t('nonLucrativa.sidebar.cta.title')}</h3>
       <p className="text-sm text-white/60 leading-relaxed mb-5">{t('nonLucrativa.sidebar.cta.desc')}</p>
       <Link to={`/${lang}/contact`} className="block w-full text-center py-3 bg-accent text-white text-sm font-semibold rounded-xl hover:bg-accent/90 transition mb-2">
         {t('nonLucrativa.sidebar.cta.button')}
@@ -36,7 +36,7 @@ function Sidebar({ isRTL, t, lang }) {
 
     {/* TOC */}
     <div className="glass-card rounded-2xl p-6 border border-white/10">
-      <h3 className="font-changa text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent">{t('nonLucrativa.sidebar.toc.title')}</h3>
+      <h3 className="font-heading text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent">{t('nonLucrativa.sidebar.toc.title')}</h3>
       <ul className="space-y-1">
         {tocItems.map((item) => (
           <li key={item.id}>
@@ -51,7 +51,7 @@ function Sidebar({ isRTL, t, lang }) {
 
     {/* Contact Mini */}
     <div className="glass-card rounded-2xl p-6 border border-white/10">
-      <h3 className="font-changa text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent">{t('nonLucrativa.sidebar.contact.title')}</h3>
+      <h3 className="font-heading text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent">{t('nonLucrativa.sidebar.contact.title')}</h3>
       <div className="space-y-3">
         <div>
           <div className={`text-[9px] font-bold uppercase text-accent mb-1 ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.sidebar.contact.whatsapp')}</div>
@@ -125,7 +125,7 @@ function NonLucrativa() {
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
             <motion.h1 
-              className="font-changa text-6xl sm:text-7xl lg:text-8xl xl:text-9xl font-extrabold text-white mb-8 drop-shadow-lg text-center"
+              className="font-heading text-6xl sm:text-7xl lg:text-8xl xl:text-9xl font-extrabold text-white mb-8 drop-shadow-lg text-center"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
@@ -185,7 +185,7 @@ function NonLucrativa() {
               {/* What is Non Lucrativa */}
               <ScrollReveal>
                 <div id="what-is">
-                  <h2 className={`font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20 ${isRTL ? 'text-right' : 'text-left'}`}>
+                  <h2 className={`font-heading text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20 ${isRTL ? 'text-right' : 'text-left'}`}>
                     {t('nonLucrativa.whatIs.title').split('Non-Lucrativa')[0]}<span className="text-accent">Non-Lucrativa</span>{t('nonLucrativa.whatIs.title').split('Non-Lucrativa')[1]}
                   </h2>
                   <div className={`space-y-4 text-[15px] text-white/70 leading-relaxed ${isRTL ? 'text-right' : 'text-left'}`}>
@@ -223,9 +223,9 @@ function NonLucrativa() {
               {/* Benefits */}
               <ScrollReveal>
                 <div id="benefits">
-                  <h2 className={`font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20 ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.benefits.title')}</h2>
+                  <h2 className={`font-heading text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20 ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.benefits.title')}</h2>
                   <div className="bg-card/50 backdrop-blur-sm rounded-xl p-5 border border-white/10">
-                    <h3 className={`font-changa text-base font-bold text-white mb-3 ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.benefits.intro')}</h3>
+                    <h3 className={`font-heading text-base font-bold text-white mb-3 ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.benefits.intro')}</h3>
                     <ul className={`space-y-2 text-sm text-white/70 ${isRTL ? 'text-right' : 'text-left'}`}>
                       <li className="flex items-start gap-2">
                         <span className="text-accent mt-1">•</span>
@@ -270,7 +270,7 @@ function NonLucrativa() {
               {/* Quick Facts */}
               <ScrollReveal>
                 <div id="facts">
-                  <h2 className={`font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20 ${isRTL ? 'text-right' : 'text-left'}`}>
+                  <h2 className={`font-heading text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20 ${isRTL ? 'text-right' : 'text-left'}`}>
                     {t('nonLucrativa.quickFacts.title')}
                   </h2>
                   {quickFactsTable}
@@ -280,12 +280,12 @@ function NonLucrativa() {
               {/* Eligibility */}
               <ScrollReveal>
                 <div id="eligibility">
-                  <h2 className={`font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20 ${isRTL ? 'text-right' : 'text-left'}`}>
+                  <h2 className={`font-heading text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20 ${isRTL ? 'text-right' : 'text-left'}`}>
                     {t('nonLucrativa.eligibility.title')}
                   </h2>
                   <p className={`text-[15px] text-white/70 leading-relaxed mb-4 ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.eligibility.intro')}</p>
 
-                  <h3 className={`font-changa text-base font-bold text-white mb-3 ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.eligibility.financial.title')}</h3>
+                  <h3 className={`font-heading text-base font-bold text-white mb-3 ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.eligibility.financial.title')}</h3>
                   <div className="rounded-2xl border border-white/10 overflow-hidden mb-4">
                     <div className="flex bg-card/80 backdrop-blur-sm text-white text-xs font-semibold">
                       <div className={`flex-1 p-3 text-center ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.eligibility.financial.tableHeaders.family')}</div>
@@ -306,7 +306,7 @@ function NonLucrativa() {
                     <p className={`text-sm text-white/70 ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.eligibility.financial.tip')}</p>
                   </div>
 
-                  <h3 className={`font-changa text-base font-bold text-white mb-2 ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.eligibility.basic.title')}</h3>
+                  <h3 className={`font-heading text-base font-bold text-white mb-2 ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.eligibility.basic.title')}</h3>
                   <ul className={`list-disc ${isRTL ? 'pr-6 text-right' : 'pl-6 text-left'} space-y-2 text-sm text-white/70 leading-relaxed`}>
                     <li>{t('nonLucrativa.eligibility.basic.passport')}</li>
                     <li>{t('nonLucrativa.eligibility.basic.income')}</li>
@@ -320,7 +320,7 @@ function NonLucrativa() {
               {/* Path */}
               <ScrollReveal>
                 <div id="paths">
-                  <h2 className={`font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20 ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.paths.title')}</h2>
+                  <h2 className={`font-heading text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20 ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.paths.title')}</h2>
                   <div className="bg-accent/10 border border-accent/30 rounded-xl p-5 mb-4">
                     <div className={`flex items-center gap-2 mb-2 ${isRTL ? 'flex-row' : 'flex-row'}`}>
                       <AlertTriangle className="w-4 h-4 text-accent" />
@@ -329,7 +329,7 @@ function NonLucrativa() {
                   </div>
                   <div className="glass-card border-t-4 border-t-white/30 rounded-2xl p-6">
                     <span className={`text-[10px] font-bold uppercase text-white/70 mb-2 block ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.paths.only.label')}</span>
-                    <h4 className={`font-changa text-base font-bold text-white mb-2 ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.paths.only.title')}</h4>
+                    <h4 className={`font-heading text-base font-bold text-white mb-2 ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.paths.only.title')}</h4>
                     <p className={`text-sm text-white/70 leading-relaxed ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.paths.only.desc')}</p>
                   </div>
                 </div>
@@ -338,7 +338,7 @@ function NonLucrativa() {
               {/* Important Notes */}
               <ScrollReveal>
                 <div id="notes">
-                  <h2 className={`font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20 ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.notes.title')}</h2>
+                  <h2 className={`font-heading text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20 ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.notes.title')}</h2>
                   <div className="space-y-3">
                     <div className="flex items-start gap-3 p-4 bg-card/30 rounded-xl border border-white/10">
                       <span className="text-accent text-lg flex-shrink-0">•</span>
@@ -363,13 +363,13 @@ function NonLucrativa() {
               {/* FAQ */}
               <ScrollReveal>
                 <div id="faq">
-                  <h2 className={`font-changa text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20 ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.faq.title')}</h2>
+                  <h2 className={`font-heading text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20 ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.faq.title')}</h2>
                   <div className="space-y-0">
                     {faqs.map((f, i) => (
                       <div key={i} className="border-b border-white/10 py-5">
                         <div className={`flex items-start gap-3 mb-2 ${isRTL ? 'flex-row' : 'flex-row'}`}>
                           <div className="w-7 h-7 rounded-full bg-accent/10 text-accent flex items-center justify-center text-xs font-bold flex-shrink-0">?</div>
-                          <h3 className={`font-changa text-base font-bold text-white ${isRTL ? 'text-right' : 'text-left'}`}>{f.q}</h3>
+                          <h3 className={`font-heading text-base font-bold text-white ${isRTL ? 'text-right' : 'text-left'}`}>{f.q}</h3>
                         </div>
                         <p className={`text-sm text-white/70 leading-relaxed ${isRTL ? 'pr-10 text-right' : 'pl-10 text-left'}`}>{f.a}</p>
                       </div>

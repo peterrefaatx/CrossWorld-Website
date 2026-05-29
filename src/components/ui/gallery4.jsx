@@ -42,7 +42,7 @@ const CarouselItemMemo = memo(({ item, isRTL, t }) => (
         />
         <div className="absolute -inset-px bg-gradient-to-t from-black/90 via-black/50 to-transparent pointer-events-none" />
         <div className={`absolute inset-x-0 bottom-0 flex flex-col p-6 text-white md:p-8 ${isRTL ? 'items-end' : 'items-start'}`}>
-          <div className={`mb-2 text-xl font-bold md:mb-3 font-changa w-full ${isRTL ? 'text-right' : 'text-left'}`}>
+          <div className={`mb-2 text-xl font-bold md:mb-3 font-heading w-full ${isRTL ? 'text-right' : 'text-left'}`}>
             {item.title}
           </div>
           {item.date && (
@@ -141,7 +141,7 @@ const Gallery4 = ({
             <AnimatedH2 
               variant="zoom-blur"
               delay={0.1}
-              className="text-2xl font-bold md:text-4xl lg:text-5xl font-changa leading-tight text-[#032c48] dark:text-white drop-shadow-[0_2px_8px_rgba(255,255,255,0.8)] dark:drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
+              className="text-2xl font-bold md:text-4xl lg:text-5xl font-heading leading-tight text-[#032c48] dark:text-white drop-shadow-[0_2px_8px_rgba(255,255,255,0.8)] dark:drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
             >
               {title}
             </AnimatedH2>

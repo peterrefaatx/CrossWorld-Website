@@ -85,7 +85,7 @@ export default function Article() {
               </span>
             </div>
 
-            <h1 className="font-changa text-4xl lg:text-6xl font-bold text-white leading-relaxed lg:leading-relaxed">
+            <h1 className="font-heading text-4xl lg:text-6xl font-bold text-white leading-relaxed lg:leading-relaxed">
               {article.title}
             </h1>
           </motion.div>
@@ -121,7 +121,7 @@ export default function Article() {
           >
             <div className="bg-card rounded-3xl shadow-sm border border-border p-8 lg:p-12">
               <div className="prose prose-lg max-w-none">
-                <div className="text-base lg:text-lg text-foreground leading-relaxed whitespace-pre-wrap font-cairo">
+                <div className="text-base lg:text-lg text-foreground leading-relaxed whitespace-pre-wrap font-heading">
                   {renderContentWithLinks(article.content)}
                 </div>
               </div>
@@ -138,7 +138,7 @@ export default function Article() {
             {/* CTA Card - احجز استشارتك */}
             <div className="glass-card rounded-3xl p-8 shadow-2xl relative overflow-hidden border border-accent/20">
               <div className="absolute top-0 right-0 w-32 h-32 bg-accent/20 rounded-full blur-2xl flex-shrink-0 pointer-events-none" />
-              <h3 className="font-changa text-base font-bold text-white mb-3 pb-3 border-b border-white/10">احجز استشارتك</h3>
+              <h3 className="font-heading text-base font-bold text-white mb-3 pb-3 border-b border-white/10">احجز استشارتك</h3>
               <p className="text-sm text-white/60 leading-relaxed mb-5">فريقنا جاهز لمراجعة ملفك وتحديد فرص نجاحك مجاناً.</p>
               <Link to={`/${currentLang}/contact`} className="block w-full text-center py-3 bg-accent text-white text-sm font-semibold rounded-xl hover:bg-accent/90 transition mb-2">
                 استشارة مجانية ←
@@ -150,7 +150,7 @@ export default function Article() {
 
             {/* Contact Card - تواصل معنا */}
             <div className="glass-card rounded-2xl p-6 border border-white/10">
-              <h3 className="font-changa text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent">تواصل معنا</h3>
+              <h3 className="font-heading text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent">تواصل معنا</h3>
               <div className="space-y-3">
                 <div>
                   <div className="text-[9px] font-bold uppercase text-accent mb-1">Whatsapp</div>

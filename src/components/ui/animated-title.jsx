@@ -186,7 +186,7 @@ const AnimatedTitle = ({
 // Optimized specialized animated heading components
 const AnimatedH1 = ({ children, className = "", variant = "slide-up", ...props }) => (
   <AnimatedTitle 
-    className={`text-4xl lg:text-5xl font-bold font-changa ${className}`}
+    className={`text-4xl lg:text-5xl font-bold font-heading ${className}`}
     variant={variant}
     {...props}
   >
@@ -196,7 +196,7 @@ const AnimatedH1 = ({ children, className = "", variant = "slide-up", ...props }
 
 const AnimatedH2 = ({ children, className = "", variant = "zoom-blur", ...props }) => (
   <AnimatedTitle 
-    className={`text-3xl lg:text-4xl font-bold font-changa ${className}`}
+    className={`text-3xl lg:text-4xl font-bold font-heading ${className}`}
     variant={variant}
     {...props}
   >
@@ -206,7 +206,7 @@ const AnimatedH2 = ({ children, className = "", variant = "zoom-blur", ...props 
 
 const AnimatedH3 = ({ children, className = "", variant = "slide-up", ...props }) => (
   <AnimatedTitle 
-    className={`text-2xl lg:text-3xl font-bold font-changa ${className}`}
+    className={`text-2xl lg:text-3xl font-bold font-heading ${className}`}
     variant={variant}
     {...props}
   >

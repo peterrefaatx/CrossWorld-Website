@@ -9,11 +9,14 @@ function TestimonialsSection() {
   const { t } = useTranslation();
   
   // Memoize column splits to prevent recalculation
-  const columns = useMemo(() => ({
-    first: testimonials.slice(0, 2),
-    second: testimonials.slice(2, 4),
-    third: testimonials.slice(4, 6)
-  }), []);
+  const columns = useMemo(() => {
+    const third = Math.ceil(testimonials.length / 3);
+    return {
+      first: testimonials.slice(0, third),
+      second: testimonials.slice(third, third * 2),
+      third: testimonials.slice(third * 2)
+    };
+  }, []);
 
   return (
     <section className="bg-gradient-to-b from-background via-background/98 to-background/95 py-16 relative overflow-hidden">
@@ -32,7 +35,7 @@ function TestimonialsSection() {
           </div>
           <AnimatedH2 
             variant="scale-bounce"
-            className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold tracking-tighter mt-5 font-changa text-foreground dark:text-white drop-shadow-[0_2px_8px_rgba(255,255,255,0.8)] dark:drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
+            className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold tracking-tighter mt-5 font-heading text-foreground dark:text-white drop-shadow-[0_2px_8px_rgba(255,255,255,0.8)] dark:drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
           >
             {t('testimonials.title')}
           </AnimatedH2>

@@ -53,7 +53,7 @@ function ProcessSection() {
         <div className="text-center mb-20">
           <AnimatedH2 
             variant="zoom-blur"
-            className="font-changa text-4xl lg:text-5xl font-bold text-foreground dark:text-white mb-4 drop-shadow-[0_2px_8px_rgba(255,255,255,0.8)] dark:drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
+            className="font-heading text-4xl lg:text-5xl font-bold text-foreground dark:text-white mb-4 drop-shadow-[0_2px_8px_rgba(255,255,255,0.8)] dark:drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
           >
             {t('process.title')}
           </AnimatedH2>
@@ -81,7 +81,7 @@ function ProcessSection() {
                       {step.num}
                     </div>
                     <div className="relative z-10">
-                    <h3 className="font-changa text-2xl font-bold text-foreground dark:text-white mb-4 flex items-center gap-2">
+                    <h3 className="font-heading text-2xl font-bold text-foreground dark:text-white mb-4 flex items-center gap-2">
                         <span className="w-8 h-1 bg-accent rounded-full inline-block"></span>
                         {step.title}
                       </h3>
@@ -123,7 +123,7 @@ function ProcessSection() {
                   </div>
                   
                   <div className="relative z-10">
-                    <h3 className="font-changa text-2xl font-bold text-foreground dark:text-white mb-4 flex flex-col gap-3">
+                    <h3 className="font-heading text-2xl font-bold text-foreground dark:text-white mb-4 flex flex-col gap-3">
                       <span className="w-12 h-1 bg-accent rounded-full inline-block group-hover:w-16 transition-all duration-200 shadow-glow"></span>
                       {step.title}
                     </h3>

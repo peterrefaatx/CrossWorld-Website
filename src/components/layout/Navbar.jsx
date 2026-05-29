@@ -272,7 +272,7 @@ function Navbar() {
                                         className="group block p-4 rounded-xl hover:bg-accent/5 border border-transparent hover:border-accent/20 transition-colors duration-150"
                                       >
                                         <div className="flex items-start justify-between gap-3 mb-2">
-                                          <h3 className="font-changa text-base font-bold text-primary group-hover:text-accent transition-colors">
+                                          <h3 className="font-heading text-base font-bold text-primary group-hover:text-accent transition-colors">
                                             {item.label}
                                           </h3>
                                           {isRTL ? (
@@ -345,23 +345,27 @@ function Navbar() {
                 </motion.div>
               </div>
 
-              {/* Mobile Menu Button */}
-              <button
-                onClick={toggleMobile}
-                className="lg:hidden relative group min-w-[44px] min-h-[44px] flex items-center justify-center p-2 transition-all"
-                aria-label={mobileOpen ? "إغلاق القائمة" : "فتح القائمة"}
-              >
-                <motion.div
-                  animate={{ rotate: mobileOpen ? 90 : 0 }}
-                  transition={{ duration: 0.3 }}
+              {/* Mobile Controls */}
+              <div className="flex lg:hidden items-center gap-2 flex-1 justify-end">
+                <LanguageSwitcher />
+                {/* Mobile Menu Button */}
+                <button
+                  onClick={toggleMobile}
+                  className="relative group min-w-[44px] min-h-[44px] flex items-center justify-center p-2 transition-all"
+                  aria-label={mobileOpen ? "إغلاق القائمة" : "فتح القائمة"}
                 >
-                  {mobileOpen ? (
-                    <X className="w-6 h-6 text-foreground" />
-                  ) : (
-                    <Menu className="w-6 h-6 text-foreground" />
-                  )}
-                </motion.div>
-              </button>
+                  <motion.div
+                    animate={{ rotate: mobileOpen ? 90 : 0 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    {mobileOpen ? (
+                      <X className="w-6 h-6 text-foreground" />
+                    ) : (
+                      <Menu className="w-6 h-6 text-foreground" />
+                    )}
+                  </motion.div>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -404,7 +408,9 @@ function Navbar() {
                 >
                   <Logo size="default" linkTo={null} />
                 </motion.div>
-                <LanguageSwitcher />
+                <button onClick={handleMobileClose} className="p-2">
+                  <X className="w-6 h-6 text-foreground" />
+                </button>
               </div>
 
               {/* Menu Items */}
