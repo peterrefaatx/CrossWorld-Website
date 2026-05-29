@@ -12,14 +12,17 @@ function NewsSection() {
   const isRTL = currentLang === 'ar';
 
   const articlesData = useMemo(() =>
-    articles.slice(0, 4).map((article) => ({
-      id: article.id.toString(),
-      title: article.title,
-      excerpt: article.content.substring(0, 130) + "…",
-      href: `/${currentLang}/article/${article.id}`,
-      image: article.image,
-      date: article.created_at,
-    })), [currentLang]
+    [...articles]
+      .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
+      .slice(0, 4)
+      .map((article) => ({
+        id: article.id.toString(),
+        title: article.title,
+        excerpt: article.content.substring(0, 130) + "…",
+        href: `/${currentLang}/article/${article.id}`,
+        image: article.image,
+        date: article.created_at,
+      })), [currentLang]
   );
 
   const featured = articlesData[0];

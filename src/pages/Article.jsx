@@ -125,6 +125,42 @@ export default function Article() {
                   {renderContentWithLinks(article.content)}
                 </div>
               </div>
+              
+              {/* Step by Step Section */}
+              {article.steps && (
+                <div className="mt-12 pt-12 border-t border-border space-y-8" dir="rtl">
+                  <h2 className="font-heading text-xl lg:text-2xl font-bold text-white mb-6 border-b-2 border-accent pb-3">
+                    دليل الخطوات المصور للحصول على الرقم:
+                  </h2>
+                  <div className="space-y-8">
+                    {article.steps.map((s, index) => (
+                      <div key={index} className="bg-background/40 rounded-2xl border border-border/50 p-6 space-y-4">
+                        <div className="flex items-center gap-3">
+                          <span className="w-8 h-8 rounded-full bg-accent text-white flex items-center justify-center font-bold text-sm">
+                            {s.step}
+                          </span>
+                          <h3 className="font-heading text-base lg:text-lg font-bold text-white">
+                            {s.title}
+                          </h3>
+                        </div>
+                        <p className="text-sm text-muted-foreground leading-relaxed">
+                          {s.description}
+                        </p>
+                        {s.image && (
+                          <div className="rounded-xl overflow-hidden border border-border/50 shadow-md max-w-2xl mx-auto bg-slate-900/50 p-2">
+                            <img
+                              src={s.image}
+                              alt={s.title}
+                              className="w-full h-auto object-contain max-h-[500px]"
+                              loading="lazy"
+                            />
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </motion.article>
 
