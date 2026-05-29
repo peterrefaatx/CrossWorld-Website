@@ -27,8 +27,8 @@ import {
  */
 const CarouselItemMemo = memo(({ item, isRTL, t }) => (
   <CarouselItem className="pl-2 sm:pl-4 basis-[90%] sm:basis-1/2 lg:basis-1/3 xl:basis-1/4">
-    <a 
-      href={item.href} 
+    <a
+      href={item.href}
       className="group block rounded-xl"
     >
       <div className="relative h-full min-h-[27rem] max-w-full overflow-hidden rounded-xl bg-gray-900">
@@ -98,7 +98,7 @@ const Gallery4 = ({
 }) => {
   const { i18n, t } = useTranslation();
   const isRTL = i18n.language === 'ar';
-  
+
   const [carouselApi, setCarouselApi] = useState(null);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [scrollSnaps, setScrollSnaps] = useState([]);
@@ -134,18 +134,18 @@ const Gallery4 = ({
   return (
     <section className="py-20" dir={isRTL ? "rtl" : "ltr"}>
       <div className="container mx-auto px-4">
-        <div 
+        <div
           className="mb-8 flex flex-col items-center justify-center text-center md:mb-14 lg:mb-16"
         >
           <div className="flex flex-col gap-4 max-w-3xl w-full px-4">
-            <AnimatedH2 
+            <AnimatedH2
               variant="zoom-blur"
               delay={0.1}
               className="text-2xl font-bold md:text-4xl lg:text-5xl font-heading leading-tight text-[#032c48] dark:text-white drop-shadow-[0_2px_8px_rgba(255,255,255,0.8)] dark:drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
             >
               {title}
             </AnimatedH2>
-            <p 
+            <p
               className="text-[#0a5a8a] dark:text-muted-foreground text-base md:text-lg leading-relaxed dark:text-white/80"
             >
               {description}
@@ -176,15 +176,14 @@ const Gallery4 = ({
             </CarouselContent>
           </Carousel>
 
-          <div 
+          <div
             className="mt-8 flex justify-center gap-2"
           >
             {scrollSnaps.map((_snap, index) => (
               <button
                 key={index}
-                className={`h-2 w-2 rounded-full transition-all duration-300 cursor-pointer hover:scale-125 ${
-                  currentSlide === index ? "bg-accent w-8" : "bg-accent/20"
-                }`}
+                className={`h-2 w-2 rounded-full transition-all duration-300 cursor-pointer hover:scale-125 ${currentSlide === index ? "bg-accent w-8" : "bg-accent/20"
+                  }`}
                 onClick={() => scrollToSlide(index)}
                 aria-label={isRTL ? `الانتقال إلى الشريحة ${index + 1}` : `Go to slide ${index + 1}`}
               />
