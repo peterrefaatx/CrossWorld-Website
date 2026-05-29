@@ -16,7 +16,7 @@ function TestimonialsSection() {
   }), []);
 
   return (
-    <section className="section-bg-testimonials py-16 relative overflow-hidden">
+    <section className="bg-gradient-to-b from-background via-background/98 to-background/95 py-16 relative overflow-hidden">
       <div className="container z-10 mx-auto relative">
         <motion.div
           initial={{ opacity: 0, y: 15 }}

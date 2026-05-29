@@ -46,7 +46,7 @@ function ProcessSection() {
   }, [api]);
 
   return (
-    <section dir={isRTL ? "rtl" : "ltr"} className="py-16 section-bg-process relative overflow-hidden">
+    <section dir={isRTL ? "rtl" : "ltr"} className="py-16 bg-gradient-to-b from-background/80 via-card/90 to-card relative overflow-hidden">
       <LivingOrigamiBg />
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
         {/* Section Header */}

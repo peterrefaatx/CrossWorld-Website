@@ -35,7 +35,7 @@ function NewsSection() {
   return (
     <div
       dir={isRTL ? "rtl" : "ltr"}
-      className="section-bg-news relative overflow-hidden py-20"
+      className="bg-gradient-to-b from-card/50 via-card to-background/80 relative overflow-hidden py-20"
     >
       {/* Section header */}
       <div className="container mx-auto px-4 mb-10 md:mb-14 flex flex-col items-center text-center gap-4 max-w-3xl">

@@ -19,7 +19,7 @@ function CTAStrip({ title, highlight, buttonText }) {
   const whatsappUrl = `${SOCIAL_LINKS.whatsapp}?text=${encodeURIComponent(WHATSAPP_MESSAGES.default)}`;
 
   return (
-    <section dir={isRTL ? "rtl" : "ltr"} className="py-16 section-bg-cta relative overflow-hidden">
+    <section dir={isRTL ? "rtl" : "ltr"} className="py-16 bg-gradient-to-b from-background/95 via-card/60 to-card relative overflow-hidden">
       <div className="absolute inset-0 bg-radial-glow opacity-50"></div>
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
         <div className={`flex flex-col lg:flex-row items-center justify-between gap-8 text-center ${isRTL ? 'lg:text-right' : 'lg:text-left'} relative`}>

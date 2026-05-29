@@ -53,7 +53,7 @@ function WhyUsSection() {
   }, [api, updateCurrent]);
 
   return (
-    <section dir={isRTL ? "rtl" : "ltr"} className="py-16 section-bg-whyus relative overflow-hidden">
+    <section dir={isRTL ? "rtl" : "ltr"} className="py-16 bg-gradient-to-b from-card via-background/95 to-background relative overflow-hidden">
       {/* Background Decorators */}
       <div className="absolute left-[-10%] top-[20%] w-[500px] h-[500px] bg-accent/5 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute right-[-10%] bottom-[-10%] w-[300px] h-[300px] bg-white/5 rounded-full blur-[100px] pointer-events-none" />
