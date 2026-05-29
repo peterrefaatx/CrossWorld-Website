@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&family=Almarai:wght@300;400;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,8 +6,8 @@
 
 @layer base {
   :root {
-    --font-heading: 'Outfit', 'Almarai', sans-serif;
-    --font-sans: 'Inter', 'Almarai', sans-serif;
+    --font-heading: 'Outfit', 'IBM Plex Sans Arabic', sans-serif;
+    --font-sans: 'Inter', 'IBM Plex Sans Arabic', sans-serif;
 
     /* ─── Typography rhythm ─────────────────────────────── */
     --leading-tight:   1.1;
@@ -225,7 +225,7 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-family: 'Almarai', sans-serif;
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;

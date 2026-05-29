@@ -169,14 +169,14 @@ function ArraigoSocioformativo() {
                   whileHover={{ scale: 1.05 }}
                 >
                   <motion.div 
-                    className="font-tajawal text-2xl lg:text-3xl font-bold text-accent drop-shadow-[0_0_20px_rgba(234,88,12,0.6)] mb-2"
+                    className="text-2xl lg:text-3xl font-bold text-accent drop-shadow-[0_0_20px_rgba(234,88,12,0.6)] mb-2"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ duration: 1, delay: 0.6 + i * 0.1 }}
                   >
                     {s.value}
                   </motion.div>
-                  <div className="text-xs lg:text-sm font-tajawal font-medium text-white leading-tight">{s.label}</div>
+                  <div className="text-xs lg:text-sm font-medium text-white leading-tight">{s.label}</div>
                 </motion.div>
               ))}
             </motion.div>

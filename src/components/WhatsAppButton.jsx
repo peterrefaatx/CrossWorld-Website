@@ -11,10 +11,10 @@ export default function WhatsAppButton() {
     const style = document.createElement('style');
     style.textContent = `
       .floating-whatsapp * {
-        font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+        font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
       }
       .floating-whatsapp-chatbox * {
-        font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+        font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
       }
       .floating-whatsapp-chatbox {
         direction: ${isRTL ? 'rtl' : 'ltr'} !important;
