@@ -158,7 +158,7 @@ function HeroSection() {
 
             {/* Fast CTA Buttons — flex-col on mobile with trust signals reordered above */}
             <motion.div
-              className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 mb-8 sm:mb-16 isolate w-full sm:w-auto"
+              className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-6 sm:gap-4 mb-8 sm:mb-16 isolate w-full sm:w-auto"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 0.4 }}
@@ -188,7 +188,7 @@ function HeroSection() {
                 </Link>
               </motion.div>
               
-              {/* Secondary Button with Transparent Glass Effect */}
+              {/* Secondary Button - Fixed Mobile Flashing by removing backdrop-blur */}
               <motion.button
                 onClick={() => {
                   const servicesSection = document.getElementById('services');
@@ -202,7 +202,7 @@ function HeroSection() {
                   y: -2
                 }}
                 whileTap={{ scale: 0.98 }}
-                className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-lg font-bold text-gray-900 dark:text-white bg-transparent backdrop-blur-sm rounded-xl border-2 border-gray-900 dark:border-white hover:bg-gray-900/10 dark:hover:bg-white/10 shadow-lg hover:shadow-xl cursor-pointer z-10 transition-all duration-200 [-webkit-tap-highlight-color:transparent] [touch-action:manipulation] [will-change:transform] isolate order-2 sm:order-none"
+                className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-lg font-bold text-gray-900 dark:text-white bg-transparent rounded-xl border-2 border-gray-900 dark:border-white hover:bg-gray-900/10 dark:hover:bg-white/10 shadow-lg hover:shadow-xl cursor-pointer z-10 transition-all duration-200 [-webkit-tap-highlight-color:transparent] [touch-action:manipulation] [will-change:transform] isolate order-2 sm:order-none"
               >
                 <span className="relative">
                   {t('hero.exploreServices')}

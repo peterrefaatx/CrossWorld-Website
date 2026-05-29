@@ -111,15 +111,8 @@ function ProcessSection() {
           </div>
         </div>
 
-        {/* Desktop Grid */}
+          {/* Desktop Grid */}
         <div className="hidden sm:block relative">
-          {/* Connector line behind the cards */}
-          <div className="absolute top-[3.75rem] left-[12.5%] right-[12.5%] h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent hidden lg:block pointer-events-none" aria-hidden="true">
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-accent/60 to-transparent" />
-            {/* Dashed overlay */}
-            <div className="absolute inset-0" style={{ backgroundImage: 'repeating-linear-gradient(90deg, transparent, transparent 8px, hsl(var(--background)) 8px, hsl(var(--background)) 12px)', opacity: 0.6 }} />
-          </div>
-
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
           {steps.map((step, i) => (
             <ScrollReveal key={i} delay={i * 0.1}>
