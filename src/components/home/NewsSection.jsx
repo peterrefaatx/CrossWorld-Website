@@ -2,31 +2,20 @@ import { memo, useMemo } from "react";
 import articles from "@/data/articles";
 import { useTranslation } from 'react-i18next';
 import { AnimatedH2 } from "@/components/ui/animated-title";
-import { motion } from "motion/react";
 import { ArrowLeft, ArrowRight, Calendar } from "lucide-react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from "@/components/ui/carousel";
 
 function NewsSection() {
   const { t, i18n } = useTranslation();
   const currentLang = i18n.language || 'ar';
   const isRTL = currentLang === 'ar';
 
-  const articlesData = useMemo(() =>
+  const sortedArticles = useMemo(() =>
     [...articles]
-      .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
-      .slice(0, 4)
-      .map((article) => ({
-        id: article.id.toString(),
-        title: article.title,
-        excerpt: article.content.substring(0, 130) + "…",
-        href: `/${currentLang}/article/${article.id}`,
-        image: article.image,
-        date: article.created_at,
-      })), [currentLang]
+      .sort((a, b) => new Date(b.created_at) - new Date(a.created_at)),
+    []
   );
-
-  const featured = articlesData[0];
-  const grid = articlesData.slice(1, 4);
 
   const formatDate = (date) =>
     new Date(date).toLocaleDateString(isRTL ? 'ar-EG' : 'en-GB', {
@@ -54,92 +43,59 @@ function NewsSection() {
         </p>
       </div>
 
-      <div className="container mx-auto px-4">
-        {/* Featured Article — large card */}
-        {featured && (
-          <ScrollReveal delay={0}>
-            <a
-              href={featured.href}
-              className="group block rounded-2xl overflow-hidden relative mb-8 h-[320px] sm:h-[420px] luxury-border shadow-lg hover:shadow-xl transition-all duration-300"
-            >
-              <img
-                src={featured.image}
-                alt={featured.title}
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                loading="eager"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
-
-              {/* Featured label */}
-              <div className={`absolute top-4 ${isRTL ? 'right-4' : 'left-4'}`}>
-                <span className="bg-accent text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
-                  {isRTL ? 'أبرز الأخبار' : 'Featured'}
-                </span>
-              </div>
-
-              <div className={`absolute bottom-0 inset-x-0 p-6 md:p-8 text-white ${isRTL ? 'text-right' : 'text-left'}`}>
-                <div className="flex items-center gap-2 text-white/60 text-sm mb-3">
-                  <Calendar className="w-3.5 h-3.5" />
-                  {formatDate(featured.date)}
-                </div>
-                <h3 className="font-heading text-xl md:text-2xl lg:text-3xl font-bold mb-3 leading-snug line-clamp-2">
-                  {featured.title}
-                </h3>
-                <p className="text-white/80 text-sm md:text-base line-clamp-2 mb-4 max-w-2xl">
-                  {featured.excerpt}
-                </p>
-                <span className="inline-flex items-center gap-2 text-accent text-sm font-semibold group-hover:gap-3 transition-all duration-200">
-                  {isRTL ? (
-                    <><ArrowLeft className="w-4 h-4" /> {t('services.readMore')}</>
-                  ) : (
-                    <>{t('services.readMore')} <ArrowRight className="w-4 h-4" /></>
-                  )}
-                </span>
-              </div>
-            </a>
-          </ScrollReveal>
-        )}
-
-        {/* 3-card grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {grid.map((article, i) => (
-            <ScrollReveal key={article.id} delay={i * 0.1}>
-              <a
-                href={article.href}
-                className="group flex flex-col rounded-2xl overflow-hidden glass-card luxury-border hover:-translate-y-1 hover:shadow-xl transition-all duration-300 h-full"
-              >
-                <div className="relative h-48 overflow-hidden flex-shrink-0">
-                  <img
-                    src={article.image}
-                    alt={article.title}
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-                </div>
-                <div className={`flex flex-col flex-1 p-5 ${isRTL ? 'text-right' : 'text-left'}`}>
-                  <div className="flex items-center gap-1.5 text-muted-foreground dark:text-white/50 text-xs mb-3">
-                    <Calendar className="w-3 h-3" />
-                    {formatDate(article.date)}
-                  </div>
-                  <h3 className="font-heading text-lg font-bold text-foreground dark:text-white leading-snug mb-2 line-clamp-2 group-hover:text-accent transition-colors duration-200">
-                    {article.title}
-                  </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3 flex-1">
-                    {article.excerpt}
-                  </p>
-                  <div className="mt-4 flex items-center gap-1.5 text-accent text-sm font-semibold">
-                    {isRTL ? (
-                      <><ArrowLeft className="w-4 h-4" /> {t('services.readMore')}</>
-                    ) : (
-                      <>{t('services.readMore')} <ArrowRight className="w-4 h-4" /></>
-                    )}
-                  </div>
-                </div>
-              </a>
-            </ScrollReveal>
-          ))}
-        </div>
+      <div className="container mx-auto px-12 md:px-16 relative">
+        <ScrollReveal>
+          <Carousel
+            opts={{
+              direction: isRTL ? 'rtl' : 'ltr',
+              align: 'start',
+              loop: sortedArticles.length > 3,
+            }}
+            className="w-full"
+          >
+            <CarouselContent className="-ml-4">
+              {sortedArticles.map((article) => (
+                <CarouselItem key={article.id} className="pl-4 basis-full sm:basis-1/2 lg:basis-1/3">
+                  <a
+                    href={`/${currentLang}/article/${article.id}`}
+                    className="group flex flex-col rounded-2xl overflow-hidden glass-card luxury-border hover:-translate-y-1 hover:shadow-xl transition-all duration-300 h-full"
+                  >
+                    <div className="relative h-48 overflow-hidden flex-shrink-0">
+                      <img
+                        src={article.image}
+                        alt={article.title}
+                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                    </div>
+                    <div className={`flex flex-col flex-1 p-5 ${isRTL ? 'text-right' : 'text-left'}`}>
+                      <div className="flex items-center gap-1.5 text-muted-foreground dark:text-white/50 text-xs mb-3">
+                        <Calendar className="w-3 h-3" />
+                        {formatDate(article.created_at)}
+                      </div>
+                      <h3 className="font-heading text-lg font-bold text-foreground dark:text-white leading-snug mb-2 line-clamp-2 group-hover:text-accent transition-colors duration-200">
+                        {article.title}
+                      </h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3 flex-1">
+                        {article.content.substring(0, 130) + "…"}
+                      </p>
+                      <div className="mt-4 flex items-center gap-1.5 text-accent text-sm font-semibold">
+                        {isRTL ? (
+                          <><ArrowLeft className="w-4 h-4" /> {t('services.readMore')}</>
+                        ) : (
+                          <>{t('services.readMore')} <ArrowRight className="w-4 h-4" /></>
+                        )}
+                      </div>
+                    </div>
+                  </a>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious className="hidden md:inline-flex" />
+            <CarouselNext className="hidden md:inline-flex" />
+          </Carousel>
+        </ScrollReveal>
       </div>
     </div>
   );

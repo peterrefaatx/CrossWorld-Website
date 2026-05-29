@@ -221,7 +221,7 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
 
 في حال الحصول على عرض عمل وضرورة البدء فوراً قبل ظهور الرقم إلكترونياً:
 يمكنكم استخراج الرقم يدوياً وبشكل فوري. يتم ذلك عبر حجز موعد (Cita Previa) بالاتصال على الأرقام: 915412530 أو 901106570، ثم التوجه إلى مكتب التأمينات (Tesorería General de la Seguridad Social) في الموعد المحدد وتقديم استمارة (TA.1) لاستلام الرقم.`,
-    image: "/images/ss_banana_cover.png",
+    image: "/images/ss_article_cover.png",
     created_at: new Date("2026-05-30T10:00:00"),
     published: true,
     steps: [
