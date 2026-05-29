@@ -208,15 +208,11 @@ function Navbar() {
               }`}
             >
               {/* Logo */}
-              <motion.div
-                className="flex items-center flex-1"
-                whileHover={{ scale: 1.05 }}
-                transition={{ duration: 0.2 }}
-              >
+              <div className="flex items-center flex-1">
                 <Link to={`/${currentLang}`} onClick={closeDropdown}>
                   <Logo />
                 </Link>
-              </motion.div>
+              </div>
 
               {/* Desktop Nav - Centered */}
               <div className="hidden lg:flex flex-1 justify-center">
@@ -404,13 +400,9 @@ function Navbar() {
 
               {/* Header */}
               <div className="p-6 flex items-center justify-between">
-                <motion.div
-                  initial={{ scale: 0.8, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  transition={{ delay: 0.2 }}
-                >
+                <div>
                   <Logo size="default" linkTo={null} />
-                </motion.div>
+                </div>
                 <button onClick={handleMobileClose} className="p-2">
                   <X className="w-6 h-6 text-foreground" />
                 </button>

@@ -402,7 +402,7 @@ export default function ArraigoSociolaboral() {
                   </div>
                   <div>
                     <div className={`text-[9px] font-bold uppercase text-accent mb-1 ${isRTL ? 'text-right' : 'text-left'}`}>{t('arraigoSociolaboralPage.sidebar.contact.email')}</div>
-                    <div className={`text-[11px] font-semibold text-white ${isRTL ? 'text-right' : 'text-left'}`} dir="ltr">Info.crossworldspain@gmail.com</div>
+                    <div className={`text-[11px] font-semibold text-white ${isRTL ? 'text-right' : 'text-left'}`} dir="ltr">info@crossworldspain.com</div>
                   </div>
                 </div>
               </div>

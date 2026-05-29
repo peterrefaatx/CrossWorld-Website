@@ -158,7 +158,7 @@ export default function Article() {
                 </div>
                 <div>
                   <div className="text-[9px] font-bold uppercase text-accent mb-1">Email</div>
-                  <div className="text-[11px] font-semibold text-white text-right break-all" dir="ltr">Info.crossworldspain@gmail.com</div>
+                  <div className="text-[11px] font-semibold text-white text-right break-all" dir="ltr">info@crossworldspain.com</div>
                 </div>
               </div>
             </div>

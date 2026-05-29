@@ -18,9 +18,9 @@ export default function Footer() {
           <div>
             <h4 className="text-sm font-bold text-gray-900 dark:text-white mb-4 uppercase tracking-wider">{t('footer.contactUs')}</h4>
             <div className="space-y-3 text-sm text-gray-600 dark:text-white/70">
-              <a href="mailto:Info.crossworldspain@gmail.com" className="flex items-center justify-center gap-2 hover:text-accent transition-colors">
+              <a href="mailto:info@crossworldspain.com" className="flex items-center justify-center gap-2 hover:text-accent transition-colors">
                 <Mail className="w-4 h-4 text-accent" />
-                <span>Info.crossworldspain@gmail.com</span>
+                <span>info@crossworldspain.com</span>
               </a>
               <a href="tel:+34604811874" className="flex items-center justify-center gap-2 hover:text-accent transition-colors font-english" dir="ltr">
                 <span>+34 604 811 874</span>

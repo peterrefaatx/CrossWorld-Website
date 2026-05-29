@@ -99,7 +99,7 @@ Frontend runs on `http://localhost:5173`
 ## Contact Information
 
 - WhatsApp: +34 604 811 874
-- Email: Info.crossworldspain@gmail.com
+- Email: info@crossworldspain.com
 - Location: Madrid, España
 
 ## License

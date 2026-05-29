@@ -170,7 +170,7 @@ export default function AdminSettings() {
         <div className="p-5 space-y-3">
           {[
             { label: "WhatsApp", value: "+34 604 811 874" },
-            { label: "Email", value: "Info.crossworldspain@gmail.com" },
+            { label: "Email", value: "info@crossworldspain.com" },
             { label: "Location", value: "Madrid, España" },
           ].map((row, i) => (
             <div key={i} className="flex items-center gap-3 py-1.5 border-b border-border last:border-0">

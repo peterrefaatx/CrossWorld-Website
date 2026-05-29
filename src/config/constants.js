@@ -4,7 +4,7 @@ export const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/ap
 // Contact Information
 export const CONTACT = {
   whatsapp: '+34604811874',
-  email: 'Info.crossworldspain@gmail.com',
+  email: 'info@crossworldspain.com',
   location: 'Madrid, España',
   workingHours: 'من 9 صباحاً حتى 6 مساءً (توقيت مدريد)',
   responseTime: '24 ساعة في أيام العمل'

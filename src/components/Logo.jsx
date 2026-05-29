@@ -49,9 +49,7 @@ export default function Logo({
         className="group inline-flex items-center"
         aria-label="الصفحة الرئيسية"
       >
-        <div className="group-hover:scale-105 transition-transform">
-          <LogoImage />
-        </div>
+        <LogoImage />
       </Link>
     );
   }

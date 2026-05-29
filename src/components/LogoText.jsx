@@ -46,9 +46,7 @@ export default function LogoText({
         className="group inline-flex items-center"
         aria-label="CrossWorld Spain Services - الصفحة الرئيسية"
       >
-        <div className="group-hover:scale-105 transition-transform">
-          <LogoContent />
-        </div>
+        <LogoContent />
       </Link>
     );
   }

@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, MapPin } from "lucide-react";
 import { TrustSignals } from "@/components/ui/trust-signals";
 import { useMemo, memo } from "react";
@@ -81,7 +81,11 @@ function HeroSection() {
           >
             {/* Enhanced Text Reveal Animation */}
             <motion.h1 
-              className="font-heading font-extrabold text-foreground dark:text-white mb-10 text-5xl sm:text-6xl lg:text-7xl leading-[1.08] tracking-tight"
+              className={`font-heading font-extrabold text-foreground dark:text-white mb-10 leading-[1.08] tracking-tight ${
+                isRTL 
+                  ? 'text-5xl sm:text-6xl lg:text-7xl' 
+                  : 'text-[46px] sm:text-[58px] lg:text-[70px]'
+              }`}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.4, delay: 0 }}
