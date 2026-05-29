@@ -46,14 +46,14 @@ function ProcessSection() {
   }, [api]);
 
   return (
-    <section dir={isRTL ? "rtl" : "ltr"} className="py-16 bg-gradient-to-b from-background/80 via-card/90 to-card relative overflow-hidden">
+    <section dir={isRTL ? "rtl" : "ltr"} className="py-24 bg-gradient-to-b from-background/80 via-card/90 to-card relative overflow-hidden">
       <LivingOrigamiBg />
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
         {/* Section Header */}
-        <div className="text-center mb-20">
+        <div className="text-center mb-16">
           <AnimatedH2 
             variant="zoom-blur"
-            className="font-heading text-4xl lg:text-5xl font-bold text-foreground dark:text-white mb-4 drop-shadow-[0_2px_8px_rgba(255,255,255,0.8)] dark:drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
+            className="font-heading text-4xl lg:text-5xl font-bold text-foreground dark:text-white mb-4 dark:drop-shadow-[0_2px_6px_rgba(0,0,0,0.3)]"
           >
             {t('process.title')}
           </AnimatedH2>
@@ -111,23 +111,22 @@ function ProcessSection() {
           </div>
         </div>
 
-          {/* Desktop Grid */}
         <div className="hidden sm:block relative">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
           {steps.map((step, i) => (
-            <ScrollReveal key={i} delay={i * 0.1}>
+            <ScrollReveal key={i} delay={i * 0.08}>
               <TiltCard className="h-full">
-                <div className="group relative overflow-hidden h-full p-8 glass-card rounded-2xl luxury-border transition-all duration-300 hover:shadow-[0_10px_30px_rgba(0,0,0,0.3)]">
-                  <div className="absolute top-0 right-0 text-[140px] font-bold text-accent/5 leading-none select-none group-hover:text-accent/10 transition-colors duration-300 -mt-4 -mr-4">
+                <div className="group relative overflow-hidden h-full p-8 glass-card rounded-2xl luxury-border transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(3,44,72,0.08),0_2px_8px_rgba(3,44,72,0.04)] dark:hover:shadow-[0_8px_24px_rgba(0,0,0,0.3)]">
+                  <div className="absolute top-0 right-0 text-[140px] font-bold text-accent/5 leading-none select-none group-hover:text-accent/10 transition-colors duration-200 -mt-4 -mr-4">
                     {step.num}
                   </div>
                   
                   <div className="relative z-10">
-                    <h3 className="font-heading text-2xl font-bold text-foreground dark:text-white mb-4 flex flex-col gap-3">
-                      <span className="w-12 h-1 bg-accent rounded-full inline-block group-hover:w-16 transition-all duration-200 shadow-glow"></span>
+                    <h3 className="font-heading text-xl font-bold text-foreground dark:text-white mb-4 flex flex-col gap-3">
+                      <span className="w-10 h-0.5 bg-accent rounded-full inline-block group-hover:w-14 transition-all duration-200 shadow-glow"></span>
                       {step.title}
                     </h3>
-                    <p className="text-base text-muted-foreground leading-relaxed">
+                    <p className="text-sm text-muted-foreground leading-relaxed">
                       {step.desc}
                     </p>
                   </div>

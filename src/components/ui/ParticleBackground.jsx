@@ -152,7 +152,7 @@ const ParticleBackground = ({ imageUrl = '/images/headerhome.jpg', intensity = '
       />
       
       {/* Dark overlay */}
-      <div className="absolute inset-0 bg-background/80" />
+      <div className="absolute inset-0 bg-[#0a1929]/85" />
       
       {/* Particle canvas */}
       <canvas 
@@ -161,7 +161,7 @@ const ParticleBackground = ({ imageUrl = '/images/headerhome.jpg', intensity = '
       />
       
       {/* Gradient overlay for depth */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/20 to-background/60" />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#0a1929]/20 to-[#0a1929]/60" />
     </div>
   );
 };

@@ -306,13 +306,16 @@ function Navbar() {
                         <Link
                           to={link.path}
                           onClick={handleLinkClick}
-                          className={`px-3.5 py-2.5 text-sm font-semibold rounded-lg transition-all duration-300 block whitespace-nowrap ${
+                          className={`relative px-3.5 py-2.5 text-sm font-semibold rounded-lg transition-all duration-200 block whitespace-nowrap group ${
                             location.pathname === link.path
                               ? "text-accent"
                               : "text-foreground hover:text-accent"
                           }`}
                         >
                           {link.label}
+                          <span className={`absolute bottom-1 left-3.5 right-3.5 h-px bg-accent rounded-full transition-all duration-200 ${
+                            location.pathname === link.path ? 'opacity-100 scale-x-100' : 'opacity-0 scale-x-0'
+                          } group-hover:opacity-100 group-hover:scale-x-100 origin-left`} />
                         </Link>
                       </motion.li>
                     )
@@ -333,15 +336,13 @@ function Navbar() {
                   <Link
                     to={`/${currentLang}/contact`}
                     onClick={handleLinkClick}
-                    className="group relative inline-flex items-center justify-center gap-2 px-7 py-3 bg-gradient-to-r from-accent via-orange-600 to-accent bg-[length:200%_100%] bg-[position:0%_0] text-white text-sm font-bold rounded-xl shadow-glow hover:shadow-glow-hover transition-all duration-300 hover:bg-[position:100%_0] overflow-hidden"
+                    className="group inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-accent text-white text-sm font-semibold tracking-wide rounded-lg shadow-sm hover:bg-accent/90 hover:shadow-md hover:-translate-y-px active:translate-y-0 active:scale-[0.98] transition-all duration-200 ease-out"
                   >
-                    <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-700" />
-                    <span className="absolute -inset-1 bg-gradient-to-r from-accent/0 via-accent/50 to-accent/0 rounded-xl blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                     <span className="relative z-10">{t('nav.freeConsultation')}</span>
                     {isRTL ? (
-                      <ArrowLeft className="w-4 h-4 relative z-10 group-hover:translate-x-[-3px] transition-transform duration-300" />
+                      <ArrowLeft className="w-4 h-4 relative z-10 group-hover:translate-x-[-2px] transition-transform duration-200" />
                     ) : (
-                      <ArrowRight className="w-4 h-4 relative z-10 group-hover:translate-x-[3px] transition-transform duration-300" />
+                      <ArrowRight className="w-4 h-4 relative z-10 group-hover:translate-x-[2px] transition-transform duration-200" />
                     )}
                   </Link>
                 </motion.div>
@@ -488,9 +489,8 @@ function Navbar() {
                   to={`/${currentLang}/contact`}
                   onClick={handleLinkClick}
                   onMouseDown={handleLinkClick}
-                  className="group relative flex items-center justify-center w-full py-4 bg-gradient-to-r from-accent via-orange-600 to-accent bg-[length:200%_100%] bg-[position:0%_0] text-white font-bold rounded-xl shadow-lg shadow-accent/30 hover:shadow-accent/50 active:scale-95 transition-all overflow-hidden"
+                  className="group flex items-center justify-center w-full py-4 bg-accent text-white font-semibold tracking-wide rounded-lg shadow-sm hover:bg-accent/90 active:scale-95 transition-all duration-200 ease-out"
                 >
-                  <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent translate-x-[-200%] group-active:translate-x-[200%] transition-transform duration-700" />
                   <span className="relative flex items-center gap-2">
                     {t('nav.freeConsultation')}
                     {isRTL ? (

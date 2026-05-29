@@ -1,49 +1,22 @@
 import { motion } from "framer-motion";
-import { memo, useEffect, useState } from "react";
+import { memo, useEffect } from "react";
 import ScrollReveal from "../components/ui/ScrollReveal";
 import { CheckCircle } from "lucide-react";
 import { useTranslation } from 'react-i18next';
+import ParticleBackground from "../components/ui/ParticleBackground";
 
 // Memoized components for better performance
 const HeroSection = memo(() => {
   const { t, i18n } = useTranslation();
   const isRTL = i18n.language === 'ar';
-  const [imageLoaded, setImageLoaded] = useState(false);
-
-  useEffect(() => {
-    const img = new Image();
-    img.src = "/images/picabout.jpeg";
-    img.onload = () => setImageLoaded(true);
-  }, []);
-
-  if (!imageLoaded) {
-    return (
-      <div className="fixed inset-0 flex items-center justify-center bg-background z-50">
-        <div className="flex flex-col items-center gap-3">
-          <div className="w-12 h-12 border-4 border-accent/20 border-t-accent rounded-full animate-spin"></div>
-          <p className="text-sm text-white/60 font-medium">{t('common.loading')}</p>
-        </div>
-      </div>
-    );
-  }
 
   return (
   <section dir={isRTL ? "rtl" : "ltr"} className="relative pt-40 pb-24 lg:pt-48 lg:pb-32 overflow-hidden bg-background min-h-screen flex items-center">
-    {/* Background Image with Overlay */}
-    <div className="absolute inset-0 z-0">
-      <div className="absolute inset-0 bg-[#0a1929]" />
-      <img
-        src="/images/picabout.jpeg"
-        alt="About CrossWorld"
-        className="absolute inset-0 w-full h-full object-cover"
-        loading="eager"
-        decoding="async"
-        fetchpriority="high"
-      />
-      <div className="absolute inset-0 bg-white/40 dark:bg-background/75" />
-      <div className="absolute inset-0 bg-radial-glow opacity-80" />
-      <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] bg-[length:32px_32px] opacity-[0.03]" />
-    </div>
+    {/* Particle Background */}
+    <ParticleBackground 
+      imageUrl="/images/crossworld_about_banner.png"
+      intensity="medium"
+    />
     
     <div className="absolute left-[-5%] top-[15%] w-[400px] h-[400px] bg-accent/8 rounded-full blur-[100px] pointer-events-none z-[1]" />
     <div className="absolute right-[-5%] bottom-[10%] w-[350px] h-[350px] bg-blue-500/5 rounded-full blur-[100px] pointer-events-none z-[1]" />
@@ -56,7 +29,7 @@ const HeroSection = memo(() => {
         className="max-w-4xl mx-auto text-center"
       >
         <motion.h1 
-          className="font-heading text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-[#032c48] dark:text-white leading-[1.1] mb-8"
+          className="font-heading text-5xl lg:text-6xl xl:text-7xl font-extrabold text-foreground dark:text-white leading-[1.08] tracking-tight mb-8"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
@@ -65,72 +38,23 @@ const HeroSection = memo(() => {
         </motion.h1>
         
         <motion.div 
-          className="space-y-5 text-base lg:text-lg text-[#0a5a8a] dark:text-white/80 max-w-3xl mx-auto leading-relaxed mb-10"
+          className="space-y-5 text-base lg:text-lg text-muted-foreground dark:text-white/80 max-w-3xl mx-auto leading-relaxed mb-10"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
         >
-          <p className="text-[#032c48] dark:text-white/90">
+          <p className="text-foreground dark:text-white/90">
             {t('about.intro1')}
           </p>
-          <p className="text-[#0a5a8a] dark:text-white/75">
+          <p className="text-muted-foreground dark:text-white/75">
             {t('about.intro2')}
           </p>
-          <p className="text-[#0a5a8a] dark:text-white/75">
+          <p className="text-muted-foreground dark:text-white/75">
             {t('about.intro3')}
           </p>
         </motion.div>
         
-        {/* Stats */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          className="grid grid-cols-3 gap-4 sm:gap-8 max-w-3xl mx-auto"
-        >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 0.7 }}
-            className="text-center group"
-          >
-            <div className="font-heading text-4xl lg:text-5xl font-black text-accent mb-2 transition-transform duration-300 group-hover:scale-110">
-              50+
-            </div>
-            <div className="text-sm font-bold text-[#0a5a8a] dark:text-white/60 transition-colors duration-300 group-hover:text-accent dark:group-hover:text-white">
-              {t('about.stats.files')}
-            </div>
-          </motion.div>
-          
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 0.8 }}
-            className="text-center group"
-          >
-            <div className="font-heading text-4xl lg:text-5xl font-black text-accent mb-2 transition-transform duration-300 group-hover:scale-110">
-              <span className="inline-block">3</span>
-              <span className="inline-block text-xl lg:text-2xl font-normal opacity-80"> {t('about.stats.years')}</span>
-            </div>
-            <div className="text-sm font-bold text-[#0a5a8a] dark:text-white/60 transition-colors duration-300 group-hover:text-accent dark:group-hover:text-white">
-              {t('about.stats.experience')}
-            </div>
-          </motion.div>
-          
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 0.9 }}
-            className="text-center group"
-          >
-            <div className="font-heading text-4xl lg:text-5xl font-black text-accent mb-2 transition-transform duration-300 group-hover:scale-110">
-              98%
-            </div>
-            <div className="text-sm font-bold text-[#0a5a8a] dark:text-white/60 transition-colors duration-300 group-hover:text-accent dark:group-hover:text-white">
-              {t('about.stats.success')}
-            </div>
-          </motion.div>
-        </motion.div>
+
       </motion.div>
     </div>
   </section>
@@ -177,10 +101,10 @@ const ServicesSection = memo(() => {
     <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
       <ScrollReveal>
          <div className="text-center max-w-3xl mx-auto mb-20">
-           <h2 className="font-heading text-4xl lg:text-5xl font-extrabold text-[#032c48] dark:text-white mb-6 drop-shadow-[0_2px_8px_rgba(255,255,255,0.8)] dark:drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]">
+           <h2 className="font-heading text-4xl lg:text-5xl font-extrabold text-foreground dark:text-white mb-6 dark:drop-shadow-[0_2px_6px_rgba(0,0,0,0.3)]">
              {t('about.servicesTitle')}
            </h2>
-           <p className="text-[#0a5a8a] dark:text-white/70 text-lg">
+           <p className="text-muted-foreground dark:text-white/70 text-lg">
              {t('about.servicesDesc')}
            </p>
          </div>
@@ -189,16 +113,16 @@ const ServicesSection = memo(() => {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {services.map((service, i) => (
           <ScrollReveal key={i} delay={i * 0.1}>
-            <div className="group h-full glass-card p-6 rounded-2xl luxury-border transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_15px_30px_rgba(0,0,0,0.3)] relative overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-b from-transparent to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            <div className="group h-full glass-card p-6 rounded-2xl luxury-border transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(3,44,72,0.08),0_2px_8px_rgba(3,44,72,0.04)] dark:hover:shadow-[0_8px_24px_rgba(0,0,0,0.3)] relative overflow-hidden">
+              <div className="absolute inset-0 bg-gradient-to-b from-transparent to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
               
               <div className={`flex items-start gap-3 mb-3 ${isRTL ? 'flex-row' : 'flex-row'}`}>
                 <CheckCircle className="w-5 h-5 text-accent flex-shrink-0 mt-1" />
-                <h3 className={`font-heading text-lg font-bold text-[#032c48] dark:text-white relative z-10 group-hover:text-accent transition-colors duration-300 ${isRTL ? 'text-right' : 'text-left'}`}>
+                <h3 className={`font-heading text-base font-bold text-foreground dark:text-white relative z-10 group-hover:text-accent transition-colors duration-200 ${isRTL ? 'text-right' : 'text-left'}`}>
                   {service.title}
                 </h3>
               </div>
-              <p className={`text-sm text-[#0a5a8a] dark:text-white/70 leading-relaxed relative z-10 ${isRTL ? 'pr-8 text-right' : 'pl-8 text-left'}`}>
+              <p className={`text-sm text-muted-foreground dark:text-white/70 leading-relaxed relative z-10 ${isRTL ? 'pr-8 text-right' : 'pl-8 text-left'}`}>
                 {service.desc}
               </p>
             </div>
@@ -244,10 +168,10 @@ const ValuesSection = memo(() => {
     <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
       <ScrollReveal>
          <div className="text-center max-w-3xl mx-auto mb-20">
-           <h2 className="font-heading text-4xl lg:text-5xl font-extrabold text-[#032c48] dark:text-white mb-6 drop-shadow-[0_2px_8px_rgba(255,255,255,0.8)] dark:drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]">
+           <h2 className="font-heading text-4xl lg:text-5xl font-extrabold text-foreground dark:text-white mb-6 dark:drop-shadow-[0_2px_6px_rgba(0,0,0,0.3)]">
              {t('about.valuesTitle')}
            </h2>
-           <p className="text-[#0a5a8a] dark:text-white/70 text-lg">
+           <p className="text-muted-foreground dark:text-white/70 text-lg">
              {t('about.valuesDesc')}
            </p>
          </div>
@@ -256,13 +180,13 @@ const ValuesSection = memo(() => {
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
         {values.map((v, i) => (
           <ScrollReveal key={i} delay={i * 0.1}>
-            <div className="group text-center h-full glass-card p-8 rounded-3xl luxury-border transition-all duration-500 hover:-translate-y-3 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] relative overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-b from-transparent to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            <div className="group text-center h-full glass-card p-8 rounded-2xl luxury-border transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(3,44,72,0.08),0_2px_8px_rgba(3,44,72,0.04)] dark:hover:shadow-[0_8px_24px_rgba(0,0,0,0.3)] relative overflow-hidden">
+              <div className="absolute inset-0 bg-gradient-to-b from-transparent to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
               
-              <h3 className="font-heading text-2xl font-bold text-[#032c48] dark:text-white mb-4 relative z-10 group-hover:text-accent transition-colors duration-300">
+              <h3 className="font-heading text-xl font-bold text-foreground dark:text-white mb-4 relative z-10 group-hover:text-accent transition-colors duration-200">
                 {v.title}
               </h3>
-              <p className="text-base text-[#0a5a8a] dark:text-white/70 leading-relaxed relative z-10">
+              <p className="text-sm text-muted-foreground dark:text-white/70 leading-relaxed relative z-10">
                 {v.desc}
               </p>
             </div>

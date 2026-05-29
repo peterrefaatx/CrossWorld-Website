@@ -190,7 +190,7 @@ const TrustSignals = ({
           
           {/* Animated text */}
           <motion.p 
-            className="text-sm font-semibold text-[#032c48] dark:text-white mt-1"
+            className="text-sm font-semibold text-foreground dark:text-white mt-1"
             variants={textVariants}
           >
             {t('hero.trustedClients', { rating })}

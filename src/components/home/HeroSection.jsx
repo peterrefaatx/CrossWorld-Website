@@ -81,11 +81,7 @@ function HeroSection() {
           >
             {/* Enhanced Text Reveal Animation */}
             <motion.h1 
-              className={`font-heading font-extrabold text-foreground dark:text-white mb-10 leading-[1.1] ${
-                isRTL 
-                  ? 'text-5xl sm:text-6xl lg:text-7xl' 
-                  : 'text-[2.69rem] sm:text-[3.44rem] lg:text-[4.19rem]'
-              }`}
+              className="font-heading font-extrabold text-foreground dark:text-white mb-10 text-5xl sm:text-6xl lg:text-7xl leading-[1.08] tracking-tight"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.4, delay: 0 }}
@@ -163,32 +159,26 @@ function HeroSection() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 0.4 }}
             >
-              {/* Primary CTA Button with Simplified Animation */}
+              {/* Primary CTA Button */}
               <motion.div
-                whileHover={{ 
-                  scale: 1.02, 
-                  y: -2
-                }}
+                whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 className="w-full sm:w-auto order-1 sm:order-none"
               >
                 <Link
                   to={`/${lang}/contact`}
-                  className="group relative w-full inline-flex items-center justify-center gap-3 px-8 py-4 text-lg font-bold text-white bg-gradient-to-r from-accent via-orange-600 to-accent bg-[length:200%_100%] bg-[position:0%_0] rounded-xl shadow-glow hover:shadow-glow-hover transition-all duration-200 hover:bg-[position:100%_0] overflow-hidden isolate [-webkit-tap-highlight-color:transparent] [touch-action:manipulation] [will-change:transform]"
+                  className="w-full inline-flex items-center justify-center gap-3 px-8 py-4 text-lg font-semibold tracking-wide text-white bg-accent rounded-lg shadow-sm hover:bg-accent/90 hover:shadow-md transition-all duration-200 ease-out [-webkit-tap-highlight-color:transparent] [touch-action:manipulation]"
                 >
-                  <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-500" />
-                  <span className="relative flex items-center gap-2">
-                    {t('hero.startJourney')}
-                    {isRTL ? (
-                      <ArrowLeft className="w-5 h-5 transition-transform group-hover:-translate-x-1" />
-                    ) : (
-                      <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
-                    )}
-                  </span>
+                  {t('hero.startJourney')}
+                  {isRTL ? (
+                    <ArrowLeft className="w-5 h-5 transition-transform group-hover:-translate-x-1" />
+                  ) : (
+                    <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+                  )}
                 </Link>
               </motion.div>
               
-              {/* Secondary Button - Fixed Mobile Flashing by removing backdrop-blur */}
+              {/* Secondary Button */}
               <motion.button
                 onClick={() => {
                   const servicesSection = document.getElementById('services');
@@ -197,16 +187,11 @@ function HeroSection() {
                   }
                 }}
                 type="button"
-                whileHover={{ 
-                  scale: 1.02, 
-                  y: -2
-                }}
+                whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
-                className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-lg font-bold text-gray-900 dark:text-white bg-transparent rounded-xl border-2 border-gray-900 dark:border-white hover:bg-gray-900/10 dark:hover:bg-white/10 shadow-lg hover:shadow-xl cursor-pointer z-10 transition-all duration-200 [-webkit-tap-highlight-color:transparent] [touch-action:manipulation] [will-change:transform] isolate order-2 sm:order-none"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-lg font-semibold text-foreground dark:text-white bg-transparent rounded-lg border-2 border-foreground dark:border-white hover:bg-foreground/5 dark:hover:bg-white/10 cursor-pointer z-10 transition-all duration-200 ease-out [-webkit-tap-highlight-color:transparent] [touch-action:manipulation] order-2 sm:order-none"
               >
-                <span className="relative">
-                  {t('hero.exploreServices')}
-                </span>
+                {t('hero.exploreServices')}
               </motion.button>
             </motion.div>
             

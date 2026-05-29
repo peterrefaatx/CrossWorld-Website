@@ -19,7 +19,7 @@ function CTAStrip({ title, highlight, buttonText }) {
   const whatsappUrl = `${SOCIAL_LINKS.whatsapp}?text=${encodeURIComponent(WHATSAPP_MESSAGES.default)}`;
 
   return (
-    <section dir={isRTL ? "rtl" : "ltr"} className="py-16 bg-gradient-to-b from-background/95 via-card/60 to-card relative overflow-hidden">
+    <section dir={isRTL ? "rtl" : "ltr"} className="py-20 bg-gradient-to-b from-background/95 via-card/60 to-card relative overflow-hidden">
       <div className="absolute inset-0 bg-radial-glow opacity-50"></div>
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
         <div className={`flex flex-col lg:flex-row items-center justify-between gap-8 text-center ${isRTL ? 'lg:text-right' : 'lg:text-left'} relative`}>
@@ -27,7 +27,7 @@ function CTAStrip({ title, highlight, buttonText }) {
           <div className="max-w-2xl relative z-10">
             <AnimatedH2 
               variant="zoom-blur"
-              className="font-heading text-2xl lg:text-4xl font-bold text-foreground dark:text-white mb-4 leading-tight drop-shadow-[0_2px_8px_rgba(255,255,255,0.8)] dark:drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
+              className="font-heading text-2xl lg:text-4xl font-bold text-foreground dark:text-white mb-4 leading-tight dark:drop-shadow-[0_2px_6px_rgba(0,0,0,0.3)]"
             >
               {finalTitle}{" "}
               <span className="text-accent">{finalHighlight}</span>

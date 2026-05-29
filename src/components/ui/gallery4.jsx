@@ -132,21 +132,21 @@ const Gallery4 = ({
   }, [carouselApi]);
 
   return (
-    <section className="py-20" dir={isRTL ? "rtl" : "ltr"}>
+    <section className="py-24" dir={isRTL ? "rtl" : "ltr"}>
       <div className="container mx-auto px-4">
         <div
-          className="mb-8 flex flex-col items-center justify-center text-center md:mb-14 lg:mb-16"
+          className="mb-8 flex flex-col items-center justify-center text-center md:mb-16"
         >
           <div className="flex flex-col gap-4 max-w-3xl w-full px-4">
             <AnimatedH2
               variant="zoom-blur"
               delay={0.1}
-              className="text-2xl font-bold md:text-4xl lg:text-5xl font-heading leading-tight text-[#032c48] dark:text-white drop-shadow-[0_2px_8px_rgba(255,255,255,0.8)] dark:drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
+              className="text-2xl font-bold md:text-4xl lg:text-5xl font-heading leading-tight text-foreground dark:text-white dark:drop-shadow-[0_2px_6px_rgba(0,0,0,0.3)]"
             >
               {title}
             </AnimatedH2>
             <p
-              className="text-[#0a5a8a] dark:text-muted-foreground text-base md:text-lg leading-relaxed dark:text-white/80"
+              className="text-muted-foreground dark:text-muted-foreground text-base md:text-lg leading-relaxed"
             >
               {description}
             </p>
@@ -182,8 +182,11 @@ const Gallery4 = ({
             {scrollSnaps.map((_snap, index) => (
               <button
                 key={index}
-                className={`h-2 w-2 rounded-full transition-all duration-300 cursor-pointer hover:scale-125 ${currentSlide === index ? "bg-accent w-8" : "bg-accent/20"
-                  }`}
+                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                  currentSlide === index
+                    ? "bg-accent w-5"
+                    : "bg-accent/20 w-1.5 hover:bg-accent/40"
+                }`}
                 onClick={() => scrollToSlide(index)}
                 aria-label={isRTL ? `الانتقال إلى الشريحة ${index + 1}` : `Go to slide ${index + 1}`}
               />

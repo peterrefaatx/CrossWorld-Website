@@ -2,6 +2,7 @@ import { useState, useEffect, memo, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { api } from "@/api/apiClient";
 import ScrollReveal from "../components/ui/ScrollReveal";
+import ParticleBackground from "../components/ui/ParticleBackground";
 import { Phone, Mail, MapPin, Send, Loader2, CheckCircle, ChevronDown } from "lucide-react";
 import { toast } from "sonner";
 import { CONTACT, VALIDATION } from "@/config/constants";
@@ -178,29 +179,21 @@ function Contact() {
     <div dir={isRTL ? "rtl" : "ltr"} className="bg-background">
       {/* Hero */}
       <section className="relative pt-32 pb-32 lg:pt-48 lg:pb-40 overflow-hidden bg-background h-screen flex items-center">
-        {/* Background decorations */}
-        <div className="absolute inset-0 bg-gradient-to-b from-background via-background/95 to-card/30 pointer-events-none" />
+        {/* Particle Background */}
+        <ParticleBackground 
+          imageUrl="/images/Professional_diverse_workers_202604220537.jpeg"
+          intensity="medium"
+        />
+        
         <div className="absolute left-[-10%] top-[20%] w-[500px] h-[500px] bg-accent/5 rounded-full blur-[120px] pointer-events-none" />
         <div className="absolute right-[-10%] bottom-[-10%] w-[300px] h-[300px] bg-white/5 rounded-full blur-[100px] pointer-events-none" />
         
-        {/* Grid Pattern Background */}
-        <div className="absolute inset-0 opacity-[0.02]">
-          <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern id="hexagons" x="0" y="0" width="60" height="52" patternUnits="userSpaceOnUse">
-                <polygon points="30,2 52,15 52,37 30,50 8,37 8,15" fill="none" stroke="currentColor" strokeWidth="1"/>
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#hexagons)" className="text-white"/>
-          </svg>
-        </div>
-        
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10 w-full">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10 w-full flex flex-col items-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="max-w-4xl"
+            className="max-w-4xl text-center"
           >
             <motion.h1 
               className="font-heading text-6xl lg:text-7xl xl:text-8xl font-extrabold text-white leading-[1.1] mb-8 drop-shadow-lg"
@@ -211,7 +204,7 @@ function Contact() {
               {t('contact.title')}
             </motion.h1>
             <motion.p 
-              className="text-xl lg:text-2xl text-white/80 max-w-3xl leading-relaxed font-light"
+              className="text-xl lg:text-2xl text-white/80 max-w-3xl mx-auto leading-relaxed font-light"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.3 }}
@@ -257,7 +250,7 @@ function Contact() {
                           value={form.name}
                           onChange={(e) => handleFieldChange('name', e.target.value)}
                           dir={isRTL ? "rtl" : "ltr"}
-                          className={`w-full px-4 py-3 rounded-lg border bg-card/50 backdrop-blur-sm text-white text-sm ${isRTL ? 'text-right' : 'text-left'} focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all ${
+                          className={`w-full h-11 px-4 py-2.5 rounded-lg border bg-card/50 backdrop-blur-sm text-white text-sm ${isRTL ? 'text-right' : 'text-left'} placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent focus:shadow-[0_0_0_3px_rgba(232,122,16,0.08)] transition-all duration-200 ${
                             errors.name ? 'border-red-500' : 'border-white/20'
                           }`}
                         />
@@ -285,7 +278,7 @@ function Contact() {
                           value={form.phone}
                           onChange={(e) => handleFieldChange('phone', e.target.value)}
                           dir={isRTL ? "rtl" : "ltr"}
-                          className={`w-full px-4 py-3 rounded-lg border bg-card/50 backdrop-blur-sm text-white text-sm ${isRTL ? 'text-right' : 'text-left'} focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all ${
+                          className={`w-full h-11 px-4 py-2.5 rounded-lg border bg-card/50 backdrop-blur-sm text-white text-sm ${isRTL ? 'text-right' : 'text-left'} placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent focus:shadow-[0_0_0_3px_rgba(232,122,16,0.08)] transition-all duration-200 ${
                             errors.phone ? 'border-red-500' : 'border-white/20'
                           }`}
                         />
@@ -314,7 +307,7 @@ function Contact() {
                         value={form.email}
                         onChange={(e) => handleFieldChange('email', e.target.value)}
                         dir={isRTL ? "rtl" : "ltr"}
-                        className={`w-full px-4 py-3 rounded-lg border bg-card/50 backdrop-blur-sm text-white text-sm ${isRTL ? 'text-right' : 'text-left'} focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all ${
+                        className={`w-full h-11 px-4 py-2.5 rounded-lg border bg-card/50 backdrop-blur-sm text-white text-sm ${isRTL ? 'text-right' : 'text-left'} placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent focus:shadow-[0_0_0_3px_rgba(232,122,16,0.08)] transition-all duration-200 ${
                           errors.email ? 'border-red-500' : 'border-white/20'
                         }`}
                       />
@@ -410,7 +403,7 @@ function Contact() {
                         onChange={(e) => handleFieldChange('message', e.target.value)}
                         rows={5}
                         dir={isRTL ? "rtl" : "ltr"}
-                        className={`w-full px-4 py-3 rounded-lg border bg-card/50 backdrop-blur-sm text-white text-sm ${isRTL ? 'text-right' : 'text-left'} focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all resize-none ${
+                        className={`w-full px-4 py-3 rounded-lg border bg-card/50 backdrop-blur-sm text-white text-sm ${isRTL ? 'text-right' : 'text-left'} placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent focus:shadow-[0_0_0_3px_rgba(232,122,16,0.08)] transition-all duration-200 resize-none ${
                           errors.message ? 'border-red-500' : 'border-white/20'
                         }`}
                       />
@@ -431,10 +424,10 @@ function Contact() {
                     <button
                       type="submit"
                       disabled={loading || sent}
-                      className={`w-full flex items-center justify-center gap-2 py-4 font-semibold rounded-lg text-base transition-all ${
+                      className={`w-full flex items-center justify-center gap-2 py-4 font-semibold tracking-wide rounded-lg text-base transition-all duration-200 ease-out ${
                         sent 
                           ? 'bg-green-500 text-white' 
-                          : 'bg-accent text-white hover:bg-accent/90 hover:shadow-lg'
+                          : 'bg-accent text-white hover:bg-accent/90 hover:shadow-md hover:-translate-y-px active:translate-y-0 active:scale-[0.98]'
                       } disabled:opacity-70 disabled:cursor-not-allowed`}
                     >
                       {loading ? (

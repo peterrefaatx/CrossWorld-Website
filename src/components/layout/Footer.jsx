@@ -10,7 +10,7 @@ export default function Footer() {
       {/* Subtle ambient glow */}
       <div className="absolute inset-0 bg-gradient-to-tr from-accent/5 via-transparent to-transparent pointer-events-none" />
       
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 py-12 relative z-10">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12 py-16 relative z-10">
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8 text-center">
           
