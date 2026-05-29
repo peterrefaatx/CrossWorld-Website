@@ -46,18 +46,18 @@ function ProcessSection() {
   }, [api]);
 
   return (
-    <section dir={isRTL ? "rtl" : "ltr"} className="py-16 bg-gradient-to-b from-background/80 via-card/90 to-card relative overflow-hidden">
+    <section dir={isRTL ? "rtl" : "ltr"} className="py-16 section-bg-process relative overflow-hidden">
       <LivingOrigamiBg />
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
         {/* Section Header */}
         <div className="text-center mb-20">
           <AnimatedH2 
             variant="zoom-blur"
-            className="font-changa text-4xl lg:text-5xl font-bold text-[#032c48] dark:text-white mb-4 drop-shadow-[0_2px_8px_rgba(255,255,255,0.8)] dark:drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
+            className="font-changa text-4xl lg:text-5xl font-bold text-foreground dark:text-white mb-4 drop-shadow-[0_2px_8px_rgba(255,255,255,0.8)] dark:drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
           >
             {t('process.title')}
           </AnimatedH2>
-          <p className="text-[#0a5a8a] dark:text-muted-foreground max-w-2xl mx-auto text-xl">
+          <p className="text-muted-foreground dark:text-muted-foreground max-w-2xl mx-auto text-xl">
             {t('process.description')}
           </p>
         </div>
@@ -81,11 +81,11 @@ function ProcessSection() {
                       {step.num}
                     </div>
                     <div className="relative z-10">
-                    <h3 className="font-changa text-2xl font-bold text-[#032c48] dark:text-white mb-4 flex items-center gap-2">
+                    <h3 className="font-changa text-2xl font-bold text-foreground dark:text-white mb-4 flex items-center gap-2">
                         <span className="w-8 h-1 bg-accent rounded-full inline-block"></span>
                         {step.title}
                       </h3>
-                      <p className="text-base text-[#0a5a8a] dark:text-muted-foreground leading-relaxed">
+                      <p className="text-base text-muted-foreground leading-relaxed">
                         {step.desc}
                       </p>
                     </div>
@@ -112,7 +112,15 @@ function ProcessSection() {
         </div>
 
         {/* Desktop Grid */}
-        <div className="hidden sm:grid grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="hidden sm:block relative">
+          {/* Connector line behind the cards */}
+          <div className="absolute top-[3.75rem] left-[12.5%] right-[12.5%] h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent hidden lg:block pointer-events-none" aria-hidden="true">
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-accent/60 to-transparent" />
+            {/* Dashed overlay */}
+            <div className="absolute inset-0" style={{ backgroundImage: 'repeating-linear-gradient(90deg, transparent, transparent 8px, hsl(var(--background)) 8px, hsl(var(--background)) 12px)', opacity: 0.6 }} />
+          </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
           {steps.map((step, i) => (
             <ScrollReveal key={i} delay={i * 0.1}>
               <TiltCard className="h-full">
@@ -122,11 +130,11 @@ function ProcessSection() {
                   </div>
                   
                   <div className="relative z-10">
-                    <h3 className="font-changa text-2xl font-bold text-[#032c48] dark:text-white mb-4 flex flex-col gap-3">
+                    <h3 className="font-changa text-2xl font-bold text-foreground dark:text-white mb-4 flex flex-col gap-3">
                       <span className="w-12 h-1 bg-accent rounded-full inline-block group-hover:w-16 transition-all duration-200 shadow-glow"></span>
                       {step.title}
                     </h3>
-                    <p className="text-base text-[#0a5a8a] dark:text-muted-foreground leading-relaxed">
+                    <p className="text-base text-muted-foreground leading-relaxed">
                       {step.desc}
                     </p>
                   </div>
@@ -134,6 +142,7 @@ function ProcessSection() {
               </TiltCard>
             </ScrollReveal>
           ))}
+          </div>
         </div>
       </div>
     </section>

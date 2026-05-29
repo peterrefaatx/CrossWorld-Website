@@ -16,7 +16,7 @@ function TestimonialsSection() {
   }), []);
 
   return (
-    <section className="bg-gradient-to-b from-background via-background/98 to-background/95 py-16 relative overflow-hidden">
+    <section className="section-bg-testimonials py-16 relative overflow-hidden">
       <div className="container z-10 mx-auto relative">
         <motion.div
           initial={{ opacity: 0, y: 15 }}
@@ -32,20 +32,19 @@ function TestimonialsSection() {
           </div>
           <AnimatedH2 
             variant="scale-bounce"
-            className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold tracking-tighter mt-5 font-changa text-[#032c48] dark:text-white drop-shadow-[0_2px_8px_rgba(255,255,255,0.8)] dark:drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
+            className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold tracking-tighter mt-5 font-changa text-foreground dark:text-white drop-shadow-[0_2px_8px_rgba(255,255,255,0.8)] dark:drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
           >
             {t('testimonials.title')}
           </AnimatedH2>
-          <p className="text-center mt-5 opacity-75 text-[#0a5a8a] dark:text-muted-foreground">
+          <p className="text-center mt-5 opacity-75 text-muted-foreground dark:text-muted-foreground">
             {t('testimonials.description')}
           </p>
         </motion.div>
 
-        <div className="flex justify-center gap-6 mt-10 [mask-image:linear-gradient(to_bottom,transparent,black_25%,black_75%,transparent)] max-h-[740px] overflow-hidden">
+        <div className="flex justify-center gap-4 sm:gap-6 mt-10 [mask-image:linear-gradient(to_bottom,transparent,black_25%,black_75%,transparent)] max-h-[480px] sm:max-h-[740px] overflow-hidden">
           <TestimonialsColumn testimonials={columns.first} duration={15} />
           <TestimonialsColumn
             testimonials={columns.second}
-            className="hidden md:block"
             duration={19}
           />
           <TestimonialsColumn

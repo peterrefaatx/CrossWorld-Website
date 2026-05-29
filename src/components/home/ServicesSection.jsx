@@ -53,7 +53,7 @@ function ServicesSection() {
   ];
 
   return (
-    <div id="services" className="bg-gradient-to-b from-background via-background/95 to-card/50 relative overflow-hidden">
+    <div id="services" className="section-bg-services relative overflow-hidden">
       <Gallery4
         title={t('services.title')}
         description={t('services.description')}

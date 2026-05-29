@@ -1,9 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Playwrite+NO:wght@100..400&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -163,6 +159,70 @@
   }
   .dark .shadow-glow-hover:hover {
     box-shadow: 0 0 30px rgba(234, 88, 12, 0.5);
+  }
+
+  /* ─── Artistic Section Backgrounds ─────────────────────────
+     Cinematic Depth system: deep navy canvas, atmospheric orange
+     blooms rising toward the CTA climax, then closing back dark.
+  ──────────────────────────────────────────────────────────── */
+
+  /* Services: Deep start — right-top ember bloom */
+  .section-bg-services {
+    background: linear-gradient(180deg, hsl(210 40% 98%) 0%, hsl(210 40% 96%) 100%);
+  }
+  .dark .section-bg-services {
+    background:
+      radial-gradient(ellipse 55% 60% at 90% 10%, rgba(234,88,12,0.06) 0%, transparent 70%),
+      linear-gradient(180deg, hsl(204 92% 8%) 0%, hsl(204 92% 10%) 100%);
+  }
+
+  /* WhyUs: Elevated mid-navy — dual warm bloom, feels like a campfire */
+  .section-bg-whyus {
+    background: linear-gradient(160deg, hsl(210 40% 96%) 0%, hsl(210 35% 94%) 100%);
+  }
+  .dark .section-bg-whyus {
+    background:
+      radial-gradient(ellipse 45% 80% at -5% 65%, rgba(234,88,12,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 35% 50% at 105% 10%, rgba(234,88,12,0.05) 0%, transparent 70%),
+      linear-gradient(160deg, hsl(204 92% 13%) 0%, hsl(204 92% 10%) 100%);
+  }
+
+  /* Process: Deepest pure navy — LivingOrigamiBg provides all visual interest */
+  .section-bg-process {
+    background: linear-gradient(180deg, hsl(210 40% 97%) 0%, hsl(210 40% 95%) 100%);
+  }
+  .dark .section-bg-process {
+    background: linear-gradient(180deg, hsl(204 92% 9%) 0%, hsl(204 92% 7%) 50%, hsl(204 92% 9%) 100%);
+  }
+
+  /* Testimonials: Mid-navy, top-center accent bloom — social proof glow */
+  .section-bg-testimonials {
+    background: linear-gradient(180deg, hsl(210 40% 97%) 0%, hsl(210 40% 96%) 50%, hsl(210 40% 98%) 100%);
+  }
+  .dark .section-bg-testimonials {
+    background:
+      radial-gradient(ellipse 80% 45% at 50% 0%, rgba(234,88,12,0.07) 0%, transparent 70%),
+      linear-gradient(180deg, hsl(204 92% 11%) 0%, hsl(204 92% 13%) 50%, hsl(204 92% 10%) 100%);
+  }
+
+  /* CTAStrip: The emotional climax — intense orange spotlight from center */
+  .section-bg-cta {
+    background:
+      radial-gradient(ellipse 90% 120% at 50% 50%, rgba(234,88,12,0.07) 0%, transparent 65%),
+      linear-gradient(135deg, hsl(210 40% 96%) 0%, hsl(210 40% 98%) 100%);
+  }
+  .dark .section-bg-cta {
+    background:
+      radial-gradient(ellipse 70% 140% at 50% 50%, rgba(234,88,12,0.22) 0%, rgba(234,88,12,0.08) 40%, transparent 70%),
+      linear-gradient(135deg, hsl(204 92% 8%) 0%, hsl(204 85% 12%) 50%, hsl(204 92% 8%) 100%);
+  }
+
+  /* News: Elevated mid → back to deep — closing the page */
+  .section-bg-news {
+    background: linear-gradient(180deg, hsl(210 40% 95%) 0%, hsl(210 40% 97%) 100%);
+  }
+  .dark .section-bg-news {
+    background: linear-gradient(180deg, hsl(204 92% 13%) 0%, hsl(204 92% 10%) 50%, hsl(204 92% 7%) 100%);
   }
 }
 

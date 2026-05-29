@@ -77,26 +77,26 @@ function HeroSection() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 0.5 }}
+            transition={{ duration: 0.6, delay: 0 }}
           >
             {/* Enhanced Text Reveal Animation */}
             <motion.h1 
-              className={`font-cairo font-extrabold text-[#032c48] dark:text-white mb-10 leading-[1.1] ${
+              className={`font-changa font-extrabold text-foreground dark:text-white mb-10 leading-[1.1] ${
                 isRTL 
                   ? 'text-5xl sm:text-6xl lg:text-7xl' 
                   : 'text-[2.69rem] sm:text-[3.44rem] lg:text-[4.19rem]'
               }`}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
+              transition={{ duration: 0.4, delay: 0 }}
             >
               <motion.span 
                 className="block mb-1 sm:mb-2 lg:mb-3"
-                initial={{ opacity: 0, y: 30, filter: "blur(10px)" }}
+                initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 transition={{ 
-                  duration: 0.8, 
-                  delay: 0.3,
+                  duration: 0.5, 
+                  delay: 0,
                   ease: [0.25, 0.4, 0.25, 1]
                 }}
               >
@@ -104,11 +104,11 @@ function HeroSection() {
               </motion.span>
               <motion.span 
                 className="block leading-[1.2]"
-                initial={{ opacity: 0, y: 30, filter: "blur(10px)" }}
+                initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 transition={{ 
-                  duration: 0.8, 
-                  delay: 0.6,
+                  duration: 0.5, 
+                  delay: 0.15,
                   ease: [0.25, 0.4, 0.25, 1]
                 }}
               >
@@ -133,35 +133,35 @@ function HeroSection() {
 
             {/* Fast Description */}
             <motion.p
-              className="text-lg sm:text-xl text-[#0a5a8a] dark:text-white/80 max-w-2xl mx-auto leading-relaxed mb-4"
-              initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
+              className="text-lg sm:text-xl text-muted-foreground dark:text-white/80 max-w-2xl mx-auto leading-relaxed mb-4"
+              initial={{ opacity: 0, y: 15, filter: "blur(6px)" }}
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               transition={{ 
-                delay: 0.9, 
-                duration: 0.6,
+                delay: 0.25, 
+                duration: 0.4,
                 ease: [0.25, 0.4, 0.25, 1]
               }}
             >
               {t('hero.description')}
             </motion.p>
 
-            {/* Location */}
+            {/* Location — hidden on mobile to save vertical space */}
             <motion.div
-              className="flex items-center justify-center gap-2 text-[#0a5a8a] dark:text-white/60 mb-8"
+              className="hidden sm:flex items-center justify-center gap-2 text-muted-foreground dark:text-white/60 mb-8"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 1.0, duration: 0.5 }}
+              transition={{ delay: 0.35, duration: 0.4 }}
             >
               <MapPin className="w-4 h-4 text-accent" />
               <span className="text-sm">{t('hero.location')}</span>
             </motion.div>
 
-            {/* Fast CTA Buttons */}
+            {/* Fast CTA Buttons — flex-col on mobile with trust signals reordered above */}
             <motion.div
-              className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-center gap-4 mb-16 isolate w-full sm:w-auto"
+              className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 mb-8 sm:mb-16 isolate w-full sm:w-auto"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1.1, duration: 0.5 }}
+              transition={{ delay: 0.4, duration: 0.4 }}
             >
               {/* Primary CTA Button with Simplified Animation */}
               <motion.div
@@ -170,11 +170,11 @@ function HeroSection() {
                   y: -2
                 }}
                 whileTap={{ scale: 0.98 }}
-                className="w-full sm:w-auto"
+                className="w-full sm:w-auto order-1 sm:order-none"
               >
                 <Link
                   to={`/${lang}/contact`}
-                  className="group relative w-full inline-flex items-center justify-center gap-3 px-8 py-4 text-lg font-bold text-white bg-gradient-to-r from-accent via-orange-600 to-accent bg-[length:200%_100%] bg-[position:0%_0] rounded-xl shadow-glow hover:shadow-glow-hover transition-all duration-200 hover:bg-[position:100%_0] overflow-hidden isolate"
+                  className="group relative w-full inline-flex items-center justify-center gap-3 px-8 py-4 text-lg font-bold text-white bg-gradient-to-r from-accent via-orange-600 to-accent bg-[length:200%_100%] bg-[position:0%_0] rounded-xl shadow-glow hover:shadow-glow-hover transition-all duration-200 hover:bg-[position:100%_0] overflow-hidden isolate [-webkit-tap-highlight-color:transparent] [touch-action:manipulation] [will-change:transform]"
                 >
                   <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-500" />
                   <span className="relative flex items-center gap-2">
@@ -202,7 +202,7 @@ function HeroSection() {
                   y: -2
                 }}
                 whileTap={{ scale: 0.98 }}
-                className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-lg font-bold text-gray-900 dark:text-white bg-transparent backdrop-blur-sm rounded-xl border-2 border-gray-900 dark:border-white hover:bg-gray-900/10 dark:hover:bg-white/10 shadow-lg hover:shadow-xl cursor-pointer z-10 transition-all duration-200 [-webkit-tap-highlight-color:transparent] [touch-action:manipulation] isolate"
+                className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-lg font-bold text-gray-900 dark:text-white bg-transparent backdrop-blur-sm rounded-xl border-2 border-gray-900 dark:border-white hover:bg-gray-900/10 dark:hover:bg-white/10 shadow-lg hover:shadow-xl cursor-pointer z-10 transition-all duration-200 [-webkit-tap-highlight-color:transparent] [touch-action:manipulation] [will-change:transform] isolate order-2 sm:order-none"
               >
                 <span className="relative">
                   {t('hero.exploreServices')}
@@ -210,12 +210,12 @@ function HeroSection() {
               </motion.button>
             </motion.div>
             
-            {/* Fast Trust Metrics */}
+            {/* Trust Metrics — order-first on mobile so social proof appears above CTAs */}
             <motion.div
-              className="flex items-center justify-center pt-8 border-t border-gray-300 dark:border-white/20"
-              initial={{ opacity: 0, y: 20 }}
+              className="flex items-center justify-center pt-4 sm:pt-8 border-t border-gray-300 dark:border-white/20 order-first sm:order-none mb-4 sm:mb-0"
+              initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1.5, duration: 0.5 }}
+              transition={{ delay: 0.55, duration: 0.4 }}
             >
               <TrustSignals {...trustSignalsData} />
             </motion.div>
