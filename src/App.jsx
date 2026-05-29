@@ -24,6 +24,7 @@ const ArraigoSocioformativo = lazy(() => import('./pages/ArraigoSocioformativo')
 const ArraigoSegundaOportunidad = lazy(() => import('./pages/ArraigoSegundaOportunidad'));
 const RegularizacionExcepcional = lazy(() => import('./pages/RegularizacionExcepcional'));
 const Article = lazy(() => import('./pages/Article'));
+const ArticlesList = lazy(() => import('./pages/ArticlesList'));
 
 // Admin pages - separate chunk
 const AdminLayout = lazy(() => import('./pages/admin/AdminLayout'));
@@ -121,6 +122,7 @@ const AuthenticatedApp = () => {
             <Route path="arraigo-segunda-oportunidad" element={<ArraigoSegundaOportunidad />} />
             <Route path="regularizacion-excepcional" element={<RegularizacionExcepcional />} />
             <Route path="article/:id" element={<Article />} />
+            <Route path="articles" element={<ArticlesList />} />
           </Route>
 
           {/* Admin routes (no language prefix) */}

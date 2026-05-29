@@ -48,6 +48,7 @@ const getNavLinks = (t, lang) => [
       */
     ],
   },
+  { label: t('nav.news'), path: `/${lang}/articles` },
   { label: t('nav.contact'), path: `/${lang}/contact` },
 ];
 

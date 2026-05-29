@@ -1,6 +1,7 @@
 import { memo, useMemo } from "react";
 import articles from "@/data/articles";
 import { useTranslation } from 'react-i18next';
+import { Link } from "react-router-dom";
 import { AnimatedH2 } from "@/components/ui/animated-title";
 import { ArrowLeft, ArrowRight, Calendar } from "lucide-react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
@@ -13,7 +14,8 @@ function NewsSection() {
 
   const sortedArticles = useMemo(() =>
     [...articles]
-      .sort((a, b) => new Date(b.created_at) - new Date(a.created_at)),
+      .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
+      .slice(0, 10),
     []
   );
 
@@ -46,6 +48,7 @@ function NewsSection() {
       <div className="container mx-auto px-12 md:px-16 relative">
         <ScrollReveal>
           <Carousel
+            key={currentLang}
             opts={{
               direction: isRTL ? 'rtl' : 'ltr',
               align: 'start',
@@ -56,8 +59,8 @@ function NewsSection() {
             <CarouselContent className="-ml-4">
               {sortedArticles.map((article) => (
                 <CarouselItem key={article.id} className="pl-4 basis-full sm:basis-1/2 lg:basis-1/3">
-                  <a
-                    href={`/${currentLang}/article/${article.id}`}
+                  <Link
+                    to={`/${currentLang}/article/${article.id}`}
                     className="group flex flex-col rounded-2xl overflow-hidden glass-card luxury-border hover:-translate-y-1 hover:shadow-xl transition-all duration-300 h-full"
                   >
                     <div className="relative h-48 overflow-hidden flex-shrink-0">
@@ -88,13 +91,25 @@ function NewsSection() {
                         )}
                       </div>
                     </div>
-                  </a>
+                  </Link>
                 </CarouselItem>
               ))}
             </CarouselContent>
             <CarouselPrevious className="hidden md:inline-flex" />
             <CarouselNext className="hidden md:inline-flex" />
           </Carousel>
+        </ScrollReveal>
+
+        <ScrollReveal delay={0.2}>
+          <div className="flex justify-center mt-12">
+            <Link
+              to={`/${currentLang}/articles`}
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#032c48] hover:bg-[#021f33] text-white font-semibold transition-all duration-300 shadow-md hover:shadow-lg dark:bg-accent dark:hover:bg-accent/80 hover:-translate-y-0.5 active:translate-y-0 text-sm md:text-base"
+            >
+              {t('news.exploreAll')}
+              {isRTL ? <ArrowLeft className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
+            </Link>
+          </div>
         </ScrollReveal>
       </div>
     </div>
