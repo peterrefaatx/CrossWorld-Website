@@ -111,7 +111,7 @@ export default function WhatsAppButton() {
     <FloatingWhatsApp
       phoneNumber="34604811874"
       accountName="CrossWorld Spain"
-      avatar="/images/logo favicon.png"
+      avatar="/images/favicon.png"
       statusMessage={isRTL ? "نرد عادة خلال دقائق" : "Usually replies within minutes"}
       initialMessageByServer={isRTL 
         ? "مرحباً! كيف يمكننا مساعدتك في الحصول على الإقامة في إسبانيا؟"
