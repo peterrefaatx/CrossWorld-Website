@@ -87,7 +87,7 @@ function HeroSection() {
               transition={{ duration: 0.4, delay: 0 }}
             >
               <motion.span 
-                className="block mb-1 sm:mb-2 lg:mb-3"
+                className="block mb-[5px] sm:mb-2 lg:mb-3"
                 initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 transition={{ 
@@ -112,8 +112,7 @@ function HeroSection() {
                   // Arabic: "للإقامة في إسبانيا بثقة" with إسبانيا in orange
                   t('hero.title3') ? (
                     <>
-                      {t('hero.title2')} <br className="sm:hidden" />
-                      <span className="text-accent">{t('hero.title3')}</span> {t('hero.title4')}
+                      {t('hero.title2')} <span className="text-accent">{t('hero.title3')}</span> {t('hero.title4')}
                     </>
                   ) : (
                     <span className="text-accent">{t('hero.title2')}</span>
