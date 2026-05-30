@@ -264,7 +264,7 @@ export default function Article() {
 
               {/* Step by Step Section */}
 
-              {article.steps && (
+              {article.steps && article.steps.length > 0 && (
 
                 <div className="mt-12 pt-12 border-t border-border space-y-8" dir="rtl">
 
