@@ -21,13 +21,12 @@ export default function Logo({
 
   const LogoImage = () => (
     <div className="flex items-center gap-3">
-      <img 
+      <img
         src={logoSrc}
-        alt="CrossWorld Spain Services - خدمات الهجرة والإقامة في إسبانيا" 
+        alt="CrossWorld Spain Services - خدمات الهجرة والإقامة في إسبانيا"
         className={`${sizes[size]} w-auto object-contain transition-all ${className}`}
         style={{ imageRendering: 'crisp-edges' }}
         loading="eager"
-        fetchPriority="high"
       />
       {showText && (
         <div className="flex flex-col" dir="rtl">

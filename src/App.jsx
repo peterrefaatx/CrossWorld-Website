@@ -108,8 +108,18 @@ const AuthenticatedApp = () => {
       <NavbarFriendlySuspense fallback={<RouteLoader />}>
         <Routes>
           {/* Redirect root to default language */}
-          <Route path="/" element={<Navigate to={`/${i18n.language || 'ar'}`} replace />} />
-          
+          <Route path="/" element={<Navigate to={`/${(i18n.language === 'ar' || i18n.language === 'en') ? i18n.language : 'ar'}`} replace />} />
+
+          {/* Admin routes (no language prefix) - must come before :lang to avoid conflicts */}
+          <Route path="/admin/login" element={<Login />} />
+          <Route path="/admin" element={<ProtectedRoute><AdminLayout /></ProtectedRoute>}>
+            <Route index element={<Dashboard />} />
+            <Route path="articles" element={<Articles />} />
+            <Route path="testimonials" element={<Testimonials />} />
+            <Route path="submissions" element={<Submissions />} />
+            <Route path="settings" element={<AdminSettings />} />
+          </Route>
+
           {/* Language-prefixed routes */}
           <Route path="/:lang" element={<LanguageWrapper><Layout /></LanguageWrapper>}>
             <Route index element={<Home />} />
@@ -123,16 +133,6 @@ const AuthenticatedApp = () => {
             <Route path="regularizacion-excepcional" element={<RegularizacionExcepcional />} />
             <Route path="article/:id" element={<Article />} />
             <Route path="articles" element={<ArticlesList />} />
-          </Route>
-
-          {/* Admin routes (no language prefix) */}
-          <Route path="/admin/login" element={<Login />} />
-          <Route path="/admin" element={<ProtectedRoute><AdminLayout /></ProtectedRoute>}>
-            <Route index element={<Dashboard />} />
-            <Route path="articles" element={<Articles />} />
-            <Route path="testimonials" element={<Testimonials />} />
-            <Route path="submissions" element={<Submissions />} />
-            <Route path="settings" element={<AdminSettings />} />
           </Route>
 
           {/* 404 for unmatched routes */}

@@ -24,8 +24,10 @@ const pathLanguageDetector = {
     return match ? match[1] : null;
   },
   cacheUserLanguage(lng) {
-    // Cache in localStorage
-    localStorage.setItem('i18nextLng', lng);
+    // Only cache valid languages, not admin or other paths
+    if (lng === 'ar' || lng === 'en') {
+      localStorage.setItem('i18nextLng', lng);
+    }
   }
 };
 

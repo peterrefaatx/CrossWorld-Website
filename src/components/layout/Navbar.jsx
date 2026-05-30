@@ -210,9 +210,7 @@ function Navbar() {
             >
               {/* Logo */}
               <div className="flex items-center flex-1">
-                <Link to={`/${currentLang}`} onClick={closeDropdown}>
-                  <Logo />
-                </Link>
+                <Logo linkTo={`/${currentLang}`} />
               </div>
 
               {/* Desktop Nav - Centered */}

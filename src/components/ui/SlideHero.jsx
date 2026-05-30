@@ -18,9 +18,6 @@ function SlideHero({ slides = [], autoPlayDuration = 7000 }) {
       link.rel = 'preload';
       link.as = 'image';
       link.href = slide.image;
-      if (index === 0) {
-        link.fetchPriority = 'high'; // First image gets highest priority
-      }
       document.head.appendChild(link);
       return link;
     });

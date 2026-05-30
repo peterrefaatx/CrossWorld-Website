@@ -64,7 +64,6 @@ function HeroSection() {
           className="absolute inset-0 w-full h-full object-cover"
           loading="eager"
           decoding="async"
-          fetchPriority="high"
         />
         
         <div className="absolute inset-0 bg-white/20 dark:bg-background/50" />

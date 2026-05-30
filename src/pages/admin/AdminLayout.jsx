@@ -68,7 +68,7 @@ export default function AdminLayout() {
 
         {/* Brand */}
         <div className="relative px-5 pt-7 pb-5 flex items-center justify-center">
-          <Logo size="small" showText={false} linkTo="/admin"
+          <Logo size="small" showText={false} linkTo="/"
             className="h-9 w-auto filter brightness-110" />
         </div>
 

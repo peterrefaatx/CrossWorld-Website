@@ -49,13 +49,7 @@ const removeToken = () => {
 // API request helper with caching
 const apiRequest = async (endpoint, options = {}) => {
   const token = getToken();
-  
-  // If token is expired, redirect to login
-  if (!token && localStorage.getItem('auth_token')) {
-    window.location.href = '/admin/login';
-    throw new Error('Session expired');
-  }
-  
+
   const headers = {
     'Content-Type': 'application/json',
     ...(token && { Authorization: `Bearer ${token}` }),
