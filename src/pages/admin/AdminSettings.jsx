@@ -49,6 +49,34 @@ function DarkInput({ label, ...props }) {
   );
 }
 
+function DarkSelect({ label, children, ...props }) {
+  return (
+    <div>
+      {label && <label className="text-[10px] font-bold text-white/35 uppercase tracking-wider block mb-2">{label}</label>}
+      <div className="relative">
+        <select
+          className="w-full px-4 py-2.5 text-sm text-white/75 outline-none transition-all duration-200 cursor-pointer appearance-none text-right pr-4 pl-10"
+          style={{ 
+            background: "rgba(255,255,255,0.04)", 
+            border: "1px solid rgba(255,255,255,0.08)", 
+            borderRadius: "12px" 
+          }}
+          onFocus={e => { e.target.style.borderColor = "rgba(232,122,16,0.5)"; e.target.style.boxShadow = "0 0 0 3px rgba(232,122,16,0.08)"; }}
+          onBlur={e => { e.target.style.borderColor = "rgba(255,255,255,0.08)"; e.target.style.boxShadow = "none"; }}
+          {...props}
+        >
+          {children}
+        </select>
+        <div className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none text-white/40">
+          <svg fill="currentColor" height="16" viewBox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7 10l5 5 5-5z"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function AdminSettings() {
   const { user, logout } = useAuth();
   const [users, setUsers] = useState([]);
@@ -118,7 +146,8 @@ export default function AdminSettings() {
       setShowUserModal(false);
       loadUsers();
     } catch (error) {
-      toast.error(error.data?.message || 'فشل حفظ المستخدم');
+      const errMsg = error.data?.errors?.[0]?.msg || error.data?.message || error.message || 'فشل حفظ المستخدم';
+      toast.error(errMsg);
     } finally {
       setLoading(false);
     }
@@ -363,18 +392,14 @@ export default function AdminSettings() {
                 dir="ltr"
                 placeholder="••••••••"
               />
-              <div>
-                <label className="text-[10px] font-bold text-white/35 uppercase tracking-wider block mb-2">الدور</label>
-                <select
-                  value={userForm.role}
-                  onChange={(e) => setUserForm({ ...userForm, role: e.target.value })}
-                  className="w-full px-4 py-2.5 text-sm text-white/75 outline-none transition-all duration-200"
-                  style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "12px" }}
-                  dir="rtl">
-                  <option value="editor">محرر — مقالات وطلبات التواصل فقط</option>
-                  <option value="admin">مدير — صلاحيات كاملة</option>
-                </select>
-              </div>
+              <DarkSelect
+                label="الدور"
+                value={userForm.role}
+                onChange={(e) => setUserForm({ ...userForm, role: e.target.value })}
+              >
+                <option value="editor" style={{ background: "#01111d", color: "rgba(255,255,255,0.8)" }}>محرر — مقالات وطلبات التواصل فقط</option>
+                <option value="admin" style={{ background: "#01111d", color: "rgba(255,255,255,0.8)" }}>مدير — صلاحيات كاملة</option>
+              </DarkSelect>
             </div>
 
             <div className="relative flex gap-3">
