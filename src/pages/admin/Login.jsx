@@ -94,7 +94,7 @@ export default function Login() {
               <div className="space-y-2">
                 <label className="block text-xs font-bold text-white/60 uppercase tracking-wider">Email Address</label>
                 <div className="relative">
-                  <span className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#e87a10]/80">
+                  <span className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#e87a10]/80 z-10">
                     <Mail className="w-4 h-4" />
                   </span>
                   <input
@@ -121,7 +121,7 @@ export default function Login() {
                   </a>
                 </div>
                 <div className="relative">
-                  <span className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#e87a10]/80">
+                  <span className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#e87a10]/80 z-10">
                     <Lock className="w-4 h-4" />
                   </span>
                   <input
@@ -135,7 +135,7 @@ export default function Login() {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute inset-y-0 right-0 pr-4 flex items-center text-white/40 hover:text-[#e87a10] transition"
+                    className="absolute inset-y-0 right-0 pr-4 flex items-center text-white/40 hover:text-[#e87a10] transition z-10"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
