@@ -6,7 +6,8 @@ import { Calendar, ArrowRight } from "lucide-react";
 
 import { motion } from "framer-motion";
 
-import articles from "@/data/articles";
+import staticArticles from "@/data/articles";
+import { articles as apiArticles } from "@/api/apiClient";
 
 
 
@@ -17,13 +18,26 @@ export default function Article() {
   const currentLang = lang || 'ar';
 
   const [article, setArticle] = useState(null);
-
-
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Find article from static data
-    const found = articles.find(a => a.id === parseInt(id));
-    setArticle(found);
+    const fetchArticle = async () => {
+      try {
+        setLoading(true);
+        // Try fetching from the database API
+        const data = await apiArticles.getById(id);
+        setArticle(data);
+      } catch (err) {
+        console.warn("Failed to load article from API, checking static data:", err);
+        // Fallback to static articles data
+        const found = staticArticles.find(a => a.id === parseInt(id));
+        setArticle(found || null);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchArticle();
   }, [id]);
 
 
@@ -73,6 +87,14 @@ export default function Article() {
   };
 
 
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <div className="w-8 h-8 border-4 border-accent/20 border-t-accent rounded-full animate-spin"></div>
+      </div>
+    );
+  }
 
   if (!article) {
 

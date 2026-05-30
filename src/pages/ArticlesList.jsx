@@ -4,7 +4,8 @@ import { useTranslation } from "react-i18next";
 import { Search, Calendar, ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Home } from "lucide-react";
 import SEO from "@/components/SEO";
 import { motion, AnimatePresence } from "framer-motion";
-import articles from "@/data/articles";
+import staticArticles from "@/data/articles";
+import { articles as apiArticles } from "@/api/apiClient";
 import { Input } from "@/components/ui/input";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 
@@ -18,9 +19,29 @@ export default function ArticlesList() {
   const [currentPage, setCurrentPage] = useState(1);
   const articlesPerPage = 9;
 
-  // Scroll to top on mount and set canonical metadata
+  const [articlesData, setArticlesData] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  // Scroll to top on mount
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
+
+  // Fetch articles from database API with static fallback
+  useEffect(() => {
+    const loadArticles = async () => {
+      try {
+        setLoading(true);
+        const data = await apiArticles.getPublished();
+        setArticlesData(data);
+      } catch (err) {
+        console.warn("Failed to load articles from API, checking static data:", err);
+        setArticlesData(staticArticles);
+      } finally {
+        setLoading(false);
+      }
+    };
+    loadArticles();
   }, []);
 
   // Reset page when search query changes
@@ -30,7 +51,7 @@ export default function ArticlesList() {
 
   // 1. Sort & Filter Articles
   const filteredArticles = useMemo(() => {
-    const sorted = [...articles].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+    const sorted = [...articlesData].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
     
     if (!searchQuery.trim()) return sorted;
 
@@ -39,7 +60,7 @@ export default function ArticlesList() {
       article.title.toLowerCase().includes(query) || 
       article.content.toLowerCase().includes(query)
     );
-  }, [searchQuery]);
+  }, [searchQuery, articlesData]);
 
   // 2. Pagination calculation
   const totalPages = Math.ceil(filteredArticles.length / articlesPerPage);
@@ -139,7 +160,11 @@ export default function ArticlesList() {
       {/* Grid section */}
       <section id="articles-grid-section" className="max-w-7xl mx-auto px-6 lg:px-12 py-16 relative z-10">
         <AnimatePresence mode="wait">
-          {paginatedArticles.length === 0 ? (
+          {loading ? (
+            <div className="flex items-center justify-center py-20">
+              <div className="w-10 h-10 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin" />
+            </div>
+          ) : paginatedArticles.length === 0 ? (
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
