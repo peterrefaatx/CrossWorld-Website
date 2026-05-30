@@ -69,7 +69,7 @@ function NewsSection() {
         </p>
       </div>
 
-      <div className="container mx-auto px-12 md:px-16 relative">
+      <div className="container mx-auto px-4 md:px-12 lg:px-16 relative">
         {loading ? (
           <div className="flex items-center justify-center py-20">
             <div className="w-10 h-10 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin" />
@@ -143,7 +143,7 @@ function NewsSection() {
                 >
                   <CarouselContent className="-ml-4">
                     {carouselArticles.map((article) => (
-                      <CarouselItem key={article.id} className="pl-4 basis-full sm:basis-1/2 lg:basis-1/3">
+                      <CarouselItem key={article.id} className="pl-4 basis-[96%] sm:basis-1/2 lg:basis-1/3">
                         <Link
                           to={`/${currentLang}/article/${article.id}`}
                           className="group flex flex-col rounded-2xl overflow-hidden glass-card luxury-border hover:-translate-y-1 hover:shadow-xl transition-all duration-300 h-full"
@@ -180,8 +180,10 @@ function NewsSection() {
                       </CarouselItem>
                     ))}
                   </CarouselContent>
-                  <CarouselPrevious className="hidden md:inline-flex" />
-                  <CarouselNext className="hidden md:inline-flex" />
+                  <div className="flex justify-center gap-3.5 mt-8">
+                    <CarouselPrevious className="static translate-y-0 h-10 w-10 rounded-xl bg-white dark:bg-white/5 text-slate-800 dark:text-white border border-slate-200 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/10 hover:text-accent dark:hover:text-accent hover:border-accent/30 dark:hover:border-accent/30 transition-all duration-200 disabled:opacity-20" />
+                    <CarouselNext className="static translate-y-0 h-10 w-10 rounded-xl bg-white dark:bg-white/5 text-slate-800 dark:text-white border border-slate-200 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/10 hover:text-accent dark:hover:text-accent hover:border-accent/30 dark:hover:border-accent/30 transition-all duration-200 disabled:opacity-20" />
+                  </div>
                 </Carousel>
               </ScrollReveal>
             )}
