@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { memo, useMemo, useEffect } from "react";
 import ScrollReveal from "../components/ui/ScrollReveal";
+import SEO from "../components/SEO";
 import CTAStrip from "../components/home/CTAStrip";
 import { AlertTriangle } from "lucide-react";
 import ParticleBackground from "../components/ui/ParticleBackground";
@@ -72,10 +73,6 @@ function NonLucrativa() {
   const { lang } = useParams();
   const isRTL = i18n.language === 'ar';
   
-  useEffect(() => {
-    document.title = "CrossWorld | Non-Lucrativa Visa";
-  }, []);
-
   const heroStats = useMemo(() => [
     { value: isRTL ? "1 سنة" : "1 year", label: t('nonLucrativa.hero.stats.validity') },
     { value: "€28,800", label: t('nonLucrativa.hero.stats.income') },
@@ -110,6 +107,7 @@ function NonLucrativa() {
   ), [quickFacts, isRTL]);
   return (
     <div dir={isRTL ? "rtl" : "ltr"} className="bg-background">
+      <SEO titleKey="seo.nonLucrativa.title" descriptionKey="seo.nonLucrativa.desc" />
       {/* Hero Section */}
       <section className="relative pt-32 pb-16 lg:pt-48 lg:pb-24 overflow-hidden h-screen flex items-center">
         {/* Particle Background */}

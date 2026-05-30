@@ -8,7 +8,7 @@ const TestimonialCard = memo(({ testimonial }) => {
   
   return (
     <div
-      className="p-8 rounded-2xl border border-border shadow-lg shadow-primary/10 max-w-xs w-full bg-card hover:shadow-xl transition-shadow"
+      className="p-8 rounded-2xl border border-border shadow-lg shadow-primary/10 w-full sm:max-w-xs bg-card hover:shadow-xl transition-shadow"
       key={id}
     >
       {/* Stars */}

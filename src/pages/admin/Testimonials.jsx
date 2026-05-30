@@ -3,7 +3,7 @@ import { api } from "@/api/apiClient";
 import { Pencil, Trash2, Star } from "lucide-react";
 import { toast } from "sonner";
 
-const empty = { name: "", country: "", text: "", rating: 5, published: true, role: "" };
+const empty = { name: "", country: "", text: "", rating: 5, published: true };
 
 function PanelCard({ children, className = "" }) {
   return (
@@ -108,7 +108,7 @@ export default function Testimonials() {
 
   const edit = (t) => {
     setEditId(t.id);
-    setForm({ name: t.name, country: t.country || "", text: t.text, rating: t.rating, published: t.published !== false, role: t.role || "" });
+    setForm({ name: t.name, country: t.country || "", text: t.text, rating: t.rating, published: t.published !== false });
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -155,11 +155,6 @@ export default function Testimonials() {
               <label className="text-[10px] font-bold text-white/35 uppercase tracking-wider block mb-2">البلد</label>
               <DarkInput placeholder="الجزائر" value={form.country} onChange={e => setForm({ ...form, country: e.target.value })} />
             </div>
-          </div>
-
-          <div>
-            <label className="text-[10px] font-bold text-white/35 uppercase tracking-wider block mb-2">المسمى الوظيفي (اختياري)</label>
-            <DarkInput placeholder="مهندس برمجيات" value={form.role} onChange={e => setForm({ ...form, role: e.target.value })} />
           </div>
 
           <div>
@@ -243,7 +238,6 @@ export default function Testimonials() {
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 mb-1 flex-wrap">
                 <span className="text-sm font-bold text-white/85">{t.name}</span>
-                {t.role && <span className="text-xs text-white/40 font-medium">· {t.role}</span>}
                 {t.country && <span className="text-xs text-white/30 font-medium">— {t.country}</span>}
                 {!t.published && (
                   <span className="text-[9px] px-2 py-0.5 rounded-full font-bold"

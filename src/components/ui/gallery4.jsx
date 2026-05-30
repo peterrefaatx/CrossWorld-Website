@@ -183,11 +183,10 @@ const Gallery4 = ({
                 {scrollSnaps.map((_snap, index) => (
                   <button
                     key={index}
-                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                      currentSlide === index
+                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${currentSlide === index
                         ? "bg-accent w-5"
                         : "bg-accent/20 w-1.5 hover:bg-accent/40"
-                    }`}
+                      }`}
                     onClick={() => scrollToSlide(index)}
                     aria-label={isRTL ? `الانتقال إلى الشريحة ${index + 1}` : `Go to slide ${index + 1}`}
                   />

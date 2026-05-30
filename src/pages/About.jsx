@@ -200,13 +200,12 @@ const ValuesSection = memo(() => {
 
 ValuesSection.displayName = 'ValuesSection';
 
-function About() {
-  useEffect(() => {
-    document.title = "CrossWorld | About Us";
-  }, []);
+import SEO from "../components/SEO";
 
+function About() {
   return (
     <div className="bg-background">
+      <SEO titleKey="seo.about.title" descriptionKey="seo.about.desc" />
       <HeroSection />
       <ServicesSection />
       <ValuesSection />

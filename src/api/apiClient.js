@@ -1,292 +1,540 @@
 const API_URL = import.meta.env.VITE_API_URL;
 
+
+
 // Fail fast if API URL is not configured
+
 if (!API_URL) {
+
   throw new Error(
+
     'VITE_API_URL environment variable is required. ' +
+
     'Please create a .env file with VITE_API_URL=your_api_url'
+
   );
+
 }
 
+
+
 // API version
+
 const API_VERSION = '/v1';
 
+
+
 // Simple cache for GET requests
+
 const cache = new Map();
+
 const CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
 
+
+
 // Get token from localStorage and check expiry
+
 const getToken = () => {
+
   const token = localStorage.getItem('auth_token');
+
   const expiry = localStorage.getItem('token_expiry');
+
   
+
   if (!token || !expiry) {
+
     return null;
+
   }
+
   
+
   // Check if token is expired
+
   if (Date.now() > parseInt(expiry)) {
+
     removeToken();
+
     return null;
+
   }
+
   
+
   return token;
+
 };
+
+
 
 // Set token in localStorage with expiry
+
 const setToken = (token) => {
+
   const expiry = Date.now() + (7 * 24 * 60 * 60 * 1000); // 7 days
+
   localStorage.setItem('auth_token', token);
+
   localStorage.setItem('token_expiry', expiry.toString());
+
 };
+
+
 
 // Remove token from localStorage
+
 const removeToken = () => {
+
   localStorage.removeItem('auth_token');
+
   localStorage.removeItem('token_expiry');
+
 };
 
+
+
 // API request helper with caching
+
 const apiRequest = async (endpoint, options = {}) => {
+
   const token = getToken();
 
+
+
   const headers = {
+
     'Content-Type': 'application/json',
+
     ...(token && { Authorization: `Bearer ${token}` }),
+
     ...options.headers,
+
   };
 
+
+
   // Check cache for GET requests
+
   if (options.method === 'GET' || !options.method) {
+
     const cached = cache.get(endpoint);
+
     if (cached && Date.now() - cached.timestamp < CACHE_DURATION) {
+
       return cached.data;
+
     }
+
   }
+
+
 
   const response = await fetch(`${API_URL}${API_VERSION}${endpoint}`, {
+
     ...options,
+
     headers,
+
   });
 
+
+
   if (!response.ok) {
+
     const error = await response.json().catch(() => ({ message: 'Request failed' }));
+
     throw { status: response.status, message: error.message, data: error };
+
   }
+
+
 
   const data = await response.json();
 
-  // Clear cache on mutations (POST, PUT, DELETE) to prevent stale data
-  if (options.method && options.method !== 'GET') {
-    cache.clear();
-  } else if (options.method === 'GET' || !options.method) {
-    // Cache GET responses
+
+
+  // Cache GET responses
+
+  if (options.method === 'GET' || !options.method) {
+
     cache.set(endpoint, { data, timestamp: Date.now() });
+
   }
 
+
+
   return data;
+
 };
+
+
 
 // Auth API
+
 export const auth = {
+
   login: async (email, password) => {
+
     const data = await apiRequest('/auth/login', {
+
       method: 'POST',
+
       body: JSON.stringify({ email, password }),
+
     });
+
     setToken(data.token);
+
     return data;
+
   },
+
+
 
   logout: () => {
+
     removeToken();
+
     window.location.href = '/admin/login';
+
   },
+
+
 
   me: async () => {
+
     return apiRequest('/auth/me');
+
   },
 
-  changePassword: async (currentPassword, newPassword) => {
-    return apiRequest('/auth/change-password', {
-      method: 'PUT',
-      body: JSON.stringify({ currentPassword, newPassword }),
-    });
-  },
+
 
   register: async (email, password, full_name) => {
+
     return apiRequest('/auth/register', {
+
       method: 'POST',
+
       body: JSON.stringify({ email, password, full_name }),
+
     });
+
   },
+
+
 
   // User management (admin only)
+
   getUsers: async () => {
+
     return apiRequest('/auth/users');
+
   },
+
+
 
   createUser: async (userData) => {
+
     return apiRequest('/auth/users', {
+
       method: 'POST',
+
       body: JSON.stringify(userData),
+
     });
+
   },
+
+
 
   updateUser: async (id, userData) => {
+
     return apiRequest(`/auth/users/${id}`, {
+
       method: 'PUT',
+
       body: JSON.stringify(userData),
+
     });
+
   },
+
+
 
   deleteUser: async (id) => {
+
     return apiRequest(`/auth/users/${id}`, {
+
       method: 'DELETE',
+
     });
+
   },
+
 };
 
-// Articles API
-export const articles = {
-  getPublished: async () => {
-    return apiRequest('/articles');
-  },
 
-  getById: async (id) => {
-    return apiRequest(`/articles/${id}`);
-  },
+
+// Articles API - Kept for admin panel only
+
+export const articles = {
 
   getAllAdmin: async () => {
+
     return apiRequest('/articles/admin');
+
   },
+
+
 
   create: async (article) => {
+
     return apiRequest('/articles', {
+
       method: 'POST',
+
       body: JSON.stringify(article),
+
     });
+
   },
+
+
 
   update: async (id, article) => {
+
     return apiRequest(`/articles/${id}`, {
+
       method: 'PUT',
+
       body: JSON.stringify(article),
+
     });
+
   },
+
+
 
   delete: async (id) => {
+
     return apiRequest(`/articles/${id}`, {
+
       method: 'DELETE',
+
     });
+
   },
+
 };
 
-// Testimonials API
+
+
+// Testimonials API - Kept for admin panel only
+
 export const testimonials = {
-  getPublished: async () => {
-    return apiRequest('/testimonials');
-  },
 
   getAllAdmin: async () => {
+
     return apiRequest('/testimonials/admin');
+
   },
+
+
 
   create: async (testimonial) => {
+
     return apiRequest('/testimonials', {
+
       method: 'POST',
+
       body: JSON.stringify(testimonial),
+
     });
+
   },
+
+
 
   update: async (id, testimonial) => {
+
     return apiRequest(`/testimonials/${id}`, {
+
       method: 'PUT',
+
       body: JSON.stringify(testimonial),
+
     });
+
   },
 
+
+
   delete: async (id) => {
+
     return apiRequest(`/testimonials/${id}`, {
+
       method: 'DELETE',
+
     });
+
   },
+
 };
+
+
 
 // Submissions API
+
 export const submissions = {
+
   create: async (submission) => {
+
     return apiRequest('/submissions', {
+
       method: 'POST',
+
       body: JSON.stringify(submission),
+
     });
+
   },
+
+
 
   getAll: async () => {
+
     return apiRequest('/submissions');
+
   },
+
+
 
   updateStatus: async (id, status) => {
+
     return apiRequest(`/submissions/${id}`, {
+
       method: 'PUT',
+
       body: JSON.stringify({ status }),
+
     });
+
   },
+
+
 
   delete: async (id) => {
+
     return apiRequest(`/submissions/${id}`, {
+
       method: 'DELETE',
+
     });
+
   },
+
 };
+
+
 
 // Upload API
+
 export const upload = {
+
   image: async (file) => {
+
     return new Promise((resolve, reject) => {
+
       const reader = new FileReader();
+
       reader.onloadend = async () => {
+
         try {
+
           const result = await apiRequest('/upload/image', {
+
             method: 'POST',
+
             body: JSON.stringify({
+
               image: reader.result,
+
               filename: file.name,
+
             }),
+
           });
+
           console.log('API response:', result);
+
           console.log('URL from response:', result.url);
+
           resolve(result.url);
+
         } catch (error) {
+
           console.error('API request failed:', error);
+
           reject(error);
+
         }
+
       };
+
       reader.onerror = reject;
+
       reader.readAsDataURL(file);
+
     });
+
   },
+
 };
+
+
 
 // Settings API
+
 export const settings = {
+
   get: async () => {
+
     return apiRequest('/settings');
+
   },
+
+
 
   update: async (data) => {
+
     return apiRequest('/settings', {
+
       method: 'PUT',
+
       body: JSON.stringify(data),
+
     });
+
   },
+
 };
 
+
+
 export const api = {
+
   auth,
+
   articles,
+
   testimonials,
+
   submissions,
+
   upload,
+
   settings,
+
 };
+

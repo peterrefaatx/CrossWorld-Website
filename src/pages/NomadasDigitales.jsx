@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { memo, useMemo, useEffect } from "react";
 import ScrollReveal from "../components/ui/ScrollReveal";
+import SEO from "../components/SEO";
 import CTAStrip from "../components/home/CTAStrip";
 import { AlertTriangle } from "lucide-react";
 import SlideHero from "../components/ui/SlideHero";
@@ -75,10 +76,6 @@ function NomadasDigitales() {
   const { t, i18n } = useTranslation();
   const isRTL = i18n.language === 'ar';
   
-  useEffect(() => {
-    document.title = "CrossWorld | Digital Nomad Visa";
-  }, []);
-
   const slides = useMemo(() => [
     {
       image: "/images/Modern_digital_nomad_202604220537.jpeg",
@@ -219,6 +216,7 @@ function NomadasDigitales() {
 
   return (
     <div dir={isRTL ? "rtl" : "ltr"} className="bg-background">
+      <SEO titleKey="seo.digitalNomad.title" descriptionKey="seo.digitalNomad.desc" />
       {/* Slide Hero */}
       <SlideHero slides={slides} autoPlayDuration={7000} />
 

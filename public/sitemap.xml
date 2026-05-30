@@ -182,4 +182,22 @@
     <priority>0.9</priority>
   </url>
 
+  <!-- Articles (Blog) Pages -->
+  <url>
+    <loc>https://www.crossworldspain.com/ar/articles</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.crossworldspain.com/ar/articles" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.crossworldspain.com/en/articles" />
+    <lastmod>2026-05-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.crossworldspain.com/en/articles</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.crossworldspain.com/ar/articles" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.crossworldspain.com/en/articles" />
+    <lastmod>2026-05-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
 </urlset>

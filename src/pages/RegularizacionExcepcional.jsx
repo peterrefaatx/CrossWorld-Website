@@ -1,6 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { useEffect, useMemo } from "react";
 import ScrollReveal from "../components/ui/ScrollReveal";
+import SEO from "../components/SEO";
 import CTAStrip from "../components/home/CTAStrip";
 import { AlertTriangle } from "lucide-react";
 import SlideHero from "../components/ui/SlideHero";
@@ -71,10 +72,6 @@ export default function RegularizacionExcepcional() {
   const { t, i18n } = useTranslation();
   const { lang } = useParams();
   const isRTL = i18n.language === 'ar';
-
-  useEffect(() => {
-    document.title = "CrossWorld | Regularización Excepcional";
-  }, []);
 
   const slides = useMemo(() => [
     {
@@ -163,6 +160,7 @@ export default function RegularizacionExcepcional() {
 
   return (
     <div dir={isRTL ? "rtl" : "ltr"} className="bg-background">
+      <SEO titleKey="seo.regularizacion.title" descriptionKey="seo.regularizacion.desc" />
       {/* Hero Section with Slides */}
       <SlideHero slides={slides} />
 

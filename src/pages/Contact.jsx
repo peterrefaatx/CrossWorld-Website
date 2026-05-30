@@ -72,6 +72,8 @@ const ContactInfo = memo(() => {
 
 ContactInfo.displayName = 'ContactInfo';
 
+import SEO from "../components/SEO";
+
 function Contact() {
   const { t, i18n } = useTranslation();
   const isRTL = i18n.language === 'ar';
@@ -91,10 +93,6 @@ function Contact() {
     { value: "regularizacion", label: t('services.regularizacion.title'), desc: t('services.regularizacion.description') },
     { value: "general", label: isRTL ? "استشارة عامة" : "General Consultation", desc: isRTL ? "استشارة شاملة حول خيارات الإقامة" : "Comprehensive consultation on residency options" },
   ];
-
-  useEffect(() => {
-    document.title = "CrossWorld | Contact Us";
-  }, []);
 
   const validateEmail = useCallback((email) => {
     return VALIDATION.email.pattern.test(email);
@@ -177,6 +175,7 @@ function Contact() {
 
   return (
     <div dir={isRTL ? "rtl" : "ltr"} className="bg-background">
+      <SEO titleKey="seo.contact.title" descriptionKey="seo.contact.desc" />
       {/* Hero */}
       <section className="relative pt-32 pb-32 lg:pt-48 lg:pb-40 overflow-hidden bg-background h-screen flex items-center">
         {/* Particle Background */}

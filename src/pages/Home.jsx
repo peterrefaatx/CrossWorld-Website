@@ -1,5 +1,6 @@
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense } from "react";
 import HeroSection from "../components/home/HeroSection";
+import SEO from "../components/SEO";
 
 // Lazy load below-the-fold sections for instant page load
 const NewsSection = lazy(() => import("../components/home/NewsSection"));
@@ -16,12 +17,9 @@ const SectionLoader = () => (
 );
 
 export default function Home() {
-  useEffect(() => {
-    document.title = "CrossWorld";
-  }, []);
-
   return (
     <div>
+      <SEO titleKey="seo.home.title" descriptionKey="seo.home.desc" />
       {/* Hero loads immediately - critical above-the-fold content */}
       <HeroSection />
       

@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useEffect } from "react";
 import ScrollReveal from "../components/ui/ScrollReveal";
+import SEO from "../components/SEO";
 import CTAStrip from "../components/home/CTAStrip";
 import { AlertTriangle } from "lucide-react";
 import ParticleBackground from "../components/ui/ParticleBackground";
@@ -12,10 +13,6 @@ export default function ArraigoSociolaboral() {
   const { t, i18n } = useTranslation();
   const { lang } = useParams();
   const isRTL = i18n.language === 'ar';
-
-  useEffect(() => {
-    document.title = "CrossWorld | Arraigo Sociolaboral";
-  }, []);
 
   const heroStats = [
     { value: isRTL ? "1 سنة" : "1 year", label: t('arraigoSociolaboralPage.hero.stats.validity') },
@@ -63,6 +60,7 @@ export default function ArraigoSociolaboral() {
 
   return (
     <div dir={isRTL ? "rtl" : "ltr"} className="bg-background">
+      <SEO titleKey="seo.arraigoSociolaboral.title" descriptionKey="seo.arraigoSociolaboral.desc" />
       {/* Hero Section */}
       <section className="relative pt-32 pb-32 lg:pt-48 lg:pb-40 overflow-hidden h-screen flex items-center">
         {/* Particle Background */}

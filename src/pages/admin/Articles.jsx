@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { api } from "@/api/apiClient";
-import { Plus, Pencil, Trash2, Eye, EyeOff, Newspaper, ChevronLeft, ImageIcon, X, PlusCircle } from "lucide-react";
+import { Plus, Pencil, Trash2, Eye, EyeOff, Newspaper, ChevronLeft, ImageIcon } from "lucide-react";
 import { toast } from "sonner";
 
 function PanelCard({ children, className = "" }) {
@@ -72,10 +72,9 @@ export default function Articles() {
   const [loading, setLoading] = useState(true);
   const [view, setView] = useState("list");
   const [editing, setEditing] = useState(null);
-  const [form, setForm] = useState({ title: "", content: "", image: "", published: true, steps: [], steps_title: "" });
+  const [form, setForm] = useState({ title: "", content: "", image: "", published: true });
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
-  const [uploadingSteps, setUploadingSteps] = useState({});
 
   const load = async () => {
     setLoading(true);
@@ -91,13 +90,13 @@ export default function Articles() {
 
   const openNew = () => {
     setEditing(null);
-    setForm({ title: "", content: "", image: "", published: true, steps: [], steps_title: "" });
+    setForm({ title: "", content: "", image: "", published: true });
     setView("form");
   };
 
   const openEdit = (a) => {
     setEditing(a);
-    setForm({ title: a.title, content: a.content || "", image: a.image || "", published: !!a.published, steps: a.steps || [], steps_title: a.steps_title || "" });
+    setForm({ title: a.title, content: a.content || "", image: a.image || "", published: !!a.published });
     setView("form");
   };
 
@@ -154,25 +153,6 @@ export default function Articles() {
       toast.error('فشل رفع الصورة: ' + (error.message || 'خطأ غير معروف'));
     }
     setUploading(false);
-  };
-
-  const handleStepImageUpload = async (e, index) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    if (!file.type.startsWith('image/')) { toast.error('يرجى اختيار صورة'); return; }
-    if (file.size > 5 * 1024 * 1024) { toast.error('حجم الصورة كبير جداً (الحد الأقصى 5MB)'); return; }
-    
-    setUploadingSteps(prev => ({ ...prev, [index]: true }));
-    try {
-      const url = await api.upload.image(file);
-      const newSteps = [...form.steps];
-      newSteps[index].image = url;
-      setForm({ ...form, steps: newSteps });
-      toast.success('تم رفع الصورة بنجاح');
-    } catch (error) {
-      toast.error('فشل رفع الصورة: ' + (error.message || 'خطأ غير معروف'));
-    }
-    setUploadingSteps(prev => ({ ...prev, [index]: false }));
   };
 
   /* ── FORM VIEW ── */
@@ -291,114 +271,6 @@ export default function Articles() {
                 )}
               </div>
             </PanelCard>
-
-            {/* Steps */}
-            <PanelCard>
-              <PanelHeader>
-                <span className="text-[10px] font-bold uppercase text-white/30 tracking-widest">الخطوات (اختياري)</span>
-              </PanelHeader>
-              <div className="p-4 space-y-3">
-                <div>
-                  <label className="text-[10px] font-bold text-white/35 block mb-1.5">عنوان دليل الخطوات (اختياري)</label>
-                  <DarkInput
-                    placeholder="مثال: دليل الخطوات المصور للحصول على الرقم:"
-                    value={form.steps_title || ""}
-                    onChange={e => setForm({ ...form, steps_title: e.target.value })}
-                  />
-                </div>
-
-                <div className="w-full h-px bg-white/5 my-2" />
-                <button
-                  onClick={() => setForm({ ...form, steps: [...form.steps, { step: form.steps.length + 1, title: "", description: "", image: "" }] })}
-                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl transition-all duration-200 text-xs font-semibold"
-                  style={{ border: "1px dashed rgba(255,255,255,0.15)", color: "rgba(255,255,255,0.5)" }}
-                  onMouseEnter={e => { e.currentTarget.style.borderColor = "rgba(232,122,16,0.4)"; e.currentTarget.style.color = "rgba(255,255,255,0.8)"; }}
-                  onMouseLeave={e => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.15)"; e.currentTarget.style.color = "rgba(255,255,255,0.5)"; }}>
-                  <PlusCircle className="w-4 h-4" />
-                  إضافة خطوة
-                </button>
-
-                {form.steps.length > 0 && (
-                  <div className="space-y-3 mt-4">
-                    {form.steps.map((step, index) => (
-                      <div key={index} className="p-3 rounded-xl space-y-2" style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.05)" }}>
-                        <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold text-white/40">الخطوة {step.step}</span>
-                          <button
-                            onClick={() => {
-                              const updatedSteps = form.steps
-                                .filter((_, i) => i !== index)
-                                .map((s, idx) => ({ ...s, step: idx + 1 }));
-                              setForm({ ...form, steps: updatedSteps });
-                            }}
-                            className="p-1 rounded-lg text-white/20 hover:text-red-400 transition-colors">
-                            <X className="w-3.5 h-3.5" />
-                          </button>
-                        </div>
-                        <DarkInput
-                          placeholder="عنوان الخطوة..."
-                          value={step.title}
-                          onChange={e => {
-                            const newSteps = [...form.steps];
-                            newSteps[index].title = e.target.value;
-                            setForm({ ...form, steps: newSteps });
-                          }}
-                        />
-                        <DarkTextarea
-                          placeholder="وصف الخطوة..."
-                          rows={2}
-                          value={step.description}
-                          onChange={e => {
-                            const newSteps = [...form.steps];
-                            newSteps[index].description = e.target.value;
-                            setForm({ ...form, steps: newSteps });
-                          }}
-                        />
-                        <div className="space-y-2">
-                          <label htmlFor={`step-image-upload-${index}`}
-                            className="flex flex-col items-center justify-center gap-1.5 w-full py-3 rounded-xl cursor-pointer transition-all duration-200 group"
-                            style={{ border: "2px dashed rgba(255,255,255,0.1)", background: "rgba(255,255,255,0.01)" }}
-                            onMouseEnter={e => { e.currentTarget.style.borderColor = "rgba(232,122,16,0.4)"; e.currentTarget.style.background = "rgba(232,122,16,0.04)"; }}
-                            onMouseLeave={e => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.1)"; e.currentTarget.style.background = "rgba(255,255,255,0.01)"; }}>
-                            {uploadingSteps[index] ? (
-                              <>
-                                <div className="w-4 h-4 rounded-full border-2 border-white/20 border-t-[#e87a10] animate-spin" />
-                                <span className="text-[10px] text-white/40">جاري الرفع...</span>
-                              </>
-                            ) : (
-                              <>
-                                <ImageIcon className="w-4 h-4 text-white/20 group-hover:text-[#e87a10]/60 transition-colors" />
-                                <span className="text-[10px] text-white/30 group-hover:text-white/50 transition-colors font-medium">رفع صورة للخطوة</span>
-                              </>
-                            )}
-                            <input type="file" accept="image/*" onChange={e => handleStepImageUpload(e, index)} className="hidden" id={`step-image-upload-${index}`} />
-                          </label>
-
-                          <div className="text-center text-[9px] text-white/15 font-medium">أو</div>
-
-                          <DarkInput
-                            placeholder="رابط صورة الخطوة (اختياري)..."
-                            dir="ltr"
-                            value={step.image}
-                            onChange={e => {
-                              const newSteps = [...form.steps];
-                              newSteps[index].image = e.target.value;
-                              setForm({ ...form, steps: newSteps });
-                            }}
-                          />
-                        </div>
-
-                        {step.image && (
-                          <img src={step.image} className="w-full aspect-video object-cover rounded-lg mt-2"
-                            style={{ border: "1px solid rgba(255,255,255,0.08)" }}
-                            alt="" onError={e => { e.currentTarget.style.display = 'none'; }} />
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </PanelCard>
           </div>
         </div>
       </div>
@@ -456,14 +328,7 @@ export default function Articles() {
                   <div className="text-sm font-semibold text-white/80 truncate group-hover:text-white transition-colors">{a.title}</div>
                   <div className="flex items-center gap-2.5 mt-0.5">
                     <span className="text-[10px] text-white/25 font-medium">
-                      {new Date(a.created_at).toLocaleDateString('ar', {
-                        year: 'numeric',
-                        month: 'numeric',
-                        day: 'numeric',
-                      })} - {new Date(a.created_at).toLocaleTimeString('ar', {
-                        hour: '2-digit',
-                        minute: '2-digit',
-                      })}
+                      {new Date(a.created_at).toLocaleDateString('ar')}
                     </span>
                     <span className={`text-[10px] font-bold ${a.published ? "text-emerald-400" : "text-white/30"}`}>
                       {a.published ? "✓ منشور" : "📝 مسودة"}

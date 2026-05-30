@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useEffect } from "react";
 import ScrollReveal from "../components/ui/ScrollReveal";
+import SEO from "../components/SEO";
 import CTAStrip from "../components/home/CTAStrip";
 import { AlertTriangle } from "lucide-react";
 import ParticleBackground from "../components/ui/ParticleBackground";
@@ -72,10 +73,6 @@ export default function ArraigoSegundaOportunidad() {
   const { lang } = useParams();
   const isRTL = i18n.language === 'ar';
 
-  useEffect(() => {
-    document.title = "CrossWorld | Arraigo Segunda Oportunidad";
-  }, []);
-
   const heroStats = [
     { value: isRTL ? "1 سنة" : "1 year", label: t('arraigoSegundaPage.hero.stats.validity') },
     { value: t('arraigoSegundaPage.hero.previousResidence'), label: t('arraigoSegundaPage.hero.stats.requirement') },
@@ -108,6 +105,7 @@ export default function ArraigoSegundaOportunidad() {
 
   return (
     <div dir={isRTL ? "rtl" : "ltr"} className="bg-background">
+      <SEO titleKey="seo.arraigoSegunda.title" descriptionKey="seo.arraigoSegunda.desc" />
       {/* Hero Section */}
       <section className="relative pt-32 pb-16 lg:pt-48 lg:pb-24 overflow-hidden h-screen flex items-center">
         {/* Particle Background */}
