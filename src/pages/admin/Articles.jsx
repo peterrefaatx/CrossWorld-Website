@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { api } from "@/api/apiClient";
 import { Plus, Pencil, Trash2, Eye, EyeOff, Newspaper, ChevronLeft, ImageIcon } from "lucide-react";
 import { toast } from "sonner";
+import { useTranslation } from "react-i18next";
 
 function PanelCard({ children, className = "" }) {
   return (
@@ -45,29 +46,10 @@ function DarkInput({ className = "", ...props }) {
   );
 }
 
-function DarkTextarea({ className = "", ...props }) {
-  return (
-    <textarea
-      className={`w-full px-4 py-3 text-sm text-white/85 outline-none transition-all duration-200 placeholder:text-white/25 resize-none ${className}`}
-      style={{
-        background: "rgba(255,255,255,0.04)",
-        border: "1px solid rgba(255,255,255,0.08)",
-        borderRadius: "12px",
-      }}
-      onFocus={e => {
-        e.target.style.borderColor = "rgba(232,122,16,0.5)";
-        e.target.style.boxShadow = "0 0 0 3px rgba(232,122,16,0.08)";
-      }}
-      onBlur={e => {
-        e.target.style.borderColor = "rgba(255,255,255,0.08)";
-        e.target.style.boxShadow = "none";
-      }}
-      {...props}
-    />
-  );
-}
-
 export default function Articles() {
+  const { t, i18n } = useTranslation();
+  const isRtl = i18n.language === 'ar';
+
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
   const [view, setView] = useState("list");
@@ -101,7 +83,7 @@ export default function Articles() {
   };
 
   const save = async (pub) => {
-    if (!form.title || !form.content) return toast.error("يرجى ملء العنوان والمحتوى");
+    if (!form.title || !form.content) return toast.error(t('admin.fillRequiredTitleContent'));
     setSaving(true);
     try {
       const data = { ...form, published: pub };
@@ -110,7 +92,7 @@ export default function Articles() {
       } else {
         await api.articles.create(data);
       }
-      toast.success(pub ? "✓ تم النشر" : "تم الحفظ كمسودة");
+      toast.success(pub ? t('admin.publishedSuccess') : t('admin.draftSavedSuccess'));
       setView("list");
       load();
     } catch (error) {
@@ -120,10 +102,10 @@ export default function Articles() {
   };
 
   const del = async (id) => {
-    if (!confirm("حذف هذا المقال نهائياً؟")) return;
+    if (!confirm(t('admin.confirmDeleteArticle'))) return;
     try {
       await api.articles.delete(id);
-      toast.success("تم الحذف");
+      toast.success(t('admin.deletedSuccess'));
       load();
     } catch (error) {
       toast.error('Failed to delete article');
@@ -142,15 +124,15 @@ export default function Articles() {
   const handleImageUpload = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    if (!file.type.startsWith('image/')) { toast.error('يرجى اختيار صورة'); return; }
-    if (file.size > 5 * 1024 * 1024) { toast.error('حجم الصورة كبير جداً (الحد الأقصى 5MB)'); return; }
+    if (!file.type.startsWith('image/')) { toast.error(t('admin.chooseImage')); return; }
+    if (file.size > 5 * 1024 * 1024) { toast.error(t('admin.imageSizeLimit')); return; }
     setUploading(true);
     try {
       const url = await api.upload.image(file);
       setForm({ ...form, image: url });
-      toast.success('تم رفع الصورة بنجاح');
+      toast.success(t('admin.imageUploadSuccess'));
     } catch (error) {
-      toast.error('فشل رفع الصورة: ' + (error.message || 'خطأ غير معروف'));
+      toast.error(t('admin.imageUploadFailed') + ': ' + (error.message || ''));
     }
     setUploading(false);
   };
@@ -163,20 +145,20 @@ export default function Articles() {
         <div className="flex items-center justify-between">
           <button onClick={() => setView("list")}
             className="flex items-center gap-1.5 text-sm text-white/40 hover:text-white/80 transition-colors font-medium">
-            <ChevronLeft className="w-4 h-4 rotate-180" />
-            المقالات
+            <ChevronLeft className={`w-4 h-4 ${isRtl ? "rotate-180" : "rotate-0"}`} />
+            {t('admin.articles')}
           </button>
-          <h2 className="text-sm font-bold text-white/80">{editing ? "تعديل المقال" : "مقال جديد"}</h2>
+          <h2 className="text-sm font-bold text-white/80">{editing ? t('admin.editArticleTitle') : t('admin.newArticle')}</h2>
           <div className="flex gap-2">
             <button disabled={saving} onClick={() => save(false)}
               className="px-4 py-2 text-xs font-semibold rounded-xl transition-all duration-200"
               style={{ border: "1px solid rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.6)", background: "rgba(255,255,255,0.04)" }}>
-              حفظ مسودة
+              {t('admin.saveDraft')}
             </button>
             <button disabled={saving} onClick={() => save(true)}
               className="px-5 py-2 text-xs font-bold rounded-xl text-white transition-all duration-200 disabled:opacity-50"
               style={{ background: "linear-gradient(135deg, #e87a10, #f5a040)", boxShadow: "0 4px 15px rgba(232,122,16,0.25)" }}>
-              {saving ? "..." : "نشر ✓"}
+              {saving ? "..." : t('admin.publish')}
             </button>
           </div>
         </div>
@@ -185,15 +167,15 @@ export default function Articles() {
           {/* Editor */}
           <PanelCard>
             <input
-              className="w-full px-6 py-5 text-2xl font-bold text-white/90 outline-none placeholder:text-white/20 bg-transparent"
+              className="w-full px-6 py-5 text-2xl font-bold text-white/90 outline-none placeholder:text-white/20 bg-transparent text-start"
               style={{ borderBottom: "1px solid rgba(255,255,255,0.05)" }}
-              placeholder="عنوان المقال..."
+              placeholder={t('admin.articleTitlePlaceholder')}
               value={form.title}
               onChange={e => setForm({ ...form, title: e.target.value })}
             />
             <textarea
-              className="w-full px-6 py-5 text-sm text-white/75 outline-none resize-none placeholder:text-white/25 leading-8 min-h-[480px] bg-transparent"
-              placeholder="اكتب محتوى المقال الكامل هنا..."
+              className="w-full px-6 py-5 text-sm text-white/75 outline-none resize-none placeholder:text-white/25 leading-8 min-h-[480px] bg-transparent text-start"
+              placeholder={t('admin.articleContentPlaceholder')}
               value={form.content}
               onChange={e => setForm({ ...form, content: e.target.value })}
             />
@@ -204,7 +186,7 @@ export default function Articles() {
             {/* Publishing */}
             <PanelCard>
               <PanelHeader>
-                <span className="text-[10px] font-bold uppercase text-white/30 tracking-widest">نشر المقال</span>
+                <span className="text-[10px] font-bold uppercase text-white/30 tracking-widest">{t('admin.publishArticle')}</span>
               </PanelHeader>
               <div className="p-4">
                 <label className="flex items-center gap-3 cursor-pointer group">
@@ -224,7 +206,7 @@ export default function Articles() {
                       }} />
                   </div>
                   <span className="text-xs font-semibold text-white/60 group-hover:text-white/80 transition-colors">
-                    {form.published ? "منشور" : "مسودة"}
+                    {form.published ? t('admin.published') : t('admin.draft')}
                   </span>
                 </label>
               </div>
@@ -233,7 +215,7 @@ export default function Articles() {
             {/* Image */}
             <PanelCard>
               <PanelHeader>
-                <span className="text-[10px] font-bold uppercase text-white/30 tracking-widest">صورة المقال</span>
+                <span className="text-[10px] font-bold uppercase text-white/30 tracking-widest">{t('admin.articleImage')}</span>
               </PanelHeader>
               <div className="p-4 space-y-3">
                 <label htmlFor="image-upload"
@@ -244,21 +226,21 @@ export default function Articles() {
                   {uploading ? (
                     <>
                       <div className="w-5 h-5 rounded-full border-2 border-white/20 border-t-[#e87a10] animate-spin" />
-                      <span className="text-xs text-white/40">جاري الرفع...</span>
+                      <span className="text-xs text-white/40">{t('admin.uploading')}</span>
                     </>
                   ) : (
                     <>
                       <ImageIcon className="w-6 h-6 text-white/20 group-hover:text-[#e87a10]/60 transition-colors" />
-                      <span className="text-xs text-white/30 group-hover:text-white/50 transition-colors font-medium">رفع صورة</span>
+                      <span className="text-xs text-white/30 group-hover:text-white/50 transition-colors font-medium">{t('admin.uploadImage')}</span>
                     </>
                   )}
                   <input type="file" accept="image/*" onChange={handleImageUpload} className="hidden" id="image-upload" />
                 </label>
 
-                <div className="text-center text-[10px] text-white/20 font-medium">أو</div>
+                <div className="text-center text-[10px] text-white/20 font-medium">{t('admin.or')}</div>
 
                 <DarkInput
-                  placeholder="رابط الصورة..."
+                  placeholder={t('admin.imageUrlPlaceholder')}
                   dir="ltr"
                   value={form.image}
                   onChange={e => setForm({ ...form, image: e.target.value })}
@@ -282,14 +264,14 @@ export default function Articles() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-extrabold text-white tracking-tight">المقالات</h1>
-          <p className="text-sm text-white/35 mt-1 font-medium">إدارة الأخبار والمستجدات</p>
+          <h1 className="text-2xl font-extrabold text-white tracking-tight">{t('admin.articles')}</h1>
+          <p className="text-sm text-white/35 mt-1 font-medium">{t('admin.addArticleDesc')}</p>
         </div>
         <button onClick={openNew}
           className="flex items-center gap-2 px-5 py-2.5 text-white text-xs font-bold rounded-xl transition-all duration-200 hover:scale-[1.02]"
           style={{ background: "linear-gradient(135deg, #e87a10, #f5a040)", boxShadow: "0 4px 15px rgba(232,122,16,0.25)" }}>
           <Plus className="w-3.5 h-3.5" />
-          مقال جديد
+          {t('admin.newArticle')}
         </button>
       </div>
 
@@ -326,12 +308,12 @@ export default function Articles() {
 
                 <div className="flex-1 min-w-0">
                   <div className="text-sm font-semibold text-white/80 truncate group-hover:text-white transition-colors">{a.title}</div>
-                  <div className="flex items-center gap-2.5 mt-0.5">
-                    <span className="text-[10px] text-white/25 font-medium">
-                      {new Date(a.created_at).toLocaleDateString('ar')}
+                  <div className="flex items-center gap-2.5 mt-0.5 font-medium">
+                    <span className="text-[10px] text-white/25">
+                      {new Date(a.created_at).toLocaleDateString(isRtl ? 'ar-SA' : 'en-US')}
                     </span>
                     <span className={`text-[10px] font-bold ${a.published ? "text-emerald-400" : "text-white/30"}`}>
-                      {a.published ? "✓ منشور" : "📝 مسودة"}
+                      {a.published ? "✓ " + t('admin.published') : "📝 " + t('admin.draft')}
                     </span>
                   </div>
                 </div>
@@ -342,7 +324,7 @@ export default function Articles() {
                     style={{ background: "transparent" }}
                     onMouseEnter={e => { e.currentTarget.style.background = "rgba(255,255,255,0.06)"; }}
                     onMouseLeave={e => { e.currentTarget.style.background = "transparent"; }}
-                    title={a.published ? "إخفاء" : "نشر"}>
+                    title={a.published ? t('admin.hide') : t('admin.publish')}>
                     {a.published ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                   </button>
                   <button onClick={() => openEdit(a)}
@@ -367,11 +349,11 @@ export default function Articles() {
               style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.07)" }}>
               <Newspaper className="w-7 h-7 text-white/20" />
             </div>
-            <p className="text-sm text-white/30 font-semibold mb-3">لا توجد مقالات بعد</p>
+            <p className="text-sm text-white/30 font-semibold mb-3">{t('admin.noArticles')}</p>
             <button onClick={openNew}
-              className="text-xs font-bold transition-colors"
+              className="text-xs font-bold transition-colors animate-pulse"
               style={{ color: "#e87a10" }}>
-              أضف أول مقال ←
+              {t('admin.addFirstArticle')}
             </button>
           </div>
         )}
