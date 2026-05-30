@@ -31,8 +31,11 @@ const pathLanguageDetector = {
   }
 };
 
+const languageDetector = new LanguageDetector();
+languageDetector.addDetector(pathLanguageDetector);
+
 i18n
-  .use(LanguageDetector) // Detect user language
+  .use(languageDetector) // Detect user language
   .use(initReactI18next) // Pass i18n to react-i18next
   .init({
     resources,
@@ -50,8 +53,5 @@ i18n
       excludeCacheFor: ['cimode']
     }
   });
-
-// Add custom detector
-i18n.services.languageDetector.addDetector(pathLanguageDetector);
 
 export default i18n;
