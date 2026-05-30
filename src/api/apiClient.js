@@ -280,6 +280,22 @@ export const auth = {
 
 export const articles = {
 
+  getPublished: async () => {
+
+    return apiRequest('/articles');
+
+  },
+
+
+
+  getById: async (id) => {
+
+    return apiRequest(`/articles/${id}`);
+
+  },
+
+
+
   getAllAdmin: async () => {
 
     return apiRequest('/articles/admin');
