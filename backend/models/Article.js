@@ -16,7 +16,25 @@ const articleSchema = new mongoose.Schema({
   published: {
     type: Boolean,
     default: true
-  }
+  },
+  steps: [{
+    step: {
+      type: Number,
+      required: true
+    },
+    title: {
+      type: String,
+      required: true
+    },
+    description: {
+      type: String,
+      required: true
+    },
+    image: {
+      type: String,
+      default: ''
+    }
+  }]
 }, {
   timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' }
 });

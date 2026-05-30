@@ -2,24 +2,40 @@ import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Calendar, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
-import articles from "@/data/articles";
+import { articles } from "@/api/apiClient";
 
 export default function Article() {
   const { id, lang } = useParams();
   const currentLang = lang || 'ar';
   const [article, setArticle] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
-    // Find article from static data
-    const found = articles.find(a => a.id === parseInt(id));
-    setArticle(found);
-    
-    // Set page title
-    if (found) {
-      document.title = `CrossWorld | ${found.title}`;
-    } else {
-      document.title = "CrossWorld | Article Not Found";
-    }
+    const loadArticle = async () => {
+      try {
+        setLoading(true);
+        const found = await articles.getById(id);
+        setArticle(found);
+        setError(null);
+
+        // Set page title
+        if (found) {
+          document.title = `CrossWorld | ${found.title}`;
+        } else {
+          document.title = "CrossWorld | Article Not Found";
+        }
+      } catch (err) {
+        console.error('Failed to load article:', err);
+        setError('Failed to load article');
+        setArticle(null);
+        document.title = "CrossWorld | Article Not Found";
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadArticle();
   }, [id]);
 
   // Function to convert URLs in text to clickable links
@@ -45,7 +61,15 @@ export default function Article() {
     });
   };
 
-  if (!article) {
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center" dir="rtl">
+        <div className="w-10 h-10 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin" />
+      </div>
+    );
+  }
+
+  if (error || !article) {
     return (
       <div className="min-h-screen flex items-center justify-center" dir="rtl">
         <div className="text-center">

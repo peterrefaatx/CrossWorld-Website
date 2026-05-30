@@ -5,6 +5,10 @@ const testimonialSchema = new mongoose.Schema({
     type: String,
     required: true
   },
+  role: {
+    type: String,
+    default: ''
+  },
   country: {
     type: String,
     required: true

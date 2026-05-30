@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { memo, useMemo, useEffect } from "react";
 import ScrollReveal from "../components/ui/ScrollReveal";
 import CTAStrip from "../components/home/CTAStrip";
-import { ArrowLeft, ArrowRight, AlertTriangle } from "lucide-react";
+import { AlertTriangle } from "lucide-react";
 import ParticleBackground from "../components/ui/ParticleBackground";
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';

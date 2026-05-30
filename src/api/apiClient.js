@@ -137,8 +137,16 @@ export const auth = {
   },
 };
 
-// Articles API - Kept for admin panel only
+// Articles API
 export const articles = {
+  getPublished: async () => {
+    return apiRequest('/articles');
+  },
+
+  getById: async (id) => {
+    return apiRequest(`/articles/${id}`);
+  },
+
   getAllAdmin: async () => {
     return apiRequest('/articles/admin');
   },
@@ -164,8 +172,12 @@ export const articles = {
   },
 };
 
-// Testimonials API - Kept for admin panel only
+// Testimonials API
 export const testimonials = {
+  getPublished: async () => {
+    return apiRequest('/testimonials');
+  },
+
   getAllAdmin: async () => {
     return apiRequest('/testimonials/admin');
   },

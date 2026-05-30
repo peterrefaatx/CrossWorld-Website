@@ -1,5 +1,4 @@
 import { lazy, Suspense, useEffect } from "react";
-import { motion } from "framer-motion";
 import HeroSection from "../components/home/HeroSection";
 
 // Lazy load below-the-fold sections for instant page load

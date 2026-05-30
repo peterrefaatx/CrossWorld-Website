@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { api } from "@/api/apiClient";
-import { Plus, Pencil, Trash2, Eye, EyeOff, Newspaper, ChevronLeft, ImageIcon } from "lucide-react";
+import { Plus, Pencil, Trash2, Eye, EyeOff, Newspaper, ChevronLeft, ImageIcon, X, PlusCircle } from "lucide-react";
 import { toast } from "sonner";
 
 function PanelCard({ children, className = "" }) {
@@ -72,7 +72,7 @@ export default function Articles() {
   const [loading, setLoading] = useState(true);
   const [view, setView] = useState("list");
   const [editing, setEditing] = useState(null);
-  const [form, setForm] = useState({ title: "", content: "", image: "", published: true });
+  const [form, setForm] = useState({ title: "", content: "", image: "", published: true, steps: [] });
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
 
@@ -90,13 +90,13 @@ export default function Articles() {
 
   const openNew = () => {
     setEditing(null);
-    setForm({ title: "", content: "", image: "", published: true });
+    setForm({ title: "", content: "", image: "", published: true, steps: [] });
     setView("form");
   };
 
   const openEdit = (a) => {
     setEditing(a);
-    setForm({ title: a.title, content: a.content || "", image: a.image || "", published: !!a.published });
+    setForm({ title: a.title, content: a.content || "", image: a.image || "", published: !!a.published, steps: a.steps || [] });
     setView("form");
   };
 
@@ -268,6 +268,80 @@ export default function Articles() {
                   <img src={form.image} className="w-full aspect-video object-cover rounded-xl"
                     style={{ border: "1px solid rgba(255,255,255,0.08)" }}
                     alt="" onError={e => { e.currentTarget.style.display = 'none'; }} />
+                )}
+              </div>
+            </PanelCard>
+
+            {/* Steps */}
+            <PanelCard>
+              <PanelHeader>
+                <span className="text-[10px] font-bold uppercase text-white/30 tracking-widest">الخطوات (اختياري)</span>
+              </PanelHeader>
+              <div className="p-4 space-y-3">
+                <button
+                  onClick={() => setForm({ ...form, steps: [...form.steps, { step: form.steps.length + 1, title: "", description: "", image: "" }] })}
+                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl transition-all duration-200 text-xs font-semibold"
+                  style={{ border: "1px dashed rgba(255,255,255,0.15)", color: "rgba(255,255,255,0.5)" }}
+                  onMouseEnter={e => { e.currentTarget.style.borderColor = "rgba(232,122,16,0.4)"; e.currentTarget.style.color = "rgba(255,255,255,0.8)"; }}
+                  onMouseLeave={e => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.15)"; e.currentTarget.style.color = "rgba(255,255,255,0.5)"; }}>
+                  <PlusCircle className="w-4 h-4" />
+                  إضافة خطوة
+                </button>
+
+                {form.steps.length > 0 && (
+                  <div className="space-y-3 mt-4">
+                    {form.steps.map((step, index) => (
+                      <div key={index} className="p-3 rounded-xl space-y-2" style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.05)" }}>
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs font-bold text-white/40">الخطوة {step.step}</span>
+                          <button
+                            onClick={() => {
+                              const updatedSteps = form.steps
+                                .filter((_, i) => i !== index)
+                                .map((s, idx) => ({ ...s, step: idx + 1 }));
+                              setForm({ ...form, steps: updatedSteps });
+                            }}
+                            className="p-1 rounded-lg text-white/20 hover:text-red-400 transition-colors">
+                            <X className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                        <DarkInput
+                          placeholder="عنوان الخطوة..."
+                          value={step.title}
+                          onChange={e => {
+                            const newSteps = [...form.steps];
+                            newSteps[index].title = e.target.value;
+                            setForm({ ...form, steps: newSteps });
+                          }}
+                        />
+                        <DarkTextarea
+                          placeholder="وصف الخطوة..."
+                          rows={2}
+                          value={step.description}
+                          onChange={e => {
+                            const newSteps = [...form.steps];
+                            newSteps[index].description = e.target.value;
+                            setForm({ ...form, steps: newSteps });
+                          }}
+                        />
+                        <DarkInput
+                          placeholder="رابط صورة الخطوة (اختياري)..."
+                          dir="ltr"
+                          value={step.image}
+                          onChange={e => {
+                            const newSteps = [...form.steps];
+                            newSteps[index].image = e.target.value;
+                            setForm({ ...form, steps: newSteps });
+                          }}
+                        />
+                        {step.image && (
+                          <img src={step.image} className="w-full aspect-video object-cover rounded-lg mt-2"
+                            style={{ border: "1px solid rgba(255,255,255,0.08)" }}
+                            alt="" onError={e => { e.currentTarget.style.display = 'none'; }} />
+                        )}
+                      </div>
+                    ))}
+                  </div>
                 )}
               </div>
             </PanelCard>

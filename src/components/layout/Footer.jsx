@@ -1,4 +1,4 @@
-import { Mail, Phone, MapPin, Facebook, Users } from "lucide-react";
+import { Mail, Phone, Facebook, Users } from "lucide-react";
 import { useTranslation } from 'react-i18next';
 
 export default function Footer() {
