@@ -95,11 +95,11 @@ export default function AdminLayout() {
             className="p-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-white/60 hover:text-white transition-all hidden lg:block"
             title={isCollapsed ? t('admin.expand') : t('admin.collapse')}
           >
-            {isCollapsed ? (
-              isRtl ? <ChevronRight className="w-4 h-4" /> : <ChevronRight className="w-4 h-4 rotate-180" />
-            ) : (
-              isRtl ? <ChevronRight className="w-4 h-4 rotate-180" /> : <ChevronRight className="w-4 h-4" />
-            )}
+            <ChevronRight className={`w-4 h-4 transition-transform duration-200 ${
+              isCollapsed
+                ? isRtl ? "rotate-180" : "rotate-0"
+                : isRtl ? "rotate-0" : "rotate-180"
+            }`} />
           </button>
         </div>
 
