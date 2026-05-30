@@ -6,9 +6,9 @@ dotenv.config();
 
 const createAdmin = async () => {
   try {
-    const email = 'admin@crossworld.com';
+    const email = 'support@crossworldspain.com';
     const password = 'admin123'; // Change this!
-    const full_name = 'Admin User';
+    const full_name = 'Peter Refaat';
 
     const existingUser = await database.users.findByEmail(email);
     if (existingUser) {

@@ -12,14 +12,14 @@ export const createDefaultAdmin = async () => {
       const hashedPassword = await bcrypt.hash('admin123', 10);
       
       await UserModel.create({
-        email: 'admin@crossworld.com',
+        email: 'support@crossworldspain.com',
         password: hashedPassword,
-        full_name: 'Admin',
+        full_name: 'Peter Refaat',
         role: 'admin'
       });
       
       console.log('✅ Default admin created!');
-      console.log('   Email: admin@crossworld.com');
+      console.log('   Email: support@crossworldspain.com');
       console.log('   Password: admin123');
       console.log('   ⚠️  CHANGE THIS PASSWORD IMMEDIATELY!');
     }
