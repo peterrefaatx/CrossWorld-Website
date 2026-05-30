@@ -130,7 +130,7 @@ export default function Article() {
 
       <div className="bg-gradient-to-b from-secondary/50 to-transparent pt-32 pb-12">
 
-        <div className="max-w-[90%] mx-auto px-6 lg:px-12">
+        <div className="w-full max-w-full sm:max-w-[90%] mx-auto px-4 sm:px-6 lg:px-12">
 
           <Link to={`/${currentLang}`} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-accent transition mb-8">
 
@@ -180,7 +180,7 @@ export default function Article() {
 
 
 
-            <h1 className="font-heading text-4xl lg:text-6xl font-bold text-white leading-relaxed lg:leading-relaxed">
+            <h1 className="font-heading text-2xl sm:text-4xl lg:text-6xl font-bold text-white leading-snug sm:leading-relaxed">
 
               {article.title}
 
@@ -198,17 +198,17 @@ export default function Article() {
 
       {article.image && (
 
-        <div className="max-w-[90%] mx-auto px-6 lg:px-12 mb-16">
+        <div className="w-full max-w-full sm:max-w-[90%] mx-auto px-0 sm:px-6 lg:px-12 mb-10 sm:mb-16">
 
           <motion.div
 
-            initial={{ opacity: 0, scale: 0.95 }}
+            initial={{ opacity: 0, scale: 0.98 }}
 
             animate={{ opacity: 1, scale: 1 }}
 
             transition={{ duration: 0.5, delay: 0.2 }}
 
-            className="aspect-video rounded-3xl overflow-hidden shadow-2xl border border-border"
+            className="aspect-video rounded-none sm:rounded-3xl overflow-hidden shadow-2xl border-b sm:border border-border"
 
           >
 
@@ -232,15 +232,15 @@ export default function Article() {
 
       {/* Content */}
 
-      <div className="max-w-[90%] mx-auto px-6 lg:px-12 pb-20">
+      <div className="w-full max-w-full sm:max-w-[90%] mx-auto px-0 sm:px-6 lg:px-12 pb-20">
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-8 lg:gap-12">
 
           {/* Main Content */}
 
           <motion.article
 
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
 
             animate={{ opacity: 1, y: 0 }}
 
@@ -248,7 +248,7 @@ export default function Article() {
 
           >
 
-            <div className="bg-card rounded-3xl shadow-sm border border-border p-8 lg:p-12">
+            <div className="bg-card rounded-none sm:rounded-3xl shadow-sm border-y sm:border border-border p-5 sm:p-8 lg:p-12">
 
               <div className="prose prose-lg max-w-none">
 
