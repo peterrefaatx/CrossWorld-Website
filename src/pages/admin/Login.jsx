@@ -44,11 +44,11 @@ export default function Login() {
               <Logo size="large" showText={false} linkTo={null} />
             </div>
             <h1 className="text-2xl font-bold text-white tracking-tight">CrossWorld</h1>
-            <p className="text-xs text-white/40 mt-1 uppercase tracking-wider font-medium">لوحة التحكم • Admin Panel</p>
+            <p className="text-xs text-white/40 mt-1 uppercase tracking-wider font-medium">Admin Panel</p>
           </div>
           
-          <h2 className="text-xl font-semibold text-white/90 text-center mb-1">تسجيل الدخول | Sign In</h2>
-          <p className="text-center text-white/50 text-xs mb-8">الرجاء إدخال بيانات الاعتماد للوصول للوحة التحكم</p>
+          <h2 className="text-xl font-semibold text-white/90 text-center mb-1">Sign In</h2>
+          <p className="text-center text-white/50 text-xs mb-8">Please enter your credentials to access the dashboard</p>
 
           {error && (
             <div className="mb-6 p-4 bg-red-500/10 border border-red-500/20 rounded-2xl text-red-400 text-xs leading-relaxed animate-shake">
@@ -59,7 +59,7 @@ export default function Login() {
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* Email Field */}
             <div className="space-y-2">
-              <label className="block text-xs font-semibold text-white/60 uppercase tracking-wider">البريد الإلكتروني | Email</label>
+              <label className="block text-xs font-semibold text-white/60 uppercase tracking-wider">Email Address</label>
               <div className="relative">
                 <span className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-white/30">
                   <Mail className="w-4 h-4" />
@@ -77,7 +77,7 @@ export default function Login() {
 
             {/* Password Field */}
             <div className="space-y-2">
-              <label className="block text-xs font-semibold text-white/60 uppercase tracking-wider">كلمة المرور | Password</label>
+              <label className="block text-xs font-semibold text-white/60 uppercase tracking-wider">Password</label>
               <div className="relative">
                 <span className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-white/30">
                   <Lock className="w-4 h-4" />
@@ -111,7 +111,7 @@ export default function Login() {
               ) : (
                 <>
                   <LogIn className="w-4 h-4" />
-                  <span>دخول | Sign In</span>
+                  <span>Sign In</span>
                 </>
               )}
             </button>
@@ -119,7 +119,7 @@ export default function Login() {
 
           {/* Footer Credentials */}
           <div className="mt-8 pt-6 border-t border-white/[0.06] text-center">
-            <div className="text-[10px] text-white/30 uppercase tracking-widest mb-1">البيانات الافتراضية • Default Credentials</div>
+            <div className="text-[10px] text-white/30 uppercase tracking-widest mb-1">Default Credentials</div>
             <code className="text-[11px] text-[#e87a10] bg-[#e87a10]/5 px-2.5 py-1 rounded-md font-mono select-all">
               admin@crossworld.com / admin123
             </code>
