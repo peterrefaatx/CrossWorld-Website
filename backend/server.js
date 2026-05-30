@@ -11,6 +11,7 @@ import logger from './config/logger.js';
 import connectDB from './config/database.js';
 import { setMongoDBStatus } from './db/database.js';
 import { createDefaultAdmin } from './scripts/initDefaultUser.js';
+import { publishArticlesJson } from './utils/publishStatic.js';
 import authRoutes from './routes/auth.js';
 import articleRoutes from './routes/articles.js';
 import testimonialRoutes from './routes/testimonials.js';
@@ -48,10 +49,12 @@ if (missingEnvVars.length > 0) {
 const mongoConnected = await connectDB();
 setMongoDBStatus(mongoConnected);
 
-// Create default admin if MongoDB is connected and empty
+// Create default admin and auto-publish articles on startup
 if (mongoConnected) {
   await createDefaultAdmin();
 }
+// Generate and upload articles.json on startup (fire-and-forget so it doesn't delay listening)
+publishArticlesJson();
 
 // Security middleware - MUST be first
 app.use(helmet({

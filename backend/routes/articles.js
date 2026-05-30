@@ -1,6 +1,7 @@
 import express from 'express';
 import { database } from '../db/database.js';
 import { authenticateToken } from '../middleware/auth.js';
+import { publishArticlesJson } from '../utils/publishStatic.js';
 
 const router = express.Router();
 
@@ -45,6 +46,7 @@ router.post('/', authenticateToken, async (req, res) => {
       created_at: new Date()
     };
     const article = await database.articles.create(articleData);
+    await publishArticlesJson();
     res.status(201).json(article);
   } catch (error) {
     res.status(500).json({ message: error.message });
@@ -58,6 +60,7 @@ router.put('/:id', authenticateToken, async (req, res) => {
     if (!article) {
       return res.status(404).json({ message: 'Article not found' });
     }
+    await publishArticlesJson();
     res.json(article);
   } catch (error) {
     res.status(500).json({ message: error.message });
@@ -71,6 +74,7 @@ router.delete('/:id', authenticateToken, async (req, res) => {
     if (!deleted) {
       return res.status(404).json({ message: 'Article not found' });
     }
+    await publishArticlesJson();
     res.json({ message: 'Article deleted' });
   } catch (error) {
     res.status(500).json({ message: error.message });

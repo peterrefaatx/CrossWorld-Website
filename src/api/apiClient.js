@@ -276,22 +276,40 @@ export const auth = {
 
 
 
-// Articles API - Kept for admin panel only
+// Helper to fetch the static articles JSON file
+const getArticlesJson = async () => {
+  const jsonUrl = import.meta.env.VITE_ARTICLES_JSON_URL || 
+    (API_URL ? `${API_URL.replace('/api', '')}/uploads/articles.json` : '/uploads/articles.json');
+  
+  const urlWithCacheBuster = `${jsonUrl}?t=${Date.now()}`;
+  const response = await fetch(urlWithCacheBuster);
+  if (!response.ok) {
+    throw new Error(`Failed to fetch articles JSON: ${response.statusText}`);
+  }
+  return response.json();
+};
 
+// Articles API
 export const articles = {
 
   getPublished: async () => {
-
-    return apiRequest('/articles');
-
+    try {
+      return await getArticlesJson();
+    } catch (error) {
+      console.warn('Failed to fetch articles from static JSON, falling back to live API:', error);
+      return apiRequest('/articles');
+    }
   },
 
-
-
   getById: async (id) => {
-
+    try {
+      const list = await getArticlesJson();
+      const found = list.find(a => a.id.toString() === id.toString());
+      if (found) return found;
+    } catch (error) {
+      console.warn('Failed to find article in static JSON, falling back to live API:', error);
+    }
     return apiRequest(`/articles/${id}`);
-
   },
 
 
