@@ -46,7 +46,7 @@ export const memoryDatabase = {
   // Users
   users: {
     findByEmail: (email) => db.users.find(u => u.email === email),
-    findById: (id) => db.users.find(u => u.id === id),
+    findById: (id) => db.users.find(u => u.id === parseInt(id)),
     findAll: () => db.users,
     create: (user) => {
       const newUser = { ...user, id: db._counters.users++, created_at: new Date().toISOString() };

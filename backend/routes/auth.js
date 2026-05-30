@@ -184,6 +184,45 @@ router.post('/users', authenticateToken,
   }
 });
 
+// Change password for logged in admin users
+router.put('/change-password', authenticateToken, async (req, res) => {
+  try {
+    if (req.user.role !== 'admin') {
+      return res.status(403).json({ message: 'Access denied: Admin only' });
+    }
+
+    const { currentPassword, newPassword } = req.body;
+    if (!currentPassword || !newPassword) {
+      return res.status(400).json({ message: 'Current password and new password are required' });
+    }
+
+    if (newPassword.length < 8) {
+      return res.status(400).json({ message: 'New password must be at least 8 characters long' });
+    }
+
+    const user = await database.users.findById(req.user.id);
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+
+    const isValidPassword = await bcrypt.compare(currentPassword, user.password);
+    if (!isValidPassword) {
+      return res.status(400).json({ message: 'Incorrect current password' });
+    }
+
+    const hashedPassword = await bcrypt.hash(newPassword, 10);
+    const updatedUser = await database.users.update(req.user.id, { password: hashedPassword });
+
+    if (!updatedUser) {
+      return res.status(404).json({ message: 'Failed to update password' });
+    }
+
+    res.json({ success: true, message: 'Password changed successfully' });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
 // Update user (admin only)
 router.put('/users/:id', authenticateToken, async (req, res) => {
   try {
@@ -199,7 +238,7 @@ router.put('/users/:id', authenticateToken, async (req, res) => {
       updateData.password = await bcrypt.hash(password, 10);
     }
 
-    const user = await database.users.update(parseInt(id), updateData);
+    const user = await database.users.update(id, updateData);
     if (!user) {
       return res.status(404).json({ message: 'User not found' });
     }
@@ -221,11 +260,11 @@ router.delete('/users/:id', authenticateToken, async (req, res) => {
     const { id } = req.params;
     
     // Prevent deleting yourself
-    if (parseInt(id) === req.user.id) {
+    if (id.toString() === req.user.id.toString()) {
       return res.status(400).json({ message: 'Cannot delete your own account' });
     }
 
-    const success = await database.users.delete(parseInt(id));
+    const success = await database.users.delete(id);
     if (!success) {
       return res.status(404).json({ message: 'User not found' });
     }

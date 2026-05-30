@@ -56,6 +56,29 @@ export default function AdminSettings() {
   const [editingUser, setEditingUser] = useState(null);
   const [userForm, setUserForm] = useState({ email: "", password: "", full_name: "", role: "editor" });
   const [loading, setLoading] = useState(false);
+  const [passwordForm, setPasswordForm] = useState({ currentPassword: "", newPassword: "" });
+  const [passwordLoading, setPasswordLoading] = useState(false);
+
+  const handlePasswordChange = async (e) => {
+    e.preventDefault();
+    if (!passwordForm.currentPassword || !passwordForm.newPassword) {
+      return toast.error("يرجى ملء جميع الحقول");
+    }
+    if (passwordForm.newPassword.length < 8) {
+      return toast.error("كلمة المرور الجديدة يجب أن تكون 8 أحرف على الأقل");
+    }
+    
+    setPasswordLoading(true);
+    try {
+      await api.auth.changePassword(passwordForm.currentPassword, passwordForm.newPassword);
+      toast.success("تم تغيير كلمة المرور بنجاح");
+      setPasswordForm({ currentPassword: "", newPassword: "" });
+    } catch (error) {
+      toast.error(error.response?.data?.message || error.data?.message || error.message || "فشل تغيير كلمة المرور");
+    } finally {
+      setPasswordLoading(false);
+    }
+  };
 
   useEffect(() => {
     if (user?.role === 'admin') loadUsers();
@@ -162,6 +185,45 @@ export default function AdminSettings() {
           </div>
         </div>
       </PanelCard>
+
+      {/* Change Password Card - Admin Only */}
+      {user?.role === 'admin' && (
+        <PanelCard>
+          <PanelHeader icon={Shield} title="تغيير كلمة المرور" sub="Change Password" />
+          <form onSubmit={handlePasswordChange} className="p-5 space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <DarkInput
+                label="كلمة المرور الحالية"
+                type="password"
+                required
+                value={passwordForm.currentPassword}
+                onChange={e => setPasswordForm({ ...passwordForm, currentPassword: e.target.value })}
+                placeholder="••••••••"
+                dir="ltr"
+              />
+              <DarkInput
+                label="كلمة المرور الجديدة"
+                type="password"
+                required
+                value={passwordForm.newPassword}
+                onChange={e => setPasswordForm({ ...passwordForm, newPassword: e.target.value })}
+                placeholder="••••••••"
+                dir="ltr"
+              />
+            </div>
+            <div className="flex justify-end pt-2">
+              <button
+                type="submit"
+                disabled={passwordLoading}
+                className="px-5 py-2.5 text-white text-xs font-bold rounded-xl transition-all duration-200 hover:scale-[1.02] disabled:opacity-50"
+                style={{ background: "linear-gradient(135deg, #e87a10, #f5a040)", boxShadow: "0 4px 12px rgba(232,122,16,0.25)" }}
+              >
+                {passwordLoading ? 'جاري التحديث...' : 'تحديث كلمة المرور'}
+              </button>
+            </div>
+          </form>
+        </PanelCard>
+      )}
 
       {/* User Management - Admin Only */}
       {user?.role === 'admin' && (

@@ -107,6 +107,13 @@ export const auth = {
     return apiRequest('/auth/me');
   },
 
+  changePassword: async (currentPassword, newPassword) => {
+    return apiRequest('/auth/change-password', {
+      method: 'PUT',
+      body: JSON.stringify({ currentPassword, newPassword }),
+    });
+  },
+
   register: async (email, password, full_name) => {
     return apiRequest('/auth/register', {
       method: 'POST',
