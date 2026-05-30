@@ -10,14 +10,14 @@ const createAdmin = async () => {
     const password = 'admin123'; // Change this!
     const full_name = 'Admin User';
 
-    const existingUser = database.users.findByEmail(email);
+    const existingUser = await database.users.findByEmail(email);
     if (existingUser) {
       console.log('❌ Admin user already exists');
       process.exit(0);
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
-    database.users.create({
+    await database.users.create({
       email,
       password: hashedPassword,
       full_name,

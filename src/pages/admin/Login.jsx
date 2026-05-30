@@ -1,13 +1,14 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/lib/AuthContext';
-import { LogIn, Mail, Lock, Eye, EyeOff } from 'lucide-react';
+import { Mail, Lock, Eye, EyeOff, ChevronRight } from 'lucide-react';
 import Logo from '@/components/Logo';
 
 export default function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [rememberMe, setRememberMe] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const { login } = useAuth();
@@ -29,102 +30,143 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-[#01111d] flex items-center justify-center p-6 relative overflow-hidden font-heading">
-      {/* Background Glows */}
-      <div className="absolute inset-0 bg-radial-orange pointer-events-none opacity-60" />
-      <div className="absolute -top-40 -left-40 w-96 h-96 bg-[#e87a10]/10 rounded-full blur-[100px] pointer-events-none" />
-      <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-blue-500/10 rounded-full blur-[100px] pointer-events-none" />
+    <div className="min-h-screen bg-[#01111d] flex flex-col md:flex-row relative overflow-hidden font-heading" dir="ltr">
+      {/* Left Column: Brand Showcase (Hidden on Mobile) */}
+      <div className="hidden md:flex md:w-1/2 relative overflow-hidden flex-col justify-center items-center p-12 lg:p-16 border-r border-white/[0.06]">
+        {/* Background Image with Overlay */}
+        <div className="absolute inset-0 z-0">
+          <img
+            src="/images/spain_hero_bg.png"
+            alt="Spain Background"
+            className="absolute inset-0 w-full h-full object-cover"
+            loading="eager"
+          />
+          {/* Dark premium overlay */}
+          <div className="absolute inset-0 bg-[#021d30]/85" />
+          <div className="absolute inset-0 bg-radial-glow opacity-30" />
+          <div className="absolute -top-40 -left-40 w-96 h-96 bg-[#e87a10]/15 rounded-full blur-[100px] pointer-events-none" />
+          <div className="absolute bottom-10 left-10 w-80 h-80 bg-blue-500/10 rounded-full blur-[80px] pointer-events-none" />
+        </div>
 
-      <div className="w-full max-w-md relative z-10">
-        {/* Card */}
-        <div className="bg-[#021d30]/85 backdrop-blur-xl border border-white/[0.08] shadow-[0_24px_48px_rgba(0,0,0,0.4)] rounded-3xl p-8 md:p-10 card-hover">
-          {/* Logo & Header */}
-          <div className="flex flex-col items-center mb-8">
-            <div className="mb-4 transform hover:scale-105 transition-transform duration-200">
-              <Logo size="large" showText={false} linkTo={null} />
-            </div>
-          </div>
-          
-          <h2 className="text-xl font-semibold text-white/90 text-center mb-1">Sign In</h2>
-          <p className="text-center text-white/50 text-xs mb-8">Please enter your credentials to access the dashboard</p>
+        {/* Logo */}
+        <div className="relative z-10 flex flex-col items-center justify-center transform hover:scale-105 transition-all duration-300">
+          <Logo size="large" showText={false} linkTo={null} className="filter brightness-110 drop-shadow-[0_0_15px_rgba(232,122,16,0.3)]" />
+        </div>
+      </div>
 
-          {error && (
-            <div className="mb-6 p-4 bg-red-500/10 border border-red-500/20 rounded-2xl text-red-400 text-xs leading-relaxed animate-shake">
-              {error}
-            </div>
-          )}
+      {/* Right Column: Sign In Form */}
+      <div className="w-full md:w-1/2 flex items-center justify-center p-6 relative min-h-screen md:min-h-0">
+        {/* Glow backdrop on mobile */}
+        <div className="absolute inset-0 bg-radial-orange pointer-events-none opacity-40 md:hidden animate-pulse" />
+        <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-blue-500/10 rounded-full blur-[100px] pointer-events-none hidden md:block" />
 
-          <form onSubmit={handleSubmit} className="space-y-6">
-            {/* Email Field */}
-            <div className="space-y-2">
-              <label className="block text-xs font-semibold text-white/60 uppercase tracking-wider">Email Address</label>
-              <div className="relative">
-                <span className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-white/30">
-                  <Mail className="w-4 h-4" />
-                </span>
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full bg-[#000b13]/50 text-white placeholder-white/20 border border-white/[0.08] focus:border-[#e87a10]/50 rounded-2xl pl-11 pr-4 py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#e87a10]/15 transition duration-200"
-                  placeholder="admin@crossworld.com"
-                  required
-                />
+        <div className="w-full max-w-md relative z-10">
+          <div className="bg-[#021d30]/85 md:bg-transparent backdrop-blur-xl md:backdrop-blur-none border border-white/[0.08] md:border-transparent p-8 md:p-6 rounded-3xl shadow-[0_24px_48px_rgba(0,0,0,0.4)] md:shadow-none card-hover md:hover:transform-none">
+            {/* Mobile Branding (Visible only on mobile) */}
+            <div className="flex flex-col items-center mb-8 md:hidden">
+              <div className="mb-4 transform hover:scale-105 transition-transform duration-200">
+                <Logo size="large" showText={false} linkTo={null} />
               </div>
             </div>
 
-            {/* Password Field */}
-            <div className="space-y-2">
-              <label className="block text-xs font-semibold text-white/60 uppercase tracking-wider">Password</label>
-              <div className="relative">
-                <span className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-white/30">
-                  <Lock className="w-4 h-4" />
-                </span>
-                <input
-                  type={showPassword ? "text" : "password"}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="w-full bg-[#000b13]/50 text-white placeholder-white/20 border border-white/[0.08] focus:border-[#e87a10]/50 rounded-2xl pl-11 pr-11 py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#e87a10]/15 transition duration-200"
-                  placeholder="••••••••"
-                  required
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 pr-4 flex items-center text-white/30 hover:text-white/60 transition"
-                >
-                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                </button>
-              </div>
+            {/* Title Header */}
+            <div className="space-y-2 mb-8 text-center md:text-left">
+              <h2 className="text-3xl font-extrabold text-white tracking-tight">Sign In</h2>
+              <p className="text-xs text-white/40 font-medium">Please enter your credentials to access the admin dashboard</p>
             </div>
 
-            {/* Submit Button */}
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full flex items-center justify-center gap-2.5 px-6 py-3.5 bg-gradient-to-r from-[#e87a10] to-[#f08c28] hover:from-[#c5660e] hover:to-[#e87a10] text-white font-semibold rounded-2xl shadow-lg shadow-[#e87a10]/10 hover:shadow-[#e87a10]/20 transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {loading ? (
-                <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-              ) : (
-                <>
-                  <LogIn className="w-4 h-4" />
-                  <span>Sign In</span>
-                </>
-              )}
-            </button>
-          </form>
+            {error && (
+              <div className="mb-6 p-4 bg-red-500/10 border border-red-500/20 rounded-2xl text-red-400 text-xs leading-relaxed animate-shake">
+                {error}
+              </div>
+            )}
 
-          {/* Footer Credentials */}
-          <div className="mt-8 pt-6 border-t border-white/[0.06] text-center">
-            <div className="text-[10px] text-white/30 uppercase tracking-widest mb-1">Default Credentials</div>
-            <code className="text-[11px] text-[#e87a10] bg-[#e87a10]/5 px-2.5 py-1 rounded-md font-mono select-all">
-              admin@crossworld.com / admin123
-            </code>
+            <form onSubmit={handleSubmit} className="space-y-6">
+              {/* Email */}
+              <div className="space-y-2">
+                <label className="block text-xs font-bold text-white/60 uppercase tracking-wider">Email Address</label>
+                <div className="relative">
+                  <span className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#e87a10]/80">
+                    <Mail className="w-4 h-4" />
+                  </span>
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="w-full bg-[#000b13]/60 text-white placeholder-white/20 border border-white/[0.08] focus:border-[#e87a10]/50 rounded-2xl pl-11 pr-4 py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#e87a10]/15 transition duration-200"
+                    placeholder="admin@crossworld.com"
+                    required
+                  />
+                </div>
+              </div>
+
+              {/* Password */}
+              <div className="space-y-2">
+                <div className="flex justify-between items-center">
+                  <label className="block text-xs font-bold text-white/60 uppercase tracking-wider">Password</label>
+                  <a 
+                    href="#" 
+                    onClick={(e) => { e.preventDefault(); alert("Please contact the systems administrator to reset your password."); }} 
+                    className="text-[10px] text-[#e87a10] hover:text-[#c5660e] font-bold transition"
+                  >
+                    Forgot Password?
+                  </a>
+                </div>
+                <div className="relative">
+                  <span className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#e87a10]/80">
+                    <Lock className="w-4 h-4" />
+                  </span>
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="w-full bg-[#000b13]/60 text-white placeholder-white/20 border border-white/[0.08] focus:border-[#e87a10]/50 rounded-2xl pl-11 pr-11 py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#e87a10]/15 transition duration-200"
+                    placeholder="••••••••"
+                    required
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute inset-y-0 right-0 pr-4 flex items-center text-white/40 hover:text-[#e87a10] transition"
+                  >
+                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
+              </div>
+
+              {/* Remember Me */}
+              <div className="flex items-center">
+                <input
+                  type="checkbox"
+                  id="remember"
+                  checked={rememberMe}
+                  onChange={(e) => setRememberMe(e.target.checked)}
+                  className="w-4 h-4 rounded border-white/[0.08] bg-[#000b13]/60 text-[#e87a10] focus:ring-offset-0 focus:ring-[#e87a10] transition cursor-pointer"
+                />
+                <label htmlFor="remember" className="ml-2 text-xs text-white/40 font-medium select-none cursor-pointer hover:text-white/60 transition">
+                  Remember this device for 30 days
+                </label>
+              </div>
+
+              {/* Submit Button */}
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full flex items-center justify-center gap-2 px-6 py-3.5 bg-gradient-to-r from-[#e87a10] to-[#f08c28] hover:from-[#c5660e] hover:to-[#e87a10] text-white font-extrabold rounded-2xl shadow-lg shadow-[#e87a10]/10 hover:shadow-[#e87a10]/20 transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {loading ? (
+                  <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                ) : (
+                  <>
+                    <span>Sign In</span>
+                    <ChevronRight className="w-4 h-4" />
+                  </>
+                )}
+              </button>
+            </form>
           </div>
         </div>
       </div>
     </div>
   );
 }
-

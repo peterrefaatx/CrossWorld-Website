@@ -1,7 +1,71 @@
 import { useState, useEffect } from "react";
 import { api } from "@/api/apiClient";
-import { Plus, Pencil, Trash2, Eye, EyeOff, Newspaper, ChevronLeft } from "lucide-react";
+import { Plus, Pencil, Trash2, Eye, EyeOff, Newspaper, ChevronLeft, ImageIcon } from "lucide-react";
 import { toast } from "sonner";
+
+function PanelCard({ children, className = "" }) {
+  return (
+    <div className={`rounded-2xl overflow-hidden ${className}`}
+      style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)" }}>
+      {children}
+    </div>
+  );
+}
+
+function PanelHeader({ children }) {
+  return (
+    <div className="px-5 py-4 flex items-center justify-between"
+      style={{ borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
+      {children}
+    </div>
+  );
+}
+
+function DarkInput({ className = "", ...props }) {
+  return (
+    <input
+      className={`w-full px-4 py-2.5 text-sm text-white/85 outline-none transition-all duration-200 placeholder:text-white/25 ${className}`}
+      style={{
+        background: "rgba(255,255,255,0.04)",
+        border: "1px solid rgba(255,255,255,0.08)",
+        borderRadius: "12px",
+      }}
+      onFocus={e => {
+        e.target.style.borderColor = "rgba(232,122,16,0.5)";
+        e.target.style.background = "rgba(255,255,255,0.05)";
+        e.target.style.boxShadow = "0 0 0 3px rgba(232,122,16,0.08)";
+      }}
+      onBlur={e => {
+        e.target.style.borderColor = "rgba(255,255,255,0.08)";
+        e.target.style.background = "rgba(255,255,255,0.04)";
+        e.target.style.boxShadow = "none";
+      }}
+      {...props}
+    />
+  );
+}
+
+function DarkTextarea({ className = "", ...props }) {
+  return (
+    <textarea
+      className={`w-full px-4 py-3 text-sm text-white/85 outline-none transition-all duration-200 placeholder:text-white/25 resize-none ${className}`}
+      style={{
+        background: "rgba(255,255,255,0.04)",
+        border: "1px solid rgba(255,255,255,0.08)",
+        borderRadius: "12px",
+      }}
+      onFocus={e => {
+        e.target.style.borderColor = "rgba(232,122,16,0.5)";
+        e.target.style.boxShadow = "0 0 0 3px rgba(232,122,16,0.08)";
+      }}
+      onBlur={e => {
+        e.target.style.borderColor = "rgba(255,255,255,0.08)";
+        e.target.style.boxShadow = "none";
+      }}
+      {...props}
+    />
+  );
+}
 
 export default function Articles() {
   const [articles, setArticles] = useState([]);
@@ -78,29 +142,14 @@ export default function Articles() {
   const handleImageUpload = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-
-    // Validate file type
-    if (!file.type.startsWith('image/')) {
-      toast.error('يرجى اختيار صورة');
-      return;
-    }
-
-    // Validate file size (max 5MB)
-    if (file.size > 5 * 1024 * 1024) {
-      toast.error('حجم الصورة كبير جداً (الحد الأقصى 5MB)');
-      return;
-    }
-
+    if (!file.type.startsWith('image/')) { toast.error('يرجى اختيار صورة'); return; }
+    if (file.size > 5 * 1024 * 1024) { toast.error('حجم الصورة كبير جداً (الحد الأقصى 5MB)'); return; }
     setUploading(true);
     try {
-      console.log('Uploading image:', file.name);
       const url = await api.upload.image(file);
-      console.log('Upload successful, URL:', url);
-      // Cloudinary returns full URL, no need to prepend backend URL
       setForm({ ...form, image: url });
       toast.success('تم رفع الصورة بنجاح');
     } catch (error) {
-      console.error('Upload error:', error);
       toast.error('فشل رفع الصورة: ' + (error.message || 'خطأ غير معروف'));
     }
     setUploading(false);
@@ -112,15 +161,21 @@ export default function Articles() {
       <div className="space-y-5">
         {/* Toolbar */}
         <div className="flex items-center justify-between">
-          <button onClick={() => setView("list")} className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-card-foreground transition">
-            <ChevronLeft className="w-4 h-4 rotate-180" /> المقالات
+          <button onClick={() => setView("list")}
+            className="flex items-center gap-1.5 text-sm text-white/40 hover:text-white/80 transition-colors font-medium">
+            <ChevronLeft className="w-4 h-4 rotate-180" />
+            المقالات
           </button>
-          <h2 className="text-sm font-semibold text-card-foreground">{editing ? "تعديل المقال" : "مقال جديد"}</h2>
+          <h2 className="text-sm font-bold text-white/80">{editing ? "تعديل المقال" : "مقال جديد"}</h2>
           <div className="flex gap-2">
-            <button disabled={saving} onClick={() => save(false)} className="px-4 py-2 text-xs font-medium rounded-xl border border-border bg-card text-card-foreground hover:bg-muted text-card-foreground transition">
+            <button disabled={saving} onClick={() => save(false)}
+              className="px-4 py-2 text-xs font-semibold rounded-xl transition-all duration-200"
+              style={{ border: "1px solid rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.6)", background: "rgba(255,255,255,0.04)" }}>
               حفظ مسودة
             </button>
-            <button disabled={saving} onClick={() => save(true)} className="px-5 py-2 text-xs font-semibold rounded-xl bg-[#e67e22] text-white hover:bg-[#e67e22]/90 transition shadow-sm shadow-[#e67e22]/20">
+            <button disabled={saving} onClick={() => save(true)}
+              className="px-5 py-2 text-xs font-bold rounded-xl text-white transition-all duration-200 disabled:opacity-50"
+              style={{ background: "linear-gradient(135deg, #e87a10, #f5a040)", boxShadow: "0 4px 15px rgba(232,122,16,0.25)" }}>
               {saving ? "..." : "نشر ✓"}
             </button>
           </div>
@@ -128,80 +183,94 @@ export default function Articles() {
 
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_260px] gap-5">
           {/* Editor */}
-          <div className="bg-card text-card-foreground rounded-2xl shadow-[0_1px_3px_rgba(0,0,0,0.06)] overflow-hidden">
+          <PanelCard>
             <input
-              className="w-full px-6 py-5 text-2xl font-bold text-card-foreground outline-none border-b border-border placeholder:text-muted-foreground/60 bg-transparent"
+              className="w-full px-6 py-5 text-2xl font-bold text-white/90 outline-none placeholder:text-white/20 bg-transparent"
+              style={{ borderBottom: "1px solid rgba(255,255,255,0.05)" }}
               placeholder="عنوان المقال..."
               value={form.title}
               onChange={e => setForm({ ...form, title: e.target.value })}
             />
             <textarea
-              className="w-full px-6 py-5 text-sm text-card-foreground outline-none resize-none placeholder:text-muted-foreground/80 leading-8 min-h-[480px]"
+              className="w-full px-6 py-5 text-sm text-white/75 outline-none resize-none placeholder:text-white/25 leading-8 min-h-[480px] bg-transparent"
               placeholder="اكتب محتوى المقال الكامل هنا..."
               value={form.content}
               onChange={e => setForm({ ...form, content: e.target.value })}
             />
-          </div>
+          </PanelCard>
 
           {/* Sidebar */}
           <div className="space-y-4">
-            <div className="bg-card text-card-foreground rounded-2xl shadow-[0_1px_3px_rgba(0,0,0,0.06)] p-5 space-y-4">
-              <div className="text-[10px] font-semibold uppercase text-muted-foreground/80">Publishing</div>
-              <label className="flex items-center gap-2.5 cursor-pointer">
-                <div className={`relative w-9 h-5 rounded-full transition-colors ${form.published ? "bg-[#e67e22]" : "bg-gray-200"}`} onClick={() => setForm({ ...form, published: !form.published })}>
-                  <div className={`absolute top-0.5 w-4 h-4 bg-card text-card-foreground rounded-full shadow-sm transition-all ${form.published ? "left-4" : "left-0.5"}`} />
-                </div>
-                <span className="text-xs text-card-foreground">منشور</span>
-              </label>
-            </div>
+            {/* Publishing */}
+            <PanelCard>
+              <PanelHeader>
+                <span className="text-[10px] font-bold uppercase text-white/30 tracking-widest">نشر المقال</span>
+              </PanelHeader>
+              <div className="p-4">
+                <label className="flex items-center gap-3 cursor-pointer group">
+                  <div
+                    className="relative w-10 h-5.5 rounded-full transition-all duration-300 cursor-pointer"
+                    style={{
+                      background: form.published ? "linear-gradient(135deg, #e87a10, #f5a040)" : "rgba(255,255,255,0.08)",
+                      boxShadow: form.published ? "0 2px 10px rgba(232,122,16,0.3)" : "none",
+                      height: "22px", minWidth: "40px"
+                    }}
+                    onClick={() => setForm({ ...form, published: !form.published })}>
+                    <div
+                      className="absolute top-0.5 w-4 h-4 rounded-full transition-all duration-300 shadow-sm"
+                      style={{
+                        background: "white",
+                        left: form.published ? "calc(100% - 18px)" : "2px",
+                      }} />
+                  </div>
+                  <span className="text-xs font-semibold text-white/60 group-hover:text-white/80 transition-colors">
+                    {form.published ? "منشور" : "مسودة"}
+                  </span>
+                </label>
+              </div>
+            </PanelCard>
 
-            <div className="bg-card text-card-foreground rounded-2xl shadow-[0_1px_3px_rgba(0,0,0,0.06)] p-5 space-y-3">
-              <div className="text-[10px] font-semibold uppercase text-muted-foreground/80">Featured Image</div>
-              
-              <div className="space-y-3">
-                <label className="block">
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={handleImageUpload}
-                    className="hidden"
-                    id="image-upload"
-                  />
-                  <label
-                    htmlFor="image-upload"
-                    className="flex items-center justify-center gap-2 w-full px-4 py-3 border-2 border-dashed border-border rounded-xl cursor-pointer hover:border-[#e67e22] hover:bg-[#e67e22]/5 transition text-sm text-muted-foreground"
-                  >
-                    {uploading ? (
-                      <>
-                        <div className="w-4 h-4 border-2 border-gray-300 border-t-[#e67e22] rounded-full animate-spin" />
-                        <span className="mr-2">جاري الرفع...</span>
-                      </>
-                    ) : (
-                      <>
-                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                        </svg>
-                        رفع صورة
-                      </>
-                    )}
-                  </label>
+            {/* Image */}
+            <PanelCard>
+              <PanelHeader>
+                <span className="text-[10px] font-bold uppercase text-white/30 tracking-widest">صورة المقال</span>
+              </PanelHeader>
+              <div className="p-4 space-y-3">
+                <label htmlFor="image-upload"
+                  className="flex flex-col items-center justify-center gap-2 w-full py-5 rounded-xl cursor-pointer transition-all duration-200 group"
+                  style={{ border: "2px dashed rgba(255,255,255,0.1)" }}
+                  onMouseEnter={e => { e.currentTarget.style.borderColor = "rgba(232,122,16,0.4)"; e.currentTarget.style.background = "rgba(232,122,16,0.04)"; }}
+                  onMouseLeave={e => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.1)"; e.currentTarget.style.background = "transparent"; }}>
+                  {uploading ? (
+                    <>
+                      <div className="w-5 h-5 rounded-full border-2 border-white/20 border-t-[#e87a10] animate-spin" />
+                      <span className="text-xs text-white/40">جاري الرفع...</span>
+                    </>
+                  ) : (
+                    <>
+                      <ImageIcon className="w-6 h-6 text-white/20 group-hover:text-[#e87a10]/60 transition-colors" />
+                      <span className="text-xs text-white/30 group-hover:text-white/50 transition-colors font-medium">رفع صورة</span>
+                    </>
+                  )}
+                  <input type="file" accept="image/*" onChange={handleImageUpload} className="hidden" id="image-upload" />
                 </label>
 
-                <div className="text-xs text-muted-foreground text-center">أو</div>
+                <div className="text-center text-[10px] text-white/20 font-medium">أو</div>
 
-                <input
-                  className="w-full px-3 py-2.5 text-xs border border-border rounded-xl outline-none focus:border-[#e67e22] transition placeholder:text-muted-foreground/80"
-                  placeholder="أو أدخل رابط الصورة..."
+                <DarkInput
+                  placeholder="رابط الصورة..."
                   dir="ltr"
                   value={form.image}
                   onChange={e => setForm({ ...form, image: e.target.value })}
                 />
-              </div>
 
-              {form.image && (
-                <img src={form.image} className="w-full aspect-video object-cover rounded-xl" alt="" onError={e => { e.currentTarget.style.display='none' }} />
-              )}
-            </div>
+                {form.image && (
+                  <img src={form.image} className="w-full aspect-video object-cover rounded-xl"
+                    style={{ border: "1px solid rgba(255,255,255,0.08)" }}
+                    alt="" onError={e => { e.currentTarget.style.display = 'none'; }} />
+                )}
+              </div>
+            </PanelCard>
           </div>
         </div>
       </div>
@@ -210,48 +279,82 @@ export default function Articles() {
 
   /* ── LIST VIEW ── */
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-card-foreground">المقالات</h1>
-          <p className="text-sm text-muted-foreground mt-0.5">إدارة الأخبار والمستجدات</p>
+          <h1 className="text-2xl font-extrabold text-white tracking-tight">المقالات</h1>
+          <p className="text-sm text-white/35 mt-1 font-medium">إدارة الأخبار والمستجدات</p>
         </div>
-        <button onClick={openNew} className="flex items-center gap-2 px-5 py-2.5 bg-[#1c1c1e] text-white text-xs font-semibold rounded-xl hover:bg-black transition shadow-sm">
-          <Plus className="w-3.5 h-3.5" /> مقال جديد
+        <button onClick={openNew}
+          className="flex items-center gap-2 px-5 py-2.5 text-white text-xs font-bold rounded-xl transition-all duration-200 hover:scale-[1.02]"
+          style={{ background: "linear-gradient(135deg, #e87a10, #f5a040)", boxShadow: "0 4px 15px rgba(232,122,16,0.25)" }}>
+          <Plus className="w-3.5 h-3.5" />
+          مقال جديد
         </button>
       </div>
 
-      <div className="bg-card text-card-foreground rounded-2xl shadow-[0_1px_3px_rgba(0,0,0,0.06)] overflow-hidden">
+      <PanelCard>
         {loading ? (
-          <div className="p-5 space-y-2">{[1,2,3,4].map(i => <div key={i} className="h-14 bg-muted rounded-xl animate-pulse" />)}</div>
+          <div className="p-5 space-y-3">
+            {[1, 2, 3, 4].map(i => (
+              <div key={i} className="flex items-center gap-4">
+                <div className="w-14 h-10 rounded-lg animate-pulse" style={{ background: "rgba(255,255,255,0.06)" }} />
+                <div className="flex-1 space-y-2">
+                  <div className="h-3 w-48 rounded animate-pulse" style={{ background: "rgba(255,255,255,0.06)" }} />
+                  <div className="h-2.5 w-28 rounded animate-pulse" style={{ background: "rgba(255,255,255,0.04)" }} />
+                </div>
+              </div>
+            ))}
+          </div>
         ) : articles.length ? (
           <div>
             {articles.map((a, i) => (
-              <div key={a.id} className={`flex items-center gap-4 px-5 py-4 ${i < articles.length-1 ? "border-b border-border" : ""} hover:bg-muted/50 transition`}>
+              <div key={a.id}
+                className="flex items-center gap-4 px-5 py-4 transition-all duration-150 hover:bg-white/[0.02] group"
+                style={{ borderBottom: i < articles.length - 1 ? "1px solid rgba(255,255,255,0.04)" : "none" }}>
+
                 {a.image ? (
-                  <img src={a.image} className="w-14 h-10 rounded-lg object-cover flex-shrink-0 bg-muted/80" alt="" onError={e => { e.currentTarget.style.display='none' }} />
+                  <img src={a.image} className="w-14 h-10 rounded-lg object-cover flex-shrink-0"
+                    style={{ border: "1px solid rgba(255,255,255,0.08)" }}
+                    alt="" onError={e => { e.currentTarget.style.display = 'none'; }} />
                 ) : (
-                  <div className="w-14 h-10 rounded-lg bg-muted flex items-center justify-center flex-shrink-0">
-                    <Newspaper className="w-4 h-4 text-muted-foreground/60" />
+                  <div className="w-14 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
+                    style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.07)" }}>
+                    <Newspaper className="w-4 h-4 text-white/20" />
                   </div>
                 )}
+
                 <div className="flex-1 min-w-0">
-                  <div className="text-sm font-semibold text-card-foreground truncate">{a.title}</div>
-                  <div className="flex items-center gap-2 mt-0.5">
-                    <span className="text-[10px] text-muted-foreground/80">{new Date(a.created_at).toLocaleDateString('ar')}</span>
-                    <span className={`text-[10px] font-semibold ${a.published ? "text-emerald-500" : "text-muted-foreground/80"}`}>
-                      {a.published ? "� � منشور" : "� � مسودة"}
+                  <div className="text-sm font-semibold text-white/80 truncate group-hover:text-white transition-colors">{a.title}</div>
+                  <div className="flex items-center gap-2.5 mt-0.5">
+                    <span className="text-[10px] text-white/25 font-medium">
+                      {new Date(a.created_at).toLocaleDateString('ar')}
+                    </span>
+                    <span className={`text-[10px] font-bold ${a.published ? "text-emerald-400" : "text-white/30"}`}>
+                      {a.published ? "✓ منشور" : "📝 مسودة"}
                     </span>
                   </div>
                 </div>
-                <div className="flex items-center gap-1 flex-shrink-0">
-                  <button onClick={() => toggle(a)} className="p-2 rounded-lg hover:bg-muted/80 text-muted-foreground/80 hover:text-card-foreground transition" title={a.published ? "إخفاء" : "نشر"}>
+
+                <div className="flex items-center gap-1 flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                  <button onClick={() => toggle(a)}
+                    className="p-2 rounded-lg transition-all duration-200 text-white/30 hover:text-white/80"
+                    style={{ background: "transparent" }}
+                    onMouseEnter={e => { e.currentTarget.style.background = "rgba(255,255,255,0.06)"; }}
+                    onMouseLeave={e => { e.currentTarget.style.background = "transparent"; }}
+                    title={a.published ? "إخفاء" : "نشر"}>
                     {a.published ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                   </button>
-                  <button onClick={() => openEdit(a)} className="p-2 rounded-lg hover:bg-muted/80 text-muted-foreground/80 hover:text-card-foreground transition">
+                  <button onClick={() => openEdit(a)}
+                    className="p-2 rounded-lg transition-all duration-200 text-white/30 hover:text-white/80"
+                    onMouseEnter={e => { e.currentTarget.style.background = "rgba(255,255,255,0.06)"; }}
+                    onMouseLeave={e => { e.currentTarget.style.background = "transparent"; }}>
                     <Pencil className="w-3.5 h-3.5" />
                   </button>
-                  <button onClick={() => del(a.id)} className="p-2 rounded-lg hover:bg-red-50 text-muted-foreground/80 hover:text-red-400 transition">
+                  <button onClick={() => del(a.id)}
+                    className="p-2 rounded-lg transition-all duration-200 text-white/30 hover:text-red-400"
+                    onMouseEnter={e => { e.currentTarget.style.background = "rgba(239,68,68,0.08)"; }}
+                    onMouseLeave={e => { e.currentTarget.style.background = "transparent"; }}>
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
                 </div>
@@ -259,13 +362,20 @@ export default function Articles() {
             ))}
           </div>
         ) : (
-          <div className="text-center py-20">
-            <Newspaper className="w-10 h-10 mx-auto mb-3 text-gray-100" />
-            <p className="text-sm text-muted-foreground/80 mb-4">لا توجد مقالات بعد</p>
-            <button onClick={openNew} className="text-xs text-[#e67e22] hover:underline">أضف أول مقال</button>
+          <div className="flex flex-col items-center justify-center py-20 text-center">
+            <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-4"
+              style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.07)" }}>
+              <Newspaper className="w-7 h-7 text-white/20" />
+            </div>
+            <p className="text-sm text-white/30 font-semibold mb-3">لا توجد مقالات بعد</p>
+            <button onClick={openNew}
+              className="text-xs font-bold transition-colors"
+              style={{ color: "#e87a10" }}>
+              أضف أول مقال ←
+            </button>
           </div>
         )}
-      </div>
+      </PanelCard>
     </div>
   );
 }

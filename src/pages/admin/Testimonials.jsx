@@ -1,9 +1,70 @@
 import { useState, useEffect } from "react";
 import { api } from "@/api/apiClient";
-import { Pencil, Trash2 } from "lucide-react";
+import { Pencil, Trash2, Star } from "lucide-react";
 import { toast } from "sonner";
 
 const empty = { name: "", country: "", text: "", rating: 5, published: true };
+
+function PanelCard({ children, className = "" }) {
+  return (
+    <div className={`rounded-2xl overflow-hidden ${className}`}
+      style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)" }}>
+      {children}
+    </div>
+  );
+}
+
+function PanelHeader({ children }) {
+  return (
+    <div className="px-5 py-4" style={{ borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
+      {children}
+    </div>
+  );
+}
+
+function DarkInput({ className = "", ...props }) {
+  return (
+    <input
+      className={`w-full px-4 py-2.5 text-sm text-white/85 outline-none transition-all duration-200 placeholder:text-white/25 ${className}`}
+      style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "12px" }}
+      onFocus={e => { e.target.style.borderColor = "rgba(232,122,16,0.5)"; e.target.style.boxShadow = "0 0 0 3px rgba(232,122,16,0.08)"; }}
+      onBlur={e => { e.target.style.borderColor = "rgba(255,255,255,0.08)"; e.target.style.boxShadow = "none"; }}
+      {...props}
+    />
+  );
+}
+
+function DarkSelect({ className = "", ...props }) {
+  return (
+    <select
+      className={`w-full px-4 py-2.5 text-sm text-white/75 outline-none transition-all duration-200 ${className}`}
+      style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "12px" }}
+      onFocus={e => { e.target.style.borderColor = "rgba(232,122,16,0.5)"; }}
+      onBlur={e => { e.target.style.borderColor = "rgba(255,255,255,0.08)"; }}
+      {...props}
+    />
+  );
+}
+
+function StarRating({ value, onChange }) {
+  const [hovered, setHovered] = useState(0);
+  return (
+    <div className="flex gap-1">
+      {[1, 2, 3, 4, 5].map(n => (
+        <button key={n} type="button"
+          onClick={() => onChange(n)}
+          onMouseEnter={() => setHovered(n)}
+          onMouseLeave={() => setHovered(0)}
+          className="transition-transform duration-100 hover:scale-110">
+          <Star className="w-5 h-5 transition-colors duration-150"
+            fill={(hovered || value) >= n ? "#e87a10" : "transparent"}
+            stroke={(hovered || value) >= n ? "#e87a10" : "rgba(255,255,255,0.2)"}
+          />
+        </button>
+      ))}
+    </div>
+  );
+}
 
 export default function Testimonials() {
   const [list, setList] = useState([]);
@@ -63,93 +124,161 @@ export default function Testimonials() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-card-foreground">التقييمات</h1>
-        <p className="text-sm text-muted-foreground mt-0.5">إدارة تقييمات العملاء</p>
+        <h1 className="text-2xl font-extrabold text-white tracking-tight">التقييمات</h1>
+        <p className="text-sm text-white/35 mt-1 font-medium">إدارة تقييمات العملاء</p>
       </div>
 
       {/* Form */}
-      <div className="bg-card text-card-foreground rounded-2xl shadow-[0_1px_3px_rgba(0,0,0,0.06)] p-6">
-        <h3 className="text-sm font-semibold text-card-foreground mb-5">
-          {editId ? "تعديل التقييم" : "إضافة تقييم جديد"}
-        </h3>
-        <form onSubmit={submit} className="space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <Field label="الاسم" value={form.name} onChange={v => setForm({ ...form, name: v })} placeholder="محمد أ." />
-            <Field label="البلد" value={form.country} onChange={v => setForm({ ...form, country: v })} placeholder="الجزائر" />
-          </div>
-          <div>
-            <label className="text-xs font-medium text-card-foreground block mb-1.5">نص التقييم</label>
-            <textarea className="w-full px-4 py-3 text-sm border border-border rounded-xl outline-none focus:border-[#e67e22] transition resize-none" rows={3} value={form.text} onChange={e => setForm({ ...form, text: e.target.value })} placeholder="اكتب التقييم..." />
-          </div>
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <label className="text-xs font-medium text-card-foreground block mb-1.5">التقييم</label>
-              <select className="w-full px-3 py-2.5 text-sm border border-border rounded-xl outline-none focus:border-[#e67e22] transition" value={form.rating} onChange={e => setForm({ ...form, rating: +e.target.value })}>
-                {[5,4,3,2,1].map(n => <option key={n} value={n}>{"★".repeat(n)}</option>)}
-              </select>
+      <PanelCard>
+        <PanelHeader>
+          <div className="flex items-center gap-3">
+            <div className="w-7 h-7 rounded-lg flex items-center justify-center"
+              style={{ background: "rgba(232,122,16,0.15)", border: "1px solid rgba(232,122,16,0.2)" }}>
+              <Star className="w-3.5 h-3.5 text-[#e87a10]" />
             </div>
             <div>
-              <label className="text-xs font-medium text-card-foreground block mb-1.5">الحالة</label>
-              <select className="w-full px-3 py-2.5 text-sm border border-border rounded-xl outline-none focus:border-[#e67e22] transition" value={form.published ? "true" : "false"} onChange={e => setForm({ ...form, published: e.target.value === "true" })}>
+              <div className="text-sm font-bold text-white/85">{editId ? "تعديل التقييم" : "إضافة تقييم جديد"}</div>
+              <div className="text-[10px] text-white/30 font-medium mt-0.5">{editId ? "Edit Testimonial" : "New Testimonial"}</div>
+            </div>
+          </div>
+        </PanelHeader>
+
+        <form onSubmit={submit} className="p-5 space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="text-[10px] font-bold text-white/35 uppercase tracking-wider block mb-2">الاسم</label>
+              <DarkInput placeholder="محمد أ." value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
+            </div>
+            <div>
+              <label className="text-[10px] font-bold text-white/35 uppercase tracking-wider block mb-2">البلد</label>
+              <DarkInput placeholder="الجزائر" value={form.country} onChange={e => setForm({ ...form, country: e.target.value })} />
+            </div>
+          </div>
+
+          <div>
+            <label className="text-[10px] font-bold text-white/35 uppercase tracking-wider block mb-2">نص التقييم</label>
+            <textarea
+              className="w-full px-4 py-3 text-sm text-white/75 outline-none transition-all duration-200 resize-none placeholder:text-white/25"
+              style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "12px" }}
+              onFocus={e => { e.target.style.borderColor = "rgba(232,122,16,0.5)"; e.target.style.boxShadow = "0 0 0 3px rgba(232,122,16,0.08)"; }}
+              onBlur={e => { e.target.style.borderColor = "rgba(255,255,255,0.08)"; e.target.style.boxShadow = "none"; }}
+              rows={3}
+              value={form.text}
+              onChange={e => setForm({ ...form, text: e.target.value })}
+              placeholder="اكتب التقييم..."
+            />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="text-[10px] font-bold text-white/35 uppercase tracking-wider block mb-2">التقييم</label>
+              <StarRating value={form.rating} onChange={v => setForm({ ...form, rating: v })} />
+            </div>
+            <div>
+              <label className="text-[10px] font-bold text-white/35 uppercase tracking-wider block mb-2">الحالة</label>
+              <DarkSelect value={form.published ? "true" : "false"} onChange={e => setForm({ ...form, published: e.target.value === "true" })}>
                 <option value="true">ظاهر</option>
                 <option value="false">مخفي</option>
-              </select>
+              </DarkSelect>
             </div>
           </div>
+
           <div className="flex gap-2 pt-1">
-            <button type="submit" disabled={saving} className="px-6 py-2.5 bg-[#e67e22] text-white text-xs font-semibold rounded-xl hover:bg-[#e67e22]/90 transition shadow-sm">
-              {editId ? "حفظ التعديلات" : "إضافة التقييم"}
+            <button type="submit" disabled={saving}
+              className="px-6 py-2.5 text-white text-xs font-bold rounded-xl transition-all duration-200 disabled:opacity-50 hover:scale-[1.02]"
+              style={{ background: "linear-gradient(135deg, #e87a10, #f5a040)", boxShadow: "0 4px 15px rgba(232,122,16,0.25)" }}>
+              {saving ? "جاري الحفظ..." : editId ? "حفظ التعديلات" : "إضافة التقييم"}
             </button>
             {editId && (
-              <button type="button" onClick={() => { setEditId(null); setForm(empty); }} className="px-5 py-2.5 text-xs border border-border rounded-xl hover:bg-muted text-muted-foreground transition">
+              <button type="button" onClick={() => { setEditId(null); setForm(empty); }}
+                className="px-5 py-2.5 text-xs font-semibold rounded-xl transition-all duration-200"
+                style={{ border: "1px solid rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.45)", background: "rgba(255,255,255,0.04)" }}>
                 إلغاء
               </button>
             )}
           </div>
         </form>
-      </div>
+      </PanelCard>
 
       {/* List */}
-      <div className="bg-card text-card-foreground rounded-2xl shadow-[0_1px_3px_rgba(0,0,0,0.06)] overflow-hidden">
-        <div className="px-6 py-4 border-b border-border text-sm font-semibold text-card-foreground">
-          التقييمات الحالية
-        </div>
+      <PanelCard>
+        <PanelHeader>
+          <span className="text-sm font-bold text-white/80">التقييمات الحالية</span>
+          <span className="text-xs font-semibold text-white/30 px-2.5 py-1 rounded-lg"
+            style={{ background: "rgba(255,255,255,0.05)" }}>
+            {list.length}
+          </span>
+        </PanelHeader>
+
         {loading ? (
-          <div className="p-5 space-y-2">{[1,2,3].map(i => <div key={i} className="h-16 bg-muted rounded-xl animate-pulse" />)}</div>
-        ) : list.length ? list.map((t, i) => (
-          <div key={t.id} className={`flex items-start gap-4 px-5 py-4 ${i < list.length-1 ? "border-b border-border" : ""} hover:bg-muted/50 transition`}>
-            <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#1a2a4a] to-[#2c4a7c] text-white text-xs font-bold flex items-center justify-center flex-shrink-0">
-              {t.name?.slice(0,2)}
-            </div>
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-2 mb-0.5">
-                <span className="text-sm font-semibold text-card-foreground">{t.name}</span>
-                {t.country && <span className="text-xs text-muted-foreground/80">— {t.country}</span>}
-                {!t.published && <span className="text-[9px] bg-muted/80 text-muted-foreground/80 px-2 py-0.5 rounded-full">مخفي</span>}
+          <div className="p-5 space-y-4">
+            {[1, 2, 3].map(i => (
+              <div key={i} className="flex items-start gap-4">
+                <div className="w-9 h-9 rounded-full animate-pulse" style={{ background: "rgba(255,255,255,0.06)" }} />
+                <div className="flex-1 space-y-2">
+                  <div className="h-3 w-32 rounded animate-pulse" style={{ background: "rgba(255,255,255,0.06)" }} />
+                  <div className="h-2.5 w-20 rounded animate-pulse" style={{ background: "rgba(255,255,255,0.04)" }} />
+                  <div className="h-2.5 w-56 rounded animate-pulse" style={{ background: "rgba(255,255,255,0.03)" }} />
+                </div>
               </div>
-              <div className="text-[#e67e22] text-xs mb-1">{"★".repeat(t.rating)}{"☆".repeat(5-t.rating)}</div>
-              <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2">{t.text}</p>
+            ))}
+          </div>
+        ) : list.length ? list.map((t, i) => (
+          <div key={t.id}
+            className="flex items-start gap-4 px-5 py-4 transition-all duration-150 hover:bg-white/[0.02] group"
+            style={{ borderBottom: i < list.length - 1 ? "1px solid rgba(255,255,255,0.04)" : "none" }}>
+
+            <div className="w-9 h-9 rounded-full flex items-center justify-center text-white text-xs font-extrabold flex-shrink-0"
+              style={{ background: "linear-gradient(135deg, #1a2a4a, #2c4a7c)" }}>
+              {t.name?.slice(0, 2)}
             </div>
-            <div className="flex gap-1 flex-shrink-0">
-              <button onClick={() => edit(t)} className="p-1.5 rounded-lg hover:bg-muted/80 text-muted-foreground/80 hover:text-card-foreground transition"><Pencil className="w-3.5 h-3.5" /></button>
-              <button onClick={() => del(t.id)} className="p-1.5 rounded-lg hover:bg-red-50 text-muted-foreground/80 hover:text-red-400 transition"><Trash2 className="w-3.5 h-3.5" /></button>
+
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-2 mb-1 flex-wrap">
+                <span className="text-sm font-bold text-white/85">{t.name}</span>
+                {t.country && <span className="text-xs text-white/30 font-medium">— {t.country}</span>}
+                {!t.published && (
+                  <span className="text-[9px] px-2 py-0.5 rounded-full font-bold"
+                    style={{ background: "rgba(255,255,255,0.06)", color: "rgba(255,255,255,0.35)" }}>
+                    مخفي
+                  </span>
+                )}
+              </div>
+              <div className="flex gap-0.5 mb-1.5">
+                {[1, 2, 3, 4, 5].map(n => (
+                  <Star key={n} className="w-3.5 h-3.5"
+                    fill={t.rating >= n ? "#e87a10" : "transparent"}
+                    stroke={t.rating >= n ? "#e87a10" : "rgba(255,255,255,0.15)"}
+                  />
+                ))}
+              </div>
+              <p className="text-xs text-white/35 leading-relaxed line-clamp-2">{t.text}</p>
+            </div>
+
+            <div className="flex gap-1 flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+              <button onClick={() => edit(t)}
+                className="p-1.5 rounded-lg transition-all duration-200 text-white/30 hover:text-white/80"
+                onMouseEnter={e => { e.currentTarget.style.background = "rgba(255,255,255,0.06)"; }}
+                onMouseLeave={e => { e.currentTarget.style.background = "transparent"; }}>
+                <Pencil className="w-3.5 h-3.5" />
+              </button>
+              <button onClick={() => del(t.id)}
+                className="p-1.5 rounded-lg transition-all duration-200 text-white/30 hover:text-red-400"
+                onMouseEnter={e => { e.currentTarget.style.background = "rgba(239,68,68,0.08)"; }}
+                onMouseLeave={e => { e.currentTarget.style.background = "transparent"; }}>
+                <Trash2 className="w-3.5 h-3.5" />
+              </button>
             </div>
           </div>
         )) : (
-          <p className="text-center py-10 text-sm text-muted-foreground/80">لا توجد تقييمات بعد</p>
+          <div className="flex flex-col items-center justify-center py-14 text-center">
+            <Star className="w-8 h-8 text-white/15 mb-3" />
+            <p className="text-sm text-white/30 font-semibold">لا توجد تقييمات بعد</p>
+          </div>
         )}
-      </div>
-    </div>
-  );
-}
-
-function Field({ label, value, onChange, placeholder }) {
-  return (
-    <div>
-      <label className="text-xs font-medium text-card-foreground block mb-1.5">{label}</label>
-      <input className="w-full px-4 py-2.5 text-sm border border-border rounded-xl outline-none focus:border-[#e67e22] transition" value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} />
+      </PanelCard>
     </div>
   );
 }

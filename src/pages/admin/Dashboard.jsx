@@ -1,22 +1,78 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { api } from "@/api/apiClient";
 import { Link } from "react-router-dom";
-import { Mail, MessageSquare, Newspaper, TrendingUp, ChevronLeft } from "lucide-react";
+import { Mail, MessageSquare, Newspaper, TrendingUp, ChevronLeft, ArrowUpRight } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 
 export function StatusBadge({ status }) {
   const map = {
-    new: { label: "جديد", cls: "bg-blue-500/10 text-blue-500 border border-blue-500/20" },
-    read: { label: "مقروء", cls: "bg-amber-500/10 text-amber-500 border border-amber-500/20" },
-    replied: { label: "تم الرد", cls: "bg-emerald-500/10 text-emerald-500 border border-emerald-500/20" },
+    new: { label: "جديد", color: "#3b82f6", bg: "rgba(59,130,246,0.1)", border: "rgba(59,130,246,0.2)" },
+    read: { label: "مقروء", color: "#f59e0b", bg: "rgba(245,158,11,0.1)", border: "rgba(245,158,11,0.2)" },
+    replied: { label: "تم الرد", color: "#10b981", bg: "rgba(16,185,129,0.1)", border: "rgba(16,185,129,0.2)" },
+    pending: { label: "قيد المتابعة", color: "#8b5cf6", bg: "rgba(139,92,246,0.1)", border: "rgba(139,92,246,0.2)" },
+    done: { label: "منتهي", color: "#10b981", bg: "rgba(16,185,129,0.1)", border: "rgba(16,185,129,0.2)" },
   };
   const s = map[status] || map.new;
   return (
-    <span className={`inline-flex items-center text-[10px] font-bold px-2 py-0.5 rounded-full ${s.cls}`}>
+    <span className="inline-flex items-center gap-1.5 text-[10px] font-bold px-2.5 py-0.5 rounded-full"
+      style={{ color: s.color, background: s.bg, border: `1px solid ${s.border}` }}>
+      <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: s.color }} />
       {s.label}
     </span>
   );
 }
+
+function AnimatedCounter({ value, loading }) {
+  const [display, setDisplay] = useState(0);
+  const rafRef = useRef();
+
+  useEffect(() => {
+    if (loading || value === 0) { setDisplay(value); return; }
+    let start = 0;
+    const duration = 800;
+    const startTime = performance.now();
+    const tick = (now) => {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      setDisplay(Math.floor(ease * value));
+      if (progress < 1) rafRef.current = requestAnimationFrame(tick);
+      else setDisplay(value);
+    };
+    rafRef.current = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafRef.current);
+  }, [value, loading]);
+
+  if (loading) return <span className="inline-block w-10 h-8 rounded-lg animate-pulse" style={{ background: "rgba(255,255,255,0.06)" }} />;
+  return <span>{display}</span>;
+}
+
+const cardDefs = [
+  {
+    key: "submissions", label: "إجمالي الطلبات", sub: "Contact Submissions",
+    icon: Mail, color: "#3a7fad",
+    gradient: "linear-gradient(135deg, rgba(58,127,173,0.15), rgba(58,127,173,0.05))",
+    glow: "rgba(58,127,173,0.4)",
+  },
+  {
+    key: "newSubs", label: "طلبات جديدة", sub: "Require Attention",
+    icon: TrendingUp, color: "#e87a10",
+    gradient: "linear-gradient(135deg, rgba(232,122,16,0.15), rgba(232,122,16,0.05))",
+    glow: "rgba(232,122,16,0.4)",
+  },
+  {
+    key: "testimonials", label: "التقييمات", sub: "Client Reviews",
+    icon: MessageSquare, color: "#10b981",
+    gradient: "linear-gradient(135deg, rgba(16,185,129,0.15), rgba(16,185,129,0.05))",
+    glow: "rgba(16,185,129,0.4)",
+    adminOnly: true,
+  },
+  {
+    key: "articles", label: "مقالات منشورة", sub: "Published Articles",
+    icon: Newspaper, color: "#8b5cf6",
+    gradient: "linear-gradient(135deg, rgba(139,92,246,0.15), rgba(139,92,246,0.05))",
+    glow: "rgba(139,92,246,0.4)",
+  },
+];
 
 export default function Dashboard() {
   const { user } = useAuth();
@@ -47,116 +103,179 @@ export default function Dashboard() {
     loadData();
   }, []);
 
-  const cards = [
-    { label: "إجمالي الطلبات", value: stats.submissions, sub: "contact submissions", icon: Mail, color: "text-[#3a7fad]", bg: "bg-[#3a7fad]/10" },
-    { label: "طلبات جديدة", value: stats.newSubs, sub: "require attention", icon: TrendingUp, color: "text-[#e87a10]", bg: "bg-[#e87a10]/10" },
-    ...(user?.role === 'admin' ? [{ label: "التقييمات", value: stats.testimonials, sub: "client reviews", icon: MessageSquare, color: "text-emerald-500", bg: "bg-emerald-500/10" }] : []),
-    { label: "مقالات منشورة", value: stats.articles, sub: "published articles", icon: Newspaper, color: "text-purple-500", bg: "bg-purple-500/10" },
-  ];
+  const visibleCards = cardDefs.filter(c => !c.adminOnly || user?.role === 'admin');
 
   const quickActions = [
-    { label: "مقال جديد", sub: "أضف خبراً أو تحديثاً", path: "/admin/articles", color: "bg-[#e87a10]/10 text-[#e87a10] border border-[#e87a10]/20", icon: Newspaper },
-    { label: "طلبات التواصل", sub: "راجع الطلبات الجديدة", path: "/admin/submissions", color: "bg-blue-500/10 text-blue-500 border border-blue-500/20", icon: Mail },
-    ...(user?.role === 'admin' ? [{ label: "تقييم جديد", sub: "أضف تقييم عميل", path: "/admin/testimonials", color: "bg-emerald-500/10 text-emerald-500 border border-emerald-500/20", icon: MessageSquare }] : []),
+    { label: "مقال جديد", sub: "أضف خبراً أو تحديثاً", path: "/admin/articles", color: "#e87a10", icon: Newspaper },
+    { label: "طلبات التواصل", sub: "راجع الطلبات الجديدة", path: "/admin/submissions", color: "#3a7fad", icon: Mail },
+    ...(user?.role === 'admin' ? [{ label: "إضافة تقييم", sub: "أضف تقييم عميل", path: "/admin/testimonials", color: "#10b981", icon: MessageSquare }] : []),
   ];
 
   return (
-    <div className="space-y-8 font-sans">
+    <div className="space-y-8">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-foreground tracking-tight">لوحة التحكم</h1>
-          <p className="text-xs text-muted-foreground mt-1 font-medium">
-            مرحباً بك في لوحة الإدارة لموقع CrossWorld
-          </p>
+          <h1 className="text-2xl font-extrabold text-white tracking-tight">لوحة التحكم</h1>
+          <p className="text-sm text-white/35 mt-1 font-medium">مرحباً، {user?.full_name || "Admin"} 👋</p>
         </div>
-        <div className="bg-card text-card-foreground dark:bg-[#021d30] border border-border/40 dark:border-white/[0.06] rounded-2xl px-4 py-2.5 shadow-sm text-xs font-semibold text-muted-foreground flex items-center gap-2 self-start md:self-auto">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
-          <span>{new Date().toLocaleDateString("ar-SA", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}</span>
+        <div className="flex items-center gap-2 px-4 py-2.5 rounded-2xl self-start sm:self-auto"
+          style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.07)" }}>
+          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          <span className="text-xs font-semibold text-white/50">
+            {new Date().toLocaleDateString("ar-SA", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}
+          </span>
         </div>
       </div>
 
       {/* Stat Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
-        {cards.map((c, i) => (
-          <div 
-            key={i} 
-            className="bg-card text-card-foreground dark:bg-[#021d30] border border-border/40 dark:border-white/[0.06] rounded-2xl p-6 shadow-sm card-hover hover:border-[#e87a10]/30 transition-all duration-200"
-          >
-            <div className={`w-10 h-10 rounded-xl ${c.bg} flex items-center justify-center mb-5`}>
-              <c.icon className={`w-5 h-5 ${c.color}`} />
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        {visibleCards.map((c, i) => (
+          <div key={c.key}
+            className="relative rounded-2xl p-5 overflow-hidden group cursor-default transition-all duration-300 hover:scale-[1.03]"
+            style={{
+              background: c.gradient,
+              border: "1px solid rgba(255,255,255,0.07)",
+              animationDelay: `${i * 100}ms`,
+            }}>
+
+            {/* Glow on hover */}
+            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+              style={{ background: `radial-gradient(ellipse at 50% 0%, ${c.glow.replace('0.4', '0.08')} 0%, transparent 70%)` }} />
+
+            {/* Corner accent */}
+            <div className="absolute top-0 left-0 w-24 h-24 rounded-full -translate-x-12 -translate-y-12 opacity-20 transition-opacity group-hover:opacity-40"
+              style={{ background: `radial-gradient(circle, ${c.color}, transparent)` }} />
+
+            <div className="relative">
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-4"
+                style={{ background: `${c.color}22`, border: `1px solid ${c.color}33` }}>
+                <c.icon className="w-5 h-5" style={{ color: c.color, filter: `drop-shadow(0 0 6px ${c.color}80)` }} />
+              </div>
+              <div className="text-3xl font-extrabold text-white leading-none mb-1.5">
+                <AnimatedCounter value={stats[c.key]} loading={loading} />
+              </div>
+              <div className="text-xs font-bold text-white/75">{c.label}</div>
+              <div className="text-[10px] text-white/30 uppercase tracking-wider font-semibold mt-0.5">{c.sub}</div>
             </div>
-            <div className="text-3xl font-extrabold text-foreground leading-none mb-1.5">
-              {loading ? <span className="text-muted-foreground/30 animate-pulse">—</span> : c.value}
-            </div>
-            <div className="text-xs font-bold text-foreground/80">{c.label}</div>
-            <div className="text-[10px] text-muted-foreground/60 uppercase tracking-wider font-semibold mt-0.5">{c.sub}</div>
           </div>
         ))}
       </div>
 
       {/* Main Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
         {/* Recent Submissions */}
-        <div className="lg:col-span-2 bg-card text-card-foreground dark:bg-[#021d30] border border-border/40 dark:border-white/[0.06] rounded-2xl shadow-sm overflow-hidden flex flex-col">
-          <div className="flex items-center justify-between px-6 py-4.5 border-b border-border/40 dark:border-white/[0.06]">
-            <span className="text-sm font-bold text-foreground">آخر الطلبات المستلمة</span>
-            <Link to="/admin/submissions" className="flex items-center gap-1 text-xs text-[#e87a10] hover:text-[#c5660e] transition-colors font-bold">
+        <div className="lg:col-span-2 rounded-2xl overflow-hidden flex flex-col"
+          style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)" }}>
+
+          <div className="flex items-center justify-between px-6 py-4"
+            style={{ borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
+            <div>
+              <span className="text-sm font-bold text-white">آخر الطلبات المستلمة</span>
+              <div className="text-[10px] text-white/30 font-medium mt-0.5">Recent Submissions</div>
+            </div>
+            <Link to="/admin/submissions"
+              className="flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-xl transition-all duration-200"
+              style={{ color: "#e87a10", background: "rgba(232,122,16,0.08)", border: "1px solid rgba(232,122,16,0.15)" }}>
               <span>عرض الكل</span>
-              <ChevronLeft className="w-4 h-4" />
+              <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
           </div>
-          <div className="divide-y divide-border/40 dark:divide-white/[0.04] flex-1">
+
+          <div className="flex-1">
             {loading ? (
-              <div className="p-6 space-y-4">
-                {[1,2,3].map(i => <div key={i} className="h-12 bg-muted/50 rounded-xl animate-pulse" />)}
+              <div className="p-6 space-y-3">
+                {[1, 2, 3].map(i => (
+                  <div key={i} className="flex items-center gap-4">
+                    <div className="w-9 h-9 rounded-xl animate-pulse" style={{ background: "rgba(255,255,255,0.06)" }} />
+                    <div className="flex-1 space-y-2">
+                      <div className="h-3 w-40 rounded animate-pulse" style={{ background: "rgba(255,255,255,0.06)" }} />
+                      <div className="h-2.5 w-24 rounded animate-pulse" style={{ background: "rgba(255,255,255,0.04)" }} />
+                    </div>
+                    <div className="h-5 w-16 rounded-full animate-pulse" style={{ background: "rgba(255,255,255,0.06)" }} />
+                  </div>
+                ))}
               </div>
             ) : recentSubs.length ? recentSubs.map((s, i) => (
-              <div key={s.id} className="flex items-center gap-4 px-6 py-4 hover:bg-black/[0.01] dark:hover:bg-white/[0.01] transition duration-150">
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#032c48] to-[#0d4268] text-white text-xs font-bold flex items-center justify-center flex-shrink-0 shadow-sm">
-                  {s.name?.slice(0,1).toUpperCase()}
+              <div key={s.id}
+                className="flex items-center gap-4 px-6 py-3.5 transition-all duration-150 hover:bg-white/[0.02] group"
+                style={{ borderBottom: i < recentSubs.length - 1 ? "1px solid rgba(255,255,255,0.04)" : "none" }}>
+
+                <div className="w-9 h-9 rounded-xl flex items-center justify-center text-white text-xs font-extrabold flex-shrink-0"
+                  style={{ background: "linear-gradient(135deg, #032c48, #0d4268)" }}>
+                  {s.name?.slice(0, 1).toUpperCase()}
                 </div>
+
                 <div className="flex-1 min-w-0">
-                  <div className="text-sm font-semibold text-foreground truncate">{s.name}</div>
-                  <div className="text-xs text-muted-foreground mt-0.5">{s.service || "استشارة عامة"}</div>
+                  <div className="text-sm font-semibold text-white/85 truncate group-hover:text-white transition-colors">{s.name}</div>
+                  <div className="text-[11px] text-white/35 mt-0.5 font-medium">{s.service || "استشارة عامة"}</div>
                 </div>
-                <div className="flex items-center gap-4 flex-shrink-0">
-                  <span className="text-[10px] text-muted-foreground/60 font-semibold">{s.created_date?.slice(0,10)}</span>
+
+                <div className="flex items-center gap-3 flex-shrink-0">
+                  <span className="text-[10px] text-white/25 font-semibold hidden sm:block">{s.created_date?.slice(0, 10)}</span>
                   <StatusBadge status={s.status} />
                 </div>
               </div>
             )) : (
-              <div className="text-center py-16">
-                <Mail className="w-8 h-8 text-muted-foreground/30 mx-auto mb-2" />
-                <p className="text-sm text-muted-foreground font-semibold">لا توجد طلبات جديدة حالياً</p>
+              <div className="flex flex-col items-center justify-center py-16 text-center">
+                <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-3"
+                  style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.07)" }}>
+                  <Mail className="w-6 h-6 text-white/20" />
+                </div>
+                <p className="text-sm text-white/30 font-semibold">لا توجد طلبات جديدة</p>
               </div>
             )}
           </div>
         </div>
 
         {/* Quick Actions */}
-        <div className="bg-card text-card-foreground dark:bg-[#021d30] border border-border/40 dark:border-white/[0.06] rounded-2xl shadow-sm p-6 space-y-6">
+        <div className="rounded-2xl p-5 space-y-5"
+          style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)" }}>
           <div>
-            <h2 className="text-sm font-bold text-foreground">إجراءات سريعة</h2>
-            <p className="text-[11px] text-muted-foreground mt-0.5">الوصول السريع للمهام الإدارية اليومية</p>
+            <h2 className="text-sm font-bold text-white">إجراءات سريعة</h2>
+            <p className="text-[11px] text-white/30 mt-0.5 font-medium">Quick Actions</p>
           </div>
-          <div className="space-y-3">
+
+          <div className="space-y-2">
             {quickActions.map((a, i) => (
-              <Link 
-                key={i} 
-                to={a.path} 
-                className="flex items-center gap-3.5 p-3.5 rounded-2xl hover:bg-black/[0.02] dark:hover:bg-white/[0.02] border border-transparent hover:border-border/40 dark:hover:border-white/[0.06] transition-all duration-200 group"
-              >
-                <div className={`w-10 h-10 rounded-xl ${a.color} flex items-center justify-center flex-shrink-0 transition-transform duration-200 group-hover:scale-105`}>
-                  <a.icon className="w-5 h-5" />
+              <Link key={i} to={a.path}
+                className="flex items-center gap-3.5 p-3.5 rounded-2xl transition-all duration-200 group relative overflow-hidden"
+                style={{ border: "1px solid rgba(255,255,255,0.06)", background: "rgba(255,255,255,0.02)" }}>
+
+                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+                  style={{ background: `linear-gradient(135deg, ${a.color}10, transparent)` }} />
+
+                <div className="relative w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform duration-200 group-hover:scale-105"
+                  style={{ background: `${a.color}18`, border: `1px solid ${a.color}30` }}>
+                  <a.icon className="w-5 h-5" style={{ color: a.color }} />
                 </div>
-                <div className="flex-1 min-w-0">
-                  <div className="text-xs font-bold text-foreground group-hover:text-[#e87a10] transition-colors">{a.label}</div>
-                  <div className="text-[10px] text-muted-foreground mt-0.5 font-medium">{a.sub}</div>
+
+                <div className="relative flex-1 min-w-0">
+                  <div className="text-xs font-bold text-white/75 group-hover:text-white transition-colors">{a.label}</div>
+                  <div className="text-[10px] text-white/30 mt-0.5 font-medium">{a.sub}</div>
                 </div>
-                <ChevronLeft className="w-4 h-4 text-muted-foreground/50 group-hover:text-foreground transition-colors mr-auto" />
+
+                <ChevronLeft className="relative w-4 h-4 text-white/20 group-hover:text-white/50 transition-all duration-200 group-hover:-translate-x-0.5 mr-auto" />
               </Link>
             ))}
+          </div>
+
+          {/* System info */}
+          <div className="pt-3" style={{ borderTop: "1px solid rgba(255,255,255,0.05)" }}>
+            <div className="text-[9px] uppercase font-bold text-white/20 tracking-widest mb-3">معلومات النظام</div>
+            <div className="space-y-2">
+              {[
+                { label: "الحالة", value: "Online", color: "#10b981" },
+                { label: "الإجمالي", value: `${stats.submissions} طلب`, color: "#3a7fad" },
+                { label: "يحتاج اهتمام", value: `${stats.newSubs} جديد`, color: "#e87a10" },
+              ].map((row, i) => (
+                <div key={i} className="flex items-center justify-between">
+                  <span className="text-[11px] text-white/35 font-medium">{row.label}</span>
+                  <span className="text-[11px] font-bold" style={{ color: row.color }}>{row.value}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
