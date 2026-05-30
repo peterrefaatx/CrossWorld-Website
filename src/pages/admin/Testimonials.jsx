@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { api } from "@/api/apiClient";
 import { Pencil, Trash2, Star } from "lucide-react";
 import { toast } from "sonner";
+import { useTranslation } from "react-i18next";
 
 const empty = { name: "", country: "", text: "", rating: 5, published: true };
 
@@ -37,7 +38,7 @@ function DarkInput({ className = "", ...props }) {
 function DarkSelect({ className = "", ...props }) {
   return (
     <select
-      className={`w-full px-4 py-2.5 text-sm text-white/75 outline-none transition-all duration-200 ${className}`}
+      className={`w-full px-4 py-2.5 text-sm text-white/75 outline-none transition-all duration-200 text-start ps-4 pe-10 ${className}`}
       style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "12px" }}
       onFocus={e => { e.target.style.borderColor = "rgba(232,122,16,0.5)"; }}
       onBlur={e => { e.target.style.borderColor = "rgba(255,255,255,0.08)"; }}
@@ -67,6 +68,7 @@ function StarRating({ value, onChange }) {
 }
 
 export default function Testimonials() {
+  const { t } = useTranslation();
   const [list, setList] = useState([]);
   const [loading, setLoading] = useState(true);
   const [form, setForm] = useState(empty);
@@ -87,15 +89,15 @@ export default function Testimonials() {
 
   const submit = async (e) => {
     e.preventDefault();
-    if (!form.name || !form.text) return toast.error("يرجى ملء الاسم والنص");
+    if (!form.name || !form.text) return toast.error(t('admin.fillRequired'));
     setSaving(true);
     try {
       if (editId) {
         await api.testimonials.update(editId, form);
-        toast.success("تم التحديث");
+        toast.success(t('admin.updateSuccess'));
       } else {
         await api.testimonials.create(form);
-        toast.success("تم الإضافة");
+        toast.success(t('admin.addSuccess'));
       }
       setForm(empty);
       setEditId(null);
@@ -113,10 +115,10 @@ export default function Testimonials() {
   };
 
   const del = async (id) => {
-    if (!confirm("حذف هذا التقييم؟")) return;
+    if (!confirm(t('admin.confirmDeleteTestimonial'))) return;
     try {
       await api.testimonials.delete(id);
-      toast.success("تم الحذف");
+      toast.success(t('admin.deletedSuccess'));
       load();
     } catch (error) {
       toast.error('Failed to delete testimonial');
@@ -126,8 +128,8 @@ export default function Testimonials() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold text-white tracking-tight">التقييمات</h1>
-        <p className="text-sm text-white/35 mt-1 font-medium">إدارة تقييمات العملاء</p>
+        <h1 className="text-2xl font-extrabold text-white tracking-tight">{t('admin.testimonials')}</h1>
+        <p className="text-sm text-white/35 mt-1 font-medium">Manage Client Reviews</p>
       </div>
 
       {/* Form */}
@@ -139,7 +141,7 @@ export default function Testimonials() {
               <Star className="w-3.5 h-3.5 text-[#e87a10]" />
             </div>
             <div>
-              <div className="text-sm font-bold text-white/85">{editId ? "تعديل التقييم" : "إضافة تقييم جديد"}</div>
+              <div className="text-sm font-bold text-white/85">{editId ? t('admin.editTestimonialTitle') : t('admin.addTestimonialTitle')}</div>
               <div className="text-[10px] text-white/30 font-medium mt-0.5">{editId ? "Edit Testimonial" : "New Testimonial"}</div>
             </div>
           </div>
@@ -148,39 +150,39 @@ export default function Testimonials() {
         <form onSubmit={submit} className="p-5 space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="text-[10px] font-bold text-white/35 uppercase tracking-wider block mb-2">الاسم</label>
-              <DarkInput placeholder="محمد أ." value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
+              <label className="text-[10px] font-bold text-white/35 uppercase tracking-wider block mb-2">{t('admin.name')}</label>
+              <DarkInput placeholder="John Doe" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
             </div>
             <div>
-              <label className="text-[10px] font-bold text-white/35 uppercase tracking-wider block mb-2">البلد</label>
-              <DarkInput placeholder="الجزائر" value={form.country} onChange={e => setForm({ ...form, country: e.target.value })} />
+              <label className="text-[10px] font-bold text-white/35 uppercase tracking-wider block mb-2">{t('admin.country')}</label>
+              <DarkInput placeholder="Spain" value={form.country} onChange={e => setForm({ ...form, country: e.target.value })} />
             </div>
           </div>
 
           <div>
-            <label className="text-[10px] font-bold text-white/35 uppercase tracking-wider block mb-2">نص التقييم</label>
+            <label className="text-[10px] font-bold text-white/35 uppercase tracking-wider block mb-2">{t('admin.text')}</label>
             <textarea
-              className="w-full px-4 py-3 text-sm text-white/75 outline-none transition-all duration-200 resize-none placeholder:text-white/25"
+              className="w-full px-4 py-3 text-sm text-white/75 outline-none transition-all duration-200 resize-none placeholder:text-white/25 text-start"
               style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "12px" }}
               onFocus={e => { e.target.style.borderColor = "rgba(232,122,16,0.5)"; e.target.style.boxShadow = "0 0 0 3px rgba(232,122,16,0.08)"; }}
               onBlur={e => { e.target.style.borderColor = "rgba(255,255,255,0.08)"; e.target.style.boxShadow = "none"; }}
               rows={3}
               value={form.text}
               onChange={e => setForm({ ...form, text: e.target.value })}
-              placeholder="اكتب التقييم..."
+              placeholder="Write the review..."
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="text-[10px] font-bold text-white/35 uppercase tracking-wider block mb-2">التقييم</label>
+              <label className="text-[10px] font-bold text-white/35 uppercase tracking-wider block mb-2">{t('admin.rating')}</label>
               <StarRating value={form.rating} onChange={v => setForm({ ...form, rating: v })} />
             </div>
             <div>
-              <label className="text-[10px] font-bold text-white/35 uppercase tracking-wider block mb-2">الحالة</label>
+              <label className="text-[10px] font-bold text-white/35 uppercase tracking-wider block mb-2">{t('admin.statusLabel')}</label>
               <DarkSelect value={form.published ? "true" : "false"} onChange={e => setForm({ ...form, published: e.target.value === "true" })}>
-                <option value="true">ظاهر</option>
-                <option value="false">مخفي</option>
+                <option value="true" style={{ background: "#01111d" }}>{t('admin.visible')}</option>
+                <option value="false" style={{ background: "#01111d" }}>{t('admin.hidden')}</option>
               </DarkSelect>
             </div>
           </div>
@@ -189,13 +191,13 @@ export default function Testimonials() {
             <button type="submit" disabled={saving}
               className="px-6 py-2.5 text-white text-xs font-bold rounded-xl transition-all duration-200 disabled:opacity-50 hover:scale-[1.02]"
               style={{ background: "linear-gradient(135deg, #e87a10, #f5a040)", boxShadow: "0 4px 15px rgba(232,122,16,0.25)" }}>
-              {saving ? "جاري الحفظ..." : editId ? "حفظ التعديلات" : "إضافة التقييم"}
+              {saving ? t('admin.loading') : editId ? t('admin.save') : t('admin.addTestimonial')}
             </button>
             {editId && (
               <button type="button" onClick={() => { setEditId(null); setForm(empty); }}
                 className="px-5 py-2.5 text-xs font-semibold rounded-xl transition-all duration-200"
                 style={{ border: "1px solid rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.45)", background: "rgba(255,255,255,0.04)" }}>
-                إلغاء
+                {t('admin.cancel')}
               </button>
             )}
           </div>
@@ -205,7 +207,7 @@ export default function Testimonials() {
       {/* List */}
       <PanelCard>
         <PanelHeader>
-          <span className="text-sm font-bold text-white/80">التقييمات الحالية</span>
+          <span className="text-sm font-bold text-white/80">{t('admin.currentTestimonials')}</span>
           <span className="text-xs font-semibold text-white/30 px-2.5 py-1 rounded-lg"
             style={{ background: "rgba(255,255,255,0.05)" }}>
             {list.length}
@@ -242,7 +244,7 @@ export default function Testimonials() {
                 {!t.published && (
                   <span className="text-[9px] px-2 py-0.5 rounded-full font-bold"
                     style={{ background: "rgba(255,255,255,0.06)", color: "rgba(255,255,255,0.35)" }}>
-                    مخفي
+                    {t('admin.hidden')}
                   </span>
                 )}
               </div>
@@ -275,7 +277,7 @@ export default function Testimonials() {
         )) : (
           <div className="flex flex-col items-center justify-center py-14 text-center">
             <Star className="w-8 h-8 text-white/15 mb-3" />
-            <p className="text-sm text-white/30 font-semibold">لا توجد تقييمات بعد</p>
+            <p className="text-sm text-white/30 font-semibold">{t('admin.noTestimonials')}</p>
           </div>
         )}
       </PanelCard>
