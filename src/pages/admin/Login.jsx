@@ -43,8 +43,6 @@ export default function Login() {
             <div className="mb-4 transform hover:scale-105 transition-transform duration-200">
               <Logo size="large" showText={false} linkTo={null} />
             </div>
-            <h1 className="text-2xl font-bold text-white tracking-tight">CrossWorld</h1>
-            <p className="text-xs text-white/40 mt-1 uppercase tracking-wider font-medium">Admin Panel</p>
           </div>
           
           <h2 className="text-xl font-semibold text-white/90 text-center mb-1">Sign In</h2>
