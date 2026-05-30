@@ -71,23 +71,27 @@ export default function Article() {
 
   if (error || !article) {
     return (
-      <div className="min-h-screen flex items-center justify-center" dir="rtl">
+      <div className="min-h-screen flex items-center justify-center" dir={currentLang === 'ar' ? 'rtl' : 'ltr'}>
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-800 mb-4">المقال غير موجود</h1>
-          <Link to={`/${currentLang}`} className="text-accent hover:underline">العودة للرئيسية</Link>
+          <h1 className="text-2xl font-bold text-gray-800 mb-4">
+            {currentLang === 'ar' ? 'المقال غير موجود' : 'Article Not Found'}
+          </h1>
+          <Link to={`/${currentLang}`} className="text-accent hover:underline">
+            {currentLang === 'ar' ? 'العودة للرئيسية' : 'Back to Home'}
+          </Link>
         </div>
       </div>
     );
   }
 
   return (
-    <div dir="rtl" className="min-h-screen bg-gradient-to-b from-secondary/30 to-background">
+    <div dir={currentLang === 'ar' ? 'rtl' : 'ltr'} className="min-h-screen bg-gradient-to-b from-secondary/30 to-background">
       {/* Header */}
       <div className="bg-gradient-to-b from-secondary/50 to-transparent pt-32 pb-12">
         <div className="max-w-[90%] mx-auto px-6 lg:px-12">
           <Link to={`/${currentLang}`} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-accent transition mb-8">
-            <ArrowRight className="w-4 h-4" />
-            العودة للرئيسية
+            <ArrowRight className={`w-4 h-4 ${currentLang === 'ar' ? '' : 'rotate-180'}`} />
+            {currentLang === 'ar' ? 'العودة للرئيسية' : 'Back to Home'}
           </Link>
 
           <motion.div
@@ -97,11 +101,11 @@ export default function Article() {
           >
             <div className="flex items-center gap-3 mb-6">
               <span className="bg-accent text-white text-xs font-bold uppercase px-4 py-2 rounded-full">
-                أخبار
+                {currentLang === 'ar' ? 'أخبار' : 'News'}
               </span>
               <span className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Calendar className="w-4 h-4" />
-                {new Date(article.created_at).toLocaleDateString('ar', {
+                {new Date(article.created_at).toLocaleDateString(currentLang === 'ar' ? 'ar' : 'en-US', {
                   year: 'numeric',
                   month: 'long',
                   day: 'numeric'
@@ -152,9 +156,9 @@ export default function Article() {
               
               {/* Step by Step Section */}
               {article.steps && (
-                <div className="mt-12 pt-12 border-t border-border space-y-8" dir="rtl">
+                <div className="mt-12 pt-12 border-t border-border space-y-8" dir={currentLang === 'ar' ? 'rtl' : 'ltr'}>
                   <h2 className="font-heading text-xl lg:text-2xl font-bold text-white mb-6 border-b-2 border-accent pb-3">
-                    دليل الخطوات المصور للحصول على الرقم:
+                    {currentLang === 'ar' ? 'دليل الخطوات المصور:' : 'Visual Step-by-Step Guide:'}
                   </h2>
                   <div className="space-y-8">
                     {article.steps.map((s, index) => (
@@ -198,19 +202,27 @@ export default function Article() {
             {/* CTA Card - احجز استشارتك */}
             <div className="glass-card rounded-3xl p-8 shadow-2xl relative overflow-hidden border border-accent/20">
               <div className="absolute top-0 right-0 w-32 h-32 bg-accent/20 rounded-full blur-2xl flex-shrink-0 pointer-events-none" />
-              <h3 className="font-heading text-base font-bold text-white mb-3 pb-3 border-b border-white/10">احجز استشارتك</h3>
-              <p className="text-sm text-white/60 leading-relaxed mb-5">فريقنا جاهز لمراجعة ملفك وتحديد فرص نجاحك مجاناً.</p>
+              <h3 className="font-heading text-base font-bold text-white mb-3 pb-3 border-b border-white/10">
+                {currentLang === 'ar' ? 'احجز استشارتك' : 'Book a Consultation'}
+              </h3>
+              <p className="text-sm text-white/60 leading-relaxed mb-5">
+                {currentLang === 'ar' 
+                  ? 'فريقنا جاهز لمراجعة ملفك وتحديد فرص نجاحك مجاناً.' 
+                  : 'Our team is ready to review your file and evaluate your success chances for free.'}
+              </p>
               <Link to={`/${currentLang}/contact`} className="block w-full text-center py-3 bg-accent text-white text-sm font-semibold rounded-xl hover:bg-accent/90 transition mb-2">
-                استشارة مجانية ←
+                {currentLang === 'ar' ? 'استشارة مجانية ←' : 'Free Consultation ←'}
               </Link>
               <a href="https://wa.me/34604811874" target="_blank" rel="noopener noreferrer" className="block w-full text-center py-3 bg-white/10 border border-white/20 text-white text-sm font-semibold rounded-xl hover:bg-white/15 transition">
-                واتساب مباشر
+                {currentLang === 'ar' ? 'واتساب مباشر' : 'Direct WhatsApp'}
               </a>
             </div>
 
             {/* Contact Card - تواصل معنا */}
             <div className="glass-card rounded-2xl p-6 border border-white/10">
-              <h3 className="font-heading text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent">تواصل معنا</h3>
+              <h3 className="font-heading text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent">
+                {currentLang === 'ar' ? 'تواصل معنا' : 'Contact Us'}
+              </h3>
               <div className="space-y-3">
                 <div>
                   <div className="text-[9px] font-bold uppercase text-accent mb-1">Whatsapp</div>
@@ -231,8 +243,8 @@ export default function Article() {
             to={`/${currentLang}`}
             className="inline-flex items-center gap-2 px-8 py-4 bg-accent text-white font-bold rounded-full hover:bg-accent/90 transition-all shadow-lg hover:shadow-xl"
           >
-            <ArrowRight className="w-5 h-5" />
-            العودة للرئيسية
+            <ArrowRight className={`w-5 h-5 ${currentLang === 'ar' ? '' : 'rotate-180'}`} />
+            {currentLang === 'ar' ? 'العودة للرئيسية' : 'Back to Home'}
           </Link>
         </div>
       </div>
