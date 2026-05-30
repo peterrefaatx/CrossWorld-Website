@@ -176,26 +176,26 @@ const Gallery4 = ({
                 <CarouselItemMemo key={item.id} item={item} isRTL={isRTL} t={t} />
               ))}
             </CarouselContent>
-          </Carousel>
 
-          <div className="mt-8 flex items-center justify-center gap-4">
-            <CarouselPrevious className="static translate-y-0 h-10 w-10 rounded-xl bg-white dark:bg-white/5 text-slate-800 dark:text-white border border-slate-200 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/10 hover:text-accent dark:hover:text-accent hover:border-accent/30 dark:hover:border-accent/30 transition-all duration-200 disabled:opacity-20 flex items-center justify-center" />
-            <div className="flex gap-2">
-              {scrollSnaps.map((_snap, index) => (
-                <button
-                  key={index}
-                  className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                    currentSlide === index
-                      ? "bg-accent w-5"
-                      : "bg-accent/20 w-1.5 hover:bg-accent/40"
-                  }`}
-                  onClick={() => scrollToSlide(index)}
-                  aria-label={isRTL ? `الانتقال إلى الشريحة ${index + 1}` : `Go to slide ${index + 1}`}
-                />
-              ))}
+            <div className="mt-8 flex items-center justify-center gap-4">
+              <CarouselPrevious className="static translate-y-0 h-10 w-10 rounded-xl bg-white dark:bg-white/5 text-slate-800 dark:text-white border border-slate-200 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/10 hover:text-accent dark:hover:text-accent hover:border-accent/30 dark:hover:border-accent/30 transition-all duration-200 disabled:opacity-20 flex items-center justify-center" />
+              <div className="flex gap-2">
+                {scrollSnaps.map((_snap, index) => (
+                  <button
+                    key={index}
+                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                      currentSlide === index
+                        ? "bg-accent w-5"
+                        : "bg-accent/20 w-1.5 hover:bg-accent/40"
+                    }`}
+                    onClick={() => scrollToSlide(index)}
+                    aria-label={isRTL ? `الانتقال إلى الشريحة ${index + 1}` : `Go to slide ${index + 1}`}
+                  />
+                ))}
+              </div>
+              <CarouselNext className="static translate-y-0 h-10 w-10 rounded-xl bg-white dark:bg-white/5 text-slate-800 dark:text-white border border-slate-200 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/10 hover:text-accent dark:hover:text-accent hover:border-accent/30 dark:hover:border-accent/30 transition-all duration-200 disabled:opacity-20 flex items-center justify-center" />
             </div>
-            <CarouselNext className="static translate-y-0 h-10 w-10 rounded-xl bg-white dark:bg-white/5 text-slate-800 dark:text-white border border-slate-200 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/10 hover:text-accent dark:hover:text-accent hover:border-accent/30 dark:hover:border-accent/30 transition-all duration-200 disabled:opacity-20 flex items-center justify-center" />
-          </div>
+          </Carousel>
         </div>
       </div>
     </section>
