@@ -89,12 +89,12 @@ function NewsSection() {
               <ScrollReveal delay={0.1}>
                 <Link
                   to={`/${currentLang}/article/${featuredArticle.id}`}
-                  className="group relative block w-full h-[350px] md:h-[450px] rounded-3xl overflow-hidden glass-card luxury-border mb-12 hover:shadow-2xl transition-all duration-300"
+                  className="group relative block w-full h-[350px] md:h-[450px] rounded-3xl overflow-hidden glass-card luxury-border mb-12 md:hover:shadow-2xl transition-all duration-300"
                 >
                   <img
                     src={featuredArticle.image}
                     alt={featuredArticle.title}
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 md:group-hover:scale-105"
                     loading="eager"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
@@ -146,13 +146,13 @@ function NewsSection() {
                       <CarouselItem key={article.id} className="pl-4 basis-[96%] sm:basis-1/2 lg:basis-1/3">
                         <Link
                           to={`/${currentLang}/article/${article.id}`}
-                          className="group flex flex-col rounded-2xl overflow-hidden glass-card luxury-border hover:-translate-y-1 hover:shadow-xl transition-all duration-300 h-full"
+                          className="group flex flex-col rounded-2xl overflow-hidden glass-card luxury-border md:hover:-translate-y-1 md:hover:shadow-xl transition-all duration-300 h-full"
                         >
                           <div className="relative h-48 overflow-hidden flex-shrink-0">
                             <img
                               src={article.image}
                               alt={article.title}
-                              className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                              className="w-full h-full object-cover transition-transform duration-300 md:group-hover:scale-105"
                               loading="lazy"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
