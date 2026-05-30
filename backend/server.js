@@ -62,7 +62,12 @@ app.use(helmet({
       fontSrc: ["'self'", "https://fonts.gstatic.com"],
       imgSrc: ["'self'", "data:", "https:", "blob:"],
       scriptSrc: ["'self'"],
-      connectSrc: ["'self'", process.env.FRONTEND_URL || "http://localhost:5173"]
+      connectSrc: [
+        "'self'",
+        ...(process.env.FRONTEND_URL
+          ? process.env.FRONTEND_URL.split(',').map(url => url.trim())
+          : ["http://localhost:5173"])
+      ]
     }
   },
   hsts: {
@@ -99,7 +104,7 @@ app.use(compression({
 
 // CORS configuration - only allow your frontend
 const allowedOrigins = process.env.NODE_ENV === 'production' 
-  ? [process.env.FRONTEND_URL]
+  ? (process.env.FRONTEND_URL ? process.env.FRONTEND_URL.split(',').map(url => url.trim()) : [])
   : ['http://localhost:5173', 'http://localhost:3000'];
 
 app.use(cors({
