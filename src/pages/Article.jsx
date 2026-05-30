@@ -118,7 +118,7 @@ export default function Article() {
               </span>
             </div>
 
-            <h1 className="font-heading text-4xl lg:text-6xl font-bold text-white leading-relaxed lg:leading-relaxed">
+            <h1 className="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-6xl font-bold text-white leading-snug md:leading-relaxed lg:leading-relaxed">
               {article.title}
             </h1>
           </motion.div>
@@ -127,12 +127,12 @@ export default function Article() {
 
       {/* Featured Image */}
       {article.image && (
-        <div className="max-w-[90%] mx-auto px-6 lg:px-12 mb-16">
+        <div className="w-full md:max-w-[90%] md:mx-auto px-0 md:px-6 lg:px-12 mb-8 md:mb-16">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="aspect-video rounded-3xl overflow-hidden shadow-2xl border border-border"
+            className="aspect-video rounded-none md:rounded-3xl overflow-hidden shadow-2xl border-0 md:border border-border"
           >
             <img
               src={article.image}
@@ -144,15 +144,16 @@ export default function Article() {
       )}
 
       {/* Content */}
-      <div className="max-w-[90%] mx-auto px-6 lg:px-12 pb-20">
+      <div className="w-full md:max-w-[90%] md:mx-auto px-0 md:px-6 lg:px-12 pb-20">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-12">
           {/* Main Content */}
           <motion.article
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.3 }}
+            className="w-full"
           >
-            <div className="bg-card rounded-3xl shadow-sm border border-border p-8 lg:p-12">
+            <div className="bg-card rounded-none md:rounded-3xl shadow-sm border-x-0 md:border border-border p-5 sm:p-8 lg:p-12">
               <div className="prose prose-lg max-w-none">
                 <div className="text-base lg:text-lg text-foreground leading-relaxed whitespace-pre-wrap font-heading">
                   {renderContentWithLinks(article.content)}
