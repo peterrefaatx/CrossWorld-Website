@@ -75,6 +75,7 @@ export default function Articles() {
   const [form, setForm] = useState({ title: "", content: "", image: "", published: true, steps: [] });
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [uploadingSteps, setUploadingSteps] = useState({});
 
   const load = async () => {
     setLoading(true);
@@ -153,6 +154,25 @@ export default function Articles() {
       toast.error('فشل رفع الصورة: ' + (error.message || 'خطأ غير معروف'));
     }
     setUploading(false);
+  };
+
+  const handleStepImageUpload = async (e, index) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) { toast.error('يرجى اختيار صورة'); return; }
+    if (file.size > 5 * 1024 * 1024) { toast.error('حجم الصورة كبير جداً (الحد الأقصى 5MB)'); return; }
+    
+    setUploadingSteps(prev => ({ ...prev, [index]: true }));
+    try {
+      const url = await api.upload.image(file);
+      const newSteps = [...form.steps];
+      newSteps[index].image = url;
+      setForm({ ...form, steps: newSteps });
+      toast.success('تم رفع الصورة بنجاح');
+    } catch (error) {
+      toast.error('فشل رفع الصورة: ' + (error.message || 'خطأ غير معروف'));
+    }
+    setUploadingSteps(prev => ({ ...prev, [index]: false }));
   };
 
   /* ── FORM VIEW ── */
@@ -324,16 +344,40 @@ export default function Articles() {
                             setForm({ ...form, steps: newSteps });
                           }}
                         />
-                        <DarkInput
-                          placeholder="رابط صورة الخطوة (اختياري)..."
-                          dir="ltr"
-                          value={step.image}
-                          onChange={e => {
-                            const newSteps = [...form.steps];
-                            newSteps[index].image = e.target.value;
-                            setForm({ ...form, steps: newSteps });
-                          }}
-                        />
+                        <div className="space-y-2">
+                          <label htmlFor={`step-image-upload-${index}`}
+                            className="flex flex-col items-center justify-center gap-1.5 w-full py-3 rounded-xl cursor-pointer transition-all duration-200 group"
+                            style={{ border: "2px dashed rgba(255,255,255,0.1)", background: "rgba(255,255,255,0.01)" }}
+                            onMouseEnter={e => { e.currentTarget.style.borderColor = "rgba(232,122,16,0.4)"; e.currentTarget.style.background = "rgba(232,122,16,0.04)"; }}
+                            onMouseLeave={e => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.1)"; e.currentTarget.style.background = "rgba(255,255,255,0.01)"; }}>
+                            {uploadingSteps[index] ? (
+                              <>
+                                <div className="w-4 h-4 rounded-full border-2 border-white/20 border-t-[#e87a10] animate-spin" />
+                                <span className="text-[10px] text-white/40">جاري الرفع...</span>
+                              </>
+                            ) : (
+                              <>
+                                <ImageIcon className="w-4 h-4 text-white/20 group-hover:text-[#e87a10]/60 transition-colors" />
+                                <span className="text-[10px] text-white/30 group-hover:text-white/50 transition-colors font-medium">رفع صورة للخطوة</span>
+                              </>
+                            )}
+                            <input type="file" accept="image/*" onChange={e => handleStepImageUpload(e, index)} className="hidden" id={`step-image-upload-${index}`} />
+                          </label>
+
+                          <div className="text-center text-[9px] text-white/15 font-medium">أو</div>
+
+                          <DarkInput
+                            placeholder="رابط صورة الخطوة (اختياري)..."
+                            dir="ltr"
+                            value={step.image}
+                            onChange={e => {
+                              const newSteps = [...form.steps];
+                              newSteps[index].image = e.target.value;
+                              setForm({ ...form, steps: newSteps });
+                            }}
+                          />
+                        </div>
+
                         {step.image && (
                           <img src={step.image} className="w-full aspect-video object-cover rounded-lg mt-2"
                             style={{ border: "1px solid rgba(255,255,255,0.08)" }}
