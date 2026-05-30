@@ -75,7 +75,7 @@ export default function Submissions() {
           style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.07)" }}>
           <Filter className="w-3.5 h-3.5 text-white/30" />
           <span className="text-xs font-bold text-white/50">
-            {list.length} {i18n.language === 'ar' ? 'طلب' : 'submissions'}
+            {list.length} طلب
           </span>
         </div>
       </div>

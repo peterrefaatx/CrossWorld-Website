@@ -79,7 +79,7 @@ const cardDefs = [
 export default function Dashboard() {
   const { user } = useAuth();
   const { t, i18n } = useTranslation();
-  const isRtl = i18n.language === 'ar';
+  const isRtl = true;
 
   const [stats, setStats] = useState({ submissions: 0, newSubs: 0, testimonials: 0, articles: 0 });
   const [recentSubs, setRecentSubs] = useState([]);

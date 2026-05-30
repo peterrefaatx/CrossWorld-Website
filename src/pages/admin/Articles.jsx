@@ -48,7 +48,7 @@ function DarkInput({ className = "", ...props }) {
 
 export default function Articles() {
   const { t, i18n } = useTranslation();
-  const isRtl = i18n.language === 'ar';
+  const isRtl = true;
 
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);

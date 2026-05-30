@@ -33,20 +33,21 @@ export default function AdminLayout() {
 
   useEffect(() => {
     setMounted(true);
+    i18n.changeLanguage('ar');
   }, []);
 
   useEffect(() => {
     localStorage.setItem("adminSidebarCollapsed", isCollapsed.toString());
   }, [isCollapsed]);
 
-  const isRtl = i18n.language === 'ar';
+  const isRtl = true;
 
   useEffect(() => {
     if (mounted) {
-      document.documentElement.dir = isRtl ? "rtl" : "ltr";
-      document.documentElement.lang = i18n.language;
+      document.documentElement.dir = "rtl";
+      document.documentElement.lang = "ar";
     }
-  }, [isRtl, i18n.language, mounted]);
+  }, [mounted]);
 
   const isActive = (item) =>
     item.exact ? location.pathname === item.path : location.pathname.startsWith(item.path);
@@ -181,17 +182,7 @@ export default function AdminLayout() {
             <Logo size="small" showText={false} linkTo="/admin" className="h-7 w-auto filter brightness-110" />
           </div>
 
-          <div className={`${isRtl ? "mr-auto" : "ml-auto"} flex items-center gap-2`}>
-            {/* Language Switcher */}
-            <button onClick={() => {
-              const newLang = i18n.language === 'ar' ? 'en' : 'ar';
-              i18n.changeLanguage(newLang);
-            }}
-              className="flex items-center gap-1.5 text-xs text-white/50 hover:text-white/80 px-3 py-2 rounded-xl transition-all duration-200 font-semibold"
-              style={{ border: "1px solid rgba(255,255,255,0.07)", background: "rgba(255,255,255,0.03)" }}>
-              <span>{i18n.language === 'ar' ? 'English' : 'العربية'}</span>
-            </button>
-
+          <div className="mr-auto flex items-center gap-2">
             <Link to="/" target="_blank"
               className="flex items-center gap-1.5 text-xs text-white/40 hover:text-white/80 px-3.5 py-2 rounded-xl transition-all duration-200 font-semibold"
               style={{ border: "1px solid rgba(255,255,255,0.07)", background: "rgba(255,255,255,0.03)" }}>
