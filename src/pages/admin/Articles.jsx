@@ -456,7 +456,14 @@ export default function Articles() {
                   <div className="text-sm font-semibold text-white/80 truncate group-hover:text-white transition-colors">{a.title}</div>
                   <div className="flex items-center gap-2.5 mt-0.5">
                     <span className="text-[10px] text-white/25 font-medium">
-                      {new Date(a.created_at).toLocaleDateString('ar')}
+                      {new Date(a.created_at).toLocaleDateString('ar', {
+                        year: 'numeric',
+                        month: 'numeric',
+                        day: 'numeric',
+                      })} - {new Date(a.created_at).toLocaleTimeString('ar', {
+                        hour: '2-digit',
+                        minute: '2-digit',
+                      })}
                     </span>
                     <span className={`text-[10px] font-bold ${a.published ? "text-emerald-400" : "text-white/30"}`}>
                       {a.published ? "✓ منشور" : "📝 مسودة"}

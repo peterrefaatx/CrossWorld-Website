@@ -109,6 +109,11 @@ export default function Article() {
                   year: 'numeric',
                   month: 'long',
                   day: 'numeric'
+                })}{' '}
+                -{' '}
+                {new Date(article.created_at).toLocaleTimeString(currentLang === 'ar' ? 'ar' : 'en-US', {
+                  hour: '2-digit',
+                  minute: '2-digit'
                 })}
               </span>
             </div>

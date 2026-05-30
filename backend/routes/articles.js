@@ -40,7 +40,11 @@ router.get('/:id', async (req, res) => {
 // Create article
 router.post('/', authenticateToken, async (req, res) => {
   try {
-    const article = await database.articles.create(req.body);
+    const articleData = {
+      ...req.body,
+      created_at: new Date()
+    };
+    const article = await database.articles.create(articleData);
     res.status(201).json(article);
   } catch (error) {
     res.status(500).json({ message: error.message });
