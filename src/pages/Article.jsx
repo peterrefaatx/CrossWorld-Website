@@ -158,7 +158,7 @@ export default function Article() {
               {article.steps && (
                 <div className="mt-12 pt-12 border-t border-border space-y-8" dir={currentLang === 'ar' ? 'rtl' : 'ltr'}>
                   <h2 className="font-heading text-xl lg:text-2xl font-bold text-white mb-6 border-b-2 border-accent pb-3">
-                    {currentLang === 'ar' ? 'دليل الخطوات المصور:' : 'Visual Step-by-Step Guide:'}
+                    {article.steps_title || (currentLang === 'ar' ? 'دليل الخطوات المصور:' : 'Visual Step-by-Step Guide:')}
                   </h2>
                   <div className="space-y-8">
                     {article.steps.map((s, index) => (

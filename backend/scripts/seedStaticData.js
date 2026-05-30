@@ -217,6 +217,7 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
 يمكنكم استخراج الرقم يدوياً وبشكل فوري. يتم ذلك عبر حجز موعد (Cita Previa) بالاتصال على الأرقام: 915412530 أو 901106570، ثم التوجه إلى مكتب التأمينات (Tesorería General de la Seguridad Social) في الموعد المحدد وتقديم استمارة (TA.1) لاستلام الرقم.`,
     image: "/images/ss_article_cover.png",
     published: true,
+    steps_title: "دليل الخطوات المصور للحصول على الرقم:",
     steps: [
       {
         step: 1,

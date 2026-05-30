@@ -72,7 +72,7 @@ export default function Articles() {
   const [loading, setLoading] = useState(true);
   const [view, setView] = useState("list");
   const [editing, setEditing] = useState(null);
-  const [form, setForm] = useState({ title: "", content: "", image: "", published: true, steps: [] });
+  const [form, setForm] = useState({ title: "", content: "", image: "", published: true, steps: [], steps_title: "" });
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [uploadingSteps, setUploadingSteps] = useState({});
@@ -91,13 +91,13 @@ export default function Articles() {
 
   const openNew = () => {
     setEditing(null);
-    setForm({ title: "", content: "", image: "", published: true, steps: [] });
+    setForm({ title: "", content: "", image: "", published: true, steps: [], steps_title: "" });
     setView("form");
   };
 
   const openEdit = (a) => {
     setEditing(a);
-    setForm({ title: a.title, content: a.content || "", image: a.image || "", published: !!a.published, steps: a.steps || [] });
+    setForm({ title: a.title, content: a.content || "", image: a.image || "", published: !!a.published, steps: a.steps || [], steps_title: a.steps_title || "" });
     setView("form");
   };
 
@@ -298,6 +298,16 @@ export default function Articles() {
                 <span className="text-[10px] font-bold uppercase text-white/30 tracking-widest">الخطوات (اختياري)</span>
               </PanelHeader>
               <div className="p-4 space-y-3">
+                <div>
+                  <label className="text-[10px] font-bold text-white/35 block mb-1.5">عنوان دليل الخطوات (اختياري)</label>
+                  <DarkInput
+                    placeholder="مثال: دليل الخطوات المصور للحصول على الرقم:"
+                    value={form.steps_title || ""}
+                    onChange={e => setForm({ ...form, steps_title: e.target.value })}
+                  />
+                </div>
+
+                <div className="w-full h-px bg-white/5 my-2" />
                 <button
                   onClick={() => setForm({ ...form, steps: [...form.steps, { step: form.steps.length + 1, title: "", description: "", image: "" }] })}
                   className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl transition-all duration-200 text-xs font-semibold"

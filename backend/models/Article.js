@@ -17,6 +17,10 @@ const articleSchema = new mongoose.Schema({
     type: Boolean,
     default: true
   },
+  steps_title: {
+    type: String,
+    default: ''
+  },
   steps: [{
     step: {
       type: Number,
