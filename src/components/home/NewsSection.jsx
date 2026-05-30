@@ -1,5 +1,6 @@
 import { memo, useMemo, useState, useEffect } from "react";
 import { articles } from "@/api/apiClient";
+import staticArticles from "@/data/articles";
 import { useTranslation } from 'react-i18next';
 import { Link } from "react-router-dom";
 import { AnimatedH2 } from "@/components/ui/animated-title";
@@ -23,9 +24,9 @@ function NewsSection() {
         setArticlesData(data);
         setError(null);
       } catch (err) {
-        console.error('Failed to load articles:', err);
-        setError('Failed to load articles');
-        setArticlesData([]);
+        console.warn('Failed to load articles from API, falling back to static data:', err);
+        setArticlesData(staticArticles);
+        setError(null);
       } finally {
         setLoading(false);
       }
