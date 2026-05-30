@@ -102,7 +102,7 @@ export default function Login() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="w-full bg-[#000b13]/60 text-white placeholder-white/20 border border-white/[0.08] focus:border-[#e87a10]/50 rounded-2xl pl-11 pr-4 py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#e87a10]/15 transition duration-200"
-                    placeholder="support@crossworldspain.com"
+                    placeholder="Email Address"
                     required
                   />
                 </div>
