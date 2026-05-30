@@ -3,6 +3,7 @@ import { LogOut, User, Mail, Shield, Plus, Trash2, Edit, Users, Settings } from 
 import { useState, useEffect } from "react";
 import { api } from "@/api/apiClient";
 import toast from "react-hot-toast";
+import { useTranslation } from "react-i18next";
 
 function PanelCard({ children, className = "" }) {
   return (
@@ -55,7 +56,7 @@ function DarkSelect({ label, children, ...props }) {
       {label && <label className="text-[10px] font-bold text-white/35 uppercase tracking-wider block mb-2">{label}</label>}
       <div className="relative">
         <select
-          className="w-full px-4 py-2.5 text-sm text-white/75 outline-none transition-all duration-200 cursor-pointer appearance-none text-right pr-4 pl-10"
+          className="w-full px-4 py-2.5 text-sm text-white/75 outline-none transition-all duration-200 cursor-pointer appearance-none text-start ps-4 pe-10"
           style={{ 
             background: "rgba(255,255,255,0.04)", 
             border: "1px solid rgba(255,255,255,0.08)", 
@@ -67,7 +68,7 @@ function DarkSelect({ label, children, ...props }) {
         >
           {children}
         </select>
-        <div className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none text-white/40">
+        <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-white/40">
           <svg fill="currentColor" height="16" viewBox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg">
             <path d="M7 10l5 5 5-5z"/>
           </svg>
@@ -79,6 +80,7 @@ function DarkSelect({ label, children, ...props }) {
 
 export default function AdminSettings() {
   const { user, logout } = useAuth();
+  const { t } = useTranslation();
   const [users, setUsers] = useState([]);
   const [showUserModal, setShowUserModal] = useState(false);
   const [editingUser, setEditingUser] = useState(null);
@@ -90,19 +92,19 @@ export default function AdminSettings() {
   const handlePasswordChange = async (e) => {
     e.preventDefault();
     if (!passwordForm.currentPassword || !passwordForm.newPassword) {
-      return toast.error("يرجى ملء جميع الحقول");
+      return toast.error(t('admin.fillRequired'));
     }
     if (passwordForm.newPassword.length < 8) {
-      return toast.error("كلمة المرور الجديدة يجب أن تكون 8 أحرف على الأقل");
+      return toast.error(t('admin.passwordMinLength'));
     }
     
     setPasswordLoading(true);
     try {
       await api.auth.changePassword(passwordForm.currentPassword, passwordForm.newPassword);
-      toast.success("تم تغيير كلمة المرور بنجاح");
+      toast.success(t('admin.updateSuccess'));
       setPasswordForm({ currentPassword: "", newPassword: "" });
     } catch (error) {
-      toast.error(error.response?.data?.message || error.data?.message || error.message || "فشل تغيير كلمة المرور");
+      toast.error(error.response?.data?.message || error.data?.message || error.message || "Failed");
     } finally {
       setPasswordLoading(false);
     }
@@ -138,15 +140,15 @@ export default function AdminSettings() {
     try {
       if (editingUser) {
         await api.auth.updateUser(editingUser.id, userForm);
-        toast.success('تم تحديث المستخدم بنجاح');
+        toast.success(t('admin.updateSuccess'));
       } else {
         await api.auth.createUser(userForm);
-        toast.success('تم إنشاء المستخدم بنجاح');
+        toast.success(t('admin.addSuccess'));
       }
       setShowUserModal(false);
       loadUsers();
     } catch (error) {
-      const errMsg = error.data?.errors?.[0]?.msg || error.data?.message || error.message || 'فشل حفظ المستخدم';
+      const errMsg = error.data?.errors?.[0]?.msg || error.data?.message || error.message || 'Failed';
       toast.error(errMsg);
     } finally {
       setLoading(false);
@@ -154,31 +156,30 @@ export default function AdminSettings() {
   };
 
   const handleDeleteUser = async (id) => {
-    if (!confirm('هل أنت متأكد من حذف هذا المستخدم؟')) return;
+    if (!confirm(t('admin.confirmDeleteUser'))) return;
     try {
       await api.auth.deleteUser(id);
-      toast.success('تم حذف المستخدم بنجاح');
+      toast.success(t('admin.deletedSuccess'));
       loadUsers();
     } catch (error) {
-      toast.error(error.data?.message || 'فشل حذف المستخدم');
+      toast.error(error.data?.message || 'Failed');
     }
   };
 
   const roleConfig = {
-    admin: { label: "مدير", color: "#8b5cf6", bg: "rgba(139,92,246,0.12)", border: "rgba(139,92,246,0.2)" },
-    editor: { label: "محرر", color: "#3b82f6", bg: "rgba(59,130,246,0.12)", border: "rgba(59,130,246,0.2)" },
+    admin: { label: t('admin.roleAdmin'), color: "#8b5cf6", bg: "rgba(139,92,246,0.12)", border: "rgba(139,92,246,0.2)" },
+    editor: { label: t('admin.roleEditor'), color: "#3b82f6", bg: "rgba(59,130,246,0.12)", border: "rgba(59,130,246,0.2)" },
   };
 
   return (
     <div className="max-w-4xl space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold text-white tracking-tight">الإعدادات</h1>
-        <p className="text-sm text-white/35 mt-1 font-medium">إعدادات الحساب والنظام</p>
+        <h1 className="text-2xl font-extrabold text-white tracking-tight">{t('admin.settings')}</h1>
+        <p className="text-sm text-white/35 mt-1 font-medium">Account & System Settings</p>
       </div>
 
-      {/* Account Overview Card */}
       <PanelCard>
-        <PanelHeader icon={User} title="معلومات الحساب" sub="Account Info" />
+        <PanelHeader icon={User} title={t('admin.accountInfo')} sub="Account Info" />
         <div className="p-5">
           <div className="flex items-center gap-4 mb-5">
             <div>
@@ -190,16 +191,16 @@ export default function AdminSettings() {
                   background: roleConfig[user.role].bg,
                   border: `1px solid ${roleConfig[user.role].border}`
                 } : {}}>
-                {user?.role === "admin" ? "مدير" : "محرر"}
+                {user?.role === "admin" ? t('admin.roleAdmin') : t('admin.roleEditor')}
               </span>
             </div>
           </div>
 
           <div className="space-y-0" style={{ borderRadius: "12px", overflow: "hidden", border: "1px solid rgba(255,255,255,0.06)" }}>
             {[
-              { icon: User, label: "الاسم الكامل", value: user?.full_name },
-              { icon: Mail, label: "البريد الإلكتروني", value: user?.email, ltr: true },
-              { icon: Shield, label: "الدور", value: user?.role === "admin" ? "مدير النظام" : "محرر المحتوى" },
+              { icon: User, label: t('admin.fullName'), value: user?.full_name },
+              { icon: Mail, label: t('admin.email'), value: user?.email, ltr: true },
+              { icon: Shield, label: t('admin.role'), value: user?.role === "admin" ? t('admin.roleAdmin') : t('admin.roleEditor') },
             ].map((row, i) => (
               <div key={i} className="flex items-center gap-3 px-4 py-3"
                 style={{ borderBottom: i < 2 ? "1px solid rgba(255,255,255,0.04)" : "none", background: "rgba(255,255,255,0.01)" }}>
@@ -208,21 +209,20 @@ export default function AdminSettings() {
                   <row.icon className="w-3.5 h-3.5 text-white/30" />
                 </div>
                 <span className="text-xs text-white/30 font-medium w-32">{row.label}</span>
-                <span className="text-sm font-semibold text-white/70" dir={row.ltr ? "ltr" : "rtl"}>{row.value || "—"}</span>
+                <span className="text-sm font-semibold text-white/70" dir={row.ltr ? "ltr" : undefined}>{row.value || "—"}</span>
               </div>
             ))}
           </div>
         </div>
       </PanelCard>
 
-      {/* Change Password Card - Admin Only */}
       {user?.role === 'admin' && (
         <PanelCard>
-          <PanelHeader icon={Shield} title="تغيير كلمة المرور" sub="Change Password" />
+          <PanelHeader icon={Shield} title={t('admin.changePassword')} sub="Change Password" />
           <form onSubmit={handlePasswordChange} className="p-5 space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <DarkInput
-                label="كلمة المرور الحالية"
+                label={t('admin.currentPassword')}
                 type="password"
                 required
                 value={passwordForm.currentPassword}
@@ -231,7 +231,7 @@ export default function AdminSettings() {
                 dir="ltr"
               />
               <DarkInput
-                label="كلمة المرور الجديدة"
+                label={t('admin.newPassword')}
                 type="password"
                 required
                 value={passwordForm.newPassword}
@@ -247,26 +247,25 @@ export default function AdminSettings() {
                 className="px-5 py-2.5 text-white text-xs font-bold rounded-xl transition-all duration-200 hover:scale-[1.02] disabled:opacity-50"
                 style={{ background: "linear-gradient(135deg, #e87a10, #f5a040)", boxShadow: "0 4px 12px rgba(232,122,16,0.25)" }}
               >
-                {passwordLoading ? 'جاري التحديث...' : 'تحديث كلمة المرور'}
+                {passwordLoading ? t('admin.loading') : t('admin.save')}
               </button>
             </div>
           </form>
         </PanelCard>
       )}
 
-      {/* User Management - Admin Only */}
       {user?.role === 'admin' && (
         <PanelCard>
           <PanelHeader
             icon={Users}
-            title="إدارة المستخدمين"
+            title={t('admin.userManagement')}
             sub="Users Management"
             action={
               <button onClick={handleCreateUser}
                 className="flex items-center gap-2 px-4 py-2 text-white text-xs font-bold rounded-xl transition-all duration-200 hover:scale-[1.02]"
                 style={{ background: "linear-gradient(135deg, #e87a10, #f5a040)", boxShadow: "0 4px 12px rgba(232,122,16,0.25)" }}>
                 <Plus className="w-3.5 h-3.5" />
-                إضافة مستخدم
+                {t('admin.addUser')}
               </button>
             }
           />
@@ -313,9 +312,8 @@ export default function AdminSettings() {
         </PanelCard>
       )}
 
-      {/* Business Info */}
       <PanelCard>
-        <PanelHeader icon={Settings} title="معلومات النشاط التجاري" sub="Business Info" />
+        <PanelHeader icon={Settings} title={t('admin.businessInfo')} sub="Business Info" />
         <div className="p-4 space-y-1">
           {[
             { label: "WhatsApp", value: "+34 604 811 874" },
@@ -331,17 +329,15 @@ export default function AdminSettings() {
         </div>
       </PanelCard>
 
-      {/* Logout */}
       <button onClick={logout}
         className="flex items-center gap-2.5 px-6 py-3 rounded-2xl text-sm font-bold transition-all duration-200 hover:scale-[1.02]"
         style={{ border: "1px solid rgba(239,68,68,0.15)", color: "#f87171", background: "rgba(239,68,68,0.04)" }}
         onMouseEnter={e => { e.currentTarget.style.background = "#ef4444"; e.currentTarget.style.color = "white"; e.currentTarget.style.boxShadow = "0 4px 20px rgba(239,68,68,0.3)"; e.currentTarget.style.borderColor = "transparent"; }}
         onMouseLeave={e => { e.currentTarget.style.background = "rgba(239,68,68,0.04)"; e.currentTarget.style.color = "#f87171"; e.currentTarget.style.boxShadow = "none"; e.currentTarget.style.borderColor = "rgba(239,68,68,0.15)"; }}>
         <LogOut className="w-4 h-4" />
-        تسجيل الخروج
+        {t('admin.logout')}
       </button>
 
-      {/* User Modal */}
       {showUserModal && (
         <div className="fixed inset-0 flex items-center justify-center z-[100] p-4"
           style={{ background: "rgba(0,0,0,0.75)", backdropFilter: "blur(12px)" }}
@@ -354,13 +350,12 @@ export default function AdminSettings() {
               boxShadow: "0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(232,122,16,0.05) inset",
             }}>
 
-            {/* Ambient glow */}
             <div className="absolute top-0 right-0 left-0 h-32 pointer-events-none rounded-t-3xl"
               style={{ background: "radial-gradient(ellipse at 60% 0%, rgba(232,122,16,0.07), transparent)" }} />
 
             <div className="relative">
               <h2 className="text-lg font-extrabold text-white">
-                {editingUser ? 'تعديل مستخدم' : 'إضافة مستخدم جديد'}
+                {editingUser ? t('admin.editUser') : t('admin.addUser')}
               </h2>
               <p className="text-xs text-white/35 mt-0.5 font-medium">
                 {editingUser ? 'Edit User Account' : 'New User Account'}
@@ -369,15 +364,14 @@ export default function AdminSettings() {
 
             <div className="relative space-y-4">
               <DarkInput
-                label="الاسم الكامل"
+                label={t('admin.fullName')}
                 type="text"
                 value={userForm.full_name}
                 onChange={(e) => setUserForm({ ...userForm, full_name: e.target.value })}
-                dir="rtl"
-                placeholder="الاسم الكامل"
+                placeholder={t('admin.fullName')}
               />
               <DarkInput
-                label="البريد الإلكتروني"
+                label={t('admin.email')}
                 type="email"
                 value={userForm.email}
                 onChange={(e) => setUserForm({ ...userForm, email: e.target.value })}
@@ -385,7 +379,7 @@ export default function AdminSettings() {
                 placeholder="email@example.com"
               />
               <DarkInput
-                label={editingUser ? 'كلمة المرور الجديدة (اتركها فارغة للإبقاء على القديمة)' : 'كلمة المرور'}
+                label={editingUser ? 'New Password (leave empty to keep current)' : t('admin.newPassword')}
                 type="password"
                 value={userForm.password}
                 onChange={(e) => setUserForm({ ...userForm, password: e.target.value })}
@@ -393,12 +387,12 @@ export default function AdminSettings() {
                 placeholder="••••••••"
               />
               <DarkSelect
-                label="الدور"
+                label={t('admin.role')}
                 value={userForm.role}
                 onChange={(e) => setUserForm({ ...userForm, role: e.target.value })}
               >
-                <option value="editor" style={{ background: "#01111d", color: "rgba(255,255,255,0.8)" }}>محرر — مقالات وطلبات التواصل فقط</option>
-                <option value="admin" style={{ background: "#01111d", color: "rgba(255,255,255,0.8)" }}>مدير — صلاحيات كاملة</option>
+                <option value="editor" style={{ background: "#01111d", color: "rgba(255,255,255,0.8)" }}>{t('admin.roleEditorDesc')}</option>
+                <option value="admin" style={{ background: "#01111d", color: "rgba(255,255,255,0.8)" }}>{t('admin.roleAdminDesc')}</option>
               </DarkSelect>
             </div>
 
@@ -406,12 +400,12 @@ export default function AdminSettings() {
               <button onClick={handleSaveUser} disabled={loading}
                 className="flex-1 py-2.5 rounded-xl text-white text-sm font-bold transition-all duration-200 disabled:opacity-50 hover:scale-[1.01]"
                 style={{ background: "linear-gradient(135deg, #e87a10, #f5a040)", boxShadow: "0 4px 15px rgba(232,122,16,0.25)" }}>
-                {loading ? 'جاري الحفظ...' : 'حفظ'}
+                {loading ? t('admin.loading') : t('admin.save')}
               </button>
               <button onClick={() => setShowUserModal(false)}
                 className="flex-1 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 hover:bg-white/[0.06]"
                 style={{ border: "1px solid rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.5)" }}>
-                إلغاء
+                {t('admin.cancel')}
               </button>
             </div>
           </div>

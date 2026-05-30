@@ -3,14 +3,16 @@ import { api } from "@/api/apiClient";
 import { Link } from "react-router-dom";
 import { Mail, MessageSquare, Newspaper, TrendingUp, ChevronLeft, ArrowUpRight } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
+import { useTranslation } from "react-i18next";
 
 export function StatusBadge({ status }) {
+  const { t } = useTranslation();
   const map = {
-    new: { label: "جديد", color: "#3b82f6", bg: "rgba(59,130,246,0.1)", border: "rgba(59,130,246,0.2)" },
-    read: { label: "مقروء", color: "#f59e0b", bg: "rgba(245,158,11,0.1)", border: "rgba(245,158,11,0.2)" },
-    replied: { label: "تم الرد", color: "#10b981", bg: "rgba(16,185,129,0.1)", border: "rgba(16,185,129,0.2)" },
-    pending: { label: "قيد المتابعة", color: "#8b5cf6", bg: "rgba(139,92,246,0.1)", border: "rgba(139,92,246,0.2)" },
-    done: { label: "منتهي", color: "#10b981", bg: "rgba(16,185,129,0.1)", border: "rgba(16,185,129,0.2)" },
+    new: { label: t('admin.statusNew'), color: "#3b82f6", bg: "rgba(59,130,246,0.1)", border: "rgba(59,130,246,0.2)" },
+    read: { label: t('admin.statusRead'), color: "#f59e0b", bg: "rgba(245,158,11,0.1)", border: "rgba(245,158,11,0.2)" },
+    replied: { label: t('admin.statusReplied'), color: "#10b981", bg: "rgba(16,185,129,0.1)", border: "rgba(16,185,129,0.2)" },
+    pending: { label: t('admin.statusPending'), color: "#8b5cf6", bg: "rgba(139,92,246,0.1)", border: "rgba(139,92,246,0.2)" },
+    done: { label: t('admin.statusDone'), color: "#10b981", bg: "rgba(16,185,129,0.1)", border: "rgba(16,185,129,0.2)" },
   };
   const s = map[status] || map.new;
   return (
@@ -48,26 +50,26 @@ function AnimatedCounter({ value, loading }) {
 
 const cardDefs = [
   {
-    key: "submissions", label: "إجمالي الطلبات", sub: "Contact Submissions",
+    key: "submissions", labelKey: "admin.totalSubmissions", sub: "Contact Submissions",
     icon: Mail, color: "#3a7fad",
     gradient: "linear-gradient(135deg, rgba(58,127,173,0.15), rgba(58,127,173,0.05))",
     glow: "rgba(58,127,173,0.4)",
   },
   {
-    key: "newSubs", label: "طلبات جديدة", sub: "Require Attention",
+    key: "newSubs", labelKey: "admin.newSubmissions", sub: "Require Attention",
     icon: TrendingUp, color: "#e87a10",
     gradient: "linear-gradient(135deg, rgba(232,122,16,0.15), rgba(232,122,16,0.05))",
     glow: "rgba(232,122,16,0.4)",
   },
   {
-    key: "testimonials", label: "التقييمات", sub: "Client Reviews",
+    key: "testimonials", labelKey: "admin.testimonials", sub: "Client Reviews",
     icon: MessageSquare, color: "#10b981",
     gradient: "linear-gradient(135deg, rgba(16,185,129,0.15), rgba(16,185,129,0.05))",
     glow: "rgba(16,185,129,0.4)",
     adminOnly: true,
   },
   {
-    key: "articles", label: "مقالات منشورة", sub: "Published Articles",
+    key: "articles", labelKey: "admin.publishedArticles", sub: "Published Articles",
     icon: Newspaper, color: "#8b5cf6",
     gradient: "linear-gradient(135deg, rgba(139,92,246,0.15), rgba(139,92,246,0.05))",
     glow: "rgba(139,92,246,0.4)",
@@ -76,6 +78,9 @@ const cardDefs = [
 
 export default function Dashboard() {
   const { user } = useAuth();
+  const { t, i18n } = useTranslation();
+  const isRtl = i18n.language === 'ar';
+
   const [stats, setStats] = useState({ submissions: 0, newSubs: 0, testimonials: 0, articles: 0 });
   const [recentSubs, setRecentSubs] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -106,9 +111,9 @@ export default function Dashboard() {
   const visibleCards = cardDefs.filter(c => !c.adminOnly || user?.role === 'admin');
 
   const quickActions = [
-    { label: "مقال جديد", sub: "أضف خبراً أو تحديثاً", path: "/admin/articles", color: "#e87a10", icon: Newspaper },
-    { label: "طلبات التواصل", sub: "راجع الطلبات الجديدة", path: "/admin/submissions", color: "#3a7fad", icon: Mail },
-    ...(user?.role === 'admin' ? [{ label: "إضافة تقييم", sub: "أضف تقييم عميل", path: "/admin/testimonials", color: "#10b981", icon: MessageSquare }] : []),
+    { label: t('admin.newArticle'), sub: t('admin.addArticleDesc'), path: "/admin/articles", color: "#e87a10", icon: Newspaper },
+    { label: t('admin.submissions'), sub: t('admin.reviewSubmissionsDesc'), path: "/admin/submissions", color: "#3a7fad", icon: Mail },
+    ...(user?.role === 'admin' ? [{ label: t('admin.addTestimonial'), sub: t('admin.addTestimonialDesc'), path: "/admin/testimonials", color: "#10b981", icon: MessageSquare }] : []),
   ];
 
   return (
@@ -116,14 +121,14 @@ export default function Dashboard() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-white tracking-tight">لوحة التحكم</h1>
-          <p className="text-sm text-white/35 mt-1 font-medium">مرحباً، {user?.full_name || "Admin"} 👋</p>
+          <h1 className="text-2xl font-extrabold text-white tracking-tight">{t('admin.dashboard')}</h1>
+          <p className="text-sm text-white/35 mt-1 font-medium">{t('admin.welcome')} {user?.full_name || "Admin"} 👋</p>
         </div>
         <div className="flex items-center gap-2 px-4 py-2.5 rounded-2xl self-start sm:self-auto"
           style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.07)" }}>
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
           <span className="text-xs font-semibold text-white/50">
-            {new Date().toLocaleDateString("ar-SA", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}
+            {new Date().toLocaleDateString(isRtl ? "ar-SA" : "en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}
           </span>
         </div>
       </div>
@@ -155,7 +160,7 @@ export default function Dashboard() {
               <div className="text-3xl font-extrabold text-white leading-none mb-1.5">
                 <AnimatedCounter value={stats[c.key]} loading={loading} />
               </div>
-              <div className="text-xs font-bold text-white/75">{c.label}</div>
+              <div className="text-xs font-bold text-white/75">{t(c.labelKey)}</div>
               <div className="text-[10px] text-white/30 uppercase tracking-wider font-semibold mt-0.5">{c.sub}</div>
             </div>
           </div>
@@ -172,13 +177,13 @@ export default function Dashboard() {
           <div className="flex items-center justify-between px-6 py-4"
             style={{ borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
             <div>
-              <span className="text-sm font-bold text-white">آخر الطلبات المستلمة</span>
+              <span className="text-sm font-bold text-white">{t('admin.recentSubmissions')}</span>
               <div className="text-[10px] text-white/30 font-medium mt-0.5">Recent Submissions</div>
             </div>
             <Link to="/admin/submissions"
               className="flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-xl transition-all duration-200"
               style={{ color: "#e87a10", background: "rgba(232,122,16,0.08)", border: "1px solid rgba(232,122,16,0.15)" }}>
-              <span>عرض الكل</span>
+              <span>{t('admin.viewAll')}</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -209,7 +214,7 @@ export default function Dashboard() {
 
                 <div className="flex-1 min-w-0">
                   <div className="text-sm font-semibold text-white/85 truncate group-hover:text-white transition-colors">{s.name}</div>
-                  <div className="text-[11px] text-white/35 mt-0.5 font-medium">{s.service || "استشارة عامة"}</div>
+                  <div className="text-[11px] text-white/35 mt-0.5 font-medium">{s.service || t('admin.generalConsultation')}</div>
                 </div>
 
                 <div className="flex items-center gap-3 flex-shrink-0">
@@ -223,7 +228,7 @@ export default function Dashboard() {
                   style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.07)" }}>
                   <Mail className="w-6 h-6 text-white/20" />
                 </div>
-                <p className="text-sm text-white/30 font-semibold">لا توجد طلبات جديدة</p>
+                <p className="text-sm text-white/30 font-semibold">{t('admin.noNewSubmissions')}</p>
               </div>
             )}
           </div>
@@ -233,7 +238,7 @@ export default function Dashboard() {
         <div className="rounded-2xl p-5 space-y-5"
           style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)" }}>
           <div>
-            <h2 className="text-sm font-bold text-white">إجراءات سريعة</h2>
+            <h2 className="text-sm font-bold text-white">{t('admin.quickActions')}</h2>
             <p className="text-[11px] text-white/30 mt-0.5 font-medium">Quick Actions</p>
           </div>
 
@@ -256,19 +261,23 @@ export default function Dashboard() {
                   <div className="text-[10px] text-white/30 mt-0.5 font-medium">{a.sub}</div>
                 </div>
 
-                <ChevronLeft className="relative w-4 h-4 text-white/20 group-hover:text-white/50 transition-all duration-200 group-hover:-translate-x-0.5 mr-auto" />
+                <ChevronLeft className={`relative w-4 h-4 text-white/20 group-hover:text-white/50 transition-all duration-200 ${
+                  isRtl 
+                    ? "group-hover:-translate-x-0.5 mr-auto rotate-0" 
+                    : "group-hover:translate-x-0.5 ml-auto rotate-180"
+                }`} />
               </Link>
             ))}
           </div>
 
           {/* System info */}
           <div className="pt-3" style={{ borderTop: "1px solid rgba(255,255,255,0.05)" }}>
-            <div className="text-[9px] uppercase font-bold text-white/20 tracking-widest mb-3">معلومات النظام</div>
+            <div className="text-[9px] uppercase font-bold text-white/20 tracking-widest mb-3">{t('admin.systemInfo')}</div>
             <div className="space-y-2">
               {[
-                { label: "الحالة", value: "Online", color: "#10b981" },
-                { label: "الإجمالي", value: `${stats.submissions} طلب`, color: "#3a7fad" },
-                { label: "يحتاج اهتمام", value: `${stats.newSubs} جديد`, color: "#e87a10" },
+                { label: t('admin.status'), value: "Online", color: "#10b981" },
+                { label: t('admin.total'), value: `${stats.submissions} ${isRtl ? "طلب" : "submissions"}`, color: "#3a7fad" },
+                { label: t('admin.needsAttention'), value: `${stats.newSubs} ${isRtl ? "جديد" : "new"}`, color: "#e87a10" },
               ].map((row, i) => (
                 <div key={i} className="flex items-center justify-between">
                   <span className="text-[11px] text-white/35 font-medium">{row.label}</span>

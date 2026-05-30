@@ -3,12 +3,13 @@ import { api } from "@/api/apiClient";
 import { Trash2, Mail, Phone, Filter } from "lucide-react";
 import { toast } from "sonner";
 import { StatusBadge } from "./Dashboard";
+import { useTranslation } from "react-i18next";
 
 const FILTERS = [
-  { key: "all", label: "الكل" },
-  { key: "new", label: "جديد" },
-  { key: "read", label: "مقروء" },
-  { key: "replied", label: "تم الرد" },
+  { key: "all", labelKey: "admin.allFilter" },
+  { key: "new", labelKey: "admin.statusNew" },
+  { key: "read", labelKey: "admin.statusRead" },
+  { key: "replied", labelKey: "admin.statusReplied" },
 ];
 
 function PanelCard({ children, className = "" }) {
@@ -21,6 +22,7 @@ function PanelCard({ children, className = "" }) {
 }
 
 export default function Submissions() {
+  const { t, i18n } = useTranslation();
   const [list, setList] = useState([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState("all");
@@ -47,10 +49,10 @@ export default function Submissions() {
   };
 
   const del = async (id) => {
-    if (!confirm("حذف هذا الطلب؟")) return;
+    if (!confirm(t('admin.confirmDeleteSubmission'))) return;
     try {
       await api.submissions.delete(id);
-      toast.success("تم الحذف");
+      toast.success(t('admin.deletedSuccess'));
       load();
     } catch (error) {
       toast.error('Failed to delete submission');
@@ -66,13 +68,15 @@ export default function Submissions() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-extrabold text-white tracking-tight">طلبات التواصل</h1>
-          <p className="text-sm text-white/35 mt-1 font-medium">جميع الطلبات المرسلة عبر النموذج</p>
+          <h1 className="text-2xl font-extrabold text-white tracking-tight">{t('admin.submissions')}</h1>
+          <p className="text-sm text-white/35 mt-1 font-medium">{t('admin.reviewSubmissionsDesc')}</p>
         </div>
         <div className="flex items-center gap-2 px-4 py-2 rounded-xl"
           style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.07)" }}>
           <Filter className="w-3.5 h-3.5 text-white/30" />
-          <span className="text-xs font-bold text-white/50">{list.length} طلب</span>
+          <span className="text-xs font-bold text-white/50">
+            {list.length} {i18n.language === 'ar' ? 'طلب' : 'submissions'}
+          </span>
         </div>
       </div>
 
@@ -96,7 +100,7 @@ export default function Submissions() {
                 border: "1px solid rgba(255,255,255,0.08)",
                 color: "rgba(255,255,255,0.45)",
               }}>
-              {f.label}
+              {t(f.labelKey)}
               <span className={`text-[10px] font-extrabold px-1.5 py-0.5 rounded-md ${active ? "bg-white/20 text-white" : "bg-white/08 text-white/30"}`}
                 style={{ background: active ? "rgba(255,255,255,0.2)" : "rgba(255,255,255,0.08)" }}>
                 {count}
@@ -177,11 +181,11 @@ export default function Submissions() {
                   border: "1px solid rgba(255,255,255,0.10)",
                   color: "rgba(255,255,255,0.65)",
                 }}>
-                <option value="new">جديد</option>
-                <option value="read">مقروء</option>
-                <option value="replied">تم الرد</option>
-                <option value="pending">قيد المتابعة</option>
-                <option value="done">منتهي</option>
+                <option value="new">{t('admin.statusNew')}</option>
+                <option value="read">{t('admin.statusRead')}</option>
+                <option value="replied">{t('admin.statusReplied')}</option>
+                <option value="pending">{t('admin.statusPending')}</option>
+                <option value="done">{t('admin.statusDone')}</option>
               </select>
               <button onClick={() => del(s.id)}
                 className="p-2 rounded-lg transition-all duration-200 text-white/20 hover:text-red-400 opacity-0 group-hover:opacity-100"
@@ -197,7 +201,7 @@ export default function Submissions() {
               style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.07)" }}>
               <Mail className="w-6 h-6 text-white/20" />
             </div>
-            <p className="text-sm text-white/30 font-semibold">لا توجد طلبات</p>
+            <p className="text-sm text-white/30 font-semibold">{t('admin.noNewSubmissions')}</p>
           </div>
         )}
       </PanelCard>
