@@ -76,8 +76,11 @@ const apiRequest = async (endpoint, options = {}) => {
 
   const data = await response.json();
 
-  // Cache GET responses
-  if (options.method === 'GET' || !options.method) {
+  // Clear cache on mutations (POST, PUT, DELETE) to prevent stale data
+  if (options.method && options.method !== 'GET') {
+    cache.clear();
+  } else if (options.method === 'GET' || !options.method) {
+    // Cache GET responses
     cache.set(endpoint, { data, timestamp: Date.now() });
   }
 
