@@ -17,7 +17,7 @@ const resources = {
 
 // Custom language detector for URL path
 const pathLanguageDetector = {
-  name: 'path',
+  name: 'customPath',
   lookup() {
     const path = window.location.pathname;
     const match = path.match(/^\/(ar|en)/);
@@ -40,14 +40,14 @@ i18n
   .init({
     resources,
     fallbackLng: 'ar', // Default language if detection fails
-    debug: false,
+    debug: true,
     
     interpolation: {
       escapeValue: false // React already escapes values
     },
     
     detection: {
-      order: ['path', 'localStorage', 'navigator', 'htmlTag'],
+      order: ['customPath', 'localStorage', 'navigator', 'htmlTag'],
       lookupLocalStorage: 'i18nextLng',
       caches: ['localStorage'],
       excludeCacheFor: ['cimode']
