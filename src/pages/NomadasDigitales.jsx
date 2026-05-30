@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { memo, useMemo, useEffect } from "react";
+import { memo, useMemo } from "react";
 import ScrollReveal from "../components/ui/ScrollReveal";
 import SEO from "../components/SEO";
 import CTAStrip from "../components/home/CTAStrip";

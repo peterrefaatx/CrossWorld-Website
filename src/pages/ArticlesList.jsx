@@ -1,11 +1,11 @@
 import { useState, useMemo, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Search, Calendar, ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Home } from "lucide-react";
+import { Search, Calendar, ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Home, LayoutGrid, List, AlignJustify, ExternalLink } from "lucide-react";
 import SEO from "@/components/SEO";
 import { motion, AnimatePresence } from "framer-motion";
 import staticArticles from "@/data/articles";
-import { articles as apiArticles } from "@/api/apiClient";
+import { articles as apiArticles, rss } from "@/api/apiClient";
 import { Input } from "@/components/ui/input";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 
@@ -17,9 +17,12 @@ export default function ArticlesList() {
 
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
-  const articlesPerPage = 9;
+  const [viewMode, setViewMode] = useState("list");
+  const articlesPerPage = 15;
 
   const [articlesData, setArticlesData] = useState([]);
+  const [rssData, setRssData] = useState([]);
+  const [paraData, setParaData] = useState([]);
   const [loading, setLoading] = useState(true);
 
   // Scroll to top on mount
@@ -27,21 +30,44 @@ export default function ArticlesList() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
-  // Fetch articles from database API with static fallback
+  // Fetch local articles and Spain in Arabic / Para Inmigrantes RSS feeds in parallel on component mount
   useEffect(() => {
-    const loadArticles = async () => {
+    const loadAllData = async () => {
       try {
         setLoading(true);
-        const data = await apiArticles.getPublished();
-        setArticlesData(data);
+        const [articlesResult, rssResult, paraResult] = await Promise.allSettled([
+          apiArticles.getPublished(),
+          rss.getSpainInArabic(),
+          rss.getParaInmigrantes()
+        ]);
+
+        if (articlesResult.status === "fulfilled") {
+          setArticlesData(articlesResult.value);
+        } else {
+          console.warn("Failed to load articles from API, checking static data:", articlesResult.reason);
+          setArticlesData(staticArticles);
+        }
+
+        if (rssResult.status === "fulfilled") {
+          setRssData(rssResult.value.articles || []);
+        } else {
+          console.error("Failed to load RSS feed:", rssResult.reason);
+          setRssData([]);
+        }
+
+        if (paraResult.status === "fulfilled") {
+          setParaData(paraResult.value.articles || []);
+        } else {
+          console.error("Failed to load Para Inmigrantes feed:", paraResult.reason);
+          setParaData([]);
+        }
       } catch (err) {
-        console.warn("Failed to load articles from API, checking static data:", err);
-        setArticlesData(staticArticles);
+        console.error("Error loading data:", err);
       } finally {
         setLoading(false);
       }
     };
-    loadArticles();
+    loadAllData();
   }, []);
 
   // Reset page when search query changes
@@ -49,18 +75,23 @@ export default function ArticlesList() {
     setCurrentPage(1);
   }, [searchQuery]);
 
-  // 1. Sort & Filter Articles
+  // 1. Merge, Sort & Filter Articles
   const filteredArticles = useMemo(() => {
-    const sorted = [...articlesData].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+    const combined = [...articlesData, ...rssData, ...paraData];
+    const sorted = combined.sort((a, b) => {
+      const dateA = new Date(a.created_at || a.pubDate);
+      const dateB = new Date(b.created_at || b.pubDate);
+      return dateB - dateA;
+    });
     
     if (!searchQuery.trim()) return sorted;
 
     const query = searchQuery.toLowerCase().trim();
     return sorted.filter((article) => 
       article.title.toLowerCase().includes(query) || 
-      article.content.toLowerCase().includes(query)
+      (article.content || article.description || '').toLowerCase().includes(query)
     );
-  }, [searchQuery, articlesData]);
+  }, [searchQuery, articlesData, rssData, paraData]);
 
   // 2. Pagination calculation
   const totalPages = Math.ceil(filteredArticles.length / articlesPerPage);
@@ -76,6 +107,27 @@ export default function ArticlesList() {
       month: 'short',
       day: 'numeric',
     });
+
+  const isRssArticle = (article) => article.source === 'espanaenarabe.com';
+  const isParaArticle = (article) => article.source === 'parainmigrantes.info';
+  const isExternalArticle = (article) => isRssArticle(article) || isParaArticle(article);
+  const getArticleSourceBadge = (article) => {
+    if (isRssArticle(article)) return t('news.spainInArabic');
+    if (isParaArticle(article)) return t('news.paraInmigrantes');
+    return null;
+  };
+  const getArticleDate = (article) => article.created_at || article.pubDate;
+  const getArticleContent = (article) => article.content || article.description || '';
+  const getArticleImage = (article) => {
+    if (isParaArticle(article)) {
+      return "/images/123.svg";
+    }
+    if (isRssArticle(article) && article.image) {
+      const apiBaseUrl = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').replace(/\/$/, '');
+      return `${apiBaseUrl}/v1/rss/image-proxy?url=${encodeURIComponent(article.image)}`;
+    }
+    return article.image || "/images/sspp11.jpeg";
+  };
 
   // Smart Pagination helper (scales nicely to 100+ pages)
   const getPageNumbers = () => {
@@ -133,27 +185,78 @@ export default function ArticlesList() {
             </p>
           </div>
 
-          {/* Search Bar Container */}
-          <div className="max-w-lg mt-8 relative z-20">
-            <div className="relative">
-              <Search className={`absolute ${isRTL ? 'right-3' : 'left-3'} top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground`} />
-              <Input
-                type="text"
-                placeholder={t('news.searchPlaceholder')}
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className={`${isRTL ? 'pr-10 pl-4' : 'pl-10 pr-4'} w-full bg-card/60 backdrop-blur-md border-border/80 focus:border-accent`}
-              />
-              {searchQuery && (
+
+
+          {/* Search Bar & View Mode Switcher Container */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mt-8 relative z-20">
+            {/* Search Bar Container */}
+            <div className="w-full sm:max-w-md relative">
+              <div className="relative">
+                <Search className={`absolute ${isRTL ? 'right-3' : 'left-3'} top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground`} />
+                <Input
+                  type="text"
+                  placeholder={t('news.searchPlaceholder')}
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className={`${isRTL ? 'pr-10 pl-4' : 'pl-10 pr-4'} w-full bg-card/60 backdrop-blur-md border-border/80 focus:border-accent`}
+                />
+                {searchQuery && (
+                  <button
+                    onClick={() => setSearchQuery("")}
+                    className={`absolute ${isRTL ? 'left-3' : 'right-3'} top-1/2 -translate-y-1/2 text-xs text-muted-foreground hover:text-foreground transition-colors`}
+                  >
+                    ✕
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* View switcher container */}
+            <div className="flex items-center gap-3">
+              <span className="text-sm font-medium text-[#032c48] dark:text-white">
+                {t('news.viewMode')}:
+              </span>
+              <div className="flex items-center bg-card/65 backdrop-blur-md border border-border/80 rounded-xl p-1 shadow-md">
                 <button
-                  onClick={() => setSearchQuery("")}
-                  className={`absolute ${isRTL ? 'left-3' : 'right-3'} top-1/2 -translate-y-1/2 text-xs text-muted-foreground hover:text-foreground transition-colors`}
+                  onClick={() => setViewMode("grid")}
+                  className={`p-2 rounded-lg transition-all duration-200 ${
+                    viewMode === "grid"
+                      ? "bg-[#032c48] dark:bg-accent text-white shadow-md shadow-accent/10"
+                      : "text-muted-foreground hover:text-foreground hover:bg-card/90"
+                  }`}
+                  title={t('news.grid')}
+                  aria-label={t('news.grid')}
                 >
-                  ✕
+                  <LayoutGrid className="w-4 h-4" />
                 </button>
-              )}
+                <button
+                  onClick={() => setViewMode("list")}
+                  className={`p-2 rounded-lg transition-all duration-200 ${
+                    viewMode === "list"
+                      ? "bg-[#032c48] dark:bg-accent text-white shadow-md shadow-accent/10"
+                      : "text-muted-foreground hover:text-foreground hover:bg-card/90"
+                  }`}
+                  title={t('news.list')}
+                  aria-label={t('news.list')}
+                >
+                  <List className="w-4 h-4" />
+                </button>
+                <button
+                  onClick={() => setViewMode("compact")}
+                  className={`p-2 rounded-lg transition-all duration-200 ${
+                    viewMode === "compact"
+                      ? "bg-[#032c48] dark:bg-accent text-white shadow-md shadow-accent/10"
+                      : "text-muted-foreground hover:text-foreground hover:bg-card/90"
+                  }`}
+                  title={t('news.compact')}
+                  aria-label={t('news.compact')}
+                >
+                  <AlignJustify className="w-4 h-4" />
+                </button>
+              </div>
             </div>
           </div>
+
         </div>
       </section>
 
@@ -185,52 +288,278 @@ export default function ArticlesList() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.4 }}
             >
-              {/* Articles Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {paginatedArticles.map((article, i) => (
-                  <ScrollReveal key={article.id} delay={i * 0.05} className="h-full">
-                    <Link
-                      to={`/${currentLang}/article/${article.id}`}
-                      className="group flex flex-col rounded-2xl overflow-hidden glass-card luxury-border hover:-translate-y-1.5 hover:shadow-xl transition-all duration-300 h-full relative"
-                    >
-                      {/* Image container */}
-                      <div className="relative h-52 overflow-hidden flex-shrink-0">
-                        <img
-                          src={article.image}
-                          alt={article.title}
-                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                          loading="lazy"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-90" />
-                      </div>
 
-                      {/* Content box */}
-                      <div className={`flex flex-col flex-1 p-6 ${isRTL ? 'text-right' : 'text-left'}`}>
-                        <div className="flex items-center gap-1.5 text-muted-foreground dark:text-white/50 text-xs mb-3">
-                          <Calendar className="w-3.5 h-3.5" />
-                          <span>{formatDate(article.created_at)}</span>
-                        </div>
-                        
-                        <h3 className="font-heading text-lg font-bold text-foreground dark:text-white leading-snug mb-3 line-clamp-2 group-hover:text-accent transition-colors duration-200">
-                          {article.title}
-                        </h3>
-                        
-                        <p className="text-sm text-muted-foreground dark:text-white/70 leading-relaxed line-clamp-3 flex-1">
-                          {article.content.substring(0, 140) + "…"}
-                        </p>
+              {/* Grid Mode View */}
+              {viewMode === "grid" && (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                  {paginatedArticles.map((article, i) => (
+                    <ScrollReveal key={article.id || article.link} delay={i * 0.05} className="h-full">
+                      {isExternalArticle(article) ? (
+                        <a
+                          href={article.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group flex flex-col rounded-2xl overflow-hidden glass-card luxury-border hover:-translate-y-1.5 hover:shadow-xl transition-all duration-300 h-full relative"
+                        >
+                          {/* Image container */}
+                          <div className="relative h-52 overflow-hidden flex-shrink-0">
+                            <img
+                              src={getArticleImage(article)}
+                              alt={article.title}
+                              className={`w-full h-full transition-transform duration-500 group-hover:scale-105 ${
+                                getArticleImage(article).includes('123.svg')
+                                  ? "bg-white object-contain p-6"
+                                  : "object-cover"
+                              }`}
+                              loading="lazy"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-90" />
+                            {/* Source label */}
+                            <div className="absolute top-3 right-3 bg-accent/90 text-white text-xs font-bold px-2.5 py-1 rounded-full backdrop-blur-sm shadow-md">
+                              {getArticleSourceBadge(article)}
+                            </div>
+                          </div>
 
-                        <div className="mt-5 flex items-center gap-1.5 text-accent text-sm font-semibold border-t border-border/20 pt-4 w-full">
-                          {isRTL ? (
-                            <><ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" /> {t('news.readMore')}</>
-                          ) : (
-                            <>{t('news.readMore')} <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" /></>
-                          )}
-                        </div>
-                      </div>
-                    </Link>
-                  </ScrollReveal>
-                ))}
-              </div>
+                          {/* Content box */}
+                          <div className={`flex flex-col flex-1 p-6 ${isRTL ? 'text-right' : 'text-left'}`}>
+                            <div className="flex items-center gap-1.5 text-muted-foreground dark:text-white/50 text-xs mb-3">
+                              <Calendar className="w-3.5 h-3.5" />
+                              <span>{formatDate(getArticleDate(article))}</span>
+                            </div>
+                            
+                            <h3 className="font-heading text-lg font-bold text-foreground dark:text-white leading-snug mb-3 line-clamp-2 group-hover:text-accent transition-colors duration-200">
+                              {article.title}
+                            </h3>
+                            
+                            <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3 flex-1">
+                              {getArticleContent(article).substring(0, 140) + "…"}
+                            </p>
+
+                            <div className="mt-5 flex items-center gap-1.5 text-accent text-sm font-semibold border-t border-border/20 pt-4 w-full">
+                              <ExternalLink className="w-4 h-4" />
+                              {isRTL ? t('news.readMore') : t('news.readMore')}
+                            </div>
+                          </div>
+                        </a>
+                      ) : (
+                        <Link
+                          to={`/${currentLang}/article/${article.id}`}
+                          className="group flex flex-col rounded-2xl overflow-hidden glass-card luxury-border hover:-translate-y-1.5 hover:shadow-xl transition-all duration-300 h-full relative"
+                        >
+                          {/* Image container */}
+                          <div className="relative h-52 overflow-hidden flex-shrink-0">
+                            <img
+                              src={getArticleImage(article)}
+                              alt={article.title}
+                              className={`w-full h-full transition-transform duration-500 group-hover:scale-105 ${
+                                getArticleImage(article).includes('123.svg')
+                                  ? "bg-white object-contain p-6"
+                                  : "object-cover"
+                              }`}
+                              loading="lazy"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-90" />
+                          </div>
+
+                          {/* Content box */}
+                          <div className={`flex flex-col flex-1 p-6 ${isRTL ? 'text-right' : 'text-left'}`}>
+                            <div className="flex items-center gap-1.5 text-muted-foreground dark:text-white/50 text-xs mb-3">
+                              <Calendar className="w-3.5 h-3.5" />
+                              <span>{formatDate(getArticleDate(article))}</span>
+                            </div>
+                            
+                            <h3 className="font-heading text-lg font-bold text-foreground dark:text-white leading-snug mb-3 line-clamp-2 group-hover:text-accent transition-colors duration-200">
+                              {article.title}
+                            </h3>
+                            
+                            <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3 flex-1">
+                              {getArticleContent(article).substring(0, 140) + "…"}
+                            </p>
+
+                            <div className="mt-5 flex items-center gap-1.5 text-accent text-sm font-semibold border-t border-border/20 pt-4 w-full">
+                              {isRTL ? (
+                                <><ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" /> {t('news.readMore')}</>
+                              ) : (
+                                <>{t('news.readMore')} <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" /></>
+                              )}
+                            </div>
+                          </div>
+                        </Link>
+                      )}
+                    </ScrollReveal>
+                  ))}
+                </div>
+              )}
+
+              {/* List Mode View */}
+              {viewMode === "list" && (
+                <div className="glass-card luxury-border rounded-2xl overflow-hidden divide-y divide-border/20">
+                  {paginatedArticles.map((article, i) => (
+                    <ScrollReveal key={article.id || article.link} delay={i * 0.05}>
+                      {isExternalArticle(article) ? (
+                        <a
+                          href={article.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`group flex flex-col md:flex-row gap-6 p-6 hover:bg-card/45 transition-all duration-300 w-full relative ${isRTL ? 'text-right' : 'text-left'}`}
+                        >
+                          {/* Image container - Strict Fixed Size */}
+                          <div className="w-full md:w-60 h-48 md:h-40 rounded-xl overflow-hidden flex-shrink-0 shadow-md border border-border/10 relative">
+                            <img
+                              src={getArticleImage(article)}
+                              alt={article.title}
+                              className={`w-full h-full transition-transform duration-500 group-hover:scale-105 ${
+                                getArticleImage(article).includes('123.svg')
+                                  ? "bg-white object-contain p-4"
+                                  : "object-cover"
+                              }`}
+                              loading="lazy"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-40" />
+                            {/* Source label */}
+                            <div className="absolute top-3 right-3 bg-accent/90 text-white text-xs font-bold px-2.5 py-1 rounded-full backdrop-blur-sm shadow-md">
+                              {getArticleSourceBadge(article)}
+                            </div>
+                          </div>
+
+                          {/* Content box */}
+                          <div className="flex flex-col flex-1 min-w-0 justify-between py-1">
+                            <div>
+                              <div className="flex items-center gap-1.5 text-muted-foreground dark:text-white/40 text-xs mb-2">
+                                <Calendar className="w-3.5 h-3.5" />
+                                <span>{formatDate(getArticleDate(article))}</span>
+                              </div>
+                              
+                              <h3 className="font-heading text-lg sm:text-xl font-bold text-foreground dark:text-white leading-snug mb-3 group-hover:text-accent transition-colors duration-200">
+                                {article.title}
+                              </h3>
+                              
+                              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2 md:line-clamp-3 mb-4">
+                                {getArticleContent(article).substring(0, 180) + "…"}
+                              </p>
+                            </div>
+
+                            <div className="flex items-center gap-1.5 text-accent text-sm font-semibold pt-3 border-t border-border/10 w-full mt-auto">
+                              <ExternalLink className="w-4 h-4" />
+                              {isRTL ? t('news.readMore') : t('news.readMore')}
+                            </div>
+                          </div>
+                        </a>
+                      ) : (
+                        <Link
+                          to={`/${currentLang}/article/${article.id}`}
+                          className={`group flex flex-col md:flex-row gap-6 p-6 hover:bg-card/45 transition-all duration-300 w-full relative ${isRTL ? 'text-right' : 'text-left'}`}
+                        >
+                          {/* Image container - Strict Fixed Size */}
+                          <div className="w-full md:w-60 h-48 md:h-40 rounded-xl overflow-hidden flex-shrink-0 shadow-md border border-border/10 relative">
+                            <img
+                              src={getArticleImage(article)}
+                              alt={article.title}
+                              className={`w-full h-full transition-transform duration-500 group-hover:scale-105 ${
+                                getArticleImage(article).includes('123.svg')
+                                  ? "bg-white object-contain p-4"
+                                  : "object-cover"
+                              }`}
+                              loading="lazy"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-40" />
+                          </div>
+
+                          {/* Content box */}
+                          <div className="flex flex-col flex-1 min-w-0 justify-between py-1">
+                            <div>
+                              <div className="flex items-center gap-1.5 text-muted-foreground dark:text-white/40 text-xs mb-2">
+                                <Calendar className="w-3.5 h-3.5" />
+                                <span>{formatDate(getArticleDate(article))}</span>
+                              </div>
+                              
+                              <h3 className="font-heading text-lg sm:text-xl font-bold text-foreground dark:text-white leading-snug mb-3 group-hover:text-accent transition-colors duration-200">
+                                {article.title}
+                              </h3>
+                              
+                              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2 md:line-clamp-3 mb-4">
+                                {getArticleContent(article).substring(0, 180) + "…"}
+                              </p>
+                            </div>
+
+                            <div className="flex items-center gap-1.5 text-accent text-sm font-semibold pt-3 border-t border-border/10 w-full mt-auto">
+                              {isRTL ? (
+                                <><ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" /> {t('news.readMore')}</>
+                              ) : (
+                                <>{t('news.readMore')} <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" /></>
+                              )}
+                            </div>
+                          </div>
+                        </Link>
+                      )}
+                    </ScrollReveal>
+                  ))}
+                </div>
+              )}
+
+              {/* Compact Mode View */}
+              {viewMode === "compact" && (
+                <div className="glass-card luxury-border rounded-2xl overflow-hidden divide-y divide-border/20">
+                  {paginatedArticles.map((article, i) => (
+                    <ScrollReveal key={article.id || article.link} delay={i * 0.02} className="w-full">
+                      {isExternalArticle(article) ? (
+                        <a
+                          href={article.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`group flex flex-col sm:flex-row sm:items-center justify-between p-5 hover:bg-card/45 transition-all duration-300 w-full gap-4 ${isRTL ? 'text-right' : 'text-left'}`}
+                        >
+                          <div className="flex flex-col gap-1 flex-1">
+                            <div className="flex items-center gap-2">
+                              <h3 className="font-heading text-base sm:text-lg font-bold text-foreground dark:text-white leading-snug group-hover:text-accent transition-colors duration-200">
+                                {article.title}
+                              </h3>
+                              <span className="bg-accent/90 text-white text-xs font-bold px-2.5 py-0.5 rounded-full backdrop-blur-sm shadow-md">
+                                {getArticleSourceBadge(article)}
+                              </span>
+                            </div>
+                            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 line-clamp-1 max-w-3xl">
+                              {getArticleContent(article).substring(0, 120) + "…"}
+                            </p>
+                          </div>
+                          <div className={`flex items-center justify-between sm:justify-end gap-6 flex-shrink-0 ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
+                            <div className="flex items-center gap-1.5 text-muted-foreground dark:text-white/40 text-xs">
+                              <Calendar className="w-3.5 h-3.5" />
+                              <span>{formatDate(getArticleDate(article))}</span>
+                            </div>
+                            <div className="text-accent transition-transform duration-200">
+                              <ExternalLink className="w-4 h-4" />
+                            </div>
+                          </div>
+                        </a>
+                      ) : (
+                        <Link
+                          to={`/${currentLang}/article/${article.id}`}
+                          className={`group flex flex-col sm:flex-row sm:items-center justify-between p-5 hover:bg-card/45 transition-all duration-300 w-full gap-4 ${isRTL ? 'text-right' : 'text-left'}`}
+                        >
+                          <div className="flex flex-col gap-1 flex-1">
+                            <h3 className="font-heading text-base sm:text-lg font-bold text-foreground dark:text-white leading-snug group-hover:text-accent transition-colors duration-200">
+                              {article.title}
+                            </h3>
+                            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 line-clamp-1 max-w-3xl">
+                              {getArticleContent(article).substring(0, 120) + "…"}
+                            </p>
+                          </div>
+                          <div className={`flex items-center justify-between sm:justify-end gap-6 flex-shrink-0 ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
+                            <div className="flex items-center gap-1.5 text-muted-foreground dark:text-white/40 text-xs">
+                              <Calendar className="w-3.5 h-3.5" />
+                              <span>{formatDate(getArticleDate(article))}</span>
+                            </div>
+                            <div className={`text-accent transition-transform duration-200 ${isRTL ? 'group-hover:-translate-x-1.5' : 'group-hover:translate-x-1.5'}`}>
+                              {isRTL ? <ArrowLeft className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
+                            </div>
+                          </div>
+                        </Link>
+                      )}
+                    </ScrollReveal>
+                  ))}
+                </div>
+              )}
 
               {/* Pagination Controls */}
               {totalPages > 1 && (

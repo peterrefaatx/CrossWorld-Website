@@ -1,6 +1,5 @@
 import { Link, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { useEffect } from "react";
 import ScrollReveal from "../components/ui/ScrollReveal";
 import SEO from "../components/SEO";
 import CTAStrip from "../components/home/CTAStrip";

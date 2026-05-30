@@ -577,6 +577,26 @@ export const settings = {
 
 
 
+// RSS API
+
+export const rss = {
+
+  getSpainInArabic: async () => {
+
+    return apiRequest('/rss/spain-in-arabic');
+
+  },
+
+  getParaInmigrantes: async () => {
+
+    return apiRequest('/rss/parainmigrantes');
+
+  },
+
+};
+
+
+
 export const api = {
 
   auth,
@@ -590,6 +610,8 @@ export const api = {
   upload,
 
   settings,
+
+  rss,
 
 };
 

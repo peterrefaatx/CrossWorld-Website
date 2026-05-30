@@ -252,7 +252,7 @@ export default function Article() {
 
               <div className="prose prose-lg max-w-none">
 
-                <div className="text-base lg:text-lg text-foreground leading-relaxed whitespace-pre-wrap font-heading">
+                <div className="text-base lg:text-lg text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-wrap font-sans">
 
                   {renderContentWithLinks(article.content)}
 

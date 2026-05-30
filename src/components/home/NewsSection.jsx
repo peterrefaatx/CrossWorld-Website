@@ -1,48 +1,76 @@
 import { memo, useMemo, useState, useEffect } from "react";
-import { articles } from "@/api/apiClient";
+import { articles, rss } from "@/api/apiClient";
 import staticArticles from "@/data/articles";
 import { useTranslation } from 'react-i18next';
 import { Link } from "react-router-dom";
 import { AnimatedH2 } from "@/components/ui/animated-title";
 import { ArrowLeft, ArrowRight, Calendar } from "lucide-react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
-import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from "@/components/ui/carousel";
-
 function NewsSection() {
   const { t, i18n } = useTranslation();
   const currentLang = i18n.language || 'ar';
   const isRTL = currentLang === 'ar';
   const [articlesData, setArticlesData] = useState([]);
+  const [rssData, setRssData] = useState([]);
+  const [paraData, setParaData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    const loadArticles = async () => {
+    const loadAllData = async () => {
       try {
         setLoading(true);
-        const data = await articles.getPublished();
-        setArticlesData(data);
+        const [articlesResult, rssResult, paraResult] = await Promise.allSettled([
+          articles.getPublished(),
+          rss.getSpainInArabic(),
+          rss.getParaInmigrantes()
+        ]);
+
+        if (articlesResult.status === "fulfilled") {
+          setArticlesData(articlesResult.value);
+        } else {
+          console.warn('Failed to load articles from API, falling back to static data:', articlesResult.reason);
+          setArticlesData(staticArticles);
+        }
+
+        if (rssResult.status === "fulfilled") {
+          setRssData(rssResult.value.articles || []);
+        } else {
+          console.error('Failed to load RSS feed:', rssResult.reason);
+          setRssData([]);
+        }
+
+        if (paraResult.status === "fulfilled") {
+          setParaData(paraResult.value.articles || []);
+        } else {
+          console.error('Failed to load Para Inmigrantes feed:', paraResult.reason);
+          setParaData([]);
+        }
         setError(null);
       } catch (err) {
-        console.warn('Failed to load articles from API, falling back to static data:', err);
+        console.error('Error loading data for homepage news:', err);
         setArticlesData(staticArticles);
-        setError(null);
+        setRssData([]);
+        setParaData([]);
       } finally {
         setLoading(false);
       }
     };
 
-    loadArticles();
+    loadAllData();
   }, []);
 
-  const sortedArticles = useMemo(() =>
-    [...articlesData]
-      .sort((a, b) => new Date(b.created_at) - new Date(a.created_at)),
-    [articlesData]
-  );
+  const sortedArticles = useMemo(() => {
+    const combined = [...articlesData, ...rssData, ...paraData];
+    return combined.sort((a, b) => {
+      const dateA = new Date(a.created_at || a.pubDate);
+      const dateB = new Date(b.created_at || b.pubDate);
+      return dateB - dateA;
+    });
+  }, [articlesData, rssData, paraData]);
 
   const featuredArticle = sortedArticles[0];
-  const carouselArticles = useMemo(() => sortedArticles.slice(1, 11), [sortedArticles]);
+  const gridArticles = useMemo(() => sortedArticles.slice(1, 7), [sortedArticles]);
 
   const formatDate = (date) =>
     new Date(date).toLocaleDateString(isRTL ? 'ar-EG' : 'en-GB', {
@@ -50,6 +78,26 @@ function NewsSection() {
       month: 'short',
       day: 'numeric',
     });
+
+  const isRssArticle = (article) => article.source === 'espanaenarabe.com';
+  const isParaArticle = (article) => article.source === 'parainmigrantes.info';
+  const isExternalArticle = (article) => isRssArticle(article) || isParaArticle(article);
+  const getArticleSourceBadge = (article) => {
+    if (isRssArticle(article)) return t('news.spainInArabic');
+    if (isParaArticle(article)) return t('news.paraInmigrantes');
+    return null;
+  };
+  const getArticleImage = (article) => {
+    if (isParaArticle(article)) {
+      return "/images/123.svg";
+    }
+    if (isRssArticle(article) && article.image) {
+      const apiBaseUrl = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').replace(/\/$/, '');
+      return `${apiBaseUrl}/v1/rss/image-proxy?url=${encodeURIComponent(article.image)}`;
+    }
+    return article.image || "/images/sspp11.jpeg";
+  };
+  const getArticleContent = (article) => article.content || article.description || '';
 
   return (
     <div
@@ -88,86 +136,181 @@ function NewsSection() {
             {/* Featured full-width card for the latest article */}
             {featuredArticle && (
               <ScrollReveal delay={0.1}>
-                <Link
-                  to={`/${currentLang}/article/${featuredArticle.id}`}
-                  className="group relative block w-full h-[350px] md:h-[450px] rounded-3xl overflow-hidden glass-card luxury-border mb-12 md:hover:shadow-2xl transition-all duration-300"
-                >
-                  <img
-                    src={featuredArticle.image}
-                    alt={featuredArticle.title}
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 md:group-hover:scale-105"
-                    loading="eager"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
+                {isExternalArticle(featuredArticle) ? (
+                  <a
+                    href={featuredArticle.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group relative block w-full h-[350px] md:h-[450px] rounded-3xl overflow-hidden glass-card luxury-border mb-12 md:hover:shadow-2xl transition-all duration-300"
+                  >
+                    <img
+                      src={getArticleImage(featuredArticle)}
+                      alt={featuredArticle.title}
+                      className={`absolute inset-0 w-full h-full transition-transform duration-500 md:group-hover:scale-105 ${
+                        getArticleImage(featuredArticle).includes('123.svg')
+                          ? "bg-white object-contain p-8"
+                          : "object-cover"
+                      }`}
+                      loading="eager"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
 
-                  {/* Featured label */}
-                  <div className={`absolute top-4 ${isRTL ? 'right-4' : 'left-4'}`}>
-                    <span className="bg-accent text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
-                      {isRTL ? 'أحدث الأخبار' : 'Latest News'}
-                    </span>
-                  </div>
-
-                  <div className={`absolute bottom-0 inset-x-0 p-6 md:p-8 text-white ${isRTL ? 'text-right' : 'text-left'}`}>
-                    <div className="flex items-center gap-2 text-white/60 text-sm mb-3">
-                      <Calendar className="w-3.5 h-3.5" />
-                      {formatDate(featuredArticle.created_at)}
+                    {/* Featured labels */}
+                    <div className={`absolute top-4 ${isRTL ? 'right-4' : 'left-4'} flex items-center gap-2 font-bold`}>
+                      <span className="bg-accent text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
+                        {isRTL ? 'أحدث الأخبار' : 'Latest News'}
+                      </span>
+                      <span className="bg-accent/90 text-white text-xs font-bold px-3 py-1 rounded-full backdrop-blur-sm shadow-md">
+                        {getArticleSourceBadge(featuredArticle)}
+                      </span>
                     </div>
-                    <h3 className="font-heading text-xl md:text-2xl lg:text-3xl font-bold mb-3 leading-snug line-clamp-2">
-                      {featuredArticle.title}
-                    </h3>
-                    <p className="text-white/80 text-sm md:text-base line-clamp-2 mb-4 max-w-2xl leading-relaxed">
-                      {featuredArticle.content.substring(0, 180) + "…"}
-                    </p>
-                    <span className="inline-flex items-center gap-2 text-accent text-sm font-semibold group-hover:gap-3 transition-all duration-200">
-                      {isRTL ? (
-                        <><ArrowLeft className="w-4 h-4" /> {t('services.readMore')}</>
-                      ) : (
-                        <>{t('services.readMore')} <ArrowRight className="w-4 h-4" /></>
-                      )}
-                    </span>
-                  </div>
-                </Link>
+
+                    <div className={`absolute bottom-0 inset-x-0 p-6 md:p-8 text-white ${isRTL ? 'text-right' : 'text-left'}`}>
+                      <div className="flex items-center gap-2 text-white/60 text-sm mb-3">
+                        <Calendar className="w-3.5 h-3.5" />
+                        {formatDate(featuredArticle.pubDate || featuredArticle.created_at)}
+                      </div>
+                      <h3 className="font-heading text-xl md:text-2xl lg:text-3xl font-bold mb-3 leading-snug line-clamp-2">
+                        {featuredArticle.title}
+                      </h3>
+                      <p className="text-white/80 text-sm md:text-base line-clamp-2 mb-4 max-w-2xl leading-relaxed">
+                        {getArticleContent(featuredArticle).substring(0, 180) + "…"}
+                      </p>
+                      <span className="inline-flex items-center gap-2 text-accent text-sm font-semibold group-hover:gap-3 transition-all duration-200">
+                        {isRTL ? (
+                          <><ArrowLeft className="w-4 h-4" /> {t('services.readMore')}</>
+                        ) : (
+                          <>{t('services.readMore')} <ArrowRight className="w-4 h-4" /></>
+                        )}
+                      </span>
+                    </div>
+                  </a>
+                ) : (
+                  <Link
+                    to={`/${currentLang}/article/${featuredArticle.id}`}
+                    className="group relative block w-full h-[350px] md:h-[450px] rounded-3xl overflow-hidden glass-card luxury-border mb-12 md:hover:shadow-2xl transition-all duration-300"
+                  >
+                    <img
+                      src={getArticleImage(featuredArticle)}
+                      alt={featuredArticle.title}
+                      className={`absolute inset-0 w-full h-full transition-transform duration-500 md:group-hover:scale-105 ${
+                        getArticleImage(featuredArticle).includes('123.svg')
+                          ? "bg-white object-contain p-8"
+                          : "object-cover"
+                      }`}
+                      loading="eager"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
+
+                    {/* Featured label */}
+                    <div className={`absolute top-4 ${isRTL ? 'right-4' : 'left-4'}`}>
+                      <span className="bg-accent text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
+                        {isRTL ? 'أحدث الأخبار' : 'Latest News'}
+                      </span>
+                    </div>
+
+                    <div className={`absolute bottom-0 inset-x-0 p-6 md:p-8 text-white ${isRTL ? 'text-right' : 'text-left'}`}>
+                      <div className="flex items-center gap-2 text-white/60 text-sm mb-3">
+                        <Calendar className="w-3.5 h-3.5" />
+                        {formatDate(featuredArticle.created_at)}
+                      </div>
+                      <h3 className="font-heading text-xl md:text-2xl lg:text-3xl font-bold mb-3 leading-snug line-clamp-2">
+                        {featuredArticle.title}
+                      </h3>
+                      <p className="text-white/80 text-sm md:text-base line-clamp-2 mb-4 max-w-2xl leading-relaxed">
+                        {getArticleContent(featuredArticle).substring(0, 180) + "…"}
+                      </p>
+                      <span className="inline-flex items-center gap-2 text-accent text-sm font-semibold group-hover:gap-3 transition-all duration-200">
+                        {isRTL ? (
+                          <><ArrowLeft className="w-4 h-4" /> {t('services.readMore')}</>
+                        ) : (
+                          <>{t('services.readMore')} <ArrowRight className="w-4 h-4" /></>
+                        )}
+                      </span>
+                    </div>
+                  </Link>
+                )}
               </ScrollReveal>
             )}
 
-            {/* Carousel for next articles */}
-            {carouselArticles.length > 0 && (
+            {/* Grid for next articles (merged native & RSS) */}
+            {gridArticles.length > 0 && (
               <ScrollReveal delay={0.2}>
-                <Carousel
-                  key={currentLang}
-                  opts={{
-                    direction: isRTL ? 'rtl' : 'ltr',
-                    align: 'start',
-                    loop: carouselArticles.length > 3,
-                  }}
-                  className="w-full"
-                >
-                  <CarouselContent className="-ml-4">
-                    {carouselArticles.map((article) => (
-                      <CarouselItem key={article.id} className="pl-4 basis-[96%] sm:basis-1/2 lg:basis-1/3">
-                        <Link
-                          to={`/${currentLang}/article/${article.id}`}
-                          className="group flex flex-col rounded-2xl overflow-hidden glass-card luxury-border md:hover:-translate-y-1 md:hover:shadow-xl transition-all duration-300 h-full"
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                  {gridArticles.map((article) => (
+                    <div key={article.link || article.id} className="h-full">
+                      {isExternalArticle(article) ? (
+                        <a
+                          href={article.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group flex flex-col rounded-2xl overflow-hidden glass-card luxury-border hover:-translate-y-1.5 hover:shadow-xl transition-all duration-300 h-full relative"
                         >
                           <div className="relative h-48 overflow-hidden flex-shrink-0">
                             <img
-                              src={article.image}
+                              src={getArticleImage(article)}
                               alt={article.title}
-                              className="w-full h-full object-cover transition-transform duration-300 md:group-hover:scale-105"
+                              className={`w-full h-full transition-transform duration-500 group-hover:scale-105 ${
+                                getArticleImage(article).includes('123.svg')
+                                  ? "bg-white object-contain p-6"
+                                  : "object-cover"
+                              }`}
+                              loading="lazy"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                            {/* Source Badge */}
+                            <div className="absolute top-3 right-3 bg-accent/90 text-white text-xs font-bold px-2.5 py-0.5 rounded-full backdrop-blur-sm shadow-md">
+                              {getArticleSourceBadge(article)}
+                            </div>
+                          </div>
+                          <div className={`flex flex-col flex-1 p-5 ${isRTL ? 'text-right' : 'text-left'}`}>
+                            <div className="flex items-center gap-1.5 text-muted-foreground dark:text-white/50 text-xs mb-3">
+                              <Calendar className="w-3 h-3" />
+                              {formatDate(article.pubDate || article.created_at)}
+                            </div>
+                            <h3 className="font-heading text-lg font-bold text-foreground dark:text-white leading-snug mb-2 line-clamp-2 group-hover:text-accent transition-colors duration-200">
+                              {article.title}
+                            </h3>
+                            <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3 flex-1">
+                              {getArticleContent(article).substring(0, 130) + "…"}
+                            </p>
+                            <div className="mt-4 flex items-center gap-1.5 text-accent text-sm font-semibold">
+                              {isRTL ? (
+                                <><ArrowLeft className="w-4 h-4" /> {t('services.readMore')}</>
+                              ) : (
+                                <>{t('services.readMore')} <ArrowRight className="w-4 h-4" /></>
+                              )}
+                            </div>
+                          </div>
+                        </a>
+                      ) : (
+                        <Link
+                          to={`/${currentLang}/article/${article.id}`}
+                          className="group flex flex-col rounded-2xl overflow-hidden glass-card luxury-border hover:-translate-y-1.5 hover:shadow-xl transition-all duration-300 h-full"
+                        >
+                          <div className="relative h-48 overflow-hidden flex-shrink-0">
+                            <img
+                              src={getArticleImage(article)}
+                              alt={article.title}
+                              className={`w-full h-full transition-transform duration-500 group-hover:scale-105 ${
+                                getArticleImage(article).includes('123.svg')
+                                  ? "bg-white object-contain p-6"
+                                  : "object-cover"
+                              }`}
                               loading="lazy"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
                           </div>
                           <div className={`flex flex-col flex-1 p-5 ${isRTL ? 'text-right' : 'text-left'}`}>
                             <div className="flex items-center gap-1.5 text-muted-foreground dark:text-white/50 text-xs mb-3">
-                              <Calendar className="w-3 h-3" />
+                              <Calendar className="w-3.5 h-3.5" />
                               {formatDate(article.created_at)}
                             </div>
                             <h3 className="font-heading text-lg font-bold text-foreground dark:text-white leading-snug mb-2 line-clamp-2 group-hover:text-accent transition-colors duration-200">
                               {article.title}
                             </h3>
                             <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3 flex-1">
-                              {article.content.substring(0, 130) + "…"}
+                              {getArticleContent(article).substring(0, 130) + "…"}
                             </p>
                             <div className="mt-4 flex items-center gap-1.5 text-accent text-sm font-semibold">
                               {isRTL ? (
@@ -178,14 +321,10 @@ function NewsSection() {
                             </div>
                           </div>
                         </Link>
-                      </CarouselItem>
-                    ))}
-                  </CarouselContent>
-                  <div className="flex justify-center gap-3.5 mt-8">
-                    <CarouselPrevious className="static translate-y-0 h-10 w-10 rounded-xl bg-white dark:bg-white/5 text-slate-800 dark:text-white border border-slate-200 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/10 hover:text-accent dark:hover:text-accent hover:border-accent/30 dark:hover:border-accent/30 transition-all duration-200 disabled:opacity-20" />
-                    <CarouselNext className="static translate-y-0 h-10 w-10 rounded-xl bg-white dark:bg-white/5 text-slate-800 dark:text-white border border-slate-200 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/10 hover:text-accent dark:hover:text-accent hover:border-accent/30 dark:hover:border-accent/30 transition-all duration-200 disabled:opacity-20" />
-                  </div>
-                </Carousel>
+                      )}
+                    </div>
+                  ))}
+                </div>
               </ScrollReveal>
             )}
 

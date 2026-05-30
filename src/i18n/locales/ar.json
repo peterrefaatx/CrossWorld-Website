@@ -55,7 +55,17 @@
     "noResults": "لم يتم العثور على أي أخبار تطابق بحثك.",
     "allNews": "جميع الأخبار والمستجدات",
     "backToHome": "العودة للرئيسية",
-    "readMore": "اقرأ المزيد"
+    "readMore": "اقرأ المزيد",
+    "showingArticles": "عرض {{count}} خبر",
+    "viewMode": "طريقة العرض",
+    "grid": "عرض شبكي",
+    "list": "عرض قائمة",
+    "compact": "عرض مختصر",
+    "ourNews": "أخبارنا",
+    "spainInArabic": "إسبانيا بالعربي",
+    "paraInmigrantes": "parainmigrantes",
+    "source": "المصدر",
+    "loadingFeed": "جاري تحميل الأخبار..."
   },
   "process": {
     "title": "العملية خطوة بخطوة",

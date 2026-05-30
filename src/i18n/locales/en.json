@@ -55,7 +55,17 @@
     "noResults": "No articles found matching your search.",
     "allNews": "All News & Updates",
     "backToHome": "Back to Home",
-    "readMore": "Read More"
+    "readMore": "Read More",
+    "showingArticles": "Showing {{count}} articles",
+    "viewMode": "View Mode",
+    "grid": "Grid View",
+    "list": "List View",
+    "compact": "Compact View",
+    "ourNews": "Our Articles",
+    "spainInArabic": "Spain in Arabic",
+    "paraInmigrantes": "parainmigrantes",
+    "source": "Source",
+    "loadingFeed": "Loading feed..."
   },
   "process": {
     "title": "Step-by-Step Process",

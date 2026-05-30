@@ -19,6 +19,7 @@ import submissionRoutes from './routes/submissions.js';
 import uploadRoutes from './routes/upload.js';
 import settingsRoutes from './routes/settings.js';
 import migrateRoutes from './routes/migrate.js';
+import rssRoutes from './routes/rss.js';
 
 dotenv.config();
 
@@ -59,6 +60,7 @@ publishTestimonialsJson();
 
 // Security middleware - MUST be first
 app.use(helmet({
+  crossOriginResourcePolicy: { policy: 'cross-origin' },
   contentSecurityPolicy: {
     directives: {
       defaultSrc: ["'self'"],
@@ -198,6 +200,7 @@ app.use('/api/v1/submissions', submissionRoutes);
 app.use('/api/v1/upload', uploadRoutes);
 app.use('/api/v1/settings', settingsRoutes);
 app.use('/api/v1/migrate', migrateRoutes);
+app.use('/api/v1/rss', rssRoutes);
 
 // Health check (v1)
 app.get('/api/v1/health', async (req, res) => {
@@ -225,6 +228,7 @@ app.use('/api/submissions', (req, res) => res.redirect(308, `/api/v1/submissions
 app.use('/api/upload', (req, res) => res.redirect(308, `/api/v1/upload${req.url}`));
 app.use('/api/settings', (req, res) => res.redirect(308, `/api/v1/settings${req.url}`));
 app.use('/api/migrate', (req, res) => res.redirect(308, `/api/v1/migrate${req.url}`));
+app.use('/api/rss', (req, res) => res.redirect(308, `/api/v1/rss${req.url}`));
 app.get('/api/health', (req, res) => res.redirect(308, '/api/v1/health'));
 
 // 404 handler - must be after all routes

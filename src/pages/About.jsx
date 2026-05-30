@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { memo, useEffect } from "react";
+import { memo } from "react";
 import ScrollReveal from "../components/ui/ScrollReveal";
 import { CheckCircle } from "lucide-react";
 import { useTranslation } from 'react-i18next';
