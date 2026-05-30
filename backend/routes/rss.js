@@ -199,7 +199,12 @@ router.get('/parainmigrantes', async (req, res) => {
       return res.json(cachePara.data);
     }
     
-    const feed = await parser.parseURL('https://www.parainmigrantes.info/feed/');
+    const feedRes = await fetch('https://www.parainmigrantes.info/feed/');
+    if (!feedRes.ok) {
+      throw new Error(`WordPress feed returned status: ${feedRes.status}`);
+    }
+    const feedXml = await feedRes.text();
+    const feed = await parser.parseString(feedXml);
     
     const articles = feed.items.map(item => {
       // Find thumbnail image URL
