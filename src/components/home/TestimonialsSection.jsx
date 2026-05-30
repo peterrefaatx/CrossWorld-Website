@@ -1,40 +1,38 @@
 import { motion } from "motion/react";
-
 import { AnimatedH2 } from "@/components/ui/animated-title";
-
 import { TestimonialsColumn } from "@/components/ui/testimonials-columns";
-
-import testimonials from "@/data/testimonials";
-
-import { memo, useMemo } from "react";
-
+import staticTestimonials from "@/data/testimonials";
+import { testimonials as apiTestimonials } from "@/api/apiClient";
+import { memo, useMemo, useState, useEffect } from "react";
 import { useTranslation } from 'react-i18next';
 
-
-
 function TestimonialsSection() {
-
   const { t } = useTranslation();
+  const [testimonialsData, setTestimonialsData] = useState(staticTestimonials);
 
-  
-
-  // Memoize column splits to prevent recalculation
-
-  const columns = useMemo(() => {
-
-    const third = Math.ceil(testimonials.length / 3);
-
-    return {
-
-      first: testimonials.slice(0, third),
-
-      second: testimonials.slice(third, third * 2),
-
-      third: testimonials.slice(third * 2)
-
+  useEffect(() => {
+    const loadTestimonials = async () => {
+      try {
+        const data = await apiTestimonials.getPublished();
+        if (data && data.length > 0) {
+          setTestimonialsData(data);
+        }
+      } catch (err) {
+        console.warn('Failed to load testimonials from CDN, using static data:', err);
+      }
     };
-
+    loadTestimonials();
   }, []);
+
+  // Memoize column splits to prevent recalculation when testimonialsData changes
+  const columns = useMemo(() => {
+    const third = Math.ceil(testimonialsData.length / 3);
+    return {
+      first: testimonialsData.slice(0, third),
+      second: testimonialsData.slice(third, third * 2),
+      third: testimonialsData.slice(third * 2)
+    };
+  }, [testimonialsData]);
 
 
 

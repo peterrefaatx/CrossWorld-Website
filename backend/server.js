@@ -11,7 +11,7 @@ import logger from './config/logger.js';
 import connectDB from './config/database.js';
 import { setMongoDBStatus } from './db/database.js';
 import { createDefaultAdmin } from './scripts/initDefaultUser.js';
-import { publishArticlesJson } from './utils/publishStatic.js';
+import { publishArticlesJson, publishTestimonialsJson } from './utils/publishStatic.js';
 import authRoutes from './routes/auth.js';
 import articleRoutes from './routes/articles.js';
 import testimonialRoutes from './routes/testimonials.js';
@@ -53,8 +53,9 @@ setMongoDBStatus(mongoConnected);
 if (mongoConnected) {
   await createDefaultAdmin();
 }
-// Generate and upload articles.json on startup (fire-and-forget so it doesn't delay listening)
+// Generate and upload articles.json & testimonials.json on startup (fire-and-forget so it doesn't delay listening)
 publishArticlesJson();
+publishTestimonialsJson();
 
 // Security middleware - MUST be first
 app.use(helmet({

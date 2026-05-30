@@ -289,6 +289,19 @@ const getArticlesJson = async () => {
   return response.json();
 };
 
+// Helper to fetch the static testimonials JSON file
+const getTestimonialsJson = async () => {
+  const jsonUrl = import.meta.env.VITE_TESTIMONIALS_JSON_URL || 
+    (API_URL ? `${API_URL.replace('/api', '')}/uploads/testimonials.json` : '/uploads/testimonials.json');
+  
+  const urlWithCacheBuster = `${jsonUrl}?t=${Date.now()}`;
+  const response = await fetch(urlWithCacheBuster);
+  if (!response.ok) {
+    throw new Error(`Failed to fetch testimonials JSON: ${response.statusText}`);
+  }
+  return response.json();
+};
+
 // Articles API
 export const articles = {
 
@@ -364,9 +377,17 @@ export const articles = {
 
 
 
-// Testimonials API - Kept for admin panel only
-
+// Testimonials API
 export const testimonials = {
+
+  getPublished: async () => {
+    try {
+      return await getTestimonialsJson();
+    } catch (error) {
+      console.warn('Failed to fetch testimonials from static JSON, falling back to live API:', error);
+      return apiRequest('/testimonials');
+    }
+  },
 
   getAllAdmin: async () => {
 

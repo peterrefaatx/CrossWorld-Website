@@ -1,6 +1,7 @@
 import express from 'express';
 import { database } from '../db/database.js';
 import { authenticateToken } from '../middleware/auth.js';
+import { publishTestimonialsJson } from '../utils/publishStatic.js';
 
 const router = express.Router();
 
@@ -28,6 +29,7 @@ router.get('/admin', authenticateToken, async (req, res) => {
 router.post('/', authenticateToken, async (req, res) => {
   try {
     const testimonial = await database.testimonials.create(req.body);
+    await publishTestimonialsJson();
     res.status(201).json(testimonial);
   } catch (error) {
     res.status(500).json({ message: error.message });
@@ -41,6 +43,7 @@ router.put('/:id', authenticateToken, async (req, res) => {
     if (!testimonial) {
       return res.status(404).json({ message: 'Testimonial not found' });
     }
+    await publishTestimonialsJson();
     res.json(testimonial);
   } catch (error) {
     res.status(500).json({ message: error.message });
@@ -54,6 +57,7 @@ router.delete('/:id', authenticateToken, async (req, res) => {
     if (!deleted) {
       return res.status(404).json({ message: 'Testimonial not found' });
     }
+    await publishTestimonialsJson();
     res.json({ message: 'Testimonial deleted' });
   } catch (error) {
     res.status(500).json({ message: error.message });
