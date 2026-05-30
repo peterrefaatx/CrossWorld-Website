@@ -55,22 +55,30 @@ export default function Login() {
       </div>
 
       {/* Right Column: Sign In Form */}
-      <div className="w-full md:w-1/2 flex items-center justify-center p-6 relative min-h-screen md:min-h-0">
-        {/* Glow backdrop on mobile */}
-        <div className="absolute inset-0 bg-radial-orange pointer-events-none opacity-40 md:hidden animate-pulse" />
+      <div className="w-full md:w-1/2 flex flex-col items-center justify-center p-6 relative min-h-screen md:min-h-0">
+        {/* Mobile Background Image */}
+        <div className="absolute inset-0 z-0 md:hidden">
+          <img
+            src="/images/spain_hero_bg.png"
+            alt="Spain Background"
+            className="absolute inset-0 w-full h-full object-cover"
+            loading="eager"
+          />
+          <div className="absolute inset-0 bg-[#021d30]/90" />
+          <div className="absolute inset-0 bg-radial-glow opacity-30" />
+        </div>
+
         <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-blue-500/10 rounded-full blur-[100px] pointer-events-none hidden md:block" />
 
         <div className="w-full max-w-md relative z-10">
-          <div className="bg-[#021d30]/85 md:bg-transparent backdrop-blur-xl md:backdrop-blur-none border border-white/[0.08] md:border-transparent p-8 md:p-6 rounded-3xl shadow-[0_24px_48px_rgba(0,0,0,0.4)] md:shadow-none card-hover md:hover:transform-none">
-            {/* Mobile Branding (Visible only on mobile) */}
-            <div className="flex flex-col items-center mb-8 md:hidden">
-              <div className="mb-4 transform hover:scale-105 transition-transform duration-200">
-                <Logo size="large" showText={false} linkTo={null} />
-              </div>
-            </div>
+          {/* Mobile Logo */}
+          <div className="flex flex-col items-center mb-8 md:hidden">
+            <Logo size="large" showText={false} linkTo={null} className="filter brightness-110 drop-shadow-[0_0_15px_rgba(232,122,16,0.3)]" />
+          </div>
 
+          <div className="bg-transparent p-8 md:p-6">
             {/* Title Header */}
-            <div className="space-y-2 mb-8 text-center md:text-left">
+            <div className="space-y-2 mb-8 text-left">
               <h2 className="text-3xl font-extrabold text-white tracking-tight">Sign In</h2>
               <p className="text-xs text-white/40 font-medium">Please enter your credentials to access the admin dashboard</p>
             </div>
