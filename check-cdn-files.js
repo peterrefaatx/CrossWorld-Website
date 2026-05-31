@@ -1,6 +1,6 @@
 // Script to check if static JSON files are available on Cloudinary CDN
 
-const CLOUDINARY_CLOUD_NAME = 'dwh6bdbdh';
+const CLOUDINARY_CLOUD_NAME = 'duh0e0obh';
 const FILES_TO_CHECK = [
   'articles.json',
   'spain-in-arabic.json',
