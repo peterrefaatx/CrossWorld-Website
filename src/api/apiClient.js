@@ -302,6 +302,32 @@ const getTestimonialsJson = async () => {
   return response.json();
 };
 
+// Helper to fetch the static Spain in Arabic JSON file
+const getSpainInArabicJson = async () => {
+  const jsonUrl = import.meta.env.VITE_SPAIN_IN_ARABIC_JSON_URL || 
+    (API_URL ? `${API_URL.replace('/api', '')}/uploads/spain-in-arabic.json` : '/uploads/spain-in-arabic.json');
+  
+  const urlWithCacheBuster = `${jsonUrl}?t=${Date.now()}`;
+  const response = await fetch(urlWithCacheBuster);
+  if (!response.ok) {
+    throw new Error(`Failed to fetch Spain in Arabic JSON: ${response.statusText}`);
+  }
+  return response.json();
+};
+
+// Helper to fetch the static Para Inmigrantes JSON file
+const getParaInmigrantesJson = async () => {
+  const jsonUrl = import.meta.env.VITE_PARA_INMIGRANTES_JSON_URL || 
+    (API_URL ? `${API_URL.replace('/api', '')}/uploads/parainmigrantes.json` : '/uploads/parainmigrantes.json');
+  
+  const urlWithCacheBuster = `${jsonUrl}?t=${Date.now()}`;
+  const response = await fetch(urlWithCacheBuster);
+  if (!response.ok) {
+    throw new Error(`Failed to fetch Para Inmigrantes JSON: ${response.statusText}`);
+  }
+  return response.json();
+};
+
 // Articles API
 export const articles = {
 
@@ -582,15 +608,21 @@ export const settings = {
 export const rss = {
 
   getSpainInArabic: async () => {
-
-    return apiRequest('/rss/spain-in-arabic');
-
+    try {
+      return await getSpainInArabicJson();
+    } catch (error) {
+      console.warn('Failed to fetch Spain in Arabic from static JSON, falling back to live API:', error);
+      return apiRequest('/rss/spain-in-arabic');
+    }
   },
 
   getParaInmigrantes: async () => {
-
-    return apiRequest('/rss/parainmigrantes');
-
+    try {
+      return await getParaInmigrantesJson();
+    } catch (error) {
+      console.warn('Failed to fetch Para Inmigrantes from static JSON, falling back to live API:', error);
+      return apiRequest('/rss/parainmigrantes');
+    }
   },
 
 };

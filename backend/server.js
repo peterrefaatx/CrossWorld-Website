@@ -11,7 +11,7 @@ import logger from './config/logger.js';
 import connectDB from './config/database.js';
 import { setMongoDBStatus } from './db/database.js';
 import { createDefaultAdmin } from './scripts/initDefaultUser.js';
-import { publishArticlesJson, publishTestimonialsJson } from './utils/publishStatic.js';
+import { publishArticlesJson, publishTestimonialsJson, publishRssFeedsJson } from './utils/publishStatic.js';
 import authRoutes from './routes/auth.js';
 import articleRoutes from './routes/articles.js';
 import testimonialRoutes from './routes/testimonials.js';
@@ -57,6 +57,10 @@ if (mongoConnected) {
 // Generate and upload articles.json & testimonials.json on startup (fire-and-forget so it doesn't delay listening)
 publishArticlesJson();
 publishTestimonialsJson();
+publishRssFeedsJson();
+
+// Set interval to periodically update static RSS feed JSON files every 30 minutes
+setInterval(publishRssFeedsJson, 30 * 60 * 1000);
 
 // Security middleware - MUST be first
 app.use(helmet({

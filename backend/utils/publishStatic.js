@@ -3,6 +3,35 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import cloudinary from '../config/cloudinary.js';
 import { database } from '../db/database.js';
+import Parser from 'rss-parser';
+
+const parser = new Parser({
+  customFields: {
+    item: [
+      ['media:content', 'mediaContent']
+    ]
+  }
+});
+
+const stripHtml = (html) => {
+  if (!html) return '';
+  return html
+    .replace(/<[^>]*>/g, '')
+    .replace(/&#8211;/g, '–')
+    .replace(/&#8220;/g, '“')
+    .replace(/&#8221;/g, '”')
+    .replace(/&#8217;/g, '’')
+    .replace(/&#8230;/g, '…')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .trim();
+};
+
+const truncate = (text, maxLength = 200) => {
+  if (!text) return '';
+  if (text.length <= maxLength) return text;
+  return text.substring(0, maxLength).trim() + '...';
+};
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -80,5 +109,129 @@ export const publishTestimonialsJson = async () => {
     }
   } catch (error) {
     console.error('❌ Failed to publish testimonials.json:', error);
+  }
+};
+
+export const publishRssFeedsJson = async () => {
+  const uploadDir = path.join(__dirname, '../uploads');
+  if (!fs.existsSync(uploadDir)) {
+    fs.mkdirSync(uploadDir, { recursive: true });
+  }
+
+  // 1. Fetch & Publish Spain in Arabic
+  try {
+    console.log('Fetching Spain in Arabic feed for static publishing...');
+    const wpRes = await fetch('https://espanaenarabe.com/wp-json/wp/v2/posts?per_page=30&_embed=true');
+    if (!wpRes.ok) {
+      throw new Error(`WordPress REST API returned status: ${wpRes.status}`);
+    }
+    const posts = await wpRes.json();
+    const articles = posts.map(post => {
+      let featuredImage = null;
+      if (post._embedded && post._embedded['wp:featuredmedia'] && post._embedded['wp:featuredmedia'][0]) {
+        const media = post._embedded['wp:featuredmedia'][0];
+        featuredImage = media.source_url || 
+                        (media.media_details && media.media_details.sizes && media.media_details.sizes.large && media.media_details.sizes.large.source_url) ||
+                        (media.media_details && media.media_details.sizes && media.media_details.sizes.full && media.media_details.sizes.full.source_url);
+      }
+      const authorName = post._embedded && post._embedded['author'] && post._embedded['author'][0] ? post._embedded['author'][0].name : null;
+      return {
+        id: post.id.toString(),
+        title: stripHtml(post.title?.rendered || ''),
+        description: truncate(stripHtml(post.excerpt?.rendered || post.content?.rendered || ''), 200),
+        content: stripHtml(post.content?.rendered || ''),
+        link: post.link,
+        pubDate: post.date,
+        image: featuredImage,
+        source: 'espanaenarabe.com',
+        author: authorName
+      };
+    });
+
+    const spainData = {
+      success: true,
+      feed: {
+        title: 'إسبانيا بالعربي',
+        description: 'أخبار ومستجدات إسبانيا باللغة العربية',
+        link: 'https://espanaenarabe.com'
+      },
+      articles: articles,
+      cachedAt: new Date().toISOString()
+    };
+
+    const spainJson = JSON.stringify(spainData, null, 2);
+    const localSpainPath = path.join(uploadDir, 'spain-in-arabic.json');
+    fs.writeFileSync(localSpainPath, spainJson, 'utf8');
+    console.log('✅ Generated spain-in-arabic.json locally');
+
+    if (process.env.CLOUDINARY_CLOUD_NAME) {
+      const base64Data = Buffer.from(spainJson).toString('base64');
+      const dataUri = `data:application/json;base64,${base64Data}`;
+      await cloudinary.uploader.upload(dataUri, {
+        resource_type: 'raw',
+        public_id: 'crossworld/spain-in-arabic.json',
+        invalidate: true
+      });
+      console.log('✅ Published spain-in-arabic.json to Cloudinary CDN');
+    }
+  } catch (error) {
+    console.error('❌ Failed to publish spain-in-arabic.json:', error);
+  }
+
+  // 2. Fetch & Publish Para Inmigrantes
+  try {
+    console.log('Fetching Para Inmigrantes feed for static publishing...');
+    const feedRes = await fetch('https://www.parainmigrantes.info/feed/');
+    if (!feedRes.ok) {
+      throw new Error(`WordPress feed returned status: ${feedRes.status}`);
+    }
+    const feedXml = await feedRes.text();
+    const feed = await parser.parseString(feedXml);
+    const articles = feed.items.map(item => {
+      let imageUrl = null;
+      if (item.mediaContent && item.mediaContent['media:thumbnail'] && item.mediaContent['media:thumbnail'][0]) {
+        imageUrl = item.mediaContent['media:thumbnail'][0].$?.url || null;
+      }
+      return {
+        id: item.guid || item.link,
+        title: stripHtml(item.title || ''),
+        description: truncate(stripHtml(item.contentSnippet || item.content || ''), 200),
+        content: stripHtml(item.content || ''),
+        link: item.link,
+        pubDate: item.pubDate,
+        image: imageUrl,
+        source: 'parainmigrantes.info',
+        author: item.creator || item['dc:creator'] || null
+      };
+    });
+
+    const paraData = {
+      success: true,
+      feed: {
+        title: feed.title || 'Parainmigrantes',
+        description: feed.description || 'Noticias y novedades de extranjería y nacionalidad española',
+        link: feed.link || 'https://www.parainmigrantes.info'
+      },
+      articles: articles,
+      cachedAt: new Date().toISOString()
+    };
+
+    const paraJson = JSON.stringify(paraData, null, 2);
+    const localParaPath = path.join(uploadDir, 'parainmigrantes.json');
+    fs.writeFileSync(localParaPath, paraJson, 'utf8');
+    console.log('✅ Generated parainmigrantes.json locally');
+
+    if (process.env.CLOUDINARY_CLOUD_NAME) {
+      const base64Data = Buffer.from(paraJson).toString('base64');
+      const dataUri = `data:application/json;base64,${base64Data}`;
+      await cloudinary.uploader.upload(dataUri, {
+        resource_type: 'raw',
+        public_id: 'crossworld/parainmigrantes.json',
+        invalidate: true
+      });
+      console.log('✅ Published parainmigrantes.json to Cloudinary CDN');
+    }
+  } catch (error) {
+    console.error('❌ Failed to publish parainmigrantes.json:', error);
   }
 };
