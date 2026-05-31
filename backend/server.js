@@ -20,6 +20,7 @@ import uploadRoutes from './routes/upload.js';
 import settingsRoutes from './routes/settings.js';
 import migrateRoutes from './routes/migrate.js';
 import rssRoutes from './routes/rss.js';
+import testUploadRoutes from './routes/test-upload.js';
 
 dotenv.config();
 
@@ -220,6 +221,7 @@ app.use('/api/v1/upload', uploadRoutes);
 app.use('/api/v1/settings', settingsRoutes);
 app.use('/api/v1/migrate', migrateRoutes);
 app.use('/api/v1/rss', rssRoutes);
+app.use('/api/v1/test', testUploadRoutes);
 
 // Health check (v1)
 app.get('/api/v1/health', async (req, res) => {
