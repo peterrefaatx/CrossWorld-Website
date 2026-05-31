@@ -54,13 +54,28 @@ setMongoDBStatus(mongoConnected);
 if (mongoConnected) {
   await createDefaultAdmin();
 }
-// Generate and upload articles.json & testimonials.json on startup (fire-and-forget so it doesn't delay listening)
-publishArticlesJson();
-publishTestimonialsJson();
-publishRssFeedsJson();
+// Generate and upload articles.json & testimonials.json on startup
+// Using async IIFE to handle promises properly
+(async () => {
+  try {
+    console.log('📤 Starting static file uploads to Cloudinary...');
+    await publishArticlesJson();
+    await publishTestimonialsJson();
+    await publishRssFeedsJson();
+    console.log('✅ All static files uploaded successfully');
+  } catch (error) {
+    console.error('❌ Error uploading static files:', error);
+  }
+})();
 
 // Set interval to periodically update static RSS feed JSON files every 30 minutes
-setInterval(publishRssFeedsJson, 30 * 60 * 1000);
+setInterval(async () => {
+  try {
+    await publishRssFeedsJson();
+  } catch (error) {
+    console.error('❌ Error in periodic RSS update:', error);
+  }
+}, 30 * 60 * 1000);
 
 // Security middleware - MUST be first
 app.use(helmet({
