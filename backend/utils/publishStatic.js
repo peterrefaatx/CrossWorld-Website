@@ -62,8 +62,10 @@ export const publishArticlesJson = async () => {
 
       const uploadResult = await cloudinary.uploader.upload(dataUri, {
         resource_type: 'raw',
-        public_id: 'crossworld/articles.json',
-        invalidate: true
+        public_id: 'crossworld/articles',
+        format: 'json',
+        invalidate: true,
+        overwrite: true
       });
 
       console.log('✅ Published articles.json to Cloudinary CDN:', uploadResult.secure_url);
@@ -100,8 +102,10 @@ export const publishTestimonialsJson = async () => {
 
       const uploadResult = await cloudinary.uploader.upload(dataUri, {
         resource_type: 'raw',
-        public_id: 'crossworld/testimonials.json',
-        invalidate: true
+        public_id: 'crossworld/testimonials',
+        format: 'json',
+        invalidate: true,
+        overwrite: true
       });
 
       console.log('✅ Published testimonials.json to Cloudinary CDN:', uploadResult.secure_url);
@@ -169,8 +173,10 @@ export const publishRssFeedsJson = async () => {
       const dataUri = `data:application/json;base64,${base64Data}`;
       await cloudinary.uploader.upload(dataUri, {
         resource_type: 'raw',
-        public_id: 'crossworld/spain-in-arabic.json',
-        invalidate: true
+        public_id: 'crossworld/spain-in-arabic',
+        format: 'json',
+        invalidate: true,
+        overwrite: true
       });
       console.log('✅ Published spain-in-arabic.json to Cloudinary CDN');
     }
@@ -226,8 +232,10 @@ export const publishRssFeedsJson = async () => {
       const dataUri = `data:application/json;base64,${base64Data}`;
       await cloudinary.uploader.upload(dataUri, {
         resource_type: 'raw',
-        public_id: 'crossworld/parainmigrantes.json',
-        invalidate: true
+        public_id: 'crossworld/parainmigrantes',
+        format: 'json',
+        invalidate: true,
+        overwrite: true
       });
       console.log('✅ Published parainmigrantes.json to Cloudinary CDN');
     }
