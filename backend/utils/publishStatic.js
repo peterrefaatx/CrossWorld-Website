@@ -110,7 +110,9 @@ export const publishTestimonialsJson = async () => {
         overwrite: true
       });
 
-      console.log('✅ Published testimonials.json to Cloudinary CDN:', uploadResult.secure_url);
+      console.log('✅ Published testimonials.json to Cloudinary CDN');
+      console.log('   URL:', uploadResult.secure_url);
+      console.log('   Public ID:', uploadResult.public_id);
       return uploadResult.secure_url;
     }
   } catch (error) {
@@ -173,7 +175,7 @@ export const publishRssFeedsJson = async () => {
     if (process.env.CLOUDINARY_CLOUD_NAME) {
       const base64Data = Buffer.from(spainJson).toString('base64');
       const dataUri = `data:application/json;base64,${base64Data}`;
-      await cloudinary.uploader.upload(dataUri, {
+      const uploadResult = await cloudinary.uploader.upload(dataUri, {
         resource_type: 'raw',
         public_id: 'crossworld/spain-in-arabic',
         format: 'json',
@@ -181,6 +183,8 @@ export const publishRssFeedsJson = async () => {
         overwrite: true
       });
       console.log('✅ Published spain-in-arabic.json to Cloudinary CDN');
+      console.log('   URL:', uploadResult.secure_url);
+      console.log('   Public ID:', uploadResult.public_id);
     }
   } catch (error) {
     console.error('❌ Failed to publish spain-in-arabic.json:', error);
@@ -232,7 +236,7 @@ export const publishRssFeedsJson = async () => {
     if (process.env.CLOUDINARY_CLOUD_NAME) {
       const base64Data = Buffer.from(paraJson).toString('base64');
       const dataUri = `data:application/json;base64,${base64Data}`;
-      await cloudinary.uploader.upload(dataUri, {
+      const uploadResult = await cloudinary.uploader.upload(dataUri, {
         resource_type: 'raw',
         public_id: 'crossworld/parainmigrantes',
         format: 'json',
@@ -240,6 +244,8 @@ export const publishRssFeedsJson = async () => {
         overwrite: true
       });
       console.log('✅ Published parainmigrantes.json to Cloudinary CDN');
+      console.log('   URL:', uploadResult.secure_url);
+      console.log('   Public ID:', uploadResult.public_id);
     }
   } catch (error) {
     console.error('❌ Failed to publish parainmigrantes.json:', error);
