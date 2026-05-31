@@ -2,6 +2,7 @@ import express from 'express';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import sharp from 'sharp';
 import cloudinary from '../config/cloudinary.js';
 import { authenticateToken } from '../middleware/auth.js';
 
@@ -18,21 +19,49 @@ router.post('/image', authenticateToken, async (req, res) => {
       return res.status(400).json({ message: 'Image and filename required' });
     }
 
+    // Extract base64 data
+    const matches = image.match(/^data:([A-Za-z-+\/]+);base64,(.+)$/);
+    if (!matches || matches.length !== 3) {
+      if (image.startsWith('http')) {
+        return res.json({ url: image });
+      }
+      return res.status(400).json({ message: 'Invalid base64 image format' });
+    }
+
+    const imageBuffer = Buffer.from(matches[2], 'base64');
+    
+    // Optimize image using Sharp
+    // - Convert to WebP format (better compression)
+    // - Resize if larger than 1920px width
+    // - Quality 80 (good balance between quality and size)
+    let optimizedBuffer;
+    try {
+      const sharpImage = sharp(imageBuffer);
+      const metadata = await sharpImage.metadata();
+      
+      // Resize if image is too large
+      const maxWidth = 1920;
+      const maxHeight = 1920;
+      
+      optimizedBuffer = await sharpImage
+        .resize(maxWidth, maxHeight, {
+          fit: 'inside',
+          withoutEnlargement: true
+        })
+        .webp({ quality: 80 })
+        .toBuffer();
+      
+      console.log(`Image optimized: ${metadata.format} (${(imageBuffer.length / 1024).toFixed(2)}KB) → WebP (${(optimizedBuffer.length / 1024).toFixed(2)}KB)`);
+    } catch (optimizeError) {
+      console.warn('Image optimization failed, using original:', optimizeError.message);
+      optimizedBuffer = imageBuffer;
+    }
+
     // Check if Cloudinary is configured. If not, use local file storage fallback for development.
     if (!process.env.CLOUDINARY_CLOUD_NAME) {
       console.log('⚠️  Cloudinary not configured. Falling back to local file storage.');
       
-      // Extract base64 data
-      const matches = image.match(/^data:([A-Za-z-+\/]+);base64,(.+)$/);
-      if (!matches || matches.length !== 3) {
-        if (image.startsWith('http')) {
-          return res.json({ url: image });
-        }
-        return res.status(400).json({ message: 'Invalid base64 image format' });
-      }
-
-      const fileBuffer = Buffer.from(matches[2], 'base64');
-      const ext = path.extname(filename) || '.png';
+      const ext = '.webp'; // Use WebP extension for optimized images
       const uniqueFilename = `${Date.now()}-${Math.round(Math.random() * 1e9)}${ext}`;
       
       const uploadDir = path.join(__dirname, '../uploads');
@@ -41,20 +70,26 @@ router.post('/image', authenticateToken, async (req, res) => {
       }
       
       const filePath = path.join(uploadDir, uniqueFilename);
-      fs.writeFileSync(filePath, fileBuffer);
+      fs.writeFileSync(filePath, optimizedBuffer);
       
       const localUrl = `/uploads/${uniqueFilename}`;
-      console.log('Image uploaded locally:', localUrl);
+      console.log('Optimized image uploaded locally:', localUrl);
       return res.json({ url: localUrl });
     }
 
-    // Upload to Cloudinary
-    const result = await cloudinary.uploader.upload(image, {
+    // Upload optimized image to Cloudinary
+    const base64Image = `data:image/webp;base64,${optimizedBuffer.toString('base64')}`;
+    const result = await cloudinary.uploader.upload(base64Image, {
       folder: 'crossworld',
       resource_type: 'auto',
+      format: 'webp',
+      transformation: [
+        { quality: 'auto:good' }, // Cloudinary's automatic quality optimization
+        { fetch_format: 'auto' }  // Serve best format based on browser support
+      ]
     });
     
-    console.log('Image uploaded successfully to Cloudinary:', result.secure_url);
+    console.log('Optimized image uploaded successfully to Cloudinary:', result.secure_url);
     
     // Return Cloudinary URL
     res.json({ url: result.secure_url });
