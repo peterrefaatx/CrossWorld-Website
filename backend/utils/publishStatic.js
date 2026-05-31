@@ -234,18 +234,26 @@ export const publishRssFeedsJson = async () => {
     console.log('✅ Generated parainmigrantes.json locally');
 
     if (process.env.CLOUDINARY_CLOUD_NAME) {
+      console.log('Uploading parainmigrantes.json to Cloudinary...');
       const base64Data = Buffer.from(paraJson).toString('base64');
       const dataUri = `data:application/json;base64,${base64Data}`;
-      const uploadResult = await cloudinary.uploader.upload(dataUri, {
-        resource_type: 'raw',
-        public_id: 'crossworld/parainmigrantes',
-        format: 'json',
-        invalidate: true,
-        overwrite: true
-      });
-      console.log('✅ Published parainmigrantes.json to Cloudinary CDN');
-      console.log('   URL:', uploadResult.secure_url);
-      console.log('   Public ID:', uploadResult.public_id);
+      
+      try {
+        const uploadResult = await cloudinary.uploader.upload(dataUri, {
+          resource_type: 'raw',
+          public_id: 'crossworld/parainmigrantes',
+          format: 'json',
+          invalidate: true,
+          overwrite: true
+        });
+        console.log('✅ Published parainmigrantes.json to Cloudinary CDN');
+        console.log('   URL:', uploadResult.secure_url);
+        console.log('   Public ID:', uploadResult.public_id);
+      } catch (uploadError) {
+        console.error('❌ Cloudinary upload failed for parainmigrantes:', uploadError.message);
+        console.error('   Error details:', uploadError);
+        throw uploadError;
+      }
     }
   } catch (error) {
     console.error('❌ Failed to publish parainmigrantes.json:', error);
