@@ -188,9 +188,9 @@ export default function ArticlesList() {
 
 
           {/* Search Bar & View Mode Switcher Container */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mt-8 relative z-20">
+          <div className="flex flex-row items-center justify-between gap-3 mt-8 relative z-20">
             {/* Search Bar Container */}
-            <div className="w-full sm:max-w-md relative">
+            <div className="flex-1 relative">
               <div className="relative">
                 <Search className={`absolute ${isRTL ? 'right-3' : 'left-3'} top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground`} />
                 <Input
@@ -212,8 +212,8 @@ export default function ArticlesList() {
             </div>
 
             {/* View switcher container */}
-            <div className="flex items-center gap-3">
-              <span className="text-sm font-medium text-[#032c48] dark:text-white">
+            <div className="flex items-center gap-2 flex-shrink-0">
+              <span className="text-sm font-medium text-[#032c48] dark:text-white hidden sm:inline">
                 {t('news.viewMode')}:
               </span>
               <div className="flex items-center bg-card/65 backdrop-blur-md border border-border/80 rounded-xl p-1 shadow-md">
