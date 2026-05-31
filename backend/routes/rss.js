@@ -1,7 +1,12 @@
 import express from 'express';
 import Parser from 'rss-parser';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
 const router = express.Router();
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const parser = new Parser({
   customFields: {
@@ -105,85 +110,42 @@ router.get('/image-proxy', async (req, res) => {
 // GET /api/v1/rss/spain-in-arabic
 router.get('/spain-in-arabic', async (req, res) => {
   try {
-    const now = Date.now();
+    // Serve from static JSON file
+    const jsonPath = path.join(__dirname, '../uploads/spain-in-arabic.json');
     
-    // Check if cache is valid
-    if (cache.data && cache.timestamp && (now - cache.timestamp) < cache.ttl) {
-      return res.json(cache.data);
+    // Check if file exists
+    if (fs.existsSync(jsonPath)) {
+      const data = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
+      return res.json(data);
     }
     
-    // Fetch from WordPress REST API (per_page=30 for history, _embed=true to fetch featured images and authors)
-    const wpRes = await fetch('https://espanaenarabe.com/wp-json/wp/v2/posts?per_page=30&_embed=true');
-    if (!wpRes.ok) {
-      throw new Error(`WordPress REST API returned status: ${wpRes.status}`);
-    }
-    
-    const posts = await wpRes.json();
-    
-    // Transform WordPress posts to the same consistent format
-    const articles = posts.map(post => {
-      // Find featured image URL
-      let featuredImage = null;
-      if (post._embedded && post._embedded['wp:featuredmedia'] && post._embedded['wp:featuredmedia'][0]) {
-        const media = post._embedded['wp:featuredmedia'][0];
-        featuredImage = media.source_url || 
-                        (media.media_details && media.media_details.sizes && media.media_details.sizes.large && media.media_details.sizes.large.source_url) ||
-                        (media.media_details && media.media_details.sizes && media.media_details.sizes.full && media.media_details.sizes.full.source_url);
-      }
-      
-      const authorName = post._embedded && post._embedded['author'] && post._embedded['author'][0] 
-        ? post._embedded['author'][0].name 
-        : null;
-
-      const title = stripHtml(post.title?.rendered || '');
-      const description = truncate(stripHtml(post.excerpt?.rendered || post.content?.rendered || ''), 200);
-      const content = stripHtml(post.content?.rendered || '');
-
-      return {
-        id: post.id.toString(),
-        title: title,
-        description: description,
-        content: content,
-        link: post.link,
-        pubDate: post.date, // WordPress post date
-        image: featuredImage,
-        source: 'espanaenarabe.com',
-        author: authorName
-      };
-    });
-    
-    // Update cache
-    cache = {
-      data: {
-        success: true,
-        feed: {
-          title: 'إسبانيا بالعربي',
-          description: 'أخبار ومستجدات إسبانيا باللغة العربية',
-          link: 'https://espanaenarabe.com'
-        },
-        articles: articles,
-        cachedAt: new Date().toISOString()
-      },
-      timestamp: now,
-      ttl: cache.ttl
-    };
-    
-    res.json(cache.data);
-  } catch (error) {
-    console.error('Error fetching WordPress REST API:', error);
-    
-    // Return cached data if available even if expired
+    // Fallback: Return cached data if available
     if (cache.data) {
       return res.json({
         ...cache.data,
-        cachedAt: cache.data.cachedAt,
-        warning: 'Using cached data due to fetch error'
+        warning: 'Using fallback data - static file not found'
+      });
+    }
+    
+    res.status(503).json({
+      success: false,
+      error: 'RSS feed data not available',
+      message: 'Static JSON file not found and no cache available'
+    });
+  } catch (error) {
+    console.error('Error serving Spain in Arabic RSS:', error);
+    
+    // Return cached data if available
+    if (cache.data) {
+      return res.json({
+        ...cache.data,
+        warning: 'Using cached data due to error'
       });
     }
     
     res.status(500).json({
       success: false,
-      error: 'Failed to fetch RSS feed',
+      error: 'Failed to serve RSS feed',
       message: error.message
     });
   }
@@ -192,76 +154,42 @@ router.get('/spain-in-arabic', async (req, res) => {
 // GET /api/v1/rss/parainmigrantes
 router.get('/parainmigrantes', async (req, res) => {
   try {
-    const now = Date.now();
+    // Serve from static JSON file
+    const jsonPath = path.join(__dirname, '../uploads/parainmigrantes.json');
     
-    // Check if cache is valid
-    if (cachePara.data && cachePara.timestamp && (now - cachePara.timestamp) < cachePara.ttl) {
-      return res.json(cachePara.data);
+    // Check if file exists
+    if (fs.existsSync(jsonPath)) {
+      const data = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
+      return res.json(data);
     }
     
-    const feedRes = await fetch('https://www.parainmigrantes.info/feed/');
-    if (!feedRes.ok) {
-      throw new Error(`WordPress feed returned status: ${feedRes.status}`);
-    }
-    const feedXml = await feedRes.text();
-    const feed = await parser.parseString(feedXml);
-    
-    const articles = feed.items.map(item => {
-      // Find thumbnail image URL
-      let imageUrl = null;
-      if (item.mediaContent && item.mediaContent['media:thumbnail'] && item.mediaContent['media:thumbnail'][0]) {
-        imageUrl = item.mediaContent['media:thumbnail'][0].$?.url || null;
-      }
-      
-      const title = stripHtml(item.title || '');
-      const description = truncate(stripHtml(item.contentSnippet || item.content || ''), 200);
-      const content = stripHtml(item.content || '');
-
-      return {
-        id: item.guid || item.link,
-        title: title,
-        description: description,
-        content: content,
-        link: item.link,
-        pubDate: item.pubDate, // RSS feed item date
-        image: imageUrl,
-        source: 'parainmigrantes.info',
-        author: item.creator || item['dc:creator'] || null
-      };
-    });
-    
-    // Update cache
-    cachePara = {
-      data: {
-        success: true,
-        feed: {
-          title: feed.title || 'Parainmigrantes',
-          description: feed.description || 'Noticias y novedades de extranjería y nacionalidad española',
-          link: feed.link || 'https://www.parainmigrantes.info'
-        },
-        articles: articles,
-        cachedAt: new Date().toISOString()
-      },
-      timestamp: now,
-      ttl: cachePara.ttl
-    };
-    
-    res.json(cachePara.data);
-  } catch (error) {
-    console.error('Error fetching/parsing Parainmigrantes RSS feed:', error);
-    
-    // Return cached data if available even if expired
+    // Fallback: Return cached data if available
     if (cachePara.data) {
       return res.json({
         ...cachePara.data,
-        cachedAt: cachePara.data.cachedAt,
-        warning: 'Using cached data due to fetch error'
+        warning: 'Using fallback data - static file not found'
+      });
+    }
+    
+    res.status(503).json({
+      success: false,
+      error: 'RSS feed data not available',
+      message: 'Static JSON file not found and no cache available'
+    });
+  } catch (error) {
+    console.error('Error serving Parainmigrantes RSS:', error);
+    
+    // Return cached data if available
+    if (cachePara.data) {
+      return res.json({
+        ...cachePara.data,
+        warning: 'Using cached data due to error'
       });
     }
     
     res.status(500).json({
       success: false,
-      error: 'Failed to fetch RSS feed',
+      error: 'Failed to serve RSS feed',
       message: error.message
     });
   }
