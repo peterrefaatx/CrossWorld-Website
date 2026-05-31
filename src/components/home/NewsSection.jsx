@@ -60,18 +60,6 @@ function NewsSection() {
     loadAllData();
   }, []);
 
-  const sortedArticles = useMemo(() => {
-    const combined = [...articlesData, ...rssData, ...paraData];
-    return combined.sort((a, b) => {
-      const dateA = new Date(a.created_at || a.pubDate);
-      const dateB = new Date(b.created_at || b.pubDate);
-      return dateB - dateA;
-    });
-  }, [articlesData, rssData, paraData]);
-
-  const featuredArticle = sortedArticles[0];
-  const gridArticles = useMemo(() => sortedArticles.slice(1, 7), [sortedArticles]);
-
   const formatDate = (date) =>
     new Date(date).toLocaleDateString(isRTL ? 'ar-EG' : 'en-GB', {
       year: 'numeric',
@@ -82,6 +70,49 @@ function NewsSection() {
   const isRssArticle = (article) => article.source === 'espanaenarabe.com';
   const isParaArticle = (article) => article.source === 'parainmigrantes.info';
   const isExternalArticle = (article) => isRssArticle(article) || isParaArticle(article);
+
+  const sortedArticles = useMemo(() => {
+    const combined = [...articlesData, ...rssData, ...paraData];
+    return combined.sort((a, b) => {
+      const dateA = new Date(a.created_at || a.pubDate);
+      const dateB = new Date(b.created_at || b.pubDate);
+      return dateB - dateA;
+    });
+  }, [articlesData, rssData, paraData]);
+
+  // Ensure variety: pick articles from different sources
+  const { featuredArticle, gridArticles } = useMemo(() => {
+    if (sortedArticles.length === 0) {
+      return { featuredArticle: null, gridArticles: [] };
+    }
+
+    // Get the latest article as featured
+    const featured = sortedArticles[0];
+    
+    // For grid articles, ensure we have at least 1 from each source if available
+    const remaining = sortedArticles.slice(1);
+    const grid = [];
+    
+    // Get one from each source first (if available)
+    const paraArticle = remaining.find(a => isParaArticle(a));
+    const spainArticle = remaining.find(a => isRssArticle(a));
+    const ownArticle = remaining.find(a => !isExternalArticle(a));
+    
+    // Add guaranteed articles from each source
+    if (paraArticle) grid.push(paraArticle);
+    if (spainArticle) grid.push(spainArticle);
+    if (ownArticle) grid.push(ownArticle);
+    
+    // Fill remaining slots with other articles (sorted by date)
+    const usedIds = new Set(grid.map(a => a.id || a.link));
+    const fillArticles = remaining.filter(a => !usedIds.has(a.id || a.link));
+    
+    // Add more articles until we have 6 total
+    grid.push(...fillArticles.slice(0, 6 - grid.length));
+    
+    return { featuredArticle: featured, gridArticles: grid.slice(0, 6) };
+  }, [sortedArticles]);
+
   const getArticleSourceBadge = (article) => {
     if (isRssArticle(article)) return t('news.spainInArabic');
     if (isParaArticle(article)) return t('news.paraInmigrantes');
