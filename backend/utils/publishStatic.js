@@ -68,7 +68,9 @@ export const publishArticlesJson = async () => {
         overwrite: true
       });
 
-      console.log('✅ Published articles.json to Cloudinary CDN:', uploadResult.secure_url);
+      console.log('✅ Published articles.json to Cloudinary CDN');
+      console.log('   URL:', uploadResult.secure_url);
+      console.log('   Public ID:', uploadResult.public_id);
       return uploadResult.secure_url;
     }
   } catch (error) {
