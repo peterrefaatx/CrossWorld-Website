@@ -69,41 +69,6 @@ const translateToArabic = async (text) => {
   }
 };
 
-// Translation function for Arabic to English
-const translateToEnglish = async (text) => {
-  if (!text || text.trim() === '') return text;
-  
-  try {
-    const encodedText = encodeURIComponent(text);
-    const response = await fetch(
-      `https://api.mymemory.translated.net/get?q=${encodedText}&langpair=ar|en`,
-      {
-        method: 'GET',
-        headers: {
-          'Accept': 'application/json',
-        }
-      }
-    );
-
-    if (!response.ok) {
-      console.warn(`Translation API returned status ${response.status}, using original text`);
-      return text;
-    }
-
-    const data = await response.json();
-    
-    if (data.responseStatus === 200 && data.responseData && data.responseData.translatedText) {
-      return data.responseData.translatedText;
-    }
-    
-    console.warn('Translation API returned unexpected format, using original text');
-    return text;
-  } catch (error) {
-    console.warn('Translation failed, using original text:', error.message);
-    return text;
-  }
-};
-
 // Batch translation with delay to respect rate limits
 const translateBatch = async (texts) => {
   const translations = [];
@@ -126,34 +91,10 @@ export const publishArticlesJson = async () => {
     // 1. Fetch all published articles from DB
     const publishedArticles = await database.articles.findPublished();
 
-    // 2. Translate articles to English (Arabic → English)
-    console.log(`Translating ${publishedArticles.length} articles to English...`);
-    const articlesWithTranslation = [];
-    
-    for (const article of publishedArticles) {
-      // Translate title and content preview
-      const titleEn = await translateToEnglish(article.title);
-      const contentPreview = article.content.substring(0, 200);
-      const contentEn = await translateToEnglish(contentPreview);
-      
-      articlesWithTranslation.push({
-        ...article.toObject ? article.toObject() : article,
-        titleEn,
-        contentEn,
-        titleAr: article.title,
-        contentAr: article.content
-      });
-      
-      // Small delay between translations
-      await new Promise(resolve => setTimeout(resolve, 800));
-    }
-    
-    console.log('✅ Translation completed for articles');
+    // 2. Format as JSON
+    const jsonContent = JSON.stringify(publishedArticles || [], null, 2);
 
-    // 3. Format as JSON
-    const jsonContent = JSON.stringify(articlesWithTranslation, null, 2);
-
-    // 4. Write locally (for development fallback and backup)
+    // 3. Write locally (for development fallback and backup)
     const uploadDir = path.join(__dirname, '../uploads');
     if (!fs.existsSync(uploadDir)) {
       fs.mkdirSync(uploadDir, { recursive: true });
@@ -162,7 +103,7 @@ export const publishArticlesJson = async () => {
     fs.writeFileSync(localFilePath, jsonContent, 'utf8');
     console.log('✅ Generated articles.json locally at:', localFilePath);
 
-    // 5. Upload to Cloudinary if configured
+    // 4. Upload to Cloudinary if configured
     if (process.env.CLOUDINARY_CLOUD_NAME) {
       console.log('Uploading articles.json to Cloudinary CDN...');
       
@@ -192,33 +133,10 @@ export const publishTestimonialsJson = async () => {
     // 1. Fetch all published testimonials from DB
     const publishedTestimonials = await database.testimonials.findPublished();
 
-    // 2. Translate testimonials to English (Arabic → English)
-    console.log(`Translating ${publishedTestimonials.length} testimonials to English...`);
-    const testimonialsWithTranslation = [];
-    
-    for (const testimonial of publishedTestimonials) {
-      // Translate text and role
-      const textEn = await translateToEnglish(testimonial.text);
-      const roleEn = await translateToEnglish(testimonial.role);
-      
-      testimonialsWithTranslation.push({
-        ...testimonial.toObject ? testimonial.toObject() : testimonial,
-        textEn,
-        roleEn,
-        textAr: testimonial.text,
-        roleAr: testimonial.role
-      });
-      
-      // Small delay between translations
-      await new Promise(resolve => setTimeout(resolve, 800));
-    }
-    
-    console.log('✅ Translation completed for testimonials');
+    // 2. Format as JSON
+    const jsonContent = JSON.stringify(publishedTestimonials || [], null, 2);
 
-    // 3. Format as JSON
-    const jsonContent = JSON.stringify(testimonialsWithTranslation, null, 2);
-
-    // 4. Write locally (for development fallback and backup)
+    // 3. Write locally (for development fallback and backup)
     const uploadDir = path.join(__dirname, '../uploads');
     if (!fs.existsSync(uploadDir)) {
       fs.mkdirSync(uploadDir, { recursive: true });
@@ -227,7 +145,7 @@ export const publishTestimonialsJson = async () => {
     fs.writeFileSync(localFilePath, jsonContent, 'utf8');
     console.log('✅ Generated testimonials.json locally at:', localFilePath);
 
-    // 5. Upload to Cloudinary if configured
+    // 4. Upload to Cloudinary if configured
     if (process.env.CLOUDINARY_CLOUD_NAME) {
       console.log('Uploading testimonials.json to Cloudinary CDN...');
       
