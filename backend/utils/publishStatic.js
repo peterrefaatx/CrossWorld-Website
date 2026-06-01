@@ -4,6 +4,7 @@ import { fileURLToPath } from 'url';
 import cloudinary from '../config/cloudinary.js';
 import { database } from '../db/database.js';
 import Parser from 'rss-parser';
+import { translate } from '@vitalets/google-translate-api';
 
 const parser = new Parser({
   customFields: {
@@ -33,51 +34,28 @@ const truncate = (text, maxLength = 200) => {
   return text.substring(0, maxLength).trim() + '...';
 };
 
-// Translation function using MyMemory Translation API (free, no API key needed)
+// Translation function using Google Translate (unlimited, free)
 const translateToArabic = async (text) => {
   if (!text || text.trim() === '') return text;
   
   try {
-    // Using MyMemory Translation API (free, 1000 words/day limit per IP)
-    const encodedText = encodeURIComponent(text);
-    const response = await fetch(
-      `https://api.mymemory.translated.net/get?q=${encodedText}&langpair=es|ar`,
-      {
-        method: 'GET',
-        headers: {
-          'Accept': 'application/json',
-        }
-      }
-    );
-
-    if (!response.ok) {
-      console.warn(`Translation API returned status ${response.status}, using original text`);
-      return text;
-    }
-
-    const data = await response.json();
-    
-    if (data.responseStatus === 200 && data.responseData && data.responseData.translatedText) {
-      return data.responseData.translatedText;
-    }
-    
-    console.warn('Translation API returned unexpected format, using original text');
-    return text;
+    const result = await translate(text, { from: 'es', to: 'ar' });
+    return result.text || text;
   } catch (error) {
     console.warn('Translation failed, using original text:', error.message);
     return text; // Fallback to original text if translation fails
   }
 };
 
-// Batch translation with delay to respect rate limits
+// Batch translation with small delay to avoid rate limiting
 const translateBatch = async (texts) => {
   const translations = [];
   for (let i = 0; i < texts.length; i++) {
     const translated = await translateToArabic(texts[i]);
     translations.push(translated);
-    // Add small delay between requests to avoid rate limiting (800ms)
+    // Small delay between requests (200ms) to be respectful
     if (i < texts.length - 1) {
-      await new Promise(resolve => setTimeout(resolve, 800));
+      await new Promise(resolve => setTimeout(resolve, 200));
     }
   }
   return translations;
