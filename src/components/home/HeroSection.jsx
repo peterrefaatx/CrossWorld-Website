@@ -66,9 +66,8 @@ function HeroSection() {
           decoding="async"
         />
         
-        <div className="absolute inset-0 bg-white/20 dark:bg-background/50" />
-        <div className="absolute inset-0 bg-radial-glow opacity-40" />
-        <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] bg-[length:32px_32px] opacity-[0.02]" />
+        {/* Gradient overlay matching services section: 100% opacity for bottom 20%, fading to 50% at top */}
+        <div className="absolute inset-0 bg-gradient-to-t from-background from-0% via-background via-20% to-background/50 to-100%" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 w-full mt-20">
