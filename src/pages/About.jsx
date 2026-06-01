@@ -34,7 +34,7 @@ const HeroSection = memo(() => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
         >
-          {t('about.title').split('CrossWorld')[0]}<span className="text-[#032c48] dark:text-white font-['Josefin_Sans']">Cross</span><span className="text-accent font-['Josefin_Sans']">World</span>
+          {t('about.title')}
         </motion.h1>
         
         <motion.div 
