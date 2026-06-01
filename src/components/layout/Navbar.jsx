@@ -61,6 +61,7 @@ function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [mobileDropdownOpen, setMobileDropdownOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
   const dropdownRef = useRef(null);
@@ -86,6 +87,7 @@ function Navbar() {
   useEffect(() => {
     setMobileOpen(false);
     setDropdownOpen(false);
+    setMobileDropdownOpen(false);
   }, [location.pathname]);
 
   // Body scroll lock
@@ -419,30 +421,54 @@ function Navbar() {
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: index * 0.1 }}
                       >
-                        <span className="block mb-3 text-xs font-bold text-accent uppercase tracking-widest pl-4">
-                          {link.label}
-                        </span>
-                        <div className="space-y-1">
-                          {link.megaMenu.map((item, idx) => (
+                        {/* Dropdown Toggle Button */}
+                        <button
+                          onClick={() => setMobileDropdownOpen(!mobileDropdownOpen)}
+                          className="w-full flex items-center justify-between px-4 py-3.5 text-sm font-bold rounded-xl transition-all text-foreground hover:bg-muted hover:text-accent"
+                        >
+                          <span>{link.label}</span>
+                          <motion.div
+                            animate={{ rotate: mobileDropdownOpen ? 180 : 0 }}
+                            transition={{ duration: 0.3 }}
+                          >
+                            <ChevronDown className="w-4 h-4" />
+                          </motion.div>
+                        </button>
+                        
+                        {/* Dropdown Content */}
+                        <AnimatePresence>
+                          {mobileDropdownOpen && (
                             <motion.div
-                              key={item.label}
-                              initial={{ opacity: 0, x: 20 }}
-                              animate={{ opacity: 1, x: 0 }}
-                              transition={{
-                                delay: index * 0.1 + idx * 0.05,
-                              }}
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: "auto", opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.3 }}
+                              className="overflow-hidden"
                             >
-                              <Link
-                                to={item.path}
-                                onClick={handleLinkClick}
-                                onMouseDown={handleLinkClick}
-                                className="block px-4 py-3 text-sm font-semibold rounded-xl transition-all text-foreground hover:text-accent hover:bg-accent/5 border border-transparent hover:border-white/10"
-                              >
-                                {item.label}
-                              </Link>
+                              <div className="space-y-1 mt-2 pl-2">
+                                {link.megaMenu.map((item, idx) => (
+                                  <motion.div
+                                    key={item.label}
+                                    initial={{ opacity: 0, x: 20 }}
+                                    animate={{ opacity: 1, x: 0 }}
+                                    transition={{
+                                      delay: idx * 0.05,
+                                    }}
+                                  >
+                                    <Link
+                                      to={item.path}
+                                      onClick={handleLinkClick}
+                                      onMouseDown={handleLinkClick}
+                                      className="block px-4 py-3 text-sm font-semibold rounded-xl transition-all text-foreground hover:text-accent hover:bg-accent/5 border border-transparent hover:border-white/10"
+                                    >
+                                      {item.label}
+                                    </Link>
+                                  </motion.div>
+                                ))}
+                              </div>
                             </motion.div>
-                          ))}
-                        </div>
+                          )}
+                        </AnimatePresence>
                       </motion.li>
                     ) : (
                       <motion.li
