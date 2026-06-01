@@ -128,7 +128,13 @@ function NewsSection() {
     }
     return article.image || "/images/sspp11.jpeg";
   };
-  const getArticleContent = (article) => article.content || article.description || '';
+  const getArticleContent = (article) => {
+    // For Parainmigrantes, use translated description instead of full content
+    if (isParaArticle(article)) {
+      return article.description || article.content || '';
+    }
+    return article.content || article.description || '';
+  };
 
   return (
     <div

@@ -117,7 +117,13 @@ export default function ArticlesList() {
     return null;
   };
   const getArticleDate = (article) => article.created_at || article.pubDate;
-  const getArticleContent = (article) => article.content || article.description || '';
+  const getArticleContent = (article) => {
+    // For Parainmigrantes, use translated description instead of full content
+    if (isParaArticle(article)) {
+      return article.description || article.content || '';
+    }
+    return article.content || article.description || '';
+  };
   const getArticleImage = (article) => {
     if (isParaArticle(article)) {
       return "/images/123.svg";
