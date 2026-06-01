@@ -30,3 +30,14 @@ dist-ssr
 
 .env
 .vite
+
+# Test and utility scripts
+check-cdn-files.js
+test-*.js
+**/test-*.js
+
+# Temporary documentation
+TRANSLATION_SUMMARY.md
+
+# Favicon source files (already in public/)
+favicon package/
