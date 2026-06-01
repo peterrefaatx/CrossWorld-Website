@@ -1,7 +1,6 @@
 import ScrollReveal from "../ui/ScrollReveal";
 import { AnimatedH2 } from "@/components/ui/animated-title";
 import { TiltCard } from "@/components/ui/tilt-card";
-import { LivingOrigamiBg } from "@/components/ui/living-origami-bg";
 import { useState, useEffect, useCallback, memo } from "react";
 import { useTranslation } from 'react-i18next';
 import {
@@ -47,7 +46,6 @@ function ProcessSection() {
 
   return (
     <section dir={isRTL ? "rtl" : "ltr"} className="py-24 bg-gradient-to-b from-background/80 via-card/90 to-card relative overflow-hidden">
-      <LivingOrigamiBg />
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
         {/* Section Header */}
         <div className="text-center mb-16">
