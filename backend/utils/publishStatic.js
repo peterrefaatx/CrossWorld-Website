@@ -34,30 +34,57 @@ const truncate = (text, maxLength = 200) => {
   return text.substring(0, maxLength).trim() + '...';
 };
 
-// Translation function using Google Translate (unlimited, free)
-const translateToArabic = async (text) => {
+// Translation function using Google Translate with retry logic
+const translateToArabic = async (text, retries = 3) => {
   if (!text || text.trim() === '') return text;
   
-  try {
-    const result = await translate(text, { from: 'es', to: 'ar' });
-    return result.text || text;
-  } catch (error) {
-    console.warn('Translation failed, using original text:', error.message);
-    return text; // Fallback to original text if translation fails
+  for (let attempt = 1; attempt <= retries; attempt++) {
+    try {
+      const result = await translate(text, { from: 'es', to: 'ar' });
+      if (result.text && result.text.trim() !== '') {
+        return result.text;
+      }
+    } catch (error) {
+      console.warn(`Translation attempt ${attempt}/${retries} failed:`, error.message);
+      
+      // If this is not the last attempt, wait before retrying
+      if (attempt < retries) {
+        const waitTime = attempt * 1000; // Exponential backoff: 1s, 2s, 3s
+        console.log(`Waiting ${waitTime}ms before retry...`);
+        await new Promise(resolve => setTimeout(resolve, waitTime));
+      }
+    }
   }
+  
+  // If all retries failed, return original text
+  console.error(`❌ Translation failed after ${retries} attempts, keeping Spanish text:`, text.substring(0, 50) + '...');
+  return text;
 };
 
-// Batch translation with small delay to avoid rate limiting
+// Batch translation with delay and retry logic
 const translateBatch = async (texts) => {
   const translations = [];
+  let successCount = 0;
+  let failCount = 0;
+  
   for (let i = 0; i < texts.length; i++) {
     const translated = await translateToArabic(texts[i]);
     translations.push(translated);
-    // Small delay between requests (200ms) to be respectful
+    
+    // Track success/failure
+    if (translated !== texts[i]) {
+      successCount++;
+    } else {
+      failCount++;
+    }
+    
+    // Small delay between requests (300ms) to avoid rate limiting
     if (i < texts.length - 1) {
-      await new Promise(resolve => setTimeout(resolve, 200));
+      await new Promise(resolve => setTimeout(resolve, 300));
     }
   }
+  
+  console.log(`Translation summary: ${successCount} succeeded, ${failCount} failed out of ${texts.length} total`);
   return translations;
 };
 
@@ -228,6 +255,32 @@ export const publishRssFeedsJson = async () => {
     const feedXml = await feedRes.text();
     const feed = await parser.parseString(feedXml);
     
+    // Load existing translations cache if it exists
+    const cacheFilePath = path.join(uploadDir, 'parainmigrantes.json');
+    let translationCache = {};
+    
+    if (fs.existsSync(cacheFilePath)) {
+      try {
+        const existingData = JSON.parse(fs.readFileSync(cacheFilePath, 'utf8'));
+        if (existingData.articles) {
+          // Build cache from existing translations
+          existingData.articles.forEach(article => {
+            if (article.id && article.title && article.titleEs) {
+              translationCache[article.id] = {
+                title: article.title,
+                description: article.description,
+                titleEs: article.titleEs,
+                descriptionEs: article.descriptionEs
+              };
+            }
+          });
+          console.log(`📦 Loaded ${Object.keys(translationCache).length} cached translations`);
+        }
+      } catch (err) {
+        console.warn('Could not load translation cache:', err.message);
+      }
+    }
+    
     // First, prepare articles with original Spanish content
     const articlesWithOriginal = feed.items.map(item => {
       let imageUrl = null;
@@ -247,24 +300,57 @@ export const publishRssFeedsJson = async () => {
       };
     });
 
-    // Translate titles and descriptions to Arabic
-    console.log(`Translating ${articlesWithOriginal.length} Parainmigrantes articles to Arabic...`);
-    const titlesToTranslate = articlesWithOriginal.map(a => a.titleOriginal);
-    const descriptionsToTranslate = articlesWithOriginal.map(a => a.descriptionOriginal);
+    // Separate articles into cached and new
+    const articlesToTranslate = [];
+    const articles = [];
     
-    const translatedTitles = await translateBatch(titlesToTranslate);
-    const translatedDescriptions = await translateBatch(descriptionsToTranslate);
+    for (const article of articlesWithOriginal) {
+      const cached = translationCache[article.id];
+      
+      if (cached && cached.titleEs === article.titleOriginal) {
+        // Use cached translation
+        articles.push({
+          ...article,
+          title: cached.title,
+          titleEs: cached.titleEs,
+          description: cached.description,
+          descriptionEs: cached.descriptionEs
+        });
+      } else {
+        // Need to translate
+        articlesToTranslate.push(article);
+      }
+    }
     
-    // Combine original and translated content
-    const articles = articlesWithOriginal.map((article, index) => ({
-      ...article,
-      title: translatedTitles[index],
-      titleEs: article.titleOriginal, // Keep Spanish version
-      description: translatedDescriptions[index],
-      descriptionEs: article.descriptionOriginal // Keep Spanish version
-    }));
+    console.log(`📊 Translation status: ${articles.length} cached, ${articlesToTranslate.length} need translation`);
     
-    console.log('✅ Translation completed for Parainmigrantes articles');
+    // Translate only new articles
+    if (articlesToTranslate.length > 0) {
+      console.log(`Translating ${articlesToTranslate.length} new Parainmigrantes articles to Arabic...`);
+      const titlesToTranslate = articlesToTranslate.map(a => a.titleOriginal);
+      const descriptionsToTranslate = articlesToTranslate.map(a => a.descriptionOriginal);
+      
+      const translatedTitles = await translateBatch(titlesToTranslate);
+      const translatedDescriptions = await translateBatch(descriptionsToTranslate);
+      
+      // Add newly translated articles
+      articlesToTranslate.forEach((article, index) => {
+        articles.push({
+          ...article,
+          title: translatedTitles[index],
+          titleEs: article.titleOriginal,
+          description: translatedDescriptions[index],
+          descriptionEs: article.descriptionOriginal
+        });
+      });
+      
+      console.log('✅ Translation completed for new Parainmigrantes articles');
+    } else {
+      console.log('✅ All articles already translated (using cache)');
+    }
+    
+    // Sort articles by date (newest first)
+    articles.sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
 
     const paraData = {
       success: true,
@@ -278,9 +364,8 @@ export const publishRssFeedsJson = async () => {
     };
 
     const paraJson = JSON.stringify(paraData, null, 2);
-    const localParaPath = path.join(uploadDir, 'parainmigrantes.json');
-    fs.writeFileSync(localParaPath, paraJson, 'utf8');
-    console.log('✅ Generated parainmigrantes.json locally');
+    fs.writeFileSync(cacheFilePath, paraJson, 'utf8');
+    console.log('✅ Generated parainmigrantes.json locally (with cached translations)');
 
     if (process.env.CLOUDINARY_CLOUD_NAME) {
       console.log('Uploading parainmigrantes.json to Cloudinary...');
