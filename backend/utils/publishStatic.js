@@ -33,6 +33,56 @@ const truncate = (text, maxLength = 200) => {
   return text.substring(0, maxLength).trim() + '...';
 };
 
+// Translation function using MyMemory Translation API (free, no API key needed)
+const translateToArabic = async (text) => {
+  if (!text || text.trim() === '') return text;
+  
+  try {
+    // Using MyMemory Translation API (free, 1000 words/day limit per IP)
+    const encodedText = encodeURIComponent(text);
+    const response = await fetch(
+      `https://api.mymemory.translated.net/get?q=${encodedText}&langpair=es|ar`,
+      {
+        method: 'GET',
+        headers: {
+          'Accept': 'application/json',
+        }
+      }
+    );
+
+    if (!response.ok) {
+      console.warn(`Translation API returned status ${response.status}, using original text`);
+      return text;
+    }
+
+    const data = await response.json();
+    
+    if (data.responseStatus === 200 && data.responseData && data.responseData.translatedText) {
+      return data.responseData.translatedText;
+    }
+    
+    console.warn('Translation API returned unexpected format, using original text');
+    return text;
+  } catch (error) {
+    console.warn('Translation failed, using original text:', error.message);
+    return text; // Fallback to original text if translation fails
+  }
+};
+
+// Batch translation with delay to respect rate limits
+const translateBatch = async (texts) => {
+  const translations = [];
+  for (let i = 0; i < texts.length; i++) {
+    const translated = await translateToArabic(texts[i]);
+    translations.push(translated);
+    // Add small delay between requests to avoid rate limiting (800ms)
+    if (i < texts.length - 1) {
+      await new Promise(resolve => setTimeout(resolve, 800));
+    }
+  }
+  return translations;
+};
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
@@ -190,7 +240,7 @@ export const publishRssFeedsJson = async () => {
     console.error('❌ Failed to publish spain-in-arabic.json:', error);
   }
 
-  // 2. Fetch & Publish Para Inmigrantes
+  // 2. Fetch & Publish Para Inmigrantes (with Arabic translation)
   try {
     console.log('Fetching Para Inmigrantes feed for static publishing...');
     const feedRes = await fetch('https://www.parainmigrantes.info/feed/');
@@ -199,15 +249,17 @@ export const publishRssFeedsJson = async () => {
     }
     const feedXml = await feedRes.text();
     const feed = await parser.parseString(feedXml);
-    const articles = feed.items.map(item => {
+    
+    // First, prepare articles with original Spanish content
+    const articlesWithOriginal = feed.items.map(item => {
       let imageUrl = null;
       if (item.mediaContent && item.mediaContent['media:thumbnail'] && item.mediaContent['media:thumbnail'][0]) {
         imageUrl = item.mediaContent['media:thumbnail'][0].$?.url || null;
       }
       return {
         id: item.guid || item.link,
-        title: stripHtml(item.title || ''),
-        description: truncate(stripHtml(item.contentSnippet || item.content || ''), 200),
+        titleOriginal: stripHtml(item.title || ''),
+        descriptionOriginal: truncate(stripHtml(item.contentSnippet || item.content || ''), 200),
         content: stripHtml(item.content || ''),
         link: item.link,
         pubDate: item.pubDate,
@@ -216,6 +268,25 @@ export const publishRssFeedsJson = async () => {
         author: item.creator || item['dc:creator'] || null
       };
     });
+
+    // Translate titles and descriptions to Arabic
+    console.log(`Translating ${articlesWithOriginal.length} Parainmigrantes articles to Arabic...`);
+    const titlesToTranslate = articlesWithOriginal.map(a => a.titleOriginal);
+    const descriptionsToTranslate = articlesWithOriginal.map(a => a.descriptionOriginal);
+    
+    const translatedTitles = await translateBatch(titlesToTranslate);
+    const translatedDescriptions = await translateBatch(descriptionsToTranslate);
+    
+    // Combine original and translated content
+    const articles = articlesWithOriginal.map((article, index) => ({
+      ...article,
+      title: translatedTitles[index],
+      titleEs: article.titleOriginal, // Keep Spanish version
+      description: translatedDescriptions[index],
+      descriptionEs: article.descriptionOriginal // Keep Spanish version
+    }));
+    
+    console.log('✅ Translation completed for Parainmigrantes articles');
 
     const paraData = {
       success: true,
