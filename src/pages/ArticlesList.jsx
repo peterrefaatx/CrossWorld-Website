@@ -8,6 +8,7 @@ import staticArticles from "@/data/articles";
 import { articles as apiArticles, rss } from "@/api/apiClient";
 import { Input } from "@/components/ui/input";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import { getArticleTitle, getArticleContent as getLocalizedContent } from "@/utils/getLocalizedContent";
 
 export default function ArticlesList() {
   const { t, i18n } = useTranslation();
@@ -122,7 +123,8 @@ export default function ArticlesList() {
     if (isParaArticle(article)) {
       return article.description || article.content || '';
     }
-    return article.content || article.description || '';
+    // Use localized content based on current language
+    return getLocalizedContent(article, currentLang);
   };
   const getArticleImage = (article) => {
     if (isParaArticle(article)) {

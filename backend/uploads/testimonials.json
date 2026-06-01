@@ -6,8 +6,12 @@
     "text": "أكتر حاجة عجبتني فيهم المصداقية والشفافية من أول يوم. مفيش وعود في الهوا، كل حاجة كانت واضحة والورق خلص زي ما قالولي بالظبط. تسلم إيديكم بجد.",
     "rating": 5,
     "published": true,
+    "id": 15,
     "created_at": "2026-05-30T02:35:38.950Z",
-    "id": "6a1b1b483b576e9395a31288"
+    "textEn": "The thing I liked the most about them was the credibility and transparency from the first day. There were no promises in the air, everything was clear and the paper was finished exactly as they said. Hand over your hands hard.",
+    "roleEn": "Content Creator",
+    "textAr": "أكتر حاجة عجبتني فيهم المصداقية والشفافية من أول يوم. مفيش وعود في الهوا، كل حاجة كانت واضحة والورق خلص زي ما قالولي بالظبط. تسلم إيديكم بجد.",
+    "roleAr": "صانع محتوى"
   },
   {
     "name": "طارق السيد",
@@ -16,8 +20,12 @@
     "text": "شغلهم احترافي جداً وفي منتهى الأمانة. ساعدوني في إقامة الديجيتال نوماد، والجميل إنهم كانوا بيردوا على كل أسئلتي بسرعة جداً وخلصوا كل الورق وأنا في مكاني.",
     "rating": 5,
     "published": true,
+    "id": 14,
     "created_at": "2026-05-30T02:35:38.948Z",
-    "id": "6a1b1b483b576e9395a31287"
+    "textEn": "Their work is very professional and very honest. They helped me set up Digital Nomad, and the nice thing was that they answered all my questions very quickly and got all the paper done while I was in my place.",
+    "roleEn": "Software Developer",
+    "textAr": "شغلهم احترافي جداً وفي منتهى الأمانة. ساعدوني في إقامة الديجيتال نوماد، والجميل إنهم كانوا بيردوا على كل أسئلتي بسرعة جداً وخلصوا كل الورق وأنا في مكاني.",
+    "roleAr": "مطور برمجيات"
   },
   {
     "name": "عبدالله الشمري",
@@ -26,8 +34,12 @@
     "text": "شغلهم وايد مرتب واحترافي. من أول يوم تواصلت معاهم حسيت بالراحة، تكفلوا بكل الإجراءات المعقدة. الحمدلله بفضل الله ثم بفضلهم أموري كلها تيسرت في إسبانيا.",
     "rating": 5,
     "published": true,
+    "id": 13,
     "created_at": "2026-05-30T02:35:38.947Z",
-    "id": "6a1b1b483b576e9395a31286"
+    "textEn": "Wade's job is tidy and professional. From the first day I contacted them, I felt comfortable, they took care of all the complicated procedures. Thank God, thanks to God, and then thanks to them, all my things were facilitated in Spain.",
+    "roleEn": "Technical Projects Manager",
+    "textAr": "شغلهم وايد مرتب واحترافي. من أول يوم تواصلت معاهم حسيت بالراحة، تكفلوا بكل الإجراءات المعقدة. الحمدلله بفضل الله ثم بفضلهم أموري كلها تيسرت في إسبانيا.",
+    "roleAr": "مدير مشاريع تقنية"
   },
   {
     "name": "ريهام عادل",
@@ -36,8 +48,12 @@
     "text": "كنت دايخة على حد ثقة يخلصلي ورق الإقامة، ولما اتعاملت مع كروس وورلد حسيت بفرق كبير، ناس فاهمة شغلها وبيتابعوا معاك لحظة بلحظة وريّحوني من وجع الدماغ.",
     "rating": 5,
     "published": true,
+    "id": 12,
     "created_at": "2026-05-30T02:35:38.946Z",
-    "id": "6a1b1b483b576e9395a31285"
+    "textEn": "I was very confident that the residence papers would save me, and when I dealt with Crossworld, I felt a big difference, people who understood its work and followed up with you moment by moment and relieved me of the pain of the brain.",
+    "roleEn": "Marketing Manager",
+    "textAr": "كنت دايخة على حد ثقة يخلصلي ورق الإقامة، ولما اتعاملت مع كروس وورلد حسيت بفرق كبير، ناس فاهمة شغلها وبيتابعوا معاك لحظة بلحظة وريّحوني من وجع الدماغ.",
+    "roleAr": "مديرة تسويق"
   },
   {
     "name": "مريم المازمي",
@@ -46,8 +62,12 @@
     "text": "الصراحة ما شفت مثل احترافيتهم، خلصوا لي الإجراءات في إسبانيا بكل سلاسة، ودايماً كانوا يتواصلون معاي ويطمنوني. أنصح فيهم بشدة لأي شخص يفكر يستقر هناك.",
     "rating": 5,
     "published": true,
+    "id": 11,
     "created_at": "2026-05-30T02:35:38.945Z",
-    "id": "6a1b1b483b576e9395a31284"
+    "textEn": "Honesty I did not see like their professionalism, they concluded the procedures for me in Spain smoothly, and they always communicated with me and reassured me. I highly recommend them to anyone who thinks about settling there.",
+    "roleEn": "I am a business advisor. ",
+    "textAr": "الصراحة ما شفت مثل احترافيتهم، خلصوا لي الإجراءات في إسبانيا بكل سلاسة، ودايماً كانوا يتواصلون معاي ويطمنوني. أنصح فيهم بشدة لأي شخص يفكر يستقر هناك.",
+    "roleAr": "مستشارة أعمال"
   },
   {
     "name": "أحمد مصطفى",
@@ -56,8 +76,12 @@
     "text": "بصراحة التعامل معاهم كان فوق الممتاز. الإجراءات خلصت أسرع مما كنت متخيل ومفيش أي تعقيدات قابلتني. أنصح بيهم جداً لأي حد بيفكر يستقر في إسبانيا.",
     "rating": 5,
     "published": true,
+    "id": 10,
     "created_at": "2026-05-30T02:35:38.944Z",
-    "id": "6a1b1b483b576e9395a31283"
+    "textEn": "Honestly, dealing with them was above excellent. The proceedings concluded faster than I had imagined and there were no complications that met me. I highly recommend them to anyone who is thinking of settling in Spain.",
+    "roleEn": "interior designer",
+    "textAr": "بصراحة التعامل معاهم كان فوق الممتاز. الإجراءات خلصت أسرع مما كنت متخيل ومفيش أي تعقيدات قابلتني. أنصح بيهم جداً لأي حد بيفكر يستقر في إسبانيا.",
+    "roleAr": "مهندس ديكور"
   },
   {
     "name": "جاسم المهندي",
@@ -66,8 +90,12 @@
     "text": "ما قصروا معاي أبداً، شغلهم نظيف ومرتب. كنت متخوف من الإجراءات القانونية بس هم تولوا كل شيء من الألف للياء. الحين مستقر في برشلونة ومرتاح على الآخر.",
     "rating": 5,
     "published": true,
+    "id": 9,
     "created_at": "2026-05-30T02:35:38.943Z",
-    "id": "6a1b1b483b576e9395a31282"
+    "textEn": "They have never been short with me, their work is clean and tidy. I was afraid of legal procedures, but they took care of everything from A to Z. Now he is settled in Barcelona and comfortable with the other.",
+    "roleEn": "Entrepreneur",
+    "textAr": "ما قصروا معاي أبداً، شغلهم نظيف ومرتب. كنت متخوف من الإجراءات القانونية بس هم تولوا كل شيء من الألف للياء. الحين مستقر في برشلونة ومرتاح على الآخر.",
+    "roleAr": "رائد أعمال"
   },
   {
     "name": "ندى محمود",
@@ -76,8 +104,12 @@
     "text": "بصراحة التجربة معاهم كانت ممتازة. كنت خايفة جداً من الورق والتعقيدات، بس هما مشيوا معايا خطوة بخطوة لحد ما استلمت الإقامة. فريق محترم وفاهم شغله كويس جداً.",
     "rating": 5,
     "published": true,
+    "id": 8,
     "created_at": "2026-05-30T02:35:38.941Z",
-    "id": "6a1b1b483b576e9395a31281"
+    "textEn": "Honestly, the experience with them was excellent. I was very afraid of paper and complications, but they walked with me step by step until I received the residence permit. A team that is respectful and understands its work very well.",
+    "roleEn": "Independent Graphic Designer",
+    "textAr": "بصراحة التجربة معاهم كانت ممتازة. كنت خايفة جداً من الورق والتعقيدات، بس هما مشيوا معايا خطوة بخطوة لحد ما استلمت الإقامة. فريق محترم وفاهم شغله كويس جداً.",
+    "roleAr": "مصممة جرافيك مستقلة"
   },
   {
     "name": "خالد العتيبي",
@@ -86,7 +118,77 @@
     "text": "فريق كروس وورلد بيّضوا الوجه، تعاملهم جداً راقي ومحترف. خلصوا أوراقي لإقامة الرحالة الرقميين في إسبانيا بوقت قياسي وبدون أي تعقيد. الحين أشتغل من مدريد وأموري كلها تمام.",
     "rating": 5,
     "published": true,
+    "id": 7,
     "created_at": "2026-05-30T02:35:38.938Z",
-    "id": "6a1b1b473b576e9395a31280"
+    "textEn": "The Crossworld team has a white face, their treatment is very classy and professional. They concluded my papers for the stay of digital nomads in Spain in record time and without any complication. Now I work from Madrid and everything is fine.",
+    "roleEn": "Software Engineer ",
+    "textAr": "فريق كروس وورلد بيّضوا الوجه، تعاملهم جداً راقي ومحترف. خلصوا أوراقي لإقامة الرحالة الرقميين في إسبانيا بوقت قياسي وبدون أي تعقيد. الحين أشتغل من مدريد وأموري كلها تمام.",
+    "roleAr": "مهندس برمجيات"
+  },
+  {
+    "name": "فاطمة الزهراء",
+    "country": "تونس",
+    "text": "فريق محترف وصبور. أجابوا على كل أسئلتي وساعدوني في تجهيز الأوراق. الآن أعيش حلمي في إسبانيا!",
+    "rating": 5,
+    "published": true,
+    "id": 6,
+    "created_at": "2026-04-09T17:39:19.590Z",
+    "textEn": "A professional and patient team. They answered all my questions and helped me with the paperwork. Now I'm living my dream in Spain!",
+    "textAr": "فريق محترف وصبور. أجابوا على كل أسئلتي وساعدوني في تجهيز الأوراق. الآن أعيش حلمي في إسبانيا!"
+  },
+  {
+    "name": "يوسف الخطيب",
+    "country": "الأردن",
+    "text": "خدمة متميزة وأسعار معقولة. حصلت على الإقامة بدون أي مشاكل. أنصح الجميع بالتعامل معهم.",
+    "rating": 5,
+    "published": true,
+    "id": 5,
+    "created_at": "2026-04-09T17:39:19.582Z",
+    "textEn": "Excellent service and reasonable prices. I got the residency without any issues. I advise everyone to deal with them.",
+    "textAr": "خدمة متميزة وأسعار معقولة. حصلت على الإقامة بدون أي مشاكل. أنصح الجميع بالتعامل معهم."
+  },
+  {
+    "name": "ليلى حسين",
+    "country": "مصر",
+    "text": "أفضل قرار اتخذته! الفريق ساعدني في كل التفاصيل من البداية للنهاية. الآن أنا في برشلونة وسعيدة جداً.",
+    "rating": 5,
+    "published": true,
+    "id": 4,
+    "created_at": "2026-04-09T17:39:19.571Z",
+    "textEn": "The best decision I ever made! The team helped me with every detail from start to finish. Now I'm in Barcelona and very happy.",
+    "textAr": "أفضل قرار اتخذته! الفريق ساعدني في كل التفاصيل من البداية للنهاية. الآن أنا في برشلونة وسعيدة جداً."
+  },
+  {
+    "name": "محمد بن سالم",
+    "country": "السعودية",
+    "text": "احترافية عالية وشفافية كاملة في كل خطوة. تم إنجاز ملفي بسرعة ودقة. شكراً CrossWorld!",
+    "rating": 5,
+    "published": true,
+    "id": 3,
+    "created_at": "2026-04-09T17:39:19.533Z",
+    "textEn": "High professionalism and complete transparency at every step. My file was done quickly and accurately. Thanks CrossWorld!",
+    "textAr": "احترافية عالية وشفافية كاملة في كل خطوة. تم إنجاز ملفي بسرعة ودقة. شكراً CrossWorld!"
+  },
+  {
+    "name": "سارة العلي",
+    "country": "الإمارات",
+    "text": "كنت قلقة من تعقيدات الإجراءات، لكن الفريق سهّل كل شيء. الآن أعيش في مدريد وأعمل بحرية تامة.",
+    "rating": 5,
+    "published": true,
+    "id": 2,
+    "created_at": "2026-04-09T17:39:19.483Z",
+    "textEn": "I was worried about the complexities of the procedure, but the team facilitated everything. Now I live in Madrid and work completely freely.",
+    "textAr": "كنت قلقة من تعقيدات الإجراءات، لكن الفريق سهّل كل شيء. الآن أعيش في مدريد وأعمل بحرية تامة."
+  },
+  {
+    "name": "أحمد المنصوري",
+    "country": "المغرب",
+    "text": "خدمة ممتازة ومتابعة دقيقة. حصلت على تأشيرة الرحل الرقميين في وقت قياسي بفضل فريق CrossWorld. أنصح بهم بشدة!",
+    "rating": 5,
+    "published": true,
+    "id": 1,
+    "created_at": "2026-04-09T17:39:19.415Z",
+    "textEn": "Excellent service and accurate follow-up. I got my digital nomad visa in record time thanks to the CrossWorld team. I highly recommend them!",
+    "textAr": "خدمة ممتازة ومتابعة دقيقة. حصلت على تأشيرة الرحل الرقميين في وقت قياسي بفضل فريق CrossWorld. أنصح بهم بشدة!"
   }
 ]

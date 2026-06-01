@@ -69,14 +69,16 @@ if (mongoConnected) {
   }
 })();
 
-// Set interval to periodically update static RSS feed JSON files every 30 minutes
+// Set interval to periodically update static files (articles, testimonials, RSS) every 2 minutes
 setInterval(async () => {
   try {
     await publishRssFeedsJson();
+    await publishArticlesJson();
+    await publishTestimonialsJson();
   } catch (error) {
-    console.error('❌ Error in periodic RSS update:', error);
+    console.error('❌ Error in periodic update:', error);
   }
-}, 30 * 60 * 1000);
+}, 2 * 60 * 1000); // 2 minutes
 
 // Security middleware - MUST be first
 app.use(helmet({

@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 import { AnimatedH2 } from "@/components/ui/animated-title";
 import { ArrowLeft, ArrowRight, Calendar } from "lucide-react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import { getArticleTitle, getArticleContent as getLocalizedContent } from "@/utils/getLocalizedContent";
 function NewsSection() {
   const { t, i18n } = useTranslation();
   const currentLang = i18n.language || 'ar';
@@ -133,7 +134,8 @@ function NewsSection() {
     if (isParaArticle(article)) {
       return article.description || article.content || '';
     }
-    return article.content || article.description || '';
+    // Use localized content based on current language
+    return getLocalizedContent(article, currentLang);
   };
 
   return (
@@ -208,7 +210,7 @@ function NewsSection() {
                         {formatDate(featuredArticle.pubDate || featuredArticle.created_at)}
                       </div>
                       <h3 className="font-heading text-xl md:text-2xl lg:text-3xl font-bold mb-3 leading-snug line-clamp-2">
-                        {featuredArticle.title}
+                        {getArticleTitle(featuredArticle, currentLang)}
                       </h3>
                       <p className="text-white/80 text-sm md:text-base line-clamp-2 mb-4 max-w-2xl leading-relaxed">
                         {getArticleContent(featuredArticle).substring(0, 180) + "…"}
@@ -229,7 +231,7 @@ function NewsSection() {
                   >
                     <img
                       src={getArticleImage(featuredArticle)}
-                      alt={featuredArticle.title}
+                      alt={getArticleTitle(featuredArticle, currentLang)}
                       className={`absolute inset-0 w-full h-full transition-transform duration-500 md:group-hover:scale-105 ${
                         getArticleImage(featuredArticle).includes('123.svg')
                           ? "bg-white object-contain p-8"
@@ -252,7 +254,7 @@ function NewsSection() {
                         {formatDate(featuredArticle.created_at)}
                       </div>
                       <h3 className="font-heading text-xl md:text-2xl lg:text-3xl font-bold mb-3 leading-snug line-clamp-2">
-                        {featuredArticle.title}
+                        {getArticleTitle(featuredArticle, currentLang)}
                       </h3>
                       <p className="text-white/80 text-sm md:text-base line-clamp-2 mb-4 max-w-2xl leading-relaxed">
                         {getArticleContent(featuredArticle).substring(0, 180) + "…"}
