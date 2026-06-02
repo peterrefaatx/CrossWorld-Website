@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, MapPin } from "lucide-react";
-import { TrustSignals } from "@/components/ui/trust-signals";
+// import { TrustSignals } from "@/components/ui/trust-signals"; // Commented out - not currently used
 import { useMemo, memo } from "react";
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router-dom';
@@ -13,21 +13,21 @@ const heroSettings = {
   accent_word: "إسبانيا"
 };
 
-// Memoize trust signals data
-const trustSignalsData = {
-  users: [
-    { id: 1, image: "/images/trust-signals/algerian.JPG" },
-    { id: 2, image: "/images/trust-signals/egy girl 1.JPG" },
-    { id: 3, image: "/images/trust-signals/egy girl 2.JPG" },
-    { id: 4, image: "/images/trust-signals/qatarian man 1.JPG" },
-    { id: 5, image: "/images/trust-signals/saudi 1.JPG" },
-  ],
-  rating: 5,
-  totalUsers: "50+",
-  maxVisible: 4,
-  size: 48,
-  overlap: 14
-};
+// Memoize trust signals data (commented out - not currently used)
+// const trustSignalsData = {
+//   users: [
+//     { id: 1, image: "/images/trust-signals/algerian.JPG" },
+//     { id: 2, image: "/images/trust-signals/egy girl 1.JPG" },
+//     { id: 3, image: "/images/trust-signals/egy girl 2.JPG" },
+//     { id: 4, image: "/images/trust-signals/qatarian man 1.JPG" },
+//     { id: 5, image: "/images/trust-signals/saudi 1.JPG" },
+//   ],
+//   rating: 5,
+//   totalUsers: "50+",
+//   maxVisible: 4,
+//   size: 48,
+//   overlap: 14
+// };
 
 function HeroSection() {
   const { t, i18n } = useTranslation();
@@ -197,14 +197,14 @@ function HeroSection() {
             </motion.div>
             
             {/* Trust Metrics — order-first on mobile so social proof appears above CTAs */}
-            <motion.div
+            {/* <motion.div
               className="flex items-center justify-center pt-4 sm:pt-8 border-t border-gray-300 dark:border-white/20 order-first sm:order-none mb-4 sm:mb-0"
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.55, duration: 0.4 }}
             >
               <TrustSignals {...trustSignalsData} />
-            </motion.div>
+            </motion.div> */}
           </motion.div>
         </div>
       </div>
