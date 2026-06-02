@@ -1512,11 +1512,47 @@
   },
   "seo": {
     "home": {
-      "title": "CrossWorld | استشارات قانونية للإقامة في إسبانيا 2026",
+      "title": "CrossWorld | الصفحة الرئيسية",
       "description": "نساعد المحترفين والعائلات على الحصول على الإقامة القانونية في إسبانيا من خلال خدمات متخصصة"
     },
+    "about": {
+      "title": "CrossWorld | من نحن",
+      "description": "تعرف على CrossWorld وكيف نساعد المهاجرين في الحصول على الإقامة القانونية في إسبانيا"
+    },
+    "contact": {
+      "title": "CrossWorld | تواصل معنا",
+      "description": "تواصل مع فريق CrossWorld واحصل على استشارة مجانية للإقامة في إسبانيا"
+    },
+    "digitalNomad": {
+      "title": "CrossWorld | إقامة Digital Nomad",
+      "description": "دليل شامل لإقامة Digital Nomad في إسبانيا - المتطلبات والمزايا والخطوات"
+    },
+    "nonLucrativa": {
+      "title": "CrossWorld | إقامة Non-Lucrativa",
+      "description": "كل ما تحتاج معرفته عن إقامة Non-Lucrativa في إسبانيا - الشروط والإجراءات"
+    },
+    "arraigoSociolaboral": {
+      "title": "CrossWorld | إقامة Arraigo Sociolaboral",
+      "description": "تعرف على إقامة Arraigo Sociolaboral وكيفية تسوية وضعك القانوني في إسبانيا"
+    },
+    "arraigoSocioformativo": {
+      "title": "CrossWorld | إقامة Arraigo Socioformativo",
+      "description": "دليل إقامة Arraigo Socioformativo - الدراسة والعمل في إسبانيا"
+    },
+    "arraigoSegunda": {
+      "title": "CrossWorld | إقامة Arraigo Segunda Oportunidad",
+      "description": "فرصة ثانية للحصول على الإقامة في إسبانيا - دليل Arraigo Segunda Oportunidad"
+    },
+    "regularizacion": {
+      "title": "CrossWorld | إقامة Regularización Excepcional",
+      "description": "معلومات عن برنامج Regularización Excepcional لتسوية الأوضاع في إسبانيا"
+    },
+    "articles": {
+      "title": "CrossWorld | الأخبار والمستجدات",
+      "description": "آخر الأخبار والتحديثات القانونية المتعلقة بالهجرة والإقامة في إسبانيا"
+    },
     "shareExperience": {
-      "title": "شارك تجربتك | CrossWorld",
+      "title": "CrossWorld | شارك تجربتك",
       "description": "شارك تجربتك مع خدماتنا وساعد الآخرين في معرفة المزيد عن CrossWorld"
     }
   }

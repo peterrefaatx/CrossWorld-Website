@@ -1512,11 +1512,47 @@
   },
   "seo": {
     "home": {
-      "title": "CrossWorld | Legal Consultations for Residency in Spain 2026",
+      "title": "CrossWorld | Home",
       "description": "We help professionals and families obtain legal residency in Spain through specialized services"
     },
+    "about": {
+      "title": "CrossWorld | About Us",
+      "description": "Learn about CrossWorld and how we help immigrants obtain legal residency in Spain"
+    },
+    "contact": {
+      "title": "CrossWorld | Contact Us",
+      "description": "Contact CrossWorld team and get a free consultation for residency in Spain"
+    },
+    "digitalNomad": {
+      "title": "CrossWorld | Digital Nomad Residence",
+      "description": "Complete guide to Digital Nomad residence in Spain - requirements, benefits and steps"
+    },
+    "nonLucrativa": {
+      "title": "CrossWorld | Non-Lucrative Residence",
+      "description": "Everything you need to know about Non-Lucrative residence in Spain - conditions and procedures"
+    },
+    "arraigoSociolaboral": {
+      "title": "CrossWorld | Arraigo Sociolaboral Residence",
+      "description": "Learn about Arraigo Sociolaboral residence and how to regularize your legal status in Spain"
+    },
+    "arraigoSocioformativo": {
+      "title": "CrossWorld | Arraigo Socioformativo Residence",
+      "description": "Guide to Arraigo Socioformativo residence - study and work in Spain"
+    },
+    "arraigoSegunda": {
+      "title": "CrossWorld | Arraigo Segunda Oportunidad",
+      "description": "Second chance to obtain residence in Spain - Arraigo Segunda Oportunidad guide"
+    },
+    "regularizacion": {
+      "title": "CrossWorld | Regularización Excepcional",
+      "description": "Information about Regularización Excepcional program to regularize status in Spain"
+    },
+    "articles": {
+      "title": "CrossWorld | News & Updates",
+      "description": "Latest news and legal updates related to immigration and residency in Spain"
+    },
     "shareExperience": {
-      "title": "Share Your Experience | CrossWorld",
+      "title": "CrossWorld | Share Your Experience",
       "description": "Share your experience with our services and help others learn more about CrossWorld"
     }
   }
