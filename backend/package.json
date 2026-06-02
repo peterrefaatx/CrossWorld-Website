@@ -7,7 +7,8 @@
     "start": "node server.js",
     "create-admin": "node scripts/createAdmin.js",
     "migrate": "node scripts/migrateToMongoDB.js",
-    "test-mongo": "node scripts/testMongoDB.js"
+    "test-mongo": "node scripts/testMongoDB.js",
+    "migrate-status": "node scripts/migrateTestimonialStatus.js"
   },
   "dependencies": {
     "@vitalets/google-translate-api": "^9.2.1",
