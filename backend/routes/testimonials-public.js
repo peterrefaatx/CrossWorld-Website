@@ -26,7 +26,7 @@ const upload = multer({
 });
 
 // Public endpoint to submit a testimonial
-router.post('/submit', upload.single('photo'), async (req, res) => {
+router.post('/', upload.single('photo'), async (req, res) => {
   try {
     const { name, country, role, text, rating } = req.body;
 

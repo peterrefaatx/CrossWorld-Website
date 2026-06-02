@@ -461,13 +461,19 @@ export const testimonials = {
 
   },
 
-  // Public submission
+  // Public submission (bypasses apiRequest due to FormData)
   submitPublic: async (formData) => {
-    return apiRequest('/testimonials/public', {
+    const response = await fetch(`${API_URL}${API_VERSION}/testimonials/public`, {
       method: 'POST',
-      headers: {}, // Remove Content-Type for FormData
-      body: formData,
+      body: formData // Browser sets correct Content-Type for FormData automatically
     });
+
+    if (!response.ok) {
+      const error = await response.json().catch(() => ({ message: 'Request failed' }));
+      throw { status: response.status, message: error.message, data: error };
+    }
+
+    return await response.json();
   },
 
   // Admin actions
