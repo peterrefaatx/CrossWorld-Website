@@ -128,21 +128,27 @@ export default function Testimonials() {
 
   const approve = async (id) => {
     try {
-      await api.testimonials.approve(id);
+      console.log('Approving testimonial:', id);
+      const result = await api.testimonials.approve(id);
+      console.log('Approve result:', result);
       toast.success('Testimonial approved');
       load();
     } catch (error) {
-      toast.error('Failed to approve testimonial');
+      console.error('Approve error:', error);
+      toast.error(error.message || 'Failed to approve testimonial');
     }
   };
 
   const reject = async (id) => {
     try {
-      await api.testimonials.reject(id);
+      console.log('Rejecting testimonial:', id);
+      const result = await api.testimonials.reject(id);
+      console.log('Reject result:', result);
       toast.success('Testimonial rejected');
       load();
     } catch (error) {
-      toast.error('Failed to reject testimonial');
+      console.error('Reject error:', error);
+      toast.error(error.message || 'Failed to reject testimonial');
     }
   };
 
