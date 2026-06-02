@@ -105,7 +105,8 @@ export const memoryDatabase = {
   // Testimonials
   testimonials: {
     findAll: () => db.testimonials.sort((a, b) => new Date(b.created_at) - new Date(a.created_at)),
-    findPublished: () => db.testimonials.filter(t => t.published).sort((a, b) => new Date(b.created_at) - new Date(a.created_at)),
+    findPublished: () => db.testimonials.filter(t => t.published && t.status === 'approved').sort((a, b) => new Date(b.created_at) - new Date(a.created_at)),
+    findByStatus: (status) => db.testimonials.filter(t => t.status === status).sort((a, b) => new Date(b.created_at) - new Date(a.created_at)),
     findById: (id) => db.testimonials.find(t => t.id === parseInt(id)),
     create: (testimonial) => {
       const newTestimonial = {

@@ -23,6 +23,15 @@ const testimonialSchema = new mongoose.Schema({
     max: 5,
     default: 5
   },
+  photo: {
+    type: String,
+    default: ''
+  },
+  status: {
+    type: String,
+    enum: ['pending', 'approved', 'rejected'],
+    default: 'approved'
+  },
   published: {
     type: Boolean,
     default: true

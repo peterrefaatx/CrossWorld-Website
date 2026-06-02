@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { api } from "@/api/apiClient";
-import { Pencil, Trash2, Star } from "lucide-react";
+import { Pencil, Trash2, Star, Check, X } from "lucide-react";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
 
@@ -74,6 +74,7 @@ export default function Testimonials() {
   const [form, setForm] = useState(empty);
   const [editId, setEditId] = useState(null);
   const [saving, setSaving] = useState(false);
+  const [activeTab, setActiveTab] = useState('approved');
 
   const load = async () => {
     setLoading(true);
@@ -108,9 +109,9 @@ export default function Testimonials() {
     setSaving(false);
   };
 
-  const edit = (t) => {
-    setEditId(t.id);
-    setForm({ name: t.name, country: t.country || "", text: t.text, rating: t.rating, published: t.published !== false });
+  const edit = (testimonial) => {
+    setEditId(testimonial.id);
+    setForm({ name: testimonial.name, country: testimonial.country || "", text: testimonial.text, rating: testimonial.rating, published: testimonial.published !== false });
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -124,6 +125,41 @@ export default function Testimonials() {
       toast.error('Failed to delete testimonial');
     }
   };
+
+  const approve = async (id) => {
+    try {
+      await api.testimonials.approve(id);
+      toast.success('Testimonial approved');
+      load();
+    } catch (error) {
+      toast.error('Failed to approve testimonial');
+    }
+  };
+
+  const reject = async (id) => {
+    try {
+      await api.testimonials.reject(id);
+      toast.success('Testimonial rejected');
+      load();
+    } catch (error) {
+      toast.error('Failed to reject testimonial');
+    }
+  };
+
+  const approvedList = list.filter(item => item.status === 'approved' || (item.published && !item.status));
+  const pendingList = list.filter(item => item.status === 'pending');
+  const rejectedList = list.filter(item => item.status === 'rejected');
+
+  const getCurrentList = () => {
+    switch (activeTab) {
+      case 'approved': return approvedList;
+      case 'pending': return pendingList;
+      case 'rejected': return rejectedList;
+      default: return approvedList;
+    }
+  };
+
+  const currentList = getCurrentList();
 
   return (
     <div className="space-y-6">
@@ -204,14 +240,44 @@ export default function Testimonials() {
         </form>
       </PanelCard>
 
-      {/* List */}
+      {/* List with Tabs */}
       <PanelCard>
         <PanelHeader>
-          <span className="text-sm font-bold text-white/80">{t('admin.currentTestimonials')}</span>
-          <span className="text-xs font-semibold text-white/30 px-2.5 py-1 rounded-lg"
-            style={{ background: "rgba(255,255,255,0.05)" }}>
-            {list.length}
-          </span>
+          <div className="flex items-center justify-between flex-wrap gap-3">
+            <span className="text-sm font-bold text-white/80">{t('admin.currentTestimonials')}</span>
+            <div className="flex gap-2">
+              <button
+                onClick={() => setActiveTab('approved')}
+                className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 ${
+                  activeTab === 'approved'
+                    ? 'bg-[#e87a10] text-white'
+                    : 'bg-white/5 text-white/40 hover:bg-white/10'
+                }`}>
+                Approved ({approvedList.length})
+              </button>
+              <button
+                onClick={() => setActiveTab('pending')}
+                className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 relative ${
+                  activeTab === 'pending'
+                    ? 'bg-[#e87a10] text-white'
+                    : 'bg-white/5 text-white/40 hover:bg-white/10'
+                }`}>
+                Pending ({pendingList.length})
+                {pendingList.length > 0 && (
+                  <span className="absolute -top-1 -right-1 w-2 h-2 bg-red-500 rounded-full animate-pulse" />
+                )}
+              </button>
+              <button
+                onClick={() => setActiveTab('rejected')}
+                className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 ${
+                  activeTab === 'rejected'
+                    ? 'bg-[#e87a10] text-white'
+                    : 'bg-white/5 text-white/40 hover:bg-white/10'
+                }`}>
+                Rejected ({rejectedList.length})
+              </button>
+            </div>
+          </div>
         </PanelHeader>
 
         {loading ? (
@@ -227,46 +293,74 @@ export default function Testimonials() {
               </div>
             ))}
           </div>
-        ) : list.length ? list.map((t, i) => (
-          <div key={t.id}
+        ) : currentList.length ? currentList.map((item, i) => (
+          <div key={item.id}
             className="flex items-start gap-4 px-5 py-4 transition-all duration-150 hover:bg-white/[0.02] group"
-            style={{ borderBottom: i < list.length - 1 ? "1px solid rgba(255,255,255,0.04)" : "none" }}>
+            style={{ borderBottom: i < currentList.length - 1 ? "1px solid rgba(255,255,255,0.04)" : "none" }}>
 
-            <div className="w-9 h-9 rounded-full flex items-center justify-center text-white text-xs font-extrabold flex-shrink-0"
-              style={{ background: "linear-gradient(135deg, #1a2a4a, #2c4a7c)" }}>
-              {t.name?.slice(0, 2)}
-            </div>
+            {item.photo ? (
+              <img src={item.photo} alt={item.name} className="w-9 h-9 rounded-full object-cover flex-shrink-0" />
+            ) : (
+              <div className="w-9 h-9 rounded-full flex items-center justify-center text-white text-xs font-extrabold flex-shrink-0"
+                style={{ background: "linear-gradient(135deg, #1a2a4a, #2c4a7c)" }}>
+                {item.name?.slice(0, 2)}
+              </div>
+            )}
 
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 mb-1 flex-wrap">
-                <span className="text-sm font-bold text-white/85">{t.name}</span>
-                {t.country && <span className="text-xs text-white/30 font-medium">— {t.country}</span>}
-                {!t.published && (
+                <span className="text-sm font-bold text-white/85">{item.name}</span>
+                {item.country && <span className="text-xs text-white/30 font-medium">— {item.country}</span>}
+                {item.role && <span className="text-xs text-white/30 font-medium">• {item.role}</span>}
+                {!item.published && (
                   <span className="text-[9px] px-2 py-0.5 rounded-full font-bold"
                     style={{ background: "rgba(255,255,255,0.06)", color: "rgba(255,255,255,0.35)" }}>
-                    {t('admin.hidden')}
+                    HIDDEN
+                  </span>
+                )}
+                {item.status === 'pending' && (
+                  <span className="text-[9px] px-2 py-0.5 rounded-full font-bold bg-yellow-500/20 text-yellow-300">
+                    PENDING
                   </span>
                 )}
               </div>
               <div className="flex gap-0.5 mb-1.5">
                 {[1, 2, 3, 4, 5].map(n => (
                   <Star key={n} className="w-3.5 h-3.5"
-                    fill={t.rating >= n ? "#e87a10" : "transparent"}
-                    stroke={t.rating >= n ? "#e87a10" : "rgba(255,255,255,0.15)"}
+                    fill={item.rating >= n ? "#e87a10" : "transparent"}
+                    stroke={item.rating >= n ? "#e87a10" : "rgba(255,255,255,0.15)"}
                   />
                 ))}
               </div>
-              <p className="text-xs text-white/35 leading-relaxed line-clamp-2">{t.text}</p>
+              <p className="text-xs text-white/35 leading-relaxed line-clamp-2">{item.text}</p>
             </div>
 
             <div className="flex gap-1 flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-              <button onClick={() => edit(t)}
+              {item.status === 'pending' && (
+                <>
+                  <button onClick={() => approve(item.id)}
+                    className="p-1.5 rounded-lg transition-all duration-200 text-white/30 hover:text-green-400"
+                    onMouseEnter={e => { e.currentTarget.style.background = "rgba(34,197,94,0.1)"; }}
+                    onMouseLeave={e => { e.currentTarget.style.background = "transparent"; }}
+                    title="Approve">
+                    <Check className="w-3.5 h-3.5" />
+                  </button>
+                  <button onClick={() => reject(item.id)}
+                    className="p-1.5 rounded-lg transition-all duration-200 text-white/30 hover:text-red-400"
+                    onMouseEnter={e => { e.currentTarget.style.background = "rgba(239,68,68,0.1)"; }}
+                    onMouseLeave={e => { e.currentTarget.style.background = "transparent"; }}
+                    title="Reject">
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                </>
+              )}
+              <button onClick={() => edit(item)}
                 className="p-1.5 rounded-lg transition-all duration-200 text-white/30 hover:text-white/80"
                 onMouseEnter={e => { e.currentTarget.style.background = "rgba(255,255,255,0.06)"; }}
                 onMouseLeave={e => { e.currentTarget.style.background = "transparent"; }}>
                 <Pencil className="w-3.5 h-3.5" />
               </button>
-              <button onClick={() => del(t.id)}
+              <button onClick={() => del(item.id)}
                 className="p-1.5 rounded-lg transition-all duration-200 text-white/30 hover:text-red-400"
                 onMouseEnter={e => { e.currentTarget.style.background = "rgba(239,68,68,0.08)"; }}
                 onMouseLeave={e => { e.currentTarget.style.background = "transparent"; }}>
@@ -277,7 +371,11 @@ export default function Testimonials() {
         )) : (
           <div className="flex flex-col items-center justify-center py-14 text-center">
             <Star className="w-8 h-8 text-white/15 mb-3" />
-            <p className="text-sm text-white/30 font-semibold">{t('admin.noTestimonials')}</p>
+            <p className="text-sm text-white/30 font-semibold">
+              {activeTab === 'pending' ? 'No pending testimonials' : 
+               activeTab === 'rejected' ? 'No rejected testimonials' : 
+               t('admin.noTestimonials')}
+            </p>
           </div>
         )}
       </PanelCard>

@@ -461,6 +461,32 @@ export const testimonials = {
 
   },
 
+  // Public submission
+  submitPublic: async (formData) => {
+    return apiRequest('/testimonials/public', {
+      method: 'POST',
+      headers: {}, // Remove Content-Type for FormData
+      body: formData,
+    });
+  },
+
+  // Admin actions
+  approve: async (id) => {
+    return apiRequest(`/testimonials/${id}/approve`, {
+      method: 'POST',
+    });
+  },
+
+  reject: async (id) => {
+    return apiRequest(`/testimonials/${id}/reject`, {
+      method: 'POST',
+    });
+  },
+
+  getPending: async () => {
+    return apiRequest('/testimonials/admin/pending');
+  },
+
 };
 
 

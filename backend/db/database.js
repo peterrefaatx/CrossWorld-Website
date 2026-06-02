@@ -27,6 +27,9 @@ const toPlainObject = (doc) => {
 
 // Database operations with MongoDB/JSON fallback
 export const database = {
+  // Check MongoDB connection status
+  isMongoConnected: () => useMongoDB,
+  
   // Users
   users: {
     findByEmail: async (email) => {
@@ -130,10 +133,17 @@ export const database = {
     },
     findPublished: async () => {
       if (useMongoDB) {
-        const testimonials = await TestimonialModel.find({ published: true }).sort({ created_at: -1 });
+        const testimonials = await TestimonialModel.find({ published: true, status: 'approved' }).sort({ created_at: -1 });
         return testimonials.map(toPlainObject);
       }
       return memoryDatabase.testimonials.findPublished();
+    },
+    findByStatus: async (status) => {
+      if (useMongoDB) {
+        const testimonials = await TestimonialModel.find({ status }).sort({ created_at: -1 });
+        return testimonials.map(toPlainObject);
+      }
+      return memoryDatabase.testimonials.findByStatus(status);
     },
     findById: async (id) => {
       if (useMongoDB) {

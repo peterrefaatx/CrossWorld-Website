@@ -18,8 +18,74 @@ router.get('/', async (req, res) => {
 // Get all testimonials (admin)
 router.get('/admin', authenticateToken, async (req, res) => {
   try {
-    const testimonials = await database.testimonials.findAll();
+    const { status } = req.query;
+    let testimonials;
+    
+    if (status) {
+      // Filter by status (pending, approved, rejected)
+      testimonials = await database.testimonials.findByStatus(status);
+    } else {
+      testimonials = await database.testimonials.findAll();
+    }
+    
     res.json(testimonials);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
+// Get pending testimonials count (admin)
+router.get('/admin/pending-count', authenticateToken, async (req, res) => {
+  try {
+    const pending = await database.testimonials.findByStatus('pending');
+    res.json({ count: pending.length });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
+// Approve testimonial (admin)
+router.patch('/:id/approve', authenticateToken, async (req, res) => {
+  try {
+    const testimonial = await database.testimonials.update(req.params.id, {
+      status: 'approved',
+      published: true
+    });
+    
+    if (!testimonial) {
+      return res.status(404).json({ message: 'Testimonial not found' });
+    }
+    
+    // Republish testimonials to CDN
+    await publishTestimonialsJson();
+    
+    res.json({ 
+      success: true,
+      message: 'Testimonial approved and published',
+      testimonial 
+    });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
+// Reject testimonial (admin)
+router.patch('/:id/reject', authenticateToken, async (req, res) => {
+  try {
+    const testimonial = await database.testimonials.update(req.params.id, {
+      status: 'rejected',
+      published: false
+    });
+    
+    if (!testimonial) {
+      return res.status(404).json({ message: 'Testimonial not found' });
+    }
+    
+    res.json({ 
+      success: true,
+      message: 'Testimonial rejected',
+      testimonial 
+    });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }

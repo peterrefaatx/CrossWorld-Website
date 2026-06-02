@@ -1470,5 +1470,48 @@
     "noArticles": "No articles yet",
     "addFirstArticle": "Add your first article →",
     "hide": "Hide"
+  },
+  "shareExperience": {
+    "title": "Share Your Experience",
+    "subtitle": "We value your feedback and want to hear about your experience with us",
+    "form": {
+      "name": "Full Name",
+      "namePlaceholder": "Enter your full name",
+      "country": "Country",
+      "countryPlaceholder": "e.g., Morocco, Egypt, Syria...",
+      "role": "Profession or Role (optional)",
+      "rolePlaceholder": "e.g., Engineer, Doctor, Student...",
+      "text": "Your Experience",
+      "textPlaceholder": "Share your experience with our services (50-500 characters)",
+      "rating": "Rating",
+      "photo": "Your Photo (optional)",
+      "photoHint": "Your photo will appear next to your testimonial when approved",
+      "photoButton": "Choose Photo",
+      "photoSelected": "Photo Selected",
+      "submit": "Submit Testimonial",
+      "submitting": "Submitting...",
+      "textMinLength": "Text must be at least 50 characters long",
+      "textMaxLength": "Text must not exceed 500 characters"
+    },
+    "success": {
+      "title": "Thank You!",
+      "message": "Your testimonial has been submitted successfully. It will be reviewed by our team and will appear on the site soon.",
+      "backToHome": "Back to Home"
+    },
+    "error": {
+      "title": "An Error Occurred",
+      "message": "Sorry, an error occurred while submitting your testimonial. Please try again.",
+      "tryAgain": "Try Again"
+    }
+  },
+  "seo": {
+    "home": {
+      "title": "CrossWorld | Legal Consultations for Residency in Spain 2026",
+      "description": "We help professionals and families obtain legal residency in Spain through specialized services"
+    },
+    "shareExperience": {
+      "title": "Share Your Experience | CrossWorld",
+      "description": "Share your experience with our services and help others learn more about CrossWorld"
+    }
   }
 }

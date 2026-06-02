@@ -15,6 +15,7 @@ import { publishArticlesJson, publishTestimonialsJson, publishRssFeedsJson } fro
 import authRoutes from './routes/auth.js';
 import articleRoutes from './routes/articles.js';
 import testimonialRoutes from './routes/testimonials.js';
+import testimonialsPublicRoutes from './routes/testimonials-public.js';
 import submissionRoutes from './routes/submissions.js';
 import uploadRoutes from './routes/upload.js';
 import settingsRoutes from './routes/settings.js';
@@ -215,6 +216,7 @@ app.use('/uploads', express.static(join(__dirname, 'uploads')));
 // API v1 Routes
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/articles', articleRoutes);
+app.use('/api/v1/testimonials/public', testimonialsPublicRoutes); // Public testimonial submission
 app.use('/api/v1/testimonials', testimonialRoutes);
 app.use('/api/v1/submissions', submissionRoutes);
 app.use('/api/v1/upload', uploadRoutes);

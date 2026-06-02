@@ -25,6 +25,7 @@ const ArraigoSegundaOportunidad = lazy(() => import('./pages/ArraigoSegundaOport
 const RegularizacionExcepcional = lazy(() => import('./pages/RegularizacionExcepcional'));
 const Article = lazy(() => import('./pages/Article'));
 const ArticlesList = lazy(() => import('./pages/ArticlesList'));
+const ShareExperience = lazy(() => import('./pages/ShareExperience'));
 
 // Admin pages - separate chunk
 const AdminLayout = lazy(() => import('./pages/admin/AdminLayout'));
@@ -133,6 +134,7 @@ const AuthenticatedApp = () => {
             <Route path="regularizacion-excepcional" element={<RegularizacionExcepcional />} />
             <Route path="article/:id" element={<Article />} />
             <Route path="articles" element={<ArticlesList />} />
+            <Route path="share-experience" element={<ShareExperience />} />
           </Route>
 
           {/* 404 for unmatched routes */}
