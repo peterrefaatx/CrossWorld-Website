@@ -4,7 +4,7 @@ import { Star } from "lucide-react";
 
 // Memoized testimonial card component
 const TestimonialCard = memo(({ testimonial }) => {
-  const { text, name, role, country, rating, id } = testimonial;
+  const { text, name, role, country, rating, id, photo } = testimonial;
   
   return (
     <div
@@ -32,9 +32,17 @@ const TestimonialCard = memo(({ testimonial }) => {
 
       {/* Author */}
       <div className="flex items-center gap-3" dir="rtl">
-        <div className="h-10 w-10 rounded-full bg-gradient-to-br from-accent to-accent/70 flex items-center justify-center text-white text-sm font-bold shadow-lg">
-          {name?.slice(0, 2)}
-        </div>
+        {photo ? (
+          <img 
+            src={photo} 
+            alt={name} 
+            className="h-10 w-10 rounded-full object-cover shadow-lg"
+          />
+        ) : (
+          <div className="h-10 w-10 rounded-full bg-gradient-to-br from-accent to-accent/70 flex items-center justify-center text-white text-sm font-bold shadow-lg">
+            {name?.slice(0, 2)}
+          </div>
+        )}
         <div>
           <div className="font-medium tracking-tight leading-5 text-foreground">
             {name}
