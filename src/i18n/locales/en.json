@@ -1473,35 +1473,41 @@
   },
   "shareExperience": {
     "title": "Share Your Experience",
-    "subtitle": "We value your feedback and want to hear about your experience with us",
+    "description": "We value your feedback and want to hear about your experience with us",
     "form": {
       "name": "Full Name",
       "namePlaceholder": "Enter your full name",
       "country": "Country",
       "countryPlaceholder": "e.g., Morocco, Egypt, Syria...",
-      "role": "Profession or Role (optional)",
+      "role": "Profession or Role",
+      "optional": "optional",
       "rolePlaceholder": "e.g., Engineer, Doctor, Student...",
-      "text": "Your Experience",
-      "textPlaceholder": "Share your experience with our services (50-500 characters)",
+      "experience": "Your Experience",
+      "experiencePlaceholder": "Share your experience with our services (50-500 characters)",
       "rating": "Rating",
-      "photo": "Your Photo (optional)",
+      "photo": "Your Photo",
       "photoHint": "Your photo will appear next to your testimonial when approved",
-      "photoButton": "Choose Photo",
-      "photoSelected": "Photo Selected",
+      "choosePhoto": "Choose Photo",
       "submit": "Submit Testimonial",
       "submitting": "Submitting...",
-      "textMinLength": "Text must be at least 50 characters long",
-      "textMaxLength": "Text must not exceed 500 characters"
+      "characters": "characters",
+      "minimum": "minimum"
     },
     "success": {
       "title": "Thank You!",
       "message": "Your testimonial has been submitted successfully. It will be reviewed by our team and will appear on the site soon.",
-      "backToHome": "Back to Home"
+      "shareAnother": "Share Another Experience",
+      "backHome": "Back to Home"
     },
-    "error": {
-      "title": "An Error Occurred",
-      "message": "Sorry, an error occurred while submitting your testimonial. Please try again.",
-      "tryAgain": "Try Again"
+    "errors": {
+      "photoRequired": "Please choose a photo",
+      "nameRequired": "Please enter your name",
+      "countryRequired": "Please enter your country",
+      "textTooShort": "Text must be at least 50 characters long",
+      "textTooLong": "Text must not exceed 500 characters",
+      "fileSize": "File size is too large (max 5MB)",
+      "fileType": "File type not supported. Please use JPG, PNG, or WebP",
+      "submitFailed": "Failed to submit testimonial. Please try again"
     }
   },
   "seo": {

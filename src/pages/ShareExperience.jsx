@@ -111,7 +111,7 @@ export default function ShareExperience() {
       formDataToSend.append('rating', formData.rating);
       formDataToSend.append('photo', photoFile);
 
-      const response = await fetch(`${apiBaseUrl}/v1/testimonials/public/submit`, {
+      const response = await fetch(`${apiBaseUrl}/v1/testimonials/public`, {
         method: 'POST',
         body: formDataToSend
       });
@@ -152,7 +152,7 @@ export default function ShareExperience() {
 
   return (
     <div dir={isRTL ? "rtl" : "ltr"} className="bg-background min-h-screen">
-      <SEO titleKey="seo.shareExperience.title" descriptionKey="seo.shareExperience.desc" />
+      <SEO titleKey="seo.shareExperience.title" descriptionKey="seo.shareExperience.description" />
       
       {/* Hero Section */}
       <section className="relative pt-36 pb-16 bg-gradient-to-b from-card/30 to-background overflow-hidden">

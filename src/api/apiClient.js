@@ -473,13 +473,13 @@ export const testimonials = {
   // Admin actions
   approve: async (id) => {
     return apiRequest(`/testimonials/${id}/approve`, {
-      method: 'POST',
+      method: 'PATCH',
     });
   },
 
   reject: async (id) => {
     return apiRequest(`/testimonials/${id}/reject`, {
-      method: 'POST',
+      method: 'PATCH',
     });
   },
 
