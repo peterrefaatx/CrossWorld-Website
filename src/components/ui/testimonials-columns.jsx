@@ -3,12 +3,12 @@ import { motion } from "motion/react";
 import { Star } from "lucide-react";
 
 // Memoized testimonial card component
-const TestimonialCard = memo(({ testimonial }) => {
+export const TestimonialCard = memo(({ testimonial }) => {
   const { text, name, role, country, rating, id, photo } = testimonial;
   
   return (
     <div
-      className="p-8 rounded-2xl border border-border shadow-lg shadow-primary/10 w-full sm:max-w-xs bg-card hover:shadow-xl transition-shadow"
+      className="p-8 rounded-2xl border border-border shadow-lg shadow-primary/10 w-full sm:max-w-xs bg-card hover:shadow-xl transition-shadow flex flex-col justify-between h-full"
       key={id}
     >
       {/* Stars */}

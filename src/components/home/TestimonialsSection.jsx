@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import { AnimatedH2 } from "@/components/ui/animated-title";
-import { TestimonialsColumn } from "@/components/ui/testimonials-columns";
+import { TestimonialsColumn, TestimonialCard } from "@/components/ui/testimonials-columns";
 import staticTestimonials from "@/data/testimonials";
 import { testimonials as apiTestimonials } from "@/api/apiClient";
 import { memo, useMemo, useState, useEffect } from "react";
@@ -36,81 +36,68 @@ function TestimonialsSection() {
     };
   }, [testimonialsData]);
 
-
-
   return (
-
     <section className="bg-gradient-to-b from-background via-background/98 to-background/95 py-16 relative overflow-hidden">
-
       <div className="container z-10 mx-auto relative">
-
         <motion.div
-
           initial={{ opacity: 0, y: 15 }}
-
           whileInView={{ opacity: 1, y: 0 }}
-
           transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
-
           viewport={{ once: true }}
-
           className="flex flex-col items-center justify-center max-w-[540px] mx-auto"
-
         >
-
           <div className="flex justify-center">
-
             <div className="border border-border py-1 px-4 rounded-lg text-sm">
-
               {t('testimonials.label')}
-
             </div>
-
           </div>
-
           <AnimatedH2 
-
             variant="scale-bounce"
-
             className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold tracking-tighter mt-5 font-heading text-foreground dark:text-white drop-shadow-[0_2px_8px_rgba(255,255,255,0.8)] dark:drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
-
           >
-
             {t('testimonials.title')}
-
           </AnimatedH2>
-
           <p className="text-center mt-5 opacity-75 text-muted-foreground dark:text-muted-foreground">
-
             {t('testimonials.description')}
-
           </p>
-
         </motion.div>
 
+        {testimonialsData.length >= 6 ? (
+          <div className="flex justify-center gap-4 sm:gap-6 mt-10 [mask-image:linear-gradient(to_bottom,transparent,black_25%,black_75%,transparent)] max-h-[480px] sm:max-h-[740px] overflow-hidden w-full px-4 sm:px-0">
+            <TestimonialsColumn 
+              testimonials={columns.first} 
+              className="w-[95%] sm:w-auto flex flex-col items-center sm:items-stretch" 
+              duration={15} 
+            />
 
+            <TestimonialsColumn
+              testimonials={columns.second}
+              className="hidden sm:block"
+              duration={19}
+            />
 
-        <div className="flex justify-center gap-4 sm:gap-6 mt-10 [mask-image:linear-gradient(to_bottom,transparent,black_25%,black_75%,transparent)] max-h-[480px] sm:max-h-[740px] overflow-hidden w-full px-4 sm:px-0">
-
-          <TestimonialsColumn 
-            testimonials={columns.first} 
-            className="w-[95%] sm:w-auto flex flex-col items-center sm:items-stretch" 
-            duration={15} 
-          />
-
-          <TestimonialsColumn
-            testimonials={columns.second}
-            className="hidden sm:block"
-            duration={19}
-          />
-
-          <TestimonialsColumn
-            testimonials={columns.third}
-            className="hidden lg:block"
-            duration={17}
-          />
-
-        </div>
+            <TestimonialsColumn
+              testimonials={columns.third}
+              className="hidden lg:block"
+              duration={17}
+            />
+          </div>
+        ) : (
+          <div className="flex flex-wrap justify-center gap-6 mt-12 w-full px-4 max-w-6xl mx-auto">
+            {testimonialsData.map((testimonial) => (
+              <motion.div 
+                key={testimonial.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
+                viewport={{ once: true }}
+                className="w-full sm:w-[calc(50%-12px)] md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] max-w-[320px] flex"
+              >
+                <TestimonialCard testimonial={testimonial} />
+              </motion.div>
+            ))}
+          </div>
+        )}
 
         {/* Share Experience Button */}
         <motion.div
@@ -129,16 +116,9 @@ function TestimonialsSection() {
             <span>{t('testimonials.shareBtn')}</span>
           </Link>
         </motion.div>
-
       </div>
-
     </section>
-
   );
-
 }
 
-
-
 export default memo(TestimonialsSection);
-
