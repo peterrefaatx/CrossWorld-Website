@@ -111,7 +111,8 @@
   "testimonials": {
     "title": "What They Say About Us",
     "description": "More than 50 clients trusted us on their journey to residency in Spain",
-    "label": "Client Reviews"
+    "label": "Client Reviews",
+    "shareBtn": "Share Your Experience"
   },
   "cta": {
     "title": "Ready to Start Your Journey to",
@@ -129,7 +130,6 @@
     "title": "We are CrossWorld",
     "intro1": "CrossWorld started from several personal experiences, we saw how many immigrants struggle dealing with the complex Spanish legal system.",
     "intro2": "We decided to be the trusted bridge between immigrants and the Spanish legal system in their language, their culture, and with deep knowledge of Spanish law.",
-    "intro3": "Today, we have helped more than 50 families and professionals achieve their dream of legal residency in Spain.",
     "stats": {
       "files": "Successfully Processed Files",
       "years": "years",

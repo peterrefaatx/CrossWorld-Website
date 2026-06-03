@@ -79,9 +79,9 @@ export default function RegularizacionExcepcional() {
       title: t('regularizacionExcepcionalPage.slides.slide1.title'),
       description: t('regularizacionExcepcionalPage.slides.slide1.description'),
       stats: [
-        { value: "500,000", label: t('regularizacionExcepcionalPage.slides.slide1.stats.beneficiaries') },
-        { value: isRTL ? "5 أشهر" : "5 months", label: t('regularizacionExcepcionalPage.slides.slide1.stats.minStay') },
-        { value: isRTL ? "16 أبريل - 30 يونيو" : "April 16 - June 30", label: t('regularizacionExcepcionalPage.slides.slide1.stats.period') }
+        { value: isRTL ? "٥٠٠٬٠٠٠" : "500,000", label: t('regularizacionExcepcionalPage.slides.slide1.stats.beneficiaries') },
+        { value: isRTL ? "٥ أشهر" : "5 months", label: t('regularizacionExcepcionalPage.slides.slide1.stats.minStay') },
+        { value: isRTL ? "١٦ أبريل - ٣٠ يونيو" : "April 16 - June 30", label: t('regularizacionExcepcionalPage.slides.slide1.stats.period') }
       ]
     },
     {

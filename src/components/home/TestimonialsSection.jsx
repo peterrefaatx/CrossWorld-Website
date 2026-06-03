@@ -5,9 +5,11 @@ import staticTestimonials from "@/data/testimonials";
 import { testimonials as apiTestimonials } from "@/api/apiClient";
 import { memo, useMemo, useState, useEffect } from "react";
 import { useTranslation } from 'react-i18next';
+import { Link } from "react-router-dom";
+import { MessageSquarePlus } from "lucide-react";
 
 function TestimonialsSection() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [testimonialsData, setTestimonialsData] = useState(staticTestimonials);
 
   useEffect(() => {
@@ -109,6 +111,24 @@ function TestimonialsSection() {
           />
 
         </div>
+
+        {/* Share Experience Button */}
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          viewport={{ once: true }}
+          className="flex justify-center mt-12 relative z-20"
+        >
+          <Link
+            id="share-experience-btn"
+            to={`/${i18n.language}/share-experience`}
+            className="inline-flex items-center gap-2 px-8 py-4 bg-accent hover:bg-accent/90 text-white font-bold rounded-xl shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 text-base group"
+          >
+            <MessageSquarePlus className="w-5 h-5 transition-transform group-hover:scale-110" />
+            <span>{t('testimonials.shareBtn')}</span>
+          </Link>
+        </motion.div>
 
       </div>
 

@@ -84,10 +84,10 @@ function NomadasDigitales() {
         ? 'إقامة<br><span class="text-accent">Digital Nomad</span>'
         : '<span class="text-accent">Digital Nomad</span><br>Residence',
       stats: [
-        { value: isRTL ? "3 سنوات" : "3 years", label: t('digitalNomad.hero.stats.validity') },
-        { value: "€34,200", label: t('digitalNomad.hero.stats.income') },
-        { value: isRTL ? "29 دولة" : "29 countries", label: t('digitalNomad.hero.stats.freedom') },
-        { value: "24%", label: t('digitalNomad.hero.stats.tax') }
+        { value: isRTL ? "٣ سنوات" : "3 years", label: t('digitalNomad.hero.stats.validity') },
+        { value: isRTL ? "٣٤٬٢٠٠€" : "€34,200", label: t('digitalNomad.hero.stats.income') },
+        { value: isRTL ? "٢٩ دولة" : "29 countries", label: t('digitalNomad.hero.stats.freedom') },
+        { value: isRTL ? "٪٢٤" : "24%", label: t('digitalNomad.hero.stats.tax') }
       ]
     },
     {
@@ -96,7 +96,7 @@ function NomadasDigitales() {
         ? 'ما هي إقامة<br><span class="text-accent">Digital Nomad</span>؟'
         : 'What is<br><span class="text-accent">Digital Nomad</span> Residence?',
       bullets: isRTL ? [
-        "إقامة قانونية تصل إلى 3 سنوات",
+        "إقامة قانونية تصل إلى ٣ سنوات",
         "العمل عن بُعد لصالح شركات خارج إسبانيا",
         "حرية التنقل في منطقة الشنغن",
         "إمكانية إضافة أفراد العائلة"
@@ -113,9 +113,9 @@ function NomadasDigitales() {
         ? 'الحد الأدنى<br><span class="text-accent">للدخل الشهري</span>'
         : 'Minimum<br><span class="text-accent">Monthly Income</span>',
       bullets: isRTL ? [
-        "€2,850 شهرياً للمتقدم الرئيسي",
-        "€3,889 شهرياً مع الزوج/الشريك",
-        "+€356 شهرياً لكل طفل إضافي",
+        "٢٬٨٥٠€ شهرياً للمتقدم الرئيسي",
+        "٣٬٨٨٩€ شهرياً مع الزوج/الشريك",
+        "+٣٥٦€ شهرياً لكل طفل إضافي",
         "إثبات دخل ثابت ومستمر"
       ] : [
         "€2,850 monthly for main applicant",
@@ -130,7 +130,7 @@ function NomadasDigitales() {
         ? 'المتطلبات<br><span class="text-accent">الأساسية</span>'
         : 'Basic<br><span class="text-accent">Requirements</span>',
       bullets: isRTL ? [
-        "شهادة جامعية أو 3 سنوات خبرة",
+        "شهادة جامعية أو ٣ سنوات خبرة",
         "عقد عمل أو عملاء خارج إسبانيا",
         "تأمين صحي ساري المفعول",
         "سجل جنائي نظيف"
@@ -153,7 +153,7 @@ function NomadasDigitales() {
         },
         {
           label: "من داخل إسبانيا",
-          text: "إقامة 3 سنوات - معالجة أسرع (20 يوم عمل)"
+          text: "إقامة ٣ سنوات - معالجة أسرع (٢٠ يوم عمل)"
         }
       ] : [
         {
@@ -169,10 +169,10 @@ function NomadasDigitales() {
     {
       image: "/images/slides/slide-6.png",
       title: isRTL
-        ? 'قانون بيكهام<br><span class="text-accent">ضريبة ثابتة 24%</span>'
+        ? 'قانون بيكهام<br><span class="text-accent">ضريبة ثابتة ٪٢٤</span>'
         : 'Beckham Law<br><span class="text-accent">24% Fixed Tax</span>',
       description: isRTL
-        ? "بدلاً من الشرائح التصاعدية، استفد من ضريبة ثابتة 24% لمدة 6 سنوات مع إعفاء من ضريبة الثروة."
+        ? "بدلاً من الشرائح التصاعدية، استفد من ضريبة ثابتة ٪٢٤ لمدة ٦ سنوات مع إعفاء من ضريبة الثروة."
         : "Instead of progressive brackets, benefit from a fixed 24% tax for 6 years with wealth tax exemption."
     },
     {
@@ -312,9 +312,9 @@ function NomadasDigitales() {
                       <div className="flex-1 p-3 text-center">{t('digitalNomad.eligibility.financial.tableHeaders.annual')}</div>
                     </div>
                     {[
-                      [t('digitalNomad.eligibility.financial.rows.main'), "€2,850", "€34,200"],
-                      [t('digitalNomad.eligibility.financial.rows.spouse'), "€3,889", "€46,668"],
-                      [t('digitalNomad.eligibility.financial.rows.child'), "+ €356", "+ €4,272"],
+                      [t('digitalNomad.eligibility.financial.rows.main'), isRTL ? "٢٬٨٥٠€" : "€2,850", isRTL ? "٣٤٬٢٠٠€" : "€34,200"],
+                      [t('digitalNomad.eligibility.financial.rows.spouse'), isRTL ? "٣٬٨٨٩€" : "€3,889", isRTL ? "٤٦٬٦٦٨€" : "€46,668"],
+                      [t('digitalNomad.eligibility.financial.rows.child'), isRTL ? "+ ٣٥٦€" : "+ €356", isRTL ? "+ ٤٬٢٧٢€" : "+ €4,272"],
                     ].map((row, i) => (
                       <div key={i} className={`flex text-sm ${i % 2 === 0 ? "bg-card/30" : "bg-card/10"}`}>
                         <div className="flex-1 p-3 text-center text-white font-medium">{row[0]}</div>

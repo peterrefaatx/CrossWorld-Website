@@ -2,7 +2,6 @@ import { useState, useEffect, memo, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { api } from "@/api/apiClient";
 import ScrollReveal from "../components/ui/ScrollReveal";
-import ParticleBackground from "../components/ui/ParticleBackground";
 import { Phone, Mail, MapPin, Send, Loader2, CheckCircle, ChevronDown } from "lucide-react";
 import { toast } from "sonner";
 import { CONTACT, VALIDATION } from "@/config/constants";
@@ -178,11 +177,23 @@ function Contact() {
       <SEO titleKey="seo.contact.title" descriptionKey="seo.contact.desc" />
       {/* Hero */}
       <section className="relative pt-32 pb-32 lg:pt-48 lg:pb-40 overflow-hidden bg-background h-screen flex items-center">
-        {/* Particle Background */}
-        <ParticleBackground 
-          imageUrl="/images/Professional_diverse_workers_202604220537.jpeg"
-          intensity="medium"
-        />
+        {/* Background Image with Overlay */}
+        <div className="absolute inset-0 z-0">
+          {/* Solid color placeholder */}
+          <div className="absolute inset-0 bg-[#0a1929]" />
+          
+          {/* Actual image */}
+          <img
+            src="/images/Professional_diverse_workers_202604220537.jpeg"
+            alt="Contact CrossWorld"
+            className="absolute inset-0 w-full h-full object-cover"
+            loading="eager"
+            decoding="async"
+          />
+          
+          {/* Gradient overlay matching next section: 100% opacity for bottom 20%, fading to 50% at top */}
+          <div className="absolute inset-0 bg-gradient-to-t from-background from-0% via-background via-20% to-background/50 to-100%" />
+        </div>
         
         <div className="absolute left-[-10%] top-[20%] w-[500px] h-[500px] bg-accent/5 rounded-full blur-[120px] pointer-events-none" />
         <div className="absolute right-[-10%] bottom-[-10%] w-[300px] h-[300px] bg-white/5 rounded-full blur-[100px] pointer-events-none" />
@@ -215,9 +226,7 @@ function Contact() {
       </section>
 
       {/* Main Content */}
-      <section className="py-24 lg:py-32 bg-gradient-to-b from-card/30 via-card to-background/80 relative overflow-hidden">
-        {/* Smooth ambient glow */}
-        <div className="absolute inset-0 bg-gradient-to-br from-accent/5 via-transparent to-background/20 pointer-events-none" />
+      <section className="py-24 lg:py-32 bg-gradient-to-b from-background via-card/50 to-card relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-16">
             

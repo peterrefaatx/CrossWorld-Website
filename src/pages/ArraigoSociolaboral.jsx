@@ -14,9 +14,9 @@ export default function ArraigoSociolaboral() {
   const isRTL = i18n.language === 'ar';
 
   const heroStats = [
-    { value: isRTL ? "1 سنة" : "1 year", label: t('arraigoSociolaboralPage.hero.stats.validity') },
+    { value: isRTL ? "١ سنة" : "1 year", label: t('arraigoSociolaboralPage.hero.stats.validity') },
     { value: t('arraigoSociolaboralPage.hero.contract'), label: t('arraigoSociolaboralPage.hero.stats.requirement') },
-    { value: isRTL ? "2 سنة" : "2 years", label: t('arraigoSociolaboralPage.hero.stats.presence') },
+    { value: isRTL ? "٢ سنة" : "2 years", label: t('arraigoSociolaboralPage.hero.stats.presence') },
     { value: t('arraigoSociolaboralPage.hero.insideSpain'), label: t('arraigoSociolaboralPage.hero.stats.location') },
   ];
 
@@ -75,7 +75,7 @@ export default function ArraigoSociolaboral() {
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
             <motion.h1 
-              className="font-heading text-6xl sm:text-7xl lg:text-8xl xl:text-9xl font-extrabold text-white mb-8 drop-shadow-lg text-center"
+              className="font-heading text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-extrabold text-white mb-8 drop-shadow-lg text-center leading-[1.2]"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
@@ -109,7 +109,7 @@ export default function ArraigoSociolaboral() {
                   whileHover={{ scale: 1.05 }}
                 >
                   <motion.div 
-                    className="text-2xl lg:text-3xl font-bold text-accent drop-shadow-[0_0_20px_rgba(234,88,12,0.6)] mb-2"
+                    className="text-xl lg:text-2xl font-bold text-accent drop-shadow-[0_0_20px_rgba(234,88,12,0.6)] mb-2"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ duration: 1, delay: 0.6 + i * 0.1 }}

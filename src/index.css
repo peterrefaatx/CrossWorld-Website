@@ -6,8 +6,8 @@
 
 @layer base {
   :root {
-    --font-heading: 'Outfit', 'Cairo', system-ui, -apple-system, sans-serif;
-    --font-sans: 'Inter', 'Rubik', system-ui, -apple-system, sans-serif;
+    --font-heading: 'Outfit', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Inter', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
 
     /* ─── Typography rhythm ─────────────────────────────── */
     --leading-tight:   1.1;

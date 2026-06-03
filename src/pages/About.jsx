@@ -3,7 +3,6 @@ import { memo } from "react";
 import ScrollReveal from "../components/ui/ScrollReveal";
 import { CheckCircle } from "lucide-react";
 import { useTranslation } from 'react-i18next';
-import ParticleBackground from "../components/ui/ParticleBackground";
 
 // Memoized components for better performance
 const HeroSection = memo(() => {
@@ -12,11 +11,23 @@ const HeroSection = memo(() => {
 
   return (
   <section dir={isRTL ? "rtl" : "ltr"} className="relative pt-40 pb-24 lg:pt-48 lg:pb-32 overflow-hidden bg-background min-h-screen flex items-center">
-    {/* Particle Background */}
-    <ParticleBackground 
-      imageUrl="/images/crossworld_about_banner.png"
-      intensity="medium"
-    />
+    {/* Background Image with Overlay */}
+    <div className="absolute inset-0 z-0">
+      {/* Solid color placeholder */}
+      <div className="absolute inset-0 bg-[#0a1929]" />
+      
+      {/* Actual image */}
+      <img
+        src="/images/crossworld_about_banner.png"
+        alt="CrossWorld About"
+        className="absolute inset-0 w-full h-full object-cover"
+        loading="eager"
+        decoding="async"
+      />
+      
+      {/* Gradient overlay matching services section: 100% opacity for bottom 20%, fading to 50% at top */}
+      <div className="absolute inset-0 bg-gradient-to-t from-background from-0% via-background via-20% to-background/50 to-100%" />
+    </div>
     
     <div className="absolute left-[-5%] top-[15%] w-[400px] h-[400px] bg-accent/8 rounded-full blur-[100px] pointer-events-none z-[1]" />
     <div className="absolute right-[-5%] bottom-[10%] w-[350px] h-[350px] bg-blue-500/5 rounded-full blur-[100px] pointer-events-none z-[1]" />
@@ -29,7 +40,7 @@ const HeroSection = memo(() => {
         className="max-w-4xl mx-auto text-center"
       >
         <motion.h1 
-          className="font-heading text-5xl lg:text-6xl xl:text-7xl font-extrabold text-foreground dark:text-white leading-[1.08] tracking-tight mb-8"
+          className="font-heading text-6xl lg:text-7xl xl:text-8xl font-extrabold text-foreground dark:text-white leading-[1.1] tracking-tight mb-8"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
@@ -38,7 +49,7 @@ const HeroSection = memo(() => {
         </motion.h1>
         
         <motion.div 
-          className="space-y-5 text-base lg:text-lg text-muted-foreground dark:text-white/80 max-w-3xl mx-auto leading-relaxed mb-10"
+          className="space-y-5 text-xl lg:text-2xl text-muted-foreground dark:text-white/80 max-w-3xl mx-auto leading-relaxed mb-10"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
@@ -48,9 +59,6 @@ const HeroSection = memo(() => {
           </p>
           <p className="text-muted-foreground dark:text-white/75">
             {t('about.intro2')}
-          </p>
-          <p className="text-muted-foreground dark:text-white/75">
-            {t('about.intro3')}
           </p>
         </motion.div>
         
@@ -95,7 +103,7 @@ const ServicesSection = memo(() => {
   ];
   
   return (
-  <section dir={isRTL ? "rtl" : "ltr"} className="py-24 lg:py-32 bg-gradient-to-b from-background/80 via-card/50 to-card relative overflow-hidden">
+  <section dir={isRTL ? "rtl" : "ltr"} className="py-24 lg:py-32 bg-gradient-to-b from-background via-background/95 to-card/50 relative overflow-hidden">
     <div className="absolute inset-0 bg-gradient-to-tr from-accent/3 via-transparent to-transparent pointer-events-none" />
     
     <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
@@ -129,20 +137,6 @@ const ServicesSection = memo(() => {
           </ScrollReveal>
         ))}
       </div>
-
-      {/* Mission Card */}
-      <ScrollReveal delay={0.3}>
-        <div className="glass-card p-8 lg:p-10 rounded-2xl luxury-border mt-12">
-          <div className={`flex flex-col lg:flex-row items-center justify-between gap-4 ${isRTL ? 'lg:text-right' : 'lg:text-left'}`}>
-            <h2 className="font-heading text-3xl lg:text-4xl font-extrabold text-accent drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)] flex-shrink-0">
-              {t('about.missionTitle')}
-            </h2>
-            <p className={`text-base lg:text-lg text-[#0a5a8a] dark:text-white/80 leading-relaxed text-center ${isRTL ? 'lg:text-right' : 'lg:text-left'}`}>
-              {t('about.missionDesc')}
-            </p>
-          </div>
-        </div>
-      </ScrollReveal>
     </div>
   </section>
 );
@@ -162,7 +156,7 @@ const ValuesSection = memo(() => {
   ];
   
   return (
-  <section dir={isRTL ? "rtl" : "ltr"} className="py-24 lg:py-32 bg-gradient-to-b from-background/80 via-background to-background/95 relative overflow-hidden">
+  <section dir={isRTL ? "rtl" : "ltr"} className="py-24 lg:py-32 bg-gradient-to-b from-card/50 via-card to-background/95 relative overflow-hidden">
     <div className="absolute inset-0 bg-gradient-to-tr from-accent/3 via-transparent to-transparent pointer-events-none" />
     
     <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
