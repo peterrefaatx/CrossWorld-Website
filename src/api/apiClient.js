@@ -403,12 +403,32 @@ export const articles = {
 
 
 
+const isLocalhost = typeof window !== 'undefined' && 
+  (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+
 // Testimonials API
 export const testimonials = {
 
   getPublished: async () => {
+    if (isLocalhost) {
+      try {
+        console.log('Fetching testimonials from local API...');
+        const localData = await apiRequest('/testimonials');
+        if (localData && localData.length > 0) {
+          return localData;
+        }
+      } catch (err) {
+        console.warn('Failed to fetch from local API, falling back to static JSON:', err);
+      }
+    }
+
     try {
-      return await getTestimonialsJson();
+      const data = await getTestimonialsJson();
+      if (data && data.length > 0) {
+        return data;
+      }
+      console.log('CDN testimonials JSON is empty, falling back to live API...');
+      return await apiRequest('/testimonials');
     } catch (error) {
       console.warn('Failed to fetch testimonials from static JSON, falling back to live API:', error);
       return apiRequest('/testimonials');
