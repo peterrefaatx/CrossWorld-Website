@@ -76,7 +76,7 @@ function NonLucrativa() {
   const heroStats = useMemo(() => [
     { value: isRTL ? "١ سنة" : "1 year", label: t('nonLucrativa.hero.stats.validity') },
     { value: isRTL ? "٢٨٬٨٠٠€" : "€28,800", label: t('nonLucrativa.hero.stats.income') },
-    { value: isRTL ? "٪٠" : "0%", label: t('nonLucrativa.hero.stats.work') },
+    { value: isRTL ? "٠٪" : "0%", label: t('nonLucrativa.hero.stats.work') },
     { value: isRTL ? "٢٩ دولة" : "29 countries", label: t('nonLucrativa.hero.stats.freedom') },
   ], [t, isRTL]);
 
@@ -290,9 +290,9 @@ function NonLucrativa() {
                       <div className={`flex-1 p-3 text-center ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.eligibility.financial.tableHeaders.annual')}</div>
                     </div>
                     {[
-                      [t('nonLucrativa.eligibility.financial.rows.main'), "€28,800"],
-                      [t('nonLucrativa.eligibility.financial.rows.spouse'), "€7,200"],
-                      [t('nonLucrativa.eligibility.financial.rows.child'), "+ €7,200"],
+                      [t('nonLucrativa.eligibility.financial.rows.main'), isRTL ? "٢٨٬٨٠٠€" : "€28,800"],
+                      [t('nonLucrativa.eligibility.financial.rows.spouse'), isRTL ? "٧٬٢٠٠€" : "€7,200"],
+                      [t('nonLucrativa.eligibility.financial.rows.child'), isRTL ? "+ ٧٬٢٠٠€" : "+ €7,200"],
                     ].map((row, i) => (
                       <div key={i} className={`flex text-sm ${i % 2 === 0 ? "bg-card/30" : "bg-card/10"}`}>
                         <div className={`flex-1 p-3 text-center text-white font-medium ${isRTL ? 'text-right' : 'text-left'}`}>{row[0]}</div>

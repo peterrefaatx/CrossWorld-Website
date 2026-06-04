@@ -87,7 +87,7 @@ function NomadasDigitales() {
         { value: isRTL ? "٣ سنوات" : "3 years", label: t('digitalNomad.hero.stats.validity') },
         { value: isRTL ? "٣٤٬٢٠٠€" : "€34,200", label: t('digitalNomad.hero.stats.income') },
         { value: isRTL ? "٢٩ دولة" : "29 countries", label: t('digitalNomad.hero.stats.freedom') },
-        { value: isRTL ? "٪٢٤" : "24%", label: t('digitalNomad.hero.stats.tax') }
+        { value: isRTL ? "٢٤٪" : "24%", label: t('digitalNomad.hero.stats.tax') }
       ]
     },
     {
@@ -169,10 +169,10 @@ function NomadasDigitales() {
     {
       image: "/images/slides/slide-6.png",
       title: isRTL
-        ? 'قانون بيكهام<br><span class="text-accent">ضريبة ثابتة ٪٢٤</span>'
+        ? 'قانون بيكهام<br><span class="text-accent">ضريبة ثابتة ٢٤٪</span>'
         : 'Beckham Law<br><span class="text-accent">24% Fixed Tax</span>',
       description: isRTL
-        ? "بدلاً من الشرائح التصاعدية، استفد من ضريبة ثابتة ٪٢٤ لمدة ٦ سنوات مع إعفاء من ضريبة الثروة."
+        ? "بدلاً من الشرائح التصاعدية، استفد من ضريبة ثابتة ٢٤٪ لمدة ٦ سنوات مع إعفاء من ضريبة الثروة."
         : "Instead of progressive brackets, benefit from a fixed 24% tax for 6 years with wealth tax exemption."
     },
     {
