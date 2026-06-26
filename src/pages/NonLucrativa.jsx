@@ -30,7 +30,7 @@ function Sidebar({ isRTL, t, lang }) {
       <Link to={`/${lang}/contact`} className="block w-full text-center py-3 bg-accent text-white text-sm font-semibold rounded-xl hover:bg-accent/90 transition mb-2">
         {t('nonLucrativa.sidebar.cta.button')}
       </Link>
-      <a href="https://wa.me/34604811874" target="_blank" rel="noopener noreferrer" className="block w-full text-center py-3 bg-white/10 border border-white/20 text-white text-sm font-semibold rounded-xl hover:bg-white/15 transition">
+      <a href="https://wa.me/34624783598" target="_blank" rel="noopener noreferrer" className="block w-full text-center py-3 bg-white/10 border border-white/20 text-white text-sm font-semibold rounded-xl hover:bg-white/15 transition">
         {t('nonLucrativa.sidebar.cta.whatsapp')}
       </a>
     </div>
@@ -56,7 +56,7 @@ function Sidebar({ isRTL, t, lang }) {
       <div className="space-y-3">
         <div>
           <div className={`text-[9px] font-bold uppercase text-accent mb-1 ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.sidebar.contact.whatsapp')}</div>
-          <div className={`text-xs font-semibold text-white ${isRTL ? 'text-right' : 'text-left'}`} dir="ltr">+34 604 811 874</div>
+          <div className={`text-xs font-semibold text-white ${isRTL ? 'text-right' : 'text-left'}`} dir="ltr">+34 624 78 35 98</div>
         </div>
         <div>
           <div className={`text-[9px] font-bold uppercase text-accent mb-1 ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.sidebar.contact.email')}</div>

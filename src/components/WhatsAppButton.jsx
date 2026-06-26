@@ -109,7 +109,7 @@ export default function WhatsAppButton() {
 
   return (
     <FloatingWhatsApp
-      phoneNumber="34604811874"
+      phoneNumber="34624783598"
       accountName="CrossWorld Spain"
       avatar="/images/favicon.png"
       statusMessage={isRTL ? "نرد عادة خلال دقائق" : "Usually replies within minutes"}

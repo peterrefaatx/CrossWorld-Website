@@ -39,13 +39,7 @@ const getNavLinks = (t, lang) => [
         path: `/${lang}/arraigo-segunda-oportunidad`,
         desc: t('services.arraigoSegunda.description'),
       },
-      /*
-      {
-        label: t('services.regularizacion.title'),
-        path: `/${lang}/regularizacion-excepcional`,
-        desc: t('services.regularizacion.description'),
-      },
-      */
+
     ],
   },
   { label: t('nav.news'), path: `/${lang}/articles` },

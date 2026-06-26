@@ -316,7 +316,7 @@ export default function AdminSettings() {
         <PanelHeader icon={Settings} title={t('admin.businessInfo')} sub="Business Info" />
         <div className="p-4 space-y-1">
           {[
-            { label: "WhatsApp", value: "+34 604 811 874" },
+            { label: "WhatsApp", value: "+34 624 78 35 98" },
             { label: "Email", value: "info@crossworldspain.com" },
             { label: "Location", value: "Madrid, España" },
           ].map((row, i) => (

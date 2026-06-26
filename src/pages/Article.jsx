@@ -368,7 +368,7 @@ export default function Article() {
 
               </Link>
 
-              <a href="https://wa.me/34604811874" target="_blank" rel="noopener noreferrer" className="block w-full text-center py-3 bg-white/10 border border-white/20 text-white text-sm font-semibold rounded-xl hover:bg-white/15 transition">
+              <a href="https://wa.me/34624783598" target="_blank" rel="noopener noreferrer" className="block w-full text-center py-3 bg-white/10 border border-white/20 text-white text-sm font-semibold rounded-xl hover:bg-white/15 transition">
 
                 واتساب مباشر
 
@@ -390,7 +390,7 @@ export default function Article() {
 
                   <div className="text-[9px] font-bold uppercase text-accent mb-1">Whatsapp</div>
 
-                  <div className="text-xs font-semibold text-white text-right" dir="ltr">+34 604 811 874</div>
+                  <div className="text-xs font-semibold text-white text-right" dir="ltr">+34 624 78 35 98</div>
 
                 </div>
 

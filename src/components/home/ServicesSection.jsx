@@ -43,15 +43,7 @@ function ServicesSection() {
       href: `/${currentLang}/arraigo-segunda-oportunidad`,
       image: "/images/Hopeful_person_standing_202604220537.jpeg",
     },
-    /*
-    {
-      id: "regularizacion-excepcional",
-      title: t('services.regularizacion.title'),
-      description: t('services.regularizacion.description'),
-      href: `/${currentLang}/regularizacion-excepcional`,
-      image: "/images/Diverse_group_of_202604220537.jpeg",
-    },
-    */
+
   ];
 
   return (

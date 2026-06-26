@@ -22,7 +22,7 @@ const NonLucrativa = lazy(() => import('./pages/NonLucrativa'));
 const ArraigoSociolaboral = lazy(() => import('./pages/ArraigoSociolaboral'));
 const ArraigoSocioformativo = lazy(() => import('./pages/ArraigoSocioformativo'));
 const ArraigoSegundaOportunidad = lazy(() => import('./pages/ArraigoSegundaOportunidad'));
-const RegularizacionExcepcional = lazy(() => import('./pages/RegularizacionExcepcional'));
+
 const Article = lazy(() => import('./pages/Article'));
 const ArticlesList = lazy(() => import('./pages/ArticlesList'));
 const ShareExperience = lazy(() => import('./pages/ShareExperience'));
@@ -131,7 +131,7 @@ const AuthenticatedApp = () => {
             <Route path="arraigo-sociolaboral" element={<ArraigoSociolaboral />} />
             <Route path="arraigo-socioformativo" element={<ArraigoSocioformativo />} />
             <Route path="arraigo-segunda-oportunidad" element={<ArraigoSegundaOportunidad />} />
-            <Route path="regularizacion-excepcional" element={<RegularizacionExcepcional />} />
+
             <Route path="article/:id" element={<Article />} />
             <Route path="articles" element={<ArticlesList />} />
             <Route path="share-experience" element={<ShareExperience />} />
