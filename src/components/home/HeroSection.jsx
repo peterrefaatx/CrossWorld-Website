@@ -155,7 +155,7 @@ function HeroSection() {
 
             {/* Fast CTA Buttons — flex-col on mobile with trust signals reordered above */}
             <motion.div
-              className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-6 sm:gap-4 mb-8 sm:mb-16 isolate w-full sm:w-auto"
+              className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-6 sm:gap-4 mb-6 isolate w-full sm:w-auto"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 0.4 }}
@@ -195,6 +195,56 @@ function HeroSection() {
                 {t('hero.exploreServices')}
               </motion.button>
             </motion.div>
+
+            {/* Social Media Links — centered horizontal row below buttons */}
+            <motion.div
+              className="flex items-center justify-center gap-4"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.55, duration: 0.4 }}
+            >
+              <a
+                href="https://www.instagram.com/crossworld.spain"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Instagram"
+                className="w-10 h-10 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm flex items-center justify-center text-white/70 hover:bg-accent hover:border-accent hover:text-white hover:scale-110 transition-all duration-200"
+              >
+                <Instagram className="w-4 h-4" />
+              </a>
+              <a
+                href="https://www.facebook.com/crossworldspain/"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Facebook Page"
+                className="w-10 h-10 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm flex items-center justify-center text-white/70 hover:bg-accent hover:border-accent hover:text-white hover:scale-110 transition-all duration-200"
+              >
+                <Facebook className="w-4 h-4" />
+              </a>
+              <a
+                href="https://www.facebook.com/groups/808772868210091"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Facebook Group"
+                className="w-10 h-10 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm flex items-center justify-center text-white/70 hover:bg-accent hover:border-accent hover:text-white hover:scale-110 transition-all duration-200"
+              >
+                <Users className="w-4 h-4" />
+              </a>
+              <a
+                href="mailto:info@crossworldspain.com"
+                title="Email Us"
+                className="w-10 h-10 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm flex items-center justify-center text-white/70 hover:bg-accent hover:border-accent hover:text-white hover:scale-110 transition-all duration-200"
+              >
+                <Mail className="w-4 h-4" />
+              </a>
+              <a
+                href="tel:+34624783598"
+                title="Call Us"
+                className="w-10 h-10 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm flex items-center justify-center text-white/70 hover:bg-accent hover:border-accent hover:text-white hover:scale-110 transition-all duration-200"
+              >
+                <Phone className="w-4 h-4" />
+              </a>
+            </motion.div>
             
             {/* Trust Metrics — order-first on mobile so social proof appears above CTAs */}
             {/* <motion.div
@@ -209,80 +259,7 @@ function HeroSection() {
         </div>
       </div>
 
-      {/* Floating Social Media Bar */}
-      <motion.div
-        className={`absolute top-1/2 -translate-y-1/2 z-20 flex flex-col gap-3 hidden sm:flex ${isRTL ? 'left-4 lg:left-6' : 'right-4 lg:right-6'}`}
-        initial={{ opacity: 0, x: isRTL ? -20 : 20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: 0.6, duration: 0.5, ease: [0.25, 0.4, 0.25, 1] }}
-      >
-        {/* Vertical line above */}
-        <div className="w-px h-12 bg-white/20 mx-auto" />
 
-        <a
-          href="https://www.instagram.com/crossworld.spain"
-          target="_blank"
-          rel="noopener noreferrer"
-          title="Instagram"
-          className="group relative w-9 h-9 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm flex items-center justify-center text-white/70 hover:bg-accent hover:border-accent hover:text-white hover:scale-110 transition-all duration-200"
-        >
-          <Instagram className="w-4 h-4" />
-          <span className={`absolute ${isRTL ? 'right-11' : 'left-11'} px-2 py-1 text-xs font-medium text-white bg-gray-900/90 rounded-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none`}>
-            Instagram
-          </span>
-        </a>
-
-        <a
-          href="https://www.facebook.com/crossworldspain/"
-          target="_blank"
-          rel="noopener noreferrer"
-          title="Facebook Page"
-          className="group relative w-9 h-9 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm flex items-center justify-center text-white/70 hover:bg-accent hover:border-accent hover:text-white hover:scale-110 transition-all duration-200"
-        >
-          <Facebook className="w-4 h-4" />
-          <span className={`absolute ${isRTL ? 'right-11' : 'left-11'} px-2 py-1 text-xs font-medium text-white bg-gray-900/90 rounded-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none`}>
-            Facebook
-          </span>
-        </a>
-
-        <a
-          href="https://www.facebook.com/groups/808772868210091"
-          target="_blank"
-          rel="noopener noreferrer"
-          title="Facebook Group"
-          className="group relative w-9 h-9 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm flex items-center justify-center text-white/70 hover:bg-accent hover:border-accent hover:text-white hover:scale-110 transition-all duration-200"
-        >
-          <Users className="w-4 h-4" />
-          <span className={`absolute ${isRTL ? 'right-11' : 'left-11'} px-2 py-1 text-xs font-medium text-white bg-gray-900/90 rounded-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none`}>
-            {isRTL ? 'مجموعة فيسبوك' : 'Facebook Group'}
-          </span>
-        </a>
-
-        <a
-          href="mailto:info@crossworldspain.com"
-          title="Email Us"
-          className="group relative w-9 h-9 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm flex items-center justify-center text-white/70 hover:bg-accent hover:border-accent hover:text-white hover:scale-110 transition-all duration-200"
-        >
-          <Mail className="w-4 h-4" />
-          <span className={`absolute ${isRTL ? 'right-11' : 'left-11'} px-2 py-1 text-xs font-medium text-white bg-gray-900/90 rounded-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none`}>
-            {isRTL ? 'البريد الإلكتروني' : 'Email Us'}
-          </span>
-        </a>
-
-        <a
-          href="tel:+34624783598"
-          title="Call Us"
-          className="group relative w-9 h-9 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm flex items-center justify-center text-white/70 hover:bg-accent hover:border-accent hover:text-white hover:scale-110 transition-all duration-200"
-        >
-          <Phone className="w-4 h-4" />
-          <span className={`absolute ${isRTL ? 'right-11' : 'left-11'} px-2 py-1 text-xs font-medium text-white bg-gray-900/90 rounded-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none`}>
-            {isRTL ? 'اتصل بنا' : 'Call Us'}
-          </span>
-        </a>
-
-        {/* Vertical line below */}
-        <div className="w-px h-12 bg-white/20 mx-auto" />
-      </motion.div>
     </section>
   );
 }
