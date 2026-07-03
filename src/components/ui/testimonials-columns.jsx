@@ -1,4 +1,4 @@
-import React, { memo, useMemo, useState, useEffect } from "react";
+import React, { memo, useMemo } from "react";
 import { motion } from "motion/react";
 import { Star } from "lucide-react";
 
@@ -59,47 +59,23 @@ export const TestimonialCard = memo(({ testimonial }) => {
 TestimonialCard.displayName = 'TestimonialCard';
 
 export const TestimonialsColumn = memo(({ className, testimonials, duration = 10 }) => {
-  const [isVisible, setIsVisible] = useState(false);
-
-  // Intersection Observer to only animate when visible
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setIsVisible(entry.isIntersecting);
-      },
-      { threshold: 0.1 }
-    );
-
-    const element = document.querySelector(`[data-testimonial-column="${duration}"]`);
-    if (element) {
-      observer.observe(element);
-    }
-
-    return () => observer.disconnect();
-  }, [duration]);
-
-  // Memoize duplicated testimonials array
+  // Duplicate testimonials to create seamless infinite scroll
   const duplicatedTestimonials = useMemo(() => {
-    return [...testimonials, ...testimonials]; // Only duplicate once
+    return [...testimonials, ...testimonials];
   }, [testimonials]);
 
   return (
-    <div className={className} data-testimonial-column={duration}>
+    <div className={`overflow-hidden ${className}`}>
       <motion.div
-        animate={isVisible ? {
-          translateY: "-50%",
-        } : {}}
+        initial={{ translateY: "0%" }}
+        animate={{ translateY: "-50%" }}
         transition={{
           duration: duration,
-          repeat: isVisible ? Infinity : 0,
+          repeat: Infinity,
           ease: "linear",
           repeatType: "loop",
         }}
-        className="flex flex-col gap-6 pb-6 bg-background"
-        style={{
-          willChange: isVisible ? 'transform' : 'auto', // Optimize for animations
-          contain: 'layout style paint', // CSS containment
-        }}
+        className="flex flex-col gap-6 pb-6"
       >
         {duplicatedTestimonials.map((testimonial, index) => (
           <TestimonialCard 

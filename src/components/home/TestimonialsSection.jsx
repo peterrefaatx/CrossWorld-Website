@@ -28,8 +28,11 @@ function TestimonialsSection() {
 
   // Memoize column splits to prevent recalculation when testimonialsData changes
   const columns = useMemo(() => {
+    const half = Math.ceil(testimonialsData.length / 2);
     const third = Math.ceil(testimonialsData.length / 3);
     return {
+      tabFirst: testimonialsData.slice(0, half),
+      tabSecond: testimonialsData.slice(half),
       first: testimonialsData.slice(0, third),
       second: testimonialsData.slice(third, third * 2),
       third: testimonialsData.slice(third * 2)
@@ -63,22 +66,40 @@ function TestimonialsSection() {
         </motion.div>
 
         {testimonialsData.length >= 6 ? (
-          <div className="flex justify-center gap-4 sm:gap-6 mt-10 [mask-image:linear-gradient(to_bottom,transparent,black_25%,black_75%,transparent)] max-h-[480px] sm:max-h-[740px] overflow-hidden w-full px-4 sm:px-0">
-            <TestimonialsColumn 
-              testimonials={columns.first} 
-              className="w-[95%] sm:w-auto flex flex-col items-center sm:items-stretch" 
-              duration={15} 
+          <div className="flex justify-center gap-4 sm:gap-6 mt-10 [mask-image:linear-gradient(to_bottom,transparent,black_15%,black_85%,transparent)] max-h-[480px] sm:max-h-[740px] overflow-hidden w-full px-4 sm:px-0">
+            {/* Mobile: single column with ALL testimonials */}
+            <TestimonialsColumn
+              testimonials={testimonialsData}
+              className="block sm:hidden w-full"
+              duration={25}
             />
 
+            {/* Tablet: 2 columns */}
             <TestimonialsColumn
-              testimonials={columns.second}
-              className="hidden sm:block"
+              testimonials={columns.tabFirst}
+              className="hidden sm:flex lg:hidden"
+              duration={15}
+            />
+            <TestimonialsColumn
+              testimonials={columns.tabSecond}
+              className="hidden sm:flex lg:hidden"
               duration={19}
             />
 
+            {/* Desktop: 3 columns */}
+            <TestimonialsColumn
+              testimonials={columns.first}
+              className="hidden lg:flex"
+              duration={15}
+            />
+            <TestimonialsColumn
+              testimonials={columns.second}
+              className="hidden lg:flex"
+              duration={19}
+            />
             <TestimonialsColumn
               testimonials={columns.third}
-              className="hidden lg:block"
+              className="hidden lg:flex"
               duration={17}
             />
           </div>
