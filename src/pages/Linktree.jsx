@@ -155,9 +155,11 @@ function Linktree() {
   return (
     <div
       dir={isRTL ? "rtl" : "ltr"}
-      className="min-h-screen relative flex flex-col items-center justify-center overflow-hidden"
+      className="min-h-screen relative flex flex-col items-center justify-center overflow-x-hidden py-10 px-4 sm:px-6"
       style={{
-        background: "#eae6de",
+        backgroundColor: "#eae6de",
+        backgroundImage:
+          "radial-gradient(at 0% 0%, rgba(245, 165, 77, 0.15) 0px, transparent 50%), radial-gradient(at 100% 100%, rgba(217, 119, 6, 0.08) 0px, transparent 50%)",
       }}
     >
       {/* SEO */}
@@ -167,36 +169,15 @@ function Linktree() {
         content="Connect with CrossWorld Spain — your trusted partner for residency in Spain. Find all our social profiles and contact info."
       />
 
-      {/* Ambient background effects */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {/* Top-left warm glow */}
-        <div
-          className="absolute -top-32 -left-32 w-[500px] h-[500px] rounded-full opacity-20"
-          style={{
-            background:
-              "radial-gradient(circle, hsl(30, 80%, 65%) 0%, transparent 70%)",
-            filter: "blur(100px)",
-          }}
-        />
-        {/* Bottom-right cool glow */}
-        <div
-          className="absolute -bottom-40 -right-40 w-[600px] h-[600px] rounded-full opacity-10"
-          style={{
-            background:
-              "radial-gradient(circle, hsl(30, 60%, 55%) 0%, transparent 70%)",
-            filter: "blur(120px)",
-          }}
-        />
-        {/* Subtle grid pattern overlay */}
-        <div
-          className="absolute inset-0 opacity-[0.02]"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(0,0,0,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.05) 1px, transparent 1px)",
-            backgroundSize: "60px 60px",
-          }}
-        />
-      </div>
+      {/* Subtle grid pattern overlay */}
+      <div
+        className="absolute inset-0 opacity-[0.02] pointer-events-none"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(0,0,0,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.05) 1px, transparent 1px)",
+          backgroundSize: "60px 60px",
+        }}
+      />
 
       {/* Language Toggle — fixed top corner */}
       <motion.button
@@ -204,17 +185,15 @@ function Linktree() {
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 0.8, duration: 0.4, type: "spring" }}
         onClick={toggleLanguage}
-        className={`fixed top-5 ${isRTL ? "left-5" : "right-5"} z-50 px-4 py-2 rounded-full text-xs font-bold tracking-wider uppercase bg-black/5 backdrop-blur-md border border-black/10 text-gray-500 hover:text-gray-800 hover:bg-black/10 hover:border-black/20 transition-all duration-300 shadow-sm`}
-        whileHover={{ scale: 1.05, y: -1 }}
-        whileTap={{ scale: 0.95 }}
+        className={`fixed top-5 ${isRTL ? "left-5" : "right-5"} z-50 px-4 py-2 rounded-full text-xs font-bold tracking-wider uppercase bg-black/5 border border-black/10 text-gray-600 hover:text-gray-900 hover:bg-black/10 active:scale-95 transition-all duration-150 shadow-sm touch-manipulation select-none`}
       >
         {i18n.language === "ar" ? "EN" : "عربي"}
       </motion.button>
 
       {/* Main Content */}
-      <div className="relative z-10 w-full max-w-md mx-auto px-6 py-12">
+      <div className="relative z-10 w-full max-w-md mx-auto px-2 sm:px-6 py-6 sm:py-12">
         {/* Logo */}
-        <div className="flex flex-col items-center mb-10">
+        <div className="flex flex-col items-center mb-8 sm:mb-10">
           <motion.div
             variants={logoVariants}
             initial="hidden"
@@ -224,7 +203,7 @@ function Linktree() {
             <img
               src="/images/logo last.png"
               alt="CrossWorld Spain"
-              className="h-28 w-auto object-contain drop-shadow-sm"
+              className="h-24 sm:h-28 w-auto object-contain drop-shadow-sm pointer-events-none select-none"
             />
           </motion.div>
 
@@ -253,30 +232,28 @@ function Linktree() {
                 href={link.href}
                 target={link.external ? "_blank" : "_self"}
                 rel={link.external ? "noopener noreferrer" : undefined}
-                className={`group relative flex items-center gap-4 w-full px-5 py-4 rounded-xl border border-black/[0.06] bg-white/60 backdrop-blur-sm hover:bg-white/90 hover:border-black/10 hover:shadow-md transition-all duration-300 cursor-pointer overflow-hidden`}
-                whileHover={{ scale: 1.02, y: -2 }}
-                whileTap={{ scale: 0.98 }}
+                className="group relative flex items-center gap-4 w-full px-5 py-4 rounded-xl border border-black/[0.08] bg-white/80 hover:bg-white hover:border-black/20 hover:shadow-md hover:-translate-y-0.5 active:scale-[0.98] active:bg-white/95 transition-[background-color,border-color,box-shadow,transform] duration-150 ease-out cursor-pointer overflow-hidden touch-manipulation select-none transform-gpu"
               >
-                {/* Hover gradient background */}
+                {/* Hover / Tap gradient background */}
                 <div
-                  className={`absolute inset-0 bg-gradient-to-r ${link.color} opacity-0 group-hover:opacity-40 transition-opacity duration-500`}
+                  className={`absolute inset-0 bg-gradient-to-r ${link.color} opacity-0 group-hover:opacity-40 group-active:opacity-30 transition-opacity duration-150 pointer-events-none`}
                 />
 
                 {/* Icon container */}
                 <div
-                  className={`relative z-10 flex-shrink-0 w-10 h-10 rounded-lg bg-white/80 border border-black/[0.06] flex items-center justify-center ${link.iconColor} group-hover:scale-110 transition-transform duration-300 shadow-sm`}
+                  className={`relative z-10 flex-shrink-0 w-10 h-10 rounded-lg bg-white border border-black/[0.06] flex items-center justify-center ${link.iconColor} group-hover:scale-105 group-active:scale-95 transition-transform duration-150 shadow-xs`}
                 >
                   <IconComponent className="w-5 h-5" />
                 </div>
 
                 {/* Label */}
-                <span className="relative z-10 flex-1 text-sm font-semibold text-gray-700 group-hover:text-gray-900 transition-colors duration-300">
+                <span className="relative z-10 flex-1 text-sm font-semibold text-gray-800 group-hover:text-gray-950 transition-colors duration-150">
                   {link.label}
                 </span>
 
                 {/* Arrow indicator */}
                 <svg
-                  className={`relative z-10 w-4 h-4 text-gray-300 group-hover:text-gray-500 transition-all duration-300 ${isRTL ? "rotate-180 group-hover:-translate-x-1" : "group-hover:translate-x-1"}`}
+                  className={`relative z-10 w-4 h-4 text-gray-300 group-hover:text-gray-600 transition-all duration-150 ${isRTL ? "rotate-180 group-hover:-translate-x-1" : "group-hover:translate-x-1"}`}
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -298,7 +275,7 @@ function Linktree() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.2, duration: 0.6 }}
-          className="text-center text-[11px] text-gray-400 mt-12 tracking-wide"
+          className="text-center text-[11px] text-gray-400 mt-10 sm:mt-12 tracking-wide select-none"
         >
           {t("linktree.copyright", { year: new Date().getFullYear() })}
         </motion.p>
