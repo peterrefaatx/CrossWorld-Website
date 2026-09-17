@@ -26,6 +26,7 @@ const ArraigoSegundaOportunidad = lazy(() => import('./pages/ArraigoSegundaOport
 const Article = lazy(() => import('./pages/Article'));
 const ArticlesList = lazy(() => import('./pages/ArticlesList'));
 const ShareExperience = lazy(() => import('./pages/ShareExperience'));
+const Linktree = lazy(() => import('./pages/Linktree'));
 
 // Admin pages - separate chunk
 const AdminLayout = lazy(() => import('./pages/admin/AdminLayout'));
@@ -111,9 +112,12 @@ const AuthenticatedApp = () => {
           {/* Redirect root to default language */}
           <Route path="/" element={<Navigate to={`/${(i18n.language === 'ar' || i18n.language === 'en') ? i18n.language : 'ar'}`} replace />} />
 
+          {/* Standalone linktree page (no layout - for QR code scanning) */}
+          <Route path="/linktree" element={<Linktree />} />
+
           {/* Admin routes (no language prefix) - must come before :lang to avoid conflicts */}
-          <Route path="/admin/login" element={<Login />} />
-          <Route path="/admin" element={<ProtectedRoute><AdminLayout /></ProtectedRoute>}>
+          <Route path="/islamworld/login" element={<Login />} />
+          <Route path="/islamworld" element={<ProtectedRoute><AdminLayout /></ProtectedRoute>}>
             <Route index element={<Dashboard />} />
             <Route path="articles" element={<Articles />} />
             <Route path="testimonials" element={<Testimonials />} />

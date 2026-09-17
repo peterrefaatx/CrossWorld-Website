@@ -21,7 +21,7 @@ export default function Login() {
 
     try {
       await login(email, password);
-      navigate('/admin');
+      navigate('/islamworld');
     } catch (err) {
       setError(err.message || 'Invalid email or password');
     } finally {

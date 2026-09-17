@@ -111,9 +111,9 @@ export default function Dashboard() {
   const visibleCards = cardDefs.filter(c => !c.adminOnly || user?.role === 'admin');
 
   const quickActions = [
-    { label: t('admin.newArticle'), sub: t('admin.addArticleDesc'), path: "/admin/articles", color: "#e87a10", icon: Newspaper },
-    { label: t('admin.submissions'), sub: t('admin.reviewSubmissionsDesc'), path: "/admin/submissions", color: "#3a7fad", icon: Mail },
-    ...(user?.role === 'admin' ? [{ label: t('admin.addTestimonial'), sub: t('admin.addTestimonialDesc'), path: "/admin/testimonials", color: "#10b981", icon: MessageSquare }] : []),
+    { label: t('admin.newArticle'), sub: t('admin.addArticleDesc'), path: "/islamworld/articles", color: "#e87a10", icon: Newspaper },
+    { label: t('admin.submissions'), sub: t('admin.reviewSubmissionsDesc'), path: "/islamworld/submissions", color: "#3a7fad", icon: Mail },
+    ...(user?.role === 'admin' ? [{ label: t('admin.addTestimonial'), sub: t('admin.addTestimonialDesc'), path: "/islamworld/testimonials", color: "#10b981", icon: MessageSquare }] : []),
   ];
 
   return (
@@ -180,7 +180,7 @@ export default function Dashboard() {
               <span className="text-sm font-bold text-white">{t('admin.recentSubmissions')}</span>
               <div className="text-[10px] text-white/30 font-medium mt-0.5">Recent Submissions</div>
             </div>
-            <Link to="/admin/submissions"
+            <Link to="/islamworld/submissions"
               className="flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-xl transition-all duration-200"
               style={{ color: "#e87a10", background: "rgba(232,122,16,0.08)", border: "1px solid rgba(232,122,16,0.15)" }}>
               <span>{t('admin.viewAll')}</span>

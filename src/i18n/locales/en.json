@@ -1562,5 +1562,18 @@
       "title": "CrossWorld | Share Your Experience",
       "description": "Share your experience with our services and help others learn more about CrossWorld"
     }
+  },
+  "linktree": {
+    "tagline": "Your trusted partner for residency in Spain",
+    "subtitle": "Connect with us through any of the following channels",
+    "links": {
+      "email": "Email Us",
+      "whatsapp": "Chat on WhatsApp",
+      "instagram": "Follow us on Instagram",
+      "facebookPage": "Our Facebook Page",
+      "facebookGroup": "Join our Facebook Group",
+      "website": "Visit Our Website"
+    },
+    "copyright": "© {{year}} CrossWorld Spain Services. All rights reserved."
   }
 }

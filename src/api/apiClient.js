@@ -196,7 +196,7 @@ export const auth = {
 
     removeToken();
 
-    window.location.href = '/admin/login';
+    window.location.href = '/islamworld/login';
 
   },
 

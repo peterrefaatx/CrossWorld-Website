@@ -9,11 +9,11 @@ import {
 } from "lucide-react";
 
 const navItems = [
-  { key: "dashboard", label: "Dashboard", labelAr: "لوحة التحكم", path: "/admin", icon: LayoutDashboard, exact: true, roles: ['admin', 'editor'] },
-  { key: "articles", label: "Articles", labelAr: "المقالات", path: "/admin/articles", icon: Newspaper, roles: ['admin', 'editor'] },
-  { key: "testimonials", label: "Testimonials", labelAr: "التقييمات", path: "/admin/testimonials", icon: MessageSquare, roles: ['admin'] },
-  { key: "submissions", label: "Submissions", labelAr: "طلبات التواصل", path: "/admin/submissions", icon: Mail, roles: ['admin', 'editor'] },
-  { key: "settings", label: "Settings", labelAr: "الإعدادات", path: "/admin/settings", icon: Settings, roles: ['admin', 'editor'] },
+  { key: "dashboard", label: "Dashboard", labelAr: "لوحة التحكم", path: "/islamworld", icon: LayoutDashboard, exact: true, roles: ['admin', 'editor'] },
+  { key: "articles", label: "Articles", labelAr: "المقالات", path: "/islamworld/articles", icon: Newspaper, roles: ['admin', 'editor'] },
+  { key: "testimonials", label: "Testimonials", labelAr: "التقييمات", path: "/islamworld/testimonials", icon: MessageSquare, roles: ['admin'] },
+  { key: "submissions", label: "Submissions", labelAr: "طلبات التواصل", path: "/islamworld/submissions", icon: Mail, roles: ['admin', 'editor'] },
+  { key: "settings", label: "Settings", labelAr: "الإعدادات", path: "/islamworld/settings", icon: Settings, roles: ['admin', 'editor'] },
 ];
 
 const groups = [
@@ -179,7 +179,7 @@ export default function AdminLayout() {
 
           {/* Logo placed in the header where "لوحة التحكم" text was */}
           <div className="flex items-center gap-2">
-            <Logo size="small" showText={false} linkTo="/admin" className="h-7 w-auto filter brightness-110" />
+            <Logo size="small" showText={false} linkTo="/islamworld" className="h-7 w-auto filter brightness-110" />
           </div>
 
           <div className="mr-auto flex items-center gap-2">
