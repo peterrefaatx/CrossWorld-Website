@@ -1,7 +1,6 @@
 import { memo, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Mail, Phone, Globe, Users } from "lucide-react";
-import { useTranslation } from "react-i18next";
+import { Mail, Globe, Users } from "lucide-react";
 
 // Inline SVG icons for brand logos (lucide doesn't have brand icons)
 const InstagramIcon = ({ className }) => (
@@ -63,30 +62,21 @@ const logoVariants = {
   },
 };
 
-const textVariants = {
-  hidden: { opacity: 0, y: 15 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: [0.25, 0.1, 0.25, 1], delay: 0.2 },
-  },
-};
-
-// Link data
-const getLinks = (t) => [
+// Links with "Visit Our Website" moved to the top
+const links = [
   {
-    id: "email",
-    label: t("linktree.links.email"),
-    href: "mailto:info@crossworldspain.com",
-    icon: Mail,
-    color: "from-rose-500/20 to-orange-500/20",
-    hoverColor: "hover:border-rose-400/50",
-    iconColor: "text-rose-400",
-    external: false,
+    id: "website",
+    label: "Visit Our Website",
+    href: "https://www.crossworldspain.com",
+    icon: Globe,
+    color: "from-amber-500/20 to-orange-500/20",
+    hoverColor: "hover:border-amber-400/50",
+    iconColor: "text-amber-400",
+    external: true,
   },
   {
     id: "whatsapp",
-    label: t("linktree.links.whatsapp"),
+    label: "Chat on WhatsApp",
     href: "https://wa.me/34624783598",
     icon: WhatsAppIcon,
     color: "from-green-500/20 to-emerald-500/20",
@@ -96,7 +86,7 @@ const getLinks = (t) => [
   },
   {
     id: "instagram",
-    label: t("linktree.links.instagram"),
+    label: "Follow us on Instagram",
     href: "https://www.instagram.com/crossworld.spain",
     icon: InstagramIcon,
     color: "from-pink-500/20 to-purple-500/20",
@@ -106,7 +96,7 @@ const getLinks = (t) => [
   },
   {
     id: "facebookPage",
-    label: t("linktree.links.facebookPage"),
+    label: "Our Facebook Page",
     href: "https://www.facebook.com/crossworldspain/",
     icon: FacebookIcon,
     color: "from-blue-500/20 to-indigo-500/20",
@@ -116,7 +106,7 @@ const getLinks = (t) => [
   },
   {
     id: "facebookGroup",
-    label: t("linktree.links.facebookGroup"),
+    label: "Join our Facebook Group",
     href: "https://www.facebook.com/groups/808772868210091",
     icon: Users,
     color: "from-indigo-500/20 to-blue-500/20",
@@ -125,38 +115,36 @@ const getLinks = (t) => [
     external: true,
   },
   {
-    id: "website",
-    label: t("linktree.links.website"),
-    href: "https://www.crossworldspain.com",
-    icon: Globe,
-    color: "from-amber-500/20 to-orange-500/20",
-    hoverColor: "hover:border-amber-400/50",
-    iconColor: "text-amber-400",
-    external: true,
+    id: "email",
+    label: "Email Us",
+    href: "mailto:info@crossworldspain.com",
+    icon: Mail,
+    color: "from-rose-500/20 to-orange-500/20",
+    hoverColor: "hover:border-rose-400/50",
+    iconColor: "text-rose-400",
+    external: false,
   },
 ];
 
 function Linktree() {
-  const { t, i18n } = useTranslation();
-  const isRTL = i18n.language === "ar";
-  const links = getLinks(t);
-
-  // Set document direction based on language
+  // Ensure standalone Linktree page is always LTR and English
   useEffect(() => {
-    document.documentElement.dir = isRTL ? "rtl" : "ltr";
-    document.documentElement.lang = i18n.language;
-  }, [isRTL, i18n.language]);
-
-  const toggleLanguage = () => {
-    const newLang = i18n.language === "ar" ? "en" : "ar";
-    i18n.changeLanguage(newLang);
-  };
+    const prevDir = document.documentElement.dir;
+    const prevLang = document.documentElement.lang;
+    document.documentElement.dir = "ltr";
+    document.documentElement.lang = "en";
+    return () => {
+      document.documentElement.dir = prevDir;
+      document.documentElement.lang = prevLang;
+    };
+  }, []);
 
   return (
     <div
-      dir={isRTL ? "rtl" : "ltr"}
-      className="min-h-screen relative flex flex-col items-center justify-center overflow-x-hidden py-10 px-4 sm:px-6"
+      dir="ltr"
+      className="min-h-screen relative flex flex-col items-center justify-center overflow-x-hidden py-10 px-4 sm:px-6 font-roboto"
       style={{
+        fontFamily: "'Roboto', sans-serif",
         backgroundColor: "#eae6de",
         backgroundImage:
           "radial-gradient(at 0% 0%, rgba(245, 165, 77, 0.15) 0px, transparent 50%), radial-gradient(at 100% 100%, rgba(217, 119, 6, 0.08) 0px, transparent 50%)",
@@ -179,29 +167,18 @@ function Linktree() {
         }}
       />
 
-      {/* Language Toggle — fixed top corner */}
-      <motion.button
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: 0.8, duration: 0.4, type: "spring" }}
-        onClick={toggleLanguage}
-        className={`fixed top-5 ${isRTL ? "left-5" : "right-5"} z-50 px-4 py-2 rounded-full text-xs font-bold tracking-wider uppercase bg-black/5 border border-black/10 text-gray-600 hover:text-gray-900 hover:bg-black/10 active:scale-95 transition-all duration-150 shadow-sm touch-manipulation select-none`}
-      >
-        {i18n.language === "ar" ? "EN" : "عربي"}
-      </motion.button>
-
       {/* Main Content */}
       <div className="relative z-10 w-full max-w-md mx-auto px-2 sm:px-6 py-6 sm:py-12">
         {/* Logo */}
-        <div className="flex flex-col items-center mb-8 sm:mb-10">
+        <div className="flex flex-col items-center mb-8 sm:mb-12">
           <motion.div
             variants={logoVariants}
             initial="hidden"
             animate="visible"
-            className="relative mb-4"
+            className="relative mb-3"
           >
             <img
-              src="/images/logo last.png"
+              src="/images/logo last.svg"
               alt="CrossWorld Spain"
               className="h-24 sm:h-28 w-auto object-contain drop-shadow-sm pointer-events-none select-none"
             />
@@ -212,9 +189,24 @@ function Linktree() {
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
             transition={{ delay: 0.4, duration: 0.8, ease: "easeOut" }}
-            className="w-16 h-px bg-gradient-to-r from-transparent via-black/15 to-transparent mt-2"
+            className="w-16 h-px bg-gradient-to-r from-transparent via-black/15 to-transparent"
           />
         </div>
+
+        {/* Social media description text — positioned right near the links */}
+        <motion.div
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3, duration: 0.5 }}
+          className="text-center px-4 mb-3.5"
+        >
+          <p className="text-xs sm:text-sm font-medium text-gray-700 tracking-wide">
+            Official Social Media & Channels
+          </p>
+          <p className="text-[11px] sm:text-xs text-gray-500 mt-0.5">
+            Connect with us directly through the links below
+          </p>
+        </motion.div>
 
         {/* Links */}
         <motion.div
@@ -253,7 +245,7 @@ function Linktree() {
 
                 {/* Arrow indicator */}
                 <svg
-                  className={`relative z-10 w-4 h-4 text-gray-300 group-hover:text-gray-600 transition-all duration-150 ${isRTL ? "rotate-180 group-hover:-translate-x-1" : "group-hover:translate-x-1"}`}
+                  className="relative z-10 w-4 h-4 text-gray-300 group-hover:text-gray-600 group-hover:translate-x-1 transition-all duration-150"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -277,7 +269,7 @@ function Linktree() {
           transition={{ delay: 1.2, duration: 0.6 }}
           className="text-center text-[11px] text-gray-400 mt-10 sm:mt-12 tracking-wide select-none"
         >
-          {t("linktree.copyright", { year: new Date().getFullYear() })}
+          © {new Date().getFullYear()} CrossWorld Spain Services. All rights reserved.
         </motion.p>
       </div>
     </div>
@@ -285,4 +277,3 @@ function Linktree() {
 }
 
 export default memo(Linktree);
-
