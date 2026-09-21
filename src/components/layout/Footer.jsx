@@ -80,10 +80,11 @@ function Footer() {
   ];
 
   const quickLinks = [
-    { label: t("nav.home", "الرئيسية"), path: `/${currentLang}` },
-    { label: t("whyUs.signoff", "فريق كروس وورلد"), path: `/${currentLang}/#why-us` },
-    { label: t("nav.news", "الأخبار والمستجدات"), path: `/${currentLang}/articles` },
-    { label: t("testimonials.title", "تجارب العملاء"), path: `/${currentLang}/#testimonials` },
+    { label: t("nav.home", isRTL ? "الرئيسية" : "Home"), path: `/${currentLang}` },
+    { label: isRTL ? "لماذا نحن" : "Why Us", path: `/${currentLang}/#why-us` },
+    { label: isRTL ? "خدماتنا" : "Services", path: `/${currentLang}/#services` },
+    { label: t("nav.news", isRTL ? "الأخبار والمستجدات" : "News"), path: `/${currentLang}/articles` },
+    { label: t("testimonials.title", isRTL ? "تجارب العملاء" : "Client Reviews"), path: `/${currentLang}/#testimonials` },
   ];
 
   return (

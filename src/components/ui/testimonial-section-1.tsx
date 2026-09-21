@@ -49,8 +49,8 @@ const bentoTemplates = [
     imageBorderColor: "",
   },
   {
-    // Slot 5: Soft Azure Slate Tint (Wide - Row 3 Left)
-    className: "lg:col-span-2 md:col-span-2 bg-[#DFE9F4] text-[#032C48] shadow-xs hover:shadow-md rounded-none border-0",
+    // Slot 5: Soft Azure Slate Tint (Wide on desktop - Row 3 Left)
+    className: "col-span-1 lg:col-span-2 bg-[#DFE9F4] text-[#032C48] shadow-xs hover:shadow-md rounded-none border-0",
     imageBorderColor: "",
   },
   {
@@ -146,6 +146,14 @@ export default function Testimonial1({
   const currentLang = i18n?.language || "ar";
   const isRTL = currentLang === "ar";
   const [currentPage, setCurrentPage] = useState(0);
+  const [expandedCards, setExpandedCards] = useState<Record<string, boolean>>({});
+
+  const toggleCardExpansion = (key: string) => {
+    setExpandedCards((prev) => ({
+      ...prev,
+      [key]: !prev[key],
+    }));
+  };
 
   // Normalize incoming testimonials data (from DB/static) or use defaults
   const normalizedTestimonials: Testimonial[] = React.useMemo(() => {
@@ -237,28 +245,28 @@ export default function Testimonial1({
       )}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
-        {/* Bento Grid: Sharp rectangular borderless cards */}
+        {/* Bento Grid: Sharp rectangular borderless cards (2 in a line on mobile, 3 on desktop) */}
         <motion.div
           key={currentPage}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 auto-rows-auto"
+          className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5 md:gap-6 auto-rows-auto"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-80px" }}
         >
-          {/* Column 1 on Page 0: Small Title Card + Shorter Maria Ashraf Card directly below it */}
+          {/* Column 1 on Page 0: Small Title Card + Shorter Maria Ashraf Card (Side-by-side on mobile line 1, stacked on desktop) */}
           {currentPage === 0 ? (
             <>
-              <div className="lg:col-span-1 lg:row-span-2 flex flex-col gap-5 sm:gap-6">
-                {/* The Small Title Card */}
+              <div className="contents lg:flex lg:flex-col lg:col-span-1 lg:row-span-2 lg:gap-6">
+                {/* The Small Title Card (Compact & small on mobile, elegant on desktop) */}
                 <motion.div
                   variants={itemVariants}
                   whileHover={{ y: -3, transition: { duration: 0.2 } }}
-                  className="relative p-6 sm:p-7 rounded-none border-0 bg-[#EEF4F8] text-[#032C48] flex flex-col justify-between shadow-xs hover:shadow-md transition-all duration-300 overflow-hidden"
+                  className="relative p-2.5 sm:p-6 md:p-7 rounded-none border-0 bg-[#EEF4F8] text-[#032C48] flex flex-col justify-between shadow-xs hover:shadow-md transition-all duration-300 overflow-hidden col-span-1"
                 >
                   {/* Logo Stencil Watermark */}
                   <div
-                    className="absolute -bottom-10 -right-10 rtl:-left-10 rtl:right-auto w-48 h-48 sm:w-56 sm:h-56 pointer-events-none select-none z-0 opacity-65"
+                    className="absolute -bottom-6 -right-6 rtl:-left-6 rtl:right-auto w-20 h-20 sm:w-56 sm:h-56 pointer-events-none select-none z-0 opacity-30 sm:opacity-65"
                     aria-hidden="true"
                   >
                     <img
@@ -269,118 +277,144 @@ export default function Testimonial1({
                   </div>
 
                   <div className="relative z-10">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-none bg-[#F15F22] text-white shadow-xs tracking-wide w-fit mb-3.5">
+                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 sm:px-3 sm:py-1 text-[9px] sm:text-xs font-bold rounded-none bg-[#F15F22] text-white shadow-xs tracking-wide w-fit mb-1.5 sm:mb-3.5">
                       {displayBadge}
                     </span>
-                    <h2 className="text-xl sm:text-2xl lg:text-[26px] font-bold tracking-tight text-[#032C48] leading-snug rtl:font-cairo">
+                    <h2 className="text-xs sm:text-2xl lg:text-[26px] font-bold tracking-tight text-[#032C48] leading-tight rtl:font-cairo">
                       {displayTitle}
                     </h2>
                   </div>
-                  <div className="relative z-10 pt-4 flex items-center justify-between text-[#032C48]/60 text-xs font-medium border-t border-[#032C48]/10 mt-4">
-                    <span className={isRTL ? "font-baloo" : "font-roboto"}>{isRTL ? "تقييمات معتمدة" : "Verified Reviews"}</span>
-                    <div className="flex items-center gap-1 text-amber-500">
-                      <Star className="w-3.5 h-3.5 fill-amber-400" />
-                      <span className="font-bold text-[#032C48] text-xs">5.0 / 5.0</span>
+                  <div className="relative z-10 pt-1.5 sm:pt-4 flex items-center justify-between text-[#032C48]/60 text-[9.5px] sm:text-xs font-medium border-t border-[#032C48]/10 mt-2 sm:mt-4">
+                    <span className={isRTL ? "font-baloo" : "font-roboto"}>{isRTL ? "تقييمات معتمدة" : "Verified"}</span>
+                    <div className="flex items-center gap-0.5 sm:gap-1 text-amber-500">
+                      <Star className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 fill-amber-400" />
+                      <span className="font-bold text-[#032C48] text-[9.5px] sm:text-xs">5.0</span>
                     </div>
                   </div>
                 </motion.div>
 
-                {/* Maria Ashraf Card (Item 0 - Shorter in height) */}
-                {currentTestimonials[0] && (
-                  <motion.div
-                    variants={itemVariants}
-                    whileHover={{ y: -3, transition: { duration: 0.2 } }}
-                    className={cn(
-                      "p-6 sm:p-7 rounded-none border-0 flex flex-col justify-between transition-all duration-300 flex-1",
-                      currentTestimonials[0].className
-                    )}
-                  >
-                    <div>
-                      {/* Star Rating */}
-                      <div className="flex items-center gap-1 mb-3.5" dir="ltr">
-                        {[...Array(5)].map((_, i) => (
-                          <Star
-                            key={i}
-                            className={cn(
-                              "w-4 h-4 shrink-0",
-                              i < (currentTestimonials[0].rating || 5)
-                                ? "text-amber-500 fill-amber-400"
-                                : "text-neutral-300"
-                            )}
-                          />
-                        ))}
-                      </div>
+                {/* Maria Ashraf Card (2nd card on line 1 on mobile) */}
+                {currentTestimonials[0] && (() => {
+                  const cardKey = `card-${currentPage}-0`;
+                  const isExpanded = Boolean(expandedCards[cardKey]);
+                  const hasMore = (currentTestimonials[0].quote?.length || 0) > 85;
 
-                      {/* Quote Text */}
-                      <p
-                        dir={hasArabic(currentTestimonials[0].quote) ? "rtl" : "ltr"}
-                        className={cn(
-                          "text-sm sm:text-[14.5px] text-[#1E293B] font-medium leading-relaxed mb-4",
-                          hasArabic(currentTestimonials[0].quote) ? "font-baloo text-right" : "font-roboto text-left"
-                        )}
-                      >
-                        "{currentTestimonials[0].quote}"
-                      </p>
-                    </div>
+                  return (
+                    <motion.div
+                      variants={itemVariants}
+                      whileHover={{ y: -3, transition: { duration: 0.2 } }}
+                      onClick={() => hasMore && toggleCardExpansion(cardKey)}
+                      className={cn(
+                        "p-2.5 sm:p-6 md:p-7 rounded-none border-0 flex flex-col justify-between transition-all duration-300 flex-1 col-span-1",
+                        hasMore && "cursor-pointer",
+                        currentTestimonials[0].className
+                      )}
+                    >
+                      <div>
+                        {/* Star Rating */}
+                        <div className="flex items-center gap-0.5 sm:gap-1 mb-1.5 sm:mb-3.5" dir="ltr">
+                          {[...Array(5)].map((_, i) => (
+                            <Star
+                              key={i}
+                              className={cn(
+                                "w-2.5 h-2.5 sm:w-4 sm:h-4 shrink-0",
+                                i < (currentTestimonials[0].rating || 5)
+                                  ? "text-amber-500 fill-amber-400"
+                                  : "text-neutral-300"
+                              )}
+                            />
+                          ))}
+                        </div>
 
-                    {/* Author Info */}
-                    <div className="flex items-center gap-3.5 pt-3 border-t border-[#032C48]/10">
-                      <div className="relative w-10 h-10 rounded-none overflow-hidden shrink-0 bg-white/70">
-                        <Image
-                          src={currentTestimonials[0].image}
-                          alt={currentTestimonials[0].name}
-                          fill
-                          className="object-cover object-top"
-                          sizes="40px"
-                          loading="lazy"
-                        />
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <h4 className={cn(
-                          "font-bold text-sm sm:text-base leading-tight truncate text-[#032C48]",
-                          hasArabic(currentTestimonials[0].name) ? "font-baloo" : "font-roboto"
-                        )}>
-                          {currentTestimonials[0].name}
-                        </h4>
-                        <p className={cn(
-                          "text-xs text-[#032C48]/75 truncate mt-0.5 font-medium",
-                          hasArabic(currentTestimonials[0].role) ? "font-baloo" : "font-roboto"
-                        )}>
-                          {currentTestimonials[0].role}
+                        {/* Quote Text */}
+                        <p
+                          dir={hasArabic(currentTestimonials[0].quote) ? "rtl" : "ltr"}
+                          className={cn(
+                            "text-[10.5px] sm:text-[14.5px] text-[#1E293B] font-medium leading-snug sm:leading-relaxed mb-1 sm:mb-4",
+                            !isExpanded && "line-clamp-3 sm:line-clamp-none",
+                            hasArabic(currentTestimonials[0].quote) ? "font-baloo text-right" : "font-roboto text-left"
+                          )}
+                        >
+                          "{currentTestimonials[0].quote}"
                         </p>
+
+                        {/* Read More / Read Less on Mobile */}
+                        {hasMore && (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              toggleCardExpansion(cardKey);
+                            }}
+                            className="sm:hidden text-[10px] font-bold text-[#F15F22] hover:text-[#032C48] transition-colors cursor-pointer mb-2 inline-flex items-center gap-0.5 select-none"
+                          >
+                            <span>{isExpanded ? (isRTL ? "عرض أقل" : "Read less") : (isRTL ? "اقرأ المزيد" : "Read more")}</span>
+                            <span className="text-[8px]">{isExpanded ? "▲" : "▼"}</span>
+                          </button>
+                        )}
                       </div>
-                    </div>
-                  </motion.div>
-                )}
+
+                      {/* Author Info */}
+                      <div className="flex items-center gap-2 sm:gap-3.5 pt-1.5 sm:pt-3 border-t border-[#032C48]/10">
+                        <div className="relative w-7 h-7 sm:w-10 sm:h-10 rounded-none overflow-hidden shrink-0 bg-white/70">
+                          <Image
+                            src={currentTestimonials[0].image}
+                            alt={currentTestimonials[0].name}
+                            fill
+                            className="object-cover object-top"
+                            sizes="40px"
+                            loading="lazy"
+                          />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <h4 className={cn(
+                            "font-bold text-xs sm:text-base leading-tight truncate text-[#032C48]",
+                            hasArabic(currentTestimonials[0].name) ? "font-baloo" : "font-roboto"
+                          )}>
+                            {currentTestimonials[0].name}
+                          </h4>
+                          <p className={cn(
+                            "text-[9px] sm:text-xs text-[#032C48]/75 truncate mt-0.5 font-medium",
+                            hasArabic(currentTestimonials[0].role) ? "font-baloo" : "font-roboto"
+                          )}>
+                            {currentTestimonials[0].role}
+                          </p>
+                        </div>
+                      </div>
+                    </motion.div>
+                  );
+                })()}
               </div>
 
               {/* Remaining Testimonials (Indexes 1+) */}
-              {currentTestimonials.slice(1).map((testimonial, index, arr) => {
+              {currentTestimonials.slice(1).map((testimonial, index) => {
+                const cardKey = `card-${currentPage}-${index + 1}`;
+                const isExpanded = Boolean(expandedCards[cardKey]);
+                const hasMore = (testimonial.quote?.length || 0) > 85;
                 const isTall =
                   testimonial.className.includes("lg:row-span-2") ||
-                  testimonial.className.includes("col-span-2");
-                const isLast = index === arr.length - 1;
-                const isOrphan = isLast && (arr.length % 2 !== 0);
+                  testimonial.className.includes("lg:col-span-2");
 
                 return (
                   <motion.div
-                    key={`${currentPage}-${index + 1}`}
+                    key={cardKey}
                     variants={itemVariants}
                     whileHover={{ y: -3, transition: { duration: 0.2 } }}
+                    onClick={() => hasMore && toggleCardExpansion(cardKey)}
                     className={cn(
-                      "p-6 sm:p-8 rounded-none border-0 flex flex-col justify-between transition-all duration-300",
-                      testimonial.className,
-                      isOrphan && "lg:col-span-3 md:col-span-2"
+                      "p-2.5 sm:p-6 md:p-8 rounded-none border-0 flex flex-col justify-between transition-all duration-300 col-span-1",
+                      hasMore && "cursor-pointer",
+                      testimonial.className
                     )}
                   >
                     <div>
                       {/* Star Rating */}
-                      <div className="flex items-center gap-1 mb-4" dir="ltr">
+                      <div className="flex items-center gap-0.5 sm:gap-1 mb-1.5 sm:mb-4" dir="ltr">
                         {[...Array(5)].map((_, i) => (
                           <Star
                             key={i}
                             className={cn(
-                              "w-4 h-4 shrink-0",
+                              "w-2.5 h-2.5 sm:w-4 sm:h-4 shrink-0",
                               i < (testimonial.rating || 5)
                                 ? "text-amber-500 fill-amber-400"
                                 : "text-neutral-300"
@@ -393,20 +427,36 @@ export default function Testimonial1({
                       <p
                         dir={hasArabic(testimonial.quote) ? "rtl" : "ltr"}
                         className={cn(
-                          "leading-relaxed mb-6 tracking-normal",
+                          "leading-snug sm:leading-relaxed mb-1.5 sm:mb-6 tracking-normal",
+                          !isExpanded && "line-clamp-3 sm:line-clamp-none",
                           hasArabic(testimonial.quote) ? "font-baloo text-right" : "font-roboto text-left",
                           isTall
-                            ? "text-base sm:text-lg lg:text-[19px] font-semibold text-[#032C48]"
-                            : "text-sm sm:text-[15px] text-[#1E293B] font-normal sm:font-medium"
+                            ? "text-[11px] sm:text-lg lg:text-[19px] font-semibold text-[#032C48]"
+                            : "text-[10.5px] sm:text-[15px] text-[#1E293B] font-normal sm:font-medium"
                         )}
                       >
                         "{testimonial.quote}"
                       </p>
+
+                      {/* Read More / Read Less on Mobile */}
+                      {hasMore && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            toggleCardExpansion(cardKey);
+                          }}
+                          className="sm:hidden text-[10px] font-bold text-[#F15F22] hover:text-[#032C48] transition-colors cursor-pointer mb-2 inline-flex items-center gap-0.5 select-none"
+                        >
+                          <span>{isExpanded ? (isRTL ? "عرض أقل" : "Read less") : (isRTL ? "اقرأ المزيد" : "Read more")}</span>
+                          <span className="text-[8px]">{isExpanded ? "▲" : "▼"}</span>
+                        </button>
+                      )}
                     </div>
 
                     {/* Author Info (borderless) */}
-                    <div className="flex items-center gap-3.5 pt-4">
-                      <div className="relative w-11 h-11 rounded-none overflow-hidden shrink-0 bg-white/70">
+                    <div className="flex items-center gap-2 sm:gap-3.5 pt-1.5 sm:pt-4 border-t border-[#032C48]/10">
+                      <div className="relative w-7 h-7 sm:w-11 sm:h-11 rounded-none overflow-hidden shrink-0 bg-white/70">
                         <Image
                           src={testimonial.image}
                           alt={testimonial.name}
@@ -418,13 +468,13 @@ export default function Testimonial1({
                       </div>
                       <div className="min-w-0 flex-1">
                         <h4 className={cn(
-                          "font-bold text-sm sm:text-base leading-tight truncate text-[#032C48]",
+                          "font-bold text-xs sm:text-base leading-tight truncate text-[#032C48]",
                           hasArabic(testimonial.name) ? "font-baloo" : "font-roboto"
                         )}>
                           {testimonial.name}
                         </h4>
                         <p className={cn(
-                          "text-xs sm:text-[13px] text-[#032C48]/75 truncate mt-0.5 font-medium",
+                          "text-[9px] sm:text-[13px] text-[#032C48]/75 truncate mt-0.5 font-medium",
                           hasArabic(testimonial.role) ? "font-baloo" : "font-roboto"
                         )}>
                           {testimonial.role}
@@ -436,29 +486,37 @@ export default function Testimonial1({
               })}
             </>
           ) : (
-            currentTestimonials.map((testimonial, index) => {
+            currentTestimonials.map((testimonial, index, arr) => {
+              const cardKey = `card-${currentPage}-${index}`;
+              const isExpanded = Boolean(expandedCards[cardKey]);
+              const hasMore = (testimonial.quote?.length || 0) > 85;
               const isTall =
                 testimonial.className.includes("lg:row-span-2") ||
-                testimonial.className.includes("col-span-2");
+                testimonial.className.includes("lg:col-span-2");
+              const isLast = index === arr.length - 1;
+              const isOrphan = isLast && (arr.length % 2 !== 0);
 
               return (
                 <motion.div
-                  key={`${currentPage}-${index}`}
+                  key={cardKey}
                   variants={itemVariants}
                   whileHover={{ y: -3, transition: { duration: 0.2 } }}
+                  onClick={() => hasMore && toggleCardExpansion(cardKey)}
                   className={cn(
-                    "p-6 sm:p-8 rounded-none border-0 flex flex-col justify-between transition-all duration-300",
-                    testimonial.className
+                    "p-2.5 sm:p-6 md:p-8 rounded-none border-0 flex flex-col justify-between transition-all duration-300 col-span-1",
+                    hasMore && "cursor-pointer",
+                    testimonial.className,
+                    isOrphan && "col-span-2 md:col-span-2 lg:col-span-1"
                   )}
                 >
                   <div>
                     {/* Star Rating */}
-                    <div className="flex items-center gap-1 mb-4" dir="ltr">
+                    <div className="flex items-center gap-0.5 sm:gap-1 mb-1.5 sm:mb-4" dir="ltr">
                       {[...Array(5)].map((_, i) => (
                         <Star
                           key={i}
                           className={cn(
-                            "w-4 h-4 shrink-0",
+                            "w-2.5 h-2.5 sm:w-4 sm:h-4 shrink-0",
                             i < (testimonial.rating || 5)
                               ? "text-amber-500 fill-amber-400"
                               : "text-neutral-300"
@@ -471,20 +529,36 @@ export default function Testimonial1({
                     <p
                       dir={hasArabic(testimonial.quote) ? "rtl" : "ltr"}
                       className={cn(
-                        "leading-relaxed mb-6 tracking-normal",
+                        "leading-snug sm:leading-relaxed mb-1.5 sm:mb-6 tracking-normal",
+                        !isExpanded && "line-clamp-3 sm:line-clamp-none",
                         hasArabic(testimonial.quote) ? "font-baloo text-right" : "font-roboto text-left",
                         isTall
-                          ? "text-base sm:text-lg lg:text-[19px] font-semibold text-[#032C48]"
-                          : "text-sm sm:text-[15px] text-[#1E293B] font-normal sm:font-medium"
+                          ? "text-[11px] sm:text-lg lg:text-[19px] font-semibold text-[#032C48]"
+                          : "text-[10.5px] sm:text-[15px] text-[#1E293B] font-normal sm:font-medium"
                       )}
                     >
                       "{testimonial.quote}"
                     </p>
+
+                    {/* Read More / Read Less on Mobile */}
+                    {hasMore && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          toggleCardExpansion(cardKey);
+                        }}
+                        className="sm:hidden text-[10px] font-bold text-[#F15F22] hover:text-[#032C48] transition-colors cursor-pointer mb-2 inline-flex items-center gap-0.5 select-none"
+                      >
+                        <span>{isExpanded ? (isRTL ? "عرض أقل" : "Read less") : (isRTL ? "اقرأ المزيد" : "Read more")}</span>
+                        <span className="text-[8px]">{isExpanded ? "▲" : "▼"}</span>
+                      </button>
+                    )}
                   </div>
 
                   {/* Author Info (borderless) */}
-                  <div className="flex items-center gap-3.5 pt-4">
-                    <div className="relative w-11 h-11 rounded-none overflow-hidden shrink-0 bg-white/70">
+                  <div className="flex items-center gap-2 sm:gap-3.5 pt-1.5 sm:pt-4 border-t border-[#032C48]/10">
+                    <div className="relative w-7 h-7 sm:w-11 sm:h-11 rounded-none overflow-hidden shrink-0 bg-white/70">
                       <Image
                         src={testimonial.image}
                         alt={testimonial.name}
@@ -496,13 +570,13 @@ export default function Testimonial1({
                     </div>
                     <div className="min-w-0 flex-1">
                       <h4 className={cn(
-                        "font-bold text-sm sm:text-base leading-tight truncate text-[#032C48]",
+                        "font-bold text-xs sm:text-base leading-tight truncate text-[#032C48]",
                         hasArabic(testimonial.name) ? "font-baloo" : "font-roboto"
                       )}>
                         {testimonial.name}
                       </h4>
                       <p className={cn(
-                        "text-xs sm:text-[13px] text-[#032C48]/75 truncate mt-0.5 font-medium",
+                        "text-[9px] sm:text-[13px] text-[#032C48]/75 truncate mt-0.5 font-medium",
                         hasArabic(testimonial.role) ? "font-baloo" : "font-roboto"
                       )}>
                         {testimonial.role}
