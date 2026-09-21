@@ -1,20 +1,19 @@
-import { memo, useMemo, useState, useEffect } from "react";
+import React, { memo, useMemo, useState, useEffect } from "react";
 import { articles, rss } from "@/api/apiClient";
 import staticArticles from "@/data/articles";
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { AnimatedH2 } from "@/components/ui/animated-title";
-import { ArrowLeft, ArrowRight, Calendar } from "lucide-react";
-import ScrollReveal from "@/components/ui/ScrollReveal";
+import { ArrowLeft, ArrowRight, Calendar, ExternalLink } from "lucide-react";
+import { motion } from "framer-motion";
+
 function NewsSection() {
   const { t, i18n } = useTranslation();
-  const currentLang = i18n.language || 'ar';
-  const isRTL = currentLang === 'ar';
+  const currentLang = i18n.language || "ar";
+  const isRTL = currentLang === "ar" || currentLang.startsWith("ar");
   const [articlesData, setArticlesData] = useState([]);
   const [rssData, setRssData] = useState([]);
   const [paraData, setParaData] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
 
   useEffect(() => {
     const loadAllData = async () => {
@@ -23,32 +22,28 @@ function NewsSection() {
         const [articlesResult, rssResult, paraResult] = await Promise.allSettled([
           articles.getPublished(),
           rss.getSpainInArabic(),
-          rss.getParaInmigrantes()
+          rss.getParaInmigrantes(),
         ]);
 
         if (articlesResult.status === "fulfilled") {
           setArticlesData(articlesResult.value);
         } else {
-          console.warn('Failed to load articles from API, falling back to static data:', articlesResult.reason);
           setArticlesData(staticArticles);
         }
 
         if (rssResult.status === "fulfilled") {
           setRssData(rssResult.value.articles || []);
         } else {
-          console.error('Failed to load RSS feed:', rssResult.reason);
           setRssData([]);
         }
 
         if (paraResult.status === "fulfilled") {
           setParaData(paraResult.value.articles || []);
         } else {
-          console.error('Failed to load Para Inmigrantes feed:', paraResult.reason);
           setParaData([]);
         }
-        setError(null);
       } catch (err) {
-        console.error('Error loading data for homepage news:', err);
+        console.error("Error loading homepage news data:", err);
         setArticlesData(staticArticles);
         setRssData([]);
         setParaData([]);
@@ -61,14 +56,14 @@ function NewsSection() {
   }, []);
 
   const formatDate = (date) =>
-    new Date(date).toLocaleDateString(isRTL ? 'ar-EG' : 'en-GB', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
+    new Date(date).toLocaleDateString(isRTL ? "ar-EG" : "en-GB", {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
     });
 
-  const isRssArticle = (article) => article.source === 'espanaenarabe.com';
-  const isParaArticle = (article) => article.source === 'parainmigrantes.info';
+  const isRssArticle = (article) => article.source === "espanaenarabe.com";
+  const isParaArticle = (article) => article.source === "parainmigrantes.info";
   const isExternalArticle = (article) => isRssArticle(article) || isParaArticle(article);
 
   const sortedArticles = useMemo(() => {
@@ -80,306 +75,438 @@ function NewsSection() {
     });
   }, [articlesData, rssData, paraData]);
 
-  // Ensure variety: pick articles from different sources
-  const { featuredArticle, gridArticles } = useMemo(() => {
-    if (sortedArticles.length === 0) {
-      return { featuredArticle: null, gridArticles: [] };
-    }
+  // Mixed distribution:
+  // 1 Featured Card + Title Card (Slot 1 in List) + 2 List items + 3 Grid cards
+  const featuredArticle = sortedArticles[0] || null;
+  const listArticles = sortedArticles.slice(1, 3);
+  const gridArticles = sortedArticles.slice(3, 6);
 
-    // Get the latest article as featured
-    const featured = sortedArticles[0];
-    
-    // For grid articles, ensure we have at least 1 from each source if available
-    const remaining = sortedArticles.slice(1);
-    const grid = [];
-    
-    // Get one from each source first (if available)
-    const paraArticle = remaining.find(a => isParaArticle(a));
-    const spainArticle = remaining.find(a => isRssArticle(a));
-    const ownArticle = remaining.find(a => !isExternalArticle(a));
-    
-    // Add guaranteed articles from each source
-    if (paraArticle) grid.push(paraArticle);
-    if (spainArticle) grid.push(spainArticle);
-    if (ownArticle) grid.push(ownArticle);
-    
-    // Fill remaining slots with other articles (sorted by date)
-    const usedIds = new Set(grid.map(a => a.id || a.link));
-    const fillArticles = remaining.filter(a => !usedIds.has(a.id || a.link));
-    
-    // Add more articles until we have 6 total
-    grid.push(...fillArticles.slice(0, 6 - grid.length));
-    
-    return { featuredArticle: featured, gridArticles: grid.slice(0, 6) };
-  }, [sortedArticles]);
-
-  const getArticleSourceBadge = (article) => {
-    if (isRssArticle(article)) return t('news.spainInArabic');
-    if (isParaArticle(article)) return t('news.paraInmigrantes');
-    return null;
+  const getArticleSourceBadge = (article, isHero = false) => {
+    if (isHero) return isRTL ? "أحدث الأخبار" : "Latest News";
+    if (isParaArticle(article)) return isRTL ? "مستجدات وقوانين" : "Laws & Updates";
+    if (isRssArticle(article)) return isRTL ? "أخبار إسبانيا" : "Spain News";
+    return isRTL ? "أخبار إسبانيا" : "Spain News";
   };
+
   const getArticleImage = (article) => {
-    if (isParaArticle(article)) {
-      return "/images/123.svg";
+    if (article.image && !article.image.includes("123.svg")) {
+      if (isRssArticle(article)) {
+        const apiBaseUrl = (import.meta.env.VITE_API_URL || "http://localhost:5000/api").replace(/\/$/, "");
+        return `${apiBaseUrl}/v1/rss/image-proxy?url=${encodeURIComponent(article.image)}`;
+      }
+      return article.image;
     }
-    if (isRssArticle(article) && article.image) {
-      const apiBaseUrl = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').replace(/\/$/, '');
-      return `${apiBaseUrl}/v1/rss/image-proxy?url=${encodeURIComponent(article.image)}`;
-    }
-    return article.image || "/images/sspp11.jpeg";
+    return "/images/sspp11.jpeg";
   };
-  const getArticleContent = (article) => {
-    // For Parainmigrantes, use translated description instead of full content
-    if (isParaArticle(article)) {
-      return article.description || article.content || '';
+
+  const getArticleTitle = (article) => {
+    if (!article) return "";
+    if (!isRTL && article.titleEn) {
+      return article.titleEn;
     }
-    return article.content || article.description || '';
+    return article.title || "";
+  };
+
+  const getArticleContent = (article, limit = 130) => {
+    if (!article) return "";
+    let text = article.description || article.content || "";
+    if (!isRTL && article.descriptionEn) {
+      text = article.descriptionEn;
+    }
+    return text.replace(/<[^>]*>?/gm, "").substring(0, limit) + "…";
   };
 
   return (
-    <div
+    <section
+      id="news"
       dir={isRTL ? "rtl" : "ltr"}
-      className="bg-gradient-to-b from-card/50 via-card to-background/80 relative overflow-hidden py-20"
+      className={`relative py-14 sm:py-16 lg:py-20 bg-[#EAF0F5] text-[#032C48] overflow-hidden ${
+        isRTL ? "font-baloo" : "font-roboto"
+      }`}
     >
-      {/* Section header */}
-      <div className="container mx-auto px-4 mb-10 md:mb-14 flex flex-col items-center text-center gap-4 max-w-3xl">
-        <AnimatedH2
-          variant="zoom-blur"
-          delay={0.1}
-          className="text-2xl font-bold md:text-4xl lg:text-5xl font-heading leading-tight text-[#032c48] dark:text-white drop-shadow-[0_2px_8px_rgba(255,255,255,0.8)] dark:drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
-        >
-          {t('news.title')}
-        </AnimatedH2>
-        <p className="text-muted-foreground dark:text-muted-foreground text-base md:text-lg leading-relaxed">
-          {t('news.description')}
-        </p>
+      {/* Background Ambient Mesh Gradients - slightly deeper tones */}
+      <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden" aria-hidden="true">
+        <div
+          className="absolute -top-24 left-1/4 w-[500px] h-[350px] rounded-full blur-3xl opacity-30"
+          style={{
+            background: "radial-gradient(circle, rgba(3, 44, 72, 0.15) 0%, rgba(3, 44, 72, 0) 70%)",
+          }}
+        />
+        <div
+          className="absolute bottom-0 right-1/4 w-[550px] h-[400px] rounded-full blur-3xl opacity-25"
+          style={{
+            background: "radial-gradient(circle, rgba(241, 95, 34, 0.12) 0%, rgba(241, 95, 34, 0) 70%)",
+          }}
+        />
       </div>
 
-      <div className="container mx-auto px-4 md:px-12 lg:px-16 relative">
+      {/* 100% Width Full Container (No Title or Description) */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         {loading ? (
-          <div className="flex items-center justify-center py-20">
-            <div className="w-10 h-10 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin" />
-          </div>
-        ) : error ? (
-          <div className="text-center py-20 text-muted-foreground">
-            {error}
+          <div className="flex items-center justify-center py-24">
+            <div className="w-10 h-10 border-4 border-[#032C48]/20 border-t-[#F15F22] rounded-full animate-spin" />
           </div>
         ) : sortedArticles.length === 0 ? (
-          <div className="text-center py-20 text-muted-foreground">
-            No articles available
+          <div className="text-center py-20 text-[#032C48]/60 text-sm">
+            {t("news.noResults") || (isRTL ? "لا توجد أخبار متاحة حالياً" : "No news available")}
           </div>
         ) : (
-          <>
-            {/* Featured full-width card for the latest article */}
-            {featuredArticle && (
-              <ScrollReveal delay={0.1}>
-                {isExternalArticle(featuredArticle) ? (
-                  <a
-                    href={featuredArticle.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group relative block w-full h-[350px] md:h-[450px] rounded-3xl overflow-hidden glass-card luxury-border mb-12 md:hover:shadow-2xl transition-all duration-300"
+          <div className="flex flex-col gap-6 sm:gap-8">
+            
+            {/* Mobile View: Title Card is the FIRST card on small/tablet screens */}
+            <div className="block lg:hidden">
+              <motion.div
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4 }}
+                className="p-5 sm:p-6 rounded-md bg-[#D9E3EC] transition-all duration-300 relative overflow-hidden shadow-xs"
+              >
+                {/* Logo Stencil Watermark in Section Background Color (#EAF0F5) */}
+                <div
+                  className="absolute -bottom-8 -right-8 rtl:-left-8 rtl:right-auto w-44 h-44 sm:w-56 sm:h-56 pointer-events-none select-none z-0"
+                  aria-hidden="true"
+                >
+                  <img
+                    src="/images/logostencil-news-bg.svg"
+                    alt=""
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+
+                <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#032C48] leading-tight mb-2 rtl:font-cairo relative z-10">
+                  {isRTL ? (
+                    <>
+                      أخبار <span className="text-[#F15F22]">و</span>مستجدات
+                    </>
+                  ) : (
+                    <>
+                      News <span className="text-[#F15F22]">&</span> Updates
+                    </>
+                  )}
+                </h2>
+
+                <p className="text-xs sm:text-sm text-[#032C48]/80 leading-relaxed relative z-10">
+                  {t(
+                    "news.description",
+                    "متابعة شاملة ويومية لآخر الأخبار والمستجدات، الشؤون القانونية والمجتمعية، وكل ما يهم المقيمين والقادمين إلى إسبانيا."
+                  )}
+                </p>
+              </motion.div>
+            </div>
+
+            {/* PART 1: Top Mixed Block (Featured Card + List View Side-by-Side) */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+              
+              {/* Featured Large Card (60% / 7 cols) */}
+              {featuredArticle && (
+                <motion.div
+                  initial={{ opacity: 0, y: 15 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5 }}
+                  className="lg:col-span-7 flex flex-col"
+                >
+                  {isExternalArticle(featuredArticle) ? (
+                    <a
+                      href={featuredArticle.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group relative block w-full h-full min-h-[360px] sm:min-h-[420px] lg:min-h-[460px] rounded-md overflow-hidden border border-black/10 hover:border-black/25 shadow-md hover:shadow-xl transition-all duration-300"
+                    >
+                      <img
+                        src={getArticleImage(featuredArticle)}
+                        alt={getArticleTitle(featuredArticle)}
+                        loading="lazy"
+                        className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 via-50% to-transparent pointer-events-none group-hover:via-black/45 transition-colors duration-300" />
+                      
+                      {/* Badge */}
+                      <div className="absolute top-3.5 ltr:left-3.5 rtl:right-3.5 z-10">
+                        <span className="inline-flex items-center px-2.5 py-1 text-xs font-semibold rounded-sm bg-black/60 backdrop-blur-md border border-white/20 text-white shadow-sm">
+                          {getArticleSourceBadge(featuredArticle, true)}
+                        </span>
+                      </div>
+
+                      {/* Content */}
+                      <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7 z-10 flex flex-col justify-end text-white">
+                        <div className="flex items-center gap-1.5 text-white/75 text-xs mb-2">
+                          <Calendar className="w-3.5 h-3.5 shrink-0" />
+                          <span>{formatDate(featuredArticle.pubDate || featuredArticle.created_at)}</span>
+                        </div>
+                        <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold text-white mb-2 leading-tight group-hover:text-white/90 transition-colors line-clamp-2">
+                          {getArticleTitle(featuredArticle)}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-white/85 leading-relaxed mb-4 line-clamp-2 sm:line-clamp-3">
+                          {getArticleContent(featuredArticle, 160)}
+                        </p>
+                        <div className="pt-1">
+                          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-white/15 group-hover:bg-white text-white group-hover:text-black text-xs font-semibold rounded-md border border-white/30 backdrop-blur-sm transition-all duration-300 shadow-sm">
+                            <span>{t("services.readMore")}</span>
+                            {isRTL ? (
+                              <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-x-1" />
+                            ) : (
+                              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                            )}
+                          </span>
+                        </div>
+                      </div>
+                    </a>
+                  ) : (
+                    <Link
+                      to={`/${currentLang}/article/${featuredArticle.id}`}
+                      className="group relative block w-full h-full min-h-[360px] sm:min-h-[420px] lg:min-h-[460px] rounded-md overflow-hidden border border-black/10 hover:border-black/25 shadow-md hover:shadow-xl transition-all duration-300"
+                    >
+                      <img
+                        src={getArticleImage(featuredArticle)}
+                        alt={getArticleTitle(featuredArticle)}
+                        loading="lazy"
+                        className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 via-50% to-transparent pointer-events-none group-hover:via-black/45 transition-colors duration-300" />
+                      
+                      {/* Badge */}
+                      <div className="absolute top-3.5 ltr:left-3.5 rtl:right-3.5 z-10">
+                        <span className="inline-flex items-center px-2.5 py-1 text-xs font-semibold rounded-sm bg-black/60 backdrop-blur-md border border-white/20 text-white shadow-sm">
+                          {getArticleSourceBadge(featuredArticle, true)}
+                        </span>
+                      </div>
+
+                      {/* Content */}
+                      <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7 z-10 flex flex-col justify-end text-white">
+                        <div className="flex items-center gap-1.5 text-white/75 text-xs mb-2">
+                          <Calendar className="w-3.5 h-3.5 shrink-0" />
+                          <span>{formatDate(featuredArticle.created_at)}</span>
+                        </div>
+                        <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold text-white mb-2 leading-tight group-hover:text-white/90 transition-colors line-clamp-2">
+                          {getArticleTitle(featuredArticle)}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-white/85 leading-relaxed mb-4 line-clamp-2 sm:line-clamp-3">
+                          {getArticleContent(featuredArticle, 160)}
+                        </p>
+                        <div className="pt-1">
+                          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-white/15 group-hover:bg-white text-white group-hover:text-black text-xs font-semibold rounded-md border border-white/30 backdrop-blur-sm transition-all duration-300 shadow-sm">
+                            <span>{t("services.readMore")}</span>
+                            {isRTL ? (
+                              <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-x-1" />
+                            ) : (
+                              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                            )}
+                          </span>
+                        </div>
+                      </div>
+                    </Link>
+                  )}
+                </motion.div>
+              )}
+
+              {/* List View Beside Featured (40% / 5 cols) */}
+              <div className="lg:col-span-5 flex flex-col justify-between gap-3.5 sm:gap-4">
+                {/* 1. Title Slot (Desktop only - on mobile it appears as the first card above) */}
+                <motion.div
+                  initial={{ opacity: 0, x: isRTL ? -15 : 15 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4 }}
+                  className="hidden lg:flex flex-1 flex-col justify-center p-5 sm:p-6 rounded-md bg-[#D9E3EC] transition-all duration-300 relative overflow-hidden"
+                >
+                  {/* Logo Stencil Watermark in Section Background Color (#EAF0F5) */}
+                  <div
+                    className="absolute -bottom-8 -right-8 rtl:-left-8 rtl:right-auto w-44 h-44 sm:w-56 sm:h-56 lg:w-64 lg:h-64 pointer-events-none select-none z-0"
+                    aria-hidden="true"
                   >
                     <img
-                      src={getArticleImage(featuredArticle)}
-                      alt={featuredArticle.title}
-                      className={`absolute inset-0 w-full h-full transition-transform duration-500 md:group-hover:scale-105 ${
-                        getArticleImage(featuredArticle).includes('123.svg')
-                          ? "bg-white object-contain p-8"
-                          : "object-cover"
-                      }`}
-                      loading="eager"
+                      src="/images/logostencil-news-bg.svg"
+                      alt=""
+                      className="w-full h-full object-contain"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
+                  </div>
 
-                    {/* Featured labels */}
-                    <div className={`absolute top-4 ${isRTL ? 'right-4' : 'left-4'} flex items-center gap-2 font-bold`}>
-                      <span className="bg-accent text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
-                        {isRTL ? 'أحدث الأخبار' : 'Latest News'}
-                      </span>
-                      <span className="bg-accent/90 text-white text-xs font-bold px-3 py-1 rounded-full backdrop-blur-sm shadow-md">
-                        {getArticleSourceBadge(featuredArticle)}
-                      </span>
-                    </div>
+                  <h2 className="text-2xl sm:text-3xl lg:text-3xl font-black tracking-tight text-[#032C48] leading-tight mb-2 rtl:font-cairo relative z-10">
+                    {isRTL ? (
+                      <>
+                        أخبار <span className="text-[#F15F22]">و</span>مستجدات
+                      </>
+                    ) : (
+                      <>
+                        News <span className="text-[#F15F22]">&</span> Updates
+                      </>
+                    )}
+                  </h2>
 
-                    <div className={`absolute bottom-0 inset-x-0 p-6 md:p-8 text-white ${isRTL ? 'text-right' : 'text-left'}`}>
-                      <div className="flex items-center gap-2 text-white/60 text-sm mb-3">
-                        <Calendar className="w-3.5 h-3.5" />
-                        {formatDate(featuredArticle.pubDate || featuredArticle.created_at)}
-                      </div>
-                      <h3 className="font-heading text-xl md:text-2xl lg:text-3xl font-bold mb-3 leading-snug line-clamp-2">
-                        {featuredArticle.title}
-                      </h3>
-                      <p className="text-white/80 text-sm md:text-base line-clamp-2 mb-4 max-w-2xl leading-relaxed">
-                        {getArticleContent(featuredArticle).substring(0, 180) + "…"}
-                      </p>
-                      <span className="inline-flex items-center gap-2 text-accent text-sm font-semibold group-hover:gap-3 transition-all duration-200">
-                        {isRTL ? (
-                          <><ArrowLeft className="w-4 h-4" /> {t('services.readMore')}</>
-                        ) : (
-                          <>{t('services.readMore')} <ArrowRight className="w-4 h-4" /></>
-                        )}
-                      </span>
-                    </div>
-                  </a>
-                ) : (
-                  <Link
-                    to={`/${currentLang}/article/${featuredArticle.id}`}
-                    className="group relative block w-full h-[350px] md:h-[450px] rounded-3xl overflow-hidden glass-card luxury-border mb-12 md:hover:shadow-2xl transition-all duration-300"
-                  >
-                    <img
-                      src={getArticleImage(featuredArticle)}
-                      alt={featuredArticle.title}
-                      className={`absolute inset-0 w-full h-full transition-transform duration-500 md:group-hover:scale-105 ${
-                        getArticleImage(featuredArticle).includes('123.svg')
-                          ? "bg-white object-contain p-8"
-                          : "object-cover"
-                      }`}
-                      loading="eager"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
+                  <p className="text-xs sm:text-sm lg:text-[15px] text-[#032C48]/80 leading-relaxed relative z-10">
+                    {t(
+                      "news.description",
+                      "متابعة شاملة ويومية لآخر الأخبار والمستجدات، الشؤون القانونية والمجتمعية، وكل ما يهم المقيمين والقادمين إلى إسبانيا."
+                    )}
+                  </p>
+                </motion.div>
 
-                    {/* Featured label */}
-                    <div className={`absolute top-4 ${isRTL ? 'right-4' : 'left-4'}`}>
-                      <span className="bg-accent text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
-                        {isRTL ? 'أحدث الأخبار' : 'Latest News'}
-                      </span>
-                    </div>
+                {/* 2. Remaining List Articles */}
+                {listArticles.map((article, index) => {
+                  const content = (
+                      <div className="group flex items-center gap-3.5 sm:gap-4 p-3.5 sm:p-4 rounded-md bg-white/80 hover:bg-white border border-black/10 hover:border-black/20 shadow-sm hover:shadow-md transition-all duration-300 h-full">
+                        {/* Thumbnail Image */}
+                        <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-md overflow-hidden shrink-0 border border-black/5 relative bg-slate-100">
+                          <img
+                            src={getArticleImage(article)}
+                            alt={getArticleTitle(article)}
+                            loading="lazy"
+                            className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                          />
+                        </div>
 
-                    <div className={`absolute bottom-0 inset-x-0 p-6 md:p-8 text-white ${isRTL ? 'text-right' : 'text-left'}`}>
-                      <div className="flex items-center gap-2 text-white/60 text-sm mb-3">
-                        <Calendar className="w-3.5 h-3.5" />
-                        {formatDate(featuredArticle.created_at)}
-                      </div>
-                      <h3 className="font-heading text-xl md:text-2xl lg:text-3xl font-bold mb-3 leading-snug line-clamp-2">
-                        {featuredArticle.title}
-                      </h3>
-                      <p className="text-white/80 text-sm md:text-base line-clamp-2 mb-4 max-w-2xl leading-relaxed">
-                        {getArticleContent(featuredArticle).substring(0, 180) + "…"}
-                      </p>
-                      <span className="inline-flex items-center gap-2 text-accent text-sm font-semibold group-hover:gap-3 transition-all duration-200">
-                        {isRTL ? (
-                          <><ArrowLeft className="w-4 h-4" /> {t('services.readMore')}</>
-                        ) : (
-                          <>{t('services.readMore')} <ArrowRight className="w-4 h-4" /></>
-                        )}
-                      </span>
-                    </div>
-                  </Link>
-                )}
-              </ScrollReveal>
-            )}
-
-            {/* Grid for next articles (merged native & RSS) */}
-            {gridArticles.length > 0 && (
-              <ScrollReveal delay={0.2}>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                  {gridArticles.map((article) => (
-                    <div key={article.link || article.id} className="h-full">
-                      {isExternalArticle(article) ? (
-                        <a
-                          href={article.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="group flex flex-col rounded-2xl overflow-hidden glass-card luxury-border hover:-translate-y-1.5 hover:shadow-xl transition-all duration-300 h-full relative"
-                        >
-                          <div className="relative h-48 overflow-hidden flex-shrink-0">
-                            <img
-                              src={getArticleImage(article)}
-                              alt={article.title}
-                              className={`w-full h-full transition-transform duration-500 group-hover:scale-105 ${
-                                getArticleImage(article).includes('123.svg')
-                                  ? "bg-white object-contain p-6"
-                                  : "object-cover"
-                              }`}
-                              loading="lazy"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-                            {/* Source Badge */}
-                            <div className="absolute top-3 right-3 bg-accent/90 text-white text-xs font-bold px-2.5 py-0.5 rounded-full backdrop-blur-sm shadow-md">
+                        {/* List Content */}
+                        <div className="flex flex-col justify-center flex-1 min-w-0">
+                          <div className="flex items-center gap-2 text-[#032C48]/60 text-[11px] mb-1">
+                            <Calendar className="w-3.5 h-3.5 shrink-0" />
+                            <span>{formatDate(article.pubDate || article.created_at)}</span>
+                            <span className="text-[#032C48]/40">•</span>
+                            <span className="font-semibold text-[#032C48]/75 truncate">
                               {getArticleSourceBadge(article)}
-                            </div>
+                            </span>
                           </div>
-                          <div className={`flex flex-col flex-1 p-5 ${isRTL ? 'text-right' : 'text-left'}`}>
-                            <div className="flex items-center gap-1.5 text-muted-foreground dark:text-white/50 text-xs mb-3">
-                              <Calendar className="w-3 h-3" />
-                              {formatDate(article.pubDate || article.created_at)}
-                            </div>
-                            <h3 className="font-heading text-lg font-bold text-foreground dark:text-white leading-snug mb-2 line-clamp-2 group-hover:text-accent transition-colors duration-200">
-                              {article.title}
-                            </h3>
-                            <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3 flex-1">
-                              {getArticleContent(article).substring(0, 130) + "…"}
-                            </p>
-                            <div className="mt-4 flex items-center gap-1.5 text-accent text-sm font-semibold">
-                              {isRTL ? (
-                                <><ArrowLeft className="w-4 h-4" /> {t('services.readMore')}</>
-                              ) : (
-                                <>{t('services.readMore')} <ArrowRight className="w-4 h-4" /></>
-                              )}
-                            </div>
+
+                          <h4 className="text-sm sm:text-base font-bold text-[#032C48] group-hover:text-black line-clamp-2 leading-snug mb-1 transition-colors">
+                            {getArticleTitle(article)}
+                          </h4>
+
+                          <p className="text-xs text-[#032C48]/75 line-clamp-1 leading-relaxed">
+                            {getArticleContent(article, 90)}
+                          </p>
+
+                          <div className="mt-2 flex items-center gap-1 text-xs font-semibold text-[#032C48] group-hover:text-black">
+                            <span>{t("services.readMore")}</span>
+                            {isRTL ? (
+                              <ArrowLeft className="w-3 h-3 transition-transform group-hover:-translate-x-1" />
+                            ) : (
+                              <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-1" />
+                            )}
                           </div>
+                        </div>
+                      </div>
+                    );
+
+                    return (
+                      <motion.div
+                        key={article.link || article.id || index}
+                        initial={{ opacity: 0, x: isRTL ? -15 : 15 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.4, delay: index * 0.1 }}
+                        className="flex-1"
+                      >
+                        {isExternalArticle(article) ? (
+                          <a href={article.link} target="_blank" rel="noopener noreferrer" className="block h-full">
+                            {content}
+                          </a>
+                        ) : (
+                          <Link to={`/${currentLang}/article/${article.id}`} className="block h-full">
+                            {content}
+                          </Link>
+                        )}
+                      </motion.div>
+                    );
+                  })}
+                </div>
+              </div>
+
+            {/* PART 2: Secondary Grid View (Next 3 Cards) */}
+            {gridArticles.length > 0 && (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mt-2">
+                {gridArticles.map((article, index) => {
+                  const cardContent = (
+                    <div className="group relative block w-full min-h-[300px] sm:min-h-[330px] rounded-md overflow-hidden border border-black/10 hover:border-black/25 shadow-md hover:shadow-xl transition-all duration-300">
+                      {/* Background Image */}
+                      <img
+                        src={getArticleImage(article)}
+                        alt={getArticleTitle(article)}
+                        loading="lazy"
+                        className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                      />
+
+                      {/* Neutral Cinematic Dark Overlay */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 via-50% to-transparent pointer-events-none group-hover:via-black/45 transition-colors duration-300" />
+
+                      {/* Source Badge */}
+                      <div className="absolute top-3.5 ltr:left-3.5 rtl:right-3.5 z-10">
+                        <span className="inline-flex items-center px-2.5 py-1 text-xs font-semibold rounded-sm bg-black/60 backdrop-blur-md border border-white/20 text-white shadow-sm">
+                          {getArticleSourceBadge(article)}
+                        </span>
+                      </div>
+
+                      {/* Bottom Content Area */}
+                      <div className="absolute inset-x-0 bottom-0 p-5 z-10 flex flex-col justify-end text-white">
+                        <div className="flex items-center gap-1.5 text-white/75 text-xs mb-1.5">
+                          <Calendar className="w-3.5 h-3.5 shrink-0" />
+                          <span>{formatDate(article.pubDate || article.created_at)}</span>
+                        </div>
+
+                        <h4 className="text-base sm:text-lg font-bold text-white mb-1.5 leading-tight group-hover:text-white/90 transition-colors line-clamp-2">
+                          {getArticleTitle(article)}
+                        </h4>
+
+                        <p className="text-xs sm:text-sm text-white/85 leading-relaxed mb-3.5 line-clamp-2">
+                          {getArticleContent(article, 100)}
+                        </p>
+
+                        <div className="pt-1">
+                          <span className="inline-flex items-center gap-2 px-3 py-1.5 bg-white/15 group-hover:bg-white text-white group-hover:text-black text-xs font-semibold rounded-md border border-white/30 backdrop-blur-sm transition-all duration-300 shadow-sm">
+                            <span>{t("services.readMore")}</span>
+                            {isRTL ? (
+                              <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-x-1" />
+                            ) : (
+                              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                            )}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  );
+
+                  return (
+                    <motion.div
+                      key={article.link || article.id || index}
+                      initial={{ opacity: 0, y: 15 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.4, delay: index * 0.08 }}
+                    >
+                      {isExternalArticle(article) ? (
+                        <a href={article.link} target="_blank" rel="noopener noreferrer" className="block">
+                          {cardContent}
                         </a>
                       ) : (
-                        <Link
-                          to={`/${currentLang}/article/${article.id}`}
-                          className="group flex flex-col rounded-2xl overflow-hidden glass-card luxury-border hover:-translate-y-1.5 hover:shadow-xl transition-all duration-300 h-full"
-                        >
-                          <div className="relative h-48 overflow-hidden flex-shrink-0">
-                            <img
-                              src={getArticleImage(article)}
-                              alt={article.title}
-                              className={`w-full h-full transition-transform duration-500 group-hover:scale-105 ${
-                                getArticleImage(article).includes('123.svg')
-                                  ? "bg-white object-contain p-6"
-                                  : "object-cover"
-                              }`}
-                              loading="lazy"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-                          </div>
-                          <div className={`flex flex-col flex-1 p-5 ${isRTL ? 'text-right' : 'text-left'}`}>
-                            <div className="flex items-center gap-1.5 text-muted-foreground dark:text-white/50 text-xs mb-3">
-                              <Calendar className="w-3.5 h-3.5" />
-                              {formatDate(article.created_at)}
-                            </div>
-                            <h3 className="font-heading text-lg font-bold text-foreground dark:text-white leading-snug mb-2 line-clamp-2 group-hover:text-accent transition-colors duration-200">
-                              {article.title}
-                            </h3>
-                            <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3 flex-1">
-                              {getArticleContent(article).substring(0, 130) + "…"}
-                            </p>
-                            <div className="mt-4 flex items-center gap-1.5 text-accent text-sm font-semibold">
-                              {isRTL ? (
-                                <><ArrowLeft className="w-4 h-4" /> {t('services.readMore')}</>
-                              ) : (
-                                <>{t('services.readMore')} <ArrowRight className="w-4 h-4" /></>
-                              )}
-                            </div>
-                          </div>
+                        <Link to={`/${currentLang}/article/${article.id}`} className="block">
+                          {cardContent}
                         </Link>
                       )}
-                    </div>
-                  ))}
-                </div>
-              </ScrollReveal>
+                    </motion.div>
+                  );
+                })}
+              </div>
             )}
 
-            <ScrollReveal delay={0.3}>
-              <div className="flex justify-center mt-12">
-                <Link
-                  to={`/${currentLang}/articles`}
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#032c48] hover:bg-[#021f33] text-white font-semibold transition-all duration-300 shadow-md hover:shadow-lg dark:bg-accent dark:hover:bg-accent/80 hover:-translate-y-0.5 active:translate-y-0 text-sm md:text-base"
-                >
-                  {t('news.exploreAll')}
-                  {isRTL ? <ArrowLeft className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
-                </Link>
-              </div>
-            </ScrollReveal>
-          </>
+            {/* PART 3: Bottom CTA to View All Articles (Clickable text aligned Left in Arabic, Right in English) */}
+            <div className="mt-6 sm:mt-8 flex justify-end">
+              <Link
+                to={`/${currentLang}/articles`}
+                className="group inline-flex items-center gap-1.5 text-sm sm:text-base font-bold text-[#032C48] hover:text-[#F15F22] transition-colors duration-200 cursor-pointer select-none"
+              >
+                <span>{t("news.exploreAll") || (isRTL ? "عرض جميع الأخبار" : "View All News")}</span>
+                {isRTL ? (
+                  <ArrowLeft className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-1" />
+                ) : (
+                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                )}
+              </Link>
+            </div>
+
+          </div>
         )}
       </div>
-    </div>
+    </section>
   );
 }
 

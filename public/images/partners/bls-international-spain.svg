@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 100" width="100%" height="100%">
+  <defs>
+    <filter id="blsShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Left Icon Emblem: BLS Globe Shield -->
+  <g transform="translate(10, 12)">
+    <rect x="0" y="2" width="68" height="68" rx="12" fill="#032C48" filter="url(#blsShadow)"/>
+    
+    <!-- Dynamic Orbit Swooshes -->
+    <path d="M12 48 C20 22, 48 18, 56 26" fill="none" stroke="#F15F22" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M12 48 C16 56, 42 58, 54 40" fill="none" stroke="#F15F22" stroke-width="2.5" stroke-dasharray="3 2" stroke-linecap="round"/>
+
+    <!-- Stylized BLS Monogram in Center -->
+    <text x="34" y="44" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="900" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">BLS</text>
+    <circle cx="48" cy="24" r="3.5" fill="#F15F22"/>
+  </g>
+
+  <!-- Vertical Divider -->
+  <line x1="92" y1="18" x2="92" y2="82" stroke="#CBD5E1" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Typography & Spanish Visa Application Centre Details -->
+  <g transform="translate(106, 0)">
+    <!-- BLS INTERNATIONAL Header -->
+    <text x="0" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="900" fill="#032C48" letter-spacing="1.2">BLS</text>
+    <text x="50" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#64748B" letter-spacing="2.5">INTERNATIONAL</text>
+
+    <!-- Subtitle: Official Spain Visa Partner -->
+    <text x="0" y="49" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="700" fill="#334155" letter-spacing="0.5">SPAIN VISA APPLICATION CENTRE</text>
+
+    <!-- Accreditation Badge with Spanish Flag Strip -->
+    <g transform="translate(0, 59)">
+      <!-- Spanish mini flag pill -->
+      <rect x="0" y="1" width="16" height="15" rx="3" fill="#C8102E"/>
+      <rect x="0" y="5" width="16" height="7" fill="#F1BF00"/>
+      <text x="22" y="12.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="700" fill="#F15F22" letter-spacing="0.4">OFFICIAL VISA PROCESSING PARTNER</text>
+    </g>
+  </g>
+</svg>

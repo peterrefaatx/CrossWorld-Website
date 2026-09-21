@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/lib/AuthContext';
 import { Mail, Lock, Eye, EyeOff, ChevronRight } from 'lucide-react';
-import Logo from '@/components/Logo';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -48,9 +47,14 @@ export default function Login() {
           <div className="absolute bottom-10 left-10 w-80 h-80 bg-blue-500/10 rounded-full blur-[80px] pointer-events-none" />
         </div>
 
-        {/* Logo */}
+        {/* Logo Stencil */}
         <div className="relative z-10 flex flex-col items-center justify-center transform hover:scale-105 transition-all duration-300">
-          <Logo size="large" showText={false} linkTo={null} className="filter brightness-110 drop-shadow-[0_0_15px_rgba(232,122,16,0.3)]" />
+          <img
+            src="/images/logostencil.svg"
+            alt="CrossWorld"
+            className="h-28 sm:h-36 md:h-40 lg:h-48 xl:h-52 w-auto object-contain drop-shadow-[0_4px_30px_rgba(0,0,0,0.7)]"
+            loading="eager"
+          />
         </div>
       </div>
 
@@ -73,7 +77,12 @@ export default function Login() {
         <div className="w-full max-w-md relative z-10">
           {/* Mobile Logo */}
           <div className="flex flex-col items-center mb-8 md:hidden">
-            <Logo size="large" showText={false} linkTo={null} className="filter brightness-110 drop-shadow-[0_0_15px_rgba(232,122,16,0.3)]" />
+            <img
+              src="/images/logostencil.svg"
+              alt="CrossWorld"
+              className="h-20 w-auto object-contain drop-shadow-[0_4px_20px_rgba(0,0,0,0.6)]"
+              loading="eager"
+            />
           </div>
 
           <div className="bg-transparent p-8 md:p-6">

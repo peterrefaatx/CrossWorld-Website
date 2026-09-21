@@ -51,7 +51,7 @@ function ProcessSection() {
         <div className="text-center mb-16">
           <AnimatedH2 
             variant="zoom-blur"
-            className="font-heading text-4xl lg:text-5xl font-bold text-foreground dark:text-white mb-4 dark:drop-shadow-[0_2px_6px_rgba(0,0,0,0.3)]"
+            className="font-heading text-4xl lg:text-5xl font-semibold text-foreground dark:text-white mb-4 dark:drop-shadow-[0_2px_6px_rgba(0,0,0,0.3)]"
           >
             {t('process.title')}
           </AnimatedH2>

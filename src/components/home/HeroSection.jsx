@@ -7,9 +7,9 @@ import { Link, useParams } from 'react-router-dom';
 
 // Memoize static hero settings
 const heroSettings = {
-  title_line1: "ابدأ رحلتك",
-  title_line2: "للإقامة في إسبانيا بثقة",
-  description: "نساعد المحترفين والعائلات على الانتقال والاستقرار في إسبانيا بشكل قانوني.",
+  title_line1: "إسبانيا تبدأ بقرار",
+  title_line2: "ونحن نُدير ما بعده.",
+  description: "إستشارات وخدمات متكاملة للإقامة والإنتقال إلى إسبانيا, من إختيار المسار المناسب وتجهيز ملفك، إلى القبول والتأشيرة والإجراءات القانونية.",
   accent_word: "إسبانيا"
 };
 

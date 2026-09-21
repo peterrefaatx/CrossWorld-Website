@@ -3,7 +3,13 @@
 
 <head>
   <meta charset="UTF-8" />
-  
+  <script>
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+  </script>
+
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=2" />
   <link rel="alternate icon" type="image/svg+xml" href="/favicon.svg?v=2" />
@@ -11,7 +17,7 @@
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=2" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
   <link rel="manifest" href="/site.webmanifest" />
-  
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Primary Meta Tags -->
@@ -57,6 +63,10 @@
       "description": "خدمات الهجرة والإقامة في إسبانيا - نساعد المحترفين والعائلات على الانتقال والاستقرار في إسبانيا",
       "address": {
         "@type": "PostalAddress",
+        "streetAddress": "Av. de los Pirineos, 9",
+        "postalCode": "28703",
+        "addressLocality": "San Sebastián de los Reyes",
+        "addressRegion": "Madrid",
         "addressCountry": "ES"
       },
       "sameAs": [
@@ -148,7 +158,8 @@
   <link rel="dns-prefetch" href="https://images.unsplash.com" />
   <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&family=Bebas+Neue&family=Cairo:wght@300;400;500;600;700;800;900&family=Mada:wght@300;400;500;600;700;800;900&family=Noto+Kufi+Arabic:wght@400;500;600;700;800;900&family=Roboto:wght@300;400;500;700&display=swap" />
 
   <!-- Theme Color -->
   <meta name="theme-color" content="#0a0a0a" />

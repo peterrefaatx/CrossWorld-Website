@@ -1,401 +1,738 @@
+import React, { memo, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { memo, useMemo } from "react";
-import ScrollReveal from "../components/ui/ScrollReveal";
+import { useTranslation } from "react-i18next";
+import {
+  Laptop,
+  ShieldCheck,
+  Globe,
+  Users,
+  Award,
+  AlertTriangle,
+  FileCheck2,
+  Calendar,
+  DollarSign,
+  TrendingDown,
+  Clock,
+  Briefcase,
+  ChevronDown,
+  CheckCircle2,
+  PhoneCall,
+  Mail,
+  MapPin,
+  Sparkles,
+  ChevronLeft,
+  ChevronRight,
+  HelpCircle,
+  ArrowUpRight,
+  Lightbulb,
+} from "lucide-react";
 import SEO from "../components/SEO";
-import CTAStrip from "../components/home/CTAStrip";
-import { AlertTriangle } from "lucide-react";
-import SlideHero from "../components/ui/SlideHero";
-import { useTranslation } from 'react-i18next';
+import { CONTACT, WHATSAPP_MESSAGES } from "@/config/constants";
 
-// Memoized sidebar component
+// Sticky Architectural Sidebar matching HomeNew aesthetic with rounded-[2px]
 const Sidebar = memo(() => {
   const { t, i18n } = useTranslation();
-  const isRTL = i18n.language === 'ar';
-  const currentLang = i18n.language || 'ar';
-  
+  const currentLang = i18n.language || "ar";
+  const isRTL = currentLang === "ar" || currentLang.startsWith("ar");
+
+  const whatsappMessage = encodeURIComponent(
+    WHATSAPP_MESSAGES.digitalNomad || "مرحباً، أود الاستفسار عن إقامة وتأشيرة الرحل الرقميين"
+  );
+  const whatsappUrl = `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}?text=${whatsappMessage}`;
+
   const tocItems = [
-    { id: "what-is", label: t('digitalNomad.sidebar.toc.whatIs') },
-    { id: "facts", label: t('digitalNomad.sidebar.toc.facts') },
-    { id: "eligibility", label: t('digitalNomad.sidebar.toc.eligibility') },
-    { id: "paths", label: t('digitalNomad.sidebar.toc.paths') },
-    { id: "taxes", label: t('digitalNomad.sidebar.toc.taxes') },
-    { id: "faq", label: t('digitalNomad.sidebar.toc.faq') },
+    { id: "what-is", label: t("digitalNomad.sidebar.toc.whatIs", "ما هي إقامة الرحل الرقميين؟") },
+    { id: "facts", label: t("digitalNomad.sidebar.toc.facts", "نظرة سريعة ومعايير ٢٠٢٦") },
+    { id: "eligibility", label: t("digitalNomad.sidebar.toc.eligibility", "شروط الأهلية والدخل المطلوب") },
+    { id: "paths", label: t("digitalNomad.sidebar.toc.paths", "مسارات التقديم (قنصلية أو داخل إسبانيا)") },
+    { id: "taxes", label: t("digitalNomad.sidebar.toc.taxes", "الضرائب وقانون بيكهام ٢٤٪") },
+    { id: "faq", label: t("digitalNomad.sidebar.toc.faq", "الأسئلة الشائعة") },
   ];
-  
+
   return (
-  <aside className="space-y-5 lg:sticky lg:top-24 self-start hidden lg:block">
-    {/* CTA Card */}
-    <div className="glass-card rounded-3xl p-8 shadow-2xl relative overflow-hidden border border-accent/20">
-      <div className="absolute top-0 right-0 w-32 h-32 bg-accent/20 rounded-full blur-2xl flex-shrink-0 pointer-events-none" />
-      <h3 className="font-heading text-base font-bold text-white mb-3 pb-3 border-b border-white/10">{t('digitalNomad.sidebar.cta.title')}</h3>
-      <p className="text-sm text-white/60 leading-relaxed mb-5">{t('digitalNomad.sidebar.cta.desc')}</p>
-      <Link to={`/${currentLang}/contact`} className="block w-full text-center py-3 bg-accent text-white text-sm font-semibold rounded-xl hover:bg-accent/90 transition mb-2">
-        {t('digitalNomad.sidebar.cta.button')}
-      </Link>
-      <a href="https://wa.me/34624783598" target="_blank" rel="noopener noreferrer" className="block w-full text-center py-3 bg-white/10 border border-white/20 text-white text-sm font-semibold rounded-xl hover:bg-white/15 transition">
-        {t('digitalNomad.sidebar.cta.whatsapp')}
-      </a>
-    </div>
-
-    {/* TOC */}
-    <div className="glass-card rounded-2xl p-6 border border-white/10">
-      <h3 className="font-heading text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent">{t('digitalNomad.sidebar.toc.title')}</h3>
-      <ul className="space-y-1">
-        {tocItems.map((item) => (
-          <li key={item.id}>
-            <a href={`#${item.id}`} className={`flex items-center gap-2.5 px-3 py-2 text-xs text-white/60 hover:text-accent hover:bg-accent/5 rounded-lg transition ${isRTL ? '' : 'flex-row'}`}>
-              <span className="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" />
-              <span className={isRTL ? 'text-right' : 'text-left'}>{item.label}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-
-    {/* Contact Mini */}
-    <div className="glass-card rounded-2xl p-6 border border-white/10">
-      <h3 className="font-heading text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent">{t('digitalNomad.sidebar.contact.title')}</h3>
-      <div className="space-y-3">
-        <div>
-          <div className={`text-[9px] font-bold uppercase text-accent mb-1 ${isRTL ? 'text-right' : 'text-left'}`}>{t('digitalNomad.sidebar.contact.whatsapp')}</div>
-          <div className={`text-xs font-semibold text-white ${isRTL ? 'text-right' : 'text-left'}`} dir="ltr">+34 624 78 35 98</div>
+    <aside className="space-y-6 lg:sticky lg:top-24 self-start hidden lg:block">
+      {/* Primary Action Card */}
+      <div className="bg-[#032C48] text-white p-7 rounded-[2px] border-0 shadow-xl relative overflow-hidden">
+        {/* Subtle Watermark */}
+        <div
+          className="absolute -bottom-10 -right-10 rtl:-left-10 rtl:right-auto w-40 h-40 opacity-10 pointer-events-none select-none"
+          aria-hidden="true"
+        >
+          <img
+            src="/images/logostencil.svg"
+            alt=""
+            className="w-full h-full object-contain"
+          />
         </div>
-        <div>
-          <div className={`text-[9px] font-bold uppercase text-accent mb-1 ${isRTL ? 'text-right' : 'text-left'}`}>{t('digitalNomad.sidebar.contact.email')}</div>
-          <div className={`text-[11px] font-semibold text-white ${isRTL ? 'text-right' : 'text-left'}`} dir="ltr">info@crossworldspain.com</div>
+
+        <div className="relative z-10">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-[2px] bg-[#F15F22] text-white tracking-wide mb-4">
+            {isRTL ? "تقييم أولي مجاني" : "Free Assessment"}
+          </span>
+
+          <h3 className="text-xl font-bold text-white mb-2 leading-snug">
+            {t("digitalNomad.sidebar.cta.title", "هل أنت مؤهل للتقديم؟")}
+          </h3>
+
+          <p className="text-sm text-white/80 leading-relaxed mb-6">
+            {t(
+              "digitalNomad.sidebar.cta.desc",
+              "راجع ملفك وعقود عملك ودخلك الشهري مع فريقنا المتخصص قبل التقديم الرسمي."
+            )}
+          </p>
+
+          <div className="space-y-3">
+            <Link
+              to={`/${currentLang}/contact?service=digital-nomad`}
+              className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-sm transition-colors rounded-[2px] shadow-md"
+            >
+              <span>{t("digitalNomad.sidebar.cta.button", "احجز إستشارتك المجانية")}</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </Link>
+
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition-colors rounded-[2px] border border-white/20"
+            >
+              <PhoneCall className="w-4 h-4 text-[#F15F22]" />
+              <span>{t("digitalNomad.sidebar.cta.whatsapp", "تواصل عبر واتساب")}</span>
+            </a>
+          </div>
         </div>
       </div>
-    </div>
-  </aside>
-);
+
+      {/* Table of Contents */}
+      <div className="bg-white p-6 rounded-[2px] border border-[#032C48]/10 shadow-xs">
+        <h4 className="text-sm font-bold text-[#032C48] mb-4 pb-2.5 border-b border-[#032C48]/10 flex items-center justify-between">
+          <span>{t("digitalNomad.sidebar.toc.title", "محتويات الدليل")}</span>
+          <span className="w-2 h-2 rounded-[2px] bg-[#F15F22]" />
+        </h4>
+        <ul className="space-y-2">
+          {tocItems.map((item) => (
+            <li key={item.id}>
+              <a
+                href={`#${item.id}`}
+                className="flex items-center gap-2.5 px-3 py-2 text-xs sm:text-[13px] text-[#032C48]/75 hover:text-[#F15F22] hover:bg-[#EEF4F8] transition-colors rounded-[2px] font-medium"
+              >
+                <span className="w-1.5 h-1.5 rounded-[2px] bg-[#032C48]/30 shrink-0" />
+                <span className="truncate">{item.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Madrid Headquarters Contacts */}
+      <div className="bg-[#F8FAFC] p-6 rounded-[2px] border border-[#032C48]/10 shadow-xs text-xs space-y-3.5">
+        <div className="flex items-center gap-2 font-bold text-sm text-[#032C48] pb-2 border-b border-[#032C48]/10">
+          <MapPin className="w-4 h-4 text-[#F15F22]" />
+          <span>{isRTL ? "مكتب مدريد الرسمي" : "Madrid Headquarters"}</span>
+        </div>
+        <p className="text-[#032C48]/75 leading-relaxed">
+          {CONTACT.address}
+        </p>
+        <div className="flex items-center gap-2 text-[#032C48]/80">
+          <Clock className="w-3.5 h-3.5 text-[#F15F22]" />
+          <span>{isRTL ? CONTACT.workingHours : CONTACT.workingHoursEn}</span>
+        </div>
+        <div className="flex items-center gap-2 text-[#032C48]/80">
+          <Mail className="w-3.5 h-3.5 text-[#F15F22]" />
+          <span dir="ltr">{CONTACT.email}</span>
+        </div>
+      </div>
+    </aside>
+  );
 });
 
-Sidebar.displayName = 'Sidebar';
+Sidebar.displayName = "Sidebar";
 
 function NomadasDigitales() {
   const { t, i18n } = useTranslation();
-  const isRTL = i18n.language === 'ar';
-  
-  const slides = useMemo(() => [
-    {
-      image: "/images/Modern_digital_nomad_202604220537.jpeg",
-      isHero: true,
-      title: isRTL 
-        ? 'إقامة<br><span class="text-accent">Digital Nomad</span>'
-        : '<span class="text-accent">Digital Nomad</span><br>Residence',
-      stats: [
-        { value: isRTL ? "٣ سنوات" : "3 years", label: t('digitalNomad.hero.stats.validity') },
-        { value: isRTL ? "٣٤٬٢٠٠€" : "€34,200", label: t('digitalNomad.hero.stats.income') },
-        { value: isRTL ? "٢٩ دولة" : "29 countries", label: t('digitalNomad.hero.stats.freedom') },
-        { value: isRTL ? "٢٤٪" : "24%", label: t('digitalNomad.hero.stats.tax') }
-      ]
-    },
-    {
-      image: "/images/slides/slide-2.jpeg",
-      title: isRTL
-        ? 'ما هي إقامة<br><span class="text-accent">Digital Nomad</span>؟'
-        : 'What is<br><span class="text-accent">Digital Nomad</span> Residence?',
-      bullets: isRTL ? [
-        "إقامة قانونية تصل إلى ٣ سنوات",
-        "العمل عن بُعد لصالح شركات خارج إسبانيا",
-        "حرية التنقل في منطقة الشنغن",
-        "إمكانية إضافة أفراد العائلة"
-      ] : [
-        "Legal residence up to 3 years",
-        "Remote work for companies outside Spain",
-        "Freedom of movement in Schengen area",
-        "Ability to add family members"
-      ]
-    },
-    {
-      image: "/images/slides/slide-3.png",
-      title: isRTL
-        ? 'الحد الأدنى<br><span class="text-accent">للدخل الشهري</span>'
-        : 'Minimum<br><span class="text-accent">Monthly Income</span>',
-      bullets: isRTL ? [
-        "٢٬٨٥٠€ شهرياً للمتقدم الرئيسي",
-        "٣٬٨٨٩€ شهرياً مع الزوج/الشريك",
-        "+٣٥٦€ شهرياً لكل طفل إضافي",
-        "إثبات دخل ثابت ومستمر"
-      ] : [
-        "€2,850 monthly for main applicant",
-        "€3,889 monthly with spouse/partner",
-        "+€356 monthly for each additional child",
-        "Proof of stable and continuous income"
-      ]
-    },
-    {
-      image: "/images/slides/slide-4.png",
-      title: isRTL
-        ? 'المتطلبات<br><span class="text-accent">الأساسية</span>'
-        : 'Basic<br><span class="text-accent">Requirements</span>',
-      bullets: isRTL ? [
-        "شهادة جامعية أو ٣ سنوات خبرة",
-        "عقد عمل أو عملاء خارج إسبانيا",
-        "تأمين صحي ساري المفعول",
-        "سجل جنائي نظيف"
-      ] : [
-        "University degree or 3 years experience",
-        "Employment contract or clients outside Spain",
-        "Valid health insurance",
-        "Clean criminal record"
-      ]
-    },
-    {
-      image: "/images/slides/slide-5.png",
-      title: isRTL
-        ? 'طريقتان<br><span class="text-accent">للحصول على الإقامة</span>'
-        : 'Two Ways<br><span class="text-accent">to Obtain Residence</span>',
-      sections: isRTL ? [
-        {
-          label: "عبر القنصلية",
-          text: "إقامة سنة واحدة - التقديم من بلدك"
-        },
-        {
-          label: "من داخل إسبانيا",
-          text: "إقامة ٣ سنوات - معالجة أسرع (٢٠ يوم عمل)"
-        }
-      ] : [
-        {
-          label: "Via Consulate",
-          text: "1 year residence - Apply from your country"
-        },
-        {
-          label: "From Within Spain",
-          text: "3 year residence - Faster processing (20 working days)"
-        }
-      ]
-    },
-    {
-      image: "/images/slides/slide-6.png",
-      title: isRTL
-        ? 'قانون بيكهام<br><span class="text-accent">ضريبة ثابتة ٢٤٪</span>'
-        : 'Beckham Law<br><span class="text-accent">24% Fixed Tax</span>',
-      description: isRTL
-        ? "بدلاً من الشرائح التصاعدية، استفد من ضريبة ثابتة ٢٤٪ لمدة ٦ سنوات مع إعفاء من ضريبة الثروة."
-        : "Instead of progressive brackets, benefit from a fixed 24% tax for 6 years with wealth tax exemption."
-    },
-    {
-      image: "/images/slides/slide-7.png",
-      title: isRTL
-        ? 'ابدأ رحلتك<br><span class="text-accent">معنا اليوم</span>'
-        : 'Start Your Journey<br><span class="text-accent">With Us Today</span>',
-      description: isRTL
-        ? "نساعدك في تقييم ملفك، تجهيز المستندات، ومتابعة طلبك حتى الموافقة النهائية."
-        : "We help you assess your file, prepare documents, and follow up on your application until final approval."
-    }
-  ], [t, isRTL]);
+  const currentLang = i18n.language || "ar";
+  const isRTL = currentLang === "ar" || currentLang.startsWith("ar");
 
-  const quickFacts = useMemo(() => [
-    { label: t('digitalNomad.quickFacts.validity'), value: t('digitalNomad.quickFacts.validityValue') },
-    { label: t('digitalNomad.quickFacts.renewal'), value: t('digitalNomad.quickFacts.renewalValue') },
-    { label: t('digitalNomad.quickFacts.minIncome'), value: t('digitalNomad.quickFacts.minIncomeValue') },
-    { label: t('digitalNomad.quickFacts.taxBenefit'), value: t('digitalNomad.quickFacts.taxBenefitValue') },
-    { label: t('digitalNomad.quickFacts.processing'), value: t('digitalNomad.quickFacts.processingValue') },
-    { label: t('digitalNomad.quickFacts.spanishClients'), value: t('digitalNomad.quickFacts.spanishClientsValue') },
-  ], [t]);
+  const [openFaq, setOpenFaq] = useState(null);
 
-  const faqs = useMemo(() => [
-    { q: t('digitalNomad.faq.q1.q'), a: t('digitalNomad.faq.q1.a') },
-    { q: t('digitalNomad.faq.q2.q'), a: t('digitalNomad.faq.q2.a') },
-    { q: t('digitalNomad.faq.q3.q'), a: t('digitalNomad.faq.q3.a') },
-    { q: t('digitalNomad.faq.q4.q'), a: t('digitalNomad.faq.q4.a') },
-  ], [t]);
+  const toggleFaq = (index) => {
+    setOpenFaq((prev) => (prev === index ? null : index));
+  };
 
-  // Memoize the quick facts table to prevent re-renders
-  const quickFactsTable = useMemo(() => (
-    <div className="rounded-2xl border border-white/10 overflow-hidden">
-      {quickFacts.map((f, i) => (
-        <div key={i} className={`flex ${i < quickFacts.length - 1 ? "border-b border-white/10" : ""}`}>
-          <div className={`w-1/3 p-4 bg-card/80 backdrop-blur-sm text-white text-sm font-semibold ${isRTL ? 'text-right' : 'text-left'}`}>{f.label}</div>
-          <div className={`flex-1 p-4 text-sm text-white/70 ${isRTL ? 'text-right' : 'text-left'}`}>{f.value}</div>
-        </div>
-      ))}
-    </div>
-  ), [quickFacts, isRTL]);
+  // 4 Key Metrics Data
+  const keyStats = useMemo(
+    () => [
+      {
+        value: isRTL ? "٣ سنوات" : "3 Years",
+        label: t("digitalNomad.hero.stats.validity", "صلاحية الإقامة المباشرة"),
+      },
+      {
+        value: isRTL ? "٢٬٨٥٠€ / شهر" : "€2,850 / mo",
+        label: t("digitalNomad.hero.stats.income", "الحد الأدنى للدخل الشهري"),
+      },
+      {
+        value: isRTL ? "٢٩ دولة" : "29 Nations",
+        label: t("digitalNomad.hero.stats.freedom", "حرية السفر عبر الشنغن"),
+      },
+      {
+        value: isRTL ? "٢٤٪" : "24%",
+        label: t("digitalNomad.hero.stats.tax", "ضريبة ثابتة (قانون بيكهام)"),
+      },
+    ],
+    [t, isRTL]
+  );
+
+  // Benefits pillars
+  const pillars = useMemo(
+    () => [
+      {
+        icon: ShieldCheck,
+        title: isRTL ? "إقامة قانونية نظامية" : "Official Legal Residency",
+        desc: isRTL
+          ? "تصريح إقامة قانوني كامل يمنحك بطاقة إقامة بيومترية (TIE) ورقم هوية أجنبي رسمي (NIE)."
+          : "Full legal residency granting you a biometric TIE card and official Spanish NIE number.",
+        bg: "bg-[#EEF4F8]",
+      },
+      {
+        icon: Laptop,
+        title: isRTL ? "العمل عن بُعد بحرية" : "100% Remote Work Freedom",
+        desc: isRTL
+          ? "ممارسة عملك لصالح شركات أو عملاء خارج إسبانيا مع إمكانية تحقيق حتى ٢٠٪ من دخلك من عملاء داخل إسبانيا."
+          : "Work remotely for global clients and companies, with up to 20% allowed from Spanish clients.",
+        bg: "bg-[#EAEFF5]",
+      },
+      {
+        icon: Clock,
+        title: isRTL ? "معالجة سريعة (٢٠ يوم عمل)" : "20-Day Fast-Track",
+        desc: isRTL
+          ? "عند التقديم من داخل إسبانيا، يتم فحص الملف بموجب قانون الشركات الناشئة مع حل قانوني سريع."
+          : "Applying from within Spain grants expedited processing by UGE-CE within 20 working days.",
+        bg: "bg-[#E4ECE7]",
+      },
+      {
+        icon: Users,
+        title: isRTL ? "إلحاق أفراد الأسرة" : "Family Inclusion",
+        desc: isRTL
+          ? "إمكانية ضم الزوج/الزوجة والأطفال والحصول على تصاريح إقامة وعمل متزامنة لجميع المرافقين."
+          : "Include your spouse, partner, and dependent children with simultaneous residency and work rights.",
+        bg: "bg-[#EDEFEA]",
+      },
+      {
+        icon: Globe,
+        title: isRTL ? "حرية الحركة الأوروبية" : "Schengen Mobility",
+        desc: isRTL
+          ? "السفر بدون تأشيرة والإقامة عبر ٢٩ دولة في منطقة الشنغن الأوروبية دون أي قيود."
+          : "Travel visa-free across 29 Schengen member states for business and leisure.",
+        bg: "bg-[#DFE9F4]",
+      },
+      {
+        icon: Award,
+        title: isRTL ? "طريق الإقامة الدائمة والجنسية" : "Path to Permanent Residency",
+        desc: isRTL
+          ? "تُحسب سنوات الإقامة بالكامل ضمن فترة السنوات الـ ٥ المؤهلة للإقامة الدائمة في إسبانيا."
+          : "All years count fully towards the 5-year requirement for Spanish Permanent Residency.",
+        bg: "bg-[#EAEFF3]",
+      },
+    ],
+    [isRTL]
+  );
+
+  // Quick Facts Data
+  const quickFacts = useMemo(
+    () => [
+      {
+        label: t("digitalNomad.quickFacts.validity", "صلاحية أولية"),
+        value: t("digitalNomad.quickFacts.validityValue", "سنة (قنصلية) أو ٣ سنوات (داخل إسبانيا)"),
+        icon: Calendar,
+      },
+      {
+        label: t("digitalNomad.quickFacts.renewal", "التجديد"),
+        value: t("digitalNomad.quickFacts.renewalValue", "قابلة للتمديد لسنتين حتى ٥ سنوات"),
+        icon: FileCheck2,
+      },
+      {
+        label: t("digitalNomad.quickFacts.minIncome", "الحد الأدنى للدخل"),
+        value: t("digitalNomad.quickFacts.minIncomeValue", "٢٬٨٥٠€+ شهرياً (٢٠٠٪ من الحد الأدنى للأجور SMI)"),
+        icon: DollarSign,
+      },
+      {
+        label: t("digitalNomad.quickFacts.taxBenefit", "الميزة الضريبية"),
+        value: t("digitalNomad.quickFacts.taxBenefitValue", "مؤهل لقانون بيكهام (ضريبة ثابتة ٢٤٪)"),
+        icon: TrendingDown,
+      },
+      {
+        label: t("digitalNomad.quickFacts.processing", "مدة دراسة الملف"),
+        value: t("digitalNomad.quickFacts.processingValue", "٢٠ يوم عمل من داخل إسبانيا أو ٤٥ يوم بالقنصلية"),
+        icon: Clock,
+      },
+      {
+        label: t("digitalNomad.quickFacts.spanishClients", "التعاقد مع عملاء إسبان"),
+        value: t("digitalNomad.quickFacts.spanishClientsValue", "مسموح قانونياً حتى ٢٠٪ من إجمالي الدخل"),
+        icon: Briefcase,
+      },
+    ],
+    [t]
+  );
+
+  // FAQs
+  const faqs = useMemo(
+    () => [
+      {
+        q: t("digitalNomad.faq.q1.q", "هل يمكنني العمل مع عملاء إسبان؟"),
+        a: t("digitalNomad.faq.q1.a", "نعم، يُسمح بالعمل مع شركات وعملاء داخل إسبانيا بشرط ألا يتجاوز الدخل المحلي ٢٠٪ من إجمالي دخلك السنوي."),
+      },
+      {
+        q: t("digitalNomad.faq.q2.q", "هل يمكن إضافة أفراد الأسرة في نفس الطلب؟"),
+        a: t("digitalNomad.faq.q2.a", "نعم، يمكنك إضافة الزوج أو الشريك المسجل والأطفال المعالين. يحصل المرافقون البالغون على حق العمل والإقامة المباشرة."),
+      },
+      {
+        q: t("digitalNomad.faq.q3.q", "ماذا يحدث بعد انتهاء مدة الـ ٣ سنوات؟"),
+        a: t("digitalNomad.faq.q3.a", "تستطيع تجديد الإقامة لسنتين إضافيتين طالما استمرت الشروط. وبإتمام ٥ سنوات متصلة تصبح مؤهلاً للتقديم على الإقامة الدائمة."),
+      },
+      {
+        q: t("digitalNomad.faq.q4.q", "هل يجب تقديم الطلب من بلدي الأم أم من داخل إسبانيا؟"),
+        a: t("digitalNomad.faq.q4.a", "يمكنك الاختيار بين مسارين: التقديم عبر القنصلية للحصول على تأشيرة سنة، أو الدخول كسائح والتقديم مباشرة للحصول على إقامة ٣ سنوات فورية بمعالجة سريعة خلال ٢٠ يوم عمل."),
+      },
+      {
+        q: isRTL ? "ما هي شروط الاستفادة من قانون بيكهام الضريبي (٢٤٪)؟" : "What are the rules for the Beckham Law 24% tax rate?",
+        a: isRTL
+          ? "يجب ألا تكون قد أقمت ضريبياً في إسبانيا خلال السنوات الـ ٥ السابقة لطلبك، وتقديم الطلب خلال ٦ أشهر من التسجيل بالضمان الاجتماعي الإسباني."
+          : "You must not have been a tax resident in Spain during the 5 previous years, and must file within 6 months of social security registration.",
+      },
+    ],
+    [t, isRTL]
+  );
 
   return (
-    <div dir={isRTL ? "rtl" : "ltr"} className="bg-background">
-      <SEO titleKey="seo.digitalNomad.title" descriptionKey="seo.digitalNomad.desc" />
-      {/* Slide Hero */}
-      <SlideHero slides={slides} autoPlayDuration={7000} />
+    <div
+      dir={isRTL ? "rtl" : "ltr"}
+      className={`bg-[#F8FAFB] text-[#032C48] min-h-screen ${
+        isRTL ? "font-baloo" : "font-roboto"
+      }`}
+    >
+      <SEO
+        titleKey="seo.digitalNomad.title"
+        descriptionKey="seo.digitalNomad.desc"
+      />
 
-      {/* Content Section */}
-      <section className="py-24 lg:py-32 bg-gradient-to-b from-card/30 via-card to-background/80 relative overflow-hidden">
-        {/* Smooth ambient glow */}
-        <div className="absolute inset-0 bg-gradient-to-br from-accent/5 via-transparent to-background/20 pointer-events-none" />
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-12">
-            {/* Content */}
-            <div className="min-w-0 space-y-12">
-              {/* What is Digital Nomad Visa */}
-              <ScrollReveal>
-                <div id="what-is">
-                  <h2 className="font-heading text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20">
-                    {t('digitalNomad.whatIs.title')}
-                  </h2>
-                  <div className={`space-y-4 text-[15px] text-white/70 leading-relaxed ${isRTL ? 'text-right' : 'text-left'}`}>
-                    <p>{t('digitalNomad.whatIs.intro1')}</p>
-                    <p>{t('digitalNomad.whatIs.intro2')}</p>
-                    <p>{t('digitalNomad.whatIs.intro3')}</p>
+      {/* ─────────────────────────────────────────────────────────────
+          1. Hero Section (Image Banner)
+         ───────────────────────────────────────────────────────────── */}
+      <section className="relative pt-20 sm:pt-24 h-[180px] sm:h-[240px] lg:h-[280px] w-full overflow-hidden">
+        {/* Full Sunlit Laptop Workspace Photo Background */}
+        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+          <img
+            src="/images/digitalnomadhero.png"
+            alt="Digital Nomad Spain"
+            className="w-full h-full object-cover object-[center_55%] transition-transform duration-200"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20" />
+        </div>
+      </section>
 
-                    <div className="bg-card/50 backdrop-blur-sm rounded-xl p-5 mt-6 border border-white/10">
-                      <h3 className={`font-heading text-base font-bold text-white mb-3 ${isRTL ? 'text-right' : 'text-left'}`}>{t('digitalNomad.whatIs.benefits.title')}</h3>
-                      <ul className="space-y-2 text-sm text-white/70">
-                        <li className={`flex gap-2 items-start ${isRTL ? '' : 'flex-row'}`}>
-                          <span className={`text-accent mt-1 ${isRTL ? '' : 'order-first'}`}>•</span>
-                          <span className={isRTL ? 'text-right' : 'text-left'}>{t('digitalNomad.whatIs.benefits.legal')}</span>
-                        </li>
-                        <li className={`flex gap-2 items-start ${isRTL ? '' : 'flex-row'}`}>
-                          <span className={`text-accent mt-1 ${isRTL ? '' : 'order-first'}`}>•</span>
-                          <span className={isRTL ? 'text-right' : 'text-left'}>{t('digitalNomad.whatIs.benefits.remote')}</span>
-                        </li>
-                        <li className={`flex gap-2 items-start ${isRTL ? '' : 'flex-row'}`}>
-                          <span className={`text-accent mt-1 ${isRTL ? '' : 'order-first'}`}>•</span>
-                          <span className={isRTL ? 'text-right' : 'text-left'}>{t('digitalNomad.whatIs.benefits.duration')}</span>
-                        </li>
-                        <li className={`flex gap-2 items-start ${isRTL ? '' : 'flex-row'}`}>
-                          <span className={`text-accent mt-1 ${isRTL ? '' : 'order-first'}`}>•</span>
-                          <span className={isRTL ? 'text-right' : 'text-left'}>{t('digitalNomad.whatIs.benefits.renewal')}</span>
-                        </li>
-                        <li className={`flex gap-2 items-start ${isRTL ? '' : 'flex-row'}`}>
-                          <span className={`text-accent mt-1 ${isRTL ? '' : 'order-first'}`}>•</span>
-                          <span className={isRTL ? 'text-right' : 'text-left'}>{t('digitalNomad.whatIs.benefits.family')}</span>
-                        </li>
-                      </ul>
-                    </div>
+      {/* ─────────────────────────────────────────────────────────────
+          2. Title & Description Section (Navy Blue Background)
+         ───────────────────────────────────────────────────────────── */}
+      <section className="bg-[#032C48] text-white py-5 sm:py-6 lg:py-7 relative overflow-hidden shadow-md">
+        {/* Subtle Stencil Watermark */}
+        <div
+          className="absolute -bottom-6 -right-6 rtl:-left-6 rtl:right-auto w-24 h-24 sm:w-32 sm:h-32 opacity-10 pointer-events-none select-none"
+          aria-hidden="true"
+        >
+          <img
+            src="/images/logostencil.svg"
+            alt=""
+            className="w-full h-full object-contain"
+          />
+        </div>
 
-                    <p>{t('digitalNomad.whatIs.requirements')}</p>
-                    <p>{t('digitalNomad.whatIs.conclusion')}</p>
-                  </div>
-                </div>
-              </ScrollReveal>
-
-              {/* Alert */}
-              <div className="bg-accent/10 border border-accent/30 rounded-xl p-5">
-                <div className={`flex items-center gap-2 mb-2 ${isRTL ? '' : 'flex-row-reverse justify-end'}`}>
-                  <AlertTriangle className="w-4 h-4 text-accent" />
-                  <span className="text-[10px] font-bold uppercase text-accent">{t('digitalNomad.alert.title')}</span>
-                </div>
-                <p className={`text-sm text-white/80 leading-relaxed ${isRTL ? 'text-right' : 'text-left'}`}>
-                  {t('digitalNomad.alert.text')}
-                </p>
-              </div>
-
-              {/* Quick Facts */}
-              <ScrollReveal>
-                <div id="facts">
-                  <h2 className="font-heading text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20">
-                    {t('digitalNomad.quickFacts.title')}
-                  </h2>
-                  {quickFactsTable}
-                </div>
-              </ScrollReveal>
-
-              {/* Eligibility */}
-              <ScrollReveal>
-                <div id="eligibility">
-                  <h2 className="font-heading text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20">
-                    {t('digitalNomad.eligibility.title')}
-                  </h2>
-                  <p className={`text-[15px] text-white/70 leading-relaxed mb-4 ${isRTL ? 'text-right' : 'text-left'}`}>{t('digitalNomad.eligibility.intro')}</p>
-                  <h3 className="font-heading text-base font-bold text-white mb-2">{t('digitalNomad.eligibility.professional.title')}</h3>
-                  <ul className={`list-disc space-y-2 text-sm text-white/70 leading-relaxed mb-6 ${isRTL ? 'pr-6' : 'pl-6'}`}>
-                    <li>{t('digitalNomad.eligibility.professional.degree')}</li>
-                    <li>{t('digitalNomad.eligibility.professional.proof')}</li>
-                  </ul>
-                  <h3 className="font-heading text-base font-bold text-white mb-3">{t('digitalNomad.eligibility.financial.title')}</h3>
-                  <div className="rounded-2xl border border-white/10 overflow-hidden mb-4">
-                    <div className="flex bg-card/80 backdrop-blur-sm text-white text-xs font-semibold">
-                      <div className="flex-1 p-3 text-center">{t('digitalNomad.eligibility.financial.tableHeaders.family')}</div>
-                      <div className="flex-1 p-3 text-center">{t('digitalNomad.eligibility.financial.tableHeaders.monthly')}</div>
-                      <div className="flex-1 p-3 text-center">{t('digitalNomad.eligibility.financial.tableHeaders.annual')}</div>
-                    </div>
-                    {[
-                      [t('digitalNomad.eligibility.financial.rows.main'), isRTL ? "٢٬٨٥٠€" : "€2,850", isRTL ? "٣٤٬٢٠٠€" : "€34,200"],
-                      [t('digitalNomad.eligibility.financial.rows.spouse'), isRTL ? "٣٬٨٨٩€" : "€3,889", isRTL ? "٤٦٬٦٦٨€" : "€46,668"],
-                      [t('digitalNomad.eligibility.financial.rows.child'), isRTL ? "+ ٣٥٦€" : "+ €356", isRTL ? "+ ٤٬٢٧٢€" : "+ €4,272"],
-                    ].map((row, i) => (
-                      <div key={i} className={`flex text-sm ${i % 2 === 0 ? "bg-card/30" : "bg-card/10"}`}>
-                        <div className="flex-1 p-3 text-center text-white font-medium">{row[0]}</div>
-                        <div className="flex-1 p-3 text-center text-accent font-bold">{row[1]}</div>
-                        <div className="flex-1 p-3 text-center text-accent font-bold">{row[2]}</div>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="bg-card/50 backdrop-blur-sm rounded-lg p-4 border border-white/10">
-                    <p className={`text-sm text-white/70 ${isRTL ? 'text-right' : 'text-left'}`}>{t('digitalNomad.eligibility.financial.tip')}</p>
-                  </div>
-                </div>
-              </ScrollReveal>
-
-              {/* Paths */}
-              <ScrollReveal>
-                <div id="paths">
-                  <h2 className="font-heading text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20">{t('digitalNomad.paths.title')}</h2>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="glass-card border-t-4 border-t-accent rounded-2xl p-6">
-                      <span className="text-[10px] font-bold uppercase text-accent mb-2 block">{t('digitalNomad.paths.pathA.label')}</span>
-                      <h4 className="font-heading text-base font-bold text-white mb-2">{t('digitalNomad.paths.pathA.title')}</h4>
-                      <p className={`text-sm text-white/70 leading-relaxed ${isRTL ? 'text-right' : 'text-left'}`}>{t('digitalNomad.paths.pathA.desc')}</p>
-                    </div>
-                    <div className="glass-card border-t-4 border-t-white/30 rounded-2xl p-6">
-                      <span className="text-[10px] font-bold uppercase text-white/70 mb-2 block">{t('digitalNomad.paths.pathB.label')}</span>
-                      <h4 className="font-heading text-base font-bold text-white mb-2">{t('digitalNomad.paths.pathB.title')}</h4>
-                      <p className={`text-sm text-white/70 leading-relaxed ${isRTL ? 'text-right' : 'text-left'}`}>{t('digitalNomad.paths.pathB.desc')}</p>
-                    </div>
-                  </div>
-                </div>
-              </ScrollReveal>
-
-              {/* Taxes */}
-              <ScrollReveal>
-                <div id="taxes">
-                  <h2 className="font-heading text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20">
-                    {t('digitalNomad.taxes.title')}
-                  </h2>
-                  <p className={`text-[15px] text-white/70 leading-relaxed mb-5 ${isRTL ? 'text-right' : 'text-left'}`}>
-                    {t('digitalNomad.taxes.intro')}
-                  </p>
-                  <div className="max-w-md">
-                    <div className="glass-card rounded-2xl p-6 border border-accent/20">
-                      <span className="text-[10px] font-bold uppercase text-accent block mb-3">{t('digitalNomad.taxes.beckham.label')}</span>
-                      <div className="font-heading text-4xl font-bold text-white mb-2">{t('digitalNomad.taxes.beckham.rate')}</div>
-                      <p className={`text-xs text-white/50 leading-relaxed ${isRTL ? 'text-right' : 'text-left'}`}>{t('digitalNomad.taxes.beckham.desc')}</p>
-                    </div>
-                  </div>
-                </div>
-              </ScrollReveal>
-
-              {/* FAQ */}
-              <ScrollReveal>
-                <div id="faq">
-                  <h2 className="font-heading text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20">{t('digitalNomad.faq.title')}</h2>
-                  <div className="space-y-0">
-                    {faqs.map((f, i) => (
-                      <div key={i} className="border-b border-white/10 py-5">
-                        <div className={`flex gap-3 mb-2 items-start ${isRTL ? '' : 'flex-row'}`}>
-                          <div className="w-7 h-7 rounded-full bg-accent/10 text-accent flex items-center justify-center text-xs font-bold flex-shrink-0">{isRTL ? '؟' : '?'}</div>
-                          <h3 className="font-heading text-base font-bold text-white">{f.q}</h3>
-                        </div>
-                        <p className={`text-sm text-white/70 leading-relaxed ${isRTL ? 'pr-10' : 'pl-10'}`}>{f.a}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </ScrollReveal>
-            </div>
-
-            {/* Sidebar */}
-            <Sidebar />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="w-full text-center mx-auto">
+            {/* Main Headline with Cairo */}
+            <h1 className={`text-2xl sm:text-3xl lg:text-4xl xl:text-[38px] font-black tracking-tight text-white leading-tight drop-shadow-sm ${isRTL ? "font-cairo" : "font-roboto"}`}>
+              {isRTL ? "إقامة الرحل الرقميين" : "Digital Nomad Residency"}
+            </h1>
           </div>
         </div>
       </section>
 
-      <CTAStrip 
-        title={t('digitalNomad.cta.title')} 
-        highlight={t('digitalNomad.cta.highlight')} 
-      />
+      {/* ─────────────────────────────────────────────────────────────
+          3. Key Highlights / Bullets Bar (1 Line in Mobile View)
+         ───────────────────────────────────────────────────────────── */}
+      <section className="bg-[#E6EFF6] text-[#032C48] py-3 sm:py-6 lg:py-7 border-t border-[#032C48]/10 relative z-20 shadow-2xs">
+        <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-4 gap-1 sm:gap-4 lg:gap-8 divide-x divide-[#032C48]/10 rtl:divide-x-reverse items-center">
+            {keyStats.map((st, idx) => (
+              <div
+                key={idx}
+                className="flex flex-col items-center justify-center text-center px-1 sm:px-3 lg:px-6 min-w-0"
+              >
+                <div className="text-xs sm:text-xl lg:text-2xl xl:text-[28px] font-black text-[#032C48] tracking-tight text-center truncate w-full">
+                  {st.value}
+                </div>
+                <div className="text-[9px] sm:text-xs lg:text-sm text-[#032C48]/75 font-semibold mt-0.5 sm:mt-1 leading-tight text-center truncate w-full">
+                  {st.label}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─────────────────────────────────────────────────────────────
+          3. Main Content & Sticky Sidebar Grid
+         ───────────────────────────────────────────────────────────── */}
+      <section className="py-14 sm:py-20 lg:py-24 bg-[#F8FAFB] relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-14 items-start">
+            
+            {/* Main Content Column (8 cols) */}
+            <div className="lg:col-span-8 space-y-14 sm:space-y-18">
+
+              {/* ─── SECTION: What is Digital Nomad Visa? ─── */}
+              <div id="what-is" className="scroll-mt-28 space-y-6">
+                <div>
+                  <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
+                    {t("digitalNomad.whatIs.title", "ما هي إقامة الرحل الرقميين في إسبانيا؟")}
+                  </h2>
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[2px]" />
+                </div>
+
+                <div className="text-base sm:text-lg text-[#1E293B] leading-relaxed sm:leading-loose space-y-4">
+                  <p>{t("digitalNomad.whatIs.intro1")}</p>
+                  <p className="text-[#032C48]/80">{t("digitalNomad.whatIs.intro2")}</p>
+                  <p>{t("digitalNomad.whatIs.intro3")}</p>
+                </div>
+
+                {/* Benefits Bento Cards Grid */}
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-4 pt-3">
+                  {pillars.map((pillar, idx) => {
+                    const Icon = pillar.icon;
+                    return (
+                      <div
+                        key={idx}
+                        className={`p-3 sm:p-6 ${pillar.bg} rounded-[2px] border-0 shadow-2xs flex flex-col justify-between hover:shadow-md transition-all duration-300`}
+                      >
+                        <div>
+                          <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-[2px] bg-white text-[#F15F22] flex items-center justify-center mb-2 sm:mb-4 shadow-xs">
+                            <Icon className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
+                          </div>
+                          <h3 className="text-xs sm:text-lg font-bold text-[#032C48] mb-1 sm:mb-2 leading-snug">
+                            {pillar.title}
+                          </h3>
+                          <p className="text-[11px] sm:text-sm text-[#032C48]/75 leading-snug sm:leading-relaxed">
+                            {pillar.desc}
+                          </p>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* ─── SECTION: 2026 Legal Alert Banner ─── */}
+              <div
+                id="alert"
+                className="bg-[#FFF8F0] border-l-4 rtl:border-l-0 rtl:border-r-4 border-[#F15F22] p-6 sm:p-7 rounded-[2px] shadow-xs"
+              >
+                <div className="flex items-center gap-3 mb-2.5">
+                  <AlertTriangle className="w-5 h-5 text-[#F15F22] shrink-0" />
+                  <h3 className="text-sm sm:text-base font-bold text-[#032C48] uppercase tracking-wider">
+                    {t("digitalNomad.alert.title", "تنبيه قانوني — تحديث متطلبات ٢٠٢٦")}
+                  </h3>
+                </div>
+                <p className="text-sm sm:text-base text-[#032C48]/85 leading-relaxed">
+                  {t(
+                    "digitalNomad.alert.text",
+                    "تفرض وزارة الهجرة الإسبانية الآن مراجعة دقيقة ومطابقة إلكترونية لشهادات الدخل البنكي (٢٬٨٤٩€ شهرياً كحد أدنى) وعقود العمل السارية واتفاقيات الضمان الاجتماعي الدولية."
+                  )}
+                </p>
+              </div>
+
+              {/* ─── SECTION: Quick Facts Bento Grid ─── */}
+              <div id="facts" className="scroll-mt-28 space-y-6">
+                <div>
+                  <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#032C48] tracking-tight leading-tight whitespace-nowrap">
+                    {t("digitalNomad.quickFacts.title", "نظرة سريعة — ٢٠٢٦")}
+                  </h2>
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[2px]" />
+                </div>
+
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
+                  {quickFacts.map((fact, idx) => {
+                    const Icon = fact.icon;
+                    return (
+                      <div
+                        key={idx}
+                        className="p-3 sm:p-6 bg-white rounded-[2px] border border-[#032C48]/10 shadow-xs flex flex-col sm:flex-row items-start gap-2 sm:gap-4 hover:border-[#032C48]/25 transition-colors"
+                      >
+                        <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-[2px] bg-[#EEF4F8] text-[#032C48] flex items-center justify-center shrink-0">
+                          <Icon className="w-3.5 h-3.5 sm:w-5 sm:h-5 text-[#F15F22]" />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="text-[10px] sm:text-xs font-semibold text-[#032C48]/60 uppercase tracking-wider">
+                            {fact.label}
+                          </div>
+                          <div className="text-xs sm:text-base font-bold text-[#032C48] mt-0.5 sm:mt-1 leading-snug">
+                            {fact.value}
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* ─── SECTION: Eligibility & Financial Breakdown ─── */}
+              <div id="eligibility" className="scroll-mt-28 space-y-6">
+                <div>
+                  <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
+                    {t("digitalNomad.eligibility.title", "شروط الأهلية والحد الأدنى للدخل")}
+                  </h2>
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[2px]" />
+                </div>
+
+                <p className="text-base sm:text-lg text-[#1E293B] leading-relaxed">
+                  {t(
+                    "digitalNomad.eligibility.intro",
+                    "يتطلب قبول الملف استيفاء معيارين رئيسيين: الكفاءة المهنية، والقدرة المالية الموثقة."
+                  )}
+                </p>
+
+                {/* Professional Criteria Bullets (Without Container Box) */}
+                <div className="space-y-3 pt-2">
+                  <h3 className="text-base sm:text-lg font-bold text-[#032C48] flex items-center gap-2">
+                    <CheckCircle2 className="w-5 h-5 text-[#F15F22]" />
+                    <span>{t("digitalNomad.eligibility.professional.title", "١. الملف المهني والخبرة")}</span>
+                  </h3>
+                  <ul className="space-y-2.5 text-sm sm:text-base text-[#032C48]/85 leading-relaxed ps-7 list-disc marker:text-[#F15F22]">
+                    <li>{t("digitalNomad.eligibility.professional.degree", "شهادة جامعية معترف بها، أو ٣ سنوات خبرة مهنية موثقة في مجالك الحالي.")}</li>
+                    <li>{t("digitalNomad.eligibility.professional.proof", "إثبات العمل مع شركتك أو عملائك لمدة لا تقل عن ٣ أشهر قبل التقديم.")}</li>
+                  </ul>
+                </div>
+
+                {/* Financial Table */}
+                <div className="space-y-3 pt-2">
+                  <h3 className="text-base sm:text-lg font-bold text-[#032C48]">
+                    {t("digitalNomad.eligibility.financial.title", "٢. جدول متطلبات الدخل الشهري والسنوي")}
+                  </h3>
+
+                  <div className="rounded-[2px] border border-[#032C48]/15 overflow-hidden shadow-xs">
+                    <div className="grid grid-cols-3 bg-[#032C48] text-white p-3.5 text-xs sm:text-sm font-bold text-center">
+                      <div>{t("digitalNomad.eligibility.financial.tableHeaders.family", "تكوين الأسرة")}</div>
+                      <div>{t("digitalNomad.eligibility.financial.tableHeaders.monthly", "المتطلب الشهري")}</div>
+                      <div>{t("digitalNomad.eligibility.financial.tableHeaders.annual", "الإجمالي السنوي")}</div>
+                    </div>
+
+                    {[
+                      {
+                        label: t("digitalNomad.eligibility.financial.rows.main", "المتقدم الرئيسي بمفرده"),
+                        monthly: isRTL ? "٢٬٨٥٠€" : "€2,850",
+                        annual: isRTL ? "٣٤٬٢٠٠€" : "€34,200",
+                        highlight: false,
+                      },
+                      {
+                        label: t("digitalNomad.eligibility.financial.rows.spouse", "+ الزوج / الشريك"),
+                        monthly: isRTL ? "٣٬٨٨٩€" : "€3,889",
+                        annual: isRTL ? "٤٦٬٦٦٨€" : "€46,668",
+                        highlight: false,
+                      },
+                      {
+                        label: t("digitalNomad.eligibility.financial.rows.child", "+ كل طفل إضافي"),
+                        monthly: isRTL ? "+ ٣٥٦€" : "+ €356",
+                        annual: isRTL ? "+ ٤٬٢٧٢€" : "+ €4,272",
+                        highlight: true,
+                      },
+                    ].map((row, i) => (
+                      <div
+                        key={i}
+                        className={`grid grid-cols-3 p-4 text-center text-xs sm:text-sm border-t border-[#032C48]/10 items-center ${
+                          i % 2 === 0 ? "bg-white" : "bg-[#F8FAFC]"
+                        }`}
+                      >
+                        <div className="font-semibold text-[#032C48]">{row.label}</div>
+                        <div className="font-bold text-[#F15F22] text-sm sm:text-base">{row.monthly}</div>
+                        <div className="font-bold text-[#032C48]">{row.annual}</div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="p-3.5 sm:p-4 bg-[#EEF4F8] rounded-[2px] border border-[#032C48]/10 text-xs sm:text-sm text-[#032C48]/85 font-medium flex items-start gap-3">
+                    <span className="p-1.5 rounded bg-[#F15F22]/10 text-[#F15F22] shrink-0 mt-0.5 inline-flex items-center justify-center">
+                      <Lightbulb className="w-4 h-4" />
+                    </span>
+                    <p className="leading-relaxed">
+                      {t("digitalNomad.eligibility.financial.tip", "نصيحة الخبراء: نوصي بإظهار كشوف حساب بنكي لا تقل عن ٣٬٠٠٠€ شهرياً لضمان سرعة وسلاسة صدور الموافقة.")}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* ─── SECTION: Two Application Pathways ─── */}
+              <div id="paths" className="scroll-mt-28 space-y-6">
+                <div>
+                  <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#032C48] tracking-tight leading-tight whitespace-nowrap">
+                    {t("digitalNomad.paths.title", "مسارات التقديم")}
+                  </h2>
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[2px]" />
+                </div>
+
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-5">
+                  {/* Path A */}
+                  <div className="p-3 sm:p-7 bg-[#EAEFF5] border-t-4 border-t-[#032C48] rounded-[2px] shadow-xs flex flex-col justify-between">
+                    <div>
+                      <span className="text-[10px] sm:text-xs font-bold text-[#032C48] uppercase tracking-wider block mb-1 sm:mb-2 font-mono">
+                        {t("digitalNomad.paths.pathA.label", "المسار الأول")}
+                      </span>
+                      <h3 className="text-xs sm:text-lg lg:text-xl font-bold text-[#032C48] mb-1.5 sm:mb-3 leading-snug">
+                        {t("digitalNomad.paths.pathA.title", "عبر القنصلية الإسبانية (تأشيرة سنة)")}
+                      </h3>
+                      <p className="text-[11px] sm:text-sm text-[#032C48]/75 leading-relaxed mb-3 sm:mb-6">
+                        {t(
+                          "digitalNomad.paths.pathA.desc",
+                          "يُقدَّم في قنصلية إسبانيا في بلد إقامتك الحالي. يمنحك تأشيرة دخول وصلاحية لمدة سنة واحدة تمكنك من السفر والاستقرار في إسبانيا ثم تحويلها لاحقاً إلى بطاقة إقامة."
+                        )}
+                      </p>
+                    </div>
+                    <div className="text-[10px] sm:text-xs font-semibold text-[#032C48]/60 border-t border-[#032C48]/10 pt-2 sm:pt-3">
+                      ✓ {isRTL ? "مناسب لمن يريد السفر بتأشيرة جاهزة مسبقاً" : "Ideal for applying before traveling to Spain"}
+                    </div>
+                  </div>
+
+                  {/* Path B */}
+                  <div className="p-3 sm:p-7 bg-[#EEF4F8] border-t-4 border-t-[#F15F22] rounded-[2px] shadow-xs flex flex-col justify-between">
+                    <div>
+                      <span className="text-[10px] sm:text-xs font-bold text-[#F15F22] uppercase tracking-wider block mb-1 sm:mb-2 font-mono">
+                        {t("digitalNomad.paths.pathB.label", "المسار الثاني (الأكثر طلباً)")}
+                      </span>
+                      <h3 className="text-xs sm:text-lg lg:text-xl font-bold text-[#032C48] mb-1.5 sm:mb-3 leading-snug">
+                        {t("digitalNomad.paths.pathB.title", "من داخل إسبانيا (إقامة ٣ سنوات مباشرة)")}
+                      </h3>
+                      <p className="text-[11px] sm:text-sm text-[#032C48]/75 leading-relaxed mb-3 sm:mb-6">
+                        {t(
+                          "digitalNomad.paths.pathB.desc",
+                          "الدخول بتأشيرة سياحية والتقديم إلكترونياً مباشرة أمام وحدة كبار المستثمرين (UGE-CE) بمدريد. يمنحك إقامة ٣ سنوات فورية بمعالجة سريعة خلال ٢٠ يوم عمل."
+                        )}
+                      </p>
+                    </div>
+                    <div className="text-[10px] sm:text-xs font-semibold text-[#F15F22] border-t border-[#032C48]/10 pt-2 sm:pt-3">
+                      ★ {isRTL ? "معالجة أسرع + إقامة أطول مباشرة (٣ سنوات)" : "Fastest resolution + direct 3-year permit"}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* ─── SECTION: Beckham Law & Taxes ─── */}
+              <div id="taxes" className="scroll-mt-28 space-y-6">
+                <div>
+                  <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
+                    {t("digitalNomad.taxes.title", "الضرائب وقانون بيكهام (ضريبة مخفضة ٢٤٪)")}
+                  </h2>
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[2px]" />
+                </div>
+
+                <p className="text-base sm:text-lg text-[#1E293B] leading-relaxed">
+                  {t(
+                    "digitalNomad.taxes.intro",
+                    "حاملو إقامة الرحل الرقميين في إسبانيا مؤهلون رسمياً للاستفادة من النظام الضريبي الخاص المعروف بـ 'قانون بيكهام' (Beckham Law)، الذي يمنحك خفضاً ضريبياً هائلاً مقارنة بالشرائح الضريبية العامة."
+                  )}
+                </p>
+
+                {/* Beckham Law Feature Bento Card */}
+                <div className="p-8 sm:p-10 bg-gradient-to-br from-[#124570] via-[#165282] to-[#0F3C62] text-white rounded-[2px] shadow-xl relative overflow-hidden">
+                  <div
+                    className="absolute -bottom-12 -right-12 rtl:-left-12 rtl:right-auto w-48 h-48 opacity-10 pointer-events-none"
+                    aria-hidden="true"
+                  >
+                    <img
+                      src="/images/logostencil.svg"
+                      alt=""
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+
+                  <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                    <div className="md:col-span-8 space-y-3">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold bg-[#F15F22] text-white rounded-[2px]">
+                        {t("digitalNomad.taxes.beckham.label", "الميزة الضريبية الرسمية")}
+                      </span>
+                      <h3 className="text-2xl sm:text-3xl font-bold text-white leading-tight">
+                        {isRTL ? "ضريبة دخل ثابتة بنسبة ٢٤٪ فقط" : "Flat 24% Fixed Income Tax"}
+                      </h3>
+                      <p className="text-sm sm:text-base text-white/85 leading-relaxed">
+                        {isRTL
+                          ? "بدلاً من الشرائح التصاعدية التي قد تصل إلى ٤٨٪، يتيح لك هذا النظام سداد نسبة مقطوعة ٢٤٪ على الدخل حتى ٦٠٠٬٠٠٠€ سنوياً ولمدة ٦ سنوات كاملة، مع إعفاءات من ضرائب الثروة."
+                          : "Instead of progressive tax brackets reaching up to 48%, pay a fixed 24% flat tax on income up to €600,000 for up to 6 continuous tax years."}
+                      </p>
+                    </div>
+
+                    <div className="md:col-span-4 flex flex-col items-center justify-center p-6 bg-white/10 rounded-[2px] border border-white/15 backdrop-blur-xs">
+                      <div className="text-4xl sm:text-5xl font-black text-white font-mono">
+                        {isRTL ? "٢٤٪" : "24%"}
+                      </div>
+                      <div className="text-xs text-white/80 font-bold uppercase tracking-wider mt-1 text-center">
+                        {isRTL ? "ضريبة ثابتة مضمونة ٦ سنوات" : "Guaranteed 6 Years"}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* ─── SECTION: Frequently Asked Questions ─── */}
+              <div id="faq" className="scroll-mt-28 space-y-6">
+                <div>
+                  <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
+                    {t("digitalNomad.faq.title", "الأسئلة الشائعة حول إقامة العمل عن بُعد")}
+                  </h2>
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[2px]" />
+                </div>
+
+                <div className="space-y-3">
+                  {faqs.map((faq, idx) => {
+                    const isOpen = openFaq === idx;
+                    return (
+                      <div
+                        key={idx}
+                        className="bg-white rounded-[2px] border border-[#032C48]/10 overflow-hidden shadow-2xs transition-colors"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => toggleFaq(idx)}
+                          className="w-full p-5 sm:p-6 text-right rtl:text-right ltr:text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-[#032C48] hover:text-[#F15F22] transition-colors focus:outline-none"
+                        >
+                          <div className="flex items-center gap-3">
+                            <HelpCircle className="w-5 h-5 text-[#F15F22] shrink-0" />
+                            <span>{faq.q}</span>
+                          </div>
+                          <ChevronDown
+                            className={`w-5 h-5 text-[#032C48]/40 shrink-0 transition-transform duration-200 ${
+                              isOpen ? "rotate-180 text-[#F15F22]" : ""
+                            }`}
+                          />
+                        </button>
+                        {isOpen && (
+                          <div className="px-6 pb-6 pt-1 text-sm sm:text-base text-[#032C48]/80 leading-relaxed border-t border-[#032C48]/5">
+                            {faq.a}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+            </div>
+
+            {/* Sticky Sidebar Column (4 cols) */}
+            <div className="lg:col-span-4">
+              <Sidebar />
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+
     </div>
   );
 }

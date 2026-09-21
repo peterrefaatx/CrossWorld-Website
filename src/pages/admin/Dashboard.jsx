@@ -1,9 +1,31 @@
 import { useState, useEffect, useRef } from "react";
 import { api } from "@/api/apiClient";
 import { Link } from "react-router-dom";
-import { Mail, MessageSquare, Newspaper, TrendingUp, ChevronLeft, ArrowUpRight } from "lucide-react";
+import { Mail, MessageSquare, Newspaper, TrendingUp, ChevronLeft, ArrowUpRight, Clock } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 import { useTranslation } from "react-i18next";
+
+export function formatDateTime(rawDate, lang = "ar") {
+  if (!rawDate) return "";
+  try {
+    const d = new Date(rawDate);
+    if (isNaN(d.getTime())) return String(rawDate);
+    const isAr = lang === "ar";
+    const datePart = d.toLocaleDateString(isAr ? "ar-EG" : "en-GB", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    });
+    const timePart = d.toLocaleTimeString(isAr ? "ar-EG" : "en-GB", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+    });
+    return `${datePart} • ${timePart}`;
+  } catch {
+    return String(rawDate);
+  }
+}
 
 export function StatusBadge({ status }) {
   const { t } = useTranslation();
@@ -218,7 +240,10 @@ export default function Dashboard() {
                 </div>
 
                 <div className="flex items-center gap-3 flex-shrink-0">
-                  <span className="text-[10px] text-white/25 font-semibold hidden sm:block">{s.created_date?.slice(0, 10)}</span>
+                  <span className="text-[10px] text-white/40 font-semibold hidden sm:flex items-center gap-1">
+                    <Clock className="w-2.5 h-2.5 text-white/25" />
+                    {formatDateTime(s.created_at || s.created_date, i18n.language)}
+                  </span>
                   <StatusBadge status={s.status} />
                 </div>
               </div>

@@ -17,12 +17,49 @@ const submissionSchema = new mongoose.Schema({
     type: String,
     default: ''
   },
+  serviceKey: {
+    type: String,
+    default: ''
+  },
   message: {
     type: String,
     required: true
+  },
+  status: {
+    type: String,
+    enum: ['new', 'read', 'replied', 'pending', 'done'],
+    default: 'new'
+  },
+  currentJob: {
+    type: String,
+    default: ''
+  },
+  salary3000: {
+    type: String,
+    default: ''
+  },
+  hasSchengen: {
+    type: String,
+    default: ''
+  },
+  hasCommercialRegister: {
+    type: String,
+    default: ''
+  },
+  hasDegreeOrExperience: {
+    type: String,
+    default: ''
+  },
+  digitalNomadDetails: {
+    type: mongoose.Schema.Types.Mixed,
+    default: null
+  },
+  created_date: {
+    type: String
   }
 }, {
-  timestamps: { createdAt: 'created_at', updatedAt: false }
+  strict: false,
+  timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' }
 });
 
 export default mongoose.model('Submission', submissionSchema);

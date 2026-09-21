@@ -1,36 +1,44 @@
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import SEO from "@/components/SEO";
-
-import { Calendar, ArrowRight } from "lucide-react";
-
+import {
+  Calendar,
+  ArrowRight,
+  ArrowLeft,
+  PhoneCall,
+  Mail,
+  Clock,
+  MapPin,
+  ArrowUpRight,
+  ShieldCheck,
+  FileText
+} from "lucide-react";
 import { motion } from "framer-motion";
-
 import staticArticles from "@/data/articles";
 import { articles as apiArticles } from "@/api/apiClient";
-
-
+import { CONTACT, WHATSAPP_MESSAGES } from "@/config/constants";
 
 export default function Article() {
-
   const { id, lang } = useParams();
-
-  const currentLang = lang || 'ar';
+  const currentLang = lang || "ar";
+  const isRTL = currentLang === "ar" || currentLang.startsWith("ar");
 
   const [article, setArticle] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [id]);
+
+  useEffect(() => {
     const fetchArticle = async () => {
       try {
         setLoading(true);
-        // Try fetching from the database API
         const data = await apiArticles.getById(id);
         setArticle(data);
       } catch (err) {
         console.warn("Failed to load article from API, checking static data:", err);
-        // Fallback to static articles data
-        const found = staticArticles.find(a => a.id === parseInt(id));
+        const found = staticArticles.find((a) => a.id === parseInt(id));
         setArticle(found || null);
       } finally {
         setLoading(false);
@@ -40,421 +48,280 @@ export default function Article() {
     fetchArticle();
   }, [id]);
 
-
-
-  // Function to convert URLs in text to clickable links
-
   const renderContentWithLinks = (text) => {
-
+    if (!text) return null;
     const urlRegex = /(https?:\/\/[^\s]+)/g;
-
     const parts = text.split(urlRegex);
 
-    
-
     return parts.map((part, index) => {
-
       if (part.match(urlRegex)) {
-
         return (
-
           <a
-
             key={index}
-
             href={part}
-
             target="_blank"
-
             rel="noopener noreferrer"
-
-            className="text-accent hover:text-accent/80 underline font-semibold break-all"
-
+            className="text-[#F15F22] hover:underline font-semibold break-all"
           >
-
             {part}
-
           </a>
-
         );
-
       }
-
       return <span key={index}>{part}</span>;
-
     });
-
   };
 
-
+  const whatsappMessage = encodeURIComponent(
+    WHATSAPP_MESSAGES.default || "مرحباً، أود الاستفسار بخصوص مستجدات الهجرة والإقامة في إسبانيا"
+  );
+  const whatsappUrl = `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}?text=${whatsappMessage}`;
 
   if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="w-8 h-8 border-4 border-accent/20 border-t-accent rounded-full animate-spin"></div>
-      </div>
-    );
+    return <div className="min-h-screen bg-[#F8FAFB]" />;
   }
 
   if (!article) {
-
     return (
-
-      <div className="min-h-screen flex items-center justify-center" dir="rtl">
-
-        <div className="text-center">
-
-          <h1 className="text-2xl font-bold text-gray-800 mb-4">المقال غير موجود</h1>
-
-          <Link to={`/${currentLang}`} className="text-accent hover:underline">العودة للرئيسية</Link>
-
+      <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-[#F8FAFB] flex items-center justify-center p-6 text-center">
+        <div className="max-w-md bg-white p-8 rounded-[2px] border border-[#032C48]/10 shadow-sm space-y-4">
+          <FileText className="w-12 h-12 text-[#032C48]/40 mx-auto" />
+          <h2 className="text-xl font-bold text-[#032C48]">
+            {isRTL ? "المقال غير متوفر" : "Article Not Found"}
+          </h2>
+          <p className="text-xs sm:text-sm text-[#032C48]/75 leading-relaxed">
+            {isRTL
+              ? "المقال الذي تبحث عنه قد تم نقله أو تحديثه في قواعد البيانات الرسمية."
+              : "The article you are looking for may have been moved or updated."}
+          </p>
+          <Link
+            to={`/${currentLang}/articles`}
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#032C48] hover:bg-[#F15F22] text-white text-xs font-bold rounded-[2px] transition-colors"
+          >
+            {isRTL ? <ArrowRight className="w-4 h-4" /> : <ArrowLeft className="w-4 h-4" />}
+            <span>{isRTL ? "العودة لقائمة الأخبار" : "Back to News"}</span>
+          </Link>
         </div>
-
       </div>
-
     );
-
   }
 
-
+  const formattedDate = article.created_at
+    ? new Date(article.created_at).toLocaleDateString(isRTL ? "ar-EG" : "en-GB", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      })
+    : "";
 
   return (
-
-    <div dir="rtl" className="min-h-screen bg-gradient-to-b from-secondary/30 to-background">
-      <SEO 
-        fallbackTitle={article ? `${article.title}` : 'CrossWorld'} 
-        fallbackDesc={article ? article.content.substring(0, 155).trim() + "..." : "خدمات الهجرة والإقامة في إسبانيا"} 
+    <div
+      dir={isRTL ? "rtl" : "ltr"}
+      className="min-h-screen bg-[#F8FAFB] text-[#032C48] selection:bg-[#F15F22] selection:text-white"
+    >
+      <SEO
+        fallbackTitle={article ? `${article.title}` : "CrossWorld"}
+        fallbackDesc={article ? article.content.substring(0, 155).trim() + "..." : "خدمات الهجرة والإقامة في إسبانيا"}
       />
 
-      {/* Header */}
+      {/* ─────────────────────────────────────────────────────────────
+          1. Header Section (Navy Brand Background)
+         ───────────────────────────────────────────────────────────── */}
+      <div className="bg-[#032C48] text-white pt-24 sm:pt-28 pb-10 sm:pb-14 relative overflow-hidden">
+        {/* Watermark Stencil */}
+        <div
+          className="absolute -bottom-10 -right-10 rtl:-left-10 rtl:right-auto w-56 h-56 opacity-5 pointer-events-none select-none"
+          aria-hidden="true"
+        >
+          <img src="/images/logostencil.svg" alt="" className="w-full h-full object-contain" />
+        </div>
 
-      <div className="bg-gradient-to-b from-secondary/50 to-transparent pt-32 pb-12">
-
-        <div className="w-full max-w-full sm:max-w-[90%] mx-auto px-4 sm:px-6 lg:px-12">
-
-          <Link to={`/${currentLang}`} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-accent transition mb-8">
-
-            <ArrowRight className="w-4 h-4" />
-
-            العودة للرئيسية
-
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          {/* Back Navigation Link */}
+          <Link
+            to={`/${currentLang}/articles`}
+            className="inline-flex items-center gap-2 text-xs sm:text-sm text-white/80 hover:text-[#F15F22] transition-colors mb-5 font-semibold"
+          >
+            {isRTL ? <ArrowRight className="w-4 h-4" /> : <ArrowLeft className="w-4 h-4" />}
+            <span>{isRTL ? "العودة لجميع المقالات والأخبار" : "Back to All Articles"}</span>
           </Link>
 
-
-
-          <motion.div
-
-            initial={{ opacity: 0, y: 20 }}
-
-            animate={{ opacity: 1, y: 0 }}
-
-            transition={{ duration: 0.5 }}
-
-          >
-
-            <div className="flex items-center gap-3 mb-6">
-
-              <span className="bg-accent text-white text-xs font-bold uppercase px-4 py-2 rounded-full">
-
-                أخبار
-
+          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
+            <div className="flex items-center gap-3 mb-4">
+              <span className="bg-[#F15F22] text-white text-xs font-bold px-3 py-1 rounded-[2px]">
+                {isRTL ? "تقرير قانوني" : "Legal Report"}
               </span>
 
-              <span className="flex items-center gap-2 text-sm text-muted-foreground">
-
-                <Calendar className="w-4 h-4" />
-
-                {new Date(article.created_at).toLocaleDateString('ar', {
-
-                  year: 'numeric',
-
-                  month: 'long',
-
-                  day: 'numeric'
-
-                })}
-
-              </span>
-
+              {formattedDate && (
+                <span className="flex items-center gap-1.5 text-xs text-white/80 font-medium">
+                  <Calendar className="w-3.5 h-3.5 text-[#F15F22]" />
+                  <span>{formattedDate}</span>
+                </span>
+              )}
             </div>
 
-
-
-            <h1 className="font-heading text-2xl sm:text-4xl lg:text-6xl font-bold text-white leading-snug sm:leading-relaxed">
-
+            <h1 className="font-heading text-xl sm:text-3xl lg:text-4xl font-black text-white leading-snug sm:leading-tight max-w-4xl drop-shadow-sm">
               {article.title}
-
             </h1>
-
           </motion.div>
-
         </div>
-
       </div>
 
-
-
-      {/* Featured Image */}
-
+      {/* ─────────────────────────────────────────────────────────────
+          2. Featured Image (if present)
+         ───────────────────────────────────────────────────────────── */}
       {article.image && (
-
-        <div className="w-full max-w-full sm:max-w-[90%] mx-auto px-0 sm:px-6 lg:px-12 mb-10 sm:mb-16">
-
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-20">
           <motion.div
-
-            initial={{ opacity: 0, scale: 0.98 }}
-
+            initial={{ opacity: 0, scale: 0.99 }}
             animate={{ opacity: 1, scale: 1 }}
-
-            transition={{ duration: 0.5, delay: 0.2 }}
-
-            className="aspect-video rounded-none sm:rounded-3xl overflow-hidden shadow-2xl border-b sm:border border-border"
-
+            transition={{ duration: 0.4 }}
+            className="aspect-video max-h-[460px] w-full rounded-[2px] overflow-hidden shadow-md border border-[#032C48]/15 bg-white"
           >
-
-            <img
-
-              src={article.image}
-
-              alt={article.title}
-
-              className="w-full h-full object-cover"
-
-            />
-
+            <img src={article.image} alt={article.title} className="w-full h-full object-cover" />
           </motion.div>
-
         </div>
-
       )}
 
-
-
-      {/* Content */}
-
-      <div className="w-full max-w-full sm:max-w-[90%] mx-auto px-0 sm:px-6 lg:px-12 pb-20">
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-8 lg:gap-12">
-
-          {/* Main Content */}
-
+      {/* ─────────────────────────────────────────────────────────────
+          3. Content & Sticky Sidebar
+         ───────────────────────────────────────────────────────────── */}
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-start">
+          
+          {/* Main Article Body (8 cols) */}
           <motion.article
-
-            initial={{ opacity: 0, y: 15 }}
-
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-
-            transition={{ duration: 0.5, delay: 0.3 }}
-
+            transition={{ duration: 0.4 }}
+            className="lg:col-span-8 space-y-8"
           >
-
-            <div className="bg-card rounded-none sm:rounded-3xl shadow-sm border-y sm:border border-border p-5 sm:p-8 lg:p-12">
-
-              <div className="prose prose-lg max-w-none">
-
-                <div className="text-base lg:text-lg text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-wrap font-sans">
-
-                  {renderContentWithLinks(article.content)}
-
-                </div>
-
+            <div className="bg-white rounded-[2px] shadow-xs border border-[#032C48]/10 p-6 sm:p-9 lg:p-10">
+              <div className="text-sm sm:text-base lg:text-[17px] text-[#032C48]/90 leading-relaxed sm:leading-loose whitespace-pre-wrap font-normal space-y-4">
+                {renderContentWithLinks(article.content)}
               </div>
 
-              
-
-              {/* Step by Step Section */}
-
+              {/* Steps Guide (if present) */}
               {article.steps && article.steps.length > 0 && (
-
-                <div className="mt-12 pt-12 border-t border-border space-y-8" dir="rtl">
-
-                  <h2 className="font-heading text-xl lg:text-2xl font-bold text-white mb-6 border-b-2 border-accent pb-3">
-
-                    دليل الخطوات المصور للحصول على الرقم:
-
+                <div className="mt-10 pt-10 border-t border-[#032C48]/10 space-y-6">
+                  <h2 className="text-lg sm:text-xl font-bold text-[#032C48] pb-2 border-b-2 border-[#F15F22] inline-block">
+                    {isRTL ? "دليل الخطوات التوضيحي:" : "Step-by-Step Guide:"}
                   </h2>
 
-                  <div className="space-y-8">
-
+                  <div className="space-y-5">
                     {article.steps.map((s, index) => (
-
-                      <div key={index} className="bg-background/40 rounded-2xl border border-border/50 p-6 space-y-4">
-
+                      <div
+                        key={index}
+                        className="bg-[#EEF4F8] rounded-[2px] border border-[#032C48]/10 p-5 space-y-3"
+                      >
                         <div className="flex items-center gap-3">
-
-                          <span className="w-8 h-8 rounded-full bg-accent text-white flex items-center justify-center font-bold text-sm">
-
+                          <span className="w-7 h-7 rounded-[2px] bg-[#032C48] text-white flex items-center justify-center font-bold text-xs shrink-0">
                             {s.step}
-
                           </span>
-
-                          <h3 className="font-heading text-base lg:text-lg font-bold text-white">
-
+                          <h3 className="font-bold text-sm sm:text-base text-[#032C48]">
                             {s.title}
-
                           </h3>
-
                         </div>
 
-                        <p className="text-sm text-muted-foreground leading-relaxed">
-
+                        <p className="text-xs sm:text-sm text-[#032C48]/80 leading-relaxed">
                           {s.description}
-
                         </p>
 
                         {s.image && (
-
-                          <div className="rounded-xl overflow-hidden border border-border/50 shadow-md max-w-2xl mx-auto bg-slate-900/50 p-2">
-
+                          <div className="rounded-[2px] overflow-hidden border border-[#032C48]/10 shadow-xs max-w-xl mx-auto bg-white p-2">
                             <img
-
                               src={s.image}
-
                               alt={s.title}
-
-                              className="w-full h-auto object-contain max-h-[500px]"
-
+                              className="w-full h-auto object-contain max-h-[450px]"
                               loading="lazy"
-
                             />
-
                           </div>
-
                         )}
-
                       </div>
-
                     ))}
-
                   </div>
-
                 </div>
-
               )}
-
             </div>
 
+            {/* Back to articles button */}
+            <div className="pt-2 flex justify-start">
+              <Link
+                to={`/${currentLang}/articles`}
+                className="inline-flex items-center gap-2 px-6 py-3 bg-[#032C48] hover:bg-[#F15F22] text-white text-xs sm:text-sm font-bold rounded-[2px] shadow-sm transition-colors"
+              >
+                {isRTL ? <ArrowRight className="w-4 h-4" /> : <ArrowLeft className="w-4 h-4" />}
+                <span>{isRTL ? "العودة لجميع المقالات والأخبار" : "Back to All Articles"}</span>
+              </Link>
+            </div>
           </motion.article>
 
+          {/* Sticky Sidebar (4 cols) */}
+          <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-24 self-start">
+            
+            {/* Consultation Card */}
+            <div className="bg-[#032C48] text-white p-6 sm:p-7 rounded-[2px] shadow-xl relative overflow-hidden">
+              <div className="relative z-10 space-y-3.5">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-bold rounded-[2px] bg-[#F15F22] text-white tracking-wide">
+                  {isRTL ? "تقييم قانوني أولي" : "Free Assessment"}
+                </span>
 
+                <h3 className="text-lg font-bold text-white leading-snug">
+                  {isRTL ? "هل تود معرفة أثر هذه القوانين على ملفك؟" : "How do these regulations affect your case?"}
+                </h3>
 
-          {/* Sidebar */}
+                <p className="text-xs text-white/80 leading-relaxed">
+                  {isRTL
+                    ? "تواصل مع محامينا المتخصصين في مدريد لمراجعة خيارات الإقامة الأكثر ملاءمة لظروفك."
+                    : "Consult with our Madrid-based immigration lawyers to verify your eligibility and requirements."}
+                </p>
 
-          <motion.aside
+                <div className="pt-2 space-y-2.5">
+                  <Link
+                    to={`/${currentLang}/contact`}
+                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-xs sm:text-sm transition-colors rounded-[2px] shadow-md"
+                  >
+                    <span>{isRTL ? "احجز إستشارتك المجانية" : "Book Free Consultation"}</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </Link>
 
-            initial={{ opacity: 0, x: -20 }}
-
-            animate={{ opacity: 1, x: 0 }}
-
-            transition={{ duration: 0.5, delay: 0.4 }}
-
-            className="space-y-5 lg:sticky lg:top-24 self-start hidden lg:block"
-
-          >
-
-            {/* CTA Card - احجز استشارتك */}
-
-            <div className="glass-card rounded-3xl p-8 shadow-2xl relative overflow-hidden border border-accent/20">
-
-              <div className="absolute top-0 right-0 w-32 h-32 bg-accent/20 rounded-full blur-2xl flex-shrink-0 pointer-events-none" />
-
-              <h3 className="font-heading text-base font-bold text-white mb-3 pb-3 border-b border-white/10">احجز استشارتك</h3>
-
-              <p className="text-sm text-white/60 leading-relaxed mb-5">فريقنا جاهز لمراجعة ملفك وتحديد فرص نجاحك مجاناً.</p>
-
-              <Link to={`/${currentLang}/contact`} className="block w-full text-center py-3 bg-accent text-white text-sm font-semibold rounded-xl hover:bg-accent/90 transition mb-2">
-
-                استشارة مجانية ←
-
-              </Link>
-
-              <a href="https://wa.me/34624783598" target="_blank" rel="noopener noreferrer" className="block w-full text-center py-3 bg-white/10 border border-white/20 text-white text-sm font-semibold rounded-xl hover:bg-white/15 transition">
-
-                واتساب مباشر
-
-              </a>
-
-            </div>
-
-
-
-            {/* Contact Card - تواصل معنا */}
-
-            <div className="glass-card rounded-2xl p-6 border border-white/10">
-
-              <h3 className="font-heading text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent">تواصل معنا</h3>
-
-              <div className="space-y-3">
-
-                <div>
-
-                  <div className="text-[9px] font-bold uppercase text-accent mb-1">Whatsapp</div>
-
-                  <div className="text-xs font-semibold text-white text-right" dir="ltr">+34 624 78 35 98</div>
-
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 bg-white/10 hover:bg-white/20 text-white font-semibold text-xs transition-colors rounded-[2px] border border-white/20"
+                  >
+                    <PhoneCall className="w-3.5 h-3.5 text-[#F15F22]" />
+                    <span>{isRTL ? "محادثة عبر واتساب" : "Chat on WhatsApp"}</span>
+                  </a>
                 </div>
-
-                <div>
-
-                  <div className="text-[9px] font-bold uppercase text-accent mb-1">Email</div>
-
-                  <div className="text-[11px] font-semibold text-white text-right break-all" dir="ltr">info@crossworldspain.com</div>
-
-                </div>
-
               </div>
-
             </div>
 
-          </motion.aside>
+            {/* Madrid Office Card */}
+            <div className="bg-white p-5 sm:p-6 rounded-[2px] border border-[#032C48]/10 shadow-xs text-xs space-y-3">
+              <div className="flex items-center gap-2 font-bold text-sm text-[#032C48] pb-2 border-b border-[#032C48]/10">
+                <MapPin className="w-4 h-4 text-[#F15F22]" />
+                <span>{isRTL ? "المقر القانوني في مدريد" : "Madrid Headquarters"}</span>
+              </div>
+              <p className="text-[#032C48]/80 leading-relaxed font-medium">
+                {CONTACT.address}
+              </p>
+              <div className="flex items-center gap-2 text-[#032C48]/80">
+                <Clock className="w-3.5 h-3.5 text-[#F15F22] shrink-0" />
+                <span>{isRTL ? CONTACT.workingHours : CONTACT.workingHoursEn}</span>
+              </div>
+              <div className="flex items-center gap-2 text-[#032C48]/80">
+                <Mail className="w-3.5 h-3.5 text-[#F15F22] shrink-0" />
+                <a href={`mailto:${CONTACT.email}`} className="hover:text-[#F15F22] transition-colors" dir="ltr">
+                  {CONTACT.email}
+                </a>
+              </div>
+            </div>
+
+          </aside>
 
         </div>
-
-
-
-        {/* Back to home */}
-
-        <div className="mt-16 text-center">
-
-          <Link
-
-            to={`/${currentLang}`}
-
-            className="inline-flex items-center gap-2 px-8 py-4 bg-accent text-white font-bold rounded-full hover:bg-accent/90 transition-all shadow-lg hover:shadow-xl"
-
-          >
-
-            <ArrowRight className="w-5 h-5" />
-
-            العودة للرئيسية
-
-          </Link>
-
-        </div>
-
       </div>
-
     </div>
-
   );
-
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

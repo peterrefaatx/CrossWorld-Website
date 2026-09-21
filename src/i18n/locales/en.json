@@ -8,22 +8,22 @@
     "freeConsultation": "Free Consultation"
   },
   "hero": {
-    "title1": "Start Your Journey to",
-    "title2": "Spain Residency Confidently",
+    "title1": "Spain starts with a decision.",
+    "title2": "We manage what comes next.",
     "title3": "",
     "title4": "",
-    "description": "We help professionals and families relocate and settle in Spain legally.",
+    "description": "Comprehensive residency and relocation legal services for Spain, from choosing the right pathway and preparing your file, to approval, visa, and legal formalities.",
     "location": "Madrid, Spain",
     "startJourney": "Start Your Journey",
     "exploreServices": "Explore Our Services",
     "trustedClients": "{{rating}}-star trusted clients"
   },
   "services": {
-    "title": "Comprehensive Solutions for Residency in Spain",
-    "description": "We help you obtain specialized legal consultations and comprehensive support for all types of visas and residencies",
+    "title": "Pathways & Residencies",
+    "description": "At CrossWorld, we dedicate our expertise to offer you the finest residency programs in Spain. We guide you toward achieving the European residency dream through calculated steps and secure options, ensuring a stable future and a fresh start for you and your family in the heart of Europe.",
     "digitalNomad": {
       "title": "Digital Nomad Residence",
-      "description": "For remote workers and freelancers — legal residence in Spain while keeping your clients abroad."
+      "description": "For remote workers and freelancers, legal residence in Spain while keeping your clients abroad."
     },
     "nonLucrativa": {
       "title": "Non-Lucrative Residency",
@@ -31,25 +31,29 @@
     },
     "arraigoSociolaboral": {
       "title": "Arraigo Sociolaboral Residence",
-      "description": "For residents in Spain — regularize legal status through employment contract and social integration."
+      "description": "For residents in Spain, regularize legal status through employment contract and social integration."
     },
     "arraigoSocioformativo": {
       "title": "Arraigo Socioformativo Residence",
-      "description": "Legal residence through official training — opportunity to study and work part-time in Spain."
+      "description": "Legal residence through official training, opportunity to study and work part-time in Spain."
     },
     "arraigoSegunda": {
       "title": "Arraigo Segunda Oportunidad Residence",
-      "description": "Second chance for those who lost their previous residence — multiple pathways to obtain new residence."
+      "description": "Second chance for those who lost their previous residence, multiple pathways to obtain new residence."
     },
     "regularizacion": {
       "title": "Regularización Excepcional Residence",
-      "description": "Limited opportunity to regularize status — simplified conditions and fast processing (if applicable)."
+      "description": "Limited opportunity to regularize status with simplified conditions and fast processing (if applicable)."
+    },
+    "studySpain": {
+      "title": "Study in Spain",
+      "description": "Accredited admission to top Spanish universities, diploma homologation, and a student visa granting up to 30 hours weekly work and post-grad work transition."
     },
     "readMore": "Read More"
   },
   "news": {
     "title": "News & Updates",
-    "description": "Latest legal updates and important information for 2026",
+    "description": "Comprehensive daily coverage of news, legal affairs, and vital information for residents and newcomers to Spain.",
     "exploreAll": "Explore All Articles",
     "searchPlaceholder": "Search articles and updates...",
     "noResults": "No articles found matching your search.",
@@ -88,24 +92,28 @@
     }
   },
   "whyUs": {
-    "title": "A Partner You Can",
-    "titleHighlight": "Trust",
-    "description": "We combine legal expertise with personal follow-up to ensure your file's success and secure your future",
-    "reason1": {
-      "title": "Specialized Legal Support",
-      "description": "Our team specializes in Spanish immigration law and continuously follows all 2026 updates."
+    "badge": "The CrossWorld Standard",
+    "quote": "“Your file is not just paperwork, but the foundation of a new life we build together; we provide total legal clarity and protect every step with complete accountability.”",
+    "signoff": "CrossWorld Team",
+    "footnote1": {
+      "num": "01",
+      "title": "Dedicated Counsel",
+      "desc": "Direct access to your senior legal advisor from day one. Never a call center or intermediary."
     },
-    "reason2": {
-      "title": "Complete File Review",
-      "description": "We review every document before submission to ensure all requirements are met and avoid rejection."
+    "footnote2": {
+      "num": "02",
+      "title": "Radical Honesty",
+      "desc": "Realistic legal feasibility even when uncomfortable. Zero false promises or gambles."
     },
-    "reason3": {
-      "title": "Step-by-Step Follow-up",
-      "description": "From first document to final decision — we keep you constantly informed of every update."
+    "footnote3": {
+      "num": "03",
+      "title": "Family Freedom",
+      "desc": "We don't just file papers; we unlock long-term European mobility and lasting family security."
     },
-    "reason4": {
-      "title": "European Market Expertise",
-      "description": "Based in Madrid, we understand the European market from within — we open the right doors for you."
+    "footnote4": {
+      "num": "04",
+      "title": "Candid Scrutiny",
+      "desc": "We examine both the possibilities and reservations so you decide with absolute clarity."
     }
   },
   "testimonials": {
@@ -244,7 +252,7 @@
     "hero": {
       "stats": {
         "validity": "Residence Validity",
-        "income": "Minimum Annual Income",
+        "income": "Minimum Monthly Income",
         "freedom": "Freedom of Movement",
         "tax": "Fixed Tax"
       },
@@ -820,8 +828,10 @@
     "title": "Arraigo Segunda Oportunidad Residence",
     "hero": {
       "stats": {
-        "validity": "Residence Validity",
-        "requirement": "Basic Requirement",
+        "validity": "Initial Renewable Validity",
+        "requirement": "Proof of Prior Residency",
+        "presence": "2 Years Continuous Presence in Spain",
+        "work": "Direct Work Permit (Self or Employed)",
         "location": "Application Location"
       },
       "year": "year",
@@ -1575,5 +1585,55 @@
       "website": "Visit Our Website"
     },
     "copyright": "© {{year}} CrossWorld Spain Services. All rights reserved."
+  },
+  "about": {
+    "badge": "About CrossWorld",
+    "title": "Your Trusted Bridge to Spain",
+    "storyLead": "We are a specialized company dedicated to facilitating smooth relocation and settlement in Spain, offering an integrated experience combining deep expertise, precision, and personalized service from residency and immigration to real estate and company formation.",
+    "mission": "We believe that a successful relocation does not begin with filing an application, but with a clear plan; and from your first consultation until you are settled in Spain, we are by your side at every step.",
+    "stats": {
+      "years": "3+",
+      "yearsLabel": "Years of Legal Experience",
+      "yearsDesc": "Deep knowledge of Spanish immigration law and procedures",
+      "files": "50+",
+      "filesLabel": "Cases Successfully Managed",
+      "filesDesc": "Meticulous, personalized tracking for every case",
+      "partners": "100%",
+      "partnersLabel": "Accredited Expert Network",
+      "partnersDesc": "Collegiate lawyers, gestores & sworn translators"
+    },
+    "servicesTitle": "Core Areas of Expertise",
+    "servicesSubtitle": "Comprehensive, end-to-end guidance across every stage of your relocation and legal journey in Spain",
+    "services": {
+      "guidance": {
+        "title": "Immigration & Residency Guidance",
+        "desc": "Precise legal counseling and file analysis to help you understand your legal pathways with optimal approval rates."
+      },
+      "property": {
+        "title": "Property Rental & Acquisition",
+        "desc": "Full assistance in finding the right home, negotiating with landlords and agencies, and validating contracts."
+      },
+      "collaboration": {
+        "title": "Lawyers, Gestores & Sworn Translators",
+        "desc": "Connecting you with the right attorney or gestor for your case, handling official sworn translations, and managing filings."
+      },
+      "general": {
+        "title": "Comprehensive Immigrant Services",
+        "desc": "Guidance on company formation, residency applications, status modifications, Spanish citizenship, student visas, and renewals."
+      },
+      "coordination": {
+        "title": "Expert Network Access",
+        "desc": "Direct, streamlined communication with qualified legal practitioners and administrative specialists."
+      },
+      "specialized": {
+        "title": "Tailored End-to-End Solutions",
+        "desc": "Continuous, step-by-step case tracking from initial assessment to card collection and complete settlement in Spain."
+      }
+    },
+    "cta": {
+      "title": "Ready to take your first step?",
+      "desc": "Our legal and advisory team is here to accompany you on your journey to Spain.",
+      "button": "Book a Free Consultation"
+    }
   }
 }

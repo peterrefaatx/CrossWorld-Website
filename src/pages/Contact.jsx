@@ -1,97 +1,131 @@
-import { useState, useEffect, memo, useCallback } from "react";
+import { useState, useEffect, memo, useCallback, useMemo, useRef } from "react";
+import { useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { api } from "@/api/apiClient";
-import ScrollReveal from "../components/ui/ScrollReveal";
-import { Phone, Mail, MapPin, Send, Loader2, CheckCircle, ChevronDown } from "lucide-react";
+import {
+  Phone,
+  Mail,
+  MapPin,
+  Clock,
+  Send,
+  Loader2,
+  CheckCircle,
+  Check,
+  ChevronDown,
+  ArrowUpRight,
+  ShieldCheck,
+  Building2,
+  MessageCircle,
+  HelpCircle,
+} from "lucide-react";
 import { toast } from "sonner";
 import { CONTACT, VALIDATION } from "@/config/constants";
-import { useTranslation } from 'react-i18next';
-
-// Memoized contact info component
-const ContactInfo = memo(() => {
-  const { t, i18n } = useTranslation();
-  const isRTL = i18n.language === 'ar';
-  
-  const contacts = [
-    { icon: Phone, label: t('contact.info.phone'), value: CONTACT.whatsapp, note: t('contact.info.phoneNote') },
-    { icon: Mail, label: t('contact.info.email'), value: CONTACT.email, note: t('contact.info.emailNote') },
-    { icon: MapPin, label: t('contact.info.address'), value: CONTACT.location, note: t('contact.info.addressNote') },
-  ];
-  
-  return (
-  <ScrollReveal>
-    <div className="space-y-8">
-      <div>
-        <h2 className="font-heading text-2xl font-bold text-white mb-6">
-          {t('contact.info.title')}
-        </h2>
-        <div className="space-y-6">
-          {contacts.map((c, i) => (
-            <div key={i} className="flex flex-col gap-2">
-              <div className="flex items-center gap-4">
-                <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center text-accent">
-                  <c.icon className="w-5 h-5" />
-                </div>
-                <div className={`${isRTL ? 'text-right' : 'text-left'} flex-1`}>
-                  <div className="text-sm font-semibold text-white/70 mb-1">
-                    {c.label}
-                  </div>
-                  <div className="text-base font-bold text-white mb-1" dir="ltr">
-                    {c.value}
-                  </div>
-                  <div className="text-sm text-white/60">
-                    {c.note}
-                  </div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="pt-8 border-t border-white/10">
-        <h3 className="font-heading text-lg font-bold text-white mb-4">
-          {t('contact.hours.title')}
-        </h3>
-        <div className="space-y-2 text-sm">
-          <div className="flex justify-between">
-            <span className="text-white/70">{t('contact.hours.weekdays')}</span>
-            <span className="font-semibold text-white">{t('contact.hours.weekdaysTime')}</span>
-          </div>
-          <div className="flex justify-between">
-            <span className="text-white/70">{t('contact.hours.weekend')}</span>
-            <span className="font-semibold text-white">{t('contact.hours.weekendTime')}</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </ScrollReveal>
-);
-});
-
-ContactInfo.displayName = 'ContactInfo';
-
+import { useTranslation } from "react-i18next";
 import SEO from "../components/SEO";
 
 function Contact() {
   const { t, i18n } = useTranslation();
-  const isRTL = i18n.language === 'ar';
-  const [form, setForm] = useState({ name: "", phone: "", email: "", service: "", message: "" });
+  const currentLang = i18n.language || "ar";
+  const isRTL = currentLang === "ar" || currentLang.startsWith("ar");
+
+  const [searchParams] = useSearchParams();
+  const initialService = searchParams.get("service") || "";
+
+  const [form, setForm] = useState({
+    service: initialService,
+    currentJob: "",
+    salary3000: "",
+    hasSchengen: "",
+    hasCommercialRegister: "",
+    hasDegreeOrExperience: "",
+    name: "",
+    phone: "",
+    email: "",
+    message: "",
+  });
+
+  // Pre-select service from URL query params if changed
+  useEffect(() => {
+    const s = searchParams.get("service");
+    if (s) {
+      setForm((prev) => ({ ...prev, service: s }));
+    }
+  }, [searchParams]);
+
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
   const [errors, setErrors] = useState({});
   const [serviceDropdownOpen, setServiceDropdownOpen] = useState(false);
-  
-  const serviceOptions = [
-    { value: "", label: t('contact.form.selectService'), disabled: true },
-    { value: "digital-nomad", label: t('services.digitalNomad.title'), desc: t('services.digitalNomad.description') },
-    { value: "non-lucrativa", label: t('services.nonLucrativa.title'), desc: t('services.nonLucrativa.description') },
-    { value: "arraigo-sociolaboral", label: t('services.arraigoSociolaboral.title'), desc: t('services.arraigoSociolaboral.description') },
-    { value: "arraigo-socioformativo", label: t('services.arraigoSocioformativo.title'), desc: t('services.arraigoSocioformativo.description') },
-    { value: "arraigo-segunda", label: t('services.arraigoSegunda.title'), desc: t('services.arraigoSegunda.description') },
-    { value: "regularizacion", label: t('services.regularizacion.title'), desc: t('services.regularizacion.description') },
-    { value: "general", label: isRTL ? "استشارة عامة" : "General Consultation", desc: isRTL ? "استشارة شاملة حول خيارات الإقامة" : "Comprehensive consultation on residency options" },
-  ];
+  const dropdownRef = useRef(null);
+
+  const serviceOptions = useMemo(
+    () => [
+      {
+        value: "digital-nomad",
+        label: t("services.digitalNomad.title", "إقامة الرحل الرقميين"),
+        desc: t(
+          "services.digitalNomad.description",
+          "للعمل عن بُعد لصالح شركات أو عملاء خارج إسبانيا."
+        ),
+      },
+      {
+        value: "non-lucrativa",
+        label: t("services.nonLucrativa.title", "الإقامة غير الربحية"),
+        desc: t(
+          "services.nonLucrativa.description",
+          "للعيش في إسبانيا بالاعتماد على الملاءة المالية."
+        ),
+      },
+      {
+        value: "arraigo-sociolaboral",
+        label: t("services.arraigoSociolaboral.title", "Arraigo Sociolaboral"),
+        desc: t(
+          "services.arraigoSociolaboral.description",
+          "تسوية الوضع القانوني بعقد عمل وسنتين إقامة."
+        ),
+      },
+      {
+        value: "arraigo-socioformativo",
+        label: t("services.arraigoSocioformativo.title", "Arraigo Socioformativo"),
+        desc: t(
+          "services.arraigoSocioformativo.description",
+          "تصريح إقامة عبر التدريب والتأهيل المهني المعتمد."
+        ),
+      },
+      {
+        value: "study",
+        label: t("services.studySpain.title", "الدراسة وتأشيرة الطالب"),
+        desc: t(
+          "services.studySpain.description",
+          "للدراسة في الجامعات والمعاهد الإسبانية مع تصريح عمل حتى ٣٠ ساعة."
+        ),
+      },
+      {
+        value: "arraigo-segunda",
+        label: t("services.arraigoSegunda.title", "Arraigo Segunda Oportunidad"),
+        desc: t(
+          "services.arraigoSegunda.description",
+          "استعادة تصريح الإقامة والعمل لمن فقدوا وضعهم النظامي."
+        ),
+      },
+      {
+        value: "regularizacion",
+        label: t("services.regularizacion.title", "التسوية الاستثنائية"),
+        desc: t(
+          "services.regularizacion.description",
+          "برنامج معالجة وتسوية الأوضاع القانونية للمقيمين."
+        ),
+      },
+      {
+        value: "general",
+        label: isRTL ? "إستشارة قانونية عامة" : "General Legal Consultation",
+        desc: isRTL
+          ? "تقييم شامل لملفك وتحديد أفضل مسار قانوني يناسبك."
+          : "Comprehensive profile assessment to determine your best legal path.",
+      },
+    ],
+    [t, isRTL]
+  );
 
   const validateEmail = useCallback((email) => {
     return VALIDATION.email.pattern.test(email);
@@ -104,351 +138,872 @@ function Contact() {
 
   const validateForm = useCallback(() => {
     const newErrors = {};
-    
+
+    if (!form.service) {
+      newErrors.service = isRTL
+        ? "يرجى اختيار نوع الخدمة المطلوبة أولاً"
+        : "Please select the service you are requesting";
+    }
+
+    if (form.service === "digital-nomad") {
+      if (!form.currentJob || !form.currentJob.trim()) {
+        newErrors.currentJob = isRTL
+          ? "يرجى تحديد عملك الحالي"
+          : "Please specify your current occupation";
+      }
+      if (!form.salary3000) {
+        newErrors.salary3000 = isRTL
+          ? "يرجى تحديد إجابة"
+          : "Please select an answer";
+      }
+      if (!form.hasSchengen) {
+        newErrors.hasSchengen = isRTL
+          ? "يرجى تحديد إجابة"
+          : "Please select an answer";
+      }
+      if (!form.hasCommercialRegister) {
+        newErrors.hasCommercialRegister = isRTL
+          ? "يرجى تحديد إجابة"
+          : "Please select an answer";
+      }
+      if (!form.hasDegreeOrExperience) {
+        newErrors.hasDegreeOrExperience = isRTL
+          ? "يرجى تحديد إجابة"
+          : "Please select an answer";
+      }
+    } else {
+      if (!form.message || form.message.trim().length < VALIDATION.message.minLength) {
+        newErrors.message = t("contact.form.errors.messageShort", "التفاصيل قصيرة جداً، نرجو التوضيح أكثر");
+      }
+    }
+
     if (!form.name || form.name.trim().length < VALIDATION.name.minLength) {
-      newErrors.name = t('contact.form.errors.nameShort');
+      newErrors.name = t("contact.form.errors.nameShort", "يرجى إدخال حرفين على الأقل");
     }
-    
+
     if (!form.email || !validateEmail(form.email)) {
-      newErrors.email = t('contact.form.errors.emailInvalid');
+      newErrors.email = t("contact.form.errors.emailInvalid", "صيغة البريد الإلكتروني غير صحيحة");
     }
-    
+
     if (form.phone && !validatePhone(form.phone)) {
-      newErrors.phone = t('contact.form.errors.phoneInvalid');
+      newErrors.phone = t("contact.form.errors.phoneInvalid", "رقم الهاتف غير صحيح");
     }
-    
-    if (!form.message || form.message.trim().length < VALIDATION.message.minLength) {
-      newErrors.message = t('contact.form.errors.messageShort');
-    }
-    
+
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
-  }, [form, validateEmail, validatePhone, t]);
+  }, [form, validateEmail, validatePhone, isRTL, t]);
 
-  const handleSubmit = useCallback(async (e) => {
-    e.preventDefault();
-    if (!validateForm()) {
-      toast.error(t('contact.form.toast.validation'));
-      return;
-    }
-    
-    setLoading(true);
-    try {
-      // Convert service value to label for submission
-      const serviceLabel = form.service ? serviceOptions.find(opt => opt.value === form.service)?.label : "";
-      const submissionData = { ...form, service: serviceLabel };
-      
-      await api.submissions.create(submissionData);
-      setSent(true);
-      toast.success(t('contact.form.toast.success'));
-      setForm({ name: "", phone: "", email: "", service: "", message: "" });
-      setErrors({});
-      setTimeout(() => setSent(false), 5000);
-    } catch (error) {
-      toast.error(t('contact.form.toast.error'));
-    }
-    setLoading(false);
-  }, [form, validateForm, serviceOptions, t]);
+  const handleSubmit = useCallback(
+    async (e) => {
+      e.preventDefault();
+      if (!validateForm()) {
+        toast.error(t("contact.form.toast.validation", "يرجى مراجعة الحقول المطلوبة"));
+        return;
+      }
+
+      setLoading(true);
+      try {
+        const serviceLabel = form.service
+          ? serviceOptions.find((opt) => opt.value === form.service)?.label
+          : "";
+
+        let compiledMessage = form.message || "";
+        if (form.service === "digital-nomad") {
+          const salaryText =
+            form.salary3000 === "yes"
+              ? (isRTL ? "نعم (3,000 يورو أو أكثر شهرياً)" : "Yes (€3,000 or more/month)")
+              : (isRTL ? "لا (أقل من 3,000 يورو شهرياً)" : "No (Less than €3,000/month)");
+
+          const schengenText =
+            form.hasSchengen === "yes"
+              ? (isRTL ? "نعم" : "Yes")
+              : form.hasSchengen === "no"
+              ? (isRTL ? "لا" : "No")
+              : (isRTL ? "لا، ولكن يمكنني استخراجها بسهولة" : "No, but I can easily get it");
+
+          const regText =
+            form.hasCommercialRegister === "yes"
+              ? (isRTL ? "نعم" : "Yes")
+              : form.hasCommercialRegister === "no"
+              ? (isRTL ? "لا" : "No")
+              : (isRTL ? "لا، ولكن يمكنني استخراجه" : "No, but I can get it");
+
+          const degText =
+            form.hasDegreeOrExperience === "yes"
+              ? (isRTL ? "نعم" : "Yes")
+              : form.hasDegreeOrExperience === "no"
+              ? (isRTL ? "لا" : "No")
+              : (isRTL ? "لا، ولكن يمكنني استخراجها" : "No, but I can get it");
+
+          const parts = [
+            `• العمل الحالي: ${form.currentJob}`,
+            `• الراتب الحالي 3000 يورو أو أكثر: ${salaryText}`,
+            `• تأشيرة شنجن سارية: ${schengenText}`,
+            `• سجل تجاري فردي أو تسجيل نقابة: ${regText}`,
+            `• شهادة جامعية أو خبرة 5 سنوات من العمل الحالي: ${degText}`,
+          ];
+          if (form.message && form.message.trim()) {
+            parts.push(`• ملاحظات إضافية: ${form.message.trim()}`);
+          }
+          compiledMessage = parts.join("\n");
+        }
+
+        const submissionData = {
+          ...form,
+          service: serviceLabel,
+          serviceKey: form.service,
+          message: compiledMessage,
+          digitalNomadDetails: form.service === "digital-nomad" ? {
+            currentJob: form.currentJob,
+            salary3000: form.salary3000 === "yes" ? (isRTL ? "نعم (3000€+)" : "Yes (€3,000+)") : (isRTL ? "لا" : "No"),
+            hasSchengen: form.hasSchengen === "yes" ? (isRTL ? "نعم" : "Yes") : form.hasSchengen === "no" ? (isRTL ? "لا" : "No") : (isRTL ? "يمكن استخراجها بسهولة" : "Can easily obtain"),
+            hasCommercialRegister: form.hasCommercialRegister === "yes" ? (isRTL ? "نعم" : "Yes") : form.hasCommercialRegister === "no" ? (isRTL ? "لا" : "No") : (isRTL ? "يمكن استخراجه" : "Can obtain"),
+            hasDegreeOrExperience: form.hasDegreeOrExperience === "yes" ? (isRTL ? "نعم" : "Yes") : form.hasDegreeOrExperience === "no" ? (isRTL ? "لا" : "No") : (isRTL ? "يمكن استخراجها" : "Can obtain"),
+            notes: form.message?.trim() || ""
+          } : null,
+          created_at: new Date().toISOString(),
+          created_date: new Date().toISOString(),
+        };
+
+        await api.submissions.create(submissionData);
+        setSent(true);
+        toast.success(t("contact.form.toast.success", "تم إرسال رسالتك بنجاح"));
+        setForm({
+          service: "",
+          currentJob: "",
+          salary3000: "",
+          hasSchengen: "",
+          hasCommercialRegister: "",
+          hasDegreeOrExperience: "",
+          name: "",
+          phone: "",
+          email: "",
+          message: "",
+        });
+        setErrors({});
+        setTimeout(() => setSent(false), 5000);
+      } catch (error) {
+        toast.error(t("contact.form.toast.error", "عذراً، حدث خطأ. يرجى المحاولة لاحقاً"));
+      }
+      setLoading(false);
+    },
+    [form, validateForm, serviceOptions, isRTL, t]
+  );
 
   const handleFieldChange = useCallback((field, value) => {
-    setForm(prev => ({ ...prev, [field]: value }));
-    if (errors[field]) {
-      setErrors(prev => ({ ...prev, [field]: '' }));
-    }
-  }, [errors]);
+    setForm((prev) => ({ ...prev, [field]: value }));
+    setErrors((prev) => {
+      if (prev[field]) {
+        const copy = { ...prev };
+        delete copy[field];
+        return copy;
+      }
+      return prev;
+    });
+  }, []);
 
   // Close dropdown when clicking outside
-  const handleClickOutside = useCallback((e) => {
-    if (serviceDropdownOpen && !e.target.closest('.service-dropdown')) {
-      setServiceDropdownOpen(false);
-    }
+  useEffect(() => {
+    if (!serviceDropdownOpen) return;
+    const handleClickOutside = (e) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setServiceDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [serviceDropdownOpen]);
 
-  // Add event listener for click outside
-  useEffect(() => {
-    if (serviceDropdownOpen) {
-      document.addEventListener('mousedown', handleClickOutside);
-      return () => document.removeEventListener('mousedown', handleClickOutside);
-    }
-  }, [serviceDropdownOpen, handleClickOutside]);
+  const whatsappUrl = `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(
+    isRTL ? "مرحباً، أود الاستفسار عن خدمات الإقامة في إسبانيا" : "Hello, I would like to inquire about Spanish residency services"
+  )}`;
 
   return (
-    <div dir={isRTL ? "rtl" : "ltr"} className="bg-background">
+    <div
+      dir={isRTL ? "rtl" : "ltr"}
+      className={`bg-[#F8FAFB] text-[#032C48] min-h-screen ${
+        isRTL ? "font-baloo" : "font-roboto"
+      }`}
+    >
       <SEO titleKey="seo.contact.title" descriptionKey="seo.contact.desc" />
-      {/* Hero */}
-      <section className="relative pt-32 pb-32 lg:pt-48 lg:pb-40 overflow-hidden bg-background h-screen flex items-center">
-        {/* Background Image with Overlay */}
-        <div className="absolute inset-0 z-0">
-          {/* Solid color placeholder */}
-          <div className="absolute inset-0 bg-[#0a1929]" />
-          
-          {/* Actual image */}
+
+      {/* ─────────────────────────────────────────────────────────────
+          1. Hero Section with Asymmetric Madrid Executive Background
+         ───────────────────────────────────────────────────────────── */}
+      <section className="relative pt-20 sm:pt-22 lg:pt-24 pb-5 sm:pb-6 lg:pb-7 min-h-[220px] sm:min-h-[250px] lg:min-h-[270px] flex items-end overflow-hidden">
+        {/* Asymmetric Photograph (Office on one side, open negative space on the other) */}
+        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
           <img
-            src="/images/Professional_diverse_workers_202604220537.jpeg"
-            alt="Contact CrossWorld"
-            className="absolute inset-0 w-full h-full object-cover"
-            loading="eager"
-            decoding="async"
+            src="/images/contact-hero-asymmetric.jpg"
+            alt=""
+            className="w-full h-full object-cover object-[center_50%] rtl:scale-x-100 ltr:-scale-x-100 transition-transform duration-200"
           />
-          
-          {/* Gradient overlay matching next section: 100% opacity for bottom 20%, fading to 50% at top */}
-          <div className="absolute inset-0 bg-gradient-to-t from-background from-0% via-background via-20% to-background/50 to-100%" />
+          {/* Directional contrast gradient: darker on text side, clear on photo side */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/25" />
+          <div className="absolute inset-0 rtl:bg-gradient-to-l rtl:from-black/80 rtl:via-black/45 rtl:to-transparent ltr:bg-gradient-to-r ltr:from-black/80 ltr:via-black/45 ltr:to-transparent" />
         </div>
-        
-        <div className="absolute left-[-10%] top-[20%] w-[500px] h-[500px] bg-accent/5 rounded-full blur-[120px] pointer-events-none" />
-        <div className="absolute right-[-10%] bottom-[-10%] w-[300px] h-[300px] bg-white/5 rounded-full blur-[100px] pointer-events-none" />
-        
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10 w-full flex flex-col items-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="max-w-4xl text-center"
-          >
-            <motion.h1 
-              className="font-heading text-6xl lg:text-7xl xl:text-8xl font-extrabold text-white leading-[1.1] mb-8 drop-shadow-lg"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
+
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="max-w-4xl text-right rtl:text-right ltr:text-left rtl:mr-0 rtl:ml-auto ltr:ml-0 ltr:mr-auto">
+            {/* Main Headline with Cairo */}
+            <h1
+              className={`text-2xl sm:text-3xl lg:text-4xl xl:text-[42px] font-black tracking-tight text-white leading-snug sm:leading-tight mb-2.5 sm:mb-3.5 drop-shadow-md ${
+                isRTL ? "font-cairo" : "font-roboto"
+              }`}
             >
-              {t('contact.title')}
-            </motion.h1>
-            <motion.p 
-              className="text-xl lg:text-2xl text-white/80 max-w-3xl mx-auto leading-relaxed font-light"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-            >
-              {t('contact.subtitle')}
-            </motion.p>
-          </motion.div>
+              {isRTL ? "تواصل معنا" : "Contact Us"}
+            </h1>
+
+            {/* Editorial Subtitle */}
+            <p className="text-sm sm:text-base lg:text-[17px] text-white/95 leading-relaxed font-normal max-w-3xl drop-shadow-xs">
+              {isRTL
+                ? "استشارات قانونية مباشرة وفحص رسمي لملفات الإقامة والتأشيرات من مقرنا في مدريد؛ خطوتك الأولى والموثوقة نحو الاستقرار القانوني في إسبانيا."
+                : "Direct legal consultation and official file evaluation directly from our Madrid headquarters. Your official, reliable gateway to legal residency in Spain."}
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* Main Content */}
-      <section className="py-24 lg:py-32 bg-gradient-to-b from-background via-card/50 to-card relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-16">
+      {/* ─────────────────────────────────────────────────────────────
+          Decorative Section (Same color as bullets section: #E6EFF6)
+         ───────────────────────────────────────────────────────────── */}
+      <section
+        aria-hidden="true"
+        className="w-full h-8 sm:h-10 lg:h-12 bg-[#E6EFF6] border-t border-[#032C48]/10 relative z-20"
+      />
+
+      {/* ─────────────────────────────────────────────────────────────
+          2. Main Content: Booking Form & Corporate Office Details
+         ───────────────────────────────────────────────────────────── */}
+      <section className="py-12 sm:py-16 lg:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             
-            {/* Contact Info - Mobile First (shows above form on mobile) */}
-            <div className="lg:col-span-2 lg:order-2">
-              <ContactInfo />
-            </div>
-
-            {/* Form - Desktop First (shows after contact info on mobile) */}
-            <div className="lg:col-span-3 lg:order-1">
-              <ScrollReveal delay={0.2}>
-                <div className="glass-card rounded-2xl border border-white/10 p-8 lg:p-10">
-                  <h2 className="font-heading text-2xl font-bold text-white mb-2">
-                    {t('contact.form.title')}
+            {/* Main Column: Consultation Form (7 cols on lg) */}
+            <div className="lg:col-span-7">
+              <div className="bg-white p-6 sm:p-8 lg:p-10 rounded-[2px] border border-[#032C48]/10 shadow-xs">
+                
+                {/* Header Tag & Title */}
+                <div className="mb-8">
+                  <div className="flex items-center gap-2 mb-2.5">
+                    <span className="w-2.5 h-2.5 rounded-[2px] bg-[#F15F22]" />
+                    <span className="text-xs font-bold text-[#F15F22] tracking-wider uppercase">
+                      {isRTL ? "استشارة رسمية مباشرة" : "Official Direct Consultation"}
+                    </span>
+                  </div>
+                  <h2
+                    className={`text-2xl sm:text-3xl font-black text-[#032C48] leading-tight mb-2 ${
+                      isRTL ? "font-cairo" : "font-roboto"
+                    }`}
+                  >
+                    {t("contact.form.title", "احجز إستشارتك المجانية")}
                   </h2>
-                  <p className="text-white/70 mb-8">
-                    {t('contact.form.subtitle')}
+                  <p className="text-sm sm:text-base text-[#032C48]/70 leading-relaxed font-normal">
+                    {t(
+                      "contact.form.subtitle",
+                      "املأ النموذج وسيقوم محامونا بدراسة ملفك والتواصل معك خلال ٢٤ ساعة عمل."
+                    )}
                   </p>
+                </div>
 
-                  <form onSubmit={handleSubmit} className="space-y-6">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {/* Form Elements */}
+                <form onSubmit={handleSubmit} className="space-y-7 sm:space-y-8 contact-form-light" noValidate>
+                  
+                  {/* 1. Service Selection (First field as requested) */}
+                  <div className="relative" ref={dropdownRef}>
+                    <label
+                      htmlFor="service"
+                      className="block text-xs sm:text-sm font-bold text-[#032C48] mb-2"
+                    >
+                      {t("contact.form.service", "نوع الخدمة أو الإقامة المطلوبة")}{" "}
+                      <span className="text-[#F15F22]">*</span>
+                    </label>
+                    <button
+                      type="button"
+                      id="service"
+                      onClick={() => setServiceDropdownOpen((prev) => !prev)}
+                      style={{ backgroundColor: "#ffffff", color: "#032C48" }}
+                      className={`w-full h-12 px-4 text-sm rounded-[2px] !bg-white !text-[#032C48] border transition-colors flex items-center justify-between outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 text-left rtl:text-right cursor-pointer ${
+                        errors.service
+                          ? "!border-red-500 !bg-red-50/20"
+                          : "!border-[#032C48]/15 hover:!border-[#032C48]/30"
+                      }`}
+                    >
+                      <span className={form.service ? "font-bold text-[#032C48]" : "text-[#032C48]/45"}>
+                        {form.service
+                          ? serviceOptions.find((opt) => opt.value === form.service)?.label
+                          : (isRTL ? "اختر نوع الخدمة التي تطلبها..." : "Select the service you need...")}
+                      </span>
+                      <ChevronDown
+                        className={`w-4 h-4 text-[#032C48]/60 transition-transform duration-200 ${
+                          serviceDropdownOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+
+                    {errors.service && (
+                      <p className="text-xs text-red-600 mt-1 font-medium">{errors.service}</p>
+                    )}
+
+                    <AnimatePresence>
+                      {serviceDropdownOpen && (
+                        <motion.div
+                          initial={{ opacity: 0, y: 4 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: 4 }}
+                          transition={{ duration: 0.15 }}
+                          style={{ backgroundColor: "#ffffff" }}
+                          className="absolute top-full inset-x-0 mt-1.5 !bg-white rounded-[2px] border !border-[#032C48]/15 shadow-xl z-50 overflow-hidden"
+                        >
+                          <div className="max-h-60 overflow-y-auto divide-y divide-[#032C48]/5">
+                            {serviceOptions.map((opt) => (
+                              <button
+                                key={opt.value}
+                                type="button"
+                                onClick={() => {
+                                  handleFieldChange("service", opt.value);
+                                  setServiceDropdownOpen(false);
+                                }}
+                                className={`w-full px-4 py-2.5 text-right rtl:text-right ltr:text-left transition-colors flex flex-col cursor-pointer ${
+                                  form.service === opt.value
+                                    ? "!bg-[#EEF4F8] !text-[#032C48] font-bold"
+                                    : "hover:!bg-[#F8FAFB] !text-[#032C48]"
+                                }`}
+                              >
+                                <span className="text-xs sm:text-sm font-bold">{opt.label}</span>
+                                {opt.desc && (
+                                  <span className="text-[11px] text-[#032C48]/60 mt-0.5 line-clamp-1">
+                                    {opt.desc}
+                                  </span>
+                                )}
+                              </button>
+                            ))}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+
+                  {/* 2. Tailored Questions or General Inquiry */}
+                  {form.service === "digital-nomad" ? (
+                    <motion.div
+                      key="digital-nomad-fields"
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.2 }}
+                      className="p-5 sm:p-7 rounded-[2px] bg-[#EEF4F8]/60 border border-[#032C48]/10 space-y-6 sm:space-y-7"
+                    >
+                      <div className="pb-3 border-b border-[#032C48]/10">
+                        <h3 className="text-xs sm:text-sm font-bold text-[#032C48]">
+                          {isRTL
+                            ? "أسئلة تقييم أهلية إقامة العمل عن بُعد (Digital Nomad)"
+                            : "Digital Nomad Eligibility Questions"}
+                        </h3>
+                      </div>
+
+                      {/* Question 1: ما هو عملك الحالي؟ */}
                       <div>
-                        <label htmlFor="name" className="block text-sm font-semibold text-white mb-2">
-                          {t('contact.form.name')} {t('contact.form.required')}
+                        <label
+                          htmlFor="currentJob"
+                          className="block text-xs sm:text-sm font-bold text-[#032C48] mb-2"
+                        >
+                          {isRTL ? "ما هو عملك الحالي؟" : "What is your current occupation?"}{" "}
+                          <span className="text-[#F15F22]">*</span>
+                        </label>
+                        <input
+                          id="currentJob"
+                          type="text"
+                          value={form.currentJob}
+                          onChange={(e) => handleFieldChange("currentJob", e.target.value)}
+                          placeholder={
+                            isRTL
+                              ? "مثال: مبرمج حر، مصمم جرافيك، مدير تسويق، رائد أعمال..."
+                              : "e.g. Software Engineer, Graphic Designer, Marketing Manager..."
+                          }
+                          dir={isRTL ? "rtl" : "ltr"}
+                          style={{ backgroundColor: "#ffffff", color: "#032C48" }}
+                          className={`w-full h-12 px-4 text-sm rounded-[2px] !bg-white !text-[#032C48] border transition-colors outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 ${
+                            errors.currentJob ? "!border-red-500 !bg-red-50/20" : "!border-[#032C48]/15"
+                          }`}
+                        />
+                        {errors.currentJob && (
+                          <p className="text-xs text-red-600 mt-1.5 font-medium">{errors.currentJob}</p>
+                        )}
+                      </div>
+
+                      {/* Question 2 (NEW): هل راتبك الحالي 3000 يورو او اكثر؟ */}
+                      <div>
+                        <label className="block text-xs sm:text-sm font-bold text-[#032C48] mb-2.5">
+                          {isRTL
+                            ? "هل راتبك الحالي 3000 يورو او اكثر؟"
+                            : "Is your current monthly income €3,000 or more?"}{" "}
+                          <span className="text-[#F15F22]">*</span>
+                        </label>
+                        <div className="flex flex-wrap items-center gap-7 sm:gap-10 pt-1">
+                          {[
+                            { value: "yes", label: isRTL ? "نعم" : "Yes" },
+                            { value: "no", label: isRTL ? "لا" : "No" },
+                          ].map((opt) => {
+                            const isSelected = form.salary3000 === opt.value;
+                            return (
+                              <button
+                                key={opt.value}
+                                type="button"
+                                onClick={() => handleFieldChange("salary3000", opt.value)}
+                                className="inline-flex items-center gap-2.5 cursor-pointer py-1 select-none group text-left rtl:text-right"
+                              >
+                                <span
+                                  className={`w-5 h-5 rounded-[3px] border flex items-center justify-center shrink-0 transition-all ${
+                                    isSelected
+                                      ? "!bg-[#032C48] !border-[#032C48] text-white shadow-xs"
+                                      : "!bg-white !border-[#032C48]/30 group-hover:!border-[#032C48]"
+                                  }`}
+                                >
+                                  {isSelected && <Check className="w-3.5 h-3.5 stroke-[3] text-white" />}
+                                </span>
+                                <span
+                                  className={`text-xs sm:text-sm transition-colors ${
+                                    isSelected ? "font-bold text-[#032C48]" : "font-normal text-[#032C48]/85 group-hover:text-[#032C48]"
+                                  }`}
+                                >
+                                  {opt.label}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                        {errors.salary3000 && (
+                          <p className="text-xs text-red-600 mt-1.5 font-medium">{errors.salary3000}</p>
+                        )}
+                      </div>
+
+                      {/* Question 3: هل لديك تأشيرة شنجن سارية؟ */}
+                      <div>
+                        <label className="block text-xs sm:text-sm font-bold text-[#032C48] mb-2.5">
+                          {isRTL ? "هل لديك تأشيرة شنجن سارية؟" : "Do you have a valid Schengen visa?"}{" "}
+                          <span className="text-[#F15F22]">*</span>
+                        </label>
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-1">
+                          {[
+                            { value: "yes", label: isRTL ? "نعم" : "Yes" },
+                            { value: "no", label: isRTL ? "لا" : "No" },
+                            {
+                              value: "no-can-get",
+                              label: isRTL ? "لا، ولكن يمكنني استخراجها بسهولة" : "No, but I can easily get it",
+                            },
+                          ].map((opt) => {
+                            const isSelected = form.hasSchengen === opt.value;
+                            return (
+                              <button
+                                key={opt.value}
+                                type="button"
+                                onClick={() => handleFieldChange("hasSchengen", opt.value)}
+                                className="inline-flex items-center gap-2.5 cursor-pointer py-1 select-none group text-left rtl:text-right"
+                              >
+                                <span
+                                  className={`w-5 h-5 rounded-[3px] border flex items-center justify-center shrink-0 transition-all ${
+                                    isSelected
+                                      ? "!bg-[#032C48] !border-[#032C48] text-white shadow-xs"
+                                      : "!bg-white !border-[#032C48]/30 group-hover:!border-[#032C48]"
+                                  }`}
+                                >
+                                  {isSelected && <Check className="w-3.5 h-3.5 stroke-[3] text-white" />}
+                                </span>
+                                <span
+                                  className={`text-xs sm:text-sm leading-snug transition-colors ${
+                                    isSelected ? "font-bold text-[#032C48]" : "font-normal text-[#032C48]/85 group-hover:text-[#032C48]"
+                                  }`}
+                                >
+                                  {opt.label}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                        {errors.hasSchengen && (
+                          <p className="text-xs text-red-600 mt-1.5 font-medium">{errors.hasSchengen}</p>
+                        )}
+                      </div>
+
+                      {/* Question 4: هل لديك سجل تجاري فردي او تسجيل نقابة؟ */}
+                      <div>
+                        <label className="block text-xs sm:text-sm font-bold text-[#032C48] mb-2.5">
+                          {isRTL
+                            ? "هل لديك سجل تجاري فردي او تسجيل نقابة؟"
+                            : "Do you have an individual commercial registry or syndicate registration?"}{" "}
+                          <span className="text-[#F15F22]">*</span>
+                        </label>
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-1">
+                          {[
+                            { value: "yes", label: isRTL ? "نعم" : "Yes" },
+                            { value: "no", label: isRTL ? "لا" : "No" },
+                            {
+                              value: "no-can-get",
+                              label: isRTL ? "لا، ولكن يمكنني استخراجه" : "No, but I can get it",
+                            },
+                          ].map((opt) => {
+                            const isSelected = form.hasCommercialRegister === opt.value;
+                            return (
+                              <button
+                                key={opt.value}
+                                type="button"
+                                onClick={() => handleFieldChange("hasCommercialRegister", opt.value)}
+                                className="inline-flex items-center gap-2.5 cursor-pointer py-1 select-none group text-left rtl:text-right"
+                              >
+                                <span
+                                  className={`w-5 h-5 rounded-[3px] border flex items-center justify-center shrink-0 transition-all ${
+                                    isSelected
+                                      ? "!bg-[#032C48] !border-[#032C48] text-white shadow-xs"
+                                      : "!bg-white !border-[#032C48]/30 group-hover:!border-[#032C48]"
+                                  }`}
+                                >
+                                  {isSelected && <Check className="w-3.5 h-3.5 stroke-[3] text-white" />}
+                                </span>
+                                <span
+                                  className={`text-xs sm:text-sm leading-snug transition-colors ${
+                                    isSelected ? "font-bold text-[#032C48]" : "font-normal text-[#032C48]/85 group-hover:text-[#032C48]"
+                                  }`}
+                                >
+                                  {opt.label}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                        {errors.hasCommercialRegister && (
+                          <p className="text-xs text-red-600 mt-1.5 font-medium">{errors.hasCommercialRegister}</p>
+                        )}
+                      </div>
+
+                      {/* Question 5: هل لديك شهادة جامعية؟ او شهادة خبرة 5 سنوات من عملك الحالي؟ */}
+                      <div>
+                        <label className="block text-xs sm:text-sm font-bold text-[#032C48] mb-2.5">
+                          {isRTL
+                            ? "هل لديك شهادة جامعية؟ او شهادة خبرة 5 سنوات من عملك الحالي؟"
+                            : "Do you have a university degree or 5 years experience certificate from your current job?"}{" "}
+                          <span className="text-[#F15F22]">*</span>
+                        </label>
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-1">
+                          {[
+                            { value: "yes", label: isRTL ? "نعم" : "Yes" },
+                            { value: "no", label: isRTL ? "لا" : "No" },
+                            {
+                              value: "no-can-get",
+                              label: isRTL ? "لا، ولكن يمكنني استخراجها" : "No, but I can get it",
+                            },
+                          ].map((opt) => {
+                            const isSelected = form.hasDegreeOrExperience === opt.value;
+                            return (
+                              <button
+                                key={opt.value}
+                                type="button"
+                                onClick={() => handleFieldChange("hasDegreeOrExperience", opt.value)}
+                                className="inline-flex items-center gap-2.5 cursor-pointer py-1 select-none group text-left rtl:text-right"
+                              >
+                                <span
+                                  className={`w-5 h-5 rounded-[3px] border flex items-center justify-center shrink-0 transition-all ${
+                                    isSelected
+                                      ? "!bg-[#032C48] !border-[#032C48] text-white shadow-xs"
+                                      : "!bg-white !border-[#032C48]/30 group-hover:!border-[#032C48]"
+                                  }`}
+                                >
+                                  {isSelected && <Check className="w-3.5 h-3.5 stroke-[3] text-white" />}
+                                </span>
+                                <span
+                                  className={`text-xs sm:text-sm leading-snug transition-colors ${
+                                    isSelected ? "font-bold text-[#032C48]" : "font-normal text-[#032C48]/85 group-hover:text-[#032C48]"
+                                  }`}
+                                >
+                                  {opt.label}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                        {errors.hasDegreeOrExperience && (
+                          <p className="text-xs text-red-600 mt-1.5 font-medium">{errors.hasDegreeOrExperience}</p>
+                        )}
+                      </div>
+
+                      {/* Optional Notes for Nomad */}
+                      <div>
+                        <label
+                          htmlFor="message"
+                          className="block text-xs font-bold text-[#032C48] mb-1.5"
+                        >
+                          {isRTL ? "ملاحظات أو استفسارات إضافية (اختياري)" : "Additional Notes or Questions (Optional)"}
+                        </label>
+                        <textarea
+                          id="message"
+                          rows={2}
+                          value={form.message}
+                          onChange={(e) => handleFieldChange("message", e.target.value)}
+                          placeholder={
+                            isRTL
+                              ? "أي معلومات إضافية تود تزويدنا بها..."
+                              : "Any other details you wish to add..."
+                          }
+                          dir={isRTL ? "rtl" : "ltr"}
+                          style={{ backgroundColor: "#ffffff", color: "#032C48" }}
+                          className="w-full p-3 text-xs sm:text-sm rounded-[2px] !bg-white !text-[#032C48] border !border-[#032C48]/15 transition-colors outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 resize-none"
+                        />
+                      </div>
+                    </motion.div>
+                  ) : (
+                    <div>
+                      <label
+                        htmlFor="message"
+                        className="block text-xs sm:text-sm font-bold text-[#032C48] mb-2"
+                      >
+                        {t("contact.form.message", "تفاصيل الاستفسار أو الوضع الحالي")}{" "}
+                        <span className="text-[#F15F22]">*</span>
+                      </label>
+                      <textarea
+                        id="message"
+                        rows={4}
+                        value={form.message}
+                        onChange={(e) => handleFieldChange("message", e.target.value)}
+                        placeholder={
+                          isRTL
+                            ? "يرجى ذكر طبيعة العمل أو الدخل أو مدة الإقامة الحالية في إسبانيا..."
+                            : "Please briefly describe your current situation, income, or residency goals..."
+                        }
+                        dir={isRTL ? "rtl" : "ltr"}
+                        style={{ backgroundColor: "#ffffff", color: "#032C48" }}
+                        className={`w-full p-3.5 text-sm rounded-[2px] !bg-white !text-[#032C48] border transition-colors outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 resize-none ${
+                          errors.message ? "!border-red-500 !bg-red-50/20" : "!border-[#032C48]/15"
+                        }`}
+                      />
+                      {errors.message && (
+                        <p className="text-xs text-red-600 mt-1.5 font-medium">{errors.message}</p>
+                      )}
+                    </div>
+                  )}
+
+                  {/* 3. Applicant Contact Details (Name, Phone, Email) */}
+                  <div className="pt-6 sm:pt-7 border-t border-[#032C48]/10 space-y-5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                      <div>
+                        <label
+                          htmlFor="name"
+                          className="block text-xs sm:text-sm font-bold text-[#032C48] mb-2"
+                        >
+                          {t("contact.form.name", "الاسم الكامل")}{" "}
+                          <span className="text-[#F15F22]">*</span>
                         </label>
                         <input
                           id="name"
                           type="text"
                           value={form.name}
-                          onChange={(e) => handleFieldChange('name', e.target.value)}
+                          onChange={(e) => handleFieldChange("name", e.target.value)}
+                          placeholder={isRTL ? "مثال: محمد أحمد" : "e.g. John Doe"}
                           dir={isRTL ? "rtl" : "ltr"}
-                          className={`w-full h-11 px-4 py-2.5 rounded-lg border bg-card/50 backdrop-blur-sm text-white text-sm ${isRTL ? 'text-right' : 'text-left'} placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent focus:shadow-[0_0_0_3px_rgba(232,122,16,0.08)] transition-all duration-200 ${
-                            errors.name ? 'border-red-500' : 'border-white/20'
+                          style={{ backgroundColor: "#ffffff", color: "#032C48" }}
+                          className={`w-full h-12 px-4 text-sm rounded-[2px] !bg-white !text-[#032C48] border transition-colors outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 ${
+                            errors.name ? "!border-red-500 !bg-red-50/20" : "!border-[#032C48]/15"
                           }`}
                         />
-                        <AnimatePresence>
-                          {errors.name && (
-                            <motion.p 
-                              initial={{ opacity: 0, y: -10 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              exit={{ opacity: 0 }}
-                              className="text-xs text-red-500 mt-2"
-                            >
-                              {errors.name}
-                            </motion.p>
-                          )}
-                        </AnimatePresence>
+                        {errors.name && (
+                          <p className="text-xs text-red-600 mt-1.5 font-medium">{errors.name}</p>
+                        )}
                       </div>
 
                       <div>
-                        <label htmlFor="phone" className="block text-sm font-semibold text-white mb-2">
-                          {t('contact.form.phone')}
+                        <label
+                          htmlFor="phone"
+                          className="block text-xs sm:text-sm font-bold text-[#032C48] mb-2"
+                        >
+                          {t("contact.form.phone", "رقم الهاتف / واتساب")}
                         </label>
                         <input
                           id="phone"
                           type="tel"
                           value={form.phone}
-                          onChange={(e) => handleFieldChange('phone', e.target.value)}
-                          dir={isRTL ? "rtl" : "ltr"}
-                          className={`w-full h-11 px-4 py-2.5 rounded-lg border bg-card/50 backdrop-blur-sm text-white text-sm ${isRTL ? 'text-right' : 'text-left'} placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent focus:shadow-[0_0_0_3px_rgba(232,122,16,0.08)] transition-all duration-200 ${
-                            errors.phone ? 'border-red-500' : 'border-white/20'
+                          onChange={(e) => handleFieldChange("phone", e.target.value)}
+                          placeholder="+34 ..."
+                          dir="ltr"
+                          style={{ backgroundColor: "#ffffff", color: "#032C48" }}
+                          className={`w-full h-12 px-4 text-sm rounded-[2px] !bg-white !text-[#032C48] border transition-colors outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 ${
+                            errors.phone ? "!border-red-500 !bg-red-50/20" : "!border-[#032C48]/15"
                           }`}
                         />
-                        <AnimatePresence>
-                          {errors.phone && (
-                            <motion.p 
-                              initial={{ opacity: 0, y: -10 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              exit={{ opacity: 0 }}
-                              className="text-xs text-red-500 mt-2"
-                            >
-                              {errors.phone}
-                            </motion.p>
-                          )}
-                        </AnimatePresence>
+                        {errors.phone && (
+                          <p className="text-xs text-red-600 mt-1.5 font-medium">{errors.phone}</p>
+                        )}
                       </div>
                     </div>
 
                     <div>
-                      <label htmlFor="email" className="block text-sm font-semibold text-white mb-2">
-                        {t('contact.form.email')} {t('contact.form.required')}
+                      <label
+                        htmlFor="email"
+                        className="block text-xs sm:text-sm font-bold text-[#032C48] mb-2"
+                      >
+                        {t("contact.form.email", "البريد الإلكتروني")}{" "}
+                        <span className="text-[#F15F22]">*</span>
                       </label>
                       <input
                         id="email"
                         type="email"
                         value={form.email}
-                        onChange={(e) => handleFieldChange('email', e.target.value)}
-                        dir={isRTL ? "rtl" : "ltr"}
-                        className={`w-full h-11 px-4 py-2.5 rounded-lg border bg-card/50 backdrop-blur-sm text-white text-sm ${isRTL ? 'text-right' : 'text-left'} placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent focus:shadow-[0_0_0_3px_rgba(232,122,16,0.08)] transition-all duration-200 ${
-                          errors.email ? 'border-red-500' : 'border-white/20'
+                        onChange={(e) => handleFieldChange("email", e.target.value)}
+                        placeholder="name@example.com"
+                        dir="ltr"
+                        style={{ backgroundColor: "#ffffff", color: "#032C48" }}
+                        className={`w-full h-12 px-4 text-sm rounded-[2px] !bg-white !text-[#032C48] border transition-colors outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 ${
+                          errors.email ? "!border-red-500 !bg-red-50/20" : "!border-[#032C48]/15"
                         }`}
                       />
-                      <AnimatePresence>
-                        {errors.email && (
-                          <motion.p 
-                            initial={{ opacity: 0, y: -10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0 }}
-                            className="text-xs text-red-500 mt-2"
-                          >
-                            {errors.email}
-                          </motion.p>
-                        )}
-                      </AnimatePresence>
-                    </div>
-
-                    <div className="relative service-dropdown">
-                      <label htmlFor="service" className="block text-sm font-semibold text-white mb-2">
-                        {t('contact.form.service')}
-                      </label>
-                      <div className="relative">
-                        <button
-                          type="button"
-                          onClick={() => setServiceDropdownOpen(!serviceDropdownOpen)}
-                          className={`w-full px-4 py-3 rounded-lg border border-white/20 bg-card/50 backdrop-blur-sm text-white text-sm ${isRTL ? 'text-right' : 'text-left'} focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all flex items-center justify-between`}
-                        >
-                          <span className={form.service ? "text-white" : "text-white/60"}>
-                            {form.service ? serviceOptions.find(opt => opt.value === form.service)?.label : t('contact.form.selectService')}
-                          </span>
-                          <motion.div
-                            animate={{ rotate: serviceDropdownOpen ? 180 : 0 }}
-                            transition={{ duration: 0.2 }}
-                          >
-                            <ChevronDown className="w-4 h-4 text-white/60" />
-                          </motion.div>
-                        </button>
-                        
-                        <AnimatePresence>
-                          {serviceDropdownOpen && (
-                            <motion.div
-                              initial={{ opacity: 0, y: -10, scale: 0.95 }}
-                              animate={{ opacity: 1, y: 0, scale: 1 }}
-                              exit={{ opacity: 0, y: -10, scale: 0.95 }}
-                              transition={{ duration: 0.15, ease: "easeOut" }}
-                              className="absolute top-full left-0 right-0 mt-2 bg-card/95 backdrop-blur-xl rounded-xl border border-white/20 shadow-2xl z-50 overflow-hidden"
-                            >
-                              <div className="max-h-64 overflow-y-auto">
-                                {serviceOptions.map((option, index) => (
-                                  <motion.button
-                                    key={option.value}
-                                    type="button"
-                                    disabled={option.disabled}
-                                    onClick={() => {
-                                      if (!option.disabled) {
-                                        handleFieldChange('service', option.value);
-                                        setServiceDropdownOpen(false);
-                                      }
-                                    }}
-                                    className={`w-full px-4 py-3 ${isRTL ? 'text-right' : 'text-left'} transition-all ${
-                                      option.disabled 
-                                        ? "text-white/40 cursor-not-allowed" 
-                                        : form.service === option.value
-                                          ? "bg-accent/20 text-accent"
-                                          : "text-white hover:bg-white/5 hover:text-accent"
-                                    }`}
-                                    initial={{ opacity: 0, x: -10 }}
-                                    animate={{ opacity: 1, x: 0 }}
-                                    transition={{ delay: index * 0.02, duration: 0.2 }}
-                                  >
-                                    <div className={`flex flex-col ${isRTL ? 'items-end' : 'items-start'}`}>
-                                      <span className="text-sm font-semibold">{option.label}</span>
-                                      {option.desc && !option.disabled && (
-                                        <span className="text-xs text-white/60 mt-1">{option.desc}</span>
-                                      )}
-                                    </div>
-                                  </motion.button>
-                                ))}
-                              </div>
-                            </motion.div>
-                          )}
-                        </AnimatePresence>
-                      </div>
-                    </div>
-
-                    <div>
-                      <label htmlFor="message" className="block text-sm font-semibold text-white mb-2">
-                        {t('contact.form.message')} {t('contact.form.required')}
-                      </label>
-                      <textarea
-                        id="message"
-                        value={form.message}
-                        onChange={(e) => handleFieldChange('message', e.target.value)}
-                        rows={5}
-                        dir={isRTL ? "rtl" : "ltr"}
-                        className={`w-full px-4 py-3 rounded-lg border bg-card/50 backdrop-blur-sm text-white text-sm ${isRTL ? 'text-right' : 'text-left'} placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent focus:shadow-[0_0_0_3px_rgba(232,122,16,0.08)] transition-all duration-200 resize-none ${
-                          errors.message ? 'border-red-500' : 'border-white/20'
-                        }`}
-                      />
-                      <AnimatePresence>
-                        {errors.message && (
-                          <motion.p 
-                            initial={{ opacity: 0, y: -10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0 }}
-                            className="text-xs text-red-500 mt-2"
-                          >
-                            {errors.message}
-                          </motion.p>
-                        )}
-                      </AnimatePresence>
-                    </div>
-
-                    <button
-                      type="submit"
-                      disabled={loading || sent}
-                      className={`w-full flex items-center justify-center gap-2 py-4 font-semibold tracking-wide rounded-lg text-base transition-all duration-200 ease-out ${
-                        sent 
-                          ? 'bg-green-500 text-white' 
-                          : 'bg-accent text-white hover:bg-accent/90 hover:shadow-md hover:-translate-y-px active:translate-y-0 active:scale-[0.98]'
-                      } disabled:opacity-70 disabled:cursor-not-allowed`}
-                    >
-                      {loading ? (
-                        <><Loader2 className="w-5 h-5 animate-spin will-change-transform" /> {t('contact.form.sending')}</>
-                      ) : sent ? (
-                        <><CheckCircle className="w-5 h-5" /> {t('contact.form.sent')}</>
-                      ) : (
-                        <><Send className="w-5 h-5" /> {t('contact.form.submit')}</>
+                      {errors.email && (
+                        <p className="text-xs text-red-600 mt-1.5 font-medium">{errors.email}</p>
                       )}
-                    </button>
-                  </form>
+                    </div>
+                  </div>
+
+                  {/* Submit Button */}
+                  <button
+                    type="submit"
+                    disabled={loading || sent}
+                    className={`w-full py-3.5 px-6 rounded-[2px] font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2 shadow-sm ${
+                      sent
+                        ? "bg-emerald-600 text-white cursor-default"
+                        : "bg-[#F15F22] hover:bg-[#d94f18] text-white cursor-pointer active:scale-[0.99]"
+                    } disabled:opacity-75`}
+                  >
+                    {loading ? (
+                      <>
+                        <Loader2 className="w-5 h-5 animate-spin" />
+                        <span>{t("contact.form.sending", "جاري إرسال الطلب...")}</span>
+                      </>
+                    ) : sent ? (
+                      <>
+                        <CheckCircle className="w-5 h-5" />
+                        <span>{t("contact.form.sent", "تم الإرسال بنجاح! سنتواصل معك قريباً")}</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>{t("contact.form.submit", "إرسال طلب الاستشارة المجانية")}</span>
+                        <Send className="w-4 h-4 rtl:-scale-x-100" />
+                      </>
+                    )}
+                  </button>
+
+                  <div className="flex items-center justify-center gap-2 text-xs text-[#032C48]/60 pt-2 text-center">
+                    <ShieldCheck className="w-4 h-4 text-[#F15F22] shrink-0" />
+                    <span>
+                      {isRTL
+                        ? "معلوماتك مشفرة ومحمية وفقاً للائحة حماية البيانات العامة في الاتحاد الأوروبي (GDPR)."
+                        : "Your data is strictly confidential and protected in accordance with EU GDPR."}
+                    </span>
+                  </div>
+
+                </form>
+              </div>
+            </div>
+
+            {/* Right Column: Madrid Headquarters & Direct Contacts (5 cols on lg) */}
+            <div className="lg:col-span-5 space-y-6">
+              
+              {/* Card 1: Official Madrid Headquarters */}
+              <div className="bg-white p-6 sm:p-7 rounded-[2px] border border-[#032C48]/10 shadow-xs space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-[#032C48]/10">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-8 h-8 rounded-[2px] bg-[#EEF4F8] flex items-center justify-center text-[#F15F22]">
+                      <Building2 className="w-4 h-4" />
+                    </div>
+                    <h3 className="font-bold text-sm sm:text-base text-[#032C48]">
+                      {isRTL ? "مكتب مدريد الرئيسي" : "Madrid Official Office"}
+                    </h3>
+                  </div>
+                  <span className="text-[11px] font-bold text-[#F15F22] bg-[#F15F22]/10 px-2 py-0.5 rounded-[2px]">
+                    {isRTL ? "المقر القانوني" : "Headquarters"}
+                  </span>
                 </div>
-              </ScrollReveal>
+
+                <div className="space-y-3.5 text-xs sm:text-[13px] text-[#032C48]/80 leading-relaxed">
+                  <div className="flex items-start gap-2.5">
+                    <MapPin className="w-4 h-4 text-[#F15F22] shrink-0 mt-0.5" />
+                    <div className="space-y-1">
+                      <p className="font-semibold text-[#032C48]">{CONTACT.address}</p>
+                      {CONTACT.googleMapsUrl && (
+                        <a
+                          href={CONTACT.googleMapsUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-[#F15F22] hover:underline font-bold text-xs"
+                        >
+                          <span>{isRTL ? "عرض الموقع على خرائط Google" : "View on Google Maps"}</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2.5 pt-2 border-t border-[#032C48]/5">
+                    <Clock className="w-4 h-4 text-[#F15F22] shrink-0" />
+                    <div>
+                      <span className="font-semibold text-[#032C48]">
+                        {isRTL ? "ساعات العمل: " : "Office Hours: "}
+                      </span>
+                      <span>{isRTL ? CONTACT.workingHours : CONTACT.workingHoursEn}</span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2.5 pt-2 border-t border-[#032C48]/5">
+                    <Mail className="w-4 h-4 text-[#F15F22] shrink-0" />
+                    <div>
+                      <span className="font-semibold text-[#032C48]">
+                        {isRTL ? "البريد الرسمي: " : "Official Email: "}
+                      </span>
+                      <a
+                        href={`mailto:${CONTACT.email}`}
+                        className="text-[#032C48] hover:text-[#F15F22] transition-colors font-medium"
+                      >
+                        {CONTACT.email}
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Card 2: Instant WhatsApp Direct Contact */}
+              <div className="bg-[#032C48] text-white p-6 sm:p-7 rounded-[2px] shadow-sm relative overflow-hidden">
+                <div className="relative z-10 space-y-3.5">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[2px] bg-[#F15F22] text-white text-[11px] font-bold tracking-wide">
+                    {isRTL ? "محادثة فورية مباشرة" : "Instant Direct Chat"}
+                  </div>
+                  <h4 className="text-lg font-bold text-white leading-snug">
+                    {isRTL ? "هل تفضل التواصل عبر واتساب؟" : "Prefer Instant WhatsApp Chat?"}
+                  </h4>
+                  <p className="text-xs sm:text-sm text-white/80 leading-relaxed font-normal">
+                    {isRTL
+                      ? "تواصل مباشرة مع مستشارينا المعتمدين في مدريد لطرح أسئلتك وتلقي إجابات سريعة خلال ساعات العمل."
+                      : "Chat directly with our certified legal advisors in Madrid to answer your questions during working hours."}
+                  </p>
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-sm transition-colors rounded-[2px] shadow-md mt-2"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    <span>{isRTL ? "تحدث معنا عبر واتساب الآن" : "Chat on WhatsApp Now"}</span>
+                  </a>
+                </div>
+              </div>
+
+              {/* Card 3: Free Preliminary Assessment Note */}
+              <div className="bg-[#EEF4F8] p-5 sm:p-6 rounded-[2px] border border-[#032C48]/10 text-xs sm:text-[13px] text-[#032C48]/85 space-y-2">
+                <div className="flex items-center gap-2 font-bold text-sm text-[#032C48]">
+                  <HelpCircle className="w-4 h-4 text-[#F15F22]" />
+                  <span>{isRTL ? "ماذا يحدث بعد إرسال الطلب؟" : "What happens after submitting?"}</span>
+                </div>
+                <p className="leading-relaxed">
+                  {isRTL
+                    ? "يقوم محامٍ متخصص بمراجعة بياناتك الأولية والتأكد من مطابقتها للقوانين الإسبانية السارية، ثم نقوم بالرد عليك بتقرير تقييمي أولي مع الخطوات المقترحة."
+                    : "A specialized lawyer reviews your initial details to verify eligibility under Spanish immigration regulations, followed by a personalized preliminary guidance report."}
+                </p>
+              </div>
+
             </div>
 
           </div>

@@ -10,36 +10,33 @@ import { useTranslation } from 'react-i18next';
 // Navigation links will be generated from translations
 const getNavLinks = (t, lang) => [
   { label: t('nav.home'), path: `/${lang}` },
-  { label: t('nav.about'), path: `/${lang}/about` },
   {
     label: t('nav.residencies'),
     megaMenu: [
       {
         label: t('services.digitalNomad.title'),
         path: `/${lang}/nomadas-digitales`,
-        desc: t('services.digitalNomad.description'),
       },
       {
         label: t('services.nonLucrativa.title'),
         path: `/${lang}/non-lucrativa`,
-        desc: t('services.nonLucrativa.description'),
       },
       {
         label: t('services.arraigoSociolaboral.title'),
         path: `/${lang}/arraigo-sociolaboral`,
-        desc: t('services.arraigoSociolaboral.description'),
       },
       {
         label: t('services.arraigoSocioformativo.title'),
         path: `/${lang}/arraigo-socioformativo`,
-        desc: t('services.arraigoSocioformativo.description'),
+      },
+      {
+        label: t('services.studySpain.title'),
+        path: `/${lang}/estudiar-en-espana`,
       },
       {
         label: t('services.arraigoSegunda.title'),
         path: `/${lang}/arraigo-segunda-oportunidad`,
-        desc: t('services.arraigoSegunda.description'),
       },
-
     ],
   },
   { label: t('nav.news'), path: `/${lang}/articles` },
@@ -182,32 +179,32 @@ function Navbar() {
 
   return (
     <>
-      <motion.nav
+      <nav
         dir={isRTL ? "rtl" : "ltr"}
-        initial={{ y: -100, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className="fixed top-0 right-0 left-0 z-50 w-full"
+        className="absolute top-0 left-0 right-0 mx-auto z-50 w-[95%] ltr:font-roboto rtl:font-baloo"
       >
-        <div
-          className={`w-full transition-all duration-500 relative ${
-            scrolled
-              ? "bg-background/60 backdrop-blur-sm shadow-lg shadow-black/5"
-              : "bg-transparent"
-          }`}
-        >
+        {/* Slim Decorative Accent Strip: Half Navy Blue (#032C48) & Half Orange (#F15F22) */}
+        <div className="w-full h-1 sm:h-[4px] flex select-none shadow-sm overflow-hidden" aria-hidden="true">
+          <div className="w-1/2 h-full bg-[#032C48]" />
+          <div className="w-1/2 h-full bg-[#F15F22]" />
+        </div>
+
+        {/* Dedicated Logo Space - Static, Non-Clickable, No Hover Movement */}
+        <div className="absolute top-3 sm:top-3.5 md:top-4 ltr:left-2 ltr:sm:left-4 ltr:lg:left-6 rtl:right-2 rtl:sm:right-4 rtl:lg:right-6 z-30 pointer-events-none select-none">
+          <img
+            src="/images/logostencil.svg"
+            alt="CrossWorld"
+            className="h-12 sm:h-16 md:h-20 lg:h-24 w-auto object-contain drop-shadow-[0_4px_16px_rgba(0,0,0,0.6)]"
+          />
+        </div>
+
+        <div className="w-full relative shadow-none bg-transparent border-b border-transparent">
 
 
-          <div className="mx-auto px-4 sm:px-6 lg:px-12 w-full">
-            <div
-              className={`flex items-center justify-between transition-all duration-500 ${
-                scrolled ? "py-3" : "py-5"
-              }`}
-            >
-              {/* Logo */}
-              <div className="flex items-center flex-1">
-                <Logo linkTo={`/${currentLang}`} />
-              </div>
+          <div className="mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div className="flex items-center justify-between py-3">
+              {/* Logo removed */}
+              <div className="hidden lg:flex items-center" />
 
               {/* Desktop Nav - Centered */}
               <div className="hidden lg:flex flex-1 justify-center">
@@ -227,16 +224,16 @@ function Navbar() {
                           onClick={toggleDropdown}
                           className={`flex items-center gap-1.5 px-3.5 py-2.5 text-sm font-semibold rounded-lg transition-all duration-300 whitespace-nowrap ${
                             dropdownOpen
-                              ? "text-accent bg-accent/10"
-                              : "text-foreground hover:text-accent hover:bg-accent/5"
+                              ? "text-[#FBF7F4] bg-white/15"
+                              : "text-[#FBF7F4] hover:text-white hover:bg-white/10"
                           }`}
                         >
-                          {link.label}
+                          <span>{link.label}</span>
                           <motion.div
                             animate={{ rotate: dropdownOpen ? 180 : 0 }}
                             transition={{ duration: 0.3 }}
                           >
-                            <ChevronDown className="w-4 h-4" />
+                            <ChevronDown className="w-4 h-4 text-[#FBF7F4]" />
                           </motion.div>
                         </button>
 
@@ -248,39 +245,28 @@ function Navbar() {
                               animate={{ opacity: 1, y: 0 }}
                               exit={{ opacity: 0, y: 5 }}
                               transition={{ duration: 0.15, ease: "easeOut" }}
-                              className="absolute top-[calc(100%+16px)] right-0 w-[620px] bg-background backdrop-blur-md rounded-2xl shadow-xl border border-border/50 overflow-hidden z-50"
+                              className={`absolute top-[calc(100%+16px)] ${isRTL ? "right-0" : "left-0"} w-64 sm:w-72 bg-background backdrop-blur-md rounded-xl shadow-xl border border-border/50 overflow-hidden z-50 p-2`}
                               onMouseDown={(e) => {
                                 e.stopPropagation();
                               }}
                             >
-                              <div className="h-[2px] bg-gradient-to-r from-transparent via-accent to-transparent" />
-                              <div className="p-4">
-                                <div className="grid grid-cols-2 gap-3">
-                                  {link.megaMenu.map((item) => (
-                                    <div key={item.label}>
-                                      <Link
-                                        to={item.path}
-                                        onClick={handleLinkClick}
-                                        onMouseDown={handleLinkClick}
-                                        className="group block p-4 rounded-xl hover:bg-accent/5 border border-transparent hover:border-accent/20 transition-colors duration-150"
-                                      >
-                                        <div className="flex items-start justify-between gap-3 mb-2">
-                                          <h3 className="font-heading text-base font-bold text-primary group-hover:text-accent transition-colors">
-                                            {item.label}
-                                          </h3>
-                                          {isRTL ? (
-                                            <ArrowLeft className="w-4 h-4 text-muted-foreground group-hover:text-accent transition-colors flex-shrink-0 mt-1" />
-                                          ) : (
-                                            <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-accent transition-colors flex-shrink-0 mt-1" />
-                                          )}
-                                        </div>
-                                        <p className="text-xs text-muted-foreground leading-relaxed">
-                                          {item.desc}
-                                        </p>
-                                      </Link>
-                                    </div>
-                                  ))}
-                                </div>
+                              <div className="flex flex-col space-y-1">
+                                {link.megaMenu.map((item) => (
+                                  <Link
+                                    key={item.path}
+                                    to={item.path}
+                                    onClick={handleLinkClick}
+                                    onMouseDown={handleLinkClick}
+                                    className="px-3.5 py-2.5 rounded-lg hover:bg-accent/10 transition-all flex items-center justify-between text-xs sm:text-[13px] font-bold text-foreground hover:text-accent group"
+                                  >
+                                    <span className="truncate">{item.label}</span>
+                                    {isRTL ? (
+                                      <ArrowLeft className="w-3.5 h-3.5 text-muted-foreground group-hover:text-accent group-hover:-translate-x-0.5 transition-all shrink-0 ms-2" />
+                                    ) : (
+                                      <ArrowRight className="w-3.5 h-3.5 text-muted-foreground group-hover:text-accent group-hover:translate-x-0.5 transition-all shrink-0 ms-2" />
+                                    )}
+                                  </Link>
+                                ))}
                               </div>
                             </motion.div>
                           )}
@@ -299,14 +285,11 @@ function Navbar() {
                           onClick={handleLinkClick}
                           className={`relative px-3.5 py-2.5 text-sm font-semibold rounded-lg transition-all duration-200 block whitespace-nowrap group ${
                             location.pathname === link.path
-                              ? "text-accent"
-                              : "text-foreground hover:text-accent"
+                              ? "text-[#FBF7F4] bg-white/15"
+                              : "text-[#FBF7F4] hover:text-white hover:bg-white/10"
                           }`}
                         >
                           {link.label}
-                          <span className={`absolute bottom-1 left-3.5 right-3.5 h-px bg-accent rounded-full transition-all duration-200 ${
-                            location.pathname === link.path ? 'opacity-100 scale-x-100' : 'opacity-0 scale-x-0'
-                          } group-hover:opacity-100 group-hover:scale-x-100 origin-left`} />
                         </Link>
                       </motion.li>
                     )
@@ -316,7 +299,7 @@ function Navbar() {
 
               {/* CTA Button & Language Switcher */}
               <div className="hidden lg:flex items-center gap-3 flex-1 justify-end">
-                <LanguageSwitcher />
+                <LanguageSwitcher className="text-[#FBF7F4] hover:text-white" />
                 <motion.div
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
@@ -327,13 +310,13 @@ function Navbar() {
                   <Link
                     to={`/${currentLang}/contact`}
                     onClick={handleLinkClick}
-                    className="group inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-accent text-white text-sm font-semibold tracking-wide rounded-lg shadow-sm hover:bg-accent/90 hover:shadow-md hover:-translate-y-px active:translate-y-0 active:scale-[0.98] transition-all duration-200 ease-out"
+                    className="group inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[#032C48] text-white text-sm font-semibold tracking-wide rounded-lg shadow-md hover:bg-[#021f33] hover:text-white hover:shadow-lg hover:-translate-y-px active:translate-y-0 active:scale-[0.98] transition-all duration-200 ease-out border border-white/20"
                   >
                     <span className="relative z-10">{t('nav.freeConsultation')}</span>
                     {isRTL ? (
-                      <ArrowLeft className="w-4 h-4 relative z-10 group-hover:translate-x-[-2px] transition-transform duration-200" />
+                      <ArrowLeft className="w-4 h-4 relative z-10 text-white group-hover:translate-x-[-2px] transition-transform duration-200" />
                     ) : (
-                      <ArrowRight className="w-4 h-4 relative z-10 group-hover:translate-x-[2px] transition-transform duration-200" />
+                      <ArrowRight className="w-4 h-4 relative z-10 text-white group-hover:translate-x-[2px] transition-transform duration-200" />
                     )}
                   </Link>
                 </motion.div>
@@ -363,7 +346,7 @@ function Navbar() {
             </div>
           </div>
         </div>
-      </motion.nav>
+      </nav>
 
       {/* Mobile Menu */}
       <AnimatePresence>
@@ -394,10 +377,7 @@ function Navbar() {
             >
 
               {/* Header */}
-              <div className="p-6 flex items-center justify-between">
-                <div>
-                  <Logo size="default" linkTo={null} />
-                </div>
+              <div className="p-6 flex items-center justify-end">
                 <button onClick={handleMobileClose} className="p-2">
                   <X className="w-6 h-6 text-foreground" />
                 </button>

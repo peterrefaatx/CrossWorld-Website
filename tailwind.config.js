@@ -8,9 +8,15 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['var(--font-sans)', 'sans-serif'],
-        heading: ['var(--font-heading)', 'sans-serif'],
-        roboto: ['Roboto', 'sans-serif'],
+        sans: ["'Open Sans'", "'Baloo Bhaijaan 2'", "'Cairo'", 'sans-serif'],
+        heading: ["'Open Sans'", "'Baloo Bhaijaan 2'", "'Cairo'", 'sans-serif'],
+        opensans: ["'Open Sans'", "'Baloo Bhaijaan 2'", "'Cairo'", 'sans-serif'],
+        roboto: ["'Open Sans'", "'Baloo Bhaijaan 2'", "'Cairo'", 'sans-serif'],
+        bebas: ["'Bebas Neue'", 'sans-serif'],
+        mada: ["'Mada'", 'sans-serif'],
+        baloo: ["'Baloo Bhaijaan 2'", "'Mada'", 'sans-serif'],
+        kufi: ["'Cairo'", 'sans-serif'],
+        cairo: ["'Cairo'", 'sans-serif'],
       },
       borderRadius: {
         lg: 'var(--radius)',

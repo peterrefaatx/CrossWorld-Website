@@ -1,22 +1,35 @@
-import { Suspense } from "react";
-import { Outlet } from "react-router-dom";
-import Navbar from "./Navbar";
+import { Suspense, useMemo } from "react";
+import { Outlet, useLocation } from "react-router-dom";
+import Navbar from "./NavbarNew";
+import NavbarServices from "./NavbarServices";
 import Footer from "./Footer";
 import WhatsAppButton from "../WhatsAppButton";
 
-// Clean, localized loading indicator for page content transitions
-const PageContentLoader = () => (
-  <div className="w-full min-h-[60vh] flex flex-col items-center justify-center bg-transparent">
-    <div className="w-10 h-10 border-4 border-accent/20 border-t-accent rounded-full animate-spin"></div>
-  </div>
-);
+// No nested loader under the main page loader
+const PageContentLoader = () => null;
 
 export default function Layout() {
+  const location = useLocation();
+
+  const isServicePage = useMemo(() => {
+    const p = location.pathname.toLowerCase();
+    return (
+      p.includes("nomadas-digitales") ||
+      p.includes("non-lucrativa") ||
+      p.includes("arraigo-") ||
+      p.includes("estudiar-en-espana") ||
+      p.includes("estudios") ||
+      p.includes("contact") ||
+      p.includes("articles") ||
+      p.includes("article")
+    );
+  }, [location.pathname]);
+
   return (
-    <div className="min-h-screen flex flex-col">
-      <Navbar />
-      <main id="main-content" className="flex-1" role="main">
-        <Suspense fallback={<PageContentLoader />}>
+    <div className="min-h-screen flex flex-col relative">
+      {isServicePage ? <NavbarServices /> : <Navbar />}
+      <main id="main-content" className="flex-1 min-h-screen" role="main">
+        <Suspense fallback={<div className="min-h-screen bg-[#F8FAFB]" />}>
           <Outlet />
         </Suspense>
       </main>

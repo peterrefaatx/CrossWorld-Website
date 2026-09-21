@@ -15,9 +15,8 @@ export default function Logo({
     large: "h-14 sm:h-16"
   };
 
-  // Use dark logo in light mode, regular logo in dark mode
-  // Light theme disabled - always use light logo for dark mode
-  const logoSrc = "/images/logo full.svg";
+  // Use Navbarlogo.svg for crisp brand presentation
+  const logoSrc = "/images/Navbarlogo.svg";
 
   const LogoImage = () => (
     <div className="flex items-center gap-3">

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 100" width="100%" height="100%">
+  <!-- Left Icon Emblem: BLS Globe Shield in B&W -->
+  <g transform="translate(10, 12)">
+    <rect x="0" y="2" width="68" height="68" rx="12" fill="#000000"/>
+    
+    <!-- Dynamic Orbit Swooshes in B&W -->
+    <path d="M12 48 C20 22, 48 18, 56 26" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+    <path d="M12 48 C16 56, 42 58, 54 40" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="3 2" stroke-linecap="round"/>
+
+    <!-- Stylized BLS Monogram in Center -->
+    <text x="34" y="44" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="900" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">BLS</text>
+    <circle cx="48" cy="24" r="3.5" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Vertical Divider -->
+  <line x1="92" y1="18" x2="92" y2="82" stroke="#000000" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Typography & Spanish Visa Application Centre Details -->
+  <g transform="translate(106, 0)">
+    <!-- BLS INTERNATIONAL Header -->
+    <text x="0" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="900" fill="#000000" letter-spacing="1.2">BLS</text>
+    <text x="50" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#555555" letter-spacing="2.5">INTERNATIONAL</text>
+
+    <!-- Subtitle: Official Spain Visa Partner -->
+    <text x="0" y="49" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="700" fill="#222222" letter-spacing="0.5">SPAIN VISA APPLICATION CENTRE</text>
+
+    <!-- Accreditation Badge in B&W -->
+    <g transform="translate(0, 59)">
+      <rect x="0" y="0" width="205" height="18" rx="4" fill="#F3F4F6" stroke="#000000" stroke-width="0.8"/>
+      <circle cx="8" cy="9" r="3" fill="#000000"/>
+      <text x="16" y="12.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8.5" font-weight="800" fill="#000000" letter-spacing="0.3">OFFICIAL VISA PROCESSING PARTNER</text>
+    </g>
+  </g>
+</svg>

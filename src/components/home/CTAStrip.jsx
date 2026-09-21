@@ -28,7 +28,7 @@ function CTAStrip({ title, highlight, buttonText }) {
             {/* Section header */}
             <AnimatedH2 
               variant="zoom-blur"
-              className="font-heading text-2xl lg:text-4xl font-bold text-foreground dark:text-white leading-tight dark:drop-shadow-[0_2px_6px_rgba(0,0,0,0.3)] mb-4"
+              className="font-heading text-2xl lg:text-4xl font-semibold text-foreground dark:text-white leading-tight dark:drop-shadow-[0_2px_6px_rgba(0,0,0,0.3)] mb-4"
             >
               {finalTitle}{" "}
               <span className="text-accent">{finalHighlight}</span>

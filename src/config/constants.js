@@ -6,7 +6,10 @@ export const CONTACT = {
   whatsapp: '+34624783598',
   email: 'info@crossworldspain.com',
   location: 'Madrid, España',
+  address: 'Av. de los Pirineos, 9, 28703 San Sebastián de los Reyes, Madrid, Spain',
+  googleMapsUrl: 'https://maps.google.com/?q=Av.+de+los+Pirineos,+9,+28703+San+Sebasti%C3%A1n+de+los+Reyes,+Madrid,+Spain',
   workingHours: 'من 9 صباحاً حتى 6 مساءً (توقيت مدريد)',
+  workingHoursEn: 'Mon - Fri: 9:00 AM - 6:00 PM (Madrid Time)',
   responseTime: '24 ساعة في أيام العمل'
 };
 

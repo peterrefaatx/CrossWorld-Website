@@ -304,8 +304,10 @@ const getTestimonialsJson = async () => {
 
 // Helper to fetch the static Spain in Arabic JSON file
 const getSpainInArabicJson = async () => {
-  const jsonUrl = import.meta.env.VITE_SPAIN_IN_ARABIC_JSON_URL || 
-    (API_URL ? `${API_URL.replace('/api', '')}/uploads/spain-in-arabic.json` : '/uploads/spain-in-arabic.json');
+  const localUrl = API_URL ? `${API_URL.replace('/api', '')}/uploads/spain-in-arabic.json` : '/uploads/spain-in-arabic.json';
+  const jsonUrl = import.meta.env.DEV
+    ? localUrl
+    : (import.meta.env.VITE_SPAIN_IN_ARABIC_JSON_URL || localUrl);
   
   const urlWithCacheBuster = `${jsonUrl}?t=${Date.now()}`;
   const response = await fetch(urlWithCacheBuster);
@@ -317,8 +319,10 @@ const getSpainInArabicJson = async () => {
 
 // Helper to fetch the static Para Inmigrantes JSON file
 const getParaInmigrantesJson = async () => {
-  const jsonUrl = import.meta.env.VITE_PARA_INMIGRANTES_JSON_URL || 
-    (API_URL ? `${API_URL.replace('/api', '')}/uploads/parainmigrantes.json` : '/uploads/parainmigrantes.json');
+  const localUrl = API_URL ? `${API_URL.replace('/api', '')}/uploads/parainmigrantes.json` : '/uploads/parainmigrantes.json';
+  const jsonUrl = import.meta.env.DEV
+    ? localUrl
+    : (import.meta.env.VITE_PARA_INMIGRANTES_JSON_URL || localUrl);
   
   const urlWithCacheBuster = `${jsonUrl}?t=${Date.now()}`;
   const response = await fetch(urlWithCacheBuster);

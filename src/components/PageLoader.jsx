@@ -1,46 +1,129 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useTranslation } from 'react-i18next';
+
+/**
+ * Reusable StencilLoader component
+ * Displays a low-blur slightly darker blue page with the white logo stencil
+ * in the center smoothly appearing and disappearing in an infinite loop,
+ * revealing the first part of the page beneath the glassmorphic blur.
+ */
+export function StencilLoader({ className = "", isFullScreen = true }) {
+  return (
+    <div
+      className={`${
+        isFullScreen
+          ? "fixed inset-0 z-[99999] flex items-center justify-center bg-[#3B729A]/65 backdrop-blur-[5px]"
+          : "w-full min-h-[50vh] flex items-center justify-center bg-[#3B729A]/50 backdrop-blur-[4px] rounded-[2px]"
+      } ${className}`}
+    >
+      <div className="relative flex flex-col items-center justify-center p-6">
+        <motion.img
+          src="/images/logostencil-white.svg"
+          alt="CrossWorld"
+          className="w-28 h-28 sm:w-36 sm:h-36 md:w-40 md:h-40 object-contain select-none pointer-events-none drop-shadow-[0_4px_20px_rgba(3,44,72,0.3)] drop-shadow-[0_0_25px_rgba(255,255,255,0.4)]"
+          animate={{
+            opacity: [0, 1, 0],
+            scale: [0.92, 1.04, 0.92],
+          }}
+          transition={{
+            duration: 2,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        />
+      </div>
+    </div>
+  );
+}
 
 function PageLoader() {
-  const { t } = useTranslation();
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Maximum timeout to prevent infinite loading
-    const maxTimeout = setTimeout(() => {
-      setIsLoading(false);
-    }, 3000); // Force hide after 3 seconds max
+    // 1. Force scroll to top so the first part of the page is always shown when refreshing
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    });
+    setTimeout(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }, 50);
+    setTimeout(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }, 150);
 
-    // Wait for all resources to load
-    const handleLoad = () => {
-      // Add a small delay to ensure smooth transition
-      setTimeout(() => {
-        setIsLoading(false);
-      }, 500);
+    // Lock body scrolling during load
+    document.body.style.overflow = "hidden";
+
+    let isMounted = true;
+    const startTime = Date.now();
+    const minDisplayTime = 1300; // Allow the stencil animation to breathe gracefully
+
+    const checkFullPageLoaded = async () => {
+      try {
+        // Wait for window load event if document is not yet complete
+        if (document.readyState !== "complete") {
+          await new Promise((resolve) => {
+            window.addEventListener("load", resolve, { once: true });
+          });
+        }
+
+        // Wait for all web fonts to load
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+
+        // Wait for critical viewport images to finish loading
+        const criticalImages = Array.from(document.images).slice(0, 8);
+        if (criticalImages.length > 0) {
+          await Promise.all(
+            criticalImages.map((img) => {
+              if (img.complete) return Promise.resolve();
+              return new Promise((resolve) => {
+                img.addEventListener("load", resolve, { once: true });
+                img.addEventListener("error", resolve, { once: true });
+              });
+            })
+          );
+        }
+
+        // Wait for any remaining time up to minDisplayTime
+        const elapsed = Date.now() - startTime;
+        const remaining = Math.max(0, minDisplayTime - elapsed);
+        if (remaining > 0) {
+          await new Promise((resolve) => setTimeout(resolve, remaining));
+        }
+
+        if (isMounted) {
+          setIsLoading(false);
+          document.body.style.overflow = "";
+        }
+      } catch {
+        if (isMounted) {
+          setIsLoading(false);
+          document.body.style.overflow = "";
+        }
+      }
     };
 
-    if (document.readyState === "complete") {
-      handleLoad();
-    } else {
-      window.addEventListener("load", handleLoad);
-      
-      // Also listen for DOMContentLoaded as a fallback
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", () => {
-          setTimeout(() => {
-            setIsLoading(false);
-          }, 1000);
-        });
+    // Safety timeout to prevent permanent loading under bad network conditions (max 5s)
+    const safetyTimeout = setTimeout(() => {
+      if (isMounted) {
+        setIsLoading(false);
+        document.body.style.overflow = "";
       }
-      
-      return () => {
-        window.removeEventListener("load", handleLoad);
-        clearTimeout(maxTimeout);
-      };
-    }
+    }, 5000);
 
-    return () => clearTimeout(maxTimeout);
+    checkFullPageLoaded();
+
+    return () => {
+      isMounted = false;
+      document.body.style.overflow = "";
+      clearTimeout(safetyTimeout);
+    };
   }, []);
 
   return (
@@ -49,31 +132,25 @@ function PageLoader() {
         <motion.div
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.5 }}
-          className="fixed inset-0 z-[9999] bg-background flex items-center justify-center"
+          transition={{ duration: 0.5, ease: "easeInOut" }}
+          className="fixed inset-0 z-[99999] flex items-center justify-center bg-[#3B729A]/65 backdrop-blur-[5px]"
         >
-          <div className="flex flex-col items-center gap-3">
-            {/* Loading Spinner */}
-            <motion.div
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1, rotate: 360 }}
-              transition={{ 
-                scale: { duration: 0.3 },
-                opacity: { duration: 0.3 },
-                rotate: { duration: 1, repeat: Infinity, ease: "linear" }
+          <div className="relative flex flex-col items-center justify-center p-6">
+            {/* White Logo Stencil in the center appearing and disappearing */}
+            <motion.img
+              src="/images/logostencil-white.svg"
+              alt="CrossWorld"
+              className="w-28 h-28 sm:w-36 sm:h-36 md:w-40 md:h-40 object-contain select-none pointer-events-none drop-shadow-[0_4px_20px_rgba(3,44,72,0.3)] drop-shadow-[0_0_25px_rgba(255,255,255,0.4)]"
+              animate={{
+                opacity: [0, 1, 0],
+                scale: [0.92, 1.04, 0.92],
               }}
-              className="w-12 h-12 border-4 border-accent/20 border-t-accent rounded-full"
+              transition={{
+                duration: 2,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
             />
-
-            {/* Loading Text */}
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.2 }}
-              className="text-sm text-white/60 font-medium"
-            >
-              {t('common.loading')}
-            </motion.p>
           </div>
         </motion.div>
       )}

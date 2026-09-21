@@ -1,42 +1,61 @@
 import { useTranslation } from 'react-i18next';
-import { useNavigate, useLocation, useParams } from 'react-router-dom';
-import { Globe } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { useNavigate, useLocation } from 'react-router-dom';
 
-export default function LanguageSwitcher() {
+export default function LanguageSwitcher({ className = "", theme = "dark" } = {}) {
   const { i18n } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
-  const { lang } = useParams();
 
-  const toggleLanguage = () => {
-    const newLang = i18n.language === 'ar' ? 'en' : 'ar';
-    
-    // Get current path without language prefix
+  const currentLang = i18n.language === 'ar' ? 'ar' : 'en';
+  const isLight = theme === "light";
+
+  const switchLanguage = (newLang) => {
+    if (i18n.language === newLang) return;
     const currentPath = location.pathname.replace(/^\/(ar|en)/, '');
-    
-    // Navigate to new language path
     const newPath = `/${newLang}${currentPath}${location.search}${location.hash}`;
     navigate(newPath);
-    
-    // Update i18n and document
     i18n.changeLanguage(newLang);
     document.documentElement.dir = newLang === 'ar' ? 'rtl' : 'ltr';
     document.documentElement.lang = newLang;
   };
 
   return (
-    <motion.button
-      onClick={toggleLanguage}
-      className="flex items-center gap-2 px-3 py-2 rounded-lg bg-card/50 hover:bg-card border border-border hover:border-accent/50 transition-all duration-200"
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.95 }}
-      aria-label="Switch Language"
+    <div
+      className={`inline-flex items-center gap-1.5 py-1 px-1.5 rounded-md transition-colors ${
+        className ? className : isLight ? "text-[#032C48]" : "text-[#FBF7F4]"
+      }`}
     >
-      <Globe className="w-4 h-4 text-accent" />
-      <span className="text-sm font-semibold text-foreground">
-        {i18n.language === 'ar' ? 'EN' : 'AR'}
-      </span>
-    </motion.button>
+      <div className="flex items-center gap-1.5 text-xs sm:text-[13px] font-medium tracking-wide select-none">
+        <button
+          type="button"
+          onClick={() => switchLanguage('ar')}
+          className={`transition-all duration-200 cursor-pointer bg-transparent border-none p-0 focus:outline-none ${
+            currentLang === 'ar'
+              ? 'text-[#F15F22] font-bold drop-shadow-xs'
+              : isLight
+              ? 'text-[#032C48]/65 hover:text-[#F15F22]'
+              : 'text-white/75 hover:text-[#F15F22]'
+          }`}
+          aria-label="التحويل إلى العربية"
+        >
+          العربية
+        </button>
+        <span className={`text-xs select-none ${isLight ? "text-[#032C48]/30" : "text-white/40"}`}>/</span>
+        <button
+          type="button"
+          onClick={() => switchLanguage('en')}
+          className={`transition-all duration-200 cursor-pointer bg-transparent border-none p-0 focus:outline-none ${
+            currentLang === 'en'
+              ? 'text-[#F15F22] font-bold drop-shadow-xs'
+              : isLight
+              ? 'text-[#032C48]/65 hover:text-[#F15F22]'
+              : 'text-white/75 hover:text-[#F15F22]'
+          }`}
+          aria-label="Switch to English"
+        >
+          English
+        </button>
+      </div>
+    </div>
   );
 }

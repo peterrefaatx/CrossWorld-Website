@@ -7,26 +7,29 @@ import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import { ThemeProvider } from '@/lib/ThemeContext';
 import ProtectedRoute from './components/ProtectedRoute';
-import ScrollToTop from './components/ScrollToTop';
 import Layout from './components/layout/Layout';
-import PageLoader from './components/PageLoader';
+import PageTransition from './components/PageTransition';
 import './i18n/config'; // Initialize i18n
 import { useTranslation } from 'react-i18next';
 
 // Lazy load pages for better performance
 const Home = lazy(() => import('./pages/Home'));
-const About = lazy(() => import('./pages/About'));
 const Contact = lazy(() => import('./pages/Contact'));
 const NomadasDigitales = lazy(() => import('./pages/NomadasDigitales'));
 const NonLucrativa = lazy(() => import('./pages/NonLucrativa'));
 const ArraigoSociolaboral = lazy(() => import('./pages/ArraigoSociolaboral'));
 const ArraigoSocioformativo = lazy(() => import('./pages/ArraigoSocioformativo'));
 const ArraigoSegundaOportunidad = lazy(() => import('./pages/ArraigoSegundaOportunidad'));
+const EstudiosEspana = lazy(() => import('./pages/EstudiosEspana'));
 
 const Article = lazy(() => import('./pages/Article'));
 const ArticlesList = lazy(() => import('./pages/ArticlesList'));
 const ShareExperience = lazy(() => import('./pages/ShareExperience'));
 const Linktree = lazy(() => import('./pages/Linktree'));
+
+// New Home & Navbar Sandbox
+const HomeNew = lazy(() => import('./pages/HomeNew'));
+const LayoutNew = lazy(() => import('./components/layout/LayoutNew'));
 
 // Admin pages - separate chunk
 const AdminLayout = lazy(() => import('./pages/admin/AdminLayout'));
@@ -46,29 +49,8 @@ const NavbarFriendlySuspense = ({ children, fallback }) => {
   );
 };
 
-// Simple loading component for route transitions
-const RouteLoader = () => {
-  const { t } = useTranslation();
-  const [showSpinner, setShowSpinner] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowSpinner(true);
-    }, 400); // Delay spinner by 400ms to prevent duplicate/flashing loaders on fast operations or initial load
-    return () => clearTimeout(timer);
-  }, []);
-
-  return (
-    <div className="fixed inset-0 flex items-center justify-center bg-background z-30">
-      {showSpinner && (
-        <div className="flex flex-col items-center gap-3">
-          <div className="w-8 h-8 border-4 border-accent/20 border-t-accent rounded-full animate-spin"></div>
-          <p className="text-sm text-muted-foreground animate-pulse">{t('common.loading')}</p>
-        </div>
-      )}
-    </div>
-  );
-};
+// No nested loader under PageLoader
+const RouteLoader = () => null;
 
 // Language wrapper component that syncs URL with i18n
 const LanguageWrapper = ({ children }) => {
@@ -82,9 +64,9 @@ const LanguageWrapper = ({ children }) => {
     if (lang && validLangs.includes(lang)) {
       if (i18n.language !== lang) {
         i18n.changeLanguage(lang);
-        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-        document.documentElement.lang = lang;
       }
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.documentElement.lang = lang;
     } else if (lang && !validLangs.includes(lang)) {
       // Invalid language, redirect to default
       navigate('/ar', { replace: true });
@@ -106,7 +88,6 @@ const AuthenticatedApp = () => {
   // Render the main app
   return (
     <>
-      <ScrollToTop />
       <NavbarFriendlySuspense fallback={<RouteLoader />}>
         <Routes>
           {/* Redirect root to default language */}
@@ -125,16 +106,22 @@ const AuthenticatedApp = () => {
             <Route path="settings" element={<AdminSettings />} />
           </Route>
 
+          {/* Redirect home-new to default home */}
+          <Route path="/:lang/home-new" element={<Navigate to=".." replace />} />
+
           {/* Language-prefixed routes */}
           <Route path="/:lang" element={<LanguageWrapper><Layout /></LanguageWrapper>}>
-            <Route index element={<Home />} />
-            <Route path="about" element={<About />} />
+            <Route index element={<HomeNew />} />
+            <Route path="about" element={<Navigate to=".." replace />} />
             <Route path="contact" element={<Contact />} />
             <Route path="nomadas-digitales" element={<NomadasDigitales />} />
             <Route path="non-lucrativa" element={<NonLucrativa />} />
             <Route path="arraigo-sociolaboral" element={<ArraigoSociolaboral />} />
             <Route path="arraigo-socioformativo" element={<ArraigoSocioformativo />} />
             <Route path="arraigo-segunda-oportunidad" element={<ArraigoSegundaOportunidad />} />
+            <Route path="estudiar-en-espana" element={<EstudiosEspana />} />
+            <Route path="estudios" element={<EstudiosEspana />} />
+            <Route path="study-spain" element={<EstudiosEspana />} />
 
             <Route path="article/:id" element={<Article />} />
             <Route path="articles" element={<ArticlesList />} />
@@ -163,7 +150,7 @@ function App() {
             >
               تخطي إلى المحتوى الرئيسي
             </a>
-            <PageLoader />
+            <PageTransition />
             <AuthenticatedApp />
           </Router>
           <Toaster />

@@ -41,3 +41,6 @@ TRANSLATION_SUMMARY.md
 
 # Favicon source files (already in public/)
 favicon package/
+
+# Root media folder (assets are served from public/Herosecvideos/)
+/Herosecvideos/

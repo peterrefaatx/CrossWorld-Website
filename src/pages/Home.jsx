@@ -3,11 +3,13 @@ import HeroSection from "../components/home/HeroSection";
 import SEO from "../components/SEO";
 
 // Lazy load below-the-fold sections for instant page load
+const FollowUsSection = lazy(() => import("../components/home/FollowUsSection"));
+const PartnershipSection = lazy(() => import("../components/home/PartnershipSection"));
 const NewsSection = lazy(() => import("../components/home/NewsSection"));
 const ServicesSection = lazy(() => import("../components/home/ServicesSection"));
-const ProcessSection = lazy(() => import("../components/home/ProcessSection"));
+const WhyUsSection = lazy(() => import("../components/home/WhyUsSection"));
+const AboutSection = lazy(() => import("../components/home/AboutSection"));
 const TestimonialsSection = lazy(() => import("../components/home/TestimonialsSection"));
-const CTAStrip = lazy(() => import("../components/home/CTAStrip"));
 
 // Simple loading placeholder
 const SectionLoader = () => (
@@ -22,7 +24,17 @@ export default function Home() {
       <SEO titleKey="seo.home.title" descriptionKey="seo.home.desc" />
       {/* Hero loads immediately - critical above-the-fold content */}
       <HeroSection />
+
+      {/* Follow Us Community & Social Section */}
+      <Suspense fallback={<SectionLoader />}>
+        <FollowUsSection />
+      </Suspense>
       
+      {/* Official Partnerships & Accreditations Section */}
+      <Suspense fallback={<SectionLoader />}>
+        <PartnershipSection />
+      </Suspense>
+
       {/* Below-the-fold sections lazy load as user scrolls */}
       <Suspense fallback={<SectionLoader />}>
         <ServicesSection />
@@ -31,17 +43,19 @@ export default function Home() {
       <Suspense fallback={<SectionLoader />}>
         <NewsSection />
       </Suspense>
-      
+
+      {/* Why Us Section */}
       <Suspense fallback={<SectionLoader />}>
-        <ProcessSection />
+        <WhyUsSection />
+      </Suspense>
+
+      {/* About CrossWorld Section - Between Why Us and Testimonials */}
+      <Suspense fallback={<SectionLoader />}>
+        <AboutSection />
       </Suspense>
       
       <Suspense fallback={<SectionLoader />}>
         <TestimonialsSection />
-      </Suspense>
-      
-      <Suspense fallback={<SectionLoader />}>
-        <CTAStrip />
       </Suspense>
     </div>
   );

@@ -1,151 +1,101 @@
-import ScrollReveal from "../ui/ScrollReveal";
-import React, { useState, useEffect, useCallback, memo } from "react";
-import { useTranslation } from 'react-i18next';
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-} from "@/components/ui/carousel";
-import { ShieldCheck, FileSearch, RefreshCcw, Landmark } from "lucide-react";
+import React, { memo } from "react";
+import { useTranslation } from "react-i18next";
 
 function WhyUsSection() {
   const { t, i18n } = useTranslation();
-  const isRTL = i18n.language === 'ar';
-  
-  // Move static data inside component to access t()
-  const reasons = [
+  const currentLang = i18n.language || "ar";
+  const isRTL = currentLang === "ar";
+
+  const footnotes = [
     {
-      title: t('whyUs.reason1.title'),
-      desc: t('whyUs.reason1.description'),
-      icon: <ShieldCheck className="w-6 h-6" />
+      num: t("whyUs.footnote1.num"),
+      title: t("whyUs.footnote1.title"),
+      desc: t("whyUs.footnote1.desc"),
     },
     {
-      title: t('whyUs.reason2.title'),
-      desc: t('whyUs.reason2.description'),
-      icon: <FileSearch className="w-6 h-6" />
+      num: t("whyUs.footnote2.num"),
+      title: t("whyUs.footnote2.title"),
+      desc: t("whyUs.footnote2.desc"),
     },
     {
-      title: t('whyUs.reason3.title'),
-      desc: t('whyUs.reason3.description'),
-      icon: <RefreshCcw className="w-6 h-6" />
+      num: t("whyUs.footnote3.num"),
+      title: t("whyUs.footnote3.title"),
+      desc: t("whyUs.footnote3.desc"),
     },
     {
-      title: t('whyUs.reason4.title'),
-      desc: t('whyUs.reason4.description'),
-      icon: <Landmark className="w-6 h-6" />
+      num: t("whyUs.footnote4.num"),
+      title: t("whyUs.footnote4.title"),
+      desc: t("whyUs.footnote4.desc"),
     },
   ];
-  const [api, setApi] = useState(null);
-  const [current, setCurrent] = useState(0);
-
-  // Memoize update function
-  const updateCurrent = useCallback(() => {
-    if (api) {
-      setCurrent(api.selectedScrollSnap());
-    }
-  }, [api]);
-
-  useEffect(() => {
-    if (!api) return;
-    updateCurrent();
-    api.on("select", updateCurrent);
-    return () => api.off("select", updateCurrent);
-  }, [api, updateCurrent]);
 
   return (
-    <section dir={isRTL ? "rtl" : "ltr"} className="py-24 bg-gradient-to-b from-card via-background/95 to-background relative overflow-hidden">
-      {/* Background Decorators */}
-      <div className="absolute left-[-10%] top-[20%] w-[500px] h-[500px] bg-accent/5 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute right-[-10%] bottom-[-10%] w-[300px] h-[300px] bg-white/5 rounded-full blur-[100px] pointer-events-none" />
+    <section
+      id="why-us"
+      dir={isRTL ? "rtl" : "ltr"}
+      aria-label={t("whyUs.badge")}
+      className={`py-20 sm:py-28 lg:py-32 bg-[#F8FAFB] relative overflow-hidden ${
+        isRTL ? "font-baloo" : "font-roboto"
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Full Section Editorial Grid: Full Text Area + 4 Principles alongside the Vertical B&W Picture on the Left */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-16 items-stretch">
+          
+          {/* Right Column (in RTL): Complete Text Content Area */}
+          <div className="lg:col-span-7 xl:col-span-7 flex flex-col justify-between text-right rtl:text-right ltr:text-left order-1 rtl:lg:order-1 ltr:lg:order-2">
+            <div>
+              {/* The Editorial Quote */}
+              <blockquote className="text-lg sm:text-xl md:text-2xl lg:text-[25px] xl:text-[27px] font-bold text-[#032C48] leading-[1.38] sm:leading-[1.42] lg:leading-[1.45] rtl:leading-[1.40] sm:rtl:leading-[1.45] lg:rtl:leading-[1.50] tracking-tight rtl:font-baloo">
+                {t("whyUs.quote")}
+              </blockquote>
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 className="font-heading text-4xl lg:text-5xl font-bold text-foreground dark:text-white mb-6 dark:drop-shadow-[0_2px_6px_rgba(0,0,0,0.3)]">
-            {t('whyUs.title')} <span className="text-accent text-glow">{t('whyUs.titleHighlight')}</span>
-          </h2>
-          <p className="text-muted-foreground dark:text-muted-foreground max-w-2xl mx-auto text-xl">
-            {t('whyUs.description')}
-          </p>
-        </div>
-        
-        {/* Mobile Carousel */}
-        <div className="md:hidden relative px-4">
-          <Carousel
-            setApi={setApi}
-            opts={{
-              align: "start",
-              loop: true,
-              direction: isRTL ? "rtl" : "ltr",
-            }}
-            className="w-full"
-          >
-            <CarouselContent className="-mr-2 py-4">
-              {reasons.map((r, i) => (
-                <CarouselItem key={i} className="pr-2 basis-[90%]">
-                  <div className="group text-center h-full glass-card p-8 rounded-2xl luxury-border relative overflow-hidden">
-                    {/* Number watermark */}
-                    <div className="absolute top-0 right-0 text-[80px] font-bold text-accent/5 leading-none select-none -mt-2 -mr-2">
-                      {String(i + 1).padStart(2, '0')}
-                    </div>
-                    <div className="flex justify-center mb-6 relative z-10">
-                      <div className="w-14 h-14 rounded-xl bg-accent/10 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white transition-all duration-200 shadow-glow">
-                        {React.cloneElement(r.icon, { className: 'w-8 h-8' })}
-                      </div>
-                    </div>
-                    <h3 className="font-heading text-2xl font-bold text-foreground dark:text-white mb-4 relative z-10">
-                      {r.title}
-                    </h3>
-                    <p className="text-base text-muted-foreground dark:text-muted-foreground leading-relaxed relative z-10">
-                      {r.desc}
+              {/* Signoff */}
+              <p className="text-xs sm:text-sm font-semibold tracking-wider text-[#032C48]/55 uppercase mt-5 sm:mt-6 flex items-center gap-3">
+                <span className="h-px w-8 bg-[#032C48]/20 inline-block" />
+                <span>{t("whyUs.signoff")}</span>
+              </p>
+            </div>
+
+            {/* The 4 Principles Area with Darker Background */}
+            <div className="mt-8 sm:mt-10 p-6 sm:p-8 lg:p-8 bg-[#EAEFF3] transition-all duration-300">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
+                {footnotes.map((fn, idx) => (
+                  <div key={idx} className="group flex flex-col justify-start">
+                    <span className="text-xs font-mono font-bold tracking-widest text-[#F15F22] mb-2.5 transition-transform duration-200 group-hover:-translate-y-0.5">
+                      {fn.num}
+                    </span>
+                    <h4 className="text-base sm:text-lg font-bold text-[#032C48] group-hover:text-[#F15F22] transition-colors mb-1.5 leading-snug">
+                      {fn.title}
+                    </h4>
+                    <p className="text-xs sm:text-[13.5px] text-[#032C48]/75 leading-relaxed">
+                      {fn.desc}
                     </p>
                   </div>
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-          </Carousel>
-          
-          <div className="flex justify-center gap-3 mt-8">
-            {reasons.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => api?.scrollTo(index)}
-                className={`transition-all duration-300 ${
-                  index === current
-                    ? "w-10 h-2 bg-accent rounded-full shadow-glow"
-                    : "w-2 h-2 bg-gray-300 dark:bg-white/20 rounded-full hover:bg-accent/50"
-                }`}
-                aria-label={`انتقل إلى السبب ${index + 1}`}
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* Desktop Grid */}
-        <div className="hidden md:grid grid-cols-2 lg:grid-cols-4 gap-6">
-          {reasons.map((r, i) => (
-            <ScrollReveal key={i} delay={i * 0.08}>
-              <div className="group text-center h-full glass-card p-8 rounded-2xl luxury-border transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(3,44,72,0.08),0_2px_8px_rgba(3,44,72,0.04)] dark:hover:shadow-[0_8px_24px_rgba(0,0,0,0.3)] relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
-                {/* Number watermark */}
-                <div className="absolute top-0 right-0 text-[90px] font-bold text-accent/5 leading-none select-none group-hover:text-accent/10 transition-colors duration-200 -mt-2 -mr-2">
-                  {String(i + 1).padStart(2, '0')}
-                </div>
-                
-                <div className="flex justify-center mb-6 relative z-10">
-                  <div className="w-14 h-14 rounded-xl bg-accent/10 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white group-hover:shadow-glow-hover transition-all duration-200 group-hover:scale-105">
-                    {React.cloneElement(r.icon, { className: 'w-6 h-6' })}
-                  </div>
-                </div>
-                <h3 className="font-heading text-xl font-bold text-foreground dark:text-white mb-4 relative z-10 group-hover:text-accent transition-colors duration-200">
-                  {r.title}
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed relative z-10">
-                  {r.desc}
-                </p>
+                ))}
               </div>
-            </ScrollReveal>
-          ))}
+            </div>
+          </div>
+
+          {/* Left Column (in RTL & LTR): Vertical B&W Peacemaker / Sanctuary Sculpture */}
+          <div className="lg:col-span-5 xl:col-span-5 flex order-2 rtl:lg:order-2 ltr:lg:order-1">
+            <div className="relative w-full h-full min-h-[460px] sm:min-h-[520px] lg:min-h-full overflow-hidden shadow-2xl group bg-neutral-900 flex flex-col">
+              <img
+                src="/images/why-us-peacemaker.jpg"
+                alt="CrossWorld Standards"
+                loading="lazy"
+                className="w-full h-full object-cover object-center grayscale contrast-[1.08] brightness-[0.98] group-hover:scale-105 transition-transform duration-700 ease-out flex-1"
+              />
+              {/* Subtle Atmospheric Gradient Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent pointer-events-none" />
+
+              {/* Minimalist Editorial Watermark */}
+              <div className="absolute bottom-5 inset-x-5 flex items-end text-white/90 text-xs font-mono tracking-widest uppercase">
+                <span className="font-bold">CrossWorld</span>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
@@ -153,4 +103,3 @@ function WhyUsSection() {
 }
 
 export default memo(WhyUsSection);
-

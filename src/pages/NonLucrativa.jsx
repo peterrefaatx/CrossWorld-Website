@@ -1,392 +1,779 @@
-import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { memo, useMemo } from "react";
-import ScrollReveal from "../components/ui/ScrollReveal";
+import React, { memo, useMemo, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import {
+  ShieldCheck,
+  Globe,
+  Users,
+  Award,
+  AlertTriangle,
+  FileCheck2,
+  Calendar,
+  DollarSign,
+  Clock,
+  Briefcase,
+  ChevronDown,
+  CheckCircle2,
+  PhoneCall,
+  Mail,
+  MapPin,
+  HelpCircle,
+  ArrowUpRight,
+  Wallet,
+  HeartHandshake,
+  Landmark,
+} from "lucide-react";
 import SEO from "../components/SEO";
-import CTAStrip from "../components/home/CTAStrip";
-import { AlertTriangle } from "lucide-react";
-import ParticleBackground from "../components/ui/ParticleBackground";
-import { useTranslation } from 'react-i18next';
-import { useParams } from 'react-router-dom';
+import { CONTACT, WHATSAPP_MESSAGES } from "@/config/constants";
 
-// Sidebar component
-function Sidebar({ isRTL, t, lang }) {
+// Sticky Architectural Sidebar matching NomadasDigitales aesthetic
+const Sidebar = memo(({ isRTL, t, currentLang }) => {
+  const whatsappMessage = encodeURIComponent(
+    WHATSAPP_MESSAGES.nonLucrativa || "مرحباً، أود الاستفسار عن الإقامة غير الربحية في إسبانيا"
+  );
+  const whatsappUrl = `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}?text=${whatsappMessage}`;
+
   const tocItems = [
-    { id: "what-is", label: t('nonLucrativa.sidebar.toc.whatIs') },
-    { id: "facts", label: t('nonLucrativa.sidebar.toc.facts') },
-    { id: "eligibility", label: t('nonLucrativa.sidebar.toc.eligibility') },
-    { id: "paths", label: t('nonLucrativa.sidebar.toc.paths') },
-    { id: "notes", label: t('nonLucrativa.sidebar.toc.notes') },
-    { id: "faq", label: t('nonLucrativa.sidebar.toc.faq') },
+    { id: "what-is", label: t("nonLucrativa.sidebar.toc.whatIs", "ما هي الإقامة غير الربحية؟") },
+    { id: "benefits", label: t("nonLucrativa.sidebar.toc.benefits", "المزايا والحقوق القانونية") },
+    { id: "facts", label: t("nonLucrativa.sidebar.toc.facts", "نظرة سريعة ومعايير ٢٠٢٦") },
+    { id: "eligibility", label: t("nonLucrativa.sidebar.toc.eligibility", "شروط الملاءة المالية والدخل") },
+    { id: "paths", label: t("nonLucrativa.sidebar.toc.paths", "مسار التقديم القنصلي") },
+    { id: "notes", label: t("nonLucrativa.sidebar.toc.notes", "إرشادات وملاحظات قانونية") },
+    { id: "faq", label: t("nonLucrativa.sidebar.toc.faq", "الأسئلة الشائعة") },
   ];
 
   return (
-  <aside className="space-y-5 lg:sticky lg:top-24 self-start hidden lg:block">
-    {/* CTA Card */}
-    <div className="glass-card rounded-3xl p-8 shadow-2xl relative overflow-hidden border border-accent/20">
-      <div className="absolute top-0 right-0 w-32 h-32 bg-accent/20 rounded-full blur-2xl flex-shrink-0 pointer-events-none" />
-      <h3 className="font-heading text-base font-bold text-white mb-3 pb-3 border-b border-white/10">{t('nonLucrativa.sidebar.cta.title')}</h3>
-      <p className="text-sm text-white/60 leading-relaxed mb-5">{t('nonLucrativa.sidebar.cta.desc')}</p>
-      <Link to={`/${lang}/contact`} className="block w-full text-center py-3 bg-accent text-white text-sm font-semibold rounded-xl hover:bg-accent/90 transition mb-2">
-        {t('nonLucrativa.sidebar.cta.button')}
-      </Link>
-      <a href="https://wa.me/34624783598" target="_blank" rel="noopener noreferrer" className="block w-full text-center py-3 bg-white/10 border border-white/20 text-white text-sm font-semibold rounded-xl hover:bg-white/15 transition">
-        {t('nonLucrativa.sidebar.cta.whatsapp')}
-      </a>
-    </div>
-
-    {/* TOC */}
-    <div className="glass-card rounded-2xl p-6 border border-white/10">
-      <h3 className="font-heading text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent">{t('nonLucrativa.sidebar.toc.title')}</h3>
-      <ul className="space-y-1">
-        {tocItems.map((item) => (
-          <li key={item.id}>
-            <a href={`#${item.id}`} className={`flex items-center gap-2.5 px-3 py-2 text-xs text-white/60 hover:text-accent hover:bg-accent/5 rounded-lg transition ${isRTL ? '' : 'flex-row'}`}>
-              <span className="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" />
-              <span className={isRTL ? 'text-right' : 'text-left'}>{item.label}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-
-    {/* Contact Mini */}
-    <div className="glass-card rounded-2xl p-6 border border-white/10">
-      <h3 className="font-heading text-sm font-bold text-white mb-4 pb-3 border-b-2 border-accent">{t('nonLucrativa.sidebar.contact.title')}</h3>
-      <div className="space-y-3">
-        <div>
-          <div className={`text-[9px] font-bold uppercase text-accent mb-1 ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.sidebar.contact.whatsapp')}</div>
-          <div className={`text-xs font-semibold text-white ${isRTL ? 'text-right' : 'text-left'}`} dir="ltr">+34 624 78 35 98</div>
+    <aside className="space-y-6 lg:sticky lg:top-24 self-start hidden lg:block">
+      {/* Primary Action Card */}
+      <div className="bg-[#032C48] text-white p-7 rounded-[2px] border-0 shadow-xl relative overflow-hidden">
+        {/* Subtle Stencil Watermark */}
+        <div
+          className="absolute -bottom-10 -right-10 rtl:-left-10 rtl:right-auto w-40 h-40 opacity-10 pointer-events-none select-none"
+          aria-hidden="true"
+        >
+          <img
+            src="/images/logostencil.svg"
+            alt=""
+            className="w-full h-full object-contain"
+          />
         </div>
-        <div>
-          <div className={`text-[9px] font-bold uppercase text-accent mb-1 ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.sidebar.contact.email')}</div>
-          <div className={`text-[11px] font-semibold text-white ${isRTL ? 'text-right' : 'text-left'}`} dir="ltr">info@crossworldspain.com</div>
+
+        <div className="relative z-10">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-[2px] bg-[#F15F22] text-white tracking-wide mb-4">
+            {isRTL ? "تقييم أولي مجاني" : "Free Assessment"}
+          </span>
+
+          <h3 className="text-xl font-bold text-white mb-2 leading-snug">
+            {t("nonLucrativa.sidebar.cta.title", "هل ترغب في الاستقرار بإسبانيا؟")}
+          </h3>
+
+          <p className="text-sm text-white/80 leading-relaxed mb-6">
+            {t(
+              "nonLucrativa.sidebar.cta.desc",
+              "راجع كشوفات حسابك البنكي ومصادر دخلك السلبي مع خبرائنا المعتمدين لضمان قبول ملفك لدى القنصلية."
+            )}
+          </p>
+
+          <div className="space-y-3">
+            <Link
+              to={`/${currentLang}/contact?service=non-lucrative`}
+              className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-sm transition-colors rounded-[2px] shadow-md"
+            >
+              <span>{t("nonLucrativa.sidebar.cta.button", "احجز إستشارتك المجانية")}</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </Link>
+
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition-colors rounded-[2px] border border-white/20"
+            >
+              <PhoneCall className="w-4 h-4 text-[#F15F22]" />
+              <span>{t("nonLucrativa.sidebar.cta.whatsapp", "تواصل عبر واتساب")}</span>
+            </a>
+          </div>
         </div>
       </div>
-    </div>
-  </aside>
-);
-}
+
+      {/* Table of Contents */}
+      <div className="bg-white p-6 rounded-[2px] border border-[#032C48]/10 shadow-xs">
+        <h4 className="text-sm font-bold text-[#032C48] mb-4 pb-2.5 border-b border-[#032C48]/10 flex items-center justify-between">
+          <span>{t("nonLucrativa.sidebar.toc.title", "محتويات الدليل")}</span>
+          <span className="w-2 h-2 rounded-[2px] bg-[#F15F22]" />
+        </h4>
+        <ul className="space-y-2">
+          {tocItems.map((item) => (
+            <li key={item.id}>
+              <a
+                href={`#${item.id}`}
+                className="flex items-center gap-2.5 px-3 py-2 text-xs sm:text-[13px] text-[#032C48]/75 hover:text-[#F15F22] hover:bg-[#EEF4F8] transition-colors rounded-[2px] font-medium"
+              >
+                <span className="w-1.5 h-1.5 rounded-[2px] bg-[#032C48]/30 shrink-0" />
+                <span className="truncate">{item.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Madrid Headquarters Contacts */}
+      <div className="bg-[#F8FAFC] p-6 rounded-[2px] border border-[#032C48]/10 shadow-xs text-xs space-y-3.5">
+        <div className="flex items-center gap-2 font-bold text-sm text-[#032C48] pb-2 border-b border-[#032C48]/10">
+          <MapPin className="w-4 h-4 text-[#F15F22]" />
+          <span>{isRTL ? "مكتب مدريد الرسمي" : "Madrid Headquarters"}</span>
+        </div>
+        <p className="text-[#032C48]/75 leading-relaxed">
+          {CONTACT.address}
+        </p>
+        <div className="flex items-center gap-2 text-[#032C48]/80">
+          <Clock className="w-3.5 h-3.5 text-[#F15F22]" />
+          <span>{isRTL ? CONTACT.workingHours : CONTACT.workingHoursEn}</span>
+        </div>
+        <div className="flex items-center gap-2 text-[#032C48]/80">
+          <Mail className="w-3.5 h-3.5 text-[#F15F22]" />
+          <span dir="ltr">{CONTACT.email}</span>
+        </div>
+      </div>
+    </aside>
+  );
+});
+
+Sidebar.displayName = "Sidebar";
 
 function NonLucrativa() {
   const { t, i18n } = useTranslation();
   const { lang } = useParams();
-  const isRTL = i18n.language === 'ar';
-  
-  const heroStats = useMemo(() => [
-    { value: isRTL ? "١ سنة" : "1 year", label: t('nonLucrativa.hero.stats.validity') },
-    { value: isRTL ? "٢٨٬٨٠٠€" : "€28,800", label: t('nonLucrativa.hero.stats.income') },
-    { value: isRTL ? "٠٪" : "0%", label: t('nonLucrativa.hero.stats.work') },
-    { value: isRTL ? "٢٩ دولة" : "29 countries", label: t('nonLucrativa.hero.stats.freedom') },
-  ], [t, isRTL]);
+  const currentLang = lang || i18n.language || "ar";
+  const isRTL = currentLang === "ar" || currentLang.startsWith("ar");
 
-  const quickFacts = useMemo(() => [
-    { label: t('nonLucrativa.quickFacts.validity'), value: t('nonLucrativa.quickFacts.validityValue') },
-    { label: t('nonLucrativa.quickFacts.renewal'), value: t('nonLucrativa.quickFacts.renewalValue') },
-    { label: t('nonLucrativa.quickFacts.minIncome'), value: t('nonLucrativa.quickFacts.minIncomeValue') },
-    { label: t('nonLucrativa.quickFacts.work'), value: t('nonLucrativa.quickFacts.workValue') },
-    { label: t('nonLucrativa.quickFacts.conversion'), value: t('nonLucrativa.quickFacts.conversionValue') },
-  ], [t]);
+  const [openFaq, setOpenFaq] = useState(null);
 
-  const faqs = useMemo(() => [
-    { q: t('nonLucrativa.faq.q1.q'), a: t('nonLucrativa.faq.q1.a') },
-    { q: t('nonLucrativa.faq.q2.q'), a: t('nonLucrativa.faq.q2.a') },
-    { q: t('nonLucrativa.faq.q3.q'), a: t('nonLucrativa.faq.q3.a') },
-  ], [t]);
+  const toggleFaq = (index) => {
+    setOpenFaq((prev) => (prev === index ? null : index));
+  };
 
-  // Memoize the quick facts table to prevent re-renders
-  const quickFactsTable = useMemo(() => (
-    <div className="rounded-2xl border border-white/10 overflow-hidden">
-      {quickFacts.map((f, i) => (
-        <div key={i} className={`flex ${i < quickFacts.length - 1 ? "border-b border-white/10" : ""}`}>
-          <div className={`w-1/3 p-4 bg-card/80 backdrop-blur-sm text-white text-sm font-semibold ${isRTL ? 'text-right' : 'text-left'}`}>{f.label}</div>
-          <div className={`flex-1 p-4 text-sm text-white/70 ${isRTL ? 'text-right' : 'text-left'}`}>{f.value}</div>
-        </div>
-      ))}
-    </div>
-  ), [quickFacts, isRTL]);
+  // 4 Key Metrics Data
+  const keyStats = useMemo(
+    () => [
+      {
+        value: isRTL ? "١ سنة" : "1 Year",
+        label: t("nonLucrativa.hero.stats.validity", "صلاحية أولية قابلة للتجديد"),
+      },
+      {
+        value: isRTL ? "٢٨٬٨٠٠€ / سنة" : "€28,800 / yr",
+        label: t("nonLucrativa.hero.stats.income", "الحد الأدنى للقدرة المالية (٤٠٠٪ IPREM)"),
+      },
+      {
+        value: isRTL ? "٠٪ شرط عمل" : "0% Work Requirement",
+        label: t("nonLucrativa.hero.stats.work", "استقرار قانوني دون الحاجة للعمل محلياً"),
+      },
+      {
+        value: isRTL ? "٢٩ دولة" : "29 Nations",
+        label: t("nonLucrativa.hero.stats.freedom", "حرية التنقل والإقامة في الشنغن"),
+      },
+    ],
+    [t, isRTL]
+  );
+
+  // Pillars / Benefits
+  const pillars = useMemo(
+    () => [
+      {
+        icon: ShieldCheck,
+        title: isRTL ? "إقامة قانونية شاملة" : "Full Legal Residency",
+        desc: isRTL
+          ? "تمنحك بطاقة إقامة بيومترية رسمية (TIE) ورقم هوية أجنبي (NIE) للعيش والاستقرار الحر في أي مدينة إسبانية."
+          : "Full residency status granting an official biometric TIE card and NIE for living anywhere in Spain.",
+        bg: "bg-[#EEF4F8]",
+      },
+      {
+        icon: Wallet,
+        title: isRTL ? "الاعتماد على الدخل السلبي" : "Passive Income Reliance",
+        desc: isRTL
+          ? "مثالية لأصحاب المدخرات، المتقاعدين، والمستثمرين ذوي العوائد العقارية أو الاستثمارية دون اشتراط عمل."
+          : "Ideal for retirees, savings holders, and investors with dividends, pensions, or rental income.",
+        bg: "bg-[#EAEFF5]",
+      },
+      {
+        icon: Users,
+        title: isRTL ? "لم شمل الأسرة المتزامن" : "Family Reunification",
+        desc: isRTL
+          ? "إمكانية ضم الزوج/الزوجة والأطفال القُصَّر في نفس الطلب القنصلي والاستفادة من نظم التعليم الأوروبية."
+          : "Include spouse and dependent children in the same visa application with full European school access.",
+        bg: "bg-[#E4ECE7]",
+      },
+      {
+        icon: Globe,
+        title: isRTL ? "حرية حركة أوروبية مطلقة" : "Schengen Visa-Free Mobility",
+        desc: isRTL
+          ? "السفر بدون تأشيرة والإقامة عبر ٢٩ دولة في منطقة الشنغن الأوروبية لأغراض السياحة والاستكشاف."
+          : "Travel seamlessly without border visas across all 29 Schengen member states.",
+        bg: "bg-[#EDEFEA]",
+      },
+      {
+        icon: Award,
+        title: isRTL ? "مسار الإقامة الدائمة والجنسية" : "Path to Permanent Residency",
+        desc: isRTL
+          ? "تُحتسب كامل سنوات الإقامة ضمن فترة الـ ٥ سنوات المؤهلة للحصول على الإقامة الدائمة (Larga Duración)."
+          : "All residency years count toward the 5-year requirement for Spanish Permanent Residency.",
+        bg: "bg-[#DFE9F4]",
+      },
+      {
+        icon: Landmark,
+        title: isRTL ? "إمكانية التحويل لإقامة عمل" : "Transition to Work Permit",
+        desc: isRTL
+          ? "بعد انقضاء السنة الأولى، يتيح لك القانون تعديل الإقامة إلى إقامة عمل لحسابك الخاص أو لحساب الغير."
+          : "After year one, Spanish law permits modifying your residency to a full self-employed or employee work permit.",
+        bg: "bg-[#EAEFF3]",
+      },
+    ],
+    [isRTL]
+  );
+
+  // Quick Facts
+  const quickFacts = useMemo(
+    () => [
+      {
+        label: t("nonLucrativa.quickFacts.validity", "صلاحية الإقامة المبدئية"),
+        value: t("nonLucrativa.quickFacts.validityValue", "سنة واحدة تصدر عبر القنصلية"),
+        icon: Calendar,
+      },
+      {
+        label: t("nonLucrativa.quickFacts.renewal", "نظام التجديد"),
+        value: t("nonLucrativa.quickFacts.renewalValue", "سنتان + سنتان حتى الوصول إلى الإقامة الدائمة (٥ سنوات)"),
+        icon: FileCheck2,
+      },
+      {
+        label: t("nonLucrativa.quickFacts.minIncome", "الحد الأدنى للملاءة المالية"),
+        value: t("nonLucrativa.quickFacts.minIncomeValue", "٢٨٬٨٠٠€ سنوياً (٤٠٠٪ من مؤشر IPREM) + ٧٬٢٠٠€ لكل مرافق"),
+        icon: DollarSign,
+      },
+      {
+        label: t("nonLucrativa.quickFacts.work", "ممارسة العمل داخل إسبانيا"),
+        value: t("nonLucrativa.quickFacts.workValue", "غير مسموح بالعمل التجاري أو الوظيفي المحلي خلال السنة الأولى"),
+        icon: Briefcase,
+      },
+      {
+        label: t("nonLucrativa.quickFacts.conversion", "تعديل الإقامة إلى عمل"),
+        value: t("nonLucrativa.quickFacts.conversionValue", "متاح قانونياً بعد إتمام السنة الأولى بنجاح"),
+        icon: Award,
+      },
+    ],
+    [t]
+  );
+
+  // FAQs
+  const faqs = useMemo(
+    () => [
+      {
+        q: t("nonLucrativa.faq.q1.q", "هل يمكنني العمل عن بُعد أثناء حيازة الإقامة غير الربحية؟"),
+        a: t("nonLucrativa.faq.q1.a", "الهدف الأساسي للإقامة غير الربحية هو العيش دون الاعتماد على عمل؛ إذا كان لديك دخل من عمل عن بُعد منتظم، فإن مسار 'إقامة الرحل الرقميين' هو الخيار القانوني الأنسب والمخصص لك في إسبانيا."),
+      },
+      {
+        q: t("nonLucrativa.faq.q2.q", "ما هو المبلغ المطلوب إثباته في الحساب البنكي؟"),
+        a: t("nonLucrativa.faq.q2.a", "يُشترط إثبات ٤٠٠٪ من مؤشر IPREM سنوياً للمتقدم الرئيسي (ما يقارب ٢٨٬٨٠٠€) بالإضافة إلى ١٠٠٪ من IPREM (٧٬٢٠٠€) عن كل فرد إضافي من العائلة كوديعة بنكية أو كشوف دخل سلبي مستمر."),
+      },
+      {
+        q: t("nonLucrativa.faq.q3.q", "هل يجب تقديم الطلب من القنصلية الإسبانية حصراً؟"),
+        a: t("nonLucrativa.faq.q3.a", "نعم، يشترط قانون الهجرة تقديم طلب التأشيرة غير الربحية الأولية شخصياً في القنصلية الإسبانية المختصة بمحل إقامتك القانونية خارج إسبانيا، ولا يمكن التقديم عليها من داخل إسبانيا كسائح."),
+      },
+      {
+        q: isRTL ? "هل يؤهل هذا المسار للحصول على الجنسية الإسبانية؟" : "Does this lead to Spanish nationality?",
+        a: isRTL
+          ? "نعم، سنوات الإقامة غير الربحية تُحتسب بالكامل كإقامة قانونية متواصلة، مما يمهد للحصول على الإقامة الدائمة بعد ٥ سنوات، ثم التقدم للجنسية الإسبانية وفق المدد المحددة لجنسيتك الأصلية."
+          : "Yes. All years under the Non-Lucrative visa count as legal residency, qualifying you for 5-year Permanent Residency and eventual Spanish citizenship according to your country of origin.",
+      },
+    ],
+    [t, isRTL]
+  );
+
   return (
-    <div dir={isRTL ? "rtl" : "ltr"} className="bg-background">
-      <SEO titleKey="seo.nonLucrativa.title" descriptionKey="seo.nonLucrativa.desc" />
-      {/* Hero Section */}
-      <section className="relative pt-32 pb-16 lg:pt-48 lg:pb-24 overflow-hidden h-screen flex items-center">
-        {/* Particle Background */}
-        <ParticleBackground 
-          imageUrl="/images/Elegant_retired_couple_202604220537.jpeg" 
-          intensity="medium"
-        />
-        
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10 w-full">
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }} 
-            animate={{ opacity: 1, y: 0 }} 
-            transition={{ duration: 0.8, ease: "easeOut" }}
-          >
-            <motion.h1 
-              className="font-heading text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-extrabold text-white mb-8 drop-shadow-lg text-center leading-[1.2]"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-            >
-              {isRTL ? (
-                <>
-                  إقامة <br />
-                  <span className="text-accent inline-block mt-6">Non-Lucrativa</span>
-                </>
-              ) : (
-                <>
-                  <span className="text-accent inline-block">Non-Lucrativa</span> <br />
-                  Residence
-                </>
-              )}
-            </motion.h1>
-            
-            <motion.div 
-              className="flex flex-col lg:grid lg:grid-cols-4 gap-6 lg:gap-12 mt-8 pt-6 border-t border-white/20"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-            >
-              {heroStats.map((s, i) => (
-                <motion.div 
-                  key={i}
-                  className="text-center"
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.6, delay: 0.5 + i * 0.1 }}
-                  whileHover={{ scale: 1.05 }}
-                >
-                  <motion.div 
-                    className="text-xl lg:text-2xl font-bold text-accent drop-shadow-[0_0_20px_rgba(234,88,12,0.6)] mb-2"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 1, delay: 0.6 + i * 0.1 }}
-                  >
-                    {s.value}
-                  </motion.div>
-                  <div className="text-xs lg:text-sm font-medium text-white leading-tight">{s.label}</div>
-                </motion.div>
-              ))}
-            </motion.div>
-          </motion.div>
+    <div
+      dir={isRTL ? "rtl" : "ltr"}
+      className={`bg-[#F8FAFB] text-[#032C48] min-h-screen ${
+        isRTL ? "font-baloo" : "font-roboto"
+      }`}
+    >
+      <SEO
+        titleKey="seo.nonLucrativa.title"
+        descriptionKey="seo.nonLucrativa.desc"
+      />
+
+      {/* ─────────────────────────────────────────────────────────────
+          1. Hero Section (Image Banner)
+         ───────────────────────────────────────────────────────────── */}
+      <section className="relative pt-20 sm:pt-24 h-[180px] sm:h-[240px] lg:h-[280px] w-full overflow-hidden">
+        {/* Full Serene Photo Background */}
+        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+          <img
+            src="/images/services/non-lucrativa.jpg"
+            alt="Spain Non-Lucrative Residency"
+            className="w-full h-full object-cover object-[center_70%] transition-transform duration-200"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20" />
         </div>
       </section>
 
-      {/* Content Section */}
-      <section className="py-24 lg:py-32 bg-gradient-to-b from-card/30 via-card to-background/80 relative overflow-hidden">
-        {/* Smooth ambient glow */}
-        <div className="absolute inset-0 bg-gradient-to-br from-accent/5 via-transparent to-background/20 pointer-events-none" />
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-12">
-            {/* Content */}
-            <div className="min-w-0 space-y-12">
-              {/* What is Non Lucrativa */}
-              <ScrollReveal>
-                <div id="what-is">
-                  <h2 className={`font-heading text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20 ${isRTL ? 'text-right' : 'text-left'}`}>
-                    {t('nonLucrativa.whatIs.title').split('Non-Lucrativa')[0]}<span className="text-accent">Non-Lucrativa</span>{t('nonLucrativa.whatIs.title').split('Non-Lucrativa')[1]}
-                  </h2>
-                  <div className={`space-y-4 text-[15px] text-white/70 leading-relaxed ${isRTL ? 'text-right' : 'text-left'}`}>
-                    <p>
-                      {t('nonLucrativa.whatIs.intro1')}
-                    </p>
-                    <p>
-                      {t('nonLucrativa.whatIs.intro2')}
-                    </p>
-                    <ul className={`space-y-2 text-sm ${isRTL ? 'pr-6' : 'pl-6'}`}>
-                      <li className="flex items-start gap-2">
-                        <span className="text-accent mt-1">•</span>
-                        <span>{t('nonLucrativa.whatIs.types.savings')}</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <span className="text-accent mt-1">•</span>
-                        <span>{t('nonLucrativa.whatIs.types.investors')}</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <span className="text-accent mt-1">•</span>
-                        <span>{t('nonLucrativa.whatIs.types.retirees')}</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <span className="text-accent mt-1">•</span>
-                        <span>{t('nonLucrativa.whatIs.types.passive')}</span>
-                      </li>
-                    </ul>
-                    <p>
-                      {t('nonLucrativa.whatIs.conclusion')}
-                    </p>
-                  </div>
-                </div>
-              </ScrollReveal>
+      {/* ─────────────────────────────────────────────────────────────
+          2. Title & Description Section (Navy Blue Background)
+         ───────────────────────────────────────────────────────────── */}
+      <section className="bg-[#032C48] text-white py-5 sm:py-6 lg:py-7 relative overflow-hidden shadow-md">
+        {/* Subtle Stencil Watermark */}
+        <div
+          className="absolute -bottom-6 -right-6 rtl:-left-6 rtl:right-auto w-24 h-24 sm:w-32 sm:h-32 opacity-10 pointer-events-none select-none"
+          aria-hidden="true"
+        >
+          <img
+            src="/images/logostencil.svg"
+            alt=""
+            className="w-full h-full object-contain"
+          />
+        </div>
 
-              {/* Benefits */}
-              <ScrollReveal>
-                <div id="benefits">
-                  <h2 className={`font-heading text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20 ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.benefits.title')}</h2>
-                  <div className="bg-card/50 backdrop-blur-sm rounded-xl p-5 border border-white/10">
-                    <h3 className={`font-heading text-base font-bold text-white mb-3 ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.benefits.intro')}</h3>
-                    <ul className={`space-y-2 text-sm text-white/70 ${isRTL ? 'text-right' : 'text-left'}`}>
-                      <li className="flex items-start gap-2">
-                        <span className="text-accent mt-1">•</span>
-                        <span>{t('nonLucrativa.benefits.legal')}</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <span className="text-accent mt-1">•</span>
-                        <span>{t('nonLucrativa.benefits.noWork')}</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <span className="text-accent mt-1">•</span>
-                        <span>{t('nonLucrativa.benefits.renewal')}</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <span className="text-accent mt-1">•</span>
-                        <span>{t('nonLucrativa.benefits.schengen')}</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <span className="text-accent mt-1">•</span>
-                        <span>{t('nonLucrativa.benefits.family')}</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <span className="text-accent mt-1">•</span>
-                        <span>{t('nonLucrativa.benefits.conversion')}</span>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </ScrollReveal>
-
-              {/* Alert */}
-              <div className="bg-accent/10 border border-accent/30 rounded-xl p-5">
-                <div className={`flex items-center gap-2 mb-2 ${isRTL ? 'flex-row' : 'flex-row'}`}>
-                  <AlertTriangle className="w-4 h-4 text-accent" />
-                  <span className="text-[10px] font-bold uppercase text-accent">{t('nonLucrativa.alert.title')}</span>
-                </div>
-                <p className={`text-sm text-white/80 leading-relaxed ${isRTL ? 'text-right' : 'text-left'}`}>
-                  {t('nonLucrativa.alert.text')}
-                </p>
-              </div>
-
-              {/* Quick Facts */}
-              <ScrollReveal>
-                <div id="facts">
-                  <h2 className={`font-heading text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20 ${isRTL ? 'text-right' : 'text-left'}`}>
-                    {t('nonLucrativa.quickFacts.title')}
-                  </h2>
-                  {quickFactsTable}
-                </div>
-              </ScrollReveal>
-
-              {/* Eligibility */}
-              <ScrollReveal>
-                <div id="eligibility">
-                  <h2 className={`font-heading text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20 ${isRTL ? 'text-right' : 'text-left'}`}>
-                    {t('nonLucrativa.eligibility.title')}
-                  </h2>
-                  <p className={`text-[15px] text-white/70 leading-relaxed mb-4 ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.eligibility.intro')}</p>
-
-                  <h3 className={`font-heading text-base font-bold text-white mb-3 ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.eligibility.financial.title')}</h3>
-                  <div className="rounded-2xl border border-white/10 overflow-hidden mb-4">
-                    <div className="flex bg-card/80 backdrop-blur-sm text-white text-xs font-semibold">
-                      <div className={`flex-1 p-3 text-center ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.eligibility.financial.tableHeaders.family')}</div>
-                      <div className={`flex-1 p-3 text-center ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.eligibility.financial.tableHeaders.annual')}</div>
-                    </div>
-                    {[
-                      [t('nonLucrativa.eligibility.financial.rows.main'), isRTL ? "٢٨٬٨٠٠€" : "€28,800"],
-                      [t('nonLucrativa.eligibility.financial.rows.spouse'), isRTL ? "٧٬٢٠٠€" : "€7,200"],
-                      [t('nonLucrativa.eligibility.financial.rows.child'), isRTL ? "+ ٧٬٢٠٠€" : "+ €7,200"],
-                    ].map((row, i) => (
-                      <div key={i} className={`flex text-sm ${i % 2 === 0 ? "bg-card/30" : "bg-card/10"}`}>
-                        <div className={`flex-1 p-3 text-center text-white font-medium ${isRTL ? 'text-right' : 'text-left'}`}>{row[0]}</div>
-                        <div className={`flex-1 p-3 text-center text-accent font-bold ${isRTL ? 'text-right' : 'text-left'}`}>{row[1]}</div>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="bg-card/50 backdrop-blur-sm rounded-lg p-4 mb-6 border border-white/10">
-                    <p className={`text-sm text-white/70 ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.eligibility.financial.tip')}</p>
-                  </div>
-
-                  <h3 className={`font-heading text-base font-bold text-white mb-2 ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.eligibility.basic.title')}</h3>
-                  <ul className={`list-disc ${isRTL ? 'pr-6 text-right' : 'pl-6 text-left'} space-y-2 text-sm text-white/70 leading-relaxed`}>
-                    <li>{t('nonLucrativa.eligibility.basic.passport')}</li>
-                    <li>{t('nonLucrativa.eligibility.basic.income')}</li>
-                    <li>{t('nonLucrativa.eligibility.basic.insurance')}</li>
-                    <li>{t('nonLucrativa.eligibility.basic.criminal')}</li>
-                    <li>{t('nonLucrativa.eligibility.basic.medical')}</li>
-                  </ul>
-                </div>
-              </ScrollReveal>
-
-              {/* Path */}
-              <ScrollReveal>
-                <div id="paths">
-                  <h2 className={`font-heading text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20 ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.paths.title')}</h2>
-                  <div className="bg-accent/10 border border-accent/30 rounded-xl p-5 mb-4">
-                    <div className={`flex items-center gap-2 mb-2 ${isRTL ? 'flex-row' : 'flex-row'}`}>
-                      <AlertTriangle className="w-4 h-4 text-accent" />
-                      <span className={`text-sm font-bold text-accent ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.paths.alert')}</span>
-                    </div>
-                  </div>
-                  <div className="glass-card border-t-4 border-t-white/30 rounded-2xl p-6">
-                    <span className={`text-[10px] font-bold uppercase text-white/70 mb-2 block ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.paths.only.label')}</span>
-                    <h4 className={`font-heading text-base font-bold text-white mb-2 ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.paths.only.title')}</h4>
-                    <p className={`text-sm text-white/70 leading-relaxed ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.paths.only.desc')}</p>
-                  </div>
-                </div>
-              </ScrollReveal>
-
-              {/* Important Notes */}
-              <ScrollReveal>
-                <div id="notes">
-                  <h2 className={`font-heading text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20 ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.notes.title')}</h2>
-                  <div className="space-y-3">
-                    <div className="flex items-start gap-3 p-4 bg-card/30 rounded-xl border border-white/10">
-                      <span className="text-accent text-lg flex-shrink-0">•</span>
-                      <p className={`text-sm text-white/70 ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.notes.noWork')}</p>
-                    </div>
-                    <div className="flex items-start gap-3 p-4 bg-card/30 rounded-xl border border-white/10">
-                      <span className="text-accent text-lg flex-shrink-0">•</span>
-                      <p className={`text-sm text-white/70 ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.notes.conversion')}</p>
-                    </div>
-                    <div className="flex items-start gap-3 p-4 bg-card/30 rounded-xl border border-white/10">
-                      <span className="text-accent text-lg flex-shrink-0">•</span>
-                      <p className={`text-sm text-white/70 ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.notes.maintain')}</p>
-                    </div>
-                    <div className="flex items-start gap-3 p-4 bg-card/30 rounded-xl border border-white/10">
-                      <span className="text-accent text-lg flex-shrink-0">•</span>
-                      <p className={`text-sm text-white/70 ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.notes.permanent')}</p>
-                    </div>
-                  </div>
-                </div>
-              </ScrollReveal>
-
-              {/* FAQ */}
-              <ScrollReveal>
-                <div id="faq">
-                  <h2 className={`font-heading text-xl font-bold text-white mb-5 pb-3 border-b-2 border-white/20 ${isRTL ? 'text-right' : 'text-left'}`}>{t('nonLucrativa.faq.title')}</h2>
-                  <div className="space-y-0">
-                    {faqs.map((f, i) => (
-                      <div key={i} className="border-b border-white/10 py-5">
-                        <div className={`flex items-start gap-3 mb-2 ${isRTL ? 'flex-row' : 'flex-row'}`}>
-                          <div className="w-7 h-7 rounded-full bg-accent/10 text-accent flex items-center justify-center text-xs font-bold flex-shrink-0">?</div>
-                          <h3 className={`font-heading text-base font-bold text-white ${isRTL ? 'text-right' : 'text-left'}`}>{f.q}</h3>
-                        </div>
-                        <p className={`text-sm text-white/70 leading-relaxed ${isRTL ? 'pr-10 text-right' : 'pl-10 text-left'}`}>{f.a}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </ScrollReveal>
-            </div>
-
-            <Sidebar isRTL={isRTL} t={t} lang={lang} />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="w-full text-center mx-auto">
+            {/* Main Headline with Cairo */}
+            <h1
+              className={`text-2xl sm:text-3xl lg:text-4xl xl:text-[38px] font-black tracking-tight text-white leading-tight drop-shadow-sm ${
+                isRTL ? "font-cairo" : "font-roboto"
+              }`}
+            >
+              {isRTL ? "الإقامة غير الربحية في إسبانيا" : "Spain Non-Lucrative Residence"}
+            </h1>
           </div>
         </div>
       </section>
 
-      <CTAStrip 
-        title={t('nonLucrativa.cta.title')} 
-        highlight={t('nonLucrativa.cta.highlight')}
-        buttonText={t('cta.button')}
-      />
+      {/* ─────────────────────────────────────────────────────────────
+          3. Key Highlights / Bullets Bar (1 Line in Mobile View)
+         ───────────────────────────────────────────────────────────── */}
+      <section className="bg-[#E6EFF6] text-[#032C48] py-3 sm:py-6 lg:py-7 border-t border-[#032C48]/10 relative z-20 shadow-2xs">
+        <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-4 gap-1 sm:gap-4 lg:gap-8 divide-x divide-[#032C48]/10 rtl:divide-x-reverse items-center">
+            {keyStats.map((st, idx) => (
+              <div
+                key={idx}
+                className="flex flex-col items-center justify-center text-center px-1 sm:px-3 lg:px-6 min-w-0"
+              >
+                <div className="text-xs sm:text-xl lg:text-2xl xl:text-[28px] font-black text-[#032C48] tracking-tight text-center truncate w-full">
+                  {st.value}
+                </div>
+                <div className="text-[9px] sm:text-xs lg:text-sm text-[#032C48]/75 font-semibold mt-0.5 sm:mt-1 leading-tight text-center truncate w-full">
+                  {st.label}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─────────────────────────────────────────────────────────────
+          3. Main Content & Sticky Sidebar Grid
+         ───────────────────────────────────────────────────────────── */}
+      <section className="py-14 sm:py-20 lg:py-24 bg-[#F8FAFB] relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-14 items-start">
+            
+            {/* Main Content Column (8 cols) */}
+            <div className="lg:col-span-8 space-y-14 sm:space-y-18">
+
+              {/* ─── SECTION: What is Non-Lucrativa? ─── */}
+              <div id="what-is" className="scroll-mt-28 space-y-6">
+                <div>
+                  <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
+                    {isRTL
+                      ? "ما هي الإقامة غير الربحية (Residencia No Lucrativa)؟"
+                      : "What is the Non-Lucrative Residency?"}
+                  </h2>
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[2px]" />
+                </div>
+
+                <div className="text-base sm:text-lg text-[#1E293B] leading-relaxed sm:leading-loose space-y-4">
+                  <p>
+                    {t(
+                      "nonLucrativa.whatIs.intro1",
+                      "تُعد الإقامة غير الربحية أحد أشهر وأعرق برامج الهجرة الرسمية في إسبانيا، وهي مصممة للمواطنين من خارج الاتحاد الأوروبي الراغبين في الاستقرار والعيش في إسبانيا دون ممارسة أي نشاط اقتصادي أو مهني محلي."
+                    )}
+                  </p>
+                  <p className="text-[#032C48]/80">
+                    {t(
+                      "nonLucrativa.whatIs.intro2",
+                      "يقوم البرنامج على إثبات قدرتك المالية الذاتية لتغطية نفقاتك المعيشية ونفقات عائلتك، سواء عبر مدخرات بنكية كافية أو مداخيل سلبية مستمرة من عقارات مؤجرة، محافظ استثمارية، أسهم، أو معاشات تقاعدية."
+                    )}
+                  </p>
+                </div>
+
+                {/* Target Audience Bento Cards */}
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-4 pt-2">
+                  {[
+                    {
+                      title: isRTL ? "أصحاب المدخرات البنكية" : "Savings Holders",
+                      desc: isRTL ? "من يمتلكون رصيداً نقدياً كافياً في حساب بنكي يغطي نفقات الإقامة لعام كامل." : "Individuals possessing sufficient liquid bank balances to cover full annual expenses.",
+                    },
+                    {
+                      title: isRTL ? "المستثمرون والعوائد السلبية" : "Passive Income Investors",
+                      desc: isRTL ? "مداخيل مستمرة من أسهم، صكوك، عقارات مؤجرة، أو أرباح شركات لا تتطلب عملاً يومياً." : "Steady income from equities, rental properties, dividends, or commercial returns.",
+                    },
+                    {
+                      title: isRTL ? "المتقاعدون وكبار السن" : "Retirees & Pensioners",
+                      desc: isRTL ? "الراغبون في التمتع بجودة الحياة والمناخ المعتدل والرعاية الصحية في إسبانيا." : "Enjoying Mediterranean lifestyle, climate, culture, and high-quality European healthcare.",
+                    },
+                    {
+                      title: isRTL ? "العائلات والأبناء" : "Families & Dependents",
+                      desc: isRTL ? "توفير بيئة تعليمية راقية في المدارس والجامعات الإسبانية المرموقة لجميع أفراد الأسرة." : "Securing European education, safety, and stability for spouses and children.",
+                    },
+                  ].map((item, idx) => (
+                    <div
+                      key={idx}
+                      className="p-3 sm:p-6 bg-white rounded-[2px] border border-[#032C48]/10 shadow-2xs hover:border-[#F15F22]/40 transition-colors flex flex-col justify-between"
+                    >
+                      <div>
+                        <div className="flex items-center gap-1.5 sm:gap-2.5 mb-1.5 sm:mb-2 font-bold text-[#032C48] text-xs sm:text-base leading-snug">
+                          <CheckCircle2 className="w-3.5 h-3.5 sm:w-5 sm:h-5 text-[#F15F22] shrink-0" />
+                          <span>{item.title}</span>
+                        </div>
+                        <p className="text-[11px] sm:text-sm text-[#032C48]/75 leading-snug sm:leading-relaxed">
+                          {item.desc}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* ─── SECTION: Key Benefits Pillars ─── */}
+              <div id="benefits" className="scroll-mt-28 space-y-6">
+                <div>
+                  <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
+                    {t("nonLucrativa.benefits.title", "أهم مزايا وحقوق الإقامة غير الربحية")}
+                  </h2>
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[2px]" />
+                </div>
+
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
+                  {pillars.map((pillar, idx) => {
+                    const Icon = pillar.icon;
+                    return (
+                      <div
+                        key={idx}
+                        className={`p-3 sm:p-6 ${pillar.bg} rounded-[2px] border-0 shadow-2xs flex flex-col justify-between hover:shadow-md transition-all duration-300`}
+                      >
+                        <div>
+                          <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-[2px] bg-white text-[#F15F22] flex items-center justify-center mb-2 sm:mb-4 shadow-xs">
+                            <Icon className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
+                          </div>
+                          <h3 className="text-xs sm:text-lg font-bold text-[#032C48] mb-1 sm:mb-2 leading-snug">
+                            {pillar.title}
+                          </h3>
+                          <p className="text-[11px] sm:text-sm text-[#032C48]/75 leading-snug sm:leading-relaxed">
+                            {pillar.desc}
+                          </p>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* ─── SECTION: 2026 Legal Alert Banner ─── */}
+              <div
+                id="alert"
+                className="bg-[#FFF8F0] border-l-4 rtl:border-l-0 rtl:border-r-4 border-[#F15F22] p-6 sm:p-7 rounded-[2px] shadow-xs"
+              >
+                <div className="flex items-center gap-3 mb-2.5">
+                  <AlertTriangle className="w-5 h-5 text-[#F15F22] shrink-0" />
+                  <h3 className="text-sm sm:text-base font-bold text-[#032C48] uppercase tracking-wider">
+                    {t("nonLucrativa.alert.title", "تنبيه قانوني هام حول شروط التقديم")}
+                  </h3>
+                </div>
+                <p className="text-sm sm:text-base text-[#032C48]/85 leading-relaxed">
+                  {t(
+                    "nonLucrativa.alert.text",
+                    "يجب التقديم على التأشيرة غير الربحية حصراً عبر القنصلية الإسبانية في بلد إقامتك الأصلي قبل السفر. كما تشترط القوانين عدم ممارسة أي عمل تجاري محلي داخل إسبانيا طوال السنة الأولى، مع إمكانية طلب التعديل إلى إقامة عمل كاملة بعد انقضاء العام الأول."
+                  )}
+                </p>
+              </div>
+
+              {/* ─── SECTION: Quick Facts & Criteria Table ─── */}
+              <div id="facts" className="scroll-mt-28 space-y-6">
+                <div>
+                  <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
+                    {t("nonLucrativa.quickFacts.title", "المعايير والبيانات الرسمية للإقامة غير الربحية")}
+                  </h2>
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[2px]" />
+                </div>
+
+                {/* Mobile View: Compact 2-Column Bento Grid */}
+                <div className="grid grid-cols-2 gap-2.5 sm:hidden">
+                  {quickFacts.map((fact, idx) => {
+                    const Icon = fact.icon;
+                    return (
+                      <div
+                        key={idx}
+                        className="p-3 bg-white rounded-[2px] border border-[#032C48]/10 shadow-xs flex flex-col items-start gap-1.5"
+                      >
+                        <div className="w-7 h-7 rounded-[2px] bg-[#EEF4F8] text-[#032C48] flex items-center justify-center shrink-0">
+                          <Icon className="w-3.5 h-3.5 text-[#F15F22]" />
+                        </div>
+                        <div className="min-w-0 flex-1 w-full">
+                          <div className="text-[10px] font-semibold text-[#032C48]/60 uppercase tracking-wider truncate">
+                            {fact.label}
+                          </div>
+                          <div className="text-xs font-bold text-[#032C48] mt-0.5 leading-snug">
+                            {fact.value}
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Desktop View: Preserved Table as is */}
+                <div className="hidden sm:block bg-white rounded-[2px] border border-[#032C48]/10 overflow-hidden shadow-xs">
+                  {quickFacts.map((fact, idx) => {
+                    const Icon = fact.icon;
+                    return (
+                      <div
+                        key={idx}
+                        className={`flex flex-col sm:flex-row sm:items-center justify-between p-4 sm:p-5 gap-3 ${
+                          idx < quickFacts.length - 1 ? "border-b border-[#032C48]/10" : ""
+                        } hover:bg-[#F8FAFC] transition-colors`}
+                      >
+                        <div className="flex items-center gap-3">
+                          <div className="w-8 h-8 rounded-[2px] bg-[#EEF4F8] text-[#F15F22] flex items-center justify-center shrink-0">
+                            <Icon className="w-4 h-4" />
+                          </div>
+                          <span className="font-bold text-sm sm:text-base text-[#032C48]">
+                            {fact.label}
+                          </span>
+                        </div>
+                        <div className="text-xs sm:text-sm font-semibold text-[#032C48]/85 sm:text-left rtl:sm:text-left ltr:sm:text-right">
+                          {fact.value}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* ─── SECTION: Financial & Legal Eligibility Breakdown ─── */}
+              <div id="eligibility" className="scroll-mt-28 space-y-6">
+                <div>
+                  <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
+                    {t("nonLucrativa.eligibility.title", "شروط الأهلية والقدرة المالية (معيار IPREM)")}
+                  </h2>
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[2px]" />
+                </div>
+
+                <p className="text-base sm:text-lg text-[#1E293B] leading-relaxed">
+                  {t(
+                    "nonLucrativa.eligibility.intro",
+                    "يحدد القانون الإسباني الحد الأدنى للقدرة المالية بناءً على المؤشر العام للدخل (IPREM)؛ حيث يُطلب إثبات ٤٠٠٪ من IPREM للمتقدم الرئيسي بالإضافة إلى ١٠٠٪ لكل فرد مرافق سنوياً."
+                  )}
+                </p>
+
+                {/* Financial Table */}
+                <div className="bg-white rounded-[2px] border border-[#032C48]/10 overflow-hidden shadow-xs">
+                  <div className="grid grid-cols-2 bg-[#032C48] text-white text-xs sm:text-sm font-bold p-4">
+                    <div className="text-right rtl:text-right ltr:text-left">
+                      {t("nonLucrativa.eligibility.financial.tableHeaders.family", "فرد العائلة / المتقدم")}
+                    </div>
+                    <div className="text-center font-mono">
+                      {t("nonLucrativa.eligibility.financial.tableHeaders.annual", "المبلغ السنوي المطلوب (IPREM)")}
+                    </div>
+                  </div>
+                  {[
+                    [t("nonLucrativa.eligibility.financial.rows.main", "المتقدم الرئيسي (٤٠٠٪ من IPREM)"), isRTL ? "٢٨٬٨٠٠€ سنوياً" : "€28,800 / year"],
+                    [t("nonLucrativa.eligibility.financial.rows.spouse", "الزوج / الزوجة المرافق (١٠٠٪)"), isRTL ? "+ ٧٬٢٠٠€ سنوياً" : "+ €7,200 / year"],
+                    [t("nonLucrativa.eligibility.financial.rows.child", "كل طفل أو معال إضافي (١٠٠٪)"), isRTL ? "+ ٧٬٢٠٠€ سنوياً" : "+ €7,200 / year"],
+                  ].map((row, i) => (
+                    <div
+                      key={i}
+                      className={`grid grid-cols-2 p-4 text-xs sm:text-sm items-center ${
+                        i % 2 === 0 ? "bg-[#F8FAFC]" : "bg-white"
+                      } border-b border-[#032C48]/5 last:border-b-0`}
+                    >
+                      <div className="font-semibold text-[#032C48]">{row[0]}</div>
+                      <div className="text-center font-black text-[#F15F22] font-mono text-sm sm:text-base">
+                        {row[1]}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="p-5 bg-[#EEF4F8] rounded-[2px] text-xs sm:text-sm text-[#032C48]/80 leading-relaxed flex items-start gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-[#F15F22] shrink-0 mt-0.5" />
+                  <p>
+                    {t(
+                      "nonLucrativa.eligibility.financial.tip",
+                      "يمكن إثبات الملاءة المالية إما من خلال رصيد مصرفي مودع يغطي إجمالي المبلغ السنوي المطلوب، أو عبر إثبات دخل شهري متكرر منتظم (كعائد إيجارات أو أرباح استثمارية أو تقاعد) لا يتطلب عملاً نشطاً."
+                    )}
+                  </p>
+                </div>
+
+                {/* Basic Legal Checklist */}
+                <div className="space-y-3 pt-2">
+                  <h3 className="text-lg font-bold text-[#032C48]">
+                    {t("nonLucrativa.eligibility.basic.title", "المتطلبات والوثائق القانونية الأساسية")}
+                  </h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {[
+                      t("nonLucrativa.eligibility.basic.passport", "جواز سفر ساري المفعول لمدة لا تقل عن عام كامل"),
+                      t("nonLucrativa.eligibility.basic.income", "كشوف حساب بنكية رسمية تثبت الملاءة المالية المعتمدة"),
+                      t("nonLucrativa.eligibility.basic.insurance", "تأمين صحي إسباني شامل ومطابق بدون نسب تحمل (Sin Copago)"),
+                      t("nonLucrativa.eligibility.basic.criminal", "شهادة حسن سيرة وسلوك جنائية مصدقة ومترجمة ومحلفة"),
+                      t("nonLucrativa.eligibility.basic.medical", "شهادة طبية رسمية تثبت الخلو من الأمراض السارية (قواعد الصحة ٢٠٠٥)"),
+                      isRTL ? "سداد الرسوم الإدارية القنصلية وتعبئة النماذج الرسمية" : "Consular fee settlement and official application forms",
+                    ].map((doc, idx) => (
+                      <div
+                        key={idx}
+                        className="p-3.5 bg-white rounded-[2px] border border-[#032C48]/10 flex items-start gap-2.5 text-xs sm:text-sm text-[#032C48]/85"
+                      >
+                        <CheckCircle2 className="w-4 h-4 text-[#F15F22] shrink-0 mt-0.5" />
+                        <span>{doc}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* ─── SECTION: Application Pathway ─── */}
+              <div id="paths" className="scroll-mt-28 space-y-6">
+                <div>
+                  <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
+                    {t("nonLucrativa.paths.title", "مسار وإجراءات التقديم")}
+                  </h2>
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[2px]" />
+                </div>
+
+                <div className="p-8 bg-gradient-to-br from-[#124570] via-[#165282] to-[#0F3C62] text-white rounded-[2px] shadow-xl relative overflow-hidden">
+                  <div
+                    className="absolute -bottom-12 -right-12 rtl:-left-12 rtl:right-auto w-48 h-48 opacity-10 pointer-events-none"
+                    aria-hidden="true"
+                  >
+                    <img
+                      src="/images/logostencil.svg"
+                      alt=""
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+
+                  <div className="relative z-10 space-y-4">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold bg-[#F15F22] text-white rounded-[2px]">
+                      {t("nonLucrativa.paths.only.label", "المسار القنصلي الإلزامي")}
+                    </span>
+                    <h3 className="text-xl sm:text-2xl font-bold text-white leading-snug">
+                      {t("nonLucrativa.paths.only.title", "التقديم المباشر عبر القنصلية الإسبانية")}
+                    </h3>
+                    <p className="text-sm sm:text-base text-white/85 leading-relaxed max-w-2xl">
+                      {t(
+                        "nonLucrativa.paths.only.desc",
+                        "يتم تقديم الملف والمستندات شخصياً في القنصلية الإسبانية المختصة بمقر إقامتك. بعد دراسة الملف والموافقة (خلال شهر إلى ٣ أشهر)، يتم إصدار تأشيرة دخول لإسبانيا لمدة ٩٠ يوماً، وتتوجه إلى إسبانيا لأخذ البصمات واستلام بطاقة الإقامة البيومترية الرسمية (TIE) لمدة عام كامل."
+                      )}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* ─── SECTION: Strategic Notes & Rules ─── */}
+              <div id="notes" className="scroll-mt-28 space-y-6">
+                <div>
+                  <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
+                    {t("nonLucrativa.notes.title", "إرشادات وملاحظات قانونية هامة")}
+                  </h2>
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[2px]" />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {[
+                    {
+                      title: isRTL ? "شرط عدم العمل المحلي" : "No Local Employment",
+                      desc: t("nonLucrativa.notes.noWork", "لا يُسمح بممارسة أي عمل تجاري أو وظيفي بعقد محلي داخل إسبانيا خلال السنة الأولى."),
+                    },
+                    {
+                      title: isRTL ? "إمكانية التعديل لعمل" : "Permit Modification",
+                      desc: t("nonLucrativa.notes.conversion", "يحق لك قانونياً التقدم بطلب تعديل الإقامة إلى إقامة عمل بعد انقضاء العام الأول من الإقامة."),
+                    },
+                    {
+                      title: isRTL ? "الحفاظ على الملاءة للتجديد" : "Renewal Criteria",
+                      desc: t("nonLucrativa.notes.maintain", "عند تجديد الإقامة لسنتين إضافيتين، يجب إثبات توفر ضعف المبلغ السنوي لتغطية فترة السنتين."),
+                    },
+                    {
+                      title: isRTL ? "الإقامة الدائمة والجنسية" : "Permanent Stay",
+                      desc: t("nonLucrativa.notes.permanent", "إتمام ٥ سنوات متصلة يؤهلك للإقامة الدائمة الأوروبية ويسهل مسار التقدم للحصول على الجنسية الإسبانية."),
+                    },
+                  ].map((note, idx) => (
+                    <div
+                      key={idx}
+                      className="p-5 bg-white rounded-[2px] border border-[#032C48]/10 shadow-2xs space-y-1.5"
+                    >
+                      <h4 className="font-bold text-sm sm:text-base text-[#032C48] flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 rounded-[2px] bg-[#F15F22]" />
+                        <span>{note.title}</span>
+                      </h4>
+                      <p className="text-xs sm:text-sm text-[#032C48]/75 leading-relaxed">
+                        {note.desc}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* ─── SECTION: Frequently Asked Questions ─── */}
+              <div id="faq" className="scroll-mt-28 space-y-6">
+                <div>
+                  <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
+                    {t("nonLucrativa.faq.title", "الأسئلة الشائعة حول الإقامة غير الربحية")}
+                  </h2>
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[2px]" />
+                </div>
+
+                <div className="space-y-3">
+                  {faqs.map((faq, idx) => {
+                    const isOpen = openFaq === idx;
+                    return (
+                      <div
+                        key={idx}
+                        className="bg-white rounded-[2px] border border-[#032C48]/10 overflow-hidden shadow-2xs transition-colors"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => toggleFaq(idx)}
+                          className="w-full p-5 sm:p-6 text-right rtl:text-right ltr:text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-[#032C48] hover:text-[#F15F22] transition-colors focus:outline-none"
+                        >
+                          <div className="flex items-center gap-3">
+                            <HelpCircle className="w-5 h-5 text-[#F15F22] shrink-0" />
+                            <span>{faq.q}</span>
+                          </div>
+                          <ChevronDown
+                            className={`w-5 h-5 text-[#032C48]/40 shrink-0 transition-transform duration-200 ${
+                              isOpen ? "rotate-180 text-[#F15F22]" : ""
+                            }`}
+                          />
+                        </button>
+                        {isOpen && (
+                          <div className="px-6 pb-6 pt-1 text-sm sm:text-base text-[#032C48]/80 leading-relaxed border-t border-[#032C48]/5">
+                            {faq.a}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+            </div>
+
+            {/* Sticky Sidebar Column (4 cols) */}
+            <div className="lg:col-span-4">
+              <Sidebar isRTL={isRTL} t={t} currentLang={currentLang} />
+            </div>
+
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

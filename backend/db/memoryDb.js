@@ -139,10 +139,13 @@ export const memoryDatabase = {
     findAll: () => db.submissions.sort((a, b) => new Date(b.created_at) - new Date(a.created_at)),
     findById: (id) => db.submissions.find(s => s.id === parseInt(id)),
     create: (submission) => {
+      const now = new Date().toISOString();
       const newSubmission = {
         ...submission,
+        status: submission.status || 'new',
         id: db._counters.submissions++,
-        created_at: new Date().toISOString()
+        created_at: now,
+        created_date: now
       };
       db.submissions.push(newSubmission);
       save();
