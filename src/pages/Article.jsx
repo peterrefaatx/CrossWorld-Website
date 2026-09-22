@@ -6,6 +6,7 @@ import {
   ArrowRight,
   ArrowLeft,
   PhoneCall,
+  MessageCircle,
   Mail,
   Clock,
   MapPin,
@@ -288,9 +289,9 @@ export default function Article() {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 bg-white/10 hover:bg-white/20 text-white font-semibold text-xs transition-colors rounded-[2px] border border-white/20"
+                    className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs transition-colors rounded-[2px] shadow-sm active:scale-98"
                   >
-                    <PhoneCall className="w-3.5 h-3.5 text-[#F15F22]" />
+                    <MessageCircle className="w-3.5 h-3.5 text-white" />
                     <span>{isRTL ? "محادثة عبر واتساب" : "Chat on WhatsApp"}</span>
                   </a>
                 </div>

@@ -112,9 +112,9 @@ class ErrorBoundary extends React.Component {
                   href="https://wa.me/34624783598"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-bold text-[#032C48] hover:text-[#F15F22] transition-colors"
+                  className="inline-flex items-center gap-1.5 font-bold text-[#25D366] hover:text-[#20bd5a] transition-colors"
                 >
-                  <MessageCircle className="w-4 h-4 text-emerald-600" />
+                  <MessageCircle className="w-4 h-4 text-[#25D366]" />
                   <span>تحدث مباشرة مع مستشارك القانوني</span>
                 </a>
               </div>

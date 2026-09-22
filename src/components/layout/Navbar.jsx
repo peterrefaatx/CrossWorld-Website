@@ -22,16 +22,16 @@ const getNavLinks = (t, lang) => [
         path: `/${lang}/non-lucrativa`,
       },
       {
+        label: t('services.studySpain.title'),
+        path: `/${lang}/estudiar-en-espana`,
+      },
+      {
         label: t('services.arraigoSociolaboral.title'),
         path: `/${lang}/arraigo-sociolaboral`,
       },
       {
         label: t('services.arraigoSocioformativo.title'),
         path: `/${lang}/arraigo-socioformativo`,
-      },
-      {
-        label: t('services.studySpain.title'),
-        path: `/${lang}/estudiar-en-espana`,
       },
       {
         label: t('services.arraigoSegunda.title'),

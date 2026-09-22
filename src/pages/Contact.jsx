@@ -383,14 +383,8 @@ function Contact() {
             <div className="lg:col-span-7">
               <div className="bg-white p-6 sm:p-8 lg:p-10 rounded-[2px] border border-[#032C48]/10 shadow-xs">
                 
-                {/* Header Tag & Title */}
+                {/* Header Title */}
                 <div className="mb-8">
-                  <div className="flex items-center gap-2 mb-2.5">
-                    <span className="w-2.5 h-2.5 rounded-[2px] bg-[#F15F22]" />
-                    <span className="text-xs font-bold text-[#F15F22] tracking-wider uppercase">
-                      {isRTL ? "استشارة رسمية مباشرة" : "Official Direct Consultation"}
-                    </span>
-                  </div>
                   <h2
                     className={`text-2xl sm:text-3xl font-black text-[#032C48] leading-tight mb-2 ${
                       isRTL ? "font-cairo" : "font-roboto"
@@ -905,7 +899,7 @@ function Contact() {
               
               {/* Card 1: Official Madrid Headquarters */}
               <div className="bg-white p-6 sm:p-7 rounded-[2px] border border-[#032C48]/10 shadow-xs space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-[#032C48]/10">
+                <div className="flex items-center pb-3 border-b border-[#032C48]/10">
                   <div className="flex items-center gap-2.5">
                     <div className="w-8 h-8 rounded-[2px] bg-[#EEF4F8] flex items-center justify-center text-[#F15F22]">
                       <Building2 className="w-4 h-4" />
@@ -914,9 +908,6 @@ function Contact() {
                       {isRTL ? "مكتب مدريد الرئيسي" : "Madrid Official Office"}
                     </h3>
                   </div>
-                  <span className="text-[11px] font-bold text-[#F15F22] bg-[#F15F22]/10 px-2 py-0.5 rounded-[2px]">
-                    {isRTL ? "المقر القانوني" : "Headquarters"}
-                  </span>
                 </div>
 
                 <div className="space-y-3.5 text-xs sm:text-[13px] text-[#032C48]/80 leading-relaxed">
@@ -968,9 +959,6 @@ function Contact() {
               {/* Card 2: Instant WhatsApp Direct Contact */}
               <div className="bg-[#032C48] text-white p-6 sm:p-7 rounded-[2px] shadow-sm relative overflow-hidden">
                 <div className="relative z-10 space-y-3.5">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[2px] bg-[#F15F22] text-white text-[11px] font-bold tracking-wide">
-                    {isRTL ? "محادثة فورية مباشرة" : "Instant Direct Chat"}
-                  </div>
                   <h4 className="text-lg font-bold text-white leading-snug">
                     {isRTL ? "هل تفضل التواصل عبر واتساب؟" : "Prefer Instant WhatsApp Chat?"}
                   </h4>
@@ -983,7 +971,7 @@ function Contact() {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-sm transition-colors rounded-[2px] shadow-md mt-2"
+                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm transition-all duration-200 rounded-[2px] shadow-md mt-2 active:scale-98"
                   >
                     <MessageCircle className="w-4 h-4" />
                     <span>{isRTL ? "تحدث معنا عبر واتساب الآن" : "Chat on WhatsApp Now"}</span>

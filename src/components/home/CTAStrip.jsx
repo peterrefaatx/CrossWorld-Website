@@ -55,9 +55,9 @@ function CTAStrip({ title, highlight, buttonText }) {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm text-muted-foreground dark:text-white/60 hover:text-green-500 dark:hover:text-green-400 transition-colors duration-200"
+              className="inline-flex items-center gap-2 text-sm text-[#25D366] hover:text-[#20bd5a] font-semibold transition-colors duration-200"
             >
-              <MessageCircle className="w-4 h-4" />
+              <MessageCircle className="w-4 h-4 text-[#25D366]" />
               {isRTL ? 'أو تواصل عبر واتساب مباشرة' : 'Or chat on WhatsApp'}
             </a>
           </div>

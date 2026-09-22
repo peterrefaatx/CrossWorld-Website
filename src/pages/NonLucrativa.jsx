@@ -15,6 +15,7 @@ import {
   ChevronDown,
   CheckCircle2,
   PhoneCall,
+  MessageCircle,
   Mail,
   MapPin,
   HelpCircle,
@@ -88,9 +89,9 @@ const Sidebar = memo(({ isRTL, t, currentLang }) => {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition-colors rounded-[2px] border border-white/20"
+              className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm transition-colors rounded-[2px] shadow-sm active:scale-98"
             >
-              <PhoneCall className="w-4 h-4 text-[#F15F22]" />
+              <MessageCircle className="w-4 h-4 text-white" />
               <span>{t("nonLucrativa.sidebar.cta.whatsapp", "تواصل عبر واتساب")}</span>
             </a>
           </div>

@@ -218,6 +218,7 @@ function Linktree() {
         >
           {links.map((link) => {
             const IconComponent = link.icon;
+            const isWhatsApp = link.id === "whatsapp";
             return (
               <motion.a
                 key={link.id}
@@ -228,6 +229,8 @@ function Linktree() {
                 className={`group relative flex items-center gap-3.5 w-full px-4 sm:px-5 py-3.5 sm:py-4 rounded-none border transition-all duration-200 cursor-pointer overflow-hidden touch-manipulation select-none ${
                   link.isPrimary
                     ? "bg-[#EEF4F8] hover:bg-white border-[#032C48]/15 border-l-4 border-l-[#F15F22] hover:border-l-[#F15F22] hover:border-[#032C48]/30 shadow-xs hover:shadow-md"
+                    : isWhatsApp
+                    ? "bg-white hover:bg-[#25D366]/5 border-[#032C48]/10 hover:border-[#25D366]/60 border-l-4 border-l-[#25D366] shadow-xs hover:shadow-md"
                     : "bg-white hover:bg-[#EEF4F8]/60 border-[#032C48]/10 hover:border-[#F15F22]/70 shadow-xs hover:shadow-md"
                 } hover:-translate-y-0.5 active:scale-[0.99]`}
               >
@@ -236,6 +239,8 @@ function Linktree() {
                   className={`relative z-10 flex-shrink-0 w-10 h-10 rounded-none flex items-center justify-center transition-all duration-200 ${
                     link.isPrimary
                       ? "bg-[#F15F22] text-white shadow-xs"
+                      : isWhatsApp
+                      ? "bg-[#25D366] text-white shadow-xs group-hover:bg-[#20bd5a]"
                       : "bg-[#F8FAFB] text-[#032C48] group-hover:bg-[#F15F22] group-hover:text-white border border-[#032C48]/10 shadow-xs"
                   }`}
                 >
@@ -245,11 +250,15 @@ function Linktree() {
                 {/* Text Content */}
                 <div className="relative z-10 flex-1 min-w-0 text-left">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs sm:text-sm font-bold text-[#032C48] group-hover:text-[#F15F22] transition-colors truncate">
+                    <span className={`text-xs sm:text-sm font-bold transition-colors truncate ${
+                      isWhatsApp ? "text-[#032C48] group-hover:text-[#25D366]" : "text-[#032C48] group-hover:text-[#F15F22]"
+                    }`}>
                       {link.label}
                     </span>
                     {link.badge && (
-                      <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-none bg-[#F15F22] text-white shrink-0 tracking-wide uppercase shadow-xs">
+                      <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded-none text-white shrink-0 tracking-wide uppercase shadow-xs ${
+                        isWhatsApp ? "bg-[#25D366]" : "bg-[#F15F22]"
+                      }`}>
                         {link.badge}
                       </span>
                     )}
@@ -257,7 +266,9 @@ function Linktree() {
                 </div>
 
                 {/* Arrow Icon */}
-                <div className="relative z-10 text-[#032C48]/35 group-hover:text-[#F15F22] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200">
+                <div className={`relative z-10 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
+                  isWhatsApp ? "text-[#032C48]/35 group-hover:text-[#25D366]" : "text-[#032C48]/35 group-hover:text-[#F15F22]"
+                }`}>
                   <ArrowUpRight className="w-4 h-4" />
                 </div>
               </motion.a>
@@ -279,16 +290,17 @@ function Linktree() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.6, duration: 0.4 }}
-          className="text-center p-3.5 bg-white border border-[#032C48]/10 rounded-none shadow-xs"
+          className="text-center"
         >
           <a
             href="https://wa.me/34624783598"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#032C48] hover:text-[#F15F22] transition-colors"
+            className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs rounded-none shadow-sm transition-colors active:scale-98"
           >
-            <span>Direct WhatsApp Consultation: +34 624 783 598</span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-[#F15F22]" />
+            <WhatsAppIcon className="w-4 h-4" />
+            <span>Chat on WhatsApp: +34 624 783 598</span>
+            <ArrowUpRight className="w-3.5 h-3.5 text-white/90" />
           </a>
         </motion.div>
       </div>
