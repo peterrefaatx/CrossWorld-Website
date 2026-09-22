@@ -229,7 +229,7 @@ export default function Testimonial1({
 
   const displayTitle =
     propTitle ||
-    t("testimonials.title", isRTL ? "ماذا يقولون عنا" : "What They Say About Us");
+    t("testimonials.title", isRTL ? "آراء العملاء" : "Client Reviews");
 
   const displayBadge =
     propBadge ||

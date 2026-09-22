@@ -92,6 +92,7 @@
     }
   },
   "whyUs": {
+    "title": "Why Us",
     "badge": "The CrossWorld Standard",
     "quote": "“Your file is not just paperwork, but the foundation of a new life we build together; we provide total legal clarity and protect every step with complete accountability.”",
     "signoff": "CrossWorld Team",
@@ -117,7 +118,7 @@
     }
   },
   "testimonials": {
-    "title": "What They Say About Us",
+    "title": "Client Reviews",
     "description": "More than 50 clients trusted us on their journey to residency in Spain",
     "label": "Client Reviews",
     "shareBtn": "Share Your Experience"

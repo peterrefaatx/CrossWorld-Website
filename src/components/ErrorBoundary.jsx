@@ -1,5 +1,5 @@
 import React from 'react';
-import { AlertTriangle, RefreshCw, Home, MessageCircle } from 'lucide-react';
+import { AlertTriangle, RefreshCw, Home } from 'lucide-react';
 
 class ErrorBoundary extends React.Component {
   constructor(props) {
@@ -52,25 +52,9 @@ class ErrorBoundary extends React.Component {
             </div>
 
             <div className="relative z-10">
-              {/* Brand Logo */}
-              <div className="flex justify-center mb-5">
-                <img
-                  src="/images/logo last.svg"
-                  alt="CrossWorld Spain"
-                  className="h-14 sm:h-16 w-auto object-contain pointer-events-none"
-                />
-              </div>
-
-              {/* Status Badge */}
-              <div className="flex justify-center mb-3">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-bold rounded-none bg-[#F15F22] text-white shadow-xs tracking-wide">
-                  إشعار نظام • System Notice
-                </span>
-              </div>
-
               {/* Warning Icon Container */}
-              <div className="w-14 h-14 bg-[#EEF4F8] border border-[#032C48]/10 rounded-none flex items-center justify-center mx-auto mb-4 text-[#F15F22] shadow-xs">
-                <AlertTriangle className="w-7 h-7" />
+              <div className="w-16 h-16 bg-[#EEF4F8] border border-[#032C48]/10 rounded-none flex items-center justify-center mx-auto mb-5 text-[#F15F22] shadow-xs">
+                <AlertTriangle className="w-8 h-8" />
               </div>
 
               {/* Title */}
@@ -102,20 +86,6 @@ class ErrorBoundary extends React.Component {
                 >
                   <Home className="w-4 h-4" />
                   <span>العودة للرئيسية</span>
-                </a>
-              </div>
-
-              {/* Quick Legal Assistance Bar */}
-              <div className="mt-8 pt-5 border-t border-[#032C48]/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#032C48]/70">
-                <span>بحاجة لدعم قانوني فوري؟</span>
-                <a
-                  href="https://wa.me/34624783598"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-bold text-[#25D366] hover:text-[#20bd5a] transition-colors"
-                >
-                  <MessageCircle className="w-4 h-4 text-[#25D366]" />
-                  <span>تحدث مباشرة مع مستشارك القانوني</span>
                 </a>
               </div>
 

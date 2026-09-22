@@ -44,13 +44,23 @@ function WhyUsSection() {
           
           {/* Right Column (in RTL): Complete Text Content Area */}
           <div className="lg:col-span-7 xl:col-span-7 flex flex-col justify-between text-right rtl:text-right ltr:text-left order-1 rtl:lg:order-1 ltr:lg:order-2">
-            {/* Top Row: Quote & Sculpture Photo Side-by-Side on Mobile */}
+            {/* Top Row: Title, Quote & Sculpture Photo Side-by-Side on Mobile */}
             <div className="flex gap-3 sm:gap-5 items-stretch">
               <div className="flex-1 flex flex-col justify-between">
-                {/* The Editorial Quote */}
-                <blockquote className="text-sm sm:text-lg md:text-xl lg:text-[25px] xl:text-[27px] font-bold text-[#032C48] leading-snug sm:leading-[1.42] lg:leading-[1.45] rtl:leading-snug sm:rtl:leading-[1.45] lg:rtl:leading-[1.50] tracking-tight rtl:font-baloo">
-                  {t("whyUs.quote")}
-                </blockquote>
+                <div>
+                  {/* Section Tag Badge - refined pill placed in front of pic above caption */}
+                  <div className="mb-2 sm:mb-3.5 lg:mb-4">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[11px] sm:text-xs font-bold tracking-wide bg-[#032C48]/8 text-[#032C48] border border-[#032C48]/15 font-cairo shadow-2xs">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#F15F22]" />
+                      {t("whyUs.title", isRTL ? "لماذا نحن" : "Why Us")}
+                    </span>
+                  </div>
+
+                  {/* The Editorial Quote (caption) */}
+                  <blockquote className="text-sm sm:text-lg md:text-xl lg:text-[25px] xl:text-[27px] font-bold text-[#032C48] leading-snug sm:leading-[1.42] lg:leading-[1.45] rtl:leading-snug sm:rtl:leading-[1.45] lg:rtl:leading-[1.50] tracking-tight rtl:font-baloo">
+                    {t("whyUs.quote")}
+                  </blockquote>
+                </div>
 
                 {/* Signoff */}
                 <p className="text-xs sm:text-sm font-semibold tracking-wider text-[#032C48]/55 uppercase mt-2.5 sm:mt-6 flex items-center gap-2 sm:gap-3">

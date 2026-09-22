@@ -1,9 +1,13 @@
 import React, { memo, useState, useEffect } from "react";
-import Testimonial1 from "@/components/ui/testimonial-section-1";
+import { useTranslation } from "react-i18next";
+import { Testimonials } from "@/components/ui/demo";
 import staticTestimonials from "@/data/testimonials";
 import { testimonials as apiTestimonials } from "@/api/apiClient";
 
 function TestimonialsSection() {
+  const { t, i18n } = useTranslation();
+  const currentLang = i18n.language || "ar";
+  const isRTL = currentLang === "ar" || currentLang.startsWith("ar");
   const [testimonialsData, setTestimonialsData] = useState(staticTestimonials);
 
   useEffect(() => {
@@ -24,10 +28,26 @@ function TestimonialsSection() {
     };
   }, []);
 
+  const formattedTestimonials = (testimonialsData || []).map((item) => ({
+    text: item.text || item.quote || "",
+    image:
+      item.photo ||
+      item.image ||
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&h=150&fit=crop&crop=face",
+    name: item.name,
+    role: [item.role, item.country].filter(Boolean).join(" • "),
+  }));
+
   return (
-    <section id="testimonials" className="relative overflow-hidden bg-[#F8FAFC]">
-      <Testimonial1 testimonials={testimonialsData} />
-    </section>
+    <Testimonials
+      id="testimonials"
+      dir={isRTL ? "rtl" : "ltr"}
+      title={t("testimonials.title", isRTL ? "آراء العملاء" : "Client Reviews")}
+      badge={null}
+      tag={null}
+      subtitle={null}
+      testimonials={formattedTestimonials}
+    />
   );
 }
 
