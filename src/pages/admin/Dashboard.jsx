@@ -171,29 +171,29 @@ export default function Dashboard() {
       </div>
 
       {/* 4 Light Color Palette Stat Cards (No icon containers) */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {visibleCards.map((c, i) => (
           <div
             key={c.key}
-            className={`relative rounded-[7px] p-5 border transition-all duration-200 hover:-translate-y-0.5 ${c.cardBg} ${c.cardBorder}`}
+            className={`relative rounded-[7px] p-3.5 sm:p-5 border transition-all duration-200 hover:-translate-y-0.5 ${c.cardBg} ${c.cardBorder}`}
           >
             {/* Bare Icon without container box */}
-            <c.icon className="w-6 h-6 mb-3" style={{ color: c.color }} />
+            <c.icon className="w-5 h-5 sm:w-6 sm:h-6 mb-2 sm:mb-3" style={{ color: c.color }} />
             
-            <div className="text-3xl font-extrabold font-space leading-none mb-1.5" style={{ color: c.color }}>
+            <div className="text-2xl sm:text-3xl font-extrabold font-space leading-none mb-1 sm:mb-1.5" style={{ color: c.color }}>
               <AnimatedCounter value={stats[c.key]} loading={loading} />
             </div>
-            <div className="text-xs font-bold text-[#032C48]/80">{t(c.labelKey)}</div>
-            <div className="text-[10px] text-[#032C48]/40 uppercase tracking-wider font-semibold mt-0.5">{c.sub}</div>
+            <div className="text-[11px] sm:text-xs font-bold text-[#032C48]/80 truncate">{t(c.labelKey)}</div>
+            <div className="text-[9px] sm:text-[10px] text-[#032C48]/40 uppercase tracking-wider font-semibold mt-0.5 truncate">{c.sub}</div>
           </div>
         ))}
       </div>
 
       {/* Main Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6">
         {/* Recent Submissions */}
-        <div className="lg:col-span-2 rounded-[7px] overflow-hidden flex flex-col bg-white border border-slate-100">
-          <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+        <div className="lg:col-span-2 rounded-[7px] overflow-hidden flex flex-col bg-white border border-slate-100 shadow-sm">
+          <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-100">
             <div>
               <span className="text-sm font-bold text-[#032C48]">{t('admin.recentSubmissions', 'Recent Submissions')}</span>
               <div className="text-[10px] text-[#032C48]/35 font-medium mt-0.5">Latest Inquiries</div>
@@ -209,15 +209,15 @@ export default function Dashboard() {
 
           <div className="flex-1">
             {loading ? (
-              <div className="p-6 space-y-3">
+              <div className="p-4 sm:p-6 space-y-3">
                 {[1, 2, 3].map(i => (
-                  <div key={i} className="flex items-center gap-4">
-                    <div className="w-9 h-9 rounded-[7px] animate-pulse bg-slate-100" />
+                  <div key={i} className="flex items-center gap-3 sm:gap-4">
+                    <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-[7px] animate-pulse bg-slate-100 flex-shrink-0" />
                     <div className="flex-1 space-y-2">
-                      <div className="h-3 w-40 rounded animate-pulse bg-slate-100" />
-                      <div className="h-2.5 w-24 rounded animate-pulse bg-slate-100" />
+                      <div className="h-3 w-32 sm:w-40 rounded animate-pulse bg-slate-100" />
+                      <div className="h-2.5 w-20 sm:w-24 rounded animate-pulse bg-slate-100" />
                     </div>
-                    <div className="h-5 w-16 rounded-full animate-pulse bg-slate-100" />
+                    <div className="h-5 w-14 sm:w-16 rounded-full animate-pulse bg-slate-100 flex-shrink-0" />
                   </div>
                 ))}
               </div>
@@ -225,11 +225,11 @@ export default function Dashboard() {
               recentSubs.map((s, i) => (
                 <div
                   key={s.id}
-                  className="flex items-center gap-4 px-6 py-3.5 transition-all duration-150 hover:bg-slate-50 group"
+                  className="flex items-center gap-3 sm:gap-4 px-4 sm:px-6 py-3 sm:py-3.5 transition-all duration-150 hover:bg-slate-50 group"
                   style={{ borderBottom: i < recentSubs.length - 1 ? "1px solid #f1f5f9" : "none" }}
                 >
                   <div
-                    className="w-9 h-9 rounded-[7px] flex items-center justify-center text-white text-xs font-extrabold flex-shrink-0"
+                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-[7px] flex items-center justify-center text-white text-xs font-extrabold flex-shrink-0"
                     style={{ background: "#032C48" }}
                   >
                     {String(s.name || "C").slice(0, 1).toUpperCase()}
