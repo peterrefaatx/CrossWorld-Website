@@ -228,7 +228,7 @@ export default function ArticlesList() {
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-4xl text-right rtl:text-right ltr:text-left rtl:mr-0 rtl:ml-auto ltr:ml-0 ltr:mr-auto">
             {/* Breadcrumb Pill */}
-            <div className="inline-flex items-center gap-2 text-xs text-white/80 mb-3 bg-white/10 backdrop-blur-md px-3 py-1 rounded-[2px] border border-white/15">
+            <div className="inline-flex items-center gap-2 text-xs text-white/80 mb-3 bg-white/10 backdrop-blur-md px-3 py-1 rounded-[5px] border border-white/15">
               <Link
                 to={`/${currentLang}`}
                 className="hover:text-[#F15F22] transition-colors flex items-center gap-1.5"
@@ -290,7 +290,7 @@ export default function ArticlesList() {
               {loading ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 animate-pulse">
                   {[...Array(4)].map((_, i) => (
-                    <div key={i} className="h-64 bg-white/50 rounded-[2px] border border-[#032C48]/5" />
+                    <div key={i} className="h-64 bg-white/50 rounded-[5px] border border-[#032C48]/5" />
                   ))}
                 </div>
               ) : paginatedArticles.length === 0 ? (
@@ -298,9 +298,9 @@ export default function ArticlesList() {
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
-                  className="flex flex-col items-center justify-center text-center py-20 px-6 bg-white rounded-[2px] border border-[#032C48]/10"
+                  className="flex flex-col items-center justify-center text-center py-20 px-6 bg-white rounded-[5px] border border-[#032C48]/10"
                 >
-                  <div className="w-14 h-14 rounded-[2px] bg-[#EEF4F8] flex items-center justify-center text-[#032C48]/60 mb-4">
+                  <div className="w-14 h-14 rounded-[5px] bg-[#EEF4F8] flex items-center justify-center text-[#032C48]/60 mb-4">
                     <FileText className="w-7 h-7" />
                   </div>
                   <h3 className="text-base sm:text-lg font-bold text-[#032C48] mb-1">
@@ -341,11 +341,11 @@ export default function ArticlesList() {
                     </div>
 
                     {/* View Mode Switcher (Grid / List) */}
-                    <div className="flex items-center gap-1 bg-white p-1 rounded-[2px] border border-[#032C48]/10 shadow-2xs">
+                    <div className="flex items-center gap-1 bg-white p-1 rounded-[5px] border border-[#032C48]/10 shadow-2xs">
                       <button
                         type="button"
                         onClick={() => setViewMode("grid")}
-                        className={`p-1.5 rounded-[2px] transition-colors cursor-pointer ${
+                        className={`p-1.5 rounded-[5px] transition-colors cursor-pointer ${
                           viewMode === "grid"
                             ? "bg-[#032C48] text-white"
                             : "text-[#032C48]/60 hover:text-[#032C48]"
@@ -358,7 +358,7 @@ export default function ArticlesList() {
                       <button
                         type="button"
                         onClick={() => setViewMode("list")}
-                        className={`p-1.5 rounded-[2px] transition-colors cursor-pointer ${
+                        className={`p-1.5 rounded-[5px] transition-colors cursor-pointer ${
                           viewMode === "list"
                             ? "bg-[#032C48] text-white"
                             : "text-[#032C48]/60 hover:text-[#032C48]"
@@ -392,7 +392,7 @@ export default function ArticlesList() {
                           <CardWrapper
                             key={article.id || article.link}
                             {...linkProps}
-                            className="group flex flex-col bg-white rounded-[2px] border border-[#032C48]/10 hover:border-[#032C48]/30 shadow-xs hover:shadow-md transition-all duration-200 overflow-hidden relative"
+                            className="group flex flex-col bg-white rounded-[5px] border border-[#032C48]/10 hover:border-[#032C48]/30 shadow-xs hover:shadow-md transition-all duration-200 overflow-hidden relative"
                           >
                             {/* Card Image */}
                             <div className="relative h-44 sm:h-48 overflow-hidden bg-[#EEF4F8] shrink-0">
@@ -412,7 +412,7 @@ export default function ArticlesList() {
                               <div
                                 className={`absolute top-2.5 ${
                                   isRTL ? "right-2.5" : "left-2.5"
-                                } px-2.5 py-1 text-[11px] font-bold rounded-[2px] shadow-sm ${
+                                } px-2.5 py-1 text-[11px] font-bold rounded-[5px] shadow-sm ${
                                   sourceBadge.bg
                                 }`}
                               >
@@ -479,10 +479,10 @@ export default function ArticlesList() {
                           <CardWrapper
                             key={article.id || article.link}
                             {...linkProps}
-                            className="group flex flex-col sm:flex-row bg-white rounded-[2px] border border-[#032C48]/10 hover:border-[#032C48]/30 shadow-xs hover:shadow-md transition-all duration-200 overflow-hidden relative gap-4 p-4 sm:p-5"
+                            className="group flex flex-col sm:flex-row bg-white rounded-[5px] border border-[#032C48]/10 hover:border-[#032C48]/30 shadow-xs hover:shadow-md transition-all duration-200 overflow-hidden relative gap-4 p-4 sm:p-5"
                           >
                             {/* Image Thumbnail */}
-                            <div className="w-full sm:w-48 md:w-56 h-40 sm:h-auto rounded-[2px] overflow-hidden bg-[#EEF4F8] shrink-0 relative">
+                            <div className="w-full sm:w-48 md:w-56 h-40 sm:h-auto rounded-[5px] overflow-hidden bg-[#EEF4F8] shrink-0 relative">
                               <img
                                 src={getArticleImage(article)}
                                 alt={getArticleTitle(article)}
@@ -496,7 +496,7 @@ export default function ArticlesList() {
                               <div
                                 className={`absolute top-2 ${
                                   isRTL ? "right-2" : "left-2"
-                                } px-2 py-0.5 text-[10px] font-bold rounded-[2px] shadow-sm ${
+                                } px-2 py-0.5 text-[10px] font-bold rounded-[5px] shadow-sm ${
                                   sourceBadge.bg
                                 }`}
                               >
@@ -546,7 +546,7 @@ export default function ArticlesList() {
                         type="button"
                         onClick={() => handlePageChange(currentPage - 1)}
                         disabled={currentPage === 1}
-                        className="h-9 px-3 flex items-center justify-center rounded-[2px] border border-[#032C48]/15 bg-white text-[#032C48] hover:border-[#032C48] disabled:opacity-30 disabled:pointer-events-none transition-all text-xs font-bold cursor-pointer"
+                        className="h-9 px-3 flex items-center justify-center rounded-[5px] border border-[#032C48]/15 bg-white text-[#032C48] hover:border-[#032C48] disabled:opacity-30 disabled:pointer-events-none transition-all text-xs font-bold cursor-pointer"
                         aria-label="Previous Page"
                       >
                         {isRTL ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
@@ -560,7 +560,7 @@ export default function ArticlesList() {
                           type="button"
                           onClick={() => handlePageChange(page)}
                           disabled={page === "..."}
-                          className={`h-9 min-w-9 px-3 flex items-center justify-center rounded-[2px] text-xs font-bold transition-all cursor-pointer border ${
+                          className={`h-9 min-w-9 px-3 flex items-center justify-center rounded-[5px] text-xs font-bold transition-all cursor-pointer border ${
                             currentPage === page
                               ? "bg-[#032C48] border-[#032C48] text-white shadow-xs"
                               : page === "..."
@@ -577,7 +577,7 @@ export default function ArticlesList() {
                         type="button"
                         onClick={() => handlePageChange(currentPage + 1)}
                         disabled={currentPage === totalPages}
-                        className="h-9 px-3 flex items-center justify-center rounded-[2px] border border-[#032C48]/15 bg-white text-[#032C48] hover:border-[#032C48] disabled:opacity-30 disabled:pointer-events-none transition-all text-xs font-bold cursor-pointer"
+                        className="h-9 px-3 flex items-center justify-center rounded-[5px] border border-[#032C48]/15 bg-white text-[#032C48] hover:border-[#032C48] disabled:opacity-30 disabled:pointer-events-none transition-all text-xs font-bold cursor-pointer"
                         aria-label="Next Page"
                       >
                         <span className="me-1">{isRTL ? "التالي" : "Next"}</span>
@@ -596,7 +596,7 @@ export default function ArticlesList() {
           <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-24 self-start">
             
             {/* Card 1: Free Preliminary Case Assessment CTA */}
-            <div className="bg-[#032C48] text-white p-6 sm:p-7 rounded-[2px] shadow-xl relative overflow-hidden">
+            <div className="bg-[#032C48] text-white p-6 sm:p-7 rounded-[5px] shadow-xl relative overflow-hidden">
               {/* Subtle Watermark */}
               <div
                 className="absolute -bottom-8 -right-8 rtl:-left-8 rtl:right-auto w-36 h-36 opacity-10 pointer-events-none select-none"
@@ -610,7 +610,7 @@ export default function ArticlesList() {
               </div>
 
               <div className="relative z-10 space-y-3.5">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-bold rounded-[2px] bg-[#F15F22] text-white tracking-wide">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-bold rounded-[5px] bg-[#F15F22] text-white tracking-wide">
                   {isRTL ? "إستشارة قانونية مجانية" : "Free Assessment"}
                 </span>
 
@@ -629,7 +629,7 @@ export default function ArticlesList() {
                 <div className="pt-2 space-y-2.5">
                   <Link
                     to={`/${currentLang}/contact`}
-                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-sm transition-colors rounded-[2px] shadow-md cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-sm transition-colors rounded-[5px] shadow-md cursor-pointer"
                   >
                     <span>{isRTL ? "احجز إستشارتك المجانية" : "Book Free Consultation"}</span>
                     <ArrowUpRight className="w-4 h-4" />
@@ -639,7 +639,7 @@ export default function ArticlesList() {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs sm:text-sm transition-colors rounded-[2px] shadow-sm cursor-pointer active:scale-98"
+                    className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs sm:text-sm transition-colors rounded-[5px] shadow-sm cursor-pointer active:scale-98"
                   >
                     <MessageCircle className="w-4 h-4 text-white" />
                     <span>{isRTL ? "تحدث معنا عبر واتساب" : "Chat on WhatsApp"}</span>
@@ -649,7 +649,7 @@ export default function ArticlesList() {
             </div>
 
             {/* Card 2: Sources & Verification Methodology */}
-            <div className="bg-white p-5 sm:p-6 rounded-[2px] border border-[#032C48]/10 shadow-xs space-y-3">
+            <div className="bg-white p-5 sm:p-6 rounded-[5px] border border-[#032C48]/10 shadow-xs space-y-3">
               <div className="flex items-center justify-between pb-2.5 border-b border-[#032C48]/10">
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4 text-[#F15F22]" />
@@ -657,7 +657,7 @@ export default function ArticlesList() {
                     {isRTL ? "مصادر التغطية الإخبارية" : "Verified News Sources"}
                   </h4>
                 </div>
-                <span className="w-2 h-2 rounded-[2px] bg-[#F15F22]" />
+                <span className="w-2 h-2 rounded-[5px] bg-[#F15F22]" />
               </div>
               <p className="text-xs text-[#032C48]/75 leading-relaxed">
                 {isRTL
@@ -665,20 +665,20 @@ export default function ArticlesList() {
                   : "Our reports are based on the Official State Gazette (BOE), Ministry of Inclusion & Migration announcements, and leading specialized immigration media."}
               </p>
               <div className="pt-1 flex flex-wrap gap-1.5">
-                <span className="px-2 py-0.5 rounded-[2px] bg-[#EEF4F8] text-[#032C48] text-[11px] font-bold">
+                <span className="px-2 py-0.5 rounded-[5px] bg-[#EEF4F8] text-[#032C48] text-[11px] font-bold">
                   BOE Oficial
                 </span>
-                <span className="px-2 py-0.5 rounded-[2px] bg-[#EEF4F8] text-[#032C48] text-[11px] font-bold">
+                <span className="px-2 py-0.5 rounded-[5px] bg-[#EEF4F8] text-[#032C48] text-[11px] font-bold">
                   España en Árabe
                 </span>
-                <span className="px-2 py-0.5 rounded-[2px] bg-[#EEF4F8] text-[#032C48] text-[11px] font-bold">
+                <span className="px-2 py-0.5 rounded-[5px] bg-[#EEF4F8] text-[#032C48] text-[11px] font-bold">
                   Parainmigrantes
                 </span>
               </div>
             </div>
 
             {/* Card 3: Madrid Headquarters Info */}
-            <div className="bg-[#EEF4F8] p-5 sm:p-6 rounded-[2px] border border-[#032C48]/10 shadow-xs text-xs space-y-3">
+            <div className="bg-[#EEF4F8] p-5 sm:p-6 rounded-[5px] border border-[#032C48]/10 shadow-xs text-xs space-y-3">
               <div className="flex items-center gap-2 font-bold text-sm text-[#032C48] pb-2 border-b border-[#032C48]/10">
                 <MapPin className="w-4 h-4 text-[#F15F22]" />
                 <span>{isRTL ? "المقر الرئيسي في مدريد" : "Madrid Headquarters"}</span>

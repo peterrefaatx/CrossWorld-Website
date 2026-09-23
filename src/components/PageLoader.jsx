@@ -12,8 +12,8 @@ export function StencilLoader({ className = "", isFullScreen = true }) {
     <div
       className={`${
         isFullScreen
-          ? "fixed inset-0 z-[99999] flex items-center justify-center bg-[#3B729A]/65 backdrop-blur-[5px]"
-          : "w-full min-h-[50vh] flex items-center justify-center bg-[#3B729A]/50 backdrop-blur-[4px] rounded-[2px]"
+          ? "fixed inset-0 z-[99999] flex items-center justify-center bg-[#165282]/80 backdrop-blur-[6px]"
+          : "w-full min-h-[50vh] flex items-center justify-center bg-[#165282]/65 backdrop-blur-[5px] rounded-[5px]"
       } ${className}`}
     >
       <div className="relative flex flex-col items-center justify-center p-6">
@@ -133,7 +133,7 @@ function PageLoader() {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.5, ease: "easeInOut" }}
-          className="fixed inset-0 z-[99999] flex items-center justify-center bg-[#3B729A]/65 backdrop-blur-[5px]"
+          className="fixed inset-0 z-[99999] flex items-center justify-center bg-[#165282]/80 backdrop-blur-[6px]"
         >
           <div className="relative flex flex-col items-center justify-center p-6">
             {/* White Logo Stencil in the center appearing and disappearing */}

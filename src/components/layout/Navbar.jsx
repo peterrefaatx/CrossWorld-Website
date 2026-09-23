@@ -190,11 +190,11 @@ function Navbar() {
         </div>
 
         {/* Dedicated Logo Space - Static, Non-Clickable, No Hover Movement */}
-        <div className="absolute top-3 sm:top-3.5 md:top-4 ltr:left-2 ltr:sm:left-4 ltr:lg:left-6 rtl:right-2 rtl:sm:right-4 rtl:lg:right-6 z-30 pointer-events-none select-none">
+        <div className="absolute top-1.5 sm:top-3.5 md:top-4 ltr:left-2 ltr:sm:left-4 ltr:lg:left-6 rtl:right-2 rtl:sm:right-4 rtl:lg:right-6 z-30 pointer-events-none select-none">
           <img
             src="/images/logostencil.svg"
             alt="CrossWorld"
-            className="h-12 sm:h-16 md:h-20 lg:h-24 w-auto object-contain drop-shadow-[0_4px_16px_rgba(0,0,0,0.6)]"
+            className="h-[84px] sm:h-18 md:h-20 lg:h-24 w-auto object-contain drop-shadow-[0_4px_16px_rgba(0,0,0,0.6)]"
           />
         </div>
 

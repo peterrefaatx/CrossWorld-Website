@@ -58,7 +58,9 @@ function Hero({
         <div className="flex gap-4 sm:gap-6 flex-col w-full">
           <div className="flex gap-4 sm:gap-5 flex-col">
             <h1
-              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[64px] 2xl:text-[70px] font-bold tracking-tight ltr:text-left rtl:text-right text-[#FBF7F4] ltr:leading-[1.12] sm:ltr:leading-[1.15] rtl:leading-[1.20] sm:rtl:leading-[1.24] whitespace-pre-line drop-shadow-md"
+              className={`${
+                isRTL ? "text-3xl" : "text-[23px]"
+              } sm:text-4xl md:text-5xl lg:text-6xl xl:text-[64px] 2xl:text-[70px] font-bold tracking-tight ltr:text-left rtl:text-right text-[#FBF7F4] ltr:leading-[1.15] sm:ltr:leading-[1.15] rtl:leading-[1.20] sm:rtl:leading-[1.24] whitespace-pre-line drop-shadow-md`}
               style={{ WebkitTextStroke: "1px #032C48", paintOrder: "stroke fill" }}
             >
               {title}

@@ -1,6 +1,6 @@
 import { lazy, Suspense } from "react";
 import { useTranslation } from "react-i18next";
-import { useParams } from "react-router-dom";
+import { useParams, useLocation } from "react-router-dom";
 import { Hero } from "@/components/ui/hero-with-group-of-images-text-and-two-buttons";
 import SEO from "../components/SEO";
 
@@ -18,8 +18,15 @@ const SectionLoader = () => null;
 export default function HomeNew() {
   const { i18n } = useTranslation();
   const { lang } = useParams();
-  const currentLang = lang || i18n.language || "ar";
-  const isRTL = i18n.language === "ar";
+  const location = useLocation();
+  const currentLang =
+    lang ||
+    (location.pathname.startsWith("/en")
+      ? "en"
+      : i18n.language?.startsWith("en")
+      ? "en"
+      : "ar");
+  const isRTL = currentLang === "ar";
 
   return (
     <div className={`bg-[#F8FAFB] min-h-screen text-[#032C48] ${isRTL ? 'font-baloo' : 'font-roboto'}`}>

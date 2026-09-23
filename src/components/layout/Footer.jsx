@@ -52,7 +52,8 @@ function Footer() {
   const ArrowHeadIcon = isRTL ? ChevronLeft : ChevronRight;
 
   const isContactPage = location.pathname.includes("/contact");
-  const showPreFooterCTA = !isContactPage;
+  const isLegalPage = location.pathname.includes("/privacy") || location.pathname.includes("/refund");
+  const showPreFooterCTA = !isContactPage && !isLegalPage;
 
   const services = [
     {
@@ -81,10 +82,9 @@ function Footer() {
 
   const quickLinks = [
     { label: t("nav.home", isRTL ? "الرئيسية" : "Home"), path: `/${currentLang}` },
-    { label: isRTL ? "لماذا نحن" : "Why Us", path: `/${currentLang}/#why-us` },
-    { label: isRTL ? "خدماتنا" : "Services", path: `/${currentLang}/#services` },
     { label: t("nav.news", isRTL ? "الأخبار والمستجدات" : "News"), path: `/${currentLang}/articles` },
-    { label: t("testimonials.title", isRTL ? "تجارب العملاء" : "Client Reviews"), path: `/${currentLang}/#testimonials` },
+    { label: isRTL ? "سياسة الخصوصية" : "Privacy Policy", path: `/${currentLang}/privacy-policy` },
+    { label: isRTL ? "سياسة الاسترجاع" : "Refund Policy", path: `/${currentLang}/refund-policy` },
   ];
 
   return (
@@ -143,7 +143,7 @@ function Footer() {
               <div className="flex-shrink-0">
                 <Link
                   to={`/${currentLang}/contact`}
-                  className="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-[2px] bg-white text-[#032C48] hover:bg-[#F15F22] hover:text-white font-bold text-sm sm:text-base shadow-xl transition-all duration-200 hover:scale-105 active:scale-95 group focus:outline-none"
+                  className="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-[7px] bg-white text-[#032C48] hover:bg-[#F15F22] hover:text-white font-bold text-sm sm:text-base shadow-xl transition-all duration-200 hover:scale-105 active:scale-95 group focus:outline-none"
                 >
                   <span>{isRTL ? "إستشارة مجانية" : "Free Consultation"}</span>
                   <ArrowHeadIcon className="w-4 h-4 text-[#F15F22] group-hover:text-white transition-colors" />
@@ -306,7 +306,7 @@ function Footer() {
       <div className="relative z-10 bg-[#DDE6EE] py-5 sm:py-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#032C48]/65">
           <p className="text-center md:text-start font-medium">
-            © {new Date().getFullYear()} CrossWorld Spain Services. {t("footer.rights", "جميع الحقوق محفوظة.")}
+            © {new Date().getFullYear()} CrossWorld. {t("footer.rights", "جميع الحقوق محفوظة.")}
           </p>
 
           {/* Payment Badges (Visa & Mastercard) */}
@@ -319,10 +319,22 @@ function Footer() {
             <MasterCardIcon className="h-6 sm:h-7 w-auto rounded transition-transform duration-200 hover:scale-105" />
           </div>
 
-          <div className="flex items-center gap-6 font-medium">
+          <div className="flex items-center flex-wrap justify-center md:justify-end gap-3 sm:gap-6 font-medium">
             <span className="text-[#032C48]/50">
               {isRTL ? "مدريد • إسبانيا" : "Madrid • Spain"}
             </span>
+            <Link
+              to={`/${currentLang}/privacy-policy`}
+              className="hover:text-[#F15F22] transition-colors"
+            >
+              {isRTL ? "سياسة الخصوصية" : "Privacy Policy"}
+            </Link>
+            <Link
+              to={`/${currentLang}/refund-policy`}
+              className="hover:text-[#F15F22] transition-colors"
+            >
+              {isRTL ? "سياسة الاسترجاع" : "Refund Policy"}
+            </Link>
             <Link
               to={`/${currentLang}/contact`}
               className="hover:text-[#F15F22] transition-colors"

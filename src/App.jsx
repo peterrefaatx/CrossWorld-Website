@@ -26,6 +26,8 @@ const Article = lazy(() => import('./pages/Article'));
 const ArticlesList = lazy(() => import('./pages/ArticlesList'));
 const ShareExperience = lazy(() => import('./pages/ShareExperience'));
 const Linktree = lazy(() => import('./pages/Linktree'));
+const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
+const RefundPolicy = lazy(() => import('./pages/RefundPolicy'));
 
 // New Home & Navbar Sandbox
 const HomeNew = lazy(() => import('./pages/HomeNew'));
@@ -126,6 +128,10 @@ const AuthenticatedApp = () => {
             <Route path="article/:id" element={<Article />} />
             <Route path="articles" element={<ArticlesList />} />
             <Route path="share-experience" element={<ShareExperience />} />
+            <Route path="privacy-policy" element={<PrivacyPolicy />} />
+            <Route path="privacy" element={<PrivacyPolicy />} />
+            <Route path="refund-policy" element={<RefundPolicy />} />
+            <Route path="refund" element={<RefundPolicy />} />
           </Route>
 
           {/* 404 for unmatched routes */}

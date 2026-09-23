@@ -141,7 +141,7 @@ export default function NavbarServices() {
                       <button
                         type="button"
                         onClick={toggleDropdown}
-                        className={`flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-[13px] lg:text-sm font-semibold rounded-[2px] transition-colors whitespace-nowrap ${
+                        className={`flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-[13px] lg:text-sm font-semibold rounded-[5px] transition-colors whitespace-nowrap ${
                           dropdownOpen || isCurrentServicePage
                             ? "text-[#F15F22] font-bold"
                             : "text-[#032C48] hover:text-[#F15F22]"
@@ -163,7 +163,7 @@ export default function NavbarServices() {
                             animate={{ opacity: 1, y: 0, scale: 1 }}
                             exit={{ opacity: 0, y: 4, scale: 0.98 }}
                             transition={{ duration: 0.15 }}
-                            className={`absolute top-full mt-1.5 w-64 sm:w-72 bg-white border border-[#032C48]/10 rounded-[2px] shadow-xl overflow-hidden z-50 p-1.5 ${
+                            className={`absolute top-full mt-1.5 w-64 sm:w-72 bg-white border border-[#032C48]/10 rounded-[5px] shadow-xl overflow-hidden z-50 p-1.5 ${
                               isRTL ? "right-0" : "left-0"
                             }`}
                           >
@@ -175,7 +175,7 @@ export default function NavbarServices() {
                                     key={item.path}
                                     to={item.path}
                                     onClick={handleLinkClick}
-                                    className={`px-3.5 py-2.5 rounded-[2px] transition-all flex items-center justify-between text-xs sm:text-[13px] font-bold group ${
+                                    className={`px-3.5 py-2.5 rounded-[5px] transition-all flex items-center justify-between text-xs sm:text-[13px] font-bold group ${
                                       isCurrent
                                         ? "bg-[#EEF4F8] text-[#F15F22]"
                                         : "text-[#032C48] hover:bg-[#F8FAFB] hover:text-[#F15F22]"
@@ -200,7 +200,7 @@ export default function NavbarServices() {
                       <Link
                         to={link.path}
                         onClick={handleLinkClick}
-                        className={`px-3 py-1.5 text-xs sm:text-[13px] lg:text-sm font-semibold rounded-[2px] transition-colors block whitespace-nowrap ${
+                        className={`px-3 py-1.5 text-xs sm:text-[13px] lg:text-sm font-semibold rounded-[5px] transition-colors block whitespace-nowrap ${
                           location.pathname === link.path
                             ? "text-[#F15F22] font-bold"
                             : "text-[#032C48] hover:text-[#F15F22]"
@@ -221,7 +221,7 @@ export default function NavbarServices() {
               <Link
                 to={`/${currentLang}/contact`}
                 onClick={handleLinkClick}
-                className="inline-flex items-center justify-center px-5 sm:px-6 py-2 sm:py-2.5 bg-[#032C48] hover:bg-[#F15F22] text-white text-xs sm:text-sm font-bold tracking-wide rounded-[2px] shadow-sm hover:shadow-md transition-all whitespace-nowrap"
+                className="inline-flex items-center justify-center px-5 sm:px-6 py-2 sm:py-2.5 bg-[#032C48] hover:bg-[#F15F22] text-white text-xs sm:text-sm font-bold tracking-wide rounded-[5px] shadow-sm hover:shadow-md transition-all whitespace-nowrap"
               >
                 <span>{t("nav.freeConsultation", "احجز إستشارة مجانية")}</span>
               </Link>
@@ -233,7 +233,7 @@ export default function NavbarServices() {
               <button
                 type="button"
                 onClick={toggleMobile}
-                className="w-9.5 h-9.5 rounded-[2px] border border-[#032C48]/15 bg-[#F8FAFB] flex items-center justify-center text-[#032C48] hover:bg-[#EEF4F8] active:scale-95 transition-all shadow-2xs cursor-pointer"
+                className="w-9.5 h-9.5 rounded-[5px] border border-[#032C48]/15 bg-[#F8FAFB] flex items-center justify-center text-[#032C48] hover:bg-[#EEF4F8] active:scale-95 transition-all shadow-2xs cursor-pointer"
                 aria-label={mobileOpen ? "Close menu" : "Open menu"}
               >
                 {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -282,7 +282,7 @@ export default function NavbarServices() {
                 <button
                   type="button"
                   onClick={toggleMobile}
-                  className="w-8 h-8 rounded-[2px] border border-[#032C48]/15 flex items-center justify-center text-[#032C48] hover:bg-[#EEF4F8] transition-colors"
+                  className="w-8 h-8 rounded-[5px] border border-[#032C48]/15 flex items-center justify-center text-[#032C48] hover:bg-[#EEF4F8] transition-colors"
                   aria-label="Close menu"
                 >
                   <X className="w-4.5 h-4.5" />
@@ -298,7 +298,7 @@ export default function NavbarServices() {
                       <button
                         type="button"
                         onClick={() => setMobileDropdownOpen((prev) => !prev)}
-                        className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-[2px] font-bold text-sm transition-all select-none ${
+                        className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-[5px] font-bold text-sm transition-all select-none ${
                           mobileDropdownOpen || isCurrentServicePage
                             ? "bg-[#EEF4F8] text-[#032C48]"
                             : "text-[#032C48] hover:bg-[#F8FAFB] hover:text-[#F15F22]"
@@ -325,7 +325,7 @@ export default function NavbarServices() {
                             transition={{ duration: 0.2 }}
                             className="overflow-hidden"
                           >
-                            <div className="ps-2 pe-1 py-1.5 space-y-1 bg-[#F8FAFB] rounded-[2px] border border-[#032C48]/8 my-1">
+                            <div className="ps-2 pe-1 py-1.5 space-y-1 bg-[#F8FAFB] rounded-[5px] border border-[#032C48]/8 my-1">
                               <div className="px-2 py-1 text-[10px] font-bold text-[#032C48]/50 uppercase tracking-wider">
                                 {isRTL ? "خدمات وبرامج الإقامة" : "Residency Services"}
                               </div>
@@ -336,7 +336,7 @@ export default function NavbarServices() {
                                     key={item.path}
                                     to={item.path}
                                     onClick={handleLinkClick}
-                                    className={`px-3 py-2 rounded-[2px] transition-all flex items-center justify-between text-xs sm:text-[13px] font-bold group ${
+                                    className={`px-3 py-2 rounded-[5px] transition-all flex items-center justify-between text-xs sm:text-[13px] font-bold group ${
                                       isItemActive
                                         ? "bg-[#032C48] text-white shadow-xs"
                                         : "text-[#032C48] hover:bg-white hover:text-[#F15F22]"
@@ -369,7 +369,7 @@ export default function NavbarServices() {
                       key={link.label}
                       to={link.path}
                       onClick={handleLinkClick}
-                      className={`flex items-center justify-between px-3.5 py-2.5 rounded-[2px] font-bold text-sm transition-colors ${
+                      className={`flex items-center justify-between px-3.5 py-2.5 rounded-[5px] font-bold text-sm transition-colors ${
                         location.pathname === link.path
                           ? "bg-[#EEF4F8] text-[#F15F22]"
                           : "text-[#032C48] hover:bg-[#F8FAFB] hover:text-[#F15F22]"
@@ -389,7 +389,7 @@ export default function NavbarServices() {
                 <Link
                   to={`/${currentLang}/contact`}
                   onClick={handleLinkClick}
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 sm:py-3.5 bg-[#032C48] hover:bg-[#F15F22] text-white font-bold text-sm rounded-[2px] shadow-sm transition-colors active:scale-[0.99]"
+                  className="w-full inline-flex items-center justify-center gap-2 py-3 sm:py-3.5 bg-[#032C48] hover:bg-[#F15F22] text-white font-bold text-sm rounded-[5px] shadow-sm transition-colors active:scale-[0.99]"
                 >
                   <span>{t("nav.freeConsultation", "احجز إستشارة مجانية")}</span>
                   {isRTL ? <ArrowLeft className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
@@ -399,7 +399,7 @@ export default function NavbarServices() {
                   href="https://wa.me/34680872658"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-3 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs rounded-[2px] shadow-sm transition-colors active:scale-98"
+                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-3 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs rounded-[5px] shadow-sm transition-colors active:scale-98"
                 >
                   <MessageCircle className="w-4 h-4 text-white" />
                   <span>{isRTL ? "محادثة فورية عبر واتساب" : "Instant WhatsApp Chat"}</span>

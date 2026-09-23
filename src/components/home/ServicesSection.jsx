@@ -1,12 +1,20 @@
 import React, { memo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
+import { Link, useParams, useLocation } from "react-router-dom";
 import { MoveUpRight, MoveUpLeft, ArrowLeft, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 
 function ServicesSection() {
   const { t, i18n } = useTranslation();
-  const currentLang = i18n.language || "ar";
+  const { lang } = useParams();
+  const location = useLocation();
+  const currentLang =
+    lang ||
+    (location.pathname.startsWith("/en")
+      ? "en"
+      : i18n.language?.startsWith("en")
+      ? "en"
+      : "ar");
   const isRTL = currentLang === "ar";
   const [showAll, setShowAll] = useState(false);
   const ArrowIcon = isRTL ? MoveUpLeft : MoveUpRight;
@@ -14,60 +22,108 @@ function ServicesSection() {
   const servicesData = [
     {
       id: "nomadas-digitales",
-      title: t("services.digitalNomad.title", "إقامة الرحل الرقميين"),
+      title: t("services.digitalNomad.title", {
+        lng: currentLang,
+        defaultValue: isRTL ? "إقامة الرحل الرقميين" : "Digital Nomad Residence",
+      }),
       description: t(
         "services.digitalNomad.description",
-        "تتيح للمستقلين والعاملين عن بُعد العيش قانونياً في إسبانيا ومواصلة عملهم مع شركاتهم حول العالم، مع مزايا ضريبية وحرية التنقل في شنغن وضم أفراد الأسرة."
+        {
+          lng: currentLang,
+          defaultValue: isRTL
+            ? "تتيح للمستقلين والعاملين عن بُعد العيش قانونياً في إسبانيا ومواصلة عملهم مع شركاتهم حول العالم، مع مزايا ضريبية وحرية التنقل في شنغن وضم أفراد الأسرة."
+            : "For remote workers and freelancers, legal residence in Spain while keeping your clients abroad.",
+        }
       ),
       href: `/${currentLang}/nomadas-digitales`,
       image: "/images/digitalnomadhero.png",
     },
     {
       id: "non-lucrativa",
-      title: t("services.nonLucrativa.title", "الإقامة غير الربحية"),
+      title: t("services.nonLucrativa.title", {
+        lng: currentLang,
+        defaultValue: isRTL ? "الإقامة غير الربحية" : "Non-Lucrative Residency",
+      }),
       description: t(
         "services.nonLucrativa.description",
-        "المسار المثالي للمتقاعدين وأصحاب المدخرات أو الدخل السلبي للإقامة والاستقرار في إسبانيا دون عمل محلي، مع الاستفادة من أفضل نظم الرعاية والتعليم الأوروبية."
+        {
+          lng: currentLang,
+          defaultValue: isRTL
+            ? "المسار المثالي للمتقاعدين وأصحاب المدخرات أو الدخل السلبي للإقامة والاستقرار في إسبانيا دون عمل محلي، مع الاستفادة من أفضل نظم الرعاية والتعليم الأوروبية."
+            : "For residents with stable income from outside Spain without needing to work inside.",
+        }
       ),
       href: `/${currentLang}/non-lucrativa`,
       image: "/images/services/non-lucrativa.jpg",
     },
     {
       id: "study",
-      title: t("services.studySpain.title", "الدراسة وتأشيرة الطالب"),
+      title: t("services.studySpain.title", {
+        lng: currentLang,
+        defaultValue: isRTL ? "الدراسة وتأشيرة الطالب" : "Study in Spain",
+      }),
       description: t(
         "services.studySpain.description",
-        "قبول معتمد في أرقى الجامعات والمعاهد الإسبانية مع إنهاء معادلة الشهادات، وتأشيرة دراسية تمنحك حق العمل حتى 30 ساعة أسبوعياً وإمكانية التحويل لإقامة عمل بعد التخرج."
+        {
+          lng: currentLang,
+          defaultValue: isRTL
+            ? "قبول معتمد في أرقى الجامعات والمعاهد الإسبانية مع إنهاء معادلة الشهادات، وتأشيرة دراسية تمنحك حق العمل حتى 30 ساعة أسبوعياً وإمكانية التحويل لإقامة عمل بعد التخرج."
+            : "Accredited admission to top Spanish universities, diploma homologation, and a student visa granting up to 30 hours weekly work and post-grad work transition.",
+        }
       ),
       href: `/${currentLang}/estudiar-en-espana`,
       image: "/images/services/study-spain.jpg",
     },
     {
       id: "arraigo-sociolaboral",
-      title: t("services.arraigoSociolaboral.title", "تسوية الوضع بالعمل"),
+      title: t("services.arraigoSociolaboral.title", {
+        lng: currentLang,
+        defaultValue: isRTL ? "تسوية الوضع بالعمل" : "Arraigo Sociolaboral",
+      }),
       description: t(
         "services.arraigoSociolaboral.description",
-        "تسوية وتثبيت الوضع القانوني للمقيمين في إسبانيا عبر إثبات الإقامة المستمرة والاندماج الاجتماعي واعتماد عقد عمل للحصول على بطاقة إقامة وعمل نظامية."
+        {
+          lng: currentLang,
+          defaultValue: isRTL
+            ? "تسوية وتثبيت الوضع القانوني للمقيمين في إسبانيا عبر إثبات الإقامة المستمرة والاندماج الاجتماعي واعتماد عقد عمل للحصول على بطاقة إقامة وعمل نظامية."
+            : "For residents in Spain, regularize legal status through employment contract and social integration.",
+        }
       ),
       href: `/${currentLang}/arraigo-sociolaboral`,
       image: "/images/services/arraigo-sociolaboral.jpg",
     },
     {
       id: "arraigo-socioformativo",
-      title: t("services.arraigoSocioformativo.title", "التكوين المهني والدراسة"),
+      title: t("services.arraigoSocioformativo.title", {
+        lng: currentLang,
+        defaultValue: isRTL ? "التكوين المهني والدراسة" : "Arraigo Socioformativo",
+      }),
       description: t(
         "services.arraigoSocioformativo.description",
-        "تسوية وضعك القانوني عبر الالتحاق ببرامج تدريب وتكوين مهني معتمدة في إسبانيا، مع إمكانية التحويل إلى تصريح إقامة وعمل كامل عند إتمام التدريب."
+        {
+          lng: currentLang,
+          defaultValue: isRTL
+            ? "تسوية وضعك القانوني عبر الالتحاق ببرامج تدريب وتكوين مهني معتمدة في إسبانيا، مع إمكانية التحويل إلى تصريح إقامة وعمل كامل عند إتمام التدريب."
+            : "Legal residence through official training, opportunity to study and work part-time in Spain.",
+        }
       ),
       href: `/${currentLang}/arraigo-socioformativo`,
       image: "/images/services/arraigo-socioformativo.jpg",
     },
     {
       id: "arraigo-segunda-oportunidad",
-      title: t("services.arraigoSegunda.title", "استعادة الإقامة"),
+      title: t("services.arraigoSegunda.title", {
+        lng: currentLang,
+        defaultValue: isRTL ? "استعادة الإقامة" : "Second Chance (Segunda Oportunidad)",
+      }),
       description: t(
         "services.arraigoSegunda.description",
-        "استعادة وضعك القانوني وحقوقك المكتسبة في حال فقدان تصريح الإقامة الإسبانية السابقة لأي سبب، واستئناف مسار إقامتك النظامية والدائمة بأمان."
+        {
+          lng: currentLang,
+          defaultValue: isRTL
+            ? "استعادة وضعك القانوني وحقوقك المكتسبة في حال فقدان تصريح الإقامة الإسبانية السابقة لأي سبب، واستئناف مسار إقامتك النظامية والدائمة بأمان."
+            : "Second chance for those who lost their previous residence, multiple pathways to obtain new residence.",
+        }
       ),
       href: `/${currentLang}/arraigo-segunda-oportunidad`,
       image: "/images/services/arraigo-segunda.jpg",
@@ -106,17 +162,17 @@ function ServicesSection() {
         {/* Bento Grid: Title & Description is Card 0 inside the grid */}
         <div className="grid grid-cols-12 gap-4 lg:gap-6">
           
-          {/* Card 0: Title & Description Slot with unique slightly darker background */}
+          {/* Card 0: Title & Description Slot with unique slightly darker background - Adapts height to fit full text on mobile */}
           <motion.div
             initial={{ y: 30, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
             transition={{ ease: "easeOut", duration: 0.5 }}
             viewport={{ once: true }}
-            className="sm:col-span-5 col-span-12 flex flex-col justify-center h-full min-h-[260px] sm:min-h-[360px] lg:h-[420px] p-6 sm:p-8 lg:p-10 bg-[#EAEFF3] transition-all duration-300 relative overflow-hidden"
+            className="sm:col-span-5 col-span-12 flex flex-col justify-center h-auto sm:min-h-[360px] lg:h-[420px] py-5 px-5 sm:p-8 lg:p-10 bg-[#EAEFF3] transition-all duration-300 relative overflow-hidden rounded-[7px]"
           >
             {/* Logo Stencil Watermark in Section Background Color (#F8FAFB) */}
             <div
-              className="absolute -bottom-10 -right-10 rtl:-left-10 rtl:right-auto w-64 h-64 sm:w-80 sm:h-80 lg:w-[380px] lg:h-[380px] pointer-events-none select-none z-0"
+              className="absolute -bottom-6 -right-6 rtl:-left-6 rtl:right-auto w-44 h-44 sm:w-80 sm:h-80 lg:w-[380px] lg:h-[380px] pointer-events-none select-none z-0"
               aria-hidden="true"
             >
               <img
@@ -126,7 +182,7 @@ function ServicesSection() {
               />
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-4xl xl:text-5xl font-black tracking-tight text-[#032C48] leading-tight mb-3 sm:mb-4 rtl:font-cairo relative z-10">
+            <h2 className="text-2xl sm:text-4xl lg:text-4xl xl:text-5xl font-black tracking-tight text-[#032C48] leading-tight mb-2 sm:mb-4 rtl:font-cairo relative z-10">
               {isRTL ? (
                 <>
                   المسارات <span className="text-[#F15F22]">و</span>الإقامات
@@ -138,10 +194,15 @@ function ServicesSection() {
               )}
             </h2>
 
-            <p className="text-sm sm:text-base lg:text-lg text-[#032C48]/80 leading-relaxed max-w-xl relative z-10">
+            <p className="text-xs sm:text-base lg:text-lg text-[#032C48]/80 leading-relaxed max-w-xl relative z-10">
               {t(
                 "services.description",
-                "في كروس وورلد، نكرس خبراتنا لنقدم لك أفضل برامج الإقامة في إسبانيا. نرشدك نحو تحقيق حلم الإقامة الأوروبية من خلال خطوات مدروسة وخيارات آمنة، لنضمن لك ولعائلتك مستقبلاً مستقراً وبداية جديدة في قلب أوروبا."
+                {
+                  lng: currentLang,
+                  defaultValue: isRTL
+                    ? "في كروس وورلد، نكرس خبراتنا لنقدم لك أفضل برامج الإقامة في إسبانيا. نرشدك نحو تحقيق حلم الإقامة الأوروبية من خلال خطوات مدروسة وخيارات آمنة، لنضمن لك ولعائلتك مستقبلاً مستقراً وبداية جديدة في قلب أوروبا."
+                    : "At CrossWorld, we dedicate our expertise to offer you the finest residency programs in Spain. We guide you toward achieving the European residency dream through calculated steps and secure options, ensuring a stable future and a fresh start for you and your family in the heart of Europe.",
+                }
               )}
             </p>
           </motion.div>
@@ -182,9 +243,9 @@ function ServicesSection() {
               >
                 <Link
                   to={service.href}
-                  className="group relative h-[320px] sm:h-[370px] lg:h-[420px] w-full overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 block"
+                  className="group relative h-[320px] sm:h-[370px] lg:h-[420px] w-full overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 block rounded-[7px]"
                 >
-                  <div className="w-full h-full overflow-hidden">
+                  <div className="w-full h-full overflow-hidden rounded-[7px]">
                     <img
                       src={service.image}
                       alt={service.title}

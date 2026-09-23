@@ -3,6 +3,7 @@ import { Outlet } from "react-router-dom";
 import NavbarNew from "./NavbarNew";
 import Footer from "./Footer";
 import WhatsAppButton from "../WhatsAppButton";
+import CookieConsent from "../CookieConsent";
 
 const PageContentLoader = () => null;
 
@@ -17,6 +18,7 @@ export default function LayoutNew() {
       </main>
       <Footer />
       <WhatsAppButton />
+      <CookieConsent />
     </div>
   );
 }

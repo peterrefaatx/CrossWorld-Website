@@ -309,7 +309,7 @@ function Linktree() {
       <footer className="relative z-10 text-center py-4 text-[#032C48]/45 text-[11px] tracking-wide select-none">
         <p>Madrid, Spain • Legal & Immigration Services</p>
         <p className="mt-0.5 opacity-80">
-          © {new Date().getFullYear()} CrossWorld Spain Services. All rights reserved.
+          © {new Date().getFullYear()} CrossWorld. All rights reserved.
         </p>
       </footer>
     </div>

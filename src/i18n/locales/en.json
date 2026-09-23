@@ -5,6 +5,8 @@
     "residencies": "Residencies",
     "news": "News",
     "contact": "Contact Us",
+    "privacy": "Privacy Policy",
+    "refund": "Refund Policy",
     "freeConsultation": "Free Consultation"
   },
   "hero": {
@@ -94,6 +96,7 @@
   "whyUs": {
     "title": "Why Us",
     "badge": "The CrossWorld Standard",
+    "mainTitle": "YOUR TRUSTED LEGAL ADVISOR FOR ALL RESIDENCY & SETTLEMENT PATHWAYS IN SPAIN",
     "quote": "“Your file is not just paperwork, but the foundation of a new life we build together; we provide total legal clarity and protect every step with complete accountability.”",
     "signoff": "CrossWorld Team",
     "footnote1": {
@@ -121,7 +124,7 @@
     "title": "Client Reviews",
     "description": "More than 50 clients trusted us on their journey to residency in Spain",
     "label": "Client Reviews",
-    "shareBtn": "Share Your Experience"
+    "shareBtn": "Add Your Experience"
   },
   "cta": {
     "title": "Ready to Start Your Journey to",
@@ -1585,7 +1588,7 @@
       "facebookGroup": "Join our Facebook Group",
       "website": "Visit Our Website"
     },
-    "copyright": "© {{year}} CrossWorld Spain Services. All rights reserved."
+    "copyright": "© {{year}} CrossWorld. All rights reserved."
   },
   "about": {
     "badge": "About CrossWorld",
@@ -1636,5 +1639,18 @@
       "desc": "Our legal and advisory team is here to accompany you on your journey to Spain.",
       "button": "Book a Free Consultation"
     }
+  },
+  "cookies": {
+    "text": "By clicking Accept or continuing to use our site you agree to the use of cookies to analyze site usage and to enhance your browsing experience on our website.",
+    "learnMore": "Learn More",
+    "decline": "Decline",
+    "accept": "Accept",
+    "modalTitle": "Cookie Policy & Preferences",
+    "modalDesc": "We use cookies and similar technologies to ensure our website functions securely and reliably, and to analyze traffic so we can provide you with the best possible immigration consulting experience.",
+    "essentialTitle": "Strictly Necessary Cookies",
+    "essentialDesc": "These cookies are required for basic site functionality, such as security, language preferences, and form submissions. They cannot be disabled.",
+    "analyticsTitle": "Analytics & Performance",
+    "analyticsDesc": "Help us understand how visitors interact with our pages to improve our content, services, and overall navigation experience.",
+    "close": "Close"
   }
 }

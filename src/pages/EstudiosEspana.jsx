@@ -51,7 +51,7 @@ const Sidebar = memo(() => {
   return (
     <aside className="space-y-6 lg:sticky lg:top-24 self-start hidden lg:block">
       {/* Primary Action Card */}
-      <div className="bg-[#032C48] text-white p-7 rounded-[2px] border-0 shadow-xl relative overflow-hidden">
+      <div className="bg-[#032C48] text-white p-7 rounded-[5px] border-0 shadow-xl relative overflow-hidden">
         {/* Subtle Stencil Watermark */}
         <div
           className="absolute -bottom-10 -right-10 rtl:-left-10 rtl:right-auto w-40 h-40 opacity-10 pointer-events-none select-none"
@@ -65,7 +65,7 @@ const Sidebar = memo(() => {
         </div>
 
         <div className="relative z-10">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-[2px] bg-[#F15F22] text-white tracking-wide mb-4">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-[5px] bg-[#F15F22] text-white tracking-wide mb-4">
             {isRTL ? "تقييم أكاديمي وقانوني مجاني" : "Free Assessment"}
           </span>
 
@@ -82,7 +82,7 @@ const Sidebar = memo(() => {
           <div className="space-y-3">
             <Link
               to={`/${currentLang}/contact?service=study`}
-              className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-sm transition-colors rounded-[2px] shadow-md"
+              className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-sm transition-colors rounded-[5px] shadow-md"
             >
               <span>{isRTL ? "احجز إستشارتك المجانية" : "Book Free Consultation"}</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -92,7 +92,7 @@ const Sidebar = memo(() => {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm transition-colors rounded-[2px] shadow-sm active:scale-98"
+              className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm transition-colors rounded-[5px] shadow-sm active:scale-98"
             >
               <MessageCircle className="w-4 h-4 text-white" />
               <span>{isRTL ? "تواصل عبر واتساب" : "Chat on WhatsApp"}</span>
@@ -102,19 +102,19 @@ const Sidebar = memo(() => {
       </div>
 
       {/* Table of Contents */}
-      <div className="bg-white p-6 rounded-[2px] border border-[#032C48]/10 shadow-xs">
+      <div className="bg-white p-6 rounded-[5px] border border-[#032C48]/10 shadow-xs">
         <h4 className="text-sm font-bold text-[#032C48] mb-4 pb-2.5 border-b border-[#032C48]/10 flex items-center justify-between">
           <span>{isRTL ? "محتويات الدليل" : "Guide Contents"}</span>
-          <span className="w-2 h-2 rounded-[2px] bg-[#F15F22]" />
+          <span className="w-2 h-2 rounded-[5px] bg-[#F15F22]" />
         </h4>
         <ul className="space-y-2">
           {tocItems.map((item) => (
             <li key={item.id}>
               <a
                 href={`#${item.id}`}
-                className="flex items-center gap-2.5 px-3 py-2 text-xs sm:text-[13px] text-[#032C48]/75 hover:text-[#F15F22] hover:bg-[#EEF4F8] transition-colors rounded-[2px] font-medium"
+                className="flex items-center gap-2.5 px-3 py-2 text-xs sm:text-[13px] text-[#032C48]/75 hover:text-[#F15F22] hover:bg-[#EEF4F8] transition-colors rounded-[5px] font-medium"
               >
-                <span className="w-1.5 h-1.5 rounded-[2px] bg-[#032C48]/30 shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-[5px] bg-[#032C48]/30 shrink-0" />
                 <span className="truncate">{item.label}</span>
               </a>
             </li>
@@ -123,7 +123,7 @@ const Sidebar = memo(() => {
       </div>
 
       {/* Madrid Headquarters Contacts */}
-      <div className="bg-[#F8FAFC] p-6 rounded-[2px] border border-[#032C48]/10 shadow-xs text-xs space-y-3.5">
+      <div className="bg-[#F8FAFC] p-6 rounded-[5px] border border-[#032C48]/10 shadow-xs text-xs space-y-3.5">
         <div className="flex items-center gap-2 font-bold text-sm text-[#032C48] pb-2 border-b border-[#032C48]/10">
           <MapPin className="w-4 h-4 text-[#F15F22]" />
           <span>{isRTL ? "مكتب مدريد الرسمي" : "Madrid Headquarters"}</span>
@@ -430,7 +430,7 @@ function EstudiosEspana() {
                       ? "ما هي إقامة وتأشيرة الطالب في إسبانيا؟"
                       : "What is the Spanish Student Residency?"}
                   </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[2px]" />
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
                 </div>
 
                 <div className="text-base sm:text-lg text-[#1E293B] leading-relaxed sm:leading-loose space-y-4">
@@ -453,10 +453,10 @@ function EstudiosEspana() {
                     return (
                       <div
                         key={idx}
-                        className={`p-3 sm:p-6 ${pillar.bg} rounded-[2px] border-0 shadow-2xs flex flex-col justify-between hover:shadow-md transition-all duration-300`}
+                        className={`p-3 sm:p-6 ${pillar.bg} rounded-[5px] border-0 shadow-2xs flex flex-col justify-between hover:shadow-md transition-all duration-300`}
                       >
                         <div>
-                          <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-[2px] bg-white text-[#F15F22] flex items-center justify-center mb-2 sm:mb-4 shadow-xs">
+                          <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-[5px] bg-white text-[#F15F22] flex items-center justify-center mb-2 sm:mb-4 shadow-xs">
                             <Icon className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
                           </div>
                           <h3 className="text-xs sm:text-lg font-bold text-[#032C48] mb-1 sm:mb-2 leading-snug">
@@ -475,7 +475,7 @@ function EstudiosEspana() {
               {/* ─── SECTION: 2026 Legal Reform Alert ─── */}
               <div
                 id="alert"
-                className="bg-[#FFF8F0] border-l-4 rtl:border-l-0 rtl:border-r-4 border-[#F15F22] p-6 sm:p-7 rounded-[2px] shadow-xs"
+                className="bg-[#FFF8F0] border-l-4 rtl:border-l-0 rtl:border-r-4 border-[#F15F22] p-6 sm:p-7 rounded-[5px] shadow-xs"
               >
                 <div className="flex items-center gap-3 mb-2.5">
                   <AlertTriangle className="w-5 h-5 text-[#F15F22] shrink-0" />
@@ -500,7 +500,7 @@ function EstudiosEspana() {
                       ? "نظرة سريعة ومعايير أساسية — دراسة ٢٠٢٦"
                       : "Quick Facts & Core Criteria — 2026"}
                   </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[2px]" />
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
                 </div>
 
                 <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
@@ -509,9 +509,9 @@ function EstudiosEspana() {
                     return (
                       <div
                         key={idx}
-                        className="p-3 sm:p-6 bg-white rounded-[2px] border border-[#032C48]/10 shadow-xs flex flex-col sm:flex-row items-start gap-2 sm:gap-4 hover:border-[#032C48]/25 transition-colors"
+                        className="p-3 sm:p-6 bg-white rounded-[5px] border border-[#032C48]/10 shadow-xs flex flex-col sm:flex-row items-start gap-2 sm:gap-4 hover:border-[#032C48]/25 transition-colors"
                       >
-                        <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-[2px] bg-[#EEF4F8] text-[#032C48] flex items-center justify-center shrink-0">
+                        <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-[5px] bg-[#EEF4F8] text-[#032C48] flex items-center justify-center shrink-0">
                           <Icon className="w-3.5 h-3.5 sm:w-5 sm:h-5 text-[#F15F22]" />
                         </div>
                         <div className="min-w-0 flex-1 w-full">
@@ -536,7 +536,7 @@ function EstudiosEspana() {
                       ? "شروط الأهلية والقدرة المالية المعتمدة"
                       : "Eligibility & Financial Means"}
                   </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[2px]" />
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
                 </div>
 
                 <p className="text-base sm:text-lg text-[#1E293B] leading-relaxed">
@@ -587,7 +587,7 @@ function EstudiosEspana() {
                       : "2. Monthly & Annual Financial Means (IPREM Standard)"}
                   </h3>
 
-                  <div className="rounded-[2px] border border-[#032C48]/15 overflow-hidden shadow-xs">
+                  <div className="rounded-[5px] border border-[#032C48]/15 overflow-hidden shadow-xs">
                     <div className="grid grid-cols-3 bg-[#032C48] text-white p-3.5 text-xs sm:text-sm font-bold text-center">
                       <div>{isRTL ? "مقدم الطلب" : "Applicant Category"}</div>
                       <div>{isRTL ? "المتطلب الشهري" : "Monthly Requirement"}</div>
@@ -627,7 +627,7 @@ function EstudiosEspana() {
                     ))}
                   </div>
 
-                  <div className="p-3.5 sm:p-4 bg-[#EEF4F8] rounded-[2px] border border-[#032C48]/10 text-xs sm:text-sm text-[#032C48]/85 font-medium flex items-start gap-3">
+                  <div className="p-3.5 sm:p-4 bg-[#EEF4F8] rounded-[5px] border border-[#032C48]/10 text-xs sm:text-sm text-[#032C48]/85 font-medium flex items-start gap-3">
                     <span className="p-1.5 rounded bg-[#F15F22]/10 text-[#F15F22] shrink-0 mt-0.5 inline-flex items-center justify-center">
                       <Lightbulb className="w-4 h-4" />
                     </span>
@@ -648,12 +648,12 @@ function EstudiosEspana() {
                       ? "مسارات التقديم على إقامة الطالب في إسبانيا"
                       : "Two Application Pathways"}
                   </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[2px]" />
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   {/* Path A */}
-                  <div className="p-7 bg-[#EAEFF5] border-t-4 border-t-[#032C48] rounded-[2px] shadow-xs flex flex-col justify-between">
+                  <div className="p-7 bg-[#EAEFF5] border-t-4 border-t-[#032C48] rounded-[5px] shadow-xs flex flex-col justify-between">
                     <div>
                       <span className="text-xs font-bold text-[#032C48] uppercase tracking-wider block mb-2 font-mono">
                         {isRTL ? "المسار الأول" : "Pathway A"}
@@ -673,7 +673,7 @@ function EstudiosEspana() {
                   </div>
 
                   {/* Path B */}
-                  <div className="p-7 bg-[#EEF4F8] border-t-4 border-t-[#F15F22] rounded-[2px] shadow-xs flex flex-col justify-between">
+                  <div className="p-7 bg-[#EEF4F8] border-t-4 border-t-[#F15F22] rounded-[5px] shadow-xs flex flex-col justify-between">
                     <div>
                       <span className="text-xs font-bold text-[#F15F22] uppercase tracking-wider block mb-2 font-mono">
                         {isRTL ? "المسار الثاني (الأكثر سرعة)" : "Pathway B (Direct in Spain)"}
@@ -702,7 +702,7 @@ function EstudiosEspana() {
                       ? "التحويل لإقامة عمل بعد التخرج (Modificación)"
                       : "Direct Post-Graduation Work Permit (Modificación)"}
                   </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[2px]" />
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
                 </div>
 
                 <p className="text-base sm:text-lg text-[#1E293B] leading-relaxed">
@@ -712,7 +712,7 @@ function EstudiosEspana() {
                 </p>
 
                 {/* Transition Feature Bento Card */}
-                <div className="p-8 sm:p-10 bg-gradient-to-br from-[#124570] via-[#165282] to-[#0F3C62] text-white rounded-[2px] shadow-xl relative overflow-hidden">
+                <div className="p-8 sm:p-10 bg-gradient-to-br from-[#124570] via-[#165282] to-[#0F3C62] text-white rounded-[5px] shadow-xl relative overflow-hidden">
                   <div
                     className="absolute -bottom-12 -right-12 rtl:-left-12 rtl:right-auto w-48 h-48 opacity-10 pointer-events-none"
                     aria-hidden="true"
@@ -726,7 +726,7 @@ function EstudiosEspana() {
 
                   <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
                     <div className="md:col-span-8 space-y-3">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold bg-[#F15F22] text-white rounded-[2px]">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold bg-[#F15F22] text-white rounded-[5px]">
                         {isRTL ? "ميزة التعديل القانوني الفوري" : "Instant Modification Benefit"}
                       </span>
                       <h3 className="text-2xl sm:text-3xl font-bold text-white leading-tight">
@@ -741,7 +741,7 @@ function EstudiosEspana() {
                       </p>
                     </div>
 
-                    <div className="md:col-span-4 flex flex-col items-center justify-center p-6 bg-white/10 rounded-[2px] border border-white/15 backdrop-blur-xs text-center">
+                    <div className="md:col-span-4 flex flex-col items-center justify-center p-6 bg-white/10 rounded-[5px] border border-white/15 backdrop-blur-xs text-center">
                       <div className="text-3xl sm:text-4xl font-black text-white font-mono">
                         {isRTL ? "تحويل مباشر" : "Direct"}
                       </div>
@@ -761,7 +761,7 @@ function EstudiosEspana() {
                       ? "الأسئلة الشائعة حول إقامة وتأشيرة الطالب"
                       : "Frequently Asked Questions"}
                   </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[2px]" />
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
                 </div>
 
                 <div className="space-y-3">
@@ -770,7 +770,7 @@ function EstudiosEspana() {
                     return (
                       <div
                         key={idx}
-                        className="bg-white rounded-[2px] border border-[#032C48]/10 overflow-hidden shadow-2xs transition-colors"
+                        className="bg-white rounded-[5px] border border-[#032C48]/10 overflow-hidden shadow-2xs transition-colors"
                       >
                         <button
                           type="button"

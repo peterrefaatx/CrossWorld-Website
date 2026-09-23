@@ -4,12 +4,18 @@ import Navbar from "./NavbarNew";
 import NavbarServices from "./NavbarServices";
 import Footer from "./Footer";
 import WhatsAppButton from "../WhatsAppButton";
+import CookieConsent from "../CookieConsent";
 
 // No nested loader under the main page loader
 const PageContentLoader = () => null;
 
 export default function Layout() {
   const location = useLocation();
+
+  const isPlainLegalPage = useMemo(() => {
+    const p = location.pathname.toLowerCase();
+    return p.includes("privacy") || p.includes("refund");
+  }, [location.pathname]);
 
   const isServicePage = useMemo(() => {
     const p = location.pathname.toLowerCase();
@@ -27,7 +33,7 @@ export default function Layout() {
 
   return (
     <div className="min-h-screen flex flex-col relative">
-      {isServicePage ? <NavbarServices /> : <Navbar />}
+      {!isPlainLegalPage && (isServicePage ? <NavbarServices /> : <Navbar />)}
       <main id="main-content" className="flex-1 min-h-screen" role="main">
         <Suspense fallback={<div className="min-h-screen bg-[#F8FAFB]" />}>
           <Outlet />
@@ -35,6 +41,7 @@ export default function Layout() {
       </main>
       <Footer />
       <WhatsAppButton />
+      <CookieConsent />
     </div>
   );
 }

@@ -124,6 +124,17 @@ export default function WhatsAppButton() {
         letter-spacing: -0.01em !important;
       }
 
+      /* When Cookie Consent is active, keep WhatsApp button underneath / hidden until user decides */
+      body.cookie-consent-active .floating-whatsapp-button,
+      body.cookie-consent-active div[class*="_whatsappButton_"],
+      body.cookie-consent-active div[class*="_floatingWhatsapp_"] {
+        z-index: 10 !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+        transform: scale(0.8) !important;
+        transition: opacity 0.3s ease, transform 0.3s ease !important;
+      }
+
       /* Rounded Circle Floating Button (#25D366) */
       .floating-whatsapp-button,
       div[class*="_whatsappButton_"] {
@@ -134,6 +145,7 @@ export default function WhatsAppButton() {
         transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease !important;
         width: 60px !important;
         height: 60px !important;
+        z-index: 9990 !important;
       }
 
       html[dir="rtl"] div[class*="_whatsappButton_"],

@@ -381,7 +381,7 @@ function Contact() {
             
             {/* Main Column: Consultation Form (7 cols on lg) */}
             <div className="lg:col-span-7">
-              <div className="bg-white p-6 sm:p-8 lg:p-10 rounded-[2px] border border-[#032C48]/10 shadow-xs">
+              <div className="bg-white p-6 sm:p-8 lg:p-10 rounded-[5px] border border-[#032C48]/10 shadow-xs">
                 
                 {/* Header Title */}
                 <div className="mb-8">
@@ -417,7 +417,7 @@ function Contact() {
                       id="service"
                       onClick={() => setServiceDropdownOpen((prev) => !prev)}
                       style={{ backgroundColor: "#ffffff", color: "#032C48" }}
-                      className={`w-full h-12 px-4 text-sm rounded-[2px] !bg-white !text-[#032C48] border transition-colors flex items-center justify-between outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 text-left rtl:text-right cursor-pointer ${
+                      className={`w-full h-12 px-4 text-sm rounded-[5px] !bg-white !text-[#032C48] border transition-colors flex items-center justify-between outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 text-left rtl:text-right cursor-pointer ${
                         errors.service
                           ? "!border-red-500 !bg-red-50/20"
                           : "!border-[#032C48]/15 hover:!border-[#032C48]/30"
@@ -447,7 +447,7 @@ function Contact() {
                           exit={{ opacity: 0, y: 4 }}
                           transition={{ duration: 0.15 }}
                           style={{ backgroundColor: "#ffffff" }}
-                          className="absolute top-full inset-x-0 mt-1.5 !bg-white rounded-[2px] border !border-[#032C48]/15 shadow-xl z-50 overflow-hidden"
+                          className="absolute top-full inset-x-0 mt-1.5 !bg-white rounded-[5px] border !border-[#032C48]/15 shadow-xl z-50 overflow-hidden"
                         >
                           <div className="max-h-60 overflow-y-auto divide-y divide-[#032C48]/5">
                             {serviceOptions.map((opt) => (
@@ -485,7 +485,7 @@ function Contact() {
                       initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.2 }}
-                      className="p-5 sm:p-7 rounded-[2px] bg-[#EEF4F8]/60 border border-[#032C48]/10 space-y-6 sm:space-y-7"
+                      className="p-5 sm:p-7 rounded-[5px] bg-[#EEF4F8]/60 border border-[#032C48]/10 space-y-6 sm:space-y-7"
                     >
                       <div className="pb-3 border-b border-[#032C48]/10">
                         <h3 className="text-xs sm:text-sm font-bold text-[#032C48]">
@@ -516,7 +516,7 @@ function Contact() {
                           }
                           dir={isRTL ? "rtl" : "ltr"}
                           style={{ backgroundColor: "#ffffff", color: "#032C48" }}
-                          className={`w-full h-12 px-4 text-sm rounded-[2px] !bg-white !text-[#032C48] border transition-colors outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 ${
+                          className={`w-full h-12 px-4 text-sm rounded-[5px] !bg-white !text-[#032C48] border transition-colors outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 ${
                             errors.currentJob ? "!border-red-500 !bg-red-50/20" : "!border-[#032C48]/15"
                           }`}
                         />
@@ -739,7 +739,7 @@ function Contact() {
                           }
                           dir={isRTL ? "rtl" : "ltr"}
                           style={{ backgroundColor: "#ffffff", color: "#032C48" }}
-                          className="w-full p-3 text-xs sm:text-sm rounded-[2px] !bg-white !text-[#032C48] border !border-[#032C48]/15 transition-colors outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 resize-none"
+                          className="w-full p-3 text-xs sm:text-sm rounded-[5px] !bg-white !text-[#032C48] border !border-[#032C48]/15 transition-colors outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 resize-none"
                         />
                       </div>
                     </motion.div>
@@ -764,7 +764,7 @@ function Contact() {
                         }
                         dir={isRTL ? "rtl" : "ltr"}
                         style={{ backgroundColor: "#ffffff", color: "#032C48" }}
-                        className={`w-full p-3.5 text-sm rounded-[2px] !bg-white !text-[#032C48] border transition-colors outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 resize-none ${
+                        className={`w-full p-3.5 text-sm rounded-[5px] !bg-white !text-[#032C48] border transition-colors outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 resize-none ${
                           errors.message ? "!border-red-500 !bg-red-50/20" : "!border-[#032C48]/15"
                         }`}
                       />
@@ -793,7 +793,7 @@ function Contact() {
                           placeholder={isRTL ? "مثال: محمد أحمد" : "e.g. John Doe"}
                           dir={isRTL ? "rtl" : "ltr"}
                           style={{ backgroundColor: "#ffffff", color: "#032C48" }}
-                          className={`w-full h-12 px-4 text-sm rounded-[2px] !bg-white !text-[#032C48] border transition-colors outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 ${
+                          className={`w-full h-12 px-4 text-sm rounded-[5px] !bg-white !text-[#032C48] border transition-colors outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 ${
                             errors.name ? "!border-red-500 !bg-red-50/20" : "!border-[#032C48]/15"
                           }`}
                         />
@@ -817,7 +817,7 @@ function Contact() {
                           placeholder="+34 ..."
                           dir="ltr"
                           style={{ backgroundColor: "#ffffff", color: "#032C48" }}
-                          className={`w-full h-12 px-4 text-sm rounded-[2px] !bg-white !text-[#032C48] border transition-colors outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 ${
+                          className={`w-full h-12 px-4 text-sm rounded-[5px] !bg-white !text-[#032C48] border transition-colors outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 ${
                             errors.phone ? "!border-red-500 !bg-red-50/20" : "!border-[#032C48]/15"
                           }`}
                         />
@@ -843,7 +843,7 @@ function Contact() {
                         placeholder="name@example.com"
                         dir="ltr"
                         style={{ backgroundColor: "#ffffff", color: "#032C48" }}
-                        className={`w-full h-12 px-4 text-sm rounded-[2px] !bg-white !text-[#032C48] border transition-colors outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 ${
+                        className={`w-full h-12 px-4 text-sm rounded-[5px] !bg-white !text-[#032C48] border transition-colors outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 ${
                           errors.email ? "!border-red-500 !bg-red-50/20" : "!border-[#032C48]/15"
                         }`}
                       />
@@ -857,7 +857,7 @@ function Contact() {
                   <button
                     type="submit"
                     disabled={loading || sent}
-                    className={`w-full py-3.5 px-6 rounded-[2px] font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2 shadow-sm ${
+                    className={`w-full py-3.5 px-6 rounded-[5px] font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2 shadow-sm ${
                       sent
                         ? "bg-emerald-600 text-white cursor-default"
                         : "bg-[#F15F22] hover:bg-[#d94f18] text-white cursor-pointer active:scale-[0.99]"
@@ -898,10 +898,10 @@ function Contact() {
             <div className="lg:col-span-5 space-y-6">
               
               {/* Card 1: Official Madrid Headquarters */}
-              <div className="bg-white p-6 sm:p-7 rounded-[2px] border border-[#032C48]/10 shadow-xs space-y-4">
+              <div className="bg-white p-6 sm:p-7 rounded-[5px] border border-[#032C48]/10 shadow-xs space-y-4">
                 <div className="flex items-center pb-3 border-b border-[#032C48]/10">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-[2px] bg-[#EEF4F8] flex items-center justify-center text-[#F15F22]">
+                    <div className="w-8 h-8 rounded-[5px] bg-[#EEF4F8] flex items-center justify-center text-[#F15F22]">
                       <Building2 className="w-4 h-4" />
                     </div>
                     <h3 className="font-bold text-sm sm:text-base text-[#032C48]">
@@ -957,7 +957,7 @@ function Contact() {
               </div>
 
               {/* Card 2: Instant WhatsApp Direct Contact */}
-              <div className="bg-[#032C48] text-white p-6 sm:p-7 rounded-[2px] shadow-sm relative overflow-hidden">
+              <div className="bg-[#032C48] text-white p-6 sm:p-7 rounded-[5px] shadow-sm relative overflow-hidden">
                 <div className="relative z-10 space-y-3.5">
                   <h4 className="text-lg font-bold text-white leading-snug">
                     {isRTL ? "هل تفضل التواصل عبر واتساب؟" : "Prefer Instant WhatsApp Chat?"}
@@ -971,7 +971,7 @@ function Contact() {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm transition-all duration-200 rounded-[2px] shadow-md mt-2 active:scale-98"
+                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm transition-all duration-200 rounded-[5px] shadow-md mt-2 active:scale-98"
                   >
                     <MessageCircle className="w-4 h-4" />
                     <span>{isRTL ? "تحدث معنا عبر واتساب الآن" : "Chat on WhatsApp Now"}</span>
@@ -980,7 +980,7 @@ function Contact() {
               </div>
 
               {/* Card 3: Free Preliminary Assessment Note */}
-              <div className="bg-[#EEF4F8] p-5 sm:p-6 rounded-[2px] border border-[#032C48]/10 text-xs sm:text-[13px] text-[#032C48]/85 space-y-2">
+              <div className="bg-[#EEF4F8] p-5 sm:p-6 rounded-[5px] border border-[#032C48]/10 text-xs sm:text-[13px] text-[#032C48]/85 space-y-2">
                 <div className="flex items-center gap-2 font-bold text-sm text-[#032C48]">
                   <HelpCircle className="w-4 h-4 text-[#F15F22]" />
                   <span>{isRTL ? "ماذا يحدث بعد إرسال الطلب؟" : "What happens after submitting?"}</span>

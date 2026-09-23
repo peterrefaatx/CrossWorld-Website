@@ -1,4 +1,7 @@
 import React from "react";
+import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { MessageSquarePlus, Star } from "lucide-react";
 import { TestimonialsColumn } from "@/components/ui/testimonials-columns-1";
 import { motion } from "motion/react";
 
@@ -75,25 +78,37 @@ export interface TestimonialsProps {
   testimonials?: TestimonialData[];
   title?: string | React.ReactNode;
   subtitle?: string | React.ReactNode | null;
+  description?: string | React.ReactNode | null;
   tag?: string | React.ReactNode | null;
   badge?: string | React.ReactNode | null;
   id?: string;
   className?: string;
   titleClassName?: string;
   dir?: "rtl" | "ltr" | string;
+  showShareButton?: boolean;
+  shareUrl?: string;
+  shareText?: string;
 }
 
 export const Testimonials = ({
   testimonials: customTestimonials,
   title = "Client Reviews",
   subtitle = null,
+  description = null,
   tag = null,
   badge = null,
   id = "testimonials",
   className = "",
   titleClassName = "",
   dir,
+  showShareButton = true,
+  shareUrl,
+  shareText,
 }: TestimonialsProps = {}) => {
+  const { t, i18n } = useTranslation();
+  const currentLang = i18n.language || "ar";
+  const isRTL = currentLang === "ar" || currentLang.startsWith("ar");
+
   const activeTestimonials =
     customTestimonials && customTestimonials.length >= 3
       ? customTestimonials
@@ -106,6 +121,8 @@ export const Testimonials = ({
 
   const activeBadge = badge || tag;
 
+  const finalDescription = description || subtitle || null;
+
   return (
     <section
       id={id}
@@ -115,67 +132,98 @@ export const Testimonials = ({
       {/* Soft luminous light ambient gradient */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-48 bg-gradient-to-b from-sky-100/30 via-transparent to-transparent pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      {/* Main Container: 80% width on desktop */}
+      <div className="w-[88%] sm:w-[85%] lg:w-[80%] mx-auto relative z-10">
+        {/* Title Card: 100% width of the 80% container */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          initial={{ y: 20, opacity: 0 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          transition={{ ease: "easeOut", duration: 0.5 }}
           viewport={{ once: true }}
-          className="w-full text-center mb-8 sm:mb-12"
+          className="w-full flex flex-col justify-center py-5 px-6 sm:py-6 sm:px-8 lg:py-6 lg:px-10 bg-[#EAEFF3] transition-all duration-300 relative overflow-hidden rounded-[7px] mb-6 sm:mb-8 text-start"
         >
+          {/* Logo Stencil Watermark in Section Background Color */}
+          <div
+            className="absolute -bottom-5 -right-5 rtl:-left-5 rtl:right-auto w-40 h-40 sm:w-56 sm:h-56 lg:w-72 lg:h-72 pointer-events-none select-none z-0"
+            aria-hidden="true"
+          >
+            <img
+              src="/images/logostencil-bg.svg"
+              alt=""
+              className="w-full h-full object-contain"
+            />
+          </div>
+
           {/* Optional Badge */}
           {activeBadge ? (
-            <div className="flex justify-center mb-2">
-              <span className="inline-flex items-center gap-2 bg-[#E1EAF2] text-[#032C48] border border-[#C4D7E6] px-4 py-1 rounded-full text-xs font-semibold tracking-wider uppercase shadow-2xs font-cairo">
+            <div className="flex justify-start mb-2 relative z-10">
+              <span className="inline-flex items-center gap-1.5 bg-[#E1EAF2] text-[#032C48] border border-[#C4D7E6] px-3 py-0.5 rounded-full text-[11px] font-semibold tracking-wider uppercase shadow-2xs font-cairo">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#E87A10]" />
                 {activeBadge}
               </span>
             </div>
           ) : null}
 
-          {/* Heading - Cairo Font, Centered with decorative lines */}
+          {/* Heading - All Navy Blue with 5 stars at the other side */}
           {title ? (
-            <div className="flex items-center justify-center gap-3 sm:gap-6 md:gap-8">
-              <span
-                className="h-[3.5px] w-12 sm:w-28 md:w-44 lg:w-64 bg-[#032C48]/70 rounded-full shrink-0"
-                aria-hidden="true"
-              />
+            <div className="flex items-center gap-2.5 sm:gap-3.5 relative z-10 flex-wrap">
               <h2
-                className={`text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#032C48] leading-tight font-cairo text-center shrink-0 ${titleClassName}`}
+                className={`text-xl sm:text-2xl lg:text-3xl font-black tracking-tight text-[#032C48] leading-tight rtl:font-cairo ${titleClassName}`}
               >
                 {title}
               </h2>
-              <span
-                className="h-[3.5px] w-12 sm:w-28 md:w-44 lg:w-64 bg-[#032C48]/70 rounded-full shrink-0"
-                aria-hidden="true"
-              />
+              <div className="flex items-center gap-0.5 sm:gap-1 shrink-0" aria-label="5 stars rating">
+                {Array.from({ length: 5 }).map((_, idx) => (
+                  <Star
+                    key={idx}
+                    className="w-4 h-4 sm:w-5 sm:h-5 lg:w-[22px] lg:h-[22px] text-[#F15F22] fill-[#F15F22]"
+                  />
+                ))}
+              </div>
             </div>
           ) : null}
 
-          {/* Optional Subtitle */}
-          {subtitle ? (
-            <p className="mt-3 text-slate-600 text-sm sm:text-base max-w-lg mx-auto leading-relaxed text-center">
-              {subtitle}
+          {/* Optional Description Text */}
+          {finalDescription ? (
+            <p className="text-xs sm:text-sm lg:text-[15px] text-[#032C48]/80 leading-relaxed max-w-xl relative z-10 mt-1.5">
+              {finalDescription}
             </p>
           ) : null}
         </motion.div>
 
-        {/* 2-Column Marquee on Mobile, 3-Column on Desktop */}
-        <div className="flex justify-center gap-3 sm:gap-6 mt-6 [mask-image:linear-gradient(to_bottom,transparent,black_12%,black_88%,transparent)] max-h-[720px] overflow-hidden">
+        {/* 2-Column Marquee on Mobile, 3-Column on Desktop: 100% of the 80% container */}
+        <div className="flex justify-center gap-3 sm:gap-6 mt-6 [mask-image:linear-gradient(to_bottom,transparent,black_12%,black_88%,transparent)] max-h-[720px] overflow-hidden w-full">
           <TestimonialsColumn
             testimonials={col1.length ? col1 : firstColumn}
             duration={16}
+            className="flex-1 min-w-0"
           />
           <TestimonialsColumn
             testimonials={col2.length ? col2 : secondColumn}
             duration={20}
+            className="flex-1 min-w-0"
           />
           <TestimonialsColumn
             testimonials={col3.length ? col3 : thirdColumn}
-            className="hidden lg:block"
+            className="hidden lg:block flex-1 min-w-0"
             duration={18}
           />
         </div>
+
+        {/* Call to Action Button: Add Your Experience */}
+        {showShareButton && (
+          <div className="flex justify-center mt-8 sm:mt-10 relative z-20">
+            <Link
+              to={shareUrl || `/${currentLang}/share-experience`}
+              className="inline-flex items-center gap-2.5 px-6 sm:px-8 py-3 sm:py-3.5 rounded-[7px] bg-[#032C48] text-white hover:bg-[#E87A10] active:scale-98 text-sm sm:text-base font-bold shadow-md hover:shadow-lg transition-all duration-300 group font-cairo cursor-pointer"
+            >
+              <MessageSquarePlus className="w-4 h-4 text-[#E87A10] group-hover:text-white transition-colors duration-300" />
+              <span>
+                {shareText || t("testimonials.shareBtn", isRTL ? "أضف تجربتك معنا" : "Add Your Experience")}
+              </span>
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

@@ -34,7 +34,7 @@ export const TestimonialsColumn = (props: {
           ease: "linear",
           repeatType: "loop",
         }}
-        className="flex flex-col gap-3 sm:gap-6 pb-6 bg-transparent"
+        className="flex flex-col gap-3 sm:gap-6 pb-6 bg-transparent w-full"
       >
         {[
           ...new Array(2).fill(0).map((_, index) => (
@@ -46,7 +46,7 @@ export const TestimonialsColumn = (props: {
 
                 return (
                   <div
-                    className="p-3.5 sm:p-7 lg:p-8 rounded-[5px] bg-[#E8F1F8] border-0 shadow-sm hover:shadow-md transition-all duration-300 max-w-xs w-full flex flex-col justify-between"
+                    className="p-3.5 sm:p-7 lg:p-8 rounded-[7px] bg-[#EAEFF3] border-0 shadow-sm hover:shadow-md transition-all duration-300 w-full flex flex-col justify-between"
                     key={`${index}-${i}`}
                     dir={rtl ? "rtl" : "ltr"}
                   >

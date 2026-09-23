@@ -84,7 +84,7 @@ export default function Article() {
   if (!article) {
     return (
       <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-[#F8FAFB] flex items-center justify-center p-6 text-center">
-        <div className="max-w-md bg-white p-8 rounded-[2px] border border-[#032C48]/10 shadow-sm space-y-4">
+        <div className="max-w-md bg-white p-8 rounded-[5px] border border-[#032C48]/10 shadow-sm space-y-4">
           <FileText className="w-12 h-12 text-[#032C48]/40 mx-auto" />
           <h2 className="text-xl font-bold text-[#032C48]">
             {isRTL ? "المقال غير متوفر" : "Article Not Found"}
@@ -96,7 +96,7 @@ export default function Article() {
           </p>
           <Link
             to={`/${currentLang}/articles`}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#032C48] hover:bg-[#F15F22] text-white text-xs font-bold rounded-[2px] transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#032C48] hover:bg-[#F15F22] text-white text-xs font-bold rounded-[5px] transition-colors"
           >
             {isRTL ? <ArrowRight className="w-4 h-4" /> : <ArrowLeft className="w-4 h-4" />}
             <span>{isRTL ? "العودة لقائمة الأخبار" : "Back to News"}</span>
@@ -148,7 +148,7 @@ export default function Article() {
 
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
             <div className="flex items-center gap-3 mb-4">
-              <span className="bg-[#F15F22] text-white text-xs font-bold px-3 py-1 rounded-[2px]">
+              <span className="bg-[#F15F22] text-white text-xs font-bold px-3 py-1 rounded-[5px]">
                 {isRTL ? "تقرير قانوني" : "Legal Report"}
               </span>
 
@@ -176,7 +176,7 @@ export default function Article() {
             initial={{ opacity: 0, scale: 0.99 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.4 }}
-            className="aspect-video max-h-[460px] w-full rounded-[2px] overflow-hidden shadow-md border border-[#032C48]/15 bg-white"
+            className="aspect-video max-h-[460px] w-full rounded-[5px] overflow-hidden shadow-md border border-[#032C48]/15 bg-white"
           >
             <img src={article.image} alt={article.title} className="w-full h-full object-cover" />
           </motion.div>
@@ -196,7 +196,7 @@ export default function Article() {
             transition={{ duration: 0.4 }}
             className="lg:col-span-8 space-y-8"
           >
-            <div className="bg-white rounded-[2px] shadow-xs border border-[#032C48]/10 p-6 sm:p-9 lg:p-10">
+            <div className="bg-white rounded-[5px] shadow-xs border border-[#032C48]/10 p-6 sm:p-9 lg:p-10">
               <div className="text-sm sm:text-base lg:text-[17px] text-[#032C48]/90 leading-relaxed sm:leading-loose whitespace-pre-wrap font-normal space-y-4">
                 {renderContentWithLinks(article.content)}
               </div>
@@ -212,10 +212,10 @@ export default function Article() {
                     {article.steps.map((s, index) => (
                       <div
                         key={index}
-                        className="bg-[#EEF4F8] rounded-[2px] border border-[#032C48]/10 p-5 space-y-3"
+                        className="bg-[#EEF4F8] rounded-[5px] border border-[#032C48]/10 p-5 space-y-3"
                       >
                         <div className="flex items-center gap-3">
-                          <span className="w-7 h-7 rounded-[2px] bg-[#032C48] text-white flex items-center justify-center font-bold text-xs shrink-0">
+                          <span className="w-7 h-7 rounded-[5px] bg-[#032C48] text-white flex items-center justify-center font-bold text-xs shrink-0">
                             {s.step}
                           </span>
                           <h3 className="font-bold text-sm sm:text-base text-[#032C48]">
@@ -228,7 +228,7 @@ export default function Article() {
                         </p>
 
                         {s.image && (
-                          <div className="rounded-[2px] overflow-hidden border border-[#032C48]/10 shadow-xs max-w-xl mx-auto bg-white p-2">
+                          <div className="rounded-[5px] overflow-hidden border border-[#032C48]/10 shadow-xs max-w-xl mx-auto bg-white p-2">
                             <img
                               src={s.image}
                               alt={s.title}
@@ -248,7 +248,7 @@ export default function Article() {
             <div className="pt-2 flex justify-start">
               <Link
                 to={`/${currentLang}/articles`}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-[#032C48] hover:bg-[#F15F22] text-white text-xs sm:text-sm font-bold rounded-[2px] shadow-sm transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-[#032C48] hover:bg-[#F15F22] text-white text-xs sm:text-sm font-bold rounded-[5px] shadow-sm transition-colors"
               >
                 {isRTL ? <ArrowRight className="w-4 h-4" /> : <ArrowLeft className="w-4 h-4" />}
                 <span>{isRTL ? "العودة لجميع المقالات والأخبار" : "Back to All Articles"}</span>
@@ -260,9 +260,9 @@ export default function Article() {
           <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-24 self-start">
             
             {/* Consultation Card */}
-            <div className="bg-[#032C48] text-white p-6 sm:p-7 rounded-[2px] shadow-xl relative overflow-hidden">
+            <div className="bg-[#032C48] text-white p-6 sm:p-7 rounded-[5px] shadow-xl relative overflow-hidden">
               <div className="relative z-10 space-y-3.5">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-bold rounded-[2px] bg-[#F15F22] text-white tracking-wide">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-bold rounded-[5px] bg-[#F15F22] text-white tracking-wide">
                   {isRTL ? "تقييم قانوني أولي" : "Free Assessment"}
                 </span>
 
@@ -279,7 +279,7 @@ export default function Article() {
                 <div className="pt-2 space-y-2.5">
                   <Link
                     to={`/${currentLang}/contact`}
-                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-xs sm:text-sm transition-colors rounded-[2px] shadow-md"
+                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-xs sm:text-sm transition-colors rounded-[5px] shadow-md"
                   >
                     <span>{isRTL ? "احجز إستشارتك المجانية" : "Book Free Consultation"}</span>
                     <ArrowUpRight className="w-4 h-4" />
@@ -289,7 +289,7 @@ export default function Article() {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs transition-colors rounded-[2px] shadow-sm active:scale-98"
+                    className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs transition-colors rounded-[5px] shadow-sm active:scale-98"
                   >
                     <MessageCircle className="w-3.5 h-3.5 text-white" />
                     <span>{isRTL ? "محادثة عبر واتساب" : "Chat on WhatsApp"}</span>
@@ -299,7 +299,7 @@ export default function Article() {
             </div>
 
             {/* Madrid Office Card */}
-            <div className="bg-white p-5 sm:p-6 rounded-[2px] border border-[#032C48]/10 shadow-xs text-xs space-y-3">
+            <div className="bg-white p-5 sm:p-6 rounded-[5px] border border-[#032C48]/10 shadow-xs text-xs space-y-3">
               <div className="flex items-center gap-2 font-bold text-sm text-[#032C48] pb-2 border-b border-[#032C48]/10">
                 <MapPin className="w-4 h-4 text-[#F15F22]" />
                 <span>{isRTL ? "المقر القانوني في مدريد" : "Madrid Headquarters"}</span>
