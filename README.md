@@ -101,7 +101,6 @@ crossworld-website/
 │   │   ├── submissions.js     # Contact forms
 │   │   └── upload.js          # Image upload
 │   ├── scripts/               # Utility scripts
-│   │   ├── createAdmin.js     # Create admin user
 │   │   └── backup-db.js       # Database backup
 │   ├── utils/                 # Utilities
 │   │   └── publishStatic.js   # CDN publishing
@@ -207,12 +206,6 @@ CLOUDINARY_API_KEY=your_api_key
 CLOUDINARY_API_SECRET=your_api_secret
 ```
 
-5. **Create admin user**
-```bash
-cd backend
-node scripts/createAdmin.js
-cd ..
-```
 
 ### Running Locally
 
@@ -247,9 +240,6 @@ Linux/Mac:
 - **Backend API**: http://localhost:5000/api
 - **Admin Panel**: http://localhost:5173/admin/login
 
-**Default Admin Credentials:**
-- Email: `admin@crossworld.com`
-- Password: `admin123` (change after first login)
 
 ---
 

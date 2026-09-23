@@ -25,10 +25,21 @@ const API_VERSION = '/v1';
 
 
 // Simple cache for GET requests
-
 const cache = new Map();
-
 const CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
+
+// Invalidate or clear in-memory cache
+export const clearCache = (prefixOrPattern) => {
+  if (!prefixOrPattern) {
+    cache.clear();
+    return;
+  }
+  for (const key of cache.keys()) {
+    if (key.startsWith(prefixOrPattern) || key.includes(prefixOrPattern)) {
+      cache.delete(key);
+    }
+  }
+};
 
 
 
@@ -95,77 +106,52 @@ const removeToken = () => {
 
 
 // API request helper with caching
-
 const apiRequest = async (endpoint, options = {}) => {
-
+  const { skipCache = false, ...fetchOptions } = options;
   const token = getToken();
 
-
-
   const headers = {
-
     'Content-Type': 'application/json',
-
     ...(token && { Authorization: `Bearer ${token}` }),
-
-    ...options.headers,
-
+    ...fetchOptions.headers,
   };
 
-
+  const method = (fetchOptions.method || 'GET').toUpperCase();
+  const isGet = method === 'GET';
 
   // Check cache for GET requests
-
-  if (options.method === 'GET' || !options.method) {
-
+  if (isGet && !skipCache) {
     const cached = cache.get(endpoint);
-
     if (cached && Date.now() - cached.timestamp < CACHE_DURATION) {
-
       return cached.data;
-
     }
-
   }
-
-
 
   const response = await fetch(`${API_URL}${API_VERSION}${endpoint}`, {
-
-    ...options,
-
+    ...fetchOptions,
     headers,
-
   });
 
-
-
   if (!response.ok) {
-
     const error = await response.json().catch(() => ({ message: 'Request failed' }));
-
     throw { status: response.status, message: error.message, data: error };
-
   }
-
-
 
   const data = await response.json();
 
-
-
-  // Cache GET responses
-
-  if (options.method === 'GET' || !options.method) {
-
+  // Cache GET responses unless skipCache is set
+  if (isGet && !skipCache) {
     cache.set(endpoint, { data, timestamp: Date.now() });
-
+  } else if (!isGet) {
+    // Invalidate cache for the resource family on mutation (POST, PUT, DELETE, PATCH)
+    const pathWithoutQuery = endpoint.split('?')[0];
+    const segments = pathWithoutQuery.split('/').filter(Boolean);
+    if (segments.length > 0) {
+      clearCache(`/${segments[0]}`);
+    }
   }
 
-
-
   return data;
-
 };
 
 
@@ -217,6 +203,20 @@ export const auth = {
       method: 'POST',
 
       body: JSON.stringify({ email, password, full_name }),
+
+    });
+
+  },
+
+
+
+  changePassword: async (currentPassword, newPassword) => {
+
+    return apiRequest('/auth/change-password', {
+
+      method: 'PUT',
+
+      body: JSON.stringify({ currentPassword, newPassword }),
 
     });
 
@@ -539,10 +539,8 @@ export const submissions = {
 
 
 
-  getAll: async () => {
-
-    return apiRequest('/submissions');
-
+  getAll: async (options = {}) => {
+    return apiRequest('/submissions', options);
   },
 
 
@@ -686,20 +684,13 @@ export const rss = {
 
 
 export const api = {
-
   auth,
-
   articles,
-
   testimonials,
-
   submissions,
-
   upload,
-
   settings,
-
   rss,
-
+  clearCache,
 };
 

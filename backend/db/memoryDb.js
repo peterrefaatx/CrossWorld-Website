@@ -46,7 +46,7 @@ export const memoryDatabase = {
   // Users
   users: {
     findByEmail: (email) => db.users.find(u => u.email === email),
-    findById: (id) => db.users.find(u => u.id === parseInt(id)),
+    findById: (id) => db.users.find(u => u.id === parseInt(id) || u.id?.toString() === id?.toString()),
     findAll: () => db.users,
     create: (user) => {
       const newUser = { ...user, id: db._counters.users++, created_at: new Date().toISOString() };
@@ -55,14 +55,14 @@ export const memoryDatabase = {
       return newUser;
     },
     update: (id, data) => {
-      const index = db.users.findIndex(u => u.id === parseInt(id));
+      const index = db.users.findIndex(u => u.id === parseInt(id) || u.id?.toString() === id?.toString());
       if (index === -1) return null;
       db.users[index] = { ...db.users[index], ...data };
       save();
       return db.users[index];
     },
     delete: (id) => {
-      const index = db.users.findIndex(u => u.id === parseInt(id));
+      const index = db.users.findIndex(u => u.id === parseInt(id) || u.id?.toString() === id?.toString());
       if (index === -1) return false;
       db.users.splice(index, 1);
       save();

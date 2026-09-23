@@ -19,45 +19,9 @@ const validate = (req, res, next) => {
   next();
 };
 
-// Register (create first admin user)
-router.post('/register',
-  [
-    body('email')
-      .isEmail()
-      .normalizeEmail()
-      .withMessage('Valid email is required'),
-    body('password')
-      .isLength({ min: 8 })
-      .withMessage('Password must be at least 8 characters')
-      .matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]/)
-      .withMessage('Password must contain: uppercase, lowercase, number, and special character (@$!%*?&)'),
-    body('full_name')
-      .trim()
-      .isLength({ min: 2, max: 100 })
-      .withMessage('Full name must be 2-100 characters'),
-    validate
-  ],
-  async (req, res) => {
-  try {
-    const { email, password, full_name } = req.body;
-
-    const existingUser = await database.users.findByEmail(email);
-    if (existingUser) {
-      return res.status(400).json({ message: 'User already exists' });
-    }
-
-    const hashedPassword = await bcrypt.hash(password, 10);
-    const user = await database.users.create({
-      email,
-      password: hashedPassword,
-      full_name,
-      role: 'admin'
-    });
-
-    res.status(201).json({ message: 'User created successfully', id: user.id });
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
+// Register (disabled for security: accounts must be created by existing admins)
+router.post('/register', (req, res) => {
+  return res.status(403).json({ message: 'Public registration is disabled. Only authorized administrators can create accounts.' });
 });
 
 // Login
@@ -184,12 +148,9 @@ router.post('/users', authenticateToken,
   }
 });
 
-// Change password for logged in admin users
+// Change password for logged in user (admins or editors)
 router.put('/change-password', authenticateToken, async (req, res) => {
   try {
-    if (req.user.role !== 'admin') {
-      return res.status(403).json({ message: 'Access denied: Admin only' });
-    }
 
     const { currentPassword, newPassword } = req.body;
     if (!currentPassword || !newPassword) {

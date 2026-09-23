@@ -10,7 +10,6 @@ import { fileURLToPath } from 'url';
 import logger from './config/logger.js';
 import connectDB from './config/database.js';
 import { setMongoDBStatus } from './db/database.js';
-import { createDefaultAdmin } from './scripts/initDefaultUser.js';
 import { publishArticlesJson, publishTestimonialsJson, publishRssFeedsJson } from './utils/publishStatic.js';
 import authRoutes from './routes/auth.js';
 import articleRoutes from './routes/articles.js';
@@ -52,10 +51,7 @@ if (missingEnvVars.length > 0) {
 const mongoConnected = await connectDB();
 setMongoDBStatus(mongoConnected);
 
-// Create default admin and auto-publish articles on startup
-if (mongoConnected) {
-  await createDefaultAdmin();
-}
+
 // Generate and upload articles.json & testimonials.json on startup
 // Using async IIFE to handle promises properly
 (async () => {
@@ -155,17 +151,18 @@ app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ limit: '1mb', extended: true }));
 
 // Rate limiting
+const isDev = process.env.NODE_ENV === 'development';
 const apiLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 100, // 100 requests per window per IP
+  windowMs: 15 * 60 * 1000,
+  max: isDev ? 10000 : 100,
   message: 'Too many requests from this IP, please try again later',
   standardHeaders: true,
   legacyHeaders: false,
 });
 
 const authLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 5, // 5 login attempts per window per IP
+  windowMs: 15 * 60 * 1000,
+  max: isDev ? 1000 : 5,
   message: 'Too many login attempts, please try again later',
   standardHeaders: true,
   legacyHeaders: false,
