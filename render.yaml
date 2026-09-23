@@ -34,4 +34,13 @@ services:
         sync: false
       - key: CLOUDINARY_API_SECRET
         sync: false
+      - key: NOTIFICATION_EMAILS
+        value: info@crossworldspain.com, peterscre4m@gmail.com
+      - key: SMTP_SERVICE
+        value: gmail
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+
 
