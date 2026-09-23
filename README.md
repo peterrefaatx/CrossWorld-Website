@@ -1,4 +1,4 @@
-# CrossWorld Spain Services 🇪🇸
+# CrossWorld 🇪🇸
 
 > Professional immigration and residency services platform for Spain
 
@@ -400,14 +400,14 @@ This is a private project. For inquiries, contact the development team.
 - **WhatsApp**: +34 604 811 874
 - **Email**: info@crossworldspain.com
 - **Location**: Madrid, España
-- **Facebook Page**: [CrossWorld Spain Services](https://www.facebook.com/crossworldspain/)
+- **Facebook Page**: [CrossWorld](https://www.facebook.com/crossworldspain/)
 - **Facebook Group**: [الإقامة في إسبانيا](https://www.facebook.com/groups/808772868210091)
 
 ---
 
 ## 📄 License
 
-© 2026 CrossWorld Spain Services. All rights reserved.
+© 2026 CrossWorld. All rights reserved.
 
 ---
 

@@ -44,7 +44,7 @@ export default function LogoText({
       <Link 
         to={linkTo} 
         className="group inline-flex items-center"
-        aria-label="CrossWorld Spain Services - الصفحة الرئيسية"
+        aria-label="CrossWorld - الصفحة الرئيسية"
       >
         <LogoContent />
       </Link>

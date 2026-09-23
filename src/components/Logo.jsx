@@ -22,7 +22,7 @@ export default function Logo({
     <div className="flex items-center gap-3">
       <img
         src={logoSrc}
-        alt="CrossWorld Spain Services - خدمات الهجرة والإقامة في إسبانيا"
+        alt="CrossWorld - خدمات الهجرة والإقامة في إسبانيا"
         className={`${sizes[size]} w-auto object-contain transition-all ${className}`}
         style={{ imageRendering: 'crisp-edges' }}
         loading="eager"
