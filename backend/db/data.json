@@ -1,16 +1,8 @@
 {
   "users": [
     {
-      "email": "peter@crossworld.com",
-      "password": "$2a$10$hBv4jh0C90H4lc4i2H0GN.xrRJxg/WOpzxpu/zpUDRsO.RcrXmBwi",
-      "full_name": "Peter Refaat",
-      "role": "admin",
-      "id": 2,
-      "created_at": "2026-04-09T19:16:35.903Z"
-    },
-    {
       "email": "islam@crossworld.com",
-      "password": "$2a$10$tv.3Jvx5FTeH8MMSfVUlbe7GSHXsu41obCV85BIJY2Li6UXlWnsCq",
+      "password": "$2a$10$nnc5y1PWbz19V1i95jxxdeCVKKoWCu0I.T5etq17d5s6Y23ahSSZK",
       "full_name": "Islam Shitya",
       "role": "admin",
       "id": 3,
@@ -18,7 +10,7 @@
     },
     {
       "email": "support@crossworldspain.com",
-      "password": "$2a$10$fvUicvQfExKE1.O6skzryOs7rOMbSmOWUZRf06cOXszDzdfsxlC7a",
+      "password": "$2a$10$cLoGL6SZpSp66QXrtauP/eF6UjStBOjKUfCdnZ/x56flkQzPcF8Zq",
       "full_name": "Peter Refaat",
       "role": "admin",
       "id": 5,
