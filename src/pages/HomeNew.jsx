@@ -1,19 +1,15 @@
-import { lazy, Suspense } from "react";
 import { useTranslation } from "react-i18next";
 import { useParams, useLocation } from "react-router-dom";
 import { Hero } from "@/components/ui/hero-with-group-of-images-text-and-two-buttons";
 import SEO from "../components/SEO";
 
-// Lazy load below-the-fold sections
-const FollowUsSection = lazy(() => import("../components/home/FollowUsSection"));
-const PartnershipSection = lazy(() => import("../components/home/PartnershipSection"));
-const NewsSection = lazy(() => import("../components/home/NewsSection"));
-const ServicesSection = lazy(() => import("../components/home/ServicesSection"));
-const WhyUsSection = lazy(() => import("../components/home/WhyUsSection"));
-const AboutSection = lazy(() => import("../components/home/AboutSection"));
-const TestimonialsSection = lazy(() => import("../components/home/TestimonialsSection"));
-
-const SectionLoader = () => null;
+import FollowUsSection from "../components/home/FollowUsSection";
+import PartnershipSection from "../components/home/PartnershipSection";
+import NewsSection from "../components/home/NewsSection";
+import ServicesSection from "../components/home/ServicesSection";
+import WhyUsSection from "../components/home/WhyUsSection";
+import AboutSection from "../components/home/AboutSection";
+import TestimonialsSection from "../components/home/TestimonialsSection";
 
 export default function HomeNew() {
   const { i18n } = useTranslation();
@@ -67,39 +63,25 @@ export default function HomeNew() {
       />
       
       {/* Follow Us Social Icons (B&W Minimal) */}
-      <Suspense fallback={<SectionLoader />}>
-        <FollowUsSection />
-      </Suspense>
+      <FollowUsSection />
 
       {/* Official Partnerships & Accreditations Section */}
-      <Suspense fallback={<SectionLoader />}>
-        <PartnershipSection isRTL={isRTL} />
-      </Suspense>
+      <PartnershipSection isRTL={isRTL} />
 
       {/* Below-the-fold Sections */}
       <div id="services-new">
-        <Suspense fallback={<SectionLoader />}>
-          <ServicesSection />
-        </Suspense>
+        <ServicesSection />
       </div>
 
-      <Suspense fallback={<SectionLoader />}>
-        <NewsSection />
-      </Suspense>
+      <NewsSection />
 
       {/* Why Us Section - The Editorial Statement + 4 Footnotes */}
-      <Suspense fallback={<SectionLoader />}>
-        <WhyUsSection />
-      </Suspense>
+      <WhyUsSection />
 
       {/* About CrossWorld Section - Editorial Navy Blue Pure Text (Between Why Us & Testimonials) */}
-      <Suspense fallback={<SectionLoader />}>
-        <AboutSection />
-      </Suspense>
+      <AboutSection />
       
-      <Suspense fallback={<SectionLoader />}>
-        <TestimonialsSection />
-      </Suspense>
+      <TestimonialsSection />
     </div>
   );
 }

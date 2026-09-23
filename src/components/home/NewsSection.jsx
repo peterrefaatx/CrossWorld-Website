@@ -10,49 +10,45 @@ function NewsSection() {
   const { t, i18n } = useTranslation();
   const currentLang = i18n.language || "ar";
   const isRTL = currentLang === "ar" || currentLang.startsWith("ar");
-  const [articlesData, setArticlesData] = useState([]);
+  const [articlesData, setArticlesData] = useState(staticArticles);
   const [rssData, setRssData] = useState([]);
   const [paraData, setParaData] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
+    let isMounted = true;
     const loadAllData = async () => {
       try {
-        setLoading(true);
         const [articlesResult, rssResult, paraResult] = await Promise.allSettled([
           articles.getPublished(),
           rss.getSpainInArabic(),
           rss.getParaInmigrantes(),
         ]);
 
-        if (articlesResult.status === "fulfilled") {
+        if (!isMounted) return;
+
+        if (articlesResult.status === "fulfilled" && articlesResult.value?.length > 0) {
           setArticlesData(articlesResult.value);
-        } else {
-          setArticlesData(staticArticles);
         }
 
         if (rssResult.status === "fulfilled") {
           setRssData(rssResult.value.articles || []);
-        } else {
-          setRssData([]);
         }
 
         if (paraResult.status === "fulfilled") {
           setParaData(paraResult.value.articles || []);
-        } else {
-          setParaData([]);
         }
       } catch (err) {
         console.error("Error loading homepage news data:", err);
-        setArticlesData(staticArticles);
-        setRssData([]);
-        setParaData([]);
       } finally {
-        setLoading(false);
+        if (isMounted) setLoading(false);
       }
     };
 
     loadAllData();
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   const formatDate = (date) =>

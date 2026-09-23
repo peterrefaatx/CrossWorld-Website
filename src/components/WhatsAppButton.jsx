@@ -178,9 +178,9 @@ export default function WhatsAppButton() {
       header[class*="_chatHeader_"],
       div[class*="_chatHeader_"] {
         background-color: #075E54 !important;
-        border-radius: 0 !important;
-        border-top-left-radius: 0 !important;
-        border-top-right-radius: 0 !important;
+        border-radius: 7px 7px 0 0 !important;
+        border-top-left-radius: 7px !important;
+        border-top-right-radius: 7px !important;
         padding: 14px 16px !important;
         min-height: 72px !important;
         box-sizing: border-box !important;
@@ -276,9 +276,10 @@ export default function WhatsAppButton() {
         fill: #ffffff !important;
       }
 
-      /* ChatBox Positioning & Frame (Sharp corners, slightly increased width 360px) */
-      div[class*="_whatsappChatBox_"] {
-        border-radius: 0 !important;
+      /* ChatBox Positioning & Frame (7px rounded corners, slightly increased width 360px) */
+      div[class*="_whatsappChatBox_"],
+      .floating-whatsapp-chatbox {
+        border-radius: 7px !important;
         width: 360px !important;
         bottom: 82px !important;
         box-shadow: 0 10px 32px rgba(0, 0, 0, 0.22) !important;
@@ -307,7 +308,7 @@ export default function WhatsAppButton() {
           width: 360px !important;
           max-width: calc(100% - 28px) !important;
           margin: 0 !important;
-          border-radius: 0 !important;
+          border-radius: 7px !important;
         }
         html[dir="ltr"] div[class*="_whatsappChatBox_"],
         .crossworld-whatsapp-ltr div[class*="_whatsappChatBox_"] {
@@ -316,7 +317,7 @@ export default function WhatsAppButton() {
           width: 360px !important;
           max-width: calc(100% - 28px) !important;
           margin: 0 !important;
-          border-radius: 0 !important;
+          border-radius: 7px !important;
         }
       }
 
@@ -448,7 +449,7 @@ export default function WhatsAppButton() {
       .floating-whatsapp-chatbox button[type="submit"],
       div[class*="_whatsappChatBox_"] button[type="submit"],
       div[class*="_chatFooterForm_"] button {
-        border-radius: 24px !important;
+        border-radius: 7px !important;
         background-color: #075E54 !important;
         color: #ffffff !important;
         padding: 10px 24px !important;
@@ -661,7 +662,7 @@ export default function WhatsAppButton() {
           bottom: "82px",
           left: isRTL ? "auto" : "14px",
           right: isRTL ? "14px" : "auto",
-          borderRadius: "0px",
+          borderRadius: "7px",
           width: "360px",
         }}
       />

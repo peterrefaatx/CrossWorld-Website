@@ -1,35 +1,34 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, useAnimation } from "framer-motion";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 
 /**
- * PageTransition — Curtain-style page loader
+ * PageTransition — Curtain-style page loader & transition manager
  *
- * Behaviour:
+ * Fixes & Improvements:
  *  • Initial load: curtain covers the viewport, waits for page to fully load
- *    (fonts, critical images), then slides UP to reveal the page.
- *  • Link click: intercepts internal <a> clicks in the capture phase,
- *    slides curtain DOWN over the *current* page, THEN navigates,
- *    waits for new page to fully render + load images, then slides UP.
- *
- * The curtain is semi-transparent with backdrop-blur so the page beneath
- * remains partially visible throughout the transition.
+ *    (fonts, critical images), then slides UP to reveal the fully rendered page.
+ *  • Link click: intercepts internal page changes in capture phase,
+ *    slides curtain DOWN, updates route, scrolls to top/target, waits for DOM + images,
+ *    then slides UP.
+ *  • Offscreen optimization: sets visibility: hidden when offscreen to eliminate
+ *    GPU backdrop-filter thrashing and scroll glitching.
+ *  • Reliable cleanup: uses try...finally to ensure scroll lock is never permanently stuck.
+ *  • Hash link handling: smooth scrolls without curtain if targeting current page hash.
  */
 
-const TRANSITION_DURATION = 0.6; // seconds per slide direction
-const RENDER_SETTLE_DELAY = 400; // ms to let React render the new route
-const IMAGE_LOAD_TIMEOUT = 2000; // ms max wait for viewport images
-const MIN_INITIAL_DISPLAY = 1300; // ms minimum for initial loader breath
-const SAFETY_TIMEOUT = 5000; // ms max wait for initial load
+const TRANSITION_DURATION = 0.5; // seconds per slide
+const IMAGE_LOAD_TIMEOUT = 1200; // ms max wait for viewport images
+const MIN_INITIAL_DISPLAY = 1000; // ms minimum for initial loader breath
+const SAFETY_TIMEOUT = 4000; // ms max wait for initial load
 
 const slideTransition = {
   duration: TRANSITION_DURATION,
-  ease: [0.4, 0, 0.2, 1], // Material Design standard easing
+  ease: [0.32, 0.72, 0, 1], // Smooth easeOutCubic
 };
 
 /**
- * Reusable StencilLoader component (unchanged from the original).
- * Displays the logo stencil loader for inline use.
+ * Reusable StencilLoader component for inline use if needed.
  */
 export function StencilLoader({ className = "", isFullScreen = true }) {
   return (
@@ -46,8 +45,8 @@ export function StencilLoader({ className = "", isFullScreen = true }) {
           alt="CrossWorld"
           className="w-28 h-28 sm:w-36 sm:h-36 md:w-40 md:h-40 object-contain select-none pointer-events-none drop-shadow-[0_4px_20px_rgba(3,44,72,0.3)] drop-shadow-[0_0_25px_rgba(255,255,255,0.4)]"
           animate={{
-            opacity: [0, 1, 0],
-            scale: [0.92, 1.04, 0.92],
+            opacity: [0.4, 1, 0.4],
+            scale: [0.95, 1.03, 0.95],
           }}
           transition={{
             duration: 2,
@@ -62,12 +61,12 @@ export function StencilLoader({ className = "", isFullScreen = true }) {
 
 // ─── Helpers ─────────────────────────────────────────────────────────────
 
-/** Wait for all images currently inside the viewport to finish loading. */
+/** Wait for all images currently inside or near the viewport to finish loading. */
 function waitForViewportImages(timeoutMs = IMAGE_LOAD_TIMEOUT) {
   const images = Array.from(document.querySelectorAll("img"));
   const viewportImages = images.filter((img) => {
     const rect = img.getBoundingClientRect();
-    return rect.top < window.innerHeight && rect.bottom > 0;
+    return rect.top < window.innerHeight + 100 && rect.bottom > -100;
   });
 
   if (viewportImages.length === 0) return Promise.resolve();
@@ -102,7 +101,7 @@ function isInternalNavLink(anchor, e) {
   )
     return false;
 
-  // Hash-only (same-page scroll anchors like #services)
+  // Hash-only on same page (e.g., #services)
   if (href.startsWith("#")) return false;
 
   // Target blank or download
@@ -121,20 +120,25 @@ function isInternalNavLink(anchor, e) {
 export default function PageTransition() {
   const controls = useAnimation();
   const navigate = useNavigate();
+  const location = useLocation();
   const navigateRef = useRef(navigate);
+  const locationRef = useRef(location);
   const isInitialLoad = useRef(true);
   const isTransitioning = useRef(false);
   const [interactive, setInteractive] = useState(true);
+  const [isVisible, setIsVisible] = useState(true);
 
-  // Keep navigate ref fresh across renders
+  // Keep refs fresh across renders
   useEffect(() => {
     navigateRef.current = navigate;
-  }, [navigate]);
+    locationRef.current = location;
+  }, [navigate, location]);
 
   // ─── Initial page load ──────────────────────────────────────────────
   useEffect(() => {
     if (!isInitialLoad.current) return;
 
+    setIsVisible(true);
     controls.set({ y: "0%" });
     setInteractive(true);
     document.body.style.overflow = "hidden";
@@ -150,7 +154,7 @@ export default function PageTransition() {
 
     const waitForPageLoad = async () => {
       try {
-        // Wait for window load event
+        // Wait for window load event if still parsing HTML
         if (document.readyState !== "complete") {
           await new Promise((r) =>
             window.addEventListener("load", r, { once: true })
@@ -176,14 +180,20 @@ export default function PageTransition() {
           isInitialLoad.current = false;
           document.body.style.overflow = "";
           await controls.start({ y: "-100%", transition: slideTransition });
-          if (isMounted) setInteractive(false);
+          if (isMounted) {
+            setInteractive(false);
+            setIsVisible(false);
+          }
         }
       } catch {
         if (isMounted) {
           isInitialLoad.current = false;
           document.body.style.overflow = "";
           await controls.start({ y: "-100%", transition: slideTransition });
-          if (isMounted) setInteractive(false);
+          if (isMounted) {
+            setInteractive(false);
+            setIsVisible(false);
+          }
         }
       }
     };
@@ -194,7 +204,10 @@ export default function PageTransition() {
         isInitialLoad.current = false;
         document.body.style.overflow = "";
         await controls.start({ y: "-100%", transition: slideTransition });
-        if (isMounted) setInteractive(false);
+        if (isMounted) {
+          setInteractive(false);
+          setIsVisible(false);
+        }
       }
     }, SAFETY_TIMEOUT);
 
@@ -209,49 +222,62 @@ export default function PageTransition() {
 
   // ─── Transition runner ──────────────────────────────────────────────
   const runTransition = useCallback(
-    async (targetPath) => {
+    async (targetPath, targetHash) => {
       if (isTransitioning.current) return;
       isTransitioning.current = true;
 
-      setInteractive(true);
-      document.body.style.overflow = "hidden";
+      try {
+        setIsVisible(true);
+        setInteractive(true);
+        document.body.style.overflow = "hidden";
 
-      // 1️⃣  Slide curtain DOWN — current page stays visible underneath
-      await controls.start({ y: "0%", transition: slideTransition });
+        // 1️⃣ Slide curtain DOWN — covers current page
+        await controls.start({ y: "0%", transition: slideTransition });
 
-      // 2️⃣  Navigate NOW (page swaps under the fully-covering curtain)
-      navigateRef.current(targetPath);
+        // 2️⃣ Navigate NOW
+        navigateRef.current(targetPath);
 
-      // 3️⃣  Scroll to top while the curtain hides everything
-      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+        // 3️⃣ Wait for React Router to commit route and render DOM
+        await new Promise((r) => requestAnimationFrame(r));
+        await new Promise((r) => setTimeout(r, 120));
 
-      // 4️⃣  Wait for the lazy component to mount and render
-      await new Promise((r) => setTimeout(r, RENDER_SETTLE_DELAY));
+        // 4️⃣ Scroll to top (or target anchor if provided)
+        if (targetHash) {
+          const targetEl = document.querySelector(targetHash);
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: "instant" });
+          } else {
+            window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+          }
+        } else {
+          window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+        }
 
-      // 5️⃣  Wait for viewport images on the new page
-      await waitForViewportImages();
+        // 5️⃣ Wait for viewport images on the new page
+        await waitForViewportImages();
 
-      // 6️⃣  Wait for fonts (in case the new page loads different weights)
-      if (document.fonts?.ready) {
-        await document.fonts.ready;
+        // 6️⃣ Wait for fonts if any new weights needed
+        if (document.fonts?.ready) {
+          await document.fonts.ready;
+        }
+
+        // 7️⃣ Slide curtain UP — reveal the fully-rendered new page
+        document.body.style.overflow = "";
+        await controls.start({ y: "-100%", transition: slideTransition });
+      } catch (err) {
+        console.error("PageTransition error:", err);
+        await controls.start({ y: "-100%", transition: slideTransition });
+      } finally {
+        document.body.style.overflow = "";
+        setInteractive(false);
+        setIsVisible(false);
+        isTransitioning.current = false;
       }
-
-      // 7️⃣  Slide curtain UP — reveal the fully-loaded new page
-      document.body.style.overflow = "";
-      await controls.start({ y: "-100%", transition: slideTransition });
-
-      setInteractive(false);
-      isTransitioning.current = false;
     },
     [controls]
   );
 
   // ─── Click interception (capture phase) ─────────────────────────────
-  //
-  // We intercept clicks on <a> tags BEFORE React Router's <Link> handler
-  // can fire, so the current page stays on screen while the curtain
-  // slides down. Only then do we navigate programmatically.
-  //
   useEffect(() => {
     const handleClick = (e) => {
       if (isTransitioning.current || isInitialLoad.current) return;
@@ -265,18 +291,26 @@ export default function PageTransition() {
       const url = new URL(href, window.location.origin);
       const targetPath = url.pathname + url.search + url.hash;
 
-      // Skip if same page (pathname didn't change)
-      if (url.pathname === window.location.pathname) return;
+      // Handle same-page navigation
+      if (url.pathname === window.location.pathname) {
+        if (url.hash) {
+          const targetEl = document.querySelector(url.hash);
+          if (targetEl) {
+            e.preventDefault();
+            e.stopPropagation();
+            targetEl.scrollIntoView({ behavior: "smooth" });
+          }
+        }
+        return;
+      }
 
-      // ✅ Intercept — prevent default browser navigation AND
-      //    React Router's synthetic onClick from firing.
+      // Intercept and run graceful curtain transition
       e.preventDefault();
       e.stopPropagation();
 
-      runTransition(targetPath);
+      runTransition(targetPath, url.hash);
     };
 
-    // capture: true → fires before React's event system
     document.addEventListener("click", handleClick, { capture: true });
     return () =>
       document.removeEventListener("click", handleClick, { capture: true });
@@ -291,17 +325,18 @@ export default function PageTransition() {
       style={{
         willChange: "transform",
         pointerEvents: interactive ? "auto" : "none",
+        visibility: isVisible ? "visible" : "hidden",
       }}
     >
       <div className="relative flex flex-col items-center justify-center p-6">
-        {/* White Logo Stencil — pulsing in / out */}
+        {/* White Logo Stencil with gentle, smooth pulsing */}
         <motion.img
           src="/images/logostencil-white.svg"
           alt="CrossWorld"
           className="w-28 h-28 sm:w-36 sm:h-36 md:w-40 md:h-40 object-contain select-none pointer-events-none drop-shadow-[0_4px_20px_rgba(3,44,72,0.3)] drop-shadow-[0_0_25px_rgba(255,255,255,0.4)]"
           animate={{
-            opacity: [0, 1, 0],
-            scale: [0.92, 1.04, 0.92],
+            opacity: [0.4, 1, 0.4],
+            scale: [0.95, 1.03, 0.95],
           }}
           transition={{
             duration: 2,
