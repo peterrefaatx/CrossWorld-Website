@@ -40,6 +40,7 @@ const Articles = lazy(() => import('./pages/admin/Articles'));
 const Testimonials = lazy(() => import('./pages/admin/Testimonials'));
 const Submissions = lazy(() => import('./pages/admin/Submissions'));
 const AdminSettings = lazy(() => import('./pages/admin/AdminSettings'));
+const InvoiceGenerator = lazy(() => import('./pages/admin/InvoiceGenerator'));
 const Login = lazy(() => import('./pages/admin/Login'));
 
 // Custom Suspense wrapper that doesn't interfere with navbar state
@@ -98,6 +99,7 @@ const AuthenticatedApp = () => {
           {/* Standalone linktree page (no layout - for QR code scanning) */}
           <Route path="/linktree" element={<Linktree />} />
 
+
           {/* Admin routes (no language prefix) - must come before :lang to avoid conflicts */}
           <Route path="/islamworld/login" element={<Login />} />
           <Route path="/islamworld" element={<ProtectedRoute><AdminLayout /></ProtectedRoute>}>
@@ -105,6 +107,7 @@ const AuthenticatedApp = () => {
             <Route path="articles" element={<Articles />} />
             <Route path="testimonials" element={<Testimonials />} />
             <Route path="submissions" element={<Submissions />} />
+            <Route path="invoices" element={<InvoiceGenerator />} />
             <Route path="settings" element={<AdminSettings />} />
           </Route>
 

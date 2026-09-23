@@ -32,6 +32,13 @@ if (existsSync(dbPath)) {
   }
 }
 
+// Ensure invoices and counters are present
+if (!db.invoices) db.invoices = [];
+if (!db._counters) db._counters = {};
+if (!db._counters.invoiceSerial || db._counters.invoiceSerial < 190) {
+  db._counters.invoiceSerial = 190;
+}
+
 // Save data
 const save = () => {
   try {
@@ -181,6 +188,93 @@ export const memoryDatabase = {
       db.settings = { ...db.settings, ...data };
       save();
       return db.settings;
+    }
+  },
+
+  // Invoices
+  invoices: {
+    getNextSerial: (year = 2026) => {
+      const serial = db._counters?.invoiceSerial || 190;
+      return {
+        serial,
+        invoiceNumber: `CW${year}INV${serial}`
+      };
+    },
+    findAll: () => [...(db.invoices || [])].reverse(),
+    findById: (id) => (db.invoices || []).find(inv => inv.id === parseInt(id) || inv.id?.toString() === id?.toString()),
+    findByNumber: (invoiceNumber) => (db.invoices || []).find(inv => inv.invoiceNumber === invoiceNumber),
+    save: (invoiceData) => {
+      if (!db.invoices) db.invoices = [];
+      if (!db._counters) db._counters = {};
+      if (!db._counters.invoiceSerial || db._counters.invoiceSerial < 190) {
+        db._counters.invoiceSerial = 190;
+      }
+
+      let issueYear = 2026;
+      if (invoiceData.issueDate) {
+        const yearMatch = String(invoiceData.issueDate).match(/^(\d{4})/);
+        if (yearMatch) {
+          issueYear = parseInt(yearMatch[1], 10);
+        } else {
+          const d = new Date(invoiceData.issueDate);
+          issueYear = !isNaN(d.getFullYear()) ? d.getFullYear() : 2026;
+        }
+      }
+      let invoiceNumber = invoiceData.invoiceNumber;
+
+      const serialMatch = String(invoiceNumber || '').match(/\d+$/);
+      let serialNum = serialMatch ? parseInt(serialMatch[0], 10) : db._counters.invoiceSerial;
+
+      if (!invoiceNumber || !invoiceNumber.startsWith(`CW${issueYear}INV`)) {
+        invoiceNumber = `CW${issueYear}INV${serialNum}`;
+      }
+
+      // Check if existing invoice by invoiceNumber or id
+      const existingIdx = db.invoices.findIndex(inv => 
+        (invoiceData.id && (inv.id === parseInt(invoiceData.id) || inv.id?.toString() === invoiceData.id?.toString())) ||
+        (invoiceNumber && inv.invoiceNumber === invoiceNumber)
+      );
+
+      let savedRecord;
+      if (existingIdx !== -1) {
+        savedRecord = {
+          ...db.invoices[existingIdx],
+          ...invoiceData,
+          invoiceNumber,
+          updated_at: new Date().toISOString()
+        };
+        db.invoices[existingIdx] = savedRecord;
+      } else {
+        const newId = (db._counters.invoices = (db._counters.invoices || 0) + 1);
+        savedRecord = {
+          ...invoiceData,
+          id: newId,
+          invoiceNumber,
+          created_at: new Date().toISOString(),
+          updated_at: new Date().toISOString()
+        };
+        db.invoices.push(savedRecord);
+        
+        // Advance global serial counter if this invoice used or exceeded current serial
+        if (serialNum >= db._counters.invoiceSerial) {
+          db._counters.invoiceSerial = serialNum + 1;
+        }
+      }
+
+      save();
+      const nextSerial = db._counters.invoiceSerial;
+      return {
+        invoice: savedRecord,
+        nextSerial,
+        nextInvoiceNumber: `CW${issueYear}INV${nextSerial}`
+      };
+    },
+    delete: (id) => {
+      const index = (db.invoices || []).findIndex(inv => inv.id === parseInt(id) || inv.id?.toString() === id?.toString());
+      if (index === -1) return false;
+      db.invoices.splice(index, 1);
+      save();
+      return true;
     }
   }
 };

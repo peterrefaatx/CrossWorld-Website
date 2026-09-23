@@ -681,7 +681,33 @@ export const rss = {
 
 };
 
+// Invoices API (Synchronized serial numbers & JSON storage)
+export const invoices = {
+  getNextSerial: async (year) => {
+    return apiRequest(`/invoices/next-serial${year ? `?year=${year}` : ''}`, { skipCache: true });
+  },
 
+  getAll: async () => {
+    return apiRequest('/invoices', { skipCache: true });
+  },
+
+  getById: async (id) => {
+    return apiRequest(`/invoices/${id}`, { skipCache: true });
+  },
+
+  save: async (data) => {
+    return apiRequest('/invoices', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    });
+  },
+
+  delete: async (id) => {
+    return apiRequest(`/invoices/${id}`, {
+      method: 'DELETE',
+    });
+  },
+};
 
 export const api = {
   auth,
@@ -691,6 +717,8 @@ export const api = {
   upload,
   settings,
   rss,
+  invoices,
   clearCache,
 };
+
 

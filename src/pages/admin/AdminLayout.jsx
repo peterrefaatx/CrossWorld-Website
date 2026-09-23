@@ -13,6 +13,7 @@ import {
   X,
   ExternalLink,
   ChevronRight,
+  FileText,
 } from "lucide-react";
 
 const navItems = [
@@ -20,13 +21,15 @@ const navItems = [
   { key: "articles", label: "Articles", labelAr: "المقالات", path: "/islamworld/articles", icon: Newspaper, roles: ["admin", "editor"] },
   { key: "testimonials", label: "Testimonials", labelAr: "التقييمات", path: "/islamworld/testimonials", icon: MessageSquare, roles: ["admin"] },
   { key: "submissions", label: "Submissions", labelAr: "طلبات التواصل", path: "/islamworld/submissions", icon: Mail, roles: ["admin", "editor"] },
+  { key: "invoices", label: "Invoices", labelAr: "الفواتير", path: "/islamworld/invoices", icon: FileText, roles: ["admin", "editor"] },
   { key: "settings", label: "Settings", labelAr: "الإعدادات", path: "/islamworld/settings", icon: Settings, roles: ["admin", "editor"] },
 ];
 
 const groups = [
   { key: "general", label: "General", items: [0] },
+  { key: "finance", label: "Finance & Invoices", items: [4] },
   { key: "content", label: "Content", items: [1, 2, 3] },
-  { key: "system", label: "System", items: [4] },
+  { key: "system", label: "System", items: [5] },
 ];
 
 export default function AdminLayout() {
@@ -172,7 +175,7 @@ export default function AdminLayout() {
         }`}
       >
         {/* Topbar Header */}
-        <header className="sticky top-0 z-20 px-3 sm:px-6 h-14 flex items-center justify-between gap-2 sm:gap-3 bg-white border-b border-[#032C48]/10">
+        <header className="sticky top-0 z-30 px-3 sm:px-6 h-14 flex items-center justify-between gap-2 sm:gap-3 bg-white border-b border-[#032C48]/10">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <button
               type="button"

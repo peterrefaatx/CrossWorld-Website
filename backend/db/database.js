@@ -218,5 +218,15 @@ export const database = {
   settings: {
     get: () => memoryDatabase.settings.get(),
     update: (data) => memoryDatabase.settings.update(data)
+  },
+
+  // Invoices (JSON database with synchronized serials)
+  invoices: {
+    getNextSerial: async (year) => memoryDatabase.invoices.getNextSerial(year),
+    findAll: async () => memoryDatabase.invoices.findAll(),
+    findById: async (id) => memoryDatabase.invoices.findById(id),
+    findByNumber: async (num) => memoryDatabase.invoices.findByNumber(num),
+    save: async (data) => memoryDatabase.invoices.save(data),
+    delete: async (id) => memoryDatabase.invoices.delete(id),
   }
 };
