@@ -12,7 +12,7 @@ export default function LayoutNew() {
     <div className="min-h-screen flex flex-col bg-[#F8FAFB] text-[#032C48] relative">
       <NavbarNew />
       <main id="main-content" className="flex-1 min-h-screen" role="main">
-        <Suspense fallback={<div className="min-h-screen bg-[#F8FAFB]" />}>
+        <Suspense fallback={<div data-page-loading="true" className="min-h-screen bg-[#F8FAFB]" />}>
           <Outlet />
         </Suspense>
       </main>

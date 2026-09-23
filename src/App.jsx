@@ -52,7 +52,7 @@ const NavbarFriendlySuspense = ({ children, fallback }) => {
 };
 
 // No nested loader under PageLoader
-const RouteLoader = () => null;
+const RouteLoader = () => <div data-page-loading="true" className="hidden" />;
 
 // Language wrapper component that syncs URL with i18n
 const LanguageWrapper = ({ children }) => {

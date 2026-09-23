@@ -151,43 +151,28 @@ export default function ShareExperience() {
   const isTextValid = characterCount >= 50 && characterCount <= 500;
 
   return (
-    <div dir={isRTL ? "rtl" : "ltr"} className="bg-background min-h-screen">
+    <div dir={isRTL ? "rtl" : "ltr"} className={`bg-[#F8FAFB] min-h-screen text-[#032C48] ${isRTL ? 'font-baloo' : 'font-roboto'}`}>
       <SEO titleKey="seo.shareExperience.title" descriptionKey="seo.shareExperience.description" />
       
-      {/* Hero Section */}
-      <section className="relative pt-36 pb-16 bg-gradient-to-b from-card/30 to-background overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-tr from-accent/5 via-transparent to-transparent pointer-events-none" />
-        
-        <div className="max-w-4xl mx-auto px-6 lg:px-12 relative z-10">
-          {/* Breadcrumbs */}
-          <div className="flex items-center gap-2 text-sm text-muted-foreground mb-6">
-            <Link to={`/${currentLang}`} className="hover:text-accent flex items-center gap-1.5 transition-colors">
-              <Home className="w-3.5 h-3.5" />
-              <span>{t('news.backToHome')}</span>
-            </Link>
-            <span className="text-muted-foreground/45">/</span>
-            <span className="text-foreground font-medium">{t('shareExperience.title')}</span>
-          </div>
+      {/* Main Content */}
+      <section className="pt-36 pb-24">
+        <div className="max-w-2xl mx-auto px-6 lg:px-12">
+
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-center"
+            className="mb-8 text-center"
           >
-            <h1 className="font-heading text-4xl md:text-5xl font-extrabold text-foreground dark:text-white mb-4">
+            <h1 className={`${isRTL ? 'font-cairo' : 'font-heading'} text-4xl font-black text-[#032C48] mb-3 tracking-tight`}>
               {t('shareExperience.title')}
             </h1>
-            <p className="text-lg text-muted-foreground dark:text-white/75 max-w-2xl mx-auto">
+            <p className="text-lg text-[#032C48]/70 leading-relaxed max-w-xl mx-auto">
               {t('shareExperience.description')}
             </p>
           </motion.div>
-        </div>
-      </section>
 
-      {/* Form Section */}
-      <section className="py-16">
-        <div className="max-w-2xl mx-auto px-6 lg:px-12">
           <AnimatePresence mode="wait">
             {success ? (
               // Success Screen
@@ -197,7 +182,7 @@ export default function ShareExperience() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }}
                 transition={{ duration: 0.5 }}
-                className="glass-card p-12 rounded-2xl luxury-border text-center"
+                className="bg-white p-12 rounded-[7px] shadow-sm border border-[#032C48]/5 text-center"
               >
                 <motion.div
                   initial={{ scale: 0 }}
@@ -208,23 +193,23 @@ export default function ShareExperience() {
                   <CheckCircle className="w-12 h-12 text-green-500" />
                 </motion.div>
 
-                <h2 className="font-heading text-3xl font-bold text-foreground dark:text-white mb-4">
+                <h2 className={`${isRTL ? 'font-cairo' : 'font-heading'} text-3xl font-bold text-[#032C48] mb-4`}>
                   {t('shareExperience.success.title')}
                 </h2>
-                <p className="text-muted-foreground dark:text-white/70 text-lg mb-8">
+                <p className="text-[#032C48]/70 text-lg mb-8">
                   {t('shareExperience.success.message')}
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <button
                     onClick={handleShareAnother}
-                    className="px-6 py-3 bg-accent text-white font-semibold rounded-lg hover:bg-accent/90 transition-colors"
+                    className="px-6 py-3 bg-[#032C48] text-white font-semibold rounded-[7px] hover:bg-[#032C48]/90 transition-colors"
                   >
                     {t('shareExperience.success.shareAnother')}
                   </button>
                   <Link
                     to={`/${currentLang}`}
-                    className="px-6 py-3 bg-card border border-border text-foreground dark:text-white font-semibold rounded-lg hover:bg-card/80 transition-colors inline-flex items-center justify-center gap-2"
+                    className="px-6 py-3 bg-white border border-[#032C48]/20 text-[#032C48] font-semibold rounded-[7px] hover:bg-[#F8FAFB] transition-colors inline-flex items-center justify-center gap-2"
                   >
                     {t('shareExperience.success.backHome')}
                     {isRTL ? <ArrowLeft className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
@@ -239,27 +224,27 @@ export default function ShareExperience() {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 onSubmit={handleSubmit}
-                className="glass-card p-8 md:p-10 rounded-2xl luxury-border space-y-6"
+                className="contact-form-light bg-white p-8 md:p-10 rounded-[7px] shadow-sm border border-[#032C48]/5 space-y-6"
               >
                 {/* Photo Upload */}
                 <div>
-                  <label className="block text-sm font-semibold text-foreground dark:text-white mb-3">
+                  <label className="block text-sm font-semibold text-[#032C48] mb-3">
                     {t('shareExperience.form.photo')} <span className="text-red-500">*</span>
                   </label>
                   <div className="flex flex-col items-center gap-4">
                     <div className="relative">
-                      <div className={`w-32 h-32 rounded-full overflow-hidden border-4 ${photoPreview ? 'border-accent' : 'border-border'} transition-colors`}>
+                      <div className={`w-32 h-32 rounded-full overflow-hidden border-[3px] ${photoPreview ? 'border-[#032C48]' : 'border-[#032C48]/10'} transition-colors`}>
                         {photoPreview ? (
                           <img src={photoPreview} alt="Preview" className="w-full h-full object-cover" />
                         ) : (
-                          <div className="w-full h-full bg-card flex items-center justify-center">
-                            <Upload className="w-8 h-8 text-muted-foreground" />
+                          <div className="w-full h-full bg-[#F8FAFB] flex items-center justify-center">
+                            <Upload className="w-8 h-8 text-[#032C48]/40" />
                           </div>
                         )}
                       </div>
                     </div>
                     
-                    <label className="cursor-pointer px-6 py-2.5 bg-accent/10 text-accent font-semibold rounded-lg hover:bg-accent/20 transition-colors border border-accent/20">
+                    <label className="cursor-pointer px-6 py-2.5 bg-white text-[#032C48] font-semibold rounded-[7px] hover:bg-[#F8FAFB] transition-colors border border-[#032C48]/20 shadow-sm">
                       <input
                         type="file"
                         accept="image/jpeg,image/png,image/webp"
@@ -268,7 +253,7 @@ export default function ShareExperience() {
                       />
                       {t('shareExperience.form.choosePhoto')}
                     </label>
-                    <p className="text-xs text-muted-foreground text-center">
+                    <p className="text-xs text-[#032C48]/50 text-center font-medium">
                       {t('shareExperience.form.photoHint')}
                     </p>
                   </div>
@@ -276,7 +261,7 @@ export default function ShareExperience() {
 
                 {/* Name */}
                 <div>
-                  <label className="block text-sm font-semibold text-foreground dark:text-white mb-2">
+                  <label className="block text-sm font-semibold text-[#032C48] mb-2">
                     {t('shareExperience.form.name')} <span className="text-red-500">*</span>
                   </label>
                   <input
@@ -286,14 +271,14 @@ export default function ShareExperience() {
                     onChange={handleInputChange}
                     maxLength={50}
                     placeholder={t('shareExperience.form.namePlaceholder')}
-                    className="w-full px-4 py-3 bg-background border border-border rounded-lg focus:border-accent focus:ring-2 focus:ring-accent/20 transition-all outline-none text-foreground dark:text-white"
+                    className="w-full px-4 py-3 bg-white border border-[#032C48]/10 rounded-[7px] focus:border-[#032C48]/30 focus:ring-2 focus:ring-[#032C48]/10 transition-all outline-none text-[#032C48] placeholder:text-[#032C48]/40"
                     required
                   />
                 </div>
 
                 {/* Country */}
                 <div>
-                  <label className="block text-sm font-semibold text-foreground dark:text-white mb-2">
+                  <label className="block text-sm font-semibold text-[#032C48] mb-2">
                     {t('shareExperience.form.country')} <span className="text-red-500">*</span>
                   </label>
                   <input
@@ -303,15 +288,15 @@ export default function ShareExperience() {
                     onChange={handleInputChange}
                     maxLength={50}
                     placeholder={t('shareExperience.form.countryPlaceholder')}
-                    className="w-full px-4 py-3 bg-background border border-border rounded-lg focus:border-accent focus:ring-2 focus:ring-accent/20 transition-all outline-none text-foreground dark:text-white"
+                    className="w-full px-4 py-3 bg-white border border-[#032C48]/10 rounded-[7px] focus:border-[#032C48]/30 focus:ring-2 focus:ring-[#032C48]/10 transition-all outline-none text-[#032C48] placeholder:text-[#032C48]/40"
                     required
                   />
                 </div>
 
                 {/* Role (Optional) */}
                 <div>
-                  <label className="block text-sm font-semibold text-foreground dark:text-white mb-2">
-                    {t('shareExperience.form.role')} <span className="text-xs text-muted-foreground">({t('shareExperience.form.optional')})</span>
+                  <label className="block text-sm font-semibold text-[#032C48] mb-2">
+                    {t('shareExperience.form.role')} <span className="text-xs text-[#032C48]/50 font-normal">({t('shareExperience.form.optional')})</span>
                   </label>
                   <input
                     type="text"
@@ -320,13 +305,13 @@ export default function ShareExperience() {
                     onChange={handleInputChange}
                     maxLength={50}
                     placeholder={t('shareExperience.form.rolePlaceholder')}
-                    className="w-full px-4 py-3 bg-background border border-border rounded-lg focus:border-accent focus:ring-2 focus:ring-accent/20 transition-all outline-none text-foreground dark:text-white"
+                    className="w-full px-4 py-3 bg-white border border-[#032C48]/10 rounded-[7px] focus:border-[#032C48]/30 focus:ring-2 focus:ring-[#032C48]/10 transition-all outline-none text-[#032C48] placeholder:text-[#032C48]/40"
                   />
                 </div>
 
                 {/* Rating */}
                 <div>
-                  <label className="block text-sm font-semibold text-foreground dark:text-white mb-3">
+                  <label className="block text-sm font-semibold text-[#032C48] mb-3">
                     {t('shareExperience.form.rating')} <span className="text-red-500">*</span>
                   </label>
                   <div className="flex gap-2" dir="ltr">
@@ -340,8 +325,8 @@ export default function ShareExperience() {
                         <Star
                           className={`w-8 h-8 ${
                             star <= formData.rating
-                              ? 'fill-accent text-accent'
-                              : 'text-muted-foreground/30'
+                              ? 'fill-[#F5A623] text-[#F5A623]'
+                              : 'text-[#032C48]/10 fill-[#032C48]/5'
                           }`}
                         />
                       </button>
@@ -351,7 +336,7 @@ export default function ShareExperience() {
 
                 {/* Experience Text */}
                 <div>
-                  <label className="block text-sm font-semibold text-foreground dark:text-white mb-2">
+                  <label className="block text-sm font-semibold text-[#032C48] mb-2">
                     {t('shareExperience.form.experience')} <span className="text-red-500">*</span>
                   </label>
                   <textarea
@@ -361,10 +346,10 @@ export default function ShareExperience() {
                     maxLength={500}
                     rows={6}
                     placeholder={t('shareExperience.form.experiencePlaceholder')}
-                    className="w-full px-4 py-3 bg-background border border-border rounded-lg focus:border-accent focus:ring-2 focus:ring-accent/20 transition-all outline-none resize-none text-foreground dark:text-white"
+                    className="w-full px-4 py-3 bg-white border border-[#032C48]/10 rounded-[7px] focus:border-[#032C48]/30 focus:ring-2 focus:ring-[#032C48]/10 transition-all outline-none resize-none text-[#032C48] placeholder:text-[#032C48]/40"
                     required
                   />
-                  <div className={`text-xs mt-2 ${isTextValid ? 'text-green-500' : characterCount > 500 ? 'text-red-500' : 'text-muted-foreground'}`}>
+                  <div className={`text-xs mt-2 font-medium ${isTextValid ? 'text-green-600' : characterCount > 500 ? 'text-red-500' : 'text-[#032C48]/50'}`}>
                     {characterCount}/500 {t('shareExperience.form.characters')}
                     {characterCount < 50 && ` (${t('shareExperience.form.minimum')} 50)`}
                   </div>
@@ -375,7 +360,7 @@ export default function ShareExperience() {
                   <motion.div
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="p-4 bg-red-500/10 border border-red-500/20 rounded-lg text-red-500 text-sm"
+                    className="p-4 bg-red-50 border border-red-100 rounded-[7px] text-red-600 text-sm font-medium"
                   >
                     {error}
                   </motion.div>
@@ -385,7 +370,7 @@ export default function ShareExperience() {
                 <button
                   type="submit"
                   disabled={loading || !isTextValid}
-                  className="w-full py-4 bg-accent text-white font-bold rounded-lg hover:bg-accent/90 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2"
+                  className="w-full py-4 bg-[#032C48] text-white font-bold rounded-[7px] hover:bg-[#032C48]/90 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2 shadow-sm"
                 >
                   {loading ? (
                     <>

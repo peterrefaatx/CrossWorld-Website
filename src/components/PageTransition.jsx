@@ -239,7 +239,15 @@ export default function PageTransition() {
 
         // 3️⃣ Wait for React Router to commit route and render DOM
         await new Promise((r) => requestAnimationFrame(r));
-        await new Promise((r) => setTimeout(r, 120));
+        await new Promise((r) => setTimeout(r, 50));
+
+        // 3.5️⃣ Wait until suspense chunk loading finishes
+        let attempts = 0;
+        while (document.querySelector('[data-page-loading="true"]') && attempts < 60) {
+          await new Promise((r) => setTimeout(r, 50));
+          attempts++;
+        }
+        await new Promise((r) => setTimeout(r, 50)); // let DOM settle
 
         // 4️⃣ Scroll to top (or target anchor if provided)
         if (targetHash) {

@@ -27,7 +27,8 @@ export default function Layout() {
       p.includes("estudios") ||
       p.includes("contact") ||
       p.includes("articles") ||
-      p.includes("article")
+      p.includes("article") ||
+      p.includes("share-experience")
     );
   }, [location.pathname]);
 
@@ -35,7 +36,7 @@ export default function Layout() {
     <div className="min-h-screen flex flex-col relative">
       {!isPlainLegalPage && (isServicePage ? <NavbarServices /> : <Navbar />)}
       <main id="main-content" className="flex-1 min-h-screen" role="main">
-        <Suspense fallback={<div className="min-h-screen bg-[#F8FAFB]" />}>
+        <Suspense fallback={<div data-page-loading="true" className="min-h-screen bg-[#F8FAFB]" />}>
           <Outlet />
         </Suspense>
       </main>
