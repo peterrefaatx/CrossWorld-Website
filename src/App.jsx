@@ -125,16 +125,16 @@ const AuthenticatedApp = () => {
             <Route path="arraigo-socioformativo" element={<ArraigoSocioformativo />} />
             <Route path="arraigo-segunda-oportunidad" element={<ArraigoSegundaOportunidad />} />
             <Route path="estudiar-en-espana" element={<EstudiosEspana />} />
-            <Route path="estudios" element={<EstudiosEspana />} />
-            <Route path="study-spain" element={<EstudiosEspana />} />
+            <Route path="estudios" element={<Navigate to="../estudiar-en-espana" replace />} />
+            <Route path="study-spain" element={<Navigate to="../estudiar-en-espana" replace />} />
 
             <Route path="article/:id" element={<Article />} />
             <Route path="articles" element={<ArticlesList />} />
             <Route path="share-experience" element={<ShareExperience />} />
             <Route path="privacy-policy" element={<PrivacyPolicy />} />
-            <Route path="privacy" element={<PrivacyPolicy />} />
+            <Route path="privacy" element={<Navigate to="../privacy-policy" replace />} />
             <Route path="refund-policy" element={<RefundPolicy />} />
-            <Route path="refund" element={<RefundPolicy />} />
+            <Route path="refund" element={<Navigate to="../refund-policy" replace />} />
           </Route>
 
           {/* 404 for unmatched routes */}

@@ -3,7 +3,6 @@ import { api } from "@/api/apiClient";
 import {
   Trash2,
   Mail,
-  Phone,
   Clock,
   Briefcase,
   Euro,
@@ -17,18 +16,14 @@ import {
   Check,
   ExternalLink,
   RotateCw,
-  MessageSquare,
-  AlertCircle,
 } from "lucide-react";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
 import {
   AdminPageHeader,
   AdminCard,
-  AdminBadge,
   AdminButton,
   AdminInput,
-  AdminSelect,
   AdminTableSkeleton,
   AdminEmptyState,
 } from "@/components/admin";

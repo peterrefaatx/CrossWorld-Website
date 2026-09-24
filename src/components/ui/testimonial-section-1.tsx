@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { motion, Variants } from "motion/react";
 import { Star, MessageSquarePlus, ArrowLeft, ArrowRight } from "lucide-react";
@@ -357,12 +356,10 @@ export default function Testimonial1({
                       {/* Author Info */}
                       <div className="flex items-center gap-2 sm:gap-3.5 pt-1.5 sm:pt-3 border-t border-[#032C48]/10">
                         <div className="relative w-7 h-7 sm:w-10 sm:h-10 rounded-none overflow-hidden shrink-0 bg-white/70">
-                          <Image
+                          <img
                             src={currentTestimonials[0].image}
                             alt={currentTestimonials[0].name}
-                            fill
-                            className="object-cover object-top"
-                            sizes="40px"
+                            className="w-full h-full object-cover object-top"
                             loading="lazy"
                           />
                         </div>
@@ -457,12 +454,10 @@ export default function Testimonial1({
                     {/* Author Info (borderless) */}
                     <div className="flex items-center gap-2 sm:gap-3.5 pt-1.5 sm:pt-4 border-t border-[#032C48]/10">
                       <div className="relative w-7 h-7 sm:w-11 sm:h-11 rounded-none overflow-hidden shrink-0 bg-white/70">
-                        <Image
+                        <img
                           src={testimonial.image}
                           alt={testimonial.name}
-                          fill
-                          className="object-cover object-top"
-                          sizes="44px"
+                          className="w-full h-full object-cover object-top"
                           loading="lazy"
                         />
                       </div>
@@ -559,12 +554,10 @@ export default function Testimonial1({
                   {/* Author Info (borderless) */}
                   <div className="flex items-center gap-2 sm:gap-3.5 pt-1.5 sm:pt-4 border-t border-[#032C48]/10">
                     <div className="relative w-7 h-7 sm:w-11 sm:h-11 rounded-none overflow-hidden shrink-0 bg-white/70">
-                      <Image
+                      <img
                         src={testimonial.image}
                         alt={testimonial.name}
-                        fill
-                        className="object-cover object-top"
-                        sizes="44px"
+                        className="w-full h-full object-cover object-top"
                         loading="lazy"
                       />
                     </div>

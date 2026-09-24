@@ -8,8 +8,8 @@ function PrivacyPolicy() {
   return (
     <div dir="ltr" className="min-h-screen bg-[#F8FAFB] py-10 sm:py-14 md:py-20 px-4 sm:px-6 font-roboto text-slate-900">
       <SEO
-        titleKey="Privacy Policy | CrossWorld Spain"
-        descriptionKey="CrossWorld Spain Privacy Policy and personal data protection practices."
+        titleKey="seo.privacyPolicy.title"
+        descriptionKey="seo.privacyPolicy.description"
       />
 
       {/* Plain White Container: 80% width, no shadows, no strokes/borders, no rounded corners */}

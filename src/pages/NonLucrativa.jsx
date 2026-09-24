@@ -14,14 +14,12 @@ import {
   Briefcase,
   ChevronDown,
   CheckCircle2,
-  PhoneCall,
   MessageCircle,
   Mail,
   MapPin,
   HelpCircle,
   ArrowUpRight,
   Wallet,
-  HeartHandshake,
   Landmark,
 } from "lucide-react";
 import SEO from "../components/SEO";
@@ -290,6 +288,40 @@ function NonLucrativa() {
     [t, isRTL]
   );
 
+  const structuredData = useMemo(
+    () => [
+      {
+        "@type": "Service",
+        "name": isRTL ? "الإقامة غير الربحية في إسبانيا" : "Non-Lucrative Residence Spain",
+        "serviceType": "Non-Lucrative Visa & Residency Services",
+        "provider": {
+          "@type": "Organization",
+          "name": "CrossWorld",
+          "url": "https://www.crossworldspain.com",
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "Spain",
+        },
+        "description": isRTL
+          ? "دليل وخدمات التقديم على تأشيرة الإقامة غير الربحية في إسبانيا للمتقاعدين وأصحاب الملاءة المالية."
+          : "Complete legal consulting and application services for Spain's Non-Lucrative residency visa.",
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": faqs.map((faq) => ({
+          "@type": "Question",
+          "name": faq.q,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.a,
+          },
+        })),
+      },
+    ],
+    [faqs, isRTL]
+  );
+
   return (
     <div
       dir={isRTL ? "rtl" : "ltr"}
@@ -299,7 +331,9 @@ function NonLucrativa() {
     >
       <SEO
         titleKey="seo.nonLucrativa.title"
-        descriptionKey="seo.nonLucrativa.desc"
+        descriptionKey="seo.nonLucrativa.description"
+        image="/images/services/non-lucrativa.jpg"
+        schema={structuredData}
       />
 
       {/* ─────────────────────────────────────────────────────────────

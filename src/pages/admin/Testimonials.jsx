@@ -7,20 +7,14 @@ import {
   Check,
   X,
   Plus,
-  Eye,
-  ImageIcon,
   Upload,
   User,
-  MapPin,
-  Briefcase,
 } from "lucide-react";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
 import {
   AdminPageHeader,
   AdminCard,
-  AdminCardHeader,
-  AdminCardContent,
   AdminBadge,
   AdminButton,
   AdminInput,

@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Upload, Star, CheckCircle, ArrowLeft, ArrowRight, Home } from 'lucide-react';
+import { Upload, Star, CheckCircle, ArrowLeft, ArrowRight } from 'lucide-react';
 import SEO from '../components/SEO';
 
 export default function ShareExperience() {

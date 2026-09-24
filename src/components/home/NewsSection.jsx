@@ -3,7 +3,7 @@ import { articles, rss } from "@/api/apiClient";
 import staticArticles from "@/data/articles";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Calendar, ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowRight, Calendar } from "lucide-react";
 import { motion } from "framer-motion";
 
 function NewsSection() {

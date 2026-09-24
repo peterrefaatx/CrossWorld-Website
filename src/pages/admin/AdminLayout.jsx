@@ -4,6 +4,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { useTranslation } from "react-i18next";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { AdminTopbar } from "@/components/admin/AdminTopbar";
+import SEO from "@/components/SEO";
 
 export default function AdminLayout() {
   const location = useLocation();
@@ -57,6 +58,7 @@ export default function AdminLayout() {
       />
 
       {/* ── Main Layout Wrapper ── */}
+      <SEO fallbackTitle="CrossWorld | Admin Panel" noindex={true} />
       <div
         className={`min-h-screen flex flex-col transition-all duration-200 ease-out ${
           isCollapsed ? "lg:ml-14" : "lg:ml-60"

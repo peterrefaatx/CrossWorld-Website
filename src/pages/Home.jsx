@@ -21,7 +21,7 @@ const SectionLoader = () => (
 export default function Home() {
   return (
     <div>
-      <SEO titleKey="seo.home.title" descriptionKey="seo.home.desc" />
+      <SEO titleKey="seo.home.title" descriptionKey="seo.home.description" />
       {/* Hero loads immediately - critical above-the-fold content */}
       <HeroSection />
 

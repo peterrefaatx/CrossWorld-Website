@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
 import { Mail, Lock, Eye, EyeOff, ArrowRight, ShieldCheck } from "lucide-react";
 import { AdminButton, AdminInput } from "@/components/admin";
+import SEO from "@/components/SEO";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -38,6 +39,7 @@ export default function Login() {
       className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col justify-center items-center p-4 sm:p-6 admin-scope font-roboto-admin selection:bg-slate-200"
       dir="ltr"
     >
+      <SEO fallbackTitle="CrossWorld | Admin Panel" noindex={true} />
       <div className="w-full max-w-sm space-y-6">
         {/* Brand Header */}
         <div className="flex flex-col items-center text-center space-y-3">

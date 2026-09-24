@@ -3,7 +3,6 @@ import { useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { api } from "@/api/apiClient";
 import {
-  Phone,
   Mail,
   MapPin,
   Clock,
@@ -325,7 +324,7 @@ function Contact() {
         isRTL ? "font-baloo" : "font-roboto"
       }`}
     >
-      <SEO titleKey="seo.contact.title" descriptionKey="seo.contact.desc" />
+      <SEO titleKey="seo.contact.title" descriptionKey="seo.contact.description" />
 
       {/* ─────────────────────────────────────────────────────────────
           1. Hero Section with Asymmetric Madrid Executive Background

@@ -11,7 +11,6 @@ import {
   LayoutGrid,
   List,
   ExternalLink,
-  PhoneCall,
   MessageCircle,
   Clock,
   Mail,
@@ -208,7 +207,7 @@ export default function ArticlesList() {
       dir={isRTL ? "rtl" : "ltr"}
       className="bg-[#F8FAFB] min-h-screen text-[#032C48] selection:bg-[#F15F22] selection:text-white"
     >
-      <SEO titleKey="seo.articles.title" descriptionKey="seo.articles.desc" />
+      <SEO titleKey="seo.articles.title" descriptionKey="seo.articles.description" />
 
       {/* ─────────────────────────────────────────────────────────────
           1. Hero Section (Photographic Asymmetric Brand Style)

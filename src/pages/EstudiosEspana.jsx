@@ -16,11 +16,9 @@ import {
   Briefcase,
   ChevronDown,
   CheckCircle2,
-  PhoneCall,
   MessageCircle,
   Mail,
   MapPin,
-  Sparkles,
   HelpCircle,
   ArrowUpRight,
   Lightbulb,
@@ -327,6 +325,40 @@ function EstudiosEspana() {
     [isRTL]
   );
 
+  const structuredData = useMemo(
+    () => [
+      {
+        "@type": "Service",
+        "name": isRTL ? "الدراسة في إسبانيا وتأشيرة الطالب" : "Study in Spain & Student Visa",
+        "serviceType": "Student Visa & Higher Education Relocation",
+        "provider": {
+          "@type": "Organization",
+          "name": "CrossWorld",
+          "url": "https://www.crossworldspain.com",
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "Spain",
+        },
+        "description": isRTL
+          ? "خدمات متكاملة للطلاب الدوليين والعرب للدراسة في إسبانيا، القبول الجامعي، وتصريح إقامة الطالب."
+          : "Comprehensive legal and admissions guidance for international students studying in Spain.",
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": faqs.map((faq) => ({
+          "@type": "Question",
+          "name": faq.q,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.a,
+          },
+        })),
+      },
+    ],
+    [faqs, isRTL]
+  );
+
   return (
     <div
       dir={isRTL ? "rtl" : "ltr"}
@@ -335,8 +367,11 @@ function EstudiosEspana() {
       }`}
     >
       <SEO
-        titleKey="services.studySpain.title"
-        descriptionKey="services.studySpain.description"
+        titleKey="seo.studySpain.title"
+        descriptionKey="seo.studySpain.description"
+        canonicalPath={`/${currentLang}/estudiar-en-espana`}
+        image="/images/services/study-spain.jpg"
+        schema={structuredData}
       />
 
       {/* ─────────────────────────────────────────────────────────────

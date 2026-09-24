@@ -6,15 +6,12 @@ import {
   Briefcase,
   ShieldCheck,
   Globe,
-  Users,
   Award,
   AlertTriangle,
   FileCheck2,
   Calendar,
   Clock,
   ChevronDown,
-  CheckCircle2,
-  PhoneCall,
   MessageCircle,
   Mail,
   MapPin,
@@ -314,6 +311,40 @@ function ArraigoSocioformativo() {
     [t]
   );
 
+  const structuredData = useMemo(
+    () => [
+      {
+        "@type": "Service",
+        "name": isRTL ? "إقامة التدريب (Arraigo Socioformativo)" : "Arraigo Socioformativo Residence Spain",
+        "serviceType": "Vocational Training & Residency Services",
+        "provider": {
+          "@type": "Organization",
+          "name": "CrossWorld",
+          "url": "https://www.crossworldspain.com",
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "Spain",
+        },
+        "description": isRTL
+          ? "دليل وخدمات تسوية الوضع القانوني في إسبانيا عبر التأهيل والتدريب المهني (Arraigo Socioformativo)."
+          : "Legal and consulting services for residency regularization in Spain through certified vocational training.",
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": faqs.map((faq) => ({
+          "@type": "Question",
+          "name": faq.q,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.a,
+          },
+        })),
+      },
+    ],
+    [faqs, isRTL]
+  );
+
   return (
     <div
       dir={isRTL ? "rtl" : "ltr"}
@@ -323,7 +354,9 @@ function ArraigoSocioformativo() {
     >
       <SEO
         titleKey="seo.arraigoSocioformativo.title"
-        descriptionKey="seo.arraigoSocioformativo.desc"
+        descriptionKey="seo.arraigoSocioformativo.description"
+        image="/images/services/arraigo-socioformativo.jpg"
+        schema={structuredData}
       />
 
       {/* ─────────────────────────────────────────────────────────────

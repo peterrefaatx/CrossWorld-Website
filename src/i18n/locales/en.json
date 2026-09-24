@@ -1350,44 +1350,74 @@
   },
   "seo": {
     "home": {
-      "title": "CrossWorld | Immigration & Residency in Spain",
-      "desc": "Start your Spain residency journey with confidence. We help professionals, digital nomads, and families relocate and settle in Spain legally. Specialized visa services, residencies, and legal consulting."
+      "title": "CrossWorld | Home",
+      "description": "Specialized legal and relocation services for living in Spain. Expert guidance for Digital Nomad visas, student residence, non-lucrative permits, and residency regularization.",
+      "desc": "Specialized legal and relocation services for living in Spain. Expert guidance for Digital Nomad visas, student residence, non-lucrative permits, and residency regularization."
     },
     "about": {
-      "title": "About Us | CrossWorld",
-      "desc": "Learn about CrossWorld, our team, our values, and our mission to simplify the complex immigration and residency process in Spain for clients worldwide."
+      "title": "CrossWorld | About Us",
+      "description": "Learn about CrossWorld, our certified legal team in Madrid, and our dedicated mission to make relocation and legal residency in Spain straightforward.",
+      "desc": "Learn about CrossWorld, our certified legal team in Madrid, and our dedicated mission to make relocation and legal residency in Spain straightforward."
     },
     "contact": {
-      "title": "Contact Us | CrossWorld",
-      "desc": "Get in touch with CrossWorld. Schedule your free consultation with our immigration specialists in Madrid to start your Spanish visa application."
+      "title": "CrossWorld | Contact Us",
+      "description": "Contact CrossWorld's legal and relocation team in Madrid for consultation regarding Spanish visas, residency applications, and university admissions.",
+      "desc": "Contact CrossWorld's legal and relocation team in Madrid for consultation regarding Spanish visas, residency applications, and university admissions."
     },
     "digitalNomad": {
-      "title": "Digital Nomad Residence in Spain | CrossWorld",
-      "desc": "Complete guide to the Spanish Digital Nomad Visa for 2026. Learn about the minimum income requirements, tax benefits (Beckham Law), and how to apply from within Spain."
+      "title": "CrossWorld | Digital Nomad Residence Spain",
+      "description": "Comprehensive legal guide to obtaining Spain's Digital Nomad Residence. Requirements, income criteria, remote work regulations, and professional application support.",
+      "desc": "Comprehensive legal guide to obtaining Spain's Digital Nomad Residence. Requirements, income criteria, remote work regulations, and professional application support."
+    },
+    "studySpain": {
+      "title": "CrossWorld | Study in Spain",
+      "description": "Complete guidance for international and Arab students studying in Spain. Higher education admission, student residence permit requirements, and visa procedures.",
+      "desc": "Complete guidance for international and Arab students studying in Spain. Higher education admission, student residence permit requirements, and visa procedures."
     },
     "nonLucrativa": {
-      "title": "Non-Lucrative Residency in Spain | CrossWorld",
-      "desc": "Learn how to obtain the Non-Lucrative Visa for Spain. Financial requirements, private health insurance criteria, and steps to live in Spain without working."
+      "title": "CrossWorld | Non-Lucrative Residence",
+      "description": "Complete guide to Spain's Non-Lucrative Residence for individuals and retirees. Financial solvency criteria, approved health insurance, and renewal process.",
+      "desc": "Complete guide to Spain's Non-Lucrative Residence for individuals and retirees. Financial solvency criteria, approved health insurance, and renewal process."
     },
     "arraigoSociolaboral": {
-      "title": "Arraigo Sociolaboral Status Regularization | CrossWorld",
-      "desc": "Detailed guide on regularizing your legal status in Spain through Arraigo Sociolaboral. Learn about the 2-year presence and employment contract requirements."
+      "title": "CrossWorld | Arraigo Sociolaboral",
+      "description": "Requirements and legal procedures for regularizing residency in Spain through Arraigo Sociolaboral. Proof of stay and qualifying employment contracts.",
+      "desc": "Requirements and legal procedures for regularizing residency in Spain through Arraigo Sociolaboral. Proof of stay and qualifying employment contracts."
     },
     "arraigoSocioformativo": {
-      "title": "Arraigo Socioformativo (Study & Work) | CrossWorld",
-      "desc": "Discover Arraigo Socioformativo in Spain. Obtain legal residence and work up to 30 hours per week by enrolling in official vocational training programs."
+      "title": "CrossWorld | Arraigo Socioformativo",
+      "description": "Guide to Spain's Arraigo Socioformativo residency through certified vocational training. Requirements, qualifying study programs, and work authorization.",
+      "desc": "Guide to Spain's Arraigo Socioformativo residency through certified vocational training. Requirements, qualifying study programs, and work authorization."
     },
     "arraigoSegunda": {
-      "title": "Arraigo Segunda Oportunidad | CrossWorld",
-      "desc": "Find out how to regain your Spanish residency through Arraigo Segunda Oportunidad if you have previously lost it or had your renewal rejected."
+      "title": "CrossWorld | Arraigo Segunda Oportunidad",
+      "description": "Legal guide to recovering your Spanish residence permit through Arraigo Segunda Oportunidad for residents whose prior renewal was refused.",
+      "desc": "Legal guide to recovering your Spanish residence permit through Arraigo Segunda Oportunidad for residents whose prior renewal was refused."
     },
     "regularizacion": {
-      "title": "Regularización Excepcional in Spain | CrossWorld",
-      "desc": "Stay up-to-date with the latest updates on the exceptional regularization opportunities in Spain for undocumented immigrants."
+      "title": "CrossWorld | Regularización Excepcional",
+      "description": "Official updates and legal guidance on Spain's extraordinary regularization procedures and residency requirements.",
+      "desc": "Official updates and legal guidance on Spain's extraordinary regularization procedures and residency requirements."
     },
     "articles": {
-      "title": "Latest News & Legal Updates | CrossWorld",
-      "desc": "Get the latest updates, news, tips, and legal insights on Spanish immigration laws, visa changes, and residency procedures for 2026."
+      "title": "CrossWorld | Articles & Updates",
+      "description": "Stay informed with the latest legal news, immigration regulations, residence updates, and expert insights for living and studying in Spain.",
+      "desc": "Stay informed with the latest legal news, immigration regulations, residence updates, and expert insights for living and studying in Spain."
+    },
+    "shareExperience": {
+      "title": "CrossWorld | Share Your Experience",
+      "description": "Share your experience with CrossWorld's relocation and residency services in Spain to assist others on their journey.",
+      "desc": "Share your experience with CrossWorld's relocation and residency services in Spain to assist others on their journey."
+    },
+    "privacyPolicy": {
+      "title": "CrossWorld | Privacy Policy",
+      "description": "CrossWorld official privacy policy and data protection practices in accordance with European GDPR standards.",
+      "desc": "CrossWorld official privacy policy and data protection practices in accordance with European GDPR standards."
+    },
+    "refundPolicy": {
+      "title": "CrossWorld | Refund Policy",
+      "description": "Official refund policy, terms, and conditions for CrossWorld Spain services and consultations.",
+      "desc": "Official refund policy, terms, and conditions for CrossWorld Spain services and consultations."
     }
   },
   "admin": {
@@ -1529,52 +1559,6 @@
       "fileSize": "File size is too large (max 5MB)",
       "fileType": "File type not supported. Please use JPG, PNG, or WebP",
       "submitFailed": "Failed to submit testimonial. Please try again"
-    }
-  },
-  "seo": {
-    "home": {
-      "title": "CrossWorld | Home",
-      "description": "We help professionals and families obtain legal residency in Spain through specialized services"
-    },
-    "about": {
-      "title": "CrossWorld | About Us",
-      "description": "Learn about CrossWorld and how we help immigrants obtain legal residency in Spain"
-    },
-    "contact": {
-      "title": "CrossWorld | Contact Us",
-      "description": "Contact CrossWorld team and get a free consultation for residency in Spain"
-    },
-    "digitalNomad": {
-      "title": "CrossWorld | Digital Nomad Residence",
-      "description": "Complete guide to Digital Nomad residence in Spain - requirements, benefits and steps"
-    },
-    "nonLucrativa": {
-      "title": "CrossWorld | Non-Lucrative Residence",
-      "description": "Everything you need to know about Non-Lucrative residence in Spain - conditions and procedures"
-    },
-    "arraigoSociolaboral": {
-      "title": "CrossWorld | Arraigo Sociolaboral Residence",
-      "description": "Learn about Arraigo Sociolaboral residence and how to regularize your legal status in Spain"
-    },
-    "arraigoSocioformativo": {
-      "title": "CrossWorld | Arraigo Socioformativo Residence",
-      "description": "Guide to Arraigo Socioformativo residence - study and work in Spain"
-    },
-    "arraigoSegunda": {
-      "title": "CrossWorld | Arraigo Segunda Oportunidad",
-      "description": "Second chance to obtain residence in Spain - Arraigo Segunda Oportunidad guide"
-    },
-    "regularizacion": {
-      "title": "CrossWorld | Regularización Excepcional",
-      "description": "Information about Regularización Excepcional program to regularize status in Spain"
-    },
-    "articles": {
-      "title": "CrossWorld | News & Updates",
-      "description": "Latest news and legal updates related to immigration and residency in Spain"
-    },
-    "shareExperience": {
-      "title": "CrossWorld | Share Your Experience",
-      "description": "Share your experience with our services and help others learn more about CrossWorld"
     }
   },
   "linktree": {

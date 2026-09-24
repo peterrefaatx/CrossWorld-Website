@@ -6,13 +6,11 @@ import {
   Briefcase,
   Award,
   Globe,
-  Users,
   AlertTriangle,
   FileCheck2,
   Calendar,
   Clock,
   ChevronDown,
-  PhoneCall,
   MessageCircle,
   Mail,
   MapPin,
@@ -325,6 +323,40 @@ function ArraigoSegundaOportunidad() {
     [t]
   );
 
+  const structuredData = useMemo(
+    () => [
+      {
+        "@type": "Service",
+        "name": isRTL ? "إقامة الفرصة الثانية (Arraigo Segunda Oportunidad)" : "Arraigo Segunda Oportunidad Residence Spain",
+        "serviceType": "Residency Recovery & Regularization Services",
+        "provider": {
+          "@type": "Organization",
+          "name": "CrossWorld",
+          "url": "https://www.crossworldspain.com",
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "Spain",
+        },
+        "description": isRTL
+          ? "دليل واستشارات استعادة تصريح الإقامة القانونية في إسبانيا عبر Arraigo Segunda Oportunidad لمن فقدوا إقامتهم السابقة."
+          : "Legal consulting to recover residency status in Spain through Arraigo Segunda Oportunidad.",
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": faqs.map((faq) => ({
+          "@type": "Question",
+          "name": faq.q,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.a,
+          },
+        })),
+      },
+    ],
+    [faqs, isRTL]
+  );
+
   return (
     <div
       dir={isRTL ? "rtl" : "ltr"}
@@ -334,7 +366,9 @@ function ArraigoSegundaOportunidad() {
     >
       <SEO
         titleKey="seo.arraigoSegunda.title"
-        descriptionKey="seo.arraigoSegunda.desc"
+        descriptionKey="seo.arraigoSegunda.description"
+        image="/images/services/arraigo-segunda.jpg"
+        schema={structuredData}
       />
 
       {/* ─────────────────────────────────────────────────────────────

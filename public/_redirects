@@ -1,1 +1,19 @@
-/*    /index.html   200
+# 301 Permanent Redirects for Duplicate Routes to Canonicals
+/ar/estudios            /ar/estudiar-en-espana    301!
+/en/estudios            /en/estudiar-en-espana    301!
+/ar/study-spain         /ar/estudiar-en-espana    301!
+/en/study-spain         /en/estudiar-en-espana    301!
+
+# Legal Policy Aliases
+/ar/privacy             /ar/privacy-policy        301!
+/en/privacy             /en/privacy-policy        301!
+/ar/refund              /ar/refund-policy         301!
+/en/refund              /en/refund-policy         301!
+
+# About Route to Homepage
+/ar/about               /ar                       301!
+/en/about               /en                       301!
+/about                  /ar                       301!
+
+# SPA Fallback for all other routes
+/*                      /index.html               200

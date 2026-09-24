@@ -26,7 +26,7 @@ export default function HomeNew() {
 
   return (
     <div className={`bg-[#F8FAFB] min-h-screen text-[#032C48] ${isRTL ? 'font-baloo' : 'font-roboto'}`}>
-      <SEO titleKey="seo.home.title" descriptionKey="seo.home.desc" />
+      <SEO titleKey="seo.home.title" descriptionKey="seo.home.description" />
       
       {/* Integrated Hero Section with Group of Images, Text and Two Buttons */}
       <Hero

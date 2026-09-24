@@ -8,9 +8,6 @@ import {
   Plus,
   Pencil,
   Trash2,
-  Lock,
-  Mail,
-  CheckCircle,
 } from "lucide-react";
 import { api } from "@/api/apiClient";
 import toast from "react-hot-toast";
@@ -25,7 +22,6 @@ import {
   AdminInput,
   AdminSelect,
   AdminModal,
-  AdminTableSkeleton,
 } from "@/components/admin";
 
 export default function AdminSettings() {

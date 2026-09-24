@@ -3,7 +3,6 @@ import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { flushSync } from "react-dom";
 import { Menu, X, ChevronDown, ArrowLeft, ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import Logo from "../Logo";
 import LanguageSwitcher from "../LanguageSwitcher";
 import { useTranslation } from 'react-i18next';
 

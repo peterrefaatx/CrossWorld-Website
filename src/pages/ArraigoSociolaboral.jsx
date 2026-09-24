@@ -10,11 +10,8 @@ import {
   AlertTriangle,
   FileCheck2,
   Calendar,
-  DollarSign,
   Clock,
   ChevronDown,
-  CheckCircle2,
-  PhoneCall,
   MessageCircle,
   Mail,
   MapPin,
@@ -324,6 +321,40 @@ function ArraigoSociolaboral() {
     [t]
   );
 
+  const structuredData = useMemo(
+    () => [
+      {
+        "@type": "Service",
+        "name": isRTL ? "إقامة العمل (Arraigo Sociolaboral)" : "Arraigo Sociolaboral Residence Spain",
+        "serviceType": "Immigration Regularization Services",
+        "provider": {
+          "@type": "Organization",
+          "name": "CrossWorld",
+          "url": "https://www.crossworldspain.com",
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "Spain",
+        },
+        "description": isRTL
+          ? "خدمات واستشارات تسوية الوضع القانوني في إسبانيا عبر الإقامة الاجتماعية العمالية (Arraigo Sociolaboral)."
+          : "Legal services to regularize residence status in Spain through Arraigo Sociolaboral.",
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": faqs.map((faq) => ({
+          "@type": "Question",
+          "name": faq.q,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.a,
+          },
+        })),
+      },
+    ],
+    [faqs, isRTL]
+  );
+
   return (
     <div
       dir={isRTL ? "rtl" : "ltr"}
@@ -333,7 +364,9 @@ function ArraigoSociolaboral() {
     >
       <SEO
         titleKey="seo.arraigoSociolaboral.title"
-        descriptionKey="seo.arraigoSociolaboral.desc"
+        descriptionKey="seo.arraigoSociolaboral.description"
+        image="/images/services/arraigo-sociolaboral.jpg"
+        schema={structuredData}
       />
 
       {/* ─────────────────────────────────────────────────────────────

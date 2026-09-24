@@ -10,8 +10,6 @@ import {
   ChevronLeft,
   ImageIcon,
   Search,
-  CheckCircle,
-  FileEdit,
 } from "lucide-react";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";

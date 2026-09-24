@@ -16,13 +16,9 @@ import {
   Briefcase,
   ChevronDown,
   CheckCircle2,
-  PhoneCall,
   MessageCircle,
   Mail,
   MapPin,
-  Sparkles,
-  ChevronLeft,
-  ChevronRight,
   HelpCircle,
   ArrowUpRight,
   Lightbulb,
@@ -304,6 +300,40 @@ function NomadasDigitales() {
     [t, isRTL]
   );
 
+  const structuredData = useMemo(
+    () => [
+      {
+        "@type": "Service",
+        "name": isRTL ? "إقامة الرحل الرقميين في إسبانيا" : "Digital Nomad Residence Spain",
+        "serviceType": "Digital Nomad Visa & Legal Residency",
+        "provider": {
+          "@type": "Organization",
+          "name": "CrossWorld",
+          "url": "https://www.crossworldspain.com",
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "Spain",
+        },
+        "description": isRTL
+          ? "خدمات استشارية وقانونية متخصصة للحصول على إقامة وتأشيرة العمل عن بعد (Digital Nomad) في إسبانيا."
+          : "Specialized legal and consulting services to obtain Spain's Digital Nomad Residence Permit.",
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": faqs.map((faq) => ({
+          "@type": "Question",
+          "name": faq.q,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.a,
+          },
+        })),
+      },
+    ],
+    [faqs, isRTL]
+  );
+
   return (
     <div
       dir={isRTL ? "rtl" : "ltr"}
@@ -313,7 +343,9 @@ function NomadasDigitales() {
     >
       <SEO
         titleKey="seo.digitalNomad.title"
-        descriptionKey="seo.digitalNomad.desc"
+        descriptionKey="seo.digitalNomad.description"
+        image="/images/digitalnomadhero.png"
+        schema={structuredData}
       />
 
       {/* ─────────────────────────────────────────────────────────────

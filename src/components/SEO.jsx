@@ -2,63 +2,258 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router-dom';
 
-export default function SEO({ titleKey, descriptionKey, fallbackTitle, fallbackDesc }) {
-  const { t } = useTranslation();
+const BASE_URL = 'https://www.crossworldspain.com';
+const DEFAULT_IMAGE = `${BASE_URL}/images/headerhome.jpg`;
+
+/**
+ * Helper to update or create a <meta> element by name or property attribute.
+ */
+function setMetaTag(attrName, attrValue, content) {
+  if (!content) return;
+  let element = document.querySelector(`meta[${attrName}="${attrValue}"]`);
+  if (!element) {
+    element = document.createElement('meta');
+    element.setAttribute(attrName, attrValue);
+    document.head.appendChild(element);
+  }
+  element.setAttribute('content', content);
+}
+
+/**
+ * Helper to update or create a <link> element by rel and optional extra attribute (e.g. hreflang).
+ */
+function setLinkTag(rel, href, extraAttr = null, extraVal = null) {
+  let selector = `link[rel="${rel}"]`;
+  if (extraAttr && extraVal) {
+    selector += `[${extraAttr}="${extraVal}"]`;
+  }
+  let element = document.querySelector(selector);
+  if (!href) {
+    if (element) element.remove();
+    return;
+  }
+  if (!element) {
+    element = document.createElement('link');
+    element.setAttribute('rel', rel);
+    if (extraAttr && extraVal) {
+      element.setAttribute(extraAttr, extraVal);
+    }
+    document.head.appendChild(element);
+  }
+  element.setAttribute('href', href);
+}
+
+/**
+ * Formats browser titles strictly to "CrossWorld | [Page Name]" format.
+ */
+function formatTitle(rawTitle) {
+  if (!rawTitle) return 'CrossWorld';
+  const clean = rawTitle
+    .replace(/^CrossWorld\s*[\|\-–—:]\s*/i, '')
+    .replace(/\s*[\|\-–—:]\s*CrossWorld$/i, '')
+    .trim();
+
+  if (!clean || clean.toLowerCase() === 'crossworld') {
+    return 'CrossWorld';
+  }
+  return `CrossWorld | ${clean}`;
+}
+
+/**
+ * Centralized, production-grade technical SEO component for CrossWorld Spain.
+ * @param {Object} [props]
+ * @param {string} [props.titleKey]
+ * @param {string} [props.descriptionKey]
+ * @param {string} [props.fallbackTitle]
+ * @param {string} [props.fallbackDesc]
+ * @param {string} [props.canonicalPath]
+ * @param {string} [props.image]
+ * @param {string} [props.ogType]
+ * @param {boolean} [props.noindex]
+ * @param {boolean} [props.noHreflang]
+ * @param {Object|Array} [props.schema]
+ */
+export default function SEO({
+  titleKey = '',
+  descriptionKey = '',
+  fallbackTitle = '',
+  fallbackDesc = '',
+  canonicalPath = '',
+  image = '',
+  ogType = 'website',
+  noindex = false,
+  noHreflang = false,
+  schema = null,
+} = {}) {
+  const { t, i18n } = useTranslation();
   const location = useLocation();
+  const currentLang = i18n?.language === 'en' ? 'en' : 'ar';
 
   useEffect(() => {
-    // 1. Get localized title and description
-    const pageTitle = titleKey ? t(titleKey) : fallbackTitle;
-    const pageDesc = descriptionKey ? t(descriptionKey) : fallbackDesc;
-
-    // 2. Set document title
-    if (pageTitle) {
-      document.title = pageTitle.includes('CrossWorld') ? pageTitle : `${pageTitle} | CrossWorld`;
+    // 1. Resolve localized title
+    let resolvedTitle = '';
+    if (titleKey) {
+      const translated = t(titleKey);
+      if (translated && translated !== titleKey) {
+        resolvedTitle = translated;
+      }
+    }
+    if (!resolvedTitle && fallbackTitle) {
+      resolvedTitle = fallbackTitle;
     }
 
-    // 3. Set description meta tag
-    let descMeta = document.querySelector('meta[name="description"]');
-    if (!descMeta) {
-      descMeta = document.createElement('meta');
-      descMeta.setAttribute('name', 'description');
-      document.head.appendChild(descMeta);
+    const finalTitle = formatTitle(resolvedTitle);
+    document.title = finalTitle;
+
+    // 2. Resolve localized description
+    let resolvedDesc = '';
+    if (descriptionKey) {
+      let translated = t(descriptionKey);
+      // Auto-fallback between .desc and .description if one was passed
+      if (!translated || translated === descriptionKey) {
+        if (descriptionKey.endsWith('.desc')) {
+          const altKey = descriptionKey.replace(/\.desc$/, '.description');
+          const altVal = t(altKey);
+          if (altVal && altVal !== altKey) translated = altVal;
+        } else if (descriptionKey.endsWith('.description')) {
+          const altKey = descriptionKey.replace(/\.description$/, '.desc');
+          const altVal = t(altKey);
+          if (altVal && altVal !== altKey) translated = altVal;
+        }
+      }
+      if (translated && translated !== descriptionKey) {
+        resolvedDesc = translated;
+      }
     }
-    if (pageDesc) {
-      descMeta.setAttribute('content', pageDesc);
+    if (!resolvedDesc && fallbackDesc) {
+      resolvedDesc = fallbackDesc;
     }
 
-    // 4. Set Open Graph (OG) title and description
-    let ogTitle = document.querySelector('meta[property="og:title"]');
-    if (!ogTitle) {
-      ogTitle = document.createElement('meta');
-      ogTitle.setAttribute('property', 'og:title');
-      document.head.appendChild(ogTitle);
-    }
-    if (pageTitle) {
-      ogTitle.setAttribute('content', pageTitle.includes('CrossWorld') ? pageTitle : `${pageTitle} | CrossWorld`);
+    // 3. Robots meta tag
+    const robotsDirective = noindex ? 'noindex, nofollow' : 'index, follow';
+    setMetaTag('name', 'robots', robotsDirective);
+
+    // 4. Canonical URL & Hreflang
+    const rawPath = canonicalPath || location.pathname;
+    // Strip trailing slashes, queries, hashes
+    const cleanPath = rawPath.split('?')[0].split('#')[0].replace(/\/+$/, '') || '/';
+    const canonicalUrl = `${BASE_URL}${cleanPath}`;
+
+    if (noindex) {
+      // Remove canonical on private/noindex pages to prevent mixed signals
+      setLinkTag('canonical', null);
+      setLinkTag('alternate', null, 'hreflang', 'ar');
+      setLinkTag('alternate', null, 'hreflang', 'en');
+      setLinkTag('alternate', null, 'hreflang', 'x-default');
+    } else {
+      setLinkTag('canonical', canonicalUrl);
+
+      if (!noHreflang) {
+        // Compute multilingual alternate URLs
+        let arUrl = `${BASE_URL}/ar`;
+        let enUrl = `${BASE_URL}/en`;
+        let xDefaultUrl = `${BASE_URL}/`;
+
+        if (cleanPath === '/' || cleanPath === '/ar' || cleanPath === '/en') {
+          arUrl = `${BASE_URL}/ar`;
+          enUrl = `${BASE_URL}/en`;
+          xDefaultUrl = `${BASE_URL}/`;
+        } else {
+          // Remove leading language prefix
+          const subPath = cleanPath.replace(/^\/(?:ar|en)(?=\/|$)/, '') || '';
+          arUrl = `${BASE_URL}/ar${subPath}`;
+          enUrl = `${BASE_URL}/en${subPath}`;
+          xDefaultUrl = `${BASE_URL}/ar${subPath}`;
+        }
+
+        setLinkTag('alternate', arUrl, 'hreflang', 'ar');
+        setLinkTag('alternate', enUrl, 'hreflang', 'en');
+        setLinkTag('alternate', xDefaultUrl, 'hreflang', 'x-default');
+      } else {
+        setLinkTag('alternate', null, 'hreflang', 'ar');
+        setLinkTag('alternate', null, 'hreflang', 'en');
+        setLinkTag('alternate', null, 'hreflang', 'x-default');
+      }
     }
 
-    let ogDesc = document.querySelector('meta[property="og:description"]');
-    if (!ogDesc) {
-      ogDesc = document.createElement('meta');
-      ogDesc.setAttribute('property', 'og:description');
-      document.head.appendChild(ogDesc);
-    }
-    if (pageDesc) {
-      ogDesc.setAttribute('content', pageDesc);
+    // 5. Primary Description Meta
+    if (resolvedDesc) {
+      setMetaTag('name', 'description', resolvedDesc);
     }
 
-    // 5. Update canonical link
-    let canonicalLink = document.querySelector('link[rel="canonical"]');
-    if (!canonicalLink) {
-      canonicalLink = document.createElement('link');
-      canonicalLink.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonicalLink);
+    // 6. Open Graph Tags
+    setMetaTag('property', 'og:title', finalTitle);
+    if (resolvedDesc) {
+      setMetaTag('property', 'og:description', resolvedDesc);
     }
-    const currentUrl = `https://www.crossworldspain.com${location.pathname}`;
-    canonicalLink.setAttribute('href', currentUrl);
+    setMetaTag('property', 'og:url', canonicalUrl);
+    setMetaTag('property', 'og:type', ogType);
+    setMetaTag('property', 'og:site_name', 'CrossWorld');
+    setMetaTag('property', 'og:locale', currentLang === 'en' ? 'en_US' : 'ar_AR');
 
-  }, [titleKey, descriptionKey, fallbackTitle, fallbackDesc, t, location.pathname]);
+    let resolvedImage = image;
+    if (!resolvedImage) {
+      resolvedImage = DEFAULT_IMAGE;
+    } else if (resolvedImage.startsWith('/')) {
+      resolvedImage = `${BASE_URL}${resolvedImage}`;
+    }
+    setMetaTag('property', 'og:image', resolvedImage);
+
+    // 7. Twitter Card Tags
+    setMetaTag('name', 'twitter:card', 'summary_large_image');
+    setMetaTag('name', 'twitter:title', finalTitle);
+    if (resolvedDesc) {
+      setMetaTag('name', 'twitter:description', resolvedDesc);
+    }
+    setMetaTag('name', 'twitter:image', resolvedImage);
+
+    // 8. Structured Data (JSON-LD)
+    const schemaScriptId = 'seo-page-schema';
+    let scriptTag = document.getElementById(schemaScriptId);
+
+    if (schema) {
+      if (!scriptTag) {
+        scriptTag = document.createElement('script');
+        scriptTag.id = schemaScriptId;
+        scriptTag.type = 'application/ld+json';
+        document.head.appendChild(scriptTag);
+      }
+      const schemaData = Array.isArray(schema) ? schema : [schema];
+      const normalizedSchema = schemaData.map((s) => ({
+        '@context': s['@context'] || 'https://schema.org',
+        ...s,
+      }));
+      scriptTag.textContent = JSON.stringify(
+        normalizedSchema.length === 1 ? normalizedSchema[0] : normalizedSchema,
+        null,
+        2
+      );
+    } else if (scriptTag) {
+      scriptTag.remove();
+    }
+
+    // Cleanup on unmount or route change
+    return () => {
+      const existingScript = document.getElementById(schemaScriptId);
+      if (existingScript) {
+        existingScript.remove();
+      }
+    };
+  }, [
+    titleKey,
+    descriptionKey,
+    fallbackTitle,
+    fallbackDesc,
+    canonicalPath,
+    image,
+    ogType,
+    noindex,
+    noHreflang,
+    schema,
+    t,
+    currentLang,
+    location.pathname,
+  ]);
 
   return null;
 }

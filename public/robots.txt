@@ -1,15 +1,10 @@
 # CrossWorld Website - Robots.txt
-# Allow all search engines to crawl the site
-
 User-agent: *
 Allow: /
 
-# Disallow admin and private areas
-Disallow: /admin/
-Disallow: /admin/*
+# Private admin routes
+Disallow: /islamworld/
+Disallow: /islamworld/*
 
 # Sitemap location
 Sitemap: https://www.crossworldspain.com/sitemap.xml
-
-# Crawl-delay (optional, helps prevent server overload)
-Crawl-delay: 1

@@ -1,6 +1,7 @@
 import { memo, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Mail, Globe, Users, ArrowUpRight, ShieldCheck, MapPin } from "lucide-react";
+import SEO from "@/components/SEO";
 
 // Inline SVG icons for brand logos
 const InstagramIcon = ({ className }) => (
@@ -143,11 +144,10 @@ function Linktree() {
       dir="ltr"
       className="min-h-screen relative flex flex-col items-center justify-between overflow-x-hidden py-10 px-4 sm:px-6 font-roboto bg-[#F8FAFB] text-[#032C48] select-none"
     >
-      {/* SEO */}
-      <title>CrossWorld Spain — Official Links</title>
-      <meta
-        name="description"
-        content="Connect with CrossWorld Spain — Legal residency, immigration, and translation services in Madrid, Spain."
+      <SEO
+        fallbackTitle="CrossWorld | Official Links"
+        fallbackDesc="Connect with CrossWorld Spain via official channels, consultations, and social networks."
+        noindex={true}
       />
 
       {/* Top Brand Accent Bar */}

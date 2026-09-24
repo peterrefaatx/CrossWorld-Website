@@ -1,17 +1,15 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useParams, Link } from "react-router-dom";
 import SEO from "@/components/SEO";
 import {
   Calendar,
   ArrowRight,
   ArrowLeft,
-  PhoneCall,
   MessageCircle,
   Mail,
   Clock,
   MapPin,
   ArrowUpRight,
-  ShieldCheck,
   FileText
 } from "lucide-react";
 import { motion } from "framer-motion";
@@ -77,6 +75,43 @@ export default function Article() {
   );
   const whatsappUrl = `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}?text=${whatsappMessage}`;
 
+  const articleDesc = useMemo(() => {
+    if (!article || !article.content) return "خدمات الهجرة والإقامة في إسبانيا";
+    return article.content.substring(0, 160).replace(/\s+/g, " ").trim();
+  }, [article]);
+
+  const articleSchema = useMemo(() => {
+    if (!article) return null;
+    const schema = {
+      "@type": "Article",
+      "headline": article.title,
+      "description": articleDesc,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": `https://www.crossworldspain.com/${currentLang}/article/${id}`,
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "CrossWorld",
+        "url": "https://www.crossworldspain.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.crossworldspain.com/images/Navbarlogo.svg",
+        },
+      },
+    };
+    if (article.image) {
+      schema.image = article.image.startsWith("http")
+        ? article.image
+        : `https://www.crossworldspain.com${article.image}`;
+    }
+    if (article.created_at) {
+      schema.datePublished = new Date(article.created_at).toISOString();
+      schema.dateModified = new Date(article.created_at).toISOString();
+    }
+    return schema;
+  }, [article, articleDesc, currentLang, id]);
+
   if (loading) {
     return <div className="min-h-screen bg-[#F8FAFB]" />;
   }
@@ -120,8 +155,13 @@ export default function Article() {
       className="min-h-screen bg-[#F8FAFB] text-[#032C48] selection:bg-[#F15F22] selection:text-white"
     >
       <SEO
-        fallbackTitle={article ? `${article.title}` : "CrossWorld"}
-        fallbackDesc={article ? article.content.substring(0, 155).trim() + "..." : "خدمات الهجرة والإقامة في إسبانيا"}
+        fallbackTitle={article ? article.title : "CrossWorld"}
+        fallbackDesc={articleDesc}
+        canonicalPath={`/${currentLang}/article/${id}`}
+        ogType="article"
+        image={article?.image || undefined}
+        noHreflang={true}
+        schema={articleSchema}
       />
 
       {/* ─────────────────────────────────────────────────────────────

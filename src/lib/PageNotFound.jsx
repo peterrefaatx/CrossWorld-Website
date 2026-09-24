@@ -1,6 +1,7 @@
 import { useLocation } from 'react-router-dom';
 import { Home, MessageCircle, ArrowLeft, ArrowRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import SEO from '@/components/SEO';
 
 export default function PageNotFound() {
     const location = useLocation();
@@ -13,6 +14,11 @@ export default function PageNotFound() {
             dir={isRTL ? "rtl" : "ltr"}
             className="min-h-screen relative flex items-center justify-center p-4 sm:p-6 bg-[#F8FAFB] text-[#032C48] font-baloo overflow-hidden select-none"
         >
+            <SEO
+                fallbackTitle={isRTL ? "الصفحة غير موجودة" : "Page Not Found"}
+                fallbackDesc={isRTL ? "الصفحة المطلوبة غير متوفرة أو تم نقلها." : "The requested page was not found or has been moved."}
+                noindex={true}
+            />
             {/* Top Brand Stripe */}
             <div className="h-1.5 w-full bg-gradient-to-r from-[#032C48] via-[#F15F22] to-[#032C48] absolute top-0 left-0 z-20" />
 
