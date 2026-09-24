@@ -1,75 +1,32 @@
+import React, { useState, useEffect } from "react";
 import { useAuth } from "@/lib/AuthContext";
-import { LogOut, User, Mail, Shield, Plus, Trash2, Edit, Users, Settings, X, KeyRound } from "lucide-react";
-import { useState, useEffect } from "react";
+import {
+  User,
+  Shield,
+  KeyRound,
+  Users,
+  Plus,
+  Pencil,
+  Trash2,
+  Lock,
+  Mail,
+  CheckCircle,
+} from "lucide-react";
 import { api } from "@/api/apiClient";
 import toast from "react-hot-toast";
 import { useTranslation } from "react-i18next";
-
-function PanelCard({ children, className = "" }) {
-  return (
-    <div className={`bg-white border border-slate-100/90 rounded-[7px] shadow-sm overflow-hidden ${className}`}>
-      {children}
-    </div>
-  );
-}
-
-function PanelHeader({ icon: Icon, title, sub, action }) {
-  return (
-    <div className="px-5 py-4 flex items-center justify-between border-b border-slate-100">
-      <div className="flex items-center gap-3">
-        {Icon && <Icon className="w-4 h-4 text-[#F15F22]" />}
-        <div>
-          <div className="text-sm font-bold text-[#032C48]">{title}</div>
-          {sub && <div className="text-[11px] text-[#032C48]/40 font-medium mt-0.5">{sub}</div>}
-        </div>
-      </div>
-      {action}
-    </div>
-  );
-}
-
-function FormInput({ label, helperText, error, ...props }) {
-  return (
-    <div>
-      {label && (
-        <label className="text-[11px] font-bold text-[#032C48]/70 uppercase tracking-wider block mb-1.5">
-          {label}
-        </label>
-      )}
-      <input
-        className="w-full px-3.5 py-2.5 text-xs text-[#032C48] bg-slate-50 border border-slate-200 rounded-[7px] outline-none transition-all duration-150 placeholder:text-[#032C48]/30 font-medium focus:bg-white focus:border-[#F15F22] focus:ring-1 focus:ring-[#F15F22]/20"
-        {...props}
-      />
-      {helperText && <p className="text-[11px] text-[#032C48]/40 mt-1 font-medium">{helperText}</p>}
-      {error && <p className="text-[11px] text-red-500 font-semibold mt-1">{error}</p>}
-    </div>
-  );
-}
-
-function FormSelect({ label, children, ...props }) {
-  return (
-    <div>
-      {label && (
-        <label className="text-[11px] font-bold text-[#032C48]/70 uppercase tracking-wider block mb-1.5">
-          {label}
-        </label>
-      )}
-      <div className="relative">
-        <select
-          className="w-full px-3.5 py-2.5 text-xs text-[#032C48] bg-slate-50 border border-slate-200 rounded-[7px] outline-none transition-all duration-150 cursor-pointer font-medium appearance-none focus:bg-white focus:border-[#F15F22] focus:ring-1 focus:ring-[#F15F22]/20 pe-8"
-          {...props}
-        >
-          {children}
-        </select>
-        <div className="absolute end-3 top-1/2 -translate-y-1/2 pointer-events-none text-[#032C48]/40">
-          <svg fill="currentColor" height="14" viewBox="0 0 24 24" width="14" xmlns="http://www.w3.org/2000/svg">
-            <path d="M7 10l5 5 5-5z" />
-          </svg>
-        </div>
-      </div>
-    </div>
-  );
-}
+import {
+  AdminPageHeader,
+  AdminCard,
+  AdminCardHeader,
+  AdminCardContent,
+  AdminBadge,
+  AdminButton,
+  AdminInput,
+  AdminSelect,
+  AdminModal,
+  AdminTableSkeleton,
+} from "@/components/admin";
 
 export default function AdminSettings() {
   const { user, logout } = useAuth();
@@ -77,9 +34,17 @@ export default function AdminSettings() {
   const [users, setUsers] = useState([]);
   const [showUserModal, setShowUserModal] = useState(false);
   const [editingUser, setEditingUser] = useState(null);
-  const [userForm, setUserForm] = useState({ email: "", password: "", full_name: "", role: "editor" });
+  const [userForm, setUserForm] = useState({
+    email: "",
+    password: "",
+    full_name: "",
+    role: "editor",
+  });
   const [loading, setLoading] = useState(false);
-  const [passwordForm, setPasswordForm] = useState({ currentPassword: "", newPassword: "" });
+  const [passwordForm, setPasswordForm] = useState({
+    currentPassword: "",
+    newPassword: "",
+  });
   const [passwordLoading, setPasswordLoading] = useState(false);
 
   useEffect(() => {
@@ -100,18 +65,33 @@ export default function AdminSettings() {
   const handlePasswordChange = async (e) => {
     e.preventDefault();
     if (!passwordForm.currentPassword || !passwordForm.newPassword) {
-      return toast.error(t("admin.fillRequired", "Please fill all required fields"));
+      return toast.error(
+        t("admin.fillRequired", "Please fill all required password fields")
+      );
     }
     if (passwordForm.newPassword.length < 8) {
-      return toast.error(t("admin.passwordMinLength", "New password must be at least 8 characters long"));
+      return toast.error(
+        t(
+          "admin.passwordMinLength",
+          "New password must be at least 8 characters long"
+        )
+      );
     }
     setPasswordLoading(true);
     try {
-      await api.auth.changePassword(passwordForm.currentPassword, passwordForm.newPassword);
-      toast.success(t("admin.passwordChangedSuccess", "Password changed successfully"));
+      await api.auth.changePassword(
+        passwordForm.currentPassword,
+        passwordForm.newPassword
+      );
+      toast.success(
+        t("admin.passwordChangedSuccess", "Password changed successfully")
+      );
       setPasswordForm({ currentPassword: "", newPassword: "" });
     } catch (error) {
-      const errMsg = error.data?.message || error.message || t("admin.failed", "Failed to update password");
+      const errMsg =
+        error.data?.message ||
+        error.message ||
+        t("admin.failed", "Failed to update password");
       toast.error(errMsg);
     } finally {
       setPasswordLoading(false);
@@ -126,19 +106,36 @@ export default function AdminSettings() {
 
   const handleEditUser = (u) => {
     setEditingUser(u);
-    setUserForm({ email: u.email, password: "", full_name: u.full_name, role: u.role });
+    setUserForm({
+      email: u.email,
+      password: "",
+      full_name: u.full_name,
+      role: u.role,
+    });
     setShowUserModal(true);
   };
 
   const handleSaveUser = async () => {
-    if (!userForm.full_name || !userForm.email) {
-      return toast.error(t("admin.fillRequired", "Please fill all required fields"));
+    if (!userForm.full_name.trim() || !userForm.email.trim()) {
+      return toast.error(
+        t("admin.fillRequired", "Please fill name and email")
+      );
     }
     if (!editingUser && (!userForm.password || userForm.password.length < 8)) {
-      return toast.error(t("admin.passwordMinLength", "Password must be at least 8 characters long"));
+      return toast.error(
+        t(
+          "admin.passwordMinLength",
+          "Password must be at least 8 characters long"
+        )
+      );
     }
     if (editingUser && userForm.password && userForm.password.length < 8) {
-      return toast.error(t("admin.passwordMinLength", "Password must be at least 8 characters long"));
+      return toast.error(
+        t(
+          "admin.passwordMinLength",
+          "Password must be at least 8 characters long"
+        )
+      );
     }
 
     setLoading(true);
@@ -161,312 +158,330 @@ export default function AdminSettings() {
       setShowUserModal(false);
       loadUsers();
     } catch (error) {
-      const errMsg = error.data?.errors?.[0]?.msg || error.data?.message || error.message || "Failed";
+      const errMsg =
+        error.data?.message ||
+        error.message ||
+        t("admin.failed", "Operation failed");
       toast.error(errMsg);
     } finally {
       setLoading(false);
     }
   };
 
-  const handleDeleteUser = async (id) => {
-    if (!confirm(t("admin.confirmDeleteUser", "Are you sure you want to delete this user?"))) return;
+  const handleDeleteUser = async (id, email) => {
+    if (id === user?.id) {
+      return toast.error(
+        t("admin.cannotDeleteSelf", "You cannot delete your own account")
+      );
+    }
+    if (
+      !confirm(
+        t("admin.confirmDeleteUser", `Are you sure you want to delete user ${email}?`)
+      )
+    )
+      return;
+
     try {
       await api.auth.deleteUser(id);
-      toast.success(t("admin.deletedSuccess", "Deleted successfully"));
+      toast.success(t("admin.deletedSuccess", "User deleted successfully"));
       loadUsers();
     } catch (error) {
-      toast.error(error.data?.message || "Failed");
+      const errMsg =
+        error.data?.message ||
+        error.message ||
+        t("admin.failed", "Failed to delete user");
+      toast.error(errMsg);
     }
   };
 
   return (
-    <div className="max-w-4xl space-y-6">
-      <div>
-        <h1 className="text-2xl font-extrabold text-[#032C48] tracking-tight">{t("admin.settings", "Settings")}</h1>
-        <p className="text-xs text-[#032C48]/40 mt-1 font-medium">Account & System Settings</p>
-      </div>
+    <div className="space-y-6">
+      {/* ── Page Header ── */}
+      <AdminPageHeader
+        title={t("admin.settings", "Settings")}
+        description="Manage your account profile, security credentials, and administrative team members"
+      />
 
-      {/* Account Info */}
-      <PanelCard>
-        <PanelHeader icon={User} title={t("admin.accountInfo", "Account Info")} sub="Personal Account Details" />
-        <div className="p-5">
-          <div className="flex items-center gap-4 mb-5">
-            <div>
-              <div className="text-base font-bold text-[#032C48]">{user?.full_name || "Admin"}</div>
-              <div className="text-xs text-[#032C48]/50 font-medium mt-0.5" dir="ltr">
-                {user?.email}
-              </div>
-              <span
-                className={`inline-flex mt-2 text-[10px] font-bold px-2.5 py-0.5 rounded-full ${
-                  user?.role === "admin"
-                    ? "text-[#032C48] bg-[#032C48]/10 border border-[#032C48]/20"
-                    : "text-[#F15F22] bg-[#F15F22]/10 border border-[#F15F22]/20"
-                }`}
-              >
-                {user?.role === "admin" ? t("admin.roleAdmin", "Admin") : t("admin.roleEditor", "Editor")}
-              </span>
-            </div>
-          </div>
-
-          <div className="border border-slate-100 rounded-[7px] overflow-hidden bg-slate-50/50">
-            {[
-              { label: t("admin.fullName", "Full Name"), value: user?.full_name },
-              { label: t("admin.email", "Email"), value: user?.email, ltr: true },
-              {
-                label: t("admin.role", "Role"),
-                value: user?.role === "admin" ? t("admin.roleAdmin", "Admin") : t("admin.roleEditor", "Editor"),
-              },
-            ].map((row, i) => (
-              <div
-                key={i}
-                className="flex items-center gap-3 px-4 py-3"
-                style={{ borderBottom: i < 2 ? "1px solid #f1f5f9" : "none" }}
-              >
-                <span className="text-xs text-[#032C48]/40 font-semibold w-32">{row.label}</span>
-                <span className="text-xs font-bold text-[#032C48]" dir={row.ltr ? "ltr" : undefined}>
-                  {row.value || "—"}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </PanelCard>
-
-      {/* Change Password (accessible to admins and all authenticated users) */}
-      <PanelCard>
-        <PanelHeader
-          icon={KeyRound}
-          title={t("admin.changePassword", "Change Password")}
-          sub="Update your account password securely"
-        />
-        <form onSubmit={handlePasswordChange} className="p-5 space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <FormInput
-              label={t("admin.currentPassword", "Current Password")}
-              type="password"
-              required
-              value={passwordForm.currentPassword}
-              onChange={(e) => setPasswordForm({ ...passwordForm, currentPassword: e.target.value })}
-              placeholder="••••••••"
-              dir="ltr"
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+        {/* Left Column (1 col): Profile & Security */}
+        <div className="space-y-6">
+          {/* Account Profile Card */}
+          <AdminCard>
+            <AdminCardHeader
+              icon={User}
+              title="Profile Overview"
+              description="Current session account information"
             />
-            <FormInput
-              label={t("admin.newPassword", "New Password")}
-              type="password"
-              required
-              value={passwordForm.newPassword}
-              onChange={(e) => setPasswordForm({ ...passwordForm, newPassword: e.target.value })}
-              placeholder="••••••••"
-              dir="ltr"
-              helperText={t("admin.passwordMinLength", "Must be at least 8 characters long")}
-            />
-          </div>
-          <div className="flex justify-end pt-2">
-            <button
-              type="submit"
-              disabled={passwordLoading}
-              className="px-5 py-2.5 bg-[#F15F22] hover:bg-[#d94f18] text-white text-xs font-bold rounded-[7px] shadow-sm transition-all duration-150 disabled:opacity-50 active:scale-[0.99]"
-            >
-              {passwordLoading ? t("admin.loading", "Saving...") : t("admin.save", "Save Changes")}
-            </button>
-          </div>
-        </form>
-      </PanelCard>
-
-      {/* User Management (Admin only) */}
-      {user?.role === "admin" && (
-        <PanelCard>
-          <PanelHeader
-            icon={Users}
-            title={t("admin.userManagement", "User Management")}
-            sub="Manage admin and editor accounts"
-            action={
-              <button
-                onClick={handleCreateUser}
-                className="flex items-center gap-1.5 px-3.5 py-2 bg-[#F15F22] hover:bg-[#d94f18] text-white text-xs font-bold rounded-[7px] shadow-sm transition-all duration-150 active:scale-[0.99]"
-              >
-                <Plus className="w-3.5 h-3.5" />
-                {t("admin.addUser", "Add User")}
-              </button>
-            }
-          />
-          <div className="p-4 space-y-2">
-            {users.map((u) => {
-              const isAdmin = u.role === "admin";
-              return (
-                <div
-                  key={u.id}
-                  className="flex items-center justify-between p-3.5 rounded-[7px] border border-slate-100 hover:border-slate-200 bg-slate-50/50 hover:bg-slate-50 transition-all duration-150"
-                >
-                  <div className="flex items-center gap-3">
-                    <div>
-                      <div className="text-xs font-bold text-[#032C48]">{u.full_name}</div>
-                      <div className="text-[11px] text-[#032C48]/45 font-medium mt-0.5" dir="ltr">
-                        {u.email}
-                      </div>
-                    </div>
+            <AdminCardContent className="space-y-3">
+              <div className="flex items-center gap-3 pb-3 border-b border-slate-100">
+                <div className="w-10 h-10 rounded-full bg-slate-100 border border-slate-200 text-slate-800 text-sm font-semibold flex items-center justify-center shrink-0 uppercase">
+                  {String(user?.full_name || user?.email || "A").slice(0, 1)}
+                </div>
+                <div className="min-w-0">
+                  <div className="text-xs font-semibold text-slate-900 truncate">
+                    {user?.full_name || "Administrator"}
                   </div>
-                  <div className="flex items-center gap-3">
-                    <span
-                      className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full ${
-                        isAdmin
-                          ? "text-[#032C48] bg-[#032C48]/10 border border-[#032C48]/20"
-                          : "text-[#F15F22] bg-[#F15F22]/10 border border-[#F15F22]/20"
-                      }`}
-                    >
-                      {isAdmin ? t("admin.roleAdmin", "Admin") : t("admin.roleEditor", "Editor")}
-                    </span>
-                    <div className="flex items-center gap-1">
-                      <button
-                        onClick={() => handleEditUser(u)}
-                        className="p-1.5 rounded-[7px] text-[#032C48]/40 hover:text-[#032C48] hover:bg-slate-200/60 transition-all duration-150"
-                        title={t("admin.edit", "Edit")}
-                      >
-                        <Edit className="w-3.5 h-3.5" />
-                      </button>
-                      {u.id !== user?.id && (
-                        <button
-                          onClick={() => handleDeleteUser(u.id)}
-                          className="p-1.5 rounded-[7px] text-[#032C48]/40 hover:text-red-500 hover:bg-red-50 transition-all duration-150"
-                          title={t("admin.delete", "Delete")}
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      )}
-                    </div>
+                  <div className="text-[11px] text-slate-400 truncate">
+                    {user?.email}
                   </div>
                 </div>
-              );
-            })}
-          </div>
-        </PanelCard>
-      )}
-
-      {/* Business Info */}
-      <PanelCard>
-        <PanelHeader icon={Settings} title={t("admin.businessInfo", "Business Info")} sub="Global Contact Information" />
-        <div className="p-4 space-y-1">
-          {[
-            { label: "WhatsApp", value: "+34 624 78 35 98" },
-            { label: "Email", value: "info@crossworldspain.com" },
-            { label: "Location", value: "Madrid, España" },
-          ].map((row, i) => (
-            <div key={i} className="flex items-center gap-3 px-4 py-2.5 rounded-[7px]">
-              <span className="text-xs font-bold text-[#032C48]/40 w-24">{row.label}</span>
-              <span className="text-xs font-semibold text-[#032C48]/75" dir="ltr">
-                {row.value}
-              </span>
-            </div>
-          ))}
-        </div>
-      </PanelCard>
-
-      {/* Logout */}
-      <button
-        onClick={logout}
-        className="flex items-center gap-2 px-5 py-2.5 rounded-[7px] text-xs font-bold transition-all duration-150 border border-red-200 text-red-500 hover:bg-red-50 hover:border-red-300"
-      >
-        <LogOut className="w-3.5 h-3.5" />
-        {t("admin.logout", "Logout")}
-      </button>
-
-      {/* Add / Edit User Modal */}
-      {showUserModal && (
-        <div
-          className="fixed inset-0 flex items-center justify-center z-[100] p-4 bg-[#032C48]/50 backdrop-blur-sm animate-in fade-in duration-200"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setShowUserModal(false);
-          }}
-        >
-          <div className="bg-white border border-slate-100 rounded-[7px] shadow-2xl max-w-md w-full p-6 space-y-5 relative animate-in zoom-in-95 duration-200">
-            <div className="flex items-start justify-between">
-              <div>
-                <h2 className="text-base font-extrabold text-[#032C48]">
-                  {editingUser ? t("admin.editUser", "Edit User") : t("admin.addUser", "Add User")}
-                </h2>
-                <p className="text-xs text-[#032C48]/40 font-medium mt-0.5">
-                  {editingUser ? "Update account details and role permissions" : "Create a new user account with role permissions"}
-                </p>
               </div>
-              <button
-                onClick={() => setShowUserModal(false)}
-                className="text-[#032C48]/40 hover:text-[#032C48] p-1 rounded-[7px] hover:bg-slate-100 transition-colors"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
 
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                handleSaveUser();
-              }}
-              className="space-y-4"
-            >
-              <FormInput
-                label={t("admin.fullName", "Full Name")}
-                type="text"
-                required
-                value={userForm.full_name}
-                onChange={(e) => setUserForm({ ...userForm, full_name: e.target.value })}
-                placeholder={t("admin.fullName", "Full Name")}
-              />
-              <FormInput
-                label={t("admin.email", "Email")}
-                type="email"
-                required
-                value={userForm.email}
-                onChange={(e) => setUserForm({ ...userForm, email: e.target.value })}
-                dir="ltr"
-                placeholder="email@example.com"
-              />
-              <FormInput
-                label={
-                  editingUser
-                    ? t("admin.newPasswordOptional", "Password (leave empty to keep current)")
-                    : t("admin.password", "Password")
-                }
-                type="password"
-                required={!editingUser}
-                value={userForm.password}
-                onChange={(e) => setUserForm({ ...userForm, password: e.target.value })}
-                dir="ltr"
-                placeholder="••••••••"
-                helperText={
-                  editingUser
-                    ? undefined
-                    : t("admin.passwordMinLength", "Must be at least 8 characters long")
-                }
-              />
-              <FormSelect
-                label={t("admin.role", "Role")}
-                value={userForm.role}
-                onChange={(e) => setUserForm({ ...userForm, role: e.target.value })}
-              >
-                <option value="editor">{t("admin.roleEditorDesc", "Editor — articles and submissions only")}</option>
-                <option value="admin">{t("admin.roleAdminDesc", "Admin — full permissions")}</option>
-              </FormSelect>
+              <div className="flex items-center justify-between text-xs pt-1">
+                <span className="text-slate-500">System Role</span>
+                <AdminBadge status={user?.role === "admin" ? "admin" : "editor"} />
+              </div>
 
-              <div className="flex items-center gap-3 pt-2">
-                <button
+              <div className="flex items-center justify-between text-xs pt-1">
+                <span className="text-slate-500">Access Level</span>
+                <span className="text-slate-700 font-medium">
+                  {user?.role === "admin" ? "Full Access" : "Content Editor"}
+                </span>
+              </div>
+            </AdminCardContent>
+          </AdminCard>
+
+          {/* Change Password Card */}
+          <AdminCard>
+            <AdminCardHeader
+              icon={KeyRound}
+              title="Security & Password"
+              description="Update your admin authentication password"
+            />
+            <AdminCardContent>
+              <form onSubmit={handlePasswordChange} className="space-y-4">
+                <AdminInput
+                  label="Current Password"
+                  type="password"
+                  required
+                  placeholder="••••••••"
+                  value={passwordForm.currentPassword}
+                  onChange={(e) =>
+                    setPasswordForm({
+                      ...passwordForm,
+                      currentPassword: e.target.value,
+                    })
+                  }
+                />
+
+                <AdminInput
+                  label="New Password"
+                  type="password"
+                  required
+                  helperText="Minimum 8 characters"
+                  placeholder="••••••••"
+                  value={passwordForm.newPassword}
+                  onChange={(e) =>
+                    setPasswordForm({
+                      ...passwordForm,
+                      newPassword: e.target.value,
+                    })
+                  }
+                />
+
+                <AdminButton
                   type="submit"
-                  disabled={loading}
-                  className="flex-1 py-2.5 bg-[#F15F22] hover:bg-[#d94f18] text-white text-xs font-bold rounded-[7px] shadow-sm transition-all duration-150 disabled:opacity-50 active:scale-[0.99]"
+                  variant="primary"
+                  className="w-full"
+                  disabled={passwordLoading}
+                  loading={passwordLoading}
                 >
-                  {loading ? t("admin.loading", "Loading...") : t("admin.save", "Save")}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setShowUserModal(false)}
-                  className="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 border border-slate-200 text-[#032C48]/70 hover:text-[#032C48] text-xs font-semibold rounded-[7px] transition-all duration-150"
-                >
-                  {t("admin.cancel", "Cancel")}
-                </button>
-              </div>
-            </form>
-          </div>
+                  Update Password
+                </AdminButton>
+              </form>
+            </AdminCardContent>
+          </AdminCard>
         </div>
-      )}
+
+        {/* Right Column (2 cols): Team & User Management */}
+        <div className="lg:col-span-2">
+          {user?.role === "admin" ? (
+            <AdminCard>
+              <AdminCardHeader
+                icon={Users}
+                title="Team Management"
+                description="Manage team member accounts and access permissions"
+                action={
+                  <AdminButton
+                    variant="accent"
+                    size="xs"
+                    icon={Plus}
+                    onClick={handleCreateUser}
+                  >
+                    Add Member
+                  </AdminButton>
+                }
+              />
+
+              <div className="overflow-x-auto">
+                {users.length > 0 ? (
+                  <table className="w-full text-left border-collapse">
+                    <thead>
+                      <tr className="border-b border-slate-100 bg-slate-50/60 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                        <th className="py-2.5 px-5">Team Member</th>
+                        <th className="py-2.5 px-4 hidden sm:table-cell">Email</th>
+                        <th className="py-2.5 px-4 text-center">Role</th>
+                        <th className="py-2.5 px-5 text-right">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100 text-xs">
+                      {users.map((u) => (
+                        <tr
+                          key={u.id}
+                          className="hover:bg-slate-50/70 transition-colors group"
+                        >
+                          <td className="py-3 px-5">
+                            <div className="flex items-center gap-3">
+                              <div className="w-7 h-7 rounded-md bg-slate-100 border border-slate-200 text-slate-800 text-[11px] font-semibold flex items-center justify-center shrink-0 uppercase">
+                                {String(u.full_name || u.email || "U").slice(0, 1)}
+                              </div>
+                              <div className="min-w-0">
+                                <div className="font-semibold text-slate-900 truncate">
+                                  {u.full_name || "Unnamed Member"}
+                                </div>
+                                <div className="text-[11px] text-slate-400 truncate sm:hidden">
+                                  {u.email}
+                                </div>
+                              </div>
+                            </div>
+                          </td>
+
+                          <td className="py-3 px-4 hidden sm:table-cell text-slate-600">
+                            {u.email}
+                          </td>
+
+                          <td className="py-3 px-4 text-center">
+                            <AdminBadge
+                              status={u.role === "admin" ? "admin" : "editor"}
+                            />
+                          </td>
+
+                          <td className="py-3 px-5 text-right">
+                            <div className="flex items-center justify-end gap-1">
+                              <button
+                                onClick={() => handleEditUser(u)}
+                                className="p-1.5 rounded text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+                                title="Edit user"
+                              >
+                                <Pencil className="w-3.5 h-3.5" />
+                              </button>
+
+                              {u.id !== user?.id && (
+                                <button
+                                  onClick={() => handleDeleteUser(u.id, u.email)}
+                                  className="p-1.5 rounded text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                                  title="Delete user"
+                                >
+                                  <Trash2 className="w-3.5 h-3.5" />
+                                </button>
+                              )}
+                            </div>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                ) : (
+                  <div className="p-8 text-center text-xs text-slate-400">
+                    Loading team accounts...
+                  </div>
+                )}
+              </div>
+            </AdminCard>
+          ) : (
+            <AdminCard>
+              <AdminCardHeader
+                icon={Shield}
+                title="Access Restrictions"
+                description="Administrative controls"
+              />
+              <AdminCardContent>
+                <div className="p-6 text-center text-xs text-slate-500 space-y-1">
+                  <p className="font-semibold text-slate-700">
+                    Administrator Privileges Required
+                  </p>
+                  <p>
+                    Team account management and user administration are restricted to admin users.
+                  </p>
+                </div>
+              </AdminCardContent>
+            </AdminCard>
+          )}
+        </div>
+      </div>
+
+      {/* ── Add / Edit User Modal ── */}
+      <AdminModal
+        open={showUserModal}
+        onClose={() => setShowUserModal(false)}
+        title={editingUser ? "Edit Team Member" : "Add Team Member"}
+        description="Manage system permissions and administrative credentials"
+        footer={
+          <>
+            <AdminButton
+              variant="outline"
+              disabled={loading}
+              onClick={() => setShowUserModal(false)}
+            >
+              Cancel
+            </AdminButton>
+            <AdminButton
+              variant="accent"
+              disabled={loading}
+              loading={loading}
+              onClick={handleSaveUser}
+            >
+              {editingUser ? "Save Changes" : "Create Account"}
+            </AdminButton>
+          </>
+        }
+      >
+        <div className="space-y-4">
+          <AdminInput
+            label="Full Name"
+            required
+            placeholder="e.g. Maria Gonzalez"
+            value={userForm.full_name}
+            onChange={(e) =>
+              setUserForm({ ...userForm, full_name: e.target.value })
+            }
+          />
+
+          <AdminInput
+            label="Email Address"
+            type="email"
+            required
+            placeholder="maria@crossworldspain.com"
+            value={userForm.email}
+            onChange={(e) =>
+              setUserForm({ ...userForm, email: e.target.value })
+            }
+          />
+
+          <AdminSelect
+            label="Account Role & Permissions"
+            value={userForm.role}
+            onChange={(e) =>
+              setUserForm({ ...userForm, role: e.target.value })
+            }
+          >
+            <option value="editor">Editor — Can manage articles, submissions & invoices</option>
+            <option value="admin">Admin — Full system access including team & testimonials</option>
+          </AdminSelect>
+
+          <AdminInput
+            label={editingUser ? "New Password (Leave blank to keep unchanged)" : "Initial Password"}
+            type="password"
+            required={!editingUser}
+            helperText="Minimum 8 characters"
+            placeholder="••••••••"
+            value={userForm.password}
+            onChange={(e) =>
+              setUserForm({ ...userForm, password: e.target.value })
+            }
+          />
+        </div>
+      </AdminModal>
     </div>
   );
 }

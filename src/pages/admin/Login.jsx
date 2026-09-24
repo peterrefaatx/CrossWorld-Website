@@ -1,188 +1,152 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { useAuth } from '@/lib/AuthContext';
-import { Mail, Lock, Eye, EyeOff, ChevronRight } from 'lucide-react';
+import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "@/lib/AuthContext";
+import { Mail, Lock, Eye, EyeOff, ArrowRight, ShieldCheck } from "lucide-react";
+import { AdminButton, AdminInput } from "@/components/admin";
 
 export default function Login() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const { login } = useAuth();
   const navigate = useNavigate();
 
+  useEffect(() => {
+    document.title = "CrossWorld | Admin Panel";
+  }, []);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError('');
+    setError("");
     setLoading(true);
 
     try {
       await login(email, password);
-      navigate('/islamworld');
+      navigate("/islamworld");
     } catch (err) {
-      setError(err.message || 'Invalid email or password');
+      setError(err.message || "Invalid email or password. Please try again.");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFB] flex flex-col md:flex-row relative overflow-hidden admin-scope font-roboto-admin" dir="ltr">
-      {/* Left Column: Brand Showcase (Hidden on Mobile) */}
-      <div className="hidden md:flex md:w-[65%] relative overflow-hidden flex-col justify-center items-center p-12 lg:p-16 border-r border-[#032C48]/10">
-        {/* Background Image with Overlay */}
-        <div className="absolute inset-0 z-0">
+    <div
+      className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col justify-center items-center p-4 sm:p-6 admin-scope font-roboto-admin selection:bg-slate-200"
+      dir="ltr"
+    >
+      <div className="w-full max-w-sm space-y-6">
+        {/* Brand Header */}
+        <div className="flex flex-col items-center text-center space-y-3">
           <img
-            src="/images/spain_hero_bg.png"
-            alt="Spain Background"
-            className="absolute inset-0 w-full h-full object-cover"
-            loading="eager"
-          />
-          {/* Dark premium overlay */}
-          <div className="absolute inset-0 bg-[#021d30]/85" />
-          <div className="absolute inset-0 bg-radial-glow opacity-30" />
-          <div className="absolute -top-40 -left-40 w-96 h-96 bg-[#e87a10]/15 rounded-full blur-[100px] pointer-events-none" />
-          <div className="absolute bottom-10 left-10 w-80 h-80 bg-blue-500/10 rounded-full blur-[80px] pointer-events-none" />
-        </div>
-
-        {/* Logo Stencil */}
-        <div className="relative z-10 flex flex-col items-center justify-center transform hover:scale-105 transition-all duration-300">
-          <img
-            src="/images/logostencil.svg"
+            src="/images/logofooter.svg"
             alt="CrossWorld"
-            className="h-28 sm:h-36 md:h-40 lg:h-48 xl:h-52 w-auto object-contain drop-shadow-[0_4px_30px_rgba(0,0,0,0.7)]"
-            loading="eager"
+            className="h-8 w-auto object-contain"
           />
-        </div>
-      </div>
-
-      {/* Right Column: Sign In Form (35% width on desktop) */}
-      <div className="w-full md:w-[35%] flex flex-col items-center justify-center p-6 relative min-h-screen md:min-h-0">
-        {/* Mobile Background Image */}
-        <div className="absolute inset-0 z-0 md:hidden">
-          <img
-            src="/images/spain_hero_bg.png"
-            alt="Spain Background"
-            className="absolute inset-0 w-full h-full object-cover"
-            loading="eager"
-          />
-          <div className="absolute inset-0 bg-[#021d30]/90" />
-          <div className="absolute inset-0 bg-radial-glow opacity-30" />
-        </div>
-
-        <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-blue-500/10 rounded-full blur-[100px] pointer-events-none hidden md:block" />
-
-        <div className="w-full max-w-md relative z-10">
-          {/* Mobile Logo */}
-          <div className="flex flex-col items-center mb-8 md:hidden">
-            <img
-              src="/images/logostencil.svg"
-              alt="CrossWorld"
-              className="h-20 w-auto object-contain drop-shadow-[0_4px_20px_rgba(0,0,0,0.6)]"
-              loading="eager"
-            />
+          <div>
+            <h1 className="text-lg font-semibold text-slate-900 tracking-tight">
+              Admin Platform
+            </h1>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Sign in with your authorized credentials
+            </p>
           </div>
+        </div>
 
-          <div className="bg-transparent p-8 md:p-6">
-            {/* Title Header */}
-            <div className="space-y-2 mb-8 text-left">
-              <h2 className="text-3xl font-extrabold text-[#032C48] tracking-tight">Sign In</h2>
-              <p className="text-xs text-[#032C48]/50 font-medium">Please enter your credentials to access the admin dashboard</p>
-            </div>
-
-            <form onSubmit={handleSubmit} className="space-y-6">
-              {/* Email */}
-              <div className="space-y-2">
-                <label className="block text-xs font-bold text-[#032C48]/60 uppercase tracking-wider">Email Address</label>
-                <div className="relative">
-                  <span className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#e87a10]/80 z-10">
-                    <Mail className="w-4 h-4" />
-                  </span>
-                  <input
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="w-full bg-white text-[#032C48] placeholder-[#032C48]/30 border border-[#032C48]/10 focus:border-[#e87a10]/50 rounded-[7px] pl-11 pr-4 py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#e87a10]/15 transition duration-200"
-                    placeholder="Email Address"
-                    required
-                  />
-                </div>
+        {/* Authentication Card */}
+        <div className="bg-white border border-slate-200 rounded-lg p-6 sm:p-7 shadow-xs">
+          <form onSubmit={handleSubmit} className="space-y-4">
+            {/* Error Callout */}
+            {error && (
+              <div className="p-3 bg-rose-50 border border-rose-200 rounded-md text-xs text-rose-700 leading-snug">
+                {error}
               </div>
+            )}
 
-              {/* Password */}
-              <div className="space-y-2">
-                <div className="flex justify-between items-center">
-                  <label className="block text-xs font-bold text-[#032C48]/60 uppercase tracking-wider">Password</label>
-                  <a
-                    href="#"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      alert("Please contact the systems administrator to reset your password.");
-                    }}
-                    className="text-[10px] text-[#e87a10] hover:text-[#c5660e] font-bold transition"
-                  >
-                    Forgot Password?
-                  </a>
-                </div>
-                <div className="relative">
-                  <span className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#e87a10]/80 z-10">
-                    <Lock className="w-4 h-4" />
-                  </span>
-                  <input
-                    type={showPassword ? "text" : "password"}
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    className="w-full bg-white text-[#032C48] placeholder-[#032C48]/30 border border-[#032C48]/10 focus:border-[#e87a10]/50 rounded-[7px] pl-11 pr-11 py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#e87a10]/15 transition duration-200"
-                    placeholder="••••••••"
-                    required
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute inset-y-0 right-0 pr-4 flex items-center text-[#032C48]/50 hover:text-[#e87a10] transition z-10"
-                  >
-                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                  </button>
-                </div>
-                {/* Invalid credentials / error text directly under password field with no container */}
-                {error && (
-                  <p className="text-xs text-red-500 font-semibold mt-1.5 leading-tight">{error}</p>
-                )}
-              </div>
+            {/* Email Input */}
+            <AdminInput
+              label="Email Address"
+              type="email"
+              icon={Mail}
+              required
+              autoFocus
+              placeholder="admin@crossworldspain.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
 
-              {/* Remember Me */}
-              <div className="flex items-center">
+            {/* Password Input */}
+            <AdminInput
+              label="Password"
+              type={showPassword ? "text" : "password"}
+              icon={Lock}
+              required
+              placeholder="••••••••"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              rightElement={
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="p-1 text-slate-400 hover:text-slate-600 focus:outline-none transition-colors"
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                >
+                  {showPassword ? (
+                    <EyeOff className="w-4 h-4" />
+                  ) : (
+                    <Eye className="w-4 h-4" />
+                  )}
+                </button>
+              }
+            />
+
+            {/* Remember Me */}
+            <div className="flex items-center justify-between text-xs pt-1">
+              <label className="flex items-center gap-2 cursor-pointer select-none text-slate-600 hover:text-slate-900">
                 <input
                   type="checkbox"
-                  id="remember"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="w-4 h-4 rounded border-[#032C48]/10 bg-white text-[#e87a10] focus:ring-offset-0 focus:ring-[#e87a10] transition cursor-pointer"
+                  className="w-3.5 h-3.5 rounded border-slate-300 text-[#032C48] focus:ring-slate-400 cursor-pointer"
                 />
-                <label htmlFor="remember" className="ml-2 text-xs text-[#032C48]/50 font-medium select-none cursor-pointer hover:text-[#032C48]/60 transition">
-                  Remember this device for 30 days
-                </label>
-              </div>
+                <span>Remember this device</span>
+              </label>
 
-              {/* Submit Button */}
               <button
-                type="submit"
-                disabled={loading}
-                className="w-full flex items-center justify-center gap-2 px-6 py-3.5 bg-gradient-to-r from-[#e87a10] to-[#f08c28] hover:from-[#c5660e] hover:to-[#e87a10] text-white font-extrabold rounded-[7px] shadow-[#e87a10]/10 hover:shadow-[#e87a10]/20 transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                type="button"
+                onClick={() =>
+                  alert(
+                    "Please contact the CrossWorld systems administrator to reset your credentials."
+                  )
+                }
+                className="text-slate-500 hover:text-slate-800 transition-colors font-medium text-[11px]"
               >
-                {loading ? (
-                  <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                ) : (
-                  <>
-                    <span>Sign In</span>
-                    <ChevronRight className="w-4 h-4" />
-                  </>
-                )}
+                Forgot password?
               </button>
-            </form>
-          </div>
+            </div>
+
+            {/* Submit Button */}
+            <AdminButton
+              type="submit"
+              variant="primary"
+              size="md"
+              className="w-full mt-2"
+              loading={loading}
+              disabled={loading}
+            >
+              <span>Sign In</span>
+              <ArrowRight className="w-3.5 h-3.5 ml-1" />
+            </AdminButton>
+          </form>
+        </div>
+
+        {/* Security Badge Footer */}
+        <div className="flex items-center justify-center gap-1.5 text-[11px] text-slate-400">
+          <ShieldCheck className="w-3.5 h-3.5 text-slate-400" />
+          <span>CrossWorld Spain Internal Administration</span>
         </div>
       </div>
     </div>

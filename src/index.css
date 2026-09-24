@@ -10,25 +10,27 @@
   }
 
   .font-roboto-admin {
-    font-family: 'Roboto', sans-serif !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
   }
 
   .admin-scope {
-    font-family: 'Roboto', 'Baloo Bhaijaan 2', 'Cairo', 'Mada', sans-serif !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    -webkit-font-smoothing: antialiased;
   }
 
   .admin-scope h1,
   .admin-scope h2,
   .admin-scope h3,
-  .admin-scope h4,
-  .admin-scope .font-space {
-    font-family: 'Space Grotesk', 'Baloo Bhaijaan 2', 'Cairo', 'Mada', sans-serif !important;
+  .admin-scope h4 {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    letter-spacing: -0.02em;
   }
 
   .admin-scope [dir="rtl"],
   .admin-scope :lang(ar),
   .admin-scope .font-arabic {
-    font-family: 'Baloo Bhaijaan 2', 'Mada', 'Cairo', sans-serif !important;
+    font-family: 'Baloo Bhaijaan 2', 'Cairo', 'Mada', sans-serif !important;
   }
 
   .font-baloo,

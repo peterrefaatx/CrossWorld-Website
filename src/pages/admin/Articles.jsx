@@ -1,33 +1,32 @@
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { api } from "@/api/apiClient";
-import { Plus, Pencil, Trash2, Eye, EyeOff, Newspaper, ChevronLeft, ImageIcon } from "lucide-react";
+import {
+  Plus,
+  Pencil,
+  Trash2,
+  Eye,
+  EyeOff,
+  Newspaper,
+  ChevronLeft,
+  ImageIcon,
+  Search,
+  CheckCircle,
+  FileEdit,
+} from "lucide-react";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
-
-function PanelCard({ children, className = "" }) {
-  return (
-    <div className={`rounded-[7px] overflow-hidden bg-white border border-slate-100/90 shadow-sm ${className}`}>
-      {children}
-    </div>
-  );
-}
-
-function PanelHeader({ children }) {
-  return (
-    <div className="px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between border-b border-slate-100">
-      {children}
-    </div>
-  );
-}
-
-function FormInput({ className = "", ...props }) {
-  return (
-    <input
-      className={`w-full px-3.5 py-2.5 text-xs text-[#032C48] bg-slate-50 border border-slate-200 rounded-[7px] outline-none transition-all duration-150 placeholder:text-[#032C48]/30 font-medium focus:bg-white focus:border-[#F15F22] focus:ring-1 focus:ring-[#F15F22]/20 ${className}`}
-      {...props}
-    />
-  );
-}
+import {
+  AdminPageHeader,
+  AdminCard,
+  AdminCardHeader,
+  AdminCardContent,
+  AdminBadge,
+  AdminButton,
+  AdminInput,
+  AdminTextarea,
+  AdminTableSkeleton,
+  AdminEmptyState,
+} from "@/components/admin";
 
 export default function Articles() {
   const { t } = useTranslation();
@@ -35,9 +34,16 @@ export default function Articles() {
   const [loading, setLoading] = useState(true);
   const [view, setView] = useState("list");
   const [editing, setEditing] = useState(null);
-  const [form, setForm] = useState({ title: "", content: "", image: "", published: true });
+  const [form, setForm] = useState({
+    title: "",
+    content: "",
+    image: "",
+    published: true,
+  });
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [filterTab, setFilterTab] = useState("all"); // all | published | draft
 
   const load = async () => {
     setLoading(true);
@@ -62,12 +68,21 @@ export default function Articles() {
 
   const openEdit = (a) => {
     setEditing(a);
-    setForm({ title: a.title, content: a.content || "", image: a.image || "", published: !!a.published });
+    setForm({
+      title: a.title || "",
+      content: a.content || "",
+      image: a.image || "",
+      published: !!a.published,
+    });
     setView("form");
   };
 
   const save = async (pub) => {
-    if (!form.title || !form.content) return toast.error(t("admin.fillRequiredTitleContent", "Please fill in the title and content"));
+    if (!form.title.trim() || !form.content.trim()) {
+      return toast.error(
+        t("admin.fillRequiredTitleContent", "Please fill in the title and content")
+      );
+    }
     setSaving(true);
     try {
       const data = { ...form, published: pub };
@@ -76,7 +91,11 @@ export default function Articles() {
       } else {
         await api.articles.create(data);
       }
-      toast.success(pub ? t("admin.publishedSuccess", "Published successfully") : t("admin.draftSavedSuccess", "Saved as draft"));
+      toast.success(
+        pub
+          ? t("admin.publishedSuccess", "Published successfully")
+          : t("admin.draftSavedSuccess", "Saved as draft")
+      );
       setView("list");
       load();
     } catch (error) {
@@ -86,7 +105,12 @@ export default function Articles() {
   };
 
   const del = async (id) => {
-    if (!confirm(t("admin.confirmDeleteArticle", "Are you sure you want to delete this article?"))) return;
+    if (
+      !confirm(
+        t("admin.confirmDeleteArticle", "Are you sure you want to delete this article?")
+      )
+    )
+      return;
     try {
       await api.articles.delete(id);
       toast.success(t("admin.deletedSuccess", "Deleted successfully"));
@@ -99,9 +123,12 @@ export default function Articles() {
   const toggle = async (a) => {
     try {
       await api.articles.update(a.id, { ...a, published: !a.published });
+      toast.success(
+        a.published ? "Article moved to drafts" : "Article published"
+      );
       load();
     } catch (error) {
-      toast.error("Failed to update article");
+      toast.error("Failed to update article status");
     }
   };
 
@@ -119,241 +146,360 @@ export default function Articles() {
     setUploading(true);
     try {
       const url = await api.upload.image(file);
-      setForm({ ...form, image: url });
-      toast.success(t("admin.imageUploadSuccess", "Image uploaded"));
+      setForm((prev) => ({ ...prev, image: url }));
+      toast.success(t("admin.imageUploadSuccess", "Image uploaded successfully"));
     } catch (error) {
-      toast.error(t("admin.imageUploadFailed", "Upload failed") + ": " + (error.message || ""));
+      toast.error(
+        t("admin.imageUploadFailed", "Upload failed") +
+          ": " +
+          (error.message || "")
+      );
     }
     setUploading(false);
   };
 
-  /* ── FORM VIEW ── */
+  const filteredArticles = articles.filter((a) => {
+    if (filterTab === "published" && !a.published) return false;
+    if (filterTab === "draft" && a.published) return false;
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase();
+      const matchTitle = (a.title || "").toLowerCase().includes(q);
+      const matchContent = (a.content || "").toLowerCase().includes(q);
+      return matchTitle || matchContent;
+    }
+    return true;
+  });
+
+  /* ══════════════════════════════════════════
+     FORM VIEW (Editor)
+     ══════════════════════════════════════════ */
   if (view === "form") {
     return (
-      <div className="space-y-5">
-        {/* Toolbar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="space-y-6">
+        {/* Navigation Toolbar */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-200">
           <button
             onClick={() => setView("list")}
-            className="flex items-center gap-1.5 text-xs text-[#032C48]/60 hover:text-[#032C48] transition-colors font-semibold self-start"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 transition-colors self-start cursor-pointer"
           >
-            <ChevronLeft className="w-4 h-4" />
-            {t("admin.articles", "Articles")}
+            <ChevronLeft className="w-4 h-4 text-slate-400" />
+            <span>Back to Articles</span>
           </button>
-          <div className="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto">
-            <button
+
+          <div className="flex items-center gap-2 self-start sm:self-auto">
+            <AdminButton
+              variant="outline"
               disabled={saving}
               onClick={() => save(false)}
-              className="flex-1 sm:flex-none px-4 py-2 text-xs font-semibold rounded-[7px] border border-slate-200 bg-white text-[#032C48]/70 hover:bg-slate-50 transition-all duration-150"
             >
-              {t("admin.saveDraft", "Save Draft")}
-            </button>
-            <button
+              {t("admin.saveDraft", "Save as Draft")}
+            </AdminButton>
+
+            <AdminButton
+              variant="accent"
               disabled={saving}
+              loading={saving}
               onClick={() => save(true)}
-              className="flex-1 sm:flex-none px-5 py-2 text-xs font-bold rounded-[7px] bg-[#F15F22] hover:bg-[#d94f18] text-white shadow-sm transition-all duration-150 disabled:opacity-50"
             >
-              {saving ? "..." : t("admin.publish", "Publish")}
-            </button>
+              {editing ? "Save & Publish" : t("admin.publish", "Publish Article")}
+            </AdminButton>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-5">
-          {/* Editor */}
-          <PanelCard>
-            <input
-              className="w-full px-4 sm:px-6 py-4 sm:py-5 text-xl sm:text-2xl font-bold text-[#032C48] outline-none placeholder:text-[#032C48]/25 bg-transparent border-b border-slate-100"
-              placeholder={t("admin.articleTitlePlaceholder", "Article Title")}
-              value={form.title}
-              onChange={(e) => setForm({ ...form, title: e.target.value })}
-            />
-            <textarea
-              className="w-full px-4 sm:px-6 py-4 sm:py-5 text-xs sm:text-sm text-[#032C48]/80 outline-none resize-none placeholder:text-[#032C48]/25 leading-7 sm:leading-8 min-h-[380px] sm:min-h-[480px] bg-transparent"
-              placeholder={t("admin.articleContentPlaceholder", "Write article content...")}
-              value={form.content}
-              onChange={(e) => setForm({ ...form, content: e.target.value })}
-            />
-          </PanelCard>
+        {/* 2-Column Editor Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+          {/* Main Content Area (2 cols) */}
+          <div className="lg:col-span-2 space-y-5">
+            <AdminCard>
+              <AdminCardHeader
+                title={editing ? "Edit Article" : "New Article"}
+                description="Draft the article title, summary, and body text"
+              />
+              <AdminCardContent className="space-y-4">
+                <AdminInput
+                  label={t("admin.articleTitle", "Article Title")}
+                  placeholder="e.g. New Spanish Residency Regulations Announced for 2026"
+                  required
+                  value={form.title}
+                  onChange={(e) => setForm({ ...form, title: e.target.value })}
+                />
 
-          {/* Sidebar */}
-          <div className="space-y-4">
-            {/* Publishing Status Card */}
-            <PanelCard>
-              <PanelHeader>
-                <span className="text-[10px] font-bold uppercase text-[#032C48]/40 tracking-wider">
-                  {t("admin.publishArticle", "Status")}
-                </span>
-              </PanelHeader>
-              <div className="p-4">
-                <label className="flex items-center gap-3 cursor-pointer select-none">
-                  <input
-                    type="checkbox"
-                    checked={form.published}
-                    onChange={(e) => setForm({ ...form, published: e.target.checked })}
-                    className="w-4 h-4 rounded text-[#F15F22] focus:ring-[#F15F22]"
-                  />
-                  <span className="text-xs font-semibold text-[#032C48]">
-                    {form.published ? t("admin.published", "Published") : t("admin.draft", "Draft")}
-                  </span>
-                </label>
-              </div>
-            </PanelCard>
+                <AdminTextarea
+                  label={t("admin.articleContent", "Article Body Content")}
+                  placeholder="Write the full content of the article here..."
+                  required
+                  rows={14}
+                  value={form.content}
+                  onChange={(e) => setForm({ ...form, content: e.target.value })}
+                />
+              </AdminCardContent>
+            </AdminCard>
+          </div>
+
+          {/* Sidebar Settings (1 col) */}
+          <div className="space-y-6">
+            {/* Publishing Settings */}
+            <AdminCard>
+              <AdminCardHeader title="Publication Status" />
+              <AdminCardContent className="space-y-3">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="text-slate-600">Current Status</span>
+                  <AdminBadge status={form.published ? "published" : "draft"} />
+                </div>
+                <p className="text-[11px] text-slate-400">
+                  Articles published will be immediately visible on the public website news section.
+                </p>
+              </AdminCardContent>
+            </AdminCard>
 
             {/* Featured Image */}
-            <PanelCard>
-              <PanelHeader>
-                <span className="text-[10px] font-bold uppercase text-[#032C48]/40 tracking-wider">
-                  {t("admin.articleImage", "Cover Image")}
-                </span>
-              </PanelHeader>
-              <div className="p-4 space-y-3">
+            <AdminCard>
+              <AdminCardHeader title={t("admin.articleImage", "Cover Image")} />
+              <AdminCardContent className="space-y-3">
                 <label
                   htmlFor="image-upload"
-                  className="flex flex-col items-center justify-center gap-2 w-full py-5 rounded-[7px] cursor-pointer transition-all border-2 border-dashed border-slate-200 hover:border-[#F15F22]/40 hover:bg-[#FFF2EB]/20"
+                  className="flex flex-col items-center justify-center gap-2 w-full py-6 rounded-md cursor-pointer transition-colors border border-dashed border-slate-300 hover:border-slate-400 bg-slate-50/50 hover:bg-slate-50"
                 >
                   {uploading ? (
-                    <>
-                      <div className="w-5 h-5 rounded-full border-2 border-[#032C48]/20 border-t-[#F15F22] animate-spin" />
-                      <span className="text-xs text-[#032C48]/50">{t("admin.uploading", "Uploading...")}</span>
-                    </>
+                    <div className="flex flex-col items-center gap-2">
+                      <div className="w-5 h-5 rounded-full border-2 border-slate-300 border-t-[#032C48] animate-spin" />
+                      <span className="text-xs text-slate-500 font-medium">
+                        Uploading to CDN...
+                      </span>
+                    </div>
                   ) : (
                     <>
-                      <ImageIcon className="w-6 h-6 text-[#032C48]/30" />
-                      <span className="text-xs text-[#032C48]/50 font-medium">
-                        {t("admin.uploadImage", "Upload Image")}
+                      <ImageIcon className="w-5 h-5 text-slate-400" />
+                      <span className="text-xs text-slate-600 font-medium">
+                        Click to upload image
+                      </span>
+                      <span className="text-[10px] text-slate-400">
+                        PNG, JPG or WebP up to 5MB
                       </span>
                     </>
                   )}
-                  <input type="file" accept="image/*" onChange={handleImageUpload} className="hidden" id="image-upload" />
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handleImageUpload}
+                    className="hidden"
+                    id="image-upload"
+                  />
                 </label>
-                <div className="text-center text-[10px] text-[#032C48]/30 font-medium">{t("admin.or", "or image URL")}</div>
-                <FormInput
-                  placeholder={t("admin.imageUrlPlaceholder", "Image URL")}
-                  dir="ltr"
+
+                <div className="text-center text-[11px] text-slate-400">
+                  or enter direct image URL
+                </div>
+
+                <AdminInput
+                  placeholder="https://images.unsplash.com/..."
                   value={form.image}
                   onChange={(e) => setForm({ ...form, image: e.target.value })}
                 />
+
                 {form.image && (
-                  <img
-                    src={form.image}
-                    className="w-full aspect-video object-cover rounded-[7px] border border-slate-100"
-                    alt=""
-                    onError={(e) => {
-                      e.currentTarget.style.display = "none";
-                    }}
-                  />
+                  <div className="relative rounded-md overflow-hidden border border-slate-200 aspect-video bg-slate-100">
+                    <img
+                      src={form.image}
+                      alt="Cover preview"
+                      className="w-full h-full object-cover"
+                      onError={(e) => {
+                        e.currentTarget.style.display = "none";
+                      }}
+                    />
+                  </div>
                 )}
-              </div>
-            </PanelCard>
+              </AdminCardContent>
+            </AdminCard>
           </div>
         </div>
       </div>
     );
   }
 
-  /* ── LIST VIEW ── */
+  /* ══════════════════════════════════════════
+     LIST VIEW (Articles Table)
+     ══════════════════════════════════════════ */
   return (
     <div className="space-y-6">
+      {/* ── Page Header ── */}
+      <AdminPageHeader
+        title={t("admin.articles", "Articles")}
+        description={t(
+          "admin.addArticleDesc",
+          "Manage published articles, immigration legal news, and drafts"
+        )}
+        actions={
+          <AdminButton
+            variant="accent"
+            icon={Plus}
+            onClick={openNew}
+          >
+            {t("admin.newArticle", "New Article")}
+          </AdminButton>
+        }
+      />
+
+      {/* ── Filter & Search Toolbar ── */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-extrabold text-[#032C48] tracking-tight">{t("admin.articles", "Articles")}</h1>
-          <p className="text-xs text-[#032C48]/40 mt-1 font-medium">{t("admin.addArticleDesc", "Manage published articles and drafts")}</p>
+        {/* Filter Tabs */}
+        <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-md self-start">
+          {[
+            { id: "all", label: "All Articles", count: articles.length },
+            {
+              id: "published",
+              label: "Published",
+              count: articles.filter((a) => a.published).length,
+            },
+            {
+              id: "draft",
+              label: "Drafts",
+              count: articles.filter((a) => !a.published).length,
+            },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => setFilterTab(tab.id)}
+              className={`px-3 py-1 text-xs font-medium rounded transition-colors cursor-pointer ${
+                filterTab === tab.id
+                  ? "bg-white text-slate-900 shadow-2xs font-semibold"
+                  : "text-slate-600 hover:text-slate-900"
+              }`}
+            >
+              <span>{tab.label}</span>
+              <span className="ml-1.5 text-[10px] text-slate-400">
+                ({tab.count})
+              </span>
+            </button>
+          ))}
         </div>
-        <button
-          onClick={openNew}
-          className="flex items-center gap-1.5 px-3.5 py-2 bg-[#F15F22] hover:bg-[#d94f18] text-white text-xs font-bold rounded-[7px] shadow-sm transition-all duration-150 self-start sm:self-auto"
-        >
-          <Plus className="w-3.5 h-3.5" />
-          {t("admin.newArticle", "New Article")}
-        </button>
+
+        {/* Search */}
+        <div className="w-full sm:w-64">
+          <AdminInput
+            icon={Search}
+            placeholder="Search articles..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
+        </div>
       </div>
 
-      <PanelCard>
-        {loading ? (
-          <div className="p-4 sm:p-5 space-y-3">
-            {[1, 2, 3].map((i) => (
-              <div key={i} className="flex items-center gap-3 sm:gap-4">
-                <div className="w-12 h-9 rounded-[7px] animate-pulse bg-slate-100 flex-shrink-0" />
-                <div className="flex-1 space-y-2">
-                  <div className="h-3 w-40 sm:w-48 rounded animate-pulse bg-slate-100" />
-                  <div className="h-2.5 w-24 sm:w-28 rounded animate-pulse bg-slate-100" />
-                </div>
-              </div>
-            ))}
-          </div>
-        ) : articles.length ? (
-          <div>
-            {articles.map((a, i) => (
-              <div
-                key={a.id}
-                className="flex items-center gap-3 sm:gap-4 px-4 sm:px-5 py-3 sm:py-3.5 transition-colors hover:bg-slate-50/60"
-                style={{ borderBottom: i < articles.length - 1 ? "1px solid #f1f5f9" : "none" }}
-              >
-                {a.image ? (
-                  <img
-                    src={a.image}
-                    className="w-12 h-9 sm:w-14 sm:h-10 rounded-[7px] object-cover flex-shrink-0 border border-slate-100"
-                    alt=""
-                    onError={(e) => {
-                      e.currentTarget.style.display = "none";
-                    }}
-                  />
-                ) : (
-                  <div className="w-12 h-9 sm:w-14 sm:h-10 rounded-[7px] flex items-center justify-center flex-shrink-0 bg-slate-50 border border-slate-100">
-                    <Newspaper className="w-4 h-4 text-[#032C48]/30" />
-                  </div>
-                )}
-                <div className="flex-1 min-w-0">
-                  <div className="text-xs sm:text-sm font-semibold text-[#032C48] truncate">{a.title}</div>
-                  <div className="flex items-center gap-2 mt-0.5">
-                    <span className="text-[10px] text-[#032C48]/40">
-                      {new Date(a.created_at || a.createdAt).toLocaleDateString("en-US")}
-                    </span>
-                    <span
-                      className={`text-[10px] font-bold px-2 py-0.2 rounded-full ${
-                        a.published ? "text-emerald-700 bg-emerald-50" : "text-amber-700 bg-amber-50"
-                      }`}
-                    >
-                      {a.published ? "✓ " + t("admin.published", "Published") : "Draft"}
-                    </span>
-                  </div>
-                </div>
-                <div className="flex items-center gap-1 flex-shrink-0">
-                  <button
-                    onClick={() => toggle(a)}
-                    className="p-1.5 rounded-[7px] text-[#032C48]/40 hover:text-[#032C48] hover:bg-slate-100 transition-colors"
-                    title={a.published ? t("admin.hide", "Hide") : t("admin.publish", "Publish")}
+      {/* ── Articles Data Table ── */}
+      <AdminCard>
+        <div className="overflow-x-auto">
+          {loading ? (
+            <AdminTableSkeleton rows={5} columns={4} />
+          ) : filteredArticles.length > 0 ? (
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="border-b border-slate-100 bg-slate-50/60 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  <th className="py-2.5 px-5">Article</th>
+                  <th className="py-2.5 px-4 hidden md:table-cell">Date</th>
+                  <th className="py-2.5 px-4 text-center">Status</th>
+                  <th className="py-2.5 px-5 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-xs">
+                {filteredArticles.map((a) => (
+                  <tr
+                    key={a.id}
+                    className="hover:bg-slate-50/70 transition-colors group"
                   >
-                    {a.published ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-                  </button>
-                  <button
-                    onClick={() => openEdit(a)}
-                    className="p-1.5 rounded-[7px] text-[#032C48]/40 hover:text-[#032C48] hover:bg-slate-100 transition-colors"
-                    title={t("admin.edit", "Edit")}
-                  >
-                    <Pencil className="w-3.5 h-3.5" />
-                  </button>
-                  <button
-                    onClick={() => del(a.id)}
-                    className="p-1.5 rounded-[7px] text-[#032C48]/40 hover:text-red-500 hover:bg-red-50 transition-colors"
-                    title={t("admin.delete", "Delete")}
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="flex flex-col items-center justify-center py-16 text-center">
-            <Newspaper className="w-8 h-8 text-[#032C48]/20 mb-3" />
-            <p className="text-xs text-[#032C48]/40 font-semibold mb-3">{t("admin.noArticles", "No articles found")}</p>
-            <button onClick={openNew} className="text-xs font-bold text-[#F15F22] hover:underline">
-              {t("admin.addFirstArticle", "+ Create your first article")}
-            </button>
-          </div>
-        )}
-      </PanelCard>
+                    {/* Article Thumbnail + Title */}
+                    <td className="py-3 px-5">
+                      <div className="flex items-center gap-3">
+                        {a.image ? (
+                          <img
+                            src={a.image}
+                            alt=""
+                            className="w-12 h-9 rounded object-cover border border-slate-200 shrink-0 bg-slate-100"
+                            onError={(e) => {
+                              e.currentTarget.style.display = "none";
+                            }}
+                          />
+                        ) : (
+                          <div className="w-12 h-9 rounded flex items-center justify-center bg-slate-100 border border-slate-200 shrink-0 text-slate-400">
+                            <Newspaper className="w-4 h-4" />
+                          </div>
+                        )}
+                        <div className="min-w-0 flex-1">
+                          <div className="font-semibold text-slate-900 group-hover:text-[#032C48] transition-colors truncate max-w-md">
+                            {a.title}
+                          </div>
+                          {a.content && (
+                            <div className="text-[11px] text-slate-400 truncate max-w-sm mt-0.5">
+                              {a.content.slice(0, 100)}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </td>
+
+                    {/* Date */}
+                    <td className="py-3 px-4 hidden md:table-cell text-slate-500 tabular-nums">
+                      {new Date(a.created_at || a.createdAt || Date.now()).toLocaleDateString("en-GB", {
+                        day: "numeric",
+                        month: "short",
+                        year: "numeric",
+                      })}
+                    </td>
+
+                    {/* Status Badge */}
+                    <td className="py-3 px-4 text-center">
+                      <AdminBadge status={a.published ? "published" : "draft"} />
+                    </td>
+
+                    {/* Action Buttons */}
+                    <td className="py-3 px-5 text-right">
+                      <div className="flex items-center justify-end gap-1">
+                        <button
+                          onClick={() => toggle(a)}
+                          className="p-1.5 rounded text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+                          title={a.published ? "Unpublish to draft" : "Publish article"}
+                        >
+                          {a.published ? (
+                            <EyeOff className="w-3.5 h-3.5" />
+                          ) : (
+                            <Eye className="w-3.5 h-3.5" />
+                          )}
+                        </button>
+
+                        <button
+                          onClick={() => openEdit(a)}
+                          className="p-1.5 rounded text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+                          title="Edit article"
+                        >
+                          <Pencil className="w-3.5 h-3.5" />
+                        </button>
+
+                        <button
+                          onClick={() => del(a.id)}
+                          className="p-1.5 rounded text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                          title="Delete article"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ) : (
+            <AdminEmptyState
+              icon={Newspaper}
+              title="No Articles Found"
+              description="No articles match your current filter. Create a new article or change your search terms."
+              action={
+                <AdminButton variant="accent" size="xs" onClick={openNew}>
+                  Create First Article
+                </AdminButton>
+              }
+            />
+          )}
+        </div>
+      </AdminCard>
     </div>
   );
 }
