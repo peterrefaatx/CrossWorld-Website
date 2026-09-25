@@ -7,6 +7,23 @@
   },
   "articles": [
     {
+      "id": "https://www.parainmigrantes.info/?p=107471",
+      "titleOriginal": "Tarjeta de Estudiante ¿En qué estudios tengo que matricularme?",
+      "descriptionOriginal": "Así debe ser tu matrícula para conseguir una Estancia por Estudios en España.",
+      "content": "Así debe ser tu matrícula para conseguir una Estancia por Estudios en España.",
+      "link": "https://www.parainmigrantes.info/tarjeta-de-estudiante-en-que-estudios-tengo-que-matricularme/",
+      "pubDate": "Fri, 25 Sep 2026 06:30:00 +0000",
+      "image": null,
+      "source": "parainmigrantes.info",
+      "author": "Estefanía Parainmigrantes",
+      "title": "بطاقة الطالب ما هي الدراسات التي يجب علي التسجيل فيها؟",
+      "titleEs": "Tarjeta de Estudiante ¿En qué estudios tengo que matricularme?",
+      "titleEn": "Student Card What studies do I have to enroll in?",
+      "description": "هذه هي الطريقة التي يجب أن يكون بها تسجيلك للحصول على إقامة دراسية في إسبانيا.",
+      "descriptionEs": "Así debe ser tu matrícula para conseguir una Estancia por Estudios en España.",
+      "descriptionEn": "This is how your registration should be to get a Study Stay in Spain."
+    },
+    {
       "id": "https://www.parainmigrantes.info/?p=351302",
       "titleOriginal": "Este es el tiempo mínimo que debes trabajar para poder renovar tu Regularización",
       "descriptionOriginal": "¿Debes trabajar para modificar tu Residencia de Regularización? ¿Cuánto tiempo? Te cuento cómo hacer la modificación para lograr una tarjeta de 4 años y te desvelo un plan b.",
@@ -328,24 +345,7 @@
       "description": "إذا ظهر لقبي في هذه القائمة، فهل صحيح أنه يمكنني التقدم بطلب للحصول على الجنسية الإسبانية مباشرة؟ نحن نجيبك....",
       "descriptionEs": "Si mi apellido aparece en esta lista ¿es verdad que puedo pedir la nacionalidad española directamente? Te respondemos....",
       "descriptionEn": "If my surname appears on this list, is it true that I can apply for Spanish nationality directly? We answer you...."
-    },
-    {
-      "id": "https://www.parainmigrantes.info/?p=222515",
-      "titleOriginal": "Así va resolviendo la Oficina de Extranjería de Madrid – Septiembre 2026",
-      "descriptionOriginal": "Así van resolviendo los Expedientes de Extranjería presentados en la Oficina de Extranjería de Madrid a fecha 1 de Septiembre de 2026.",
-      "content": "Así van resolviendo los Expedientes de Extranjería presentados en la Oficina de Extranjería de Madrid a fecha 1 de Septiembre de 2026.",
-      "link": "https://www.parainmigrantes.info/fechas-de-tramitacion-de-expedientes-de-extranjeria-madrid/",
-      "pubDate": "Thu, 03 Sep 2026 06:10:00 +0000",
-      "image": null,
-      "source": "parainmigrantes.info",
-      "author": "Estefanía Parainmigrantes",
-      "title": "هذه هي الطريقة التي يحل بها مكتب الهجرة في مدريد – سبتمبر 2026",
-      "titleEs": "Así va resolviendo la Oficina de Extranjería de Madrid – Septiembre 2026",
-      "titleEn": "This is how the Madrid Immigration Office is resolving – September 2026",
-      "description": "هذه هي الطريقة التي يتم بها حل ملفات الهجرة المقدمة إلى مكتب الهجرة في مدريد في 1 سبتمبر 2026.",
-      "descriptionEs": "Así van resolviendo los Expedientes de Extranjería presentados en la Oficina de Extranjería de Madrid a fecha 1 de Septiembre de 2026.",
-      "descriptionEn": "This is how the Immigration Files submitted to the Madrid Immigration Office on September 1, 2026 are being resolved."
     }
   ],
-  "cachedAt": "2026-09-24T12:45:05.287Z"
+  "cachedAt": "2026-09-25T15:35:20.935Z"
 }
