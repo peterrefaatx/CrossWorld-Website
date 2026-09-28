@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 
 /**
  * Reusable StencilLoader component
- * Displays a low-blur slightly darker blue page with the white logo stencil
+ * Displays a low-blur slightly darker blue page with the orange logo stencil
  * in the center smoothly appearing and disappearing in an infinite loop,
  * revealing the first part of the page beneath the glassmorphic blur.
  */
@@ -18,9 +18,9 @@ export function StencilLoader({ className = "", isFullScreen = true }) {
     >
       <div className="relative flex flex-col items-center justify-center p-6">
         <motion.img
-          src="/images/logostencil-white.svg"
+          src="/images/logostencil-orange.svg"
           alt="CrossWorld"
-          className="w-28 h-28 sm:w-36 sm:h-36 md:w-40 md:h-40 object-contain select-none pointer-events-none drop-shadow-[0_4px_20px_rgba(3,44,72,0.3)] drop-shadow-[0_0_25px_rgba(255,255,255,0.4)]"
+          className="w-28 h-28 sm:w-36 sm:h-36 md:w-40 md:h-40 object-contain select-none pointer-events-none drop-shadow-[0_4px_20px_rgba(3,44,72,0.3)] drop-shadow-[0_0_25px_rgba(241,95,34,0.45)]"
           animate={{
             opacity: [0, 1, 0],
             scale: [0.92, 1.04, 0.92],
@@ -136,11 +136,11 @@ function PageLoader() {
           className="fixed inset-0 z-[99999] flex items-center justify-center bg-[#165282]/80 backdrop-blur-[6px]"
         >
           <div className="relative flex flex-col items-center justify-center p-6">
-            {/* White Logo Stencil in the center appearing and disappearing */}
+            {/* Orange Logo Stencil in the center appearing and disappearing */}
             <motion.img
-              src="/images/logostencil-white.svg"
+              src="/images/logostencil-orange.svg"
               alt="CrossWorld"
-              className="w-28 h-28 sm:w-36 sm:h-36 md:w-40 md:h-40 object-contain select-none pointer-events-none drop-shadow-[0_4px_20px_rgba(3,44,72,0.3)] drop-shadow-[0_0_25px_rgba(255,255,255,0.4)]"
+              className="w-28 h-28 sm:w-36 sm:h-36 md:w-40 md:h-40 object-contain select-none pointer-events-none drop-shadow-[0_4px_20px_rgba(3,44,72,0.3)] drop-shadow-[0_0_25px_rgba(241,95,34,0.45)]"
               animate={{
                 opacity: [0, 1, 0],
                 scale: [0.92, 1.04, 0.92],
