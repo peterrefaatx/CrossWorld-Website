@@ -2,7 +2,10 @@ import React from "react";
 
 /**
  * Minimal & Clean Luxury Travel Agency Invoice Sheet
- * Clean typography, generous whitespace, Royal Navy & Gold accents.
+ * Single One-Time Payment Version:
+ * - Paid in full, no previous payments / no collected before
+ * - Zero balance due
+ * - Clean typography, generous whitespace, Royal Navy & Gold accents.
  */
 export default function LuxuryInvoiceSheet({ invoice, printRef }) {
   const {
@@ -16,56 +19,43 @@ export default function LuxuryInvoiceSheet({ invoice, printRef }) {
     clientAddress = "",
     items = [],
     totalAmount = 0,
-    previouslyCollected = 0,
-    amountCollected = 0,
-    amountLeft = 0,
     subtotal = 0,
-    paymentMethod = "Bank Transfer",
-    paymentStatus = "PARTIALLY PAID",
+    taxRate = 0,
+    taxAmount = 0,
+    paymentMethod = "Bank Wire Transfer",
+    paymentStatus = "PAID",
     commercialRegistry = "235",
-    unifiedRegistryNumber = "112200900000235",
-    notes = "Thank you for choosing CrossWorld. Please reference your invoice number when finalizing payment.",
-    showStamp = true,
+    notes = "Thank you for choosing CrossWorld. One-time payment received in full.",
   } = invoice;
 
-  const formattedTotal = Number(totalAmount || 0).toLocaleString("en-US", {
+  const effectiveTotal = Number(totalAmount || 0);
+  const effectiveSubtotal = Number(subtotal || totalAmount || 0);
+  const effectiveTax = Number(taxAmount || 0);
+
+  const formattedTotal = effectiveTotal.toLocaleString("en-US", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });
-  const formattedPreviouslyCollected = Number(previouslyCollected || 0).toLocaleString("en-US", {
+  const formattedSubtotal = effectiveSubtotal.toLocaleString("en-US", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });
-  const formattedCollected = Number(amountCollected || 0).toLocaleString("en-US", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
-  const formattedLeft = Number(amountLeft || 0).toLocaleString("en-US", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
-  const formattedSubtotal = Number(subtotal || 0).toLocaleString("en-US", {
+  const formattedTax = effectiveTax.toLocaleString("en-US", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });
 
   const getStatusBadge = () => {
     const status = (paymentStatus || "").toUpperCase();
-    if (status.includes("PAID IN FULL") || Number(amountLeft) <= 0) {
+    if (status.includes("PENDING")) {
       return {
-        text: "PAID IN FULL",
-        color: "text-emerald-700",
-      };
-    }
-    if (Number(amountCollected) > 0 && Number(amountLeft) > 0) {
-      return {
-        text: "PARTIAL PAYMENT",
+        text: "PENDING PAYMENT",
         color: "text-amber-700",
       };
     }
     return {
-      text: "PAYMENT DUE",
-      color: "text-rose-600",
+      text: "PAID",
+      color: "text-emerald-700",
     };
   };
 
@@ -111,9 +101,7 @@ export default function LuxuryInvoiceSheet({ invoice, printRef }) {
               </p>
               <div className="text-[10px] text-slate-500 mt-1 space-y-0.5 leading-snug">
                 <p>
-                  <span className="font-semibold text-slate-700">C.R. No.: {commercialRegistry}</span>
-                  <span className="mx-1.5">•</span>
-                  <span>Unified ID: {unifiedRegistryNumber}</span>
+                  <span className="font-semibold text-slate-700">C.R. NO. {commercialRegistry}</span>
                 </p>
                 <p>+34 624 783 598</p>
                 <p>info@crossworldspain.com</p>
@@ -124,14 +112,15 @@ export default function LuxuryInvoiceSheet({ invoice, printRef }) {
           {/* Invoice Number & Status */}
           <div className="text-right">
             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
-              INVOICE
+              OFFICIAL INVOICE
             </span>
-            <h1 className="text-2xl font-black text-[#032C48] tracking-tight mt-0.5">
+            <h1 className="text-xl font-bold font-mono text-black tracking-tight mt-0.5">
               {invoiceNumber}
             </h1>
             <div
-              className={`mt-1 text-xs font-bold tracking-wider uppercase ${statusInfo.color}`}
+              className={`mt-1 text-xs font-bold tracking-wider uppercase flex items-center justify-end gap-1.5 ${statusInfo.color}`}
             >
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block" />
               <span>{statusInfo.text}</span>
             </div>
           </div>
@@ -187,12 +176,11 @@ export default function LuxuryInvoiceSheet({ invoice, printRef }) {
 
           <div>
             <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block">
-              Collected Before
+              Payment Type
             </span>
-            <span className="font-semibold text-slate-800">
-              {Number(previouslyCollected) > 0
-                ? `${currencySymbol} ${formattedPreviouslyCollected}`
-                : "None (0.00)"}
+            <span className="font-semibold text-emerald-700 inline-flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 inline-block" />
+              One-Time Payment
             </span>
           </div>
 
@@ -273,9 +261,9 @@ export default function LuxuryInvoiceSheet({ invoice, printRef }) {
         </table>
       </section>
 
-      {/* ── CLEAN FINANCIAL BREAKDOWN (COLLECTED & HOW MUCH LEFT) ── */}
+      {/* ── CLEAN FINANCIAL BREAKDOWN (ONE-TIME PAYMENT ONLY - NO BALANCE DUE) ── */}
       <section className="relative z-10 flex justify-between items-start gap-8 mb-6 pt-4 border-t border-slate-200">
-        {/* Left Side: Notes */}
+        {/* Left Side: Notes & Official Confirmation */}
         <div className="flex-1 text-xs text-slate-500">
           {notes && (
             <div>
@@ -297,56 +285,23 @@ export default function LuxuryInvoiceSheet({ invoice, printRef }) {
             </span>
           </div>
 
-          {/* Total Agreed Amount */}
-          <div className="flex justify-between items-center text-slate-900 font-bold py-1">
-            <span className="text-xs uppercase tracking-wider text-slate-600">Total Agreed:</span>
-            <span className="font-mono text-base text-slate-900">
-              {currencySymbol} {formattedTotal}
-            </span>
-          </div>
-
-          {/* Collected Before (if > 0) */}
-          {Number(previouslyCollected) > 0 && (
-            <div className="flex justify-between items-center bg-gray-50 px-3.5 py-2 rounded-lg border border-gray-200">
-              <div>
-                <span className="text-[10px] uppercase font-bold text-gray-700 tracking-wider block">
-                  Collected Before (Prior Payment)
-                </span>
-                <span className="text-[9px] text-gray-500">Advance deposit</span>
-              </div>
-              <span className="text-sm font-bold font-mono text-gray-800">
-                {currencySymbol} {formattedPreviouslyCollected}
+          {/* Tax Amount if configured */}
+          {effectiveTax > 0 && (
+            <div className="flex justify-between text-slate-500 font-medium pb-1.5 border-b border-slate-100">
+              <span>VAT / Tax ({taxRate || 0}%):</span>
+              <span className="font-mono text-slate-700">
+                {currencySymbol} {formattedTax}
               </span>
             </div>
           )}
 
-          {/* Amount Collected */}
-          <div className="flex justify-between items-center bg-gray-100 px-3.5 py-2.5 rounded-lg border border-gray-200">
-            <div>
-              <span className="text-[10px] uppercase font-bold text-gray-700 tracking-wider block">
-                {Number(previouslyCollected) > 0 ? "Amount Collected (Current)" : "Amount Collected (Paid)"}
-              </span>
-              <span className="text-[9px] text-gray-500">
-                {Number(previouslyCollected) > 0 ? "Paid today" : "Received to date"}
-              </span>
-            </div>
-            <span className="text-sm font-extrabold font-mono text-gray-900">
-              {currencySymbol} {formattedCollected}
+          {/* TOTAL PAID - Minimal & Clean */}
+          <div className="flex justify-between items-center px-4 py-3 rounded-lg border border-slate-200 bg-slate-50/70">
+            <span className="text-xs uppercase font-bold tracking-wider text-slate-800">
+              Total Paid
             </span>
-          </div>
-
-          {/* BALANCE DUE */}
-          <div className="flex justify-between items-center px-4 py-3 rounded-xl border bg-gray-200/90 border-gray-300 text-gray-900 shadow-sm transition-all">
-            <div>
-              <span className="text-[10px] uppercase font-extrabold tracking-wider block text-gray-700">
-                BALANCE DUE
-              </span>
-              <span className="text-[9px] text-gray-500">
-                {Number(amountLeft) > 0 ? "Remaining balance" : "Settled in full"}
-              </span>
-            </div>
-            <span className="text-lg font-black font-mono tracking-tight text-gray-900">
-              {currencySymbol} {formattedLeft}
+            <span className="text-xl font-bold font-mono tracking-tight text-slate-900">
+              {currencySymbol} {formattedTotal}
             </span>
           </div>
         </div>
@@ -356,10 +311,10 @@ export default function LuxuryInvoiceSheet({ invoice, printRef }) {
       <footer className="relative z-10 pt-6 border-t border-slate-100 mt-auto w-full text-center">
         <div className="flex flex-col items-center justify-center text-xs space-y-1 w-full text-center mx-auto">
           <p className="font-semibold text-slate-700 text-center w-full">
-            CrossWorld Legal & Travel Solutions • C.R. No. {commercialRegistry}
+            CrossWorld Legal & Travel Solutions
           </p>
           <p className="text-[10px] text-slate-400 text-center w-full">
-            Limited Liability Company • Commercial Registry No. {commercialRegistry} • Unified Facility ID: {unifiedRegistryNumber}
+            Limited Liability Company • C.R. NO. {commercialRegistry}
           </p>
         </div>
       </footer>

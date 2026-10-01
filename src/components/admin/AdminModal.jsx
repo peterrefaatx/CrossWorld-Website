@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 
 export function AdminModal({
@@ -25,11 +26,11 @@ export function AdminModal({
 
   if (!open) return null;
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+  return createPortal(
+    <div className="fixed inset-0 top-0 left-0 w-screen h-screen z-[9999] flex items-center justify-center p-4">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-slate-950/25 backdrop-blur-[2px] transition-opacity animate-in fade-in duration-150"
+        className="fixed inset-0 top-0 left-0 w-screen h-screen bg-slate-900/60 backdrop-blur-xs transition-opacity animate-in fade-in duration-150"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -81,6 +82,7 @@ export function AdminModal({
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

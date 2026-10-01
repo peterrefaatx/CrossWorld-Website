@@ -274,51 +274,5 @@
       "accent_word": "إسبانيا"
     }
   },
-  "invoices": [
-    {
-      "invoiceNumber": "CW2026INV190",
-      "issueDate": "2026-09-23",
-      "dueDate": "2026-10-07",
-      "currency": "EUR",
-      "currencySymbol": "€",
-      "clientName": "Maroun Mounir El Hajj",
-      "passportNumber": "LR3254406",
-      "clientEmail": "Email: maroun.elhajj@vglobal-lb.com",
-      "clientPhone": "+961 76 584 544",
-      "clientAddress": "Lebanon",
-      "destination": "Madrid, Spain",
-      "referenceCode": "CW-SP-NOMAD-2026",
-      "items": [
-        {
-          "id": "item-1",
-          "title": "Spain Digital Nomad Residency Program",
-          "description": "B2B Service on behalf of Mr. Mikael Tanous Sarkis",
-          "quantity": 1,
-          "rate": "7500",
-          "amount": 7500
-        }
-      ],
-      "subtotal": 7500,
-      "taxRate": 0,
-      "taxAmount": 0,
-      "totalAmount": 7500,
-      "amountCollected": 1000,
-      "amountLeft": 6500,
-      "paymentMethod": "Bank Wire Transfer",
-      "paymentStatus": "PARTIALLY PAID",
-      "notes": "Thank you for choosing CrossWorld. Please reference your invoice number when finalizing payment.",
-      "bankDetails": {
-        "bankName": "Banco Santander",
-        "accountHolder": "CrossWorld Legal & Travel Solutions S.L.",
-        "iban": "",
-        "swiftBic": "BSCHESMMXXX"
-      },
-      "authorizedSigner": "Finance & Operations Directorate",
-      "showStamp": true,
-      "previouslyCollected": 0,
-      "id": 1,
-      "created_at": "2026-09-23T18:30:51.756Z",
-      "updated_at": "2026-09-23T18:41:06.411Z"
-    }
-  ]
+  "invoices": []
 }

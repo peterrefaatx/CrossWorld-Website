@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
@@ -76,6 +76,8 @@ const navGroups = [
 export function AdminSidebar({
   isCollapsed,
   onToggleCollapse,
+  onOpen,
+  onClose,
   mobileOpen,
   onCloseMobile,
   user,
@@ -83,6 +85,7 @@ export function AdminSidebar({
 }) {
   const location = useLocation();
   const { t } = useTranslation();
+  const sidebarRef = useRef(null);
 
   const isActive = (item) =>
     item.exact
@@ -92,6 +95,53 @@ export function AdminSidebar({
   const filteredItems = adminNavItems.filter(
     (item) => !item.roles || item.roles.includes(user?.role)
   );
+
+  // Close sidebar on click outside or Escape key
+  useEffect(() => {
+    if (isCollapsed && !mobileOpen) return;
+
+    const handlePointerDown = (e) => {
+      if (sidebarRef.current && !sidebarRef.current.contains(e.target)) {
+        if (!isCollapsed && onClose) onClose();
+        if (mobileOpen && onCloseMobile) onCloseMobile();
+      }
+    };
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        if (!isCollapsed && onClose) onClose();
+        if (mobileOpen && onCloseMobile) onCloseMobile();
+      }
+    };
+
+    const timer = setTimeout(() => {
+      document.addEventListener("pointerdown", handlePointerDown);
+      window.addEventListener("keydown", handleKeyDown);
+    }, 50);
+
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("pointerdown", handlePointerDown);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isCollapsed, mobileOpen, onClose, onCloseMobile]);
+
+  // When clicking any navigation item:
+  // - If collapsed: open sidebar first (do not navigate yet)
+  // - If open: redirect to route and close sidebar
+  const handleNavClick = (e) => {
+    if (isCollapsed) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (onOpen) onOpen();
+      else if (onToggleCollapse) onToggleCollapse();
+      return;
+    }
+
+    if (onClose) onClose();
+    else if (onToggleCollapse) onToggleCollapse();
+    if (onCloseMobile) onCloseMobile();
+  };
 
   return (
     <>
@@ -104,10 +154,23 @@ export function AdminSidebar({
         />
       )}
 
+      {/* Desktop Overlay Backdrop when sidebar is expanded */}
+      {!isCollapsed && (
+        <div
+          className="fixed inset-0 z-30 bg-slate-900/20 backdrop-blur-[1px] hidden lg:block animate-in fade-in duration-150"
+          onClick={() => {
+            if (onClose) onClose();
+            else if (onToggleCollapse) onToggleCollapse();
+          }}
+          aria-hidden="true"
+        />
+      )}
+
       {/* Sidebar Container */}
       <aside
+        ref={sidebarRef}
         className={`fixed top-0 bottom-0 left-0 z-40 flex flex-col bg-white border-r border-slate-200 transition-all duration-200 ease-out ${
-          isCollapsed ? "lg:w-14" : "lg:w-60"
+          isCollapsed ? "lg:w-14" : "lg:w-60 shadow-2xl"
         } w-64 max-w-[85vw] lg:max-w-none ${
           mobileOpen
             ? "translate-x-0 shadow-lg"
@@ -118,6 +181,17 @@ export function AdminSidebar({
         <div className="h-14 px-4 flex items-center justify-between border-b border-slate-100 shrink-0">
           <Link
             to="/islamworld"
+            onClick={(e) => {
+              if (isCollapsed) {
+                e.preventDefault();
+                e.stopPropagation();
+                if (onOpen) onOpen();
+                else if (onToggleCollapse) onToggleCollapse();
+              } else {
+                if (onClose) onClose();
+                if (onCloseMobile) onCloseMobile();
+              }
+            }}
             className="flex items-center gap-2.5 overflow-hidden"
             title="CrossWorld Admin"
           >
@@ -169,7 +243,7 @@ export function AdminSidebar({
                     <Link
                       key={item.path}
                       to={item.path}
-                      onClick={onCloseMobile}
+                      onClick={handleNavClick}
                       title={isCollapsed ? item.label : undefined}
                       className={`group flex items-center gap-2.5 px-2.5 py-2 rounded-md text-xs font-medium transition-colors ${
                         isCollapsed ? "justify-center" : ""
@@ -228,6 +302,7 @@ export function AdminSidebar({
 
             {!isCollapsed && (
               <button
+                type="button"
                 onClick={onLogout}
                 className="p-1 rounded text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
                 title={t("admin.logout", "Logout")}
@@ -239,7 +314,16 @@ export function AdminSidebar({
 
           {/* Desktop Collapse / Expand Toggle Button */}
           <button
-            onClick={onToggleCollapse}
+            type="button"
+            onClick={() => {
+              if (isCollapsed) {
+                if (onOpen) onOpen();
+                else if (onToggleCollapse) onToggleCollapse();
+              } else {
+                if (onClose) onClose();
+                else if (onToggleCollapse) onToggleCollapse();
+              }
+            }}
             className="w-full hidden lg:flex items-center justify-center py-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-md transition-colors text-xs"
             title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
           >

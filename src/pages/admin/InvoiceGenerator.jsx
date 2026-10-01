@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import {
   Printer,
   Download,
@@ -12,6 +13,7 @@ import {
   DollarSign,
   Sliders,
   ChevronDown,
+  ChevronLeft,
   ZoomIn,
   ZoomOut,
   Maximize2,
@@ -22,6 +24,11 @@ import {
   Search,
   X,
   Save,
+  CheckCircle2,
+  BookmarkPlus,
+  Package,
+  Edit2,
+  Copy,
 } from "lucide-react";
 import { toast } from "sonner";
 import html2canvas from "html2canvas";
@@ -30,10 +37,10 @@ import LuxuryInvoiceSheet from "@/components/invoice/LuxuryInvoiceSheet";
 import { api } from "@/api/apiClient";
 import { AdminButton } from "@/components/admin";
 
-
-// Preset packages for high-end travel & immigration agencies
-const PRESET_PACKAGES = [
+// Default preset packages for travel & immigration agencies
+const DEFAULT_PACKAGES = [
   {
+    id: "pkg-spain-nomad",
     name: "Digital Nomad Visa (Spain) — Full Legal & Travel Package",
     items: [
       {
@@ -55,6 +62,7 @@ const PRESET_PACKAGES = [
     ],
   },
   {
+    id: "pkg-non-lucrativa",
     name: "Non-Lucrativa Visa (Passive Income / Retirement) Package",
     items: [
       {
@@ -76,6 +84,7 @@ const PRESET_PACKAGES = [
     ],
   },
   {
+    id: "pkg-arraigo",
     name: "Arraigo Sociolaboral / Regularization Package",
     items: [
       {
@@ -89,6 +98,7 @@ const PRESET_PACKAGES = [
     ],
   },
   {
+    id: "pkg-vip-concierge",
     name: "VIP Travel Concierge & Schengen Flight/Hotel Verification",
     items: [
       {
@@ -110,6 +120,7 @@ const PRESET_PACKAGES = [
     ],
   },
   {
+    id: "pkg-exec-consultation",
     name: "Executive Legal Consultation & Dossier Audit",
     items: [
       {
@@ -217,14 +228,10 @@ const SAMPLE_INVOICE = {
   taxRate: 0,
   taxAmount: 0,
   totalAmount: 2500,
-  previouslyCollected: 0,
-  amountCollected: 1500,
-  amountLeft: 1000,
-  paymentMethod: "Bank Transfer",
-  paymentStatus: "PARTIALLY PAID",
+  paymentMethod: "Bank Wire Transfer",
+  paymentStatus: "PAID",
   commercialRegistry: "235",
-  unifiedRegistryNumber: "112200900000235",
-  notes: "Thank you for choosing CrossWorld. Please reference your invoice number when finalizing payment.",
+  notes: "Thank you for choosing CrossWorld. One-time payment received in full.",
   showStamp: true,
 };
 
@@ -237,6 +244,11 @@ export default function InvoiceGenerator() {
       const saved = localStorage.getItem("cw_invoice_draft");
       if (saved) {
         const parsed = JSON.parse(saved);
+        // Normalize any old draft data that may have had installments / balance due
+        delete parsed.previouslyCollected;
+        delete parsed.amountCollected;
+        delete parsed.amountLeft;
+        parsed.paymentStatus = "PAID";
         const yr = getYearFromDate(parsed.issueDate);
         if (!parsed.invoiceNumber || !parsed.invoiceNumber.startsWith(`CW${yr}INV`)) {
           const serial = extractSerialNumber(parsed.invoiceNumber);
@@ -260,6 +272,37 @@ export default function InvoiceGenerator() {
   const [isSyncing, setIsSyncing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [isEditingSaved, setIsEditingSaved] = useState(false);
+
+  // Saved Packages State with LocalStorage Persistence
+  const [packages, setPackages] = useState(() => {
+    try {
+      const saved = localStorage.getItem("cw_saved_invoice_packages");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return parsed;
+        }
+      }
+    } catch (e) {
+      console.error("Failed to load saved packages:", e);
+    }
+    return DEFAULT_PACKAGES;
+  });
+
+  const [isPackagesModalOpen, setIsPackagesModalOpen] = useState(false);
+  const [editingPackage, setEditingPackage] = useState(null); // null = viewing list, object = editing/creating
+  const [packageSearch, setPackageSearch] = useState("");
+  const [isQuickSaveOpen, setIsQuickSaveOpen] = useState(false);
+  const [quickSaveName, setQuickSaveName] = useState("");
+
+  // Sync saved packages to localStorage
+  useEffect(() => {
+    try {
+      localStorage.setItem("cw_saved_invoice_packages", JSON.stringify(packages));
+    } catch (e) {
+      console.error("Failed to persist packages:", e);
+    }
+  }, [packages]);
 
   const A4_WIDTH_PX = 794; // 210mm at 96 DPI
   const A4_HEIGHT_PX = 1123; // 297mm at 96 DPI
@@ -323,22 +366,22 @@ export default function InvoiceGenerator() {
     }
   }, [invoice]);
 
+  // Lock body scroll when any modal is active
+  useEffect(() => {
+    if (isFullscreen || isHistoryOpen || isPackagesModalOpen || isQuickSaveOpen) {
+      const original = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      return () => {
+        document.body.style.overflow = original;
+      };
+    }
+  }, [isFullscreen, isHistoryOpen, isPackagesModalOpen, isQuickSaveOpen]);
 
-  // Recalculate financial breakdown
-  const recalculateFromItems = (newItems, currentCollected = invoice.amountCollected, currentPrev = invoice.previouslyCollected, taxPercent = invoice.taxRate) => {
+  // Recalculate financial breakdown for one-time payment
+  const recalculateFromItems = (newItems, taxPercent = invoice.taxRate) => {
     const sub = newItems.reduce((acc, it) => acc + (Number(it.amount) || 0), 0);
     const tax = (sub * Number(taxPercent || 0)) / 100;
     const total = sub + tax;
-    const prevCollected = Number(currentPrev || 0);
-    const collected = Number(currentCollected || 0);
-    const left = Math.max(0, total - (prevCollected + collected));
-
-    let status = "PARTIALLY PAID";
-    if (left <= 0 && total > 0) {
-      status = "PAID IN FULL";
-    } else if (prevCollected + collected <= 0) {
-      status = "PENDING PAYMENT";
-    }
 
     setInvoice((prev) => ({
       ...prev,
@@ -346,93 +389,27 @@ export default function InvoiceGenerator() {
       subtotal: sub,
       taxAmount: tax,
       totalAmount: total,
-      previouslyCollected: prevCollected,
-      amountCollected: collected,
-      amountLeft: left,
-      paymentStatus: status,
+      paymentStatus: "PAID",
     }));
   };
 
-  // Handler for money collected previously (prior payment)
-  const handlePrevCollectedChange = (val) => {
-    const prevCollected = Number(val) || 0;
-    const total = Number(invoice.totalAmount) || 0;
-    const collected = Number(invoice.amountCollected) || 0;
-    const left = Math.max(0, total - (prevCollected + collected));
-    let status = "PARTIALLY PAID";
-    if (left <= 0 && total > 0) {
-      status = "PAID IN FULL";
-    } else if (prevCollected + collected <= 0) {
-      status = "PENDING PAYMENT";
-    }
-
-    setInvoice((prev) => ({
-      ...prev,
-      previouslyCollected: prevCollected,
-      amountLeft: left,
-      paymentStatus: status,
-    }));
-  };
-
-  // Direct handlers for collected amount and remaining amount
-  const handleCollectedChange = (val) => {
-    const collected = Number(val) || 0;
-    const prevCollected = Number(invoice.previouslyCollected) || 0;
-    const total = Number(invoice.totalAmount) || 0;
-    const left = Math.max(0, total - (prevCollected + collected));
-    let status = "PARTIALLY PAID";
-    if (left <= 0 && total > 0) {
-      status = "PAID IN FULL";
-    } else if (prevCollected + collected <= 0) {
-      status = "PENDING PAYMENT";
-    }
-
-    setInvoice((prev) => ({
-      ...prev,
-      amountCollected: collected,
-      amountLeft: left,
-      paymentStatus: status,
-    }));
-  };
-
-  const handleLeftChange = (val) => {
-    const left = Number(val) || 0;
-    const prevCollected = Number(invoice.previouslyCollected) || 0;
-    const total = Number(invoice.totalAmount) || 0;
-    const collected = Math.max(0, total - prevCollected - left);
-    let status = "PARTIALLY PAID";
-    if (left <= 0 && total > 0) {
-      status = "PAID IN FULL";
-    } else if (prevCollected + collected <= 0) {
-      status = "PENDING PAYMENT";
-    }
-
-    setInvoice((prev) => ({
-      ...prev,
-      amountLeft: left,
-      amountCollected: collected,
-      paymentStatus: status,
-    }));
-  };
-
+  // Direct handler for total amount - supports clearing 0 on focus
   const handleTotalChange = (val) => {
-    const total = Number(val) || 0;
-    const prevCollected = Number(invoice.previouslyCollected) || 0;
-    const collected = Number(invoice.amountCollected) || 0;
-    const left = Math.max(0, total - (prevCollected + collected));
-    let status = "PARTIALLY PAID";
-    if (left <= 0 && total > 0) {
-      status = "PAID IN FULL";
-    } else if (prevCollected + collected <= 0) {
-      status = "PENDING PAYMENT";
+    if (val === "" || val === null || val === undefined) {
+      setInvoice((prev) => ({
+        ...prev,
+        totalAmount: "",
+        subtotal: 0,
+        paymentStatus: "PAID",
+      }));
+      return;
     }
-
+    const total = Number(val);
     setInvoice((prev) => ({
       ...prev,
-      totalAmount: total,
-      subtotal: total,
-      amountLeft: left,
-      paymentStatus: status,
+      totalAmount: isNaN(total) ? "" : total,
+      subtotal: isNaN(total) ? 0 : total,
+      paymentStatus: "PAID",
     }));
   };
 
@@ -465,9 +442,177 @@ export default function InvoiceGenerator() {
     recalculateFromItems(updated);
   };
 
+  // ── Package Management Handlers ──
   const handleApplyPreset = (preset) => {
-    recalculateFromItems(preset.items);
+    if (!preset || !Array.isArray(preset.items) || preset.items.length === 0) {
+      toast.error("Selected package has no items.");
+      return;
+    }
+    const clonedItems = preset.items.map((it, idx) => ({
+      id: "item-" + Date.now() + "-" + idx,
+      title: it.title || "Service",
+      description: it.description || "",
+      quantity: Number(it.quantity) || 1,
+      rate: Number(it.rate) || 0,
+      amount: (Number(it.quantity) || 1) * (Number(it.rate) || 0),
+    }));
+    recalculateFromItems(clonedItems);
     toast.success(`Applied package: ${preset.name}`);
+  };
+
+  const handleStartCreatePackage = () => {
+    setEditingPackage({
+      id: "pkg-" + Date.now(),
+      name: "",
+      items: [
+        {
+          id: "item-" + Date.now() + "-0",
+          title: "",
+          description: "",
+          quantity: 1,
+          rate: 0,
+          amount: 0,
+        },
+      ],
+    });
+  };
+
+  const handleStartEditPackage = (pkg) => {
+    setEditingPackage(JSON.parse(JSON.stringify(pkg)));
+  };
+
+  const handlePackageItemChange = (index, field, value) => {
+    if (!editingPackage) return;
+    const updatedItems = [...editingPackage.items];
+    const item = { ...updatedItems[index], [field]: value };
+    if (field === "quantity" || field === "rate") {
+      item.amount = (Number(item.quantity) || 1) * (Number(item.rate) || 0);
+    }
+    updatedItems[index] = item;
+    setEditingPackage((prev) => ({ ...prev, items: updatedItems }));
+  };
+
+  const handlePackageAddItem = () => {
+    if (!editingPackage) return;
+    const newItem = {
+      id: "item-" + Date.now() + "-" + editingPackage.items.length,
+      title: "",
+      description: "",
+      quantity: 1,
+      rate: 0,
+      amount: 0,
+    };
+    setEditingPackage((prev) => ({
+      ...prev,
+      items: [...prev.items, newItem],
+    }));
+  };
+
+  const handlePackageRemoveItem = (index) => {
+    if (!editingPackage || editingPackage.items.length <= 1) return;
+    const updatedItems = editingPackage.items.filter((_, i) => i !== index);
+    setEditingPackage((prev) => ({ ...prev, items: updatedItems }));
+  };
+
+  const handleSavePackage = () => {
+    if (!editingPackage) return;
+    const trimmedName = (editingPackage.name || "").trim();
+    if (!trimmedName) {
+      toast.error("Please enter a name for the package.");
+      return;
+    }
+    if (!editingPackage.items || editingPackage.items.length === 0) {
+      toast.error("Please add at least one service item to the package.");
+      return;
+    }
+    const cleanedItems = editingPackage.items.map((it, idx) => ({
+      id: it.id || "item-" + Date.now() + "-" + idx,
+      title: (it.title || "").trim() || `Service Item #${idx + 1}`,
+      description: (it.description || "").trim(),
+      quantity: Number(it.quantity) || 1,
+      rate: Number(it.rate) || 0,
+      amount: (Number(it.quantity) || 1) * (Number(it.rate) || 0),
+    }));
+
+    const finalPackage = {
+      ...editingPackage,
+      name: trimmedName,
+      items: cleanedItems,
+    };
+
+    setPackages((prev) => {
+      const existsIndex = prev.findIndex((p) => p.id === finalPackage.id);
+      if (existsIndex >= 0) {
+        const next = [...prev];
+        next[existsIndex] = finalPackage;
+        return next;
+      }
+      return [finalPackage, ...prev];
+    });
+
+    toast.success(`Package "${finalPackage.name}" saved!`);
+    setEditingPackage(null);
+  };
+
+  const handleDeletePackage = (pkgId, pkgName, e) => {
+    if (e) e.stopPropagation();
+    if (window.confirm(`Are you sure you want to delete the package "${pkgName}"?`)) {
+      setPackages((prev) => prev.filter((p) => p.id !== pkgId));
+      toast.success(`Deleted package: ${pkgName}`);
+      if (editingPackage && editingPackage.id === pkgId) {
+        setEditingPackage(null);
+      }
+    }
+  };
+
+  const handleDuplicatePackage = (pkg, e) => {
+    if (e) e.stopPropagation();
+    const copy = {
+      ...JSON.parse(JSON.stringify(pkg)),
+      id: "pkg-" + Date.now(),
+      name: `${pkg.name} (Copy)`,
+    };
+    setPackages((prev) => [copy, ...prev]);
+    toast.success(`Duplicated "${pkg.name}"`);
+  };
+
+  const handleResetDefaultPackages = () => {
+    if (
+      window.confirm(
+        "Are you sure you want to restore the default packages? Custom packages will be replaced."
+      )
+    ) {
+      setPackages(DEFAULT_PACKAGES);
+      toast.success("Restored default service packages");
+    }
+  };
+
+  const handleQuickSaveCurrentAsPackage = () => {
+    const trimmed = quickSaveName.trim();
+    if (!trimmed) {
+      toast.error("Please enter a package name.");
+      return;
+    }
+    if (!invoice.items || invoice.items.length === 0) {
+      toast.error("No service items to save.");
+      return;
+    }
+    const newPkg = {
+      id: "pkg-" + Date.now(),
+      name: trimmed,
+      items: invoice.items.map((it, idx) => ({
+        id: "item-" + Date.now() + "-" + idx,
+        title: (it.title || "").trim() || `Service #${idx + 1}`,
+        description: (it.description || "").trim(),
+        quantity: Number(it.quantity) || 1,
+        rate: Number(it.rate) || 0,
+        amount: (Number(it.quantity) || 1) * (Number(it.rate) || 0),
+      })),
+    };
+    setPackages((prev) => [newPkg, ...prev]);
+    toast.success(`Saved new package: "${newPkg.name}"`);
+    setIsQuickSaveOpen(false);
+    setQuickSaveName("");
   };
 
   const handleCurrencyChange = (currencyCode) => {
@@ -505,7 +650,7 @@ export default function InvoiceGenerator() {
         setInvoice((prev) => ({ ...prev, invoiceNumber: nextNum }));
         toast.success(`Synchronized serial with backend: ${nextNum}`);
       }
-    } catch (err) {
+    } catch {
       toast.error("Failed to sync serial with backend server");
     } finally {
       setIsSyncing(false);
@@ -517,14 +662,21 @@ export default function InvoiceGenerator() {
     setIsSaving(true);
     const toastId = toast.loading("Saving invoice to JSON database...");
     try {
-      const res = await api.invoices.save(invoice);
+      // Ensure one-time payment structure is clean
+      const payload = {
+        ...invoice,
+        previouslyCollected: 0,
+        amountCollected: invoice.totalAmount,
+        amountLeft: 0,
+      };
+      const res = await api.invoices.save(payload);
       if (res && res.invoice) {
         setInvoice(res.invoice);
         setIsEditingSaved(true);
         loadSavedInvoices();
         toast.success(`Invoice ${res.invoice.invoiceNumber} saved to JSON!`, { id: toastId });
       }
-    } catch (err) {
+    } catch {
       toast.error("Failed to save invoice to backend JSON database", { id: toastId });
     } finally {
       setIsSaving(false);
@@ -533,7 +685,14 @@ export default function InvoiceGenerator() {
 
   // Load a saved invoice for editing or re-downloading
   const handleLoadSavedInvoice = (savedInv) => {
-    setInvoice({ ...savedInv });
+    const sanitized = {
+      ...savedInv,
+      previouslyCollected: 0,
+      amountCollected: savedInv.totalAmount,
+      amountLeft: 0,
+      paymentStatus: "PAID",
+    };
+    setInvoice(sanitized);
     setIsEditingSaved(true);
     setIsHistoryOpen(false);
     toast.success(`Loaded saved invoice ${savedInv.invoiceNumber}`);
@@ -574,11 +733,11 @@ export default function InvoiceGenerator() {
         },
       ],
       subtotal: 1000,
+      taxRate: 0,
+      taxAmount: 0,
       totalAmount: 1000,
-      previouslyCollected: 0,
-      amountCollected: 0,
-      amountLeft: 1000,
-      paymentStatus: "PENDING PAYMENT",
+      paymentMethod: "Bank Wire Transfer",
+      paymentStatus: "PAID",
     };
     setInvoice(blank);
     setIsEditingSaved(false);
@@ -596,7 +755,7 @@ export default function InvoiceGenerator() {
         if (invoice.id === id) {
           setIsEditingSaved(false);
         }
-      } catch (err) {
+      } catch {
         toast.error("Failed to delete invoice");
       }
     }
@@ -639,11 +798,11 @@ export default function InvoiceGenerator() {
           },
         ],
         subtotal: 1000,
+        taxRate: 0,
+        taxAmount: 0,
         totalAmount: 1000,
-        previouslyCollected: 0,
-        amountCollected: 0,
-        amountLeft: 1000,
-        paymentStatus: "PENDING PAYMENT",
+        paymentMethod: "Bank Wire Transfer",
+        paymentStatus: "PAID",
       };
       setInvoice(blank);
       setIsEditingSaved(false);
@@ -662,10 +821,16 @@ export default function InvoiceGenerator() {
     setIsExporting(true);
     const toastId = toast.loading("Saving invoice to JSON & generating crisp PDF...");
 
-    // 0. Auto-save full invoice info to backend JSON database every time download is triggered
+    // Auto-save full invoice info to backend JSON database
     let savedResponse = null;
     try {
-      savedResponse = await api.invoices.save(invoice);
+      const payload = {
+        ...invoice,
+        previouslyCollected: 0,
+        amountCollected: invoice.totalAmount,
+        amountLeft: 0,
+      };
+      savedResponse = await api.invoices.save(payload);
       loadSavedInvoices();
     } catch (saveErr) {
       console.warn("Failed to auto-save invoice JSON to backend:", saveErr);
@@ -676,8 +841,6 @@ export default function InvoiceGenerator() {
       const original = printSheetRef.current;
 
       // 1. Create an isolated off-screen wrapper on document.body
-      // This completely strips away any parent CSS transforms, editor zoom scale (e.g. 0.65),
-      // and container bounds, guaranteeing a 100% unscaled 1:1 render.
       wrapper = document.createElement("div");
       wrapper.id = "pdf-isolated-capture-wrapper";
       wrapper.style.position = "fixed";
@@ -784,43 +947,6 @@ export default function InvoiceGenerator() {
     }
   };
 
-  // Copy WhatsApp Formatted Confirmation Message
-
-
-  const handleCopyWhatsApp = () => {
-    const formattedTotal = Number(invoice.totalAmount || 0).toLocaleString("en-US", {
-      minimumFractionDigits: 2,
-    });
-    const formattedPreviously = Number(invoice.previouslyCollected || 0).toLocaleString("en-US", {
-      minimumFractionDigits: 2,
-    });
-    const formattedCollected = Number(invoice.amountCollected || 0).toLocaleString("en-US", {
-      minimumFractionDigits: 2,
-    });
-    const formattedLeft = Number(invoice.amountLeft || 0).toLocaleString("en-US", {
-      minimumFractionDigits: 2,
-    });
-
-    const msg = `🏛️ *CrossWorld — Official Invoice*
-----------------------------------------
-👤 *Client Name:* ${invoice.clientName || "Valued Client"}
-📄 *Invoice Reference:* ${invoice.invoiceNumber}
-🏢 *Commercial Registry (C.R. No.):* ${invoice.commercialRegistry || "235"} (Unified ID: ${invoice.unifiedRegistryNumber || "112200900000235"})
-📅 *Issue Date:* ${invoice.issueDate}
-💳 *Payment Method:* ${invoice.paymentMethod || "Bank Transfer"}
-
-💰 *Financial Summary:*
-• *Total Agreed Amount:* ${invoice.currencySymbol} ${formattedTotal}
-${Number(invoice.previouslyCollected) > 0 ? `• *Collected Before (Prior Payment):* ${invoice.currencySymbol} ${formattedPreviously}\n` : ""}• *Amount Collected:* ${invoice.currencySymbol} ${formattedCollected} ✅
-• *BALANCE DUE:* *${invoice.currencySymbol} ${formattedLeft}*
-
-${invoice.notes ? `📌 *Note:* ${invoice.notes}\n` : ""}
-Thank you for choosing CrossWorld! ✈️`;
-
-    navigator.clipboard.writeText(msg);
-    toast.success("Formatted WhatsApp summary copied to clipboard!");
-  };
-
   const filteredInvoices = (savedInvoices || []).filter((inv) => {
     if (!historySearch.trim()) return true;
     const q = historySearch.toLowerCase();
@@ -832,18 +958,33 @@ Thank you for choosing CrossWorld! ✈️`;
     );
   });
 
+  const filteredPackages = (packages || []).filter((pkg) => {
+    if (!packageSearch.trim()) return true;
+    const q = packageSearch.toLowerCase();
+    const nameMatch = (pkg.name || "").toLowerCase().includes(q);
+    const itemMatch = (pkg.items || []).some(
+      (it) =>
+        (it.title || "").toLowerCase().includes(q) ||
+        (it.description || "").toLowerCase().includes(q)
+    );
+    return nameMatch || itemMatch;
+  });
+
   return (
     <div className="space-y-6 text-slate-800 text-left" dir="ltr">
       {/* ── TOP ACTION BAR ── */}
       <div className="bg-white border border-slate-200 rounded-lg px-5 py-3.5 flex flex-wrap items-center justify-between gap-4 shadow-2xs print:hidden">
         {/* Title & Badge */}
         <div>
-          <h1 className="text-base font-semibold text-slate-900 tracking-tight">
-            Invoice Generator
-          </h1>
-          <p className="text-xs text-slate-500 mt-0.5">
-            Client billing, collected receipts & balance due statements
-          </p>
+          <div className="flex items-center gap-2.5">
+            <h1 className="text-base font-semibold text-slate-900 tracking-tight">
+              Invoice Generator
+            </h1>
+            <span className="text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider flex items-center gap-1">
+              <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+              One-Time Payment Only
+            </span>
+          </div>
         </div>
 
         {/* Action Toolbar */}
@@ -872,6 +1013,15 @@ Thank you for choosing CrossWorld! ✈️`;
           >
             <Save className="w-3.5 h-3.5 text-slate-500" />
             <span>{isSaving ? "Saving..." : "Save JSON"}</span>
+          </AdminButton>
+
+          <AdminButton
+            variant="outline"
+            onClick={handleLoadSample}
+            title="Load sample high-end agency package"
+          >
+            <RotateCcw className="w-3.5 h-3.5 text-slate-500" />
+            <span>Load Sample</span>
           </AdminButton>
 
           <AdminButton
@@ -929,119 +1079,83 @@ Thank you for choosing CrossWorld! ✈️`;
 
       {/* ── MAIN CONTENT CONTAINER ── */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* ══════════════════════════════════════════
-              LEFT COLUMN: EDITING CONTROL PANEL
-             ══════════════════════════════════════════ */}
-          <div
-            className={`lg:col-span-5 space-y-5 print:hidden ${
-              activeTab === "preview" ? "hidden lg:block" : "block"
-            }`}
-          >
-            {/* Editing Saved Invoice Banner */}
-            {isEditingSaved && (
-              <div className="bg-amber-50/90 border border-amber-200 rounded-xl p-3 flex items-center justify-between text-xs text-amber-900 shadow-xs">
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
-                  <span>
-                    Editing saved record: <strong>{invoice.invoiceNumber}</strong>
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={handleStartNewInvoice}
-                  className="text-[11px] font-bold text-amber-900 bg-amber-200/80 hover:bg-amber-300 px-2.5 py-1 rounded-md transition shadow-2xs"
-                >
-                  + New Invoice
-                </button>
-              </div>
-            )}
-
-            {/* 1. Quick Financial Highlights Box (The Core Request) */}
-            <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
-              <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#032C48] flex items-center gap-1.5">
-                  <DollarSign className="w-4 h-4 text-[#D4AF37]" />
-                  Financial Summary & Payments
-                </span>
-                <span className="text-[10px] bg-slate-100 text-slate-600 font-semibold px-2 py-0.5 rounded">
-                  Live Calculator
+        {/* ══════════════════════════════════════════
+            LEFT COLUMN: EDITING CONTROL PANEL
+           ══════════════════════════════════════════ */}
+        <div
+          className={`lg:col-span-5 space-y-5 print:hidden ${
+            activeTab === "preview" ? "hidden lg:block" : "block"
+          }`}
+        >
+          {/* Editing Saved Invoice Banner */}
+          {isEditingSaved && (
+            <div className="bg-amber-50/90 border border-amber-200 rounded-xl p-3 flex items-center justify-between text-xs text-amber-900 shadow-xs">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
+                <span>
+                  Editing saved record: <strong>{invoice.invoiceNumber}</strong>
                 </span>
               </div>
+              <button
+                type="button"
+                onClick={handleStartNewInvoice}
+                className="text-[11px] font-bold text-amber-900 bg-amber-200/80 hover:bg-amber-300 px-2.5 py-1 rounded-md transition shadow-2xs"
+              >
+                + New Invoice
+              </button>
+            </div>
+          )}
 
-              <div className="space-y-3.5">
-                {/* Total Package Amount */}
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Total Agreed Amount ({invoice.currencySymbol})
-                  </label>
-                  <input
-                    type="number"
-                    min="0"
-                    step="any"
-                    value={invoice.totalAmount}
-                    onChange={(e) => handleTotalChange(e.target.value)}
-                    className="w-full px-3 py-2 bg-white rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 focus:border-slate-500 focus:ring-1 focus:ring-slate-500 outline-none shadow-sm"
-                    placeholder="0.00"
-                  />
-                </div>
+          {/* 1. One-Time Payment Details */}
+          <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-2">
+                <DollarSign className="w-4 h-4 text-slate-400" />
+                One-Time Payment Details
+              </span>
+              <span className="text-[10px] text-slate-500 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded font-medium">
+                Single Settlement
+              </span>
+            </div>
 
-                {/* Collected Before (Prior Payments) */}
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Collected Before (Prior Payments) ({invoice.currencySymbol})
-                  </label>
-                  <input
-                    type="number"
-                    min="0"
-                    step="any"
-                    value={invoice.previouslyCollected ?? 0}
-                    onChange={(e) => handlePrevCollectedChange(e.target.value)}
-                    className="w-full px-3 py-2 bg-white rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 focus:border-slate-500 focus:ring-1 focus:ring-slate-500 outline-none shadow-sm"
-                    placeholder="0.00"
-                  />
-                </div>
+            <div className="space-y-3.5">
+              {/* Total Payment Amount */}
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                  Total Amount ({invoice.currencySymbol})
+                </label>
+                <input
+                  type="number"
+                  min="0"
+                  step="any"
+                  value={invoice.totalAmount === 0 ? "" : invoice.totalAmount}
+                  onFocus={(e) => {
+                    if (Number(invoice.totalAmount) === 0) {
+                      handleTotalChange("");
+                    }
+                    e.target.select();
+                  }}
+                  onBlur={() => {
+                    if (invoice.totalAmount === "") {
+                      handleTotalChange(0);
+                    }
+                  }}
+                  onChange={(e) => handleTotalChange(e.target.value)}
+                  className="w-full px-3 py-2 bg-white rounded-lg border border-slate-200 text-xs font-bold font-mono text-slate-900 placeholder:text-slate-400 focus:border-slate-400 focus:ring-1 focus:ring-slate-400 outline-none transition shadow-2xs"
+                  placeholder="0.00"
+                />
+              </div>
 
-                {/* Amount Collected (Paid to Date) */}
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Amount Collected (Paid) ({invoice.currencySymbol})
-                  </label>
-                  <input
-                    type="number"
-                    min="0"
-                    step="any"
-                    value={invoice.amountCollected}
-                    onChange={(e) => handleCollectedChange(e.target.value)}
-                    className="w-full px-3 py-2 bg-white rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 focus:border-slate-500 focus:ring-1 focus:ring-slate-500 outline-none shadow-sm"
-                    placeholder="0.00"
-                  />
-                </div>
-
-                {/* Balance Due */}
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    BALANCE DUE ({invoice.currencySymbol})
-                  </label>
-                  <input
-                    type="number"
-                    min="0"
-                    step="any"
-                    value={invoice.amountLeft}
-                    onChange={(e) => handleLeftChange(e.target.value)}
-                    className="w-full px-3 py-2 bg-white rounded-xl border border-slate-300 text-sm font-bold text-slate-900 focus:border-slate-500 focus:ring-1 focus:ring-slate-500 outline-none shadow-sm"
-                    placeholder="0.00"
-                  />
-                </div>
-
+              <div className="grid grid-cols-2 gap-3">
                 {/* Currency Selector */}
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                     Currency
                   </label>
                   <select
                     value={invoice.currency}
                     onChange={(e) => handleCurrencyChange(e.target.value)}
-                    className="w-full px-3 py-2 bg-white rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 focus:border-slate-500 focus:ring-1 focus:ring-slate-500 outline-none shadow-sm"
+                    className="w-full px-3 py-2 bg-white rounded-lg border border-slate-200 text-xs font-medium text-slate-800 focus:border-slate-400 focus:ring-1 focus:ring-slate-400 outline-none transition shadow-2xs"
                   >
                     {CURRENCIES.map((c) => (
                       <option key={c.code} value={c.code}>
@@ -1050,477 +1164,598 @@ Thank you for choosing CrossWorld! ✈️`;
                     ))}
                   </select>
                 </div>
+
+                {/* Payment Status (Locked to PAID) */}
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1.5 flex items-center justify-between">
+                    <span>Payment Status</span>
+                    <span className="text-[10px] text-slate-400 font-normal flex items-center gap-1">
+                      <Lock className="w-2.5 h-2.5" /> Locked
+                    </span>
+                  </label>
+                  <div className="w-full px-3 py-2 bg-slate-50/80 rounded-lg border border-slate-200 text-xs font-bold text-slate-800 flex items-center justify-between shadow-2xs select-none">
+                    <span className="flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                      PAID
+                    </span>
+                    <Lock className="w-3.5 h-3.5 text-slate-400" />
+                  </div>
+                </div>
               </div>
             </div>
+          </div>
 
-            {/* 2. Client & Dossier Information */}
-            <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-3.5">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#032C48] flex items-center gap-1.5 pb-2 border-b border-slate-100">
-                <User className="w-4 h-4 text-[#D4AF37]" />
+          {/* 2. Client & Traveler Details */}
+          <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-3.5">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-2">
+                <User className="w-4 h-4 text-slate-400" />
                 Client & Traveler Details
               </span>
+            </div>
 
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                Client Full Name <span className="text-rose-500">*</span>
+              </label>
+              <input
+                type="text"
+                value={invoice.clientName}
+                onChange={(e) =>
+                  setInvoice((prev) => ({ ...prev, clientName: e.target.value }))
+                }
+                className="w-full px-3 py-2 bg-white rounded-lg border border-slate-200 text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:border-slate-400 focus:ring-1 focus:ring-slate-400 outline-none transition shadow-2xs"
+                placeholder="e.g. Mohamed Al-Mansoor"
+              />
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
-                  Client Full Name <span className="text-rose-500">*</span>
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                  Passport / ID No.
                 </label>
                 <input
                   type="text"
-                  value={invoice.clientName}
+                  value={invoice.passportNumber}
                   onChange={(e) =>
-                    setInvoice((prev) => ({ ...prev, clientName: e.target.value }))
+                    setInvoice((prev) => ({ ...prev, passportNumber: e.target.value }))
                   }
-                  className="w-full px-3 py-2 bg-white rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 focus:border-slate-500 focus:ring-1 focus:ring-slate-500 outline-none shadow-sm"
-                  placeholder="e.g. Mohamed Al-Mansoor"
+                  className="w-full px-3 py-2 bg-white rounded-lg border border-slate-200 text-xs font-mono font-medium text-slate-800 placeholder:text-slate-400 focus:border-slate-400 focus:ring-1 focus:ring-slate-400 outline-none transition shadow-2xs"
+                  placeholder="e.g. A12984572"
                 />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-[11px] font-semibold text-slate-600 mb-1">
-                    Passport / ID No.
-                  </label>
-                  <input
-                    type="text"
-                    value={invoice.passportNumber}
-                    onChange={(e) =>
-                      setInvoice((prev) => ({ ...prev, passportNumber: e.target.value }))
-                    }
-                    className="w-full px-3 py-1.5 bg-white rounded-lg border border-slate-300 text-xs font-mono font-medium text-slate-800 focus:border-slate-500 focus:ring-1 focus:ring-slate-500 outline-none shadow-sm"
-                    placeholder="e.g. A12984572"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-[11px] font-semibold text-slate-600 mb-1">
-                    Phone / WhatsApp
-                  </label>
-                  <input
-                    type="text"
-                    value={invoice.clientPhone}
-                    onChange={(e) =>
-                      setInvoice((prev) => ({ ...prev, clientPhone: e.target.value }))
-                    }
-                    className="w-full px-3 py-1.5 bg-white rounded-lg border border-slate-300 text-xs text-slate-800 focus:border-slate-500 focus:ring-1 focus:ring-slate-500 outline-none shadow-sm"
-                    placeholder="+34 600 000 000"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-[11px] font-semibold text-slate-600 mb-1">
-                    Client Email
-                  </label>
-                  <input
-                    type="email"
-                    value={invoice.clientEmail}
-                    onChange={(e) =>
-                      setInvoice((prev) => ({ ...prev, clientEmail: e.target.value }))
-                    }
-                    className="w-full px-3 py-1.5 bg-white rounded-lg border border-slate-300 text-xs text-slate-800 focus:border-slate-500 focus:ring-1 focus:ring-slate-500 outline-none shadow-sm"
-                    placeholder="client@example.com"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-[11px] font-semibold text-slate-600 mb-1">
-                    Country / Residence
-                  </label>
-                  <input
-                    type="text"
-                    value={invoice.clientAddress}
-                    onChange={(e) =>
-                      setInvoice((prev) => ({ ...prev, clientAddress: e.target.value }))
-                    }
-                    className="w-full px-3 py-1.5 bg-white rounded-lg border border-slate-300 text-xs text-slate-800 focus:border-slate-500 focus:ring-1 focus:ring-slate-500 outline-none shadow-sm"
-                    placeholder="e.g. Dubai, UAE"
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* 3. Invoice Metadata & Dates */}
-            <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#032C48] flex items-center gap-1.5 pb-2 border-b border-slate-100">
-                <Calendar className="w-4 h-4 text-[#D4AF37]" />
-                Invoice Details & Payment Method
-              </span>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <div className="flex items-center justify-between mb-1">
-                    <label className="text-[11px] font-semibold text-slate-600 flex items-center gap-1.5">
-                      <span>Invoice Serial</span>
-                      <span className="text-[9px] bg-amber-50 text-amber-700 border border-amber-200/80 px-1 py-0.2 rounded font-bold uppercase tracking-wider flex items-center gap-0.5">
-                        <Lock className="w-2.5 h-2.5" /> Locked
-                      </span>
-                    </label>
-                    <button
-                      type="button"
-                      onClick={handleSyncSerial}
-                      disabled={isSyncing}
-                      title="Sync latest synchronized serial across all admins"
-                      className="text-[10px] text-[#032C48] hover:text-[#0B4D74] hover:underline font-bold flex items-center gap-1"
-                    >
-                      <RotateCcw className={`w-2.5 h-2.5 ${isSyncing ? "animate-spin" : ""}`} />
-                      Sync
-                    </button>
-                  </div>
-                  <input
-                    type="text"
-                    value={invoice.invoiceNumber}
-                    readOnly
-                    disabled
-                    className="w-full px-3 py-1.5 bg-slate-100 text-slate-700 select-none cursor-not-allowed rounded-lg border border-slate-200 text-xs font-mono font-bold outline-none shadow-sm"
-                    title="Invoice serial number is synchronized across all admins and locked from manual editing."
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-[11px] font-semibold text-slate-600 mb-1">
-                    Payment Method
-                  </label>
-                  <select
-                    value={invoice.paymentMethod}
-                    onChange={(e) =>
-                      setInvoice((prev) => ({ ...prev, paymentMethod: e.target.value }))
-                    }
-                    className="w-full px-3 py-1.5 bg-white rounded-lg border border-slate-300 text-xs font-semibold text-slate-800 outline-none focus:border-slate-500 shadow-sm"
-                  >
-                    {PAYMENT_METHODS.map((m) => (
-                      <option key={m} value={m}>
-                        {m}
-                      </option>
-                    ))}
-                  </select>
-                </div>
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-slate-600 mb-1 flex items-center justify-between">
-                  <span>Issue Date</span>
-                  <span className="text-[10px] text-slate-400 font-normal">
-                    (Year change auto-updates serial: e.g. 2026 → 2027)
-                  </span>
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                  Phone / WhatsApp
                 </label>
                 <input
-                  type="date"
-                  value={invoice.issueDate}
-                  onChange={(e) => handleIssueDateChange(e.target.value)}
-                  className="w-full px-3 py-1.5 bg-white rounded-lg border border-slate-300 text-xs text-slate-800 focus:border-slate-500 focus:ring-1 focus:ring-slate-500 outline-none shadow-sm"
+                  type="text"
+                  value={invoice.clientPhone}
+                  onChange={(e) =>
+                    setInvoice((prev) => ({ ...prev, clientPhone: e.target.value }))
+                  }
+                  className="w-full px-3 py-2 bg-white rounded-lg border border-slate-200 text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:border-slate-400 focus:ring-1 focus:ring-slate-400 outline-none transition shadow-2xs"
+                  placeholder="+34 600 000 000"
                 />
               </div>
             </div>
 
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                  Client Email
+                </label>
+                <input
+                  type="email"
+                  value={invoice.clientEmail}
+                  onChange={(e) =>
+                    setInvoice((prev) => ({ ...prev, clientEmail: e.target.value }))
+                  }
+                  className="w-full px-3 py-2 bg-white rounded-lg border border-slate-200 text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:border-slate-400 focus:ring-1 focus:ring-slate-400 outline-none transition shadow-2xs"
+                  placeholder="client@example.com"
+                />
+              </div>
 
-            {/* 4. Service Line Items & Travel Agency Presets */}
-            <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-4">
-              <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
-                  <CreditCard className="w-4 h-4 text-[#D4AF37]" />
-                  Service Line Items
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                  Country / Residence
+                </label>
+                <input
+                  type="text"
+                  value={invoice.clientAddress}
+                  onChange={(e) =>
+                    setInvoice((prev) => ({ ...prev, clientAddress: e.target.value }))
+                  }
+                  className="w-full px-3 py-2 bg-white rounded-lg border border-slate-200 text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:border-slate-400 focus:ring-1 focus:ring-slate-400 outline-none transition shadow-2xs"
+                  placeholder="e.g. Dubai, UAE"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* 3. Invoice Serial & Payment Method */}
+          <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-3.5">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-2">
+                <Calendar className="w-4 h-4 text-slate-400" />
+                Invoice Serial & Payment Method
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <div className="flex items-center justify-between mb-1.5">
+                  <label className="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+                    <span>Invoice Serial</span>
+                    <span className="text-[10px] bg-slate-100 text-slate-500 border border-slate-200 px-1.5 py-0.2 rounded font-medium flex items-center gap-0.5">
+                      <Lock className="w-2.5 h-2.5 text-slate-400" /> Locked
+                    </span>
+                  </label>
+                  <button
+                    type="button"
+                    onClick={handleSyncSerial}
+                    disabled={isSyncing}
+                    title="Sync latest synchronized serial across all admins"
+                    className="text-[11px] text-slate-600 hover:text-slate-900 font-medium flex items-center gap-1 transition"
+                  >
+                    <RotateCcw className={`w-3 h-3 ${isSyncing ? "animate-spin text-slate-800" : "text-slate-400"}`} />
+                    Sync
+                  </button>
+                </div>
+                <input
+                  type="text"
+                  value={invoice.invoiceNumber}
+                  readOnly
+                  disabled
+                  className="w-full px-3 py-2 bg-slate-50 text-black select-none cursor-not-allowed rounded-lg border border-slate-200 text-xs font-mono font-bold outline-none"
+                  title="Invoice serial number is synchronized across all admins and locked from manual editing."
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                  Payment Method
+                </label>
+                <select
+                  value={invoice.paymentMethod}
+                  onChange={(e) =>
+                    setInvoice((prev) => ({ ...prev, paymentMethod: e.target.value }))
+                  }
+                  className="w-full px-3 py-2 bg-white rounded-lg border border-slate-200 text-xs font-medium text-slate-800 focus:border-slate-400 focus:ring-1 focus:ring-slate-400 outline-none transition shadow-2xs"
+                >
+                  {PAYMENT_METHODS.map((m) => (
+                    <option key={m} value={m}>
+                      {m}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 mb-1.5 flex items-center justify-between">
+                <span>Issue Date</span>
+                <span className="text-[10px] text-slate-400 font-normal">
+                  (Year change auto-updates serial)
                 </span>
+              </label>
+              <input
+                type="date"
+                value={invoice.issueDate}
+                onChange={(e) => handleIssueDateChange(e.target.value)}
+                className="w-full px-3 py-2 bg-white rounded-lg border border-slate-200 text-xs font-medium text-slate-800 focus:border-slate-400 focus:ring-1 focus:ring-slate-400 outline-none transition shadow-2xs"
+              />
+            </div>
+          </div>
+
+          {/* 4. Service Line Items & Travel Agency Presets */}
+          <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100 flex-wrap gap-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-2">
+                <CreditCard className="w-4 h-4 text-slate-400" />
+                Service Line Items
+              </span>
+
+              {/* Package Actions: Save Package, Load Package Dropdown, Manage Packages */}
+              <div className="flex items-center gap-2 flex-wrap">
+                {/* Quick Save Current Items as Package */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    const fallbackName = invoice.destination
+                      ? `${invoice.destination} Package`
+                      : "Custom Travel Package";
+                    setQuickSaveName(fallbackName);
+                    setIsQuickSaveOpen(true);
+                  }}
+                  title="Save current invoice items as a reusable package"
+                  className="text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 px-2.5 py-1 rounded-lg transition flex items-center gap-1.5 shadow-2xs"
+                >
+                  <BookmarkPlus className="w-3.5 h-3.5 text-slate-500" />
+                  <span className="hidden sm:inline">Save Package</span>
+                </button>
 
                 {/* Preset Dropdown */}
                 <div className="relative group">
                   <button
                     type="button"
-                    className="text-[11px] font-bold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 px-2.5 py-1 rounded-md transition flex items-center gap-1 shadow-sm"
+                    className="text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 px-2.5 py-1 rounded-lg transition flex items-center gap-1.5 shadow-2xs"
                   >
-                    <span>Load Package Preset</span>
-                    <ChevronDown className="w-3 h-3" />
+                    <Package className="w-3.5 h-3.5 text-slate-500" />
+                    <span>Load Package</span>
+                    <ChevronDown className="w-3 h-3 text-slate-400" />
                   </button>
-                  <div className="absolute right-0 mt-1 w-64 bg-white border border-slate-200 rounded-xl shadow-xl py-1 hidden group-hover:block group-focus-within:block z-30">
-                    {PRESET_PACKAGES.map((pkg, idx) => (
+                  <div className="absolute right-0 mt-1 w-72 bg-white border border-slate-200 rounded-xl shadow-lg py-1.5 hidden group-hover:block group-focus-within:block z-30">
+                    <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 flex items-center justify-between">
+                      <span>Saved Packages ({packages.length})</span>
                       <button
-                        key={idx}
                         type="button"
-                        onClick={() => handleApplyPreset(pkg)}
-                        className="w-full text-left px-3 py-2 text-xs hover:bg-slate-50 text-slate-700 font-medium border-b border-slate-50 last:border-none"
+                        onClick={() => {
+                          setIsPackagesModalOpen(true);
+                          setEditingPackage(null);
+                        }}
+                        className="text-[#032C48] hover:underline font-semibold"
                       >
-                        {pkg.name}
+                        Manage
                       </button>
-                    ))}
+                    </div>
+                    <div className="max-h-60 overflow-y-auto py-1">
+                      {packages.map((pkg) => {
+                        const pkgTotal = (pkg.items || []).reduce(
+                          (sum, it) =>
+                            sum +
+                            (Number(it.amount) ||
+                              (Number(it.quantity) || 1) * (Number(it.rate) || 0)),
+                          0
+                        );
+                        return (
+                          <button
+                            key={pkg.id || pkg.name}
+                            type="button"
+                            onClick={() => handleApplyPreset(pkg)}
+                            className="w-full text-left px-3 py-2 text-xs hover:bg-slate-50 text-slate-700 font-medium border-b border-slate-50 last:border-none flex items-center justify-between gap-2 group/item"
+                          >
+                            <span className="truncate group-hover/item:text-slate-900">
+                              {pkg.name}
+                            </span>
+                            <span className="text-[11px] font-mono font-semibold text-slate-500 shrink-0">
+                              {invoice.currencySymbol || "€"}{pkgTotal.toLocaleString()}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <div className="pt-1.5 mt-1 border-t border-slate-100 px-2 space-y-1">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const fallbackName = invoice.destination
+                            ? `${invoice.destination} Package`
+                            : "Custom Travel Package";
+                          setQuickSaveName(fallbackName);
+                          setIsQuickSaveOpen(true);
+                        }}
+                        className="w-full text-left px-2 py-1.5 text-xs text-slate-700 hover:bg-slate-100 rounded-lg font-medium flex items-center gap-2"
+                      >
+                        <Plus className="w-3.5 h-3.5 text-slate-500" />
+                        <span>Save Current Items as Package</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsPackagesModalOpen(true);
+                          setEditingPackage(null);
+                        }}
+                        className="w-full text-left px-2 py-1.5 text-xs text-[#032C48] hover:bg-slate-100 rounded-lg font-semibold flex items-center gap-2"
+                      >
+                        <Sliders className="w-3.5 h-3.5 text-[#032C48]" />
+                        <span>Manage & Edit Packages...</span>
+                      </button>
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              {/* Items List */}
-              <div className="space-y-3">
-                {invoice.items.map((item, idx) => (
-                  <div
-                    key={item.id || idx}
-                    className="p-3 bg-slate-50/70 rounded-xl border border-slate-200 relative group/item"
-                  >
-                    <div className="flex items-start justify-between gap-2 mb-2">
-                      <input
-                        type="text"
-                        value={item.title}
-                        onChange={(e) => handleItemChange(idx, "title", e.target.value)}
-                        placeholder="Service Title"
-                        className="w-full bg-white px-2.5 py-1 rounded-lg border border-slate-300 text-xs font-bold text-slate-900 outline-none focus:border-slate-500 shadow-sm"
-                      />
-                      {invoice.items.length > 1 && (
-                        <button
-                          type="button"
-                          onClick={() => handleRemoveItem(idx)}
-                          className="p-1 rounded text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition"
-                          title="Remove item"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      )}
-                    </div>
-
-                    <textarea
-                      value={item.description}
-                      onChange={(e) => handleItemChange(idx, "description", e.target.value)}
-                      placeholder="Service scope / description details..."
-                      rows={2}
-                      className="w-full bg-white px-2.5 py-1 rounded-lg border border-slate-300 text-[11px] text-slate-600 outline-none focus:border-slate-500 mb-2 resize-none shadow-sm"
-                    />
-
-                    <div className="grid grid-cols-3 gap-2">
-                      <div>
-                        <span className="text-[10px] text-slate-500 block mb-0.5 font-medium">
-                          Quantity
-                        </span>
-                        <input
-                          type="number"
-                          min="1"
-                          value={item.quantity}
-                          onChange={(e) => handleItemChange(idx, "quantity", e.target.value)}
-                          className="w-full bg-white px-2 py-1 rounded border border-slate-300 text-xs font-semibold text-center outline-none focus:border-slate-500 shadow-sm"
-                        />
-                      </div>
-                      <div>
-                        <span className="text-[10px] text-slate-500 block mb-0.5 font-medium">
-                          Rate ({invoice.currencySymbol})
-                        </span>
-                        <input
-                          type="number"
-                          min="0"
-                          step="any"
-                          value={item.rate}
-                          onChange={(e) => handleItemChange(idx, "rate", e.target.value)}
-                          className="w-full bg-white px-2 py-1 rounded border border-slate-300 text-xs font-semibold text-right outline-none focus:border-slate-500 shadow-sm"
-                        />
-                      </div>
-                      <div>
-                        <span className="text-[10px] text-slate-500 block mb-0.5 font-medium">
-                          Total ({invoice.currencySymbol})
-                        </span>
-                        <div className="w-full bg-slate-100 px-2 py-1 rounded border border-slate-300 text-xs font-bold text-right text-slate-800">
-                          {Number(item.amount || 0).toLocaleString()}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-
+                {/* Direct Manage Button */}
                 <button
                   type="button"
-                  onClick={handleAddItem}
-                  className="w-full py-2 border-2 border-dashed border-slate-300 hover:border-slate-400 rounded-xl text-xs font-bold text-slate-700 flex items-center justify-center gap-1.5 transition hover:bg-slate-50"
+                  onClick={() => {
+                    setIsPackagesModalOpen(true);
+                    setEditingPackage(null);
+                  }}
+                  title="Open Saved Packages Manager"
+                  className="text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 px-2.5 py-1 rounded-lg transition flex items-center gap-1.5 shadow-2xs"
                 >
-                  <Plus className="w-3.5 h-3.5" />
-                  Add Custom Service Item
+                  <Sliders className="w-3 h-3 text-slate-500" />
+                  <span>Manage</span>
                 </button>
               </div>
             </div>
 
-            {/* 5. Client Notes & Terms */}
-            <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-1.5 pb-2 border-b border-slate-100">
-                <Building2 className="w-4 h-4 text-[#D4AF37]" />
-                Notes & Terms
-              </span>
+            {/* Items List */}
+            <div className="space-y-3">
+              {invoice.items.map((item, idx) => (
+                <div
+                  key={item.id || idx}
+                  className="p-3.5 bg-slate-50/70 rounded-lg border border-slate-200 space-y-2.5"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <input
+                      type="text"
+                      value={item.title}
+                      onChange={(e) => handleItemChange(idx, "title", e.target.value)}
+                      placeholder="Service Title"
+                      className="w-full bg-white px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-900 focus:border-slate-400 outline-none transition shadow-2xs"
+                    />
+                    {invoice.items.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => handleRemoveItem(idx)}
+                        className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition"
+                        title="Remove item"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                  </div>
 
-              <div>
-                <label className="block text-[11px] font-semibold text-slate-600 mb-1">
-                  Client Notes / Payment Terms
-                </label>
-                <textarea
-                  value={invoice.notes}
-                  onChange={(e) => setInvoice((prev) => ({ ...prev, notes: e.target.value }))}
-                  rows={2}
-                  className="w-full px-3 py-2 bg-white rounded-lg border border-slate-300 text-xs text-slate-700 outline-none resize-none focus:border-slate-500 shadow-sm"
-                  placeholder="Notes or terms to appear on the invoice..."
-                />
-              </div>
+                  <textarea
+                    value={item.description}
+                    onChange={(e) => handleItemChange(idx, "description", e.target.value)}
+                    placeholder="Service scope / description details..."
+                    rows={2}
+                    className="w-full bg-white px-3 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-600 focus:border-slate-400 outline-none transition resize-none shadow-2xs"
+                  />
+
+                  <div className="grid grid-cols-3 gap-2">
+                    <div>
+                      <span className="text-[11px] text-slate-500 block mb-1 font-medium">
+                        Quantity
+                      </span>
+                      <input
+                        type="number"
+                        min="1"
+                        value={item.quantity}
+                        onChange={(e) => handleItemChange(idx, "quantity", e.target.value)}
+                        className="w-full bg-white px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-center focus:border-slate-400 outline-none shadow-2xs"
+                      />
+                    </div>
+                    <div>
+                      <span className="text-[11px] text-slate-500 block mb-1 font-medium">
+                        Rate ({invoice.currencySymbol})
+                      </span>
+                      <input
+                        type="number"
+                        min="0"
+                        step="any"
+                        value={item.rate}
+                        onChange={(e) => handleItemChange(idx, "rate", e.target.value)}
+                        className="w-full bg-white px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-mono font-medium text-right focus:border-slate-400 outline-none shadow-2xs"
+                      />
+                    </div>
+                    <div>
+                      <span className="text-[11px] text-slate-500 block mb-1 font-medium">
+                        Total ({invoice.currencySymbol})
+                      </span>
+                      <div className="w-full bg-slate-100/80 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-right text-slate-800 font-mono">
+                        {Number(item.amount || 0).toLocaleString()}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+
+              <button
+                type="button"
+                onClick={handleAddItem}
+                className="w-full py-2 border border-dashed border-slate-300 hover:border-slate-400 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 transition hover:bg-slate-50"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                Add Custom Service Item
+              </button>
             </div>
           </div>
 
-          {/* ══════════════════════════════════════════
-              RIGHT COLUMN: LIVE WYSIWYG LUXURY PREVIEW
-             ══════════════════════════════════════════ */}
-          <div
-            className={`lg:col-span-7 flex flex-col items-center justify-start sticky top-20 ${
-              activeTab === "form" ? "hidden lg:flex" : "flex"
-            }`}
-          >
-            {/* Document Toolbar: Zoom controls & Fullscreen */}
-            <div className="w-full flex flex-wrap items-center justify-between gap-2 mb-2 px-3 py-2 bg-white rounded-xl border border-slate-200/90 shadow-sm print:hidden">
+          {/* 5. Client Notes & Terms */}
+          <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-3.5">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-2">
+                <Building2 className="w-4 h-4 text-slate-400" />
+                Notes & Terms
+              </span>
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                Client Notes / Payment Terms
+              </label>
+              <textarea
+                value={invoice.notes}
+                onChange={(e) => setInvoice((prev) => ({ ...prev, notes: e.target.value }))}
+                rows={3}
+                className="w-full px-3 py-2 bg-white rounded-lg border border-slate-200 text-xs text-slate-800 placeholder:text-slate-400 focus:border-slate-400 focus:ring-1 focus:ring-slate-400 outline-none transition resize-none shadow-2xs"
+                placeholder="Notes or terms to appear on the invoice..."
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* ══════════════════════════════════════════
+            RIGHT COLUMN: LIVE WYSIWYG LUXURY PREVIEW
+           ══════════════════════════════════════════ */}
+        <div
+          className={`lg:col-span-7 flex flex-col items-center justify-start sticky top-20 ${
+            activeTab === "form" ? "hidden lg:flex" : "flex"
+          }`}
+        >
+          {/* Document Toolbar: Zoom controls & Fullscreen */}
+          <div className="w-full flex flex-wrap items-center justify-between gap-2 mb-2 px-3 py-2 bg-white rounded-xl border border-slate-200/90 shadow-sm print:hidden">
+            <div className="flex items-center gap-2">
               <span className="text-xs font-bold text-slate-800">
                 Official Invoice Preview
               </span>
-
-              {/* Interactive Zoom Bar */}
-              <div className="flex items-center gap-1">
-                <button
-                  type="button"
-                  onClick={() => setZoom((z) => Math.max(0.4, Number((z - 0.08).toFixed(2))))}
-                  className="p-1 rounded text-slate-600 hover:bg-slate-100 transition"
-                  title="Zoom Out"
-                >
-                  <ZoomOut className="w-3.5 h-3.5" />
-                </button>
-                <span className="text-xs font-mono font-bold text-slate-700 w-11 text-center">
-                  {Math.round(zoom * 100)}%
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setZoom((z) => Math.min(1.3, Number((z + 0.08).toFixed(2))))}
-                  className="p-1 rounded text-slate-600 hover:bg-slate-100 transition"
-                  title="Zoom In"
-                >
-                  <ZoomIn className="w-3.5 h-3.5" />
-                </button>
-
-                <div className="h-4 w-px bg-slate-200 mx-1" />
-
-                <button
-                  type="button"
-                  onClick={() => setZoom(0.65)}
-                  className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase transition ${
-                    zoom === 0.65
-                      ? "bg-[#032C48] text-white"
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                  }`}
-                  title="Fit whole A4 sheet on screen"
-                >
-                  Fit Page
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setZoom(0.85)}
-                  className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase transition ${
-                    zoom === 0.85
-                      ? "bg-[#032C48] text-white"
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                  }`}
-                  title="Fit width of column"
-                >
-                  Fit Width
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setZoom(1.0)}
-                  className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase transition ${
-                    zoom === 1.0
-                      ? "bg-[#032C48] text-white"
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                  }`}
-                  title="Actual 100% size"
-                >
-                  100%
-                </button>
-
-                <div className="h-4 w-px bg-slate-200 mx-1" />
-
-                <button
-                  type="button"
-                  onClick={() => setIsFullscreen(true)}
-                  className="p-1 rounded text-[#032C48] hover:bg-[#032C48]/10 transition"
-                  title="Expand to Fullscreen"
-                >
-                  <Maximize2 className="w-3.5 h-3.5" />
-                </button>
-              </div>
+              <span className="text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded font-semibold border border-emerald-200">
+                One-Time Payment
+              </span>
             </div>
 
-            {/* Document Canvas Stage: Centers document & adapts to scaled bounds */}
-            <div className="w-full bg-slate-300/40 p-4 sm:p-6 rounded-2xl border border-slate-300/70 shadow-inner flex justify-center items-start overflow-auto max-h-[calc(100vh-140px)]">
-              <div
-                className="transition-all duration-150 flex-shrink-0 relative shadow-xl rounded-sm"
-                style={{
-                  width: `${A4_WIDTH_PX * zoom}px`,
-                  height: `${A4_HEIGHT_PX * zoom}px`,
-                }}
+            {/* Interactive Zoom Bar */}
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() => setZoom((z) => Math.max(0.4, Number((z - 0.08).toFixed(2))))}
+                className="p-1 rounded text-slate-600 hover:bg-slate-100 transition"
+                title="Zoom Out"
               >
-                <div
-                  style={{
-                    transform: `scale(${zoom})`,
-                    transformOrigin: "top left",
-                    width: `${A4_WIDTH_PX}px`,
-                    minHeight: `${A4_HEIGHT_PX}px`,
-                  }}
-                  className="absolute top-0 left-0"
-                >
-                  <LuxuryInvoiceSheet invoice={invoice} printRef={printSheetRef} />
-                </div>
+                <ZoomOut className="w-3.5 h-3.5" />
+              </button>
+              <span className="text-xs font-mono font-bold text-slate-700 w-11 text-center">
+                {Math.round(zoom * 100)}%
+              </span>
+              <button
+                type="button"
+                onClick={() => setZoom((z) => Math.min(1.3, Number((z + 0.08).toFixed(2))))}
+                className="p-1 rounded text-slate-600 hover:bg-slate-100 transition"
+                title="Zoom In"
+              >
+                <ZoomIn className="w-3.5 h-3.5" />
+              </button>
+
+              <div className="h-4 w-px bg-slate-200 mx-1" />
+
+              <button
+                type="button"
+                onClick={() => setZoom(0.65)}
+                className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase transition ${
+                  zoom === 0.65
+                    ? "bg-[#032C48] text-white"
+                    : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                }`}
+                title="Fit whole A4 sheet on screen"
+              >
+                Fit Page
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setZoom(0.85)}
+                className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase transition ${
+                  zoom === 0.85
+                    ? "bg-[#032C48] text-white"
+                    : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                }`}
+                title="Fit width of column"
+              >
+                Fit Width
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setZoom(1.0)}
+                className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase transition ${
+                  zoom === 1.0
+                    ? "bg-[#032C48] text-white"
+                    : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                }`}
+                title="Actual 100% size"
+              >
+                100%
+              </button>
+
+              <div className="h-4 w-px bg-slate-200 mx-1" />
+
+              <button
+                type="button"
+                onClick={() => setIsFullscreen(true)}
+                className="p-1 rounded text-[#032C48] hover:bg-[#032C48]/10 transition"
+                title="Expand to Fullscreen"
+              >
+                <Maximize2 className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+
+          {/* Document Canvas Stage */}
+          <div className="w-full bg-slate-300/40 p-4 sm:p-6 rounded-2xl border border-slate-300/70 shadow-inner flex justify-center items-start overflow-auto max-h-[calc(100vh-140px)]">
+            <div
+              className="transition-all duration-150 flex-shrink-0 relative shadow-xl rounded-sm"
+              style={{
+                width: `${A4_WIDTH_PX * zoom}px`,
+                height: `${A4_HEIGHT_PX * zoom}px`,
+              }}
+            >
+              <div
+                style={{
+                  transform: `scale(${zoom})`,
+                  transformOrigin: "top left",
+                  width: `${A4_WIDTH_PX}px`,
+                  minHeight: `${A4_HEIGHT_PX}px`,
+                }}
+                className="absolute top-0 left-0"
+              >
+                <LuxuryInvoiceSheet invoice={invoice} printRef={printSheetRef} />
               </div>
             </div>
           </div>
         </div>
+      </div>
 
       {/* ── FULLSCREEN PREVIEW MODAL ── */}
-      {isFullscreen && (
-        <div className="fixed inset-0 z-50 bg-[#032C48]/85 backdrop-blur-md flex flex-col p-4 sm:p-6 animate-in fade-in duration-200 print:hidden">
-          <div className="flex justify-between items-center mb-3 text-white max-w-5xl mx-auto w-full">
-            <div className="flex items-center gap-2">
-              <span className="font-bold text-sm">Official Invoice Preview</span>
+      {isFullscreen &&
+        createPortal(
+          <div className="fixed inset-0 top-0 left-0 w-screen h-screen z-[9999] bg-[#032C48]/90 backdrop-blur-md flex flex-col p-4 sm:p-6 animate-in fade-in duration-200 print:hidden">
+            <div className="flex justify-between items-center mb-3 text-white max-w-5xl mx-auto w-full">
+              <div className="flex items-center gap-2">
+                <span className="font-bold text-sm">Official Invoice Preview (One-Time Payment)</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handlePrint}
+                  className="px-3 py-1 bg-white/10 hover:bg-white/20 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 transition"
+                >
+                  <Printer className="w-3.5 h-3.5" />
+                  Print
+                </button>
+                <button
+                  type="button"
+                  onClick={handleDownloadPDF}
+                  className="px-3 py-1 bg-[#D4AF37] hover:bg-[#C5A880] text-[#032C48] rounded-lg text-xs font-bold flex items-center gap-1.5 transition"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  Download PDF
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsFullscreen(false)}
+                  className="p-1.5 bg-white/10 hover:bg-white/20 text-white rounded-lg transition"
+                  title="Close Fullscreen"
+                >
+                  <Minimize2 className="w-4 h-4" />
+                </button>
+              </div>
             </div>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={handlePrint}
-                className="px-3 py-1 bg-white/10 hover:bg-white/20 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 transition"
-              >
-                <Printer className="w-3.5 h-3.5" />
-                Print
-              </button>
-              <button
-                type="button"
-                onClick={handleDownloadPDF}
-                className="px-3 py-1 bg-[#D4AF37] hover:bg-[#C5A880] text-[#032C48] rounded-lg text-xs font-bold flex items-center gap-1.5 transition"
-              >
-                <Download className="w-3.5 h-3.5" />
-                Download PDF
-              </button>
-              <button
-                type="button"
-                onClick={() => setIsFullscreen(false)}
-                className="p-1.5 bg-white/10 hover:bg-white/20 text-white rounded-lg transition"
-                title="Close Fullscreen"
-              >
-                <Minimize2 className="w-4 h-4" />
-              </button>
+            <div className="flex-1 overflow-auto flex justify-center items-start py-4">
+              <div className="shadow-2xl">
+                <LuxuryInvoiceSheet invoice={invoice} />
+              </div>
             </div>
-          </div>
-          <div className="flex-1 overflow-auto flex justify-center items-start py-4">
-            <div className="shadow-2xl">
-              <LuxuryInvoiceSheet invoice={invoice} />
-            </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
 
       {/* ── SAVED INVOICES (JSON ARCHIVE) MODAL ── */}
-
-      {isHistoryOpen && (
-        <div
-          className="fixed inset-0 z-50 overflow-hidden flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 print:hidden animate-in fade-in duration-150"
-          onClick={() => setIsHistoryOpen(false)}
-        >
+      {isHistoryOpen &&
+        createPortal(
           <div
-            className="bg-white w-full max-w-3xl rounded-2xl shadow-2xl border border-slate-200 flex flex-col max-h-[85vh] overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 top-0 left-0 w-screen h-screen z-[9999] overflow-hidden flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 print:hidden animate-in fade-in duration-150"
+            onClick={() => setIsHistoryOpen(false)}
           >
-            {/* Header */}
+            <div
+              className="bg-white w-full max-w-3xl rounded-2xl shadow-2xl border border-slate-200 flex flex-col max-h-[85vh] overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Header */}
             <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/80">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-xl bg-[#032C48] text-white flex items-center justify-center shadow-xs">
@@ -1534,7 +1769,7 @@ Thank you for choosing CrossWorld! ✈️`;
                     </span>
                   </h3>
                   <p className="text-xs text-slate-500">
-                    Invoices are saved in JSON upon download or manual save for editing and re-downloading.
+                    One-time payment invoices saved upon download or manual save.
                   </p>
                 </div>
               </div>
@@ -1602,14 +1837,12 @@ Thank you for choosing CrossWorld! ✈️`;
                         </span>
                         <span
                           className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider ${
-                            inv.paymentStatus === "PAID IN FULL"
+                            (inv.paymentStatus || "").includes("PAID")
                               ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                              : inv.paymentStatus === "PARTIALLY PAID"
-                              ? "bg-amber-50 text-amber-700 border border-amber-200"
-                              : "bg-slate-100 text-slate-600 border border-slate-200"
+                              : "bg-amber-50 text-amber-700 border border-amber-200"
                           }`}
                         >
-                          {inv.paymentStatus || "PENDING"}
+                          {inv.paymentStatus || "PAID IN FULL"}
                         </span>
                         <span className="text-[11px] text-slate-400 flex items-center gap-1">
                           <Calendar className="w-3 h-3 text-slate-300" />
@@ -1628,13 +1861,11 @@ Thank you for choosing CrossWorld! ✈️`;
                           </span>
                         )}
                         <span>
-                          Total: <strong className="text-slate-800">{inv.currencySymbol || "€"}{Number(inv.totalAmount || 0).toLocaleString()}</strong>
+                          Total Paid: <strong className="text-slate-800 font-mono">{inv.currencySymbol || "€"}{Number(inv.totalAmount || 0).toLocaleString()}</strong>
                         </span>
-                        {Number(inv.amountLeft) > 0 && (
-                          <span className="text-rose-600 font-semibold">
-                            Balance Due: {inv.currencySymbol || "€"}{Number(inv.amountLeft).toLocaleString()}
-                          </span>
-                        )}
+                        <span className="text-emerald-700 text-[11px] font-medium">
+                          • One-Time Settlement
+                        </span>
                       </div>
                     </div>
 
@@ -1676,11 +1907,468 @@ Thank you for choosing CrossWorld! ✈️`;
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
-      {/* ── CSS PRINT & TYPOGRAPHY ISOLATION ── */}
+      {/* ── SAVED PACKAGES MANAGER MODAL (MINIMAL & CLEAN) ── */}
+      {isPackagesModalOpen &&
+        createPortal(
+          <div
+            className="fixed inset-0 top-0 left-0 w-screen h-screen z-[9999] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 overflow-y-auto animate-in fade-in duration-150"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setIsPackagesModalOpen(false);
+            }}
+          >
+            <div
+              className="bg-white rounded-xl border border-slate-200 shadow-xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* ── MODE 1: EDITING / CREATING PACKAGE ── */}
+            {editingPackage ? (
+              <>
+                {/* Header */}
+                <div className="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-white">
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setEditingPackage(null)}
+                      className="p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition mr-0.5"
+                      title="Back to package list"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800">
+                      {packages.some((p) => p.id === editingPackage.id)
+                        ? "Edit Package"
+                        : "New Package"}
+                    </h3>
+                  </div>
 
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setEditingPackage(null)}
+                      className="px-2.5 py-1 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleSavePackage}
+                      className="px-3.5 py-1.5 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition shadow-2xs flex items-center gap-1.5"
+                    >
+                      <Save className="w-3.5 h-3.5" />
+                      <span>Save Package</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Form Body */}
+                <div className="flex-1 overflow-y-auto p-5 space-y-4 bg-white">
+                  {/* Package Name */}
+                  <div>
+                    <label className="text-xs font-semibold text-slate-700 block mb-1">
+                      Package Name <span className="text-rose-500">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      value={editingPackage.name}
+                      onChange={(e) =>
+                        setEditingPackage((prev) => ({ ...prev, name: e.target.value }))
+                      }
+                      placeholder="e.g. Schengen Visa & Flight Verification Dossier"
+                      className="w-full px-3 py-2 bg-white rounded-lg border border-slate-200 text-xs font-semibold text-slate-900 focus:border-slate-400 focus:ring-1 focus:ring-slate-400 outline-none transition shadow-2xs"
+                    />
+                  </div>
+
+                  {/* Service Items */}
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between pt-1">
+                      <span className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+                        <CreditCard className="w-3.5 h-3.5 text-slate-400" />
+                        Service Items ({editingPackage.items.length})
+                      </span>
+                      <span className="text-xs font-mono font-bold text-slate-800">
+                        Total: {invoice.currencySymbol || "€"}
+                        {editingPackage.items
+                          .reduce((sum, it) => sum + (Number(it.amount) || 0), 0)
+                          .toLocaleString()}
+                      </span>
+                    </div>
+
+                    {editingPackage.items.map((item, idx) => (
+                      <div
+                        key={item.id || idx}
+                        className="p-3 bg-slate-50/70 rounded-lg border border-slate-200 space-y-2.5"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <input
+                            type="text"
+                            value={item.title}
+                            onChange={(e) => handlePackageItemChange(idx, "title", e.target.value)}
+                            placeholder="Service Title"
+                            className="w-full px-2.5 py-1.5 bg-white rounded-md border border-slate-200 text-xs font-semibold text-slate-900 focus:border-slate-400 outline-none transition shadow-2xs"
+                          />
+                          {editingPackage.items.length > 1 && (
+                            <button
+                              type="button"
+                              onClick={() => handlePackageRemoveItem(idx)}
+                              className="p-1 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition"
+                              title="Remove service"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          )}
+                        </div>
+
+                        <textarea
+                          value={item.description}
+                          onChange={(e) => handlePackageItemChange(idx, "description", e.target.value)}
+                          placeholder="Description details..."
+                          rows={2}
+                          className="w-full px-2.5 py-1.5 bg-white rounded-md border border-slate-200 text-xs text-slate-600 focus:border-slate-400 outline-none transition resize-none shadow-2xs"
+                        />
+
+                        <div className="grid grid-cols-3 gap-2">
+                          <div>
+                            <span className="text-[10px] text-slate-500 block mb-0.5">Quantity</span>
+                            <input
+                              type="number"
+                              min="1"
+                              value={item.quantity}
+                              onChange={(e) => handlePackageItemChange(idx, "quantity", e.target.value)}
+                              className="w-full px-2 py-1 bg-white rounded-md border border-slate-200 text-xs font-mono text-slate-800 focus:border-slate-400 outline-none transition shadow-2xs"
+                            />
+                          </div>
+                          <div>
+                            <span className="text-[10px] text-slate-500 block mb-0.5">Rate ({invoice.currencySymbol || "€"})</span>
+                            <input
+                              type="number"
+                              min="0"
+                              value={item.rate}
+                              onChange={(e) => handlePackageItemChange(idx, "rate", e.target.value)}
+                              className="w-full px-2 py-1 bg-white rounded-md border border-slate-200 text-xs font-mono text-slate-800 focus:border-slate-400 outline-none transition shadow-2xs"
+                            />
+                          </div>
+                          <div>
+                            <span className="text-[10px] text-slate-500 block mb-0.5">Line Total</span>
+                            <div className="w-full px-2 py-1 bg-slate-100 rounded-md border border-slate-200 text-xs font-mono font-bold text-slate-800">
+                              {invoice.currencySymbol || "€"}{(Number(item.amount) || 0).toLocaleString()}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+
+                    <button
+                      type="button"
+                      onClick={handlePackageAddItem}
+                      className="w-full py-2 border border-dashed border-slate-300 hover:border-slate-400 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 transition hover:bg-slate-50"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                      Add Service Item
+                    </button>
+                  </div>
+                </div>
+
+                {/* Footer */}
+                <div className="px-5 py-3 border-t border-slate-100 bg-white flex items-center justify-between">
+                  <span className="text-xs text-slate-500">
+                    Total:{" "}
+                    <strong className="text-slate-900 font-mono font-bold">
+                      {invoice.currencySymbol || "€"}
+                      {editingPackage.items
+                        .reduce((sum, it) => sum + (Number(it.amount) || 0), 0)
+                        .toLocaleString()}
+                    </strong>
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setEditingPackage(null)}
+                      className="px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-lg transition"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleSavePackage}
+                      className="px-4 py-1.5 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition shadow-2xs flex items-center gap-1.5"
+                    >
+                      <Save className="w-3.5 h-3.5" />
+                      <span>Save Package</span>
+                    </button>
+                  </div>
+                </div>
+              </>
+            ) : (
+              /* ── MODE 2: PACKAGE LIST ── */
+              <>
+                {/* Header */}
+                <div className="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-white">
+                  <div className="flex items-center gap-2">
+                    <CreditCard className="w-4 h-4 text-slate-400" />
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800">
+                      Saved Service Packages
+                    </h3>
+                    <span className="text-[10px] font-mono font-semibold text-slate-500 bg-slate-100 px-1.5 py-0.2 rounded-full border border-slate-200">
+                      {packages.length}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handleResetDefaultPackages}
+                      title="Restore default packages"
+                      className="text-xs text-slate-400 hover:text-slate-700 px-2 py-1 rounded transition"
+                    >
+                      Reset Defaults
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleStartCreatePackage}
+                      className="px-3 py-1 text-xs font-medium text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition shadow-2xs flex items-center gap-1"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                      <span>New Package</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setIsPackagesModalOpen(false)}
+                      className="p-1 text-slate-400 hover:text-slate-600 rounded transition ml-1"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Search Bar */}
+                <div className="px-5 py-2 border-b border-slate-100 bg-white">
+                  <div className="relative">
+                    <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="text"
+                      placeholder="Search packages by title or item..."
+                      value={packageSearch}
+                      onChange={(e) => setPackageSearch(e.target.value)}
+                      className="w-full pl-8 pr-7 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-800 focus:bg-white focus:border-slate-400 outline-none transition shadow-2xs"
+                    />
+                    {packageSearch && (
+                      <button
+                        type="button"
+                        onClick={() => setPackageSearch("")}
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5"
+                      >
+                        <X className="w-3 h-3" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                {/* Package List */}
+                <div className="flex-1 overflow-y-auto p-4 space-y-2.5 bg-slate-50/40">
+                  {filteredPackages.length === 0 ? (
+                    <div className="py-10 text-center text-slate-400">
+                      <Package className="w-8 h-8 mx-auto mb-2 text-slate-300" />
+                      <p className="text-xs font-semibold text-slate-600">
+                        {packageSearch ? "No matching packages found" : "No saved packages yet"}
+                      </p>
+                      <div className="mt-3 flex items-center justify-center gap-2">
+                        <button
+                          type="button"
+                          onClick={handleStartCreatePackage}
+                          className="px-3 py-1.5 text-xs font-medium text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition shadow-2xs"
+                        >
+                          + Create Package
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    filteredPackages.map((pkg) => {
+                      const pkgTotal = (pkg.items || []).reduce(
+                        (sum, it) =>
+                          sum +
+                          (Number(it.amount) ||
+                            (Number(it.quantity) || 1) * (Number(it.rate) || 0)),
+                        0
+                      );
+                      return (
+                        <div
+                          key={pkg.id || pkg.name}
+                          className="bg-white border border-slate-200 rounded-xl p-3.5 hover:border-slate-300 transition shadow-2xs space-y-2"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="min-w-0 flex-1">
+                              <h4 className="text-xs font-semibold text-slate-900 truncate">
+                                {pkg.name}
+                              </h4>
+                              <div className="flex items-center gap-2 text-[11px] text-slate-400 mt-0.5">
+                                <span>{pkg.items?.length || 0} items</span>
+                                <span>•</span>
+                                <span className="font-mono font-bold text-slate-800">
+                                  {invoice.currencySymbol || "€"}{pkgTotal.toLocaleString()}
+                                </span>
+                              </div>
+                            </div>
+
+                            <div className="flex items-center gap-1 shrink-0">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  handleApplyPreset(pkg);
+                                  setIsPackagesModalOpen(false);
+                                }}
+                                className="px-2.5 py-1 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium rounded-lg transition shadow-2xs"
+                              >
+                                Apply
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleStartEditPackage(pkg)}
+                                title="Edit package"
+                                className="p-1 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-md transition"
+                              >
+                                <Edit2 className="w-3.5 h-3.5" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={(e) => handleDuplicatePackage(pkg, e)}
+                                title="Duplicate package"
+                                className="p-1 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-md transition"
+                              >
+                                <Copy className="w-3.5 h-3.5" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={(e) => handleDeletePackage(pkg.id, pkg.name, e)}
+                                title="Delete package"
+                                className="p-1 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-md transition"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          </div>
+
+                          {/* Compact preview of items in the package */}
+                          <div className="pt-1.5 border-t border-slate-100 space-y-1">
+                            {(pkg.items || []).map((it, itIdx) => (
+                              <div
+                                key={it.id || itIdx}
+                                className="flex items-center justify-between text-[11px] text-slate-600"
+                              >
+                                <span className="truncate pr-2 font-medium">
+                                  {it.title || "Service item"}
+                                </span>
+                                <span className="font-mono text-slate-400 shrink-0">
+                                  {it.quantity} × {invoice.currencySymbol || "€"}{Number(it.rate || 0).toLocaleString()}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      );
+                    })
+                  )}
+                </div>
+
+                {/* Footer */}
+                <div className="px-5 py-2.5 border-t border-slate-100 bg-white flex items-center justify-between text-xs text-slate-400">
+                  <span className="text-[11px]">Saved packages stored in browser session</span>
+                  <button
+                    type="button"
+                    onClick={() => setIsPackagesModalOpen(false)}
+                    className="text-xs font-medium text-slate-700 hover:text-slate-900 px-2.5 py-1 rounded-md transition hover:bg-slate-100"
+                  >
+                    Close
+                  </button>
+                </div>
+              </>
+            )}
+          </div>
+        </div>,
+        document.body
+      )}
+
+      {/* ── QUICK SAVE CURRENT SERVICES AS PACKAGE MODAL (MINIMAL & CLEAN) ── */}
+      {isQuickSaveOpen &&
+        createPortal(
+          <div
+            className="fixed inset-0 top-0 left-0 w-screen h-screen z-[9999] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-150"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setIsQuickSaveOpen(false);
+            }}
+          >
+            <div
+              className="bg-white rounded-xl border border-slate-200 shadow-xl w-full max-w-sm overflow-hidden animate-in fade-in zoom-in-95 duration-150"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-800">
+                  Save as Package
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setIsQuickSaveOpen(false)}
+                  className="text-slate-400 hover:text-slate-600 p-0.5 rounded"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="p-4 space-y-3">
+                <div>
+                  <label className="text-xs font-semibold text-slate-700 block mb-1">
+                    Package Name
+                  </label>
+                  <input
+                    type="text"
+                    value={quickSaveName}
+                    onChange={(e) => setQuickSaveName(e.target.value)}
+                    placeholder="e.g. Spain Digital Nomad Visa Package"
+                    autoFocus
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        e.preventDefault();
+                        handleQuickSaveCurrentAsPackage();
+                      }
+                    }}
+                    className="w-full px-3 py-2 bg-white rounded-lg border border-slate-200 text-xs font-semibold text-slate-900 focus:border-slate-400 focus:ring-1 focus:ring-slate-400 outline-none transition shadow-2xs"
+                  />
+                </div>
+
+                <div className="flex items-center justify-between text-xs text-slate-500 bg-slate-50 px-3 py-2 rounded-lg border border-slate-200">
+                  <span>{invoice.items.length} service items</span>
+                  <span className="font-mono font-bold text-slate-800">
+                    {invoice.currencySymbol || "€"}{Number(invoice.subtotal || 0).toLocaleString()}
+                  </span>
+                </div>
+              </div>
+
+              <div className="px-4 py-2.5 border-t border-slate-100 bg-slate-50/50 flex items-center justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => setIsQuickSaveOpen(false)}
+                  className="text-xs font-medium text-slate-600 hover:text-slate-900 px-3 py-1.5 rounded-lg transition"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  onClick={handleQuickSaveCurrentAsPackage}
+                  className="px-3.5 py-1.5 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition shadow-2xs flex items-center gap-1.5"
+                >
+                  <Save className="w-3.5 h-3.5" />
+                  <span>Save Package</span>
+                </button>
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
+
+      {/* ── CSS PRINT & TYPOGRAPHY ISOLATION ── */}
       <style>{`
         #luxury-invoice-document,
         #luxury-invoice-document *,
@@ -1694,50 +2382,6 @@ Thank you for choosing CrossWorld! ✈️`;
         #luxury-invoice-document .font-mono,
         #luxury-invoice-document-clone .font-mono {
           font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
-        }
-        #luxury-invoice-document .client-meta-row,
-        #luxury-invoice-document-clone .client-meta-row {
-          display: flex !important;
-          flex-direction: row !important;
-          align-items: center !important;
-          flex-wrap: nowrap !important;
-          white-space: nowrap !important;
-          gap: 6px !important;
-          line-height: 1.2 !important;
-        }
-        #luxury-invoice-document .client-meta-row svg,
-        #luxury-invoice-document-clone .client-meta-row svg {
-          width: 13px !important;
-          height: 13px !important;
-          min-width: 13px !important;
-          min-height: 13px !important;
-          display: inline-block !important;
-          vertical-align: middle !important;
-          flex-shrink: 0 !important;
-        }
-        #luxury-invoice-document .client-meta-row span,
-        #luxury-invoice-document-clone .client-meta-row span {
-          display: inline-block !important;
-          vertical-align: middle !important;
-          line-height: 1.2 !important;
-          white-space: nowrap !important;
-        }
-        #luxury-invoice-document .payment-method-badge,
-        #luxury-invoice-document-clone .payment-method-badge {
-          display: inline-block !important;
-          height: 24px !important;
-          line-height: 22px !important;
-          padding: 0 10px !important;
-          box-sizing: border-box !important;
-          text-align: center !important;
-          vertical-align: middle !important;
-          white-space: nowrap !important;
-        }
-        #luxury-invoice-document .payment-method-badge span,
-        #luxury-invoice-document-clone .payment-method-badge span {
-          display: inline-block !important;
-          line-height: 22px !important;
-          vertical-align: middle !important;
         }
         @media print {
           body * {

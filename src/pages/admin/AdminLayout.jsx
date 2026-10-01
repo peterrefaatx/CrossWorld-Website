@@ -11,9 +11,7 @@ export default function AdminLayout() {
   const { user, logout } = useAuth();
   const { i18n } = useTranslation();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [isCollapsed, setIsCollapsed] = useState(
-    () => localStorage.getItem("adminSidebarCollapsed") === "true"
-  );
+  const [isCollapsed, setIsCollapsed] = useState(true);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -21,13 +19,10 @@ export default function AdminLayout() {
     i18n.changeLanguage("en");
   }, [i18n]);
 
-  useEffect(() => {
-    localStorage.setItem("adminSidebarCollapsed", isCollapsed.toString());
-  }, [isCollapsed]);
-
-  // Close mobile drawer on route change
+  // Close sidebar and mobile drawer on route change
   useEffect(() => {
     setMobileOpen(false);
+    setIsCollapsed(true);
   }, [location.pathname]);
 
   // Maintain browser tab title
@@ -50,7 +45,9 @@ export default function AdminLayout() {
       {/* ── Sidebar ── */}
       <AdminSidebar
         isCollapsed={isCollapsed}
-        onToggleCollapse={() => setIsCollapsed(!isCollapsed)}
+        onToggleCollapse={() => setIsCollapsed((prev) => !prev)}
+        onOpen={() => setIsCollapsed(false)}
+        onClose={() => setIsCollapsed(true)}
         mobileOpen={mobileOpen}
         onCloseMobile={() => setMobileOpen(false)}
         user={user}
@@ -59,14 +56,17 @@ export default function AdminLayout() {
 
       {/* ── Main Layout Wrapper ── */}
       <SEO fallbackTitle="CrossWorld | Admin Panel" noindex={true} />
-      <div
-        className={`min-h-screen flex flex-col transition-all duration-200 ease-out ${
-          isCollapsed ? "lg:ml-14" : "lg:ml-60"
-        }`}
-      >
+      <div className="min-h-screen flex flex-col transition-all duration-200 ease-out lg:ml-14">
         {/* Topbar */}
         <AdminTopbar
           onOpenMobile={() => setMobileOpen(true)}
+          onToggleSidebar={() => {
+            if (window.innerWidth < 1024) {
+              setMobileOpen((prev) => !prev);
+            } else {
+              setIsCollapsed((prev) => !prev);
+            }
+          }}
           user={user}
           onLogout={logout}
         />
