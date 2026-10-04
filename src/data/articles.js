@@ -335,8 +335,8 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
 
 المصادر والمراجع الرسمية المعتمدة:
 • [الجريدة الرسمية للدولة (BOE) - قانون الشركات الناشئة رقم 28/2022 المنظم لإقامة العمل عن بعد](https://www.boe.es/eli/es/l/2022/12/21/28)
-• [وزارة الإدماج والضمان الاجتماعي والهجرة - بوابة ترحال العمل الدولي (Teletrabajadores)](https://www.inclusion.gob.es/web/migraciones/teletrabajadores-de-caracter-internacional)
-• [وحدة الشركات الكبرى والقطاعات الاستراتيجية الإسبانية (UGE-CE)](https://www.inclusion.gob.es/web/migraciones/unidad-de-grandes-empresas)`,
+• [وزارة الإدماج والضمان الاجتماعي والهجرة - بوابة ترحال العمل الدولي (Teletrabajadores)](https://www.inclusion.gob.es/es/web/migraciones)
+• [وحدة الشركات الكبرى والقطاعات الاستراتيجية الإسبانية (UGE-CE)](https://sede.administracionespublicas.gob.es/procedimientos/index/categoria/35)`,
     slug: "digital-nomad-visa-spain-requirements-2026",
     faqs: [
       {
@@ -418,9 +418,9 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
 ---
 
 المصادر والمراجع الرسمية المعتمدة:
-• [وكالة الضرائب الإسبانية (Agencia Tributaria) - النظام الخاص للعمال المنتقلين المادة 93 LIRPF](https://sede.agenciatributaria.gob.es/Sede/irpf/regimen-especial-trabajadores-desplazados.html)
+• [وكالة الضرائب الإسبانية (Agencia Tributaria) - النظام الخاص للعمال المنتقلين المادة 93 LIRPF](https://sede.agenciatributaria.gob.es/Sede/procedimientoini/G602.shtml)
 • [الجريدة الرسمية للدولة (BOE) - نص قانون ضريبة الدخل على الأفراد (Ley del IRPF 35/2006)](https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764)
-• [وزارة المالية الإسبانية - قائمة اتفاقيات منع الازدواج الضريبي الدولية المعتمدة](https://www.hacienda.gob.es/es-ES/Areas%20Tematicas/Fiscalidad%20Internacional/Convenios%20Bilaterales/Paginas/Convenios.aspx)`,
+• [وزارة المالية الإسبانية - قائمة اتفاقيات منع الازدواج الضريبي الدولية المعتمدة](https://sede.agenciatributaria.gob.es/Sede/no-residentes.html)`,
     slug: "beckham-law-digital-nomad-spain-taxes-2026",
     faqs: [
       {
@@ -511,7 +511,7 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
 
 المصادر والمراجع الرسمية المعتمدة:
 • [وزارة الإدماج والضمان الاجتماعي والهجرة - البوابة الإلكترونية لوحدة الشركات الكبرى UGE-CE](https://sede.administracionespublicas.gob.es/procedimientos/index/categoria/35)
-• [وزارة الشؤون الخارجية والاتحاد الأوروبي والتعاون (MAEC) - تأشيرة العمل عن بعد القنصلية](https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Visados-Nacionales.aspx)
+• [وزارة الشؤون الخارجية والاتحاد الأوروبي والتعاون (MAEC) - تأشيرة العمل عن بعد القنصلية](https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/index.aspx)
 • [الجريدة الرسمية للدولة (BOE) - قانون الإجراءات الإدارية المشتركة 39/2015 والبت الإيجابي](https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565)`,
     slug: "digital-nomad-spain-consulate-vs-uge-application-2026",
     faqs: [
@@ -745,9 +745,9 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
 ---
 
 المصادر والمراجع الرسمية المعتمدة:
-• [الإدارة العامة للتأمين وصناديق التقاعد (DGSFP) - السجل الرسمي لشركات التأمين المرخصة في إسبانيا](https://www.dgsfp.mineco.es/)
+• [الإدارة العامة للتأمين وصناديق التقاعد (DGSFP) - السجل الرسمي لشركات التأمين المرخصة في إسبانيا](https://sede.mineco.gob.es/)
 • [الجريدة الرسمية للدولة (BOE) - قانون الشركات الناشئة رقم 28/2022 وتعديلاته](https://www.boe.es/eli/es/l/2022/12/21/28)
-• [وزارة الإدماج والضمان الاجتماعي والهجرة - متطلبات التأمين الصحي للأجانب](https://www.inclusion.gob.es/web/migraciones/teletrabajadores-de-caracter-internacional)`,
+• [وزارة الإدماج والضمان الاجتماعي والهجرة - متطلبات التأمين الصحي للأجانب](https://www.inclusion.gob.es/es/web/migraciones)`,
     slug: "seguro-medico-nomadas-digitales-espana-2026",
     faqs: [
       {
@@ -818,8 +818,8 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
 ---
 
 المصادر والمراجع الرسمية المعتمدة:
-• [المديرية العامة للشرطة الإسبانية (Policía Nacional) - إجراءات إصدار بطاقة TIE](https://sede.policia.gob.es/portalWeb/extranjeria/)
-• [البوابة الرسمية للإدارات العامة - حجز المواعيد المسبقة Cita Previa](https://sede.administracionespublicas.gob.es/icpplus/index.html)
+• [المديرية العامة للشرطة الإسبانية (Policía Nacional) - إجراءات إصدار بطاقة TIE](https://sede.policia.gob.es/)
+• [البوابة الرسمية للإدارات العامة - حجز المواعيد المسبقة Cita Previa](https://sede.administracionespublicas.gob.es/pagina/index/directorio/icpplus)
 • [الجريدة الرسمية للدولة (BOE) - نموذج EX-17 والرسوم القنصلية والمحلية](https://www.boe.es/buscar/act.php?id=BOE-A-2011-7703)`,
     slug: "tramites-tie-nie-huellas-nomadas-digitales-espana",
     faqs: [
@@ -885,7 +885,7 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
 ---
 
 المصادر والمراجع الرسمية المعتمدة:
-• [وحدة الشركات الكبرى والقطاعات الاستراتيجية (UGE-CE) - دليل تجديد تصاريح الإقامة](https://www.inclusion.gob.es/web/migraciones/unidad-de-grandes-empresas)
+• [وحدة الشركات الكبرى والقطاعات الاستراتيجية (UGE-CE) - دليل تجديد تصاريح الإقامة](https://sede.administracionespublicas.gob.es/procedimientos/index/categoria/35)
 • [وكالة الضرائب الإسبانية (AEAT) - إصدار شهادات الامتثال الضريبي الإلكترونية](https://sede.agenciatributaria.gob.es/)
 • [المؤسسة العامة للضمان الاجتماعي - شهادة براءة الذمة للمشتغلين لحسابهم الخاص](https://sede.seg-social.gob.es/)`,
     slug: "renovacion-residencia-nomada-digital-espana-2-anos",
@@ -1029,8 +1029,8 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
 
 المصادر والمراجع الرسمية المعتمدة:
 • [اللائحة الأوروبية لتأشيرات شنغن (Reglamento CE nº 810/2009 - Código de Visados)](https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX%3A32009R0810)
-• [وزارة الشؤون الخارجية والاتحاد الأوروبي والتعاون (MAEC) - دليل تأشيرة شنغن](https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/Visados-Schengen.aspx)
-• [القنصلية العامة لإسبانيا في القاهرة - المتطلبات الرسمية وتظلمات التأشيرة](https://www.exteriores.gob.es/Consulados/elcairo/es/ServiciosAlCiudadano/Paginas/Visados.aspx)`,
+• [وزارة الشؤون الخارجية والاتحاد الأوروبي والتعاون (MAEC) - دليل تأشيرة شنغن](https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/index.aspx)
+• [القنصلية العامة لإسبانيا في القاهرة - المتطلبات الرسمية وتظلمات التأشيرة](https://www.exteriores.gob.es/Embajadas/elcairo/es/Paginas/index.aspx)`,
     slug: "reasons-schengen-visa-rejection-egypt-solutions",
     faqs: [
       {
@@ -1099,7 +1099,7 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
 المصادر والمراجع الرسمية المعتمدة:
 • [الجريدة الرسمية للدولة (BOE) - القرار الوزاري Orden PRE/1282/2007 المنظم للمبالغ المالية اليومية لدخول إسبانيا](https://www.boe.es/buscar/act.php?id=BOE-A-2007-9607)
 • [المفوضية الأوروبية - دليل تقييم الملاءة المالية للمتقدمين لتأشيرات شنغن](https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en)
-• [القنصلية العامة لإسبانيا في القاهرة - شروط الإثبات المالي المحدثة](https://www.exteriores.gob.es/Consulados/elcairo/)`,
+• [القنصلية العامة لإسبانيا في القاهرة - شروط الإثبات المالي المحدثة](https://www.exteriores.gob.es/Embajadas/elcairo/es/Paginas/index.aspx)`,
     slug: "bank-statement-schengen-visa-egypt-guide-2026",
     faqs: [
       {
@@ -1168,7 +1168,7 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
 
 المصادر والمراجع الرسمية المعتمدة:
 • [الجريدة الرسمية للدولة (BOE) - المرسوم الملكي 557/2011 المنظم للإقامة غير الربحية (المواد 45 إلى 49)](https://www.boe.es/buscar/act.php?id=BOE-A-2011-7703)
-• [وزارة الإدماج والضمان الاجتماعي والهجرة - الدليل الرسمي للإقامة المؤقتة غير الربحية](https://www.inclusion.gob.es/web/migraciones/hoja-informativa-01)
+• [وزارة الإدماج والضمان الاجتماعي والهجرة - الدليل الرسمي للإقامة المؤقتة غير الربحية](https://www.inclusion.gob.es/es/web/migraciones)
 • [بوابة المؤشر الرسمي للدخل متعدد الاستخدامات في إسبانيا (IPREM)](https://www.iprem.com.es/)`,
     slug: "non-lucrative-visa-spain-requirements-iprem-2026",
     faqs: [
@@ -1308,7 +1308,7 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
 
 المصادر والمراجع الرسمية المعتمدة:
 • [الجريدة الرسمية للدولة (BOE) - تعديل الوضع القانوني للعمل بموجب المادة 200 من المرسوم الملكي 557/2011](https://www.boe.es/buscar/act.php?id=BOE-A-2011-7703)
-• [وزارة الإدماج والضمان الاجتماعي والهجرة - دليل تعديل الإقامة من غير ربحية إلى عمل لحساب الغير](https://www.inclusion.gob.es/web/migraciones/hoja-informativa-54)
+• [وزارة الإدماج والضمان الاجتماعي والهجرة - دليل تعديل الإقامة من غير ربحية إلى عمل لحساب الغير](https://www.inclusion.gob.es/es/web/migraciones)
 • [المؤسسة العامة للضمان الاجتماعي - إجراءات قيد العمال الأجانب المنتقلين لسوق العمل](https://www.seg-social.es/)`,
     slug: "renewal-non-lucrative-visa-spain-convert-work-permit",
     faqs: [
@@ -1373,7 +1373,7 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
 المصادر والمراجع الرسمية المعتمدة:
 • [الجريدة الرسمية للدولة (BOE) - المرسوم الملكي 557/2011 (المادة 44: تقديم طلبات الدراسة من داخل الأراضي الإسبانية)](https://www.boe.es/buscar/act.php?id=BOE-A-2011-7703)
 • [معهد ثربانتس (Instituto Cervantes) - الدليل الرسمي للمراكز والأكاديميات المعتمدة](https://acreditacion.cervantes.es/)
-• [وزارة العلوم والابتكار والجامعات الإسبانية - بوابة الطلاب الدوليين](https://www.universidades.gob.es/)`,
+• [وزارة العلوم والابتكار والجامعات الإسبانية - بوابة الطلاب الدوليين](https://www.ciencia.gob.es/)`,
     slug: "study-visa-spain-complete-guide-requirements-2026",
     faqs: [
       {
@@ -1648,7 +1648,7 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
 المصادر والمراجع الرسمية المعتمدة:
 • [الجريدة الرسمية للدولة (BOE) - المرسوم الملكي 629/2022 (إلغاء شرط انتظار 3 سنوات لتحويل إقامة الطالب إلى عمل)](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2022-12504)
 • [الجريدة الرسمية للدولة (BOE) - المرسوم الملكي بقانون 11/2018 (تنظيم تصريح الإقامة للبحث عن عمل للخريجين)](https://www.boe.es/buscar/act.php?id=BOE-A-2018-12145)
-• [وزارة الإدماج والضمان الاجتماعي والهجرة - الدليل الإرشادي لتعديل الإقامة للطلاب الخريجين](https://www.inclusion.gob.es/web/migraciones/hoja-informativa-52)`,
+• [وزارة الإدماج والضمان الاجتماعي والهجرة - الدليل الإرشادي لتعديل الإقامة للطلاب الخريجين](https://www.inclusion.gob.es/es/web/migraciones)`,
     slug: "convert-student-visa-to-work-residence-spain",
     faqs: [
       {
