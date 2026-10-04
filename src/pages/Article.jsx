@@ -33,11 +33,23 @@ export default function Article() {
     const fetchArticle = async () => {
       try {
         setLoading(true);
+        // 1. Check local static articles first (fast, reliable for newly added articles)
+        const localFound = staticArticles.find(
+          (a) => a.id.toString() === id.toString()
+        );
+        if (localFound) {
+          setArticle(localFound);
+          return;
+        }
+
+        // 2. Fall back to backend API
         const data = await apiArticles.getById(id);
         setArticle(data);
       } catch (err) {
         console.warn("Failed to load article from API, checking static data:", err);
-        const found = staticArticles.find((a) => a.id === parseInt(id));
+        const found = staticArticles.find(
+          (a) => a.id.toString() === id.toString()
+        );
         setArticle(found || null);
       } finally {
         setLoading(false);

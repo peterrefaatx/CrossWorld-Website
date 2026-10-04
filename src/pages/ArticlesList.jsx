@@ -56,12 +56,28 @@ export default function ArticlesList() {
           rss.getParaInmigrantes(),
         ]);
 
-        if (articlesResult.status === "fulfilled") {
-          setArticlesData(articlesResult.value || []);
-        } else {
-          console.warn("API fallback to static data:", articlesResult.reason);
-          setArticlesData(staticArticles || []);
+        let combined = [...(staticArticles || [])];
+
+        if (articlesResult.status === "fulfilled" && Array.isArray(articlesResult.value)) {
+          const apiArticlesList = articlesResult.value;
+          const seenTitles = new Set(combined.map((a) => a.title?.trim()));
+
+          apiArticlesList.forEach((apiArt) => {
+            if (apiArt && apiArt.title && !seenTitles.has(apiArt.title.trim())) {
+              seenTitles.add(apiArt.title.trim());
+              combined.push(apiArt);
+            }
+          });
         }
+
+        // Sort newest first
+        combined.sort(
+          (a, b) =>
+            new Date(b.created_at || b.date || 0) -
+            new Date(a.created_at || a.date || 0)
+        );
+
+        setArticlesData(combined);
 
         if (rssResult.status === "fulfilled") {
           setRssData(rssResult.value.articles || []);
