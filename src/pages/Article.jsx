@@ -33,10 +33,17 @@ export default function Article() {
     const fetchArticle = async () => {
       try {
         setLoading(true);
-        // 1. Check local static articles first by slug (ar/en) OR id
+
+        // Strict SEO Check: Disable numeric IDs completely (e.g. /article/13)
+        // Articles must only be accessed via their official SEO slug
+        if (/^\d+$/.test(id?.trim())) {
+          setArticle(null);
+          return;
+        }
+
+        // 1. Check local static articles strictly by slug (ar/en)
         const localFound = staticArticles.find(
           (a) =>
-            a.id?.toString() === id?.toString() ||
             a.slug === id ||
             a.slug_ar === id ||
             a.slug_en === id ||
@@ -47,14 +54,17 @@ export default function Article() {
           return;
         }
 
-        // 2. Fall back to backend API
+        // 2. Fall back to backend API by slug
         const data = await apiArticles.getById(id);
-        setArticle(data);
+        if (data && (data.slug === id || data.slug_ar === id || data.slug_en === id)) {
+          setArticle(data);
+        } else {
+          setArticle(null);
+        }
       } catch (err) {
         console.warn("Failed to load article from API, checking static data:", err);
         const found = staticArticles.find(
           (a) =>
-            a.id?.toString() === id?.toString() ||
             a.slug === id ||
             a.slug_ar === id ||
             a.slug_en === id ||
