@@ -83,6 +83,7 @@ export default function SEO({
   ogType = 'website',
   noindex = false,
   noHreflang = false,
+  hreflangAlternates = null,
   schema = null,
 } = {}) {
   const { t, i18n } = useTranslation();
@@ -149,26 +150,42 @@ export default function SEO({
       setLinkTag('canonical', canonicalUrl);
 
       if (!noHreflang) {
-        // Compute multilingual alternate URLs
-        let arUrl = `${BASE_URL}/ar`;
-        let enUrl = `${BASE_URL}/en`;
-        let xDefaultUrl = `${BASE_URL}/`;
-
-        if (cleanPath === '/' || cleanPath === '/ar' || cleanPath === '/en') {
-          arUrl = `${BASE_URL}/ar`;
-          enUrl = `${BASE_URL}/en`;
-          xDefaultUrl = `${BASE_URL}/`;
+        if (hreflangAlternates && typeof hreflangAlternates === 'object') {
+          if (hreflangAlternates.ar) {
+            const arUrl = hreflangAlternates.ar.startsWith('http') ? hreflangAlternates.ar : `${BASE_URL}${hreflangAlternates.ar}`;
+            setLinkTag('alternate', arUrl, 'hreflang', 'ar');
+          }
+          if (hreflangAlternates.en) {
+            const enUrl = hreflangAlternates.en.startsWith('http') ? hreflangAlternates.en : `${BASE_URL}${hreflangAlternates.en}`;
+            setLinkTag('alternate', enUrl, 'hreflang', 'en');
+          }
+          const defaultTarget = hreflangAlternates.xDefault || hreflangAlternates.ar || hreflangAlternates.en;
+          if (defaultTarget) {
+            const defaultUrl = defaultTarget.startsWith('http') ? defaultTarget : `${BASE_URL}${defaultTarget}`;
+            setLinkTag('alternate', defaultUrl, 'hreflang', 'x-default');
+          }
         } else {
-          // Remove leading language prefix
-          const subPath = cleanPath.replace(/^\/(?:ar|en)(?=\/|$)/, '') || '';
-          arUrl = `${BASE_URL}/ar${subPath}`;
-          enUrl = `${BASE_URL}/en${subPath}`;
-          xDefaultUrl = `${BASE_URL}/ar${subPath}`;
-        }
+          // Compute multilingual alternate URLs automatically
+          let arUrl = `${BASE_URL}/ar`;
+          let enUrl = `${BASE_URL}/en`;
+          let xDefaultUrl = `${BASE_URL}/`;
 
-        setLinkTag('alternate', arUrl, 'hreflang', 'ar');
-        setLinkTag('alternate', enUrl, 'hreflang', 'en');
-        setLinkTag('alternate', xDefaultUrl, 'hreflang', 'x-default');
+          if (cleanPath === '/' || cleanPath === '/ar' || cleanPath === '/en') {
+            arUrl = `${BASE_URL}/ar`;
+            enUrl = `${BASE_URL}/en`;
+            xDefaultUrl = `${BASE_URL}/`;
+          } else {
+            // Remove leading language prefix
+            const subPath = cleanPath.replace(/^\/(?:ar|en)(?=\/|$)/, '') || '';
+            arUrl = `${BASE_URL}/ar${subPath}`;
+            enUrl = `${BASE_URL}/en${subPath}`;
+            xDefaultUrl = `${BASE_URL}/ar${subPath}`;
+          }
+
+          setLinkTag('alternate', arUrl, 'hreflang', 'ar');
+          setLinkTag('alternate', enUrl, 'hreflang', 'en');
+          setLinkTag('alternate', xDefaultUrl, 'hreflang', 'x-default');
+        }
       } else {
         setLinkTag('alternate', null, 'hreflang', 'ar');
         setLinkTag('alternate', null, 'hreflang', 'en');

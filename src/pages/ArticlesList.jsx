@@ -126,21 +126,29 @@ export default function ArticlesList() {
 
   const getArticleTitle = (article) => {
     if (!article) return "";
-    if (!isRTL && article.titleEn) {
-      return article.titleEn;
+    if (!isRTL) {
+      return article.title_en || article.titleEn || article.title || "";
     }
-    return article.title || "";
+    return article.title_ar || article.title || "";
   };
 
   const getArticleContent = (article) => {
     if (!article) return "";
-    if (!isRTL && article.descriptionEn) {
-      return article.descriptionEn;
+    if (!isRTL) {
+      return article.content_en || article.descriptionEn || article.content || "";
     }
     if (isParaArticle(article)) {
       return article.description || article.content || "";
     }
-    return article.content || article.description || "";
+    return article.content_ar || article.content || article.description || "";
+  };
+
+  const getArticleSlug = (article) => {
+    if (!article) return "";
+    if (!isRTL && (article.slug_en || article.slugEn)) {
+      return article.slug_en || article.slugEn;
+    }
+    return article.slug_ar || article.slug || article.id;
   };
 
   const getArticleImage = (article) => {
@@ -396,7 +404,7 @@ export default function ArticlesList() {
                         const isExternal = isExternalArticle(article);
                         const articleUrl = isExternal
                           ? article.link
-                          : `/${currentLang}/article/${article.slug || article.id}`;
+                          : `/${currentLang}/article/${getArticleSlug(article)}`;
 
                         const CardWrapper = isExternal ? "a" : Link;
                         const linkProps = isExternal
@@ -483,7 +491,7 @@ export default function ArticlesList() {
                         const isExternal = isExternalArticle(article);
                         const articleUrl = isExternal
                           ? article.link
-                          : `/${currentLang}/article/${article.slug || article.id}`;
+                          : `/${currentLang}/article/${getArticleSlug(article)}`;
 
                         const CardWrapper = isExternal ? "a" : Link;
                         const linkProps = isExternal

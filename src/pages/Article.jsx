@@ -33,9 +33,14 @@ export default function Article() {
     const fetchArticle = async () => {
       try {
         setLoading(true);
-        // 1. Check local static articles first by slug OR id (fast, reliable for newly added articles)
+        // 1. Check local static articles first by slug (ar/en) OR id
         const localFound = staticArticles.find(
-          (a) => a.id.toString() === id.toString() || a.slug === id
+          (a) =>
+            a.id?.toString() === id?.toString() ||
+            a.slug === id ||
+            a.slug_ar === id ||
+            a.slug_en === id ||
+            a.slugEn === id
         );
         if (localFound) {
           setArticle(localFound);
@@ -48,7 +53,12 @@ export default function Article() {
       } catch (err) {
         console.warn("Failed to load article from API, checking static data:", err);
         const found = staticArticles.find(
-          (a) => a.id.toString() === id.toString() || a.slug === id
+          (a) =>
+            a.id?.toString() === id?.toString() ||
+            a.slug === id ||
+            a.slug_ar === id ||
+            a.slug_en === id ||
+            a.slugEn === id
         );
         setArticle(found || null);
       } finally {
@@ -58,6 +68,43 @@ export default function Article() {
 
     fetchArticle();
   }, [id]);
+
+  // Multilingual properties resolution
+  const articleTitle = useMemo(() => {
+    if (!article) return "";
+    if (!isRTL) {
+      return article.title_en || article.titleEn || article.title || "";
+    }
+    return article.title_ar || article.title || "";
+  }, [article, isRTL]);
+
+  const articleContent = useMemo(() => {
+    if (!article) return "";
+    if (!isRTL) {
+      return article.content_en || article.contentEn || article.content || "";
+    }
+    return article.content_ar || article.content || "";
+  }, [article, isRTL]);
+
+  const articleCategory = useMemo(() => {
+    if (!article) return isRTL ? "تقرير قانوني" : "Legal Report";
+    if (!isRTL) {
+      return article.category_en || article.categoryEn || article.category || "Legal Report";
+    }
+    return article.category || "تقرير قانوني";
+  }, [article, isRTL]);
+
+  const arSlug = useMemo(() => {
+    if (!article) return id;
+    return article.slug_ar || article.slug || article.id;
+  }, [article, id]);
+
+  const enSlug = useMemo(() => {
+    if (!article) return id;
+    return article.slug_en || article.slugEn || article.slug || article.id;
+  }, [article, id]);
+
+  const currentSlug = isRTL ? arSlug : enSlug;
 
   const renderContentWithLinks = (text) => {
     if (!text) return null;
@@ -72,10 +119,12 @@ export default function Article() {
         const linkUrl = mdMatch[2];
         const isInternal = linkUrl.startsWith("/");
         if (isInternal) {
+          // Dynamically adjust internal language route to match reader's current language
+          const localizedLinkUrl = linkUrl.replace(/^\/(?:ar|en)\//, `/${currentLang}/`);
           return (
             <Link
               key={index}
-              to={linkUrl}
+              to={localizedLinkUrl}
               className="text-[#F15F22] hover:underline font-bold"
             >
               {linkText}
@@ -112,26 +161,27 @@ export default function Article() {
   };
 
   const whatsappMessage = encodeURIComponent(
-    WHATSAPP_MESSAGES.default || "مرحباً، أود الاستفسار بخصوص مستجدات الهجرة والإقامة في إسبانيا"
+    WHATSAPP_MESSAGES.default || (isRTL ? "مرحباً، أود الاستفسار بخصوص مستجدات الهجرة والإقامة في إسبانيا" : "Hello, I would like to inquire about immigration and residency in Spain")
   );
   const whatsappUrl = `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}?text=${whatsappMessage}`;
 
   const articleDesc = useMemo(() => {
-    if (!article || !article.content) return "خدمات الهجرة والإقامة في إسبانيا";
-    return article.content.substring(0, 160).replace(/\s+/g, " ").trim();
-  }, [article]);
-
-  const articleIdentifier = article?.slug || id;
+    if (!articleContent) {
+      return isRTL ? "خدمات الهجرة والإقامة في إسبانيا" : "Immigration and residency legal services in Spain";
+    }
+    return articleContent.substring(0, 160).replace(/\s+/g, " ").trim();
+  }, [articleContent, isRTL]);
 
   const articleSchema = useMemo(() => {
     if (!article) return null;
     const schema = {
       "@type": "Article",
-      "headline": article.title,
+      "headline": articleTitle,
       "description": articleDesc,
+      "inLanguage": isRTL ? "ar" : "en",
       "mainEntityOfPage": {
         "@type": "WebPage",
-        "@id": `https://www.crossworldspain.com/${currentLang}/article/${articleIdentifier}`,
+        "@id": `https://www.crossworldspain.com/${currentLang}/article/${currentSlug}`,
       },
       "publisher": {
         "@type": "Organization",
@@ -153,7 +203,7 @@ export default function Article() {
       schema.dateModified = new Date(article.created_at).toISOString();
     }
     return schema;
-  }, [article, articleDesc, currentLang, articleIdentifier]);
+  }, [article, articleTitle, articleDesc, isRTL, currentLang, currentSlug]);
 
   // Generate Google Rich Snippet FAQPage Schema if article has FAQs
   const faqSchema = useMemo(() => {
@@ -163,17 +213,17 @@ export default function Article() {
     if (Array.isArray(article.faqs) && article.faqs.length > 0) {
       questionsList = article.faqs.map((f) => ({
         "@type": "Question",
-        "name": f.question || f.q,
+        "name": !isRTL ? (f.question_en || f.question || f.q) : (f.question || f.q),
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": f.answer || f.a,
+          "text": !isRTL ? (f.answer_en || f.answer || f.a) : (f.answer || f.a),
         },
       }));
-    } else if (article.content && (article.content.includes("س:") || article.content.includes("Q:"))) {
+    } else if (articleContent && (articleContent.includes("س:") || articleContent.includes("Q:"))) {
       // Auto-extract FAQ from markdown content if explicit faqs array is missing
-      const regex = /(?:س|Q):\s*([^\n]+)\s*\n+(?:ج|A):\s*([^\n]+(?:\n(?!(?:س|Q):|---)[^\n]+)*)/g;
+      const regex = /(?:س|Q):\s*([^\n]+)\s*\n+(?:ج|A):\s*([^\n]+(?:\n(?!(?:س|Q):|---)[^\n]+)*)/gi;
       let match;
-      while ((match = regex.exec(article.content)) !== null) {
+      while ((match = regex.exec(articleContent)) !== null) {
         questionsList.push({
           "@type": "Question",
           "name": match[1].trim(),
@@ -191,7 +241,7 @@ export default function Article() {
       "@type": "FAQPage",
       "mainEntity": questionsList,
     };
-  }, [article]);
+  }, [article, articleContent, isRTL]);
 
   const combinedSchema = useMemo(() => {
     if (!articleSchema) return null;
@@ -244,12 +294,17 @@ export default function Article() {
       className="min-h-screen bg-[#F8FAFB] text-[#032C48] selection:bg-[#F15F22] selection:text-white"
     >
       <SEO
-        fallbackTitle={article ? article.title : "CrossWorld"}
+        fallbackTitle={articleTitle || "CrossWorld"}
         fallbackDesc={articleDesc}
-        canonicalPath={`/${currentLang}/article/${articleIdentifier}`}
+        canonicalPath={`/${currentLang}/article/${currentSlug}`}
         ogType="article"
         image={article?.image || undefined}
-        noHreflang={true}
+        noHreflang={false}
+        hreflangAlternates={{
+          ar: `/ar/article/${arSlug}`,
+          en: `/en/article/${enSlug}`,
+          xDefault: `/ar/article/${arSlug}`,
+        }}
         schema={combinedSchema}
       />
 
@@ -278,7 +333,7 @@ export default function Article() {
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
             <div className="flex items-center gap-3 mb-4">
               <span className="bg-[#F15F22] text-white text-xs font-bold px-3 py-1 rounded-[5px]">
-                {isRTL ? "تقرير قانوني" : "Legal Report"}
+                {articleCategory}
               </span>
 
               {formattedDate && (
@@ -290,7 +345,7 @@ export default function Article() {
             </div>
 
             <h1 className={`text-xl sm:text-3xl lg:text-4xl font-black text-white leading-snug sm:leading-tight max-w-4xl drop-shadow-sm ${isRTL ? "font-cairo" : "font-heading"}`}>
-              {article.title}
+              {articleTitle}
             </h1>
           </motion.div>
         </div>
@@ -307,7 +362,7 @@ export default function Article() {
             transition={{ duration: 0.4 }}
             className="aspect-video max-h-[460px] w-full rounded-[5px] overflow-hidden shadow-md border border-[#032C48]/15 bg-white"
           >
-            <img src={article.image} alt={article.title} className="w-full h-full object-cover" />
+            <img src={article.image} alt={articleTitle} className="w-full h-full object-cover" />
           </motion.div>
         </div>
       )}
@@ -327,7 +382,7 @@ export default function Article() {
           >
             <div className="bg-white rounded-[5px] shadow-xs border border-[#032C48]/10 p-6 sm:p-9 lg:p-10">
               <div className="text-sm sm:text-base lg:text-[17px] text-[#032C48]/90 leading-relaxed sm:leading-loose whitespace-pre-wrap font-normal space-y-4">
-                {renderContentWithLinks(article.content)}
+                {renderContentWithLinks(articleContent)}
               </div>
 
               {/* Steps Guide (if present) */}
@@ -348,12 +403,12 @@ export default function Article() {
                             {s.step}
                           </span>
                           <h3 className="font-bold text-sm sm:text-base text-[#032C48]">
-                            {s.title}
+                            {!isRTL ? (s.title_en || s.titleEn || s.title) : (s.title_ar || s.title)}
                           </h3>
                         </div>
 
                         <p className="text-xs sm:text-sm text-[#032C48]/80 leading-relaxed">
-                          {s.description}
+                          {!isRTL ? (s.description_en || s.descriptionEn || s.description) : (s.description_ar || s.description)}
                         </p>
 
                         {s.image && (

@@ -1,5 +1,7 @@
-// Static articles data
-export const articles = [
+import { articlesEn } from './articles_en.js';
+
+// Raw static articles data (Arabic base)
+const rawArticles = [
   {
     id: 1,
     title: "تحديث جديد لقائمة الجمعيات المعتمدة التي تمنح تقرير الهشاشة",
@@ -1665,5 +1667,37 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
     published: true,
   }
 ];
+
+export const articles = rawArticles.map((art) => {
+  const en = articlesEn[art.id] || {};
+  return {
+    ...art,
+    title_ar: art.title,
+    content_ar: art.content,
+    slug_ar: art.slug,
+    title_en: en.title || art.title,
+    content_en: en.content || art.content,
+    slug_en: en.slug || art.slug,
+    category_en: en.category || art.category || "Legal Report",
+    steps: art.steps
+      ? art.steps.map((s, idx) => ({
+          ...s,
+          title_ar: s.title,
+          description_ar: s.description,
+          title_en: (en.steps && en.steps[idx]?.title) || s.title,
+          description_en: (en.steps && en.steps[idx]?.description) || s.description,
+        }))
+      : undefined,
+    faqs: art.faqs
+      ? art.faqs.map((f, idx) => ({
+          ...f,
+          question_ar: f.question,
+          answer_ar: f.answer,
+          question_en: (en.faqs && en.faqs[idx]?.question) || f.question,
+          answer_en: (en.faqs && en.faqs[idx]?.answer) || f.answer,
+        }))
+      : undefined,
+  };
+});
 
 export default articles;
