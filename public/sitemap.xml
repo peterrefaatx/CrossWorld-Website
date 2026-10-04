@@ -178,26 +178,145 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.crossworldspain.com/ar/refund-policy" />
   </url>
 
-  <!-- Published Articles -->
+  <!-- Published Articles & Legal Guides -->
+  <!-- Article 1: Vulnerabilidad Asociaciones -->
   <url>
-    <loc>https://www.crossworldspain.com/ar/article/1</loc>
+    <loc>https://www.crossworldspain.com/ar/article/lista-asociaciones-informe-vulnerabilidad-espana-2026</loc>
     <lastmod>2026-04-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.crossworldspain.com/ar/article/2</loc>
+    <loc>https://www.crossworldspain.com/en/article/lista-asociaciones-informe-vulnerabilidad-espana-2026</loc>
+    <lastmod>2026-04-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Article 2: Voluntariado Espana UE -->
+  <url>
+    <loc>https://www.crossworldspain.com/ar/article/voluntariado-espana-union-europea-cuerpo-solidaridad</loc>
     <lastmod>2026-04-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.crossworldspain.com/ar/article/3</loc>
+    <loc>https://www.crossworldspain.com/en/article/voluntariado-espana-union-europea-cuerpo-solidaridad</loc>
     <lastmod>2026-04-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
+
+  <!-- Article 3: Ley Regularizacion Arraigo -->
   <url>
-    <loc>https://www.crossworldspain.com/ar/article/4</loc>
+    <loc>https://www.crossworldspain.com/ar/article/semana-primera-ley-regularizacion-inmigrantes-espana-2026</loc>
     <lastmod>2026-04-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.crossworldspain.com/ar/article/5</loc>
+    <loc>https://www.crossworldspain.com/en/article/semana-primera-ley-regularizacion-inmigrantes-espana-2026</loc>
+    <lastmod>2026-04-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Article 4: Plan Choque Nacionalidad Espanola -->
+  <url>
+    <loc>https://www.crossworldspain.com/ar/article/plan-choque-agilizar-nacionalidad-espanola-2026</loc>
+    <lastmod>2026-04-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.crossworldspain.com/en/article/plan-choque-agilizar-nacionalidad-espanola-2026</loc>
+    <lastmod>2026-04-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Article 5: Admision a Tramite SS -->
+  <url>
+    <loc>https://www.crossworldspain.com/ar/article/admision-a-tramite-numero-seguridad-social-regularizacion-2026</loc>
     <lastmod>2026-05-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.crossworldspain.com/en/article/admision-a-tramite-numero-seguridad-social-regularizacion-2026</loc>
+    <lastmod>2026-05-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Article 10: Digital Nomad Visa Spain Requirements 2026 -->
+  <url>
+    <loc>https://www.crossworldspain.com/ar/article/digital-nomad-visa-spain-requirements-2026</loc>
+    <lastmod>2026-06-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.crossworldspain.com/en/article/digital-nomad-visa-spain-requirements-2026</loc>
+    <lastmod>2026-06-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Article 11: Beckham Law & Digital Nomad Taxes -->
+  <url>
+    <loc>https://www.crossworldspain.com/ar/article/beckham-law-digital-nomad-spain-taxes-2026</loc>
+    <lastmod>2026-06-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.crossworldspain.com/en/article/beckham-law-digital-nomad-spain-taxes-2026</loc>
+    <lastmod>2026-06-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Article 12: Digital Nomad Consulate vs UGE Spain -->
+  <url>
+    <loc>https://www.crossworldspain.com/ar/article/digital-nomad-spain-consulate-vs-uge-application-2026</loc>
+    <lastmod>2026-06-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.crossworldspain.com/en/article/digital-nomad-spain-consulate-vs-uge-application-2026</loc>
+    <lastmod>2026-06-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Article 13: Autonomo Freelancer Spain Guide -->
+  <url>
+    <loc>https://www.crossworldspain.com/ar/article/autonomo-freelancer-spain-digital-nomad-guide-2026</loc>
+    <lastmod>2026-10-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.crossworldspain.com/en/article/autonomo-freelancer-spain-digital-nomad-guide-2026</loc>
+    <lastmod>2026-10-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Article 14: Best Spanish Cities for Digital Nomads -->
+  <url>
+    <loc>https://www.crossworldspain.com/ar/article/best-spanish-cities-digital-nomads-cost-comparison-2026</loc>
+    <lastmod>2026-10-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.crossworldspain.com/en/article/best-spanish-cities-digital-nomads-cost-comparison-2026</loc>
+    <lastmod>2026-10-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
 
 </urlset>

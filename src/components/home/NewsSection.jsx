@@ -251,7 +251,7 @@ function NewsSection() {
                     </a>
                   ) : (
                     <Link
-                      to={`/${currentLang}/article/${featuredArticle.id}`}
+                      to={`/${currentLang}/article/${featuredArticle.slug || featuredArticle.id}`}
                       className="group relative block w-full h-full min-h-[360px] sm:min-h-[420px] lg:min-h-[460px] rounded-md overflow-hidden border border-black/10 hover:border-black/25 shadow-md hover:shadow-xl transition-all duration-300"
                     >
                       <img
@@ -275,7 +275,7 @@ function NewsSection() {
                           <Calendar className="w-3.5 h-3.5 shrink-0" />
                           <span>{formatDate(featuredArticle.created_at)}</span>
                         </div>
-                        <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold text-white mb-2 leading-tight group-hover:text-white/90 transition-colors line-clamp-2">
+                        <h3 className={`text-xl sm:text-2xl lg:text-3xl font-bold text-white mb-2 leading-tight group-hover:text-white/90 transition-colors line-clamp-2 ${isRTL ? "font-cairo" : "font-heading"}`}>
                           {getArticleTitle(featuredArticle)}
                         </h3>
                         <p className="text-xs sm:text-sm text-white/85 leading-relaxed mb-4 line-clamp-2 sm:line-clamp-3">
@@ -364,7 +364,7 @@ function NewsSection() {
                             </span>
                           </div>
 
-                          <h4 className="text-sm sm:text-base font-bold text-[#032C48] group-hover:text-black line-clamp-2 leading-snug mb-1 transition-colors">
+                          <h4 className={`text-sm sm:text-base font-bold text-[#032C48] group-hover:text-black line-clamp-2 leading-snug mb-1 transition-colors ${isRTL ? "font-cairo" : "font-heading"}`}>
                             {getArticleTitle(article)}
                           </h4>
 
@@ -398,7 +398,7 @@ function NewsSection() {
                             {content}
                           </a>
                         ) : (
-                          <Link to={`/${currentLang}/article/${article.id}`} className="block h-full">
+                          <Link to={`/${currentLang}/article/${article.slug || article.id}`} className="block h-full">
                             {content}
                           </Link>
                         )}
@@ -439,7 +439,7 @@ function NewsSection() {
                           <span>{formatDate(article.pubDate || article.created_at)}</span>
                         </div>
 
-                        <h4 className="text-base sm:text-lg font-bold text-white mb-1.5 leading-tight group-hover:text-white/90 transition-colors line-clamp-2">
+                        <h4 className={`text-base sm:text-lg font-bold text-white mb-1.5 leading-tight group-hover:text-white/90 transition-colors line-clamp-2 ${isRTL ? "font-cairo" : "font-heading"}`}>
                           {getArticleTitle(article)}
                         </h4>
 
@@ -474,7 +474,7 @@ function NewsSection() {
                           {cardContent}
                         </a>
                       ) : (
-                        <Link to={`/${currentLang}/article/${article.id}`} className="block">
+                        <Link to={`/${currentLang}/article/${article.slug || article.id}`} className="block">
                           {cardContent}
                         </Link>
                       )}

@@ -33,9 +33,9 @@ export default function Article() {
     const fetchArticle = async () => {
       try {
         setLoading(true);
-        // 1. Check local static articles first (fast, reliable for newly added articles)
+        // 1. Check local static articles first by slug OR id (fast, reliable for newly added articles)
         const localFound = staticArticles.find(
-          (a) => a.id.toString() === id.toString()
+          (a) => a.id.toString() === id.toString() || a.slug === id
         );
         if (localFound) {
           setArticle(localFound);
@@ -48,7 +48,7 @@ export default function Article() {
       } catch (err) {
         console.warn("Failed to load article from API, checking static data:", err);
         const found = staticArticles.find(
-          (a) => a.id.toString() === id.toString()
+          (a) => a.id.toString() === id.toString() || a.slug === id
         );
         setArticle(found || null);
       } finally {
@@ -121,6 +121,8 @@ export default function Article() {
     return article.content.substring(0, 160).replace(/\s+/g, " ").trim();
   }, [article]);
 
+  const articleIdentifier = article?.slug || id;
+
   const articleSchema = useMemo(() => {
     if (!article) return null;
     const schema = {
@@ -129,7 +131,7 @@ export default function Article() {
       "description": articleDesc,
       "mainEntityOfPage": {
         "@type": "WebPage",
-        "@id": `https://www.crossworldspain.com/${currentLang}/article/${id}`,
+        "@id": `https://www.crossworldspain.com/${currentLang}/article/${articleIdentifier}`,
       },
       "publisher": {
         "@type": "Organization",
@@ -151,7 +153,53 @@ export default function Article() {
       schema.dateModified = new Date(article.created_at).toISOString();
     }
     return schema;
-  }, [article, articleDesc, currentLang, id]);
+  }, [article, articleDesc, currentLang, articleIdentifier]);
+
+  // Generate Google Rich Snippet FAQPage Schema if article has FAQs
+  const faqSchema = useMemo(() => {
+    if (!article) return null;
+    let questionsList = [];
+
+    if (Array.isArray(article.faqs) && article.faqs.length > 0) {
+      questionsList = article.faqs.map((f) => ({
+        "@type": "Question",
+        "name": f.question || f.q,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": f.answer || f.a,
+        },
+      }));
+    } else if (article.content && (article.content.includes("س:") || article.content.includes("Q:"))) {
+      // Auto-extract FAQ from markdown content if explicit faqs array is missing
+      const regex = /(?:س|Q):\s*([^\n]+)\s*\n+(?:ج|A):\s*([^\n]+(?:\n(?!(?:س|Q):|---)[^\n]+)*)/g;
+      let match;
+      while ((match = regex.exec(article.content)) !== null) {
+        questionsList.push({
+          "@type": "Question",
+          "name": match[1].trim(),
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": match[2].trim(),
+          },
+        });
+      }
+    }
+
+    if (questionsList.length === 0) return null;
+
+    return {
+      "@type": "FAQPage",
+      "mainEntity": questionsList,
+    };
+  }, [article]);
+
+  const combinedSchema = useMemo(() => {
+    if (!articleSchema) return null;
+    if (faqSchema) {
+      return [articleSchema, faqSchema];
+    }
+    return articleSchema;
+  }, [articleSchema, faqSchema]);
 
   if (loading) {
     return <div className="min-h-screen bg-[#F8FAFB]" />;
@@ -198,11 +246,11 @@ export default function Article() {
       <SEO
         fallbackTitle={article ? article.title : "CrossWorld"}
         fallbackDesc={articleDesc}
-        canonicalPath={`/${currentLang}/article/${id}`}
+        canonicalPath={`/${currentLang}/article/${articleIdentifier}`}
         ogType="article"
         image={article?.image || undefined}
         noHreflang={true}
-        schema={articleSchema}
+        schema={combinedSchema}
       />
 
       {/* ─────────────────────────────────────────────────────────────
@@ -241,7 +289,7 @@ export default function Article() {
               )}
             </div>
 
-            <h1 className="font-heading text-xl sm:text-3xl lg:text-4xl font-black text-white leading-snug sm:leading-tight max-w-4xl drop-shadow-sm">
+            <h1 className={`text-xl sm:text-3xl lg:text-4xl font-black text-white leading-snug sm:leading-tight max-w-4xl drop-shadow-sm ${isRTL ? "font-cairo" : "font-heading"}`}>
               {article.title}
             </h1>
           </motion.div>

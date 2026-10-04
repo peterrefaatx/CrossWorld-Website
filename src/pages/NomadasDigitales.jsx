@@ -22,6 +22,7 @@ import {
   HelpCircle,
   ArrowUpRight,
   Lightbulb,
+  BookOpen,
 } from "lucide-react";
 import SEO from "../components/SEO";
 import { CONTACT, WHATSAPP_MESSAGES } from "@/config/constants";
@@ -43,6 +44,7 @@ const Sidebar = memo(() => {
     { id: "eligibility", label: t("digitalNomad.sidebar.toc.eligibility", "شروط الأهلية والدخل المطلوب") },
     { id: "paths", label: t("digitalNomad.sidebar.toc.paths", "مسارات التقديم (قنصلية أو داخل إسبانيا)") },
     { id: "taxes", label: t("digitalNomad.sidebar.toc.taxes", "الضرائب وقانون بيكهام ٢٤٪") },
+    { id: "guides", label: isRTL ? "أدلة وتقارير قانونية" : "Legal Guides" },
     { id: "faq", label: t("digitalNomad.sidebar.toc.faq", "الأسئلة الشائعة") },
   ];
 
@@ -708,6 +710,109 @@ function NomadasDigitales() {
                       </div>
                     </div>
                   </div>
+                </div>
+              </div>
+
+              {/* ─── SECTION: Related Legal Guides & In-depth Articles ─── */}
+              <div id="guides" className="scroll-mt-28 space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                  <div>
+                    <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#F15F22] mb-1.5">
+                      <BookOpen className="w-4 h-4" />
+                      <span>{isRTL ? "مكتبة المعرفة القانونية" : "Legal Knowledge Base"}</span>
+                    </div>
+                    <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
+                      {isRTL ? "أدلة وتقارير قانونية مفصلة للرحل الرقميين" : "Detailed Legal Guides for Digital Nomads"}
+                    </h2>
+                    <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
+                  </div>
+                  <Link
+                    to={`/${currentLang}/articles`}
+                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#F15F22] hover:text-[#032C48] transition-colors"
+                  >
+                    <span>{isRTL ? "عرض جميع المقالات" : "View All Articles"}</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </Link>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                  {[
+                    {
+                      slug: "digital-nomad-visa-spain-requirements-2026",
+                      tag: isRTL ? "شروط الدخل والعقود" : "Income & Contracts",
+                      title: isRTL
+                        ? "الدليل الشامل لشروط فيزا الرحل الرقميين 2026: الدخل المطلوب والعقود"
+                        : "Complete Requirements Guide: 2026 Salary & Remote Contracts",
+                      desc: isRTL
+                        ? "حساب الحد الأدنى للدخل (2,849€)، إثبات المعالين، وشروط الشركات الأجنبية المعتمدة."
+                        : "Detailed calculation of the €2,849 threshold, dependent rules, and contract verification.",
+                    },
+                    {
+                      slug: "beckham-law-digital-nomad-spain-taxes-2026",
+                      tag: isRTL ? "النظام الضريبي" : "Tax Optimization",
+                      title: isRTL
+                        ? "ضرائب الديجيتال نوماد وقانون بيكهام (Beckham Law): هل تدفع 24% فقط؟"
+                        : "Digital Nomad Taxes & Beckham Law: Do You Only Pay 24%?",
+                      desc: isRTL
+                        ? "كيف تستفيد من نسبة 24% الثابتة لـ 6 سنوات وتتجنب الازدواج الضريبي قانونياً."
+                        : "How to qualify for the 24% flat tax rate for 6 years and avoid double taxation.",
+                    },
+                    {
+                      slug: "digital-nomad-spain-consulate-vs-uge-application-2026",
+                      tag: isRTL ? "مسار التقديم" : "Application Routes",
+                      title: isRTL
+                        ? "التقديم من القنصلية أم من داخل إسبانيا؟ أسرع طريق لإقامة 3 سنوات"
+                        : "Consulate vs. In-Spain (UGE): Fastest Path to 3-Year Residency",
+                      desc: isRTL
+                        ? "مقارنة حاسمة بالمدد الزمنية، الصمت الإداري الإيجابي 20 يوماً، ولم الشمل الفوري."
+                        : "Direct comparison between the 1-year consular visa and 3-year direct UGE application.",
+                    },
+                    {
+                      slug: "autonomo-freelancer-spain-digital-nomad-guide-2026",
+                      tag: isRTL ? "العمل الحر" : "Freelancers",
+                      title: isRTL
+                        ? "دليل المستقلين (Autónomos): كيف تعمل كفريلانسر وتدير فواتيرك؟"
+                        : "Freelancers (Autónomos) in Spain: Working Legally & Invoicing",
+                      desc: isRTL
+                        ? "خطوات التسجيل، الاستفادة من اشتراك 80€ المخفض (Tarifa Plana)، وخصم المصاريف."
+                        : "Registration steps, the €80 Tarifa Plana discount, and deductible business expenses.",
+                    },
+                    {
+                      slug: "best-spanish-cities-digital-nomads-cost-comparison-2026",
+                      tag: isRTL ? "المدن والمعيشة" : "Cities & Living",
+                      title: isRTL
+                        ? "أفضل المدن الإسبانية للرحل الرقميين: مقارنة مدريد وفالنسيا ومالقة"
+                        : "Best Spanish Cities for Nomads: Madrid, Valencia & Málaga Compared",
+                      desc: isRTL
+                        ? "مقارنة تكلفة المعيشة الواقعية، إيجار الشقق، سرعات الألياف الضوئية، ومجتمعات العمل."
+                        : "Detailed comparison of living costs, rental prices, internet speeds, and coworking spaces.",
+                    },
+                  ].map((guide, idx) => (
+                    <Link
+                      key={idx}
+                      to={`/${currentLang}/article/${guide.slug}`}
+                      className="group flex flex-col justify-between p-5 bg-white rounded-[5px] border border-[#032C48]/10 hover:border-[#F15F22] hover:shadow-md transition-all duration-200"
+                    >
+                      <div className="space-y-2.5">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-[3px] bg-[#EEF4F8] text-[#032C48] group-hover:bg-[#F15F22] group-hover:text-white transition-colors">
+                            {guide.tag}
+                          </span>
+                          <ArrowUpRight className="w-4 h-4 text-[#032C48]/40 group-hover:text-[#F15F22] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                        </div>
+                        <h3 className={`text-base font-bold text-[#032C48] group-hover:text-[#F15F22] transition-colors leading-snug ${isRTL ? "font-cairo" : "font-heading"}`}>
+                          {guide.title}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-[#032C48]/75 leading-relaxed">
+                          {guide.desc}
+                        </p>
+                      </div>
+                      <div className="pt-3 mt-3 border-t border-[#032C48]/5 flex items-center justify-between text-xs font-bold text-[#F15F22]">
+                        <span>{isRTL ? "اقرأ الدليل كاملاً" : "Read Full Guide"}</span>
+                        <span className="text-[#032C48]/40 font-mono text-[11px]">2026</span>
+                      </div>
+                    </Link>
+                  ))}
                 </div>
               </div>
 

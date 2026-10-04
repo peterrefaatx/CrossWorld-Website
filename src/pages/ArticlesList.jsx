@@ -396,7 +396,7 @@ export default function ArticlesList() {
                         const isExternal = isExternalArticle(article);
                         const articleUrl = isExternal
                           ? article.link
-                          : `/${currentLang}/article/${article.id}`;
+                          : `/${currentLang}/article/${article.slug || article.id}`;
 
                         const CardWrapper = isExternal ? "a" : Link;
                         const linkProps = isExternal
@@ -445,7 +445,7 @@ export default function ArticlesList() {
                                 </div>
 
                                 {/* Title */}
-                                <h3 className="font-bold text-sm sm:text-base text-[#032C48] group-hover:text-[#F15F22] transition-colors leading-snug line-clamp-2">
+                                <h3 className={`font-bold text-sm sm:text-base text-[#032C48] group-hover:text-[#F15F22] transition-colors leading-snug line-clamp-2 ${isRTL ? "font-cairo" : "font-heading"}`}>
                                   {getArticleTitle(article)}
                                 </h3>
 
@@ -483,7 +483,7 @@ export default function ArticlesList() {
                         const isExternal = isExternalArticle(article);
                         const articleUrl = isExternal
                           ? article.link
-                          : `/${currentLang}/article/${article.id}`;
+                          : `/${currentLang}/article/${article.slug || article.id}`;
 
                         const CardWrapper = isExternal ? "a" : Link;
                         const linkProps = isExternal
@@ -526,7 +526,7 @@ export default function ArticlesList() {
                                   <Calendar className="w-3.5 h-3.5 text-[#F15F22]" />
                                   <span>{formatDate(getArticleDate(article))}</span>
                                 </div>
-                                <h3 className="font-bold text-base sm:text-lg text-[#032C48] group-hover:text-[#F15F22] transition-colors leading-snug mb-2">
+                                <h3 className={`font-bold text-base sm:text-lg text-[#032C48] group-hover:text-[#F15F22] transition-colors leading-snug mb-2 ${isRTL ? "font-cairo" : "font-heading"}`}>
                                   {getArticleTitle(article)}
                                 </h3>
                                 <p className="text-xs sm:text-sm text-[#032C48]/75 leading-relaxed line-clamp-2 sm:line-clamp-3">

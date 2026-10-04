@@ -38,6 +38,7 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
 
 نقطة مهمة:
 القائمة بتتحدث بشكل سريع، وده معناه إن الفرص بتزيد، لكن كمان لازم تتحرك بسرعة عشان تستفيد.`,
+    slug: "lista-asociaciones-informe-vulnerabilidad-espana-2026",
     image: "/images/sspp11.jpeg",
     created_at: new Date("2026-04-26T09:15:00"),
     published: true,
@@ -88,6 +89,7 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
 • شهادة يوث باس: https://www.youthpass.eu
 
 لا تفوت هذه الفرصة الرائعة للمساهمة في المجتمع وتطوير مهاراتك!`,
+    slug: "voluntariado-espana-union-europea-cuerpo-solidaridad",
     image: "/images/volu.jpeg",
     created_at: new Date("2026-04-27T14:30:00"),
     published: true,
@@ -140,6 +142,7 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
 • تحلى بالصبر - العملية قد تستغرق وقتًا
 
 هذه مجرد البداية، والأسابيع القادمة ستكشف المزيد عن نجاح هذه المبادرة التاريخية.`,
+    slug: "semana-primera-ley-regularizacion-inmigrantes-espana-2026",
     image: "/images/regularization.jpeg",
     created_at: new Date("2026-04-27T11:45:00"),
     published: true,
@@ -195,6 +198,7 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
 • استشر محامي هجرة متخصص إذا لزم الأمر
 
 الخطة الجديدة تهدف إلى تقليل أوقات الانتظار وتحسين كفاءة معالجة الطلبات.`,
+    slug: "plan-choque-agilizar-nacionalidad-espanola-2026",
     image: "/images/Spanish_passport.jpeg",
     created_at: new Date("2026-04-27T16:20:00"),
     published: true,
@@ -221,6 +225,7 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
 
 في حال الحصول على عرض عمل وضرورة البدء فوراً قبل ظهور الرقم إلكترونياً:
 يمكنكم استخراج الرقم يدوياً وبشكل فوري. يتم ذلك عبر حجز موعد (Cita Previa) بالاتصال على الأرقام: 915412530 أو 901106570، ثم التوجه إلى مكتب التأمينات (Tesorería General de la Seguridad Social) في الموعد المحدد وتقديم استمارة (TA.1) لاستلام الرقم.`,
+    slug: "admision-a-tramite-numero-seguridad-social-regularizacion-2026",
     image: "/images/ss_article_cover.png",
     created_at: new Date("2026-05-30T10:00:00"),
     published: true,
@@ -325,6 +330,21 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
 
 س: هل يشترط إتقان اللغة الإسبانية للحصول على التأشيرة؟
 ج: لا، لا يُشترط إطلاقاً إتقان اللغة الإسبانية للحصول على إقامة الرحل الرقميين، ولكنها مفيدة للاندماج اليومي في الحياة الإسبانية.`,
+    slug: "digital-nomad-visa-spain-requirements-2026",
+    faqs: [
+      {
+        question: "هل يُحسب الحد الأدنى للدخل بالصافي أم بالإجمالي؟",
+        answer: "القانون الإسباني ينص على أن الدخل المطلوب (2,849 يورو) يُحسب بالدخل الإجمالي (Gross / Bruto) المثبت في عقود العمل أو الفواتير الرسمية قبل خصم الضرائب المحلية في بلدك."
+      },
+      {
+        question: "هل يمكن لزوجتي وأولادي مرافقتي والعمل في إسبانيا؟",
+        answer: "نعم، تصريح الإقامة يمنح الزوج/الزوجة تصريح إقامة وعمل كامل داخل إسبانيا، ويحق للأبناء الالتحاق بالمدارس والجامعات الإسبانية فور صدور الإقامة."
+      },
+      {
+        question: "هل يشترط إتقان اللغة الإسبانية للحصول على التأشيرة؟",
+        answer: "لا، لا يُشترط إطلاقاً إتقان اللغة الإسبانية للحصول على إقامة الرحل الرقميين، ولكنها مفيدة للاندماج اليومي في الحياة الإسبانية."
+      }
+    ],
     image: "/images/services/digital-nomad.jpg",
     created_at: new Date("2026-06-05T11:00:00"),
     published: true,
@@ -387,6 +407,17 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
 
 س: متى يجب علي تقديم الإقرار الضريبي في إسبانيا؟
 ج: موسم الإقرارات الضريبية (Campaña de la Renta) يُفتح سنوياً بين شهري أبريل ويونيو لتقديم إقرارات الدخل عن العام السابق.`,
+    slug: "beckham-law-digital-nomad-spain-taxes-2026",
+    faqs: [
+      {
+        question: "هل دفع ضريبة 24% إلزامي أم اختياري؟",
+        answer: "قانون بيكهام اختياري تماماً. يمكنك اختيار البقاء في النظام الضريبي العام العادي (IRPF) إذا كان دخلك منخفضاً وتستفيد من الإعفاءات الشخصية والعائلية، أو اختيار نظام الـ 24% إذا كان دخلك مرتفعاً لتوفير مبالغ ضخمة."
+      },
+      {
+        question: "متى يجب علي تقديم الإقرار الضريبي في إسبانيا؟",
+        answer: "موسم الإقرارات الضريبية (Campaña de la Renta) يُفتح سنوياً بين شهري أبريل ويونيو لتقديم إقرارات الدخل عن العام السابق."
+      }
+    ],
     image: "/images/services/digital-nomad-light-hero.jpg",
     created_at: new Date("2026-06-06T14:30:00"),
     published: true,
@@ -461,6 +492,21 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
 
 س: كم يوماً يُشترط أن أقضيه داخل إسبانيا سنوياً للحفاظ على الإقامة؟
 ج: بموجب التحديثات القضائية والقانونية الأخيرة لقانون الشركات الناشئة، تم تخفيف قيود الغياب الصارمة، ومع ذلك يُنصح بعدم الغياب لأكثر من 6 أشهر متصلة للحفاظ على استمرارية مسار الإقامة الدائمة والجنسية.`,
+    slug: "digital-nomad-spain-consulate-vs-uge-application-2026",
+    faqs: [
+      {
+        question: "هل يجب أن أكون متواجداً في مدريد للتقديم عبر UGE؟",
+        answer: "لا، يمكنك التواجد في أي مدينة إسبانية (برشلونة، فالنسيا، مالقة، إشبيلية، أليكانتي)، حيث يتم إرسال الطلب مركزياً عبر البوابة الرقمية لوحدة الشركات الكبرى في مدريد."
+      },
+      {
+        question: "ماذا يحدث إذا انتهت أيام فيزا السياحة أثناء انتظار الرد؟",
+        answer: "بمجرد قيد طلب الإقامة رسمياً في النظام واستلام إيصال التقديم (Resguardo de Solicitud)، يصبح وجودك في إسبانيا قانونياً تماماً حتى صدور القرار النهائي، ولا تُحتسب أي مخالفة إقامة."
+      },
+      {
+        question: "كم يوماً يُشترط أن أقضيه داخل إسبانيا سنوياً للحفاظ على الإقامة؟",
+        answer: "بموجب التحديثات القضائية والقانونية الأخيرة لقانون الشركات الناشئة، تم تخفيف قيود الغياب الصارمة، ومع ذلك يُنصح بعدم الغياب لأكثر من 6 أشهر متصلة للحفاظ على استمرارية مسار الإقامة الدائمة والجنسية."
+      }
+    ],
     image: "/images/services/digital-nomad-wide-hero.jpg",
     created_at: new Date("2026-06-07T16:00:00"),
     published: true,
@@ -519,6 +565,17 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
 
 س: هل يؤثر عملي كفريلانسر على تجديد إقامتي بعد 3 سنوات؟
 ج: طالما أنك مستمر في ممارسة نشاطك المهني وتدفع اشتراكات الضمان الاجتماعي بانتظام وتحافظ على الحد الأدنى للدخل، فإن تجديد الإقامة لمدة سنتين إضافيتين يتم بكل سلاسة.`,
+    slug: "autonomo-freelancer-spain-digital-nomad-guide-2026",
+    faqs: [
+      {
+        question: "هل أحتاج محاسباً (Gestor) لإدارة فواتيري في إسبانيا؟",
+        answer: "نعم، الاستعانة بـ Gestor مرخص في إسبانيا يوفر عليك الكثير من الوقت والجهد، ويضمن تقديم إقرارات ضريبة القيمة المضافة (IVA) وإقرارات الدخل الربع سنوية بدقة لتفادي أي غرامات."
+      },
+      {
+        question: "هل يؤثر عملي كفريلانسر على تجديد إقامتي بعد 3 سنوات؟",
+        answer: "طالما أنك مستمر في ممارسة نشاطك المهني وتدفع اشتراكات الضمان الاجتماعي بانتظام وتحافظ على الحد الأدنى للدخل، فإن تجديد الإقامة لمدة سنتين إضافيتين يتم بكل سلاسة."
+      }
+    ],
     image: "/images/services/digital-nomad-asymmetric-hero.jpg",
     created_at: new Date("2026-10-04T12:00:00"),
     published: true,
@@ -585,6 +642,17 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
 
 س: هل يُسمح لي بتغيير مقر سكني أو مدينتي داخل إسبانيا بعد الحصول على الإقامة؟
 ج: نعم بكل تأكيد، تصريح الإقامة يمنحك حرية تامة في التنقل والعيش والعمل في أي مقاطعة أو مدينة داخل الأراضي الإسبانية دون قيود، ويكفيك فقط تحديث عنوانك في البلدية (Padrón).`,
+    slug: "best-spanish-cities-digital-nomads-cost-comparison-2026",
+    faqs: [
+      {
+        question: "هل إسبانيا تملك إنترنت سريع يكفي للاجتماعات عن بعد ومطوري البرمجيات؟",
+        answer: "إسبانيا تملك إحدى أوسع وأسرع شبكات الألياف الضوئية (FTTH) في أوروبا والعالم، بتغطية تتجاوز 85% من المنازل وسرعات تصل إلى 1 جيجابت/ثانية وبأسعار تبدأ من 30 يورو شهرياً."
+      },
+      {
+        question: "هل يُسمح لي بتغيير مقر سكني أو مدينتي داخل إسبانيا بعد الحصول على الإقامة؟",
+        answer: "نعم بكل تأكيد، تصريح الإقامة يمنحك حرية تامة في التنقل والعيش والعمل في أي مقاطعة أو مدينة داخل الأراضي الإسبانية دون قيود، ويكفيك فقط تحديث عنوانك في البلدية (Padrón)."
+      }
+    ],
     image: "/images/Modern_digital_nomad_202604220537.jpeg",
     created_at: new Date("2026-10-04T14:30:00"),
     published: true,
