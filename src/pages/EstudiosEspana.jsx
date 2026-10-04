@@ -43,6 +43,7 @@ const Sidebar = memo(() => {
     { id: "eligibility", label: isRTL ? "شروط الأهلية والقدرة المالية" : "Eligibility & Financial Means" },
     { id: "paths", label: isRTL ? "مسارات التقديم (قنصلية أو داخل إسبانيا)" : "Application Pathways" },
     { id: "transition", label: isRTL ? "التحويل لإقامة عمل بعد التخرج" : "Post-Graduation Work Transition" },
+    { id: "guides", label: isRTL ? "أدلة وتقارير قانونية" : "Legal Guides" },
     { id: "faq", label: isRTL ? "الأسئلة الشائعة" : "Frequently Asked Questions" },
   ];
 
@@ -785,6 +786,111 @@ function EstudiosEspana() {
                       </div>
                     </div>
                   </div>
+                </div>
+              </div>
+
+              {/* ─── SECTION: Related Legal Guides & In-depth Articles ─── */}
+              <div id="guides" className="scroll-mt-28 space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                  <div>
+                    <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#F15F22] mb-1.5">
+                      <BookOpen className="w-4 h-4" />
+                      <span>{isRTL ? "مكتبة المعرفة الأكاديمية" : "Academic Knowledge Base"}</span>
+                    </div>
+                    <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
+                      {isRTL ? "أدلة وتقارير شاملة للدراسة والعمل في إسبانيا" : "Comprehensive Study & Work Guides in Spain"}
+                    </h2>
+                    <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
+                  </div>
+                  <Link
+                    to={`/${currentLang}/articles`}
+                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#F15F22] hover:text-[#032C48] transition-colors"
+                  >
+                    <span>{isRTL ? "عرض جميع المقالات" : "View All Articles"}</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </Link>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                  {[
+                    {
+                      slug: "study-visa-spain-complete-guide-requirements-2026",
+                      tag: isRTL ? "شروط التأشيرة" : "Visa Requirements",
+                      title: isRTL
+                        ? "دليل تأشيرة الدراسة في إسبانيا 2026: شروط التقديم من داخل إسبانيا خلال 60 يوماً"
+                        : "Spain Student Visa Guide 2026: In-Spain 60-Day Application vs. Consulate",
+                      desc: isRTL
+                        ? "كيف تقدم على إقامة الطالب من داخل إسبانيا، قبولات معاهد ثربانتس، والقدرة المالية (IPREM)."
+                        : "How to apply directly inside Spain in 60 days, Instituto Cervantes criteria, and finances.",
+                    },
+                    {
+                      slug: "student-work-rights-spain-30-hours-law",
+                      tag: isRTL ? "عمل الطلاب 30 ساعة" : "Student Work 30h",
+                      title: isRTL
+                        ? "حقوق عمل الطلاب في إسبانيا: كيف تعمل 30 ساعة أسبوعياً وفق التعديل الجديد؟"
+                        : "Student Work Rights in Spain: Working 30 Hours Weekly Under the New Law",
+                      desc: isRTL
+                        ? "إلغاء تراخيص العمل المعقدة، التصريح التلقائي للتعليم العالي، ومتوسط دخل الطالب في إسبانيا."
+                        : "Automatic work rights on your TIE card, allowed weekly hours, and typical student wages.",
+                    },
+                    {
+                      slug: "homologacion-titulos-universitarios-bachillerato-espana",
+                      tag: isRTL ? "معادلة الشهادات" : "Homologation",
+                      title: isRTL
+                        ? "دليل معادلة الشهادات الثانوية والجامعية في إسبانيا: الخطوات، الأبوستيل، والمترجم المحلف"
+                        : "Degree Homologation Guide in Spain: High School & University Qualifications",
+                      desc: isRTL
+                        ? "خطوات معادلة الثانوية العامة (Volante Condicional)، والفرق بين المعادلة والاعتراف الأكاديمي."
+                        : "High school Bachillerato recognition, university degrees, Hague Apostille, and translations.",
+                    },
+                    {
+                      slug: "best-universities-spain-international-students-tuition",
+                      tag: isRTL ? "الجامعات والرسوم" : "Universities & Tuition",
+                      title: isRTL
+                        ? "أفضل الجامعات الإسبانية للطلاب الدوليين 2026: الرسوم وتكلفة المعيشة وشروط القبول"
+                        : "Best Spanish Universities for International Students 2026: Tuition & Costs",
+                      desc: isRTL
+                        ? "مقارنة رسوم الجامعات الحكومية والخاصة، وتكلفة السكن والمعيشة بين مدريد وبرشلونة وغرناطة."
+                        : "Tuition fee comparisons for non-EU students and monthly living expenses across cities.",
+                    },
+                    {
+                      slug: "convert-student-visa-to-work-residence-spain",
+                      tag: isRTL ? "التحويل لإقامة عمل" : "Work Permit Switch",
+                      title: isRTL
+                        ? "تحويل إقامة الطالب إلى إقامة عمل بعد التخرج: إلغاء شرط الانتظار 3 سنوات"
+                        : "Converting Student Visa to Work Permit: Elimination of the 3-Year Wait",
+                      desc: isRTL
+                        ? "التحويل الفوري بعقد عمل فور التخرج، وتأشيرة البحث عن عمل (1 إلى 2 سنة) للخريجين."
+                        : "Immediate modification to work residency upon graduation and the 1-2 year job search visa.",
+                    },
+                  ].map((guide, idx) => (
+                    <Link
+                      key={idx}
+                      to={`/${currentLang}/article/${guide.slug}`}
+                      className="group flex flex-col justify-between p-5 bg-white rounded-[5px] border border-[#032C48]/10 hover:border-[#F15F22] hover:shadow-md transition-all duration-200"
+                    >
+                      <div className="space-y-2.5">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-[3px] bg-[#EEF4F8] text-[#032C48] group-hover:bg-[#F15F22] group-hover:text-white transition-colors">
+                            {guide.tag}
+                          </span>
+                          <span className="text-xs text-[#032C48]/40 group-hover:text-[#F15F22] transition-colors">
+                            <ArrowUpRight className="w-4 h-4" />
+                          </span>
+                        </div>
+                        <h3 className="font-bold text-sm sm:text-base text-[#032C48] group-hover:text-[#F15F22] transition-colors leading-snug font-cairo">
+                          {guide.title}
+                        </h3>
+                        <p className="text-xs sm:text-[13px] text-[#032C48]/70 leading-relaxed line-clamp-3">
+                          {guide.desc}
+                        </p>
+                      </div>
+                      <div className="mt-4 pt-3 border-t border-[#032C48]/10 flex items-center justify-between text-[11px] font-bold text-[#F15F22]">
+                        <span>{isRTL ? "اقرأ الدليل الكامل" : "Read Full Guide"}</span>
+                        <span>←</span>
+                      </div>
+                    </Link>
+                  ))}
                 </div>
               </div>
 

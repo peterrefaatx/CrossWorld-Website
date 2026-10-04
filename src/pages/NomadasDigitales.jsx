@@ -787,6 +787,46 @@ function NomadasDigitales() {
                         ? "مقارنة تكلفة المعيشة الواقعية، إيجار الشقق، سرعات الألياف الضوئية، ومجتمعات العمل."
                         : "Detailed comparison of living costs, rental prices, internet speeds, and coworking spaces.",
                     },
+                    {
+                      slug: "seguro-medico-nomadas-digitales-espana-2026",
+                      tag: isRTL ? "التأمين الصحي" : "Health Insurance",
+                      title: isRTL
+                        ? "التأمين الصحي المطلوب لفيزا الرحل الرقميين 2026: شروط البوليصة (Sin Copago)"
+                        : "Required Health Insurance 2026: Sin Copago & Full Coverage Rules",
+                      desc: isRTL
+                        ? "تفادي رفض التأمين، شروط إلغاء فترات الانتظار، وأفضل الشركات المعتمدة (Sanitas / Adeslas)."
+                        : "Avoiding insurance rejection, zero co-payments, and approved Spanish insurers.",
+                    },
+                    {
+                      slug: "tramites-tie-nie-huellas-nomadas-digitales-espana",
+                      tag: isRTL ? "البصمات وبطاقة TIE" : "TIE Card & NIE",
+                      title: isRTL
+                        ? "استخراج بطاقة الإقامة البيومترية (TIE) ورقم NIE: موعد البصمات ونموذج EX-17"
+                        : "Biometric TIE Card & NIE Guide: Fingerprint Appointment & EX-17 Form",
+                      desc: isRTL
+                        ? "خطوات التسجيل في البلدية (Empadronamiento)، سداد ضريبة Tasa 012، واستلام البطاقة."
+                        : "Padron registration, Tasa 790-012 payment, police appointment, and picking up your card.",
+                    },
+                    {
+                      slug: "renovacion-residencia-nomada-digital-espana-2-anos",
+                      tag: isRTL ? "تجديد الإقامة" : "Residency Renewal",
+                      title: isRTL
+                        ? "دليل تجديد إقامة الرحل الرقميين بعد سنتين أو 3 سنوات: الامتثال الضريبي"
+                        : "Nomad Residency Renewal (2 Years): Tax & Social Security Compliance",
+                      desc: isRTL
+                        ? "شروط الاستمرارية، شهادات خلو المديونيات من الضرائب والضمان، والوصول للإقامة الدائمة."
+                        : "Maintaining income thresholds, Hacienda and Social Security clearance, and permanent residency.",
+                    },
+                    {
+                      slug: "motivos-denegacion-visa-nomada-digital-espana-soluciones",
+                      tag: isRTL ? "أسباب الرفض والطعن" : "Appeals & Solutions",
+                      title: isRTL
+                        ? "أسباب رفض فيزا الرحل الرقميين وكيفية تفاديها: دليل الطعن الإداري أمام UGE"
+                        : "Digital Nomad Visa Rejections & Appeals: Guide to UGE Recurso de Alzada",
+                      desc: isRTL
+                        ? "الأسباب الخمسة الأكثر شيوعاً، كيفية الرد على إخطارات الاستكمال (10 أيام)، وصياغة الطعن."
+                        : "Top 5 refusal causes, responding to 10-day requerimientos, and filing legal appeals.",
+                    },
                   ].map((guide, idx) => (
                     <Link
                       key={idx}

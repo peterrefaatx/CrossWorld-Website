@@ -21,6 +21,7 @@ import {
   ArrowUpRight,
   Wallet,
   Landmark,
+  BookOpen,
 } from "lucide-react";
 import SEO from "../components/SEO";
 import { CONTACT, WHATSAPP_MESSAGES } from "@/config/constants";
@@ -39,6 +40,7 @@ const Sidebar = memo(({ isRTL, t, currentLang }) => {
     { id: "eligibility", label: t("nonLucrativa.sidebar.toc.eligibility", "شروط الملاءة المالية والدخل") },
     { id: "paths", label: t("nonLucrativa.sidebar.toc.paths", "مسار التقديم القنصلي") },
     { id: "notes", label: t("nonLucrativa.sidebar.toc.notes", "إرشادات وملاحظات قانونية") },
+    { id: "guides", label: isRTL ? "أدلة وتقارير قانونية" : "Legal Guides" },
     { id: "faq", label: t("nonLucrativa.sidebar.toc.faq", "الأسئلة الشائعة") },
   ];
 
@@ -752,6 +754,91 @@ function NonLucrativa() {
                         {note.desc}
                       </p>
                     </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* ─── SECTION: Related Legal Guides & In-depth Articles ─── */}
+              <div id="guides" className="scroll-mt-28 space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                  <div>
+                    <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#F15F22] mb-1.5">
+                      <BookOpen className="w-4 h-4" />
+                      <span>{isRTL ? "مكتبة المعرفة القانونية" : "Legal Knowledge Base"}</span>
+                    </div>
+                    <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
+                      {isRTL ? "أدلة وتقارير متخصصة في الإقامة غير الربحية" : "Detailed Non-Lucrative Residency Guides"}
+                    </h2>
+                    <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
+                  </div>
+                  <Link
+                    to={`/${currentLang}/articles`}
+                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#F15F22] hover:text-[#032C48] transition-colors"
+                  >
+                    <span>{isRTL ? "عرض جميع المقالات" : "View All Articles"}</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </Link>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
+                  {[
+                    {
+                      slug: "non-lucrative-visa-spain-requirements-iprem-2026",
+                      tag: isRTL ? "الشروط و IPREM" : "Requirements & IPREM",
+                      title: isRTL
+                        ? "الدليل الكامل لشروط الإقامة غير الربحية 2026: حساب مؤشر IPREM والدخل السلبي"
+                        : "Complete Non-Lucrative Requirements 2026: IPREM & Passive Income",
+                      desc: isRTL
+                        ? "حساب الـ 400% من IPREM (28,800€ للمتقدم)، مصادر الدخل السلبي المقبولة، وإثبات الثروة."
+                        : "Calculating the 400% IPREM (€28,800 threshold), eligible passive income, and wealth proof.",
+                    },
+                    {
+                      slug: "non-lucrative-vs-digital-nomad-visa-spain-comparison",
+                      tag: isRTL ? "مقارنة البرامج" : "Program Comparison",
+                      title: isRTL
+                        ? "مقارنة حاسمة: الإقامة غير الربحية أم فيزا الرحل الرقميين؟ أيهما تختار؟"
+                        : "Crucial Comparison: Non-Lucrative vs. Digital Nomad Visa in Spain",
+                      desc: isRTL
+                        ? "الفروق الجوهرية في حق العمل، الضرائب وقانون بيكهام، والتقديم القنصلي مقابل التقديم الداخلي."
+                        : "Key differences in work rights, taxation, Beckham Law, and consular vs. in-Spain application.",
+                    },
+                    {
+                      slug: "renewal-non-lucrative-visa-spain-convert-work-permit",
+                      tag: isRTL ? "التجديد والتحويل لعمل" : "Renewals & Work Conversion",
+                      title: isRTL
+                        ? "تجديد الإقامة غير الربحية وتحويلها إلى إقامة عمل: كيف تنتقل لسوق العمل؟"
+                        : "Renewing Non-Lucrative Residency & Converting to a Work Permit",
+                      desc: isRTL
+                        ? "شروط التجديد لسنتين، وكيفية التحويل بعد العام الأول إلى عمل كموظف أو ريادي دون مغادرة إسبانيا."
+                        : "2-year renewal rules and transitioning to employee or self-employed status after Year 1.",
+                    },
+                  ].map((guide, idx) => (
+                    <Link
+                      key={idx}
+                      to={`/${currentLang}/article/${guide.slug}`}
+                      className="group flex flex-col justify-between p-5 bg-white rounded-[5px] border border-[#032C48]/10 hover:border-[#F15F22] hover:shadow-md transition-all duration-200"
+                    >
+                      <div className="space-y-2.5">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-[3px] bg-[#EEF4F8] text-[#032C48] group-hover:bg-[#F15F22] group-hover:text-white transition-colors">
+                            {guide.tag}
+                          </span>
+                          <span className="text-xs text-[#032C48]/40 group-hover:text-[#F15F22] transition-colors">
+                            <ArrowUpRight className="w-4 h-4" />
+                          </span>
+                        </div>
+                        <h3 className="font-bold text-sm sm:text-base text-[#032C48] group-hover:text-[#F15F22] transition-colors leading-snug font-cairo">
+                          {guide.title}
+                        </h3>
+                        <p className="text-xs sm:text-[13px] text-[#032C48]/70 leading-relaxed line-clamp-3">
+                          {guide.desc}
+                        </p>
+                      </div>
+                      <div className="mt-4 pt-3 border-t border-[#032C48]/10 flex items-center justify-between text-[11px] font-bold text-[#F15F22]">
+                        <span>{isRTL ? "اقرأ الدليل الكامل" : "Read Full Guide"}</span>
+                        <span>←</span>
+                      </div>
+                    </Link>
                   ))}
                 </div>
               </div>

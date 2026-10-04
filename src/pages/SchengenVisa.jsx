@@ -25,6 +25,7 @@ import {
   Banknote,
   Camera,
   Fingerprint,
+  BookOpen,
 } from "lucide-react";
 import SEO from "../components/SEO";
 import { CONTACT, WHATSAPP_MESSAGES } from "@/config/constants";
@@ -47,6 +48,7 @@ const Sidebar = memo(() => {
     { id: "process", label: isRTL ? "خطوات العمل" : "Our Process" },
     { id: "facts", label: isRTL ? "معلومات سريعة عن الشنغن" : "Schengen Quick Facts" },
     { id: "notes", label: isRTL ? "إرشادات وملاحظات مهمة" : "Important Notes" },
+    { id: "guides", label: isRTL ? "أدلة وتقارير قانونية" : "Legal Guides" },
     { id: "faq", label: isRTL ? "الأسئلة الشائعة" : "FAQ" },
   ];
 
@@ -730,6 +732,81 @@ function SchengenVisa() {
                         {note}
                       </p>
                     </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* ─── SECTION: Related Legal Guides & In-depth Articles ─── */}
+              <div id="guides" className="scroll-mt-28 space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                  <div>
+                    <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#F15F22] mb-1.5">
+                      <BookOpen className="w-4 h-4" />
+                      <span>{isRTL ? "مكتبة المعرفة القانونية" : "Legal Knowledge Base"}</span>
+                    </div>
+                    <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
+                      {isRTL ? "أدلة وتقارير متخصصة لتأشيرة شنغن من مصر" : "Detailed Schengen Visa Guides from Egypt"}
+                    </h2>
+                    <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
+                  </div>
+                  <Link
+                    to={`/${currentLang}/articles`}
+                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#F15F22] hover:text-[#032C48] transition-colors"
+                  >
+                    <span>{isRTL ? "عرض جميع المقالات" : "View All Articles"}</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </Link>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                  {[
+                    {
+                      slug: "reasons-schengen-visa-rejection-egypt-solutions",
+                      tag: isRTL ? "أسباب الرفض والتظلمات" : "Rejections & Appeals",
+                      title: isRTL
+                        ? "أسباب رفض تأشيرة شنغن من مصر: شرح البندين 10 و 13 وكيفية تقديم تظلم ناجح"
+                        : "Schengen Visa Refusal from Egypt: Clauses 10 & 13 and Successful Appeals",
+                      desc: isRTL
+                        ? "تفكيك أسباب الشك القنصلي، إثبات الروابط بمصر، وصياغة التظلم الرسمي للقنصل العام."
+                        : "Understanding consular doubt reasons, proving ties to Egypt, and submitting legal appeals.",
+                    },
+                    {
+                      slug: "bank-statement-schengen-visa-egypt-guide-2026",
+                      tag: isRTL ? "الحساب البنكي والملاءة" : "Bank Statements",
+                      title: isRTL
+                        ? "دليل إعداد كشف الحساب البنكي لتأشيرة شنغن من مصر: شروط الحركة والحد الأدنى 2026"
+                        : "Bank Statement Guide for Schengen Egypt: Financial Movement & 2026 Minimums",
+                      desc: isRTL
+                        ? "حساب الحد الأدنى لليوم (113.40€)، تجنب فخ الإيداع المفاجئ، وضوابط كشف الـ 6 أشهر."
+                        : "Calculating the €113.40 daily requirement, avoiding lump-sum red flags, and 6-month rules.",
+                    },
+                  ].map((guide, idx) => (
+                    <Link
+                      key={idx}
+                      to={`/${currentLang}/article/${guide.slug}`}
+                      className="group flex flex-col justify-between p-5 bg-white rounded-[5px] border border-[#032C48]/10 hover:border-[#F15F22] hover:shadow-md transition-all duration-200"
+                    >
+                      <div className="space-y-2.5">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-[3px] bg-[#EEF4F8] text-[#032C48] group-hover:bg-[#F15F22] group-hover:text-white transition-colors">
+                            {guide.tag}
+                          </span>
+                          <span className="text-xs text-[#032C48]/40 group-hover:text-[#F15F22] transition-colors">
+                            <ArrowUpRight className="w-4 h-4" />
+                          </span>
+                        </div>
+                        <h3 className="font-bold text-sm sm:text-base text-[#032C48] group-hover:text-[#F15F22] transition-colors leading-snug font-cairo">
+                          {guide.title}
+                        </h3>
+                        <p className="text-xs sm:text-[13px] text-[#032C48]/70 leading-relaxed line-clamp-2">
+                          {guide.desc}
+                        </p>
+                      </div>
+                      <div className="mt-4 pt-3 border-t border-[#032C48]/10 flex items-center justify-between text-[11px] font-bold text-[#F15F22]">
+                        <span>{isRTL ? "اقرأ الدليل الكامل" : "Read Full Guide"}</span>
+                        <span>←</span>
+                      </div>
+                    </Link>
                   ))}
                 </div>
               </div>
