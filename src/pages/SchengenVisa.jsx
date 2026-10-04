@@ -210,14 +210,6 @@ function SchengenVisa() {
         bg: "bg-[#E4ECE7]",
       },
       {
-        icon: HeartPulse,
-        title: isRTL ? "التأمين الطبي الشنغن" : "Schengen Travel Insurance",
-        desc: isRTL
-          ? "تأمين سفر طبي متوافق مع اشتراطات شنغن بتغطية لا تقل عن ٣٠,٠٠٠ يورو يشمل الطوارئ والإعادة الطبية."
-          : "Medical travel insurance meeting Schengen requirements with minimum €30,000 coverage including emergency repatriation.",
-        bg: "bg-[#EDEFEA]",
-      },
-      {
         icon: FileText,
         title: isRTL ? "خطاب التغطية وخطة الرحلة" : "Cover Letter & Travel Itinerary",
         desc: isRTL
@@ -307,8 +299,8 @@ function SchengenVisa() {
         step: isRTL ? "٣" : "3",
         title: isRTL ? "تجهيز الملف الاحترافي" : "Professional File Preparation",
         desc: isRTL
-          ? "نقوم بتجهيز ملفك الكامل: حجوزات الطيران والفنادق، التأمين، خطاب التغطية، خطة الرحلة، وتعبئة الاستمارة."
-          : "We prepare your complete dossier: flights, hotels, insurance, cover letter, itinerary, and application form.",
+          ? "نقوم بتجهيز ملفك الكامل: حجوزات الطيران والفنادق، خطاب التغطية، خطة الرحلة، وتعبئة الاستمارة."
+          : "We prepare your complete dossier: flights, hotels, cover letter, itinerary, and application form.",
       },
       {
         step: isRTL ? "٤" : "4",
@@ -417,8 +409,8 @@ function SchengenVisa() {
           name: "Egypt",
         },
         description: isRTL
-          ? "خدمة تجهيز ملف تأشيرة شنغن الاحترافي من مصر لجميع دول الشنغن. تشمل الحجوزات والتأمين وخطاب التغطية وتدقيق المستندات."
-          : "Professional Schengen visa file preparation service from Egypt for all Schengen countries. Includes reservations, insurance, cover letter, and document review.",
+          ? "خدمة تجهيز ملف تأشيرة شنغن الاحترافي من مصر لجميع دول الشنغن. تشمل الحجوزات وخطاب التغطية وتدقيق المستندات."
+          : "Professional Schengen visa file preparation service from Egypt for all Schengen countries. Includes reservations, cover letter, and document review.",
       },
       {
         "@type": "FAQPage",
