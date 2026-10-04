@@ -79,9 +79,9 @@ function NewsSection() {
 
   const getArticleSourceBadge = (article, isHero = false) => {
     if (isHero) return isRTL ? "أحدث الأخبار" : "Latest News";
-    if (isParaArticle(article)) return isRTL ? "مستجدات وقوانين" : "Laws & Updates";
-    if (isRssArticle(article)) return isRTL ? "أخبار إسبانيا" : "Spain News";
-    return isRTL ? "أخبار إسبانيا" : "Spain News";
+    if (isParaArticle(article)) return !isRTL ? "Para Inmigrantes" : "بارا إنميغرانتس";
+    if (isRssArticle(article)) return !isRTL ? "Spain in Arabic" : "إسبانيا بالعربي";
+    return isRTL ? "فريق كروس وورلد" : "CrossWorld";
   };
 
   const getArticleImage = (article) => {
@@ -95,19 +95,27 @@ function NewsSection() {
     return "/images/sspp11.jpeg";
   };
 
+  const getArticleSlug = (article) => {
+    if (!article) return "";
+    if (!isRTL && (article.slug_en || article.slugEn)) {
+      return article.slug_en || article.slugEn;
+    }
+    return article.slug_ar || article.slug || article.id;
+  };
+
   const getArticleTitle = (article) => {
     if (!article) return "";
-    if (!isRTL && article.titleEn) {
-      return article.titleEn;
+    if (!isRTL) {
+      return article.title_en || article.titleEn || article.title || "";
     }
-    return article.title || "";
+    return article.title_ar || article.title || "";
   };
 
   const getArticleContent = (article, limit = 130) => {
     if (!article) return "";
-    let text = article.description || article.content || "";
-    if (!isRTL && article.descriptionEn) {
-      text = article.descriptionEn;
+    let text = article.content_ar || article.description || article.content || "";
+    if (!isRTL) {
+      text = article.content_en || article.descriptionEn || article.description || article.content || "";
     }
     return text.replace(/<[^>]*>?/gm, "").substring(0, limit) + "…";
   };
@@ -251,7 +259,7 @@ function NewsSection() {
                     </a>
                   ) : (
                     <Link
-                      to={`/${currentLang}/article/${featuredArticle.slug || featuredArticle.id}`}
+                      to={`/${currentLang}/article/${getArticleSlug(featuredArticle)}`}
                       className="group relative block w-full h-full min-h-[360px] sm:min-h-[420px] lg:min-h-[460px] rounded-md overflow-hidden border border-black/10 hover:border-black/25 shadow-md hover:shadow-xl transition-all duration-300"
                     >
                       <img
@@ -398,7 +406,7 @@ function NewsSection() {
                             {content}
                           </a>
                         ) : (
-                          <Link to={`/${currentLang}/article/${article.slug || article.id}`} className="block h-full">
+                          <Link to={`/${currentLang}/article/${getArticleSlug(article)}`} className="block h-full">
                             {content}
                           </Link>
                         )}
@@ -474,7 +482,7 @@ function NewsSection() {
                           {cardContent}
                         </a>
                       ) : (
-                        <Link to={`/${currentLang}/article/${article.slug || article.id}`} className="block">
+                        <Link to={`/${currentLang}/article/${getArticleSlug(article)}`} className="block">
                           {cardContent}
                         </Link>
                       )}

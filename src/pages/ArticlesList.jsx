@@ -106,18 +106,18 @@ export default function ArticlesList() {
   const getArticleSourceBadge = (article) => {
     if (isRssArticle(article)) {
       return {
-        label: t("news.spainInArabic", "إسبانيا بالعربي"),
+        label: !isRTL ? "Spain in Arabic" : t("news.spainInArabic", "إسبانيا بالعربي"),
         bg: "bg-[#032C48] text-white",
       };
     }
     if (isParaArticle(article)) {
       return {
-        label: t("news.paraInmigrantes", "Para Inmigrantes"),
+        label: !isRTL ? "Para Inmigrantes" : t("news.paraInmigrantes", "Para Inmigrantes"),
         bg: "bg-[#F15F22] text-white",
       };
     }
     return {
-      label: isRTL ? "فريق كروس وورلد" : "CrossWorld Legal",
+      label: isRTL ? "فريق كروس وورلد" : "CrossWorld",
       bg: "bg-[#032C48] text-white",
     };
   };
@@ -134,13 +134,15 @@ export default function ArticlesList() {
 
   const getArticleContent = (article) => {
     if (!article) return "";
+    let raw = "";
     if (!isRTL) {
-      return article.content_en || article.descriptionEn || article.content || "";
+      raw = article.content_en || article.descriptionEn || article.description || article.content || "";
+    } else if (isParaArticle(article)) {
+      raw = article.description || article.content || "";
+    } else {
+      raw = article.content_ar || article.content || article.description || "";
     }
-    if (isParaArticle(article)) {
-      return article.description || article.content || "";
-    }
-    return article.content_ar || article.content || article.description || "";
+    return raw.replace(/<[^>]*>?/gm, "").trim();
   };
 
   const getArticleSlug = (article) => {
@@ -177,17 +179,13 @@ export default function ArticlesList() {
 
   // Merge & Filter Articles
   const allArticlesCombined = useMemo(() => {
-    // When in English (!isRTL), show ONLY our articles
-    // When in Arabic (isRTL), include our articles and regional RSS feeds
-    const combined = isRTL
-      ? [...articlesData, ...rssData, ...paraData]
-      : [...articlesData];
+    const combined = [...articlesData, ...rssData, ...paraData];
     return combined.sort((a, b) => {
       const dateA = new Date(a.created_at || a.pubDate);
       const dateB = new Date(b.created_at || b.pubDate);
       return dateB - dateA;
     });
-  }, [articlesData, rssData, paraData, isRTL]);
+  }, [articlesData, rssData, paraData]);
 
   const filteredArticles = allArticlesCombined;
 
