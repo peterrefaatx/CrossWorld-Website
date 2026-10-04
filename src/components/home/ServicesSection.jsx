@@ -75,6 +75,24 @@ function ServicesSection() {
       image: "/images/services/study-spain.jpg",
     },
     {
+      id: "schengen-visa-egypt",
+      title: t("services.schengenVisa.title", {
+        lng: currentLang,
+        defaultValue: isRTL ? "تجهيز ملف شنغن (مصر 🇪🇬)" : "Schengen Visa File (Egypt 🇪🇬)",
+      }),
+      description: t(
+        "services.schengenVisa.description",
+        {
+          lng: currentLang,
+          defaultValue: isRTL
+            ? "خدمة متكاملة لتجهيز ملف تأشيرة شنغن من مصر لأي دولة أوروبية. تشمل الحجوزات وخطاب التغطية وتدقيق المستندات — ملف احترافي يعزّز فرص قبولك."
+            : "Complete Schengen visa file preparation from Egypt for any European country. Includes reservations, cover letter, and document review.",
+        }
+      ),
+      href: `/${currentLang}/schengen-visa-egypt`,
+      image: "/images/services/schengen-egypt.jpg",
+    },
+    {
       id: "arraigo-sociolaboral",
       title: t("services.arraigoSociolaboral.title", {
         lng: currentLang,
@@ -128,29 +146,11 @@ function ServicesSection() {
       href: `/${currentLang}/arraigo-segunda-oportunidad`,
       image: "/images/services/arraigo-segunda.jpg",
     },
-    {
-      id: "schengen-visa-egypt",
-      title: t("services.schengenVisa.title", {
-        lng: currentLang,
-        defaultValue: isRTL ? "تجهيز ملف شنغن (مصر 🇪🇬)" : "Schengen Visa File (Egypt 🇪🇬)",
-      }),
-      description: t(
-        "services.schengenVisa.description",
-        {
-          lng: currentLang,
-          defaultValue: isRTL
-            ? "خدمة متكاملة لتجهيز ملف تأشيرة شنغن من مصر لأي دولة أوروبية. تشمل الحجوزات والتأمين وخطاب التغطية وتدقيق المستندات — ملف احترافي يعزّز فرص قبولك."
-            : "Complete Schengen visa file preparation from Egypt for any European country. Includes reservations, insurance, cover letter, and document review.",
-        }
-      ),
-      href: `/${currentLang}/schengen-visa-egypt`,
-      image: "/images/services/schengen-egypt.jpg",
-    },
   ];
 
-  // Initial: 3 service cards + Title card = 4 cards (2 rows of 5/7 and 7/5)
-  // Expanded: All 6 service cards + Title card = 7 cards (3 balanced rows + 1 full-width row)
-  const visibleServices = showAll ? servicesData : servicesData.slice(0, 3);
+  // Initial: 4 service cards (Digital Nomad on row 1, plus 3 cards on row 2: Non-Lucrativa, Study, Schengen)
+  // Expanded: All 7 service cards (Row 1: 1 card, Row 2: 3 cards, Row 3: 3 cards)
+  const visibleServices = showAll ? servicesData : servicesData.slice(0, 4);
 
   return (
     <section
@@ -225,37 +225,19 @@ function ServicesSection() {
             </p>
           </motion.div>
 
-          {/* Service Cards (Slots 1 to N, starting with 7 cols on Row 1) */}
+          {/* Service Cards (Row 1: Card 1 is sm:col-span-7 next to Title card; Rows 2+: lg:col-span-4 for 3 cards per row) */}
           {visibleServices.map((service, idx) => {
-            // Overall grid index includes Title Card at index 0:
-            const gridIndex = idx + 1;
-            const rowIndex = Math.floor(gridIndex / 2);
-            const isEvenRow = rowIndex % 2 === 0;
-            const isLastSingle =
-              idx === visibleServices.length - 1 &&
-              (visibleServices.length + 1) % 2 !== 0;
-            let colSpanClass = "sm:col-span-6 col-span-12";
-
-            if (isLastSingle) {
-              colSpanClass = "col-span-12";
-            } else if (isEvenRow) {
-              colSpanClass =
-                gridIndex % 2 === 0
-                  ? "sm:col-span-5 col-span-12"
-                  : "sm:col-span-7 col-span-12";
-            } else {
-              colSpanClass =
-                gridIndex % 2 === 0
-                  ? "sm:col-span-7 col-span-12"
-                  : "sm:col-span-5 col-span-12";
-            }
+            const colSpanClass =
+              idx === 0
+                ? "sm:col-span-7 col-span-12"
+                : "lg:col-span-4 sm:col-span-6 col-span-12";
 
             return (
               <motion.article
                 key={service.id}
                 initial={{ y: 40, opacity: 0 }}
                 whileInView={{ y: 0, opacity: 1 }}
-                transition={{ ease: "easeOut", duration: 0.5, delay: (gridIndex % 4) * 0.08 }}
+                transition={{ ease: "easeOut", duration: 0.5, delay: (idx % 4) * 0.08 }}
                 viewport={{ once: true }}
                 className={`${colSpanClass} block`}
               >
