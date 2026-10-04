@@ -275,7 +275,7 @@ function Footer() {
           <div className="w-full lg:w-8/12 xl:w-[64%] grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-6 lg:gap-8">
             {/* Column 2: Residencies / الإقامات */}
             <div>
-              <h4 className={`font-bold text-[#F15F22] mb-4 sm:mb-5 ${isRTL ? "font-cairo text-sm sm:text-base tracking-normal" : "font-mono text-xs uppercase tracking-widest"}`}>
+              <h4 className="text-xs font-mono font-bold tracking-widest text-[#F15F22] uppercase mb-5">
                 {t("footer.residencies", isRTL ? "الإقامات" : "Residencies")}
               </h4>
               <ul className="space-y-3 text-sm">
@@ -295,7 +295,7 @@ function Footer() {
 
             {/* Column 3: Services / خدمات */}
             <div>
-              <h4 className={`font-bold text-[#F15F22] mb-4 sm:mb-5 ${isRTL ? "font-cairo text-sm sm:text-base tracking-normal" : "font-mono text-xs uppercase tracking-widest"}`}>
+              <h4 className="text-xs font-mono font-bold tracking-widest text-[#F15F22] uppercase mb-5">
                 {t("footer.services", isRTL ? "خدمات" : "Services")}
               </h4>
               <ul className="space-y-3 text-sm">
@@ -315,7 +315,7 @@ function Footer() {
 
             {/* Column 4: Navigation & Standards / روابط سريعة */}
             <div>
-              <h4 className={`font-bold text-[#F15F22] mb-4 sm:mb-5 ${isRTL ? "font-cairo text-sm sm:text-base tracking-normal" : "font-mono text-xs uppercase tracking-widest"}`}>
+              <h4 className="text-xs font-mono font-bold tracking-widest text-[#F15F22] uppercase mb-5">
                 {t("footer.quickLinks", isRTL ? "روابط سريعة" : "Quick Links")}
               </h4>
               <ul className="space-y-3 text-sm">
