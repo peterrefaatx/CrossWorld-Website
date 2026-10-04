@@ -94,6 +94,7 @@ function Footer() {
   const quickLinks = [
     { label: t("nav.home", isRTL ? "الرئيسية" : "Home"), path: `/${currentLang}` },
     { label: t("nav.news", isRTL ? "الأخبار والمستجدات" : "News"), path: `/${currentLang}/articles` },
+    { label: t("nav.contact", isRTL ? "تواصل معنا" : "Contact"), path: `/${currentLang}/contact` },
     { label: isRTL ? "سياسة الخصوصية" : "Privacy Policy", path: `/${currentLang}/privacy-policy` },
     { label: isRTL ? "سياسة الاسترجاع" : "Refund Policy", path: `/${currentLang}/refund-policy` },
   ];
@@ -190,10 +191,9 @@ function Footer() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-12 sm:pt-16 pb-12 sm:pb-16">
-        {/* 4-Column Architectural Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10">
-          {/* Column 1: Brand & Headquarters (Col 4) */}
-          <div className="sm:col-span-2 lg:col-span-4 flex flex-col justify-between space-y-6">
+        <div className="flex flex-col lg:flex-row items-start justify-between gap-10 lg:gap-12 xl:gap-16">
+          {/* Column 1: Brand & Headquarters */}
+          <div className="w-full lg:w-4/12 xl:w-[32%] flex flex-col justify-between space-y-6 shrink-0">
             <div>
               <Link to={`/${currentLang}`} className="inline-flex items-center gap-3 mb-5">
                 <img
@@ -271,64 +271,67 @@ function Footer() {
             </div>
           </div>
 
-          {/* Column 2: Residencies / الإقامات (Col 3) */}
-          <div className="sm:col-span-1 lg:col-span-3">
-            <h4 className="text-xs font-mono font-bold tracking-widest text-[#F15F22] uppercase mb-5">
-              {t("footer.residencies", isRTL ? "الإقامات" : "Residencies")}
-            </h4>
-            <ul className="space-y-3 text-sm">
-              {residencies.map((item, idx) => (
-                <li key={idx}>
-                  <Link
-                    to={item.path}
-                    className="group inline-flex items-center gap-2 text-[#032C48]/80 hover:text-[#F15F22] transition-colors duration-150"
-                  >
-                    <ArrowHeadIcon className="w-3.5 h-3.5 text-[#F15F22]/75 group-hover:text-[#F15F22] group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 transition-transform" />
-                    <span>{item.title}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {/* Navigation Columns Container: 3 Symmetrical, Equal-Width Columns */}
+          <div className="w-full lg:w-8/12 xl:w-[64%] grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-6 lg:gap-8">
+            {/* Column 2: Residencies / الإقامات */}
+            <div>
+              <h4 className={`font-bold text-[#F15F22] mb-4 sm:mb-5 ${isRTL ? "font-cairo text-sm sm:text-base tracking-normal" : "font-mono text-xs uppercase tracking-widest"}`}>
+                {t("footer.residencies", isRTL ? "الإقامات" : "Residencies")}
+              </h4>
+              <ul className="space-y-3 text-sm">
+                {residencies.map((item, idx) => (
+                  <li key={idx}>
+                    <Link
+                      to={item.path}
+                      className="group inline-flex items-center gap-2 text-[#032C48]/80 hover:text-[#F15F22] transition-colors duration-150"
+                    >
+                      <ArrowHeadIcon className="w-3.5 h-3.5 text-[#F15F22]/75 group-hover:text-[#F15F22] group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 transition-transform shrink-0" />
+                      <span>{item.title}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          {/* Column 3: Services / خدمات (Col 2) */}
-          <div className="sm:col-span-1 lg:col-span-2">
-            <h4 className="text-xs font-mono font-bold tracking-widest text-[#F15F22] uppercase mb-5">
-              {t("footer.services", isRTL ? "خدمات" : "Services")}
-            </h4>
-            <ul className="space-y-3 text-sm">
-              {otherServices.map((item, idx) => (
-                <li key={idx}>
-                  <Link
-                    to={item.path}
-                    className="group inline-flex items-center gap-2 text-[#032C48]/80 hover:text-[#F15F22] transition-colors duration-150"
-                  >
-                    <ArrowHeadIcon className="w-3.5 h-3.5 text-[#F15F22]/75 group-hover:text-[#F15F22] group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 transition-transform" />
-                    <span>{item.title}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+            {/* Column 3: Services / خدمات */}
+            <div>
+              <h4 className={`font-bold text-[#F15F22] mb-4 sm:mb-5 ${isRTL ? "font-cairo text-sm sm:text-base tracking-normal" : "font-mono text-xs uppercase tracking-widest"}`}>
+                {t("footer.services", isRTL ? "خدمات" : "Services")}
+              </h4>
+              <ul className="space-y-3 text-sm">
+                {otherServices.map((item, idx) => (
+                  <li key={idx}>
+                    <Link
+                      to={item.path}
+                      className="group inline-flex items-center gap-2 text-[#032C48]/80 hover:text-[#F15F22] transition-colors duration-150"
+                    >
+                      <ArrowHeadIcon className="w-3.5 h-3.5 text-[#F15F22]/75 group-hover:text-[#F15F22] group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 transition-transform shrink-0" />
+                      <span>{item.title}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          {/* Column 4: Navigation & Standards (Col 3) */}
-          <div className="sm:col-span-2 lg:col-span-3">
-            <h4 className="text-xs font-mono font-bold tracking-widest text-[#F15F22] uppercase mb-5">
-              {t("footer.quickLinks", "روابط سريعة")}
-            </h4>
-            <ul className="space-y-3 text-sm">
-              {quickLinks.map((item, idx) => (
-                <li key={idx}>
-                  <Link
-                    to={item.path}
-                    className="group inline-flex items-center gap-2 text-[#032C48]/80 hover:text-[#F15F22] transition-colors duration-150"
-                  >
-                    <ArrowHeadIcon className="w-3.5 h-3.5 text-[#F15F22]/75 group-hover:text-[#F15F22] group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 transition-transform" />
-                    <span>{item.label}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            {/* Column 4: Navigation & Standards / روابط سريعة */}
+            <div>
+              <h4 className={`font-bold text-[#F15F22] mb-4 sm:mb-5 ${isRTL ? "font-cairo text-sm sm:text-base tracking-normal" : "font-mono text-xs uppercase tracking-widest"}`}>
+                {t("footer.quickLinks", isRTL ? "روابط سريعة" : "Quick Links")}
+              </h4>
+              <ul className="space-y-3 text-sm">
+                {quickLinks.map((item, idx) => (
+                  <li key={idx}>
+                    <Link
+                      to={item.path}
+                      className="group inline-flex items-center gap-2 text-[#032C48]/80 hover:text-[#F15F22] transition-colors duration-150"
+                    >
+                      <ArrowHeadIcon className="w-3.5 h-3.5 text-[#F15F22]/75 group-hover:text-[#F15F22] group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 transition-transform shrink-0" />
+                      <span>{item.label}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>
