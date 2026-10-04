@@ -177,13 +177,17 @@ export default function ArticlesList() {
 
   // Merge & Filter Articles
   const allArticlesCombined = useMemo(() => {
-    const combined = [...articlesData, ...rssData, ...paraData];
+    // When in English (!isRTL), show ONLY our articles
+    // When in Arabic (isRTL), include our articles and regional RSS feeds
+    const combined = isRTL
+      ? [...articlesData, ...rssData, ...paraData]
+      : [...articlesData];
     return combined.sort((a, b) => {
       const dateA = new Date(a.created_at || a.pubDate);
       const dateB = new Date(b.created_at || b.pubDate);
       return dateB - dateA;
     });
-  }, [articlesData, rssData, paraData]);
+  }, [articlesData, rssData, paraData, isRTL]);
 
   const filteredArticles = allArticlesCombined;
 
