@@ -55,7 +55,7 @@ function Footer() {
   const isLegalPage = location.pathname.includes("/privacy") || location.pathname.includes("/refund");
   const showPreFooterCTA = !isContactPage && !isLegalPage;
 
-  const services = [
+  const residencies = [
     {
       title: t("services.digitalNomad.title", "الإقامة للرحل الرقميين"),
       path: `/${currentLang}/nomadas-digitales`,
@@ -77,6 +77,17 @@ function Footer() {
     {
       title: t("services.arraigoSegunda.title", "استعادة الإقامة"),
       path: `/${currentLang}/arraigo-segunda-oportunidad`,
+    },
+  ];
+
+  const otherServices = [
+    {
+      title: t("services.schengenVisa.title", isRTL ? "تأشيرة شنجن (مصر 🇪🇬)" : "Schengen Visa (Egypt)"),
+      path: `/${currentLang}/schengen-visa-egypt`,
+    },
+    {
+      title: t("services.studySpain.title", isRTL ? "الدراسة وتأشيرة الطالب" : "Study in Spain"),
+      path: `/${currentLang}/estudiar-en-espana`,
     },
   ];
 
@@ -179,10 +190,10 @@ function Footer() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-12 sm:pt-16 pb-12 sm:pb-16">
-        {/* 3-Column Architectural Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 sm:gap-12">
-          {/* Column 1: Brand & Headquarters (Col 5) */}
-          <div className="sm:col-span-2 lg:col-span-5 flex flex-col justify-between space-y-6">
+        {/* 4-Column Architectural Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10">
+          {/* Column 1: Brand & Headquarters (Col 4) */}
+          <div className="sm:col-span-2 lg:col-span-4 flex flex-col justify-between space-y-6">
             <div>
               <Link to={`/${currentLang}`} className="inline-flex items-center gap-3 mb-5">
                 <img
@@ -260,13 +271,13 @@ function Footer() {
             </div>
           </div>
 
-          {/* Column 2: Legal Residencies (Col 4) */}
-          <div className="sm:col-span-1 lg:col-span-4">
+          {/* Column 2: Residencies / الإقامات (Col 3) */}
+          <div className="sm:col-span-1 lg:col-span-3">
             <h4 className="text-xs font-mono font-bold tracking-widest text-[#F15F22] uppercase mb-5">
-              {t("footer.services", "مسارات الإقامة")}
+              {t("footer.residencies", isRTL ? "الإقامات" : "Residencies")}
             </h4>
             <ul className="space-y-3 text-sm">
-              {services.map((item, idx) => (
+              {residencies.map((item, idx) => (
                 <li key={idx}>
                   <Link
                     to={item.path}
@@ -280,8 +291,28 @@ function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: Navigation & Standards (Col 3) */}
-          <div className="sm:col-span-1 lg:col-span-3">
+          {/* Column 3: Services / خدمات (Col 2) */}
+          <div className="sm:col-span-1 lg:col-span-2">
+            <h4 className="text-xs font-mono font-bold tracking-widest text-[#F15F22] uppercase mb-5">
+              {t("footer.services", isRTL ? "خدمات" : "Services")}
+            </h4>
+            <ul className="space-y-3 text-sm">
+              {otherServices.map((item, idx) => (
+                <li key={idx}>
+                  <Link
+                    to={item.path}
+                    className="group inline-flex items-center gap-2 text-[#032C48]/80 hover:text-[#F15F22] transition-colors duration-150"
+                  >
+                    <ArrowHeadIcon className="w-3.5 h-3.5 text-[#F15F22]/75 group-hover:text-[#F15F22] group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 transition-transform" />
+                    <span>{item.title}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 4: Navigation & Standards (Col 3) */}
+          <div className="sm:col-span-2 lg:col-span-3">
             <h4 className="text-xs font-mono font-bold tracking-widest text-[#F15F22] uppercase mb-5">
               {t("footer.quickLinks", "روابط سريعة")}
             </h4>
