@@ -49,11 +49,40 @@ export default function Article() {
 
   const renderContentWithLinks = (text) => {
     if (!text) return null;
-    const urlRegex = /(https?:\/\/[^\s]+)/g;
-    const parts = text.split(urlRegex);
+    const tokenRegex = /(\[[^\]]+\]\([^\)]+\)|https?:\/\/[^\s]+)/g;
+    const parts = text.split(tokenRegex);
 
     return parts.map((part, index) => {
-      if (part.match(urlRegex)) {
+      if (!part) return null;
+      const mdMatch = part.match(/^\[([^\]]+)\]\(([^\)]+)\)$/);
+      if (mdMatch) {
+        const linkText = mdMatch[1];
+        const linkUrl = mdMatch[2];
+        const isInternal = linkUrl.startsWith("/");
+        if (isInternal) {
+          return (
+            <Link
+              key={index}
+              to={linkUrl}
+              className="text-[#F15F22] hover:underline font-bold"
+            >
+              {linkText}
+            </Link>
+          );
+        }
+        return (
+          <a
+            key={index}
+            href={linkUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#F15F22] hover:underline font-bold"
+          >
+            {linkText}
+          </a>
+        );
+      }
+      if (part.match(/^https?:\/\//)) {
         return (
           <a
             key={index}
