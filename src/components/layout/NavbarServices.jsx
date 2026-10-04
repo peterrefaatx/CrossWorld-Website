@@ -7,9 +7,10 @@ import { useTranslation } from "react-i18next";
 
 // Navigation links generated from translations
 const getNavLinks = (t, lang) => [
-  { label: t("nav.home", "الرئيسية"), path: `/${lang}` },
+  { id: 'home', label: t("nav.home", "الرئيسية"), path: `/${lang}` },
   {
-    label: t("nav.residencies", "الإقامات والتأشيرات"),
+    id: 'residencies',
+    label: t("nav.residencies", "الإقامات"),
     megaMenu: [
       {
         label: t("services.digitalNomad.title", "إقامة الرحل الرقميين"),
@@ -18,10 +19,6 @@ const getNavLinks = (t, lang) => [
       {
         label: t("services.nonLucrativa.title", "الإقامة غير الربحية"),
         path: `/${lang}/non-lucrativa`,
-      },
-      {
-        label: t("services.studySpain.title", "الدراسة وتأشيرة الطالب"),
-        path: `/${lang}/estudiar-en-espana`,
       },
       {
         label: t("services.arraigoSociolaboral.title", "Arraigo Sociolaboral"),
@@ -37,8 +34,22 @@ const getNavLinks = (t, lang) => [
       },
     ],
   },
-  { label: t("nav.news", "المقالات والأخبار"), path: `/${lang}/articles` },
-  { label: t("nav.contact", "تواصل معنا"), path: `/${lang}/contact` },
+  {
+    id: 'services',
+    label: t("nav.services", "خدمات"),
+    megaMenu: [
+      {
+        label: t("services.studySpain.title", "الدراسة وتأشيرة الطالب"),
+        path: `/${lang}/estudiar-en-espana`,
+      },
+      {
+        label: t("services.schengenVisa.title", "تأشيرة شنجن (مصر 🇪🇬)"),
+        path: `/${lang}/schengen-visa-egypt`,
+      },
+    ],
+  },
+  { id: 'news', label: t("nav.news", "المقالات والأخبار"), path: `/${lang}/articles` },
+  { id: 'contact', label: t("nav.contact", "تواصل معنا"), path: `/${lang}/contact` },
 ];
 
 export default function NavbarServices() {
@@ -49,25 +60,35 @@ export default function NavbarServices() {
   const navLinks = getNavLinks(t, currentLang);
 
   const location = useLocation();
-  const dropdownRef = useRef(null);
+  const navContainerRef = useRef(null);
 
-  const isCurrentServicePage = Boolean(
+  const isResidencyPage = Boolean(
     location.pathname.includes("nomadas-digitales") ||
     location.pathname.includes("non-lucrativa") ||
-    location.pathname.includes("arraigo-") ||
-    location.pathname.includes("estudiar-en-espana")
+    location.pathname.includes("arraigo-")
   );
 
+  const isServicesCategoryPage = Boolean(
+    location.pathname.includes("estudiar-en-espana") ||
+    location.pathname.includes("schengen-visa-egypt")
+  );
+
+  const getInitialActiveCategory = useCallback(() => {
+    if (isResidencyPage) return 'residencies';
+    if (isServicesCategoryPage) return 'services';
+    return null;
+  }, [isResidencyPage, isServicesCategoryPage]);
+
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [mobileDropdownOpen, setMobileDropdownOpen] = useState(isCurrentServicePage);
+  const [activeDropdown, setActiveDropdown] = useState(null);
+  const [mobileOpenDropdown, setMobileOpenDropdown] = useState(getInitialActiveCategory());
 
   // Sync mobile dropdown state when service route changes
   useEffect(() => {
     setMobileOpen(false);
-    setDropdownOpen(false);
-    setMobileDropdownOpen(isCurrentServicePage);
-  }, [location.pathname, isCurrentServicePage]);
+    setActiveDropdown(null);
+    setMobileOpenDropdown(getInitialActiveCategory());
+  }, [location.pathname, getInitialActiveCategory]);
 
   // Lock body scroll when mobile menu is open
   useEffect(() => {
@@ -79,21 +100,24 @@ export default function NavbarServices() {
 
   // Close dropdown when clicking outside
   useEffect(() => {
-    if (!dropdownOpen) return;
+    if (!activeDropdown) return;
     const handleOutside = (e) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
-        setDropdownOpen(false);
+      if (navContainerRef.current && !navContainerRef.current.contains(e.target)) {
+        setActiveDropdown(null);
       }
     };
     document.addEventListener("mousedown", handleOutside);
     return () => document.removeEventListener("mousedown", handleOutside);
-  }, [dropdownOpen]);
+  }, [activeDropdown]);
 
-  const toggleDropdown = useCallback(() => setDropdownOpen((prev) => !prev), []);
+  const toggleDropdown = useCallback((id) => {
+    setActiveDropdown((prev) => (prev === id ? null : id));
+  }, []);
+
   const toggleMobile = useCallback(() => setMobileOpen((prev) => !prev), []);
 
   const handleLinkClick = useCallback(() => {
-    setDropdownOpen(false);
+    setActiveDropdown(null);
     setMobileOpen(false);
   }, []);
 
@@ -129,73 +153,83 @@ export default function NavbarServices() {
             </div>
 
             {/* 2. Strictly Centered Desktop Navigation */}
-            <nav className="hidden lg:flex items-center absolute left-1/2 -translate-x-1/2 z-10">
+            <nav ref={navContainerRef} className="hidden lg:flex items-center absolute left-1/2 -translate-x-1/2 z-10">
               <ul className="flex items-center gap-1 xl:gap-1.5">
-                {navLinks.map((link) =>
-                  link.megaMenu ? (
-                    <li
-                      key={link.label}
-                      className="relative"
-                      ref={dropdownRef}
-                    >
-                      <button
-                        type="button"
-                        onClick={toggleDropdown}
-                        className={`flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-[13px] lg:text-sm font-semibold rounded-[5px] transition-colors whitespace-nowrap ${
-                          dropdownOpen || isCurrentServicePage
-                            ? "text-[#F15F22] font-bold"
-                            : "text-[#032C48] hover:text-[#F15F22]"
-                        }`}
-                      >
-                        <span>{link.label}</span>
-                        <ChevronDown
-                          className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                            dropdownOpen ? "rotate-180 text-[#F15F22]" : "text-[#032C48]/70"
-                          }`}
-                        />
-                      </button>
+                {navLinks.map((link) => {
+                  const menuId = link.id || link.label;
+                  if (link.megaMenu) {
+                    const isMegaMenuActive = link.megaMenu.some(
+                      (sub) => location.pathname === sub.path || location.pathname.startsWith(sub.path)
+                    );
+                    const isOpen = activeDropdown === menuId;
+                    const isButtonActive = isMegaMenuActive || isOpen;
 
-                      {/* Mega Menu Dropdown */}
-                      <AnimatePresence>
-                        {dropdownOpen && (
-                          <motion.div
-                            initial={{ opacity: 0, y: 6, scale: 0.98 }}
-                            animate={{ opacity: 1, y: 0, scale: 1 }}
-                            exit={{ opacity: 0, y: 4, scale: 0.98 }}
-                            transition={{ duration: 0.15 }}
-                            className={`absolute top-full mt-1.5 w-64 sm:w-72 bg-white border border-[#032C48]/10 rounded-[5px] shadow-xl overflow-hidden z-50 p-1.5 ${
-                              isRTL ? "right-0" : "left-0"
+                    return (
+                      <li
+                        key={menuId}
+                        className="relative"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => toggleDropdown(menuId)}
+                          className={`flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-[13px] lg:text-sm font-semibold rounded-[5px] transition-colors whitespace-nowrap cursor-pointer ${
+                            isButtonActive
+                              ? "text-[#F15F22] font-bold"
+                              : "text-[#032C48] hover:text-[#F15F22]"
+                          }`}
+                        >
+                          <span>{link.label}</span>
+                          <ChevronDown
+                            className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                              isOpen ? "rotate-180 text-[#F15F22]" : "text-[#032C48]/70"
                             }`}
-                          >
-                            <div className="flex flex-col space-y-0.5">
-                              {link.megaMenu.map((item) => {
-                                const isCurrent = location.pathname === item.path;
-                                return (
-                                  <Link
-                                    key={item.path}
-                                    to={item.path}
-                                    onClick={handleLinkClick}
-                                    className={`px-3.5 py-2.5 rounded-[5px] transition-all flex items-center justify-between text-xs sm:text-[13px] font-bold group ${
-                                      isCurrent
-                                        ? "bg-[#EEF4F8] text-[#F15F22]"
-                                        : "text-[#032C48] hover:bg-[#F8FAFB] hover:text-[#F15F22]"
-                                    }`}
-                                  >
-                                    <span className="truncate">{item.label}</span>
-                                    {isRTL ? (
-                                      <ArrowLeft className="w-3.5 h-3.5 text-[#032C48]/30 group-hover:text-[#F15F22] group-hover:-translate-x-0.5 transition-all shrink-0 ms-2" />
-                                    ) : (
-                                      <ArrowRight className="w-3.5 h-3.5 text-[#032C48]/30 group-hover:text-[#F15F22] group-hover:translate-x-0.5 transition-all shrink-0 ms-2" />
-                                    )}
-                                  </Link>
-                                );
-                              })}
-                            </div>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </li>
-                  ) : (
+                          />
+                        </button>
+
+                        {/* Mega Menu Dropdown */}
+                        <AnimatePresence>
+                          {isOpen && (
+                            <motion.div
+                              initial={{ opacity: 0, y: 6, scale: 0.98 }}
+                              animate={{ opacity: 1, y: 0, scale: 1 }}
+                              exit={{ opacity: 0, y: 4, scale: 0.98 }}
+                              transition={{ duration: 0.15 }}
+                              className={`absolute top-full mt-1.5 w-64 sm:w-72 bg-white border border-[#032C48]/10 rounded-[5px] shadow-xl overflow-hidden z-50 p-1.5 ${
+                                isRTL ? "right-0" : "left-0"
+                              }`}
+                            >
+                              <div className="flex flex-col space-y-0.5">
+                                {link.megaMenu.map((item) => {
+                                  const isCurrent = location.pathname === item.path;
+                                  return (
+                                    <Link
+                                      key={item.path}
+                                      to={item.path}
+                                      onClick={handleLinkClick}
+                                      className={`px-3.5 py-2.5 rounded-[5px] transition-all flex items-center justify-between text-xs sm:text-[13px] font-bold group ${
+                                        isCurrent
+                                          ? "bg-[#EEF4F8] text-[#F15F22]"
+                                          : "text-[#032C48] hover:bg-[#F8FAFB] hover:text-[#F15F22]"
+                                      }`}
+                                    >
+                                      <span className="truncate">{item.label}</span>
+                                      {isRTL ? (
+                                        <ArrowLeft className="w-3.5 h-3.5 text-[#032C48]/30 group-hover:text-[#F15F22] group-hover:-translate-x-0.5 transition-all shrink-0 ms-2" />
+                                      ) : (
+                                        <ArrowRight className="w-3.5 h-3.5 text-[#032C48]/30 group-hover:text-[#F15F22] group-hover:translate-x-0.5 transition-all shrink-0 ms-2" />
+                                      )}
+                                    </Link>
+                                  );
+                                })}
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </li>
+                    );
+                  }
+
+                  return (
                     <li key={link.label}>
                       <Link
                         to={link.path}
@@ -209,8 +243,8 @@ export default function NavbarServices() {
                         <span>{link.label}</span>
                       </Link>
                     </li>
-                  )
-                )}
+                  );
+                })}
               </ul>
             </nav>
 
@@ -291,57 +325,66 @@ export default function NavbarServices() {
 
               {/* Drawer Links Body (Scrollable) */}
               <div className="p-4 sm:p-5 space-y-2 flex-1 overflow-y-auto">
-                {navLinks.map((link) =>
-                  link.megaMenu ? (
-                    <div key={link.label} className="space-y-1">
-                      {/* Dropdown Toggle */}
-                      <button
-                        type="button"
-                        onClick={() => setMobileDropdownOpen((prev) => !prev)}
-                        className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-[5px] font-bold text-sm transition-all select-none ${
-                          mobileDropdownOpen || isCurrentServicePage
-                            ? "bg-[#EEF4F8] text-[#032C48]"
-                            : "text-[#032C48] hover:bg-[#F8FAFB] hover:text-[#F15F22]"
-                        }`}
-                      >
-                        <span className="flex items-center gap-2">
-                          <span className={`w-2 h-2 rounded-full ${isCurrentServicePage ? "bg-[#F15F22]" : "bg-[#032C48]"}`} />
-                          <span>{link.label}</span>
-                        </span>
-                        <ChevronDown
-                          className={`w-4 h-4 text-[#032C48]/70 transition-transform duration-200 ${
-                            mobileDropdownOpen ? "rotate-180 text-[#F15F22]" : ""
-                          }`}
-                        />
-                      </button>
+                {navLinks.map((link) => {
+                  const menuId = link.id || link.label;
+                  if (link.megaMenu) {
+                    const isSubActive = link.megaMenu.some(
+                      (sub) => location.pathname === sub.path || location.pathname.startsWith(sub.path)
+                    );
+                    const isMobileMenuOpen = mobileOpenDropdown === menuId;
 
-                      {/* Dropdown Services List */}
-                      <AnimatePresence initial={false}>
-                        {mobileDropdownOpen && (
-                          <motion.div
-                            initial={{ opacity: 0, height: 0 }}
-                            animate={{ opacity: 1, height: "auto" }}
-                            exit={{ opacity: 0, height: 0 }}
-                            transition={{ duration: 0.2 }}
-                            className="overflow-hidden"
-                          >
-                            <div className="ps-2 pe-1 py-1.5 space-y-1 bg-[#F8FAFB] rounded-[5px] border border-[#032C48]/8 my-1">
-                              <div className="px-2 py-1 text-[10px] font-bold text-[#032C48]/50 uppercase tracking-wider">
-                                {isRTL ? "خدمات وبرامج الإقامة" : "Residency Services"}
-                              </div>
-                              {link.megaMenu.map((item) => {
-                                const isItemActive = location.pathname === item.path;
-                                return (
-                                  <Link
-                                    key={item.path}
-                                    to={item.path}
-                                    onClick={handleLinkClick}
-                                    className={`px-3 py-2 rounded-[5px] transition-all flex items-center justify-between text-xs sm:text-[13px] font-bold group ${
-                                      isItemActive
-                                        ? "bg-[#032C48] text-white shadow-xs"
-                                        : "text-[#032C48] hover:bg-white hover:text-[#F15F22]"
-                                    }`}
-                                  >
+                    return (
+                      <div key={menuId} className="space-y-1">
+                        {/* Dropdown Toggle */}
+                        <button
+                          type="button"
+                          onClick={() => setMobileOpenDropdown((prev) => (prev === menuId ? null : menuId))}
+                          className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-[5px] font-bold text-sm transition-all select-none cursor-pointer ${
+                            isSubActive
+                              ? "bg-[#EEF4F8] text-[#032C48]"
+                              : "text-[#032C48] hover:bg-[#F8FAFB] hover:text-[#F15F22]"
+                          }`}
+                        >
+                          <span className="flex items-center gap-2">
+                            <span className={`w-2 h-2 rounded-full ${isSubActive ? "bg-[#F15F22]" : "bg-[#032C48]"}`} />
+                            <span>{link.label}</span>
+                          </span>
+                          <ChevronDown
+                            className={`w-4 h-4 transition-transform duration-200 ${
+                              isMobileMenuOpen ? "rotate-180 text-[#F15F22]" : "text-[#032C48]/70"
+                            }`}
+                          />
+                        </button>
+
+                        {/* Dropdown Services List */}
+                        <AnimatePresence initial={false}>
+                          {isMobileMenuOpen && (
+                            <motion.div
+                              initial={{ opacity: 0, height: 0 }}
+                              animate={{ opacity: 1, height: "auto" }}
+                              exit={{ opacity: 0, height: 0 }}
+                              transition={{ duration: 0.2 }}
+                              className="overflow-hidden"
+                            >
+                              <div className="ps-2 pe-1 py-1.5 space-y-1 bg-[#F8FAFB] rounded-[5px] border border-[#032C48]/8 my-1">
+                                <div className="px-2 py-1 text-[10px] font-bold text-[#032C48]/50 uppercase tracking-wider">
+                                  {link.id === 'residencies'
+                                    ? (isRTL ? "برامج الإقامة" : "Residency Programs")
+                                    : (isRTL ? "خدمات متميزة" : "Featured Services")}
+                                </div>
+                                {link.megaMenu.map((item) => {
+                                  const isItemActive = location.pathname === item.path;
+                                  return (
+                                    <Link
+                                      key={item.path}
+                                      to={item.path}
+                                      onClick={handleLinkClick}
+                                      className={`px-3 py-2 rounded-[5px] transition-all flex items-center justify-between text-xs sm:text-[13px] font-bold group ${
+                                        isItemActive
+                                          ? "bg-[#032C48] text-white shadow-xs"
+                                          : "text-[#032C48] hover:bg-white hover:text-[#F15F22]"
+                                      }`}
+                                    >
                                     <span className="truncate">{item.label}</span>
                                     {isRTL ? (
                                       <ArrowLeft
@@ -364,24 +407,27 @@ export default function NavbarServices() {
                         )}
                       </AnimatePresence>
                     </div>
-                  ) : (
-                    <Link
-                      key={link.label}
-                      to={link.path}
-                      onClick={handleLinkClick}
-                      className={`flex items-center justify-between px-3.5 py-2.5 rounded-[5px] font-bold text-sm transition-colors ${
-                        location.pathname === link.path
-                          ? "bg-[#EEF4F8] text-[#F15F22]"
-                          : "text-[#032C48] hover:bg-[#F8FAFB] hover:text-[#F15F22]"
-                      }`}
-                    >
-                      <span>{link.label}</span>
-                      {location.pathname === link.path && (
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#F15F22]" />
-                      )}
-                    </Link>
-                  )
-                )}
+                  );
+                }
+
+                    return (
+                      <Link
+                        key={link.label}
+                        to={link.path}
+                        onClick={handleLinkClick}
+                        className={`flex items-center justify-between px-3.5 py-2.5 rounded-[5px] font-bold text-sm transition-colors ${
+                          location.pathname === link.path
+                            ? "bg-[#EEF4F8] text-[#F15F22]"
+                            : "text-[#032C48] hover:bg-[#F8FAFB] hover:text-[#F15F22]"
+                        }`}
+                      >
+                        <span>{link.label}</span>
+                        {location.pathname === link.path && (
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#F15F22]" />
+                        )}
+                      </Link>
+                    );
+                  })}
               </div>
 
               {/* Drawer Bottom CTA & Quick Support */}

@@ -1,8 +1,9 @@
 import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
-import { BrowserRouter as Router, Route, Routes, Navigate, useParams, useNavigate } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes, Navigate, useParams, useNavigate, useLocation } from 'react-router-dom';
 import { Suspense, lazy, useEffect, useState } from 'react';
+import { trackPageView } from '@/lib/analytics';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import { ThemeProvider } from '@/lib/ThemeContext';
@@ -21,6 +22,7 @@ const ArraigoSociolaboral = lazy(() => import('./pages/ArraigoSociolaboral'));
 const ArraigoSocioformativo = lazy(() => import('./pages/ArraigoSocioformativo'));
 const ArraigoSegundaOportunidad = lazy(() => import('./pages/ArraigoSegundaOportunidad'));
 const EstudiosEspana = lazy(() => import('./pages/EstudiosEspana'));
+const SchengenVisa = lazy(() => import('./pages/SchengenVisa'));
 
 const Article = lazy(() => import('./pages/Article'));
 const ArticlesList = lazy(() => import('./pages/ArticlesList'));
@@ -125,6 +127,7 @@ const AuthenticatedApp = () => {
             <Route path="arraigo-socioformativo" element={<ArraigoSocioformativo />} />
             <Route path="arraigo-segunda-oportunidad" element={<ArraigoSegundaOportunidad />} />
             <Route path="estudiar-en-espana" element={<EstudiosEspana />} />
+            <Route path="schengen-visa-egypt" element={<SchengenVisa />} />
             <Route path="estudios" element={<Navigate to="../estudiar-en-espana" replace />} />
             <Route path="study-spain" element={<Navigate to="../estudiar-en-espana" replace />} />
 
@@ -145,12 +148,24 @@ const AuthenticatedApp = () => {
   );
 };
 
+// Track SPA route changes in Google Analytics
+const AnalyticsRouteTracker = () => {
+  const location = useLocation();
+
+  useEffect(() => {
+    trackPageView(location.pathname + location.search, document.title);
+  }, [location]);
+
+  return null;
+};
+
 function App() {
   return (
     <ThemeProvider>
       <AuthProvider>
         <QueryClientProvider client={queryClientInstance}>
           <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+            <AnalyticsRouteTracker />
             {/* Skip to main content link for accessibility */}
             <a 
               href="#main-content" 

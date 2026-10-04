@@ -3,6 +3,7 @@
     "home": "Home",
     "about": "About Us",
     "residencies": "Residencies",
+    "services": "Services",
     "news": "News",
     "contact": "Contact Us",
     "privacy": "Privacy Policy",
@@ -42,6 +43,11 @@
     "arraigoSegunda": {
       "title": "Arraigo Segunda Oportunidad Residence",
       "description": "Second chance for those who lost their previous residence, multiple pathways to obtain new residence."
+    },
+    "schengenVisa": {
+      "title": "Schengen Visa (Egypt 🇪🇬)",
+      "fullTitle": "Schengen Visa Dossier (Egypt 🇪🇬)",
+      "description": "Full Schengen visa file preparation from Egypt for any European destination."
     },
     "regularizacion": {
       "title": "Regularización Excepcional Residence",
@@ -1398,6 +1404,11 @@
       "title": "CrossWorld | Regularización Excepcional",
       "description": "Official updates and legal guidance on Spain's extraordinary regularization procedures and residency requirements.",
       "desc": "Official updates and legal guidance on Spain's extraordinary regularization procedures and residency requirements."
+    },
+    "schengenVisa": {
+      "title": "CrossWorld | Schengen Visa File Preparation from Egypt",
+      "description": "Complete Schengen visa file preparation from Egypt for any European destination. Flight reservations, hotels, travel insurance, custom cover letter, and document audit.",
+      "desc": "Complete Schengen visa file preparation from Egypt for any European destination. Flight reservations, hotels, travel insurance, custom cover letter, and document audit."
     },
     "articles": {
       "title": "CrossWorld | Articles & Updates",

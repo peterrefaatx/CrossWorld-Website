@@ -1,5 +1,5 @@
 // Analytics utility for tracking events
-// Replace 'G-XXXXXXXXXX' in index.html with your actual Google Analytics ID
+// Configured with Google Analytics ID: G-4J9QP61N4W
 
 /**
  * Track page view

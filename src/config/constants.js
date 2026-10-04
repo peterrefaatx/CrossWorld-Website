@@ -19,7 +19,8 @@ export const WHATSAPP_MESSAGES = {
   digitalNomad: 'مرحباً، أود الاستفسار عن إقامة الرحل الرقميين',
   nonLucrativa: 'مرحباً، أود الاستفسار عن تأشيرة الإقامة غير الربحية',
   arraigo: 'مرحباً، أود الاستفسار عن إقامة Arraigo Sociolaboral',
-  regularization: 'مرحباً، أود الاستفسار عن التسوية الاستثنائية'
+  regularization: 'مرحباً، أود الاستفسار عن التسوية الاستثنائية',
+  schengenVisa: 'مرحباً، أود الاستفسار عن خدمة تجهيز ملف تأشيرة شنغن من مصر'
 };
 
 // Social Links
@@ -53,6 +54,12 @@ export const SERVICES = [
     name: 'التسوية الاستثنائية',
     path: '/regularizacion-excepcional',
     description: 'برنامج التسوية الحكومي'
+  },
+  {
+    id: 'schengen-visa',
+    name: 'تجهيز ملف تأشيرة شنغن',
+    path: '/schengen-visa-egypt',
+    description: 'تجهيز ملف شنغن احترافي من مصر'
   }
 ];
 

@@ -24,6 +24,7 @@ export default function Layout() {
       p.includes("non-lucrativa") ||
       p.includes("arraigo-") ||
       p.includes("estudiar-en-espana") ||
+      p.includes("schengen-visa-egypt") ||
       p.includes("estudios") ||
       p.includes("contact") ||
       p.includes("articles") ||

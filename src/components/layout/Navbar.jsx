@@ -8,8 +8,9 @@ import { useTranslation } from 'react-i18next';
 
 // Navigation links will be generated from translations
 const getNavLinks = (t, lang) => [
-  { label: t('nav.home'), path: `/${lang}` },
+  { id: 'home', label: t('nav.home'), path: `/${lang}` },
   {
+    id: 'residencies',
     label: t('nav.residencies'),
     megaMenu: [
       {
@@ -19,10 +20,6 @@ const getNavLinks = (t, lang) => [
       {
         label: t('services.nonLucrativa.title'),
         path: `/${lang}/non-lucrativa`,
-      },
-      {
-        label: t('services.studySpain.title'),
-        path: `/${lang}/estudiar-en-espana`,
       },
       {
         label: t('services.arraigoSociolaboral.title'),
@@ -38,8 +35,22 @@ const getNavLinks = (t, lang) => [
       },
     ],
   },
-  { label: t('nav.news'), path: `/${lang}/articles` },
-  { label: t('nav.contact'), path: `/${lang}/contact` },
+  {
+    id: 'services',
+    label: t('nav.services', 'خدمات'),
+    megaMenu: [
+      {
+        label: t('services.studySpain.title'),
+        path: `/${lang}/estudiar-en-espana`,
+      },
+      {
+        label: t('services.schengenVisa.title'),
+        path: `/${lang}/schengen-visa-egypt`,
+      },
+    ],
+  },
+  { id: 'news', label: t('nav.news'), path: `/${lang}/articles` },
+  { id: 'contact', label: t('nav.contact'), path: `/${lang}/contact` },
 ];
 
 function Navbar() {
@@ -50,11 +61,11 @@ function Navbar() {
   const navLinks = getNavLinks(t, currentLang);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [mobileDropdownOpen, setMobileDropdownOpen] = useState(false);
+  const [activeDropdown, setActiveDropdown] = useState(null);
+  const [mobileOpenDropdown, setMobileOpenDropdown] = useState(null);
   const location = useLocation();
   const navigate = useNavigate();
-  const dropdownRef = useRef(null);
+  const navContainerRef = useRef(null);
   const isNavigatingRef = useRef(false);
 
   // Throttled scroll handler
@@ -76,8 +87,8 @@ function Navbar() {
   // Close everything on navigation - using pathname instead of key for more reliable detection
   useEffect(() => {
     setMobileOpen(false);
-    setDropdownOpen(false);
-    setMobileDropdownOpen(false);
+    setActiveDropdown(null);
+    setMobileOpenDropdown(null);
   }, [location.pathname]);
 
   // Body scroll lock
@@ -90,18 +101,18 @@ function Navbar() {
 
   // Close dropdown when clicking outside - improved version
   useEffect(() => {
-    if (!dropdownOpen) return;
+    if (!activeDropdown) return;
     
     const handleOutside = (e) => {
       // Check if click is outside the dropdown container
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
-        setDropdownOpen(false);
+      if (navContainerRef.current && !navContainerRef.current.contains(e.target)) {
+        setActiveDropdown(null);
       }
     };
     
     const handleEscape = (e) => {
       if (e.key === 'Escape') {
-        setDropdownOpen(false);
+        setActiveDropdown(null);
       }
     };
     
@@ -115,11 +126,11 @@ function Navbar() {
       document.removeEventListener("touchstart", handleOutside, true);
       document.removeEventListener("keydown", handleEscape);
     };
-  }, [dropdownOpen]);
+  }, [activeDropdown]);
 
   // Improved close functions with immediate state updates
   const closeDropdown = useCallback(() => {
-    setDropdownOpen(false);
+    setActiveDropdown(null);
   }, []);
   
   const closeMobile = useCallback(() => {
@@ -127,7 +138,7 @@ function Navbar() {
   }, []);
 
   const toggleDropdown = useCallback(
-    () => setDropdownOpen((prev) => !prev),
+    (id) => setActiveDropdown((prev) => (prev === id ? null : id)),
     []
   );
   
@@ -145,7 +156,7 @@ function Navbar() {
     // Use flushSync to ensure immediate synchronous state update
     // This happens BEFORE React Router's startTransition
     flushSync(() => {
-      setDropdownOpen(false);
+      setActiveDropdown(null);
       setMobileOpen(false);
     });
     
@@ -207,71 +218,77 @@ function Navbar() {
 
               {/* Desktop Nav - Centered */}
               <div className="hidden lg:flex flex-1 justify-center">
-                <ul className="flex items-center gap-1">
-                  {navLinks.map((link, index) =>
-                    link.megaMenu ? (
-                      <motion.li
-                        key={link.label}
-                        className="relative"
-                        ref={dropdownRef}
-                        initial={{ opacity: 0, y: -20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: index * 0.1, duration: 0.5 }}
-                      >
-                        {/* Services toggle button */}
-                        <button
-                          onClick={toggleDropdown}
-                          className={`flex items-center gap-1.5 px-3.5 py-2.5 text-sm font-semibold rounded-lg transition-all duration-300 whitespace-nowrap ${
-                            dropdownOpen
-                              ? "text-[#FBF7F4] bg-white/15"
-                              : "text-[#FBF7F4] hover:text-white hover:bg-white/10"
-                          }`}
+                <ul ref={navContainerRef} className="flex items-center gap-1">
+                  {navLinks.map((link, index) => {
+                    const menuId = link.id || link.label;
+                    if (link.megaMenu) {
+                      const isOpen = activeDropdown === menuId;
+                      return (
+                        <motion.li
+                          key={menuId}
+                          className="relative"
+                          initial={{ opacity: 0, y: -20 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ delay: index * 0.1, duration: 0.5 }}
                         >
-                          <span>{link.label}</span>
-                          <motion.div
-                            animate={{ rotate: dropdownOpen ? 180 : 0 }}
-                            transition={{ duration: 0.3 }}
+                          {/* Services toggle button */}
+                          <button
+                            type="button"
+                            onClick={() => toggleDropdown(menuId)}
+                            className={`flex items-center gap-1.5 px-3.5 py-2.5 text-sm font-semibold rounded-lg transition-all duration-300 whitespace-nowrap cursor-pointer ${
+                              isOpen
+                                ? "text-[#FBF7F4] bg-white/15"
+                                : "text-[#FBF7F4] hover:text-white hover:bg-white/10"
+                            }`}
                           >
-                            <ChevronDown className="w-4 h-4 text-[#FBF7F4]" />
-                          </motion.div>
-                        </button>
-
-                        {/* Mega menu dropdown */}
-                        <AnimatePresence>
-                          {dropdownOpen && (
+                            <span>{link.label}</span>
                             <motion.div
-                              initial={{ opacity: 0, y: 5 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              exit={{ opacity: 0, y: 5 }}
-                              transition={{ duration: 0.15, ease: "easeOut" }}
-                              className={`absolute top-[calc(100%+16px)] ${isRTL ? "right-0" : "left-0"} w-64 sm:w-72 bg-background backdrop-blur-md rounded-xl shadow-xl border border-border/50 overflow-hidden z-50 p-2`}
-                              onMouseDown={(e) => {
-                                e.stopPropagation();
-                              }}
+                              animate={{ rotate: isOpen ? 180 : 0 }}
+                              transition={{ duration: 0.3 }}
                             >
-                              <div className="flex flex-col space-y-1">
-                                {link.megaMenu.map((item) => (
-                                  <Link
-                                    key={item.path}
-                                    to={item.path}
-                                    onClick={handleLinkClick}
-                                    onMouseDown={handleLinkClick}
-                                    className="px-3.5 py-2.5 rounded-lg hover:bg-accent/10 transition-all flex items-center justify-between text-xs sm:text-[13px] font-bold text-foreground hover:text-accent group"
-                                  >
-                                    <span className="truncate">{item.label}</span>
-                                    {isRTL ? (
-                                      <ArrowLeft className="w-3.5 h-3.5 text-muted-foreground group-hover:text-accent group-hover:-translate-x-0.5 transition-all shrink-0 ms-2" />
-                                    ) : (
-                                      <ArrowRight className="w-3.5 h-3.5 text-muted-foreground group-hover:text-accent group-hover:translate-x-0.5 transition-all shrink-0 ms-2" />
-                                    )}
-                                  </Link>
-                                ))}
-                              </div>
+                              <ChevronDown className="w-4 h-4 text-[#FBF7F4]" />
                             </motion.div>
-                          )}
-                        </AnimatePresence>
-                      </motion.li>
-                    ) : (
+                          </button>
+
+                          {/* Mega menu dropdown */}
+                          <AnimatePresence>
+                            {isOpen && (
+                              <motion.div
+                                initial={{ opacity: 0, y: 5 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, y: 5 }}
+                                transition={{ duration: 0.15, ease: "easeOut" }}
+                                className={`absolute top-[calc(100%+16px)] ${isRTL ? "right-0" : "left-0"} w-64 sm:w-72 bg-background backdrop-blur-md rounded-xl shadow-xl border border-border/50 overflow-hidden z-50 p-2`}
+                                onMouseDown={(e) => {
+                                  e.stopPropagation();
+                                }}
+                              >
+                                <div className="flex flex-col space-y-1">
+                                  {link.megaMenu.map((item) => (
+                                    <Link
+                                      key={item.path}
+                                      to={item.path}
+                                      onClick={handleLinkClick}
+                                      onMouseDown={handleLinkClick}
+                                      className="px-3.5 py-2.5 rounded-lg hover:bg-accent/10 transition-all flex items-center justify-between text-xs sm:text-[13px] font-bold text-foreground hover:text-accent group"
+                                    >
+                                      <span className="truncate">{item.label}</span>
+                                      {isRTL ? (
+                                        <ArrowLeft className="w-3.5 h-3.5 text-muted-foreground group-hover:text-accent group-hover:-translate-x-0.5 transition-all shrink-0 ms-2" />
+                                      ) : (
+                                        <ArrowRight className="w-3.5 h-3.5 text-muted-foreground group-hover:text-accent group-hover:translate-x-0.5 transition-all shrink-0 ms-2" />
+                                      )}
+                                    </Link>
+                                  ))}
+                                </div>
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
+                        </motion.li>
+                      );
+                    }
+
+                    return (
                       <motion.li
                         key={link.label}
                         initial={{ opacity: 0, y: -20 }}
@@ -291,8 +308,8 @@ function Navbar() {
                           {link.label}
                         </Link>
                       </motion.li>
-                    )
-                  )}
+                    );
+                  })}
                 </ul>
               </div>
 
@@ -385,64 +402,71 @@ function Navbar() {
               {/* Menu Items */}
               <div className="flex-1 overflow-y-auto px-6 py-6">
                 <ul className="space-y-2">
-                  {navLinks.map((link, index) =>
-                    link.megaMenu ? (
-                      <motion.li
-                        key={link.label}
-                        initial={{ opacity: 0, x: 20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: index * 0.1 }}
-                      >
-                        {/* Dropdown Toggle Button */}
-                        <button
-                          onClick={() => setMobileDropdownOpen(!mobileDropdownOpen)}
-                          className="w-full flex items-center justify-between px-4 py-3.5 text-sm font-bold rounded-xl transition-all text-foreground hover:bg-muted hover:text-accent"
+                  {navLinks.map((link, index) => {
+                    const menuId = link.id || link.label;
+                    if (link.megaMenu) {
+                      const isMobileMenuOpen = mobileOpenDropdown === menuId;
+                      return (
+                        <motion.li
+                          key={menuId}
+                          initial={{ opacity: 0, x: 20 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ delay: index * 0.1 }}
                         >
-                          <span>{link.label}</span>
-                          <motion.div
-                            animate={{ rotate: mobileDropdownOpen ? 180 : 0 }}
-                            transition={{ duration: 0.3 }}
+                          {/* Dropdown Toggle Button */}
+                          <button
+                            type="button"
+                            onClick={() => setMobileOpenDropdown((prev) => (prev === menuId ? null : menuId))}
+                            className="w-full flex items-center justify-between px-4 py-3.5 text-sm font-bold rounded-xl transition-all text-foreground hover:bg-muted hover:text-accent cursor-pointer"
                           >
-                            <ChevronDown className="w-4 h-4" />
-                          </motion.div>
-                        </button>
-                        
-                        {/* Dropdown Content */}
-                        <AnimatePresence>
-                          {mobileDropdownOpen && (
+                            <span>{link.label}</span>
                             <motion.div
-                              initial={{ height: 0, opacity: 0 }}
-                              animate={{ height: "auto", opacity: 1 }}
-                              exit={{ height: 0, opacity: 0 }}
+                              animate={{ rotate: isMobileMenuOpen ? 180 : 0 }}
                               transition={{ duration: 0.3 }}
-                              className="overflow-hidden"
                             >
-                              <div className="space-y-1 mt-2 pl-2">
-                                {link.megaMenu.map((item, idx) => (
-                                  <motion.div
-                                    key={item.label}
-                                    initial={{ opacity: 0, x: 20 }}
-                                    animate={{ opacity: 1, x: 0 }}
-                                    transition={{
-                                      delay: idx * 0.05,
-                                    }}
-                                  >
-                                    <Link
-                                      to={item.path}
-                                      onClick={handleLinkClick}
-                                      onMouseDown={handleLinkClick}
-                                      className="block px-4 py-3 text-sm font-semibold rounded-xl transition-all text-foreground hover:text-accent hover:bg-accent/5 border border-transparent hover:border-white/10"
-                                    >
-                                      {item.label}
-                                    </Link>
-                                  </motion.div>
-                                ))}
-                              </div>
+                              <ChevronDown className="w-4 h-4" />
                             </motion.div>
-                          )}
-                        </AnimatePresence>
-                      </motion.li>
-                    ) : (
+                          </button>
+                          
+                          {/* Dropdown Content */}
+                          <AnimatePresence>
+                            {isMobileMenuOpen && (
+                              <motion.div
+                                initial={{ height: 0, opacity: 0 }}
+                                animate={{ height: "auto", opacity: 1 }}
+                                exit={{ height: 0, opacity: 0 }}
+                                transition={{ duration: 0.3 }}
+                                className="overflow-hidden"
+                              >
+                                <div className="space-y-1 mt-2 pl-2">
+                                  {link.megaMenu.map((item, idx) => (
+                                    <motion.div
+                                      key={item.label}
+                                      initial={{ opacity: 0, x: 20 }}
+                                      animate={{ opacity: 1, x: 0 }}
+                                      transition={{
+                                        delay: idx * 0.05,
+                                      }}
+                                    >
+                                      <Link
+                                        to={item.path}
+                                        onClick={handleLinkClick}
+                                        onMouseDown={handleLinkClick}
+                                        className="block px-4 py-3 text-sm font-semibold rounded-xl transition-all text-foreground hover:text-accent hover:bg-accent/5 border border-transparent hover:border-white/10"
+                                      >
+                                        {item.label}
+                                      </Link>
+                                    </motion.div>
+                                  ))}
+                                </div>
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
+                        </motion.li>
+                      );
+                    }
+
+                    return (
                       <motion.li
                         key={link.label}
                         initial={{ opacity: 0, x: 20 }}
@@ -462,8 +486,8 @@ function Navbar() {
                           {link.label}
                         </Link>
                       </motion.li>
-                    )
-                  )}
+                    );
+                  })}
                 </ul>
               </div>
 

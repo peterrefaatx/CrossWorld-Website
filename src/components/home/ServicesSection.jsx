@@ -128,6 +128,24 @@ function ServicesSection() {
       href: `/${currentLang}/arraigo-segunda-oportunidad`,
       image: "/images/services/arraigo-segunda.jpg",
     },
+    {
+      id: "schengen-visa-egypt",
+      title: t("services.schengenVisa.title", {
+        lng: currentLang,
+        defaultValue: isRTL ? "تجهيز ملف شنغن (مصر 🇪🇬)" : "Schengen Visa File (Egypt 🇪🇬)",
+      }),
+      description: t(
+        "services.schengenVisa.description",
+        {
+          lng: currentLang,
+          defaultValue: isRTL
+            ? "خدمة متكاملة لتجهيز ملف تأشيرة شنغن من مصر لأي دولة أوروبية. تشمل الحجوزات والتأمين وخطاب التغطية وتدقيق المستندات — ملف احترافي يعزّز فرص قبولك."
+            : "Complete Schengen visa file preparation from Egypt for any European country. Includes reservations, insurance, cover letter, and document review.",
+        }
+      ),
+      href: `/${currentLang}/schengen-visa-egypt`,
+      image: "/images/services/schengen-egypt.jpg",
+    },
   ];
 
   // Initial: 3 service cards + Title card = 4 cards (2 rows of 5/7 and 7/5)

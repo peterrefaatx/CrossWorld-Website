@@ -108,6 +108,14 @@ function Contact() {
         ),
       },
       {
+        value: "schengen-visa",
+        label: t("services.schengenVisa.title", "تجهيز ملف شنغن (مصر 🇪🇬)"),
+        desc: t(
+          "services.schengenVisa.description",
+          "تجهيز ملف تأشيرة شنغن احترافي ومتكامل من مصر لجميع دول الشنغن."
+        ),
+      },
+      {
         value: "regularizacion",
         label: t("services.regularizacion.title", "التسوية الاستثنائية"),
         desc: t(

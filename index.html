@@ -3,6 +3,39 @@
 
 <head>
   <meta charset="UTF-8" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4J9QP61N4W"></script>
+  <script>
+    window.GA_MEASUREMENT_ID = 'G-4J9QP61N4W';
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+
+    // Google Consent Mode v2 (EEA compliance)
+    try {
+      var savedConsent = localStorage.getItem('crossworld_cookie_consent_v2');
+      var consentGranted = savedConsent === 'accepted';
+      gtag('consent', 'default', {
+        'analytics_storage': consentGranted ? 'granted' : 'denied',
+        'ad_storage': consentGranted ? 'granted' : 'denied',
+        'ad_user_data': consentGranted ? 'granted' : 'denied',
+        'ad_personalization': consentGranted ? 'granted' : 'denied'
+      });
+    } catch (e) {
+      gtag('consent', 'default', {
+        'analytics_storage': 'denied',
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied'
+      });
+    }
+
+    gtag('js', new Date());
+    gtag('config', 'G-4J9QP61N4W', {
+      page_path: window.location.pathname,
+      cookie_flags: 'SameSite=None;Secure'
+    });
+  </script>
   <script>
     if ('scrollRestoration' in history) {
       history.scrollRestoration = 'manual';
@@ -176,27 +209,6 @@
   <meta name="theme-color" content="#0a0a0a" />
   <meta name="msapplication-TileColor" content="#0a0a0a" />
 
-  <!-- Safe Google Analytics Initialization: guards placeholder to prevent broken network calls -->
-  <script>
-    (function() {
-      const gaId = window.GA_MEASUREMENT_ID || "";
-      if (gaId && gaId !== "G-XXXXXXXXXX") {
-        const script = document.createElement("script");
-        script.async = true;
-        script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(gaId);
-        document.head.appendChild(script);
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        window.gtag = gtag;
-        gtag("js", new Date());
-        gtag("config", gaId, {
-          page_path: window.location.pathname,
-          anonymize_ip: true,
-          cookie_flags: "SameSite=None;Secure"
-        });
-      }
-    })();
-  </script>
 </head>
 
 <body>

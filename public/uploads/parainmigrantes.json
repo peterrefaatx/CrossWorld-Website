@@ -7,6 +7,23 @@
   },
   "articles": [
     {
+      "id": "https://www.parainmigrantes.info/?p=351302",
+      "titleOriginal": "Modificar o Prorrogar tu Regularización",
+      "descriptionOriginal": "Te explicamos cuándo deberás de modificar y cuándo deberás de prorrogar tu Residencia concedida por Regularización dependiendo del caso en el que te encuentres.",
+      "content": "Te explicamos cuándo deberás de modificar y cuándo deberás de prorrogar tu Residencia concedida por Regularización dependiendo del caso en el que te encuentres.",
+      "link": "https://www.parainmigrantes.info/renovar-la-residencia-de-regularizacion/",
+      "pubDate": "Fri, 02 Oct 2026 06:10:00 +0000",
+      "image": "https://www.parainmigrantes.info/wp-content/uploads/2026/10/p9c12nc-gfa.jpg",
+      "source": "parainmigrantes.info",
+      "author": "Estefanía Parainmigrantes",
+      "title": "تعديل أو توسيع التنظيم الخاص بك",
+      "titleEs": "Modificar o Prorrogar tu Regularización",
+      "titleEn": "Modify or Extend your Regularization",
+      "description": "نوضح لك متى يجب عليك التعديل ومتى يجب عليك تمديد إقامتك الممنوحة عن طريق التنظيم اعتمادًا على الحالة التي تجد نفسك فيها.",
+      "descriptionEs": "Te explicamos cuándo deberás de modificar y cuándo deberás de prorrogar tu Residencia concedida por Regularización dependiendo del caso en el que te encuentres.",
+      "descriptionEn": "We explain when you should modify and when you should extend your Residence granted by Regularization depending on the case in which you find yourself."
+    },
+    {
       "id": "https://www.parainmigrantes.info/?p=334927",
       "titleOriginal": "Visa como Nómada Digital – Obligaciones para no perder tu permiso",
       "descriptionOriginal": "Te explicamos lo que debes hacer para no perder tu tarjeta como Nómada Digital.",
@@ -73,23 +90,6 @@
       "description": "هذه هي الطريقة التي يجب أن يكون بها تسجيلك للحصول على إقامة دراسية في إسبانيا.",
       "descriptionEs": "Así debe ser tu matrícula para conseguir una Estancia por Estudios en España.",
       "descriptionEn": "This is how your registration should be to get a Study Stay in Spain."
-    },
-    {
-      "id": "https://www.parainmigrantes.info/?p=351302",
-      "titleOriginal": "Este es el tiempo mínimo que debes trabajar para poder renovar tu Regularización",
-      "descriptionOriginal": "¿Debes trabajar para modificar tu Residencia de Regularización? ¿Cuánto tiempo? Te cuento cómo hacer la modificación para lograr una tarjeta de 4 años y te desvelo un plan b.",
-      "content": "¿Debes trabajar para modificar tu Residencia de Regularización? ¿Cuánto tiempo? Te cuento cómo hacer la modificación para lograr una tarjeta de 4 años y te desvelo un plan b.",
-      "link": "https://www.parainmigrantes.info/renovar-la-residencia-de-regularizacion/",
-      "pubDate": "Thu, 24 Sep 2026 06:10:00 +0000",
-      "image": "https://www.parainmigrantes.info/wp-content/uploads/2026/09/xrup7ax0ywg.jpg",
-      "source": "parainmigrantes.info",
-      "author": "Estefanía Parainmigrantes",
-      "title": "هذا هو الحد الأدنى من الوقت الذي يجب عليك العمل فيه لتتمكن من تجديد التسوية الخاصة بك",
-      "titleEs": "Este es el tiempo mínimo que debes trabajar para poder renovar tu Regularización",
-      "titleEn": "This is the minimum time you must work to be able to renew your Regularization",
-      "description": "هل يجب أن تعمل على تعديل إقامة التنظيم الخاصة بك؟ حتى متى؟ سأخبرك بكيفية إجراء التعديل للحصول على بطاقة 4 سنوات وسأكشف عن الخطة ب.",
-      "descriptionEs": "¿Debes trabajar para modificar tu Residencia de Regularización? ¿Cuánto tiempo? Te cuento cómo hacer la modificación para lograr una tarjeta de 4 años y te desvelo un plan b.",
-      "descriptionEn": "Should you work to modify your Regularization Residence? How long? I'll tell you how to make the modification to achieve a 4-year card and I'll reveal a plan b."
     },
     {
       "id": "https://www.parainmigrantes.info/?p=185627",
@@ -347,5 +347,5 @@
       "descriptionEn": "We explain how you can get a Long Term residence in Spain."
     }
   ],
-  "cachedAt": "2026-10-01T12:09:47.649Z"
+  "cachedAt": "2026-10-04T15:28:30.441Z"
 }
