@@ -823,6 +823,46 @@ function NomadasDigitales() {
                         ? "الأسباب الخمسة الأكثر شيوعاً، كيفية الرد على إخطارات الاستكمال (10 أيام)، وصياغة الطعن."
                         : "Top 5 refusal causes, responding to 10-day requerimientos, and filing legal appeals.",
                     },
+                    {
+                      slug: "spain-digital-nomad-visa-family-dependents",
+                      tag: isRTL ? "إلحاق العائلة" : "Family & Dependents",
+                      title: isRTL
+                        ? "دليل إلحاق العائلة بتأشيرة العمل عن بعد: الشروط، الدخل، وحقوق عمل الزوج/ة"
+                        : "Digital Nomad Family & Dependents: Income Rules & Spousal Work Rights",
+                      desc: isRTL
+                        ? "حساب الدخل الإضافي (75% للزوج و25% للأبناء)، المستندات المطلوبة، وحق العمل المباشر في إسبانيا."
+                        : "Calculating the additional 75% SMI for spouses and 25% for children, required documents, and work rights.",
+                    },
+                    {
+                      slug: "remote-employee-vs-contractor-spain-digital-nomad-social-security",
+                      tag: isRTL ? "الموظف مقابل الفريلانسر" : "Employee vs Contractor",
+                      title: isRTL
+                        ? "العمل كموظف (Employee) مقابل فريلانسر: كيف تتجاوز عقبة التأمينات الاجتماعية؟"
+                        : "Remote Employee vs Contractor: Overcoming the Social Security Obstacle",
+                      desc: isRTL
+                        ? "عقبة شهادة التغطية للدول غير الموقعة، تحويل العقود إلى B2B، والتسجيل في نظام المستقلين RETA."
+                        : "Certificate of coverage obstacles, converting to B2B contracts, and RETA registration with Tarifa Plana.",
+                    },
+                    {
+                      slug: "spain-digital-nomad-visa-permanent-residency-citizenship-travel-limits",
+                      tag: isRTL ? "الإقامة الدائمة والجنسية" : "Residency & Citizenship",
+                      title: isRTL
+                        ? "هل تؤهل إقامة العمل عن بعد للإقامة الدائمة والجنسية الإسبانية؟ أيام السفر المسموحة"
+                        : "Does Nomad Visa Lead to Permanent Residency & Citizenship? Travel Limits",
+                      desc: isRTL
+                        ? "احتساب السنوات نحو الإقامة الدائمة (5 سنوات) والجنسية، والحد الأقصى للغياب خارج إسبانيا."
+                        : "How nomad years count toward 5-year permanent residency and citizenship, plus strict travel absence limits.",
+                    },
+                    {
+                      slug: "renting-apartment-banking-padron-digital-nomads-spain",
+                      tag: isRTL ? "السكن والبنوك والبادرون" : "Housing, Banking & Padrón",
+                      title: isRTL
+                        ? "دليل السكن وفتح الحساب البنكي للرحالة الرقمي: استئجار شقة واستخراج شهادة Padrón"
+                        : "Housing, Banking & Padrón in Spain: Renting Without Spanish Payslips",
+                      desc: isRTL
+                        ? "استئجار شقة بدون Nómina إسبانية، أهمية البادرون لموعد البصمات TIE، وتجنب تجميد الحسابات."
+                        : "Renting without local payroll, securing municipal Padrón for your TIE biometrics, and opening Spanish bank accounts.",
+                    },
                   ].map((guide, idx) => (
                     <Link
                       key={idx}
