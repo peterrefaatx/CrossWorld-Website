@@ -515,4 +515,60 @@
     <priority>0.8</priority>
   </url>
 
+  <!-- Article 25: Spain Digital Nomad Visa with Family & Dependents -->
+  <url>
+    <loc>https://www.crossworldspain.com/ar/article/spain-digital-nomad-visa-family-dependents</loc>
+    <lastmod>2026-09-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.crossworldspain.com/en/article/spain-digital-nomad-visa-family-dependents</loc>
+    <lastmod>2026-09-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Article 26: Remote Employee vs Contractor for Spain Digital Nomad -->
+  <url>
+    <loc>https://www.crossworldspain.com/ar/article/remote-employee-vs-contractor-spain-digital-nomad-social-security</loc>
+    <lastmod>2026-09-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.crossworldspain.com/en/article/remote-employee-vs-contractor-spain-digital-nomad-social-security</loc>
+    <lastmod>2026-09-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Article 27: Spain Digital Nomad Permanent Residency & Citizenship -->
+  <url>
+    <loc>https://www.crossworldspain.com/ar/article/spain-digital-nomad-visa-permanent-residency-citizenship-travel-limits</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.crossworldspain.com/en/article/spain-digital-nomad-visa-permanent-residency-citizenship-travel-limits</loc>
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Article 28: Renting, Banking & Padrón for Digital Nomads in Spain -->
+  <url>
+    <loc>https://www.crossworldspain.com/ar/article/renting-apartment-banking-padron-digital-nomads-spain</loc>
+    <lastmod>2026-09-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.crossworldspain.com/en/article/renting-apartment-banking-padron-digital-nomads-spain</loc>
+    <lastmod>2026-09-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
 </urlset>
