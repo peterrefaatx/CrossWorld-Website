@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useLocation, useNavigate } from "react-router-dom";
 import SEO from "@/components/SEO";
 import {
   Calendar,
@@ -21,6 +21,22 @@ export default function Article() {
   const { id, lang } = useParams();
   const currentLang = lang || "ar";
   const isRTL = currentLang === "ar" || currentLang.startsWith("ar");
+
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  // Retrieve origin page if reader arrived from a paginated articles list
+  const fromPage = useMemo(() => {
+    if (location.state?.fromPage && Number(location.state.fromPage) > 1) {
+      return Number(location.state.fromPage);
+    }
+    const stored = parseInt(sessionStorage.getItem("crossworld_last_articles_page") || "", 10);
+    return !isNaN(stored) && stored > 1 ? stored : 1;
+  }, [location.state]);
+
+  const backToArticlesUrl = fromPage > 1
+    ? `/${currentLang}/articles?page=${fromPage}`
+    : `/${currentLang}/articles`;
 
   const [article, setArticle] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -303,7 +319,7 @@ export default function Article() {
               : "The article you are looking for may have been moved or updated."}
           </p>
           <Link
-            to={`/${currentLang}/articles`}
+            to={backToArticlesUrl}
             className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#032C48] hover:bg-[#F15F22] text-white text-xs font-bold rounded-[5px] transition-colors"
           >
             {isRTL ? <ArrowRight className="w-4 h-4" /> : <ArrowLeft className="w-4 h-4" />}
@@ -357,7 +373,13 @@ export default function Article() {
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Back Navigation Link */}
           <Link
-            to={`/${currentLang}/articles`}
+            to={backToArticlesUrl}
+            onClick={(e) => {
+              if (window.history.length > 1 && (location.state?.fromPage || sessionStorage.getItem("crossworld_last_articles_page"))) {
+                e.preventDefault();
+                navigate(backToArticlesUrl);
+              }
+            }}
             className="inline-flex items-center gap-2 text-xs sm:text-sm text-white/80 hover:text-[#F15F22] transition-colors mb-5 font-semibold"
           >
             {isRTL ? <ArrowRight className="w-4 h-4" /> : <ArrowLeft className="w-4 h-4" />}

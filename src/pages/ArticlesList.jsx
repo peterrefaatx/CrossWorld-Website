@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   Calendar,
@@ -31,7 +31,16 @@ export default function ArticlesList() {
   const currentLang = lang || i18n.language || "ar";
   const isRTL = currentLang === "ar" || currentLang.startsWith("ar");
 
-  const [currentPage, setCurrentPage] = useState(1);
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  // Read initial page from URL query string ?page=X or sessionStorage
+  const [currentPage, setCurrentPage] = useState(() => {
+    const pageFromUrl = parseInt(searchParams.get("page") || "", 10);
+    if (!isNaN(pageFromUrl) && pageFromUrl >= 1) return pageFromUrl;
+    const stored = parseInt(sessionStorage.getItem("crossworld_last_articles_page") || "", 10);
+    if (!isNaN(stored) && stored >= 1) return stored;
+    return 1;
+  });
   const [viewMode, setViewMode] = useState("grid"); // "grid" | "list"
   const articlesPerPage = 12;
 
@@ -40,9 +49,41 @@ export default function ArticlesList() {
   const [paraData, setParaData] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // Scroll to top on mount
+  // Sync state with URL search params (e.g. browser back/forward)
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const pageFromUrl = parseInt(searchParams.get("page") || "", 10);
+    if (!isNaN(pageFromUrl) && pageFromUrl >= 1) {
+      if (pageFromUrl !== currentPage) {
+        setCurrentPage(pageFromUrl);
+      }
+      sessionStorage.setItem("crossworld_last_articles_page", pageFromUrl.toString());
+    } else {
+      // If no page in URL, check if there's a stored page to restore or default to 1
+      const stored = parseInt(sessionStorage.getItem("crossworld_last_articles_page") || "", 10);
+      if (!isNaN(stored) && stored > 1) {
+        setCurrentPage(stored);
+      } else {
+        setCurrentPage(1);
+      }
+    }
+  }, [searchParams]);
+
+  // Scroll smoothly to articles section if restoring page > 1, or to top if page 1
+  useEffect(() => {
+    const pageFromUrl = parseInt(searchParams.get("page") || "", 10);
+    const stored = parseInt(sessionStorage.getItem("crossworld_last_articles_page") || "", 10);
+    const targetPage = (!isNaN(pageFromUrl) && pageFromUrl > 1) ? pageFromUrl : ((!isNaN(stored) && stored > 1) ? stored : 1);
+
+    if (targetPage > 1) {
+      setTimeout(() => {
+        const element = document.getElementById("articles-main-section");
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth" });
+        }
+      }, 150);
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   }, []);
 
   // Fetch local articles and Spain in Arabic / Para Inmigrantes RSS feeds in parallel
@@ -216,6 +257,17 @@ export default function ArticlesList() {
   const handlePageChange = (page) => {
     if (page === "..." || page < 1 || page > totalPages) return;
     setCurrentPage(page);
+    sessionStorage.setItem("crossworld_last_articles_page", page.toString());
+
+    // Update URL query parameters cleanly
+    const newParams = new URLSearchParams(searchParams);
+    if (page === 1) {
+      newParams.delete("page");
+    } else {
+      newParams.set("page", page.toString());
+    }
+    setSearchParams(newParams, { replace: false });
+
     const element = document.getElementById("articles-main-section");
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
@@ -411,7 +463,7 @@ export default function ArticlesList() {
                         const CardWrapper = isExternal ? "a" : Link;
                         const linkProps = isExternal
                           ? { href: articleUrl, target: "_blank", rel: "noopener noreferrer" }
-                          : { to: articleUrl };
+                          : { to: articleUrl, state: { fromPage: currentPage } };
 
                         return (
                           <CardWrapper
@@ -498,7 +550,7 @@ export default function ArticlesList() {
                         const CardWrapper = isExternal ? "a" : Link;
                         const linkProps = isExternal
                           ? { href: articleUrl, target: "_blank", rel: "noopener noreferrer" }
-                          : { to: articleUrl };
+                          : { to: articleUrl, state: { fromPage: currentPage } };
 
                         return (
                           <CardWrapper
