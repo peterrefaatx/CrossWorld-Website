@@ -18,11 +18,7 @@ function AboutSection() {
   const ArrowIcon = isRTL ? ChevronLeft : ChevronRight;
 
   const title = isRTL ? "من نحن" : "About Us";
-  const description = isRTL
-    ? "شركة استشارية متخصصة في تيسير الانتقال والاستقرار الشامل في إسبانيا بخبرة تتجاوز 3 سنوات وأكثر من 100 ملف مكتمل بنجاح. انطلقنا لنكون الجسر الموثوق بينك وبين المنظومة القانونية الإسبانية، وننسق كافة الإجراءات القانونية، العقارية، الضريبية وتأسيس الشركات عبر شبكة معتمدة من المحامين والخبراء في مدريد وكافة المقاطعات. نلتزم بتقديم خطة عمل واضحة ومتابعة دقيقة لكل تفاصيل ملفك، لنضمن لك ولعائلتك تجربة انتقال سلسة واستقراراً تاماً ومستقبلاً آمناً في إسبانيا."
-    : "A premier advisory firm dedicated to seamless legal relocation and comprehensive settlement in Spain, backed by over 3 years of experience and 100+ successfully completed cases. We serve as your trusted bridge to the Spanish administrative and legal systems, coordinating residency, real estate, corporate establishment, and taxation through an accredited network of leading lawyers and experts across Madrid and nationwide. We provide tailored roadmaps and meticulous case management, ensuring a smooth, stress-free transition and lasting security for you and your family.";
-
-  const ctaText = isRTL ? "تواصل مع فريقنا القانوني" : "Get in Touch With Us";
+  const ctaText = isRTL ? "احجز استشارتك مع فريقنا" : "Book a Consultation with Our Team";
 
   return (
     <section
@@ -33,40 +29,54 @@ function AboutSection() {
         isRTL ? "font-baloo" : "font-roboto"
       }`}
     >
-      <div className="w-[80%] sm:w-[80%] lg:w-full max-w-7xl mx-auto px-0 sm:px-4 lg:px-8">
-        {/* Mobile View (< lg):
-            1. Photo at top in 5:4 aspect ratio with 3 rounded corners (7px, bottom-left sharp)
-            2. Title with Cairo font for Arabic
-            3. Description text
-            4. CTA link */}
+      <div className="w-[88%] sm:w-[85%] lg:w-full max-w-7xl mx-auto px-0 sm:px-4 lg:px-8">
+        {/* Mobile View (< lg) */}
         <div className="lg:hidden flex flex-col">
-          {/* Top Photo in 5:4 ratio on mobile, rounded 7px on 3 corners (bottom-left kept sharp) */}
-          <div className="w-full aspect-[5/4] overflow-hidden bg-neutral-100 mb-6 sm:mb-8 rounded-tl-[7px] rounded-tr-[7px] rounded-br-[7px] rounded-bl-none">
+          {/* Top Photo */}
+          <div className="w-full aspect-[5/4] overflow-hidden bg-neutral-100 mb-6 sm:mb-8 rounded-tl-[7px] rounded-tr-[7px] rounded-br-[7px] rounded-bl-none shadow-sm">
             <img
               src="/images/about-us-advisor-handshake.jpg"
               alt={title}
               loading="lazy"
-              className="w-full h-full object-cover object-center grayscale contrast-[1.05] rounded-tl-[7px] rounded-tr-[7px] rounded-br-[7px] rounded-bl-none"
+              className="w-full h-full object-cover object-center grayscale contrast-[1.05]"
             />
           </div>
 
-          {/* Big Title on Mobile with Cairo for Arabic */}
+          {/* Heading */}
           <h2
             className={`text-[#032C48] mb-4 text-start ${
               isRTL
-                ? "font-cairo text-2xl sm:text-3xl font-black font-[900] leading-[1.42] sm:leading-[1.38]"
+                ? "font-cairo text-2xl sm:text-3xl font-black font-[900] leading-[1.35]"
                 : "font-heading uppercase tracking-tight text-xl sm:text-2xl font-bold leading-snug"
             }`}
           >
-            <span className={isRTL ? "block origin-right transform scale-y-[1.12] py-0.5" : "block"}>
+            <span className={isRTL ? "block origin-right transform scale-y-[1.08] py-0.5" : "block"}>
               {title}
             </span>
           </h2>
 
-          {/* Description text */}
-          <p className="text-xs sm:text-base text-[#032C48]/80 leading-relaxed font-normal mb-6 text-start">
-            {description}
-          </p>
+          {/* Pure Text Editorial Paragraphs (Concise) */}
+          <div className="space-y-3.5 text-xs sm:text-sm text-[#032C48]/85 leading-relaxed font-normal mb-6 text-start">
+            {isRTL ? (
+              <>
+                <p>
+                  <strong>كروس وورلد (CrossWorld)</strong> هي شركة استشارية متخصصة في تيسير الهجرة القانونية والاستقرار في إسبانيا، بخبرة تفوق 3 سنوات وأكثر من 100 ملف مكتمل. نُمثل الجسر الموثوق لعملائنا في <strong>مصر، دول الخليج، والشرق الأوسط</strong> نحو المنظومة الإسبانية، بالتنسيق مع شبكة معتمدة من نخبة المحامين والخبراء في <strong>مدريد، برشلونة، وكافة المقاطعات</strong>.
+                </p>
+                <p>
+                  نُدير مسارات الإقامة والانتقال بمهنية متكاملة؛ تشمل <strong>إقامة العمل عن بعد (Digital Nomad Visa)</strong>، <strong>الإقامة غير الربحية (Non-Lucrative Visa)</strong>، قبولات وتأشيرات <strong>الدراسة في إسبانيا (Study in Spain)</strong>، واستخراج <strong>تأشيرة شنغن إسبانيا (Schengen Visa)</strong>، بالإضافة إلى تصاريح تسوية الأوضاع (Arraigo). نرافقك من الترجمة المحلفة وتجهيز المستندات وحتى استلام بطاقة الإقامة (TIE) لضمان انتقال آمن وسلس لك ولعائلتك.
+                </p>
+              </>
+            ) : (
+              <>
+                <p>
+                  <strong>CrossWorld</strong> is a premier immigration and relocation consultancy facilitating legal residency and settlement in Spain, backed by 3+ years of expertise and 100+ approved cases. We are the trusted bridge for clients across <strong>Egypt, the Gulf, and the Middle East</strong>, coordinating directly with accredited lawyers and legal experts in <strong>Madrid, Barcelona, and nationwide</strong>.
+                </p>
+                <p>
+                  We manage key relocation pathways tailored to your goals—including the <strong>Spain Digital Nomad Visa</strong>, <strong>Non-Lucrative Visa</strong>, <strong>Study in Spain & Student Visas</strong>, and <strong>Spain Schengen Visas</strong>, alongside residency regularization (Arraigo). From certified translations to administrative filing and TIE residency card delivery, we ensure a smooth, fully compliant move to Spain.
+                </p>
+              </>
+            )}
+          </div>
 
           {/* CTA Link */}
           <div className="flex justify-start">
@@ -80,42 +90,58 @@ function AboutSection() {
           </div>
         </div>
 
-        {/* Desktop View (lg+):
-            Left Column: Vertical B&W Photo of advisor handshake (height matches text next to it)
-            Right Column: Title in Cairo font + Description text + CTA link */}
+        {/* Desktop View (lg+) */}
         <div className="hidden lg:grid lg:grid-cols-12 gap-10 xl:gap-14 items-stretch">
-          {/* Photo Column: Order 1 (Left in English LTR, Right in Arabic RTL) */}
+          {/* Photo Column */}
           <div className="lg:col-span-4 xl:col-span-4 order-1 flex">
-            <div className="w-full h-full overflow-hidden bg-neutral-100 shadow-none rounded-tl-[7px] rounded-tr-[7px] rounded-br-[7px] rounded-bl-none">
+            <div className="w-full h-full overflow-hidden bg-neutral-100 shadow-sm rounded-tl-[7px] rounded-tr-[7px] rounded-br-[7px] rounded-bl-none">
               <img
                 src="/images/about-us-advisor-handshake.jpg"
                 alt={title}
                 loading="lazy"
-                className="w-full h-full object-cover object-center grayscale contrast-[1.05] rounded-tl-[7px] rounded-tr-[7px] rounded-br-[7px] rounded-bl-none"
+                className="w-full h-full object-cover object-center grayscale contrast-[1.05]"
               />
             </div>
           </div>
 
-          {/* Text Column: Order 2 (Right in English LTR, Left in Arabic RTL) */}
+          {/* Text Column */}
           <div className="lg:col-span-8 xl:col-span-8 order-2 flex flex-col justify-between text-start py-2">
             <div>
-              {/* Big Title matching Why Us section with Cairo font for Arabic */}
+              {/* Title */}
               <h2
-                className={`text-[#032C48] mb-6 xl:mb-8 text-start ${
+                className={`text-[#032C48] mb-5 xl:mb-6 text-start ${
                   isRTL
-                    ? "font-cairo text-2xl xl:text-[34px] font-black font-[900] leading-[1.4] xl:leading-[1.4]"
+                    ? "font-cairo text-2xl xl:text-[34px] font-black font-[900] leading-[1.3]"
                     : "font-heading uppercase tracking-tight text-2xl xl:text-[32px] font-bold leading-tight"
                 }`}
               >
-                <span className={isRTL ? "block origin-right transform scale-y-[1.12] py-0.5" : "block"}>
+                <span className={isRTL ? "block origin-right transform scale-y-[1.08] py-0.5" : "block"}>
                   {title}
                 </span>
               </h2>
 
-              {/* Editorial Description */}
-              <p className="text-base sm:text-[17px] xl:text-[18px] text-[#032C48]/85 leading-relaxed sm:leading-loose font-normal mb-8">
-                {description}
-              </p>
+              {/* Pure Editorial Text Paragraphs (Concise) */}
+              <div className="space-y-4 xl:space-y-5 text-[15px] xl:text-[17px] text-[#032C48]/85 leading-relaxed xl:leading-loose font-normal mb-8">
+                {isRTL ? (
+                  <>
+                    <p>
+                      <strong>كروس وورلد (CrossWorld)</strong> هي شركة استشارية متخصصة في تيسير الهجرة القانونية والاستقرار في إسبانيا، بخبرة تفوق 3 سنوات وأكثر من 100 ملف مكتمل. نُمثل الجسر الموثوق لعملائنا في <strong>مصر، دول الخليج، والشرق الأوسط</strong> نحو المنظومة الإسبانية، بالتنسيق مع شبكة معتمدة من نخبة المحامين والخبراء في <strong>مدريد، برشلونة، وكافة المقاطعات</strong>.
+                    </p>
+                    <p>
+                      نُدير مسارات الإقامة والانتقال بمهنية متكاملة؛ تشمل <strong>إقامة العمل عن بعد (Digital Nomad Visa)</strong>، <strong>الإقامة غير الربحية (Non-Lucrative Visa)</strong>، قبولات وتأشيرات <strong>الدراسة في إسبانيا (Study in Spain)</strong>، واستخراج <strong>تأشيرة شنغن إسبانيا (Schengen Visa)</strong>، بالإضافة إلى تصاريح تسوية الأوضاع (Arraigo). نرافقك من الترجمة المحلفة وتجهيز المستندات وحتى استلام بطاقة الإقامة (TIE) لضمان انتقال آمن وسلس لك ولعائلتك.
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p>
+                      <strong>CrossWorld</strong> is a premier immigration and relocation consultancy facilitating legal residency and settlement in Spain, backed by 3+ years of expertise and 100+ approved cases. We are the trusted bridge for clients across <strong>Egypt, the Gulf, and the Middle East</strong>, coordinating directly with accredited lawyers and legal experts in <strong>Madrid, Barcelona, and nationwide</strong>.
+                    </p>
+                    <p>
+                      We manage key relocation pathways tailored to your goals—including the <strong>Spain Digital Nomad Visa</strong>, <strong>Non-Lucrative Visa</strong>, <strong>Study in Spain & Student Visas</strong>, and <strong>Spain Schengen Visas</strong>, alongside residency regularization (Arraigo). From certified translations to administrative filing and TIE residency card delivery, we ensure a smooth, fully compliant move to Spain.
+                    </p>
+                  </>
+                )}
+              </div>
             </div>
 
             {/* CTA Link */}
