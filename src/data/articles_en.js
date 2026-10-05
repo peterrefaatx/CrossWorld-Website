@@ -3,7 +3,7 @@ export const articlesEn = {
   1: {
     title: "Updated List of Accredited Associations Issuing Vulnerability Reports in Spain 2026",
     slug: "lista-asociaciones-informe-vulnerabilidad-espana-2026",
-    category: "Regularization & Legal Status",
+    category: "Regularization & Vulnerability Report",
     content: `The Spanish Ministry of Migration has announced an updated list of accredited social associations authorized to issue the Vulnerability Report (Informe de Vulnerabilidad), a mandatory document to qualify for the current 2026 Extraordinary Regularization Law.
 
 Key Updates:
@@ -51,7 +51,7 @@ The list is updating rapidly, which means opportunities are expanding, but appli
   2: {
     title: "Volunteering in Spain & the European Union: European Solidarity Corps Guide",
     slug: "voluntariado-espana-union-europea-cuerpo-solidaridad",
-    category: "Youth & Community",
+    category: "European Volunteering & Youth",
     content: `Volunteering Opportunities in Spain and the EU: Your Comprehensive Guide
 
 Are you looking for an opportunity to contribute to society and develop your personal and professional skills? Volunteering in Spain and the European Union offers you this golden opportunity.
@@ -98,7 +98,7 @@ Official Resources:
   3: {
     title: "How Did the First Week of Spain's 2026 Regularization Law Go? Challenges & Milestones",
     slug: "semana-primera-ley-regularizacion-inmigrantes-espana-2026",
-    category: "Immigration News",
+    category: "2026 Regularization Law Updates",
     content: `First Week of Spain's 2026 Regularization Law: Challenges and Milestones
 
 The opening week of Spain's historic mass regularization law for migrants has placed intense demand on all involved administrations.
@@ -181,7 +181,7 @@ Expert Tips:
   5: {
     title: "Important Notice for Initial Admission (Admisión a Trámite) Holders in Spain's 2026 Regularization",
     slug: "admision-a-tramite-numero-seguridad-social-regularizacion-2026",
-    category: "Social Security & Legal Procedures",
+    category: "Work Permits & Social Security",
     content: `Important Guide for Applicants Receiving Initial Admission (Admisión a Trámite) Under Spain's 2026 Regularization
 
 Obtaining your official "Admisión a Trámite" document grants you a provisional work permit allowing you to legally work in Spain, either as an employee (Cuenta Ajena) or as a self-employed professional (Cuenta Propia). However, to complete your formal employment registration and start working, you must obtain your Social Security Number (Número de la Seguridad Social - NUSS).
@@ -240,7 +240,7 @@ You can obtain the number in person immediately. Book an in-person appointment (
   10: {
     title: "Comprehensive Guide to Spain Digital Nomad Visa Requirements 2026: Income, Contracts & Documents",
     slug: "digital-nomad-visa-spain-requirements-2026",
-    category: "Digital Nomad Visa",
+    category: "Digital Nomad Visa Requirements",
     content: `Spain's Digital Nomad Visa (International Teleworker Visa) remains one of Europe's premier residency pathways for remote workers and freelancers. Enacted under Spain's landmark Startup Act (Ley de Startups 28/2022), it grants legal residency and full Schengen travel freedom.
 
 In this practical 2026 guide, we break down updated income thresholds, acceptable employment contracts, and mandatory documentation required by the Spanish Ministry of Migration.
@@ -401,7 +401,7 @@ Official Certified Resources:
   12: {
     title: "Applying from the Consulate vs Inside Spain (UGE): The Fastest Path to a 3-Year Remote Work Residence Permit",
     slug: "digital-nomad-spain-consulate-vs-uge-application-2026",
-    category: "Digital Nomad Visa",
+    category: "Digital Nomad Application Pathways",
     content: `When applying for Spain's Digital Nomad program, applicants face a critical strategic choice between two distinct legal application routes: applying through the Spanish Consulate in their home country, or applying directly from within Spain through the Large Business and Strategic Groups Unit (UGE-CE).
 
 Understanding the differences between these two routes can save you months of delays and grant you a longer residency permit from day one.
@@ -464,7 +464,7 @@ Official Certified Resources:
   13: {
     title: "Freelancer (Autónomo) Guide for Digital Nomads in Spain: Invoicing Global Clients & Managing Social Security Legally",
     slug: "autonomo-freelancer-spain-digital-nomad-guide-2026",
-    category: "Digital Nomad Visa",
+    category: "Freelancing & Autónomo Guide",
     content: `Remote freelancers, consultants, and independent contractors make up a large portion of Digital Nomad Visa holders in Spain. Operating as a self-employed professional (Autónomo) in Spain involves specific legal, tax, and social security procedures.
 
 Here is your complete guide to managing invoices, taxes, and social security compliance.
@@ -528,7 +528,7 @@ Official Certified Resources:
   14: {
     title: "Top Spanish Cities for Digital Nomads in 2026: Comparing Cost of Living, Coworking & Internet Speed Across Madrid, Valencia & Málaga",
     slug: "best-spanish-cities-digital-nomads-cost-comparison-2026",
-    category: "Living in Spain",
+    category: "Living & Cost of Living in Spain",
     content: `Spain is consistently ranked as Europe's top destination for remote workers and digital nomads in 2026, thanks to its exceptional quality of life, comprehensive fiber-optic coverage, and high-speed rail network.
 
 Here is an in-depth comparison of Spain's top cities for remote workers:
@@ -569,7 +569,7 @@ Official Certified Resources:
   15: {
     title: "Health Insurance Required for Spain Digital Nomad Visa 2026: Full Coverage Conditions (Sin Copago) & Approved Providers",
     slug: "seguro-medico-nomadas-digitales-espana-2026",
-    category: "Digital Nomad Visa",
+    category: "Health Insurance for Residency",
     content: `Private health insurance is one of the most critical pillars of your application for Spain's Digital Nomad Visa. In fact, official statistics from the Large Business Unit (UGE) indicate that non-compliant insurance policies account for nearly 25% of all administrative correction notices (Requerimientos) and refusals.
 
 Understanding the precise legal requirements mandated by Spanish immigration law will ensure your policy is accepted without delays.
@@ -628,7 +628,7 @@ Official Certified Resources:
   16: {
     title: "Steps to Obtain Your Biometric Residence Card (TIE) & NIE for Digital Nomads in Spain: Booking Fingerprints (Huellas) & Form EX-17",
     slug: "tramites-tie-nie-huellas-nomadas-digitales-espana",
-    category: "Legal Procedures & TIE",
+    category: "Residency Card (TIE) & Biometrics",
     content: `Congratulations! You have received your official favorable resolution (Resolución Favorable) granting you 3 years of digital nomad residency in Spain. However, your legal process is not complete until you obtain your physical Biometric Foreigner Identity Card (Tarjeta de Identidad de Extranjero - TIE).
 
 Here is the exact step-by-step roadmap to complete your registration, book your fingerprint appointment, and collect your card.
@@ -688,7 +688,7 @@ Official Certified Resources:
   17: {
     title: "Guide to Renewing Spain Digital Nomad Residency: Continuity Requirements & Social Security / Tax Compliance",
     slug: "renovacion-residencia-nomada-digital-espana-2-anos",
-    category: "Digital Nomad Visa",
+    category: "Digital Nomad Residency Renewal",
     content: `As the expiration date of your initial Digital Nomad residency authorization approaches (whether issued for 1 year via a consulate or 3 years directly via the UGE), you enter the renewal phase to extend your stay for an additional 2 years.
 
 Successfully renewing your permit requires maintaining qualifying conditions and demonstrating active tax and social security compliance.
@@ -728,7 +728,7 @@ Official Certified Resources:
   18: {
     title: "Top Reasons for Spain Digital Nomad Visa Rejection & How to Avoid Them: Administrative Appeals (Recurso de Alzada) Before the UGE",
     slug: "motivos-denegacion-visa-nomada-digital-espana-soluciones",
-    category: "Digital Nomad Visa",
+    category: "Rejection Grounds & Appeals",
     content: `While Spain's Startup Act offers exceptional benefits, the Large Business and Strategic Groups Unit (UGE) and Spanish consulates maintain rigorous screening standards. Understanding common refusal grounds enables applicants to prepare bulletproof dossiers and appeal adverse decisions effectively.
 
 ---
@@ -777,7 +777,7 @@ Official Certified Resources:
   19: {
     title: "Most Common Reasons for Spanish Schengen Visa Rejection from Egypt: Explaining Reasons 10 & 13 and Submitting a Successful Appeal",
     slug: "reasons-schengen-visa-rejection-egypt-solutions",
-    category: "Schengen Visa",
+    category: "Schengen Visa & Appeals",
     content: `Many Egyptian citizens face challenges when applying for a Schengen tourist visa at the Spanish Consulates General in Cairo or Alexandria. Receiving a refusal notification (Denegación de Visado) accompanied by a standardized form can be discouraging, but understanding the legal basis allows you to appeal successfully.
 
 ---
@@ -830,7 +830,7 @@ Official Certified Resources:
   20: {
     title: "Bank Statement Preparation Guide for Spain Schengen Visa from Egypt: Account Movement Rules & Minimum Daily Balance 2026",
     slug: "bank-statement-schengen-visa-egypt-guide-2026",
-    category: "Schengen Visa",
+    category: "Bank Statement Requirements",
     content: `If there is one document that decisively determines the outcome of your Schengen visa application at the Spanish Consulate in Egypt, it is undoubtedly your 6-month bank statement.
 
 Consular officers evaluate not only your final closing balance, but more importantly, the consistency, regularity, and authenticity of your financial movements.
@@ -873,7 +873,7 @@ Official Certified Resources:
   21: {
     title: "Comprehensive Guide to Spain Non-Lucrative Visa (NLV) 2026: Calculating the IPREM Multiplier & Eligible Passive Income",
     slug: "non-lucrative-visa-spain-requirements-iprem-2026",
-    category: "Non-Lucrative Visa",
+    category: "Non-Lucrative Residency (NLV)",
     content: `Spain's Non-Lucrative Residence Visa (Visado de Residencia No Lucrativa - NLV) is the premier legal pathway for retirees, financially independent individuals, and families seeking to settle in Spain without engaging in local economic employment.
 
 Here is the complete guide to qualifying income, acceptable funding sources, and statutory application criteria.
@@ -953,7 +953,7 @@ Official Certified Resources:
   23: {
     title: "Renewing Spain Non-Lucrative Visa and Converting to a Work Permit: Moving from Passive Stay to Legal Employment",
     slug: "renewal-non-lucrative-visa-spain-convert-work-permit",
-    category: "Non-Lucrative Visa",
+    category: "Residency Renewal & Work Permit Switch",
     content: `Applicants who obtain Spain's Non-Lucrative Visa receive an initial residence card valid for one year (1 Year). At the end of this initial year, residents reach a pivotal legal crossroad with two distinct options:
 
 ---
@@ -990,7 +990,7 @@ Official Certified Resources:
   24: {
     title: "Spain Student Visa Complete Guide 2026: Applying Within 60 Days in Spain vs Consular Process",
     slug: "study-visa-spain-complete-guide-requirements-2026",
-    category: "Study in Spain",
+    category: "Spain Student Visa",
     content: `Spain is one of the world's most prestigious academic destinations, celebrated for its world-ranked universities, rich history, and affordable tuition fees.
 
 Securing your Student Visa (Estancia por Estudios) can be accomplished through two distinct legal pathways:
@@ -1028,7 +1028,7 @@ Official Certified Resources:
   25: {
     title: "Student Work Rights in Spain: How to Work 30 Hours Per Week Legally Under New Immigration Reforms (RD 629/2022)",
     slug: "student-work-rights-spain-30-hours-law",
-    category: "Study in Spain",
+    category: "Student Work Rights & Regulations",
     content: `Spanish immigration law underwent a historic transformation under Royal Decree 629/2022, which radically modernized employment rights for international university students.
 
 The complex, months-long administrative applications previously required for student work permits have been replaced with direct, automatic legal rights.
@@ -1060,7 +1060,7 @@ Official Certified Resources:
   26: {
     title: "Guide to Foreign Degree Recognition in Spain (Homologación & Equivalencia): Steps, Apostille & Certified Sworn Translation",
     slug: "homologacion-titulos-universitarios-bachillerato-espana",
-    category: "Study & Professional Licensing",
+    category: "Degree Recognition & Homologation",
     content: `Foreign Degree Recognition (Homologación y Equivalencia) is the official administrative gateway for anyone wishing to pursue university studies, practice a regulated profession, or advance their career in Spain.
 
 ---
@@ -1097,7 +1097,7 @@ Official Certified Resources:
   27: {
     title: "Top Spanish Universities for International Students 2026: Tuition Fees, Living Costs & Admission Requirements",
     slug: "best-universities-spain-international-students-tuition",
-    category: "Study in Spain",
+    category: "Spanish Universities & Admissions",
     content: `Spain boasts more than 80 prestigious universities, ranging from centuries-old public institutions to world-renowned business schools and specialized technology universities.
 
 Here is a comprehensive breakdown of the leading universities, tuition structures, and cost expectations for international students in 2026:
@@ -1139,7 +1139,7 @@ Official Certified Resources:
   28: {
     title: "Converting Student Visa to Work Residence in Spain After Graduation: Elimination of the 3-Year Wait & Job Search Visa",
     slug: "convert-student-visa-to-work-residence-spain",
-    category: "Study & Career in Spain",
+    category: "Post-Graduation Work Permit Conversion",
     content: `Historically, the greatest obstacle facing international graduates in Spain was the legal rule requiring 3 consecutive years on a student visa before being allowed to switch to a work permit.
 
 Thanks to the monumental reform under Royal Decree 629/2022, international graduates can now transition directly and immediately into the Spanish labor market upon completion of their degrees.

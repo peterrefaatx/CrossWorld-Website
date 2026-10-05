@@ -97,11 +97,11 @@ export default function Article() {
   }, [article, isRTL]);
 
   const articleCategory = useMemo(() => {
-    if (!article) return isRTL ? "تقرير قانوني" : "Legal Report";
+    if (!article) return "";
     if (!isRTL) {
-      return article.category_en || article.categoryEn || article.category || "Legal Report";
+      return article.category_en || article.categoryEn || article.category || "";
     }
-    return article.category || "تقرير قانوني";
+    return article.category_ar || article.category || "";
   }, [article, isRTL]);
 
   const arSlug = useMemo(() => {
@@ -342,9 +342,11 @@ export default function Article() {
 
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
             <div className="flex items-center gap-3 mb-4">
-              <span className="bg-[#F15F22] text-white text-xs font-bold px-3 py-1 rounded-[5px]">
-                {articleCategory}
-              </span>
+              {articleCategory && (
+                <span className="bg-[#F15F22] text-white text-xs font-bold px-3 py-1 rounded-[5px]">
+                  {articleCategory}
+                </span>
+              )}
 
               {formattedDate && (
                 <span className="flex items-center gap-1.5 text-xs text-white/80 font-medium">

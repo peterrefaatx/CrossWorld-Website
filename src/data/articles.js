@@ -1668,17 +1668,76 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
   }
 ];
 
+const categoriesAr = {
+  1: "تسوية أوضاع المهاجرين",
+  2: "التطوع وفيلق التضامن الأوروبي",
+  3: "مستجدات قانون التسوية 2026",
+  4: "الجنسية الإسبانية",
+  5: "تصاريح العمل والضمان الاجتماعي",
+  10: "شروط فيزا الرحالة الرقمي",
+  11: "الضرائب وقانون بيكهام",
+  12: "إجراءات التقديم لفيزا الرحالة الرقمي",
+  13: "العمل الحر (Autónomo)",
+  14: "العيش وتكلفة المعيشة في إسبانيا",
+  15: "التأمين الصحي للإقامة",
+  16: "بطاقة الإقامة (TIE) والبصمات",
+  17: "تجديد إقامة الرحالة الرقمي",
+  18: "أسباب الرفض والطعون القانونية",
+  19: "تأشيرة شنغن والطعن على الرفض",
+  20: "كشف الحساب البنكي لفيزا شنغن",
+  21: "الإقامة غير الربحية (Non-Lucrativa)",
+  22: "مقارنة التأشيرات والإقامات",
+  23: "تجديد الإقامة والتحويل لتصريح عمل",
+  24: "تأشيرة وإقامة الدراسة",
+  25: "حقوق وقوانين عمل الطلاب",
+  26: "معادلة وتصديق الشهادات (Homologación)",
+  27: "الجامعات الإسبانية والقبول الجامعي",
+  28: "تحويل إقامة الدراسة إلى إقامة عمل",
+};
+
+const categoriesEn = {
+  1: "Regularization & Vulnerability Report",
+  2: "European Volunteering & Youth",
+  3: "2026 Regularization Law Updates",
+  4: "Spanish Nationality",
+  5: "Work Permits & Social Security",
+  10: "Digital Nomad Visa Requirements",
+  11: "Taxes & Beckham Law",
+  12: "Digital Nomad Application Pathways",
+  13: "Freelancing & Autónomo Guide",
+  14: "Living & Cost of Living in Spain",
+  15: "Health Insurance for Residency",
+  16: "Residency Card (TIE) & Biometrics",
+  17: "Digital Nomad Residency Renewal",
+  18: "Rejection Grounds & Appeals",
+  19: "Schengen Visa & Appeals",
+  20: "Bank Statement Requirements",
+  21: "Non-Lucrative Residency (NLV)",
+  22: "Visa Comparisons",
+  23: "Residency Renewal & Work Permit Switch",
+  24: "Spain Student Visa",
+  25: "Student Work Rights & Regulations",
+  26: "Degree Recognition & Homologation",
+  27: "Spanish Universities & Admissions",
+  28: "Post-Graduation Work Permit Conversion",
+};
+
 export const articles = rawArticles.map((art) => {
   const en = articlesEn[art.id] || {};
+  const catAr = categoriesAr[art.id] || art.category || "مستجدات الهجرة والإقامة";
+  const catEn = categoriesEn[art.id] || en.category || "Immigration & Residency";
   return {
     ...art,
+    category: catAr,
+    category_ar: catAr,
+    category_en: catEn,
+    categoryEn: catEn,
     title_ar: art.title,
     content_ar: art.content,
     slug_ar: art.slug,
     title_en: en.title || art.title,
     content_en: en.content || art.content,
     slug_en: en.slug || art.slug,
-    category_en: en.category || art.category || "Legal Report",
     steps: art.steps
       ? art.steps.map((s, idx) => ({
           ...s,
