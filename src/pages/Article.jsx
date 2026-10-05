@@ -41,22 +41,46 @@ export default function Article() {
           return;
         }
 
-        // 1. Check local static articles strictly by slug (ar/en)
+        // 1. Check local static articles strictly by slug (ar/en) or hex id
         const localFound = staticArticles.find(
           (a) =>
             a.slug === id ||
             a.slug_ar === id ||
             a.slug_en === id ||
-            a.slugEn === id
+            a.slugEn === id ||
+            a.id?.toString() === id ||
+            a._id?.toString() === id
         );
         if (localFound) {
           setArticle(localFound);
           return;
         }
 
-        // 2. Fall back to backend API by slug
+        // 2. Check published articles list
+        try {
+          const published = await apiArticles.getPublished();
+          if (Array.isArray(published)) {
+            const foundInPublished = published.find(
+              (a) =>
+                a.slug === id ||
+                a.slug_ar === id ||
+                a.slug_en === id ||
+                a.slugEn === id ||
+                a.id?.toString() === id ||
+                a._id?.toString() === id
+            );
+            if (foundInPublished) {
+              setArticle(foundInPublished);
+              return;
+            }
+          }
+        } catch (pubErr) {
+          console.warn("Could not query published articles:", pubErr);
+        }
+
+        // 3. Fall back to backend API
         const data = await apiArticles.getById(id);
-        if (data && (data.slug === id || data.slug_ar === id || data.slug_en === id)) {
+        if (data) {
           setArticle(data);
         } else {
           setArticle(null);

@@ -27,16 +27,39 @@ function NewsSection() {
 
         if (!isMounted) return;
 
-        if (articlesResult.status === "fulfilled" && articlesResult.value?.length > 0) {
-          setArticlesData(articlesResult.value);
+        let combined = [...(staticArticles || [])];
+
+        if (articlesResult.status === "fulfilled" && Array.isArray(articlesResult.value)) {
+          const apiArticlesList = articlesResult.value;
+          const seenTitles = new Set(combined.map((a) => a.title?.trim()));
+
+          apiArticlesList.forEach((apiArt) => {
+            if (apiArt && apiArt.title && !seenTitles.has(apiArt.title.trim())) {
+              seenTitles.add(apiArt.title.trim());
+              combined.push(apiArt);
+            }
+          });
         }
+
+        // Sort newest first
+        combined.sort(
+          (a, b) =>
+            new Date(b.created_at || b.pubDate || b.date || 0) -
+            new Date(a.created_at || a.pubDate || a.date || 0)
+        );
+
+        setArticlesData(combined);
 
         if (rssResult.status === "fulfilled") {
           setRssData(rssResult.value.articles || []);
+        } else {
+          setRssData([]);
         }
 
         if (paraResult.status === "fulfilled") {
           setParaData(paraResult.value.articles || []);
+        } else {
+          setParaData([]);
         }
       } catch (err) {
         console.error("Error loading homepage news data:", err);
@@ -97,10 +120,17 @@ function NewsSection() {
 
   const getArticleSlug = (article) => {
     if (!article) return "";
-    if (!isRTL && (article.slug_en || article.slugEn)) {
-      return article.slug_en || article.slugEn;
+    let target = article;
+    if (!target.slug && !target.slug_ar && !target.slug_en) {
+      const match = staticArticles.find(
+        (s) => s.id?.toString() === target.id?.toString() || s.title?.trim() === target.title?.trim()
+      );
+      if (match) target = match;
     }
-    return article.slug_ar || article.slug || article.id;
+    if (!isRTL && (target.slug_en || target.slugEn)) {
+      return target.slug_en || target.slugEn;
+    }
+    return target.slug_ar || target.slug || target.id;
   };
 
   const getArticleTitle = (article) => {

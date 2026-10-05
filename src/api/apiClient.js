@@ -278,9 +278,23 @@ export const auth = {
 
 // Helper to fetch the static articles JSON file
 const getArticlesJson = async () => {
-  const jsonUrl = import.meta.env.VITE_ARTICLES_JSON_URL || 
-    (API_URL ? `${API_URL.replace('/api', '')}/uploads/articles.json` : '/uploads/articles.json');
+  const localUrl = API_URL ? `${API_URL.replace('/api', '')}/uploads/articles.json` : '/uploads/articles.json';
   
+  // Prefer fresh local bundled JSON first
+  try {
+    const urlWithCacheBuster = `${localUrl}?t=${Date.now()}`;
+    const response = await fetch(urlWithCacheBuster);
+    if (response.ok) {
+      const data = await response.json();
+      if (Array.isArray(data) && data.length > 0) {
+        return data;
+      }
+    }
+  } catch (err) {
+    console.warn('Local articles fetch failed, trying CDN:', err);
+  }
+
+  const jsonUrl = import.meta.env.VITE_ARTICLES_JSON_URL || localUrl;
   const urlWithCacheBuster = `${jsonUrl}?t=${Date.now()}`;
   const response = await fetch(urlWithCacheBuster);
   if (!response.ok) {
