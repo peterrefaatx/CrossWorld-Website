@@ -83,9 +83,7 @@ function WhyUsSection() {
       id="why-us"
       dir={isRTL ? "rtl" : "ltr"}
       aria-label={isRTL ? "لماذا نحن" : "Why Choose Us"}
-      className={`py-12 sm:py-16 lg:py-24 bg-white relative overflow-hidden ${
-        isRTL ? "font-baloo" : "font-roboto"
-      }`}
+      className="py-12 sm:py-16 lg:py-24 bg-white relative overflow-hidden font-opensans"
     >
       <div className="w-[80%] sm:w-[80%] lg:w-full max-w-7xl mx-auto px-0 sm:px-4 lg:px-8">
         {/* Mobile View (< lg):

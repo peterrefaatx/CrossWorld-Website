@@ -18,7 +18,7 @@ function Hero({
 }) {
   return (
     <div
-      className="w-full min-h-[95vh] lg:min-h-screen pt-36 pb-12 sm:pb-16 lg:pb-20 flex flex-col justify-end relative overflow-hidden ltr:font-roboto rtl:font-baloo px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20"
+      className="w-full min-h-[95vh] lg:min-h-screen pt-36 pb-12 sm:pb-16 lg:pb-20 flex flex-col justify-end relative overflow-hidden font-opensans px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20"
       dir={isRTL ? "rtl" : "ltr"}
     >
       {/* Background Ambient Mesh Gradients */}
@@ -46,8 +46,8 @@ function Hero({
           <div className="flex gap-4 sm:gap-5 flex-col">
             <h1
               className={`${
-                isRTL ? "text-3xl" : "text-[23px]"
-              } sm:text-4xl md:text-5xl lg:text-6xl xl:text-[64px] 2xl:text-[70px] font-bold tracking-tight ltr:text-left rtl:text-right text-[#FBF7F4] ltr:leading-[1.15] sm:ltr:leading-[1.15] rtl:leading-[1.20] sm:rtl:leading-[1.24] whitespace-pre-line drop-shadow-md`}
+                isRTL ? "text-[35px] xs:text-[38px] sm:text-4xl" : "text-[23px] sm:text-4xl"
+              } md:text-5xl lg:text-6xl xl:text-[64px] 2xl:text-[70px] font-bold tracking-tight ltr:text-left rtl:text-right text-[#FBF7F4] ltr:leading-[1.15] sm:ltr:leading-[1.15] rtl:leading-[1.20] sm:rtl:leading-[1.24] whitespace-pre-line drop-shadow-md`}
               style={{ WebkitTextStroke: "1px #032C48", paintOrder: "stroke fill" }}
             >
               {title}

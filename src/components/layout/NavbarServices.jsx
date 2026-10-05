@@ -446,9 +446,9 @@ export default function NavbarServices() {
                   href="https://wa.me/34680872658"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-3 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs rounded-[5px] shadow-sm transition-colors active:scale-98"
+                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-3 bg-white hover:bg-[#032C48]/5 text-[#032C48] border border-[#032C48]/15 font-bold text-xs rounded-[5px] shadow-xs transition-colors active:scale-98"
                 >
-                  <MessageCircle className="w-4 h-4 text-white" />
+                  <MessageCircle className="w-4 h-4 text-[#25D366]" />
                   <span>{isRTL ? "محادثة فورية عبر واتساب" : "Instant WhatsApp Chat"}</span>
                 </a>
               </div>

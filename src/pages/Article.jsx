@@ -531,9 +531,9 @@ export default function Article() {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs transition-colors rounded-[5px] shadow-sm active:scale-98"
+                    className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 bg-white/10 hover:bg-white/15 text-white border border-white/20 backdrop-blur-xs font-bold text-xs transition-all rounded-[5px] shadow-xs active:scale-98"
                   >
-                    <MessageCircle className="w-3.5 h-3.5 text-white" />
+                    <MessageCircle className="w-3.5 h-3.5 text-[#25D366]" />
                     <span>{isRTL ? "محادثة عبر واتساب" : "Chat on WhatsApp"}</span>
                   </a>
                 </div>

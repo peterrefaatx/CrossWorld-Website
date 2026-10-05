@@ -43,7 +43,6 @@ function Linktree(){
    <motion.nav initial="hidden" animate="visible" transition={{staggerChildren:.06,delayChildren:.08}} aria-label="CrossWorld official links" className="space-y-2.5">
     {links.map(link=>{
       const Icon=link.icon;
-      const isWA=link.id==="whatsapp";
       return <motion.a
         key={link.id}
         variants={item}
@@ -52,21 +51,13 @@ function Linktree(){
         rel={link.external===false?undefined:"noopener noreferrer"}
         className="group relative flex min-h-[64px] items-center gap-4 overflow-hidden rounded-[7px] bg-white/60 px-4 py-3.5 backdrop-blur-md shadow-[0_4px_20px_rgba(3,44,72,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/80 hover:shadow-[0_10px_28px_rgba(3,44,72,0.08)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F15F22]"
       >
-        <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-[5px] bg-[#032C48]/[0.06] text-[#032C48] transition-colors duration-300 ${
-          isWA
-            ? "group-hover:bg-[#25D366] group-hover:text-white"
-            : "group-hover:bg-[#F15F22] group-hover:text-white"
-        }`}>
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[5px] bg-[#032C48]/[0.06] text-[#032C48] transition-colors duration-300 group-hover:bg-[#F15F22] group-hover:text-white">
           <Icon className="h-[18px] w-[18px]"/>
         </span>
         <span className="min-w-0 flex-1 text-left">
           <span className="block text-[13px] font-semibold tracking-[-0.01em] text-[#032C48] sm:text-sm">{link.label}</span>
         </span>
-        <ArrowUpRight className={`h-4 w-4 shrink-0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 ${
-          isWA
-            ? "text-[#032C48]/30 group-hover:text-[#25D366]"
-            : "text-[#032C48]/30 group-hover:text-[#F15F22]"
-        }`}/>
+        <ArrowUpRight className="h-4 w-4 shrink-0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 text-[#032C48]/30 group-hover:text-[#F15F22]"/>
       </motion.a>;
     })}
    </motion.nav>

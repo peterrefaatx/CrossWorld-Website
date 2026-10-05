@@ -156,9 +156,7 @@ function ServicesSection() {
     <section
       id="services"
       dir={isRTL ? "rtl" : "ltr"}
-      className={`relative py-16 sm:py-20 lg:py-24 bg-[#F8FAFB] text-[#032C48] overflow-hidden ${
-        isRTL ? "font-baloo" : "font-roboto"
-      }`}
+      className="relative py-16 sm:py-20 lg:py-24 bg-[#F8FAFB] text-[#032C48] overflow-hidden font-opensans"
     >
       {/* Background Ambient Mesh Gradients */}
       <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden" aria-hidden="true">

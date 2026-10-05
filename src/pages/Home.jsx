@@ -25,7 +25,7 @@ export default function Home() {
   const isRTL = currentLang === "ar";
 
   return (
-    <div className={`bg-[#F8FAFB] min-h-screen text-[#032C48] ${isRTL ? 'font-baloo' : 'font-roboto'}`}>
+    <div className="bg-[#F8FAFB] min-h-screen text-[#032C48] font-opensans">
       <SEO titleKey="seo.home.title" descriptionKey="seo.home.description" />
       
       {/* Integrated Hero Section with Group of Images, Text and Two Buttons */}

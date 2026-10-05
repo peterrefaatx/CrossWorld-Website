@@ -31,30 +31,20 @@
     font-family: 'Baloo Bhaijaan 2', 'Cairo', 'Mada', sans-serif !important;
   }
 
-  .font-baloo,
-  [dir="rtl"] .rtl\:font-baloo,
-  html[dir="rtl"] .font-baloo {
-    font-family: 'Baloo Bhaijaan 2', 'Mada', sans-serif !important;
-  }
-
-  .font-mada {
-    font-family: 'Mada', sans-serif !important;
-  }
-
+  body,
+  html,
   .font-opensans,
+  .font-baloo,
+  .font-baloo-display,
   .font-roboto,
+  .font-cairo,
+  .font-mada,
+  .font-kufi,
+  [dir="rtl"] .rtl\:font-baloo,
+  html[dir="rtl"] .font-baloo,
   [dir="ltr"] .ltr\:font-roboto,
   html[dir="ltr"] .font-roboto {
-    font-family: 'Open Sans', 'Baloo Bhaijaan 2', 'Cairo', 'Mada', sans-serif !important;
-  }
-
-  .font-cairo,
-  [dir="rtl"] .rtl\:font-cairo,
-  html[dir="rtl"] .font-cairo,
-  .font-kufi,
-  [dir="rtl"] .rtl\:font-kufi,
-  html[dir="rtl"] .font-kufi {
-    font-family: 'Cairo', sans-serif !important;
+    font-family: 'Open Sans', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
   }
 
   .bg-\(--color-primary\) {
@@ -66,18 +56,17 @@
   }
 }
 
-html[dir="ltr"] {
-  font-family: 'Open Sans', 'Baloo Bhaijaan 2', 'Cairo', 'Mada', sans-serif;
-}
-
-html[dir="rtl"] {
-  font-family: 'Baloo Bhaijaan 2', 'IBM Plex Sans Arabic', sans-serif;
+html[dir="ltr"],
+html[dir="rtl"],
+html,
+body {
+  font-family: 'Open Sans', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
 }
 
 @layer base {
   :root {
-    --font-heading: 'Open Sans', 'Outfit', 'IBM Plex Sans Arabic', sans-serif;
-    --font-sans: 'Open Sans', 'Inter', 'IBM Plex Sans Arabic', sans-serif;
+    --font-heading: 'Open Sans', 'Cairo', sans-serif;
+    --font-sans: 'Open Sans', 'Cairo', sans-serif;
 
     /* ─── Typography rhythm ─────────────────────────────── */
     --leading-tight: 1.1;

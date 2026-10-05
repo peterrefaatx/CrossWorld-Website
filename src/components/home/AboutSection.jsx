@@ -25,9 +25,7 @@ function AboutSection() {
       id="about-crossworld"
       dir={isRTL ? "rtl" : "ltr"}
       aria-label={title}
-      className={`py-12 sm:py-16 lg:py-24 bg-[#E6F0F8] text-[#032C48] relative overflow-hidden ${
-        isRTL ? "font-baloo" : "font-roboto"
-      }`}
+      className="py-12 sm:py-16 lg:py-24 bg-[#E6F0F8] text-[#032C48] relative overflow-hidden font-opensans"
     >
       <div className="w-[88%] sm:w-[85%] lg:w-full max-w-7xl mx-auto px-0 sm:px-4 lg:px-8">
         {/* Mobile View (< lg) */}

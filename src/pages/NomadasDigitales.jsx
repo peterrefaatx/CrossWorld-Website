@@ -93,9 +93,9 @@ const Sidebar = memo(() => {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm transition-colors rounded-[5px] shadow-sm active:scale-98"
+              className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-white/10 hover:bg-white/15 text-white border border-white/20 backdrop-blur-xs font-bold text-sm transition-all rounded-[5px] shadow-xs active:scale-98"
             >
-              <MessageCircle className="w-4 h-4 text-white" />
+              <MessageCircle className="w-4 h-4 text-[#25D366]" />
               <span>{t("digitalNomad.sidebar.cta.whatsapp", "تواصل عبر واتساب")}</span>
             </a>
           </div>

@@ -997,9 +997,9 @@ function Contact() {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm transition-all duration-200 rounded-[5px] shadow-md mt-2 active:scale-98"
+                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-white hover:bg-white/90 text-[#032C48] font-bold text-sm transition-all duration-200 rounded-[5px] shadow-md mt-2 active:scale-98"
                   >
-                    <MessageCircle className="w-4 h-4" />
+                    <MessageCircle className="w-4 h-4 text-[#25D366]" />
                     <span>{isRTL ? "تحدث معنا عبر واتساب الآن" : "Chat on WhatsApp Now"}</span>
                   </a>
                 </div>

@@ -716,9 +716,9 @@ export default function ArticlesList() {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs sm:text-sm transition-colors rounded-[5px] shadow-sm cursor-pointer active:scale-98"
+                    className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 bg-white/10 hover:bg-white/15 text-white border border-white/20 backdrop-blur-xs font-bold text-xs sm:text-sm transition-all rounded-[5px] shadow-xs cursor-pointer active:scale-98"
                   >
-                    <MessageCircle className="w-4 h-4 text-white" />
+                    <MessageCircle className="w-4 h-4 text-[#25D366]" />
                     <span>{isRTL ? "تحدث معنا عبر واتساب" : "Chat on WhatsApp"}</span>
                   </a>
                 </div>

@@ -154,9 +154,7 @@ function NewsSection() {
     <section
       id="news"
       dir={isRTL ? "rtl" : "ltr"}
-      className={`relative py-14 sm:py-16 lg:py-20 bg-[#EAF0F5] text-[#032C48] overflow-hidden ${
-        isRTL ? "font-baloo" : "font-roboto"
-      }`}
+      className="relative py-14 sm:py-16 lg:py-20 bg-[#EAF0F5] text-[#032C48] overflow-hidden font-opensans"
     >
       {/* Background Ambient Mesh Gradients - slightly deeper tones */}
       <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden" aria-hidden="true">
