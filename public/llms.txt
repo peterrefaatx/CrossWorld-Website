@@ -1,0 +1,36 @@
+# CrossWorld
+
+> Official immigration and legal residency consultancy specializing in helping international professionals, remote workers, students, entrepreneurs, and families move and legally reside in Spain.
+
+CrossWorld provides end-to-end legal support, visa application processing, document preparation, sworn translation guidance, and official representation before the Spanish immigration authorities (UGE, Extranjería, and Spanish Consulates worldwide).
+
+## Core Residency & Visa Services
+
+- [Digital Nomad Visa & Residence](https://www.crossworldspain.com/ar/nomadas-digitales): 3-year renewable residence permit for remote workers, freelancers, and international company employees under Law 28/2022 (Spanish Startup Law). Fast-track processing within 20 working days via UGE.
+- [Non-Lucrative Residence (Visado no Lucrativo)](https://www.crossworldspain.com/ar/non-lucrativa): Residence authorization for retirees, individuals, and families with sufficient passive income or bank savings who wish to reside in Spain without local employment.
+- [Study in Spain & Student Residence](https://www.crossworldspain.com/ar/estudiar-en-espana): Complete guidance for Spanish university bachelor's/master's degrees, certified language academies, initial student visas, and onshore student estancia renewals.
+- [Arraigo Sociolaboral](https://www.crossworldspain.com/ar/arraigo-sociolaboral): Legal regularisation for individuals who have resided continuously in Spain for at least 2 years with a verifiable employment relationship.
+- [Arraigo Socioformativo](https://www.crossworldspain.com/ar/arraigo-socioformativo): Residence authorization via formal vocational education, certified training, and technical skill development programs in Spain.
+- [Arraigo de Segunda Oportunidad](https://www.crossworldspain.com/ar/arraigo-segunda-oportunidad): Second-chance regularisation pathway for individuals who previously possessed legal residence authorization in Spain.
+- [Schengen Visa Consulting](https://www.crossworldspain.com/ar/schengen-visa-egypt): Visa consultation, appointment scheduling, and complete document preparation for short-stay tourism and business travel to Spain and the Schengen zone.
+
+## Legal Knowledge Base & Guides
+
+- [CrossWorld Immigration Articles](https://www.crossworldspain.com/ar/articles): In-depth legal guides on Spanish immigration law, the Beckham Law special tax regime, NIE/TIE registration, empadronamiento, and Spanish citizenship pathways.
+
+## Consultation & Support
+
+- [Free Legal Consultation Form](https://www.crossworldspain.com/ar/contact): Request a confidential case assessment with an experienced immigration specialist. Inquiries are reviewed within 24 business hours.
+- [WhatsApp Direct Support](https://wa.me/34624783598): Direct communication with our advisory team in Madrid (+34 624 783 598).
+
+## Organization Information
+
+- Name: CrossWorld
+- Website: https://www.crossworldspain.com
+- Available Languages: Arabic (ar), English (en), Spanish (es)
+- Headquarters: Av. de los Pirineos, 9, 28703 San Sebastián de los Reyes, Madrid, Spain
+- Phone: +34 624 783 598
+- Email: info@crossworldspain.com
+- WebMCP Manifest: https://www.crossworldspain.com/.well-known/mcp.json
+- Agent Directory: https://www.crossworldspain.com/.well-known/agents.json
+- Full Documentation: https://www.crossworldspain.com/llms-full.txt

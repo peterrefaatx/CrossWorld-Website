@@ -1,10 +1,58 @@
 # CrossWorld Website - Robots.txt
+
+# AI Search & LLM Crawlers Permissions
+User-agent: GPTBot
+Allow: /
+Disallow: /islamworld/
+Disallow: /islamworld/*
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /islamworld/
+Disallow: /islamworld/*
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /islamworld/
+Disallow: /islamworld/*
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /islamworld/
+Disallow: /islamworld/*
+
+User-agent: Bytespider
+Allow: /
+Disallow: /islamworld/
+Disallow: /islamworld/*
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Cohere-ai
+Allow: /
+
+# General web crawlers
 User-agent: *
 Allow: /
 
 # Private admin routes
 Disallow: /islamworld/
 Disallow: /islamworld/*
+
+# AI Discovery & Documentation
+# llms.txt: https://www.crossworldspain.com/llms.txt
+# agents.json: https://www.crossworldspain.com/agents.json
+# mcp.json: https://www.crossworldspain.com/.well-known/mcp.json
 
 # Sitemap location
 Sitemap: https://www.crossworldspain.com/sitemap.xml

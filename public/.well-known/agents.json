@@ -1,0 +1,52 @@
+{
+  "$schema": "https://agents.json.org/schema.json",
+  "name": "CrossWorld",
+  "description": "CrossWorld provides immigration, legal residency, student visas, and relocation services for moving to Spain.",
+  "url": "https://www.crossworldspain.com",
+  "version": "1.0.0",
+  "documentationUrl": "https://www.crossworldspain.com/llms.txt",
+  "provider": {
+    "name": "CrossWorld",
+    "url": "https://www.crossworldspain.com",
+    "email": "info@crossworldspain.com",
+    "telephone": "+34624783598"
+  },
+  "capabilities": {
+    "consultation": true,
+    "residency_services": true,
+    "articles_search": true
+  },
+  "endpoints": {
+    "mcp": "https://www.crossworldspain.com/.well-known/mcp.json",
+    "llms": "https://www.crossworldspain.com/llms.txt",
+    "contact": "https://www.crossworldspain.com/ar/contact"
+  },
+  "tools": [
+    {
+      "name": "contact_consultation",
+      "description": "Submit a free legal consultation request for Spanish residency or visa.",
+      "url": "https://www.crossworldspain.com/ar/contact",
+      "method": "POST"
+    },
+    {
+      "name": "get_services",
+      "description": "Explore available Spanish residency permits, Digital Nomad, Non-Lucrative, Student, and Arraigo permits.",
+      "url": "https://www.crossworldspain.com/ar",
+      "method": "GET"
+    },
+    {
+      "name": "get_articles",
+      "description": "Browse Spanish immigration guides, Beckham law information, and residency updates.",
+      "url": "https://www.crossworldspain.com/ar/articles",
+      "method": "GET"
+    }
+  ],
+  "agents": [
+    {
+      "id": "crossworld-advisor",
+      "name": "CrossWorld Legal & Immigration Advisor",
+      "description": "AI assistance and direct legal consulting for relocating to Spain.",
+      "languages": ["ar", "en", "es"]
+    }
+  ]
+}

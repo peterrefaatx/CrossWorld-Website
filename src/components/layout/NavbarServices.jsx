@@ -124,6 +124,7 @@ export default function NavbarServices() {
   return (
     <>
       <header
+        role="banner"
         dir={isRTL ? "rtl" : "ltr"}
         className="fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#032C48]/10 shadow-[0_2px_12px_rgba(3,44,72,0.04)] transition-all duration-200"
       >
@@ -142,7 +143,7 @@ export default function NavbarServices() {
                 to={`/${currentLang}`}
                 onClick={handleLinkClick}
                 className="flex items-center gap-2 group"
-                title="CrossWorld Spain"
+                title="CrossWorld"
               >
                 <img
                   src="/images/logofooter.svg"
@@ -153,7 +154,7 @@ export default function NavbarServices() {
             </div>
 
             {/* 2. Strictly Centered Desktop Navigation */}
-            <nav ref={navContainerRef} className="hidden lg:flex items-center absolute left-1/2 -translate-x-1/2 z-10">
+            <nav ref={navContainerRef} aria-label="Services Navigation" className="hidden lg:flex items-center absolute left-1/2 -translate-x-1/2 z-10">
               <ul className="flex items-center gap-1 xl:gap-1.5">
                 {navLinks.map((link) => {
                   const menuId = link.id || link.label;

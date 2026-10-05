@@ -120,9 +120,10 @@ export default function NavbarNew() {
   }, []);
 
   return (
-    <>
+    <header role="banner" className="relative w-full z-50">
       <nav
         dir={isRTL ? "rtl" : "ltr"}
+        aria-label="Main Navigation"
         className="absolute top-0 left-0 right-0 mx-auto z-50 w-[95%] ltr:font-roboto rtl:font-baloo"
       >
         {/* Slim Decorative Accent Strip: Half Navy Blue (#032C48) & Half Orange (#F15F22) */}
@@ -406,6 +407,6 @@ export default function NavbarNew() {
           </motion.div>
         )}
       </AnimatePresence>
-    </>
+    </header>
   );
 }

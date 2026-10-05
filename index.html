@@ -64,6 +64,13 @@
   <meta name="language" content="Arabic" />
   <meta name="revisit-after" content="7 days" />
 
+  <!-- WebMCP (AI Agent Protocol) & Discovery -->
+  <meta name="webmcp" content="/.well-known/mcp.json" />
+  <link rel="webmcp" type="application/json" href="/.well-known/mcp.json" />
+  <link rel="agents" type="application/json" href="/.well-known/agents.json" />
+  <link rel="help" type="text/plain" href="/llms.txt" />
+
+
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.crossworldspain.com/" />
@@ -212,7 +219,129 @@
 </head>
 
 <body>
-  <div id="root"></div>
+  <div id="root">
+    <!-- Accessible, Semantic HTML5 Pre-rendered Content for AI Agents, Search Engines & Fast First Paint -->
+    <header role="banner" style="background:#032C48;color:#ffffff;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;">
+      <a href="/ar" style="display:inline-flex;align-items:center;text-decoration:none;color:#ffffff;" aria-label="CrossWorld">
+        <img src="/images/logostencil.svg" alt="CrossWorld" width="160" height="50" style="height:48px;width:auto;" />
+      </a>
+      <nav aria-label="التنقل الرئيسي" style="display:flex;gap:1.5rem;align-items:center;">
+        <a href="/ar" style="color:#ffffff;text-decoration:none;">الرئيسية</a>
+        <a href="/ar/nomadas-digitales" style="color:#ffffff;text-decoration:none;">إقامة العمل عن بعد</a>
+        <a href="/ar/non-lucrativa" style="color:#ffffff;text-decoration:none;">الإقامة غير الربحية</a>
+        <a href="/ar/estudiar-en-espana" style="color:#ffffff;text-decoration:none;">الدراسة في إسبانيا</a>
+        <a href="/ar/articles" style="color:#ffffff;text-decoration:none;">الأخبار والمقالات</a>
+        <a href="/ar/contact" style="background:#F15F22;color:#ffffff;padding:0.5rem 1rem;border-radius:4px;text-decoration:none;font-weight:bold;">تواصل معنا</a>
+      </nav>
+    </header>
+
+    <main id="main-content" role="main" style="max-width:1200px;margin:0 auto;padding:2rem 1.5rem;font-family:sans-serif;color:#032C48;">
+      <section aria-labelledby="hero-title" style="text-align:center;padding:3rem 1rem;">
+        <h1 id="hero-title" style="font-size:2.5rem;font-weight:800;color:#032C48;margin-bottom:1rem;line-height:1.2;">
+          CrossWorld | خدمات الهجرة والإقامة القانونية في إسبانيا
+        </h1>
+        <p style="font-size:1.2rem;color:#4a5568;max-width:800px;margin:0 auto 2rem;line-height:1.6;">
+          ابدأ رحلتك للإقامة في إسبانيا بثقة ووضوح. نقدم استشارات قانونية متكاملة لمساعدة المحترفين، رواد الأعمال، الطلاب، والعائلات على الانتقال والاستقرار القانوني في إسبانيا.
+        </p>
+      </section>
+
+      <section aria-labelledby="services-title" style="margin:3rem 0;">
+        <h2 id="services-title" style="font-size:1.8rem;font-weight:700;color:#032C48;border-bottom:2px solid #F15F22;padding-bottom:0.5rem;margin-bottom:1.5rem;">
+          خدمات وتأشيرات الإقامة في إسبانيا
+        </h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;">
+          <article style="border:1px solid #e2e8f0;border-radius:8px;padding:1.5rem;background:#f8fafc;">
+            <h3 style="font-size:1.25rem;font-weight:700;color:#032C48;margin-bottom:0.5rem;">
+              <a href="/ar/nomadas-digitales" style="color:#032C48;text-decoration:none;">إقامة العمل عن بعد (Digital Nomad Visa)</a>
+            </h3>
+            <p style="color:#4a5568;line-height:1.5;">تصريح إقامة لمدة 3 سنوات قابل للتجديد للمستقلين وموظفي الشركات العالمية الراغبين في العيش في إسبانيا مع الاستفادة من مزايا ضريبية تنافسية.</p>
+          </article>
+
+          <article style="border:1px solid #e2e8f0;border-radius:8px;padding:1.5rem;background:#f8fafc;">
+            <h3 style="font-size:1.25rem;font-weight:700;color:#032C48;margin-bottom:0.5rem;">
+              <a href="/ar/non-lucrativa" style="color:#032C48;text-decoration:none;">الإقامة غير الربحية (Non-Lucrative Residence)</a>
+            </h3>
+            <p style="color:#4a5568;line-height:1.5;">تأشيرة مخصصة للمتقاعدين وأصحاب الملاءة المالية المستقلة والدخل السلبي للعيش في إسبانيا دون ممارسة نشاط تجاري محلي.</p>
+          </article>
+
+          <article style="border:1px solid #e2e8f0;border-radius:8px;padding:1.5rem;background:#f8fafc;">
+            <h3 style="font-size:1.25rem;font-weight:700;color:#032C48;margin-bottom:0.5rem;">
+              <a href="/ar/estudiar-en-espana" style="color:#032C48;text-decoration:none;">الدراسة والقبول الجامعي في إسبانيا</a>
+            </h3>
+            <p style="color:#4a5568;line-height:1.5;">تأمين القبول الجامعي ومعاهد اللغة المعتمدة واستخراج تصاريح إقامة الطلاب مع إمكانية العمل الجزئي حتى 30 ساعة أسبوعياً.</p>
+          </article>
+
+          <article style="border:1px solid #e2e8f0;border-radius:8px;padding:1.5rem;background:#f8fafc;">
+            <h3 style="font-size:1.25rem;font-weight:700;color:#032C48;margin-bottom:0.5rem;">
+              <a href="/ar/arraigo-sociolaboral" style="color:#032C48;text-decoration:none;">تسوية الوضع القانوني (Arraigo)</a>
+            </h3>
+            <p style="color:#4a5568;line-height:1.5;">تسوية الأوضاع القانونية عبر الإقامة الاجتماعية، العمالية، أو عبر التكوين والتأهيل المهني للمقيمين داخل الأراضي الإسبانية.</p>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="consultation-form-title" style="margin:3rem 0;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;padding:2rem;">
+        <h2 id="consultation-form-title" style="font-size:1.8rem;font-weight:700;color:#032C48;margin-bottom:0.75rem;">
+          احجز استشارتك القانونية المجانية
+        </h2>
+        <p style="color:#4a5568;margin-bottom:1.5rem;">
+          املأ نموذج الاستشارة وسيقوم محامو وفريق CrossWorld بدراسة ملفك والتواصل معك خلال 24 ساعة عمل.
+        </p>
+
+        <form data-mcp-action="contact" data-mcp-description="احجز استشارة مجانية مع محامي الهجرة والإقامة في إسبانيا" action="/ar/contact" method="POST" style="display:grid;gap:1.25rem;max-width:700px;">
+          <div>
+            <label for="initial-form-service" style="display:block;font-weight:bold;margin-bottom:0.5rem;">نوع الخدمة أو الإقامة المطلوبة *</label>
+            <select id="initial-form-service" name="service" required style="width:100%;padding:0.75rem;border:1px solid #cbd5e1;border-radius:6px;">
+              <option value="">اختر نوع الخدمة...</option>
+              <option value="digital-nomad">إقامة العمل عن بعد (Digital Nomad)</option>
+              <option value="non-lucrative">الإقامة غير الربحية (Non-Lucrative)</option>
+              <option value="study-spain">الدراسة في إسبانيا</option>
+              <option value="arraigo-sociolaboral">تسوية الوضع (Arraigo)</option>
+              <option value="schengen-visa">تأشيرة شنجن</option>
+              <option value="general-inquiry">استشارة قانونية عامة</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="initial-form-name" style="display:block;font-weight:bold;margin-bottom:0.5rem;">الاسم الكامل *</label>
+            <input id="initial-form-name" name="name" type="text" autocomplete="name" required placeholder="مثال: محمد أحمد" style="width:100%;padding:0.75rem;border:1px solid #cbd5e1;border-radius:6px;" />
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+            <div>
+              <label for="initial-form-phone" style="display:block;font-weight:bold;margin-bottom:0.5rem;">رقم الهاتف / واتساب</label>
+              <input id="initial-form-phone" name="phone" type="tel" autocomplete="tel" placeholder="+34 600 000 000" style="width:100%;padding:0.75rem;border:1px solid #cbd5e1;border-radius:6px;" />
+            </div>
+            <div>
+              <label for="initial-form-email" style="display:block;font-weight:bold;margin-bottom:0.5rem;">البريد الإلكتروني *</label>
+              <input id="initial-form-email" name="email" type="email" autocomplete="email" required placeholder="name@example.com" style="width:100%;padding:0.75rem;border:1px solid #cbd5e1;border-radius:6px;" />
+            </div>
+          </div>
+
+          <div>
+            <label for="initial-form-message" style="display:block;font-weight:bold;margin-bottom:0.5rem;">تفاصيل الاستفسار أو الحالة *</label>
+            <textarea id="initial-form-message" name="message" rows="3" required placeholder="يرجى ذكر طبيعة العمل أو الدخل أو الهدف من الإقامة..." style="width:100%;padding:0.75rem;border:1px solid #cbd5e1;border-radius:6px;"></textarea>
+          </div>
+
+          <div>
+            <button type="submit" style="background:#032C48;color:#ffffff;padding:0.875rem 2rem;border:none;border-radius:6px;font-size:1rem;font-weight:bold;cursor:pointer;">
+              إرسال طلب الاستشارة
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer role="contentinfo" aria-label="Footer" style="background:#f1f5f9;color:#334155;padding:2.5rem 1.5rem;border-top:1px solid #e2e8f0;text-align:center;">
+      <div style="max-width:1200px;margin:0 auto;">
+        <p style="font-weight:bold;margin-bottom:0.5rem;">CrossWorld - Legal Immigration Services</p>
+        <p style="margin-bottom:1rem;font-size:0.9rem;">Av. de los Pirineos, 9, 28703 San Sebastián de los Reyes, Madrid, Spain | هاتف: +34 624 783 598 | بريد: info@crossworldspain.com</p>
+        <p style="font-size:0.85rem;color:#64748b;">
+          © 2026 CrossWorld. جميع الحقوق محفوظة. | <a href="/llms.txt" style="color:#032C48;">AI Context (llms.txt)</a> | <a href="/.well-known/mcp.json" style="color:#032C48;">WebMCP Tools</a>
+        </p>
+      </div>
+    </footer>
+  </div>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 

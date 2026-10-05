@@ -408,7 +408,16 @@ function Contact() {
                 </div>
 
                 {/* Form Elements */}
-                <form onSubmit={handleSubmit} className="space-y-7 sm:space-y-8 contact-form-light" noValidate>
+                <form
+                  onSubmit={handleSubmit}
+                  className="space-y-7 sm:space-y-8 contact-form-light"
+                  noValidate
+                  data-mcp-action="contact"
+                  data-mcp-description="احجز استشارتك المجانية للهجرة والإقامة في إسبانيا"
+                  name="contact_consultation_form"
+                  aria-label={isRTL ? "نموذج حجز الاستشارة المجانية" : "Free Consultation Booking Form"}
+                >
+                  <input type="hidden" name="service" value={form.service} />
                   
                   {/* 1. Service Selection (First field as requested) */}
                   <div className="relative" ref={dropdownRef}>
@@ -513,6 +522,8 @@ function Contact() {
                         </label>
                         <input
                           id="currentJob"
+                          name="currentJob"
+                          autoComplete="organization-title"
                           type="text"
                           value={form.currentJob}
                           onChange={(e) => handleFieldChange("currentJob", e.target.value)}
@@ -736,6 +747,7 @@ function Contact() {
                         </label>
                         <textarea
                           id="message"
+                          name="message"
                           rows={2}
                           value={form.message}
                           onChange={(e) => handleFieldChange("message", e.target.value)}
@@ -761,6 +773,7 @@ function Contact() {
                       </label>
                       <textarea
                         id="message"
+                        name="message"
                         rows={4}
                         value={form.message}
                         onChange={(e) => handleFieldChange("message", e.target.value)}
@@ -794,6 +807,8 @@ function Contact() {
                         </label>
                         <input
                           id="name"
+                          name="name"
+                          autoComplete="name"
                           type="text"
                           value={form.name}
                           onChange={(e) => handleFieldChange("name", e.target.value)}
@@ -818,6 +833,8 @@ function Contact() {
                         </label>
                         <input
                           id="phone"
+                          name="phone"
+                          autoComplete="tel"
                           type="tel"
                           value={form.phone}
                           onChange={(e) => handleFieldChange("phone", e.target.value)}
@@ -844,6 +861,8 @@ function Contact() {
                       </label>
                       <input
                         id="email"
+                        name="email"
+                        autoComplete="email"
                         type="email"
                         value={form.email}
                         onChange={(e) => handleFieldChange("email", e.target.value)}
