@@ -351,6 +351,8 @@ function NewsSection() {
                     <img
                       src="/images/logostencil-news-bg.svg"
                       alt=""
+                      width="256"
+                      height="256"
                       className="w-full h-full object-contain"
                     />
                   </div>
@@ -384,6 +386,8 @@ function NewsSection() {
                           <img
                             src={getArticleImage(article)}
                             alt={getArticleTitle(article)}
+                            width="112"
+                            height="112"
                             loading="lazy"
                             className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                           />
@@ -400,9 +404,9 @@ function NewsSection() {
                             </span>
                           </div>
 
-                          <h4 className={`text-sm sm:text-base font-bold text-[#032C48] group-hover:text-black line-clamp-2 leading-snug mb-1 transition-colors ${isRTL ? "font-cairo" : "font-heading"}`}>
+                          <h3 className={`text-sm sm:text-base font-bold text-[#032C48] group-hover:text-black line-clamp-2 leading-snug mb-1 transition-colors ${isRTL ? "font-cairo" : "font-heading"}`}>
                             {getArticleTitle(article)}
-                          </h4>
+                          </h3>
 
                           <p className="text-xs text-[#032C48]/75 line-clamp-1 leading-relaxed">
                             {getArticleContent(article, 90)}
@@ -454,6 +458,8 @@ function NewsSection() {
                       <img
                         src={getArticleImage(article)}
                         alt={getArticleTitle(article)}
+                        width="380"
+                        height="330"
                         loading="lazy"
                         className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                       />
@@ -475,9 +481,9 @@ function NewsSection() {
                           <span>{formatDate(article.pubDate || article.created_at)}</span>
                         </div>
 
-                        <h4 className={`text-base sm:text-lg font-bold text-white mb-1.5 leading-tight group-hover:text-white/90 transition-colors line-clamp-2 ${isRTL ? "font-cairo" : "font-heading"}`}>
+                        <h3 className={`text-base sm:text-lg font-bold text-white mb-1.5 leading-tight group-hover:text-white/90 transition-colors line-clamp-2 ${isRTL ? "font-cairo" : "font-heading"}`}>
                           {getArticleTitle(article)}
-                        </h4>
+                        </h3>
 
                         <p className="text-xs sm:text-sm text-white/85 leading-relaxed mb-3.5 line-clamp-2">
                           {getArticleContent(article, 100)}

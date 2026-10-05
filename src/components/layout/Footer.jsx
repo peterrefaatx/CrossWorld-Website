@@ -135,6 +135,8 @@ function Footer() {
             <img
               src="/images/logostencil.svg"
               alt=""
+              width="420"
+              height="420"
               className="w-full h-full object-contain"
             />
           </div>
@@ -199,6 +201,8 @@ function Footer() {
                 <img
                   src="/images/logofooter.svg"
                   alt="CrossWorld"
+                  width="180"
+                  height="44"
                   className="h-9 sm:h-11 w-auto object-contain hover:opacity-90 transition-opacity"
                 />
               </Link>
@@ -275,9 +279,9 @@ function Footer() {
           <div className="w-full lg:w-8/12 xl:w-[64%] grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-6 lg:gap-8">
             {/* Column 2: Residencies / الإقامات */}
             <div>
-              <h4 className="text-xs font-mono font-bold tracking-widest text-[#F15F22] uppercase mb-5">
+              <h3 className="text-xs font-mono font-bold tracking-widest text-[#9A3412] uppercase mb-5">
                 {t("footer.residencies", isRTL ? "الإقامات" : "Residencies")}
-              </h4>
+              </h3>
               <ul className="space-y-3 text-sm">
                 {residencies.map((item, idx) => (
                   <li key={idx}>
@@ -295,9 +299,9 @@ function Footer() {
 
             {/* Column 3: Services / خدمات */}
             <div>
-              <h4 className="text-xs font-mono font-bold tracking-widest text-[#F15F22] uppercase mb-5">
+              <h3 className="text-xs font-mono font-bold tracking-widest text-[#9A3412] uppercase mb-5">
                 {t("footer.services", isRTL ? "خدمات" : "Services")}
-              </h4>
+              </h3>
               <ul className="space-y-3 text-sm">
                 {otherServices.map((item, idx) => (
                   <li key={idx}>
@@ -315,9 +319,9 @@ function Footer() {
 
             {/* Column 4: Navigation & Standards / روابط سريعة */}
             <div>
-              <h4 className="text-xs font-mono font-bold tracking-widest text-[#F15F22] uppercase mb-5">
+              <h3 className="text-xs font-mono font-bold tracking-widest text-[#9A3412] uppercase mb-5">
                 {t("footer.quickLinks", isRTL ? "روابط سريعة" : "Quick Links")}
-              </h4>
+              </h3>
               <ul className="space-y-3 text-sm">
                 {quickLinks.map((item, idx) => (
                   <li key={idx}>
@@ -338,14 +342,15 @@ function Footer() {
 
       {/* Bottom Colophon / Copyright Bar with Distinct Background */}
       <div className="relative z-10 bg-[#DDE6EE] py-5 sm:py-6">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#032C48]/65">
-          <p className="text-center md:text-start font-medium">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#032C48]/90">
+          <p className="text-center md:text-start font-semibold text-[#032C48]">
             © {new Date().getFullYear()} CrossWorld. {t("footer.rights", "جميع الحقوق محفوظة.")}
           </p>
 
           {/* Payment Badges (Visa & Mastercard) */}
           <div
             className="flex items-center gap-2"
+            role="group"
             title={isRTL ? "وسائل الدفع المقبولة: فيزا وماستركارد" : "Accepted Payment Methods: Visa & Mastercard"}
             aria-label="Payment methods"
           >
@@ -354,7 +359,7 @@ function Footer() {
           </div>
 
           <div className="flex items-center flex-wrap justify-center md:justify-end gap-3 sm:gap-6 font-medium">
-            <span className="text-[#032C48]/50">
+            <span className="text-[#032C48]/80">
               {isRTL ? "مدريد • إسبانيا" : "Madrid • Spain"}
             </span>
             <Link

@@ -36,7 +36,7 @@ function ServicesSection() {
         }
       ),
       href: `/${currentLang}/nomadas-digitales`,
-      image: "/images/digitalnomadhero.png",
+      image: "/images/digitalnomadhero.webp",
     },
     {
       id: "non-lucrativa",
@@ -54,7 +54,7 @@ function ServicesSection() {
         }
       ),
       href: `/${currentLang}/non-lucrativa`,
-      image: "/images/services/non-lucrativa.jpg",
+      image: "/images/services/non-lucrativa.webp",
     },
     {
       id: "study",
@@ -72,7 +72,7 @@ function ServicesSection() {
         }
       ),
       href: `/${currentLang}/estudiar-en-espana`,
-      image: "/images/services/study-spain.jpg",
+      image: "/images/services/study-spain.webp",
     },
     {
       id: "schengen-visa-egypt",
@@ -90,7 +90,7 @@ function ServicesSection() {
         }
       ),
       href: `/${currentLang}/schengen-visa-egypt`,
-      image: "/images/services/schengen-egypt.jpg",
+      image: "/images/services/schengen-egypt.webp",
     },
     {
       id: "arraigo-sociolaboral",
@@ -108,7 +108,7 @@ function ServicesSection() {
         }
       ),
       href: `/${currentLang}/arraigo-sociolaboral`,
-      image: "/images/services/arraigo-sociolaboral.jpg",
+      image: "/images/services/arraigo-sociolaboral.webp",
     },
     {
       id: "arraigo-socioformativo",
@@ -126,7 +126,7 @@ function ServicesSection() {
         }
       ),
       href: `/${currentLang}/arraigo-socioformativo`,
-      image: "/images/services/arraigo-socioformativo.jpg",
+      image: "/images/services/arraigo-socioformativo.webp",
     },
     {
       id: "arraigo-segunda-oportunidad",
@@ -144,7 +144,7 @@ function ServicesSection() {
         }
       ),
       href: `/${currentLang}/arraigo-segunda-oportunidad`,
-      image: "/images/services/arraigo-segunda.jpg",
+      image: "/images/services/arraigo-segunda.webp",
     },
   ];
 
@@ -194,6 +194,8 @@ function ServicesSection() {
               <img
                 src="/images/logostencil-bg.svg"
                 alt=""
+                width="380"
+                height="380"
                 className="w-full h-full object-contain"
               />
             </div>
@@ -247,6 +249,8 @@ function ServicesSection() {
                     <img
                       src={service.image}
                       alt={service.title}
+                      width="400"
+                      height="420"
                       loading="lazy"
                       className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                     />

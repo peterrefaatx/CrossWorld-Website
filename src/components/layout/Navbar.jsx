@@ -137,6 +137,8 @@ export default function Navbar() {
           <img
             src="/images/logostencil.svg"
             alt="CrossWorld"
+            width="96"
+            height="96"
             className="h-[84px] sm:h-18 md:h-20 lg:h-24 w-auto object-contain drop-shadow-[0_4px_16px_rgba(0,0,0,0.6)]"
           />
         </div>

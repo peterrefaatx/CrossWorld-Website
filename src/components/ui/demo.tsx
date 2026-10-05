@@ -172,11 +172,12 @@ export const Testimonials = ({
               >
                 {title}
               </h2>
-              <div className="flex items-center gap-0.5 sm:gap-1 shrink-0" aria-label="5 stars rating">
+              <div className="flex items-center gap-0.5 sm:gap-1 shrink-0" role="img" aria-label="5 stars rating">
                 {Array.from({ length: 5 }).map((_, idx) => (
                   <Star
                     key={idx}
                     className="w-4 h-4 sm:w-5 sm:h-5 lg:w-[22px] lg:h-[22px] text-[#F15F22] fill-[#F15F22]"
+                    aria-hidden="true"
                   />
                 ))}
               </div>

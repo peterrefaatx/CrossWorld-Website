@@ -79,6 +79,41 @@ export default function WhatsAppButton() {
     };
   }, []);
 
+  // Ensure closed WhatsApp chatbox has no focusable descendants (fixes PageSpeed [aria-hidden="true"] audit)
+  useEffect(() => {
+    const updateInertAndFocus = () => {
+      const chatbox = document.querySelector("div[class*='_whatsappChatBox_'], .floating-whatsapp-chatbox");
+      if (!chatbox) return;
+      const isClosed =
+        chatbox.getAttribute("aria-hidden") === "true" ||
+        chatbox.className.includes("_close_") ||
+        chatbox.style.height === "0px" ||
+        chatbox.style.height === "0";
+
+      if (isClosed) {
+        chatbox.setAttribute("inert", "");
+        chatbox.querySelectorAll("button, input, textarea, a").forEach((el) => {
+          el.setAttribute("tabindex", "-1");
+        });
+      } else {
+        chatbox.removeAttribute("inert");
+        chatbox.querySelectorAll("button, input, textarea, a").forEach((el) => {
+          el.removeAttribute("tabindex");
+        });
+      }
+    };
+
+    updateInertAndFocus();
+
+    const observer = new MutationObserver(updateInertAndFocus);
+    const target = document.querySelector("div[class*='_floatingWhatsapp_'], .floating-whatsapp, body");
+    if (target) {
+      observer.observe(target, { attributes: true, subtree: true, attributeFilter: ["class", "style", "aria-hidden"] });
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
   // Custom CSS rules to ensure brand font, same #25D366 green, circular button, rounded start chat button, and proper RTL alignment
   useEffect(() => {
     let style = document.getElementById("crossworld-whatsapp-custom-style");
@@ -89,6 +124,18 @@ export default function WhatsAppButton() {
     }
 
     style.textContent = `
+      /* Closed chatbox must not be focusable or visible to assistive tech */
+      div[class*="_whatsappChatBox_"][aria-hidden="true"],
+      div[class*="_whatsappChatBox_"][class*="_close_"],
+      .floating-whatsapp-chatbox[aria-hidden="true"] {
+        visibility: hidden !important;
+        pointer-events: none !important;
+      }
+      div[class*="_whatsappChatBox_"][class*="_open_"],
+      .floating-whatsapp-chatbox[class*="_open_"] {
+        visibility: visible !important;
+        pointer-events: auto !important;
+      }
       /* Spin Animation on Click */
       @keyframes whatsapp-btn-spin {
         0% { transform: rotate(0deg) scale(1); }

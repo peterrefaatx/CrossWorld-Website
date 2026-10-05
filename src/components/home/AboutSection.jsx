@@ -33,8 +33,10 @@ function AboutSection() {
           {/* Top Photo */}
           <div className="w-full aspect-[5/4] overflow-hidden bg-neutral-100 mb-6 sm:mb-8 rounded-tl-[7px] rounded-tr-[7px] rounded-br-[7px] rounded-bl-none shadow-sm">
             <img
-              src="/images/about-us-advisor-handshake.jpg"
+              src="/images/about-us-advisor-handshake.webp"
               alt={title}
+              width="600"
+              height="480"
               loading="lazy"
               className="w-full h-full object-cover object-center grayscale contrast-[1.05]"
             />
@@ -94,8 +96,10 @@ function AboutSection() {
           <div className="lg:col-span-4 xl:col-span-4 order-1 flex">
             <div className="w-full h-full overflow-hidden bg-neutral-100 shadow-sm rounded-tl-[7px] rounded-tr-[7px] rounded-br-[7px] rounded-bl-none">
               <img
-                src="/images/about-us-advisor-handshake.jpg"
+                src="/images/about-us-advisor-handshake.webp"
                 alt={title}
+                width="600"
+                height="480"
                 loading="lazy"
                 className="w-full h-full object-cover object-center grayscale contrast-[1.05]"
               />

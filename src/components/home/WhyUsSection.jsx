@@ -94,8 +94,10 @@ function WhyUsSection() {
           {/* Top Photo in 5:4 ratio on mobile, rounded 7px on 3 corners (bottom-left kept sharp) */}
           <div className="w-full aspect-[5/4] overflow-hidden bg-neutral-100 mb-6 sm:mb-8 rounded-tl-[7px] rounded-tr-[7px] rounded-br-[7px] rounded-bl-none">
             <img
-              src="/images/why-us-family-future.jpg"
+              src="/images/why-us-family-future.webp"
               alt={isRTL ? "لماذا تختار كروس وورلد إسبانيا - حرية وأمان عائلي" : "Why Choose CrossWorld Spain - Family Freedom"}
+              width="600"
+              height="480"
               loading="lazy"
               className="w-full h-full object-cover object-center grayscale contrast-[1.05] rounded-tl-[7px] rounded-tr-[7px] rounded-br-[7px] rounded-bl-none"
             />
@@ -193,8 +195,10 @@ function WhyUsSection() {
           <div className="lg:col-span-4 xl:col-span-4 order-2 flex">
             <div className="w-full h-full overflow-hidden bg-neutral-100 shadow-none rounded-tl-[7px] rounded-tr-[7px] rounded-br-[7px] rounded-bl-none">
               <img
-                src="/images/why-us-family-future.jpg"
+                src="/images/why-us-family-future.webp"
                 alt={isRTL ? "لماذا تختار كروس وورلد إسبانيا - حرية وأمان عائلي" : "Why Choose CrossWorld Spain - Family Freedom"}
+                width="600"
+                height="480"
                 loading="lazy"
                 className="w-full h-full object-cover object-center grayscale contrast-[1.05] rounded-tl-[7px] rounded-tr-[7px] rounded-br-[7px] rounded-bl-none"
               />

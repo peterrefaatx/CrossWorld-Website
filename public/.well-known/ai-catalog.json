@@ -1,0 +1,44 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "CrossWorld Spain",
+    "identifier": "did:web:www.crossworldspain.com",
+    "documentationUrl": "https://www.crossworldspain.com/llms.txt"
+  },
+  "entries": [
+    {
+      "identifier": "urn:ai:crossworldspain.com:mcp:default",
+      "displayName": "CrossWorld MCP Server",
+      "type": "application/json",
+      "description": "CrossWorld Model Context Protocol server exposing immigration guidance, visa services, and articles catalog.",
+      "url": "https://www.crossworldspain.com/.well-known/mcp.json",
+      "representativeQueries": [
+        "How to apply for Spanish Digital Nomad Visa",
+        "Non-Lucrative residence requirements in Spain",
+        "Arraigo residency procedures in Spain",
+        "Book legal consultation for relocating to Spain"
+      ]
+    },
+    {
+      "identifier": "urn:ai:crossworldspain.com:agents:advisor",
+      "displayName": "CrossWorld Immigration Agent",
+      "type": "application/json",
+      "description": "Autonomous agent specification for Spanish residency and relocation advisory.",
+      "url": "https://www.crossworldspain.com/.well-known/agents.json",
+      "representativeQueries": [
+        "Get list of residency services in Spain",
+        "Search legal immigration articles"
+      ]
+    },
+    {
+      "identifier": "urn:ai:crossworldspain.com:docs:llms",
+      "displayName": "CrossWorld LLM Knowledge Base",
+      "type": "text/plain",
+      "description": "Markdown and plain text documentation designed for large language models and autonomous agents.",
+      "url": "https://www.crossworldspain.com/llms.txt",
+      "representativeQueries": [
+        "CrossWorld company overview and legal services catalog"
+      ]
+    }
+  ]
+}

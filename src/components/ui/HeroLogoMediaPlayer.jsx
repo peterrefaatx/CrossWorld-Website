@@ -14,6 +14,7 @@ const VIDEOS = [
 export function HeroLogoMediaPlayer({ isRTL = false }) {
   // Active video slot: 0 or 1
   const [activeSlot, setActiveSlot] = useState(0);
+  const [loadSlot1, setLoadSlot1] = useState(false);
   const videoRef0 = useRef(null);
   const videoRef1 = useRef(null);
   const isTransitioningRef = useRef(false);
@@ -52,7 +53,6 @@ export function HeroLogoMediaPlayer({ isRTL = false }) {
       playPromise
         .then(doSwitch)
         .catch(() => {
-          // Fallback if autoplay policy needs retry
           doSwitch();
         });
     } else {
@@ -85,11 +85,18 @@ export function HeroLogoMediaPlayer({ isRTL = false }) {
     };
   }, [activeSlot]);
 
-  // Seamless crossfade 0.8 seconds before video finishes
+  // Seamless crossfade 0.8 seconds before video finishes & lazy prepare video 1
   const handleTimeUpdate = (slot) => {
-    if (slot !== activeSlot || isTransitioningRef.current) return;
     const vid = slot === 0 ? videoRef0.current : videoRef1.current;
-    if (vid && vid.duration && vid.duration > 1 && vid.currentTime >= vid.duration - 0.8) {
+    if (!vid) return;
+
+    // Start loading video 2 only after video 0 has been playing for a bit
+    if (slot === 0 && !loadSlot1 && vid.currentTime > 2) {
+      setLoadSlot1(true);
+    }
+
+    if (slot !== activeSlot || isTransitioningRef.current) return;
+    if (vid.duration && vid.duration > 1 && vid.currentTime >= vid.duration - 0.8) {
       transitionToNext();
     }
   };
@@ -109,26 +116,30 @@ export function HeroLogoMediaPlayer({ isRTL = false }) {
       <video
         ref={videoRef0}
         src={VIDEOS[0].mp4}
+        poster="/Herosecvideos/hero-poster.webp"
         autoPlay
         muted
         playsInline
-        preload="auto"
+        preload="metadata"
         onTimeUpdate={() => handleTimeUpdate(0)}
         onEnded={() => handleEnded(0)}
+        onError={() => {}}
         className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out will-change-[opacity] ${
           activeSlot === 0 ? "opacity-100 z-10" : "opacity-0 z-0"
         }`}
       />
 
-      {/* Slot 1: 1080p Video Canvas */}
+      {/* Slot 1: 1080p Video Canvas - Defer load until slot 0 is well underway */}
       <video
         ref={videoRef1}
-        src={VIDEOS[1].mp4}
+        src={loadSlot1 ? VIDEOS[1].mp4 : undefined}
+        poster="/Herosecvideos/hero-poster.webp"
         muted
         playsInline
-        preload="auto"
+        preload="none"
         onTimeUpdate={() => handleTimeUpdate(1)}
         onEnded={() => handleEnded(1)}
+        onError={() => {}}
         className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out will-change-[opacity] ${
           activeSlot === 1 ? "opacity-100 z-10" : "opacity-0 z-0"
         }`}
