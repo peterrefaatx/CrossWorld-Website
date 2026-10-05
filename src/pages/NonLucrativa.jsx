@@ -40,7 +40,7 @@ const Sidebar = memo(({ isRTL, t, currentLang }) => {
     { id: "eligibility", label: t("nonLucrativa.sidebar.toc.eligibility", "شروط الملاءة المالية والدخل") },
     { id: "paths", label: t("nonLucrativa.sidebar.toc.paths", "مسار التقديم القنصلي") },
     { id: "notes", label: t("nonLucrativa.sidebar.toc.notes", "إرشادات وملاحظات قانونية") },
-    { id: "guides", label: isRTL ? "أدلة وتقارير قانونية" : "Legal Guides" },
+    { id: "guides", label: isRTL ? "أدلة وإرشادات الإقامة" : "Residency Guides" },
     { id: "faq", label: t("nonLucrativa.sidebar.toc.faq", "الأسئلة الشائعة") },
   ];
 
@@ -762,12 +762,8 @@ function NonLucrativa() {
               <div id="guides" className="scroll-mt-28 space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                   <div>
-                    <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#F15F22] mb-1.5">
-                      <BookOpen className="w-4 h-4" />
-                      <span>{isRTL ? "مكتبة المعرفة القانونية" : "Legal Knowledge Base"}</span>
-                    </div>
-                    <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
-                      {isRTL ? "أدلة وتقارير متخصصة في الإقامة غير الربحية" : "Detailed Non-Lucrative Residency Guides"}
+                    <h2 className={`text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight ${isRTL ? "font-cairo" : "font-heading"}`}>
+                      {isRTL ? "أدلة وإرشادات شاملة للإقامة غير الربحية" : "Comprehensive Non-Lucrative Residency Guides"}
                     </h2>
                     <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
                   </div>

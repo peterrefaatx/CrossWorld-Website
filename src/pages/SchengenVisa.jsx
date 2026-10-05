@@ -48,7 +48,7 @@ const Sidebar = memo(() => {
     { id: "process", label: isRTL ? "خطوات العمل" : "Our Process" },
     { id: "facts", label: isRTL ? "معلومات سريعة عن الشنغن" : "Schengen Quick Facts" },
     { id: "notes", label: isRTL ? "إرشادات وملاحظات مهمة" : "Important Notes" },
-    { id: "guides", label: isRTL ? "أدلة وتقارير قانونية" : "Legal Guides" },
+    { id: "guides", label: isRTL ? "أدلة وإرشادات التأشيرة" : "Visa Guides" },
     { id: "faq", label: isRTL ? "الأسئلة الشائعة" : "FAQ" },
   ];
 
@@ -740,12 +740,8 @@ function SchengenVisa() {
               <div id="guides" className="scroll-mt-28 space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                   <div>
-                    <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#F15F22] mb-1.5">
-                      <BookOpen className="w-4 h-4" />
-                      <span>{isRTL ? "مكتبة المعرفة القانونية" : "Legal Knowledge Base"}</span>
-                    </div>
-                    <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
-                      {isRTL ? "أدلة وتقارير متخصصة لتأشيرة شنغن من مصر" : "Detailed Schengen Visa Guides from Egypt"}
+                    <h2 className={`text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight ${isRTL ? "font-cairo" : "font-heading"}`}>
+                      {isRTL ? "أدلة وإرشادات شاملة لتأشيرة شنغن" : "Comprehensive Schengen Visa Guides"}
                     </h2>
                     <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
                   </div>

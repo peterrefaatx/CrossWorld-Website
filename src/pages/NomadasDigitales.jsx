@@ -44,7 +44,7 @@ const Sidebar = memo(() => {
     { id: "eligibility", label: t("digitalNomad.sidebar.toc.eligibility", "شروط الأهلية والدخل المطلوب") },
     { id: "paths", label: t("digitalNomad.sidebar.toc.paths", "مسارات التقديم (قنصلية أو داخل إسبانيا)") },
     { id: "taxes", label: t("digitalNomad.sidebar.toc.taxes", "الضرائب وقانون بيكهام ٢٤٪") },
-    { id: "guides", label: isRTL ? "أدلة وتقارير قانونية" : "Legal Guides" },
+    { id: "guides", label: isRTL ? "أدلة وإرشادات الإقامة" : "Residency Guides" },
     { id: "faq", label: t("digitalNomad.sidebar.toc.faq", "الأسئلة الشائعة") },
   ];
 
@@ -717,12 +717,8 @@ function NomadasDigitales() {
               <div id="guides" className="scroll-mt-28 space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                   <div>
-                    <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#F15F22] mb-1.5">
-                      <BookOpen className="w-4 h-4" />
-                      <span>{isRTL ? "مكتبة المعرفة القانونية" : "Legal Knowledge Base"}</span>
-                    </div>
-                    <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
-                      {isRTL ? "أدلة وتقارير قانونية مفصلة للرحل الرقميين" : "Detailed Legal Guides for Digital Nomads"}
+                    <h2 className={`text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight ${isRTL ? "font-cairo" : "font-heading"}`}>
+                      {isRTL ? "أدلة وإرشادات شاملة للرحل الرقميين" : "Comprehensive Guides for Digital Nomads"}
                     </h2>
                     <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
                   </div>

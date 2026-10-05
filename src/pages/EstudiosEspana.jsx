@@ -43,7 +43,7 @@ const Sidebar = memo(() => {
     { id: "eligibility", label: isRTL ? "شروط الأهلية والقدرة المالية" : "Eligibility & Financial Means" },
     { id: "paths", label: isRTL ? "مسارات التقديم (قنصلية أو داخل إسبانيا)" : "Application Pathways" },
     { id: "transition", label: isRTL ? "التحويل لإقامة عمل بعد التخرج" : "Post-Graduation Work Transition" },
-    { id: "guides", label: isRTL ? "أدلة وتقارير قانونية" : "Legal Guides" },
+    { id: "guides", label: isRTL ? "أدلة وإرشادات الدراسة" : "Study Guides" },
     { id: "faq", label: isRTL ? "الأسئلة الشائعة" : "Frequently Asked Questions" },
   ];
 
@@ -793,12 +793,8 @@ function EstudiosEspana() {
               <div id="guides" className="scroll-mt-28 space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                   <div>
-                    <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#F15F22] mb-1.5">
-                      <BookOpen className="w-4 h-4" />
-                      <span>{isRTL ? "مكتبة المعرفة الأكاديمية" : "Academic Knowledge Base"}</span>
-                    </div>
-                    <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
-                      {isRTL ? "أدلة وتقارير شاملة للدراسة والعمل في إسبانيا" : "Comprehensive Study & Work Guides in Spain"}
+                    <h2 className={`text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight ${isRTL ? "font-cairo" : "font-heading"}`}>
+                      {isRTL ? "أدلة وإرشادات شاملة للدراسة والعمل في إسبانيا" : "Comprehensive Study & Work Guides in Spain"}
                     </h2>
                     <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
                   </div>
