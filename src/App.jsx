@@ -31,10 +31,6 @@ const Linktree = lazy(() => import('./pages/Linktree'));
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 const RefundPolicy = lazy(() => import('./pages/RefundPolicy'));
 
-// New Home & Navbar Sandbox
-const HomeNew = lazy(() => import('./pages/HomeNew'));
-const LayoutNew = lazy(() => import('./components/layout/LayoutNew'));
-
 // Admin pages - separate chunk
 const AdminLayout = lazy(() => import('./pages/admin/AdminLayout'));
 const Dashboard = lazy(() => import('./pages/admin/Dashboard'));
@@ -113,12 +109,9 @@ const AuthenticatedApp = () => {
             <Route path="settings" element={<AdminSettings />} />
           </Route>
 
-          {/* Redirect home-new to default home */}
-          <Route path="/:lang/home-new" element={<Navigate to=".." replace />} />
-
           {/* Language-prefixed routes */}
           <Route path="/:lang" element={<LanguageWrapper><Layout /></LanguageWrapper>}>
-            <Route index element={<HomeNew />} />
+            <Route index element={<Home />} />
             <Route path="about" element={<Navigate to=".." replace />} />
             <Route path="contact" element={<Contact />} />
             <Route path="nomadas-digitales" element={<NomadasDigitales />} />

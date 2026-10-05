@@ -1,6 +1,6 @@
 import { Suspense, useMemo } from "react";
 import { Outlet, useLocation } from "react-router-dom";
-import Navbar from "./NavbarNew";
+import Navbar from "./Navbar";
 import NavbarServices from "./NavbarServices";
 import Footer from "./Footer";
 import WhatsAppButton from "../WhatsAppButton";
