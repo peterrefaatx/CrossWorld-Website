@@ -4,8 +4,6 @@
 <head>
   <meta charset="UTF-8" />
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4J9QP61N4W"></script>
   <script>
     window.GA_MEASUREMENT_ID = 'G-4J9QP61N4W';
     window.dataLayer = window.dataLayer || [];
@@ -35,6 +33,23 @@
       page_path: window.location.pathname,
       cookie_flags: 'SameSite=None;Secure'
     });
+
+    // Defer loading heavy gtag.js (175 KiB) until after window load / idle to prevent blocking initial paint
+    function loadGtagScript() {
+      if (window._gtagScriptLoaded) return;
+      window._gtagScriptLoaded = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-4J9QP61N4W';
+      document.head.appendChild(s);
+    }
+    if (document.readyState === 'complete') {
+      setTimeout(loadGtagScript, 1000);
+    } else {
+      window.addEventListener('load', function() {
+        setTimeout(loadGtagScript, 800);
+      });
+    }
   </script>
   <script>
     if ('scrollRestoration' in history) {

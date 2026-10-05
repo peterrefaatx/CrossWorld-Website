@@ -14,10 +14,29 @@ const VIDEOS = [
 export function HeroLogoMediaPlayer({ isRTL = false }) {
   // Active video slot: 0 or 1
   const [activeSlot, setActiveSlot] = useState(0);
+  const [video0Src, setVideo0Src] = useState(undefined);
   const [loadSlot1, setLoadSlot1] = useState(false);
   const videoRef0 = useRef(null);
   const videoRef1 = useRef(null);
   const isTransitioningRef = useRef(false);
+
+  // Defer loading video 0 until after initial page load & hydration to protect FCP, LCP and network payload
+  useEffect(() => {
+    if (navigator.connection?.saveData) return;
+
+    const timer = setTimeout(() => {
+      setVideo0Src(VIDEOS[0].mp4);
+    }, 1500);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  // When video0Src is set, play video 0
+  useEffect(() => {
+    if (video0Src && videoRef0.current) {
+      videoRef0.current.play().catch(() => {});
+    }
+  }, [video0Src]);
 
   // Crossfade trigger
   const transitionToNext = useCallback(() => {
@@ -60,13 +79,8 @@ export function HeroLogoMediaPlayer({ isRTL = false }) {
     }
   }, [activeSlot]);
 
-  // Initial playback and tab visibility recovery
+  // Tab visibility recovery
   useEffect(() => {
-    const v0 = videoRef0.current;
-    if (v0) {
-      v0.play().catch(() => {});
-    }
-
     const handleVisibility = () => {
       if (!document.hidden) {
         const active = activeSlot === 0 ? videoRef0.current : videoRef1.current;
@@ -112,20 +126,33 @@ export function HeroLogoMediaPlayer({ isRTL = false }) {
       className="absolute inset-0 w-full h-full select-none pointer-events-none overflow-hidden z-0 bg-[#032C48]"
       aria-hidden="true"
     >
+      {/* Instant High-Performance Visual Poster (0 CLS, Instant Paint, Responsive) */}
+      <picture className="absolute inset-0 w-full h-full z-0">
+        <source media="(max-width: 640px)" srcSet="/Herosecvideos/hero-poster-mobile.webp" type="image/webp" />
+        <img
+          src="/Herosecvideos/hero-poster.webp"
+          alt=""
+          width="1280"
+          height="720"
+          fetchPriority="high"
+          className="absolute inset-0 w-full h-full object-cover z-0"
+        />
+      </picture>
+
       {/* Slot 0: 1080p Video Canvas */}
       <video
         ref={videoRef0}
-        src={VIDEOS[0].mp4}
+        src={video0Src}
         poster="/Herosecvideos/hero-poster.webp"
         autoPlay
         muted
         playsInline
-        preload="metadata"
+        preload="none"
         onTimeUpdate={() => handleTimeUpdate(0)}
         onEnded={() => handleEnded(0)}
         onError={() => {}}
         className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out will-change-[opacity] ${
-          activeSlot === 0 ? "opacity-100 z-10" : "opacity-0 z-0"
+          activeSlot === 0 && video0Src ? "opacity-100 z-10" : "opacity-0 z-0"
         }`}
       />
 

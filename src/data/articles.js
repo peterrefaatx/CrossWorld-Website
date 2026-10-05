@@ -354,7 +354,7 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
         answer: "لا، لا يُشترط إطلاقاً إتقان اللغة الإسبانية للحصول على إقامة الرحل الرقميين، ولكنها مفيدة للاندماج اليومي في الحياة الإسبانية."
       }
     ],
-    image: "/images/services/digital-nomad.jpg",
+    image: "/images/services/digital-nomad.webp",
     created_at: new Date("2026-06-05T11:00:00"),
     published: true,
   },
@@ -434,7 +434,7 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
         answer: "موسم الإقرارات الضريبية (Campaña de la Renta) يُفتح سنوياً بين شهري أبريل ويونيو لتقديم إقرارات الدخل عن العام السابق."
       }
     ],
-    image: "/images/services/digital-nomad-light-hero.jpg",
+    image: "/images/services/digital-nomad-light-hero.webp",
     created_at: new Date("2026-06-06T14:30:00"),
     published: true,
   },
@@ -530,7 +530,7 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
         answer: "بموجب التحديثات القضائية والقانونية الأخيرة لقانون الشركات الناشئة، تم تخفيف قيود الغياب الصارمة، ومع ذلك يُنصح بعدم الغياب لأكثر من 6 أشهر متصلة للحفاظ على استمرارية مسار الإقامة الدائمة والجنسية."
       }
     ],
-    image: "/images/services/digital-nomad-wide-hero.jpg",
+    image: "/images/services/digital-nomad-wide-hero.webp",
     created_at: new Date("2026-06-07T16:00:00"),
     published: true,
   },
@@ -606,7 +606,7 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
         answer: "طالما أنك مستمر في ممارسة نشاطك المهني وتدفع اشتراكات الضمان الاجتماعي بانتظام وتحافظ على الحد الأدنى للدخل، فإن تجديد الإقامة لمدة سنتين إضافيتين يتم بكل سلاسة."
       }
     ],
-    image: "/images/services/digital-nomad-asymmetric-hero.jpg",
+    image: "/images/services/digital-nomad-asymmetric-hero.webp",
     created_at: new Date("2026-10-04T12:00:00"),
     published: true,
   },
@@ -761,7 +761,7 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
         answer: "إذا كنت تقدم من داخل إسبانيا، يجب أن يبدأ سريانها في تاريخ تقديم الطلب أو قبله، وإذا كنت تقدم من القنصلية، فيجب أن يبدأ في تاريخ السفر المتوقع."
       }
     ],
-    image: "/images/services/digital-nomad.jpg",
+    image: "/images/services/digital-nomad.webp",
     created_at: new Date("2026-07-15T11:00:00"),
     published: true,
   },
@@ -834,7 +834,7 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
         answer: "لا، رقم الهوية للأجنبي (NIE) هو رقم وحيد وفريد يلازمك مدى الحياة في إسبانيا ولا يتغير أبداً، بينما رقم بطاقة الـ TIE المطبوع في الزاوية يتغير مع كل إصدار جديد."
       }
     ],
-    image: "/images/services/digital-nomad-light-hero.jpg",
+    image: "/images/services/digital-nomad-light-hero.webp",
     created_at: new Date("2026-08-10T10:30:00"),
     published: true,
   },
@@ -901,7 +901,7 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
         answer: "نعم، سنوات الإقامة تحت مظلة الرحل الرقميين تُحسب بالكامل ضمن سنوات الإقامة القانونية والمستمرة المؤهلة للجنسية الإسبانية (سنتان لمواطني الدول الأيبيرية-الأمريكية والفلبين، و10 سنوات لمواطني الدول العربية وباقي دول العالم)."
       }
     ],
-    image: "/images/services/digital-nomad-wide-hero.jpg",
+    image: "/images/services/digital-nomad-wide-hero.webp",
     created_at: new Date("2026-09-01T09:45:00"),
     published: true,
   },
@@ -970,7 +970,7 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
         answer: "تقديم الطعن الإداري يثبت أن ملفك قيد النزاع القضائي والإداري، ومع ذلك يُفضل التنسيق المباشر مع محاميك لتثبيت وضعك القانوني وتفادي مغادرة إسبانيا أثناء نظر الطعن."
       }
     ],
-    image: "/images/services/digital-nomad-asymmetric-hero.jpg",
+    image: "/images/services/digital-nomad-asymmetric-hero.webp",
     created_at: new Date("2026-09-20T14:15:00"),
     published: true,
   },
@@ -1044,7 +1044,7 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
         answer: "نعم، يتم تسجيل الرفض في النظام المعلوماتي لشنغن (VIS)، لذلك فإن التقديم مجدداً بملف غير مدروس قد يؤدي لرفض ثانٍ. يجب معالجة أسباب الرفض السابق بدقة لترميم سجلك القنصلي."
       }
     ],
-    image: "/images/services/schengen-egypt.jpg",
+    image: "/images/services/schengen-egypt.webp",
     created_at: new Date("2026-05-10T12:00:00"),
     published: true,
   },
@@ -1113,7 +1113,7 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
         answer: "يمكنك تقديم كشف حساب بنكي شخصي أو تجاري يظهر التحويلات الواردة من منصات العمل الحر أو العملاء الدوليين، مصحوباً بالعقود وفواتير الخدمات والسجل التجاري والبطاقة الضريبية إن وجدت."
       }
     ],
-    image: "/images/services/schengen-bank-statement.jpg",
+    image: "/images/services/schengen-bank-statement.webp",
     created_at: new Date("2026-07-01T15:00:00"),
     published: true,
   },
@@ -1183,7 +1183,7 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
         answer: "نعم، يحق للأبناء الالتحاق بكافة المدارس الحكومية والخاصة والجامعات الإسبانية والتمتع بكافة حقوق التعليم والرعاية الصحية الكاملة."
       }
     ],
-    image: "/images/services/non-lucrativa-residency.jpg",
+    image: "/images/services/non-lucrativa-residency.webp",
     created_at: new Date("2026-05-20T10:00:00"),
     published: true,
   },
@@ -1256,7 +1256,7 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
         answer: "كلا البرنامجين يحتسبان بالكامل ضمن مدة الـ 5 سنوات اللازمة للحصول على الإقامة الدائمة في إسبانيا طالما استمرت الإقامة بصورة قانونية ودون انقطاع غير مبرر."
       }
     ],
-    image: "/images/services/nomad-vs-nonlucrative.jpg",
+    image: "/images/services/nomad-vs-nonlucrative.webp",
     created_at: new Date("2026-06-25T13:30:00"),
     published: true,
   },
@@ -1323,7 +1323,7 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
         answer: "يمنحك القانون مهلة 90 يوماً بعد تاريخ الانتهاء، ومع ذلك قد تُفرض غرامة إدارية بسيطة، لذا نوصي دائماً بالتقديم خلال فترة الـ 60 يوماً السابقة لانتهاء الصلاحية."
       }
     ],
-    image: "/images/services/non-lucrativa.jpg",
+    image: "/images/services/non-lucrativa.webp",
     created_at: new Date("2026-08-25T11:15:00"),
     published: true,
   },
@@ -1387,7 +1387,7 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
         answer: "إذا كان برنامجك الدراسي يمتد لأكثر من 6 أشهر، يحق لك فور صدور الموافقة استخراج بطاقة الإقامة البيومترية (TIE) من مركز الشرطة."
       }
     ],
-    image: "/images/services/student-visa-campus.jpg",
+    image: "/images/services/student-visa-campus.webp",
     created_at: new Date("2026-04-30T10:00:00"),
     published: true,
   },
@@ -1452,7 +1452,7 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
         answer: "نعم، تصريح العمل مرتبط ومقترن ببطاقة إقامة الطالب، ويتجدد تلقائياً بتجديد إقامتك الدراسية السنوية."
       }
     ],
-    image: "/images/services/student-work-parttime.jpg",
+    image: "/images/services/student-work-parttime.webp",
     created_at: new Date("2026-05-15T14:00:00"),
     published: true,
   },
@@ -1522,7 +1522,7 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
         answer: "لا، تُقدم كافة طلبات المعادلات الجامعية الآن بنسبة 100% عبر البوابة الإلكترونية لوزارة العلوم والابتكار والجامعات الإسبانية، ويمكننا في CrossWorld تمثيلك قانونياً وتقديمها نيابة عنك."
       }
     ],
-    image: "/images/services/degree-homologation-desk.jpg",
+    image: "/images/services/degree-homologation-desk.webp",
     created_at: new Date("2026-06-15T09:30:00"),
     published: true,
   },
@@ -1594,7 +1594,7 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
         answer: "نعم، تقدم وزارة التعليم الإسبانية وحكومات الأقاليم منحاً سنوية للطلاب المتفوقين تغطي الرسوم الدراسية وجزءاً من تكاليف المعيشة، وتُفتح طلباتها سنوياً بين شهري مارس ومايو."
       }
     ],
-    image: "/images/services/spanish-universities-campus.jpg",
+    image: "/images/services/spanish-universities-campus.webp",
     created_at: new Date("2026-07-20T11:00:00"),
     published: true,
   },
@@ -1662,7 +1662,7 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
         answer: "نعم، يحق للخريج التقديم على تحويل إقامته إلى (Residencia y Trabajo por Cuenta Propia) لفتح شركته أو العمل كمستقل بناءً على خطة عمل معتمدة تثبت الجدوى الاقتصادية للمشروع."
       }
     ],
-    image: "/images/services/student-graduate-work-permit.jpg",
+    image: "/images/services/student-graduate-work-permit.webp",
     created_at: new Date("2026-08-30T16:00:00"),
     published: true,
   },
@@ -1768,7 +1768,7 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
         answer: "نعم، بشرط إثبات أنهم يواصلون دراستهم ويعتمدون مالياً بنسبة 100% على صاحب الطلب الرئيسي، مع تقديم إثبات القيد الدراسي وعدم زواجهم."
       }
     ],
-    image: "/images/services/nomad-family-spain.jpg",
+    image: "/images/services/nomad-family-spain.webp",
     created_at: new Date("2026-09-10T10:00:00"),
     published: true,
   },
@@ -1848,7 +1848,7 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
         answer: "لا، تكتفي وحدة الهجرة بتقديم إقرار بالتعهد بالتسجيل (Declaración Responsable) بعد صدور الموافقة ودخول الإقامة حيز التنفيذ."
       }
     ],
-    image: "/images/services/remote-contractor-spain.jpg",
+    image: "/images/services/remote-contractor-spain.webp",
     created_at: new Date("2026-09-15T11:30:00"),
     published: true,
   },
@@ -1946,7 +1946,7 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
         answer: "يشترط القانون ألا تتجاوز فترات الغياب 6 أشهر متواصلة، وألا تتجاوز 10 أشهر كحد إجمالي تراكمي على مدار السنوات الخمس."
       }
     ],
-    image: "/images/services/spain-citizenship-passport.jpg",
+    image: "/images/services/spain-citizenship-passport.webp",
     created_at: new Date("2026-09-20T14:00:00"),
     published: true,
   },
@@ -2047,7 +2047,7 @@ https://drive.google.com/file/d/1Z8AtJJjZnGHLp1U4dWegSZvStdEml0qw/view
         answer: "يمكن فتح الحساب برقم الـ NIE وجواز السفر وقرار موافقة الـ UGE عبر البنوك الرقمية المعتمدة (مثل N26 Spain) أو البنوك التقليدية الكبرى."
       }
     ],
-    image: "/images/services/spain-apartment-padron.jpg",
+    image: "/images/services/spain-apartment-padron.webp",
     created_at: new Date("2026-09-25T16:45:00"),
     published: true,
   }

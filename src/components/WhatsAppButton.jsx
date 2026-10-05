@@ -32,13 +32,14 @@ export default function WhatsAppButton() {
     if (!btn) return;
 
     const handleBtnClick = () => {
-      // 1. Spin animation
+      // 1. Spin animation without layout thrashing / forced reflow
       btn.classList.remove("whatsapp-spin-anim");
-      void btn.offsetWidth; // Force CSS reflow
-      btn.classList.add("whatsapp-spin-anim");
-      setTimeout(() => {
-        btn.classList.remove("whatsapp-spin-anim");
-      }, 580);
+      requestAnimationFrame(() => {
+        btn.classList.add("whatsapp-spin-anim");
+        setTimeout(() => {
+          btn.classList.remove("whatsapp-spin-anim");
+        }, 580);
+      });
 
       // 2. Toggle open/close: if already open, click close button
       const chatbox = document.querySelector("div[class*='_whatsappChatBox_']");
