@@ -13,8 +13,8 @@ import { useTranslation } from 'react-i18next';
 // Lazy load non-critical toaster
 const Toaster = lazy(() => import("@/components/ui/toaster").then(m => ({ default: m.Toaster })));
 
-// Lazy load pages for better performance
-const Home = lazy(() => import('./pages/Home'));
+// Statically import Home for instant initial render without round-trip delay
+import Home from './pages/Home';
 const Contact = lazy(() => import('./pages/Contact'));
 const NomadasDigitales = lazy(() => import('./pages/NomadasDigitales'));
 const NonLucrativa = lazy(() => import('./pages/NonLucrativa'));
@@ -78,13 +78,7 @@ const LanguageWrapper = ({ children }) => {
 };
 
 const AuthenticatedApp = () => {
-  const { isLoadingAuth } = useAuth();
   const { i18n } = useTranslation();
-
-  // Show loading spinner while checking auth
-  if (isLoadingAuth) {
-    return <RouteLoader />;
-  }
 
   // Render the main app
   return (

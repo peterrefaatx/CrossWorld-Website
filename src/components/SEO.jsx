@@ -138,8 +138,9 @@ export default function SEO({
     const rawPath = canonicalPath || location.pathname;
     // Strip trailing slashes, queries, hashes
     const cleanPath = rawPath.split('?')[0].split('#')[0].replace(/\/+$/, '') || '/';
-    // Use self-referential canonical (root / points to https://www.crossworldspain.com/)
-    const canonicalUrl = cleanPath === '/' ? `${BASE_URL}/` : `${BASE_URL}${cleanPath}`;
+    // If cleanPath is root '/', normalize to '/ar' since root redirects to '/ar'
+    const normalizedCanonicalPath = cleanPath === '/' ? '/ar' : cleanPath;
+    const canonicalUrl = `${BASE_URL}${normalizedCanonicalPath}`;
 
     if (noindex) {
       // Remove canonical on private/noindex pages to prevent mixed signals
@@ -167,21 +168,10 @@ export default function SEO({
           }
         } else {
           // Compute multilingual alternate URLs automatically
-          let arUrl = `${BASE_URL}/ar`;
-          let enUrl = `${BASE_URL}/en`;
-          let xDefaultUrl = `${BASE_URL}/`;
-
-          if (cleanPath === '/' || cleanPath === '/ar' || cleanPath === '/en') {
-            arUrl = `${BASE_URL}/ar`;
-            enUrl = `${BASE_URL}/en`;
-            xDefaultUrl = `${BASE_URL}/`;
-          } else {
-            // Remove leading language prefix
-            const subPath = cleanPath.replace(/^\/(?:ar|en)(?=\/|$)/, '') || '';
-            arUrl = `${BASE_URL}/ar${subPath}`;
-            enUrl = `${BASE_URL}/en${subPath}`;
-            xDefaultUrl = `${BASE_URL}/ar${subPath}`;
-          }
+          const subPath = normalizedCanonicalPath.replace(/^\/(?:ar|en)(?=\/|$)/, '') || '';
+          const arUrl = `${BASE_URL}/ar${subPath}`;
+          const enUrl = `${BASE_URL}/en${subPath}`;
+          const xDefaultUrl = `${BASE_URL}/ar${subPath}`;
 
           setLinkTag('alternate', arUrl, 'hreflang', 'ar');
           setLinkTag('alternate', enUrl, 'hreflang', 'en');

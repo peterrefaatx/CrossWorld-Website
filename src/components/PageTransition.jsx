@@ -245,6 +245,8 @@ export default function PageTransition() {
   }, [runTransition]);
 
   // ─── Render ─────────────────────────────────────────────────────────
+  if (!isVisible) return null;
+
   return (
     <motion.div
       initial={{ y: "-100%" }}
