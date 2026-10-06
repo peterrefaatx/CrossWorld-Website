@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import { motion } from "motion/react";
 import { Star } from "lucide-react";
 
 export interface TestimonialItem {
@@ -23,10 +24,15 @@ export const TestimonialsColumn = (props: {
 }) => {
   return (
     <div className={props.className}>
-      <div
-        style={{
-          animation: `testimonial-marquee ${props.duration || 16}s linear infinite`,
-          willChange: "transform",
+      <motion.div
+        animate={{
+          translateY: "-50%",
+        }}
+        transition={{
+          duration: props.duration || 16,
+          repeat: Infinity,
+          ease: "linear",
+          repeatType: "loop",
         }}
         className="flex flex-col gap-3 sm:gap-6 pb-6 bg-transparent w-full"
       >
@@ -98,7 +104,7 @@ export const TestimonialsColumn = (props: {
             </React.Fragment>
           )),
         ]}
-      </div>
+      </motion.div>
     </div>
   );
 };

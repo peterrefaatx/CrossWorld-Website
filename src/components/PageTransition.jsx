@@ -18,6 +18,9 @@ import { useNavigate, useLocation } from "react-router-dom";
  */
 
 const TRANSITION_DURATION = 0.5; // seconds per slide
+const IMAGE_LOAD_TIMEOUT = 1200; // ms max wait for viewport images
+const MIN_INITIAL_DISPLAY = 1000; // ms minimum for initial loader breath
+const SAFETY_TIMEOUT = 4000; // ms max wait for initial load
 
 const slideTransition = {
   duration: TRANSITION_DURATION,
@@ -58,15 +61,20 @@ export function StencilLoader({ className = "", isFullScreen = true }) {
 
 // ─── Helpers ─────────────────────────────────────────────────────────────
 
-/** Wait for first few critical images on the target page to load without layout thrashing. */
-function waitForViewportImages(timeoutMs = 600) {
-  const images = Array.from(document.querySelectorAll("img")).slice(0, 5);
-  if (images.length === 0) return Promise.resolve();
+/** Wait for all images currently inside or near the viewport to finish loading. */
+function waitForViewportImages(timeoutMs = IMAGE_LOAD_TIMEOUT) {
+  const images = Array.from(document.querySelectorAll("img"));
+  const viewportImages = images.filter((img) => {
+    const rect = img.getBoundingClientRect();
+    return rect.top < window.innerHeight + 100 && rect.bottom > -100;
+  });
+
+  if (viewportImages.length === 0) return Promise.resolve();
 
   return Promise.race([
     Promise.all(
-      images.map((img) => {
-        if (img.complete) return Promise.resolve();
+      viewportImages.map((img) => {
+        if (img.complete && img.naturalHeight > 0) return Promise.resolve();
         return new Promise((resolve) => {
           img.addEventListener("load", resolve, { once: true });
           img.addEventListener("error", resolve, { once: true });
@@ -115,10 +123,10 @@ export default function PageTransition() {
   const location = useLocation();
   const navigateRef = useRef(navigate);
   const locationRef = useRef(location);
-  const isInitialLoad = useRef(false);
+  const isInitialLoad = useRef(true);
   const isTransitioning = useRef(false);
-  const [interactive, setInteractive] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
+  const [interactive, setInteractive] = useState(true);
+  const [isVisible, setIsVisible] = useState(true);
 
   // Keep refs fresh across renders
   useEffect(() => {
@@ -126,9 +134,90 @@ export default function PageTransition() {
     locationRef.current = location;
   }, [navigate, location]);
 
-  // Initial load: render page immediately with 0ms delay to achieve top Core Web Vitals
+  // ─── Initial page load ──────────────────────────────────────────────
   useEffect(() => {
-    controls.set({ y: "-100%" });
+    if (!isInitialLoad.current) return;
+
+    setIsVisible(true);
+    controls.set({ y: "0%" });
+    setInteractive(true);
+    document.body.style.overflow = "hidden";
+
+    // Force scroll to top immediately
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+
+    let isMounted = true;
+    const startTime = Date.now();
+
+    const waitForPageLoad = async () => {
+      try {
+        // Wait for window load event if still parsing HTML
+        if (document.readyState !== "complete") {
+          await new Promise((r) =>
+            window.addEventListener("load", r, { once: true })
+          );
+        }
+
+        // Wait for web fonts
+        if (document.fonts?.ready) {
+          await document.fonts.ready;
+        }
+
+        // Wait for critical viewport images
+        await waitForViewportImages();
+
+        // Ensure the loader stays visible long enough for the stencil animation
+        const elapsed = Date.now() - startTime;
+        const remaining = Math.max(0, MIN_INITIAL_DISPLAY - elapsed);
+        if (remaining > 0) {
+          await new Promise((r) => setTimeout(r, remaining));
+        }
+
+        if (isMounted) {
+          isInitialLoad.current = false;
+          document.body.style.overflow = "";
+          await controls.start({ y: "-100%", transition: slideTransition });
+          if (isMounted) {
+            setInteractive(false);
+            setIsVisible(false);
+          }
+        }
+      } catch {
+        if (isMounted) {
+          isInitialLoad.current = false;
+          document.body.style.overflow = "";
+          await controls.start({ y: "-100%", transition: slideTransition });
+          if (isMounted) {
+            setInteractive(false);
+            setIsVisible(false);
+          }
+        }
+      }
+    };
+
+    // Safety net
+    const safetyTimer = setTimeout(async () => {
+      if (isMounted && isInitialLoad.current) {
+        isInitialLoad.current = false;
+        document.body.style.overflow = "";
+        await controls.start({ y: "-100%", transition: slideTransition });
+        if (isMounted) {
+          setInteractive(false);
+          setIsVisible(false);
+        }
+      }
+    }, SAFETY_TIMEOUT);
+
+    waitForPageLoad();
+
+    return () => {
+      isMounted = false;
+      document.body.style.overflow = "";
+      clearTimeout(safetyTimer);
+    };
   }, [controls]);
 
   // ─── Transition runner ──────────────────────────────────────────────

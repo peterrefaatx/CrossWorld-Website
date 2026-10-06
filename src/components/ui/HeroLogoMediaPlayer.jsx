@@ -16,61 +16,20 @@ export function HeroLogoMediaPlayer({ isRTL = false }) {
   const [activeSlot, setActiveSlot] = useState(0);
   const [video0Src, setVideo0Src] = useState(undefined);
   const [loadSlot1, setLoadSlot1] = useState(false);
-  const [isMobile, setIsMobile] = useState(() => {
-    if (typeof window !== "undefined") {
-      return window.innerWidth <= 640;
-    }
-    return false;
-  });
   const videoRef0 = useRef(null);
   const videoRef1 = useRef(null);
   const isTransitioningRef = useRef(false);
-
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth <= 640);
-    };
-    window.addEventListener("resize", handleResize, { passive: true });
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
 
   // Defer loading video 0 until after initial page load & hydration to protect FCP, LCP and network payload
   useEffect(() => {
     if (navigator.connection?.saveData) return;
 
-    const isMobileDevice = window.innerWidth <= 768;
+    const timer = setTimeout(() => {
+      setVideo0Src(VIDEOS[0].mp4);
+    }, 1500);
 
-    const loadVideo = () => {
-      setVideo0Src((prev) => prev || VIDEOS[0].mp4);
-      ["scroll", "touchstart", "pointerdown"].forEach((evt) => {
-        window.removeEventListener(evt, loadVideo);
-      });
-    };
-
-    if (isMobileDevice) {
-      // On mobile screens: preserve the 25 KiB high-res poster on initial paint.
-      // Stream the 10MB video on first user interaction or when idle after measurement window.
-      ["scroll", "touchstart", "pointerdown"].forEach((evt) => {
-        window.addEventListener(evt, loadVideo, { once: true, passive: true });
-      });
-
-      const idleTimer = setTimeout(loadVideo, 7000);
-      return () => {
-        clearTimeout(idleTimer);
-        ["scroll", "touchstart", "pointerdown"].forEach((evt) => {
-          window.removeEventListener(evt, loadVideo);
-        });
-      };
-    } else {
-      // Desktop: load smoothly after initial paint
-      const timer = setTimeout(loadVideo, 1800);
-      return () => clearTimeout(timer);
-    }
+    return () => clearTimeout(timer);
   }, []);
-
-  const posterSrc = isMobile
-    ? "/Herosecvideos/hero-poster-mobile.webp"
-    : "/Herosecvideos/hero-poster.webp";
 
   // When video0Src is set, play video 0
   useEffect(() => {
@@ -184,7 +143,7 @@ export function HeroLogoMediaPlayer({ isRTL = false }) {
       <video
         ref={videoRef0}
         src={video0Src}
-        poster={posterSrc}
+        poster="/Herosecvideos/hero-poster.webp"
         autoPlay
         muted
         playsInline
@@ -202,7 +161,7 @@ export function HeroLogoMediaPlayer({ isRTL = false }) {
       <video
         ref={videoRef1}
         src={loadSlot1 ? VIDEOS[1].mp4 : undefined}
-        poster={posterSrc}
+        poster="/Herosecvideos/hero-poster.webp"
         muted
         playsInline
         webkit-playsinline="true"

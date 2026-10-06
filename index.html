@@ -34,33 +34,28 @@
       cookie_flags: 'SameSite=None;Secure'
     });
 
-    // Defer loading heavy gtag.js (175 KiB) until first user interaction or idle to prevent blocking initial paint & main thread
+    // Defer loading heavy gtag.js (175 KiB) until after window load / idle to prevent blocking initial paint
     function loadGtagScript() {
       if (window._gtagScriptLoaded) return;
       window._gtagScriptLoaded = true;
-      ['pointerdown', 'touchstart', 'scroll', 'keydown', 'click'].forEach(function(evt) {
-        window.removeEventListener(evt, loadGtagScript, { passive: true });
-      });
       var s = document.createElement('script');
       s.async = true;
       s.src = 'https://www.googletagmanager.com/gtag/js?id=G-4J9QP61N4W';
       document.head.appendChild(s);
     }
-    ['pointerdown', 'touchstart', 'scroll', 'keydown', 'click'].forEach(function(evt) {
-      window.addEventListener(evt, loadGtagScript, { once: true, passive: true });
-    });
-    if ('requestIdleCallback' in window) {
-      window.requestIdleCallback(function() {
-        setTimeout(loadGtagScript, 3500);
-      });
+    if (document.readyState === 'complete') {
+      setTimeout(loadGtagScript, 1000);
     } else {
-      setTimeout(loadGtagScript, 4000);
+      window.addEventListener('load', function() {
+        setTimeout(loadGtagScript, 800);
+      });
     }
   </script>
   <script>
     if ('scrollRestoration' in history) {
       history.scrollRestoration = 'manual';
     }
+    window.scrollTo(0, 0);
   </script>
 
   <!-- Favicon -->
@@ -71,10 +66,6 @@
   <link rel="manifest" href="/site.webmanifest" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <!-- LCP Hero Poster Preload (Instant Discovery for Mobile & Desktop) -->
-  <link rel="preload" as="image" href="/Herosecvideos/hero-poster-mobile.webp" media="(max-width: 640px)" fetchpriority="high" type="image/webp" />
-  <link rel="preload" as="image" href="/Herosecvideos/hero-poster.webp" media="(min-width: 641px)" fetchpriority="high" type="image/webp" />
 
   <!-- Primary Meta Tags -->
   <title>CrossWorld | خدمات الهجرة والإقامة في إسبانيا</title>
@@ -251,24 +242,7 @@
 </head>
 
 <body>
-  <div id="root">
-    <!-- Instant First-Paint Hero Shell (Sub-second FCP & LCP) -->
-    <div style="background-color:#032C48;position:relative;width:100%;min-height:95vh;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;">
-      <picture style="position:absolute;inset:0;width:100%;height:100%;">
-        <source media="(max-width:640px)" srcset="/Herosecvideos/hero-poster-mobile.webp" type="image/webp" />
-        <img src="/Herosecvideos/hero-poster.webp" alt="" width="1280" height="720" fetchpriority="high" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" />
-      </picture>
-      <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,0.7) 0%,rgba(0,0,0,0.25) 35%,transparent 100%);"></div>
-      <div style="position:relative;z-index:20;padding:2rem 1rem;max-width:800px;margin-right:auto;margin-left:0;text-align:right;">
-        <h1 style="color:#FBF7F4;font-size:2.2rem;font-weight:800;line-height:1.2;margin:0 0 1rem 0;font-family:'Cairo','Baloo Bhaijaan 2',sans-serif;">
-          إسبانيا تبدأ بقرار<br/>ونحن نُدير ما بعده.
-        </h1>
-        <p style="color:rgba(251,247,244,0.95);font-size:1rem;line-height:1.6;margin:0;font-family:'Open Sans','Cairo',sans-serif;">
-          إستشارات وخدمات متكاملة للإقامة والإنتقال إلى إسبانيا
-        </p>
-      </div>
-    </div>
-  </div>
+  <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 
