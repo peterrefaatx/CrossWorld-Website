@@ -20,9 +20,10 @@ export function HeroLogoMediaPlayer({ isRTL = false }) {
   const videoRef1 = useRef(null);
   const isTransitioningRef = useRef(false);
 
-  // Defer loading video 0 until after initial page load & hydration to protect FCP, LCP and network payload
+  // Defer loading video 0 on desktop; mobile displays the lightweight vertical hero poster
   useEffect(() => {
     if (navigator.connection?.saveData) return;
+    if (typeof window !== "undefined" && window.innerWidth <= 768) return;
 
     const timer = setTimeout(() => {
       setVideo0Src(VIDEOS[0].mp4);
@@ -128,7 +129,7 @@ export function HeroLogoMediaPlayer({ isRTL = false }) {
     >
       {/* Instant High-Performance Visual Poster (0 CLS, Instant Paint, Responsive) */}
       <picture className="absolute inset-0 w-full h-full z-0">
-        <source media="(max-width: 640px)" srcSet="/Herosecvideos/hero-poster-mobile.webp" type="image/webp" />
+        <source media="(max-width: 768px)" srcSet="/Herosecvideos/hero-poster-mobile.webp" type="image/webp" />
         <img
           src="/Herosecvideos/hero-poster.webp"
           alt=""
@@ -139,7 +140,7 @@ export function HeroLogoMediaPlayer({ isRTL = false }) {
         />
       </picture>
 
-      {/* Slot 0: 1080p Video Canvas */}
+      {/* Slot 0: 1080p Video Canvas (Desktop Only) */}
       <video
         ref={videoRef0}
         src={video0Src}
@@ -152,12 +153,12 @@ export function HeroLogoMediaPlayer({ isRTL = false }) {
         onTimeUpdate={() => handleTimeUpdate(0)}
         onEnded={() => handleEnded(0)}
         onError={() => {}}
-        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out will-change-[opacity] ${
+        className={`hidden md:block absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out will-change-[opacity] ${
           activeSlot === 0 && video0Src ? "opacity-100 z-10" : "opacity-0 z-0"
         }`}
       />
 
-      {/* Slot 1: 1080p Video Canvas - Defer load until slot 0 is well underway */}
+      {/* Slot 1: 1080p Video Canvas (Desktop Only) */}
       <video
         ref={videoRef1}
         src={loadSlot1 ? VIDEOS[1].mp4 : undefined}
@@ -169,7 +170,7 @@ export function HeroLogoMediaPlayer({ isRTL = false }) {
         onTimeUpdate={() => handleTimeUpdate(1)}
         onEnded={() => handleEnded(1)}
         onError={() => {}}
-        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out will-change-[opacity] ${
+        className={`hidden md:block absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out will-change-[opacity] ${
           activeSlot === 1 ? "opacity-100 z-10" : "opacity-0 z-0"
         }`}
       />
