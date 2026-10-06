@@ -1,10 +1,12 @@
-import { Suspense, useMemo } from "react";
+import { Suspense, useMemo, lazy } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Navbar from "./Navbar";
-import NavbarServices from "./NavbarServices";
 import Footer from "./Footer";
-import WhatsAppButton from "../WhatsAppButton";
-import CookieConsent from "../CookieConsent";
+
+// Lazy-load non-critical components to remove them from the critical request chain
+const NavbarServices = lazy(() => import("./NavbarServices"));
+const WhatsAppButton = lazy(() => import("../WhatsAppButton"));
+const CookieConsent = lazy(() => import("../CookieConsent"));
 
 // No nested loader under the main page loader
 const PageContentLoader = () => null;
@@ -35,15 +37,27 @@ export default function Layout() {
 
   return (
     <div className="min-h-screen flex flex-col relative">
-      {!isPlainLegalPage && (isServicePage ? <NavbarServices /> : <Navbar />)}
+      {!isPlainLegalPage && (
+        isServicePage ? (
+          <Suspense fallback={null}>
+            <NavbarServices />
+          </Suspense>
+        ) : (
+          <Navbar />
+        )
+      )}
       <main id="main-content" className="flex-1 min-h-screen" role="main">
         <Suspense fallback={<div data-page-loading="true" className="min-h-screen bg-[#F8FAFB]" />}>
           <Outlet />
         </Suspense>
       </main>
       <Footer />
-      <WhatsAppButton />
-      <CookieConsent />
+      <Suspense fallback={null}>
+        <WhatsAppButton />
+      </Suspense>
+      <Suspense fallback={null}>
+        <CookieConsent />
+      </Suspense>
     </div>
   );
 }

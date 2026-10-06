@@ -19,7 +19,7 @@ export default defineConfig({
       output: {
         manualChunks: {
           'react-vendor': ['react', 'react-dom', 'react-router-dom'],
-          'motion-vendor': ['framer-motion', 'motion'],
+          'motion-vendor': ['framer-motion'],
           'ui-vendor': ['lucide-react'],
           'radix-vendor': [
             '@radix-ui/react-accordion',
@@ -31,8 +31,7 @@ export default defineConfig({
             '@radix-ui/react-tabs',
             '@radix-ui/react-toast'
           ],
-          'form-vendor': ['react-hook-form', '@hookform/resolvers', 'zod'],
-          'query-vendor': ['@tanstack/react-query']
+          'form-vendor': ['react-hook-form', '@hookform/resolvers', 'zod']
         },
       }
     },
@@ -64,9 +63,7 @@ export default defineConfig({
       'react-dom',
       'react-router-dom',
       'framer-motion',
-      'motion',
-      'lucide-react',
-      '@tanstack/react-query'
+      'lucide-react'
     ],
   },
   publicDir: 'public',
