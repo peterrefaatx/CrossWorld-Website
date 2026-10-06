@@ -1,4 +1,4 @@
-import { Suspense, lazy } from "react";
+import { Suspense, lazy, useState, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useParams, useLocation } from "react-router-dom";
 import { Hero } from "@/components/ui/hero-with-group-of-images-text-and-two-buttons";
@@ -10,9 +10,36 @@ import ServicesSection from "../components/home/ServicesSection";
 import WhyUsSection from "../components/home/WhyUsSection";
 import AboutSection from "../components/home/AboutSection";
 
-// Lazy-load heavy below-the-fold content to keep critical initial bundle lightweight
+// Lazy-load heavy below-the-fold content
 const NewsSection = lazy(() => import("../components/home/NewsSection"));
 const TestimonialsSection = lazy(() => import("../components/home/TestimonialsSection"));
+
+// Render below-the-fold components only when scrolling near viewport (eliminates payload & image delivery penalties)
+function DeferredSection({ children, rootMargin = "350px", minHeight = "200px" }) {
+  const [inView, setInView] = useState(false);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    if (!ref.current) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin }
+    );
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, [rootMargin]);
+
+  return (
+    <div ref={ref} style={{ minHeight: inView ? "auto" : minHeight }}>
+      {inView ? <Suspense fallback={null}>{children}</Suspense> : null}
+    </div>
+  );
+}
 
 export default function Home() {
   const { i18n } = useTranslation();
@@ -76,9 +103,9 @@ export default function Home() {
         <ServicesSection />
       </div>
 
-      <Suspense fallback={null}>
+      <DeferredSection minHeight="450px">
         <NewsSection />
-      </Suspense>
+      </DeferredSection>
 
       {/* Why Us Section - The Editorial Statement + 4 Footnotes */}
       <WhyUsSection />
@@ -86,9 +113,9 @@ export default function Home() {
       {/* About CrossWorld Section - Editorial Navy Blue Pure Text (Between Why Us & Testimonials) */}
       <AboutSection />
       
-      <Suspense fallback={null}>
+      <DeferredSection minHeight="400px">
         <TestimonialsSection />
-      </Suspense>
+      </DeferredSection>
     </div>
   );
 }
