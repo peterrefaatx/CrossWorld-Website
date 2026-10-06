@@ -138,9 +138,8 @@ export default function SEO({
     const rawPath = canonicalPath || location.pathname;
     // Strip trailing slashes, queries, hashes
     const cleanPath = rawPath.split('?')[0].split('#')[0].replace(/\/+$/, '') || '/';
-    // If cleanPath is root '/', normalize to '/ar' since root redirects to '/ar'
-    const normalizedCanonicalPath = cleanPath === '/' ? '/ar' : cleanPath;
-    const canonicalUrl = `${BASE_URL}${normalizedCanonicalPath}`;
+    // Use self-referential canonical (root / points to https://www.crossworldspain.com/)
+    const canonicalUrl = cleanPath === '/' ? `${BASE_URL}/` : `${BASE_URL}${cleanPath}`;
 
     if (noindex) {
       // Remove canonical on private/noindex pages to prevent mixed signals
