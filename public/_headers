@@ -55,3 +55,14 @@
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=86400, stale-while-revalidate=3600
 
+# 5. Prevent Search & AI Indexing for Legal Policy Pages
+/ar/privacy-policy
+  X-Robots-Tag: noindex, nofollow
+/en/privacy-policy
+  X-Robots-Tag: noindex, nofollow
+/ar/refund-policy
+  X-Robots-Tag: noindex, nofollow
+/en/refund-policy
+  X-Robots-Tag: noindex, nofollow
+
+

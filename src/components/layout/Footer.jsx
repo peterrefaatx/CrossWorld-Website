@@ -95,8 +95,8 @@ function Footer() {
     { label: t("nav.home", isRTL ? "الرئيسية" : "Home"), path: `/${currentLang}` },
     { label: t("nav.news", isRTL ? "الأخبار والمستجدات" : "News"), path: `/${currentLang}/articles` },
     { label: t("nav.contact", isRTL ? "تواصل معنا" : "Contact"), path: `/${currentLang}/contact` },
-    { label: isRTL ? "سياسة الخصوصية" : "Privacy Policy", path: `/${currentLang}/privacy-policy` },
-    { label: isRTL ? "سياسة الاسترجاع" : "Refund Policy", path: `/${currentLang}/refund-policy` },
+    { label: isRTL ? "سياسة الخصوصية" : "Privacy Policy", path: `/${currentLang}/privacy-policy`, rel: "nofollow" },
+    { label: isRTL ? "سياسة الاسترجاع" : "Refund Policy", path: `/${currentLang}/refund-policy`, rel: "nofollow" },
   ];
 
   return (
@@ -327,6 +327,7 @@ function Footer() {
                   <li key={idx}>
                     <Link
                       to={item.path}
+                      rel={item.rel}
                       className="group inline-flex items-center gap-2 text-[#032C48]/80 hover:text-[#F15F22] transition-colors duration-150"
                     >
                       <ArrowHeadIcon className="w-3.5 h-3.5 text-[#F15F22]/75 group-hover:text-[#F15F22] group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 transition-transform shrink-0" />
@@ -364,12 +365,14 @@ function Footer() {
             </span>
             <Link
               to={`/${currentLang}/privacy-policy`}
+              rel="nofollow"
               className="hover:text-[#F15F22] transition-colors"
             >
               {isRTL ? "سياسة الخصوصية" : "Privacy Policy"}
             </Link>
             <Link
               to={`/${currentLang}/refund-policy`}
+              rel="nofollow"
               className="hover:text-[#F15F22] transition-colors"
             >
               {isRTL ? "سياسة الاسترجاع" : "Refund Policy"}

@@ -8,6 +8,7 @@ function RefundPolicy() {
       <SEO
         titleKey="seo.refundPolicy.title"
         descriptionKey="seo.refundPolicy.description"
+        noindex={true}
       />
 
       {/* Plain White Container: 80% width, no shadows, no strokes/borders, no rounded corners */}

@@ -203,6 +203,7 @@ function CookieConsent() {
                 <span>{isRTL ? "لمزيد من التفاصيل، يُرجى الاطلاع على " : "For more details, please review our "}</span>
                 <Link
                   to={`/${currentLang}/privacy-policy#section-9`}
+                  rel="nofollow"
                   onClick={() => setShowModal(false)}
                   className="text-[#B3DEE2] hover:underline font-medium inline-flex items-center gap-1"
                 >

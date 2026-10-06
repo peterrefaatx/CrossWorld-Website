@@ -257,6 +257,9 @@ export default function SEO({
       if (existingScript) {
         existingScript.remove();
       }
+      if (noindex) {
+        setMetaTag('name', 'robots', 'index, follow');
+      }
     };
   }, [
     titleKey,

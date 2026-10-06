@@ -10,6 +10,7 @@ function PrivacyPolicy() {
       <SEO
         titleKey="seo.privacyPolicy.title"
         descriptionKey="seo.privacyPolicy.description"
+        noindex={true}
       />
 
       {/* Plain White Container: 80% width, no shadows, no strokes/borders, no rounded corners */}
