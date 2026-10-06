@@ -107,11 +107,11 @@ function NewsSection() {
     return isRTL ? "فريق كروس وورلد" : "CrossWorld";
   };
 
-  const getArticleImage = (article, width = 600) => {
+  const getArticleImage = (article) => {
     if (article.image && !article.image.includes("123.svg")) {
       if (isRssArticle(article)) {
         const apiBaseUrl = (import.meta.env.VITE_API_URL || "http://localhost:5000/api").replace(/\/$/, "");
-        return `${apiBaseUrl}/v1/rss/image-proxy?url=${encodeURIComponent(article.image)}&w=${width}`;
+        return `${apiBaseUrl}/v1/rss/image-proxy?url=${encodeURIComponent(article.image)}`;
       }
       return article.image;
     }
@@ -247,7 +247,7 @@ function NewsSection() {
                       className="group relative block w-full h-full min-h-[360px] sm:min-h-[420px] lg:min-h-[460px] rounded-md overflow-hidden border border-black/10 hover:border-black/25 shadow-md hover:shadow-xl transition-all duration-300"
                     >
                       <img
-                        src={getArticleImage(featuredArticle, 800)}
+                        src={getArticleImage(featuredArticle)}
                         alt={getArticleTitle(featuredArticle)}
                         loading="lazy"
                         className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
@@ -291,7 +291,7 @@ function NewsSection() {
                       className="group relative block w-full h-full min-h-[360px] sm:min-h-[420px] lg:min-h-[460px] rounded-md overflow-hidden border border-black/10 hover:border-black/25 shadow-md hover:shadow-xl transition-all duration-300"
                     >
                       <img
-                        src={getArticleImage(featuredArticle, 800)}
+                        src={getArticleImage(featuredArticle)}
                         alt={getArticleTitle(featuredArticle)}
                         loading="lazy"
                         className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
@@ -384,7 +384,7 @@ function NewsSection() {
                         {/* Thumbnail Image */}
                         <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-md overflow-hidden shrink-0 border border-black/5 relative bg-slate-100">
                           <img
-                            src={getArticleImage(article, 250)}
+                            src={getArticleImage(article)}
                             alt={getArticleTitle(article)}
                             width="112"
                             height="112"
@@ -456,7 +456,7 @@ function NewsSection() {
                     <div className="group relative block w-full min-h-[300px] sm:min-h-[330px] rounded-md overflow-hidden border border-black/10 hover:border-black/25 shadow-md hover:shadow-xl transition-all duration-300">
                       {/* Background Image */}
                       <img
-                        src={getArticleImage(article, 600)}
+                        src={getArticleImage(article)}
                         alt={getArticleTitle(article)}
                         width="380"
                         height="330"

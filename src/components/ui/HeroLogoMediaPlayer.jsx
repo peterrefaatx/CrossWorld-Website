@@ -14,56 +14,29 @@ const VIDEOS = [
 export function HeroLogoMediaPlayer({ isRTL = false }) {
   // Active video slot: 0 or 1
   const [activeSlot, setActiveSlot] = useState(0);
-  const [video0Src] = useState(VIDEOS[0].mp4);
+  const [video0Src, setVideo0Src] = useState(undefined);
   const [loadSlot1, setLoadSlot1] = useState(false);
   const videoRef0 = useRef(null);
   const videoRef1 = useRef(null);
   const isTransitioningRef = useRef(false);
 
-  const [isMobile, setIsMobile] = useState(() => {
-    if (typeof window !== "undefined") {
-      return window.innerWidth < 768;
-    }
-    return false;
-  });
-
+  // Defer loading video 0 until after initial page load & hydration to protect FCP, LCP and network payload
   useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
+    if (navigator.connection?.saveData) return;
+
+    const timer = setTimeout(() => {
+      setVideo0Src(VIDEOS[0].mp4);
+    }, 1500);
+
+    return () => clearTimeout(timer);
   }, []);
 
-  // Robust play helper for mobile browsers (iOS Safari, Android Chrome, Low-Power Mode)
-  const attemptPlay = useCallback((el) => {
-    if (!el) return;
-    el.muted = true;
-    el.defaultMuted = true;
-    const playPromise = el.play();
-    if (playPromise !== undefined) {
-      playPromise.catch(() => {
-        // Autoplay may be restricted by iOS Low Power mode or mobile battery saver until user touches screen
-        const resumePlayback = () => {
-          if (el) {
-            el.muted = true;
-            el.defaultMuted = true;
-            el.play().catch(() => {});
-          }
-        };
-        window.addEventListener("touchstart", resumePlayback, { once: true, passive: true });
-        window.addEventListener("scroll", resumePlayback, { once: true, passive: true });
-        window.addEventListener("click", resumePlayback, { once: true, passive: true });
-      });
-    }
-  }, []);
-
-  // When component mounts, play video 0 immediately on both mobile and desktop
+  // When video0Src is set, play video 0
   useEffect(() => {
-    if (videoRef0.current) {
-      attemptPlay(videoRef0.current);
+    if (video0Src && videoRef0.current) {
+      videoRef0.current.play().catch(() => {});
     }
-  }, [attemptPlay]);
+  }, [video0Src]);
 
   // Crossfade trigger
   const transitionToNext = useCallback(() => {
@@ -82,7 +55,7 @@ export function HeroLogoMediaPlayer({ isRTL = false }) {
 
     // Rewind and start next video before crossfade
     nextVid.currentTime = 0;
-    attemptPlay(nextVid);
+    const playPromise = nextVid.play();
 
     const doSwitch = () => {
       setActiveSlot(nextSlot);
@@ -95,8 +68,16 @@ export function HeroLogoMediaPlayer({ isRTL = false }) {
       }, 1000); // Wait for 1s crossfade duration to complete
     };
 
-    doSwitch();
-  }, [activeSlot, attemptPlay]);
+    if (playPromise !== undefined) {
+      playPromise
+        .then(doSwitch)
+        .catch(() => {
+          doSwitch();
+        });
+    } else {
+      doSwitch();
+    }
+  }, [activeSlot]);
 
   // Tab visibility recovery
   useEffect(() => {
@@ -104,7 +85,7 @@ export function HeroLogoMediaPlayer({ isRTL = false }) {
       if (!document.hidden) {
         const active = activeSlot === 0 ? videoRef0.current : videoRef1.current;
         if (active && active.paused) {
-          attemptPlay(active);
+          active.play().catch(() => {});
         }
       }
     };
@@ -116,7 +97,7 @@ export function HeroLogoMediaPlayer({ isRTL = false }) {
       document.removeEventListener("visibilitychange", handleVisibility);
       window.removeEventListener("focus", handleVisibility);
     };
-  }, [activeSlot, attemptPlay]);
+  }, [activeSlot]);
 
   // Seamless crossfade 0.8 seconds before video finishes & lazy prepare video 1
   const handleTimeUpdate = (slot) => {
@@ -158,16 +139,16 @@ export function HeroLogoMediaPlayer({ isRTL = false }) {
         />
       </picture>
 
-      {/* Slot 0: Video Canvas (Mobile & Desktop) */}
+      {/* Slot 0: 1080p Video Canvas */}
       <video
         ref={videoRef0}
         src={video0Src}
-        poster={isMobile ? "/Herosecvideos/hero-poster-mobile.webp" : "/Herosecvideos/hero-poster.webp"}
+        poster="/Herosecvideos/hero-poster.webp"
         autoPlay
         muted
         playsInline
         webkit-playsinline="true"
-        preload="auto"
+        preload="none"
         onTimeUpdate={() => handleTimeUpdate(0)}
         onEnded={() => handleEnded(0)}
         onError={() => {}}
@@ -176,11 +157,11 @@ export function HeroLogoMediaPlayer({ isRTL = false }) {
         }`}
       />
 
-      {/* Slot 1: Video Canvas - Defer load until slot 0 is well underway */}
+      {/* Slot 1: 1080p Video Canvas - Defer load until slot 0 is well underway */}
       <video
         ref={videoRef1}
         src={loadSlot1 ? VIDEOS[1].mp4 : undefined}
-        poster={isMobile ? "/Herosecvideos/hero-poster-mobile.webp" : "/Herosecvideos/hero-poster.webp"}
+        poster="/Herosecvideos/hero-poster.webp"
         muted
         playsInline
         webkit-playsinline="true"

@@ -194,13 +194,13 @@ export default function ArticlesList() {
     return article.slug_ar || article.slug || article.id;
   };
 
-  const getArticleImage = (article, width = 600) => {
+  const getArticleImage = (article) => {
     if (isParaArticle(article)) {
       return "/images/123.svg";
     }
     if (isRssArticle(article) && article.image) {
       const apiBaseUrl = (import.meta.env.VITE_API_URL || "http://localhost:5000/api").replace(/\/$/, "");
-      return `${apiBaseUrl}/v1/rss/image-proxy?url=${encodeURIComponent(article.image)}&w=${width}`;
+      return `${apiBaseUrl}/v1/rss/image-proxy?url=${encodeURIComponent(article.image)}`;
     }
     return article.image || "/images/sspp11.jpeg";
   };
