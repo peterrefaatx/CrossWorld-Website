@@ -61,19 +61,16 @@ export function StencilLoader({ className = "", isFullScreen = true }) {
 
 // ─── Helpers ─────────────────────────────────────────────────────────────
 
-/** Wait for all images currently inside or near the viewport to finish loading. */
+/** Wait for all critical images currently inside or near the initial viewport to finish loading without forcing synchronous reflows. */
 function waitForViewportImages(timeoutMs = IMAGE_LOAD_TIMEOUT) {
-  const images = Array.from(document.querySelectorAll("img"));
-  const viewportImages = images.filter((img) => {
-    const rect = img.getBoundingClientRect();
-    return rect.top < window.innerHeight + 100 && rect.bottom > -100;
-  });
+  // Query only critical above-the-fold images; lazy images are deferred by the browser
+  const criticalImages = Array.from(document.querySelectorAll('img:not([loading="lazy"])'));
 
-  if (viewportImages.length === 0) return Promise.resolve();
+  if (criticalImages.length === 0) return Promise.resolve();
 
   return Promise.race([
     Promise.all(
-      viewportImages.map((img) => {
+      criticalImages.map((img) => {
         if (img.complete && img.naturalHeight > 0) return Promise.resolve();
         return new Promise((resolve) => {
           img.addEventListener("load", resolve, { once: true });

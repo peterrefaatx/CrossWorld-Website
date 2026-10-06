@@ -3,6 +3,7 @@ import Parser from 'rss-parser';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import sharp from 'sharp';
 
 const router = express.Router();
 const __filename = fileURLToPath(import.meta.url);
@@ -85,22 +86,32 @@ router.get('/image-proxy', async (req, res) => {
       throw new Error(`Failed to fetch image from source: ${imgRes.status}`);
     }
 
-    const contentType = imgRes.headers.get('content-type');
-    const contentLength = imgRes.headers.get('content-length');
-
-    // Set the headers and stream the image response back
-    res.setHeader('Content-Type', contentType || 'image/jpeg');
-    res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
-    
-    if (contentLength) {
-      res.setHeader('Content-Length', contentLength);
-    }
-    
-    // Set caching headers so the client/CDN caches the proxied image
-    res.setHeader('Cache-Control', 'public, max-age=86400'); // Cache for 24 hours
-
     const blob = await imgRes.arrayBuffer();
-    res.send(Buffer.from(blob));
+    let buffer = Buffer.from(blob);
+    let outputContentType = contentType || 'image/jpeg';
+
+    const targetWidth = parseInt(req.query.w, 10);
+    if (targetWidth && targetWidth > 0 && targetWidth <= 1600) {
+      try {
+        buffer = await sharp(buffer)
+          .resize({ width: targetWidth, withoutEnlargement: true })
+          .webp({ quality: 80 })
+          .toBuffer();
+        outputContentType = 'image/webp';
+      } catch (sharpErr) {
+        console.warn('Failed to resize image with sharp, serving original:', sharpErr.message);
+      }
+    }
+
+    // Set headers
+    res.setHeader('Content-Type', outputContentType);
+    res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
+    res.setHeader('Content-Length', buffer.length);
+    
+    // Set 30-day caching headers for maximum Lighthouse / CDN score
+    res.setHeader('Cache-Control', 'public, max-age=2592000, stale-while-revalidate=86400');
+
+    res.send(buffer);
   } catch (error) {
     console.error('Error in image proxy:', error);
     res.status(500).json({ error: 'Failed to proxy image', message: error.message });
