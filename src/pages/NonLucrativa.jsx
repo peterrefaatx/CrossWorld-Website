@@ -21,7 +21,6 @@ import {
   ArrowUpRight,
   Wallet,
   Landmark,
-  BookOpen,
 } from "lucide-react";
 import SEO from "../components/SEO";
 import { CONTACT, WHATSAPP_MESSAGES } from "@/config/constants";

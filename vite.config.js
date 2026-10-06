@@ -19,7 +19,7 @@ export default defineConfig({
       output: {
         manualChunks: {
           'react-vendor': ['react', 'react-dom', 'react-router-dom'],
-          'motion-vendor': ['framer-motion', 'motion'],
+          'motion-vendor': ['framer-motion'],
           'ui-vendor': ['lucide-react'],
           'radix-vendor': [
             '@radix-ui/react-accordion',
@@ -64,7 +64,6 @@ export default defineConfig({
       'react-dom',
       'react-router-dom',
       'framer-motion',
-      'motion',
       'lucide-react',
       '@tanstack/react-query'
     ],

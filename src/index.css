@@ -597,3 +597,13 @@ img[alt*="CrossWorld"] {
   -webkit-box-shadow: 0 0 0px 1000px #ffffff inset !important;
   -webkit-text-fill-color: #032C48 !important;
 }
+
+/* ─── GPU-Composited Marquee Animation (Zero JS Main-Thread Overhead) ────────── */
+@keyframes testimonial-marquee {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}

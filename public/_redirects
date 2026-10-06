@@ -15,5 +15,9 @@
 /en/about               /en                       301!
 /about                  /ar                       301!
 
+# Removed Articles Redirects
+/ar/article/tramites-tie-nie-huellas-nomadas-digitales-espana    /ar/articles    301!
+/en/article/tramites-tie-nie-huellas-nomadas-digitales-espana    /en/articles    301!
+
 # SPA Fallback for all other routes
 /*                      /index.html               200

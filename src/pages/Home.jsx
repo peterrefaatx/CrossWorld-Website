@@ -1,3 +1,4 @@
+import { Suspense, lazy } from "react";
 import { useTranslation } from "react-i18next";
 import { useParams, useLocation } from "react-router-dom";
 import { Hero } from "@/components/ui/hero-with-group-of-images-text-and-two-buttons";
@@ -5,11 +6,13 @@ import SEO from "../components/SEO";
 
 import FollowUsSection from "../components/home/FollowUsSection";
 import PartnershipSection from "../components/home/PartnershipSection";
-import NewsSection from "../components/home/NewsSection";
 import ServicesSection from "../components/home/ServicesSection";
 import WhyUsSection from "../components/home/WhyUsSection";
 import AboutSection from "../components/home/AboutSection";
-import TestimonialsSection from "../components/home/TestimonialsSection";
+
+// Lazy-load heavy below-the-fold content to keep critical initial bundle lightweight
+const NewsSection = lazy(() => import("../components/home/NewsSection"));
+const TestimonialsSection = lazy(() => import("../components/home/TestimonialsSection"));
 
 export default function Home() {
   const { i18n } = useTranslation();
@@ -73,7 +76,9 @@ export default function Home() {
         <ServicesSection />
       </div>
 
-      <NewsSection />
+      <Suspense fallback={null}>
+        <NewsSection />
+      </Suspense>
 
       {/* Why Us Section - The Editorial Statement + 4 Footnotes */}
       <WhyUsSection />
@@ -81,7 +86,9 @@ export default function Home() {
       {/* About CrossWorld Section - Editorial Navy Blue Pure Text (Between Why Us & Testimonials) */}
       <AboutSection />
       
-      <TestimonialsSection />
+      <Suspense fallback={null}>
+        <TestimonialsSection />
+      </Suspense>
     </div>
   );
 }

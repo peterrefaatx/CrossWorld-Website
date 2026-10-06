@@ -625,66 +625,6 @@ Official Certified Resources:
     ]
   },
 
-  16: {
-    title: "Steps to Obtain Your Biometric Residence Card (TIE) & NIE for Digital Nomads in Spain: Booking Fingerprints (Huellas) & Form EX-17",
-    slug: "tramites-tie-nie-huellas-nomadas-digitales-espana",
-    category: "Residency Card (TIE) & Biometrics",
-    content: `Congratulations! You have received your official favorable resolution (Resolución Favorable) granting you 3 years of digital nomad residency in Spain. However, your legal process is not complete until you obtain your physical Biometric Foreigner Identity Card (Tarjeta de Identidad de Extranjero - TIE).
-
-Here is the exact step-by-step roadmap to complete your registration, book your fingerprint appointment, and collect your card.
-
----
-
-Step 1: City Hall Registration (Empadronamiento):
-Before booking your police appointment, you must register your residential address at your local Town Hall (Ayuntamiento). You will need:
-• Your rental contract (minimum 6 months) or property deed.
-• Recent utility bill (electricity, water, or gas).
-• Valid passport and your official residence approval resolution.
-• Outcome: The Certificate of Registration (Volante de Empadronamiento), valid for 3 months.
-
----
-
-Step 2: Booking the Police Appointment (Cita de Huellas):
-• Visit the official government portal: sede.administracionespublicas.gob.es.
-• Select your province (e.g., Madrid, Barcelona, Valencia).
-• Choose the procedure: "POLICIA - TOMA DE HUELLA (EXPEDICIÓN DE TARJETA)".
-
----
-
-Step 3: Paying the Official Government Fee (Tasa 790-012):
-• Complete Form 790 Código 012 online via the National Police portal.
-• Select the option: "TIE que documenta la primera concesión de la autorización de residencia temporal".
-• The statutory fee (approx. €16.08) can be paid at any Spanish bank branch or via online banking.
-
----
-
-Step 4: Attending the Police Station with Required Documents:
-On the day of your appointment, present:
-1. Printed appointment confirmation.
-2. Form EX-17 completed and signed.
-3. Original passport + copy of photo page.
-4. Official approval resolution from the UGE.
-5. Original Volante de Empadronamiento (issued within the last 3 months).
-6. Paid Tasa 790-012 receipt.
-7. One recent passport-sized photograph (Carné) with white background.
-• Outcome: The police officer takes your biometric fingerprints and hands you your pick-up receipt (Resguardo de Solicitud de TIE).
-
----
-
-Step 5: Collecting Your TIE Card (Recogida):
-Within 30 to 45 days, book an appointment for "POLICIA - RECOGIDA DE TARJETA" to pick up your physical biometric card.
-
-💡 CrossWorld In-Person Support:
-Need help booking fingerprint appointments or completing government forms? Reach out on our [Contact Page](/en/contact).
-
----
-
-Official Certified Resources:
-• [Official Electronic Headquarters - Cita Previa Extranjería Booking Portal](https://sede.administracionespublicas.gob.es/pagina/index/directorio/icpplus)
-• [National Police Directorate - TIE Form EX-17 & Tasa 790-012](https://sede.policia.gob.es/)`,
-    faqs: []
-  },
-
   17: {
     title: "Guide to Renewing Spain Digital Nomad Residency: Continuity Requirements & Social Security / Tax Compliance",
     slug: "renovacion-residencia-nomada-digital-espana-2-anos",

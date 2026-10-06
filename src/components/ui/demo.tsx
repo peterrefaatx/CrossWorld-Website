@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { MessageSquarePlus, Star } from "lucide-react";
 import { TestimonialsColumn } from "@/components/ui/testimonials-columns-1";
-import { motion } from "motion/react";
+import { motion } from "framer-motion";
 
 export interface TestimonialData {
   text: string;

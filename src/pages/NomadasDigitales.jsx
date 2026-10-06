@@ -22,7 +22,6 @@ import {
   HelpCircle,
   ArrowUpRight,
   Lightbulb,
-  BookOpen,
 } from "lucide-react";
 import SEO from "../components/SEO";
 import { CONTACT, WHATSAPP_MESSAGES } from "@/config/constants";
@@ -792,16 +791,6 @@ function NomadasDigitales() {
                       desc: isRTL
                         ? "تفادي رفض التأمين، شروط إلغاء فترات الانتظار، وأفضل الشركات المعتمدة (Sanitas / Adeslas)."
                         : "Avoiding insurance rejection, zero co-payments, and approved Spanish insurers.",
-                    },
-                    {
-                      slug: "tramites-tie-nie-huellas-nomadas-digitales-espana",
-                      tag: isRTL ? "البصمات وبطاقة TIE" : "TIE Card & NIE",
-                      title: isRTL
-                        ? "استخراج بطاقة الإقامة البيومترية (TIE) ورقم NIE: موعد البصمات ونموذج EX-17"
-                        : "Biometric TIE Card & NIE Guide: Fingerprint Appointment & EX-17 Form",
-                      desc: isRTL
-                        ? "خطوات التسجيل في البلدية (Empadronamiento)، سداد ضريبة Tasa 012، واستلام البطاقة."
-                        : "Padron registration, Tasa 790-012 payment, police appointment, and picking up your card.",
                     },
                     {
                       slug: "renovacion-residencia-nomada-digital-espana-2-anos",

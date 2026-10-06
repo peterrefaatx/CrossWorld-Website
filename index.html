@@ -34,21 +34,27 @@
       cookie_flags: 'SameSite=None;Secure'
     });
 
-    // Defer loading heavy gtag.js (175 KiB) until after window load / idle to prevent blocking initial paint
+    // Defer loading heavy gtag.js (175 KiB) until first user interaction or idle to prevent blocking initial paint & main thread
     function loadGtagScript() {
       if (window._gtagScriptLoaded) return;
       window._gtagScriptLoaded = true;
+      ['pointerdown', 'touchstart', 'scroll', 'keydown', 'click'].forEach(function(evt) {
+        window.removeEventListener(evt, loadGtagScript, { passive: true });
+      });
       var s = document.createElement('script');
       s.async = true;
       s.src = 'https://www.googletagmanager.com/gtag/js?id=G-4J9QP61N4W';
       document.head.appendChild(s);
     }
-    if (document.readyState === 'complete') {
-      setTimeout(loadGtagScript, 1000);
-    } else {
-      window.addEventListener('load', function() {
-        setTimeout(loadGtagScript, 800);
+    ['pointerdown', 'touchstart', 'scroll', 'keydown', 'click'].forEach(function(evt) {
+      window.addEventListener(evt, loadGtagScript, { once: true, passive: true });
+    });
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(function() {
+        setTimeout(loadGtagScript, 3500);
       });
+    } else {
+      setTimeout(loadGtagScript, 4000);
     }
   </script>
   <script>
@@ -66,6 +72,10 @@
   <link rel="manifest" href="/site.webmanifest" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- LCP Hero Poster Preload (Instant Discovery for Mobile & Desktop) -->
+  <link rel="preload" as="image" href="/Herosecvideos/hero-poster-mobile.webp" media="(max-width: 640px)" fetchpriority="high" type="image/webp" />
+  <link rel="preload" as="image" href="/Herosecvideos/hero-poster.webp" media="(min-width: 641px)" fetchpriority="high" type="image/webp" />
 
   <!-- Primary Meta Tags -->
   <title>CrossWorld | خدمات الهجرة والإقامة في إسبانيا</title>

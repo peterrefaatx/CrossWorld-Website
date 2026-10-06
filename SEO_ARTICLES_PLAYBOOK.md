@@ -96,7 +96,7 @@
 | 13 | 2026-10-04 | AR | دليل المستقلين (Autónomos) في إسبانيا: كيف تعمل كفريلانسر قانونياً؟ | `/ar/article/autonomo-freelancer-spain-digital-nomad-guide-2026` | منشور (SEO/GEO) |
 | 14 | 2026-10-04 | AR | أفضل المدن الإسبانية للرحل الرقميين في 2026: مقارنة تكلفة المعيشة | `/ar/article/best-spanish-cities-digital-nomads-cost-comparison-2026` | منشور (SEO/GEO) |
 | 15 | 2026-07-15 | AR | التأمين الصحي المطلوب لفيزا الرحل الرقميين 2026: شروط Sin Copago | `/ar/article/seguro-medico-nomadas-digitales-espana-2026` | منشور (SEO/GEO) |
-| 16 | 2026-08-10 | AR | خطوات استخراج بطاقة الإقامة البيومترية (TIE) ورقم الـ NIE | `/ar/article/tramites-tie-nie-huellas-nomadas-digitales-espana` | منشور (SEO/GEO) |
+| 16 | 2026-08-10 | AR | خطوات استخراج بطاقة الإقامة البيومترية (TIE) ورقم الـ NIE | `/ar/article/tramites-tie-nie-huellas-nomadas-digitales-espana` | محذوف |
 | 17 | 2026-09-01 | AR | دليل تجديد إقامة الرحل الرقميين بعد سنتين أو 3 سنوات | `/ar/article/renovacion-residencia-nomada-digital-espana-2-anos` | منشور (SEO/GEO) |
 | 18 | 2026-09-20 | AR | أسباب رفض فيزا وإقامة الرحل الرقميين في إسبانيا وكيفية تفاديها | `/ar/article/motivos-denegacion-visa-nomada-digital-espana-soluciones` | منشور (SEO/GEO) |
 | 19 | 2026-05-10 | AR | أسباب رفض تأشيرة شنغن من مصر الأكثر شيوعاً: شرح البندين 10 و 13 | `/ar/article/reasons-schengen-visa-rejection-egypt-solutions` | منشور (SEO/GEO) |

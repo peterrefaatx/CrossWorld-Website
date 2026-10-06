@@ -250,6 +250,7 @@ function NewsSection() {
                         src={getArticleImage(featuredArticle)}
                         alt={getArticleTitle(featuredArticle)}
                         loading="lazy"
+                        decoding="async"
                         className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 via-50% to-transparent pointer-events-none group-hover:via-black/45 transition-colors duration-300" />
@@ -294,6 +295,7 @@ function NewsSection() {
                         src={getArticleImage(featuredArticle)}
                         alt={getArticleTitle(featuredArticle)}
                         loading="lazy"
+                        decoding="async"
                         className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 via-50% to-transparent pointer-events-none group-hover:via-black/45 transition-colors duration-300" />
@@ -389,6 +391,7 @@ function NewsSection() {
                             width="112"
                             height="112"
                             loading="lazy"
+                            decoding="async"
                             className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                           />
                         </div>
@@ -461,6 +464,7 @@ function NewsSection() {
                         width="380"
                         height="330"
                         loading="lazy"
+                        decoding="async"
                         className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                       />
 

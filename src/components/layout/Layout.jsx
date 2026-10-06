@@ -1,10 +1,12 @@
-import { Suspense, useMemo } from "react";
+import { Suspense, useMemo, lazy } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Navbar from "./Navbar";
 import NavbarServices from "./NavbarServices";
 import Footer from "./Footer";
-import WhatsAppButton from "../WhatsAppButton";
 import CookieConsent from "../CookieConsent";
+
+// Lazy-load WhatsApp floating widget to eliminate 31 KiB of unused CSS from critical path
+const WhatsAppButton = lazy(() => import("../WhatsAppButton"));
 
 // No nested loader under the main page loader
 const PageContentLoader = () => null;
@@ -42,7 +44,9 @@ export default function Layout() {
         </Suspense>
       </main>
       <Footer />
-      <WhatsAppButton />
+      <Suspense fallback={null}>
+        <WhatsAppButton />
+      </Suspense>
       <CookieConsent />
     </div>
   );
