@@ -78,7 +78,7 @@ const newArticles = [
 
 س: هل يشترط إتقان اللغة الإسبانية للحصول على التأشيرة؟
 ج: لا، لا يُشترط إطلاقاً إتقان اللغة الإسبانية للحصول على إقامة الرحل الرقميين، ولكنها مفيدة للاندماج اليومي في الحياة الإسبانية.`,
-    image: "/images/services/digital-nomad.jpg",
+    image: "/images/articles/nomad-visa-requirements.jpg",
     published: true,
     created_at: new Date("2026-06-05T11:00:00.000Z"),
     updated_at: new Date("2026-06-05T11:00:00.000Z"),
@@ -140,7 +140,7 @@ const newArticles = [
 
 س: متى يجب علي تقديم الإقرار الضريبي في إسبانيا؟
 ج: موسم الإقرارات الضريبية (Campaña de la Renta) يُفتح سنوياً بين شهري أبريل ويونيو لتقديم إقرارات الدخل عن العام السابق.`,
-    image: "/images/services/digital-nomad-light-hero.jpg",
+    image: "/images/articles/nomad-beckham-taxes.jpg",
     published: true,
     created_at: new Date("2026-06-06T14:30:00.000Z"),
     updated_at: new Date("2026-06-06T14:30:00.000Z"),
@@ -214,7 +214,7 @@ const newArticles = [
 
 س: كم يوماً يُشترط أن أقضيه داخل إسبانيا سنوياً للحفاظ على الإقامة؟
 ج: بموجب التحديثات القضائية والقانونية الأخيرة لقانون الشركات الناشئة، تم تخفيف قيود الغياب الصارمة، ومع ذلك يُنصح بعدم الغياب لأكثر من 6 أشهر متصلة للحفاظ على استمرارية مسار الإقامة الدائمة والجنسية.`,
-    image: "/images/services/digital-nomad-wide-hero.jpg",
+    image: "/images/articles/nomad-spain-application.jpg",
     published: true,
     created_at: new Date("2026-06-07T16:00:00.000Z"),
     updated_at: new Date("2026-06-07T16:00:00.000Z"),
@@ -272,7 +272,7 @@ const newArticles = [
 
 س: هل يؤثر عملي كفريلانسر على تجديد إقامتي بعد 3 سنوات؟
 ج: طالما أنك مستمر في ممارسة نشاطك المهني وتدفع اشتراكات الضمان الاجتماعي بانتظام وتحافظ على الحد الأدنى للدخل، فإن تجديد الإقامة لمدة سنتين إضافيتين يتم بكل سلاسة.`,
-    image: "/images/services/digital-nomad-asymmetric-hero.jpg",
+    image: "/images/articles/nomad-freelancer-autonomo.jpg",
     published: true,
     created_at: new Date("2026-10-04T12:00:00.000Z"),
     updated_at: new Date("2026-10-04T12:00:00.000Z"),
@@ -338,7 +338,7 @@ const newArticles = [
 
 س: هل يُسمح لي بتغيير مقر سكني أو مدينتي داخل إسبانيا بعد الحصول على الإقامة؟
 ج: نعم بكل تأكيد، تصريح الإقامة يمنحك حرية تامة في التنقل والعيش والعمل في أي مقاطعة أو مدينة داخل الأراضي الإسبانية دون قيود، ويكفيك فقط تحديث عنوانك في البلدية (Padrón).`,
-    image: "/images/Modern_digital_nomad_202604220537.jpeg",
+    image: "/images/articles/nomad-cities-comparison.jpg",
     published: true,
     created_at: new Date("2026-10-04T14:30:00.000Z"),
     updated_at: new Date("2026-10-04T14:30:00.000Z"),

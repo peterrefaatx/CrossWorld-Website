@@ -75,7 +75,7 @@ const Sidebar = memo(() => {
           <p className="text-sm text-white/80 leading-relaxed mb-6">
             {t(
               "digitalNomad.sidebar.cta.desc",
-              "راجع ملفك وعقود عملك ودخلك الشهري مع فريقنا المتخصص قبل التقديم الرسمي."
+              "راجع ملفك وعقود عملك ودخلك الشهري مع فريقنا قبل التقديم الرسمي."
             )}
           </p>
 

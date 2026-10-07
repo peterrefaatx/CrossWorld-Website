@@ -5,17 +5,34 @@ import {
   Calendar,
   ArrowRight,
   ArrowLeft,
-  MessageCircle,
   Mail,
   Clock,
   MapPin,
-  ArrowUpRight,
   FileText
 } from "lucide-react";
 import { motion } from "framer-motion";
 import staticArticles from "@/data/articles";
 import { articles as apiArticles } from "@/api/apiClient";
-import { CONTACT, WHATSAPP_MESSAGES } from "@/config/constants";
+import { CONTACT } from "@/config/constants";
+import RichArticleBody from "@/components/article/RichArticleBody";
+import ArticleIndex from "@/components/article/ArticleIndex";
+import ConsultationCard from "@/components/article/ConsultationCard";
+import RelatedArticles from "@/components/article/RelatedArticles";
+import { extractArticleSections } from "@/components/article/sectionUtils";
+
+const HEX_ID_TO_SLUG = {
+  "6ac28ae63e8d70c69df97254": "autonomo-freelancer-spain-digital-nomad-guide-2026",
+  "6ac28ae63e8d70c69df97255": "best-spanish-cities-digital-nomads-cost-comparison-2026",
+  "6ac28948ad08530681f194c7": "digital-nomad-spain-consulate-vs-uge-application-2026",
+  "6ac28948ad08530681f194c6": "beckham-law-digital-nomad-spain-taxes-2026",
+  "6ac28948ad08530681f194c5": "digital-nomad-visa-spain-requirements-2026",
+  "6a1b1c70b69ae6561c054fd4": "regularizacion-menores-formulario-ex25-espana-2026",
+  "6a1b1b473b576e9395a31279": "admision-a-tramite-numero-seguridad-social-regularizacion-2026",
+  "6a1b1b473b576e9395a31278": "plan-choque-agilizar-nacionalidad-espanola-2026",
+  "6a1b1b473b576e9395a31277": "semana-primera-ley-regularizacion-inmigrantes-espana-2026",
+  "6a1b1b473b576e9395a31276": "voluntariado-espana-union-europea-cuerpo-solidaridad",
+  "6a1b1b473b576e9395a31275": "lista-asociaciones-informe-vulnerabilidad-espana-2026",
+};
 
 export default function Article() {
   const { id, lang } = useParams();
@@ -39,6 +56,7 @@ export default function Article() {
     : `/${currentLang}/articles`;
 
   const [article, setArticle] = useState(null);
+  const [allArticles, setAllArticles] = useState(staticArticles);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -46,6 +64,12 @@ export default function Article() {
   }, [id]);
 
   useEffect(() => {
+    // Immediate redirect if accessed via a legacy hex ObjectId (e.g. 6ac28ae63e8d70c69df97254)
+    if (id && HEX_ID_TO_SLUG[id]) {
+      navigate(`/${currentLang}/article/${HEX_ID_TO_SLUG[id]}`, { replace: true });
+      return;
+    }
+
     const fetchArticle = async () => {
       try {
         setLoading(true);
@@ -69,13 +93,18 @@ export default function Article() {
         );
         if (localFound) {
           setArticle(localFound);
+          // Try to load full catalogue in background for related articles
+          apiArticles.getPublished().then(pub => {
+            if (Array.isArray(pub) && pub.length > 0) setAllArticles(pub);
+          }).catch(() => {});
           return;
         }
 
         // 2. Check published articles list
         try {
           const published = await apiArticles.getPublished();
-          if (Array.isArray(published)) {
+          if (Array.isArray(published) && published.length > 0) {
+            setAllArticles(published);
             const foundInPublished = published.find(
               (a) =>
                 a.slug === id ||
@@ -144,6 +173,12 @@ export default function Article() {
     return article.category_ar || article.category || "";
   }, [article, isRTL]);
 
+  // Extract sections wisely for Table of Contents (Index)
+  const sections = useMemo(() => {
+    if (!article || !articleContent) return [];
+    return extractArticleSections(articleContent, article.steps, article.faqs, isRTL);
+  }, [article, articleContent, isRTL]);
+
   const arSlug = useMemo(() => {
     if (!article) return id;
     return article.slug_ar || article.slug || article.id;
@@ -156,71 +191,34 @@ export default function Article() {
 
   const currentSlug = isRTL ? arSlug : enSlug;
 
-  const renderContentWithLinks = (text) => {
-    if (!text) return null;
-    const tokenRegex = /(\[[^\]]+\]\([^\)]+\)|https?:\/\/[^\s]+)/g;
-    const parts = text.split(tokenRegex);
+  // Canonical SEO URL redirect: if accessed via raw hex ObjectId, redirect to canonical slug
+  useEffect(() => {
+    if (!article || !id) return;
+    const targetSlug = isRTL
+      ? (article.slug_ar || article.slug)
+      : (article.slug_en || article.slugEn || article.slug);
+    if (targetSlug && id !== targetSlug && /^[0-9a-fA-F]{24}$/.test(id)) {
+      navigate(`/${currentLang}/article/${targetSlug}`, { replace: true });
+    }
+  }, [article, id, isRTL, currentLang, navigate]);
 
-    return parts.map((part, index) => {
-      if (!part) return null;
-      const mdMatch = part.match(/^\[([^\]]+)\]\(([^\)]+)\)$/);
-      if (mdMatch) {
-        const linkText = mdMatch[1];
-        const linkUrl = mdMatch[2];
-        const isInternal = linkUrl.startsWith("/");
-        if (isInternal) {
-          // Dynamically adjust internal language route to match reader's current language
-          const localizedLinkUrl = linkUrl.replace(/^\/(?:ar|en)\//, `/${currentLang}/`);
-          return (
-            <Link
-              key={index}
-              to={localizedLinkUrl}
-              className="text-[#F15F22] hover:underline font-bold"
-            >
-              {linkText}
-            </Link>
-          );
-        }
-        return (
-          <a
-            key={index}
-            href={linkUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[#F15F22] hover:underline font-bold"
-          >
-            {linkText}
-          </a>
-        );
-      }
-      if (part.match(/^https?:\/\//)) {
-        return (
-          <a
-            key={index}
-            href={part}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[#F15F22] hover:underline font-semibold break-all"
-          >
-            {part}
-          </a>
-        );
-      }
-      return <span key={index}>{part}</span>;
-    });
-  };
 
-  const whatsappMessage = encodeURIComponent(
-    WHATSAPP_MESSAGES.default || (isRTL ? "مرحباً، أود الاستفسار بخصوص مستجدات الهجرة والإقامة في إسبانيا" : "Hello, I would like to inquire about immigration and residency in Spain")
-  );
-  const whatsappUrl = `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}?text=${whatsappMessage}`;
 
   const articleDesc = useMemo(() => {
+    if (!isRTL) {
+      if (article?.description_en || article?.descriptionEn) {
+        return article.description_en || article.descriptionEn;
+      }
+    } else {
+      if (article?.description_ar || article?.description) {
+        return article.description_ar || article.description;
+      }
+    }
     if (!articleContent) {
       return isRTL ? "خدمات الهجرة والإقامة في إسبانيا" : "Immigration and residency legal services in Spain";
     }
     return articleContent.substring(0, 160).replace(/\s+/g, " ").trim();
-  }, [articleContent, isRTL]);
+  }, [article, articleContent, isRTL]);
 
   const articleSchema = useMemo(() => {
     if (!article) return null;
@@ -402,7 +400,7 @@ export default function Article() {
               )}
             </div>
 
-            <h1 className={`text-xl sm:text-3xl lg:text-4xl font-black text-white leading-snug sm:leading-tight max-w-4xl drop-shadow-sm ${isRTL ? "font-cairo" : "font-heading"}`}>
+            <h1 className={`text-xl sm:text-3xl lg:text-4xl font-black text-white leading-normal sm:leading-[1.55] lg:leading-[1.6] max-w-4xl drop-shadow-sm ${isRTL ? "font-cairo" : "font-heading"}`}>
               {articleTitle}
             </h1>
           </motion.div>
@@ -410,87 +408,52 @@ export default function Article() {
       </div>
 
       {/* ─────────────────────────────────────────────────────────────
-          2. Featured Image (if present)
+          2. Content & Sticky Sidebar
          ───────────────────────────────────────────────────────────── */}
-      {article.image && (
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-20">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.99 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.4 }}
-            className="aspect-video max-h-[460px] w-full rounded-[5px] overflow-hidden shadow-md border border-[#032C48]/15 bg-white"
-          >
-            <img src={article.image} alt={articleTitle} className="w-full h-full object-cover" />
-          </motion.div>
-        </div>
-      )}
-
-      {/* ─────────────────────────────────────────────────────────────
-          3. Content & Sticky Sidebar
-         ───────────────────────────────────────────────────────────── */}
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-start">
           
-          {/* Main Article Body (8 cols) */}
+          {/* Main Article Body (8 cols) - Image is kept ONLY on this side */}
           <motion.article
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
-            className="lg:col-span-8 space-y-8"
+            className="lg:col-span-8 space-y-6"
           >
-            <div className="bg-white rounded-[5px] shadow-xs border border-[#032C48]/10 p-6 sm:p-9 lg:p-10">
-              <div className="text-sm sm:text-base lg:text-[17px] text-[#032C48]/90 leading-relaxed sm:leading-loose whitespace-pre-wrap font-normal space-y-4">
-                {renderContentWithLinks(articleContent)}
+            {/* Featured Image (Only on main article side, NOT above sidebar) */}
+            {article.image && (
+              <div className="w-full rounded-[6px] overflow-hidden shadow-xs border border-[#032C48]/10 bg-white aspect-video max-h-[460px]">
+                <img
+                  src={article.image}
+                  alt={articleTitle}
+                  className="w-full h-full object-cover"
+                />
               </div>
+            )}
 
-              {/* Steps Guide (if present) */}
-              {article.steps && article.steps.length > 0 && (
-                <div className="mt-10 pt-10 border-t border-[#032C48]/10 space-y-6">
-                  <h2 className="text-lg sm:text-xl font-bold text-[#032C48] pb-2 border-b-2 border-[#F15F22] inline-block">
-                    {isRTL ? "دليل الخطوات التوضيحي:" : "Step-by-Step Guide:"}
-                  </h2>
+            {/* Mobile-only Table of Contents (Shown at top of article on mobile, never at bottom) */}
+            {sections && sections.length >= 2 && (
+              <div className="lg:hidden">
+                <ArticleIndex sections={sections} isRTL={isRTL} isMobile={true} />
+              </div>
+            )}
 
-                  <div className="space-y-5">
-                    {article.steps.map((s, index) => (
-                      <div
-                        key={index}
-                        className="bg-[#EEF4F8] rounded-[5px] border border-[#032C48]/10 p-5 space-y-3"
-                      >
-                        <div className="flex items-center gap-3">
-                          <span className="w-7 h-7 rounded-[5px] bg-[#032C48] text-white flex items-center justify-center font-bold text-xs shrink-0">
-                            {s.step}
-                          </span>
-                          <h3 className="font-bold text-sm sm:text-base text-[#032C48]">
-                            {!isRTL ? (s.title_en || s.titleEn || s.title) : (s.title_ar || s.title)}
-                          </h3>
-                        </div>
-
-                        <p className="text-xs sm:text-sm text-[#032C48]/80 leading-relaxed">
-                          {!isRTL ? (s.description_en || s.descriptionEn || s.description) : (s.description_ar || s.description)}
-                        </p>
-
-                        {s.image && (
-                          <div className="rounded-[5px] overflow-hidden border border-[#032C48]/10 shadow-xs max-w-xl mx-auto bg-white p-2">
-                            <img
-                              src={s.image}
-                              alt={s.title}
-                              className="w-full h-auto object-contain max-h-[450px]"
-                              loading="lazy"
-                            />
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
+            <RichArticleBody
+              content={articleContent}
+              steps={article.steps}
+              faqs={article.faqs}
+              sections={sections}
+              category={articleCategory}
+              formattedDate={formattedDate}
+              currentLang={currentLang}
+              isRTL={isRTL}
+            />
 
             {/* Back to articles button */}
             <div className="pt-2 flex justify-start">
               <Link
-                to={`/${currentLang}/articles`}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-[#032C48] hover:bg-[#F15F22] text-white text-xs sm:text-sm font-bold rounded-[5px] shadow-sm transition-colors"
+                to={backToArticlesUrl}
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#032C48] hover:bg-[#F15F22] text-white text-xs sm:text-sm font-bold rounded-[5px] shadow-xs transition-colors"
               >
                 {isRTL ? <ArrowRight className="w-4 h-4" /> : <ArrowLeft className="w-4 h-4" />}
                 <span>{isRTL ? "العودة لجميع المقالات والأخبار" : "Back to All Articles"}</span>
@@ -499,71 +462,46 @@ export default function Article() {
           </motion.article>
 
           {/* Sticky Sidebar (4 cols) */}
-          <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-24 self-start">
-            
-            {/* Consultation Card */}
-            <div className="bg-[#032C48] text-white p-6 sm:p-7 rounded-[5px] shadow-xl relative overflow-hidden">
-              <div className="relative z-10 space-y-3.5">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-bold rounded-[5px] bg-[#F15F22] text-white tracking-wide">
-                  {isRTL ? "تقييم قانوني أولي" : "Free Assessment"}
-                </span>
-
-                <h3 className="text-lg font-bold text-white leading-snug">
-                  {isRTL ? "هل تود معرفة أثر هذه القوانين على ملفك؟" : "How do these regulations affect your case?"}
-                </h3>
-
-                <p className="text-xs text-white/80 leading-relaxed">
-                  {isRTL
-                    ? "تواصل مع محامينا المتخصصين في مدريد لمراجعة خيارات الإقامة الأكثر ملاءمة لظروفك."
-                    : "Consult with our Madrid-based immigration lawyers to verify your eligibility and requirements."}
-                </p>
-
-                <div className="pt-2 space-y-2.5">
-                  <Link
-                    to={`/${currentLang}/contact`}
-                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-xs sm:text-sm transition-colors rounded-[5px] shadow-md"
-                  >
-                    <span>{isRTL ? "احجز إستشارتك المجانية" : "Book Free Consultation"}</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </Link>
-
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 bg-white/10 hover:bg-white/15 text-white border border-white/20 backdrop-blur-xs font-bold text-xs transition-all rounded-[5px] shadow-xs active:scale-98"
-                  >
-                    <MessageCircle className="w-3.5 h-3.5 text-[#25D366]" />
-                    <span>{isRTL ? "محادثة عبر واتساب" : "Chat on WhatsApp"}</span>
-                  </a>
-                </div>
-              </div>
+          <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-24 self-start">
+            {/* 1. Article Index / Table of Contents (Desktop Sticky Sidebar only) */}
+            <div className="hidden lg:block">
+              <ArticleIndex sections={sections} isRTL={isRTL} isMobile={false} />
             </div>
 
-            {/* Madrid Office Card */}
-            <div className="bg-white p-5 sm:p-6 rounded-[5px] border border-[#032C48]/10 shadow-xs text-xs space-y-3">
+            {/* 2. Free Consultation Card (Minimal & Clean) */}
+            <ConsultationCard currentLang={currentLang} isRTL={isRTL} />
+
+            {/* 3. Madrid Headquarters Office Card */}
+            <div className="bg-[#F8FAFB] p-5 rounded-[6px] border border-[#032C48]/10 shadow-xs text-xs space-y-3">
               <div className="flex items-center gap-2 font-bold text-sm text-[#032C48] pb-2 border-b border-[#032C48]/10">
-                <MapPin className="w-4 h-4 text-[#F15F22]" />
-                <span>{isRTL ? "المقر القانوني في مدريد" : "Madrid Headquarters"}</span>
+                <MapPin className="w-4 h-4 text-[#032C48]/75" />
+                <span>{isRTL ? "مقرنا في مدريد" : "Madrid Headquarters"}</span>
               </div>
               <p className="text-[#032C48]/80 leading-relaxed font-medium">
                 {CONTACT.address}
               </p>
               <div className="flex items-center gap-2 text-[#032C48]/80">
-                <Clock className="w-3.5 h-3.5 text-[#F15F22] shrink-0" />
+                <Clock className="w-3.5 h-3.5 text-[#032C48]/60 shrink-0" />
                 <span>{isRTL ? CONTACT.workingHours : CONTACT.workingHoursEn}</span>
               </div>
               <div className="flex items-center gap-2 text-[#032C48]/80">
-                <Mail className="w-3.5 h-3.5 text-[#F15F22] shrink-0" />
-                <a href={`mailto:${CONTACT.email}`} className="hover:text-[#F15F22] transition-colors" dir="ltr">
+                <Mail className="w-3.5 h-3.5 text-[#032C48]/60 shrink-0" />
+                <a href={`mailto:${CONTACT.email}`} className="hover:text-[#032C48] font-medium transition-colors" dir="ltr">
                   {CONTACT.email}
                 </a>
               </div>
             </div>
-
           </aside>
 
         </div>
+
+        {/* 4. Related Articles at the Bottom */}
+        <RelatedArticles
+          currentArticle={article}
+          allArticles={allArticles}
+          currentLang={currentLang}
+          isRTL={isRTL}
+        />
       </div>
     </div>
   );

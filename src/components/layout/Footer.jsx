@@ -93,7 +93,7 @@ function Footer() {
 
   const quickLinks = [
     { label: t("nav.home", isRTL ? "الرئيسية" : "Home"), path: `/${currentLang}` },
-    { label: t("nav.news", isRTL ? "الأخبار والمستجدات" : "News"), path: `/${currentLang}/articles` },
+    { label: t("nav.news", isRTL ? "الأخبار والمقالات" : "News & Articles"), path: `/${currentLang}/articles` },
     { label: t("nav.contact", isRTL ? "تواصل معنا" : "Contact"), path: `/${currentLang}/contact` },
     { label: isRTL ? "سياسة الخصوصية" : "Privacy Policy", path: `/${currentLang}/privacy-policy`, rel: "nofollow" },
     { label: isRTL ? "سياسة الاسترجاع" : "Refund Policy", path: `/${currentLang}/refund-policy`, rel: "nofollow" },
@@ -360,9 +360,6 @@ function Footer() {
           </div>
 
           <div className="flex items-center flex-wrap justify-center md:justify-end gap-3 sm:gap-6 font-medium">
-            <span className="text-[#032C48]/80">
-              {isRTL ? "مدريد • إسبانيا" : "Madrid • Spain"}
-            </span>
             <Link
               to={`/${currentLang}/privacy-policy`}
               rel="nofollow"

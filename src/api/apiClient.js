@@ -276,31 +276,79 @@ export const auth = {
 
 
 
+const HEX_ID_TO_SLUG = {
+  "6ac28ae63e8d70c69df97254": "autonomo-freelancer-spain-digital-nomad-guide-2026",
+  "6ac28ae63e8d70c69df97255": "best-spanish-cities-digital-nomads-cost-comparison-2026",
+  "6ac28948ad08530681f194c7": "digital-nomad-spain-consulate-vs-uge-application-2026",
+  "6ac28948ad08530681f194c6": "beckham-law-digital-nomad-spain-taxes-2026",
+  "6ac28948ad08530681f194c5": "digital-nomad-visa-spain-requirements-2026",
+  "6a1b1c70b69ae6561c054fd4": "regularizacion-menores-formulario-ex25-espana-2026",
+  "6a1b1b473b576e9395a31279": "admision-a-tramite-numero-seguridad-social-regularizacion-2026",
+  "6a1b1b473b576e9395a31278": "plan-choque-agilizar-nacionalidad-espanola-2026",
+  "6a1b1b473b576e9395a31277": "semana-primera-ley-regularizacion-inmigrantes-espana-2026",
+  "6a1b1b473b576e9395a31276": "voluntariado-espana-union-europea-cuerpo-solidaridad",
+  "6a1b1b473b576e9395a31275": "lista-asociaciones-informe-vulnerabilidad-espana-2026",
+};
+
+const normalizeArticlesData = (items) => {
+  if (!Array.isArray(items)) return items;
+  return items.map((art) => {
+    const slug = art.slug || HEX_ID_TO_SLUG[art.id] || HEX_ID_TO_SLUG[art._id];
+    if (slug) {
+      return {
+        ...art,
+        slug: slug,
+        slug_ar: art.slug_ar || slug,
+        slug_en: art.slug_en || slug,
+      };
+    }
+    return art;
+  });
+};
+
 // Helper to fetch the static articles JSON file
 const getArticlesJson = async () => {
-  const localUrl = API_URL ? `${API_URL.replace('/api', '')}/uploads/articles.json` : '/uploads/articles.json';
-  
-  // Prefer fresh local bundled JSON first
+  const localBackendUrl = API_URL ? `${API_URL.replace('/api', '')}/uploads/articles.json` : null;
+
+  // 1. Try local backend server if active
+  if (localBackendUrl) {
+    try {
+      const response = await fetch(`${localBackendUrl}?t=${Date.now()}`);
+      if (response.ok) {
+        const data = await response.json();
+        if (Array.isArray(data) && data.length > 0) {
+          return normalizeArticlesData(data);
+        }
+      }
+    } catch {
+      // Backend not running, proceed to bundled static files
+    }
+  }
+
+  // 2. Try Vite public bundle (/uploads/articles.json)
   try {
-    const urlWithCacheBuster = `${localUrl}?t=${Date.now()}`;
-    const response = await fetch(urlWithCacheBuster);
+    const response = await fetch(`/uploads/articles.json?t=${Date.now()}`);
     if (response.ok) {
       const data = await response.json();
       if (Array.isArray(data) && data.length > 0) {
-        return data;
+        return normalizeArticlesData(data);
       }
     }
-  } catch (err) {
-    console.warn('Local articles fetch failed, trying CDN:', err);
+  } catch {
+    // Proceed to CDN
   }
 
-  const jsonUrl = import.meta.env.VITE_ARTICLES_JSON_URL || localUrl;
-  const urlWithCacheBuster = `${jsonUrl}?t=${Date.now()}`;
-  const response = await fetch(urlWithCacheBuster);
-  if (!response.ok) {
-    throw new Error(`Failed to fetch articles JSON: ${response.statusText}`);
+  // 3. Try Cloudinary CDN
+  const jsonUrl = import.meta.env.VITE_ARTICLES_JSON_URL;
+  if (jsonUrl) {
+    const response = await fetch(`${jsonUrl}?t=${Date.now()}`);
+    if (response.ok) {
+      const data = await response.json();
+      return normalizeArticlesData(data);
+    }
   }
-  return response.json();
+
+  return [];
 };
 
 // Helper to fetch the static testimonials JSON file

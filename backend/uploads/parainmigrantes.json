@@ -7,6 +7,23 @@
   },
   "articles": [
     {
+      "id": "https://www.parainmigrantes.info/?p=351302",
+      "titleOriginal": "¿Expedirán mi Tarjeta de Residencia por Regularización si le quedan menos de 6 meses de vigencia a mi permiso?",
+      "descriptionOriginal": "Hablamos sobre una de las dudas más frecuentes los últimos días: sobre si expedirán o no la Tarjeta Física, (más conocida como TIE) por Regularización cuando le queden menos de 6 meses de vigencia al...",
+      "content": "Hablamos sobre una de las dudas más frecuentes los últimos días: sobre si expedirán o no la Tarjeta Física, (más conocida como TIE) por Regularización cuando le queden menos de 6 meses de vigencia al permiso.",
+      "link": "https://www.parainmigrantes.info/renovar-la-residencia-de-regularizacion/",
+      "pubDate": "Wed, 07 Oct 2026 06:10:00 +0000",
+      "image": "https://www.parainmigrantes.info/wp-content/uploads/2026/10/p9c12nc-gfa.jpg",
+      "source": "parainmigrantes.info",
+      "author": "Estefanía Parainmigrantes",
+      "title": "هل سيصدرون بطاقة الإقامة الخاصة بي للتسوية إذا كان تصريحي متبقيًا لمدة تقل عن 6 أشهر؟",
+      "titleEs": "¿Expedirán mi Tarjeta de Residencia por Regularización si le quedan menos de 6 meses de vigencia a mi permiso?",
+      "titleEn": "Will they issue my Residence Card for Regularization if my permit has less than 6 months remaining?",
+      "description": "تحدثنا عن واحدة من أكثر الشكوك شيوعًا في الأيام الأخيرة: ما إذا كانوا سيصدرون البطاقة الفعلية (المعروفة باسم TIE) للتسوية أم لا عندما تكون صلاحيتها أقل من 6 أشهر...",
+      "descriptionEs": "Hablamos sobre una de las dudas más frecuentes los últimos días: sobre si expedirán o no la Tarjeta Física, (más conocida como TIE) por Regularización cuando le queden menos de 6 meses de vigencia al...",
+      "descriptionEn": "We talked about one of the most frequent doubts in recent days: whether or not they will issue the Physical Card, (better known as TIE) for Regularization when it has less than 6 months of validity left..."
+    },
+    {
       "id": "https://www.parainmigrantes.info/?p=23705",
       "titleOriginal": "¡Última hora! Pedro Sanchez anuncia un adelanto electoral. Te cuento como te afecta.",
       "descriptionOriginal": "Adelanto electoral para el 29 de noviembre. Te explico como puede afectar este adelanto a tus trámites.",
@@ -39,23 +56,6 @@
       "description": "هذه هي الطريقة التي يتم بها حل ملفات الهجرة المقدمة إلى مكتب الهجرة بمدريد في 1 أكتوبر 2026.",
       "descriptionEs": "Así van resolviendo los Expedientes de Extranjería presentados en la Oficina de Extranjería de Madrid a fecha 1 de Octubre de 2026.",
       "descriptionEn": "This is how the Immigration Files submitted to the Madrid Immigration Office on October 1, 2026 are being resolved."
-    },
-    {
-      "id": "https://www.parainmigrantes.info/?p=351302",
-      "titleOriginal": "Modificar o Prorrogar tu Regularización",
-      "descriptionOriginal": "Te explicamos cuándo deberás de modificar y cuándo deberás de prorrogar tu Residencia concedida por Regularización dependiendo del caso en el que te encuentres.",
-      "content": "Te explicamos cuándo deberás de modificar y cuándo deberás de prorrogar tu Residencia concedida por Regularización dependiendo del caso en el que te encuentres.",
-      "link": "https://www.parainmigrantes.info/renovar-la-residencia-de-regularizacion/",
-      "pubDate": "Fri, 02 Oct 2026 06:10:00 +0000",
-      "image": "https://www.parainmigrantes.info/wp-content/uploads/2026/10/p9c12nc-gfa.jpg",
-      "source": "parainmigrantes.info",
-      "author": "Estefanía Parainmigrantes",
-      "title": "تعديل أو توسيع التنظيم الخاص بك",
-      "titleEs": "Modificar o Prorrogar tu Regularización",
-      "titleEn": "Modify or Extend your Regularization",
-      "description": "نوضح لك متى يجب عليك التعديل ومتى يجب عليك تمديد إقامتك الممنوحة عن طريق التنظيم اعتمادًا على الحالة التي تجد نفسك فيها.",
-      "descriptionEs": "Te explicamos cuándo deberás de modificar y cuándo deberás de prorrogar tu Residencia concedida por Regularización dependiendo del caso en el que te encuentres.",
-      "descriptionEn": "We explain when you should modify and when you should extend your Residence granted by Regularization depending on the case in which you find yourself."
     },
     {
       "id": "https://www.parainmigrantes.info/?p=334927",
@@ -347,5 +347,5 @@
       "descriptionEn": "I'll tell you how you can get a 3-year residency to do your doctorate in Spain."
     }
   ],
-  "cachedAt": "2026-10-06T19:48:50.100Z"
+  "cachedAt": "2026-10-07T12:20:37.337Z"
 }

@@ -158,7 +158,7 @@ export default function ArticlesList() {
       };
     }
     return {
-      label: isRTL ? "فريق كروس وورلد" : "CrossWorld",
+      label: "CrossWorld",
       bg: "bg-[#032C48] text-white",
     };
   };
@@ -173,18 +173,54 @@ export default function ArticlesList() {
     return article.title_ar || article.title || "";
   };
 
-  const getArticleContent = (article) => {
+  const getArticleDescription = (article, maxLength = 160) => {
     if (!article) return "";
     let raw = "";
     if (!isRTL) {
-      raw = article.content_en || article.descriptionEn || article.description || article.content || "";
+      raw =
+        article.description_en ||
+        article.descriptionEn ||
+        article.description ||
+        article.content_en ||
+        article.content ||
+        "";
     } else if (isParaArticle(article)) {
       raw = article.description || article.content || "";
     } else {
-      raw = article.content_ar || article.content || article.description || "";
+      raw =
+        article.description_ar ||
+        article.description ||
+        article.content_ar ||
+        article.content ||
+        "";
     }
-    return raw.replace(/<[^>]*>?/gm, "").trim();
+
+    if (!raw) return "";
+
+    // Comprehensive markdown and HTML tag cleanup
+    let cleaned = raw
+      .replace(/<[^>]*>?/gm, " ")
+      .replace(/^#{1,6}\s+[^\n]+/gm, " ")
+      .replace(/^\|[^\n]+\|$/gm, " ")
+      .replace(/\*\*([^*]+)\*\*/g, "$1")
+      .replace(/\*([^*]+)\*/g, "$1")
+      .replace(/__([^_]+)__/g, "$1")
+      .replace(/_([^_]+)_/g, "$1")
+      .replace(/\[([^\]]+)\]\([^\)]+\)/g, "$1")
+      .replace(/https?:\/\/[^\s]+/g, "")
+      .replace(/^[•\-\*]\s+/gm, "")
+      .replace(/^\d+\.\s+/gm, "")
+      .replace(/\s+/g, " ")
+      .trim();
+
+    if (cleaned.length <= maxLength) return cleaned;
+
+    const truncated = cleaned.substring(0, maxLength);
+    const lastSpace = truncated.lastIndexOf(" ");
+    return (lastSpace > maxLength * 0.75 ? truncated.substring(0, lastSpace) : truncated) + "…";
   };
+
+  const getArticleContent = (article) => getArticleDescription(article, 160);
 
   const getArticleSlug = (article) => {
     if (!article) return "";
@@ -290,15 +326,15 @@ export default function ArticlesList() {
       {/* ─────────────────────────────────────────────────────────────
           1. Hero Section (Photographic Asymmetric Brand Style)
          ───────────────────────────────────────────────────────────── */}
-      <section className="relative pt-20 sm:pt-22 lg:pt-24 pb-6 sm:pb-7 lg:pb-8 min-h-[210px] sm:min-h-[230px] lg:min-h-[250px] flex items-end overflow-hidden">
+      <section className="relative pt-24 sm:pt-28 lg:pt-32 pb-8 sm:pb-10 lg:pb-12 min-h-[270px] sm:min-h-[300px] lg:min-h-[330px] flex items-end overflow-hidden">
         {/* Authentic Spanish Architecture / Press Photographic Background */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
           <img
-            src="/images/headerhome.jpg"
+            src="/images/articles-hero.jpg"
             alt=""
-            className="w-full h-[calc(100%+15px)] -translate-y-[5px] object-cover object-[center_42%] transition-transform duration-200"
+            className="w-full h-full object-cover object-[center_35%] transition-transform duration-300"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/50 to-black/35" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/50 to-black/30" />
           <div className="absolute inset-0 rtl:bg-gradient-to-l rtl:from-black/85 rtl:via-black/55 rtl:to-transparent ltr:bg-gradient-to-r ltr:from-black/85 ltr:via-black/55 ltr:to-transparent" />
         </div>
 
@@ -323,15 +359,7 @@ export default function ArticlesList() {
                 isRTL ? "font-cairo" : "font-roboto"
               }`}
             >
-              {isRTL ? (
-                <>
-                  أخبار <span className="text-[#F15F22]">و</span>مستجدات
-                </>
-              ) : (
-                <>
-                  News <span className="text-[#F15F22]">&</span> Updates
-                </>
-              )}
+              {isRTL ? "أخبار ومستجدات" : "News & Updates"}
             </h1>
 
             {/* Subtitle */}
@@ -513,7 +541,7 @@ export default function ArticlesList() {
 
                                 {/* Snippet */}
                                 <p className="text-xs sm:text-[13px] text-[#032C48]/75 leading-relaxed line-clamp-3">
-                                  {getArticleContent(article).substring(0, 130) + "…"}
+                                  {getArticleDescription(article, 140)}
                                 </p>
                               </div>
 
@@ -592,7 +620,7 @@ export default function ArticlesList() {
                                   {getArticleTitle(article)}
                                 </h3>
                                 <p className="text-xs sm:text-sm text-[#032C48]/75 leading-relaxed line-clamp-2 sm:line-clamp-3">
-                                  {getArticleContent(article).substring(0, 180) + "…"}
+                                  {getArticleDescription(article, 190)}
                                 </p>
                               </div>
 
@@ -688,7 +716,7 @@ export default function ArticlesList() {
 
               <div className="relative z-10 space-y-3.5">
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-bold rounded-[5px] bg-[#F15F22] text-white tracking-wide">
-                  {isRTL ? "إستشارة قانونية مجانية" : "Free Assessment"}
+                  {isRTL ? "استشارة مجانية" : "Free Consultation"}
                 </span>
 
                 <h3 className="text-lg sm:text-xl font-bold text-white leading-snug">
@@ -699,8 +727,8 @@ export default function ArticlesList() {
 
                 <p className="text-xs sm:text-sm text-white/80 leading-relaxed font-normal">
                   {isRTL
-                    ? "فريقنا القانوني المعتمد في مدريد يراجع وضعك القانوني أو التأشيرة المناسبة لظروفك ويزودك بخطة عمل دقيقة."
-                    : "Our certified legal team in Madrid reviews your situation and advises on the exact pathway best suited for your profile."}
+                    ? "فريقنا في مدريد يراجع وضعك القانوني أو التأشيرة المناسبة لظروفك ويزودك بخطة عمل دقيقة."
+                    : "Our team in Madrid reviews your situation and advises on the exact pathway best suited for your profile."}
                 </p>
 
                 <div className="pt-2 space-y-2.5">

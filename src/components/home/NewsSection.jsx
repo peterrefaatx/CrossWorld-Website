@@ -104,7 +104,7 @@ function NewsSection() {
     if (isHero) return isRTL ? "أحدث الأخبار" : "Latest News";
     if (isParaArticle(article)) return !isRTL ? "Para Inmigrantes" : "بارا إنميغرانتس";
     if (isRssArticle(article)) return !isRTL ? "Spain in Arabic" : "إسبانيا بالعربي";
-    return isRTL ? "فريق كروس وورلد" : "CrossWorld";
+    return "CrossWorld";
   };
 
   const getArticleImage = (article) => {
@@ -143,11 +143,45 @@ function NewsSection() {
 
   const getArticleContent = (article, limit = 130) => {
     if (!article) return "";
-    let text = article.content_ar || article.description || article.content || "";
+    let text = "";
     if (!isRTL) {
-      text = article.content_en || article.descriptionEn || article.description || article.content || "";
+      text =
+        article.description_en ||
+        article.descriptionEn ||
+        article.description ||
+        article.content_en ||
+        article.content ||
+        "";
+    } else {
+      text =
+        article.description_ar ||
+        article.description ||
+        article.content_ar ||
+        article.content ||
+        "";
     }
-    return text.replace(/<[^>]*>?/gm, "").substring(0, limit) + "…";
+
+    if (!text) return "";
+
+    let cleaned = text
+      .replace(/<[^>]*>?/gm, " ")
+      .replace(/^#{1,6}\s+[^\n]+/gm, " ")
+      .replace(/^\|[^\n]+\|$/gm, " ")
+      .replace(/\*\*([^*]+)\*\*/g, "$1")
+      .replace(/\*([^*]+)\*/g, "$1")
+      .replace(/__([^_]+)__/g, "$1")
+      .replace(/_([^_]+)_/g, "$1")
+      .replace(/\[([^\]]+)\]\([^\)]+\)/g, "$1")
+      .replace(/https?:\/\/[^\s]+/g, "")
+      .replace(/^[•\-\*]\s+/gm, "")
+      .replace(/^\d+\.\s+/gm, "")
+      .replace(/\s+/g, " ")
+      .trim();
+
+    if (cleaned.length <= limit) return cleaned;
+    const truncated = cleaned.substring(0, limit);
+    const lastSpace = truncated.lastIndexOf(" ");
+    return (lastSpace > limit * 0.75 ? truncated.substring(0, lastSpace) : truncated) + "…";
   };
 
   return (

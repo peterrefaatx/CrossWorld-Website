@@ -1,0 +1,623 @@
+import { useState, useMemo } from 'react';
+import { Link } from 'react-router-dom';
+import {
+  Clock,
+  Calendar,
+  Share2,
+  Check,
+  ExternalLink,
+  Lightbulb,
+  AlertCircle
+} from 'lucide-react';
+
+/**
+ * Enhanced, minimal article body component.
+ * Parses headings, bullet lists, numbered steps, links, callout alerts, and FAQs
+ * while maintaining an ultra-clean, minimal editorial reading experience.
+ */
+export default function RichArticleBody({
+  content = '',
+  steps = [],
+  faqs = [],
+  sections = [],
+  category = '',
+  formattedDate = '',
+  currentLang = 'ar',
+  isRTL = true,
+}) {
+  const [copied, setCopied] = useState(false);
+
+  // Calculate estimated reading time (~180 words/min)
+  const readTimeMinutes = useMemo(() => {
+    if (!content) return 3;
+    const words = content.trim().split(/\s+/).length;
+    return Math.max(2, Math.ceil(words / 180));
+  }, [content]);
+
+  const handleCopyLink = () => {
+    navigator.clipboard.writeText(window.location.href);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  // Helper to parse markdown links and bare URLs inside text strings
+  const renderFormattedText = (text) => {
+    if (!text) return null;
+
+    // Pattern matches: [linkText](url), https://..., and **boldText**
+    const tokenRegex = /(\[[^\]]+\]\([^\)]+\)|https?:\/\/[^\s]+|\*\*[^*]+\*\*)/g;
+    const parts = text.split(tokenRegex);
+
+    return parts.map((part, index) => {
+      if (!part) return null;
+
+      // Bold **text**
+      const boldMatch = part.match(/^\*\*([^*]+)\*\*$/);
+      if (boldMatch) {
+        return (
+          <strong key={index} className="font-bold text-[#032C48]">
+            {boldMatch[1]}
+          </strong>
+        );
+      }
+
+      // Markdown [text](url)
+      const mdMatch = part.match(/^\[([^\]]+)\]\(([^\)]+)\)$/);
+      if (mdMatch) {
+        const linkText = mdMatch[1];
+        const linkUrl = mdMatch[2];
+        const isInternal = linkUrl.startsWith('/');
+
+        if (isInternal) {
+          const localizedUrl = linkUrl.replace(/^\/(?:ar|en)\//, `/${currentLang}/`);
+          return (
+            <Link
+              key={index}
+              to={localizedUrl}
+              className="text-[#F15F22] hover:text-[#d94f18] underline underline-offset-3 decoration-[#F15F22]/40 hover:decoration-[#F15F22] font-semibold transition-colors"
+            >
+              {linkText}
+            </Link>
+          );
+        }
+
+        return (
+          <a
+            key={index}
+            href={linkUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-baseline gap-1 text-[#F15F22] hover:text-[#d94f18] underline underline-offset-3 decoration-[#F15F22]/40 hover:decoration-[#F15F22] font-semibold transition-colors"
+          >
+            <span>{linkText}</span>
+            <ExternalLink className="w-3 h-3 opacity-70 self-center" />
+          </a>
+        );
+      }
+
+      // Raw URL
+      if (part.match(/^https?:\/\//)) {
+        return (
+          <a
+            key={index}
+            href={part}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-baseline gap-1 text-[#F15F22] hover:text-[#d94f18] underline underline-offset-3 font-medium break-all transition-colors"
+          >
+            <span>{part}</span>
+            <ExternalLink className="w-3 h-3 opacity-70 self-center" />
+          </a>
+        );
+      }
+
+      return <span key={index}>{part}</span>;
+    });
+  };
+
+  // Break content into parsed structured elements
+  const parsedElements = useMemo(() => {
+    if (!content) return [];
+
+    const lines = content.split('\n');
+    const elements = [];
+    let currentList = null; // { type: 'bullet' | 'number', items: [] }
+
+    const flushList = () => {
+      if (currentList) {
+        elements.push({ ...currentList });
+        currentList = null;
+      }
+    };
+
+    // Map raw lines to section IDs if they exist
+    const sectionMap = new Map();
+    sections.forEach((sec) => {
+      if (sec.raw) {
+        sectionMap.set(sec.raw.trim(), sec);
+      }
+      if (sec.title) {
+        sectionMap.set(sec.title.trim(), sec);
+      }
+    });
+
+    for (let i = 0; i < lines.length; i++) {
+      const rawLine = lines[i];
+      const line = rawLine.trim();
+
+      // Empty line
+      if (!line) {
+        flushList();
+        continue;
+      }
+
+      // Divider line
+      if (line === '---' || line === '***') {
+        flushList();
+        elements.push({ type: 'divider' });
+        continue;
+      }
+
+      // Check if this line corresponds to a Table of Contents section
+      const matchedSec =
+        sectionMap.get(line) ||
+        sectionMap.get(line.replace(/[:：?؟]+$/, '').trim()) ||
+        sections.find(
+          (s) =>
+            s.raw === line ||
+            line.includes(s.title) ||
+            line.replace(/^#{2,3}\s+/, '').replace(/[:：]+$/, '').trim() === s.title
+        );
+
+      if (matchedSec && (line.startsWith('#') || line.endsWith(':') || line.endsWith('?') || line.endsWith('؟') || /^\d+\.\s+/.test(line))) {
+        flushList();
+        elements.push({
+          type: 'heading',
+          id: matchedSec.id,
+          level: matchedSec.level || 2,
+          text: matchedSec.fullTitle || matchedSec.title || line,
+        });
+        continue;
+      }
+
+      // Markdown heading not in section index
+      const mdHeadingMatch = line.match(/^(#{2,3})\s+(.+)$/);
+      if (mdHeadingMatch) {
+        flushList();
+        elements.push({
+          type: 'heading',
+          level: mdHeadingMatch[1].length === 2 ? 2 : 3,
+          text: mdHeadingMatch[2],
+        });
+        continue;
+      }
+
+      // Markdown Table: lines containing '|' followed by a delimiter row
+      if (line.includes('|')) {
+        const nextLine = (i + 1 < lines.length) ? lines[i + 1].trim() : '';
+        const isDelimiter = /^\|?(\s*:?-+:?\s*\|)+\s*:?-+:?\s*\|?$/.test(nextLine);
+
+        if (isDelimiter) {
+          flushList();
+
+          const stripTableEmojis = (str) =>
+            str.replace(/[\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{FE00}-\u{FE0F}]/gu, '').trim();
+
+          const splitRow = (row) => {
+            const cells = row.split('|').map((c) => stripTableEmojis(c.trim()));
+            if (cells.length > 0 && cells[0] === '') cells.shift();
+            if (cells.length > 0 && cells[cells.length - 1] === '') cells.pop();
+            return cells;
+          };
+
+          const headerCells = splitRow(line);
+          const delimiterCells = splitRow(nextLine);
+          const alignments = delimiterCells.map((c) => {
+            const hasLeft = c.startsWith(':');
+            const hasRight = c.endsWith(':');
+            if (hasLeft && hasRight) return 'center';
+            if (hasRight) return 'right';
+            if (hasLeft) return 'left';
+            return isRTL ? 'right' : 'left';
+          });
+
+          i++; // Skip delimiter row
+
+          const rows = [];
+          while (i + 1 < lines.length) {
+            const rowLine = lines[i + 1].trim();
+            if (!rowLine || !rowLine.includes('|')) break;
+            if (rowLine.startsWith('#') || rowLine === '---' || rowLine === '***') break;
+
+            i++;
+            rows.push(splitRow(rowLine));
+          }
+
+          elements.push({
+            type: 'table',
+            headers: headerCells,
+            rows,
+            alignments,
+          });
+          continue;
+        }
+      }
+
+      // Callout / Note / Tip (lines with 💡, ملاحظة مهمة, نقطة مهمة, Important Note, etc.)
+      const isCallout =
+        /^(?:💡|ملاحظة مهمة|نقطة مهمة|تنبيه هام|تنويه|ملحوظة|Important Note|Note:|Tip:|Warning:)/i.test(line);
+      if (isCallout) {
+        flushList();
+        elements.push({
+          type: 'callout',
+          text: line,
+        });
+        continue;
+      }
+
+      // Bullet List Item (starts with • or - or *)
+      if (line.startsWith('•') || line.startsWith('- ') || line.startsWith('* ')) {
+        const itemText = line.replace(/^[•\-\*]\s*/, '').trim();
+        if (!currentList || currentList.type !== 'bullet') {
+          flushList();
+          currentList = { type: 'bullet', items: [] };
+        }
+        currentList.items.push(itemText);
+        continue;
+      }
+
+      // Numbered List Item (starts with "1. ", "2. ", etc.)
+      const numMatch = line.match(/^(\d+)\.\s+(.+)$/);
+      if (numMatch) {
+        const itemText = numMatch[2].trim();
+        if (!currentList || currentList.type !== 'number') {
+          flushList();
+          currentList = { type: 'number', items: [] };
+        }
+        currentList.items.push({ num: numMatch[1], text: itemText });
+        continue;
+      }
+
+      // Q&A pair line (س: / ج: or Q: / A:)
+      const qaMatch = line.match(/^(?:س|Q):\s*(.+)$/i);
+      if (qaMatch) {
+        flushList();
+        // Look ahead for answer
+        let answerText = '';
+        if (i + 1 < lines.length && /^(?:ج|A):\s*/i.test(lines[i + 1].trim())) {
+          answerText = lines[i + 1].trim().replace(/^(?:ج|A):\s*/i, '');
+          i++; // skip next line
+        }
+        elements.push({
+          type: 'qa',
+          question: qaMatch[1].trim(),
+          answer: answerText,
+        });
+        continue;
+      }
+
+      // Regular paragraph
+      flushList();
+      elements.push({
+        type: 'paragraph',
+        text: line,
+      });
+    }
+
+    flushList();
+    return elements;
+  }, [content, sections]);
+
+  // Detect if the content itself already contains an FAQ section
+  const hasInTextFaq = useMemo(() => {
+    if (!content) return false;
+    return (
+      /(?:الأسئلة الشائعة|الأسئلة المتكررة|Frequently Asked Questions|FAQ)/i.test(content) ||
+      /(?:س|Q):\s*[^\n]+/i.test(content)
+    );
+  }, [content]);
+
+  return (
+    <div className="bg-white rounded-[6px] border border-[#032C48]/10 shadow-xs p-6 sm:p-9 lg:p-10 space-y-8">
+      {/* ─────────────────────────────────────────────────────────────
+          1. Editorial Meta Bar (Reading time, Date, Share)
+         ───────────────────────────────────────────────────────────── */}
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-[#032C48]/10 text-xs text-[#032C48]/70">
+        <div className="flex items-center gap-4">
+          <span className="inline-flex items-center gap-1.5 font-medium">
+            <Clock className="w-3.5 h-3.5 text-[#F15F22]" />
+            <span>
+              {readTimeMinutes} {isRTL ? "دقائق قراءة" : "min read"}
+            </span>
+          </span>
+
+          {formattedDate && (
+            <span className="inline-flex items-center gap-1.5 font-medium">
+              <Calendar className="w-3.5 h-3.5 text-[#032C48]/50" />
+              <span>{formattedDate}</span>
+            </span>
+          )}
+        </div>
+
+        {/* Share / Copy Link Button */}
+        <button
+          type="button"
+          onClick={handleCopyLink}
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[5px] bg-[#032C48]/5 hover:bg-[#032C48]/10 text-[#032C48] font-semibold transition-colors"
+          title={isRTL ? "نسخ رابط المقال" : "Copy article link"}
+        >
+          {copied ? (
+            <>
+              <Check className="w-3.5 h-3.5 text-emerald-600" />
+              <span className="text-emerald-700">{isRTL ? "تم النسخ" : "Copied"}</span>
+            </>
+          ) : (
+            <>
+              <Share2 className="w-3.5 h-3.5 text-[#F15F22]" />
+              <span>{isRTL ? "مشاركة" : "Share"}</span>
+            </>
+          )}
+        </button>
+      </div>
+
+      {/* ─────────────────────────────────────────────────────────────
+          2. Rendered Body Content (Minimal & Clean Typography)
+         ───────────────────────────────────────────────────────────── */}
+      <div className="text-[15px] sm:text-[16px] lg:text-[17px] text-[#032C48]/90 leading-[1.85] sm:leading-[1.9] space-y-5 font-normal">
+        {parsedElements.map((el, index) => {
+          // A. Headings
+          if (el.type === 'heading') {
+            const isH2 = el.level === 2;
+            return (
+              <div
+                key={index}
+                id={el.id}
+                className={`scroll-mt-28 ${isH2 ? 'pt-6 pb-2' : 'pt-4 pb-1'}`}
+              >
+                <div className="flex items-center gap-2.5">
+                  <span className="w-1.5 h-5 bg-[#F15F22] rounded-full shrink-0" />
+                  {isH2 ? (
+                    <h2 className="text-lg sm:text-xl lg:text-[22px] font-bold text-[#032C48] leading-normal sm:leading-relaxed tracking-tight">
+                      {el.text}
+                    </h2>
+                  ) : (
+                    <h3 className="text-base sm:text-lg font-bold text-[#032C48] leading-normal sm:leading-relaxed">
+                      {el.text}
+                    </h3>
+                  )}
+                </div>
+              </div>
+            );
+          }
+
+          // B. Dividers
+          if (el.type === 'divider') {
+            return (
+              <hr
+                key={index}
+                className="border-t border-[#032C48]/10 my-6"
+              />
+            );
+          }
+
+          // Real Responsive Table
+          if (el.type === 'table') {
+            return (
+              <div
+                key={index}
+                className="my-6 rounded-[6px] border border-[#032C48]/15 bg-white shadow-xs overflow-hidden"
+              >
+                <div className="overflow-x-auto w-full">
+                  <table className="w-full border-collapse text-xs sm:text-sm text-start">
+                    <thead>
+                      <tr className="bg-[#032C48] text-white border-b border-[#032C48]/20">
+                        {el.headers.map((h, hIdx) => (
+                          <th
+                            key={hIdx}
+                            className="py-3.5 px-4 font-bold tracking-tight text-start whitespace-nowrap"
+                            style={{ textAlign: el.alignments?.[hIdx] || (isRTL ? 'right' : 'left') }}
+                          >
+                            {renderFormattedText(h)}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#032C48]/10">
+                      {el.rows.map((row, rIdx) => (
+                        <tr
+                          key={rIdx}
+                          className={`transition-colors ${
+                            rIdx % 2 === 0 ? 'bg-white' : 'bg-[#F8FAFB]'
+                          } hover:bg-[#F15F22]/5`}
+                        >
+                          {row.map((cell, cIdx) => (
+                            <td
+                              key={cIdx}
+                              className="py-3 px-4 text-[#032C48]/85 leading-relaxed font-normal align-middle"
+                              style={{ textAlign: el.alignments?.[cIdx] || (isRTL ? 'right' : 'left') }}
+                            >
+                              {renderFormattedText(cell)}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <div className="sm:hidden px-3 py-1.5 bg-[#F8FAFB] border-t border-[#032C48]/10 text-[10px] text-[#032C48]/50 flex items-center justify-end gap-1">
+                  <span>{isRTL ? "اسحب أفقياً لعرض باقي الجدول ←" : "Swipe horizontally to view full table →"}</span>
+                </div>
+              </div>
+            );
+          }
+
+          // C. Bullet Lists
+          if (el.type === 'bullet') {
+            return (
+              <ul key={index} className="space-y-2.5 my-3.5 ps-1 sm:ps-2">
+                {el.items.map((item, itemIdx) => (
+                  <li key={itemIdx} className="flex items-start gap-3">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#F15F22] mt-2.5 shrink-0" />
+                    <span className="leading-relaxed flex-1">
+                      {renderFormattedText(item)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            );
+          }
+
+          // D. Numbered Lists
+          if (el.type === 'number') {
+            return (
+              <ol key={index} className="space-y-3 my-3.5 ps-1 sm:ps-2">
+                {el.items.map((item, itemIdx) => (
+                  <li key={itemIdx} className="flex items-start gap-3">
+                    <span className="w-5 h-5 rounded-[4px] bg-[#032C48]/10 text-[#032C48] text-[11px] font-bold flex items-center justify-center shrink-0 mt-1 tabular-nums">
+                      {item.num}
+                    </span>
+                    <span className="leading-relaxed flex-1">
+                      {renderFormattedText(item.text)}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            );
+          }
+
+          // E. Callouts / Notes
+          if (el.type === 'callout') {
+            return (
+              <div
+                key={index}
+                className="bg-[#FFF9F5] border-s-3 border-[#F15F22] p-4.5 rounded-[5px] my-5 space-y-1 shadow-2xs"
+              >
+                <div className="flex items-center gap-2 text-xs font-bold text-[#F15F22]">
+                  <Lightbulb className="w-4 h-4 shrink-0" />
+                  <span>{isRTL ? "ملاحظة هامة" : "Important Note"}</span>
+                </div>
+                <div className="text-xs sm:text-sm text-[#032C48]/85 leading-relaxed">
+                  {renderFormattedText(el.text.replace(/^(?:💡|ملاحظة مهمة|نقطة مهمة|تنبيه هام|تنويه|ملحوظة|Important Note|Note:|Tip:|Warning:)[:\s]*/i, ''))}
+                </div>
+              </div>
+            );
+          }
+
+          // F. Q&A pairs in text (Kept directly on body, no cards)
+          if (el.type === 'qa') {
+            return (
+              <div key={index} className="space-y-2 my-5">
+                <h3 className="font-bold text-[15px] sm:text-[17px] text-[#032C48] leading-snug">
+                  {el.question}
+                </h3>
+                {el.answer && (
+                  <p className="text-[14px] sm:text-[16px] text-[#032C48]/85 leading-relaxed sm:leading-loose">
+                    {renderFormattedText(el.answer)}
+                  </p>
+                )}
+              </div>
+            );
+          }
+
+          // G. Paragraphs
+          return (
+            <p key={index} className="leading-relaxed sm:leading-loose">
+              {renderFormattedText(el.text)}
+            </p>
+          );
+        })}
+      </div>
+
+      {/* ─────────────────────────────────────────────────────────────
+          3. Step-by-Step Guide (if present)
+         ───────────────────────────────────────────────────────────── */}
+      {steps && steps.length > 0 && (
+        <section id="sec-steps" className="scroll-mt-28 pt-8 border-t border-[#032C48]/10 space-y-6">
+          <div className="flex items-center gap-2.5 pb-2">
+            <span className="w-1.5 h-5 bg-[#F15F22] rounded-full shrink-0" />
+            <h2 className="text-lg sm:text-xl font-bold text-[#032C48]">
+              {isRTL ? "دليل الخطوات التوضيحي:" : "Step-by-Step Guide:"}
+            </h2>
+          </div>
+
+          <div className="space-y-4">
+            {steps.map((s, index) => (
+              <div
+                key={index}
+                className="bg-[#F8FAFB] rounded-[5px] border border-[#032C48]/10 p-5 space-y-3"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="w-6 h-6 rounded-[4px] bg-[#032C48] text-white flex items-center justify-center font-bold text-xs shrink-0 tabular-nums">
+                    {s.step || index + 1}
+                  </span>
+                  <h3 className="font-bold text-sm sm:text-base text-[#032C48]">
+                    {!isRTL ? (s.title_en || s.titleEn || s.title) : (s.title_ar || s.title)}
+                  </h3>
+                </div>
+
+                <p className="text-xs sm:text-sm text-[#032C48]/80 leading-relaxed ps-9">
+                  {!isRTL ? (s.description_en || s.descriptionEn || s.description) : (s.description_ar || s.description)}
+                </p>
+
+                {s.image && (
+                  <div className="rounded-[5px] overflow-hidden border border-[#032C48]/10 bg-white p-2 max-w-xl mx-auto shadow-2xs">
+                    <img
+                      src={s.image}
+                      alt={s.title || "Step Image"}
+                      className="w-full h-auto object-contain max-h-[420px] rounded-[3px]"
+                      loading="lazy"
+                    />
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* ─────────────────────────────────────────────────────────────
+          4. Structured FAQs (Kept directly on the body, clean editorial, no cards)
+         ───────────────────────────────────────────────────────────── */}
+      {!hasInTextFaq && faqs && faqs.length > 0 && (
+        <section id="sec-faqs" className="scroll-mt-28 pt-8 border-t border-[#032C48]/10 space-y-6">
+          <div className="flex items-center gap-2.5 pb-2">
+            <span className="w-1.5 h-5 bg-[#F15F22] rounded-full shrink-0" />
+            <h2 className="text-lg sm:text-xl font-bold text-[#032C48]">
+              {isRTL ? "الأسئلة الشائعة والأجوبة القانونية" : "Frequently Asked Questions"}
+            </h2>
+          </div>
+
+          <div className="space-y-6">
+            {faqs.map((faq, idx) => {
+              const qText = !isRTL ? (faq.question_en || faq.question || faq.q) : (faq.question || faq.q);
+              const aText = !isRTL ? (faq.answer_en || faq.answer || faq.a) : (faq.answer || faq.a);
+
+              return (
+                <div key={idx} className="space-y-2">
+                  <h3 className="font-bold text-base sm:text-[17px] text-[#032C48] leading-snug">
+                    {qText}
+                  </h3>
+                  <div className="text-sm sm:text-base text-[#032C48]/85 leading-relaxed sm:leading-loose">
+                    {renderFormattedText(aText)}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* ─────────────────────────────────────────────────────────────
+          5. Minimal Legal Disclaimer
+         ───────────────────────────────────────────────────────────── */}
+      <div className="pt-6 border-t border-[#032C48]/10 flex items-start gap-2 text-[11px] text-[#032C48]/60 leading-relaxed">
+        <AlertCircle className="w-3.5 h-3.5 text-[#032C48]/40 shrink-0 mt-0.5" />
+        <p>
+          {isRTL
+            ? "تنويه: جميع المعلومات الواردة في هذا المقال هي لأغراض إرشادية وتخضع للمستجدات واللوائح الصادرة عن وزارة الهجرة والجهات الرسمية في إسبانيا."
+            : "Disclaimer: All information provided in this article is for informational guidance and subject to official regulations published by the Spanish Ministry of Migration."}
+        </p>
+      </div>
+    </div>
+  );
+}

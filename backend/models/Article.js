@@ -29,11 +29,20 @@ const articleSchema = new mongoose.Schema({
   },
 
   published: {
-
     type: Boolean,
-
     default: true
-
+  },
+  slug: {
+    type: String,
+    default: ''
+  },
+  slug_ar: {
+    type: String,
+    default: ''
+  },
+  slug_en: {
+    type: String,
+    default: ''
   }
 
 }, {
