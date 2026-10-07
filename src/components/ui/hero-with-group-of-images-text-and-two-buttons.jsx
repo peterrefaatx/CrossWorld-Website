@@ -21,8 +21,8 @@ function Hero({
       className="w-full min-h-[95vh] lg:min-h-screen pt-36 pb-12 sm:pb-16 lg:pb-20 flex flex-col justify-end relative overflow-hidden font-opensans px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20"
       dir={isRTL ? "rtl" : "ltr"}
     >
-      {/* Background Ambient Mesh Gradients */}
-      <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden">
+      {/* Background Ambient Mesh Gradients (hidden on mobile to save GPU memory and eliminate scroll jank) */}
+      <div className="hidden sm:block absolute inset-0 pointer-events-none -z-10 overflow-hidden">
         <div
           className="absolute -top-32 -right-32 w-[700px] h-[700px] rounded-full blur-3xl opacity-40"
           style={{

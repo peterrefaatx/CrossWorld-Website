@@ -597,3 +597,24 @@ img[alt*="CrossWorld"] {
   -webkit-box-shadow: 0 0 0px 1000px #ffffff inset !important;
   -webkit-text-fill-color: #032C48 !important;
 }
+
+/* ─── GPU-Accelerated Marquee (Off-Main-Thread Composited) ─────── */
+@keyframes marquee-vertical {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+.animate-marquee-vertical {
+  animation: marquee-vertical var(--marquee-duration, 18s) linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-vertical {
+    animation-play-state: paused;
+  }
+}

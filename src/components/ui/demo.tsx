@@ -132,14 +132,14 @@ export const Testimonials = ({
       {/* Soft luminous light ambient gradient */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-48 bg-gradient-to-b from-sky-100/30 via-transparent to-transparent pointer-events-none" />
 
-      {/* Main Container: 80% width on desktop */}
-      <div className="w-[88%] sm:w-[85%] lg:w-[80%] mx-auto relative z-10">
-        {/* Title Card: 100% width of the 80% container */}
+      {/* Main Container */}
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Title Card: 100% width of the container */}
         <motion.div
           initial={{ y: 20, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
-          transition={{ ease: "easeOut", duration: 0.5 }}
-          viewport={{ once: true }}
+          transition={{ ease: "easeOut", duration: 0.4 }}
+          viewport={{ once: true, margin: "120px 0px" }}
           className="w-full flex flex-col justify-center py-5 px-6 sm:py-6 sm:px-8 lg:py-6 lg:px-10 bg-[#EAEFF3] transition-all duration-300 relative overflow-hidden rounded-[7px] mb-6 sm:mb-8 text-start"
         >
           {/* Logo Stencil Watermark in Section Background Color */}
@@ -192,8 +192,12 @@ export const Testimonials = ({
           ) : null}
         </motion.div>
 
-        {/* 2-Column Marquee on Mobile, 3-Column on Desktop: 100% of the 80% container */}
-        <div className="flex justify-center gap-3 sm:gap-6 mt-6 [mask-image:linear-gradient(to_bottom,transparent,black_12%,black_88%,transparent)] max-h-[720px] overflow-hidden w-full">
+        {/* 2-Column Marquee on Mobile, 3-Column on Desktop: GPU-Friendly Overlays */}
+        <div className="relative flex justify-center gap-3 sm:gap-6 mt-6 max-h-[720px] overflow-hidden w-full">
+          {/* Top and Bottom soft gradient fade overlays (0 GPU mask penalty) */}
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#F8FAFC] to-transparent z-10" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#F8FAFC] to-transparent z-10" />
+
           <TestimonialsColumn
             testimonials={col1.length ? col1 : firstColumn}
             duration={16}

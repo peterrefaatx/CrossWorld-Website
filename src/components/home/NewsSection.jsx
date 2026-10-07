@@ -224,8 +224,8 @@ function NewsSection() {
               <motion.div
                 initial={{ opacity: 0, y: 15 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4 }}
+                viewport={{ once: true, margin: "120px 0px" }}
+                transition={{ duration: 0.35 }}
                 className="p-5 sm:p-6 rounded-md bg-[#D9E3EC] transition-all duration-300 relative overflow-hidden shadow-xs"
               >
                 {/* Logo Stencil Watermark in Section Background Color (#EAF0F5) */}
@@ -269,8 +269,8 @@ function NewsSection() {
                 <motion.div
                   initial={{ opacity: 0, y: 15 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5 }}
+                  viewport={{ once: true, margin: "150px 0px 50px 0px" }}
+                  transition={{ duration: 0.4 }}
                   className="lg:col-span-7 flex flex-col"
                 >
                   {isExternalArticle(featuredArticle) ? (
@@ -371,10 +371,10 @@ function NewsSection() {
               <div className="lg:col-span-5 flex flex-col justify-between gap-3.5 sm:gap-4">
                 {/* 1. Title Slot (Desktop only - on mobile it appears as the first card above) */}
                 <motion.div
-                  initial={{ opacity: 0, x: isRTL ? -15 : 15 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4 }}
+                  initial={{ opacity: 0, y: 15 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "120px 0px" }}
+                  transition={{ duration: 0.35 }}
                   className="hidden lg:flex flex-1 flex-col justify-center p-5 sm:p-6 rounded-md bg-[#D9E3EC] transition-all duration-300 relative overflow-hidden"
                 >
                   {/* Logo Stencil Watermark in Section Background Color (#EAF0F5) */}
@@ -461,10 +461,10 @@ function NewsSection() {
                     return (
                       <motion.div
                         key={article.link || article.id || index}
-                        initial={{ opacity: 0, x: isRTL ? -15 : 15 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.4, delay: index * 0.1 }}
+                        initial={{ opacity: 0, y: 15 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, margin: "150px 0px 50px 0px" }}
+                        transition={{ duration: 0.35, delay: index * 0.05 }}
                         className="flex-1"
                       >
                         {isExternalArticle(article) ? (
@@ -542,8 +542,8 @@ function NewsSection() {
                       key={article.link || article.id || index}
                       initial={{ opacity: 0, y: 15 }}
                       whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.4, delay: index * 0.08 }}
+                      viewport={{ once: true, margin: "160px 0px 50px 0px" }}
+                      transition={{ duration: 0.35, delay: index * 0.05 }}
                     >
                       {isExternalArticle(article) ? (
                         <a href={article.link} target="_blank" rel="noopener noreferrer" className="block">

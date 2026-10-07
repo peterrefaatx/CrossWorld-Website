@@ -158,8 +158,8 @@ function ServicesSection() {
       dir={isRTL ? "rtl" : "ltr"}
       className="relative py-16 sm:py-20 lg:py-24 bg-[#F8FAFB] text-[#032C48] overflow-hidden font-opensans"
     >
-      {/* Background Ambient Mesh Gradients */}
-      <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden" aria-hidden="true">
+      {/* Background Ambient Mesh Gradients (hidden on mobile for performance) */}
+      <div className="hidden sm:block absolute inset-0 pointer-events-none -z-10 overflow-hidden" aria-hidden="true">
         <div
           className="absolute -top-24 right-1/4 w-[500px] h-[350px] rounded-full blur-3xl opacity-25"
           style={{
@@ -180,10 +180,10 @@ function ServicesSection() {
           
           {/* Card 0: Title & Description Slot with unique slightly darker background - Adapts height to fit full text on mobile */}
           <motion.div
-            initial={{ y: 30, opacity: 0 }}
+            initial={{ y: 20, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
-            transition={{ ease: "easeOut", duration: 0.5 }}
-            viewport={{ once: true }}
+            transition={{ ease: "easeOut", duration: 0.4 }}
+            viewport={{ once: true, margin: "120px 0px" }}
             className="sm:col-span-5 col-span-12 flex flex-col justify-center h-auto sm:min-h-[360px] lg:h-[420px] py-5 px-5 sm:p-8 lg:p-10 bg-[#EAEFF3] transition-all duration-300 relative overflow-hidden rounded-[7px]"
           >
             {/* Logo Stencil Watermark in Section Background Color (#F8FAFB) */}
@@ -235,10 +235,10 @@ function ServicesSection() {
             return (
               <motion.article
                 key={service.id}
-                initial={{ y: 40, opacity: 0 }}
+                initial={{ y: 20, opacity: 0 }}
                 whileInView={{ y: 0, opacity: 1 }}
-                transition={{ ease: "easeOut", duration: 0.5, delay: (idx % 4) * 0.08 }}
-                viewport={{ once: true }}
+                transition={{ ease: "easeOut", duration: 0.4, delay: (idx % 3) * 0.05 }}
+                viewport={{ once: true, margin: "160px 0px 50px 0px" }}
                 className={`${colSpanClass} block`}
               >
                 <Link

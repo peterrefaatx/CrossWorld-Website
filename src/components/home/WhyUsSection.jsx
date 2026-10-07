@@ -85,7 +85,7 @@ function WhyUsSection() {
       aria-label={isRTL ? "لماذا نحن" : "Why Choose Us"}
       className="py-12 sm:py-16 lg:py-24 bg-white relative overflow-hidden font-opensans"
     >
-      <div className="w-[80%] sm:w-[80%] lg:w-full max-w-7xl mx-auto px-0 sm:px-4 lg:px-8">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Mobile View (< lg):
             1. Photo at the top in 5:4 aspect ratio with 3 rounded corners (7px), bottom-left sharp
             2. Big Title in Cairo font for Arabic

@@ -3,36 +3,45 @@ import React, { useState, useEffect, useRef, useCallback } from "react";
 const VIDEOS = [
   {
     id: 1,
-    mp4: "/Herosecvideos/Video_of_Spain_landscape_1080p_20260918191144.mp4",
+    mobile: "/Herosecvideos/hero_1_mobile.mp4",
+    desktop: "/Herosecvideos/hero_1_desktop.mp4",
   },
   {
     id: 2,
-    mp4: "/Herosecvideos/Video_of_Spain_landscape_1080p_20260918191154.mp4",
+    mobile: "/Herosecvideos/hero_2_mobile.mp4",
+    desktop: "/Herosecvideos/hero_2_desktop.mp4",
   },
 ];
 
+const getIsMobile = () =>
+  typeof window !== "undefined" && window.innerWidth <= 768;
+
 export function HeroLogoMediaPlayer({ isRTL = false }) {
-  // Active video slot: 0 or 1
+  const [isMobile, setIsMobile] = useState(getIsMobile);
   const [activeSlot, setActiveSlot] = useState(0);
-  const [video0Src, setVideo0Src] = useState(undefined);
+  const [video0Src, setVideo0Src] = useState(() => {
+    if (typeof window !== "undefined" && navigator.connection?.saveData) {
+      return undefined;
+    }
+    return getIsMobile() ? VIDEOS[0].mobile : VIDEOS[0].desktop;
+  });
   const [loadSlot1, setLoadSlot1] = useState(false);
   const containerRef = useRef(null);
   const videoRef0 = useRef(null);
   const videoRef1 = useRef(null);
   const isTransitioningRef = useRef(false);
 
-  // Initialize Video 0 across all devices (Mobile & Desktop) after initial frame paint
+  // Track window resize for mobile vs desktop video source
   useEffect(() => {
-    if (navigator.connection?.saveData) return;
-
-    const timer = setTimeout(() => {
-      setVideo0Src(VIDEOS[0].mp4);
-    }, 100);
-
-    return () => clearTimeout(timer);
+    const handleResize = () => {
+      const mobile = getIsMobile();
+      setIsMobile((prev) => (prev !== mobile ? mobile : prev));
+    };
+    window.addEventListener("resize", handleResize, { passive: true });
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  // When video0Src is set, play video 0 reliably
+  // When mounted or source changes, ensure video 0 starts playing immediately
   useEffect(() => {
     if (video0Src && videoRef0.current) {
       const playPromise = videoRef0.current.play();
@@ -62,7 +71,7 @@ export function HeroLogoMediaPlayer({ isRTL = false }) {
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.05 }
     );
 
     observer.observe(containerRef.current);
@@ -136,8 +145,7 @@ export function HeroLogoMediaPlayer({ isRTL = false }) {
     if (!vid) return;
 
     // Start loading video 2 once video 1 has played for a few seconds
-    const isMobile = typeof window !== "undefined" && window.innerWidth <= 768;
-    const threshold = isMobile ? 4 : 2;
+    const threshold = isMobile ? 5 : 3;
     if (slot === 0 && !loadSlot1 && vid.currentTime > threshold) {
       setLoadSlot1(true);
     }
@@ -154,6 +162,10 @@ export function HeroLogoMediaPlayer({ isRTL = false }) {
     }
   };
 
+  const video1Src = loadSlot1 ? (isMobile ? VIDEOS[1].mobile : VIDEOS[1].desktop) : undefined;
+  const posterMobile = "/Herosecvideos/hero-poster-mobile.webp";
+  const posterDesktop = "/Herosecvideos/hero-poster.webp";
+
   return (
     <div
       ref={containerRef}
@@ -162,9 +174,9 @@ export function HeroLogoMediaPlayer({ isRTL = false }) {
     >
       {/* Instant High-Performance Visual Poster: exact 0.0s frame (0 CLS, Instant Paint) */}
       <picture className="absolute inset-0 w-full h-full z-0">
-        <source media="(max-width: 768px)" srcSet="/Herosecvideos/hero-poster-mobile.webp" type="image/webp" />
+        <source media="(max-width: 768px)" srcSet={posterMobile} type="image/webp" />
         <img
-          src="/Herosecvideos/hero-poster.webp"
+          src={posterDesktop}
           alt=""
           width="1280"
           height="720"
@@ -173,11 +185,11 @@ export function HeroLogoMediaPlayer({ isRTL = false }) {
         />
       </picture>
 
-      {/* Slot 0: 1080p Video Canvas (Active on Mobile & Desktop) */}
+      {/* Slot 0: Instant Fast-Start Video Canvas */}
       <video
         ref={videoRef0}
         src={video0Src}
-        poster="/Herosecvideos/hero-poster.webp"
+        poster={isMobile ? posterMobile : posterDesktop}
         autoPlay
         muted
         playsInline
@@ -189,16 +201,16 @@ export function HeroLogoMediaPlayer({ isRTL = false }) {
         onTimeUpdate={() => handleTimeUpdate(0)}
         onEnded={() => handleEnded(0)}
         onError={() => {}}
-        className={`block absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out will-change-[opacity] ${
+        className={`block absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out ${
           activeSlot === 0 && video0Src ? "opacity-100 z-10" : "opacity-0 z-0"
         }`}
       />
 
-      {/* Slot 1: 1080p Video Canvas (Active on Mobile & Desktop) */}
+      {/* Slot 1: Secondary Fast-Start Video Canvas */}
       <video
         ref={videoRef1}
-        src={loadSlot1 ? VIDEOS[1].mp4 : undefined}
-        poster="/Herosecvideos/hero-poster.webp"
+        src={video1Src}
+        poster={isMobile ? posterMobile : posterDesktop}
         muted
         playsInline
         webkit-playsinline="true"
@@ -209,7 +221,7 @@ export function HeroLogoMediaPlayer({ isRTL = false }) {
         onTimeUpdate={() => handleTimeUpdate(1)}
         onEnded={() => handleEnded(1)}
         onError={() => {}}
-        className={`block absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out will-change-[opacity] ${
+        className={`block absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out ${
           activeSlot === 1 ? "opacity-100 z-10" : "opacity-0 z-0"
         }`}
       />
