@@ -174,8 +174,8 @@
         "desc": "Supporting you in finding the right place and communicating with relevant parties."
       },
       "collaboration": {
-        "title": "Collaboration with Translation Offices, Lawyers, and Gestores",
-        "desc": "We provide the right lawyer or Gestor for each case, and follow up with you on all legal and administrative procedures."
+        "title": "Collaboration with Translation Offices, Immigration Specialists, and Gestores",
+        "desc": "We provide the right specialist or Gestor for each case, and follow up with you on all administrative and legal procedures."
       },
       "general": {
         "title": "General Services for Immigrants",
@@ -1311,7 +1311,7 @@
         "a": "Online or post offices/social security offices."
       },
       "q9": {
-        "q": "Do I need a lawyer?",
+        "q": "Do I need professional assistance?",
         "a": "Recommended to avoid mistakes (our services €99-299)."
       },
       "q10": {
@@ -1600,7 +1600,7 @@
       "filesDesc": "Meticulous, personalized tracking for every case",
       "partners": "100%",
       "partnersLabel": "Accredited Expert Network",
-      "partnersDesc": "Collegiate lawyers, gestores & sworn translators"
+      "partnersDesc": "Accredited specialists, gestores & sworn translators"
     },
     "servicesTitle": "Core Areas of Expertise",
     "servicesSubtitle": "Comprehensive, end-to-end guidance across every stage of your relocation and legal journey in Spain",
@@ -1614,8 +1614,8 @@
         "desc": "Full assistance in finding the right home, negotiating with landlords and agencies, and validating contracts."
       },
       "collaboration": {
-        "title": "Lawyers, Gestores & Sworn Translators",
-        "desc": "Connecting you with the right attorney or gestor for your case, handling official sworn translations, and managing filings."
+        "title": "Immigration Specialists, Gestores & Sworn Translators",
+        "desc": "Connecting you with the right specialist or gestor for your case, handling official sworn translations, and managing filings."
       },
       "general": {
         "title": "Comprehensive Immigrant Services",

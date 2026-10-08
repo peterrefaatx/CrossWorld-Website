@@ -1,4 +1,4 @@
-import React, { memo, useMemo, useState } from "react";
+import React, { memo, useMemo, useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
@@ -22,6 +22,10 @@ import {
   HelpCircle,
   ArrowUpRight,
   Lightbulb,
+  Sparkles,
+  ZoomIn,
+  Eye,
+  X,
 } from "lucide-react";
 import SEO from "../components/SEO";
 import { CONTACT, WHATSAPP_MESSAGES } from "@/config/constants";
@@ -152,6 +156,55 @@ function NomadasDigitales() {
   const isRTL = currentLang === "ar" || currentLang.startsWith("ar");
 
   const [openFaq, setOpenFaq] = useState(null);
+  const [selectedProof, setSelectedProof] = useState(null);
+
+  // Lock body scroll and handle ESC key for lightbox
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setSelectedProof(null);
+    };
+    if (selectedProof) {
+      document.body.style.overflow = "hidden";
+      window.addEventListener("keydown", handleKeyDown);
+    } else {
+      document.body.style.overflow = "unset";
+    }
+    return () => {
+      document.body.style.overflow = "unset";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedProof]);
+
+  // Verified Official Approvals Data (Small Cards)
+  const clientProofs = useMemo(
+    () => [
+      {
+        id: "nomad-egypt",
+        tag: isRTL ? "إقامة العمل عن بعد · UGE-CE" : "Digital Nomad · UGE Madrid",
+        title: isRTL
+          ? "موافقة إقامة ٣ سنوات — مستقل (Autónomo)"
+          : "3-Year Residence Approval — Remote Freelancer",
+        image: "/images/articles/approval-digital-nomad-egypt-autonomo.jpg",
+        alt: isRTL ? "موافقة رسمية لإقامة الرحل الرقميين في إسبانيا" : "Official Spain Digital Nomad Resolution",
+        authority: "UGE-CE (Madrid)",
+        validity: isRTL ? "٣ سنوات مباشرة" : "Direct 3 Years",
+        articleSlug: isRTL ? "caso-real-aprobacion-nomada-digital-egipto-autonomo-3-anos" : "real-case-approval-spain-digital-nomad-egypt-freelancer",
+      },
+      {
+        id: "menor-espana",
+        tag: isRTL ? "تسوية وضع عائلي · Extranjería" : "Family Regularization · Extranjería",
+        title: isRTL
+          ? "موافقة إقامة نظامية لمولود في إسبانيا وعائلته"
+          : "Residency Approval: Minor Born in Spain & Family",
+        image: "/images/articles/approval-residencia-menor-nacido-espana.jpg",
+        alt: isRTL ? "موافقة رسمية لتسوية إقامة طفل مولود في إسبانيا" : "Official Spanish Residency Approval for Minor Born in Spain",
+        authority: "Extranjería",
+        validity: isRTL ? "إقامة وحق عمل" : "Residency & Work Rights",
+        articleSlug: isRTL ? "aprobacion-residencia-menor-nacido-espana-nacionalidad-un-ano" : "approval-residency-child-born-spain-spanish-citizenship-one-year",
+      },
+    ],
+    [isRTL]
+  );
 
   const toggleFaq = (index) => {
     setOpenFaq((prev) => (prev === index ? null : index));
@@ -656,6 +709,78 @@ function NomadasDigitales() {
                 </div>
               </div>
 
+              {/* ─── SECTION: Verified Official Approvals & Proofs (Small Cards) ─── */}
+              <div id="proofs" className="scroll-mt-28 space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                  <div>
+                    <h2 className={`text-xl sm:text-2xl font-black text-[#032C48] tracking-tight leading-tight ${isRTL ? "font-cairo" : "font-heading"}`}>
+                      {isRTL ? "إثباتات وموافقات رسمية معتمدة" : "Verified Client Approvals"}
+                    </h2>
+                    <div className="h-1 w-10 bg-[#F15F22] mt-2 rounded-[5px]" />
+                  </div>
+                  <span className="text-xs text-[#032C48]/60 font-medium">
+                    {isRTL ? "تم حجب البيانات الشخصية حفاظاً على الخصوصية" : "Personal data redacted for privacy"}
+                  </span>
+                </div>
+
+                {/* Small Compact Cards Grid */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  {clientProofs.map((proof) => (
+                    <div
+                      key={proof.id}
+                      className="bg-white rounded-[5px] border border-[#032C48]/10 p-3.5 sm:p-4 shadow-2xs hover:border-[#032C48]/25 transition-all flex gap-3.5 items-center justify-between"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProof(proof)}
+                        className="relative group w-16 h-20 sm:w-20 sm:h-24 rounded-[4px] overflow-hidden border border-[#032C48]/10 bg-[#F8FAFC] shrink-0 cursor-pointer shadow-2xs focus:outline-none block"
+                      >
+                        <img
+                          src={proof.image}
+                          alt={proof.alt}
+                          loading="lazy"
+                          className="w-full h-full object-cover object-top transition-transform duration-200 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-[#032C48]/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+                          <ZoomIn className="w-4 h-4 text-white" />
+                        </div>
+                      </button>
+
+                      <div className="flex-1 min-w-0 flex flex-col justify-between self-stretch py-0.5">
+                        <div>
+                          <span className="text-[10px] font-bold text-[#F15F22] uppercase tracking-wider block font-mono">
+                            {proof.tag}
+                          </span>
+                          <h3 className={`text-xs sm:text-sm font-bold text-[#032C48] mt-0.5 leading-snug line-clamp-2 ${isRTL ? "font-cairo" : "font-heading"}`}>
+                            {proof.title}
+                          </h3>
+                          <p className="text-[11px] text-[#032C48]/60 mt-1 truncate">
+                            {proof.authority} · {proof.validity}
+                          </p>
+                        </div>
+
+                        <div className="flex items-center gap-2 pt-2">
+                          <button
+                            type="button"
+                            onClick={() => setSelectedProof(proof)}
+                            className="px-2.5 py-1 bg-[#032C48] hover:bg-[#071F32] text-white text-[11px] font-bold rounded-[4px] transition-colors cursor-pointer shadow-2xs active:scale-[0.98]"
+                          >
+                            {isRTL ? "معاينة الوثيقة" : "Inspect"}
+                          </button>
+                          <Link
+                            to={`/${currentLang}/article/${proof.articleSlug}`}
+                            className="inline-flex items-center gap-0.5 text-[11px] font-bold text-[#032C48] hover:text-[#F15F22] transition-colors"
+                          >
+                            <span>{isRTL ? "التفاصيل" : "Details"}</span>
+                            <ArrowUpRight className="w-3 h-3" />
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
               {/* ─── SECTION: Beckham Law & Taxes ─── */}
               <div id="taxes" className="scroll-mt-28 space-y-6">
                 <div>
@@ -934,8 +1059,73 @@ function NomadasDigitales() {
           </div>
         </div>
       </section>
+      {/* ─── Lightbox Modal for Approval Proofs (Minimal & Clean, No Tag) ─── */}
+      {selectedProof && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto animate-in fade-in duration-150"
+          onClick={() => setSelectedProof(null)}
+        >
+          <div
+            className="bg-white rounded-[6px] max-w-3xl w-full overflow-hidden shadow-2xl relative my-auto border border-black/5 flex flex-col max-h-[92vh]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Minimal Clean Header Without FAVORABLE Tag */}
+            <div className="bg-white px-5 py-3 border-b border-[#032C48]/10 flex items-center justify-between gap-3 shrink-0">
+              <h3 className="text-xs sm:text-sm font-bold text-[#032C48] truncate">
+                {selectedProof.title}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setSelectedProof(null)}
+                className="w-7 h-7 rounded-[4px] text-[#032C48]/60 hover:text-[#032C48] hover:bg-neutral-100 flex items-center justify-center transition-colors shrink-0 cursor-pointer"
+                aria-label="Close"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
 
+            {/* Clean Image Canvas */}
+            <div className="p-4 sm:p-6 bg-[#F8FAFC] overflow-y-auto flex items-center justify-center min-h-[300px]">
+              <img
+                src={selectedProof.image}
+                alt={selectedProof.alt}
+                className="max-h-[64vh] w-auto object-contain rounded-[4px] shadow-sm border border-[#032C48]/10 bg-white"
+              />
+            </div>
 
+            {/* Minimal Clean Footer */}
+            <div className="px-5 py-3 bg-white border-t border-[#032C48]/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#032C48]/75 shrink-0">
+              <div className="flex items-center gap-1.5 text-center sm:text-start text-[11px]">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#059669] shrink-0" />
+                <span>
+                  {isRTL
+                    ? "وثيقة معتمدة — حُجبت البيانات الشخصية للخصوصية."
+                    : "Certified resolution — personal data redacted for privacy."}
+                </span>
+              </div>
+              <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
+                <Link
+                  to={`/${currentLang}/article/${selectedProof.articleSlug}`}
+                  className="px-3.5 py-1.5 bg-[#032C48] hover:bg-[#071F32] text-white font-bold rounded-[5px] transition-colors inline-flex items-center gap-1 shadow-xs"
+                  onClick={() => setSelectedProof(null)}
+                >
+                  <span>{isRTL ? "قراءة دراسة الحالة" : "Read Case Study"}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setSelectedProof(null)}
+                  className="px-3 py-1.5 border border-[#032C48]/15 hover:bg-neutral-50 text-[#032C48] font-bold rounded-[5px] transition-colors cursor-pointer"
+                >
+                  {isRTL ? "إغلاق" : "Close"}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -77,7 +77,7 @@ const Sidebar = memo(({ isRTL, t, currentLang }) => {
 
           <div className="space-y-3">
             <Link
-              to={`/${currentLang}/contact?service=non-lucrative`}
+              to={`/${currentLang}/contact?service=non-lucrativa`}
               className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-sm transition-colors rounded-[5px] shadow-md"
             >
               <span>{t("nonLucrativa.sidebar.cta.button", "احجز إستشارتك المجانية")}</span>

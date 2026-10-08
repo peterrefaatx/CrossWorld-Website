@@ -243,6 +243,18 @@ export default function RichArticleBody({
         }
       }
 
+      // Markdown Image: ![Alt text](url)
+      const imgMatch = line.match(/^!\[([^\]]*)\]\(([^\)]+)\)$/);
+      if (imgMatch) {
+        flushList();
+        elements.push({
+          type: 'image',
+          alt: imgMatch[1],
+          src: imgMatch[2],
+        });
+        continue;
+      }
+
       // Callout / Note / Tip (lines with 💡, ملاحظة مهمة, نقطة مهمة, Important Note, etc.)
       const isCallout =
         /^(?:💡|ملاحظة مهمة|نقطة مهمة|تنبيه هام|تنويه|ملحوظة|Important Note|Note:|Tip:|Warning:)/i.test(line);
@@ -516,6 +528,27 @@ export default function RichArticleBody({
                   </p>
                 )}
               </div>
+            );
+          }
+
+          // Image Blocks
+          if (el.type === 'image') {
+            return (
+              <figure key={index} className="my-6 space-y-2">
+                <div className="rounded-[6px] overflow-hidden border border-[#032C48]/15 bg-[#F8FAFB] shadow-xs">
+                  <img
+                    src={el.src}
+                    alt={el.alt}
+                    className="w-full h-auto object-contain max-h-[750px] mx-auto block"
+                    loading="lazy"
+                  />
+                </div>
+                {el.alt && (
+                  <figcaption className="text-center text-xs text-[#032C48]/60 italic font-medium pt-1">
+                    {el.alt}
+                  </figcaption>
+                )}
+              </figure>
             );
           }
 

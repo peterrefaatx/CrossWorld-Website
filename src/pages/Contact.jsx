@@ -28,7 +28,8 @@ function Contact() {
   const isRTL = currentLang === "ar" || currentLang.startsWith("ar");
 
   const [searchParams] = useSearchParams();
-  const initialService = searchParams.get("service") || "";
+  const rawService = searchParams.get("service") || "";
+  const initialService = rawService === "non-lucrative" ? "non-lucrativa" : rawService;
 
   const [form, setForm] = useState({
     service: initialService,
@@ -37,6 +38,9 @@ function Contact() {
     hasSchengen: "",
     hasCommercialRegister: "",
     hasDegreeOrExperience: "",
+    incomeSource: "",
+    savings30000: "",
+    familyMembers: "",
     name: "",
     phone: "",
     email: "",
@@ -47,7 +51,8 @@ function Contact() {
   useEffect(() => {
     const s = searchParams.get("service");
     if (s) {
-      setForm((prev) => ({ ...prev, service: s }));
+      const normalized = s === "non-lucrative" ? "non-lucrativa" : s;
+      setForm((prev) => ({ ...prev, service: normalized }));
     }
   }, [searchParams]);
 
@@ -178,6 +183,22 @@ function Contact() {
           ? "يرجى تحديد إجابة"
           : "Please select an answer";
       }
+    } else if (form.service === "non-lucrativa") {
+      if (!form.incomeSource) {
+        newErrors.incomeSource = isRTL
+          ? "يرجى تحديد مصدر دخلك أو أموالك الرئيسي"
+          : "Please select your primary source of funds";
+      }
+      if (!form.savings30000) {
+        newErrors.savings30000 = isRTL
+          ? "يرجى تحديد إجابة"
+          : "Please select an answer";
+      }
+      if (!form.familyMembers) {
+        newErrors.familyMembers = isRTL
+          ? "يرجى تحديد أفراد الأسرة المرافقين"
+          : "Please select an answer";
+      }
     } else {
       if (!form.message || form.message.trim().length < VALIDATION.message.minLength) {
         newErrors.message = t("contact.form.errors.messageShort", "التفاصيل قصيرة جداً، نرجو التوضيح أكثر");
@@ -253,6 +274,37 @@ function Contact() {
             parts.push(`• ملاحظات إضافية: ${form.message.trim()}`);
           }
           compiledMessage = parts.join("\n");
+        } else if (form.service === "non-lucrativa") {
+          const sourceMap = {
+            savings: isRTL ? "مدخرات بنكية / أرصدة كافية" : "Bank savings / liquid assets",
+            passive: isRTL ? "دخل سلبي (عقارات، أسهم، استثمارات)" : "Passive income (rentals, dividends, investments)",
+            pension: isRTL ? "معاش تقاعدي ثابت" : "Fixed retirement pension",
+            business_remote: isRTL ? "دخل من شركة خاصة أو عمل عن بُعد" : "Business ownership or remote work",
+          };
+          const savingsMap = {
+            yes: isRTL ? "نعم (30,000 يورو أو أكثر)" : "Yes (€30,000 or more)",
+            no: isRTL ? "لا (أقل من 30,000 يورو)" : "No (Less than €30,000)",
+            monthly_passive: isRTL ? "متوفر كدخل شهري ثابت يغطي المبلغ" : "Available as steady monthly passive income",
+          };
+          const familyMap = {
+            alone: isRTL ? "بمفردي (المتقدم الرئيسي)" : "Alone (main applicant)",
+            with_spouse: isRTL ? "مع الزوج / الزوجة فقط" : "With spouse only",
+            with_family: isRTL ? "مع العائلة (الزوج/الزوجة والأبناء)" : "With family (spouse & children)",
+          };
+
+          const sourceText = sourceMap[form.incomeSource] || form.incomeSource;
+          const savingsText = savingsMap[form.savings30000] || form.savings30000;
+          const familyText = familyMap[form.familyMembers] || form.familyMembers;
+
+          const parts = [
+            `• مصدر الدخل أو الأموال: ${sourceText}`,
+            `• رصيد بنكي / دخل 30,000€ أو أكثر: ${savingsText}`,
+            `• أفراد الأسرة المرافقون: ${familyText}`,
+          ];
+          if (form.message && form.message.trim()) {
+            parts.push(`• ملاحظات إضافية: ${form.message.trim()}`);
+          }
+          compiledMessage = parts.join("\n");
         }
 
         const submissionData = {
@@ -266,6 +318,21 @@ function Contact() {
             hasSchengen: form.hasSchengen === "yes" ? (isRTL ? "نعم" : "Yes") : form.hasSchengen === "no" ? (isRTL ? "لا" : "No") : (isRTL ? "يمكن استخراجها بسهولة" : "Can easily obtain"),
             hasCommercialRegister: form.hasCommercialRegister === "yes" ? (isRTL ? "نعم" : "Yes") : form.hasCommercialRegister === "no" ? (isRTL ? "لا" : "No") : (isRTL ? "يمكن استخراجه" : "Can obtain"),
             hasDegreeOrExperience: form.hasDegreeOrExperience === "yes" ? (isRTL ? "نعم" : "Yes") : form.hasDegreeOrExperience === "no" ? (isRTL ? "لا" : "No") : (isRTL ? "يمكن استخراجها" : "Can obtain"),
+            notes: form.message?.trim() || ""
+          } : null,
+          nonLucrativaDetails: form.service === "non-lucrativa" ? {
+            incomeSource: form.incomeSource,
+            incomeSourceLabel: form.incomeSource === "savings" ? (isRTL ? "مدخرات بنكية" : "Bank Savings")
+              : form.incomeSource === "passive" ? (isRTL ? "دخل سلبي (عقارات/أسهم)" : "Passive Income")
+              : form.incomeSource === "pension" ? (isRTL ? "معاش تقاعدي" : "Pension")
+              : form.incomeSource === "business_remote" ? (isRTL ? "شركة خاصة / عمل عن بُعد" : "Business / Remote Work")
+              : form.incomeSource,
+            savings30000: form.savings30000 === "yes" ? (isRTL ? "نعم (30,000€+)" : "Yes (≥ €30,000)")
+              : form.savings30000 === "no" ? (isRTL ? "لا (< 30,000€)" : "No (< €30,000)")
+              : (isRTL ? "دخل شهري ثابت" : "Steady Monthly Income"),
+            familyMembers: form.familyMembers === "alone" ? (isRTL ? "بمفردي" : "Alone")
+              : form.familyMembers === "with_spouse" ? (isRTL ? "مع الزوج/الزوجة" : "With Spouse")
+              : (isRTL ? "مع العائلة (الزوج والأبناء)" : "With Family"),
             notes: form.message?.trim() || ""
           } : null,
           created_at: new Date().toISOString(),
@@ -282,6 +349,9 @@ function Contact() {
           hasSchengen: "",
           hasCommercialRegister: "",
           hasDegreeOrExperience: "",
+          incomeSource: "",
+          savings30000: "",
+          familyMembers: "",
           name: "",
           phone: "",
           email: "",
@@ -402,7 +472,7 @@ function Contact() {
                   <p className="text-sm sm:text-base text-[#032C48]/70 leading-relaxed font-normal">
                     {t(
                       "contact.form.subtitle",
-                      "املأ النموذج وسيقوم محامونا بدراسة ملفك والتواصل معك خلال ٢٤ ساعة عمل."
+                      "املأ النموذج وسيقوم فريقنا بدراسة ملفك والتواصل معك خلال ٢٤ ساعة عمل."
                     )}
                   </p>
                 </div>
@@ -762,6 +832,207 @@ function Contact() {
                         />
                       </div>
                     </motion.div>
+                  ) : form.service === "non-lucrativa" ? (
+                    <motion.div
+                      key="non-lucrativa-fields"
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.2 }}
+                      className="p-5 sm:p-7 rounded-[5px] bg-[#EEF4F8]/60 border border-[#032C48]/10 space-y-6 sm:space-y-7"
+                    >
+                      <div className="pb-3 border-b border-[#032C48]/10">
+                        <h3 className="text-xs sm:text-sm font-bold text-[#032C48]">
+                          {isRTL
+                            ? "أسئلة تقييم أهلية الإقامة غير الربحية (Non-Lucrative Residence)"
+                            : "Non-Lucrative Residence Eligibility Questions"}
+                        </h3>
+                      </div>
+
+                      {/* Question 1: ما هو مصدر دخلك أو أموالك الرئيسي؟ */}
+                      <div>
+                        <label className="block text-xs sm:text-sm font-bold text-[#032C48] mb-2.5">
+                          {isRTL
+                            ? "ما هو مصدر دخلك أو أموالك الرئيسي؟"
+                            : "What is your primary source of funds/income?"}{" "}
+                          <span className="text-[#F15F22]">*</span>
+                        </label>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                          {[
+                            {
+                              value: "savings",
+                              label: isRTL ? "مدخرات بنكية / أرصدة كافية" : "Bank savings / liquid assets",
+                            },
+                            {
+                              value: "passive",
+                              label: isRTL ? "دخل سلبي (عقارات، أسهم، استثمارات)" : "Passive income (rentals, dividends)",
+                            },
+                            {
+                              value: "pension",
+                              label: isRTL ? "معاش تقاعدي ثابت" : "Fixed retirement pension",
+                            },
+                            {
+                              value: "business_remote",
+                              label: isRTL ? "دخل من شركة خاصة أو عمل عن بُعد" : "Business ownership / remote work",
+                            },
+                          ].map((opt) => {
+                            const isSelected = form.incomeSource === opt.value;
+                            return (
+                              <button
+                                key={opt.value}
+                                type="button"
+                                onClick={() => handleFieldChange("incomeSource", opt.value)}
+                                className="inline-flex items-center gap-2.5 cursor-pointer py-1 select-none group text-left rtl:text-right"
+                              >
+                                <span
+                                  className={`w-5 h-5 rounded-[3px] border flex items-center justify-center shrink-0 transition-all ${
+                                    isSelected
+                                      ? "!bg-[#032C48] !border-[#032C48] text-white shadow-xs"
+                                      : "!bg-white !border-[#032C48]/30 group-hover:!border-[#032C48]"
+                                  }`}
+                                >
+                                  {isSelected && <Check className="w-3.5 h-3.5 stroke-[3] text-white" />}
+                                </span>
+                                <span
+                                  className={`text-xs sm:text-sm leading-snug transition-colors ${
+                                    isSelected ? "font-bold text-[#032C48]" : "font-normal text-[#032C48]/85 group-hover:text-[#032C48]"
+                                  }`}
+                                >
+                                  {opt.label}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                        {errors.incomeSource && (
+                          <p className="text-xs text-red-600 mt-1.5 font-medium">{errors.incomeSource}</p>
+                        )}
+                      </div>
+
+                      {/* Question 2: هل يتوفر لديك رصيد بنكي (مدخرات) أو دخل سنوي يعادل 30,000 يورو أو أكثر؟ */}
+                      <div>
+                        <label className="block text-xs sm:text-sm font-bold text-[#032C48] mb-2.5">
+                          {isRTL
+                            ? "هل يتوفر لديك رصيد بنكي (مدخرات) أو دخل سنوي يعادل 30,000 يورو أو أكثر؟"
+                            : "Do you have bank savings or annual income of €30,000 or more?"}{" "}
+                          <span className="text-[#F15F22]">*</span>
+                        </label>
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-1">
+                          {[
+                            { value: "yes", label: isRTL ? "نعم" : "Yes" },
+                            { value: "no", label: isRTL ? "لا" : "No" },
+                            {
+                              value: "monthly_passive",
+                              label: isRTL ? "متوفر كدخل شهري ثابت" : "Steady monthly income",
+                            },
+                          ].map((opt) => {
+                            const isSelected = form.savings30000 === opt.value;
+                            return (
+                              <button
+                                key={opt.value}
+                                type="button"
+                                onClick={() => handleFieldChange("savings30000", opt.value)}
+                                className="inline-flex items-center gap-2.5 cursor-pointer py-1 select-none group text-left rtl:text-right"
+                              >
+                                <span
+                                  className={`w-5 h-5 rounded-[3px] border flex items-center justify-center shrink-0 transition-all ${
+                                    isSelected
+                                      ? "!bg-[#032C48] !border-[#032C48] text-white shadow-xs"
+                                      : "!bg-white !border-[#032C48]/30 group-hover:!border-[#032C48]"
+                                  }`}
+                                >
+                                  {isSelected && <Check className="w-3.5 h-3.5 stroke-[3] text-white" />}
+                                </span>
+                                <span
+                                  className={`text-xs sm:text-sm leading-snug transition-colors ${
+                                    isSelected ? "font-bold text-[#032C48]" : "font-normal text-[#032C48]/85 group-hover:text-[#032C48]"
+                                  }`}
+                                >
+                                  {opt.label}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                        {errors.savings30000 && (
+                          <p className="text-xs text-red-600 mt-1.5 font-medium">{errors.savings30000}</p>
+                        )}
+                      </div>
+
+                      {/* Question 3: هل تنوي التقديم بمفردك أم برفقة أفراد من أسرتك؟ */}
+                      <div>
+                        <label className="block text-xs sm:text-sm font-bold text-[#032C48] mb-2.5">
+                          {isRTL
+                            ? "هل تنوي التقديم بمفردك أم برفقة أفراد من أسرتك؟"
+                            : "Are you applying alone or with family members?"}{" "}
+                          <span className="text-[#F15F22]">*</span>
+                        </label>
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-1">
+                          {[
+                            { value: "alone", label: isRTL ? "بمفردي" : "Alone" },
+                            { value: "with_spouse", label: isRTL ? "مع الزوج / الزوجة فقط" : "With spouse only" },
+                            {
+                              value: "with_family",
+                              label: isRTL ? "مع العائلة (الزوج والأبناء)" : "With family (spouse & children)",
+                            },
+                          ].map((opt) => {
+                            const isSelected = form.familyMembers === opt.value;
+                            return (
+                              <button
+                                key={opt.value}
+                                type="button"
+                                onClick={() => handleFieldChange("familyMembers", opt.value)}
+                                className="inline-flex items-center gap-2.5 cursor-pointer py-1 select-none group text-left rtl:text-right"
+                              >
+                                <span
+                                  className={`w-5 h-5 rounded-[3px] border flex items-center justify-center shrink-0 transition-all ${
+                                    isSelected
+                                      ? "!bg-[#032C48] !border-[#032C48] text-white shadow-xs"
+                                      : "!bg-white !border-[#032C48]/30 group-hover:!border-[#032C48]"
+                                  }`}
+                                >
+                                  {isSelected && <Check className="w-3.5 h-3.5 stroke-[3] text-white" />}
+                                </span>
+                                <span
+                                  className={`text-xs sm:text-sm leading-snug transition-colors ${
+                                    isSelected ? "font-bold text-[#032C48]" : "font-normal text-[#032C48]/85 group-hover:text-[#032C48]"
+                                  }`}
+                                >
+                                  {opt.label}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                        {errors.familyMembers && (
+                          <p className="text-xs text-red-600 mt-1.5 font-medium">{errors.familyMembers}</p>
+                        )}
+                      </div>
+
+                      {/* Optional Notes for Non-Lucrativa */}
+                      <div>
+                        <label
+                          htmlFor="message"
+                          className="block text-xs font-bold text-[#032C48] mb-1.5"
+                        >
+                          {isRTL ? "ملاحظات أو استفسارات إضافية (اختياري)" : "Additional Notes or Questions (Optional)"}
+                        </label>
+                        <textarea
+                          id="message"
+                          name="message"
+                          rows={2}
+                          value={form.message}
+                          onChange={(e) => handleFieldChange("message", e.target.value)}
+                          placeholder={
+                            isRTL
+                              ? "أي معلومات إضافية عن وضعك المالي أو بلد إقامتك الحالي..."
+                              : "Any other details you wish to add..."
+                          }
+                          dir={isRTL ? "rtl" : "ltr"}
+                          style={{ backgroundColor: "#ffffff", color: "#032C48" }}
+                          className="w-full p-3 text-xs sm:text-sm rounded-[5px] !bg-white !text-[#032C48] border !border-[#032C48]/15 transition-colors outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 resize-none"
+                        />
+                      </div>
+                    </motion.div>
                   ) : (
                     <div>
                       <label
@@ -1013,8 +1284,8 @@ function Contact() {
                 </div>
                 <p className="leading-relaxed">
                   {isRTL
-                    ? "يقوم محامٍ متخصص بمراجعة بياناتك الأولية والتأكد من مطابقتها للقوانين الإسبانية السارية، ثم نقوم بالرد عليك بتقرير تقييمي أولي مع الخطوات المقترحة."
-                    : "A specialized lawyer reviews your initial details to verify eligibility under Spanish immigration regulations, followed by a personalized preliminary guidance report."}
+                    ? "يقوم فريقنا المختص بمراجعة بياناتك الأولية والتأكد من مطابقتها للقوانين الإسبانية السارية، ثم نقوم بالرد عليك بتقرير تقييمي أولي مع الخطوات المقترحة."
+                    : "Our specialized team reviews your initial details to verify eligibility under Spanish immigration regulations, followed by a personalized preliminary guidance report."}
                 </p>
               </div>
 

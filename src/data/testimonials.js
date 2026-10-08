@@ -5,7 +5,7 @@ export const testimonials = [
     name: "Maria Ashraf",
     role: "تأشيرة وإقامة",
     country: "Egypt",
-    text: "I had a problem in my papers for almost 3 years and I went to a lot of lawyers but no one understood the problem or how they can solve it. But from the first day I explained it to Crossworld they understood and fixed it for me. They are very professional, highly recommended, and shoutout to Islam!",
+    text: "I had a problem in my papers for almost 3 years and I went to a lot of agencies and consultants but no one understood the problem or how they can solve it. But from the first day I explained it to Crossworld they understood and fixed it for me. They are very professional, highly recommended, and shoutout to Islam!",
     rating: 5,
     photo: "https://res.cloudinary.com/duh0e0obh/image/upload/v1782129119/crossworld/testimonials/testimonial-1782129119352-30xp8p.webp",
     status: "approved",

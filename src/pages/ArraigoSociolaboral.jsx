@@ -69,7 +69,7 @@ const Sidebar = memo(({ isRTL, t, currentLang }) => {
           <p className="text-sm text-white/80 leading-relaxed mb-6">
             {t(
               "arraigoSociolaboralPage.sidebar.cta.desc",
-              "راجع إثباتات إقامتك وسنوات وجودك في إسبانيا وعقد عملك مع محامينا المتخصصين قبل تقديم الطلب لمكتب الهجرة."
+              "راجع إثباتات إقامتك وسنوات وجودك في إسبانيا وعقد عملك مع خبرائنا ومستشارينا المتخصصين قبل تقديم الطلب لمكتب الهجرة."
             )}
           </p>
 

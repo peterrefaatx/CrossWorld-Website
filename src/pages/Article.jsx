@@ -32,6 +32,8 @@ const HEX_ID_TO_SLUG = {
   "6a1b1b473b576e9395a31277": "semana-primera-ley-regularizacion-inmigrantes-espana-2026",
   "6a1b1b473b576e9395a31276": "voluntariado-espana-union-europea-cuerpo-solidaridad",
   "6a1b1b473b576e9395a31275": "lista-asociaciones-informe-vulnerabilidad-espana-2026",
+  "digital-nomad-visa-egypt-approval-autonomo-2026": "caso-real-aprobacion-nomada-digital-egipto-autonomo-3-anos",
+  "approval-residencia-menor-nacido-espana-2026": "aprobacion-residencia-menor-nacido-espana-nacionalidad-un-ano",
 };
 
 export default function Article() {

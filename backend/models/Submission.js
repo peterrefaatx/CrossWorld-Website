@@ -54,6 +54,22 @@ const submissionSchema = new mongoose.Schema({
     type: mongoose.Schema.Types.Mixed,
     default: null
   },
+  incomeSource: {
+    type: String,
+    default: ''
+  },
+  savings30000: {
+    type: String,
+    default: ''
+  },
+  familyMembers: {
+    type: String,
+    default: ''
+  },
+  nonLucrativaDetails: {
+    type: mongoose.Schema.Types.Mixed,
+    default: null
+  },
   created_date: {
     type: String
   }

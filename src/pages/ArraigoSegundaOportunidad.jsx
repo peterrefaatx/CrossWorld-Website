@@ -67,7 +67,7 @@ const Sidebar = memo(({ isRTL, t, currentLang }) => {
           <p className="text-sm text-white/80 leading-relaxed mb-6">
             {t(
               "arraigoSegundaPage.sidebar.cta.desc",
-              "راجع سجلك وتاريخ إقامتك السابقة مع محامينا المتخصصين لاستعادة وضعك القانوني النظامي بأسرع وقت."
+              "راجع سجلك وتاريخ إقامتك السابقة مع خبرائنا ومستشارينا المتخصصين لاستعادة وضعك القانوني النظامي بأسرع وقت."
             )}
           </p>
 

@@ -16,6 +16,8 @@ import {
   Check,
   ExternalLink,
   RotateCw,
+  Wallet,
+  Users,
 } from "lucide-react";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
@@ -156,6 +158,55 @@ function getSubmittedDetails(s) {
       value: displayVal,
       isPositive,
       icon: GraduationCap,
+    });
+  }
+
+  // Non-Lucrativa Residency Details
+  const nlv = s.nonLucrativaDetails || {};
+
+  const income =
+    s.incomeSource !== undefined && s.incomeSource !== null
+      ? s.incomeSource
+      : nlv.incomeSourceLabel || nlv.incomeSource;
+  if (hasField(income)) {
+    details.push({
+      key: "incomeSource",
+      label: "Income Source",
+      value: String(income),
+      icon: Wallet,
+    });
+  }
+
+  const savings =
+    s.savings30000 !== undefined && s.savings30000 !== null
+      ? s.savings30000
+      : nlv.savings30000Label || nlv.savings30000;
+  if (hasField(savings)) {
+    const isPositive =
+      savings === "yes" ||
+      String(savings).includes("نعم") ||
+      String(savings).includes("30,000") ||
+      String(savings).includes("30000") ||
+      String(savings).includes("≥");
+    details.push({
+      key: "savings",
+      label: "Savings / Income",
+      value: String(savings),
+      isPositive,
+      icon: Euro,
+    });
+  }
+
+  const family =
+    s.familyMembers !== undefined && s.familyMembers !== null
+      ? s.familyMembers
+      : nlv.familyMembersLabel || nlv.familyMembers;
+  if (hasField(family)) {
+    details.push({
+      key: "family",
+      label: "Applicants / Family",
+      value: String(family),
+      icon: Users,
     });
   }
 

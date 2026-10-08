@@ -67,6 +67,7 @@ export const sendSubmissionNotification = async (submission) => {
   const service = submission.service || 'General Inquiry';
   const message = submission.message || '';
   const nomad = submission.digitalNomadDetails;
+  const nlv = submission.nonLucrativaDetails;
   const createdAt = submission.created_at || new Date().toISOString();
   const dateFormatted = new Date(createdAt).toLocaleString('en-US', {
     dateStyle: 'full',
@@ -77,7 +78,7 @@ export const sendSubmissionNotification = async (submission) => {
     ? `${process.env.FRONTEND_URL}/islamworld/submissions`
     : 'https://crossworldspain.com/islamworld/submissions';
 
-  // Construct questionnaire HTML rows if digital nomad details exist
+  // Construct questionnaire HTML rows if questionnaire details exist
   let questionnaireHtml = '';
   if (nomad && typeof nomad === 'object') {
     questionnaireHtml = `
@@ -89,6 +90,17 @@ export const sendSubmissionNotification = async (submission) => {
           ${nomad.hasSchengen ? `<tr><td style="padding: 6px 0; color: #64748b;">Valid Schengen Visa:</td><td style="padding: 6px 0; color: #0f172a; font-weight: 600;">${escapeHtml(nomad.hasSchengen)}</td></tr>` : ''}
           ${nomad.hasCommercialRegister ? `<tr><td style="padding: 6px 0; color: #64748b;">Commercial Register / Syndicate:</td><td style="padding: 6px 0; color: #0f172a; font-weight: 600;">${escapeHtml(nomad.hasCommercialRegister)}</td></tr>` : ''}
           ${nomad.hasDegreeOrExperience ? `<tr><td style="padding: 6px 0; color: #64748b;">Degree or 5 Yrs Experience:</td><td style="padding: 6px 0; color: #0f172a; font-weight: 600;">${escapeHtml(nomad.hasDegreeOrExperience)}</td></tr>` : ''}
+        </table>
+      </div>
+    `;
+  } else if (nlv && typeof nlv === 'object') {
+    questionnaireHtml = `
+      <div style="margin-top: 20px; padding: 16px; background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;">
+        <h4 style="margin: 0 0 12px 0; font-size: 14px; color: #032C48; text-transform: uppercase; letter-spacing: 0.5px;">📋 Non-Lucrative Residency Questionnaire Details</h4>
+        <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+          ${nlv.incomeSource || nlv.incomeSourceLabel ? `<tr><td style="padding: 6px 0; color: #64748b; width: 45%;">Source of Funds / Income:</td><td style="padding: 6px 0; color: #0f172a; font-weight: 600;">${escapeHtml(nlv.incomeSourceLabel || nlv.incomeSource)}</td></tr>` : ''}
+          ${nlv.savings30000 || nlv.savings30000Label ? `<tr><td style="padding: 6px 0; color: #64748b;">Savings / Income ≥ 30,000€:</td><td style="padding: 6px 0; color: #0f172a; font-weight: 600;">${escapeHtml(nlv.savings30000Label || nlv.savings30000)}</td></tr>` : ''}
+          ${nlv.familyMembers || nlv.familyMembersLabel ? `<tr><td style="padding: 6px 0; color: #64748b;">Accompanying Family:</td><td style="padding: 6px 0; color: #0f172a; font-weight: 600;">${escapeHtml(nlv.familyMembersLabel || nlv.familyMembers)}</td></tr>` : ''}
         </table>
       </div>
     `;
