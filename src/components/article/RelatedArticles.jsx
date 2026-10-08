@@ -3,25 +3,53 @@ import { Link } from 'react-router-dom';
 import { Calendar, ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import staticArticles from '@/data/articles';
 
+// Categorize articles into coherent thematic clusters
+const detectArticleTopic = (art) => {
+  if (!art) return 'general';
+  const id = Number(art.id);
+  if ([10, 11, 12, 13, 14, 15, 17, 18, 29, 30, 31, 32, 33].includes(id)) return 'nomad';
+  if ([24, 25, 26, 27, 28].includes(id)) return 'student';
+  if ([21, 22, 23].includes(id)) return 'nonlucrative';
+  if ([19, 20].includes(id)) return 'schengen';
+  if ([1, 2, 3, 4, 5, 34].includes(id)) return 'regularization_nationality';
+
+  const text = [
+    art.slug || '',
+    art.slug_ar || '',
+    art.slug_en || '',
+    art.title || '',
+    art.title_ar || '',
+    art.title_en || '',
+    art.category || '',
+    art.category_ar || '',
+    art.category_en || '',
+  ].join(' ').toLowerCase();
+
+  if (/nomad|nomada|رحال|رحل|autonomo|freelancer|مستقل|عن بعد|remoto|beckham|بيكهام|uge/.test(text)) return 'nomad';
+  if (/estudiant|طالب|طلاب|جامع|homologac|معادلة الشهادات|تأشيرة الدراسة/.test(text) || (/\bstudy\b|\bstudent\b/.test(text))) return 'student';
+  if (/non-lucrat|no lucrat|غير ربحي|غير الربحي/.test(text)) return 'nonlucrative';
+  if (/schengen|شنغن/.test(text)) return 'schengen';
+  if (/menor|nacido|مولود|مواليد|جنسية|nacionalidad|regulariz|تسوية|تطوع|voluntari|asociac|جمعيات/.test(text)) return 'regularization_nationality';
+
+  return 'general';
+};
+
 export default function RelatedArticles({
   currentArticle,
   allArticles = [],
   currentLang = 'ar',
   isRTL = true,
 }) {
-  // Select top 3 relevant articles
+  // Select top 3 relevant articles using topic clustering & actual cover images
   const relatedList = useMemo(() => {
     if (!currentArticle) return [];
 
-    const pool = (allArticles && allArticles.length > 0) ? allArticles : staticArticles;
+    // Ensure we always have full staticArticles as base pool
+    const pool = (allArticles && allArticles.length >= staticArticles.length) ? allArticles : staticArticles;
     const currentId = currentArticle.id?.toString() || currentArticle._id?.toString() || '';
     const currentSlug = currentArticle.slug || currentArticle.slug_ar || currentArticle.slug_en || '';
-    const currentCat = (
-      currentArticle.category_ar ||
-      currentArticle.category_en ||
-      currentArticle.category ||
-      ''
-    ).trim().toLowerCase();
+    const currentTopic = detectArticleTopic(currentArticle);
+    const isApproval = Number(currentArticle.id) === 33 || Number(currentArticle.id) === 34;
 
     // Exclude current article
     const candidates = pool.filter((art) => {
@@ -30,16 +58,20 @@ export default function RelatedArticles({
       return artId !== currentId && artSlug !== currentSlug;
     });
 
-    // 1. Same category matches
-    const sameCategory = candidates.filter((art) => {
-      const artCat = (art.category_ar || art.category_en || art.category || '').trim().toLowerCase();
-      return currentCat && artCat && (artCat === currentCat || artCat.includes(currentCat) || currentCat.includes(artCat));
-    });
+    // 1. Same topic candidates, sorted newest first
+    const sameTopic = candidates
+      .filter((art) => {
+        if (isApproval && (Number(art.id) === 33 || Number(art.id) === 34)) return true;
+        return detectArticleTopic(art) === currentTopic;
+      })
+      .sort((a, b) => new Date(b.created_at || b.date || 0) - new Date(a.created_at || a.date || 0));
 
-    // 2. Other recent articles to fill up to 3
-    const others = candidates.filter((art) => !sameCategory.includes(art));
+    // 2. Fallbacks from remaining newest articles
+    const remaining = candidates
+      .filter((art) => !sameTopic.includes(art))
+      .sort((a, b) => new Date(b.created_at || b.date || 0) - new Date(a.created_at || a.date || 0));
 
-    const combined = [...sameCategory, ...others];
+    const combined = [...sameTopic, ...remaining];
     return combined.slice(0, 3);
   }, [currentArticle, allArticles]);
 
@@ -128,7 +160,7 @@ export default function RelatedArticles({
           const cat = getArticleCategory(item);
           const excerpt = getArticleExcerpt(item);
           const dateStr = formatDate(item.created_at || item.date);
-          const imgUrl = item.image || '/images/sspp11.jpeg';
+          const imgUrl = item.image || item.image_url || item.imageUrl || '/images/articles/nomad-visa-requirements.jpg';
 
           return (
             <article
@@ -145,6 +177,11 @@ export default function RelatedArticles({
                   alt={title}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
+                  onError={(e) => {
+                    if (e.currentTarget.src !== '/images/articles/nomad-visa-requirements.jpg') {
+                      e.currentTarget.src = '/images/articles/nomad-visa-requirements.jpg';
+                    }
+                  }}
                 />
                 {cat && (
                   <span className="absolute top-3 end-3 bg-[#032C48]/85 backdrop-blur-xs text-white text-[10px] font-semibold px-2 py-0.5 rounded-[4px]">

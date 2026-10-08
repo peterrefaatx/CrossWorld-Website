@@ -95,9 +95,22 @@ export default function Article() {
         );
         if (localFound) {
           setArticle(localFound);
-          // Try to load full catalogue in background for related articles
+          // Try to load full catalogue in background for related articles without overwriting static catalogue
           apiArticles.getPublished().then(pub => {
-            if (Array.isArray(pub) && pub.length > 0) setAllArticles(pub);
+            if (Array.isArray(pub) && pub.length > 0) {
+              setAllArticles(prev => {
+                const base = Array.isArray(prev) && prev.length >= staticArticles.length ? [...prev] : [...staticArticles];
+                const seenKeys = new Set(base.map(a => a.slug || a.slug_ar || a.id?.toString()).filter(Boolean));
+                pub.forEach(item => {
+                  const key = item.slug || item.slug_ar || item.id?.toString();
+                  if (key && !seenKeys.has(key)) {
+                    seenKeys.add(key);
+                    base.push(item);
+                  }
+                });
+                return base;
+              });
+            }
           }).catch(() => {});
           return;
         }
@@ -106,8 +119,17 @@ export default function Article() {
         try {
           const published = await apiArticles.getPublished();
           if (Array.isArray(published) && published.length > 0) {
-            setAllArticles(published);
-            const foundInPublished = published.find(
+            const combined = [...staticArticles];
+            const seenKeys = new Set(combined.map(a => a.slug || a.slug_ar || a.id?.toString()).filter(Boolean));
+            published.forEach(item => {
+              const key = item.slug || item.slug_ar || item.id?.toString();
+              if (key && !seenKeys.has(key)) {
+                seenKeys.add(key);
+                combined.push(item);
+              }
+            });
+            setAllArticles(combined);
+            const foundInPublished = combined.find(
               (a) =>
                 a.slug === id ||
                 a.slug_ar === id ||
