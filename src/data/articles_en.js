@@ -2240,101 +2240,77 @@ A: Using your NIE number, passport, and UGE approval resolution, you can open ac
 ]
   },
   33: {
-    description: "Verified legal case study with official documentation: How our freelance client (Autónomo) secured an initial 3-year Spanish Digital Nomad Residence Permit directly through Madrid's Large Business Unit (UGE).",
-    title: "Official Approval: How a Freelance Client Obtained Spain's 3-Year Digital Nomad Residence Permit",
+    description: "Another official milestone from CrossWorld's track record: Verified resolution from the Large Business Unit (UGE) in Madrid granting a 3-year Digital Nomad residence permit to a freelancer (Autónomo).",
+    title: "Official Approval Milestone: 3-Year Spain Digital Nomad Residency Granted for a Freelancer",
     category: "Success Stories & Official Approvals",
     slug: "real-case-approval-spain-digital-nomad-egypt-freelancer",
-    content: `Securing Spain's **Digital Nomad Residence Permit (International Telework Residence)** represents a transformative career and lifestyle milestone for remote professionals across the globe. However, persistent online myths claim that freelancers face prohibitive barriers, or that the permit strictly requires permanent corporate employment with a multinational firm.
+    content: `In another certified milestone added to CrossWorld's track record in Madrid, we are proud to share this official administrative resolution granting full Digital Nomad Residence (**AUTORIZACIÓN CONCEDIDA**) for a full **3-year term** to one of our clients of Egyptian nationality, under independent contractor / freelancer status (**Autónomo**).
 
-Today, CrossWorld proudly shares a fully verified legal case study with the **official approval resolution granted by Spain's Ministry of Inclusion, Social Security and Migration**, for one of our clients (holding Egyptian nationality) who successfully obtained a full **3-year residence permit** as an **independent freelancer (Autónomo)**.
-
----
-
-## 1. Official Government Approval Resolution (UGE Madrid)
-
-Below is the certified administrative resolution issued by the **Directorate-General of Migration Management and the Large Business and Strategic Collectives Unit (UGE - Unidad de Grandes Empresas)** in Madrid (with sensitive personal identifiers redacted in strict accordance with GDPR):
-
-![Official Spanish Digital Nomad approval resolution granted by UGE Madrid for an independent freelancer](/images/articles/approval-digital-nomad-egypt-autonomo.jpg)
+This achievement demonstrates our Madrid team's capability to deliver top-tier results and secure direct residency authorizations from Spain's Large Business and Strategic Collectives Unit (UGE) for the maximum statutory validity.
 
 ---
 
-## 2. Decisive Legal Analysis: Debunking 3 Common Misconceptions
+## 1. Official Government Approval Resolution (UGE - Madrid)
 
-A close inspection of this official Spanish government decree validates three crucial legal facts for international applicants:
+Below is the verified administrative resolution issued by the **General Directorate of Migration and the Large Business Unit (UGE-CE)** in Madrid:
 
-### I. Universal Statutory Eligibility
-The resolution confirms that third-country nationals of all backgrounds are fully eligible under Spain's Startup Act (Ley 28/2022), provided their evidentiary dossier satisfies statutory criteria.
-
-### II. Explicit Business Category: Empresa que desplaza: AUTÓNOMO
-Many applicants assume they need a permanent corporate employment contract (Cuenta Ajena). Our client's file was filed and approved under **AUTÓNOMO (Self-Employed / Freelancer)**, demonstrating that independent service contracts, client invoices, and verified banking deposits from foreign clients fully satisfy Spanish immigration criteria.
-
-### III. Granted Duration: 3 Full Years (Hasta el 17/07/2029)
-While applying through Spanish consulates abroad grants a 1-year visa, CrossWorld's legal strategy utilized direct submission within Spain before UGE Madrid. In-country filings grant an immediate **3-year residence permit (Autorización de Residencia)**, renewable for an additional 2 years leading to 5-year Permanent Residency.
+![Official Digital Nomad residency approval resolution for a freelancer issued by the Spanish Ministry of Migration and UGE](/images/articles/approval-digital-nomad-egypt-autonomo.jpg)
 
 ---
 
-## 3. Dossier Challenges & How CrossWorld Succeeded
+## 2. Key Milestones & Major Highlights
 
-| Evaluation Criterion | Client's Profile | Legal Strategy Executed by CrossWorld |
+**1. Direct 3-Year Residency Authorization:**
+By applying directly within Spain through the official UGE electronic portal, we secured an initial 3-year residence permit valid through 2029, bypassing the standard 1-year consular visa route.
+
+**2. Official Recognition as Self-Employed (Autónomo):**
+The resolution explicitly specifies (*Empresa que desplaza: AUTONOMO*), confirming that independent contractors and remote freelancers qualify seamlessly without needing traditional employee payroll contracts.
+
+**3. Rapid Processing & Conclusive Approval:**
+The dossier was processed smoothly under Spain's Startup Law 28/2022, securing full legal residency and visa-free mobility across all 29 Schengen member states.
+
+**4. Direct Pathway to Permanent Residency:**
+These three continuous years count fully toward the 5-year requirement for Spanish Permanent Residency.
+
+---
+
+## 3. Execution Roadmap
+
+| Milestone | Action Taken | Legal Outcome |
 | :--- | :--- | :--- |
-| **Professional Modality** | Freelance software developer / digital consultant | Drafted comprehensive bilateral service contracts proving over 3 months of continuous foreign engagements |
-| **Financial Solvency** | Exceeded statutory threshold (200% of SMI / > €2,849/mo) | Certified translation and financial audit of bank records and tax filings |
-| **Professional Qualifications** | University degree + 5 years industry experience | Apostilled degree validation and certified sworn Spanish translation (Traducción Jurada) |
-| **Social Security Compliance** | No bilateral security treaty between home country & Spain | Formalized Spanish self-employment registration commitment (RETA pledge upon approval) |
-
----
-
-## 4. Key Advantages of the Direct UGE Filing Pathway
-
-Spain's legal framework provides two distinct routes for Digital Nomad applicants:
-1. **Consular Route Abroad:** Filed at the Spanish Consulate in your home country, issuing a 1-year visa.
-2. **Direct UGE Route in Spain (Executed in this case):** Applicant enters Spain on a valid Schengen visa and applies digitally to UGE. This route grants an immediate **3-year residence card (TIE)** with statutory 20-business-day processing under administrative positive silence (Silencio Positivo).
-
----
-
-## 5. Strategic Advice for Remote Freelancers Applying in 2026
-
-1. **Maintain Consistent Bank Activity:** Ensure incoming international client remittances demonstrate steady monthly revenue exceeding statutory thresholds over the preceding 3–6 months.
-2. **Review Remote Work Clauses:** Service agreements must expressly state that duties are carried out 100% remotely via telecommunications.
-3. **Police Background Clearances:** Obtain your criminal record certificate for the past 2 years (with 5-year declaration), authenticated and with sworn Spanish translation.
-4. **Professional Dossier Curation:** Submitting an incomplete file risks administrative delays. Pre-vetting contracts with our Madrid specialists prevents avoidable appeals.
+| **1. File Audit & Curation** | CrossWorld audit of contracts, revenue & sworn translations | Fully compliant dossier |
+| **2. Digital UGE Filing** | Direct electronic submission before UGE Madrid | Official tracking file registered |
+| **3. Official Resolution** | Complete approval without administrative requests | 3-Year Residence Decree (AUTORIZACIÓN) |
+| **4. TIE Biometrics** | Police fingerprint appointment (Cita de Huellas) | Official Biometric Residence Card (TIE) |
 
 ---
 
 **Remote Worker or Freelancer Planning Your Relocation to Spain?**
-CrossWorld's Madrid specialists audit contracts and bank records prior to filing. Explore our [Digital Nomad Services](/en/nomadas-digitales) or [Book a Free Consultation Profile Review](/en/contact?service=digital-nomad).
+CrossWorld's specialized team in Madrid audits contracts and prepares your dossier for maximum approval speed and certainty. Explore our [Digital Nomad Services](/en/nomadas-digitales) or [Book a Profile Consultation Today](/en/contact?service=digital-nomad).
 
 ---
 
 ## Frequently Asked Questions (FAQ)
 
-Q: Can freelancers qualify for the Digital Nomad Visa as independent contractors (Autónomo) without a permanent employment contract?
-A: Yes. The published resolution clearly specifies 'Empresa que desplaza: AUTONOMO'. Under Spanish Startup Law 28/2022, self-employed professionals must prove a commercial relationship of over 3 months with foreign clients outside Spain, alongside accredited professional registrations.
+Q: Can freelancers qualify for Spain's Digital Nomad status without a corporate employment contract?
+A: Yes. The published approval explicitly confirms 'Empresa que desplaza: AUTONOMO' under Spanish Startup Law 28/2022.
 
-Q: Why was the applicant granted a 3-year residence permit instead of a 1-year visa?
-A: Because the application was submitted directly within Spain before the Large Business and Strategic Collectives Unit (UGE) in Madrid. In-country applications under Law 14/2013 receive a direct 3-year residence authorization (Autorización de Residencia), unlike consulate applications abroad which grant a 1-year entry visa.
-
-Q: What social security and tax steps follow approval for self-employed digital nomads?
-A: Upon receiving official approval, the foreign freelancer registers with the Spanish Social Security Special Scheme for Self-Employed Workers (RETA) and the Spanish Tax Agency (Agencia Tributaria / Hacienda), unlocking legal residence and full Schengen travel freedom.
+Q: Why does applying in Spain grant a 3-year residency instead of 1 year?
+A: In-country applications through UGE under Law 14/2013 grant an immediate 3-year residence authorization, whereas consulate applications abroad issue a 1-year visa.
 
 ---
 
 ## Official Certified Resources
 • [BOE - Law 28/2022 on the Promotion of the Startup Ecosystem (Digital Nomads)](https://www.boe.es/eli/es/l/2022/12/21/28)
-• [Ministry of Inclusion, Social Security and Migration - Large Business Unit (UGE-CE)](https://sede.administracionespublicas.gob.es/procedimientos/index/categoria/35)
-• [Spain Migration Portal - International Teleworkers Regulations](https://www.inclusion.gob.es/es/web/migraciones)`,
+• [Ministry of Inclusion, Social Security and Migration - Large Business Unit (UGE-CE)](https://sede.administracionespublicas.gob.es/procedimientos/index/categoria/35)`,
     faqs: [
       {
-        question: "Can freelancers qualify for the Digital Nomad Visa as independent contractors (Autónomo) without a permanent employment contract?",
-        answer: "Yes. The published resolution clearly specifies 'Empresa que desplaza: AUTONOMO'. Under Spanish Startup Law 28/2022, self-employed professionals must prove a commercial relationship of over 3 months with foreign clients outside Spain, alongside accredited professional registrations."
+        question: "Can freelancers qualify for Spain's Digital Nomad status without a corporate employment contract?",
+        answer: "Yes. The published approval explicitly confirms 'Empresa que desplaza: AUTONOMO' under Spanish Startup Law 28/2022."
       },
       {
-        question: "Why was the applicant granted a 3-year residence permit instead of a 1-year visa?",
-        answer: "Because the application was submitted directly within Spain before the Large Business and Strategic Collectives Unit (UGE) in Madrid. In-country applications under Law 14/2013 receive a direct 3-year residence authorization (Autorización de Residencia), unlike consulate applications abroad which grant a 1-year entry visa."
-      },
-      {
-        question: "What social security and tax steps follow approval for self-employed digital nomads?",
-        answer: "Upon receiving official approval, the foreign freelancer registers with the Spanish Social Security Special Scheme for Self-Employed Workers (RETA) and the Spanish Tax Agency (Agencia Tributaria / Hacienda), unlocking legal residence and full Schengen travel freedom."
+        question: "Why does applying in Spain grant a 3-year residency instead of 1 year?",
+        answer: "In-country applications through UGE under Law 14/2013 grant an immediate 3-year residence authorization, whereas consulate applications abroad issue a 1-year visa."
       }
     ]
   },
