@@ -2240,21 +2240,21 @@ A: Using your NIE number, passport, and UGE approval resolution, you can open ac
 ]
   },
   33: {
-    description: "Verified legal case study with official documentation: How CrossWorld assisted an Egyptian freelancer (Autónomo) in securing an initial 3-year Spanish Digital Nomad Residence Permit directly through Madrid's Large Business Unit (UGE).",
-    title: "Official Approval Case Study: How an Egyptian Freelancer Obtained Spain's 3-Year Digital Nomad Residence Permit",
+    description: "Verified legal case study with official documentation: How our freelance client (Autónomo) secured an initial 3-year Spanish Digital Nomad Residence Permit directly through Madrid's Large Business Unit (UGE).",
+    title: "Official Approval: How a Freelance Client Obtained Spain's 3-Year Digital Nomad Residence Permit",
     category: "Success Stories & Official Approvals",
     slug: "real-case-approval-spain-digital-nomad-egypt-freelancer",
-    content: `Securing Spain's **Digital Nomad Residence Permit (International Telework Residence)** represents a transformative career and lifestyle milestone for remote professionals across the globe. However, persistent online myths claim that Egyptian and non-EU citizens face prohibitive barriers, or that the permit strictly requires permanent corporate employment with a multinational firm.
+    content: `Securing Spain's **Digital Nomad Residence Permit (International Telework Residence)** represents a transformative career and lifestyle milestone for remote professionals across the globe. However, persistent online myths claim that freelancers face prohibitive barriers, or that the permit strictly requires permanent corporate employment with a multinational firm.
 
-Today, CrossWorld proudly shares a fully verified legal case study with the **official approval resolution granted by Spain's Ministry of Inclusion, Social Security and Migration**, for one of our Egyptian clients who successfully obtained a full **3-year residence permit** as a **freelancer / independent contractor (Autónomo)**.
+Today, CrossWorld proudly shares a fully verified legal case study with the **official approval resolution granted by Spain's Ministry of Inclusion, Social Security and Migration**, for one of our clients (holding Egyptian nationality) who successfully obtained a full **3-year residence permit** as an **independent freelancer (Autónomo)**.
 
 ---
 
 ## 1. Official Government Approval Resolution (UGE Madrid)
 
-Below is the certified administrative resolution issued by the **Directorate-General of Migration Management and the Large Business and Strategic Collectives Unit (UGE - Unidad de Grandes Empresas)** in Madrid. (Sensitive personal identifiers have been rigorously redacted in strict accordance with European General Data Protection Regulation - GDPR):
+Below is the certified administrative resolution issued by the **Directorate-General of Migration Management and the Large Business and Strategic Collectives Unit (UGE - Unidad de Grandes Empresas)** in Madrid (with sensitive personal identifiers redacted in strict accordance with GDPR):
 
-![Official Spanish Digital Nomad approval resolution granted by UGE Madrid for an Egyptian freelancer](/images/articles/approval-digital-nomad-egypt-autonomo.jpg)
+![Official Spanish Digital Nomad approval resolution granted by UGE Madrid for an independent freelancer](/images/articles/approval-digital-nomad-egypt-autonomo.jpg)
 
 ---
 
@@ -2262,8 +2262,8 @@ Below is the certified administrative resolution issued by the **Directorate-Gen
 
 A close inspection of this official Spanish government decree validates three crucial legal facts for international applicants:
 
-### I. Explicit Category: Nacionalidad: EGIPTO
-The resolution explicitly records the applicant's nationality: **EGIPTO (Egypt)**. Under Spain's landmark Startup Act (Ley 28/2022) and Entrepreneurs Act (Ley 14/2013), third-country nationals of all origins are fully eligible, provided their evidentiary dossier satisfies statutory requirements.
+### I. Universal Statutory Eligibility
+The resolution confirms that third-country nationals of all backgrounds are fully eligible under Spain's Startup Act (Ley 28/2022), provided their evidentiary dossier satisfies statutory criteria.
 
 ### II. Explicit Business Category: Empresa que desplaza: AUTÓNOMO
 Many applicants assume they need a permanent corporate employment contract (Cuenta Ajena). Our client's file was filed and approved under **AUTÓNOMO (Self-Employed / Freelancer)**, demonstrating that independent service contracts, client invoices, and verified banking deposits from foreign clients fully satisfy Spanish immigration criteria.
@@ -2278,37 +2278,37 @@ While applying through Spanish consulates abroad grants a 1-year visa, CrossWorl
 | Evaluation Criterion | Client's Profile | Legal Strategy Executed by CrossWorld |
 | :--- | :--- | :--- |
 | **Professional Modality** | Freelance software developer / digital consultant | Drafted comprehensive bilateral service contracts proving over 3 months of continuous foreign engagements |
-| **Financial Solvency** | Exceeded statutory threshold (200% of SMI / > €2,700/mo) | Certified translation and financial audit of Egyptian bank records and tax filings |
+| **Financial Solvency** | Exceeded statutory threshold (200% of SMI / > €2,849/mo) | Certified translation and financial audit of bank records and tax filings |
 | **Professional Qualifications** | University degree + 5 years industry experience | Apostilled degree validation and certified sworn Spanish translation (Traducción Jurada) |
-| **Social Security Compliance** | No bilateral security treaty between Spain & Egypt | Formalized Spanish self-employment registration commitment (RETA pledge upon approval) |
+| **Social Security Compliance** | No bilateral security treaty between home country & Spain | Formalized Spanish self-employment registration commitment (RETA pledge upon approval) |
 
 ---
 
 ## 4. Key Advantages of the Direct UGE Filing Pathway
 
 Spain's legal framework provides two distinct routes for Digital Nomad applicants:
-1. **Consular Route Abroad:** Filed at the Spanish Consulate in Cairo or home country, issuing a 1-year visa.
+1. **Consular Route Abroad:** Filed at the Spanish Consulate in your home country, issuing a 1-year visa.
 2. **Direct UGE Route in Spain (Executed in this case):** Applicant enters Spain on a valid Schengen visa and applies digitally to UGE. This route grants an immediate **3-year residence card (TIE)** with statutory 20-business-day processing under administrative positive silence (Silencio Positivo).
 
 ---
 
-## 5. Strategic Advice for Egyptian & Arab Remote Workers in 2026
+## 5. Strategic Advice for Remote Freelancers Applying in 2026
 
 1. **Maintain Consistent Bank Activity:** Ensure incoming international client remittances demonstrate steady monthly revenue exceeding statutory thresholds over the preceding 3–6 months.
 2. **Review Remote Work Clauses:** Service agreements must expressly state that duties are carried out 100% remotely via telecommunications.
-3. **Police Background Clearances:** Obtain your criminal record certificate for the past 5 years with Ministry of Foreign Affairs legalization and certified sworn Spanish translation.
+3. **Police Background Clearances:** Obtain your criminal record certificate for the past 2 years (with 5-year declaration), authenticated and with sworn Spanish translation.
 4. **Professional Dossier Curation:** Submitting an incomplete file risks administrative delays. Pre-vetting contracts with our Madrid specialists prevents avoidable appeals.
 
 ---
 
-💡 Remote Worker or Freelancer Planning Your Relocation to Spain?
+**Remote Worker or Freelancer Planning Your Relocation to Spain?**
 CrossWorld's Madrid specialists audit contracts and bank records prior to filing. Explore our [Digital Nomad Services](/en/nomadas-digitales) or [Book a Free Consultation Profile Review](/en/contact?service=digital-nomad).
 
 ---
 
 ## Frequently Asked Questions (FAQ)
 
-Q: Can Egyptian citizens qualify for the Digital Nomad Visa as freelancers (Autónomo) without a permanent employment contract?
+Q: Can freelancers qualify for the Digital Nomad Visa as independent contractors (Autónomo) without a permanent employment contract?
 A: Yes. The published resolution clearly specifies 'Empresa que desplaza: AUTONOMO'. Under Spanish Startup Law 28/2022, self-employed professionals must prove a commercial relationship of over 3 months with foreign clients outside Spain, alongside accredited professional registrations.
 
 Q: Why was the applicant granted a 3-year residence permit instead of a 1-year visa?
@@ -2325,7 +2325,7 @@ A: Upon receiving official approval, the foreign freelancer registers with the S
 • [Spain Migration Portal - International Teleworkers Regulations](https://www.inclusion.gob.es/es/web/migraciones)`,
     faqs: [
       {
-        question: "Can Egyptian citizens qualify for the Digital Nomad Visa as freelancers (Autónomo) without a permanent employment contract?",
+        question: "Can freelancers qualify for the Digital Nomad Visa as independent contractors (Autónomo) without a permanent employment contract?",
         answer: "Yes. The published resolution clearly specifies 'Empresa que desplaza: AUTONOMO'. Under Spanish Startup Law 28/2022, self-employed professionals must prove a commercial relationship of over 3 months with foreign clients outside Spain, alongside accredited professional registrations."
       },
       {
@@ -2339,91 +2339,66 @@ A: Upon receiving official approval, the foreign freelancer registers with the S
     ]
   },
   34: {
-    description: "Official legal case study: How a child born in Spain to foreign parents was granted legal residence in Gipuzkoa under Article 193, and how this secures full Spanish Citizenship and an EU Passport after just one year of residence.",
-    title: "Approved Residency for a Child Born in Spain to Foreign Parents: The Fast Track to Spanish Citizenship in One Year",
+    description: "Official approval milestone from CrossWorld's track record: Verified resolution granting legal residence to a child born in Spain, fast-tracking Spanish citizenship and an EU passport in just one year.",
+    title: "Official Approval Milestone: Residency Granted for a Child Born in Spain — Pathway to Citizenship in 1 Year",
     category: "Child Residency & Spanish Citizenship",
     slug: "approval-residency-child-born-spain-spanish-citizenship-one-year",
-    content: `The birth of a child on Spanish soil to foreign parents (who do not hold Spanish nationality) constitutes one of the most transformative legal milestones for immigrant families in Spain. Spanish immigration and civil legislation grant exceptional legal protections to newborns, most notably **immediate legal residence**, which establishes the direct legal foundation for **Spanish Citizenship and an EU Passport after just one year of residence**.
+    content: `In another verified milestone added to CrossWorld's proven track record, we are proud to share this official administrative resolution granting full legal residence (**AUTORIZACIÓN CONCEDIDA**) to a child born on Spanish soil to a client family of Egyptian nationality.
 
-In this article, CrossWorld shares an authentic copy of the official administrative approval granted by the **Government Subdelegation and Immigration Office in Gipuzkoa (Donostia-San Sebastián)**, detailing the exact procedural roadmap and long-term legal benefits for the entire family.
+This official decision demonstrates how Spanish law provides the fastest legal pathway in Europe toward **permanent residency, full Spanish citizenship, and an EU Passport**.
 
 ---
 
 ## 1. Official Government Approval Resolution (Extranjería Gipuzkoa)
 
-Below is the official resolution titled **AUTORIZACIÓN CONCEDIDA** (Authorization Granted) issued by the Immigration Office under the authority of the Government Subdelegation:
+Below is the certified administrative resolution issued by the **Government Subdelegation and Immigration Office in Gipuzkoa (Donostia-San Sebastián)**:
 
 ![Official Spanish residency approval resolution for a child born in Spain to foreign parents](/images/articles/approval-residencia-menor-nacido-espana.jpg)
 
 ---
 
-## 2. Legal Dissection of the Granted Authorization
+## 2. Major Legal Milestones & Key Benefits (The Highlights)
 
-This resolution, issued under Article 193 of Royal Decree 557/2011 (Immigration Regulations), confirms fundamental statutory rights:
+**1. Immediate Legal Residence Granted (Article 193):**
+Under Article 193 of the Spanish Immigration Regulations (Royal Decree 557/2011), the newborn acquires full legal residence derived directly from the parents' legal status, granting immediate public healthcare and schooling rights.
 
-### I. Nature of Authorization: Menor Extranjero Nacido en España
-The decree confirms:
-> **Tipo de autorización:** AUTORIZACIÓN DE RESIDENCIA TEMPORAL DEL MENOR EXTRANJERO ACOMPAÑADO NACIDO EN ESPAÑA
-> **Legal Basis:** Article 193 of the Regulation of Organic Law 4/2000 (Real Decreto 557/2011).
-
-Under Spanish law, any child born in Spain to a parent holding legal residence acquires an automatic entitlement to derivative legal residence matching the parent's status, without needing to depart Spain or seek a visa abroad.
-
-### II. Automatic Future Work Authorization (Derechos)
-A standout provision stamped directly on the resolution:
+**2. Guaranteed Future Work Authorization (Derechos):**
+The decree explicitly establishes:
 > *"AUTORIZA A RESIDIR Y TRABAJAR POR CUENTA AJENA Y PROPIA, CUANDO ALCANCE LA EDAD LABORAL."*
-*(Authorizes to reside and work as an employee and self-employed once reaching legal working age).*
-This permanent clause guarantees that the child will never need complex work permit modification procedures upon turning 16.
+*(Authorizes to reside and work as an employee and self-employed once reaching legal working age - 16)*, ensuring future professional stability without administrative hurdles.
+
+**3. Expedited Spanish Citizenship After Just One Year (Civil Code Art. 22):**
+Under Article 22.2 of the Spanish Civil Code, just **one single year (365 days)** of continuous legal residence is required for anyone born on Spanish soil to apply for **Full Spanish Citizenship and an EU Passport**—bypassing the standard 10-year requirement.
+
+**4. Total Family Security & Regularization (Arraigo Familiar):**
+A newborn's legal residency provides solid protection for the family, and enables parents to obtain 5-year residency and work permits under the family ties route (Arraigo Familiar).
 
 ---
 
-## 3. The Paramount Benefit: Spanish Citizenship After 1 Year (Civil Code Art. 22)
+## 3. Proven Roadmap: From Birth to Spanish Passport
 
-The most decisive advantage of a child's birth in Spain is the expedited pathway to **Spanish Citizenship (Nacionalidad Española por Residencia)**:
-
-* **Standard Rule for Foreigners:** Nationals of non-Ibero-American countries (including Egypt, Morocco, and Arab nations) must maintain **10 continuous years** of legal residence to apply for Spanish citizenship.
-* **Statutory Exception for Children Born in Spain:** Under **Article 22.2 of the Spanish Civil Code (Código Civil)**:
-  > *"Only ONE YEAR (1 Year) of legal and continuous residence in Spain is required for any individual born on Spanish territory."*
-
-Consequently, exactly 365 days after the residence permit's effective date (Fecha de efectos), the parents are legally entitled to submit the child's citizenship application directly to the Spanish Ministry of Justice.
-
----
-
-## 4. Complete Step-by-Step Roadmap: From Birth to Passport
-
-| Phase | Milestone Action | Competent Authority |
+| Milestone | Action Taken | Legal Outcome |
 | :--- | :--- | :--- |
-| **Step 1** | Register birth and obtain Spanish Birth Certificate (Certificado Literal de Nacimiento) | Spanish Civil Registry (Registro Civil) |
-| **Step 2** | Register newborn at the parents' embassy/consulate in Spain and obtain national passport | Foreign Consulate in Madrid/Barcelona |
-| **Step 3** | Submit Article 193 residence application digitally via the Mercurio portal | Provincial Immigration Office (Oficina de Extranjería) |
-| **Step 4** | Receive approval decree (AUTORIZACIÓN CONCEDIDA) & complete biometric fingerprinting | National Police Station (Policía Nacional - Cita de Huellas) |
-| **Step 5** | Complete 1 full year of legal stay & submit Spanish Citizenship dossier | Ministry of Justice (Ministerio de Justicia) |
+| **1. Birth Registration** | Spanish Civil Registry (Registro Civil) | Official Birth Certificate Issued |
+| **2. Identity Documents** | Parents' Home Country Consulate | Child's National Passport Issued |
+| **3. Digital Residency Filing** | Immigration Office via Mercurio | Official Approval Issued (AUTORIZACIÓN CONCEDIDA) |
+| **4. Fingerprints & Card** | National Police Station (Policía Nacional) | Biometric Foreigner Identity Card (TIE) Issued |
+| **5. Citizenship Filing** | Ministry of Justice after 12 months | Full Spanish Citizenship & European Passport |
 
 ---
 
-## 5. Regularization Opportunities for Parents (Arraigo Familiar)
-
-Many families ask: *"What if one or both parents are in an irregular immigration status when the child is born?"*
-Under Spanish immigration law and recent reform frameworks:
-• The birth of a child in Spain provides strong humanitarian and familial protection against deportation.
-• Once the child acquires Spanish nationality (or in applicable presumption situations), parents qualify for a **5-year residence and work authorization via Arraigo Familiar** as parents of a minor Spanish citizen.
-
----
-
-💡 Welcomed a Child in Spain or Planning for Family Settlement?
-CrossWorld's Madrid specialized team manages the end-to-end legal journey—from civil registration and newborn residency to citizenship filings before the Ministry of Justice. [Book a Free Family Assessment](/en/contact?service=general).
+**Welcomed a Child in Spain or Planning Your Family Relocation?**
+CrossWorld's specialized team in Spain oversees the entire legal process—from initial civil registry and immigration filings to citizenship applications before the Ministry of Justice. [Book a Consultation with Our Experts Today](/en/contact?service=general).
 
 ---
 
 ## Frequently Asked Questions (FAQ)
 
-Q: Does a child born in Spain to foreign parents automatically acquire Spanish nationality at birth?
-A: In general, Spain does not grant citizenship automatically merely by birth on Spanish soil (unconditional jus soli), except under specific simple presumption rules. For children of foreign nationals (such as Egyptian or Arab parents), the newborn first receives a residence authorization under Article 193, and can apply for full Spanish Citizenship after just ONE YEAR of legal residence.
+Q: What is the primary legal advantage of a child being born in Spain and obtaining this residency?
+A: The decisive advantage is qualifying for Spanish Citizenship and an EU Passport after just ONE year of legal residence under Civil Code Article 22.2, instead of the standard 10-year requirement.
 
-Q: What legal rights does the residence authorization confer upon a child born in Spain?
-A: The official resolution grants full legal residency, public healthcare and education access, and explicitly states: 'AUTORIZA A RESIDIR Y TRABAJAR POR CUENTA AJENA Y PROPIA, CUANDO ALCANCE LA EDAD LABORAL'—meaning automatic work authorization upon reaching legal working age.
-
-Q: Does a child's birth in Spain assist the foreign parents in regularizing their legal stay?
-A: Yes. Having a child born in Spain establishes a powerful legal anchor under Spanish immigration law. When the child acquires Spanish nationality (or under specific vulnerable circumstances), parents can apply for Arraigo Familiar (family ties residence and work authorization for 5 years).
+Q: Does this approval grant future work authorization for the child?
+A: Yes. The resolution explicitly stamps: 'AUTORIZA A RESIDIR Y TRABAJAR POR CUENTA AJENA Y PROPIA, CUANDO ALCANCE LA EDAD LABORAL'—granting automatic work rights upon reaching legal working age without future permit changes.
 
 ---
 
@@ -2433,16 +2408,12 @@ A: Yes. Having a child born in Spain establishes a powerful legal anchor under S
 • [Ministry of Justice - Electronic Sede for Spanish Citizenship by Residence](https://sede.mjusticia.gob.es)`,
     faqs: [
       {
-        question: "Does a child born in Spain to foreign parents automatically acquire Spanish nationality at birth?",
-        answer: "In general, Spain does not grant citizenship automatically merely by birth on Spanish soil (unconditional jus soli), except under specific simple presumption rules. For children of foreign nationals (such as Egyptian or Arab parents), the newborn first receives a residence authorization under Article 193, and can apply for full Spanish Citizenship after just ONE YEAR of legal residence."
+        question: "What is the primary legal advantage of a child being born in Spain and obtaining this residency?",
+        answer: "The decisive advantage is qualifying for Spanish Citizenship and an EU Passport after just ONE year of legal residence under Civil Code Article 22.2, instead of the standard 10-year requirement."
       },
       {
-        question: "What legal rights does the residence authorization confer upon a child born in Spain?",
-        answer: "The official resolution grants full legal residency, public healthcare and education access, and explicitly states: 'AUTORIZA A RESIDIR Y TRABAJAR POR CUENTA AJENA Y PROPIA, CUANDO ALCANCE LA EDAD LABORAL'—meaning automatic work authorization upon reaching legal working age."
-      },
-      {
-        question: "Does a child's birth in Spain assist the foreign parents in regularizing their legal stay?",
-        answer: "Yes. Having a child born in Spain establishes a powerful legal anchor under Spanish immigration law. When the child acquires Spanish nationality (or under specific vulnerable circumstances), parents can apply for Arraigo Familiar (family ties residence and work authorization for 5 years)."
+        question: "Does this approval grant future work authorization for the child?",
+        answer: "Yes. The resolution explicitly stamps: 'AUTORIZA A RESIDIR Y TRABAJAR POR CUENTA AJENA Y PROPIA, CUANDO ALCANCE LA EDAD LABORAL'—granting automatic work rights upon reaching legal working age without future permit changes."
       }
     ]
   },
