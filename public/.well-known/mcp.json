@@ -1,10 +1,17 @@
 {
   "$schema": "https://webmcp.org/schema/mcp.json",
   "name": "CrossWorld WebMCP",
-  "version": "1.0.0",
-  "description": "WebMCP tools and actions for CrossWorld residency and legal consultation.",
+  "version": "1.1.0",
+  "description": "WebMCP tools and actions for CrossWorld residency and legal consultation in Spain.",
   "homepage": "https://www.crossworldspain.com",
   "tools": [
+    {
+      "name": "get_digital_nomad_info",
+      "description": "Explore requirements, income thresholds (€2,849/month in 2026), Beckham Law tax perks (24%), and UGE 20-day processing for Spain's Digital Nomad Visa.",
+      "action": "digital_nomad",
+      "target": "https://www.crossworldspain.com/ar/nomadas-digitales",
+      "method": "GET"
+    },
     {
       "name": "contact_consultation",
       "description": "Submit a free legal consultation request for Spanish residency or visa.",
