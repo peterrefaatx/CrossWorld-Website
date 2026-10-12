@@ -1,5 +1,4 @@
 {
-  "$schema": "https://webmcp.org/schema/mcp.json",
   "name": "CrossWorld WebMCP",
   "version": "1.1.0",
   "description": "WebMCP tools and actions for CrossWorld residency and legal consultation in Spain.",
