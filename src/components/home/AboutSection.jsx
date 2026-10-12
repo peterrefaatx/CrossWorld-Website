@@ -43,17 +43,18 @@ function AboutSection() {
           </div>
 
           {/* Heading */}
-          <h2
-            className={`text-[#032C48] mb-4 text-start ${
-              isRTL
-                ? "font-cairo text-2xl sm:text-3xl font-black font-[900] leading-[1.35]"
-                : "font-heading uppercase tracking-tight text-xl sm:text-2xl font-bold leading-snug"
-            }`}
-          >
-            <span className={isRTL ? "block origin-right transform scale-y-[1.08] py-0.5" : "block"}>
-              {title}
+          <div className="mb-4 sm:mb-5">
+            <span className="inline-block text-xs sm:text-[13px] font-bold text-[#F15F22] tracking-wider uppercase mb-1 font-cairo">
+              {isRTL ? "عن كروس وورلد" : "About CrossWorld"}
             </span>
-          </h2>
+            <h2
+              className={`text-[#032C48] text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight text-start ${
+                isRTL ? "font-cairo" : "font-heading uppercase"
+              }`}
+            >
+              {title}
+            </h2>
+          </div>
 
           {/* Pure Text Editorial Paragraphs (Concise) */}
           <div className="space-y-3.5 text-xs sm:text-sm text-[#032C48]/85 leading-relaxed font-normal mb-6 text-start">
@@ -110,17 +111,18 @@ function AboutSection() {
           <div className="lg:col-span-8 xl:col-span-8 order-2 flex flex-col justify-between text-start py-2">
             <div>
               {/* Title */}
-              <h2
-                className={`text-[#032C48] mb-5 xl:mb-6 text-start ${
-                  isRTL
-                    ? "font-cairo text-2xl xl:text-[34px] font-black font-[900] leading-[1.3]"
-                    : "font-heading uppercase tracking-tight text-2xl xl:text-[32px] font-bold leading-tight"
-                }`}
-              >
-                <span className={isRTL ? "block origin-right transform scale-y-[1.08] py-0.5" : "block"}>
-                  {title}
+              <div className="mb-5 xl:mb-6">
+                <span className="inline-block text-xs sm:text-[13px] font-bold text-[#F15F22] tracking-wider uppercase mb-1.5 font-cairo">
+                  {isRTL ? "عن كروس وورلد" : "About CrossWorld"}
                 </span>
-              </h2>
+                <h2
+                  className={`text-[#032C48] text-2xl sm:text-3xl xl:text-4xl font-extrabold tracking-tight leading-tight text-start ${
+                    isRTL ? "font-cairo" : "font-heading uppercase"
+                  }`}
+                >
+                  {title}
+                </h2>
+              </div>
 
               {/* Pure Editorial Text Paragraphs (Concise) */}
               <div className="space-y-4 xl:space-y-5 text-[15px] xl:text-[17px] text-[#032C48]/85 leading-relaxed xl:leading-loose font-normal mb-8">

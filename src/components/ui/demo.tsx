@@ -1,9 +1,10 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { MessageSquarePlus, Star } from "lucide-react";
+import { MessageSquarePlus } from "lucide-react";
 import { TestimonialsColumn } from "@/components/ui/testimonials-columns-1";
 import { motion } from "framer-motion";
+import TrustpilotWidget from "@/components/TrustpilotWidget";
 
 export interface TestimonialData {
   text: string;
@@ -121,7 +122,15 @@ export const Testimonials = ({
 
   const activeBadge = badge || tag;
 
-  const finalDescription = description || subtitle || null;
+  const finalDescription =
+    description ||
+    subtitle ||
+    t(
+      "testimonials.description",
+      isRTL
+        ? "أكثر من ١٠٠ عميل وثقوا بنا في رحلتهم نحو الإقامة في إسبانيا"
+        : "More than 100 clients trusted us on their journey to residency in Spain"
+    );
 
   return (
     <section
@@ -134,62 +143,34 @@ export const Testimonials = ({
 
       {/* Main Container */}
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Title Card: 100% width of the container */}
+        {/* Minimal Clean Center Stage Header */}
         <motion.div
           initial={{ y: 20, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
           transition={{ ease: "easeOut", duration: 0.4 }}
           viewport={{ once: true, margin: "120px 0px" }}
-          className="w-full flex flex-col justify-center py-5 px-6 sm:py-6 sm:px-8 lg:py-6 lg:px-10 bg-[#EAEFF3] transition-all duration-300 relative overflow-hidden rounded-[7px] mb-6 sm:mb-8 text-start"
+          className="w-full max-w-3xl mx-auto flex flex-col items-center text-center mb-10 sm:mb-14 px-4"
         >
-          {/* Logo Stencil Watermark in Section Background Color */}
-          <div
-            className="absolute -bottom-5 -right-5 rtl:-left-5 rtl:right-auto w-40 h-40 sm:w-56 sm:h-56 lg:w-72 lg:h-72 pointer-events-none select-none z-0"
-            aria-hidden="true"
-          >
-            <img
-              src="/images/logostencil-bg.svg"
-              alt=""
-              className="w-full h-full object-contain"
-            />
-          </div>
-
-          {/* Optional Badge */}
-          {activeBadge ? (
-            <div className="flex justify-start mb-2 relative z-10">
-              <span className="inline-flex items-center gap-1.5 bg-[#E1EAF2] text-[#032C48] border border-[#C4D7E6] px-3 py-0.5 rounded-full text-[11px] font-semibold tracking-wider uppercase shadow-2xs font-cairo">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#E87A10]" />
-                {activeBadge}
-              </span>
-            </div>
-          ) : null}
-
-          {/* Heading - All Navy Blue with 5 stars at the other side */}
+          {/* Heading */}
           {title ? (
-            <div className="flex items-center gap-2.5 sm:gap-3.5 relative z-10 flex-wrap">
-              <h2
-                className={`text-xl sm:text-2xl lg:text-3xl font-black tracking-tight text-[#032C48] leading-tight rtl:font-cairo ${titleClassName}`}
-              >
-                {title}
-              </h2>
-              <div className="flex items-center gap-0.5 sm:gap-1 shrink-0" role="img" aria-label="5 stars rating">
-                {Array.from({ length: 5 }).map((_, idx) => (
-                  <Star
-                    key={idx}
-                    className="w-4 h-4 sm:w-5 sm:h-5 lg:w-[22px] lg:h-[22px] text-[#F15F22] fill-[#F15F22]"
-                    aria-hidden="true"
-                  />
-                ))}
-              </div>
-            </div>
+            <h2
+              className={`text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-[#032C48] leading-tight rtl:font-cairo ${titleClassName}`}
+            >
+              {title}
+            </h2>
           ) : null}
 
-          {/* Optional Description Text */}
+          {/* Subtitle / Description Text */}
           {finalDescription ? (
-            <p className="text-xs sm:text-sm lg:text-[15px] text-[#032C48]/80 leading-relaxed max-w-xl relative z-10 mt-1.5">
+            <p className="text-sm sm:text-base text-[#032C48]/75 leading-relaxed max-w-xl mx-auto mt-2.5 font-opensans">
               {finalDescription}
             </p>
           ) : null}
+
+          {/* Centered Official Trustpilot Widget */}
+          <div className="mt-4 w-full max-w-[280px] flex items-center justify-center">
+            <TrustpilotWidget height="52px" width="100%" />
+          </div>
         </motion.div>
 
         {/* 2-Column Marquee on Mobile, 3-Column on Desktop: GPU-Friendly Overlays */}

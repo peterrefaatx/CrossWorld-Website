@@ -7,6 +7,23 @@
   },
   "articles": [
     {
+      "id": "https://www.parainmigrantes.info/?p=38653",
+      "titleOriginal": "Nuevas Ofertas de Empleo – Octubre 2026",
+      "descriptionOriginal": "Se acaban de publicar miles de nuevas ofertas de trabajo. Si estás buscando una nueva oportunidad o cambiar de trabajo, consulta toda la información aquí. Te contamos dónde puedes buscar tu próximo em...",
+      "content": "Se acaban de publicar miles de nuevas ofertas de trabajo. Si estás buscando una nueva oportunidad o cambiar de trabajo, consulta toda la información aquí. Te contamos dónde puedes buscar tu próximo empleo.",
+      "link": "https://www.parainmigrantes.info/ofertas-de-empleo-disponibles-587/",
+      "pubDate": "Fri, 09 Oct 2026 06:10:00 +0000",
+      "image": null,
+      "source": "parainmigrantes.info",
+      "author": "Para Inmigrantes",
+      "title": "عروض الوظائف الجديدة – أكتوبر 2026",
+      "titleEs": "Nuevas Ofertas de Empleo – Octubre 2026",
+      "titleEn": "New Job Offers – October 2026",
+      "description": "لقد تم للتو نشر الآلاف من عروض العمل الجديدة. إذا كنت تبحث عن فرصة جديدة أو تغيير الوظيفة، تحقق من جميع المعلومات هنا. نخبرك أين يمكنك البحث عن منتجك القادم...",
+      "descriptionEs": "Se acaban de publicar miles de nuevas ofertas de trabajo. Si estás buscando una nueva oportunidad o cambiar de trabajo, consulta toda la información aquí. Te contamos dónde puedes buscar tu próximo em...",
+      "descriptionEn": "Thousands of new job offers have just been published. If you are looking for a new opportunity or change jobs, check out all the information here. We tell you where you can look for your next em..."
+    },
+    {
       "id": "https://www.parainmigrantes.info/?p=351542",
       "titleOriginal": "Jornada Online sobre Estudiantes, Homologación, Convalidación y Equivalencia de Títulos: 18 noviembre 2026- Plazas Limitadas",
       "descriptionOriginal": "Inscríbete en la I Jornada Online sobre Estudiantes, homologación, convalidación y equivalencia de títulos extranjeros. PLAZAS LIMITADAS",
@@ -313,23 +330,6 @@
       "descriptionEn": "You can get more time to do the CCSE and DELE. Here I explain how."
     },
     {
-      "id": "https://www.parainmigrantes.info/?p=38653",
-      "titleOriginal": "Nuevas Ofertas de Empleo – Septiembre 2026",
-      "descriptionOriginal": "Cientos de ofertas de empleo se acaban de publicar. Consúltalas todas aquí.",
-      "content": "Cientos de ofertas de empleo se acaban de publicar. Consúltalas todas aquí.",
-      "link": "https://www.parainmigrantes.info/ofertas-de-empleo-disponibles-587/",
-      "pubDate": "Mon, 14 Sep 2026 06:10:00 +0000",
-      "image": null,
-      "source": "parainmigrantes.info",
-      "author": "Para Inmigrantes",
-      "title": "عروض الوظائف الجديدة – سبتمبر 2026",
-      "titleEs": "Nuevas Ofertas de Empleo – Septiembre 2026",
-      "titleEn": "New Job Offers – September 2026",
-      "description": "تم نشر المئات من عروض العمل للتو. تحقق منهم جميعا هنا.",
-      "descriptionEs": "Cientos de ofertas de empleo se acaban de publicar. Consúltalas todas aquí.",
-      "descriptionEn": "Hundreds of job offers have just been published. Check them all here."
-    },
-    {
       "id": "https://www.parainmigrantes.info/?p=282063",
       "titleOriginal": "El Congreso avala la Propuesta de Ley que daría la Nacionalidad Española a 80.000 Saharauis",
       "descriptionOriginal": "Se avala en el Congreso la Proposición de Ley que daría la nacionalidad española a los saharauis nacidos en el Sáhara Occidental cuando estaba bajo la administración española y a los descendientes de...",
@@ -347,5 +347,5 @@
       "descriptionEn": "The Bill that would give Spanish nationality to Sahrawis born in Western Sahara when it was under Spanish administration and to descendants of..."
     }
   ],
-  "cachedAt": "2026-10-08T16:44:19.082Z"
+  "cachedAt": "2026-10-12T18:52:30.498Z"
 }
