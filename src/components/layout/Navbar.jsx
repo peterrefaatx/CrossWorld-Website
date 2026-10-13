@@ -43,6 +43,10 @@ const getNavLinks = (t, lang) => [
         path: `/${lang}/estudiar-en-espana`,
       },
       {
+        label: t('services.formacionProfesional.title', 'التكوين المهني (FP)'),
+        path: `/${lang}/formacion-profesional`,
+      },
+      {
         label: t('services.schengenVisa.title'),
         path: `/${lang}/schengen-visa-egypt`,
       },
