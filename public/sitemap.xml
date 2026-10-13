@@ -52,6 +52,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.crossworldspain.com/ar/estudiar-en-espana" />
   </url>
 
+  <!-- Vocational Training (Formación Profesional) -->
+  <url>
+    <loc>https://www.crossworldspain.com/ar/formacion-profesional</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.crossworldspain.com/ar/formacion-profesional" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.crossworldspain.com/en/formacion-profesional" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.crossworldspain.com/ar/formacion-profesional" />
+  </url>
+  <url>
+    <loc>https://www.crossworldspain.com/en/formacion-profesional</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.crossworldspain.com/ar/formacion-profesional" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.crossworldspain.com/en/formacion-profesional" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.crossworldspain.com/ar/formacion-profesional" />
+  </url>
+
   <!-- Non-Lucrative Residence (Non-Lucrativa) -->
   <url>
     <loc>https://www.crossworldspain.com/ar/non-lucrativa</loc>
@@ -553,6 +567,48 @@
   <url>
     <loc>https://www.crossworldspain.com/en/article/renting-apartment-banking-padron-digital-nomads-spain</loc>
     <lastmod>2026-09-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Article 35: Public Vocational Training (FP) in Spain 2026 -->
+  <url>
+    <loc>https://www.crossworldspain.com/ar/article/formacion-profesional-publica-espana-guia-completa-2026</loc>
+    <lastmod>2026-06-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.crossworldspain.com/en/article/formacion-profesional-publica-espana-guia-completa-2026</loc>
+    <lastmod>2026-06-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Article 36: Private Vocational Training (FP) in Spain -->
+  <url>
+    <loc>https://www.crossworldspain.com/ar/article/formacion-profesional-privada-espana-centros-autorizados-costes</loc>
+    <lastmod>2026-06-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.crossworldspain.com/en/article/formacion-profesional-privada-espana-centros-autorizados-costes</loc>
+    <lastmod>2026-06-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Article 37: FP to Residency & Work for International Students -->
+  <url>
+    <loc>https://www.crossworldspain.com/ar/article/formacion-profesional-residencia-trabajo-estudiantes-espana</loc>
+    <lastmod>2026-06-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.crossworldspain.com/en/article/formacion-profesional-residencia-trabajo-estudiantes-espana</loc>
+    <lastmod>2026-06-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

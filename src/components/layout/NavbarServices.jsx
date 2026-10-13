@@ -43,6 +43,10 @@ const getNavLinks = (t, lang) => [
         path: `/${lang}/estudiar-en-espana`,
       },
       {
+        label: t("services.formacionProfesional.title", "التكوين المهني (FP)"),
+        path: `/${lang}/formacion-profesional`,
+      },
+      {
         label: t("services.schengenVisa.title", "تأشيرة شنجن (مصر 🇪🇬)"),
         path: `/${lang}/schengen-visa-egypt`,
       },
@@ -70,6 +74,7 @@ export default function NavbarServices() {
 
   const isServicesCategoryPage = Boolean(
     location.pathname.includes("estudiar-en-espana") ||
+    location.pathname.includes("formacion-profesional") ||
     location.pathname.includes("schengen-visa-egypt")
   );
 

@@ -7,6 +7,23 @@
   },
   "articles": [
     {
+      "id": "https://www.parainmigrantes.info/?p=174235",
+      "titleOriginal": "¿Qué pasa con la LMD y el derecho a voto? – ÚLTIMAS NOTICIAS",
+      "descriptionOriginal": "Esta es la decisión del Tribunal Supremo sobre lo que está pasando con la Nacionalidad por Ley de Memoria Democrática o \"Ley de Nietos\" y el derecho a voto de los ciudadanos españoles en el exterior.",
+      "content": "Esta es la decisión del Tribunal Supremo sobre lo que está pasando con la Nacionalidad por Ley de Memoria Democrática o \"Ley de Nietos\" y el derecho a voto de los ciudadanos españoles en el exterior.",
+      "link": "https://www.parainmigrantes.info/nacionalidad-espanola-nueva-ley-de-memoria-democratica/",
+      "pubDate": "Tue, 13 Oct 2026 06:10:00 +0000",
+      "image": "https://www.parainmigrantes.info/wp-content/uploads/2026/09/quhio61trfi.jpg",
+      "source": "parainmigrantes.info",
+      "author": "Estefanía Parainmigrantes",
+      "title": "ماذا عن LMD وحق التصويت؟ - آخر الأخبار",
+      "titleEs": "¿Qué pasa con la LMD y el derecho a voto? – ÚLTIMAS NOTICIAS",
+      "titleEn": "What about the LMD and the right to vote? – LATEST NEWS",
+      "description": "هذا هو قرار المحكمة العليا بشأن ما يحدث مع قانون الجنسية بموجب قانون الذاكرة الديمقراطية أو \"قانون الأحفاد\" وحق التصويت للمواطنين الإسبان في الخارج.",
+      "descriptionEs": "Esta es la decisión del Tribunal Supremo sobre lo que está pasando con la Nacionalidad por Ley de Memoria Democrática o \"Ley de Nietos\" y el derecho a voto de los ciudadanos españoles en el exterior.",
+      "descriptionEn": "This is the decision of the Supreme Court on what is happening with the Nationality by Democratic Memory Law or \"Grandchildren Law\" and the right to vote of Spanish citizens abroad."
+    },
+    {
       "id": "https://www.parainmigrantes.info/?p=38653",
       "titleOriginal": "Nuevas Ofertas de Empleo – Octubre 2026",
       "descriptionOriginal": "Se acaban de publicar miles de nuevas ofertas de trabajo. Si estás buscando una nueva oportunidad o cambiar de trabajo, consulta toda la información aquí. Te contamos dónde puedes buscar tu próximo em...",
@@ -211,23 +228,6 @@
       "descriptionEn": "Are you doing a procedure at the Valencia Immigration Office?\nCheck here the dates by which the Office is resolving requests and appeals."
     },
     {
-      "id": "https://www.parainmigrantes.info/?p=174235",
-      "titleOriginal": "¿Qué pasa con la LMD y el derecho a voto?",
-      "descriptionOriginal": "Te explico todo lo que está pasando con la Nacionalidad por Ley de Memoria Democrática o \"Ley de Nietos\" y el derecho a voto de los ciudadanos españoles en el exterior.",
-      "content": "Te explico todo lo que está pasando con la Nacionalidad por Ley de Memoria Democrática o \"Ley de Nietos\" y el derecho a voto de los ciudadanos españoles en el exterior.",
-      "link": "https://www.parainmigrantes.info/nacionalidad-espanola-nueva-ley-de-memoria-democratica/",
-      "pubDate": "Tue, 22 Sep 2026 09:23:00 +0000",
-      "image": "https://www.parainmigrantes.info/wp-content/uploads/2026/09/quhio61trfi.jpg",
-      "source": "parainmigrantes.info",
-      "author": "Estefanía Parainmigrantes",
-      "title": "ماذا عن LMD وحق التصويت؟",
-      "titleEs": "¿Qué pasa con la LMD y el derecho a voto?",
-      "titleEn": "What about the LMD and the right to vote?",
-      "description": "أشرح لكم كل ما يحدث مع الجنسية بموجب قانون الذاكرة الديمقراطية أو \"قانون الأحفاد\" وحق التصويت للمواطنين الإسبان في الخارج.",
-      "descriptionEs": "Te explico todo lo que está pasando con la Nacionalidad por Ley de Memoria Democrática o \"Ley de Nietos\" y el derecho a voto de los ciudadanos españoles en el exterior.",
-      "descriptionEn": "I explain to you everything that is happening with the Nationality by Democratic Memory Law or \"Grandchildren Law\" and the right to vote of Spanish citizens abroad."
-    },
-    {
       "id": "https://www.parainmigrantes.info/?p=351480",
       "titleOriginal": "Visado a España desde Cuba: ¡Nuevo punto de solicitud operativo!",
       "descriptionOriginal": "Abre un nuevo punto de solicitud de visados para España en Cuba. Estará operativo a partir del 5 de octubre. Te contamos qué sucederá con las solicitudes que están en curso y todos los detalles aquí.",
@@ -347,5 +347,5 @@
       "descriptionEn": "The Bill that would give Spanish nationality to Sahrawis born in Western Sahara when it was under Spanish administration and to descendants of..."
     }
   ],
-  "cachedAt": "2026-10-12T18:52:30.498Z"
+  "cachedAt": "2026-10-13T16:03:18.432Z"
 }

@@ -93,6 +93,24 @@ function ServicesSection() {
       image: "/images/services/schengen-egypt.webp",
     },
     {
+      id: "formacion-profesional",
+      title: t("services.formacionProfesional.title", {
+        lng: currentLang,
+        defaultValue: isRTL ? "التكوين المهني (FP)" : "Vocational Training (FP)",
+      }),
+      description: t(
+        "services.formacionProfesional.description",
+        {
+          lng: currentLang,
+          defaultValue: isRTL
+            ? "دليل شامل ومسار متكامل لدراسة التكوين المهني (Formación Profesional) في إسبانيا — الحكومي والخاص — مع التسجيل والقبول ومسارات الإقامة والعمل القانوني بعد التخرج."
+            : "Complete guide for vocational training (FP) in Spain — public and private — with enrollment, admission, and legal residency and work pathways.",
+        }
+      ),
+      href: `/${currentLang}/formacion-profesional`,
+      image: "/images/services/formacion-profesional.webp",
+    },
+    {
       id: "arraigo-sociolaboral",
       title: t("services.arraigoSociolaboral.title", {
         lng: currentLang,

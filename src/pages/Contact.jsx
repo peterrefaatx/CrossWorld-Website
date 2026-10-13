@@ -29,7 +29,12 @@ function Contact() {
 
   const [searchParams] = useSearchParams();
   const rawService = searchParams.get("service") || "";
-  const initialService = rawService === "non-lucrative" ? "non-lucrativa" : rawService;
+  const initialService =
+    rawService === "non-lucrative"
+      ? "non-lucrativa"
+      : rawService === "fp"
+      ? "formacion-profesional"
+      : rawService;
 
   const [form, setForm] = useState({
     service: initialService,
@@ -51,7 +56,12 @@ function Contact() {
   useEffect(() => {
     const s = searchParams.get("service");
     if (s) {
-      const normalized = s === "non-lucrative" ? "non-lucrativa" : s;
+      const normalized =
+        s === "non-lucrative"
+          ? "non-lucrativa"
+          : s === "fp"
+          ? "formacion-profesional"
+          : s;
       setForm((prev) => ({ ...prev, service: normalized }));
     }
   }, [searchParams]);
@@ -102,6 +112,14 @@ function Contact() {
         desc: t(
           "services.studySpain.description",
           "للدراسة في الجامعات والمعاهد الإسبانية مع تصريح عمل حتى ٣٠ ساعة."
+        ),
+      },
+      {
+        value: "formacion-profesional",
+        label: t("services.formacionProfesional.title", "التكوين المهني (FP)"),
+        desc: t(
+          "services.formacionProfesional.description",
+          "دراسة التكوين المهني، معادلة الشهادة، القبول وتأشيرة الطالب."
         ),
       },
       {

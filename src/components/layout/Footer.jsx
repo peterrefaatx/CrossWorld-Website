@@ -89,6 +89,10 @@ function Footer() {
       title: t("services.studySpain.title", isRTL ? "الدراسة وتأشيرة الطالب" : "Study in Spain"),
       path: `/${currentLang}/estudiar-en-espana`,
     },
+    {
+      title: t("services.formacionProfesional.title", isRTL ? "التكوين المهني (FP)" : "Vocational Training (FP)"),
+      path: `/${currentLang}/formacion-profesional`,
+    },
   ];
 
   const quickLinks = [

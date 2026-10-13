@@ -2394,6 +2394,318 @@ A: Yes. The resolution explicitly stamps: 'AUTORIZA A RESIDIR Y TRABAJAR POR CUE
     ]
   },
 
+    35: {
+    description: "Guide to public vocational training (FP) in Spain 2026: Grado Superior degrees, admissions, nominal fees for international students, and official academic calendar.",
+    title: "Public Vocational Training in Spain 2026: Grado Superior Degrees, Admissions & Requirements for International Students",
+    slug: "formacion-profesional-publica-espana-guia-completa-2026",
+    category: "Public Vocational Training (FP)",
+    image: "/images/services/formacion-profesional.webp",
+    created_at: new Date("2026-06-12T10:00:00"),
+    published: true,
+    faqs: [
+      {
+        question: "What are the requirements for international students to enroll in public FP in Spain?",
+        answer: "The primary requirement is foreign secondary school diploma homologation (Homologación) via Spain's Ministry of Education to obtain the registration Volante, B1-B2 Spanish proficiency, and an authorized student visa or in-country residency filing."
+      },
+      {
+        question: "Is public vocational training in Spain completely tuition-free for foreigners?",
+        answer: "Yes, tuition is fully subsidized by the Spanish government; students pay only nominal, very low administrative and registration fees that vary slightly across autonomous communities."
+      },
+      {
+        question: "What is the new Dual FP system and how does it benefit international students in Grado Superior?",
+        answer: "Dual FP is an advanced practical education model combining classroom instruction with paid company apprenticeships registered with Social Security (Seguridad Social), providing students with direct industry experience and monthly wages."
+      },
+      {
+        question: "When do application windows open for Spanish public vocational institutes in 2026?",
+        answer: "Regular intake opens in June-July across most Spanish regions, with an extraordinary round in September for remaining seats. Students are advised to launch dossiers from November of the previous year to complete homologation."
+      },
+      {
+        question: "Is a public Grado Superior diploma recognized across the European Union?",
+        answer: "Yes, degrees awarded by the Ministry of Education are officially accredited across all EU member states under the European Qualifications Framework (EQF Level 5) and enable direct university admission without entrance exams."
+      }
+    ],
+    content: `**Public Vocational Training in Spain (Formación Profesional Pública - FP)** represents the most cost-effective and practical educational pathway for international students aiming to build an EU technical career and obtain legal European settlement. Supervised directly by **Spain's Ministry of Education, Vocational Training & Sports (Ministerio de Educación)**, public institutes offer government-accredited degrees with nominal registration fees and automatic legal authorization to work up to **30 hours per week** under modern immigration regulations.
+
+In this practical roadmap by CrossWorld's Madrid advisory team, we detail everything you need to know regarding **Grado Superior (Higher Vocational Training)**, premier job specialties, homologation steps, and the official 2026 academic calendar.
+
+---
+
+## 1. Grado Superior (Higher FP): The Premier Tier for International Students
+
+CrossWorld focuses specifically on **Grado Superior (Higher Vocational Training)**, Spain's advanced tertiary technical tier tailored for high school graduates:
+
+* **Entry Requirement:** Foreign high school diploma recognition (**Homologación al Bachillerato español**).
+* **Official Degree Awarded:** Higher Technician Degree (**Título de Técnico Superior**), recognized across the European Union at European Qualifications Framework Level 5 (EQF 5).
+* **Duration & Hours:** 2 full academic years comprising 2,000 structured hours of practical and classroom instruction.
+* **Direct University Bridge:** Direct admission into Spanish university Bachelor degrees (**Grado Universitario**) in related disciplines without taking entrance examinations (**Selectividad**), with official ECTS university credit transfers.
+
+---
+
+## 2. In-Demand Grado Superior Specialties & Employment Rates (SEPE Data)
+
+The curriculum of public Grado Superior institutes aligns directly with hiring needs in Spain's economy. According to data from the **State Public Employment Service (SEPE)**, the following fields lead hiring indices:
+
+1. **Information Technology & Software Development:**
+   - Web Application Development (**DAW**) and Multi-Platform Application Development (**DAM**) with immediate post-graduation hiring rates exceeding **92%** and competitive compensation packages.
+   - Cloud & Cybersecurity Network Systems Administration (**ASIR**).
+
+2. **Healthcare & Clinical Sciences:**
+   - Clinical and Biomedical Laboratory (**Laboratorio Clínico y Biomédico**) boasting a hiring rate near **90%**.
+   - Diagnostic Imaging and Nuclear Medicine (**Imagen para el Diagnóstico**).
+   - Oral & Dental Hygiene (**Higiene Bucodental**).
+
+3. **Business Administration & Finance:**
+   - The most requested management profile across corporate firms and financial institutions (86% placement rate).
+
+4. **International Trade & Logistics:**
+   - Global supply chain, freight forwarding, and commercial port management (89% employment rate).
+
+5. **Renewable Energy & Energy Efficiency:**
+   - Solar photovoltaic, wind energy, and thermal facility management across Spain and the EU.
+
+---
+
+## 3. Step-by-Step Registration for International Students
+
+Enrolling in a public FP institute requires completing specific legal and academic milestones:
+
+1. **Foreign Diploma Homologation (Homologación de Títulos):**
+   - Submit your high school diploma to the Spanish Ministry of Education with Hague Apostille and certified sworn Spanish translations. Crucially: **you do not have to wait for the final resolution**; a provisional registration voucher (**Volante de Inscripción Condicional**) is issued to secure immediate enrollment.
+2. **Spanish Language Competency:**
+   - Public programs require **B1 or B2 Spanish proficiency** to succeed in technical coursework and corporate internships.
+3. **Application via Regional Portals:**
+   - Submissions are managed via regional education platforms (such as *Raíces* in Madrid or *Gencat* in Catalonia).
+4. **Student Visa or In-Country Filing:**
+   - Consular visa submission abroad or direct digital filing with Spanish immigration authorities within your first 60 days in Spain under tourist status.
+
+---
+
+## 4. Official 2026 Academic Calendar
+
+* **Standard Enrollment Window (Convocatoria Ordinaria):** Mid-June through early July. Allocation results are published in July.
+* **Extraordinary Window (Convocatoria Extraordinaria):** September for remaining vacant spots.
+* **Academic Year Start:** Classes officially commence in the third week of September.
+
+---
+
+## 5. Dual FP & Mandatory Corporate Internships (FCT)
+
+Every vocational curriculum incorporates intensive real-world experience:
+* **Mandatory Workplace Training (FCT):** Students complete **350 to 400 mandatory hours** within certified Spanish companies.
+* **Dual FP Apprenticeship:** Students spend split hours between classrooms and host companies under **official remunerated apprenticeship contracts** with mandatory Social Security enrollment (**Seguridad Social**).
+
+---
+
+## CrossWorld End-to-End Support & Critical Timeline Recommendation
+
+From our headquarters in Madrid, CrossWorld manages your entire relocation journey:
+1. **Diploma Homologation:** File preparation, sworn translation, Apostille audit, and fast-track Volante issuance.
+2. **Public Placement Management:** Portal submission, quota tracking, and enrollment finalization.
+3. **Student Visa & Residency:** Financial means documentation (IPREM), non-copay private medical insurance, and biometric card support.
+
+> **Critical Madrid Advisor Notice:** Because diploma homologation and sworn translations require 3 to 5 months prior to the June application window, **we strongly advise initiating your dossier starting from November of the previous year (8 to 10 months before classes begin)** to secure your placement.
+
+Learn more on our [Vocational Training Service Page](/en/formacion-profesional) or [book your consultation with our Madrid legal team](/en/contact?service=fp).
+
+---
+
+## Official Certified Resources
+• [Official Spanish Vocational Training Portal (TodoFP - Ministry of Education)](https://www.todofp.es/)
+• [BOE - Ley Orgánica 3/2022 on the Regulation and Integration of Vocational Training](https://www.boe.es/eli/es/lo/2022/03/31/3)
+• [State Public Employment Service (SEPE) - Labor Market Observatory](https://www.sepe.es/)
+• [Ministry of Education - Non-University Diploma Homologation Guide](https://www.educacionfpydeportes.gob.es/servicios-al-ciudadano/catalogo/gestion-titulos/estudios-no-universitarios/titulos-extranjeros.html)`
+  },
+  36: {
+    description: "Guide to private accredited vocational training (FP) in Spain 2026: Grado Superior degrees, certified institutes, tuition structures, fast-track admission, and comparison with public FP.",
+    title: "Private Vocational Training in Spain: Certified Centers, Tuition & Selection Guide 2026",
+    slug: "formacion-profesional-privada-espana-centros-autorizados-costes",
+    category: "Private Vocational Training (FP)",
+    image: "/images/services/formacion-profesional-privada.webp",
+    created_at: new Date("2026-06-14T11:00:00"),
+    published: true,
+    faqs: [
+      {
+        question: "How do I verify if a private FP center is officially accredited by Spain's Ministry of Education?",
+        answer: "Verify that the institute holds an official Center Code (Código de Centro) registered in the Ministry's State Registry of Educational Centers (RCE), and confirm that the diploma awarded is an official state title (Título Oficial de Técnico Superior) rather than an internal private certificate (Título Propio)."
+      },
+      {
+        question: "Does an authorized private FP degree carry the exact same legal weight as a public FP degree?",
+        answer: "Yes, 100%. Once a private institute is officially accredited, its degrees are issued under state authority by the Ministry of Education, granting identical legal validity for employment, university credit transfer, and immigration permits."
+      },
+      {
+        question: "How are tuition fees structured in accredited private FP institutes?",
+        answer: "Tuition varies by vocational family, lab technology, and campus location in major cities like Madrid and Barcelona. Certified centers provide flexible monthly and quarterly installment plans to facilitate payments."
+      },
+      {
+        question: "Can I study private FP online and still qualify for a Spanish student residence permit?",
+        answer: "To qualify for a student visa and residence authorization, Spanish immigration law requires full-time on-campus attendance (Presencial) of at least 20 hours per week, or approved hybrid programs requiring mandatory in-person presence in Spain."
+      },
+      {
+        question: "What is the main advantage of choosing private FP over public institutes?",
+        answer: "The decisive advantage is guaranteed admission, instant seat reservation, and immediate issuance of the official acceptance letter (Carta de Admisión) required for embassy visa appointments, completely bypassing competitive public waiting lists."
+      }
+    ],
+    content: `**Accredited Private Vocational Training in Spain (Formación Profesional Privada Homologada)** in **Grado Superior** programs is the premier solution for international applicants seeking **guaranteed placement, accelerated admission letters**, and zero risk from competitive public waiting lists.
+
+Authorized private centers certified by the **Spanish Ministry of Education (Ministerio de Educación)** grant the exact same official state diploma (**Título Oficial de Técnico Superior**) as public colleges. Private institutions provide flexible monthly installment plans, state-of-the-art facilities, and rolling admissions throughout the year.
+
+---
+
+## 1. The Decisive Distinction: Certified Centers vs. Unaccredited Academies
+
+Before paying reservation fees, international students must differentiate between two very different educational setups in Spain:
+
+| Characteristic | Certified Private Center (Centro Autorizado Homologado) | Unaccredited Private Academy (Centro no Autorizado) |
+| :--- | :--- | :--- |
+| **Diploma Awarded** | **Official State Degree (Título Oficial de Técnico Superior)** | Internal Certificate of Attendance (Título Propio) |
+| **Ministry Registration** | Holds official Center Code (**Código de Centro**) in RCE | Not listed in the state education registry |
+| **Student Visa Validity** | **100% compliant with Spanish consulates and immigration** | Ineligible for student visas or residency permits |
+| **Work Rights & University Path** | Grants 30h/week work rights and direct university transfer | No legal work rights or university validation |
+
+---
+
+## 2. Tuition Structures & Flexible Financing in Private FP Institutes (Grado Superior)
+
+Authorized private centers structure their tuition around clear, flexible frameworks:
+* **Cost Determinants:** Tuition varies depending on technical lab requirements (software engineering, diagnostic labs, and clinical simulation suites require greater equipment investment than general business fields) and geographic location (campuses in Madrid and Barcelona versus other autonomous communities).
+* **Installment Payment Facilities:** The vast majority of certified institutes offer payment plans distributed across manageable monthly or quarterly installments.
+* **Immediate Seat Guarantee:** Once the initial reservation deposit is processed, your seat is secured and official visa admission documentation is generated immediately, avoiding summer waitlists.
+
+---
+
+## 3. Why International Candidates Choose Private Vocational Colleges
+
+1. **Guaranteed Placement:** Direct admission without public quota thresholds or regional grade-point cutoffs.
+2. **Fast-Track Visa Letters (Carta de Admisión):** Official documentation issued within days, providing ample time to secure consular visa appointments.
+3. **Cutting-Edge Infrastructure:** Significant investments in modern coding labs, diagnostic imaging, and clinical simulation suites.
+4. **Corporate Placement Networks:** Direct hiring channels and agreements with leading multinationals for mandatory FCT internships.
+5. **Year-Round Enrollment:** Applications open early from November through September without restrictive public deadlines.
+
+---
+
+## 4. Head-to-Head Comparison: Public vs. Certified Private FP
+
+| Feature | Public FP | Authorized Private FP |
+| :--- | :--- | :--- |
+| **Tuition & Fees** | Nominal / low registration fees | Annual tuition varying by specialty with flexible monthly plans |
+| **Admission Certainty** | Highly competitive, non-guaranteed | **Guaranteed upon reservation deposit** |
+| **Visa Acceptance Letter Timing** | Late (late July or September) | **Immediate, year-round** |
+| **Corporate Internship Variety** | Diverse public and private firms | Exclusive corporate partnerships |
+| **Class Size** | Larger cohorts (25-35 students) | Smaller, dedicated groups (15-20 students) |
+
+---
+
+## How CrossWorld Secures Your Placement & Timeline Recommendation
+
+Our Madrid legal and educational advisors verify the official registry status (**Código de Centro**) of every partner center and handle your complete package:
+1. **Diploma Homologation (Homologación):** Ministry filing, Apostille review, and Volante issuance for immediate enrollment.
+2. **Guaranteed Placement:** Direct registration in your chosen Grado Superior program and rapid issuance of your official visa letter.
+3. **Visa & Residency Documentation:** Compliant health insurance, financial proof (IPREM), background checks, or in-Spain 60-day filing.
+
+> **Madrid Advisor Notice:** To finish homologation, complete visa interviews, and relocate smoothly before the September academic intake, **we advise launching your application starting from November of the previous year (8 to 10 months ahead)**.
+
+Explore our [Vocational Training Service in Spain](/en/formacion-profesional) or [book your consultation today](/en/contact?service=fp).
+
+---
+
+## Official Certified Resources
+• [State Registry of Non-University Educational Centers (RCE - Spain)](https://www.educacionfpydeportes.gob.es/centros/buscar-centro.html)
+• [Ministry of Education - Official Vocational Diplomas Guide](https://www.todofp.es/que-estudiar/ciclos.html)
+• [BOE - Regulatory Provisions for Vocational Training Institutions](https://www.boe.es/eli/es/lo/2022/03/31/3)`
+  },
+  37: {
+    description: "International student roadmap: How studying Grado Superior vocational training in Spain leads to legal residency and work: student visa, 30h work rights, and direct post-grad work modification.",
+    title: "From Vocational Training to Residency & Work in Spain for International Students: 30-Hour Work Rights and Direct Post-Grad Work Permits",
+    slug: "formacion-profesional-residencia-trabajo-estudiantes-espana",
+    category: "Residency & Work for International Students",
+    image: "/images/services/formacion-profesional-residencia.webp",
+    created_at: new Date("2026-06-16T12:00:00"),
+    published: true,
+    faqs: [
+      {
+        question: "How can a student residing outside Spain apply for vocational training and legal residency?",
+        answer: "International students can utilize two official legal pathways: 1) applying for a student visa (Visado de Estudiante) via the Spanish Consulate in their home country with admission and homologation Volante in hand, or 2) entering on a Schengen tourist visa and filing digitally directly with Spanish immigration (Extranjería) within their first 60 days in Spain."
+      },
+      {
+        question: "How do I modify a student permit to a regular work residency upon graduating from Grado Superior?",
+        answer: "Thanks to modern immigration reforms (RD 629/2022), the historic 3-year waiting requirement has been repealed. Upon graduating from Grado Superior and obtaining an employment contract (Cuenta Ajena) or self-employed business plan (Cuenta Propia), you can apply directly for modification to a 2-year renewable work residency without leaving Spain."
+      },
+      {
+        question: "Is an international vocational training student legally permitted to work while studying in Spain?",
+        answer: "Yes, vocational students receive automatic legal authorization printed directly on their foreigner identity card (TIE), permitting up to 30 hours of work per week under official employment contracts, provided hours do not conflict with scheduled coursework."
+      },
+      {
+        question: "Does the mandatory FCT company internship lead to direct permanent employment?",
+        answer: "Yes, the 400 mandatory hours of FCT workplace training serve as the primary gateway to employment; official statistics indicate that over 65% of students receive direct job offers from their host training companies."
+      },
+      {
+        question: "Do years spent on an FP student permit count towards Spanish permanent residency and citizenship?",
+        answer: "Time spent under student stay (Estancia) counts at 50% towards EU long-term residency. Once modified to regular employment residency (Residencia), years count at 100% towards Spanish permanent residency and citizenship."
+      }
+    ],
+    content: `Studying **Vocational Training in Spain (Formación Profesional - FP)** at the **Grado Superior** level has emerged as the fastest and most reliable legal bridge for international candidates coming from abroad to combine **advanced practical tertiary education, legal work authorization during studies, and permanent residency in the European Union**.
+
+Following landmark reforms to Spain's immigration legal framework (**Royal Decree 629/2022 and Real Decreto 557/2011**), students applying from outside Spain benefit from **30-hour weekly work rights** during their program and **direct conversion to full employment residency upon graduation without the historic 3-year wait**.
+
+---
+
+## 1. The Two Official Legal Pathways for Relocating to Study FP in Spain
+
+Spanish immigration regulations provide international candidates residing outside Spain with two distinct entry mechanisms:
+
+| Pathway | Application Mechanism | Permit Granted | Key Advantage |
+| :--- | :--- | :--- | :--- |
+| **Pathway 1: Consular Visa from Abroad** | Apply at the Spanish Consulate in your home country 2-3 months prior to intake | Student Visa followed by 2-year student TIE card | Arrive in Spain with your legal dossier fully established |
+| **Pathway 2: In-Country 60-Day Digital Filing** | Enter Spain on a Schengen tourist visa and submit digitally to Extranjería within 60 days | Direct student residence authorization and TIE card | Inspect campus and housing in person, bypassing consulate delays |
+
+---
+
+## 2. Automatic 30-Hour Weekly Work Rights on the Student TIE Card
+
+The immigration reform has delivered critical legal enhancements for foreign students:
+* **Automatic Work Rights on TIE:** Employers no longer face cumbersome authorization filings; your student identity card includes inherent permission to work up to 30 hours per week under official contracts.
+* **Financial Independence:** Part-time wages adequately offset living, dining, and accommodation expenses throughout your stay in Spain.
+* **Contract Flexibility:** You may work part-time in any sector, provided scheduled working hours do not conflict with academic coursework and lab sessions.
+
+---
+
+## 3. The FCT Workplace Internship & Dual FP: Your Direct Hiring Bridge
+
+Every Grado Superior program integrates intensive hands-on enterprise training:
+* **Mandatory Workplace Training (FCT - 400 Hours):** Students spend a dedicated academic semester working inside Spanish corporations.
+* **High Conversion Rate:** Official Ministry statistics indicate that **over 65% of FP students receive immediate job offers** from the host companies where they completed their FCT internships.
+* **Dual FP Apprenticeship:** Select programs offer paid corporate apprenticeships registered with Social Security (**Seguridad Social**).
+
+---
+
+## 4. Post-Graduation Work Permit Conversion (Zero 3-Year Wait)
+
+Previously, immigration law mandated that students remain in Spain for 3 full years before applying for work permits. **This requirement has been completely eliminated**:
+* Upon graduating from **Grado Superior** and securing an employment offer, apply immediately for **modification to a residence and work permit (Modificación a Cuenta Ajena)** or establish self-employment (**Cuenta Propia**).
+* Permits are granted for **2 full renewable years**, directly counting towards **permanent residency and Spanish citizenship**.
+
+---
+
+## Step-by-Step Relocation Roadmap for Students from Abroad
+
+1. **High School Homologation (Homologación):** Submit your dossier to Spain's Ministry of Education and receive the registration Volante.
+2. **Certified FP Admission:** Secure your placement in an accredited Grado Superior institute and obtain the official acceptance letter (Carta de Admisión).
+3. **Visa & Residency Filing:** Prepare financial proof (IPREM), non-copay Spanish health insurance, and police clearances for consular or in-Spain submission.
+4. **Relocation & TIE Card Issuance:** Complete fingerprint registration in Spain to receive your physical TIE card with 30-hour work rights.
+5. **Graduation, FCT Internship & Work Conversion:** Complete your degree, sign your employment contract, and modify directly into full work residency.
+
+> **Critical Timeline Advice:** Spanish programs start annually in September. Due to administrative lead times for homologation and consular visas, **we strongly recommend beginning your dossier starting from November of the previous year (8 to 10 months before intake)**.
+
+Learn more on our [Vocational Training Service Page](/en/formacion-profesional) or [book your consultation with our Madrid legal team](/en/contact?service=fp).
+
+---
+
+## Official Certified Resources
+• [BOE - Royal Decree 629/2022 Modernizing Spanish Immigration Regulations](https://www.boe.es/buscar/act.php?id=BOE-A-2022-12504)
+• [Ministry of Inclusion and Migration - Student Work Modification Guidelines](https://www.inclusion.gob.es/es/web/migraciones)
+• [State Public Employment Service (SEPE) - Employment and Training Contracts](https://www.sepe.es/)`
+  },
 };
 
 export default articlesEn;
+

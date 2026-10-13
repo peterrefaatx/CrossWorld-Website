@@ -22,6 +22,7 @@ const ArraigoSociolaboral = lazy(() => import('./pages/ArraigoSociolaboral'));
 const ArraigoSocioformativo = lazy(() => import('./pages/ArraigoSocioformativo'));
 const ArraigoSegundaOportunidad = lazy(() => import('./pages/ArraigoSegundaOportunidad'));
 const EstudiosEspana = lazy(() => import('./pages/EstudiosEspana'));
+const FormacionProfesional = lazy(() => import('./pages/FormacionProfesional'));
 const SchengenVisa = lazy(() => import('./pages/SchengenVisa'));
 
 const Article = lazy(() => import('./pages/Article'));
@@ -115,6 +116,8 @@ const AuthenticatedApp = () => {
             <Route path="arraigo-segunda-oportunidad" element={<ArraigoSegundaOportunidad />} />
             <Route path="estudiar-en-espana" element={<EstudiosEspana />} />
             <Route path="schengen-visa-egypt" element={<SchengenVisa />} />
+            <Route path="formacion-profesional" element={<FormacionProfesional />} />
+            <Route path="fp-spain" element={<Navigate to="../formacion-profesional" replace />} />
             <Route path="estudios" element={<Navigate to="../estudiar-en-espana" replace />} />
             <Route path="study-spain" element={<Navigate to="../estudiar-en-espana" replace />} />
 

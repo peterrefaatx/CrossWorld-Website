@@ -57,6 +57,11 @@
       "title": "Study in Spain",
       "description": "Accredited admission to top Spanish universities, diploma homologation, and a student visa granting up to 30 hours weekly work and post-grad work transition."
     },
+    "formacionProfesional": {
+      "title": "Vocational Training (FP)",
+      "fullTitle": "Vocational Training in Spain (Formación Profesional)",
+      "description": "Complete guide and pathway for studying vocational training (Formación Profesional) in Spain — public and private programs — with enrollment, admission, and legal residency and work pathways after graduation."
+    },
     "readMore": "Read More"
   },
   "news": {
@@ -1380,6 +1385,11 @@
       "title": "CrossWorld | Study in Spain",
       "description": "Complete guidance for international and Arab students studying in Spain. Higher education admission, student residence permit requirements, and visa procedures.",
       "desc": "Complete guidance for international and Arab students studying in Spain. Higher education admission, student residence permit requirements, and visa procedures."
+    },
+    "formacionProfesional": {
+      "title": "CrossWorld | Vocational Training in Spain (Formación Profesional)",
+      "description": "Comprehensive guide to Vocational Training (FP) in Spain, public and private. Admission requirements, degree homologation, student visa, and 30-hour work rights.",
+      "desc": "Comprehensive guide to Vocational Training (FP) in Spain, public and private. Admission requirements, degree homologation, student visa, and 30-hour work rights."
     },
     "nonLucrativa": {
       "title": "CrossWorld | Non-Lucrative Residence",

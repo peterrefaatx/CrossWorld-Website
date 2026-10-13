@@ -20,7 +20,8 @@ export const WHATSAPP_MESSAGES = {
   nonLucrativa: 'مرحباً، أود الاستفسار عن تأشيرة الإقامة غير الربحية',
   arraigo: 'مرحباً، أود الاستفسار عن إقامة Arraigo Sociolaboral',
   regularization: 'مرحباً، أود الاستفسار عن التسوية الاستثنائية',
-  schengenVisa: 'مرحباً، أود الاستفسار عن خدمة تجهيز ملف تأشيرة شنغن من مصر'
+  schengenVisa: 'مرحباً، أود الاستفسار عن خدمة تجهيز ملف تأشيرة شنغن من مصر',
+  formacionProfesional: 'مرحباً، أود الاستفسار عن دراسة التكوين المهني (Formación Profesional) في إسبانيا'
 };
 
 // Social Links
@@ -60,6 +61,12 @@ export const SERVICES = [
     name: 'تجهيز ملف تأشيرة شنغن',
     path: '/schengen-visa-egypt',
     description: 'تجهيز ملف شنغن احترافي من مصر'
+  },
+  {
+    id: 'formacion-profesional',
+    name: 'التكوين المهني في إسبانيا',
+    path: '/formacion-profesional',
+    description: 'دراسة التكوين المهني الحكومي والخاص'
   }
 ];
 
