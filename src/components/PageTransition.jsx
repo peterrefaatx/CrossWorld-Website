@@ -123,9 +123,10 @@ export default function PageTransition() {
   const location = useLocation();
   const navigateRef = useRef(navigate);
   const locationRef = useRef(location);
+  const isInitialLoad = useRef(true);
   const isTransitioning = useRef(false);
-  const [interactive, setInteractive] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
+  const [interactive, setInteractive] = useState(true);
+  const [isVisible, setIsVisible] = useState(true);
 
   // Keep refs fresh across renders
   useEffect(() => {
@@ -133,12 +134,91 @@ export default function PageTransition() {
     locationRef.current = location;
   }, [navigate, location]);
 
-  // Ensure scroll restoration is manual without blocking initial paint
+  // ─── Initial page load ──────────────────────────────────────────────
   useEffect(() => {
+    if (!isInitialLoad.current) return;
+
+    setIsVisible(true);
+    controls.set({ y: "0%" });
+    setInteractive(true);
+    document.body.style.overflow = "hidden";
+
+    // Force scroll to top immediately
     if ("scrollRestoration" in window.history) {
       window.history.scrollRestoration = "manual";
     }
-  }, []);
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+
+    let isMounted = true;
+    const startTime = Date.now();
+
+    const waitForPageLoad = async () => {
+      try {
+        // Wait for window load event if still parsing HTML
+        if (document.readyState !== "complete") {
+          await new Promise((r) =>
+            window.addEventListener("load", r, { once: true })
+          );
+        }
+
+        // Wait for web fonts
+        if (document.fonts?.ready) {
+          await document.fonts.ready;
+        }
+
+        // Wait for critical viewport images
+        await waitForViewportImages();
+
+        // Ensure the loader stays visible long enough for the stencil animation
+        const elapsed = Date.now() - startTime;
+        const remaining = Math.max(0, MIN_INITIAL_DISPLAY - elapsed);
+        if (remaining > 0) {
+          await new Promise((r) => setTimeout(r, remaining));
+        }
+
+        if (isMounted) {
+          isInitialLoad.current = false;
+          document.body.style.overflow = "";
+          await controls.start({ y: "-100%", transition: slideTransition });
+          if (isMounted) {
+            setInteractive(false);
+            setIsVisible(false);
+          }
+        }
+      } catch {
+        if (isMounted) {
+          isInitialLoad.current = false;
+          document.body.style.overflow = "";
+          await controls.start({ y: "-100%", transition: slideTransition });
+          if (isMounted) {
+            setInteractive(false);
+            setIsVisible(false);
+          }
+        }
+      }
+    };
+
+    // Safety net
+    const safetyTimer = setTimeout(async () => {
+      if (isMounted && isInitialLoad.current) {
+        isInitialLoad.current = false;
+        document.body.style.overflow = "";
+        await controls.start({ y: "-100%", transition: slideTransition });
+        if (isMounted) {
+          setInteractive(false);
+          setIsVisible(false);
+        }
+      }
+    }, SAFETY_TIMEOUT);
+
+    waitForPageLoad();
+
+    return () => {
+      isMounted = false;
+      document.body.style.overflow = "";
+      clearTimeout(safetyTimer);
+    };
+  }, [controls]);
 
   // ─── Transition runner ──────────────────────────────────────────────
   const runTransition = useCallback(
@@ -208,7 +288,7 @@ export default function PageTransition() {
   // ─── Click interception (capture phase) ─────────────────────────────
   useEffect(() => {
     const handleClick = (e) => {
-      if (isTransitioning.current) return;
+      if (isTransitioning.current || isInitialLoad.current) return;
 
       const anchor = e.target.closest("a[href]");
       if (!anchor || !isInternalNavLink(anchor, e)) return;
@@ -245,11 +325,9 @@ export default function PageTransition() {
   }, [runTransition]);
 
   // ─── Render ─────────────────────────────────────────────────────────
-  if (!isVisible) return null;
-
   return (
     <motion.div
-      initial={{ y: "-100%" }}
+      initial={{ y: "0%" }}
       animate={controls}
       className="fixed inset-0 z-[99999] flex items-center justify-center bg-[#165282]/80 backdrop-blur-[6px]"
       style={{

@@ -158,45 +158,56 @@
     "socialRoots": "Social Roots (Arraigo)"
   },
   "about": {
-    "title": "We are CrossWorld",
+    "badge": "About CrossWorld",
+    "title": "Your Trusted Bridge to Spain",
+    "storyLead": "We are a specialized company dedicated to facilitating smooth relocation and settlement in Spain, offering an integrated experience combining deep expertise, precision, and personalized service from residency and immigration to real estate and company formation.",
     "intro1": "CrossWorld started from several personal experiences, we saw how many immigrants struggle dealing with the complex Spanish legal system.",
     "intro2": "We decided to be the trusted bridge between immigrants and the Spanish legal system in their language, their culture, and with deep knowledge of Spanish law.",
+    "mission": "We believe that a successful relocation does not begin with filing an application, but with a clear plan; and from your first consultation until you are settled in Spain, we are by your side at every step.",
+    "missionTitle": "Our Goal",
+    "missionDesc": "To make your journey in Spain easier, safer, and more organized from the moment of arrival until achieving complete stability.",
     "stats": {
-      "files": "Successfully Processed Files",
-      "years": "years",
+      "years": "3+",
+      "yearsLabel": "Years of Legal Experience",
+      "yearsDesc": "Deep knowledge of Spanish immigration law and procedures",
+      "files": "50+",
+      "filesLabel": "Cases Successfully Managed",
+      "filesDesc": "Meticulous, personalized tracking for every case",
+      "partners": "100%",
+      "partnersLabel": "Accredited Expert Network",
+      "partnersDesc": "Accredited specialists, gestores & sworn translators",
       "experience": "Experience in Spanish Immigration",
       "success": "File Success Rate"
     },
-    "servicesTitle": "Our Services",
+    "servicesTitle": "Core Areas of Expertise",
+    "servicesSubtitle": "Comprehensive, end-to-end guidance across every stage of your relocation and legal journey in Spain",
     "servicesDesc": "We provide a comprehensive range of services to facilitate your journey in Spain",
     "services": {
       "guidance": {
-        "title": "Guidance on Immigration and Residency Procedures",
-        "desc": "Accurate information to help you understand available options."
+        "title": "Immigration & Residency Guidance",
+        "desc": "Precise legal counseling and file analysis to help you understand your legal pathways with optimal approval rates."
       },
       "property": {
-        "title": "Buying or Renting Properties",
-        "desc": "Supporting you in finding the right place and communicating with relevant parties."
+        "title": "Property Rental & Acquisition",
+        "desc": "Full assistance in finding the right home, negotiating with landlords and agencies, and validating contracts."
       },
       "collaboration": {
-        "title": "Collaboration with Translation Offices, Immigration Specialists, and Gestores",
-        "desc": "We provide the right specialist or Gestor for each case, and follow up with you on all administrative and legal procedures."
+        "title": "Immigration Specialists, Gestores & Sworn Translators",
+        "desc": "Connecting you with the right specialist or gestor for your case, handling official sworn translations, and managing filings."
       },
       "general": {
-        "title": "General Services for Immigrants",
-        "desc": "Guidance and support in all matters such as company registration, residency application, status adjustment, citizenship, study, digital nomad residency, and residency renewal."
+        "title": "Comprehensive Immigrant Services",
+        "desc": "Guidance on company formation, residency applications, status modifications, Spanish citizenship, student visas, and renewals."
       },
       "coordination": {
-        "title": "Coordination of Access to Experts",
-        "desc": "We provide the ability to communicate with qualified specialists to complete all procedures."
+        "title": "Expert Network Access",
+        "desc": "Direct, streamlined communication with qualified legal practitioners and administrative specialists."
       },
       "specialized": {
-        "title": "Specialized and Comprehensive Solutions",
-        "desc": "Following all procedures step by step to facilitate your life in Spain."
+        "title": "Tailored End-to-End Solutions",
+        "desc": "Continuous, step-by-step case tracking from initial assessment to card collection and complete settlement in Spain."
       }
     },
-    "missionTitle": "Our Goal",
-    "missionDesc": "To make your journey in Spain easier, safer, and more organized from the moment of arrival until achieving complete stability.",
     "valuesTitle": "Our Values",
     "valuesDesc": "We didn't build our reputation on empty promises, but on our strict commitment to these four principles in every interaction and every file.",
     "values": {
@@ -216,6 +227,11 @@
         "title": "Commitment to Deadlines",
         "desc": "We know time is critical in immigration files - we commit to every deadline and respect your time."
       }
+    },
+    "cta": {
+      "title": "Ready to take your first step?",
+      "desc": "Our legal and advisory team is here to accompany you on your journey to Spain.",
+      "button": "Book a Free Consultation"
     }
   },
   "contact": {
@@ -1595,56 +1611,6 @@
       "website": "Visit Our Website"
     },
     "copyright": "© {{year}} CrossWorld. All rights reserved."
-  },
-  "about": {
-    "badge": "About CrossWorld",
-    "title": "Your Trusted Bridge to Spain",
-    "storyLead": "We are a specialized company dedicated to facilitating smooth relocation and settlement in Spain, offering an integrated experience combining deep expertise, precision, and personalized service from residency and immigration to real estate and company formation.",
-    "mission": "We believe that a successful relocation does not begin with filing an application, but with a clear plan; and from your first consultation until you are settled in Spain, we are by your side at every step.",
-    "stats": {
-      "years": "3+",
-      "yearsLabel": "Years of Legal Experience",
-      "yearsDesc": "Deep knowledge of Spanish immigration law and procedures",
-      "files": "50+",
-      "filesLabel": "Cases Successfully Managed",
-      "filesDesc": "Meticulous, personalized tracking for every case",
-      "partners": "100%",
-      "partnersLabel": "Accredited Expert Network",
-      "partnersDesc": "Accredited specialists, gestores & sworn translators"
-    },
-    "servicesTitle": "Core Areas of Expertise",
-    "servicesSubtitle": "Comprehensive, end-to-end guidance across every stage of your relocation and legal journey in Spain",
-    "services": {
-      "guidance": {
-        "title": "Immigration & Residency Guidance",
-        "desc": "Precise legal counseling and file analysis to help you understand your legal pathways with optimal approval rates."
-      },
-      "property": {
-        "title": "Property Rental & Acquisition",
-        "desc": "Full assistance in finding the right home, negotiating with landlords and agencies, and validating contracts."
-      },
-      "collaboration": {
-        "title": "Immigration Specialists, Gestores & Sworn Translators",
-        "desc": "Connecting you with the right specialist or gestor for your case, handling official sworn translations, and managing filings."
-      },
-      "general": {
-        "title": "Comprehensive Immigrant Services",
-        "desc": "Guidance on company formation, residency applications, status modifications, Spanish citizenship, student visas, and renewals."
-      },
-      "coordination": {
-        "title": "Expert Network Access",
-        "desc": "Direct, streamlined communication with qualified legal practitioners and administrative specialists."
-      },
-      "specialized": {
-        "title": "Tailored End-to-End Solutions",
-        "desc": "Continuous, step-by-step case tracking from initial assessment to card collection and complete settlement in Spain."
-      }
-    },
-    "cta": {
-      "title": "Ready to take your first step?",
-      "desc": "Our legal and advisory team is here to accompany you on your journey to Spain.",
-      "button": "Book a Free Consultation"
-    }
   },
   "cookies": {
     "text": "By clicking Accept or continuing to use our site you agree to the use of cookies to analyze site usage and to enhance your browsing experience on our website.",
