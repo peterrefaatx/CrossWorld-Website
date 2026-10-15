@@ -2737,7 +2737,7 @@ Learn more on our [Vocational Training Service Page](/en/formacion-profesional) 
 ],
     content: `**Spain** officially ranks as the world's premier digital nomad destination on the **VisaGuide Digital Nomad Index 2026**, outperforming Portugal, Malta, Greece, and Dubai. Driven by the landmark **Spanish Startup Act (Ley 28/2022)**, the **Spain Digital Nomad Program** delivers an unmatched initial **3-year renewable residency authorization** when submitted directly from within Spain, alongside a stable monthly threshold of **€2,849** (200% of Spain's statutory SMI), preferential taxation through the **Beckham Law (24% flat income tax)**, and an unobstructed legal pathway toward European permanent residency and citizenship.
 
-In this comparative analysis by CrossWorld's Madrid legal team, we benchmark the **world's top digital nomad visa programs in 2026**, dissecting income rules, administrative processing, tax models, and why Spain represents the ultimate European hub for remote professionals and independent contractors.
+In this comparative analysis by the CrossWorld team in Madrid, we benchmark the **world's top digital nomad visa programs in 2026**, dissecting income rules, administrative processing, tax models, and why Spain represents the ultimate European hub for remote professionals and independent contractors.
 
 ---
 
@@ -2805,15 +2805,15 @@ Portugal pioneered digital nomad visas via the D8 scheme, but regulatory shifts 
 
 ---
 
-## CrossWorld End-to-End Legal Representation in Madrid
+## CrossWorld End-to-End Support & Guidance in Madrid
 
 1. **Contract & Solvency Auditing:** In-depth review of telework contracts, social security certificates, and bank documentation.
 2. **Certified Sworn Translations & Legalization:** Sworn Spanish translations and Hague Apostille verification.
-3. **Electronic Submission to UGE-CE:** Direct governmental digital dossier submission via attorney digital certificates in Madrid.
+3. **Electronic Submission to UGE-CE:** Direct governmental digital dossier submission via official digital certificates in Madrid.
 4. **Resolution Tracking & Biometric Card Issuance:** Securing the formal 3-year approval resolution, fingerprint booking, and TIE physical card collection.
 
 > **Wondering if your remote employment contract or freelancing income qualifies for Spain's 3-year residency?**  
-> Explore our [Spain Digital Nomad Visa Service](/en/nomadas-digitales) or [book a comprehensive evaluation with our legal team](/en/contact?service=nomad).
+> Explore our [Spain Digital Nomad Visa Service](/en/nomadas-digitales) or [book a comprehensive evaluation with our experts](/en/contact?service=nomad).
 
 ---
 
@@ -2873,7 +2873,7 @@ Yes. Spain's digital nomad authorization is a full legal residence permit (Resid
 ],
     content: `**Spain does not grant automatic citizenship by birth (unconditional Jus Soli)** to children of foreign nationals, with narrow exceptions designed to avoid statelessness (*Nacionalidad por Simple Presunción*). However, **Article 22.2.b of the Spanish Civil Code (Código Civil)** establishes the most accelerated naturalization mechanism in the European Union: **any child born on Spanish soil to foreign parents is entitled to apply for full Spanish citizenship and an EU passport after completing just one single year (1 Year) of continuous legal residency**, bypassing the standard 10-year naturalization waiting period.
 
-In this legal guide, CrossWorld's Madrid immigration lawyers explain the legal reality of **citizenship by birth in Spain**, the rights guaranteed to newborn children, and how a newborn enables undocumented parents to secure renewable 5-year work and residency permits (**Arraigo Familiar**).
+In this comprehensive guide, the CrossWorld team in Madrid explains the legal reality of **citizenship by birth in Spain**, the rights guaranteed to newborn children, and how a newborn enables undocumented parents to secure renewable 5-year work and residency permits (**Arraigo Familiar**).
 
 ---
 
@@ -2936,7 +2936,7 @@ Submit the residency application to the Immigration Office (**Oficina de Extranj
 The 1-year residency countdown officially starts on the effective date of the child's first residence card. Continuity of physical residence in Spain is mandatory.
 
 ### Step 5: Digital Citizenship Submission to the Ministry of Justice
-Upon reaching the 1-year mark, CrossWorld's legal team submits the digital nationality dossier via the Ministry of Justice portal, accompanied by the literal birth certificate, valid passport, municipal registration (*Padrón Histórico*), and proof of pediatric healthcare continuity.
+Upon reaching the 1-year mark, the CrossWorld team submits the digital nationality dossier via the Ministry of Justice portal, accompanied by the literal birth certificate, valid passport, municipal registration (*Padrón Histórico*), and proof of pediatric healthcare continuity.
 
 ### Step 6: Oath of Allegiance (Jura) & Passport Collection
 Upon receipt of the favorable naturalization resolution (*Concesión de Nacionalidad*), the oath of allegiance (*Jura*) is sworn before the Civil Registry or a Public Notary. The child is registered in the Spanish birth books, allowing immediate issuance of the Spanish National ID Card (**DNI**) and Spanish EU Passport at the National Police station.
@@ -2958,10 +2958,10 @@ A child's birth in Spain provides critical immigration relief for parents who ma
 
 ## Real Approvals from CrossWorld's Legal Track Record
 
-CrossWorld's Madrid legal team regularly secures official approvals for foreign families welcoming children in Spain. Review an authenticated immigration approval issued by the Government Delegation in Gipuzkoa in our dedicated case study: [Certified Success Story: Official Residency Approval for a Child Born in Spain Leading to Citizenship in 1 Year](/en/article/aprobacion-residencia-menor-nacido-espana-nacionalidad-un-ano).
+The CrossWorld team in Madrid regularly secures official approvals for foreign families welcoming children in Spain. Review an authenticated immigration approval issued by the Government Delegation in Gipuzkoa in our dedicated case study: [Certified Success Story: Official Residency Approval for a Child Born in Spain Leading to Citizenship in 1 Year](/en/article/aprobacion-residencia-menor-nacido-espana-nacionalidad-un-ano).
 
 > **Did you recently welcome a newborn in Spain, or are you planning your family's relocation and naturalization?**  
-> Explore our [Spanish Immigration & Residency Services](/en/services) or [book a legal consultation via WhatsApp](/en/contact?service=general).
+> Explore our [Spanish Immigration & Residency Services](/en/services) or [book a consultation via WhatsApp](/en/contact?service=general).
 
 ---
 
