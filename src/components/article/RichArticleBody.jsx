@@ -216,9 +216,14 @@ export default function RichArticleBody({
             const hasLeft = c.startsWith(':');
             const hasRight = c.endsWith(':');
             if (hasLeft && hasRight) return 'center';
-            if (hasRight) return 'right';
-            if (hasLeft) return 'left';
-            return isRTL ? 'right' : 'left';
+            if (isRTL) {
+              // In RTL, standard alignment (:--- or ---) should align to the right (text-start)
+              if (hasRight && !hasLeft) return 'left';
+              return 'right';
+            } else {
+              if (hasRight && !hasLeft) return 'right';
+              return 'left';
+            }
           });
 
           i++; // Skip delimiter row
@@ -417,21 +422,36 @@ export default function RichArticleBody({
             return (
               <div
                 key={index}
+                dir={isRTL ? 'rtl' : 'ltr'}
                 className="my-6 rounded-[6px] border border-[#032C48]/15 bg-white shadow-xs overflow-hidden"
               >
-                <div className="overflow-x-auto w-full">
-                  <table className="w-full border-collapse text-xs sm:text-sm text-start">
+                <div
+                  dir={isRTL ? 'rtl' : 'ltr'}
+                  className="overflow-x-auto w-full"
+                >
+                  <table
+                    dir={isRTL ? 'rtl' : 'ltr'}
+                    className={`w-full border-collapse text-xs sm:text-sm ${
+                      isRTL ? 'text-right' : 'text-left'
+                    }`}
+                  >
                     <thead>
                       <tr className="bg-[#032C48] text-white border-b border-[#032C48]/20">
-                        {el.headers.map((h, hIdx) => (
-                          <th
-                            key={hIdx}
-                            className="py-3.5 px-4 font-bold tracking-tight text-start whitespace-nowrap"
-                            style={{ textAlign: el.alignments?.[hIdx] || (isRTL ? 'right' : 'left') }}
-                          >
-                            {renderFormattedText(h)}
-                          </th>
-                        ))}
+                        {el.headers.map((h, hIdx) => {
+                          const align = el.alignments?.[hIdx] || (isRTL ? 'right' : 'left');
+                          return (
+                            <th
+                              key={hIdx}
+                              dir={isRTL ? 'rtl' : 'ltr'}
+                              className={`py-3.5 px-4 font-bold tracking-tight whitespace-nowrap ${
+                                align === 'center' ? 'text-center' : isRTL ? 'text-right' : 'text-left'
+                              }`}
+                              style={{ textAlign: align }}
+                            >
+                              {renderFormattedText(h)}
+                            </th>
+                          );
+                        })}
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#032C48]/10">
@@ -442,21 +462,30 @@ export default function RichArticleBody({
                             rIdx % 2 === 0 ? 'bg-white' : 'bg-[#F8FAFB]'
                           } hover:bg-[#F15F22]/5`}
                         >
-                          {row.map((cell, cIdx) => (
-                            <td
-                              key={cIdx}
-                              className="py-3 px-4 text-[#032C48]/85 leading-relaxed font-normal align-middle"
-                              style={{ textAlign: el.alignments?.[cIdx] || (isRTL ? 'right' : 'left') }}
-                            >
-                              {renderFormattedText(cell)}
-                            </td>
-                          ))}
+                          {row.map((cell, cIdx) => {
+                            const align = el.alignments?.[cIdx] || (isRTL ? 'right' : 'left');
+                            return (
+                              <td
+                                key={cIdx}
+                                dir={isRTL ? 'rtl' : 'ltr'}
+                                className={`py-3 px-4 text-[#032C48]/85 leading-relaxed font-normal align-middle ${
+                                  align === 'center' ? 'text-center' : isRTL ? 'text-right' : 'text-left'
+                                }`}
+                                style={{ textAlign: align }}
+                              >
+                                {renderFormattedText(cell)}
+                              </td>
+                            );
+                          })}
                         </tr>
                       ))}
                     </tbody>
                   </table>
                 </div>
-                <div className="sm:hidden px-3 py-1.5 bg-[#F8FAFB] border-t border-[#032C48]/10 text-[10px] text-[#032C48]/50 flex items-center justify-end gap-1">
+                <div
+                  dir={isRTL ? 'rtl' : 'ltr'}
+                  className="sm:hidden px-3 py-1.5 bg-[#F8FAFB] border-t border-[#032C48]/10 text-[10px] text-[#032C48]/50 flex items-center justify-end gap-1"
+                >
                   <span>{isRTL ? "اسحب أفقياً لعرض باقي الجدول ←" : "Swipe horizontally to view full table →"}</span>
                 </div>
               </div>
