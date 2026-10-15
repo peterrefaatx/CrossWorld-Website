@@ -316,12 +316,46 @@ export default function ArticlesList() {
   );
   const whatsappUrl = `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}?text=${whatsappMessage}`;
 
+  const articlesListSchema = useMemo(() => {
+    const list = articlesData && articlesData.length > 0 ? articlesData : staticArticles;
+    const topItems = (list || []).slice(0, 10).map((art, idx) => {
+      const slug = isRTL ? (art.slug || art.id) : (art.slug_en || art.slug || art.id);
+      const title = !isRTL ? (art.title_en || art.title) : art.title;
+      return {
+        "@type": "ListItem",
+        "position": idx + 1,
+        "name": title,
+        "url": `https://www.crossworldspain.com/${currentLang}/article/${slug}`,
+      };
+    });
+
+    return {
+      "@type": "CollectionPage",
+      "name": isRTL
+        ? "أحدث مقالات وأخبار الهجرة والإقامة في إسبانيا | CrossWorld"
+        : "Latest Spain Immigration & Residency Articles | CrossWorld",
+      "description": isRTL
+        ? "دليل شامل ومقالات قانونية محدثة حول تأشيرات وإقامات إسبانيا، قانون الهجرة، وتجارب المستفيدين."
+        : "Comprehensive guide and updated legal articles on Spanish visas, residency, immigration law, and practical procedures.",
+      "url": `https://www.crossworldspain.com/${currentLang}/articles`,
+      "mainEntity": {
+        "@type": "ItemList",
+        "numberOfItems": (list || []).length,
+        "itemListElement": topItems,
+      },
+    };
+  }, [articlesData, isRTL, currentLang]);
+
   return (
     <div
       dir={isRTL ? "rtl" : "ltr"}
       className="bg-[#F8FAFB] min-h-screen text-[#032C48] selection:bg-[#F15F22] selection:text-white"
     >
-      <SEO titleKey="seo.articles.title" descriptionKey="seo.articles.description" />
+      <SEO
+        titleKey="seo.articles.title"
+        descriptionKey="seo.articles.description"
+        schema={articlesListSchema}
+      />
 
       {/* ─────────────────────────────────────────────────────────────
           1. Hero Section (Photographic Asymmetric Brand Style)

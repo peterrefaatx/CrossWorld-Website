@@ -251,6 +251,11 @@ export default function Article() {
       "headline": articleTitle,
       "description": articleDesc,
       "inLanguage": isRTL ? "ar" : "en",
+      "author": {
+        "@type": "Organization",
+        "name": "CrossWorld",
+        "url": "https://www.crossworldspain.com",
+      },
       "mainEntityOfPage": {
         "@type": "WebPage",
         "@id": `https://www.crossworldspain.com/${currentLang}/article/${currentSlug}`,
@@ -264,7 +269,14 @@ export default function Article() {
           "url": "https://www.crossworldspain.com/images/Navbarlogo.svg",
         },
       },
+      "isAccessibleForFree": true,
     };
+    if (articleCategory) {
+      schema.articleSection = articleCategory;
+    }
+    if (articleContent) {
+      schema.wordCount = articleContent.split(/\s+/).filter(Boolean).length;
+    }
     if (article.image) {
       schema.image = article.image.startsWith("http")
         ? article.image
@@ -272,10 +284,12 @@ export default function Article() {
     }
     if (article.created_at) {
       schema.datePublished = new Date(article.created_at).toISOString();
-      schema.dateModified = new Date(article.created_at).toISOString();
+      schema.dateModified = article.updated_at
+        ? new Date(article.updated_at).toISOString()
+        : new Date(article.created_at).toISOString();
     }
     return schema;
-  }, [article, articleTitle, articleDesc, isRTL, currentLang, currentSlug]);
+  }, [article, articleTitle, articleDesc, articleContent, articleCategory, isRTL, currentLang, currentSlug]);
 
   // Generate Google Rich Snippet FAQPage Schema if article has FAQs
   const faqSchema = useMemo(() => {
@@ -322,6 +336,19 @@ export default function Article() {
     }
     return articleSchema;
   }, [articleSchema, faqSchema]);
+
+  // Article-specific OG meta tags
+  const articleMetaOG = useMemo(() => {
+    if (!article) return null;
+    return {
+      publishedTime: article.created_at ? new Date(article.created_at).toISOString() : undefined,
+      modifiedTime: (article.updated_at || article.created_at)
+        ? new Date(article.updated_at || article.created_at).toISOString()
+        : undefined,
+      author: 'CrossWorld',
+      section: articleCategory || undefined,
+    };
+  }, [article, articleCategory]);
 
   if (loading) {
     return <div className="min-h-screen bg-[#F8FAFB]" />;
@@ -378,6 +405,7 @@ export default function Article() {
           xDefault: `/ar/article/${arSlug}`,
         }}
         schema={combinedSchema}
+        articleMeta={articleMetaOG}
       />
 
       {/* ─────────────────────────────────────────────────────────────

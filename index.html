@@ -65,12 +65,36 @@
     }
   </script>
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="manifest" href="/site.webmanifest" />
+  <!-- Favicon: Dynamic Dark & Light mode (white & orange in dark mode, navy & orange in light mode) -->
+  <link id="favicon-svg" rel="icon" type="image/svg+xml" href="/favicon-light.svg?v=15" />
+  <script>
+    (function () {
+      function syncFavicon() {
+        var isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var iconUrl = isDark ? '/favicon-dark.svg?v=15' : '/favicon-light.svg?v=15';
+        var current = document.getElementById('favicon-svg');
+        if (current && current.getAttribute('href') === iconUrl) return;
+        if (current) current.remove();
+        var newLink = document.createElement('link');
+        newLink.id = 'favicon-svg';
+        newLink.rel = 'icon';
+        newLink.type = 'image/svg+xml';
+        newLink.href = iconUrl;
+        document.head.appendChild(newLink);
+      }
+      try {
+        syncFavicon();
+        var mql = window.matchMedia('(prefers-color-scheme: dark)');
+        if (mql.addEventListener) {
+          mql.addEventListener('change', syncFavicon);
+        } else if (mql.addListener) {
+          mql.addListener(syncFavicon);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=15" />
+  <link rel="manifest" href="/site.webmanifest?v=15" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 

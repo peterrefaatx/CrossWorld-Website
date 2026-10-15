@@ -85,6 +85,8 @@ export default function SEO({
   noHreflang = false,
   hreflangAlternates = null,
   schema = null,
+  breadcrumbs = null,
+  articleMeta = null,
 } = {}) {
   const { t, i18n } = useTranslation();
   const location = useLocation();
@@ -215,18 +217,63 @@ export default function SEO({
     }
     setMetaTag('name', 'twitter:image', resolvedImage);
 
+    // 7a. Article-specific OG tags (article:published_time, article:author, etc.)
+    if (ogType === 'article' && articleMeta) {
+      if (articleMeta.publishedTime) {
+        setMetaTag('property', 'article:published_time', articleMeta.publishedTime);
+      }
+      if (articleMeta.modifiedTime) {
+        setMetaTag('property', 'article:modified_time', articleMeta.modifiedTime);
+      }
+      if (articleMeta.author) {
+        setMetaTag('property', 'article:author', articleMeta.author);
+      }
+      if (articleMeta.section) {
+        setMetaTag('property', 'article:section', articleMeta.section);
+      }
+    }
+
+    // 7b. OG locale alternate for multilingual signals
+    setMetaTag('property', 'og:locale:alternate', currentLang === 'en' ? 'ar_AR' : 'en_US');
+
     // 8. Structured Data (JSON-LD)
+    // Merge BreadcrumbList into schema if breadcrumbs prop is provided
+    let finalSchema = schema;
+    if (breadcrumbs && Array.isArray(breadcrumbs) && breadcrumbs.length > 0) {
+      const breadcrumbSchema = {
+        '@type': 'BreadcrumbList',
+        'itemListElement': breadcrumbs.map((crumb, idx) => {
+          const entry = {
+            '@type': 'ListItem',
+            'position': idx + 1,
+            'name': crumb.name,
+          };
+          if (crumb.url) {
+            entry.item = crumb.url.startsWith('http') ? crumb.url : `${BASE_URL}${crumb.url}`;
+          }
+          return entry;
+        }),
+      };
+      if (finalSchema) {
+        finalSchema = Array.isArray(finalSchema)
+          ? [...finalSchema, breadcrumbSchema]
+          : [finalSchema, breadcrumbSchema];
+      } else {
+        finalSchema = breadcrumbSchema;
+      }
+    }
+
     const schemaScriptId = 'seo-page-schema';
     let scriptTag = document.getElementById(schemaScriptId);
 
-    if (schema) {
+    if (finalSchema) {
       if (!scriptTag) {
         scriptTag = document.createElement('script');
         scriptTag.id = schemaScriptId;
         scriptTag.type = 'application/ld+json';
         document.head.appendChild(scriptTag);
       }
-      const schemaData = Array.isArray(schema) ? schema : [schema];
+      const schemaData = Array.isArray(finalSchema) ? finalSchema : [finalSchema];
       const normalizedSchema = schemaData.map((s) => ({
         '@context': s['@context'] || 'https://schema.org',
         ...s,
@@ -249,6 +296,11 @@ export default function SEO({
       if (noindex) {
         setMetaTag('name', 'robots', 'index, follow');
       }
+      // Clean up article-specific OG tags when navigating away
+      ['article:published_time', 'article:modified_time', 'article:author', 'article:section'].forEach(prop => {
+        const el = document.querySelector(`meta[property="${prop}"]`);
+        if (el) el.remove();
+      });
     };
   }, [
     titleKey,
@@ -261,6 +313,8 @@ export default function SEO({
     noindex,
     noHreflang,
     schema,
+    breadcrumbs,
+    articleMeta,
     t,
     currentLang,
     location.pathname,

@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useParams, useLocation } from "react-router-dom";
 import { Hero } from "@/components/ui/hero-with-group-of-images-text-and-two-buttons";
@@ -24,12 +25,48 @@ export default function Home() {
       : "ar");
   const isRTL = currentLang === "ar";
 
+  const homeSchema = useMemo(() => {
+    return {
+      "@type": "LocalBusiness",
+      "name": "CrossWorld",
+      "image": "https://www.crossworldspain.com/images/Logo%20Vertical%20-%20Final.svg",
+      "telephone": "+34624783598",
+      "email": "info@crossworldspain.com",
+      "url": "https://www.crossworldspain.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Av. de los Pirineos, 9",
+        "postalCode": "28703",
+        "addressLocality": "San Sebastián de los Reyes",
+        "addressRegion": "Madrid",
+        "addressCountry": "ES"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 40.5475,
+        "longitude": -3.6092
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "09:00",
+        "closes": "18:00"
+      },
+      "priceRange": "€€",
+      "sameAs": [
+        "https://www.facebook.com/crossworldspain/",
+        "https://www.instagram.com/crossworld.spain"
+      ]
+    };
+  }, []);
+
   return (
     <div className="bg-[#F8FAFB] min-h-screen text-[#032C48] font-opensans overflow-x-hidden w-full">
       <SEO
         titleKey="seo.home.title"
         descriptionKey="seo.home.description"
         image="/images/Logo%20Vertical%20-%20Final.svg"
+        schema={homeSchema}
       />
       
       {/* Integrated Hero Section with Group of Images, Text and Two Buttons */}

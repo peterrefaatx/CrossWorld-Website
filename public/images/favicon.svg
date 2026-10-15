@@ -4,13 +4,13 @@
 	 viewBox="0 0 1490 1455" style="enable-background:new 0 0 1490 1455;" xml:space="preserve">
 <style type="text/css">
 	.st0 { fill: #F86026; }
-	.st1 { fill: #032C48; }
+	.st1 { fill: #FFFFFF; }
 	.st2 { fill: #FBFCFD; }
-	.st3 { fill: #032C48; }
+	.st3 { fill: #FFFFFF; }
 
-	@media (prefers-color-scheme: dark) {
-		.st1 { fill: #FFFFFF; }
-		.st3 { fill: #FFFFFF; }
+	@media (prefers-color-scheme: light) {
+		.st1 { fill: #032C48; }
+		.st3 { fill: #032C48; }
 	}
 </style>
 <g>
