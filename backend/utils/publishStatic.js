@@ -35,43 +35,54 @@ const truncate = (text, maxLength = 200) => {
 };
 
 // Translation function using Google Translate (GTX API + vitalets fallback) with retry logic
-const translateText = async (text, { from, to }, retries = 3) => {
+const translateText = async (text, { from, to }) => {
   if (!text || text.trim() === '') return text;
-  
-  for (let attempt = 1; attempt <= retries; attempt++) {
-    try {
-      // 1. Primary: Google Translate GTX endpoint (fast, robust, no rate-limiting)
-      const gtxUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${from}&tl=${to}&dt=t&q=${encodeURIComponent(text)}`;
-      const res = await fetch(gtxUrl);
-      if (res.ok) {
-        const data = await res.json();
-        if (data && data[0] && Array.isArray(data[0])) {
-          const fullTranslation = data[0].map(item => item[0]).filter(Boolean).join('');
-          if (fullTranslation.trim() !== '') {
-            return fullTranslation;
-          }
+
+  // 1. Primary: Google Translate GTX endpoint
+  try {
+    const gtxUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${from}&tl=${to}&dt=t&q=${encodeURIComponent(text)}`;
+    const res = await fetch(gtxUrl, {
+      headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)' },
+      signal: AbortSignal.timeout(4000)
+    });
+    if (res.ok) {
+      const data = await res.json();
+      if (data && data[0] && Array.isArray(data[0])) {
+        const fullTranslation = data[0].map(item => item[0]).filter(Boolean).join('');
+        if (fullTranslation.trim() !== '') {
+          return fullTranslation;
         }
       }
+    }
+  } catch (e) {
+    // continue to reliable fallback
+  }
 
-      // 2. Fallback: @vitalets/google-translate-api
-      const result = await translate(text, { from, to });
-      if (result.text && result.text.trim() !== '') {
-        return result.text;
-      }
-    } catch (error) {
-      console.warn(`Translation (${from}->${to}) attempt ${attempt}/${retries} failed:`, error.message);
-      
-      // If this is not the last attempt, wait before retrying
-      if (attempt < retries) {
-        const waitTime = attempt * 1000; // Exponential backoff: 1s, 2s, 3s
-        console.log(`Waiting ${waitTime}ms before retry...`);
-        await new Promise(resolve => setTimeout(resolve, waitTime));
+  // 2. High-reliability fallback: MyMemory Translation API (bypasses datacenter IP blocks)
+  try {
+    const myMemoryUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${from}|${to}&de=info@crossworldspain.com`;
+    const res = await fetch(myMemoryUrl, { signal: AbortSignal.timeout(5000) });
+    if (res.ok) {
+      const data = await res.json();
+      const translated = data?.responseData?.translatedText;
+      if (translated && translated.trim() !== '' && !translated.startsWith('MYMEMORY WARNING')) {
+        return translated;
       }
     }
+  } catch (e) {
+    // continue to next fallback
   }
-  
-  // If all retries failed, return original text
-  console.error(`❌ Translation (${from}->${to}) failed after ${retries} attempts, keeping original text:`, text.substring(0, 50) + '...');
+
+  // 3. Fallback: @vitalets/google-translate-api
+  try {
+    const result = await translate(text, { from, to });
+    if (result.text && result.text.trim() !== '') {
+      return result.text;
+    }
+  } catch (error) {
+    // If all fail, return original text gracefully
+  }
+
   return text;
 };
 
