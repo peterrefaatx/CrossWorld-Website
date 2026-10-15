@@ -2705,6 +2705,290 @@ Learn more on our [Vocational Training Service Page](/en/formacion-profesional) 
 • [Ministry of Inclusion and Migration - Student Work Modification Guidelines](https://www.inclusion.gob.es/es/web/migraciones)
 • [State Public Employment Service (SEPE) - Employment and Training Contracts](https://www.sepe.es/)`
   },
+  38: {
+    description: "Comprehensive comparison of top digital nomad visas in 2026 across Spain, Portugal, Malta, Greece, and Dubai. Income thresholds, tax benefits, and why Spain's 3-year permit stands out.",
+    title: "Best Digital Nomad Visas & Programs 2026: Why Spain Leads the Global Ranking (Complete Comparison)",
+    slug: "best-digital-nomad-visas-comparison-spain-residency",
+    category: "Digital Nomad Visas & Comparisons",
+    image: "/images/services/nomad-vs-nonlucrative.webp",
+    created_at: new Date("2026-10-10T07:00:00.000Z"),
+    published: true,
+    faqs: [
+      {
+            "question": "Which country has the best digital nomad visa program in the world in 2026?",
+            "answer": "Spain officially ranks as the #1 digital nomad visa destination in 2026 according to the VisaGuide Digital Nomad Index. Spain offers a 3-year initial residence permit when applying from within the country, a fast 20-working-day review via UGE-CE with positive administrative silence, access to the Beckham Law (24% flat tax rate), and a direct pathway to EU permanent residency and Spanish citizenship."
+      },
+      {
+            "question": "What is the minimum income requirement for Spain's Digital Nomad Visa in 2026?",
+            "answer": "The baseline monthly income requirement in 2026 is €2,849 (200% of Spain's Minimum Interprofessional Wage - SMI). For dependent family members, add €1,068/month (+75% SMI) for a spouse and €356/month (+25% SMI) per dependent child."
+      },
+      {
+            "question": "Can I apply for Spain's digital nomad visa directly from inside Spain on a tourist visa?",
+            "answer": "Yes, this is Spain's single greatest procedural advantage. You can enter Spain on a standard 90-day Schengen tourist visa and submit your application digitally to the Large Business Unit (UGE-CE). In-country approvals grant a direct 3-year residence permit, compared to a 1-year visa issued by consulates abroad."
+      },
+      {
+            "question": "Can a digital nomad in Spain work with local Spanish companies?",
+            "answer": "Yes. Self-employed remote professionals (Autónomos) can invoice companies located inside Spain, provided domestic income does not exceed 20% of their total gross earnings, with at least 80% generated from foreign clients outside Spain."
+      },
+      {
+            "question": "Do years spent on Spain's Digital Nomad Visa count towards EU citizenship?",
+            "answer": "Yes. Spain's digital nomad authorization is a full legal residence permit (Residencia Legal). Every year counts 100% towards permanent residency (after 5 years) and Spanish citizenship (after 2 years for Latin American nationals, or 10 years standard)."
+      }
+],
+    content: `**Spain** officially ranks as the world's premier digital nomad destination on the **VisaGuide Digital Nomad Index 2026**, outperforming Portugal, Malta, Greece, and Dubai. Driven by the landmark **Spanish Startup Act (Ley 28/2022)**, the **Spain Digital Nomad Program** delivers an unmatched initial **3-year renewable residency authorization** when submitted directly from within Spain, alongside a stable monthly threshold of **€2,849** (200% of Spain's statutory SMI), preferential taxation through the **Beckham Law (24% flat income tax)**, and an unobstructed legal pathway toward European permanent residency and citizenship.
+
+In this comparative analysis by CrossWorld's Madrid legal team, we benchmark the **world's top digital nomad visa programs in 2026**, dissecting income rules, administrative processing, tax models, and why Spain represents the ultimate European hub for remote professionals and independent contractors.
+
+---
+
+## 1. Global Benchmark Table: Top 5 Digital Nomad Visa Programs in 2026
+
+The following matrix compares the core legal and financial parameters across leading remote work jurisdictions:
+
+| Evaluation Metric | 🇪🇸 Spain (Digital Nomad Visa) | 🇵🇹 Portugal (D8 Digital Nomad) | 🇲🇹 Malta (Nomad Residence) | 🇬🇷 Greece (Digital Nomad) | 🇦🇪 Dubai (Remote Work Visa) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Minimum Monthly Income (2026)** | **€2,849** (200% SMI) | €3,280 (4x min. wage) | €3,500/month | €3,500/month | $3,500/month |
+| **Initial Permit Duration** | **3 Years** (in-country) / 1 Yr (consulate) | 2 Years | 1 Year | 2 Years | 1 Year |
+| **In-Country Tourist Transition** | **Fully Legal & Direct** via UGE | Severe backlogs & delays | Advance approval required | Conditional entry rules | Available in-country |
+| **Government Processing Speed** | **20 Business Days (Positive Silence)** | 6 to 9 Months (AIMA backlog) | 8 to 12 Weeks | 2 to 3 Months | 1 to 2 Weeks |
+| **Tax Regime & Incentives** | **Beckham Law: 24% Flat** for 6 years | NHR revoked; replaced by IFICI | 10% Flat Rate | 50% income exemption for 7 yrs | 0% Personal Income Tax |
+| **Permanent Residency & Passport** | **5 Years PR / Citizenship Path** | 5 Years (subject to nationality law) | Expensive golden visa only | 7 Years uninterrupted stay | No citizenship pathway |
+| **Schengen Free Movement** | **Full 29-Country Schengen Zone** | Full Schengen Zone | Full Schengen Zone | Full Schengen Zone | No Schengen access |
+
+---
+
+## 2. Why Spain's Digital Nomad Visa Ranks #1 Worldwide
+
+Spain's legislative framework was engineered specifically to attract high-earning global talent, establishing four decisive structural advantages:
+
+### A) Direct In-Country Filing with an Instant 3-Year Permit
+While competing nations force applicants through bureaucratic consular appointments in their countries of origin, Spain allows non-EU nationals to enter lawfully on a 90-day Schengen tourist visa and submit their electronic application directly to the **Large Business and Strategic Collectives Unit (UGE-CE)** in Madrid. Approval yields an immediate **3-year biometric residence permit (TIE)**.
+
+### B) Statutory 20-Day Positive Administrative Silence
+Spanish administrative law incorporates a powerful protective mechanism: the UGE-CE is legally obligated to resolve digital nomad applications within **20 business days**. If the authority fails to issue a formal decision within this statutory window, the permit is deemed **approved by operation of law (Silencio Administrativo Positivo)**, eliminating administrative uncertainty.
+
+### C) The Beckham Law Special Tax Regime (24% Flat Rate)
+Under Article 93 of the Spanish Personal Income Tax Act (IRPF), qualifying digital nomads can opt into the Special Impatriate Tax Regime (Beckham Law):
+* Income up to **€600,000 annually is taxed at a flat 24%**, bypassing standard progressive brackets that peak at 47%.
+* The tax privilege remains active for the year of relocation plus **5 subsequent tax years (6 years total)**.
+* Capital gains, dividends, and wealth generated outside Spanish territory are generally exempt from Spanish worldwide asset taxes.
+
+### D) Infrastructure, Living Costs & Quality of Life
+From Madrid and Barcelona to Valencia, Málaga, and Seville, Spain boasts world-leading high-speed fiber broadband (over 90% 5G urban coverage). Living and accommodation costs are **30% to 45% lower** than London, Paris, or New York, complemented by premier public safety and universal healthcare.
+
+---
+
+## 3. Mandatory Eligibility Criteria for Spain's Digital Nomad Program 2026
+
+To obtain approval from Spain's Ministry of Migration, applicants must satisfy five legal pillars:
+
+1. **Demonstrated Financial Solvency (2026 SMI Baseline):**
+   * **Primary Applicant:** Verified monthly income of at least **€2,849** (or equivalent liquid bank balances covering the full authorization period).
+   * **Accompanying Spouse:** Add 75% of statutory SMI (+**€1,068/month**).
+   * **Each Dependent Child:** Add 25% of statutory SMI (+**€356/month**).
+2. **Qualifying Remote Employment or Freelance Contracts:**
+   * **Remote Employees:** An active employment contract with a company headquartered outside Spain with at least 1 year of continuous operation, accompanied by an explicit employer telework authorization letter.
+   * **Independent Contractors / Freelancers:** Minimum 3-month contractual relationship with foreign clients. The law permits invoicing Spanish entities, provided domestic revenue **does not exceed 20%** of total billings.
+3. **Academic Degree or Professional Seniority:**
+   * An undergraduate or graduate degree from an accredited university, or at least **3 years of documented professional seniority** in the applicant's trade.
+   * Comprehensive Spanish Private Medical Insurance (**Sin Copago**): Complete inpatient and outpatient coverage with zero deductibles or co-payments.
+   * Clean Criminal Records: Apostilled and sworn Spanish-translated police clearance certificates covering the preceding 2 years.
+
+---
+
+## 4. Head-to-Head: Spain vs Portugal in 2026
+
+Portugal pioneered digital nomad visas via the D8 scheme, but regulatory shifts in 2026 clearly favor Spain:
+* **Processing Timelines:** Portugal's Agency for Integration, Migration and Asylum (AIMA) faces an immense backlog of over 400,000 pending files, creating 9-to-12-month appointment waits. In contrast, Spain's UGE-CE resolves cases digitally in **under 30 calendar days**.
+* **Tax Environment:** Portugal abolished its favorable Non-Habitual Resident (NHR) scheme, replacing it with the highly restrictive IFICI framework. Spain's **Beckham Law remains robust and fully operational** for remote talent.
+* **Duration:** Portugal grants an initial 2-year permit, while in-country filings in Spain confer **3 full renewable years**.
+
+---
+
+## CrossWorld End-to-End Legal Representation in Madrid
+
+1. **Contract & Solvency Auditing:** In-depth review of telework contracts, social security certificates, and bank documentation.
+2. **Certified Sworn Translations & Legalization:** Sworn Spanish translations and Hague Apostille verification.
+3. **Electronic Submission to UGE-CE:** Direct governmental digital dossier submission via attorney digital certificates in Madrid.
+4. **Resolution Tracking & Biometric Card Issuance:** Securing the formal 3-year approval resolution, fingerprint booking, and TIE physical card collection.
+
+> **Wondering if your remote employment contract or freelancing income qualifies for Spain's 3-year residency?**  
+> Explore our [Spain Digital Nomad Visa Service](/en/nomadas-digitales) or [book a comprehensive evaluation with our legal team](/en/contact?service=nomad).
+
+---
+
+## Frequently Asked Questions
+
+### Which country has the best digital nomad visa program in the world in 2026?
+Spain officially ranks as the #1 digital nomad visa destination in 2026 according to the VisaGuide Digital Nomad Index. Spain offers a 3-year initial residence permit when applying from within the country, a fast 20-working-day review via UGE-CE with positive administrative silence, access to the Beckham Law (24% flat tax rate), and a direct pathway to EU permanent residency and Spanish citizenship.
+
+### What is the minimum income requirement for Spain's Digital Nomad Visa in 2026?
+The baseline monthly income requirement in 2026 is €2,849 (200% of Spain's Minimum Interprofessional Wage - SMI). For dependent family members, add €1,068/month (+75% SMI) for a spouse and €356/month (+25% SMI) per dependent child.
+
+### Can I apply for Spain's digital nomad visa directly from inside Spain on a tourist visa?
+Yes, this is Spain's single greatest procedural advantage. You can enter Spain on a standard 90-day Schengen tourist visa and submit your application digitally to the Large Business Unit (UGE-CE). In-country approvals grant a direct 3-year residence permit, compared to a 1-year visa issued by consulates abroad.
+
+### Can a digital nomad in Spain work with local Spanish companies?
+Yes. Self-employed remote professionals (Autónomos) can invoice companies located inside Spain, provided domestic income does not exceed 20% of their total gross earnings, with at least 80% generated from foreign clients outside Spain.
+
+### Do years spent on Spain's Digital Nomad Visa count towards EU citizenship?
+Yes. Spain's digital nomad authorization is a full legal residence permit (Residencia Legal). Every year counts 100% towards permanent residency (after 5 years) and Spanish citizenship (after 2 years for Latin American nationals, or 10 years standard).
+
+---
+
+## Official Certified Resources
+• [BOE - Spanish Startup Act 28/2022 Regulating Telework Residency](https://www.boe.es/eli/es/l/2022/12/21/28)  
+• [Ministry of Inclusion and Migration - Large Business and Strategic Collectives Unit (UGE-CE)](https://sede.administracionespublicas.gob.es/procedimientos/index/categoria/35)  
+• [Spanish Tax Agency (Agencia Tributaria) - Special Impatriate Tax Regime (Beckham Law - Art. 93)](https://sede.agenciatributaria.gob.es/)`
+  },
+  39: {
+    description: "Does Spain grant automatic citizenship by birth? Complete guide to child birth rights in Spain, qualifying for Spanish nationality after just 1 year, and regularizing parents.",
+    title: "Does Spain Grant Citizenship by Birth? Newborn Rights & Passport After 1 Year of Residency",
+    slug: "spain-citizenship-by-birth-rights-newborn-one-year-residency",
+    category: "Child Birth Rights & Spanish Citizenship",
+    image: "/images/services/spain-citizenship-passport.webp",
+    created_at: new Date("2026-10-12T08:00:00.000Z"),
+    published: true,
+    faqs: [
+      {
+            "question": "Does Spain grant automatic citizenship by birth? (Jus Soli)",
+            "answer": "No. Spain does not follow unconditional birthright citizenship (Jus Soli). Children born in Spain inherit the nationality of their parents (Jus Sanguinis), except under specific statelessness provisions (Simple Presunción). However, Spanish law provides an accelerated pathway: any child born in Spain who maintains 1 year of continuous legal residence is entitled to apply for full Spanish citizenship under Article 22.2.b of the Spanish Civil Code."
+      },
+      {
+            "question": "How does a child born in Spain to foreign parents acquire Spanish citizenship after one year?",
+            "answer": "The birth is registered with the Spanish Civil Registry and the parents' home embassy. The child is then granted a Spanish residence permit (Autorización de Residencia para Menor Nacido en España). After completing 365 continuous days of legal residence, parents can file the child's nationality petition directly with the Ministry of Justice, completely exempt from CCSE and DELE language exams."
+      },
+      {
+            "question": "What rights does a child born in Spain have if the parents are undocumented?",
+            "answer": "Under Spanish constitutional and immigration law, every child born in Spain is entitled to immediate universal healthcare (Sanidad Pública), formal birth registration, and free compulsory education, regardless of the parents' immigration status."
+      },
+      {
+            "question": "Can undocumented parents obtain legal residency in Spain because their child was born here?",
+            "answer": "Yes. Spanish immigration regulations allow undocumented parents of a minor child to regularize their status through Arraigo Familiar (exceptional family ties residency). This grants a 5-year renewable residence and work authorization to ensure the welfare of the child."
+      },
+      {
+            "question": "What documents are required to apply for Spanish nationality for a child born in Spain after 1 year?",
+            "answer": "Required documents include the child's literal Spanish birth certificate, valid foreign passport, the child's biometric TIE residence card showing 1 year of validity, historical municipal registration (Padrón Histórico), parents' identification documents, and proof of healthcare/school enrollment."
+      }
+],
+    content: `**Spain does not grant automatic citizenship by birth (unconditional Jus Soli)** to children of foreign nationals, with narrow exceptions designed to avoid statelessness (*Nacionalidad por Simple Presunción*). However, **Article 22.2.b of the Spanish Civil Code (Código Civil)** establishes the most accelerated naturalization mechanism in the European Union: **any child born on Spanish soil to foreign parents is entitled to apply for full Spanish citizenship and an EU passport after completing just one single year (1 Year) of continuous legal residency**, bypassing the standard 10-year naturalization waiting period.
+
+In this legal guide, CrossWorld's Madrid immigration lawyers explain the legal reality of **citizenship by birth in Spain**, the rights guaranteed to newborn children, and how a newborn enables undocumented parents to secure renewable 5-year work and residency permits (**Arraigo Familiar**).
+
+---
+
+## 1. Does Spain Grant Citizenship by Birth? Jus Soli vs Jus Sanguinis
+
+Many foreign residents mistakenly assume Spain operates under birthright citizenship identical to the United States or Canada. Under Spanish jurisprudence, two distinct legal doctrines govern:
+
+1. **The General Rule (Right of Blood - Jus Sanguinis):**  
+   A child born in Spain inherits the nationality of their parents. For example, a child born in Madrid to Egyptian, Moroccan, Indian, or British parents is registered first as a citizen of the parents' home country through their respective embassy or consulate.
+2. **The Narrow Exception: Nationality by Simple Presumption (Simple Presunción):**  
+   Under **Article 17.1.c of the Civil Code**, Spain grants immediate citizenship at birth *only* if the laws of neither parent's nationality transmit citizenship to children born abroad (preventing statelessness). Countries qualifying under this exception include Argentina, Brazil, Colombia, and Chile under specific circumstances. Most Arab, Asian, and European countries transmit nationality automatically by descent, meaning Simple Presunción does not apply.
+3. **The Accelerated Golden Route (Article 22.2.b of the Civil Code):**  
+   While citizenship is not automatic at birth, the child qualifies for accelerated naturalization: **1 year of continuous legal residency** suffices to lodge the Spanish citizenship application.
+
+---
+
+## 2. Comparative Table: Spanish Nationality Pathways & Waiting Periods
+
+| Naturalization Pathway | Legal Ground (Código Civil) | Required Legal Residence | DELE & CCSE Exam Exemption |
+| :--- | :--- | :--- | :--- |
+| **Child Born in Spanish Territory** | **Article 22.2.b** | **1 Year Only** | **100% Exempt (Minors under 18)** |
+| **Spouse of a Spanish Citizen** | Article 22.2.d | 1 Year Only | Mandatory Exam |
+| **Ibero-American & Filipino Nationals** | Article 22.1 | 2 Years | Exempt from Spanish language test |
+| **Recognized Refugees** | Article 22.1 | 5 Years | Mandatory Exam |
+| **Standard Naturalization Route** | Article 22.1 | **10 Full Years** | Mandatory Exam |
+
+---
+
+## 3. Fundamental Rights of a Child Born in Spain
+
+Spanish constitutional law, the Organic Law on the Protection of Minors, and immigration statutes ensure sweeping protections from birth:
+
+1. **Universal Public Healthcare (Sanidad Pública):**  
+   Newborns receive an individual healthcare card (**Tarjeta Sanitaria Individual - TSI**) guaranteeing 100% free medical care, regular pediatric screenings, vaccinations, and emergency hospital services.
+2. **Statutory Residence Authorization (Article 193 of RD 557/2011):**  
+   The child is legally entitled to a residency permit mirroring the status of the legally residing parent.
+3. **Permanent Future Work Rights:**  
+   Official residence approval resolutions for children born in Spain explicitly certify an **automatic authorization to work (employed or self-employed)** once reaching legal working age, requiring no future modifications.
+4. **Free Compulsory Education:**  
+   Guaranteed enrollment in public nurseries and state schools.
+5. **Full Exam Exemption for Citizenship:**  
+   Minors applying for Spanish nationality are entirely exempt from taking the Instituto Cervantes DELE Spanish language test and the CCSE constitutional and cultural exam.
+
+---
+
+## 4. Step-by-Step Legal Roadmap: From Hospital Birth to Spanish Passport
+
+To secure Spanish citizenship for your child swiftly and flawlessly, follow this standardized sequence:
+
+### Step 1: Hospital Declaration & Civil Registry (Registro Civil)
+Obtain the yellow medical birth certificate (*Cuestionario de Declaración de Nacimiento*) from the maternity hospital. Register the birth at the local Civil Registry within **30 days** to receive the official Spanish birth certificate and the Family Record Book (*Libro de Familia*).
+
+### Step 2: Consular Registration & Foreign Passport
+Register the newborn with your home country's embassy or consulate in Spain to obtain the child's national passport.
+
+### Step 3: Application for Newborn Residence Permit (Autorización de Residencia)
+Submit the residency application to the Immigration Office (**Oficina de Extranjería**) under Article 193. Once approved, complete the police fingerprinting appointment (*Toma de Huellas*) to receive the child's physical biometric **TIE card** with foreign identity number (**NIE**).
+
+### Step 4: Completing 365 Days of Unbroken Legal Residency
+The 1-year residency countdown officially starts on the effective date of the child's first residence card. Continuity of physical residence in Spain is mandatory.
+
+### Step 5: Digital Citizenship Submission to the Ministry of Justice
+Upon reaching the 1-year mark, CrossWorld's legal team submits the digital nationality dossier via the Ministry of Justice portal, accompanied by the literal birth certificate, valid passport, municipal registration (*Padrón Histórico*), and proof of pediatric healthcare continuity.
+
+### Step 6: Oath of Allegiance (Jura) & Passport Collection
+Upon receipt of the favorable naturalization resolution (*Concesión de Nacionalidad*), the oath of allegiance (*Jura*) is sworn before the Civil Registry or a Public Notary. The child is registered in the Spanish birth books, allowing immediate issuance of the Spanish National ID Card (**DNI**) and Spanish EU Passport at the National Police station.
+
+---
+
+## 5. Parental Regularization: How a Newborn Helps Parents Secure Legal Status
+
+A child's birth in Spain provides critical immigration relief for parents who may be in an irregular administrative situation:
+
+* **Regularization via Arraigo Familiar:**  
+  Undocumented parents of a minor child can apply for exceptional family ties residency (**Arraigo Familiar**) to safeguard the best interests of the child.
+* **Permit Rights & Duration:**  
+  Arraigo Familiar grants a **5-year renewable residence and work permit**, authorizing legal employment across any economic sector in Spain.
+* **EU Family Member Card Post-Citizenship:**  
+  Once the child naturalizes as a Spanish citizen, foreign parents qualify automatically for an EU Family Member Residence Card (**Tarjeta de Familiar de Ciudadano de la Unión**), granting 5 years of legal work and residence rights.
+
+---
+
+## Real Approvals from CrossWorld's Legal Track Record
+
+CrossWorld's Madrid legal team regularly secures official approvals for foreign families welcoming children in Spain. Review an authenticated immigration approval issued by the Government Delegation in Gipuzkoa in our dedicated case study: [Certified Success Story: Official Residency Approval for a Child Born in Spain Leading to Citizenship in 1 Year](/en/article/aprobacion-residencia-menor-nacido-espana-nacionalidad-un-ano).
+
+> **Did you recently welcome a newborn in Spain, or are you planning your family's relocation and naturalization?**  
+> Explore our [Spanish Immigration & Residency Services](/en/services) or [book a legal consultation via WhatsApp](/en/contact?service=general).
+
+---
+
+## Frequently Asked Questions
+
+### Does Spain grant automatic citizenship by birth? (Jus Soli)
+No. Spain does not follow unconditional birthright citizenship (Jus Soli). Children born in Spain inherit the nationality of their parents (Jus Sanguinis), except under specific statelessness provisions (Simple Presunción). However, Spanish law provides an accelerated pathway: any child born in Spain who maintains 1 year of continuous legal residence is entitled to apply for full Spanish citizenship under Article 22.2.b of the Spanish Civil Code.
+
+### How does a child born in Spain to foreign parents acquire Spanish citizenship after one year?
+The birth is registered with the Spanish Civil Registry and the parents' home embassy. The child is then granted a Spanish residence permit (Autorización de Residencia para Menor Nacido en España). After completing 365 continuous days of legal residence, parents can file the child's nationality petition directly with the Ministry of Justice, completely exempt from CCSE and DELE language exams.
+
+### What rights does a child born in Spain have if the parents are undocumented?
+Under Spanish constitutional and immigration law, every child born in Spain is entitled to immediate universal healthcare (Sanidad Pública), formal birth registration, and free compulsory education, regardless of the parents' immigration status.
+
+### Can undocumented parents obtain legal residency in Spain because their child was born here?
+Yes. Spanish immigration regulations allow undocumented parents of a minor child to regularize their status through Arraigo Familiar (exceptional family ties residency). This grants a 5-year renewable residence and work authorization to ensure the welfare of the child.
+
+### What documents are required to apply for Spanish nationality for a child born in Spain after 1 year?
+Required documents include the child's literal Spanish birth certificate, valid foreign passport, the child's biometric TIE residence card showing 1 year of validity, historical municipal registration (Padrón Histórico), parents' identification documents, and proof of healthcare/school enrollment.
+
+---
+
+## Official Certified Resources
+• [BOE - Spanish Civil Code (Articles 17 and 22.2 on Birth & Residence Nationality)](https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763)  
+• [Royal Decree 557/2011 - Immigration Regulation (Article 193 on Children Born in Spain)](https://www.boe.es/buscar/act.php?id=BOE-A-2011-7703)  
+• [Ministry of Justice - Electronic Spanish Nationality by Residence Portal](https://sede.mjusticia.gob.es/es/tramites/nacionalidad-espanola)`
+  },
 };
 
 export default articlesEn;
