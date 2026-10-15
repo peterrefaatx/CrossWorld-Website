@@ -7,16 +7,29 @@ const router = express.Router();
 
 // Create submission (public - contact form)
 router.post('/', async (req, res) => {
+  const clientIdentifier = req.body?.email || req.body?.name || 'Anonymous';
+  console.log(`📥 [Submissions] Incoming form submission from: ${clientIdentifier}`);
+
   try {
     const submission = await database.submissions.create(req.body);
+    console.log(`💾 [Submissions] Saved submission to DB (ID: ${submission.id})`);
 
     // Send email notification asynchronously without blocking response
-    sendSubmissionNotification(submission).catch((err) => {
-      console.error('Email notification background error:', err.message);
-    });
+    sendSubmissionNotification(submission)
+      .then((success) => {
+        if (success) {
+          console.log(`📧 [Submissions] Alert email successfully delivered for ID: ${submission.id}`);
+        } else {
+          console.warn(`⚠️ [Submissions] Alert email was skipped or failed for ID: ${submission.id}`);
+        }
+      })
+      .catch((err) => {
+        console.error(`❌ [Submissions] Email notification unexpected error for ID ${submission.id}:`, err.message);
+      });
 
     res.status(201).json({ message: 'Submission received successfully', id: submission.id });
   } catch (error) {
+    console.error('❌ [Submissions] Database error creating submission:', error.message);
     res.status(500).json({ message: error.message });
   }
 });

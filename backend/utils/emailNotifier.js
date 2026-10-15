@@ -24,7 +24,7 @@ const getTransporter = () => {
 
   // If a custom domain SMTP_HOST is provided, prioritize it
   if (host) {
-    const port = parseInt(process.env.SMTP_PORT || '465', 10);
+    const port = parseInt(process.env.SMTP_PORT || '587', 10);
     const secure = process.env.SMTP_SECURE !== undefined
       ? process.env.SMTP_SECURE === 'true'
       : (port === 465);
@@ -35,6 +35,7 @@ const getTransporter = () => {
       secure,
       auth: { user, pass },
       tls: {
+        ciphers: 'SSLv3',
         rejectUnauthorized: process.env.SMTP_REJECT_UNAUTHORIZED === 'true',
       },
     });
