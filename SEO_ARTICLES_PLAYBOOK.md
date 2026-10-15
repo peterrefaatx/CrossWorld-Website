@@ -125,8 +125,8 @@
 | 35 | 2026-06-12 | AR | دليل التكوين المهني الحكومي في إسبانيا 2026: التخصصات والتسجيل | `/ar/article/formacion-profesional-publica-espana-guia-completa-2026` | منشور (SEO/GEO) |
 | 36 | 2026-06-14 | AR | التكوين المهني الخاص في إسبانيا: المراكز المعتمدة والتكاليف | `/ar/article/formacion-profesional-privada-espana-centros-autorizados-costes` | منشور (SEO/GEO) |
 | 37 | 2026-06-16 | AR | من التكوين المهني إلى الإقامة والعمل للطلاب الدوليين: حق العمل 30 ساعة | `/ar/article/formacion-profesional-residencia-trabajo-estudiantes-espana` | منشور (SEO/GEO) |
-| 38 | 2026-10-10 | AR | أفضل برامج وتأشيرات البدو الرقميين في العالم 2026: لماذا تتصدر إسبانيا القائمة؟ (مقارنة شاملة) | `/ar/article/afdal-baramij-taashirat-albadw-ar-raqamiyin-muqaranah-isbania` | منشور (SEO/GEO) |
-| 39 | 2026-10-12 | AR | هل تمنح إسبانيا الجنسية للمواليد؟ دليل حقوق الطفل المولود بإسبانيا والجنسية بعد عام واحد | `/ar/article/hal-tamnah-isbania-aljinsiyah-lilmawalid-huquq-al-tifl-sanah` | منشور (SEO/GEO) |
+| 38 | 2026-10-15 | AR | أفضل برامج وتأشيرات البدو الرقميين في العالم 2026: لماذا تتصدر إسبانيا القائمة؟ (مقارنة شاملة) | `/ar/article/afdal-baramij-taashirat-albadw-ar-raqamiyin-muqaranah-isbania` | منشور (SEO/GEO) |
+| 39 | 2026-10-15 | AR | هل تمنح إسبانيا الجنسية للمواليد؟ دليل حقوق الطفل المولود بإسبانيا والجنسية بعد عام واحد | `/ar/article/hal-tamnah-isbania-aljinsiyah-lilmawalid-huquq-al-tifl-sanah` | منشور (SEO/GEO) |
 
 
 ---

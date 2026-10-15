@@ -2710,8 +2710,8 @@ Learn more on our [Vocational Training Service Page](/en/formacion-profesional) 
     title: "Best Digital Nomad Visas & Programs 2026: Why Spain Leads the Global Ranking (Complete Comparison)",
     slug: "best-digital-nomad-visas-comparison-spain-residency",
     category: "Digital Nomad Visas & Comparisons",
-    image: "/images/services/nomad-vs-nonlucrative.webp",
-    created_at: new Date("2026-10-10T07:00:00.000Z"),
+    image: "/images/articles/best-digital-nomad-visas-spain.jpg",
+    created_at: new Date("2026-10-15T10:00:00.000Z"),
     published: true,
     faqs: [
       {
@@ -2846,8 +2846,8 @@ Yes. Spain's digital nomad authorization is a full legal residence permit (Resid
     title: "Does Spain Grant Citizenship by Birth? Newborn Rights & Passport After 1 Year of Residency",
     slug: "spain-citizenship-by-birth-rights-newborn-one-year-residency",
     category: "Child Birth Rights & Spanish Citizenship",
-    image: "/images/services/spain-citizenship-passport.webp",
-    created_at: new Date("2026-10-12T08:00:00.000Z"),
+    image: "/images/articles/spain-citizenship-newborn-rights.jpg",
+    created_at: new Date("2026-10-15T11:00:00.000Z"),
     published: true,
     faqs: [
       {

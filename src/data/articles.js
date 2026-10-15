@@ -2795,8 +2795,8 @@ const rawArticles = [
     description: "مقارنة تفصيلية بين أفضل تأشيرات وبرامج البدو الرقميين لعام 2026 بين إسبانيا، البرتغال، مالطا، اليونان، والإمارات. شروط الدخل، الضرائب، ومزايا الإقامة الإسبانية.",
     title: "أفضل برامج وتأشيرات البدو الرقميين في العالم 2026: لماذا تتصدر إسبانيا القائمة؟ (مقارنة شاملة)",
     slug: "afdal-baramij-taashirat-albadw-ar-raqamiyin-muqaranah-isbania",
-    image: "/images/services/nomad-vs-nonlucrative.webp",
-    created_at: new Date("2026-10-10T07:00:00.000Z"),
+    image: "/images/articles/best-digital-nomad-visas-spain.jpg",
+    created_at: new Date("2026-10-15T10:00:00.000Z"),
     published: true,
     faqs: [
       {
@@ -2934,8 +2934,8 @@ const rawArticles = [
     description: "هل يحصل المولود في إسبانيا على الجنسية الإسبانية تلقائياً؟ دليل شامل حول حقوق الطفل المولود بإسبانيا، شروط الحصول على الجنسية بعد سنة واحدة، وتسوية وضع الوالدين.",
     title: "هل تمنح إسبانيا الجنسية للمواليد؟ دليل حقوق الطفل المولود بإسبانيا والجنسية بعد عام واحد",
     slug: "hal-tamnah-isbania-aljinsiyah-lilmawalid-huquq-al-tifl-sanah",
-    image: "/images/services/spain-citizenship-passport.webp",
-    created_at: new Date("2026-10-12T08:00:00.000Z"),
+    image: "/images/articles/spain-citizenship-newborn-rights.jpg",
+    created_at: new Date("2026-10-15T11:00:00.000Z"),
     published: true,
     faqs: [
       {
