@@ -96,145 +96,206 @@ export const sendSubmissionNotification = async (submission) => {
     ? `${process.env.FRONTEND_URL}/islamworld/submissions`
     : 'https://crossworldspain.com/islamworld/submissions';
 
-  // Construct questionnaire HTML rows if questionnaire details exist
+  const rawDigits = phone && phone !== 'N/A' ? phone.replace(/[^0-9]/g, '') : '';
+  const whatsappUrl = rawDigits.length >= 8 ? `https://wa.me/${rawDigits}` : null;
+
+  // Construct questionnaire HTML in clean editorial style
   let questionnaireHtml = '';
+  let questionnaireText = '';
   if (nomad && typeof nomad === 'object') {
     questionnaireHtml = `
-      <div style="margin-top: 20px; padding: 16px; background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;">
-        <h4 style="margin: 0 0 12px 0; font-size: 14px; color: #032C48; text-transform: uppercase; letter-spacing: 0.5px;">📋 Digital Nomad Questionnaire Details</h4>
-        <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
-          ${nomad.currentJob ? `<tr><td style="padding: 6px 0; color: #64748b; width: 45%;">Current Job:</td><td style="padding: 6px 0; color: #0f172a; font-weight: 600;">${escapeHtml(nomad.currentJob)}</td></tr>` : ''}
-          ${nomad.salary3000 ? `<tr><td style="padding: 6px 0; color: #64748b;">Salary 3,000€+:</td><td style="padding: 6px 0; color: #0f172a; font-weight: 600;">${escapeHtml(nomad.salary3000)}</td></tr>` : ''}
-          ${nomad.hasSchengen ? `<tr><td style="padding: 6px 0; color: #64748b;">Valid Schengen Visa:</td><td style="padding: 6px 0; color: #0f172a; font-weight: 600;">${escapeHtml(nomad.hasSchengen)}</td></tr>` : ''}
-          ${nomad.hasCommercialRegister ? `<tr><td style="padding: 6px 0; color: #64748b;">Commercial Register / Syndicate:</td><td style="padding: 6px 0; color: #0f172a; font-weight: 600;">${escapeHtml(nomad.hasCommercialRegister)}</td></tr>` : ''}
-          ${nomad.hasDegreeOrExperience ? `<tr><td style="padding: 6px 0; color: #64748b;">Degree or 5 Yrs Experience:</td><td style="padding: 6px 0; color: #0f172a; font-weight: 600;">${escapeHtml(nomad.hasDegreeOrExperience)}</td></tr>` : ''}
+      <div style="margin: 28px 0; padding: 22px 24px; background-color: #fafafa; border: 1px solid #eaeaea; border-radius: 8px;">
+        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #71717a; margin-bottom: 14px;">
+          Nomad Questionnaire Dossier
+        </div>
+        <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse: collapse; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px;">
+          ${nomad.currentJob ? `<tr><td style="padding: 8px 0; color: #71717a; width: 44%; border-bottom: 1px solid #f0f0f2;">Current Profession</td><td style="padding: 8px 0; color: #18181b; font-weight: 600; border-bottom: 1px solid #f0f0f2;">${escapeHtml(nomad.currentJob)}</td></tr>` : ''}
+          ${nomad.salary3000 ? `<tr><td style="padding: 8px 0; color: #71717a; border-bottom: 1px solid #f0f0f2;">Monthly Income ≥ €3,000</td><td style="padding: 8px 0; color: #18181b; font-weight: 600; border-bottom: 1px solid #f0f0f2;">${escapeHtml(nomad.salary3000)}</td></tr>` : ''}
+          ${nomad.hasSchengen ? `<tr><td style="padding: 8px 0; color: #71717a; border-bottom: 1px solid #f0f0f2;">Valid Schengen Visa</td><td style="padding: 8px 0; color: #18181b; font-weight: 600; border-bottom: 1px solid #f0f0f2;">${escapeHtml(nomad.hasSchengen)}</td></tr>` : ''}
+          ${nomad.hasCommercialRegister ? `<tr><td style="padding: 8px 0; color: #71717a; border-bottom: 1px solid #f0f0f2;">Commercial Register / Syndicate</td><td style="padding: 8px 0; color: #18181b; font-weight: 600; border-bottom: 1px solid #f0f0f2;">${escapeHtml(nomad.hasCommercialRegister)}</td></tr>` : ''}
+          ${nomad.hasDegreeOrExperience ? `<tr><td style="padding: 8px 0; color: #71717a;">Degree or 5+ Yrs Experience</td><td style="padding: 8px 0; color: #18181b; font-weight: 600;">${escapeHtml(nomad.hasDegreeOrExperience)}</td></tr>` : ''}
         </table>
       </div>
     `;
+    questionnaireText = `
+Nomad Questionnaire:
+- Profession: ${nomad.currentJob || 'N/A'}
+- Income ≥ €3,000: ${nomad.salary3000 || 'N/A'}
+- Schengen Visa: ${nomad.hasSchengen || 'N/A'}
+- Commercial Register: ${nomad.hasCommercialRegister || 'N/A'}
+- Degree/Experience: ${nomad.hasDegreeOrExperience || 'N/A'}
+    `.trim();
   } else if (nlv && typeof nlv === 'object') {
     questionnaireHtml = `
-      <div style="margin-top: 20px; padding: 16px; background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;">
-        <h4 style="margin: 0 0 12px 0; font-size: 14px; color: #032C48; text-transform: uppercase; letter-spacing: 0.5px;">📋 Non-Lucrative Residency Questionnaire Details</h4>
-        <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
-          ${nlv.incomeSource || nlv.incomeSourceLabel ? `<tr><td style="padding: 6px 0; color: #64748b; width: 45%;">Source of Funds / Income:</td><td style="padding: 6px 0; color: #0f172a; font-weight: 600;">${escapeHtml(nlv.incomeSourceLabel || nlv.incomeSource)}</td></tr>` : ''}
-          ${nlv.savings30000 || nlv.savings30000Label ? `<tr><td style="padding: 6px 0; color: #64748b;">Savings / Income ≥ 30,000€:</td><td style="padding: 6px 0; color: #0f172a; font-weight: 600;">${escapeHtml(nlv.savings30000Label || nlv.savings30000)}</td></tr>` : ''}
-          ${nlv.familyMembers || nlv.familyMembersLabel ? `<tr><td style="padding: 6px 0; color: #64748b;">Accompanying Family:</td><td style="padding: 6px 0; color: #0f172a; font-weight: 600;">${escapeHtml(nlv.familyMembersLabel || nlv.familyMembers)}</td></tr>` : ''}
+      <div style="margin: 28px 0; padding: 22px 24px; background-color: #fafafa; border: 1px solid #eaeaea; border-radius: 8px;">
+        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #71717a; margin-bottom: 14px;">
+          Residency Questionnaire Dossier
+        </div>
+        <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse: collapse; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px;">
+          ${nlv.incomeSource || nlv.incomeSourceLabel ? `<tr><td style="padding: 8px 0; color: #71717a; width: 44%; border-bottom: 1px solid #f0f0f2;">Source of Funds</td><td style="padding: 8px 0; color: #18181b; font-weight: 600; border-bottom: 1px solid #f0f0f2;">${escapeHtml(nlv.incomeSourceLabel || nlv.incomeSource)}</td></tr>` : ''}
+          ${nlv.savings30000 || nlv.savings30000Label ? `<tr><td style="padding: 8px 0; color: #71717a; border-bottom: 1px solid #f0f0f2;">Savings / Income ≥ €30,000</td><td style="padding: 8px 0; color: #18181b; font-weight: 600; border-bottom: 1px solid #f0f0f2;">${escapeHtml(nlv.savings30000Label || nlv.savings30000)}</td></tr>` : ''}
+          ${nlv.familyMembers || nlv.familyMembersLabel ? `<tr><td style="padding: 8px 0; color: #71717a;">Accompanying Family</td><td style="padding: 8px 0; color: #18181b; font-weight: 600;">${escapeHtml(nlv.familyMembersLabel || nlv.familyMembers)}</td></tr>` : ''}
         </table>
       </div>
     `;
+    questionnaireText = `
+Residency Questionnaire:
+- Source of Funds: ${nlv.incomeSourceLabel || nlv.incomeSource || 'N/A'}
+- Savings ≥ €30,000: ${nlv.savings30000Label || nlv.savings30000 || 'N/A'}
+- Accompanying Family: ${nlv.familyMembersLabel || nlv.familyMembers || 'N/A'}
+    `.trim();
   }
 
-  // Email HTML content
+  // Clean, minimal, editorial HTML email
   const html = `
-    <!DOCTYPE html>
-    <html>
-      <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>New Submission Notification</title>
-      </head>
-      <body style="margin: 0; padding: 0; background-color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
-        <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #f1f5f9; padding: 30px 15px;">
-          <tr>
-            <td align="center">
-              <table width="100%" max-width="600" cellpadding="0" cellspacing="0" style="max-width: 600px; background-color: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);">
-                <!-- Header -->
-                <tr>
-                  <td style="background-color: #032C48; padding: 24px 30px; border-bottom: 4px solid #F15F22;">
-                    <table width="100%" cellpadding="0" cellspacing="0">
-                      <tr>
-                        <td>
-                          <h1 style="margin: 0; color: #ffffff; font-size: 20px; font-weight: 700; letter-spacing: -0.5px;">CrossWorld</h1>
-                          <p style="margin: 4px 0 0 0; color: rgba(255,255,255,0.7); font-size: 13px;">New Contact / Consultation Submission</p>
-                        </td>
-                        <td align="right">
-                          <span style="background-color: #F15F22; color: #ffffff; padding: 6px 12px; border-radius: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">New</span>
-                        </td>
-                      </tr>
-                    </table>
-                  </td>
-                </tr>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Inquiry &bull; CrossWorld</title>
+  </head>
+  <body style="margin: 0; padding: 0; background-color: #f6f6f7; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; color: #18181b;">
+    <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background-color: #f6f6f7; padding: 48px 16px;">
+      <tr>
+        <td align="center">
+          <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="max-width: 580px; background-color: #ffffff; border: 1px solid #e4e4e7; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+            
+            <!-- Top Minimal Bar -->
+            <tr>
+              <td style="padding: 32px 36px 20px 36px; border-bottom: 1px solid #f0f0f2;">
+                <table width="100%" cellpadding="0" cellspacing="0" role="presentation">
+                  <tr>
+                    <td>
+                      <span style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #09090b;">CROSSWORLD</span>
+                    </td>
+                    <td align="right">
+                      <span style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #71717a; background-color: #f4f4f5; padding: 4px 10px; border-radius: 999px; border: 1px solid #e4e4e7;">New Inquiry</span>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
 
-                <!-- Content -->
-                <tr>
-                  <td style="padding: 30px;">
-                    <h2 style="margin: 0 0 20px 0; color: #032C48; font-size: 17px; font-weight: 700;">Submission Overview</h2>
+            <!-- Main Editorial Content -->
+            <tr>
+              <td style="padding: 36px 36px 32px 36px;">
+                
+                <!-- Headline -->
+                <div style="margin-bottom: 28px;">
+                  <h1 style="margin: 0 0 8px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: -0.5px; color: #09090b; line-height: 1.25;">
+                    ${escapeHtml(name)}
+                  </h1>
+                  <p style="margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; color: #71717a; line-height: 1.5;">
+                    Consultation Request &bull; <strong style="color: #18181b; font-weight: 600;">${escapeHtml(service)}</strong>
+                  </p>
+                </div>
 
-                    <!-- Contact Details Table -->
-                    <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse: collapse; font-size: 14px;">
-                      <tr>
-                        <td style="padding: 10px 12px; border-bottom: 1px solid #f1f5f9; color: #64748b; font-weight: 600; width: 35%;">Client Name:</td>
-                        <td style="padding: 10px 12px; border-bottom: 1px solid #f1f5f9; color: #032C48; font-weight: 700;">${escapeHtml(name)}</td>
-                      </tr>
-                      <tr>
-                        <td style="padding: 10px 12px; border-bottom: 1px solid #f1f5f9; color: #64748b; font-weight: 600;">Email:</td>
-                        <td style="padding: 10px 12px; border-bottom: 1px solid #f1f5f9; color: #032C48;">
-                          <a href="mailto:${escapeHtml(email)}" style="color: #F15F22; text-decoration: none; font-weight: 600;">${escapeHtml(email)}</a>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td style="padding: 10px 12px; border-bottom: 1px solid #f1f5f9; color: #64748b; font-weight: 600;">Phone / WhatsApp:</td>
-                        <td style="padding: 10px 12px; border-bottom: 1px solid #f1f5f9; color: #032C48;">
-                          <a href="tel:${escapeHtml(phone)}" style="color: #032C48; text-decoration: none; font-weight: 600;">${escapeHtml(phone)}</a>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td style="padding: 10px 12px; border-bottom: 1px solid #f1f5f9; color: #64748b; font-weight: 600;">Service Requested:</td>
-                        <td style="padding: 10px 12px; border-bottom: 1px solid #f1f5f9; color: #032C48; font-weight: 600;">${escapeHtml(service)}</td>
-                      </tr>
-                      <tr>
-                        <td style="padding: 10px 12px; border-bottom: 1px solid #f1f5f9; color: #64748b; font-weight: 600;">Date & Time:</td>
-                        <td style="padding: 10px 12px; border-bottom: 1px solid #f1f5f9; color: #64748b; font-size: 13px;">${escapeHtml(dateFormatted)}</td>
-                      </tr>
-                    </table>
+                <!-- Key-Value Dossier -->
+                <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="border-top: 1px solid #e4e4e7; border-bottom: 1px solid #e4e4e7; margin-bottom: 28px;">
+                  <tr>
+                    <td style="padding: 13px 0; border-bottom: 1px solid #f4f4f5; width: 32%; vertical-align: top;">
+                      <span style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #a1a1aa; display: block;">Client Email</span>
+                    </td>
+                    <td style="padding: 13px 0; border-bottom: 1px solid #f4f4f5; vertical-align: top;">
+                      <a href="mailto:${escapeHtml(email)}" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 14px; color: #09090b; font-weight: 500; text-decoration: none; border-bottom: 1px solid #d4d4d8;">${escapeHtml(email)}</a>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 13px 0; border-bottom: 1px solid #f4f4f5; vertical-align: top;">
+                      <span style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #a1a1aa; display: block;">Phone / WhatsApp</span>
+                    </td>
+                    <td style="padding: 13px 0; border-bottom: 1px solid #f4f4f5; vertical-align: top;">
+                      <span style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 14px; color: #09090b; font-weight: 500;">${escapeHtml(phone)}</span>
+                      ${whatsappUrl ? `&nbsp;&nbsp;&bull;&nbsp;&nbsp;<a href="${whatsappUrl}" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12px; color: #16a34a; text-decoration: none; font-weight: 600;">Open WhatsApp &rarr;</a>` : ''}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 13px 0; border-bottom: 1px solid #f4f4f5; vertical-align: top;">
+                      <span style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #a1a1aa; display: block;">Service</span>
+                    </td>
+                    <td style="padding: 13px 0; border-bottom: 1px solid #f4f4f5; vertical-align: top;">
+                      <span style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 14px; color: #09090b; font-weight: 500;">${escapeHtml(service)}</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 13px 0; vertical-align: top;">
+                      <span style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #a1a1aa; display: block;">Timestamp</span>
+                    </td>
+                    <td style="padding: 13px 0; vertical-align: top;">
+                      <span style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; color: #52525b;">${escapeHtml(dateFormatted)}</span>
+                    </td>
+                  </tr>
+                </table>
 
-                    ${questionnaireHtml}
+                ${questionnaireHtml}
 
-                    <!-- Message Section -->
-                    ${message ? `
-                      <div style="margin-top: 24px;">
-                        <h4 style="margin: 0 0 8px 0; font-size: 13px; color: #032C48; text-transform: uppercase; letter-spacing: 0.5px;">💬 Message / Notes:</h4>
-                        <div style="padding: 16px; background-color: #f8fafc; border-left: 3px solid #F15F22; border-radius: 4px; font-size: 13px; line-height: 1.6; color: #334155; white-space: pre-wrap;">${escapeHtml(message)}</div>
-                      </div>
-                    ` : ''}
+                <!-- Client Message (Editorial Quote) -->
+                ${message ? `
+                  <div style="margin-bottom: 32px;">
+                    <span style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #a1a1aa; display: block; margin-bottom: 10px;">Message from Client</span>
+                    <div style="padding: 20px 22px; background-color: #fafafa; border-left: 2px solid #09090b; border-radius: 0 6px 6px 0; font-family: 'Charter', 'Bitstream Charter', 'Sitka Text', 'Cambria', Georgia, serif; font-size: 15px; line-height: 1.7; color: #18181b; white-space: pre-wrap;">${escapeHtml(message)}</div>
+                  </div>
+                ` : ''}
 
-                    <!-- CTA Button -->
-                    <div style="margin-top: 30px; text-align: center;">
-                      <a href="${adminUrl}" style="display: inline-block; background-color: #032C48; color: #ffffff; padding: 12px 28px; font-size: 13px; font-weight: 700; text-decoration: none; border-radius: 6px; box-shadow: 0 2px 4px rgba(3,44,72,0.2);">
-                        Open Admin Submissions &rarr;
+                <!-- Actions -->
+                <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin-bottom: 12px;">
+                  <tr>
+                    <td>
+                      <a href="${adminUrl}" style="background-color: #09090b; color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; font-weight: 600; text-decoration: none; padding: 12px 22px; border-radius: 6px; display: inline-block;">
+                        View in Admin Dashboard &rarr;
                       </a>
-                    </div>
-                  </td>
-                </tr>
+                      ${email && email !== 'N/A' ? `
+                        <span style="display: inline-block; width: 8px;"></span>
+                        <a href="mailto:${escapeHtml(email)}?subject=Re:%20CrossWorld%20Consultation%20Inquiry" style="color: #52525b; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; font-weight: 500; text-decoration: none; padding: 11px 18px; border: 1px solid #e4e4e7; border-radius: 6px; display: inline-block; background-color: #ffffff;">
+                          Reply to ${escapeHtml(name)}
+                        </a>
+                      ` : ''}
+                    </td>
+                  </tr>
+                </table>
 
-                <!-- Footer -->
-                <tr>
-                  <td style="background-color: #f8fafc; padding: 18px 30px; border-top: 1px solid #e2e8f0; text-align: center; color: #94a3b8; font-size: 11px;">
-                    This is an automated notification from CrossWorld (<a href="https://crossworldspain.com" style="color: #64748b; text-decoration: none;">crossworldspain.com</a>).
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
-        </table>
-      </body>
-    </html>
-  `;
+              </td>
+            </tr>
+
+            <!-- Editorial Colophon / Footer -->
+            <tr>
+              <td style="padding: 22px 36px 28px 36px; background-color: #fafafa; border-top: 1px solid #f0f0f2;">
+                <table width="100%" cellpadding="0" cellspacing="0" role="presentation">
+                  <tr>
+                    <td style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11px; color: #a1a1aa; line-height: 1.6;">
+                      <span style="color: #71717a; font-weight: 600;">CrossWorld</span> &bull; Immigration &amp; Mobility Advisory &bull; <a href="https://crossworldspain.com" style="color: #71717a; text-decoration: none;">crossworldspain.com</a>
+                      <br>
+                      This is an automated confidential dispatch for authorized staff.
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
+  `.trim();
 
   // Plain-text alternative
   const text = `
-New Submission Received - CrossWorld
-==========================================
-Name: ${name}
-Email: ${email}
-Phone: ${phone}
-Service: ${service}
-Date: ${dateFormatted}
+CrossWorld — New Consultation Inquiry
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Client:    ${name}
+Email:     ${email}
+Phone:     ${phone}
+Service:   ${service}
+Date:      ${dateFormatted}
 
-Message / Notes:
-${message || 'None'}
+Message:
+${message || '(No message provided)'}
+${questionnaireText ? '\n\n' + questionnaireText : ''}
 
-Admin Panel: ${adminUrl}
+Admin Dashboard: ${adminUrl}
   `.trim();
 
   const fromAddress = process.env.SMTP_FROM || `"${process.env.SMTP_FROM_NAME || 'CrossWorld'}" <${process.env.SMTP_USER || 'info@crossworldspain.com'}>`;
@@ -243,7 +304,7 @@ Admin Panel: ${adminUrl}
     from: fromAddress,
     to: recipients,
     replyTo: email && email !== 'N/A' ? email : undefined,
-    subject: `🔔 New Submission: ${name} - ${service}`,
+    subject: `Inquiry: ${name} — ${service}`,
     text,
     html,
   };
