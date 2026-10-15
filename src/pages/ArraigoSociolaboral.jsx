@@ -325,7 +325,7 @@ function ArraigoSociolaboral() {
     () => [
       {
         "@type": "Service",
-        "name": isRTL ? "إقامة العمل (Arraigo Sociolaboral)" : "Arraigo Sociolaboral Residence Spain",
+        "name": isRTL ? "إقامة العمل (Arraigo Sociolaboral)" : "Arraigo Sociolaboral Residency Spain",
         "serviceType": "Immigration Regularization Services",
         "provider": {
           "@type": "Organization",

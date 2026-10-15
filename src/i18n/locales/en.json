@@ -25,7 +25,7 @@
     "title": "Pathways & Residencies",
     "description": "At CrossWorld, we dedicate our expertise to offer you the finest residency programs in Spain. We guide you toward achieving the European residency dream through calculated steps and secure options, ensuring a stable future and a fresh start for you and your family in the heart of Europe.",
     "digitalNomad": {
-      "title": "Digital Nomad Residence",
+      "title": "Digital Nomad Residency",
       "description": "For remote workers and freelancers, legal residence in Spain while keeping your clients abroad."
     },
     "nonLucrativa": {
@@ -33,15 +33,15 @@
       "description": "For residents with stable income from outside Spain without needing to work inside."
     },
     "arraigoSociolaboral": {
-      "title": "Arraigo Sociolaboral Residence",
+      "title": "Arraigo Sociolaboral Residency",
       "description": "For residents in Spain, regularize legal status through employment contract and social integration."
     },
     "arraigoSocioformativo": {
-      "title": "Arraigo Socioformativo Residence",
+      "title": "Arraigo Socioformativo Residency",
       "description": "Legal residence through official training, opportunity to study and work part-time in Spain."
     },
     "arraigoSegunda": {
-      "title": "Arraigo Segunda Oportunidad Residence",
+      "title": "Arraigo Segunda Oportunidad Residency",
       "description": "Second chance for those who lost their previous residence, multiple pathways to obtain new residence."
     },
     "schengenVisa": {
@@ -50,7 +50,7 @@
       "description": "Full Schengen visa file preparation from Egypt for any European destination."
     },
     "regularizacion": {
-      "title": "Regularización Excepcional Residence",
+      "title": "Regularización Excepcional Residency",
       "description": "Limited opportunity to regularize status with simplified conditions and fast processing (if applicable)."
     },
     "studySpain": {
@@ -280,10 +280,10 @@
     }
   },
   "digitalNomad": {
-    "title": "Digital Nomad Residence",
+    "title": "Digital Nomad Residency",
     "hero": {
       "stats": {
-        "validity": "Residence Validity",
+        "validity": "Residency Validity",
         "income": "Minimum Monthly Income",
         "freedom": "Freedom of Movement",
         "tax": "Fixed Tax"
@@ -292,7 +292,7 @@
       "countries": "countries"
     },
     "whatIs": {
-      "title": "What is Digital Nomad Residence?",
+      "title": "What is Digital Nomad Residency?",
       "intro1": "The Digital Nomad visa in Spain is a residence program designed for non-EU citizens, allowing them to live legally in Spain while working remotely for companies or clients outside the country.",
       "intro2": "This visa was launched under the Startup Law to attract international talent and support the modern internet-based work style. It is one of the best options for people who want to combine remote work with stability in an advanced European environment.",
       "intro3": "This visa offers great flexibility in application, as you can apply from outside Spain through the consulate, or from within Spain while on a tourist visa. It also allows adding family members and enjoying a high standard of living and strong infrastructure.",
@@ -399,7 +399,7 @@
       },
       "toc": {
         "title": "Page Contents",
-        "whatIs": "What is Digital Nomad Residence?",
+        "whatIs": "What is Digital Nomad Residency?",
         "facts": "Quick Overview",
         "eligibility": "Eligibility Requirements",
         "paths": "Application Paths",
@@ -418,10 +418,10 @@
     }
   },
   "nonLucrativa": {
-    "title": "Non-Lucrative Residence",
+    "title": "Non-Lucrative Residency",
     "hero": {
       "stats": {
-        "validity": "Residence Validity",
+        "validity": "Residency Validity",
         "income": "Minimum Income",
         "work": "Work Allowed",
         "freedom": "Freedom of Movement"
@@ -430,7 +430,7 @@
       "countries": "countries"
     },
     "whatIs": {
-      "title": "What is Non-Lucrativa Residence?",
+      "title": "What is Non-Lucrativa Residency?",
       "intro1": "The Non-Lucrativa residence visa in Spain is a residence program designed for non-EU citizens, allowing them to live in Spain legally without needing to work inside the country.",
       "intro2": "This visa is based on proving financial capacity, and is ideal for people who have stable income from outside Spain such as:",
       "types": {
@@ -533,7 +533,7 @@
       },
       "toc": {
         "title": "Page Contents",
-        "whatIs": "What is Non-Lucrativa Residence?",
+        "whatIs": "What is Non-Lucrativa Residency?",
         "facts": "Quick Overview",
         "eligibility": "Eligibility Requirements",
         "paths": "Application Path",
@@ -552,10 +552,10 @@
     }
   },
   "arraigoSociolaboralPage": {
-    "title": "Arraigo Sociolaboral Residence",
+    "title": "Arraigo Sociolaboral Residency",
     "hero": {
       "stats": {
-        "validity": "Residence Validity",
+        "validity": "Residency Validity",
         "requirement": "Basic Requirement",
         "presence": "Minimum Presence",
         "location": "Application Location"
@@ -586,7 +586,7 @@
     },
     "quickFacts": {
       "title": "Quick Overview — <span class=\"text-accent\">2026</span>",
-      "validity": "Residence Validity",
+      "validity": "Residency Validity",
       "validityValue": "One year",
       "renewal": "Renewal",
       "renewalValue": "Convert to work residence",
@@ -641,12 +641,12 @@
         "desc": "Usually within 3 to 6 months"
       },
       "step6": {
-        "title": "Obtain Residence",
+        "title": "Obtain Residency",
         "desc": "And issue TIE card"
       }
     },
     "after": {
-      "title": "After Obtaining <span class=\"text-accent\">Residence</span>",
+      "title": "After Obtaining <span class=\"text-accent\">Residency</span>",
       "subtitle": "After one year:",
       "convert": "Can convert residence to regular work residence",
       "continue": "Continue working legally",
@@ -701,12 +701,12 @@
       },
       "toc": {
         "title": "Page Contents",
-        "whatIs": "What is Arraigo Sociolaboral Residence?",
+        "whatIs": "What is Arraigo Sociolaboral Residency?",
         "benefits": "Benefits",
         "facts": "Quick Overview",
         "eligibility": "Eligibility Requirements",
         "checklist": "Application Steps",
-        "after": "After Obtaining Residence",
+        "after": "After Obtaining Residency",
         "notes": "Important Notes",
         "comparison": "Difference Between Arraigo Types",
         "faq": "Frequently Asked Questions"
@@ -723,10 +723,10 @@
     }
   },
   "arraigoSocioformativoPage": {
-    "title": "Arraigo Socioformativo Residence",
+    "title": "Arraigo Socioformativo Residency",
     "hero": {
       "stats": {
-        "validity": "Residence Validity",
+        "validity": "Residency Validity",
         "requirement": "Basic Requirement",
         "presence": "Minimum Presence",
         "work": "Maximum Work Hours"
@@ -756,7 +756,7 @@
     },
     "quickFacts": {
       "title": "Quick Overview — <span class=\"text-accent\">2026</span>",
-      "validity": "Residence Validity",
+      "validity": "Residency Validity",
       "validityValue": "One year",
       "renewal": "Renewal",
       "renewalValue": "One additional year",
@@ -837,7 +837,7 @@
       },
       "toc": {
         "title": "Page Contents",
-        "whatIs": "What is Arraigo Socioformativo Residence?",
+        "whatIs": "What is Arraigo Socioformativo Residency?",
         "benefits": "Benefits",
         "facts": "Quick Overview",
         "eligibility": "Eligibility Requirements",
@@ -857,7 +857,7 @@
     }
   },
   "arraigoSegundaPage": {
-    "title": "Arraigo Segunda Oportunidad Residence",
+    "title": "Arraigo Segunda Oportunidad Residency",
     "hero": {
       "stats": {
         "validity": "Initial Renewable Validity",
@@ -890,7 +890,7 @@
     },
     "quickFacts": {
       "title": "Quick Overview — <span class=\"text-accent\">2026</span>",
-      "validity": "Residence Validity",
+      "validity": "Residency Validity",
       "validityValue": "One year",
       "renewal": "Renewal",
       "renewalValue": "Convert to work residence",
@@ -946,7 +946,7 @@
         "desc": "Usually within 3 to 6 months"
       },
       "step6": {
-        "title": "Obtain Residence",
+        "title": "Obtain Residency",
         "desc": "And issue TIE card"
       }
     },
@@ -980,7 +980,7 @@
       },
       "toc": {
         "title": "Page Contents",
-        "whatIs": "What is Segunda Oportunidad Residence?",
+        "whatIs": "What is Segunda Oportunidad Residency?",
         "benefits": "Benefits",
         "facts": "Quick Overview",
         "eligibility": "Eligibility Requirements",
@@ -1071,7 +1071,7 @@
     },
     "quickFacts": {
       "title": "Quick Overview — <span class=\"text-accent\">2026</span>",
-      "validity": "Residence Validity",
+      "validity": "Residency Validity",
       "validityValue": "One year",
       "renewal": "Renewal",
       "renewalValue": "Renewable for 5 years",
@@ -1379,8 +1379,8 @@
   "seo": {
     "home": {
       "title": "CrossWorld | Home",
-      "description": "Specialized legal and relocation services for living in Spain. Expert guidance for Digital Nomad visas, student residence, non-lucrative permits, and residency regularization.",
-      "desc": "Specialized legal and relocation services for living in Spain. Expert guidance for Digital Nomad visas, student residence, non-lucrative permits, and residency regularization."
+      "description": "Specialized legal and relocation services for living in Spain. Expert guidance for Digital Nomad visas, student residency, non-lucrative permits, and residency regularization.",
+      "desc": "Specialized legal and relocation services for living in Spain. Expert guidance for Digital Nomad visas, student residency, non-lucrative permits, and residency regularization."
     },
     "about": {
       "title": "CrossWorld | About Us",
@@ -1393,14 +1393,14 @@
       "desc": "Contact CrossWorld's legal and relocation team in Madrid for consultation regarding Spanish visas, residency applications, and university admissions."
     },
     "digitalNomad": {
-      "title": "CrossWorld | Digital Nomad Residence Spain",
-      "description": "Comprehensive legal guide to obtaining Spain's Digital Nomad Residence. Requirements, income criteria, remote work regulations, and professional application support.",
-      "desc": "Comprehensive legal guide to obtaining Spain's Digital Nomad Residence. Requirements, income criteria, remote work regulations, and professional application support."
+      "title": "CrossWorld | Digital Nomad Residency Spain",
+      "description": "Comprehensive legal guide to obtaining Spain's Digital Nomad Residency. Requirements, income criteria, remote work regulations, and professional application support.",
+      "desc": "Comprehensive legal guide to obtaining Spain's Digital Nomad Residency. Requirements, income criteria, remote work regulations, and professional application support."
     },
     "studySpain": {
       "title": "CrossWorld | Study in Spain",
-      "description": "Complete guidance for international and Arab students studying in Spain. Higher education admission, student residence permit requirements, and visa procedures.",
-      "desc": "Complete guidance for international and Arab students studying in Spain. Higher education admission, student residence permit requirements, and visa procedures."
+      "description": "Complete guidance for international and Arab students studying in Spain. Higher education admission, student residency permit requirements, and visa procedures.",
+      "desc": "Complete guidance for international and Arab students studying in Spain. Higher education admission, student residency permit requirements, and visa procedures."
     },
     "formacionProfesional": {
       "title": "CrossWorld | Vocational Training in Spain (Formación Profesional)",
@@ -1408,9 +1408,9 @@
       "desc": "Comprehensive guide to Vocational Training (FP) in Spain, public and private. Admission requirements, degree homologation, student visa, and 30-hour work rights."
     },
     "nonLucrativa": {
-      "title": "CrossWorld | Non-Lucrative Residence",
-      "description": "Complete guide to Spain's Non-Lucrative Residence for individuals and retirees. Financial solvency criteria, approved health insurance, and renewal process.",
-      "desc": "Complete guide to Spain's Non-Lucrative Residence for individuals and retirees. Financial solvency criteria, approved health insurance, and renewal process."
+      "title": "CrossWorld | Non-Lucrative Residency",
+      "description": "Complete guide to Spain's Non-Lucrative Residency for individuals and retirees. Financial solvency criteria, approved health insurance, and renewal process.",
+      "desc": "Complete guide to Spain's Non-Lucrative Residency for individuals and retirees. Financial solvency criteria, approved health insurance, and renewal process."
     },
     "arraigoSociolaboral": {
       "title": "CrossWorld | Arraigo Sociolaboral",
@@ -1424,8 +1424,8 @@
     },
     "arraigoSegunda": {
       "title": "CrossWorld | Arraigo Segunda Oportunidad",
-      "description": "Legal guide to recovering your Spanish residence permit through Arraigo Segunda Oportunidad for residents whose prior renewal was refused.",
-      "desc": "Legal guide to recovering your Spanish residence permit through Arraigo Segunda Oportunidad for residents whose prior renewal was refused."
+      "description": "Legal guide to recovering your Spanish residency permit through Arraigo Segunda Oportunidad for residents whose prior renewal was refused.",
+      "desc": "Legal guide to recovering your Spanish residency permit through Arraigo Segunda Oportunidad for residents whose prior renewal was refused."
     },
     "regularizacion": {
       "title": "CrossWorld | Regularización Excepcional",

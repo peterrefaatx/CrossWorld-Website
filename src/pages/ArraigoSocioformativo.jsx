@@ -315,7 +315,7 @@ function ArraigoSocioformativo() {
     () => [
       {
         "@type": "Service",
-        "name": isRTL ? "إقامة التدريب (Arraigo Socioformativo)" : "Arraigo Socioformativo Residence Spain",
+        "name": isRTL ? "إقامة التدريب (Arraigo Socioformativo)" : "Arraigo Socioformativo Residency Spain",
         "serviceType": "Vocational Training & Residency Services",
         "provider": {
           "@type": "Organization",

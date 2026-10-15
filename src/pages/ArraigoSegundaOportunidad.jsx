@@ -327,7 +327,7 @@ function ArraigoSegundaOportunidad() {
     () => [
       {
         "@type": "Service",
-        "name": isRTL ? "إقامة الفرصة الثانية (Arraigo Segunda Oportunidad)" : "Arraigo Segunda Oportunidad Residence Spain",
+        "name": isRTL ? "إقامة الفرصة الثانية (Arraigo Segunda Oportunidad)" : "Arraigo Segunda Oportunidad Residency Spain",
         "serviceType": "Residency Recovery & Regularization Services",
         "provider": {
           "@type": "Organization",

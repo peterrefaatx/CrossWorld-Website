@@ -2244,7 +2244,7 @@ A: Using your NIE number, passport, and UGE approval resolution, you can open ac
     title: "Official Approval Milestone: 3-Year Spain Digital Nomad Residency Granted for a Freelancer",
     category: "Success Stories & Official Approvals",
     slug: "real-case-approval-spain-digital-nomad-egypt-freelancer",
-    content: `In another certified milestone added to CrossWorld's track record in Madrid, we are proud to share this official administrative resolution granting full Digital Nomad Residence (**AUTORIZACIÓN CONCEDIDA**) for a full **3-year term** to one of our clients of Egyptian nationality, under independent contractor / freelancer status (**Autónomo**).
+    content: `In another certified milestone added to CrossWorld's track record in Madrid, we are proud to share this official administrative resolution granting full Digital Nomad Residency (**AUTORIZACIÓN CONCEDIDA**) for a full **3-year term** to one of our clients of Egyptian nationality, under independent contractor / freelancer status (**Autónomo**).
 
 This achievement demonstrates our Madrid team's capability to deliver top-tier results and secure direct residency authorizations from Spain's Large Business and Strategic Collectives Unit (UGE) for the maximum statutory validity.
 

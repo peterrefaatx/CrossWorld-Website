@@ -24,7 +24,7 @@ function ServicesSection() {
       id: "nomadas-digitales",
       title: t("services.digitalNomad.title", {
         lng: currentLang,
-        defaultValue: isRTL ? "إقامة الرحل الرقميين" : "Digital Nomad Residence",
+        defaultValue: isRTL ? "إقامة الرحل الرقميين" : "Digital Nomad Residency",
       }),
       description: t(
         "services.digitalNomad.description",

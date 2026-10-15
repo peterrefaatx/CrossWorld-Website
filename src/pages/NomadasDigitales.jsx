@@ -358,7 +358,7 @@ function NomadasDigitales() {
     () => [
       {
         "@type": "Service",
-        "name": isRTL ? "إقامة الرحل الرقميين في إسبانيا" : "Digital Nomad Residence Spain",
+        "name": isRTL ? "إقامة الرحل الرقميين في إسبانيا" : "Digital Nomad Residency Spain",
         "serviceType": "Digital Nomad Visa & Legal Residency",
         "provider": {
           "@type": "Organization",

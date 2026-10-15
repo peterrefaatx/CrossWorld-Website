@@ -865,8 +865,8 @@ function Contact() {
                       <div className="pb-3 border-b border-[#032C48]/10">
                         <h3 className="text-xs sm:text-sm font-bold text-[#032C48]">
                           {isRTL
-                            ? "أسئلة تقييم أهلية الإقامة غير الربحية (Non-Lucrative Residence)"
-                            : "Non-Lucrative Residence Eligibility Questions"}
+                            ? "أسئلة تقييم أهلية الإقامة غير الربحية (Non-Lucrative Residency)"
+                            : "Non-Lucrative Residency Eligibility Questions"}
                         </h3>
                       </div>
 

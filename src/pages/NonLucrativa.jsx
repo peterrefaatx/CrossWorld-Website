@@ -293,7 +293,7 @@ function NonLucrativa() {
     () => [
       {
         "@type": "Service",
-        "name": isRTL ? "الإقامة غير الربحية في إسبانيا" : "Non-Lucrative Residence Spain",
+        "name": isRTL ? "الإقامة غير الربحية في إسبانيا" : "Non-Lucrative Residency Spain",
         "serviceType": "Non-Lucrative Visa & Residency Services",
         "provider": {
           "@type": "Organization",
@@ -376,7 +376,7 @@ function NonLucrativa() {
                 isRTL ? "font-cairo" : "font-roboto"
               }`}
             >
-              {isRTL ? "الإقامة غير الربحية في إسبانيا" : "Spain Non-Lucrative Residence"}
+              {isRTL ? "الإقامة غير الربحية في إسبانيا" : "Spain Non-Lucrative Residency"}
             </h1>
           </div>
         </div>
