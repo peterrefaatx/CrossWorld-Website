@@ -420,7 +420,11 @@ function Contact() {
         isRTL ? "font-baloo" : "font-roboto"
       }`}
     >
-      <SEO titleKey="seo.contact.title" descriptionKey="seo.contact.description" />
+      <SEO
+        titleKey="seo.contact.title"
+        descriptionKey="seo.contact.description"
+        image="/images/Logo%20Vertical%20-%20Final.svg"
+      />
 
       {/* ─────────────────────────────────────────────────────────────
           1. Hero Section with Asymmetric Madrid Executive Background

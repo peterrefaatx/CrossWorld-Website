@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router-dom';
 
 const BASE_URL = 'https://www.crossworldspain.com';
-const DEFAULT_IMAGE = `${BASE_URL}/images/headerhome.jpg`;
+const DEFAULT_IMAGE = `${BASE_URL}/images/Logo%20Vertical%20-%20Final.svg`;
 
 /**
  * Helper to update or create a <meta> element by name or property attribute.

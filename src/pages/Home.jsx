@@ -26,7 +26,11 @@ export default function Home() {
 
   return (
     <div className="bg-[#F8FAFB] min-h-screen text-[#032C48] font-opensans overflow-x-hidden w-full">
-      <SEO titleKey="seo.home.title" descriptionKey="seo.home.description" />
+      <SEO
+        titleKey="seo.home.title"
+        descriptionKey="seo.home.description"
+        image="/images/Logo%20Vertical%20-%20Final.svg"
+      />
       
       {/* Integrated Hero Section with Group of Images, Text and Two Buttons */}
       <Hero
