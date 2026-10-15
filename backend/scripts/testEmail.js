@@ -29,7 +29,7 @@ async function testEmail() {
     email: 'test@example.com',
     phone: '+34 123 456 789',
     service: 'Digital Nomad Visa (Test)',
-    message: 'This is a test notification message to verify SMTP settings for CrossWorld Spain.',
+    message: 'This is a test notification message to verify SMTP settings for CrossWorld.',
     created_at: new Date().toISOString()
   };
 

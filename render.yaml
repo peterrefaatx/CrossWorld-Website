@@ -35,12 +35,18 @@ services:
       - key: CLOUDINARY_API_SECRET
         sync: false
       - key: NOTIFICATION_EMAILS
-        value: info@crossworldspain.com, peterscre4m@gmail.com
-      - key: SMTP_SERVICE
-        value: gmail
+        value: peterscre4m@gmail.com
+      - key: SMTP_HOST
+        value: smtp.office365.com
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_SECURE
+        value: "false"
       - key: SMTP_USER
         sync: false
       - key: SMTP_PASS
         sync: false
+      - key: SMTP_FROM
+        value: '"CrossWorld" <info@crossworldspain.com>'
 
 

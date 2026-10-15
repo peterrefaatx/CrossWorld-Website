@@ -22,6 +22,24 @@ const getTransporter = () => {
     return null;
   }
 
+  // If a custom domain SMTP_HOST is provided, prioritize it
+  if (host) {
+    const port = parseInt(process.env.SMTP_PORT || '465', 10);
+    const secure = process.env.SMTP_SECURE !== undefined
+      ? process.env.SMTP_SECURE === 'true'
+      : (port === 465);
+
+    return nodemailer.createTransport({
+      host,
+      port,
+      secure,
+      auth: { user, pass },
+      tls: {
+        rejectUnauthorized: process.env.SMTP_REJECT_UNAUTHORIZED === 'true',
+      },
+    });
+  }
+
   if (service) {
     return nodemailer.createTransport({
       service,
@@ -30,7 +48,7 @@ const getTransporter = () => {
   }
 
   return nodemailer.createTransport({
-    host: host || 'smtp.gmail.com',
+    host: 'smtp.gmail.com',
     port: parseInt(process.env.SMTP_PORT || '587', 10),
     secure: process.env.SMTP_SECURE === 'true' || process.env.SMTP_PORT === '465',
     auth: { user, pass },
@@ -126,7 +144,7 @@ export const sendSubmissionNotification = async (submission) => {
                     <table width="100%" cellpadding="0" cellspacing="0">
                       <tr>
                         <td>
-                          <h1 style="margin: 0; color: #ffffff; font-size: 20px; font-weight: 700; letter-spacing: -0.5px;">CrossWorld Spain</h1>
+                          <h1 style="margin: 0; color: #ffffff; font-size: 20px; font-weight: 700; letter-spacing: -0.5px;">CrossWorld</h1>
                           <p style="margin: 4px 0 0 0; color: rgba(255,255,255,0.7); font-size: 13px;">New Contact / Consultation Submission</p>
                         </td>
                         <td align="right">
@@ -192,7 +210,7 @@ export const sendSubmissionNotification = async (submission) => {
                 <!-- Footer -->
                 <tr>
                   <td style="background-color: #f8fafc; padding: 18px 30px; border-top: 1px solid #e2e8f0; text-align: center; color: #94a3b8; font-size: 11px;">
-                    This is an automated notification from CrossWorld Spain (<a href="https://crossworldspain.com" style="color: #64748b; text-decoration: none;">crossworldspain.com</a>).
+                    This is an automated notification from CrossWorld (<a href="https://crossworldspain.com" style="color: #64748b; text-decoration: none;">crossworldspain.com</a>).
                   </td>
                 </tr>
               </table>
@@ -205,7 +223,7 @@ export const sendSubmissionNotification = async (submission) => {
 
   // Plain-text alternative
   const text = `
-New Submission Received - CrossWorld Spain
+New Submission Received - CrossWorld
 ==========================================
 Name: ${name}
 Email: ${email}
@@ -219,7 +237,7 @@ ${message || 'None'}
 Admin Panel: ${adminUrl}
   `.trim();
 
-  const fromAddress = process.env.SMTP_FROM || `"${process.env.SMTP_FROM_NAME || 'CrossWorld Notifications'}" <${process.env.SMTP_USER || 'info@crossworldspain.com'}>`;
+  const fromAddress = process.env.SMTP_FROM || `"${process.env.SMTP_FROM_NAME || 'CrossWorld'}" <${process.env.SMTP_USER || 'info@crossworldspain.com'}>`;
 
   const mailOptions = {
     from: fromAddress,
