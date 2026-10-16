@@ -565,11 +565,6 @@ export const sendCampaignEmail = async ({
                       <img src="${logoSrc}" alt="CrossWorld" width="170" height="34" style="display: block; border: 0; outline: none; text-decoration: none; width: 170px; height: auto;" />
                     </a>
                   </td>
-                  <td align="right" bgcolor="#ffffff" class="email-header-white" style="vertical-align: middle; background-color: #ffffff !important; background: #ffffff !important;">
-                    <span style="display: inline-block; padding: 5px 12px; background-color: #f0f7fa; border-radius: 20px; font-size: 11px; color: #032C48; font-weight: 600; letter-spacing: 0.3px; border: 1px solid #d0e7f2; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
-                      ${escapeHtml(serviceLabel)}
-                    </span>
-                  </td>
                 </tr>
               </table>
             </td>

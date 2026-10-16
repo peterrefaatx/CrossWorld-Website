@@ -1698,7 +1698,7 @@ export default function Submissions() {
                         <div className={`border rounded-xl overflow-hidden ${th.previewCardBg} p-4`}>
                           <div className={`max-w-lg mx-auto ${th.previewInnerBg} rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.05),0_10px_25px_-5px_rgba(0,0,0,0.05)] overflow-hidden text-xs`}>
                             {/* Clean Light Brand Header - Always White Background for Logo Visibility */}
-                            <div className="!bg-white px-5 py-3.5 border-b !border-zinc-200 flex items-center justify-between rounded-t-xl" style={{ backgroundColor: "#ffffff" }}>
+                            <div className="!bg-white px-5 py-3.5 border-b !border-zinc-200 flex items-center justify-start rounded-t-xl" style={{ backgroundColor: "#ffffff" }}>
                               <div className="flex items-center gap-2">
                                 <img
                                   src="/images/email-official-logo.png"
@@ -1706,9 +1706,6 @@ export default function Submissions() {
                                   className="h-7 w-auto object-contain"
                                 />
                               </div>
-                              <span className="px-2.5 py-0.5 rounded-full !bg-zinc-100 border !border-zinc-200 !text-zinc-700 text-[10px] font-medium" style={{ backgroundColor: "#f4f4f5", color: "#3f3f46" }}>
-                                {SERVICE_CATEGORIES.find(c => c.key === selectedSegmentService)?.shortLabel || "CrossWorld"}
-                              </span>
                             </div>
 
                             {/* Body */}
