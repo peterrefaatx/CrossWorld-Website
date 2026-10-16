@@ -1697,8 +1697,11 @@ export default function Submissions() {
                         /* Minimal Clean Email Preview Mockup */
                         <div className={`border rounded-xl overflow-hidden ${th.previewCardBg} p-4`}>
                           <div className={`max-w-lg mx-auto ${th.previewInnerBg} rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.05),0_10px_25px_-5px_rgba(0,0,0,0.05)] overflow-hidden text-xs`}>
+                            {/* Top Accent Line (Navy & Orange) */}
+                            <div className="h-[3px] bg-[#032C48] border-b-2 border-[#F15F22]"></div>
+
                             {/* Clean Light Brand Header - Always White Background for Logo Visibility */}
-                            <div className="!bg-white px-5 py-3.5 border-b !border-zinc-200 flex items-center justify-start rounded-t-xl" style={{ backgroundColor: "#ffffff" }}>
+                            <div className="!bg-white px-5 py-3.5 border-b !border-zinc-200 flex items-center justify-start" style={{ backgroundColor: "#ffffff" }}>
                               <div className="flex items-center gap-2">
                                 <img
                                   src="/images/email-official-logo.png"

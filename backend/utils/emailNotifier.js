@@ -495,21 +495,12 @@ export const sendCampaignEmail = async ({
 
   const senderFrom = process.env.SMTP_FROM || '"CrossWorld" <info@crossworldspain.com>';
   const replyToAddress = process.env.SMTP_REPLY_TO || 'info@crossworldspain.com';
-  const effectiveSubject = isTest ? `[TEST PREVIEW] ${cleanSubject}` : cleanSubject;
+  const effectiveSubject = cleanSubject;
 
   // Resolve official email logo asset (light mode: Navy text + Orange compass)
-  const logoPath = path.resolve(__dirname, '../../public/images/email-official-logo.png');
-  const hasLocalLogo = fs.existsSync(logoPath);
-  const logoSrc = hasLocalLogo ? 'cid:crossworld-logo' : 'https://crossworldspain.com/images/email-official-logo.png';
-  const attachments = hasLocalLogo
-    ? [
-        {
-          filename: 'crossworld-logo.png',
-          path: logoPath,
-          cid: 'crossworld-logo',
-        },
-      ]
-    : [];
+  // Use public absolute HTTPS URL so logo renders reliably across all email clients (Gmail, Apple Mail, Outlook, Resend)
+  const logoSrc = 'https://www.crossworldspain.com/images/email-official-logo.png';
+  const attachments = [];
 
   // Format message into HTML paragraphs
   const formattedHtmlContent = escapeHtml(cleanMessage)
