@@ -57,6 +57,48 @@ const getTransporter = () => {
 };
 
 /**
+ * Diagnostic helper to test SMTP connection and credentials
+ */
+export const verifySmtp = async () => {
+  const host = process.env.SMTP_HOST;
+  const user = process.env.SMTP_USER;
+  const pass = process.env.SMTP_PASS;
+
+  const config = {
+    host: host || '(missing)',
+    port: process.env.SMTP_PORT || '(missing)',
+    secure: process.env.SMTP_SECURE || '(missing)',
+    user: user ? `${user.slice(0, 4)}***` : '(missing)',
+    hasPass: !!pass,
+    from: process.env.SMTP_FROM || '(missing)',
+    recipients: process.env.NOTIFICATION_EMAILS || '(missing)'
+  };
+
+  const transporter = getTransporter();
+  if (!transporter) {
+    return {
+      status: 'unconfigured',
+      error: 'SMTP_USER or SMTP_PASS is missing in environment variables',
+      config
+    };
+  }
+
+  try {
+    await transporter.verify();
+    return { status: 'connected', message: 'SMTP connection and credentials verified successfully!', config };
+  } catch (error) {
+    return {
+      status: 'auth_error',
+      code: error.code,
+      command: error.command,
+      response: error.response,
+      message: error.message,
+      config
+    };
+  }
+};
+
+/**
  * Send email notification to admin emails when a new submission arrives
  * @param {Object} submission - The submission data object
  */

@@ -1,5 +1,6 @@
 import express from 'express';
 import { publishArticlesJson, publishTestimonialsJson, publishRssFeedsJson } from '../utils/publishStatic.js';
+import { verifySmtp } from '../utils/emailNotifier.js';
 
 const router = express.Router();
 
@@ -58,6 +59,17 @@ router.get('/trigger-uploads', async (req, res) => {
       error: error.message,
       results
     });
+  }
+});
+
+// Diagnostic endpoint to verify live SMTP settings & connection
+router.get('/email-verify', async (req, res) => {
+  try {
+    const diagnostic = await verifySmtp();
+    const statusCode = diagnostic.status === 'connected' ? 200 : (diagnostic.status === 'unconfigured' ? 400 : 502);
+    res.status(statusCode).json(diagnostic);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
   }
 });
 
