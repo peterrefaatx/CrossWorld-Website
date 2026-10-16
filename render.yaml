@@ -48,5 +48,7 @@ services:
         sync: false
       - key: SMTP_FROM
         value: '"CrossWorld" <info@crossworldspain.com>'
+      - key: RESEND_API_KEY
+        sync: false
 
 

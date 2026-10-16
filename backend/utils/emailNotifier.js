@@ -74,11 +74,24 @@ export const verifySmtp = async () => {
     recipients: process.env.NOTIFICATION_EMAILS || '(missing)'
   };
 
+  if (process.env.RESEND_API_KEY) {
+    return {
+      status: 'connected',
+      provider: 'resend',
+      message: 'Resend API key configured and ready over HTTPS (Port 443)!',
+      config: {
+        provider: 'resend (HTTPS)',
+        recipients: process.env.NOTIFICATION_EMAILS || 'peterscre4m@gmail.com',
+        apiKey: `${process.env.RESEND_API_KEY.slice(0, 7)}***`
+      }
+    };
+  }
+
   const transporter = getTransporter();
   if (!transporter) {
     return {
       status: 'unconfigured',
-      error: 'SMTP_USER or SMTP_PASS is missing in environment variables',
+      error: 'Neither RESEND_API_KEY nor SMTP credentials set in environment variables',
       config
     };
   }
@@ -112,11 +125,12 @@ export const sendSubmissionNotification = async (submission) => {
     recipients.push('info@crossworldspain.com', 'peterscre4m@gmail.com');
   }
 
+  const resendApiKey = process.env.RESEND_API_KEY;
   const transporter = getTransporter();
 
-  if (!transporter) {
+  if (!resendApiKey && !transporter) {
     console.warn(
-      '⚠️ [EmailNotifier] SMTP credentials not set (SMTP_USER & SMTP_PASS in backend/.env). Notification email skipped for submission:',
+      '⚠️ [EmailNotifier] Neither RESEND_API_KEY nor SMTP credentials set. Notification email skipped for submission:',
       submission.name || submission.id
     );
     return false;
@@ -341,23 +355,74 @@ ${questionnaireText ? '\n\n' + questionnaireText : ''}
 Admin Dashboard: ${adminUrl}
   `.trim();
 
-  const fromAddress = process.env.SMTP_FROM || `"${process.env.SMTP_FROM_NAME || 'CrossWorld'}" <${process.env.SMTP_USER || 'info@crossworldspain.com'}>`;
+  // 1. Primary on cloud platforms (Render): Resend HTTPS API (never blocked by port firewalls)
+  if (resendApiKey) {
+    const customFrom = process.env.RESEND_FROM || process.env.SMTP_FROM || '"CrossWorld" <info@crossworldspain.com>';
+    const defaultFrom = 'CrossWorld <onboarding@resend.dev>';
 
-  const mailOptions = {
-    from: fromAddress,
-    to: recipients,
-    replyTo: email && email !== 'N/A' ? email : undefined,
-    subject: `Inquiry: ${name} — ${service}`,
-    text,
-    html,
-  };
+    const sendViaResend = async (fromSender) => {
+      const res = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${resendApiKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          from: fromSender,
+          to: recipients,
+          reply_to: email && email !== 'N/A' ? email : undefined,
+          subject: `Inquiry: ${name} — ${service}`,
+          html,
+          text,
+        }),
+      });
+      return { ok: res.ok, status: res.status, data: await res.json() };
+    };
 
-  try {
-    const info = await transporter.sendMail(mailOptions);
-    console.log('✅ [EmailNotifier] Notification email sent successfully:', info.messageId, 'to:', recipients.join(', '));
-    return true;
-  } catch (error) {
-    console.error('❌ [EmailNotifier] Failed to send submission notification email:', error.message);
-    return false;
+    try {
+      let result = await sendViaResend(customFrom);
+      if (result.ok) {
+        console.log('✅ [EmailNotifier:Resend] Notification email sent successfully:', result.data.id, 'to:', recipients.join(', '));
+        return true;
+      }
+
+      // If custom domain is not yet verified in Resend, automatically fallback to onboarding@resend.dev
+      if (result.data?.message?.includes('domain') || result.data?.name === 'validation_error' || result.status === 403) {
+        console.warn('⚠️ [EmailNotifier:Resend] Custom domain not verified yet on Resend, delivering via verified onboarding sender...');
+        result = await sendViaResend(defaultFrom);
+        if (result.ok) {
+          console.log('✅ [EmailNotifier:Resend] Notification email delivered via verified onboarding sender:', result.data.id, 'to:', recipients.join(', '));
+          return true;
+        }
+      }
+
+      console.error('❌ [EmailNotifier:Resend] Failed to send via Resend API:', result.data);
+    } catch (err) {
+      console.error('❌ [EmailNotifier:Resend] Network exception calling Resend API:', err.message);
+    }
   }
+
+  // 2. Fallback to standard SMTP (Nodemailer)
+  if (transporter) {
+    const fromAddress = process.env.SMTP_FROM || `"${process.env.SMTP_FROM_NAME || 'CrossWorld'}" <${process.env.SMTP_USER || 'info@crossworldspain.com'}>`;
+
+    const mailOptions = {
+      from: fromAddress,
+      to: recipients,
+      replyTo: email && email !== 'N/A' ? email : undefined,
+      subject: `Inquiry: ${name} — ${service}`,
+      text,
+      html,
+    };
+
+    try {
+      const info = await transporter.sendMail(mailOptions);
+      console.log('✅ [EmailNotifier:SMTP] Notification email sent successfully:', info.messageId, 'to:', recipients.join(', '));
+      return true;
+    } catch (error) {
+      console.error('❌ [EmailNotifier:SMTP] Failed to send submission notification email:', error.message);
+    }
+  }
+
+  return false;
 };
