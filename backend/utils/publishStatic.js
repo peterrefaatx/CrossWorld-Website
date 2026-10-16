@@ -38,12 +38,15 @@ const truncate = (text, maxLength = 200) => {
 const translateText = async (text, { from, to }) => {
   if (!text || text.trim() === '') return text;
 
-  // 1. Primary: Google Translate GTX endpoint
+  // 1. Primary: Google Chrome Extension endpoint (most reliable, never blocks server IPs, handles HTML/entities)
   try {
-    const gtxUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${from}&tl=${to}&dt=t&q=${encodeURIComponent(text)}`;
-    const res = await fetch(gtxUrl, {
-      headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)' },
-      signal: AbortSignal.timeout(4000)
+    const url = `https://translate.googleapis.com/translate_a/single?client=dict-chrome-ex&sl=${from}&tl=${to}&dt=t&q=${encodeURIComponent(text)}`;
+    const res = await fetch(url, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
+        'Accept': '*/*',
+      },
+      signal: AbortSignal.timeout(6000),
     });
     if (res.ok) {
       const data = await res.json();
@@ -55,12 +58,13 @@ const translateText = async (text, { from, to }) => {
       }
     }
   } catch (e) {
-    // continue to reliable fallback
+    // continue to fallback
   }
 
-  // 2. High-reliability fallback: MyMemory Translation API (bypasses datacenter IP blocks)
+  // 2. Fallback: MyMemory Translation API (truncate to 450 chars to avoid query length limit)
   try {
-    const myMemoryUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${from}|${to}&de=info@crossworldspain.com`;
+    const safeText = text.length > 450 ? text.substring(0, 450) : text;
+    const myMemoryUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(safeText)}&langpair=${from}|${to}&de=info@crossworldspain.com`;
     const res = await fetch(myMemoryUrl, { signal: AbortSignal.timeout(5000) });
     if (res.ok) {
       const data = await res.json();
