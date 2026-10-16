@@ -22,6 +22,7 @@ import {
   AdminModal,
   AdminEmptyState,
 } from "@/components/admin";
+import { useAdminTheme } from "@/lib/AdminThemeContext";
 
 const emptyForm = {
   name: "",
@@ -33,7 +34,7 @@ const emptyForm = {
   published: true,
 };
 
-function StarRating({ value, onChange }) {
+function StarRating({ value, onChange, isDark = false }) {
   const [hovered, setHovered] = useState(0);
   return (
     <div className="flex items-center gap-1">
@@ -49,7 +50,7 @@ function StarRating({ value, onChange }) {
           <Star
             className="w-4 h-4 transition-colors"
             fill={(hovered || value) >= n ? "#F59E0B" : "transparent"}
-            stroke={(hovered || value) >= n ? "#F59E0B" : "#CBD5E1"}
+            stroke={(hovered || value) >= n ? "#F59E0B" : isDark ? "#52525B" : "#CBD5E1"}
           />
         </button>
       ))}
@@ -59,6 +60,24 @@ function StarRating({ value, onChange }) {
 
 export default function Testimonials() {
   const { t } = useTranslation();
+  const { adminTheme, isDark } = useAdminTheme();
+
+  const themeTabs = {
+    zinc: {
+      track: "bg-zinc-100/90 border-zinc-200/80",
+      active: "bg-white text-zinc-900 shadow-[0_1px_2px_rgba(24,24,27,0.06)] font-semibold",
+      inactive: "text-zinc-600 hover:text-zinc-900",
+      badge: "bg-zinc-100 text-zinc-700 border-zinc-200/60",
+    },
+    dark: {
+      track: "bg-zinc-900 border-zinc-800",
+      active: "bg-zinc-800 text-zinc-100 shadow-[0_1px_2px_rgba(0,0,0,0.5)] border border-zinc-700/60 font-semibold",
+      inactive: "text-zinc-400 hover:text-zinc-200",
+      badge: "bg-zinc-800 text-zinc-300 border-zinc-700/60",
+    },
+  };
+  const th = themeTabs[adminTheme] || themeTabs.zinc;
+
   const [list, setList] = useState([]);
   const [loading, setLoading] = useState(true);
   const [form, setForm] = useState(emptyForm);
@@ -101,6 +120,40 @@ export default function Testimonials() {
     setForm(emptyForm);
     setIsModalOpen(true);
   };
+
+  // Keyboard Shortcuts for Testimonials (N to open new modal, R to reload)
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (isModalOpen) return; // Escape is handled inside AdminModal
+
+      const isInput =
+        e.target &&
+        (e.target.matches?.("input, textarea, select") ||
+          e.target.isContentEditable ||
+          e.target.getAttribute?.("role") === "textbox");
+
+      if (isInput) return;
+      if (e.ctrlKey || e.altKey || e.metaKey) return;
+
+      // 'n' or 'N': Open new testimonial modal
+      if (e.key === "n" || e.key === "N") {
+        e.preventDefault();
+        openNewModal();
+        return;
+      }
+
+      // 'r' or 'R': Reload testimonials
+      if (e.key === "r" || e.key === "R") {
+        e.preventDefault();
+        toast.info("Reloading testimonials...");
+        load();
+        return;
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isModalOpen]);
 
   const edit = (testimonial) => {
     setEditId(testimonial.id);
@@ -232,8 +285,8 @@ export default function Testimonials() {
         }
       />
 
-      {/* ── Filter Tabs ── */}
-      <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-md self-start">
+      {/* ── Filter Tabs - Theme Aware Segmented Control ── */}
+      <div className={`flex items-center p-1 rounded-xl border ${th.track} self-start`}>
         {[
           { id: "approved", label: "Approved Reviews", count: approvedList.length },
           {
@@ -247,18 +300,18 @@ export default function Testimonials() {
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
-            className={`px-3 py-1 text-xs font-medium rounded transition-colors cursor-pointer flex items-center gap-1.5 ${
-              activeTab === tab.id
-                ? "bg-white text-slate-900 shadow-2xs font-semibold"
-                : "text-slate-600 hover:text-slate-900"
+            className={`px-3 py-1.5 text-xs rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${
+              activeTab === tab.id ? th.active : th.inactive
             }`}
           >
             <span>{tab.label}</span>
             <span
-              className={`text-[10px] px-1.5 py-0.2 rounded-full font-semibold ${
+              className={`text-[10px] px-1.5 py-0.2 rounded font-mono font-medium border ${
                 tab.urgent
-                  ? "bg-amber-100 text-amber-800"
-                  : "bg-slate-200/60 text-slate-600"
+                  ? isDark
+                    ? "bg-amber-950/60 text-amber-300 border-amber-800/80"
+                    : "bg-amber-50 text-amber-700 border-amber-200"
+                  : th.badge
               }`}
             >
               {tab.count}
@@ -278,7 +331,9 @@ export default function Testimonials() {
             return (
               <AdminCard
                 key={item.id}
-                className="flex flex-col justify-between hover:border-slate-300 transition-colors"
+                className={`flex flex-col justify-between transition-colors ${
+                  isDark ? "hover:border-zinc-700" : "hover:border-zinc-300"
+                }`}
               >
                 <div className="p-5 space-y-3">
                   {/* Author Header */}
@@ -289,18 +344,28 @@ export default function Testimonials() {
                           src={photoUrl}
                           alt={item.name}
                           onClick={() => setSelectedPhoto(photoUrl)}
-                          className="w-10 h-10 rounded-full object-cover border border-slate-200 shrink-0 cursor-pointer hover:opacity-90 transition-opacity"
+                          className={`w-10 h-10 rounded-full object-cover border shrink-0 cursor-pointer hover:opacity-90 transition-opacity ${
+                            isDark ? "border-zinc-800" : "border-zinc-200"
+                          }`}
                         />
                       ) : (
-                        <div className="w-10 h-10 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 font-semibold text-xs shrink-0 uppercase">
+                        <div className={`w-10 h-10 rounded-full border flex items-center justify-center font-semibold text-xs shrink-0 uppercase ${
+                          isDark
+                            ? "bg-zinc-800 border-zinc-700 text-zinc-200"
+                            : "bg-zinc-100 border-zinc-200 text-zinc-700"
+                        }`}>
                           {String(item.name || "C").slice(0, 1)}
                         </div>
                       )}
                       <div className="min-w-0">
-                        <div className="font-semibold text-xs text-slate-900 truncate">
+                        <div className={`font-semibold text-xs truncate ${
+                          isDark ? "text-zinc-100" : "text-zinc-900"
+                        }`}>
                           {item.name}
                         </div>
-                        <div className="text-[11px] text-slate-400 truncate">
+                        <div className={`text-[11px] truncate ${
+                          isDark ? "text-zinc-400" : "text-zinc-400"
+                        }`}>
                           {item.role || item.country || "Verified Client"}
                         </div>
                       </div>
@@ -310,17 +375,23 @@ export default function Testimonials() {
                   </div>
 
                   {/* Rating */}
-                  <StarRating value={item.rating || 5} />
+                  <StarRating value={item.rating || 5} isDark={isDark} />
 
                   {/* Review Text */}
-                  <p className="text-xs text-slate-600 leading-relaxed line-clamp-4">
+                  <p className={`text-xs leading-relaxed line-clamp-4 ${
+                    isDark ? "text-zinc-300" : "text-zinc-600"
+                  }`}>
                     “{item.text}”
                   </p>
                 </div>
 
                 {/* Card Action Footer */}
-                <div className="px-5 py-2.5 bg-slate-50/70 border-t border-slate-100 flex items-center justify-between text-xs">
-                  <span className="text-[11px] text-slate-400">
+                <div className={`px-5 py-2.5 border-t flex items-center justify-between text-xs ${
+                  isDark
+                    ? "bg-zinc-900/60 border-zinc-800"
+                    : "bg-zinc-50/70 border-zinc-100"
+                }`}>
+                  <span className={`text-[11px] ${isDark ? "text-zinc-500" : "text-zinc-400"}`}>
                     {item.country || "Spain"}
                   </span>
 
@@ -329,7 +400,7 @@ export default function Testimonials() {
                     {item.status !== "approved" && (
                       <button
                         onClick={() => approve(item.id)}
-                        className="p-1.5 rounded text-emerald-600 hover:bg-emerald-50 transition-colors"
+                        className="p-1.5 rounded text-emerald-500 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition-colors"
                         title="Approve review"
                       >
                         <Check className="w-3.5 h-3.5" />
@@ -340,7 +411,7 @@ export default function Testimonials() {
                     {item.status !== "rejected" && (
                       <button
                         onClick={() => reject(item.id)}
-                        className="p-1.5 rounded text-amber-600 hover:bg-amber-50 transition-colors"
+                        className="p-1.5 rounded text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-950/40 transition-colors"
                         title="Reject review"
                       >
                         <X className="w-3.5 h-3.5" />
@@ -349,7 +420,11 @@ export default function Testimonials() {
 
                     <button
                       onClick={() => edit(item)}
-                      className="p-1.5 rounded text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+                      className={`p-1.5 rounded transition-colors ${
+                        isDark
+                          ? "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800"
+                          : "text-zinc-400 hover:text-zinc-700 hover:bg-zinc-100"
+                      }`}
                       title="Edit review"
                     >
                       <Pencil className="w-3.5 h-3.5" />
@@ -357,7 +432,11 @@ export default function Testimonials() {
 
                     <button
                       onClick={() => del(item.id)}
-                      className="p-1.5 rounded text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                      className={`p-1.5 rounded transition-colors ${
+                        isDark
+                          ? "text-zinc-400 hover:text-rose-400 hover:bg-rose-950/40"
+                          : "text-zinc-400 hover:text-rose-600 hover:bg-rose-50"
+                      }`}
                       title="Delete review"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -446,13 +525,14 @@ export default function Testimonials() {
             />
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium text-slate-700">
+              <label className={`block text-xs font-medium ${isDark ? "text-zinc-300" : "text-zinc-700"}`}>
                 Rating
               </label>
               <div className="h-9 flex items-center">
                 <StarRating
                   value={form.rating}
                   onChange={(r) => setForm({ ...form, rating: r })}
+                  isDark={isDark}
                 />
               </div>
             </div>
@@ -469,7 +549,7 @@ export default function Testimonials() {
 
           {/* Photo Upload */}
           <div className="space-y-2">
-            <label className="block text-xs font-medium text-slate-700">
+            <label className={`block text-xs font-medium ${isDark ? "text-zinc-300" : "text-zinc-700"}`}>
               Client Photo
             </label>
             <div className="flex items-center gap-3">
@@ -477,17 +557,27 @@ export default function Testimonials() {
                 <img
                   src={getPhotoUrl(form.photo)}
                   alt="Preview"
-                  className="w-12 h-12 rounded-full object-cover border border-slate-200 shrink-0"
+                  className={`w-12 h-12 rounded-full object-cover border shrink-0 ${
+                    isDark ? "border-zinc-800" : "border-zinc-200"
+                  }`}
                 />
               ) : (
-                <div className="w-12 h-12 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-400 shrink-0">
+                <div className={`w-12 h-12 rounded-full border flex items-center justify-center shrink-0 ${
+                  isDark
+                    ? "bg-zinc-800 border-zinc-700 text-zinc-500"
+                    : "bg-zinc-100 border-zinc-200 text-zinc-400"
+                }`}>
                   <User className="w-5 h-5" />
                 </div>
               )}
 
               <div className="flex-1 space-y-1.5">
-                <label className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-md border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 cursor-pointer shadow-2xs">
-                  <Upload className="w-3.5 h-3.5 text-slate-400" />
+                <label className={`inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-md border cursor-pointer shadow-2xs transition-colors ${
+                  isDark
+                    ? "border-zinc-700 bg-zinc-800 hover:bg-zinc-700 text-zinc-200"
+                    : "border-zinc-200 bg-white hover:bg-zinc-50 text-zinc-700"
+                }`}>
+                  <Upload className="w-3.5 h-3.5 opacity-70" />
                   <span>{uploading ? "Uploading..." : "Upload Photo"}</span>
                   <input
                     type="file"
@@ -496,7 +586,7 @@ export default function Testimonials() {
                     className="hidden"
                   />
                 </label>
-                <div className="text-[11px] text-slate-400">
+                <div className={`text-[11px] ${isDark ? "text-zinc-500" : "text-zinc-400"}`}>
                   Square avatar recommended (JPG, PNG up to 5MB)
                 </div>
               </div>
@@ -517,7 +607,9 @@ export default function Testimonials() {
             <img
               src={selectedPhoto}
               alt="Client"
-              className="max-h-[60vh] w-auto rounded-lg object-contain border border-slate-200"
+              className={`max-h-[60vh] w-auto rounded-lg object-contain border ${
+                isDark ? "border-zinc-800" : "border-zinc-200"
+              }`}
             />
           </div>
         </AdminModal>

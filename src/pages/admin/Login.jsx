@@ -36,7 +36,7 @@ export default function Login() {
 
   return (
     <div
-      className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col justify-center items-center p-4 sm:p-6 admin-scope font-roboto-admin selection:bg-slate-200"
+      className="min-h-screen bg-[#F9F9FA] text-zinc-900 flex flex-col justify-center items-center p-4 sm:p-6 admin-scope font-roboto-admin selection:bg-zinc-200"
       dir="ltr"
     >
       <SEO fallbackTitle="CrossWorld | Admin Panel" noindex={true} />
@@ -49,17 +49,17 @@ export default function Login() {
             className="h-8 w-auto object-contain"
           />
           <div>
-            <h1 className="text-lg font-semibold text-slate-900 tracking-tight">
+            <h1 className="text-lg font-semibold text-zinc-900 tracking-tight">
               Admin Platform
             </h1>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-zinc-500 mt-0.5">
               Sign in with your authorized credentials
             </p>
           </div>
         </div>
 
         {/* Authentication Card */}
-        <div className="bg-white border border-slate-200 rounded-lg p-6 sm:p-7 shadow-xs">
+        <div className="bg-white border border-zinc-200/90 rounded-2xl p-6 sm:p-7 shadow-[0_1px_3px_rgba(24,24,27,0.04),0_0_0_1px_rgba(24,24,27,0.02)]">
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Error Callout */}
             {error && (
@@ -112,7 +112,7 @@ export default function Login() {
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="w-3.5 h-3.5 rounded border-slate-300 text-[#032C48] focus:ring-slate-400 cursor-pointer"
+                  className="w-3.5 h-3.5 rounded border-slate-300 text-slate-900 focus:ring-slate-400 cursor-pointer"
                 />
                 <span>Remember this device</span>
               </label>
@@ -146,9 +146,9 @@ export default function Login() {
         </div>
 
         {/* Security Badge Footer */}
-        <div className="flex items-center justify-center gap-1.5 text-[11px] text-slate-400">
-          <ShieldCheck className="w-3.5 h-3.5 text-slate-400" />
-          <span>CrossWorld Spain Internal Administration</span>
+        <div className="flex items-center justify-center gap-1.5 text-[11px] text-zinc-400">
+          <ShieldCheck className="w-3.5 h-3.5 text-zinc-400" />
+          <span>CrossWorld Internal Administration</span>
         </div>
       </div>
     </div>

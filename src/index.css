@@ -8,11 +8,11 @@
   }
 
   .font-roboto-admin {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    font-family: 'Inter', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
   }
 
   .admin-scope {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    font-family: 'Inter', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
     -webkit-font-smoothing: antialiased;
   }
@@ -21,14 +21,16 @@
   .admin-scope h2,
   .admin-scope h3,
   .admin-scope h4 {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    font-family: 'Inter', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
     letter-spacing: -0.02em;
   }
 
   .admin-scope [dir="rtl"],
   .admin-scope :lang(ar),
-  .admin-scope .font-arabic {
-    font-family: 'Baloo Bhaijaan 2', 'Cairo', 'Mada', sans-serif !important;
+  .admin-scope .font-arabic,
+  .admin-scope [dir="rtl"] *,
+  .admin-scope :lang(ar) * {
+    font-family: 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
   }
 
   body,
@@ -176,55 +178,113 @@ body {
     --sidebar-accent-foreground: 204 92% 15%;
     --sidebar-border: 210 32% 84%;
     --sidebar-ring: 28 90% 55%;
+    color-scheme: light;
   }
 
-  .dark {
-    /* ─── Dark Mode ─────────────────────────────────────── */
-    --background: 204 92% 6%;
-    /* --navy-900 #01111d           */
+  .admin-scope.dark,
+  .admin-scope .dark {
+    color-scheme: dark;
+    /* ─── Matte Black Dark Mode (Zero Navy Blue) ────────── */
+    --background: 240 10% 3.9%;
+    /* #09090b matte black          */
     --foreground: 0 0% 98%;
 
-    --card: 204 92% 10%;
-    /* --navy-800 #021d30           */
+    --card: 240 5.9% 7%;
+    /* #121214 surface              */
     --card-foreground: 0 0% 98%;
 
-    --popover: 204 92% 8%;
+    --popover: 240 10% 3.9%;
     --popover-foreground: 0 0% 98%;
 
-    --primary: 28 90% 55%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 240 5.9% 10%;
 
-    --secondary: 204 30% 20%;
+    --secondary: 240 3.7% 15.9%;
     --secondary-foreground: 0 0% 98%;
 
-    --muted: 204 30% 18%;
-    --muted-foreground: 210 20% 72%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
 
-    --accent: 28 90% 55%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
 
-    --destructive: 0 84% 60%;
+    --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 204 30% 18%;
-    /* subtle dark border           */
-    --input: 204 30% 18%;
-    --ring: 28 90% 55%;
+    --border: 240 3.7% 15.9%;
+    /* #27272a neutral zinc border */
+    --input: 240 3.7% 15.9%;
+    /* #27272a neutral zinc input  */
+    --ring: 240 4.9% 83.9%;
 
-    --chart-1: 28 90% 55%;
-    --chart-2: 204 92% 30%;
-    --chart-3: 173 58% 49%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 197 37% 44%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
 
-    --sidebar-background: 204 92% 8%;
+    --sidebar-background: 240 10% 3.9%;
     --sidebar-foreground: 0 0% 95%;
-    --sidebar-primary: 28 90% 55%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 204 92% 12%;
+    --sidebar-primary: 0 0% 98%;
+    --sidebar-primary-foreground: 240 5.9% 10%;
+    --sidebar-accent: 240 5.9% 10%;
     --sidebar-accent-foreground: 0 0% 95%;
-    --sidebar-border: 204 30% 18%;
-    --sidebar-ring: 28 90% 55%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 240 4.9% 83.9%;
+  }
+}
+
+@layer utilities {
+  .admin-scope input,
+  .admin-scope textarea,
+  .admin-scope select {
+    outline: none !important;
+  }
+
+  .admin-scope input:focus,
+  .admin-scope textarea:focus,
+  .admin-scope select:focus {
+    outline: none !important;
+  }
+
+  .dark .admin-scope input,
+  .dark .admin-scope textarea,
+  .dark .admin-scope select,
+  .admin-scope.dark input,
+  .admin-scope.dark textarea,
+  .admin-scope.dark select {
+    background-color: #18181b !important;
+    border-color: #27272a !important;
+    color: #f4f4f5 !important;
+  }
+
+  .dark .admin-scope input::placeholder,
+  .dark .admin-scope textarea::placeholder,
+  .admin-scope.dark input::placeholder,
+  .admin-scope.dark textarea::placeholder {
+    color: #71717a !important;
+  }
+
+  .dark .admin-scope input:focus,
+  .dark .admin-scope textarea:focus,
+  .dark .admin-scope select:focus,
+  .admin-scope.dark input:focus,
+  .admin-scope.dark textarea:focus,
+  .admin-scope.dark select:focus {
+    border-color: #52525b !important;
+    box-shadow: 0 0 0 1px rgba(161, 161, 170, 0.25) !important;
+  }
+
+  .dark input:-webkit-autofill,
+  .dark textarea:-webkit-autofill,
+  .dark select:-webkit-autofill,
+  .admin-scope.dark input:-webkit-autofill,
+  .admin-scope.dark textarea:-webkit-autofill,
+  .admin-scope.dark select:-webkit-autofill {
+    -webkit-text-fill-color: #f4f4f5 !important;
+    -webkit-box-shadow: 0 0 0px 1000px #18181b inset !important;
+    box-shadow: 0 0 0px 1000px #18181b inset !important;
+    transition: background-color 5000s ease-in-out 0s;
   }
 }
 

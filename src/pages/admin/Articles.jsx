@@ -25,9 +25,28 @@ import {
   AdminTableSkeleton,
   AdminEmptyState,
 } from "@/components/admin";
+import { useAdminTheme } from "@/lib/AdminThemeContext";
 
 export default function Articles() {
   const { t } = useTranslation();
+  const { adminTheme, isDark } = useAdminTheme();
+
+  const themeTabs = {
+    zinc: {
+      track: "bg-zinc-100/90 border-zinc-200/80",
+      active: "bg-white text-zinc-900 shadow-[0_1px_2px_rgba(24,24,27,0.06)] font-semibold",
+      inactive: "text-zinc-600 hover:text-zinc-900",
+      badge: "bg-zinc-100 text-zinc-700 border-zinc-200/60",
+    },
+    dark: {
+      track: "bg-zinc-900 border-zinc-800",
+      active: "bg-zinc-800 text-zinc-100 shadow-[0_1px_2px_rgba(0,0,0,0.5)] border border-zinc-700/60 font-semibold",
+      inactive: "text-zinc-400 hover:text-zinc-200",
+      badge: "bg-zinc-800 text-zinc-300 border-zinc-700/60",
+    },
+  };
+  const th = themeTabs[adminTheme] || themeTabs.zinc;
+
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
   const [view, setView] = useState("list");
@@ -63,6 +82,51 @@ export default function Articles() {
     setForm({ title: "", content: "", image: "", published: true });
     setView("form");
   };
+
+  // Keyboard Shortcuts for Articles (Esc to return to list, N for new article, R to reload)
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      // Escape returns to list if in form view
+      if (e.key === "Escape") {
+        if (view === "form") {
+          e.preventDefault();
+          setView("list");
+          setEditing(null);
+          return;
+        }
+        return;
+      }
+
+      const isInput =
+        e.target &&
+        (e.target.matches?.("input, textarea, select") ||
+          e.target.isContentEditable ||
+          e.target.getAttribute?.("role") === "textbox");
+
+      if (isInput) return;
+      if (e.ctrlKey || e.altKey || e.metaKey) return;
+
+      // 'n' or 'N': Open new article
+      if (e.key === "n" || e.key === "N") {
+        if (view === "list") {
+          e.preventDefault();
+          openNew();
+        }
+        return;
+      }
+
+      // 'r' or 'R': Reload articles
+      if (e.key === "r" || e.key === "R") {
+        e.preventDefault();
+        toast.info("Reloading articles...");
+        load();
+        return;
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [view]);
 
   const openEdit = (a) => {
     setEditing(a);
@@ -175,12 +239,16 @@ export default function Articles() {
     return (
       <div className="space-y-6">
         {/* Navigation Toolbar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-200">
+        <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b ${
+          isDark ? "border-zinc-800" : "border-zinc-200"
+        }`}>
           <button
             onClick={() => setView("list")}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 transition-colors self-start cursor-pointer"
+            className={`inline-flex items-center gap-1.5 text-xs font-medium transition-colors self-start cursor-pointer ${
+              isDark ? "text-zinc-400 hover:text-zinc-100" : "text-zinc-600 hover:text-zinc-900"
+            }`}
           >
-            <ChevronLeft className="w-4 h-4 text-slate-400" />
+            <ChevronLeft className="w-4 h-4 opacity-70" />
             <span>Back to Articles</span>
           </button>
 
@@ -241,10 +309,10 @@ export default function Articles() {
               <AdminCardHeader title="Publication Status" />
               <AdminCardContent className="space-y-3">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-slate-600">Current Status</span>
+                  <span className={isDark ? "text-zinc-400" : "text-zinc-600"}>Current Status</span>
                   <AdminBadge status={form.published ? "published" : "draft"} />
                 </div>
-                <p className="text-[11px] text-slate-400">
+                <p className={`text-[11px] ${isDark ? "text-zinc-500" : "text-zinc-400"}`}>
                   Articles published will be immediately visible on the public website news section.
                 </p>
               </AdminCardContent>
@@ -256,22 +324,28 @@ export default function Articles() {
               <AdminCardContent className="space-y-3">
                 <label
                   htmlFor="image-upload"
-                  className="flex flex-col items-center justify-center gap-2 w-full py-6 rounded-md cursor-pointer transition-colors border border-dashed border-slate-300 hover:border-slate-400 bg-slate-50/50 hover:bg-slate-50"
+                  className={`flex flex-col items-center justify-center gap-2 w-full py-6 rounded-md cursor-pointer transition-colors border border-dashed ${
+                    isDark
+                      ? "border-zinc-700 hover:border-zinc-600 bg-zinc-900/60 hover:bg-zinc-900"
+                      : "border-zinc-300 hover:border-zinc-400 bg-zinc-50/50 hover:bg-zinc-50"
+                  }`}
                 >
                   {uploading ? (
                     <div className="flex flex-col items-center gap-2">
-                      <div className="w-5 h-5 rounded-full border-2 border-slate-300 border-t-[#032C48] animate-spin" />
-                      <span className="text-xs text-slate-500 font-medium">
+                      <div className={`w-5 h-5 rounded-full border-2 animate-spin ${
+                        isDark ? "border-zinc-700 border-t-zinc-200" : "border-zinc-300 border-t-zinc-900"
+                      }`} />
+                      <span className={`text-xs font-medium ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
                         Uploading to CDN...
                       </span>
                     </div>
                   ) : (
                     <>
-                      <ImageIcon className="w-5 h-5 text-slate-400" />
-                      <span className="text-xs text-slate-600 font-medium">
+                      <ImageIcon className={`w-5 h-5 ${isDark ? "text-zinc-500" : "text-zinc-400"}`} />
+                      <span className={`text-xs font-medium ${isDark ? "text-zinc-300" : "text-zinc-600"}`}>
                         Click to upload image
                       </span>
-                      <span className="text-[10px] text-slate-400">
+                      <span className={`text-[10px] ${isDark ? "text-zinc-500" : "text-zinc-400"}`}>
                         PNG, JPG or WebP up to 5MB
                       </span>
                     </>
@@ -285,7 +359,7 @@ export default function Articles() {
                   />
                 </label>
 
-                <div className="text-center text-[11px] text-slate-400">
+                <div className={`text-center text-[11px] ${isDark ? "text-zinc-500" : "text-zinc-400"}`}>
                   or enter direct image URL
                 </div>
 
@@ -296,7 +370,9 @@ export default function Articles() {
                 />
 
                 {form.image && (
-                  <div className="relative rounded-md overflow-hidden border border-slate-200 aspect-video bg-slate-100">
+                  <div className={`relative rounded-md overflow-hidden border aspect-video ${
+                    isDark ? "border-zinc-800 bg-zinc-900" : "border-zinc-200 bg-zinc-100"
+                  }`}>
                     <img
                       src={form.image}
                       alt="Cover preview"
@@ -340,8 +416,8 @@ export default function Articles() {
 
       {/* ── Filter & Search Toolbar ── */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        {/* Filter Tabs */}
-        <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-md self-start">
+        {/* Filter Tabs - Theme Aware Segmented Control */}
+        <div className={`flex items-center p-1 rounded-xl border ${th.track} self-start`}>
           {[
             { id: "all", label: "All Articles", count: articles.length },
             {
@@ -358,15 +434,15 @@ export default function Articles() {
             <button
               key={tab.id}
               onClick={() => setFilterTab(tab.id)}
-              className={`px-3 py-1 text-xs font-medium rounded transition-colors cursor-pointer ${
-                filterTab === tab.id
-                  ? "bg-white text-slate-900 shadow-2xs font-semibold"
-                  : "text-slate-600 hover:text-slate-900"
+              className={`px-3 py-1.5 text-xs rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${
+                filterTab === tab.id ? th.active : th.inactive
               }`}
             >
               <span>{tab.label}</span>
-              <span className="ml-1.5 text-[10px] text-slate-400">
-                ({tab.count})
+              <span
+                className={`text-[10px] px-1.5 py-0.2 rounded font-mono font-medium border ${th.badge}`}
+              >
+                {tab.count}
               </span>
             </button>
           ))}
@@ -376,7 +452,8 @@ export default function Articles() {
         <div className="w-full sm:w-64">
           <AdminInput
             icon={Search}
-            placeholder="Search articles..."
+            data-shortcut="search"
+            placeholder="Search articles... (/)"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
           />
@@ -391,18 +468,24 @@ export default function Articles() {
           ) : filteredArticles.length > 0 ? (
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-100 bg-slate-50/60 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                <tr className={`border-b text-[11px] font-semibold uppercase tracking-wider ${
+                  isDark
+                    ? "border-zinc-800 bg-zinc-900/60 text-zinc-400"
+                    : "border-zinc-100 bg-zinc-50/60 text-zinc-400"
+                }`}>
                   <th className="py-2.5 px-5">Article</th>
                   <th className="py-2.5 px-4 hidden md:table-cell">Date</th>
                   <th className="py-2.5 px-4 text-center">Status</th>
                   <th className="py-2.5 px-5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-xs">
+              <tbody className={`divide-y text-xs ${isDark ? "divide-zinc-800" : "divide-zinc-100"}`}>
                 {filteredArticles.map((a) => (
                   <tr
                     key={a.id}
-                    className="hover:bg-slate-50/70 transition-colors group"
+                    className={`transition-colors group ${
+                      isDark ? "hover:bg-zinc-800/40" : "hover:bg-zinc-50/70"
+                    }`}
                   >
                     {/* Article Thumbnail + Title */}
                     <td className="py-3 px-5">
@@ -411,22 +494,32 @@ export default function Articles() {
                           <img
                             src={a.image}
                             alt=""
-                            className="w-12 h-9 rounded object-cover border border-slate-200 shrink-0 bg-slate-100"
+                            className={`w-12 h-9 rounded object-cover border shrink-0 ${
+                              isDark ? "border-zinc-800 bg-zinc-900" : "border-zinc-200 bg-zinc-100"
+                            }`}
                             onError={(e) => {
                               e.currentTarget.style.display = "none";
                             }}
                           />
                         ) : (
-                          <div className="w-12 h-9 rounded flex items-center justify-center bg-slate-100 border border-slate-200 shrink-0 text-slate-400">
+                          <div className={`w-12 h-9 rounded flex items-center justify-center border shrink-0 ${
+                            isDark
+                              ? "bg-zinc-800/90 border-zinc-700/80 text-zinc-500"
+                              : "bg-zinc-100 border-zinc-200 text-zinc-400"
+                          }`}>
                             <Newspaper className="w-4 h-4" />
                           </div>
                         )}
                         <div className="min-w-0 flex-1">
-                          <div className="font-semibold text-slate-900 group-hover:text-[#032C48] transition-colors truncate max-w-md">
+                          <div className={`font-semibold transition-colors truncate max-w-md ${
+                            isDark ? "text-zinc-100" : "text-zinc-900"
+                          }`}>
                             {a.title}
                           </div>
                           {a.content && (
-                            <div className="text-[11px] text-slate-400 truncate max-w-sm mt-0.5">
+                            <div className={`text-[11px] truncate max-w-sm mt-0.5 ${
+                              isDark ? "text-zinc-400" : "text-zinc-500"
+                            }`}>
                               {a.content.slice(0, 100)}
                             </div>
                           )}
@@ -435,7 +528,9 @@ export default function Articles() {
                     </td>
 
                     {/* Date */}
-                    <td className="py-3 px-4 hidden md:table-cell text-slate-500 tabular-nums">
+                    <td className={`py-3 px-4 hidden md:table-cell tabular-nums ${
+                      isDark ? "text-zinc-400" : "text-zinc-500"
+                    }`}>
                       {new Date(a.created_at || a.createdAt || Date.now()).toLocaleDateString("en-GB", {
                         day: "numeric",
                         month: "short",
@@ -453,7 +548,11 @@ export default function Articles() {
                       <div className="flex items-center justify-end gap-1">
                         <button
                           onClick={() => toggle(a)}
-                          className="p-1.5 rounded text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+                          className={`p-1.5 rounded transition-colors ${
+                            isDark
+                              ? "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800"
+                              : "text-zinc-400 hover:text-zinc-700 hover:bg-zinc-100"
+                          }`}
                           title={a.published ? "Unpublish to draft" : "Publish article"}
                         >
                           {a.published ? (
@@ -465,7 +564,11 @@ export default function Articles() {
 
                         <button
                           onClick={() => openEdit(a)}
-                          className="p-1.5 rounded text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+                          className={`p-1.5 rounded transition-colors ${
+                            isDark
+                              ? "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800"
+                              : "text-zinc-400 hover:text-zinc-700 hover:bg-zinc-100"
+                          }`}
                           title="Edit article"
                         >
                           <Pencil className="w-3.5 h-3.5" />
@@ -473,7 +576,11 @@ export default function Articles() {
 
                         <button
                           onClick={() => del(a.id)}
-                          className="p-1.5 rounded text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                          className={`p-1.5 rounded transition-colors ${
+                            isDark
+                              ? "text-zinc-400 hover:text-rose-400 hover:bg-rose-950/40"
+                              : "text-zinc-400 hover:text-rose-600 hover:bg-rose-50"
+                          }`}
                           title="Delete article"
                         >
                           <Trash2 className="w-3.5 h-3.5" />

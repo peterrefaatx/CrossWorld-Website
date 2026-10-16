@@ -97,14 +97,14 @@ export default function LuxuryInvoiceSheet({ invoice, printRef }) {
             />
             <div>
               <p className="text-xs font-semibold text-slate-700 leading-tight">
-                CrossWorld Legal & Travel Solutions
+                CrossWorld Travel Solutions
               </p>
               <div className="text-[10px] text-slate-500 mt-1 space-y-0.5 leading-snug">
                 <p>
                   <span className="font-semibold text-slate-700">C.R. NO. {commercialRegistry}</span>
                 </p>
                 <p>+34 624 783 598</p>
-                <p>info@crossworldspain.com</p>
+                <p>info@crossworld.com</p>
               </div>
             </div>
           </div>
@@ -311,7 +311,7 @@ export default function LuxuryInvoiceSheet({ invoice, printRef }) {
       <footer className="relative z-10 pt-6 border-t border-slate-100 mt-auto w-full text-center">
         <div className="flex flex-col items-center justify-center text-xs space-y-1 w-full text-center mx-auto">
           <p className="font-semibold text-slate-700 text-center w-full">
-            CrossWorld Legal & Travel Solutions
+            CrossWorld Travel Solutions
           </p>
           <p className="text-[10px] text-slate-400 text-center w-full">
             Limited Liability Company • C.R. NO. {commercialRegistry}

@@ -23,7 +23,11 @@ import {
   AdminButton,
   AdminTableSkeleton,
   AdminEmptyState,
+  AdminDropdown,
 } from "@/components/admin";
+import { SUBMISSION_STATUS_OPTIONS } from "./Submissions";
+import toast from "react-hot-toast";
+import { useAdminTheme } from "@/lib/AdminThemeContext";
 
 export function formatDateTime(rawDate, lang = "en") {
   if (!rawDate) return "";
@@ -50,6 +54,47 @@ export default function Dashboard() {
   const { user } = useAuth();
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
+  const { adminTheme } = useAdminTheme();
+
+  const themeDashboard = {
+    zinc: {
+      tableHead: "border-b border-zinc-100 bg-zinc-50/70 text-zinc-400",
+      tableDivide: "divide-zinc-100",
+      tableRow: "hover:bg-zinc-50/80",
+      clientName: "text-zinc-900",
+      clientEmail: "text-zinc-500",
+      clientAvatar: "bg-zinc-100 text-zinc-700 border-zinc-200/80",
+      serviceText: "text-zinc-900",
+      timeText: "text-zinc-400",
+      actionText: "text-zinc-500 hover:text-zinc-900 group-hover:text-zinc-900",
+      shortcutCard: "hover:bg-zinc-50 hover:border-zinc-200 border-transparent",
+      shortcutIconBox: "bg-zinc-100 text-zinc-700 group-hover:text-zinc-900",
+      shortcutTitle: "text-zinc-900",
+      shortcutSub: "text-zinc-400",
+      systemBorder: "border-zinc-100",
+      systemLabel: "text-zinc-500",
+      systemValue: "text-zinc-900",
+    },
+    dark: {
+      tableHead: "border-b border-zinc-800 bg-zinc-900/90 text-zinc-400",
+      tableDivide: "divide-zinc-800/80",
+      tableRow: "hover:bg-zinc-900/60",
+      clientName: "text-zinc-100",
+      clientEmail: "text-zinc-400",
+      clientAvatar: "bg-zinc-800 text-zinc-200 border-zinc-700",
+      serviceText: "text-zinc-100",
+      timeText: "text-zinc-500",
+      actionText: "text-zinc-400 hover:text-zinc-100 group-hover:text-zinc-100",
+      shortcutCard: "hover:bg-zinc-900/70 hover:border-zinc-800 border-transparent",
+      shortcutIconBox: "bg-zinc-800/90 text-zinc-300 group-hover:text-zinc-100",
+      shortcutTitle: "text-zinc-100",
+      shortcutSub: "text-zinc-500",
+      systemBorder: "border-zinc-800",
+      systemLabel: "text-zinc-400",
+      systemValue: "text-zinc-100",
+    },
+  };
+  const th = themeDashboard[adminTheme] || themeDashboard.zinc;
 
   const [stats, setStats] = useState({
     submissions: 0,
@@ -60,37 +105,74 @@ export default function Dashboard() {
   const [recentSubs, setRecentSubs] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  const loadData = async (showToast = false) => {
+    try {
+      if (showToast) toast.loading("Refreshing dashboard...", { id: "dash-refresh" });
+      const [subs, tests, arts] = await Promise.all([
+        api.submissions.getAll({ skipCache: showToast }),
+        api.testimonials.getAllAdmin(),
+        api.articles.getAllAdmin(),
+      ]);
+
+      const validSubs = Array.isArray(subs) ? subs : [];
+      const validTests = Array.isArray(tests) ? tests : [];
+      const validArts = Array.isArray(arts) ? arts : [];
+
+      setStats({
+        submissions: validSubs.length,
+        newSubs: validSubs.filter(
+          (s) => s.status === "new" || !s.status
+        ).length,
+        testimonials: validTests.length,
+        articles: validArts.filter((a) => a.published).length,
+      });
+
+      setRecentSubs(validSubs.slice(0, 6));
+      if (showToast) toast.success("Dashboard refreshed!", { id: "dash-refresh" });
+    } catch (error) {
+      console.error("Failed to load dashboard data:", error);
+      if (showToast) toast.error("Failed to refresh dashboard", { id: "dash-refresh" });
+    }
+    setLoading(false);
+  };
+
   useEffect(() => {
-    const loadData = async () => {
-      try {
-        const [subs, tests, arts] = await Promise.all([
-          api.submissions.getAll({ skipCache: true }),
-          api.testimonials.getAllAdmin(),
-          api.articles.getAllAdmin(),
-        ]);
-
-        const validSubs = Array.isArray(subs) ? subs : [];
-        const validTests = Array.isArray(tests) ? tests : [];
-        const validArts = Array.isArray(arts) ? arts : [];
-
-        setStats({
-          submissions: validSubs.length,
-          newSubs: validSubs.filter(
-            (s) => s.status === "new" || !s.status
-          ).length,
-          testimonials: validTests.length,
-          articles: validArts.filter((a) => a.published).length,
-        });
-
-        setRecentSubs(validSubs.slice(0, 6));
-      } catch (error) {
-        console.error("Failed to load dashboard data:", error);
-      }
-      setLoading(false);
-    };
-
     loadData();
   }, []);
+
+  // Keyboard shortcut: 'r' or 'R' to refresh dashboard
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      const isInput =
+        e.target &&
+        (e.target.matches?.("input, textarea, select") ||
+          e.target.isContentEditable ||
+          e.target.getAttribute?.("role") === "textbox");
+
+      if (isInput) return;
+      if (e.ctrlKey || e.altKey || e.metaKey) return;
+
+      if (e.key === "r" || e.key === "R") {
+        e.preventDefault();
+        loadData(true);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
+  const updateStatus = async (id, newStatus) => {
+    try {
+      await api.submissions.updateStatus(id, newStatus);
+      setRecentSubs((prev) =>
+        prev.map((s) => (s.id === id ? { ...s, status: newStatus } : s))
+      );
+      toast.success("Status updated");
+    } catch (err) {
+      toast.error(err.message || "Failed to update status");
+    }
+  };
 
   const quickActions = [
     {
@@ -222,57 +304,64 @@ export default function Dashboard() {
               ) : recentSubs.length > 0 ? (
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-slate-100 bg-slate-50/60 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                    <tr className={`text-[11px] font-semibold uppercase tracking-wider ${th.tableHead}`}>
                       <th className="py-2.5 px-5">Client</th>
                       <th className="py-2.5 px-4 hidden sm:table-cell">Service</th>
                       <th className="py-2.5 px-4 hidden md:table-cell">Received</th>
-                      <th className="py-2.5 px-4 text-center">Status</th>
+                      <th className="py-2.5 px-4 text-left">Status</th>
                       <th className="py-2.5 px-5 text-right">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 text-xs">
+                  <tbody className={`divide-y text-xs ${th.tableDivide}`}>
                     {recentSubs.map((s) => (
                       <tr
                         key={s.id}
-                        className="hover:bg-slate-50/70 transition-colors group"
+                        className={`transition-colors group ${th.tableRow}`}
                       >
                         <td className="py-3 px-5">
                           <div className="flex items-center gap-3">
-                            <div className="w-7 h-7 rounded-md bg-slate-100 border border-slate-200 text-slate-800 font-semibold flex items-center justify-center shrink-0 uppercase text-[11px]">
+                            <div className={`w-7 h-7 rounded-full font-semibold flex items-center justify-center shrink-0 uppercase text-[11px] border ${th.clientAvatar}`}>
                               {String(s.name || "C").slice(0, 1)}
                             </div>
                             <div className="min-w-0">
-                              <div className="font-medium text-slate-900 truncate">
+                              <div className={`font-medium truncate ${th.clientName}`}>
                                 {s.name || "Anonymous Client"}
                               </div>
-                              <div className="text-[11px] text-slate-400 truncate">
+                              <div className={`text-[11px] truncate ${th.clientEmail}`}>
                                 {s.email || s.phone || "No contact info"}
                               </div>
                             </div>
                           </div>
                         </td>
 
-                        <td className="py-3 px-4 hidden sm:table-cell text-slate-600">
+                        <td className={`py-3 px-4 hidden sm:table-cell ${th.serviceText}`}>
                           <span className="truncate max-w-[180px] block">
                             {s.service || "General Inquiry"}
                           </span>
                         </td>
 
-                        <td className="py-3 px-4 hidden md:table-cell text-slate-400 tabular-nums">
+                        <td className={`py-3 px-4 hidden md:table-cell tabular-nums ${th.timeText}`}>
                           <span className="inline-flex items-center gap-1.5 text-[11px]">
-                            <Clock className="w-3 h-3 text-slate-300" />
+                            <Clock className="w-3 h-3 opacity-60" />
                             {formatDateTime(s.created_at || s.created_date, i18n.language)}
                           </span>
                         </td>
 
-                        <td className="py-3 px-4 text-center">
-                          <AdminBadge status={s.status} />
+                        <td className="py-3 px-4 text-left">
+                          <AdminDropdown
+                            variant="pill"
+                            size="xs"
+                            options={SUBMISSION_STATUS_OPTIONS}
+                            value={s.status || "new"}
+                            onChange={(newVal) => updateStatus(s.id, newVal)}
+                            align="left"
+                          />
                         </td>
 
                         <td className="py-3 px-5 text-right">
                           <Link
                             to="/islamworld/submissions"
-                            className="inline-flex items-center text-xs font-medium text-slate-500 hover:text-slate-900 group-hover:text-[#032C48] transition-colors"
+                            className={`inline-flex items-center text-xs font-medium transition-colors ${th.actionText}`}
                           >
                             <span>Open</span>
                             <ChevronRight className="w-3.5 h-3.5 ml-0.5" />
@@ -308,20 +397,20 @@ export default function Dashboard() {
                   <Link
                     key={i}
                     to={action.path}
-                    className="flex items-center gap-3 p-3 rounded-md hover:bg-slate-50 border border-transparent hover:border-slate-200 transition-colors group"
+                    className={`flex items-center gap-3 p-3 rounded-xl border transition-colors group ${th.shortcutCard}`}
                   >
-                    <div className="w-8 h-8 rounded-md bg-slate-100 flex items-center justify-center text-slate-600 shrink-0 group-hover:text-slate-900 transition-colors">
+                    <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors ${th.shortcutIconBox}`}>
                       <Icon className="w-4 h-4" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="text-xs font-semibold text-slate-900 group-hover:text-[#032C48] transition-colors">
+                      <div className={`text-xs font-semibold transition-colors ${th.shortcutTitle}`}>
                         {action.label}
                       </div>
-                      <div className="text-[11px] text-slate-400 truncate mt-0.5">
+                      <div className={`text-[11px] truncate mt-0.5 ${th.shortcutSub}`}>
                         {action.sub}
                       </div>
                     </div>
-                    <ChevronRight className="w-4 h-4 text-slate-300 group-hover:text-slate-500 transition-colors shrink-0" />
+                    <ChevronRight className="w-4 h-4 opacity-40 group-hover:opacity-100 transition-colors shrink-0" />
                   </Link>
                 );
               })}
@@ -335,22 +424,22 @@ export default function Dashboard() {
               description="Platform operations summary"
             />
             <AdminCardContent className="space-y-3 pt-3">
-              <div className="flex items-center justify-between text-xs pb-2 border-b border-slate-100">
-                <span className="text-slate-500">API Connection</span>
-                <span className="inline-flex items-center gap-1.5 text-emerald-700 font-medium">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+              <div className={`flex items-center justify-between text-xs pb-2 border-b ${th.systemBorder}`}>
+                <span className={th.systemLabel}>API Connection</span>
+                <span className="inline-flex items-center gap-1.5 text-emerald-600 font-medium">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                   Connected
                 </span>
               </div>
-              <div className="flex items-center justify-between text-xs pb-2 border-b border-slate-100">
-                <span className="text-slate-500">Pending Actions</span>
-                <span className="font-semibold text-slate-900 tabular-nums">
+              <div className={`flex items-center justify-between text-xs pb-2 border-b ${th.systemBorder}`}>
+                <span className={th.systemLabel}>Pending Actions</span>
+                <span className={`font-semibold tabular-nums ${th.systemValue}`}>
                   {stats.newSubs} unreviewed
                 </span>
               </div>
               <div className="flex items-center justify-between text-xs">
-                <span className="text-slate-500">Active Role</span>
-                <span className="font-semibold text-slate-900 capitalize">
+                <span className={th.systemLabel}>Active Role</span>
+                <span className={`font-semibold capitalize ${th.systemValue}`}>
                   {user?.role || "Administrator"}
                 </span>
               </div>

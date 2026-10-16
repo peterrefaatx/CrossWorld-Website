@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
+import { useAdminTheme } from "@/lib/AdminThemeContext";
 
 export function AdminModal({
   open,
@@ -11,6 +12,8 @@ export function AdminModal({
   footer,
   maxWidth = "max-w-lg",
 }) {
+  const { adminTheme, isDark } = useAdminTheme();
+
   useEffect(() => {
     if (!open) return;
     const handleKeyDown = (e) => {
@@ -26,11 +29,36 @@ export function AdminModal({
 
   if (!open) return null;
 
+  const themeStyles = {
+    zinc: {
+      backdrop: "bg-zinc-950/45",
+      card: "bg-white border-zinc-200/90 shadow-[0_0_0_1px_rgba(24,24,27,0.06),0_8px_20px_-4px_rgba(24,24,27,0.08),0_24px_48px_-12px_rgba(24,24,27,0.12)]",
+      headerBorder: "border-zinc-100",
+      title: "text-zinc-900",
+      desc: "text-zinc-500",
+      closeBtn: "text-zinc-400 hover:text-zinc-900 hover:bg-zinc-100",
+      body: "text-zinc-700",
+      footerBg: "bg-zinc-50/70 border-zinc-100",
+    },
+    dark: {
+      backdrop: "bg-black/80",
+      card: "bg-[#121214] border-zinc-800 shadow-[0_0_0_1px_rgba(255,255,255,0.06),0_16px_40px_-8px_rgba(0,0,0,0.85)]",
+      headerBorder: "border-zinc-800",
+      title: "text-zinc-100",
+      desc: "text-zinc-400",
+      closeBtn: "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800",
+      body: "text-zinc-300",
+      footerBg: "bg-zinc-900/60 border-zinc-800",
+    },
+  };
+
+  const th = themeStyles[adminTheme] || themeStyles.zinc;
+
   return createPortal(
-    <div className="fixed inset-0 top-0 left-0 w-screen h-screen z-[9999] flex items-center justify-center p-4">
+    <div className={`fixed inset-0 z-[9999] flex items-center justify-center p-4 admin-scope font-roboto-admin overflow-y-auto ${isDark ? "dark text-zinc-100" : "text-zinc-900"}`}>
       {/* Backdrop */}
       <div
-        className="fixed inset-0 top-0 left-0 w-screen h-screen bg-slate-900/60 backdrop-blur-xs transition-opacity animate-in fade-in duration-150"
+        className={`fixed inset-0 ${th.backdrop} backdrop-blur-md transition-opacity animate-in fade-in duration-150`}
         onClick={onClose}
         aria-hidden="true"
       />
@@ -40,29 +68,29 @@ export function AdminModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby={title ? "admin-modal-title" : undefined}
-        className={`relative z-10 w-full ${maxWidth} bg-white border border-slate-200 rounded-lg shadow-md overflow-hidden animate-in zoom-in-95 duration-150 flex flex-col max-h-[90vh]`}
+        className={`relative z-10 w-full ${maxWidth} ${th.card} border rounded-2xl overflow-hidden animate-in zoom-in-95 duration-150 flex flex-col max-h-[90vh]`}
       >
         {/* Header */}
         {(title || description) && (
-          <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-4">
+          <div className={`px-6 py-4 border-b ${th.headerBorder} flex items-center justify-between gap-4`}>
             <div className="min-w-0">
               {title && (
                 <h3
                   id="admin-modal-title"
-                  className="text-sm font-semibold text-slate-900 tracking-tight"
+                  className={`text-sm font-semibold tracking-tight ${th.title}`}
                 >
                   {title}
                 </h3>
               )}
               {description && (
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className={`text-xs mt-0.5 ${th.desc}`}>
                   {description}
                 </p>
               )}
             </div>
             <button
               onClick={onClose}
-              className="p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors shrink-0"
+              className={`p-1.5 rounded-lg transition-colors shrink-0 cursor-pointer ${th.closeBtn}`}
               aria-label="Close modal"
             >
               <X className="w-4 h-4" />
@@ -71,13 +99,13 @@ export function AdminModal({
         )}
 
         {/* Body */}
-        <div className="p-5 overflow-y-auto space-y-4 text-xs text-slate-700">
+        <div className={`p-6 overflow-y-auto space-y-4 text-xs ${th.body}`}>
           {children}
         </div>
 
         {/* Footer */}
         {footer && (
-          <div className="px-5 py-3.5 bg-slate-50/70 border-t border-slate-100 flex items-center justify-end gap-2.5 shrink-0">
+          <div className={`px-6 py-3.5 border-t flex items-center justify-end gap-2.5 shrink-0 ${th.footerBg}`}>
             {footer}
           </div>
         )}

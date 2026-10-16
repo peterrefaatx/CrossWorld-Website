@@ -24,90 +24,129 @@ const API_VERSION = '/v1';
 
 
 
-// Simple cache for GET requests
-const cache = new Map();
-const CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
+// Multi-Tier Cache with Stale-While-Revalidate & Persistent Storage
+const memoryCache = new Map();
+const DEFAULT_TTL = 5 * 60 * 1000; // 5 minutes fresh
+const STORAGE_PREFIX = 'cw_admin_cache:';
 
-// Invalidate or clear in-memory cache
+const readStorageCache = (key) => {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = sessionStorage.getItem(STORAGE_PREFIX + key);
+    if (!raw) return null;
+    return JSON.parse(raw);
+  } catch {
+    return null;
+  }
+};
+
+const writeStorageCache = (key, data, timestamp) => {
+  if (typeof window === 'undefined') return;
+  try {
+    sessionStorage.setItem(
+      STORAGE_PREFIX + key,
+      JSON.stringify({ data, timestamp })
+    );
+  } catch {
+    // SessionStorage full or unavailable, degrade gracefully
+  }
+};
+
+const removeStorageCache = (prefixOrPattern) => {
+  if (typeof window === 'undefined') return;
+  try {
+    const keysToRemove = [];
+    for (let i = 0; i < sessionStorage.length; i++) {
+      const k = sessionStorage.key(i);
+      if (k && k.startsWith(STORAGE_PREFIX)) {
+        const sub = k.slice(STORAGE_PREFIX.length);
+        if (!prefixOrPattern || sub.startsWith(prefixOrPattern) || sub.includes(prefixOrPattern)) {
+          keysToRemove.push(k);
+        }
+      }
+    }
+    keysToRemove.forEach((k) => sessionStorage.removeItem(k));
+  } catch {}
+};
+
+// Invalidate or clear in-memory and persistent cache
 export const clearCache = (prefixOrPattern) => {
   if (!prefixOrPattern) {
-    cache.clear();
+    memoryCache.clear();
+    removeStorageCache();
     return;
   }
-  for (const key of cache.keys()) {
+  for (const key of memoryCache.keys()) {
     if (key.startsWith(prefixOrPattern) || key.includes(prefixOrPattern)) {
-      cache.delete(key);
+      memoryCache.delete(key);
+    }
+  }
+  removeStorageCache(prefixOrPattern);
+};
+
+// Background prefetch for instant admin panel navigation
+export const prefetchAdminData = async () => {
+  const token = getToken();
+  if (!token) return;
+
+  const endpoints = [
+    '/submissions',
+    '/testimonials/admin',
+    '/articles/admin',
+    '/invoices',
+  ];
+
+  for (const ep of endpoints) {
+    const mem = memoryCache.get(ep);
+    if (mem && Date.now() - mem.timestamp < DEFAULT_TTL) continue;
+    const stor = readStorageCache(ep);
+    if (stor && Date.now() - stor.timestamp < DEFAULT_TTL) {
+      memoryCache.set(ep, stor);
+      continue;
+    }
+
+    try {
+      await apiRequest(ep);
+    } catch {
+      // Non-blocking background fetch
     }
   }
 };
 
-
-
 // Get token from localStorage and check expiry
-
 const getToken = () => {
-
   const token = localStorage.getItem('auth_token');
-
   const expiry = localStorage.getItem('token_expiry');
 
-  
-
   if (!token || !expiry) {
-
     return null;
-
   }
-
-  
 
   // Check if token is expired
-
   if (Date.now() > parseInt(expiry)) {
-
     removeToken();
-
     return null;
-
   }
 
-  
-
   return token;
-
 };
-
-
 
 // Set token in localStorage with expiry
-
 const setToken = (token) => {
-
   const expiry = Date.now() + (7 * 24 * 60 * 60 * 1000); // 7 days
-
   localStorage.setItem('auth_token', token);
-
   localStorage.setItem('token_expiry', expiry.toString());
-
 };
-
-
 
 // Remove token from localStorage
-
 const removeToken = () => {
-
   localStorage.removeItem('auth_token');
-
   localStorage.removeItem('token_expiry');
-
 };
 
-
-
-// API request helper with caching
+// API request helper with Multi-Tier Cache (L1 Memory + L2 SessionStorage)
 const apiRequest = async (endpoint, options = {}) => {
-  const { skipCache = false, ...fetchOptions } = options;
+  const { skipCache = false, ttl = DEFAULT_TTL, ...fetchOptions } = options;
   const token = getToken();
 
   const headers = {
@@ -119,11 +158,18 @@ const apiRequest = async (endpoint, options = {}) => {
   const method = (fetchOptions.method || 'GET').toUpperCase();
   const isGet = method === 'GET';
 
-  // Check cache for GET requests
+  // 1. Check L1 Memory Cache
   if (isGet && !skipCache) {
-    const cached = cache.get(endpoint);
-    if (cached && Date.now() - cached.timestamp < CACHE_DURATION) {
-      return cached.data;
+    const cachedMemory = memoryCache.get(endpoint);
+    if (cachedMemory && Date.now() - cachedMemory.timestamp < ttl) {
+      return cachedMemory.data;
+    }
+
+    // 2. Check L2 SessionStorage Cache (persists across page reloads & navigation)
+    const cachedStorage = readStorageCache(endpoint);
+    if (cachedStorage && Date.now() - cachedStorage.timestamp < ttl) {
+      memoryCache.set(endpoint, cachedStorage);
+      return cachedStorage.data;
     }
   }
 
@@ -139,9 +185,11 @@ const apiRequest = async (endpoint, options = {}) => {
 
   const data = await response.json();
 
-  // Cache GET responses unless skipCache is set
+  // Cache GET responses in both L1 and L2
   if (isGet && !skipCache) {
-    cache.set(endpoint, { data, timestamp: Date.now() });
+    const cacheEntry = { data, timestamp: Date.now() };
+    memoryCache.set(endpoint, cacheEntry);
+    writeStorageCache(endpoint, data, cacheEntry.timestamp);
   } else if (!isGet) {
     // Invalidate cache for the resource family on mutation (POST, PUT, DELETE, PATCH)
     const pathWithoutQuery = endpoint.split('?')[0];
@@ -631,6 +679,13 @@ export const submissions = {
 
   },
 
+  sendCampaign: async (campaignData) => {
+    return apiRequest('/submissions/send-campaign', {
+      method: 'POST',
+      body: JSON.stringify(campaignData),
+    });
+  },
+
 };
 
 
@@ -749,12 +804,12 @@ export const invoices = {
     return apiRequest(`/invoices/next-serial${year ? `?year=${year}` : ''}`, { skipCache: true });
   },
 
-  getAll: async () => {
-    return apiRequest('/invoices', { skipCache: true });
+  getAll: async (options = {}) => {
+    return apiRequest('/invoices', options);
   },
 
-  getById: async (id) => {
-    return apiRequest(`/invoices/${id}`, { skipCache: true });
+  getById: async (id, options = {}) => {
+    return apiRequest(`/invoices/${id}`, options);
   },
 
   save: async (data) => {

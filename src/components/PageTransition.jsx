@@ -104,6 +104,9 @@ function isInternalNavLink(anchor, e) {
   // Hash-only on same page (e.g., #services)
   if (href.startsWith("#")) return false;
 
+  // Never intercept admin panel navigation with curtain loader
+  if (href.startsWith("/islamworld") || href.includes("/islamworld")) return false;
+
   // Target blank or download
   if (anchor.target === "_blank" || anchor.hasAttribute("download"))
     return false;
@@ -118,9 +121,16 @@ function isInternalNavLink(anchor, e) {
 // ─── Component ───────────────────────────────────────────────────────────
 
 export default function PageTransition() {
+  const location = useLocation();
+  const isAdmin = location.pathname.startsWith("/islamworld");
+
+  // Disable the pageloader entirely on admin panel
+  if (isAdmin) {
+    return null;
+  }
+
   const controls = useAnimation();
   const navigate = useNavigate();
-  const location = useLocation();
   const navigateRef = useRef(navigate);
   const locationRef = useRef(location);
   const isInitialLoad = useRef(true);

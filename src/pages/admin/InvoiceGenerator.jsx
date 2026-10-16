@@ -35,7 +35,8 @@ import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
 import LuxuryInvoiceSheet from "@/components/invoice/LuxuryInvoiceSheet";
 import { api } from "@/api/apiClient";
-import { AdminButton } from "@/components/admin";
+import { AdminButton, AdminDropdown } from "@/components/admin";
+import { useAdminTheme } from "@/lib/AdminThemeContext";
 
 // Default preset packages for travel & immigration agencies
 const DEFAULT_PACKAGES = [
@@ -236,6 +237,49 @@ const SAMPLE_INVOICE = {
 };
 
 export default function InvoiceGenerator() {
+  const { adminTheme, isDark } = useAdminTheme();
+
+  const themeStyles = {
+    card: isDark
+      ? "bg-[#121214] rounded-xl border border-zinc-800 p-5 shadow-[0_1px_3px_rgba(0,0,0,0.5)] space-y-4"
+      : "bg-white rounded-xl border border-zinc-200/90 p-5 shadow-2xs space-y-4",
+    cardCompact: isDark
+      ? "bg-[#121214] rounded-xl border border-zinc-800 p-5 shadow-[0_1px_3px_rgba(0,0,0,0.5)] space-y-3.5"
+      : "bg-white rounded-xl border border-zinc-200/90 p-5 shadow-2xs space-y-3.5",
+    cardHeader: isDark
+      ? "flex items-center justify-between pb-3 border-b border-zinc-800"
+      : "flex items-center justify-between pb-3 border-b border-zinc-100",
+    cardTitle: isDark
+      ? "text-xs font-bold uppercase tracking-wider text-zinc-200 flex items-center gap-2"
+      : "text-xs font-bold uppercase tracking-wider text-zinc-800 flex items-center gap-2",
+    label: isDark ? "block text-xs font-semibold text-zinc-300 mb-1.5" : "block text-xs font-semibold text-zinc-700 mb-1.5",
+    subtext: isDark ? "text-[10px] text-zinc-500" : "text-[10px] text-zinc-400",
+    input: isDark
+      ? "w-full px-3 py-2 bg-zinc-900/90 rounded-lg border border-zinc-800 text-xs font-medium text-zinc-100 placeholder:text-zinc-500 focus:border-zinc-600 focus:ring-1 focus:ring-zinc-600/30 outline-none transition shadow-2xs"
+      : "w-full px-3 py-2 bg-white rounded-lg border border-zinc-200 text-xs font-medium text-zinc-800 placeholder:text-zinc-400 focus:border-zinc-400 focus:ring-1 focus:ring-zinc-400 outline-none transition shadow-2xs",
+    inputMono: isDark
+      ? "w-full px-3 py-2 bg-zinc-900/90 rounded-lg border border-zinc-800 text-xs font-mono font-medium text-zinc-100 placeholder:text-zinc-500 focus:border-zinc-600 focus:ring-1 focus:ring-zinc-600/30 outline-none transition shadow-2xs"
+      : "w-full px-3 py-2 bg-white rounded-lg border border-zinc-200 text-xs font-mono font-medium text-zinc-800 placeholder:text-zinc-400 focus:border-zinc-400 focus:ring-1 focus:ring-zinc-400 outline-none transition shadow-2xs",
+    inputBoldMono: isDark
+      ? "w-full px-3 py-2 bg-zinc-900/90 rounded-lg border border-zinc-800 text-xs font-bold font-mono text-zinc-100 placeholder:text-zinc-500 focus:border-zinc-600 focus:ring-1 focus:ring-zinc-600/30 outline-none transition shadow-2xs"
+      : "w-full px-3 py-2 bg-white rounded-lg border border-zinc-200 text-xs font-bold font-mono text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-400 focus:ring-1 focus:ring-zinc-400 outline-none transition shadow-2xs",
+    textarea: isDark
+      ? "w-full px-3 py-2 bg-zinc-900/90 rounded-lg border border-zinc-800 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-zinc-600 focus:ring-1 focus:ring-zinc-600/30 outline-none transition resize-none shadow-2xs"
+      : "w-full px-3 py-2 bg-white rounded-lg border border-zinc-200 text-xs text-zinc-800 placeholder:text-zinc-400 focus:border-zinc-400 focus:ring-1 focus:ring-zinc-400 outline-none transition resize-none shadow-2xs",
+    itemCard: isDark
+      ? "p-3.5 bg-zinc-900/60 rounded-lg border border-zinc-800 space-y-2.5"
+      : "p-3.5 bg-zinc-50/70 rounded-lg border border-zinc-200 space-y-2.5",
+    btnSecondary: isDark
+      ? "text-xs font-medium text-zinc-300 bg-zinc-800/90 border border-zinc-700/80 hover:bg-zinc-700/80 px-2.5 py-1 rounded-lg transition flex items-center gap-1.5 shadow-2xs"
+      : "text-xs font-medium text-zinc-700 bg-white border border-zinc-200 hover:bg-zinc-50 px-2.5 py-1 rounded-lg transition flex items-center gap-1.5 shadow-2xs",
+    lockedBox: isDark
+      ? "w-full px-3 py-2 bg-zinc-900/80 rounded-lg border border-zinc-800 text-xs font-bold text-zinc-200 flex items-center justify-between shadow-2xs select-none"
+      : "w-full px-3 py-2 bg-zinc-50/80 rounded-lg border border-zinc-200 text-xs font-bold text-zinc-800 flex items-center justify-between shadow-2xs select-none",
+    badgeMuted: isDark
+      ? "text-[10px] text-zinc-400 bg-zinc-800 border border-zinc-700 px-2 py-0.5 rounded font-medium"
+      : "text-[10px] text-zinc-500 bg-zinc-100 border border-zinc-200 px-2 py-0.5 rounded font-medium",
+  };
+
   const [invoice, setInvoice] = useState(() => {
     const currentYear = getYearFromDate(new Date().toISOString().split("T")[0]);
     const currentSerial = getStoredSerial();
@@ -947,6 +991,90 @@ export default function InvoiceGenerator() {
     }
   };
 
+  // Keyboard Shortcuts for Invoice Generator (Esc, Ctrl+S, Ctrl+P, H, N, R)
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      // 1. Escape closes any open modal, drawer, or fullscreen preview
+      if (e.key === "Escape") {
+        if (isFullscreen) {
+          e.preventDefault();
+          setIsFullscreen(false);
+          return;
+        }
+        if (isHistoryOpen) {
+          e.preventDefault();
+          setIsHistoryOpen(false);
+          return;
+        }
+        if (isPackagesModalOpen) {
+          e.preventDefault();
+          setIsPackagesModalOpen(false);
+          return;
+        }
+        if (isQuickSaveOpen) {
+          e.preventDefault();
+          setIsQuickSaveOpen(false);
+          return;
+        }
+        return;
+      }
+
+      // 2. Ctrl+S / Cmd+S: Quick Save invoice to JSON database
+      if ((e.ctrlKey || e.metaKey) && (e.key === "s" || e.key === "S")) {
+        e.preventDefault();
+        handleSaveJSON();
+        return;
+      }
+
+      // 3. Ctrl+P / Cmd+P: Quick Print
+      if ((e.ctrlKey || e.metaKey) && (e.key === "p" || e.key === "P")) {
+        e.preventDefault();
+        handlePrint();
+        return;
+      }
+
+      // 4. Single-key shortcuts (strictly when not typing inside an input)
+      const isInput =
+        e.target &&
+        (e.target.matches?.("input, textarea, select") ||
+          e.target.isContentEditable ||
+          e.target.getAttribute?.("role") === "textbox");
+
+      if (isInput) return;
+      if (e.ctrlKey || e.altKey || e.metaKey) return;
+
+      // 'h' or 'H': Toggle Saved Invoices History archive modal
+      if (e.key === "h" || e.key === "H") {
+        e.preventDefault();
+        setIsHistoryOpen((prev) => !prev);
+        return;
+      }
+
+      // 'n' or 'N': Start fresh new invoice
+      if (e.key === "n" || e.key === "N") {
+        e.preventDefault();
+        handleStartNewInvoice();
+        return;
+      }
+
+      // 'r' or 'R': Synchronize serial with backend
+      if (e.key === "r" || e.key === "R") {
+        e.preventDefault();
+        handleSyncSerial();
+        return;
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [
+    isFullscreen,
+    isHistoryOpen,
+    isPackagesModalOpen,
+    isQuickSaveOpen,
+    invoice,
+  ]);
+
   const filteredInvoices = (savedInvoices || []).filter((inv) => {
     if (!historySearch.trim()) return true;
     const q = historySearch.toLowerCase();
@@ -971,19 +1099,29 @@ export default function InvoiceGenerator() {
   });
 
   return (
-    <div className="space-y-6 text-slate-800 text-left" dir="ltr">
+    <div className={`space-y-6 text-left ${isDark ? "text-zinc-100" : "text-zinc-900"}`} dir="ltr">
       {/* ── TOP ACTION BAR ── */}
-      <div className="bg-white border border-slate-200 rounded-lg px-5 py-3.5 flex flex-wrap items-center justify-between gap-4 shadow-2xs print:hidden">
-        {/* Title & Badge */}
+      <div className={`border rounded-xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-4 print:hidden transition-colors ${
+        isDark
+          ? "bg-[#121214] border-zinc-800 shadow-[0_1px_3px_rgba(0,0,0,0.5)]"
+          : "bg-white border-zinc-200/90 shadow-2xs"
+      }`}>
+        {/* Title & Status */}
         <div>
           <div className="flex items-center gap-2.5">
-            <h1 className="text-base font-semibold text-slate-900 tracking-tight">
+            <h1 className={`text-base font-semibold tracking-tight ${isDark ? "text-zinc-100" : "text-zinc-900"}`}>
               Invoice Generator
             </h1>
-            <span className="text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider flex items-center gap-1">
-              <CheckCircle2 className="w-3 h-3 text-emerald-600" />
-              One-Time Payment Only
-            </span>
+            <AdminDropdown
+              variant="pill"
+              size="xs"
+              value={invoice.paymentType || "One-Time Payment Only"}
+              options={[
+                { value: "One-Time Payment Only", label: "One-Time Payment Only" },
+                { value: "Full Settlement", label: "Full Settlement" },
+              ]}
+              onChange={(val) => setInvoice((prev) => ({ ...prev, paymentType: val }))}
+            />
           </div>
         </div>
 
@@ -997,9 +1135,11 @@ export default function InvoiceGenerator() {
             }}
             title="View all saved invoices in JSON database"
           >
-            <FileText className="w-3.5 h-3.5 text-slate-500" />
+            <FileText className="w-3.5 h-3.5 opacity-70" />
             <span>Saved Invoices</span>
-            <span className="text-[10px] bg-slate-100 text-slate-700 font-semibold px-1.5 py-0.2 rounded-full border border-slate-200 ml-1">
+            <span className={`text-[10px] font-semibold px-1.5 py-0.2 rounded-full border ml-1 ${
+              isDark ? "bg-zinc-800 text-zinc-300 border-zinc-700" : "bg-zinc-100 text-zinc-700 border-zinc-200"
+            }`}>
               {savedInvoices.length}
             </span>
           </AdminButton>
@@ -1011,7 +1151,7 @@ export default function InvoiceGenerator() {
             loading={isSaving}
             title="Save current invoice data to JSON database without exporting PDF"
           >
-            <Save className="w-3.5 h-3.5 text-slate-500" />
+            <Save className="w-3.5 h-3.5 opacity-70" />
             <span>{isSaving ? "Saving..." : "Save JSON"}</span>
           </AdminButton>
 
@@ -1020,7 +1160,7 @@ export default function InvoiceGenerator() {
             onClick={handleLoadSample}
             title="Load sample high-end agency package"
           >
-            <RotateCcw className="w-3.5 h-3.5 text-slate-500" />
+            <RotateCcw className="w-3.5 h-3.5 opacity-70" />
             <span>Load Sample</span>
           </AdminButton>
 
@@ -1029,7 +1169,7 @@ export default function InvoiceGenerator() {
             onClick={handleReset}
             title="Reset to blank template"
           >
-            <RotateCcw className="w-3.5 h-3.5 text-slate-500" />
+            <RotateCcw className="w-3.5 h-3.5 opacity-70" />
             <span>Reset</span>
           </AdminButton>
 
@@ -1037,7 +1177,7 @@ export default function InvoiceGenerator() {
             variant="outline"
             onClick={handlePrint}
           >
-            <Printer className="w-3.5 h-3.5 text-slate-500" />
+            <Printer className="w-3.5 h-3.5 opacity-70" />
             <span>Print</span>
           </AdminButton>
 
@@ -1054,13 +1194,19 @@ export default function InvoiceGenerator() {
       </div>
 
       {/* Mobile View Toggle */}
-      <div className="lg:hidden flex border border-slate-200 rounded-md overflow-hidden bg-slate-100 p-0.5">
+      <div className={`lg:hidden flex border rounded-lg overflow-hidden p-0.5 ${
+        isDark ? "border-zinc-800 bg-zinc-900" : "border-zinc-200 bg-zinc-100"
+      }`}>
         <button
           onClick={() => setActiveTab("form")}
           className={`flex-1 py-1.5 text-xs font-semibold text-center rounded transition ${
             activeTab === "form"
-              ? "bg-white text-slate-900 shadow-2xs"
-              : "text-slate-600 hover:text-slate-900"
+              ? isDark
+                ? "bg-zinc-800 text-zinc-100 shadow-2xs"
+                : "bg-white text-zinc-900 shadow-2xs"
+              : isDark
+              ? "text-zinc-400 hover:text-zinc-200"
+              : "text-zinc-600 hover:text-zinc-900"
           }`}
         >
           Edit Invoice Details
@@ -1069,8 +1215,12 @@ export default function InvoiceGenerator() {
           onClick={() => setActiveTab("preview")}
           className={`flex-1 py-1.5 text-xs font-semibold text-center rounded transition ${
             activeTab === "preview"
-              ? "bg-white text-slate-900 shadow-2xs"
-              : "text-slate-600 hover:text-slate-900"
+              ? isDark
+                ? "bg-zinc-800 text-zinc-100 shadow-2xs"
+                : "bg-white text-zinc-900 shadow-2xs"
+              : isDark
+              ? "text-zinc-400 hover:text-zinc-200"
+              : "text-zinc-600 hover:text-zinc-900"
           }`}
         >
           Live Preview
@@ -1107,13 +1257,13 @@ export default function InvoiceGenerator() {
           )}
 
           {/* 1. One-Time Payment Details */}
-          <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-2">
-                <DollarSign className="w-4 h-4 text-slate-400" />
+          <div className={themeStyles.card}>
+            <div className={themeStyles.cardHeader}>
+              <span className={themeStyles.cardTitle}>
+                <DollarSign className="w-4 h-4 opacity-70" />
                 One-Time Payment Details
               </span>
-              <span className="text-[10px] text-slate-500 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded font-medium">
+              <span className={themeStyles.badgeMuted}>
                 Single Settlement
               </span>
             </div>
@@ -1121,7 +1271,7 @@ export default function InvoiceGenerator() {
             <div className="space-y-3.5">
               {/* Total Payment Amount */}
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                <label className={themeStyles.label}>
                   Total Amount ({invoice.currencySymbol})
                 </label>
                 <input
@@ -1141,7 +1291,7 @@ export default function InvoiceGenerator() {
                     }
                   }}
                   onChange={(e) => handleTotalChange(e.target.value)}
-                  className="w-full px-3 py-2 bg-white rounded-lg border border-slate-200 text-xs font-bold font-mono text-slate-900 placeholder:text-slate-400 focus:border-slate-400 focus:ring-1 focus:ring-slate-400 outline-none transition shadow-2xs"
+                  className={themeStyles.inputBoldMono}
                   placeholder="0.00"
                 />
               </div>
@@ -1149,36 +1299,31 @@ export default function InvoiceGenerator() {
               <div className="grid grid-cols-2 gap-3">
                 {/* Currency Selector */}
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                    Currency
-                  </label>
-                  <select
+                  <AdminDropdown
+                    label="Currency"
+                    options={CURRENCIES.map((c) => ({ value: c.code, label: c.label }))}
                     value={invoice.currency}
-                    onChange={(e) => handleCurrencyChange(e.target.value)}
-                    className="w-full px-3 py-2 bg-white rounded-lg border border-slate-200 text-xs font-medium text-slate-800 focus:border-slate-400 focus:ring-1 focus:ring-slate-400 outline-none transition shadow-2xs"
-                  >
-                    {CURRENCIES.map((c) => (
-                      <option key={c.code} value={c.code}>
-                        {c.label}
-                      </option>
-                    ))}
-                  </select>
+                    onChange={(val) => handleCurrencyChange(val)}
+                    size="sm"
+                  />
                 </div>
 
-                {/* Payment Status (Locked to PAID) */}
+                {/* Payment Status */}
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1.5 flex items-center justify-between">
-                    <span>Payment Status</span>
-                    <span className="text-[10px] text-slate-400 font-normal flex items-center gap-1">
-                      <Lock className="w-2.5 h-2.5" /> Locked
-                    </span>
+                  <label className={themeStyles.label}>
+                    Payment Status
                   </label>
-                  <div className="w-full px-3 py-2 bg-slate-50/80 rounded-lg border border-slate-200 text-xs font-bold text-slate-800 flex items-center justify-between shadow-2xs select-none">
-                    <span className="flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                      PAID
-                    </span>
-                    <Lock className="w-3.5 h-3.5 text-slate-400" />
+                  <div className="pt-1">
+                    <AdminDropdown
+                      variant="pill"
+                      size="sm"
+                      value={invoice.paymentStatus || "PAID"}
+                      options={[
+                        { value: "PAID", label: "PAID IN FULL" },
+                        { value: "PENDING", label: "PENDING" },
+                      ]}
+                      onChange={(val) => setInvoice((prev) => ({ ...prev, paymentStatus: val }))}
+                    />
                   </div>
                 </div>
               </div>
@@ -1186,16 +1331,16 @@ export default function InvoiceGenerator() {
           </div>
 
           {/* 2. Client & Traveler Details */}
-          <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-3.5">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-2">
-                <User className="w-4 h-4 text-slate-400" />
+          <div className={themeStyles.cardCompact}>
+            <div className={themeStyles.cardHeader}>
+              <span className={themeStyles.cardTitle}>
+                <User className="w-4 h-4 opacity-70" />
                 Client & Traveler Details
               </span>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+              <label className={themeStyles.label}>
                 Client Full Name <span className="text-rose-500">*</span>
               </label>
               <input
@@ -1204,14 +1349,14 @@ export default function InvoiceGenerator() {
                 onChange={(e) =>
                   setInvoice((prev) => ({ ...prev, clientName: e.target.value }))
                 }
-                className="w-full px-3 py-2 bg-white rounded-lg border border-slate-200 text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:border-slate-400 focus:ring-1 focus:ring-slate-400 outline-none transition shadow-2xs"
+                className={themeStyles.input}
                 placeholder="e.g. Mohamed Al-Mansoor"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                <label className={themeStyles.label}>
                   Passport / ID No.
                 </label>
                 <input
@@ -1220,13 +1365,13 @@ export default function InvoiceGenerator() {
                   onChange={(e) =>
                     setInvoice((prev) => ({ ...prev, passportNumber: e.target.value }))
                   }
-                  className="w-full px-3 py-2 bg-white rounded-lg border border-slate-200 text-xs font-mono font-medium text-slate-800 placeholder:text-slate-400 focus:border-slate-400 focus:ring-1 focus:ring-slate-400 outline-none transition shadow-2xs"
+                  className={themeStyles.inputMono}
                   placeholder="e.g. A12984572"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                <label className={themeStyles.label}>
                   Phone / WhatsApp
                 </label>
                 <input
@@ -1235,7 +1380,7 @@ export default function InvoiceGenerator() {
                   onChange={(e) =>
                     setInvoice((prev) => ({ ...prev, clientPhone: e.target.value }))
                   }
-                  className="w-full px-3 py-2 bg-white rounded-lg border border-slate-200 text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:border-slate-400 focus:ring-1 focus:ring-slate-400 outline-none transition shadow-2xs"
+                  className={themeStyles.input}
                   placeholder="+34 600 000 000"
                 />
               </div>
@@ -1243,7 +1388,7 @@ export default function InvoiceGenerator() {
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                <label className={themeStyles.label}>
                   Client Email
                 </label>
                 <input
@@ -1252,13 +1397,13 @@ export default function InvoiceGenerator() {
                   onChange={(e) =>
                     setInvoice((prev) => ({ ...prev, clientEmail: e.target.value }))
                   }
-                  className="w-full px-3 py-2 bg-white rounded-lg border border-slate-200 text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:border-slate-400 focus:ring-1 focus:ring-slate-400 outline-none transition shadow-2xs"
+                  className={themeStyles.input}
                   placeholder="client@example.com"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                <label className={themeStyles.label}>
                   Country / Residence
                 </label>
                 <input
@@ -1267,7 +1412,7 @@ export default function InvoiceGenerator() {
                   onChange={(e) =>
                     setInvoice((prev) => ({ ...prev, clientAddress: e.target.value }))
                   }
-                  className="w-full px-3 py-2 bg-white rounded-lg border border-slate-200 text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:border-slate-400 focus:ring-1 focus:ring-slate-400 outline-none transition shadow-2xs"
+                  className={themeStyles.input}
                   placeholder="e.g. Dubai, UAE"
                 />
               </div>
@@ -1275,10 +1420,10 @@ export default function InvoiceGenerator() {
           </div>
 
           {/* 3. Invoice Serial & Payment Method */}
-          <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-3.5">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-slate-400" />
+          <div className={themeStyles.cardCompact}>
+            <div className={themeStyles.cardHeader}>
+              <span className={themeStyles.cardTitle}>
+                <Calendar className="w-4 h-4 opacity-70" />
                 Invoice Serial & Payment Method
               </span>
             </div>
@@ -1286,10 +1431,10 @@ export default function InvoiceGenerator() {
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+                  <label className={`text-xs font-semibold flex items-center gap-1.5 ${isDark ? "text-zinc-300" : "text-zinc-700"}`}>
                     <span>Invoice Serial</span>
-                    <span className="text-[10px] bg-slate-100 text-slate-500 border border-slate-200 px-1.5 py-0.2 rounded font-medium flex items-center gap-0.5">
-                      <Lock className="w-2.5 h-2.5 text-slate-400" /> Locked
+                    <span className={`${themeStyles.badgeMuted} px-1.5 py-0.2 rounded font-medium flex items-center gap-0.5`}>
+                      <Lock className="w-2.5 h-2.5 opacity-60" /> Locked
                     </span>
                   </label>
                   <button
@@ -1297,9 +1442,11 @@ export default function InvoiceGenerator() {
                     onClick={handleSyncSerial}
                     disabled={isSyncing}
                     title="Sync latest synchronized serial across all admins"
-                    className="text-[11px] text-slate-600 hover:text-slate-900 font-medium flex items-center gap-1 transition"
+                    className={`text-[11px] font-medium flex items-center gap-1 transition ${
+                      isDark ? "text-zinc-400 hover:text-zinc-200" : "text-zinc-600 hover:text-zinc-900"
+                    }`}
                   >
-                    <RotateCcw className={`w-3 h-3 ${isSyncing ? "animate-spin text-slate-800" : "text-slate-400"}`} />
+                    <RotateCcw className={`w-3 h-3 ${isSyncing ? "animate-spin text-amber-500" : "opacity-60"}`} />
                     Sync
                   </button>
                 </div>
@@ -1308,35 +1455,32 @@ export default function InvoiceGenerator() {
                   value={invoice.invoiceNumber}
                   readOnly
                   disabled
-                  className="w-full px-3 py-2 bg-slate-50 text-black select-none cursor-not-allowed rounded-lg border border-slate-200 text-xs font-mono font-bold outline-none"
+                  className={`w-full px-3 py-2 select-none cursor-not-allowed rounded-lg border text-xs font-mono font-bold outline-none ${
+                    isDark
+                      ? "bg-zinc-900/90 text-zinc-200 border-zinc-800"
+                      : "bg-zinc-100 text-zinc-900 border-zinc-200"
+                  }`}
                   title="Invoice serial number is synchronized across all admins and locked from manual editing."
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                  Payment Method
-                </label>
-                <select
+                <AdminDropdown
+                  label="Payment Method"
+                  options={PAYMENT_METHODS.map((m) => ({ value: m, label: m }))}
                   value={invoice.paymentMethod}
-                  onChange={(e) =>
-                    setInvoice((prev) => ({ ...prev, paymentMethod: e.target.value }))
+                  onChange={(val) =>
+                    setInvoice((prev) => ({ ...prev, paymentMethod: val }))
                   }
-                  className="w-full px-3 py-2 bg-white rounded-lg border border-slate-200 text-xs font-medium text-slate-800 focus:border-slate-400 focus:ring-1 focus:ring-slate-400 outline-none transition shadow-2xs"
-                >
-                  {PAYMENT_METHODS.map((m) => (
-                    <option key={m} value={m}>
-                      {m}
-                    </option>
-                  ))}
-                </select>
+                  size="sm"
+                />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1.5 flex items-center justify-between">
+              <label className={`${themeStyles.label} flex items-center justify-between`}>
                 <span>Issue Date</span>
-                <span className="text-[10px] text-slate-400 font-normal">
+                <span className={`${themeStyles.subtext} font-normal`}>
                   (Year change auto-updates serial)
                 </span>
               </label>
@@ -1344,16 +1488,16 @@ export default function InvoiceGenerator() {
                 type="date"
                 value={invoice.issueDate}
                 onChange={(e) => handleIssueDateChange(e.target.value)}
-                className="w-full px-3 py-2 bg-white rounded-lg border border-slate-200 text-xs font-medium text-slate-800 focus:border-slate-400 focus:ring-1 focus:ring-slate-400 outline-none transition shadow-2xs"
+                className={themeStyles.input}
               />
             </div>
           </div>
 
           {/* 4. Service Line Items & Travel Agency Presets */}
-          <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100 flex-wrap gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-2">
-                <CreditCard className="w-4 h-4 text-slate-400" />
+          <div className={themeStyles.card}>
+            <div className={`${themeStyles.cardHeader} flex-wrap gap-2`}>
+              <span className={themeStyles.cardTitle}>
+                <CreditCard className="w-4 h-4 opacity-70" />
                 Service Line Items
               </span>
 
@@ -1370,9 +1514,9 @@ export default function InvoiceGenerator() {
                     setIsQuickSaveOpen(true);
                   }}
                   title="Save current invoice items as a reusable package"
-                  className="text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 px-2.5 py-1 rounded-lg transition flex items-center gap-1.5 shadow-2xs"
+                  className={themeStyles.btnSecondary}
                 >
-                  <BookmarkPlus className="w-3.5 h-3.5 text-slate-500" />
+                  <BookmarkPlus className="w-3.5 h-3.5 opacity-70" />
                   <span className="hidden sm:inline">Save Package</span>
                 </button>
 
@@ -1380,14 +1524,18 @@ export default function InvoiceGenerator() {
                 <div className="relative group">
                   <button
                     type="button"
-                    className="text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 px-2.5 py-1 rounded-lg transition flex items-center gap-1.5 shadow-2xs"
+                    className={themeStyles.btnSecondary}
                   >
-                    <Package className="w-3.5 h-3.5 text-slate-500" />
+                    <Package className="w-3.5 h-3.5 opacity-70" />
                     <span>Load Package</span>
-                    <ChevronDown className="w-3 h-3 text-slate-400" />
+                    <ChevronDown className="w-3 h-3 opacity-60" />
                   </button>
-                  <div className="absolute right-0 mt-1 w-72 bg-white border border-slate-200 rounded-xl shadow-lg py-1.5 hidden group-hover:block group-focus-within:block z-30">
-                    <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 flex items-center justify-between">
+                  <div className={`absolute right-0 mt-1 w-72 rounded-xl shadow-xl py-1.5 hidden group-hover:block group-focus-within:block z-30 border ${
+                    isDark ? "bg-[#18181b] border-zinc-800 text-zinc-100" : "bg-white border-zinc-200 text-zinc-700"
+                  }`}>
+                    <div className={`px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider border-b flex items-center justify-between ${
+                      isDark ? "text-zinc-400 border-zinc-800" : "text-zinc-400 border-zinc-100"
+                    }`}>
                       <span>Saved Packages ({packages.length})</span>
                       <button
                         type="button"
@@ -1395,7 +1543,7 @@ export default function InvoiceGenerator() {
                           setIsPackagesModalOpen(true);
                           setEditingPackage(null);
                         }}
-                        className="text-[#032C48] hover:underline font-semibold"
+                        className={`font-semibold hover:underline ${isDark ? "text-zinc-100" : "text-zinc-900"}`}
                       >
                         Manage
                       </button>
@@ -1414,19 +1562,27 @@ export default function InvoiceGenerator() {
                             key={pkg.id || pkg.name}
                             type="button"
                             onClick={() => handleApplyPreset(pkg)}
-                            className="w-full text-left px-3 py-2 text-xs hover:bg-slate-50 text-slate-700 font-medium border-b border-slate-50 last:border-none flex items-center justify-between gap-2 group/item"
+                            className={`w-full text-left px-3 py-2 text-xs font-medium border-b last:border-none flex items-center justify-between gap-2 group/item transition-colors ${
+                              isDark
+                                ? "hover:bg-zinc-800/80 text-zinc-300 hover:text-zinc-100 border-zinc-800"
+                                : "hover:bg-zinc-50 text-zinc-700 hover:text-zinc-900 border-zinc-100"
+                            }`}
                           >
-                            <span className="truncate group-hover/item:text-slate-900">
+                            <span className="truncate">
                               {pkg.name}
                             </span>
-                            <span className="text-[11px] font-mono font-semibold text-slate-500 shrink-0">
+                            <span className={`text-[11px] font-mono font-semibold shrink-0 ${
+                              isDark ? "text-zinc-400" : "text-zinc-500"
+                            }`}>
                               {invoice.currencySymbol || "€"}{pkgTotal.toLocaleString()}
                             </span>
                           </button>
                         );
                       })}
                     </div>
-                    <div className="pt-1.5 mt-1 border-t border-slate-100 px-2 space-y-1">
+                    <div className={`pt-1.5 mt-1 border-t px-2 space-y-1 ${
+                      isDark ? "border-zinc-800" : "border-zinc-100"
+                    }`}>
                       <button
                         type="button"
                         onClick={() => {
@@ -1436,9 +1592,11 @@ export default function InvoiceGenerator() {
                           setQuickSaveName(fallbackName);
                           setIsQuickSaveOpen(true);
                         }}
-                        className="w-full text-left px-2 py-1.5 text-xs text-slate-700 hover:bg-slate-100 rounded-lg font-medium flex items-center gap-2"
+                        className={`w-full text-left px-2 py-1.5 text-xs rounded-lg font-medium flex items-center gap-2 transition-colors ${
+                          isDark ? "text-zinc-300 hover:bg-zinc-800" : "text-zinc-700 hover:bg-zinc-100"
+                        }`}
                       >
-                        <Plus className="w-3.5 h-3.5 text-slate-500" />
+                        <Plus className="w-3.5 h-3.5 opacity-70" />
                         <span>Save Current Items as Package</span>
                       </button>
                       <button
@@ -1447,9 +1605,11 @@ export default function InvoiceGenerator() {
                           setIsPackagesModalOpen(true);
                           setEditingPackage(null);
                         }}
-                        className="w-full text-left px-2 py-1.5 text-xs text-[#032C48] hover:bg-slate-100 rounded-lg font-semibold flex items-center gap-2"
+                        className={`w-full text-left px-2 py-1.5 text-xs rounded-lg font-semibold flex items-center gap-2 transition-colors ${
+                          isDark ? "text-zinc-100 hover:bg-zinc-800" : "text-zinc-900 hover:bg-zinc-100"
+                        }`}
                       >
-                        <Sliders className="w-3.5 h-3.5 text-[#032C48]" />
+                        <Sliders className="w-3.5 h-3.5 opacity-70" />
                         <span>Manage & Edit Packages...</span>
                       </button>
                     </div>
@@ -1464,9 +1624,9 @@ export default function InvoiceGenerator() {
                     setEditingPackage(null);
                   }}
                   title="Open Saved Packages Manager"
-                  className="text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 px-2.5 py-1 rounded-lg transition flex items-center gap-1.5 shadow-2xs"
+                  className={themeStyles.btnSecondary}
                 >
-                  <Sliders className="w-3 h-3 text-slate-500" />
+                  <Sliders className="w-3 h-3 opacity-70" />
                   <span>Manage</span>
                 </button>
               </div>
@@ -1477,7 +1637,7 @@ export default function InvoiceGenerator() {
               {invoice.items.map((item, idx) => (
                 <div
                   key={item.id || idx}
-                  className="p-3.5 bg-slate-50/70 rounded-lg border border-slate-200 space-y-2.5"
+                  className={themeStyles.itemCard}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <input
@@ -1485,13 +1645,17 @@ export default function InvoiceGenerator() {
                       value={item.title}
                       onChange={(e) => handleItemChange(idx, "title", e.target.value)}
                       placeholder="Service Title"
-                      className="w-full bg-white px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-900 focus:border-slate-400 outline-none transition shadow-2xs"
+                      className={`${themeStyles.input} font-semibold`}
                     />
                     {invoice.items.length > 1 && (
                       <button
                         type="button"
                         onClick={() => handleRemoveItem(idx)}
-                        className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition"
+                        className={`p-1.5 rounded-lg transition-colors ${
+                          isDark
+                            ? "text-zinc-400 hover:text-rose-400 hover:bg-rose-950/40"
+                            : "text-zinc-400 hover:text-rose-600 hover:bg-rose-50"
+                        }`}
                         title="Remove item"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -1504,12 +1668,12 @@ export default function InvoiceGenerator() {
                     onChange={(e) => handleItemChange(idx, "description", e.target.value)}
                     placeholder="Service scope / description details..."
                     rows={2}
-                    className="w-full bg-white px-3 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-600 focus:border-slate-400 outline-none transition resize-none shadow-2xs"
+                    className={themeStyles.textarea}
                   />
 
                   <div className="grid grid-cols-3 gap-2">
                     <div>
-                      <span className="text-[11px] text-slate-500 block mb-1 font-medium">
+                      <span className={`text-[11px] block mb-1 font-medium ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
                         Quantity
                       </span>
                       <input
@@ -1517,11 +1681,11 @@ export default function InvoiceGenerator() {
                         min="1"
                         value={item.quantity}
                         onChange={(e) => handleItemChange(idx, "quantity", e.target.value)}
-                        className="w-full bg-white px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-center focus:border-slate-400 outline-none shadow-2xs"
+                        className={`${themeStyles.input} text-center`}
                       />
                     </div>
                     <div>
-                      <span className="text-[11px] text-slate-500 block mb-1 font-medium">
+                      <span className={`text-[11px] block mb-1 font-medium ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
                         Rate ({invoice.currencySymbol})
                       </span>
                       <input
@@ -1530,14 +1694,18 @@ export default function InvoiceGenerator() {
                         step="any"
                         value={item.rate}
                         onChange={(e) => handleItemChange(idx, "rate", e.target.value)}
-                        className="w-full bg-white px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-mono font-medium text-right focus:border-slate-400 outline-none shadow-2xs"
+                        className={`${themeStyles.inputMono} text-right`}
                       />
                     </div>
                     <div>
-                      <span className="text-[11px] text-slate-500 block mb-1 font-medium">
+                      <span className={`text-[11px] block mb-1 font-medium ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
                         Total ({invoice.currencySymbol})
                       </span>
-                      <div className="w-full bg-slate-100/80 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-right text-slate-800 font-mono">
+                      <div className={`w-full px-2.5 py-2 rounded-lg border text-xs font-bold text-right font-mono ${
+                        isDark
+                          ? "bg-zinc-800/90 text-zinc-100 border-zinc-700/80"
+                          : "bg-zinc-100/90 text-zinc-800 border-zinc-200"
+                      }`}>
                         {Number(item.amount || 0).toLocaleString()}
                       </div>
                     </div>
@@ -1548,7 +1716,11 @@ export default function InvoiceGenerator() {
               <button
                 type="button"
                 onClick={handleAddItem}
-                className="w-full py-2 border border-dashed border-slate-300 hover:border-slate-400 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 transition hover:bg-slate-50"
+                className={`w-full py-2 border border-dashed rounded-lg text-xs font-medium flex items-center justify-center gap-1.5 transition-colors ${
+                  isDark
+                    ? "border-zinc-700 hover:border-zinc-600 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/60"
+                    : "border-zinc-300 hover:border-zinc-400 text-zinc-600 hover:text-zinc-900 hover:bg-zinc-50"
+                }`}
               >
                 <Plus className="w-3.5 h-3.5" />
                 Add Custom Service Item
@@ -1557,23 +1729,23 @@ export default function InvoiceGenerator() {
           </div>
 
           {/* 5. Client Notes & Terms */}
-          <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-3.5">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-2">
-                <Building2 className="w-4 h-4 text-slate-400" />
+          <div className={themeStyles.cardCompact}>
+            <div className={themeStyles.cardHeader}>
+              <span className={themeStyles.cardTitle}>
+                <Building2 className="w-4 h-4 opacity-70" />
                 Notes & Terms
               </span>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+              <label className={themeStyles.label}>
                 Client Notes / Payment Terms
               </label>
               <textarea
                 value={invoice.notes}
                 onChange={(e) => setInvoice((prev) => ({ ...prev, notes: e.target.value }))}
                 rows={3}
-                className="w-full px-3 py-2 bg-white rounded-lg border border-slate-200 text-xs text-slate-800 placeholder:text-slate-400 focus:border-slate-400 focus:ring-1 focus:ring-slate-400 outline-none transition resize-none shadow-2xs"
+                className={themeStyles.textarea}
                 placeholder="Notes or terms to appear on the invoice..."
               />
             </div>
@@ -1589,13 +1761,17 @@ export default function InvoiceGenerator() {
           }`}
         >
           {/* Document Toolbar: Zoom controls & Fullscreen */}
-          <div className="w-full flex flex-wrap items-center justify-between gap-2 mb-2 px-3 py-2 bg-white rounded-xl border border-slate-200/90 shadow-sm print:hidden">
+          <div className={`w-full flex flex-wrap items-center justify-between gap-2 mb-2 px-3 py-2 rounded-xl border print:hidden transition-colors ${
+            isDark
+              ? "bg-[#121214] border-zinc-800 text-zinc-100 shadow-[0_1px_3px_rgba(0,0,0,0.5)]"
+              : "bg-white border-zinc-200/90 text-zinc-800 shadow-sm"
+          }`}>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-slate-800">
+              <span className={`text-xs font-bold ${isDark ? "text-zinc-100" : "text-zinc-800"}`}>
                 Official Invoice Preview
               </span>
-              <span className="text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded font-semibold border border-emerald-200">
-                One-Time Payment
+              <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                One-Time Payment Only
               </span>
             </div>
 
@@ -1604,32 +1780,38 @@ export default function InvoiceGenerator() {
               <button
                 type="button"
                 onClick={() => setZoom((z) => Math.max(0.4, Number((z - 0.08).toFixed(2))))}
-                className="p-1 rounded text-slate-600 hover:bg-slate-100 transition"
+                className={`p-1 rounded transition-colors ${
+                  isDark ? "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800" : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+                }`}
                 title="Zoom Out"
               >
                 <ZoomOut className="w-3.5 h-3.5" />
               </button>
-              <span className="text-xs font-mono font-bold text-slate-700 w-11 text-center">
+              <span className={`text-xs font-mono font-bold w-11 text-center ${
+                isDark ? "text-zinc-200" : "text-slate-700"
+              }`}>
                 {Math.round(zoom * 100)}%
               </span>
               <button
                 type="button"
                 onClick={() => setZoom((z) => Math.min(1.3, Number((z + 0.08).toFixed(2))))}
-                className="p-1 rounded text-slate-600 hover:bg-slate-100 transition"
+                className={`p-1 rounded transition-colors ${
+                  isDark ? "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800" : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+                }`}
                 title="Zoom In"
               >
                 <ZoomIn className="w-3.5 h-3.5" />
               </button>
 
-              <div className="h-4 w-px bg-slate-200 mx-1" />
+              <div className={`h-4 w-px mx-1 ${isDark ? "bg-zinc-800" : "bg-slate-200"}`} />
 
               <button
                 type="button"
                 onClick={() => setZoom(0.65)}
                 className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase transition ${
                   zoom === 0.65
-                    ? "bg-[#032C48] text-white"
-                    : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                    ? isDark ? "bg-zinc-100 text-zinc-950 font-bold" : "bg-slate-900 text-white"
+                    : isDark ? "bg-zinc-800 text-zinc-300 hover:bg-zinc-700" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                 }`}
                 title="Fit whole A4 sheet on screen"
               >
@@ -1641,8 +1823,8 @@ export default function InvoiceGenerator() {
                 onClick={() => setZoom(0.85)}
                 className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase transition ${
                   zoom === 0.85
-                    ? "bg-[#032C48] text-white"
-                    : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                    ? isDark ? "bg-zinc-100 text-zinc-950 font-bold" : "bg-slate-900 text-white"
+                    : isDark ? "bg-zinc-800 text-zinc-300 hover:bg-zinc-700" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                 }`}
                 title="Fit width of column"
               >
@@ -1654,20 +1836,22 @@ export default function InvoiceGenerator() {
                 onClick={() => setZoom(1.0)}
                 className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase transition ${
                   zoom === 1.0
-                    ? "bg-[#032C48] text-white"
-                    : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                    ? isDark ? "bg-zinc-100 text-zinc-950 font-bold" : "bg-slate-900 text-white"
+                    : isDark ? "bg-zinc-800 text-zinc-300 hover:bg-zinc-700" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                 }`}
                 title="Actual 100% size"
               >
                 100%
               </button>
 
-              <div className="h-4 w-px bg-slate-200 mx-1" />
+              <div className={`h-4 w-px mx-1 ${isDark ? "bg-zinc-800" : "bg-slate-200"}`} />
 
               <button
                 type="button"
                 onClick={() => setIsFullscreen(true)}
-                className="p-1 rounded text-[#032C48] hover:bg-[#032C48]/10 transition"
+                className={`p-1 rounded transition-colors ${
+                  isDark ? "text-zinc-300 hover:text-zinc-100 hover:bg-zinc-800" : "text-slate-700 hover:text-slate-900 hover:bg-slate-100"
+                }`}
                 title="Expand to Fullscreen"
               >
                 <Maximize2 className="w-3.5 h-3.5" />
@@ -1676,7 +1860,11 @@ export default function InvoiceGenerator() {
           </div>
 
           {/* Document Canvas Stage */}
-          <div className="w-full bg-slate-300/40 p-4 sm:p-6 rounded-2xl border border-slate-300/70 shadow-inner flex justify-center items-start overflow-auto max-h-[calc(100vh-140px)]">
+          <div className={`w-full p-4 sm:p-6 rounded-2xl border flex justify-center items-start overflow-auto max-h-[calc(100vh-140px)] transition-colors ${
+            isDark
+              ? "bg-[#09090B] border-zinc-800/90 shadow-2xl"
+              : "bg-slate-300/40 border-slate-300/70 shadow-inner"
+          }`}>
             <div
               className="transition-all duration-150 flex-shrink-0 relative shadow-xl rounded-sm"
               style={{
@@ -1703,7 +1891,7 @@ export default function InvoiceGenerator() {
       {/* ── FULLSCREEN PREVIEW MODAL ── */}
       {isFullscreen &&
         createPortal(
-          <div className="fixed inset-0 top-0 left-0 w-screen h-screen z-[9999] bg-[#032C48]/90 backdrop-blur-md flex flex-col p-4 sm:p-6 animate-in fade-in duration-200 print:hidden">
+          <div className="fixed inset-0 top-0 left-0 w-screen h-screen z-[9999] bg-slate-950/80 backdrop-blur-md flex flex-col p-4 sm:p-6 animate-in fade-in duration-200 print:hidden">
             <div className="flex justify-between items-center mb-3 text-white max-w-5xl mx-auto w-full">
               <div className="flex items-center gap-2">
                 <span className="font-bold text-sm">Official Invoice Preview (One-Time Payment)</span>
@@ -1720,7 +1908,7 @@ export default function InvoiceGenerator() {
                 <button
                   type="button"
                   onClick={handleDownloadPDF}
-                  className="px-3 py-1 bg-[#D4AF37] hover:bg-[#C5A880] text-[#032C48] rounded-lg text-xs font-bold flex items-center gap-1.5 transition"
+                  className="px-3 py-1 bg-[#D4AF37] hover:bg-[#C5A880] text-slate-900 rounded-lg text-xs font-bold flex items-center gap-1.5 transition"
                 >
                   <Download className="w-3.5 h-3.5" />
                   Download PDF
@@ -1748,27 +1936,39 @@ export default function InvoiceGenerator() {
       {isHistoryOpen &&
         createPortal(
           <div
-            className="fixed inset-0 top-0 left-0 w-screen h-screen z-[9999] overflow-hidden flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 print:hidden animate-in fade-in duration-150"
+            className={`fixed inset-0 top-0 left-0 w-screen h-screen z-[9999] overflow-hidden flex items-center justify-center p-4 print:hidden animate-in fade-in duration-150 ${
+              isDark ? "bg-black/70 backdrop-blur-xs" : "bg-slate-900/60 backdrop-blur-xs"
+            }`}
             onClick={() => setIsHistoryOpen(false)}
           >
             <div
-              className="bg-white w-full max-w-3xl rounded-2xl shadow-2xl border border-slate-200 flex flex-col max-h-[85vh] overflow-hidden"
+              className={`w-full max-w-3xl rounded-2xl shadow-2xl border flex flex-col max-h-[85vh] overflow-hidden ${
+                isDark ? "bg-[#121214] border-zinc-800 text-zinc-100" : "bg-white border-slate-200 text-slate-900"
+              }`}
               onClick={(e) => e.stopPropagation()}
             >
               {/* Header */}
-            <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/80">
+            <div className={`px-6 py-4 border-b flex items-center justify-between ${
+              isDark ? "border-zinc-800 bg-zinc-900/60" : "border-slate-100 bg-slate-50/80"
+            }`}>
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-[#032C48] text-white flex items-center justify-center shadow-xs">
+                <div className={`w-9 h-9 rounded-xl flex items-center justify-center shadow-xs ${
+                  isDark ? "bg-zinc-800 text-zinc-100" : "bg-slate-900 text-white"
+                }`}>
                   <FileText className="w-4 h-4 text-[#D4AF37]" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
+                  <h3 className={`text-base font-bold flex items-center gap-2 ${
+                    isDark ? "text-zinc-100" : "text-slate-900"
+                  }`}>
                     <span>Saved Invoices (JSON Archive)</span>
-                    <span className="text-xs bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full font-bold">
+                    <span className={`text-xs px-2 py-0.5 rounded-full font-bold ${
+                      isDark ? "bg-zinc-800 text-zinc-300" : "bg-slate-200 text-slate-700"
+                    }`}>
                       {savedInvoices.length}
                     </span>
                   </h3>
-                  <p className="text-xs text-slate-500">
+                  <p className={`text-xs ${isDark ? "text-zinc-400" : "text-slate-500"}`}>
                     One-time payment invoices saved upon download or manual save.
                   </p>
                 </div>
@@ -1776,28 +1976,40 @@ export default function InvoiceGenerator() {
               <button
                 type="button"
                 onClick={() => setIsHistoryOpen(false)}
-                className="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition"
+                className={`p-2 rounded-xl transition ${
+                  isDark ? "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800" : "text-slate-400 hover:text-slate-700 hover:bg-slate-200/60"
+                }`}
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Search Filter Bar */}
-            <div className="px-6 py-3 border-b border-slate-100 bg-white">
+            <div className={`px-6 py-3 border-b ${
+              isDark ? "border-zinc-800 bg-[#121214]" : "border-slate-100 bg-white"
+            }`}>
               <div className="relative">
-                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Search className={`w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 ${
+                  isDark ? "text-zinc-500" : "text-slate-400"
+                }`} />
                 <input
                   type="text"
                   placeholder="Search by client name, serial (e.g. CW2026INV190), passport, or destination..."
                   value={historySearch}
                   onChange={(e) => setHistorySearch(e.target.value)}
-                  className="w-full pl-9 pr-8 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:bg-white focus:border-slate-400 focus:ring-1 focus:ring-slate-400 outline-none transition"
+                  className={`w-full pl-9 pr-8 py-2 rounded-xl text-xs outline-none transition ${
+                    isDark
+                      ? "bg-zinc-900/90 border border-zinc-800 text-zinc-100 placeholder:text-zinc-500 focus:border-zinc-700 focus:ring-1 focus:ring-zinc-700"
+                      : "bg-slate-50 border border-slate-200 text-slate-800 focus:bg-white focus:border-slate-400 focus:ring-1 focus:ring-slate-400"
+                  }`}
                 />
                 {historySearch && (
                   <button
                     type="button"
                     onClick={() => setHistorySearch("")}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5"
+                    className={`absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 ${
+                      isDark ? "text-zinc-400 hover:text-zinc-200" : "text-slate-400 hover:text-slate-600"
+                    }`}
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -1806,19 +2018,21 @@ export default function InvoiceGenerator() {
             </div>
 
             {/* Invoices List */}
-            <div className="flex-1 overflow-y-auto p-6 space-y-3 bg-slate-50/50">
+            <div className={`flex-1 overflow-y-auto p-6 space-y-3 ${
+              isDark ? "bg-[#09090B]/60" : "bg-slate-50/50"
+            }`}>
               {isLoadingHistory ? (
-                <div className="py-12 text-center text-slate-400">
-                  <RotateCcw className="w-8 h-8 mx-auto mb-2 animate-spin text-[#032C48]" />
-                  <p className="text-xs font-semibold text-slate-600">Loading saved JSON invoices...</p>
+                <div className={`py-12 text-center ${isDark ? "text-zinc-500" : "text-slate-400"}`}>
+                  <RotateCcw className={`w-8 h-8 mx-auto mb-2 animate-spin ${isDark ? "text-zinc-300" : "text-slate-800"}`} />
+                  <p className={`text-xs font-semibold ${isDark ? "text-zinc-300" : "text-slate-600"}`}>Loading saved JSON invoices...</p>
                 </div>
               ) : filteredInvoices.length === 0 ? (
-                <div className="py-12 text-center text-slate-400">
-                  <FolderOpen className="w-10 h-10 mx-auto mb-2 text-slate-300" />
-                  <p className="text-sm font-semibold text-slate-600">
+                <div className={`py-12 text-center ${isDark ? "text-zinc-500" : "text-slate-400"}`}>
+                  <FolderOpen className={`w-10 h-10 mx-auto mb-2 ${isDark ? "text-zinc-700" : "text-slate-300"}`} />
+                  <p className={`text-sm font-semibold ${isDark ? "text-zinc-300" : "text-slate-600"}`}>
                     {historySearch ? "No matching invoices found" : "No saved invoices in database yet"}
                   </p>
-                  <p className="text-xs text-slate-400 mt-1 max-w-sm mx-auto">
+                  <p className={`text-xs mt-1 max-w-sm mx-auto ${isDark ? "text-zinc-500" : "text-slate-400"}`}>
                     {historySearch
                       ? "Try searching for a different name, invoice serial, or passport number."
                       : "Every time an invoice is downloaded as PDF, its full JSON payload is automatically preserved here."}
@@ -1828,42 +2042,60 @@ export default function InvoiceGenerator() {
                 filteredInvoices.map((inv) => (
                   <div
                     key={inv.id || inv.invoiceNumber}
-                    className="bg-white border border-slate-200 rounded-xl p-4 hover:border-slate-300 hover:shadow-xs transition flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+                    className={`border rounded-xl p-4 transition flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 ${
+                      isDark
+                        ? "bg-[#121214] border-zinc-800 hover:border-zinc-700 shadow-xs"
+                        : "bg-white border-slate-200 hover:border-slate-300 hover:shadow-xs"
+                    }`}
                   >
                     <div className="space-y-1.5 flex-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-mono font-bold text-xs text-[#032C48] bg-slate-100 px-2 py-0.5 rounded border border-slate-200">
+                        <span className={`font-mono font-bold text-xs px-2 py-0.5 rounded border ${
+                          isDark
+                            ? "text-zinc-200 bg-zinc-900 border-zinc-800"
+                            : "text-slate-900 bg-slate-100 border-slate-200"
+                        }`}>
                           {inv.invoiceNumber}
                         </span>
                         <span
                           className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider ${
-                            (inv.paymentStatus || "").includes("PAID")
-                              ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                              : "bg-amber-50 text-amber-700 border border-amber-200"
+                            isDark
+                              ? (inv.paymentStatus || "").includes("PAID")
+                                ? "bg-emerald-950/60 text-emerald-400 border border-emerald-900/80"
+                                : "bg-amber-950/60 text-amber-400 border border-amber-900/80"
+                              : (inv.paymentStatus || "").includes("PAID")
+                                ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                                : "bg-amber-50 text-amber-700 border border-amber-200"
                           }`}
                         >
                           {inv.paymentStatus || "PAID IN FULL"}
                         </span>
-                        <span className="text-[11px] text-slate-400 flex items-center gap-1">
-                          <Calendar className="w-3 h-3 text-slate-300" />
+                        <span className={`text-[11px] flex items-center gap-1 ${
+                          isDark ? "text-zinc-500" : "text-slate-400"
+                        }`}>
+                          <Calendar className={`w-3 h-3 ${isDark ? "text-zinc-600" : "text-slate-300"}`} />
                           {inv.issueDate}
                         </span>
                       </div>
 
-                      <h4 className="text-sm font-bold text-slate-900 truncate">
+                      <h4 className={`text-sm font-bold truncate ${
+                        isDark ? "text-zinc-100" : "text-slate-900"
+                      }`}>
                         {inv.clientName || "Valued Client"}
                       </h4>
 
-                      <div className="flex items-center gap-3 text-xs text-slate-500 flex-wrap">
+                      <div className={`flex items-center gap-3 text-xs flex-wrap ${
+                        isDark ? "text-zinc-400" : "text-slate-500"
+                      }`}>
                         {inv.passportNumber && (
                           <span>
-                            Passport: <strong className="font-mono text-slate-700">{inv.passportNumber}</strong>
+                            Passport: <strong className={`font-mono ${isDark ? "text-zinc-300" : "text-slate-700"}`}>{inv.passportNumber}</strong>
                           </span>
                         )}
                         <span>
-                          Total Paid: <strong className="text-slate-800 font-mono">{inv.currencySymbol || "€"}{Number(inv.totalAmount || 0).toLocaleString()}</strong>
+                          Total Paid: <strong className={`font-mono ${isDark ? "text-zinc-200" : "text-slate-800"}`}>{inv.currencySymbol || "€"}{Number(inv.totalAmount || 0).toLocaleString()}</strong>
                         </span>
-                        <span className="text-emerald-700 text-[11px] font-medium">
+                        <span className={`text-[11px] font-medium ${isDark ? "text-emerald-400" : "text-emerald-700"}`}>
                           • One-Time Settlement
                         </span>
                       </div>
@@ -1873,7 +2105,11 @@ export default function InvoiceGenerator() {
                       <button
                         type="button"
                         onClick={() => handleLoadSavedInvoice(inv)}
-                        className="px-3.5 py-1.5 bg-[#032C48] hover:bg-[#05436E] text-white text-xs font-semibold rounded-lg transition shadow-xs flex items-center gap-1.5"
+                        className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition shadow-xs flex items-center gap-1.5 ${
+                          isDark
+                            ? "bg-zinc-100 text-zinc-950 hover:bg-zinc-200"
+                            : "bg-slate-900 hover:bg-slate-800 text-white"
+                        }`}
                       >
                         <Sliders className="w-3 h-3 text-[#D4AF37]" />
                         <span>Edit / Re-download</span>
@@ -1882,7 +2118,11 @@ export default function InvoiceGenerator() {
                         type="button"
                         onClick={(e) => handleDeleteSavedInvoice(inv.id, inv.invoiceNumber, e)}
                         title="Delete from JSON archive"
-                        className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition"
+                        className={`p-1.5 rounded-lg transition ${
+                          isDark
+                            ? "text-zinc-400 hover:text-rose-400 hover:bg-rose-950/30"
+                            : "text-slate-400 hover:text-rose-600 hover:bg-rose-50"
+                        }`}
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -1893,15 +2133,21 @@ export default function InvoiceGenerator() {
             </div>
 
             {/* Footer */}
-            <div className="px-6 py-3 border-t border-slate-100 bg-white flex items-center justify-between text-xs text-slate-500">
+            <div className={`px-6 py-3 border-t flex items-center justify-between text-xs ${
+              isDark ? "border-zinc-800 bg-[#121214] text-zinc-400" : "border-slate-100 bg-white text-slate-500"
+            }`}>
               <span className="flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                Synchronized JSON Database (<code className="bg-slate-100 px-1 py-0.2 rounded font-mono text-[11px]">backend/db/data.json</code>)
+                Synchronized JSON Database (<code className={`px-1 py-0.2 rounded font-mono text-[11px] ${
+                  isDark ? "bg-zinc-800 text-zinc-300" : "bg-slate-100 text-slate-700"
+                }`}>backend/db/data.json</code>)
               </span>
               <button
                 type="button"
                 onClick={() => setIsHistoryOpen(false)}
-                className="px-4 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 rounded-lg transition"
+                className={`px-4 py-1.5 text-xs font-semibold rounded-lg transition ${
+                  isDark ? "text-zinc-300 hover:bg-zinc-800 hover:text-zinc-100" : "text-slate-700 hover:bg-slate-100"
+                }`}
               >
                 Close
               </button>
@@ -1915,30 +2161,40 @@ export default function InvoiceGenerator() {
       {isPackagesModalOpen &&
         createPortal(
           <div
-            className="fixed inset-0 top-0 left-0 w-screen h-screen z-[9999] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 overflow-y-auto animate-in fade-in duration-150"
+            className={`fixed inset-0 top-0 left-0 w-screen h-screen z-[9999] backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 overflow-y-auto animate-in fade-in duration-150 ${
+              isDark ? "bg-black/70" : "bg-slate-900/60"
+            }`}
             onClick={(e) => {
               if (e.target === e.currentTarget) setIsPackagesModalOpen(false);
             }}
           >
             <div
-              className="bg-white rounded-xl border border-slate-200 shadow-xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150"
+              className={`rounded-xl border shadow-xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150 ${
+                isDark ? "bg-[#121214] border-zinc-800 text-zinc-100" : "bg-white border-slate-200"
+              }`}
               onClick={(e) => e.stopPropagation()}
             >
               {/* ── MODE 1: EDITING / CREATING PACKAGE ── */}
             {editingPackage ? (
               <>
                 {/* Header */}
-                <div className="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-white">
+                <div className={`px-5 py-3.5 border-b flex items-center justify-between ${
+                  isDark ? "border-zinc-800 bg-[#121214]" : "border-slate-100 bg-white"
+                }`}>
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={() => setEditingPackage(null)}
-                      className="p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition mr-0.5"
+                      className={`p-1 rounded-md transition mr-0.5 ${
+                        isDark ? "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800" : "text-slate-400 hover:text-slate-700 hover:bg-slate-100"
+                      }`}
                       title="Back to package list"
                     >
                       <ChevronLeft className="w-4 h-4" />
                     </button>
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800">
+                    <h3 className={`text-xs font-bold uppercase tracking-wider ${
+                      isDark ? "text-zinc-200" : "text-slate-800"
+                    }`}>
                       {packages.some((p) => p.id === editingPackage.id)
                         ? "Edit Package"
                         : "New Package"}
@@ -1949,14 +2205,18 @@ export default function InvoiceGenerator() {
                     <button
                       type="button"
                       onClick={() => setEditingPackage(null)}
-                      className="px-2.5 py-1 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition"
+                      className={`px-2.5 py-1 text-xs font-medium rounded-lg transition ${
+                        isDark ? "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800" : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+                      }`}
                     >
                       Cancel
                     </button>
                     <button
                       type="button"
                       onClick={handleSavePackage}
-                      className="px-3.5 py-1.5 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition shadow-2xs flex items-center gap-1.5"
+                      className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition shadow-2xs flex items-center gap-1.5 ${
+                        isDark ? "bg-zinc-100 text-zinc-950 hover:bg-zinc-200 font-semibold" : "text-white bg-slate-900 hover:bg-slate-800"
+                      }`}
                     >
                       <Save className="w-3.5 h-3.5" />
                       <span>Save Package</span>
@@ -1965,10 +2225,14 @@ export default function InvoiceGenerator() {
                 </div>
 
                 {/* Form Body */}
-                <div className="flex-1 overflow-y-auto p-5 space-y-4 bg-white">
+                <div className={`flex-1 overflow-y-auto p-5 space-y-4 ${
+                  isDark ? "bg-[#121214]" : "bg-white"
+                }`}>
                   {/* Package Name */}
                   <div>
-                    <label className="text-xs font-semibold text-slate-700 block mb-1">
+                    <label className={`text-xs font-semibold block mb-1 ${
+                      isDark ? "text-zinc-300" : "text-slate-700"
+                    }`}>
                       Package Name <span className="text-rose-500">*</span>
                     </label>
                     <input
@@ -1978,18 +2242,26 @@ export default function InvoiceGenerator() {
                         setEditingPackage((prev) => ({ ...prev, name: e.target.value }))
                       }
                       placeholder="e.g. Schengen Visa & Flight Verification Dossier"
-                      className="w-full px-3 py-2 bg-white rounded-lg border border-slate-200 text-xs font-semibold text-slate-900 focus:border-slate-400 focus:ring-1 focus:ring-slate-400 outline-none transition shadow-2xs"
+                      className={`w-full px-3 py-2 rounded-lg border text-xs font-semibold outline-none transition shadow-2xs ${
+                        isDark
+                          ? "bg-zinc-900 border-zinc-800 text-zinc-100 placeholder:text-zinc-500 focus:border-zinc-700 focus:ring-1 focus:ring-zinc-700"
+                          : "bg-white border-slate-200 text-slate-900 focus:border-slate-400 focus:ring-1 focus:ring-slate-400"
+                      }`}
                     />
                   </div>
 
                   {/* Service Items */}
                   <div className="space-y-3">
                     <div className="flex items-center justify-between pt-1">
-                      <span className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                        <CreditCard className="w-3.5 h-3.5 text-slate-400" />
+                      <span className={`text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 ${
+                        isDark ? "text-zinc-300" : "text-slate-700"
+                      }`}>
+                        <CreditCard className={`w-3.5 h-3.5 ${isDark ? "text-zinc-500" : "text-slate-400"}`} />
                         Service Items ({editingPackage.items.length})
                       </span>
-                      <span className="text-xs font-mono font-bold text-slate-800">
+                      <span className={`text-xs font-mono font-bold ${
+                        isDark ? "text-zinc-200" : "text-slate-800"
+                      }`}>
                         Total: {invoice.currencySymbol || "€"}
                         {editingPackage.items
                           .reduce((sum, it) => sum + (Number(it.amount) || 0), 0)
@@ -2000,7 +2272,9 @@ export default function InvoiceGenerator() {
                     {editingPackage.items.map((item, idx) => (
                       <div
                         key={item.id || idx}
-                        className="p-3 bg-slate-50/70 rounded-lg border border-slate-200 space-y-2.5"
+                        className={`p-3 rounded-lg border space-y-2.5 ${
+                          isDark ? "bg-zinc-900/60 border-zinc-800" : "bg-slate-50/70 border-slate-200"
+                        }`}
                       >
                         <div className="flex items-center justify-between gap-2">
                           <input
@@ -2008,13 +2282,19 @@ export default function InvoiceGenerator() {
                             value={item.title}
                             onChange={(e) => handlePackageItemChange(idx, "title", e.target.value)}
                             placeholder="Service Title"
-                            className="w-full px-2.5 py-1.5 bg-white rounded-md border border-slate-200 text-xs font-semibold text-slate-900 focus:border-slate-400 outline-none transition shadow-2xs"
+                            className={`w-full px-2.5 py-1.5 rounded-md border text-xs font-semibold outline-none transition shadow-2xs ${
+                              isDark
+                                ? "bg-[#121214] border-zinc-800 text-zinc-100 focus:border-zinc-700"
+                                : "bg-white border-slate-200 text-slate-900 focus:border-slate-400"
+                            }`}
                           />
                           {editingPackage.items.length > 1 && (
                             <button
                               type="button"
                               onClick={() => handlePackageRemoveItem(idx)}
-                              className="p-1 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition"
+                              className={`p-1 rounded-md transition ${
+                                isDark ? "text-zinc-500 hover:text-rose-400 hover:bg-rose-950/30" : "text-slate-400 hover:text-rose-600 hover:bg-rose-50"
+                              }`}
                               title="Remove service"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -2027,33 +2307,49 @@ export default function InvoiceGenerator() {
                           onChange={(e) => handlePackageItemChange(idx, "description", e.target.value)}
                           placeholder="Description details..."
                           rows={2}
-                          className="w-full px-2.5 py-1.5 bg-white rounded-md border border-slate-200 text-xs text-slate-600 focus:border-slate-400 outline-none transition resize-none shadow-2xs"
+                          className={`w-full px-2.5 py-1.5 rounded-md border text-xs outline-none transition resize-none shadow-2xs ${
+                            isDark
+                              ? "bg-[#121214] border-zinc-800 text-zinc-300 focus:border-zinc-700"
+                              : "bg-white border-slate-200 text-slate-600 focus:border-slate-400"
+                          }`}
                         />
 
                         <div className="grid grid-cols-3 gap-2">
                           <div>
-                            <span className="text-[10px] text-slate-500 block mb-0.5">Quantity</span>
+                            <span className={`text-[10px] block mb-0.5 ${isDark ? "text-zinc-400" : "text-slate-500"}`}>Quantity</span>
                             <input
                               type="number"
                               min="1"
                               value={item.quantity}
                               onChange={(e) => handlePackageItemChange(idx, "quantity", e.target.value)}
-                              className="w-full px-2 py-1 bg-white rounded-md border border-slate-200 text-xs font-mono text-slate-800 focus:border-slate-400 outline-none transition shadow-2xs"
+                              className={`w-full px-2 py-1 rounded-md border text-xs font-mono outline-none transition shadow-2xs ${
+                                isDark
+                                  ? "bg-[#121214] border-zinc-800 text-zinc-200 focus:border-zinc-700"
+                                  : "bg-white border-slate-200 text-slate-800 focus:border-slate-400"
+                              }`}
                             />
                           </div>
                           <div>
-                            <span className="text-[10px] text-slate-500 block mb-0.5">Rate ({invoice.currencySymbol || "€"})</span>
+                            <span className={`text-[10px] block mb-0.5 ${isDark ? "text-zinc-400" : "text-slate-500"}`}>Rate ({invoice.currencySymbol || "€"})</span>
                             <input
                               type="number"
                               min="0"
                               value={item.rate}
                               onChange={(e) => handlePackageItemChange(idx, "rate", e.target.value)}
-                              className="w-full px-2 py-1 bg-white rounded-md border border-slate-200 text-xs font-mono text-slate-800 focus:border-slate-400 outline-none transition shadow-2xs"
+                              className={`w-full px-2 py-1 rounded-md border text-xs font-mono outline-none transition shadow-2xs ${
+                                isDark
+                                  ? "bg-[#121214] border-zinc-800 text-zinc-200 focus:border-zinc-700"
+                                  : "bg-white border-slate-200 text-slate-800 focus:border-slate-400"
+                              }`}
                             />
                           </div>
                           <div>
-                            <span className="text-[10px] text-slate-500 block mb-0.5">Line Total</span>
-                            <div className="w-full px-2 py-1 bg-slate-100 rounded-md border border-slate-200 text-xs font-mono font-bold text-slate-800">
+                            <span className={`text-[10px] block mb-0.5 ${isDark ? "text-zinc-400" : "text-slate-500"}`}>Line Total</span>
+                            <div className={`w-full px-2 py-1 rounded-md border text-xs font-mono font-bold ${
+                              isDark
+                                ? "bg-zinc-800/80 border-zinc-700 text-zinc-200"
+                                : "bg-slate-100 border-slate-200 text-slate-800"
+                            }`}>
                               {invoice.currencySymbol || "€"}{(Number(item.amount) || 0).toLocaleString()}
                             </div>
                           </div>
@@ -2064,7 +2360,11 @@ export default function InvoiceGenerator() {
                     <button
                       type="button"
                       onClick={handlePackageAddItem}
-                      className="w-full py-2 border border-dashed border-slate-300 hover:border-slate-400 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 transition hover:bg-slate-50"
+                      className={`w-full py-2 border border-dashed rounded-lg text-xs font-medium flex items-center justify-center gap-1.5 transition ${
+                        isDark
+                          ? "border-zinc-800 hover:border-zinc-700 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/50"
+                          : "border-slate-300 hover:border-slate-400 text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+                      }`}
                     >
                       <Plus className="w-3.5 h-3.5" />
                       Add Service Item
@@ -2073,10 +2373,12 @@ export default function InvoiceGenerator() {
                 </div>
 
                 {/* Footer */}
-                <div className="px-5 py-3 border-t border-slate-100 bg-white flex items-center justify-between">
-                  <span className="text-xs text-slate-500">
+                <div className={`px-5 py-3 border-t flex items-center justify-between ${
+                  isDark ? "border-zinc-800 bg-[#121214]" : "border-slate-100 bg-white"
+                }`}>
+                  <span className={`text-xs ${isDark ? "text-zinc-400" : "text-slate-500"}`}>
                     Total:{" "}
-                    <strong className="text-slate-900 font-mono font-bold">
+                    <strong className={`font-mono font-bold ${isDark ? "text-zinc-100" : "text-slate-900"}`}>
                       {invoice.currencySymbol || "€"}
                       {editingPackage.items
                         .reduce((sum, it) => sum + (Number(it.amount) || 0), 0)
@@ -2087,14 +2389,18 @@ export default function InvoiceGenerator() {
                     <button
                       type="button"
                       onClick={() => setEditingPackage(null)}
-                      className="px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-lg transition"
+                      className={`px-3 py-1.5 text-xs font-medium rounded-lg transition ${
+                        isDark ? "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800" : "text-slate-600 hover:bg-slate-100"
+                      }`}
                     >
                       Cancel
                     </button>
                     <button
                       type="button"
                       onClick={handleSavePackage}
-                      className="px-4 py-1.5 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition shadow-2xs flex items-center gap-1.5"
+                      className={`px-4 py-1.5 text-xs font-semibold rounded-lg transition shadow-2xs flex items-center gap-1.5 ${
+                        isDark ? "bg-zinc-100 text-zinc-950 hover:bg-zinc-200 font-semibold" : "text-white bg-slate-900 hover:bg-slate-800"
+                      }`}
                     >
                       <Save className="w-3.5 h-3.5" />
                       <span>Save Package</span>
@@ -2106,13 +2412,19 @@ export default function InvoiceGenerator() {
               /* ── MODE 2: PACKAGE LIST ── */
               <>
                 {/* Header */}
-                <div className="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-white">
+                <div className={`px-5 py-3.5 border-b flex items-center justify-between ${
+                  isDark ? "border-zinc-800 bg-[#121214]" : "border-slate-100 bg-white"
+                }`}>
                   <div className="flex items-center gap-2">
-                    <CreditCard className="w-4 h-4 text-slate-400" />
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800">
+                    <CreditCard className={`w-4 h-4 ${isDark ? "text-zinc-500" : "text-slate-400"}`} />
+                    <h3 className={`text-xs font-bold uppercase tracking-wider ${
+                      isDark ? "text-zinc-200" : "text-slate-800"
+                    }`}>
                       Saved Service Packages
                     </h3>
-                    <span className="text-[10px] font-mono font-semibold text-slate-500 bg-slate-100 px-1.5 py-0.2 rounded-full border border-slate-200">
+                    <span className={`text-[10px] font-mono font-semibold px-1.5 py-0.2 rounded-full border ${
+                      isDark ? "text-zinc-300 bg-zinc-800 border-zinc-700" : "text-slate-500 bg-slate-100 border-slate-200"
+                    }`}>
                       {packages.length}
                     </span>
                   </div>
@@ -2122,14 +2434,18 @@ export default function InvoiceGenerator() {
                       type="button"
                       onClick={handleResetDefaultPackages}
                       title="Restore default packages"
-                      className="text-xs text-slate-400 hover:text-slate-700 px-2 py-1 rounded transition"
+                      className={`text-xs px-2 py-1 rounded transition ${
+                        isDark ? "text-zinc-400 hover:text-zinc-200" : "text-slate-400 hover:text-slate-700"
+                      }`}
                     >
                       Reset Defaults
                     </button>
                     <button
                       type="button"
                       onClick={handleStartCreatePackage}
-                      className="px-3 py-1 text-xs font-medium text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition shadow-2xs flex items-center gap-1"
+                      className={`px-3 py-1 text-xs font-medium rounded-lg transition shadow-2xs flex items-center gap-1 ${
+                        isDark ? "bg-zinc-100 text-zinc-950 hover:bg-zinc-200 font-semibold" : "text-white bg-slate-900 hover:bg-slate-800"
+                      }`}
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>New Package</span>
@@ -2137,7 +2453,9 @@ export default function InvoiceGenerator() {
                     <button
                       type="button"
                       onClick={() => setIsPackagesModalOpen(false)}
-                      className="p-1 text-slate-400 hover:text-slate-600 rounded transition ml-1"
+                      className={`p-1 rounded transition ml-1 ${
+                        isDark ? "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800" : "text-slate-400 hover:text-slate-600 hover:bg-slate-100"
+                      }`}
                     >
                       <X className="w-4 h-4" />
                     </button>
@@ -2145,21 +2463,31 @@ export default function InvoiceGenerator() {
                 </div>
 
                 {/* Search Bar */}
-                <div className="px-5 py-2 border-b border-slate-100 bg-white">
+                <div className={`px-5 py-2 border-b ${
+                  isDark ? "border-zinc-800 bg-[#121214]" : "border-slate-100 bg-white"
+                }`}>
                   <div className="relative">
-                    <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <Search className={`w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 ${
+                      isDark ? "text-zinc-500" : "text-slate-400"
+                    }`} />
                     <input
                       type="text"
                       placeholder="Search packages by title or item..."
                       value={packageSearch}
                       onChange={(e) => setPackageSearch(e.target.value)}
-                      className="w-full pl-8 pr-7 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-800 focus:bg-white focus:border-slate-400 outline-none transition shadow-2xs"
+                      className={`w-full pl-8 pr-7 py-1.5 rounded-lg text-xs outline-none transition shadow-2xs ${
+                        isDark
+                          ? "bg-zinc-900 border border-zinc-800 text-zinc-100 placeholder:text-zinc-500 focus:bg-[#121214] focus:border-zinc-700"
+                          : "bg-slate-50 border border-slate-200 text-slate-800 focus:bg-white focus:border-slate-400"
+                      }`}
                     />
                     {packageSearch && (
                       <button
                         type="button"
                         onClick={() => setPackageSearch("")}
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5"
+                        className={`absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 ${
+                          isDark ? "text-zinc-400 hover:text-zinc-200" : "text-slate-400 hover:text-slate-600"
+                        }`}
                       >
                         <X className="w-3 h-3" />
                       </button>
@@ -2168,18 +2496,22 @@ export default function InvoiceGenerator() {
                 </div>
 
                 {/* Package List */}
-                <div className="flex-1 overflow-y-auto p-4 space-y-2.5 bg-slate-50/40">
+                <div className={`flex-1 overflow-y-auto p-4 space-y-2.5 ${
+                  isDark ? "bg-[#09090B]/60" : "bg-slate-50/40"
+                }`}>
                   {filteredPackages.length === 0 ? (
-                    <div className="py-10 text-center text-slate-400">
-                      <Package className="w-8 h-8 mx-auto mb-2 text-slate-300" />
-                      <p className="text-xs font-semibold text-slate-600">
+                    <div className={`py-10 text-center ${isDark ? "text-zinc-500" : "text-slate-400"}`}>
+                      <Package className={`w-8 h-8 mx-auto mb-2 ${isDark ? "text-zinc-700" : "text-slate-300"}`} />
+                      <p className={`text-xs font-semibold ${isDark ? "text-zinc-300" : "text-slate-600"}`}>
                         {packageSearch ? "No matching packages found" : "No saved packages yet"}
                       </p>
                       <div className="mt-3 flex items-center justify-center gap-2">
                         <button
                           type="button"
                           onClick={handleStartCreatePackage}
-                          className="px-3 py-1.5 text-xs font-medium text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition shadow-2xs"
+                          className={`px-3 py-1.5 text-xs font-medium rounded-lg transition shadow-2xs ${
+                            isDark ? "bg-zinc-100 text-zinc-950 hover:bg-zinc-200 font-semibold" : "text-white bg-slate-900 hover:bg-slate-800"
+                          }`}
                         >
                           + Create Package
                         </button>
@@ -2197,17 +2529,25 @@ export default function InvoiceGenerator() {
                       return (
                         <div
                           key={pkg.id || pkg.name}
-                          className="bg-white border border-slate-200 rounded-xl p-3.5 hover:border-slate-300 transition shadow-2xs space-y-2"
+                          className={`border rounded-xl p-3.5 transition shadow-2xs space-y-2 ${
+                            isDark
+                              ? "bg-[#121214] border-zinc-800 hover:border-zinc-700"
+                              : "bg-white border-slate-200 hover:border-slate-300"
+                          }`}
                         >
                           <div className="flex items-center justify-between gap-2">
                             <div className="min-w-0 flex-1">
-                              <h4 className="text-xs font-semibold text-slate-900 truncate">
+                              <h4 className={`text-xs font-semibold truncate ${
+                                isDark ? "text-zinc-100" : "text-slate-900"
+                              }`}>
                                 {pkg.name}
                               </h4>
-                              <div className="flex items-center gap-2 text-[11px] text-slate-400 mt-0.5">
+                              <div className={`flex items-center gap-2 text-[11px] mt-0.5 ${
+                                isDark ? "text-zinc-400" : "text-slate-400"
+                              }`}>
                                 <span>{pkg.items?.length || 0} items</span>
                                 <span>•</span>
-                                <span className="font-mono font-bold text-slate-800">
+                                <span className={`font-mono font-bold ${isDark ? "text-zinc-200" : "text-slate-800"}`}>
                                   {invoice.currencySymbol || "€"}{pkgTotal.toLocaleString()}
                                 </span>
                               </div>
@@ -2220,7 +2560,9 @@ export default function InvoiceGenerator() {
                                   handleApplyPreset(pkg);
                                   setIsPackagesModalOpen(false);
                                 }}
-                                className="px-2.5 py-1 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium rounded-lg transition shadow-2xs"
+                                className={`px-2.5 py-1 text-xs font-medium rounded-lg transition shadow-2xs ${
+                                  isDark ? "bg-zinc-100 text-zinc-950 hover:bg-zinc-200 font-semibold" : "bg-slate-900 hover:bg-slate-800 text-white"
+                                }`}
                               >
                                 Apply
                               </button>
@@ -2228,7 +2570,9 @@ export default function InvoiceGenerator() {
                                 type="button"
                                 onClick={() => handleStartEditPackage(pkg)}
                                 title="Edit package"
-                                className="p-1 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-md transition"
+                                className={`p-1 rounded-md transition ${
+                                  isDark ? "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800" : "text-slate-400 hover:text-slate-700 hover:bg-slate-100"
+                                }`}
                               >
                                 <Edit2 className="w-3.5 h-3.5" />
                               </button>
@@ -2236,7 +2580,9 @@ export default function InvoiceGenerator() {
                                 type="button"
                                 onClick={(e) => handleDuplicatePackage(pkg, e)}
                                 title="Duplicate package"
-                                className="p-1 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-md transition"
+                                className={`p-1 rounded-md transition ${
+                                  isDark ? "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800" : "text-slate-400 hover:text-slate-700 hover:bg-slate-100"
+                                }`}
                               >
                                 <Copy className="w-3.5 h-3.5" />
                               </button>
@@ -2244,7 +2590,9 @@ export default function InvoiceGenerator() {
                                 type="button"
                                 onClick={(e) => handleDeletePackage(pkg.id, pkg.name, e)}
                                 title="Delete package"
-                                className="p-1 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-md transition"
+                                className={`p-1 rounded-md transition ${
+                                  isDark ? "text-zinc-400 hover:text-rose-400 hover:bg-rose-950/30" : "text-slate-400 hover:text-rose-600 hover:bg-rose-50"
+                                }`}
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
                               </button>
@@ -2252,16 +2600,22 @@ export default function InvoiceGenerator() {
                           </div>
 
                           {/* Compact preview of items in the package */}
-                          <div className="pt-1.5 border-t border-slate-100 space-y-1">
+                          <div className={`pt-1.5 border-t space-y-1 ${
+                            isDark ? "border-zinc-800" : "border-slate-100"
+                          }`}>
                             {(pkg.items || []).map((it, itIdx) => (
                               <div
                                 key={it.id || itIdx}
-                                className="flex items-center justify-between text-[11px] text-slate-600"
+                                className={`flex items-center justify-between text-[11px] ${
+                                  isDark ? "text-zinc-300" : "text-slate-600"
+                                }`}
                               >
                                 <span className="truncate pr-2 font-medium">
                                   {it.title || "Service item"}
                                 </span>
-                                <span className="font-mono text-slate-400 shrink-0">
+                                <span className={`font-mono shrink-0 ${
+                                  isDark ? "text-zinc-400" : "text-slate-400"
+                                }`}>
                                   {it.quantity} × {invoice.currencySymbol || "€"}{Number(it.rate || 0).toLocaleString()}
                                 </span>
                               </div>
@@ -2274,12 +2628,16 @@ export default function InvoiceGenerator() {
                 </div>
 
                 {/* Footer */}
-                <div className="px-5 py-2.5 border-t border-slate-100 bg-white flex items-center justify-between text-xs text-slate-400">
+                <div className={`px-5 py-2.5 border-t flex items-center justify-between text-xs ${
+                  isDark ? "border-zinc-800 bg-[#121214] text-zinc-400" : "border-slate-100 bg-white text-slate-400"
+                }`}>
                   <span className="text-[11px]">Saved packages stored in browser session</span>
                   <button
                     type="button"
                     onClick={() => setIsPackagesModalOpen(false)}
-                    className="text-xs font-medium text-slate-700 hover:text-slate-900 px-2.5 py-1 rounded-md transition hover:bg-slate-100"
+                    className={`text-xs font-medium px-2.5 py-1 rounded-md transition ${
+                      isDark ? "text-zinc-300 hover:text-zinc-100 hover:bg-zinc-800" : "text-slate-700 hover:text-slate-900 hover:bg-slate-100"
+                    }`}
                   >
                     Close
                   </button>
@@ -2295,23 +2653,33 @@ export default function InvoiceGenerator() {
       {isQuickSaveOpen &&
         createPortal(
           <div
-            className="fixed inset-0 top-0 left-0 w-screen h-screen z-[9999] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-150"
+            className={`fixed inset-0 top-0 left-0 w-screen h-screen z-[9999] backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-150 ${
+              isDark ? "bg-black/70" : "bg-slate-900/60"
+            }`}
             onClick={(e) => {
               if (e.target === e.currentTarget) setIsQuickSaveOpen(false);
             }}
           >
             <div
-              className="bg-white rounded-xl border border-slate-200 shadow-xl w-full max-w-sm overflow-hidden animate-in fade-in zoom-in-95 duration-150"
+              className={`rounded-xl border shadow-xl w-full max-w-sm overflow-hidden animate-in fade-in zoom-in-95 duration-150 ${
+                isDark ? "bg-[#121214] border-zinc-800 text-zinc-100 shadow-2xl" : "bg-white border-slate-200"
+              }`}
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-800">
+              <div className={`px-4 py-3 border-b flex items-center justify-between ${
+                isDark ? "border-zinc-800" : "border-slate-100"
+              }`}>
+                <span className={`text-xs font-bold uppercase tracking-wider ${
+                  isDark ? "text-zinc-200" : "text-slate-800"
+                }`}>
                   Save as Package
                 </span>
                 <button
                   type="button"
                   onClick={() => setIsQuickSaveOpen(false)}
-                  className="text-slate-400 hover:text-slate-600 p-0.5 rounded"
+                  className={`p-0.5 rounded transition ${
+                    isDark ? "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800" : "text-slate-400 hover:text-slate-600 hover:bg-slate-100"
+                  }`}
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -2319,7 +2687,9 @@ export default function InvoiceGenerator() {
 
               <div className="p-4 space-y-3">
                 <div>
-                  <label className="text-xs font-semibold text-slate-700 block mb-1">
+                  <label className={`text-xs font-semibold block mb-1 ${
+                    isDark ? "text-zinc-300" : "text-slate-700"
+                  }`}>
                     Package Name
                   </label>
                   <input
@@ -2334,30 +2704,46 @@ export default function InvoiceGenerator() {
                         handleQuickSaveCurrentAsPackage();
                       }
                     }}
-                    className="w-full px-3 py-2 bg-white rounded-lg border border-slate-200 text-xs font-semibold text-slate-900 focus:border-slate-400 focus:ring-1 focus:ring-slate-400 outline-none transition shadow-2xs"
+                    className={`w-full px-3 py-2 rounded-lg border text-xs font-semibold outline-none transition shadow-2xs ${
+                      isDark
+                        ? "bg-zinc-900 border-zinc-800 text-zinc-100 placeholder:text-zinc-500 focus:border-zinc-700 focus:ring-1 focus:ring-zinc-700"
+                        : "bg-white border-slate-200 text-slate-900 focus:border-slate-400 focus:ring-1 focus:ring-slate-400"
+                    }`}
                   />
                 </div>
 
-                <div className="flex items-center justify-between text-xs text-slate-500 bg-slate-50 px-3 py-2 rounded-lg border border-slate-200">
+                <div className={`flex items-center justify-between text-xs px-3 py-2 rounded-lg border ${
+                  isDark
+                    ? "bg-zinc-900/60 border-zinc-800 text-zinc-400"
+                    : "bg-slate-50 border-slate-200 text-slate-500"
+                }`}>
                   <span>{invoice.items.length} service items</span>
-                  <span className="font-mono font-bold text-slate-800">
+                  <span className={`font-mono font-bold ${
+                    isDark ? "text-zinc-200" : "text-slate-800"
+                  }`}>
                     {invoice.currencySymbol || "€"}{Number(invoice.subtotal || 0).toLocaleString()}
                   </span>
                 </div>
               </div>
 
-              <div className="px-4 py-2.5 border-t border-slate-100 bg-slate-50/50 flex items-center justify-end gap-2">
+              <div className={`px-4 py-2.5 border-t flex items-center justify-end gap-2 ${
+                isDark ? "border-zinc-800 bg-zinc-900/50" : "border-slate-100 bg-slate-50/50"
+              }`}>
                 <button
                   type="button"
                   onClick={() => setIsQuickSaveOpen(false)}
-                  className="text-xs font-medium text-slate-600 hover:text-slate-900 px-3 py-1.5 rounded-lg transition"
+                  className={`text-xs font-medium px-3 py-1.5 rounded-lg transition ${
+                    isDark ? "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800" : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+                  }`}
                 >
                   Cancel
                 </button>
                 <button
                   type="button"
                   onClick={handleQuickSaveCurrentAsPackage}
-                  className="px-3.5 py-1.5 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition shadow-2xs flex items-center gap-1.5"
+                  className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition shadow-2xs flex items-center gap-1.5 ${
+                    isDark ? "bg-zinc-100 text-zinc-950 hover:bg-zinc-200 font-semibold" : "text-white bg-slate-900 hover:bg-slate-800"
+                  }`}
                 >
                   <Save className="w-3.5 h-3.5" />
                   <span>Save Package</span>

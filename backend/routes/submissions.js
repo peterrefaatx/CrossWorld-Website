@@ -1,7 +1,7 @@
 import express from 'express';
 import { database } from '../db/database.js';
 import { authenticateToken } from '../middleware/auth.js';
-import { sendSubmissionNotification } from '../utils/emailNotifier.js';
+import { sendSubmissionNotification, sendCampaignEmail } from '../utils/emailNotifier.js';
 
 const router = express.Router();
 
@@ -31,6 +31,33 @@ router.post('/', async (req, res) => {
   } catch (error) {
     console.error('❌ [Submissions] Database error creating submission:', error.message);
     res.status(500).json({ message: error.message });
+  }
+});
+
+// Send targeted email campaign to segmented inquiry contacts (admin only)
+router.post('/send-campaign', authenticateToken, async (req, res) => {
+  const { recipients, subject, message, serviceLabel, isTest, testEmail } = req.body;
+
+  try {
+    const result = await sendCampaignEmail({
+      recipients,
+      subject,
+      message,
+      serviceLabel,
+      isTest: !!isTest,
+      testEmail,
+    });
+
+    res.json({
+      success: true,
+      message: isTest
+        ? `Test email preview sent to ${testEmail} from ${result.sender}`
+        : `Email campaign successfully sent to ${result.count} contacts from ${result.sender}`,
+      data: result,
+    });
+  } catch (error) {
+    console.error('❌ [Submissions:Campaign] Error sending email campaign:', error.message);
+    res.status(400).json({ success: false, message: error.message });
   }
 });
 

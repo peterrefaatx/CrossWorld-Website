@@ -12,6 +12,7 @@ import {
 import { api } from "@/api/apiClient";
 import toast from "react-hot-toast";
 import { useTranslation } from "react-i18next";
+import { useAdminTheme } from "@/lib/AdminThemeContext";
 import {
   AdminPageHeader,
   AdminCard,
@@ -20,13 +21,14 @@ import {
   AdminBadge,
   AdminButton,
   AdminInput,
-  AdminSelect,
+  AdminDropdown,
   AdminModal,
 } from "@/components/admin";
 
 export default function AdminSettings() {
   const { user, logout } = useAuth();
   const { t } = useTranslation();
+  const { adminTheme, isDark } = useAdminTheme();
   const [users, setUsers] = useState([]);
   const [showUserModal, setShowUserModal] = useState(false);
   const [editingUser, setEditingUser] = useState(null);
@@ -209,28 +211,32 @@ export default function AdminSettings() {
               description="Current session account information"
             />
             <AdminCardContent className="space-y-3">
-              <div className="flex items-center gap-3 pb-3 border-b border-slate-100">
-                <div className="w-10 h-10 rounded-full bg-slate-100 border border-slate-200 text-slate-800 text-sm font-semibold flex items-center justify-center shrink-0 uppercase">
+              <div className={`flex items-center gap-3 pb-3 border-b ${isDark ? "border-zinc-800" : "border-zinc-100"}`}>
+                <div className={`w-10 h-10 rounded-full border text-sm font-semibold flex items-center justify-center shrink-0 uppercase ${
+                  isDark
+                    ? "bg-zinc-800 border-zinc-700 text-zinc-100"
+                    : "bg-zinc-100 border-zinc-200 text-zinc-800"
+                }`}>
                   {String(user?.full_name || user?.email || "A").slice(0, 1)}
                 </div>
                 <div className="min-w-0">
-                  <div className="text-xs font-semibold text-slate-900 truncate">
+                  <div className={`text-xs font-semibold truncate ${isDark ? "text-zinc-100" : "text-zinc-900"}`}>
                     {user?.full_name || "Administrator"}
                   </div>
-                  <div className="text-[11px] text-slate-400 truncate">
+                  <div className={`text-[11px] truncate ${isDark ? "text-zinc-400" : "text-zinc-400"}`}>
                     {user?.email}
                   </div>
                 </div>
               </div>
 
               <div className="flex items-center justify-between text-xs pt-1">
-                <span className="text-slate-500">System Role</span>
+                <span className={isDark ? "text-zinc-400" : "text-zinc-500"}>System Role</span>
                 <AdminBadge status={user?.role === "admin" ? "admin" : "editor"} />
               </div>
 
               <div className="flex items-center justify-between text-xs pt-1">
-                <span className="text-slate-500">Access Level</span>
-                <span className="text-slate-700 font-medium">
+                <span className={isDark ? "text-zinc-400" : "text-zinc-500"}>Access Level</span>
+                <span className={`font-medium ${isDark ? "text-zinc-200" : "text-zinc-700"}`}>
                   {user?.role === "admin" ? "Full Access" : "Content Editor"}
                 </span>
               </div>
@@ -313,36 +319,46 @@ export default function AdminSettings() {
                 {users.length > 0 ? (
                   <table className="w-full text-left border-collapse">
                     <thead>
-                      <tr className="border-b border-slate-100 bg-slate-50/60 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                      <tr className={`border-b text-[11px] font-semibold uppercase tracking-wider ${
+                        isDark
+                          ? "border-zinc-800 bg-zinc-900/60 text-zinc-400"
+                          : "border-zinc-100 bg-zinc-50/60 text-zinc-400"
+                      }`}>
                         <th className="py-2.5 px-5">Team Member</th>
                         <th className="py-2.5 px-4 hidden sm:table-cell">Email</th>
                         <th className="py-2.5 px-4 text-center">Role</th>
                         <th className="py-2.5 px-5 text-right">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 text-xs">
+                    <tbody className={`divide-y text-xs ${isDark ? "divide-zinc-800" : "divide-zinc-100"}`}>
                       {users.map((u) => (
                         <tr
                           key={u.id}
-                          className="hover:bg-slate-50/70 transition-colors group"
+                          className={`transition-colors group ${
+                            isDark ? "hover:bg-zinc-850/60 hover:bg-zinc-800/40" : "hover:bg-zinc-50/70"
+                          }`}
                         >
                           <td className="py-3 px-5">
                             <div className="flex items-center gap-3">
-                              <div className="w-7 h-7 rounded-md bg-slate-100 border border-slate-200 text-slate-800 text-[11px] font-semibold flex items-center justify-center shrink-0 uppercase">
+                              <div className={`w-7 h-7 rounded-md border text-[11px] font-semibold flex items-center justify-center shrink-0 uppercase ${
+                                isDark
+                                  ? "bg-zinc-800 border-zinc-700 text-zinc-100"
+                                  : "bg-zinc-100 border-zinc-200 text-zinc-800"
+                              }`}>
                                 {String(u.full_name || u.email || "U").slice(0, 1)}
                               </div>
                               <div className="min-w-0">
-                                <div className="font-semibold text-slate-900 truncate">
+                                <div className={`font-semibold truncate ${isDark ? "text-zinc-100" : "text-zinc-900"}`}>
                                   {u.full_name || "Unnamed Member"}
                                 </div>
-                                <div className="text-[11px] text-slate-400 truncate sm:hidden">
+                                <div className={`text-[11px] truncate sm:hidden ${isDark ? "text-zinc-400" : "text-zinc-400"}`}>
                                   {u.email}
                                 </div>
                               </div>
                             </div>
                           </td>
 
-                          <td className="py-3 px-4 hidden sm:table-cell text-slate-600">
+                          <td className={`py-3 px-4 hidden sm:table-cell ${isDark ? "text-zinc-300" : "text-zinc-600"}`}>
                             {u.email}
                           </td>
 
@@ -356,7 +372,11 @@ export default function AdminSettings() {
                             <div className="flex items-center justify-end gap-1">
                               <button
                                 onClick={() => handleEditUser(u)}
-                                className="p-1.5 rounded text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+                                className={`p-1.5 rounded transition-colors ${
+                                  isDark
+                                    ? "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800"
+                                    : "text-zinc-400 hover:text-zinc-700 hover:bg-zinc-100"
+                                }`}
                                 title="Edit user"
                               >
                                 <Pencil className="w-3.5 h-3.5" />
@@ -365,7 +385,11 @@ export default function AdminSettings() {
                               {u.id !== user?.id && (
                                 <button
                                   onClick={() => handleDeleteUser(u.id, u.email)}
-                                  className="p-1.5 rounded text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                                  className={`p-1.5 rounded transition-colors ${
+                                    isDark
+                                      ? "text-zinc-400 hover:text-rose-400 hover:bg-rose-950/40"
+                                      : "text-zinc-400 hover:text-rose-600 hover:bg-rose-50"
+                                  }`}
                                   title="Delete user"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
@@ -447,23 +471,25 @@ export default function AdminSettings() {
             label="Email Address"
             type="email"
             required
-            placeholder="maria@crossworldspain.com"
+            placeholder="maria@crossworld.com"
             value={userForm.email}
             onChange={(e) =>
               setUserForm({ ...userForm, email: e.target.value })
             }
           />
 
-          <AdminSelect
+          <AdminDropdown
             label="Account Role & Permissions"
+            options={[
+              { value: "editor", label: "Editor — Can manage articles, submissions & invoices" },
+              { value: "admin", label: "Admin — Full system access including team & testimonials" },
+            ]}
             value={userForm.role}
-            onChange={(e) =>
-              setUserForm({ ...userForm, role: e.target.value })
+            onChange={(val) =>
+              setUserForm({ ...userForm, role: val })
             }
-          >
-            <option value="editor">Editor — Can manage articles, submissions & invoices</option>
-            <option value="admin">Admin — Full system access including team & testimonials</option>
-          </AdminSelect>
+            size="sm"
+          />
 
           <AdminInput
             label={editingUser ? "New Password (Leave blank to keep unchanged)" : "Initial Password"}

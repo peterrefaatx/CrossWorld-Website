@@ -21,6 +21,10 @@ const submissionSchema = new mongoose.Schema({
     type: String,
     default: ''
   },
+  marketingConsent: {
+    type: Boolean,
+    default: false
+  },
   message: {
     type: String,
     required: true

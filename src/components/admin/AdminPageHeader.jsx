@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
+import { useAdminTheme } from "@/lib/AdminThemeContext";
 
 export function AdminPageHeader({
   title,
@@ -9,37 +10,58 @@ export function AdminPageHeader({
   actions,
   className = "",
 }) {
+  const { adminTheme } = useAdminTheme();
+
+  const themeStyles = {
+    zinc: {
+      title: "text-zinc-900",
+      desc: "text-zinc-500",
+      crumbSlash: "text-zinc-300",
+      crumbActive: "text-zinc-700",
+      crumbLink: "hover:text-zinc-900",
+    },
+    dark: {
+      title: "text-zinc-100",
+      desc: "text-zinc-400",
+      crumbSlash: "text-zinc-700",
+      crumbActive: "text-zinc-300",
+      crumbLink: "hover:text-zinc-100",
+    },
+  };
+
+  const th = themeStyles[adminTheme] || themeStyles.zinc;
+
   return (
     <div
       className={`flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-1 ${className}`}
     >
       <div className="space-y-1 min-w-0">
         {breadcrumbs.length > 0 && (
-          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-slate-400 mb-1">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-zinc-400 mb-1">
             {breadcrumbs.map((b, i) => (
               <React.Fragment key={i}>
-                {i > 0 && <ChevronRight className="w-3 h-3 text-slate-300 shrink-0" />}
+                {i > 0 && <ChevronRight className={`w-3 h-3 shrink-0 ${th.crumbSlash}`} />}
                 {b.path ? (
                   <Link
                     to={b.path}
-                    className="hover:text-slate-700 transition-colors"
+                    className={`transition-colors ${th.crumbLink}`}
                   >
                     {b.label}
                   </Link>
                 ) : (
-                  <span className="text-slate-600 font-medium">{b.label}</span>
+                  <span className={`font-medium ${th.crumbActive}`}>{b.label}</span>
                 )}
               </React.Fragment>
             ))}
           </nav>
         )}
 
-        <h1 className="text-xl font-semibold text-slate-900 tracking-tight">
+        <h1 className={`text-xl font-semibold tracking-tight ${th.title}`}>
           {title}
         </h1>
 
         {description && (
-          <p className="text-xs text-slate-500 font-normal">
+          <p className={`text-xs font-normal ${th.desc}`}>
             {description}
           </p>
         )}

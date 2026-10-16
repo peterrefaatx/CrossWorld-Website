@@ -1,4 +1,10 @@
 import nodemailer from 'nodemailer';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 // Helper to escape HTML characters in user input
 const escapeHtml = (text) => {
@@ -276,6 +282,16 @@ Residency Questionnaire:
                     </td>
                   </tr>
                   <tr>
+                    <td style="padding: 13px 0; border-bottom: 1px solid #f4f4f5; vertical-align: top;">
+                      <span style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #a1a1aa; display: block;">Email Updates</span>
+                    </td>
+                    <td style="padding: 13px 0; border-bottom: 1px solid #f4f4f5; vertical-align: top;">
+                      ${submission.marketingConsent !== false && submission.marketingConsent !== 'false'
+                        ? '<span style="font-family: -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, sans-serif; font-size: 13px; color: #16a34a; font-weight: 600;">✓ Agreed to future updates &amp; offers</span>'
+                        : '<span style="font-family: -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, sans-serif; font-size: 13px; color: #71717a;">Not opted in</span>'}
+                    </td>
+                  </tr>
+                  <tr>
                     <td style="padding: 13px 0; vertical-align: top;">
                       <span style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #a1a1aa; display: block;">Timestamp</span>
                     </td>
@@ -321,7 +337,7 @@ Residency Questionnaire:
                 <table width="100%" cellpadding="0" cellspacing="0" role="presentation">
                   <tr>
                     <td style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11px; color: #a1a1aa; line-height: 1.6;">
-                      <span style="color: #71717a; font-weight: 600;">CrossWorld</span> &bull; Immigration &amp; Mobility Advisory &bull; <a href="https://crossworldspain.com" style="color: #71717a; text-decoration: none;">crossworldspain.com</a>
+                      <span style="color: #71717a; font-weight: 600;">CrossWorld</span> &bull; <a href="https://crossworldspain.com" style="color: #71717a; text-decoration: none;">crossworldspain.com</a>
                       <br>
                       This is an automated confidential dispatch for authorized staff.
                     </td>
@@ -426,3 +442,316 @@ Admin Dashboard: ${adminUrl}
 
   return false;
 };
+
+/**
+ * Send an email campaign to segmented inquiry contacts using info@crossworldspain.com
+ * @param {Object} params
+ * @param {string[]} params.recipients - List of recipient emails
+ * @param {string} params.subject - Email subject line
+ * @param {string} params.message - Email message content (text or markdown style)
+ * @param {string} [params.serviceLabel] - Category/Service label
+ * @param {boolean} [params.isTest] - Send only to test email
+ * @param {string} [params.testEmail] - Test recipient email
+ */
+export const sendCampaignEmail = async ({
+  recipients = [],
+  subject = '',
+  message = '',
+  serviceLabel = 'Immigration Services',
+  isTest = false,
+  testEmail = '',
+}) => {
+  const cleanSubject = String(subject || '').trim();
+  const cleanMessage = String(message || '').trim();
+
+  if (!cleanSubject) {
+    throw new Error('Email subject is required');
+  }
+  if (!cleanMessage) {
+    throw new Error('Email message body is required');
+  }
+
+  // Determine target list
+  let targets = [];
+  if (isTest) {
+    if (!testEmail || !testEmail.includes('@')) {
+      throw new Error('A valid test email address is required');
+    }
+    targets = [testEmail.trim()];
+  } else {
+    const seen = new Set();
+    recipients.forEach((em) => {
+      const email = String(em || '').trim().toLowerCase();
+      if (email && email.includes('@') && !seen.has(email)) {
+        seen.add(email);
+        targets.push(email);
+      }
+    });
+
+    if (targets.length === 0) {
+      throw new Error('No valid recipients provided for this campaign');
+    }
+  }
+
+  const senderFrom = process.env.SMTP_FROM || '"CrossWorld" <info@crossworldspain.com>';
+  const replyToAddress = process.env.SMTP_REPLY_TO || 'info@crossworldspain.com';
+  const effectiveSubject = isTest ? `[TEST PREVIEW] ${cleanSubject}` : cleanSubject;
+
+  // Resolve official email logo asset (light mode: Navy text + Orange compass)
+  const logoPath = path.resolve(__dirname, '../../public/images/email-official-logo.png');
+  const hasLocalLogo = fs.existsSync(logoPath);
+  const logoSrc = hasLocalLogo ? 'cid:crossworld-logo' : 'https://crossworldspain.com/images/email-official-logo.png';
+  const attachments = hasLocalLogo
+    ? [
+        {
+          filename: 'crossworld-logo.png',
+          path: logoPath,
+          cid: 'crossworld-logo',
+        },
+      ]
+    : [];
+
+  // Format message into HTML paragraphs
+  const formattedHtmlContent = escapeHtml(cleanMessage)
+    .split(/\n\s*\n/)
+    .map((paragraph) => `<p style="margin: 0 0 16px 0; font-size: 15px; line-height: 1.65; color: #334155;">${paragraph.replace(/\n/g, '<br/>')}</p>`)
+    .join('');
+
+  const html = `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="supported-color-schemes" content="light">
+  <title>${escapeHtml(effectiveSubject)}</title>
+  <style>
+    :root {
+      color-scheme: light;
+      supported-color-schemes: light;
+    }
+    .email-header-white {
+      background-color: #ffffff !important;
+      background: #ffffff !important;
+    }
+    @media (prefers-color-scheme: dark) {
+      .email-header-white {
+        background-color: #ffffff !important;
+        background: #ffffff !important;
+      }
+    }
+  </style>
+</head>
+<body style="margin: 0; padding: 0; background-color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased;">
+  <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="background-color: #f8fafc; padding: 36px 16px;">
+    <tr>
+      <td align="center">
+        <!-- Main Card Container -->
+        <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="max-width: 600px; background-color: #ffffff; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 2px 10px rgba(3, 44, 72, 0.04);">
+          
+          <!-- Top Accent Line (Navy & Orange) -->
+          <tr>
+            <td style="height: 3px; background-color: #032C48; border-bottom: 2px solid #F15F22; padding: 0; line-height: 1px; font-size: 1px;">&nbsp;</td>
+          </tr>
+
+          <!-- Clean Light Brand Header (Always White Background) -->
+          <tr>
+            <td bgcolor="#ffffff" class="email-header-white" style="background-color: #ffffff !important; background: #ffffff !important; padding: 24px 32px 20px 32px; border-bottom: 1px solid #f1f5f9;">
+              <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="background-color: #ffffff !important; background: #ffffff !important;">
+                <tr>
+                  <td align="left" bgcolor="#ffffff" class="email-header-white" style="vertical-align: middle; background-color: #ffffff !important; background: #ffffff !important;">
+                    <a href="https://crossworldspain.com" target="_blank" style="text-decoration: none; display: inline-block; background-color: #ffffff !important;">
+                      <img src="${logoSrc}" alt="CrossWorld" width="170" height="34" style="display: block; border: 0; outline: none; text-decoration: none; width: 170px; height: auto;" />
+                    </a>
+                  </td>
+                  <td align="right" bgcolor="#ffffff" class="email-header-white" style="vertical-align: middle; background-color: #ffffff !important; background: #ffffff !important;">
+                    <span style="display: inline-block; padding: 5px 12px; background-color: #f0f7fa; border-radius: 20px; font-size: 11px; color: #032C48; font-weight: 600; letter-spacing: 0.3px; border: 1px solid #d0e7f2; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+                      ${escapeHtml(serviceLabel)}
+                    </span>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Editorial Content Area -->
+          <tr>
+            <td style="padding: 36px 32px 28px 32px;">
+              <h1 style="margin: 0 0 20px 0; font-size: 21px; font-weight: 700; color: #032C48; line-height: 1.35; letter-spacing: -0.3px;">
+                ${escapeHtml(cleanSubject)}
+              </h1>
+
+              <div style="color: #334155; font-size: 15px;">
+                ${formattedHtmlContent}
+              </div>
+
+              <!-- CTA Consultation Button (Orange Accent) -->
+              <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="margin: 30px 0 10px 0;">
+                <tr>
+                  <td align="left" style="border-radius: 8px; background-color: #F15F22;">
+                    <a href="https://crossworldspain.com/contact" target="_blank" style="display: inline-block; padding: 13px 26px; font-size: 14px; font-weight: 600; color: #ffffff; text-decoration: none; border-radius: 8px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+                      Schedule a Consultation / التواصل معنا
+                    </a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Minimal Divider -->
+          <tr>
+            <td style="padding: 0 32px;">
+              <div style="border-top: 1px solid #f1f5f9;"></div>
+            </td>
+          </tr>
+
+          <!-- Minimal Light Footer -->
+          <tr>
+            <td style="padding: 24px 32px 30px 32px; background-color: #fafafa;">
+              <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td style="color: #64748b; font-size: 12px; line-height: 1.6; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+                    <strong style="color: #032C48; display: block; margin-bottom: 4px; font-size: 13px; font-weight: 700; letter-spacing: 0.3px;">CrossWorld</strong>
+                    Official inquiries &amp; replies: <a href="mailto:info@crossworldspain.com" style="color: #F15F22; text-decoration: none; font-weight: 600;">info@crossworldspain.com</a> &nbsp;|&nbsp; Website: <a href="https://crossworldspain.com" target="_blank" style="color: #032C48; text-decoration: none; font-weight: 500;">www.crossworldspain.com</a>
+                    <div style="margin-top: 14px; font-size: 11px; color: #94a3b8; line-height: 1.5;">
+                      You are receiving this update because you inquired about <strong>${escapeHtml(serviceLabel)}</strong> on CrossWorld. To unsubscribe or update your email preferences, simply reply to this email with "Unsubscribe".
+                    </div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
+  `.trim();
+
+  const text = `
+${effectiveSubject}
+Service: ${serviceLabel}
+---
+
+${cleanMessage}
+
+---
+Schedule a Consultation: https://crossworldspain.com/contact
+CrossWorld
+Email: info@crossworldspain.com
+Web: https://crossworldspain.com
+Reply with "Unsubscribe" to stop receiving these updates.
+  `.trim();
+
+  const resendApiKey = process.env.RESEND_API_KEY;
+  const transporter = getTransporter();
+
+  if (!resendApiKey && !transporter) {
+    throw new Error('Neither Resend API key nor SMTP credentials are configured on the server');
+  }
+
+  // If testing, send directly to test email
+  if (isTest) {
+    if (resendApiKey) {
+      const res = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${resendApiKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          from: senderFrom,
+          to: [testEmail],
+          reply_to: replyToAddress,
+          subject: effectiveSubject,
+          html,
+          text,
+        }),
+      });
+      if (res.ok) {
+        return { success: true, count: 1, isTest: true, sender: senderFrom };
+      }
+    }
+
+    if (transporter) {
+      await transporter.sendMail({
+        from: senderFrom,
+        to: testEmail,
+        replyTo: replyToAddress,
+        subject: effectiveSubject,
+        text,
+        html,
+        attachments,
+      });
+      return { success: true, count: 1, isTest: true, sender: senderFrom };
+    }
+  }
+
+  // Chunk recipients in batches of 40 (safe BCC batching)
+  const BATCH_SIZE = 40;
+  const batches = [];
+  for (let i = 0; i < targets.length; i += BATCH_SIZE) {
+    batches.push(targets.slice(i, i + BATCH_SIZE));
+  }
+
+  let sentCount = 0;
+  let batchIndex = 0;
+
+  for (const batch of batches) {
+    batchIndex++;
+    if (resendApiKey) {
+      try {
+        const res = await fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${resendApiKey}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            from: senderFrom,
+            to: ['CrossWorld Updates <info@crossworldspain.com>'],
+            bcc: batch,
+            reply_to: replyToAddress,
+            subject: cleanSubject,
+            html,
+            text,
+          }),
+        });
+        if (res.ok) {
+          sentCount += batch.length;
+          console.log(`✅ [Campaign:Resend] Batch ${batchIndex}/${batches.length} (${batch.length} recipients) delivered`);
+          continue;
+        }
+      } catch (err) {
+        console.warn(`⚠️ [Campaign:Resend] Batch ${batchIndex} failed via Resend, falling back to SMTP:`, err.message);
+      }
+    }
+
+    if (transporter) {
+      await transporter.sendMail({
+        from: senderFrom,
+        to: 'CrossWorld <info@crossworldspain.com>',
+        bcc: batch,
+        replyTo: replyToAddress,
+        subject: cleanSubject,
+        text,
+        html,
+        attachments,
+      });
+      sentCount += batch.length;
+      console.log(`✅ [Campaign:SMTP] Batch ${batchIndex}/${batches.length} (${batch.length} recipients) sent from ${senderFrom}`);
+    }
+  }
+
+  return {
+    success: true,
+    count: sentCount,
+    totalBatches: batches.length,
+    sender: senderFrom,
+    replyTo: replyToAddress,
+  };
+};
+

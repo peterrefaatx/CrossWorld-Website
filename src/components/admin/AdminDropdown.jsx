@@ -1,0 +1,257 @@
+import React, { useState, useRef, useEffect } from "react";
+import { ChevronDown, Check } from "lucide-react";
+import { useAdminTheme } from "@/lib/AdminThemeContext";
+
+/**
+ * High-end Custom Dropdown for Admin Panel
+ * Matches the Email Lists & Campaigns modal aesthetic (Nordic Slate, Linear Zinc, Warm Ceramic)
+ */
+export function AdminDropdown({
+  value,
+  onChange,
+  options = [],
+  placeholder = "Select...",
+  variant = "default", // "default" | "pill" | "filter"
+  size = "sm", // "xs" | "sm" | "md"
+  disabled = false,
+  className = "",
+  align = "left", // "left" | "right"
+  label,
+  id,
+}) {
+  const [isOpen, setIsOpen] = useState(false);
+  const containerRef = useRef(null);
+  const { adminTheme } = useAdminTheme();
+
+  // Close on click outside
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (containerRef.current && !containerRef.current.contains(event.target)) {
+        setIsOpen(false);
+      }
+    }
+    if (isOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+      return () => document.removeEventListener("mousedown", handleClickOutside);
+    }
+  }, [isOpen]);
+
+  // Close on Escape key
+  useEffect(() => {
+    function handleKeyDown(e) {
+      if (e.key === "Escape") {
+        setIsOpen(false);
+      }
+    }
+    if (isOpen) {
+      window.addEventListener("keydown", handleKeyDown);
+      return () => window.removeEventListener("keydown", handleKeyDown);
+    }
+  }, [isOpen]);
+
+  // Find currently selected option
+  const selectedOption = options.find((opt) =>
+    typeof opt === "object" ? opt.value === value : opt === value
+  );
+
+  const getDisplayLabel = () => {
+    if (!selectedOption) return placeholder;
+    if (typeof selectedOption === "object") {
+      return selectedOption.label || selectedOption.shortLabel || selectedOption.value;
+    }
+    return selectedOption;
+  };
+
+  // Theme palettes
+  const themeStyles = {
+    zinc: {
+      border: "border-zinc-200/90",
+      borderHover: "hover:border-zinc-300",
+      focusRing: "focus:ring-1 focus:ring-zinc-900 focus:border-zinc-900",
+      bgTrigger: "bg-white text-zinc-900",
+      textPrimary: "text-zinc-900",
+      textSecondary: "text-zinc-600",
+      textMuted: "text-zinc-400",
+      popoverBg: "bg-white",
+      popoverBorder: "border-zinc-200/90",
+      popoverShadow: "shadow-[0_4px_20px_-2px_rgba(24,24,27,0.1),0_0_0_1px_rgba(24,24,27,0.06)]",
+      itemHover: "hover:bg-zinc-50/90 text-zinc-700 hover:text-zinc-900",
+      itemActive: "bg-zinc-100/80 text-zinc-900 font-medium",
+      badgeBg: "bg-zinc-100 text-zinc-700 border-zinc-200/70",
+    },
+    dark: {
+      border: "border-zinc-800",
+      borderHover: "hover:border-zinc-700",
+      focusRing: "focus:ring-1 focus:ring-zinc-600 focus:border-zinc-600",
+      bgTrigger: "bg-[#121214] text-zinc-100",
+      textPrimary: "text-zinc-100",
+      textSecondary: "text-zinc-400",
+      textMuted: "text-zinc-500",
+      popoverBg: "bg-[#121214]",
+      popoverBorder: "border-zinc-800",
+      popoverShadow: "shadow-[0_8px_30px_rgba(0,0,0,0.8),0_0_0_1px_rgba(255,255,255,0.08)]",
+      itemHover: "hover:bg-zinc-800/80 text-zinc-300 hover:text-zinc-100",
+      itemActive: "bg-zinc-800 text-zinc-100 font-medium",
+      badgeBg: "bg-zinc-800/90 text-zinc-300 border-zinc-700/60",
+    },
+  };
+
+  const th = themeStyles[adminTheme] || themeStyles.zinc;
+
+  // Size configurations
+  const sizeClasses = {
+    xs: "text-[11px] py-1 px-2.5 gap-1.5",
+    sm: "text-xs py-1.5 px-3 gap-2",
+    md: "text-xs py-2 px-3.5 gap-2.5",
+  };
+
+  // Status text color for variant="pill" (no container box, just the word and arrow)
+  const getStatusTextColor = (val) => {
+    const v = String(val || "").toLowerCase();
+    const isDark = adminTheme === "dark";
+    if (v === "new") return isDark ? "text-rose-400 hover:text-rose-300" : "text-rose-600 hover:text-rose-700";
+    if (v === "pending") return isDark ? "text-amber-400 hover:text-amber-300" : "text-amber-600 hover:text-amber-700";
+    if (v === "read") return isDark ? "text-zinc-400 hover:text-zinc-300" : "text-zinc-500 hover:text-zinc-700";
+    if (v === "replied") return isDark ? "text-zinc-200 hover:text-zinc-100" : "text-zinc-800 hover:text-zinc-900";
+    if (v === "done" || v === "paid" || v.includes("paid") || v.includes("one-time")) {
+      return isDark ? "text-emerald-400 hover:text-emerald-300" : "text-emerald-600 hover:text-emerald-700";
+    }
+    return isDark ? "text-zinc-200 hover:text-zinc-100" : "text-zinc-800 hover:text-zinc-900";
+  };
+
+  return (
+    <div
+      ref={containerRef}
+      className={`relative inline-block text-left ${isOpen ? "z-30" : ""} ${className}`}
+      id={id}
+    >
+      {label && (
+        <label className={`block text-xs font-medium mb-1.5 ${th.textSecondary}`}>
+          {label}
+        </label>
+      )}
+
+      {/* Trigger Button */}
+      {variant === "pill" ? (
+        <button
+          type="button"
+          disabled={disabled}
+          onClick={() => !disabled && setIsOpen(!isOpen)}
+          className={`inline-flex items-center gap-1.5 text-xs font-semibold transition-colors cursor-pointer select-none bg-transparent border-0 p-0 ${getStatusTextColor(
+            value
+          )} ${disabled ? "opacity-50 cursor-not-allowed" : ""}`}
+          aria-haspopup="listbox"
+          aria-expanded={isOpen}
+        >
+          <span className="truncate">
+            {getDisplayLabel()}
+          </span>
+          <ChevronDown
+            className={`w-3.5 h-3.5 transition-transform duration-150 shrink-0 opacity-70 ${
+              isOpen ? "rotate-180" : ""
+            }`}
+          />
+        </button>
+      ) : (
+        <button
+          type="button"
+          disabled={disabled}
+          onClick={() => !disabled && setIsOpen(!isOpen)}
+          className={`w-full inline-flex items-center justify-between font-medium rounded-lg border transition-all cursor-pointer select-none shadow-[0_1px_2px_rgba(0,0,0,0.03)] ${
+            sizeClasses[size] || sizeClasses.sm
+          } ${th.bgTrigger} ${th.border} ${th.borderHover} ${
+            isOpen ? `${th.focusRing} ring-2 ring-zinc-900/10 dark:ring-zinc-600/20` : ""
+          } ${disabled ? "opacity-50 cursor-not-allowed bg-zinc-50 dark:bg-zinc-900" : ""}`}
+          aria-haspopup="listbox"
+          aria-expanded={isOpen}
+        >
+          <span className="flex items-center gap-2 min-w-0 truncate">
+            {selectedOption?.icon && (
+              <selectedOption.icon className={`w-3.5 h-3.5 shrink-0 ${th.textMuted}`} />
+            )}
+            {selectedOption?.dot && (
+              <span className={`w-2 h-2 rounded-full shrink-0 ${selectedOption.dot}`} />
+            )}
+            <span className={`truncate text-xs ${value ? th.textPrimary : th.textMuted}`}>
+              {getDisplayLabel()}
+            </span>
+            {selectedOption?.count !== undefined && (
+              <span
+                className={`text-[10px] px-1.5 py-0.2 rounded font-mono font-medium border ${th.badgeBg}`}
+              >
+                {selectedOption.count}
+              </span>
+            )}
+          </span>
+          <ChevronDown
+            className={`w-3.5 h-3.5 ${th.textMuted} transition-transform duration-150 shrink-0 ml-2 ${
+              isOpen ? "rotate-180 text-zinc-900 dark:text-zinc-100" : ""
+            }`}
+          />
+        </button>
+      )}
+
+      {/* Floating Animated Popover Menu */}
+      {isOpen && (
+        <div
+          role="listbox"
+          className={`absolute z-50 mt-1.5 min-w-[190px] max-w-sm rounded-xl border p-1 overflow-hidden animate-in fade-in zoom-in-95 duration-100 ${
+            align === "right" ? "right-0" : "left-0"
+          } ${th.popoverBg} ${th.popoverBorder} ${th.popoverShadow}`}
+        >
+          <div className="max-h-60 overflow-y-auto space-y-0.5 text-xs py-0.5">
+            {options.map((opt) => {
+              const optValue = typeof opt === "object" ? opt.value : opt;
+              const optLabel = typeof opt === "object" ? opt.label : opt;
+              const isSelected = optValue === value;
+              const optCount = typeof opt === "object" ? opt.count : undefined;
+              const optDot = typeof opt === "object" ? opt.dot : undefined;
+              const OptIcon = typeof opt === "object" ? opt.icon : undefined;
+
+              return (
+                <button
+                  key={String(optValue)}
+                  type="button"
+                  onClick={() => {
+                    onChange(optValue);
+                    setIsOpen(false);
+                  }}
+                  className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left transition-colors cursor-pointer select-none group ${
+                    isSelected ? th.itemActive : th.itemHover
+                  }`}
+                  role="option"
+                  aria-selected={isSelected}
+                >
+                  <span className="flex items-center gap-2 min-w-0">
+                    {optDot && (
+                      <span className={`w-2 h-2 rounded-full shrink-0 ${optDot}`} />
+                    )}
+                    {OptIcon && (
+                      <OptIcon className="w-3.5 h-3.5 shrink-0 opacity-70 group-hover:opacity-100" />
+                    )}
+                    <span className="truncate text-xs font-normal">
+                      {optLabel}
+                    </span>
+                  </span>
+
+                  <span className="flex items-center gap-1.5 shrink-0 ml-2">
+                    {optCount !== undefined && (
+                      <span
+                        className={`text-[10px] px-1.5 py-0.2 rounded font-mono font-medium border ${th.badgeBg}`}
+                      >
+                        {optCount}
+                      </span>
+                    )}
+                    {isSelected && (
+                      <Check className={`w-3.5 h-3.5 shrink-0 ${th.textPrimary}`} />
+                    )}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

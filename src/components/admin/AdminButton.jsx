@@ -1,5 +1,6 @@
 import React from "react";
 import { Loader2 } from "lucide-react";
+import { useAdminTheme } from "@/lib/AdminThemeContext";
 
 export function AdminButton({
   children,
@@ -12,22 +13,49 @@ export function AdminButton({
   type = "button",
   ...props
 }) {
+  const { adminTheme } = useAdminTheme();
+
+  const themePrimaryMap = {
+    zinc: "bg-zinc-900 hover:bg-zinc-800 active:bg-zinc-950 text-white shadow-[0_1px_2px_rgba(24,24,27,0.1),inset_0_1px_0_rgba(255,255,255,0.15)]",
+    dark: "bg-zinc-100 hover:bg-white active:bg-zinc-200 text-zinc-950 font-semibold shadow-[0_1px_2px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.2)]",
+  };
+
+  const themeOutlineMap = {
+    zinc: "bg-white hover:bg-zinc-50/80 text-zinc-700 border border-zinc-200/90 shadow-[0_1px_2px_rgba(24,24,27,0.04)]",
+    dark: "bg-zinc-900/80 hover:bg-zinc-800 text-zinc-200 border border-zinc-700/80 hover:border-zinc-600 shadow-[0_1px_2px_rgba(0,0,0,0.2)]",
+  };
+
+  const themeSecondaryMap = {
+    zinc: "bg-zinc-100 hover:bg-zinc-200/80 text-zinc-800 border border-zinc-200/60 active:bg-zinc-200",
+    dark: "bg-zinc-800/90 hover:bg-zinc-700/80 text-zinc-200 border border-zinc-700/70 active:bg-zinc-700",
+  };
+
+  const themeGhostMap = {
+    zinc: "bg-transparent hover:bg-zinc-100/80 text-zinc-600 hover:text-zinc-900 active:bg-zinc-200/60",
+    dark: "bg-transparent hover:bg-zinc-800/80 text-zinc-400 hover:text-zinc-100 active:bg-zinc-800",
+  };
+
+  const themeDangerMap = {
+    zinc: "bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/80 active:bg-rose-200/80",
+    dark: "bg-rose-950/40 hover:bg-rose-950/60 text-rose-300 border border-rose-800/60 active:bg-rose-900/40",
+  };
+
   const baseClasses =
-    "inline-flex items-center justify-center font-medium transition-colors duration-150 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900/15 disabled:opacity-50 disabled:pointer-events-none select-none shrink-0 cursor-pointer";
+    "inline-flex items-center justify-center font-medium transition-all duration-150 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-500/20 disabled:opacity-50 disabled:pointer-events-none select-none shrink-0 cursor-pointer";
 
   const variantClasses = {
     primary:
-      "bg-[#032C48] hover:bg-[#021d30] text-white shadow-xs active:bg-[#01111d]",
+      themePrimaryMap[adminTheme] || themePrimaryMap.zinc,
     accent:
-      "bg-[#F15F22] hover:bg-[#d94f18] text-white shadow-xs active:bg-[#c04312]",
+      themePrimaryMap[adminTheme] || themePrimaryMap.zinc,
     secondary:
-      "bg-slate-100 hover:bg-slate-200/80 text-slate-800 border border-transparent active:bg-slate-200",
+      themeSecondaryMap[adminTheme] || themeSecondaryMap.zinc,
     outline:
-      "bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 active:bg-slate-100 shadow-xs",
+      themeOutlineMap[adminTheme] || themeOutlineMap.zinc,
     ghost:
-      "bg-transparent hover:bg-slate-100 text-slate-600 hover:text-slate-900 active:bg-slate-200/60",
+      themeGhostMap[adminTheme] || themeGhostMap.zinc,
     danger:
-      "bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 active:bg-rose-200/80",
+      themeDangerMap[adminTheme] || themeDangerMap.zinc,
   };
 
   const sizeClasses = {

@@ -50,6 +50,7 @@ function Contact() {
     phone: "",
     email: "",
     message: "",
+    marketingConsent: true,
   });
 
   // Pre-select service from URL query params if changed
@@ -355,6 +356,7 @@ function Contact() {
           } : null,
           created_at: new Date().toISOString(),
           created_date: new Date().toISOString(),
+          marketingConsent: form.marketingConsent !== false,
         };
 
         await api.submissions.create(submissionData);
@@ -374,6 +376,7 @@ function Contact() {
           phone: "",
           email: "",
           message: "",
+          marketingConsent: true,
         });
         setErrors({});
         setTimeout(() => setSent(false), 5000);
@@ -1220,6 +1223,37 @@ function Contact() {
                         <p className="text-xs text-red-600 mt-1.5 font-medium">{errors.email}</p>
                       )}
                     </div>
+                  </div>
+
+                  {/* Marketing & Future Updates Consent Checkbox */}
+                  <div className="pt-2">
+                    <label className="flex items-start gap-2.5 cursor-pointer select-none group">
+                      <span className="relative flex items-center justify-center mt-0.5 shrink-0">
+                        <input
+                          type="checkbox"
+                          checked={form.marketingConsent !== false}
+                          onChange={(e) => handleFieldChange("marketingConsent", e.target.checked)}
+                          className="sr-only peer"
+                        />
+                        <span
+                          className={`w-4 h-4 rounded-[3px] border flex items-center justify-center transition-all ${
+                            form.marketingConsent !== false
+                              ? "!bg-[#F15F22] !border-[#F15F22] text-white shadow-2xs"
+                              : "!bg-white !border-[#032C48]/30 group-hover:!border-[#032C48]"
+                          }`}
+                          style={{ backgroundColor: form.marketingConsent !== false ? "#F15F22" : "#ffffff" }}
+                        >
+                          {form.marketingConsent !== false && (
+                            <Check className="w-3 h-3 stroke-[3] text-white" />
+                          )}
+                        </span>
+                      </span>
+                      <span className="text-xs sm:text-[13px] text-[#032C48]/75 group-hover:text-[#032C48] leading-relaxed transition-colors">
+                        {isRTL
+                          ? "أوافق على استلام مستجدات وتحديثات قانونية وعروض خدمات الهجرة مستقبلاً عبر البريد الإلكتروني."
+                          : "I agree to receive future legal updates, immigration news, and relevant service offers via email."}
+                      </span>
+                    </label>
                   </div>
 
                   {/* Submit Button */}

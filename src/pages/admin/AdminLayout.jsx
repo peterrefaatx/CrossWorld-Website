@@ -4,20 +4,112 @@ import { useAuth } from "@/lib/AuthContext";
 import { useTranslation } from "react-i18next";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { AdminTopbar } from "@/components/admin/AdminTopbar";
+import { AdminShortcutsModal } from "@/components/admin/AdminShortcutsModal";
+import { AdminThemeProvider, useAdminTheme } from "@/lib/AdminThemeContext";
+import { prefetchAdminData } from "@/api/apiClient";
 import SEO from "@/components/SEO";
 
-export default function AdminLayout() {
+function AdminLayoutContent() {
   const location = useLocation();
   const { user, logout } = useAuth();
   const { i18n } = useTranslation();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isCollapsed, setIsCollapsed] = useState(true);
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const { adminTheme, setAdminTheme, isDark } = useAdminTheme();
+
+  // Global Admin Panel Keyboard Shortcuts (Strictly excluding fast page navigation)
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      const isInput =
+        e.target &&
+        (e.target.matches?.("input, textarea, select") ||
+          e.target.isContentEditable ||
+          e.target.getAttribute?.("role") === "textbox");
+
+      // Escape: Dismiss shortcuts modal, collapse sidebar, close mobile menu, blur input
+      if (e.key === "Escape") {
+        if (shortcutsOpen) {
+          e.preventDefault();
+          setShortcutsOpen(false);
+          return;
+        }
+        if (mobileOpen) {
+          e.preventDefault();
+          setMobileOpen(false);
+          return;
+        }
+        if (!isCollapsed) {
+          setIsCollapsed(true);
+          return;
+        }
+        if (isInput) {
+          e.target.blur?.();
+          return;
+        }
+        return;
+      }
+
+      // Do NOT fire single-key shortcuts while user is typing inside form inputs
+      if (isInput) return;
+
+      // Do NOT fire if modifier keys (Ctrl/Alt/Meta) are active
+      if (e.ctrlKey || e.altKey || e.metaKey) return;
+
+      // '?' or Shift + '/': Open Keyboard Shortcuts Modal
+      if (e.key === "?" || (e.shiftKey && e.key === "/")) {
+        e.preventDefault();
+        setShortcutsOpen((prev) => !prev);
+        return;
+      }
+
+      // '/': Focus active page search bar
+      if (e.key === "/" && !e.shiftKey) {
+        e.preventDefault();
+        const searchInput = document.querySelector(
+          'input[type="search"], input[placeholder*="search" i], input[placeholder*="Search" i], input[data-shortcut="search"]'
+        );
+        if (searchInput) {
+          searchInput.focus();
+          searchInput.select?.();
+        }
+        return;
+      }
+
+      // '[': Toggle sidebar collapse / expand
+      if (e.key === "[") {
+        e.preventDefault();
+        setIsCollapsed((prev) => !prev);
+        return;
+      }
+
+      // 't' or 'T': Toggle Admin Theme mode (Linear Zinc ⇄ Matte Black)
+      if (e.key === "t" || e.key === "T") {
+        e.preventDefault();
+        setAdminTheme(isDark ? "zinc" : "dark");
+        return;
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [shortcutsOpen, mobileOpen, isCollapsed, isDark, setAdminTheme]);
 
   useEffect(() => {
     setMounted(true);
     i18n.changeLanguage("en");
   }, [i18n]);
+
+  // Background prefetch all core admin resources for instant 0ms transitions
+  useEffect(() => {
+    if (user) {
+      const timer = setTimeout(() => {
+        prefetchAdminData().catch(() => {});
+      }, 80);
+      return () => clearTimeout(timer);
+    }
+  }, [user]);
 
   // Close sidebar and mobile drawer on route change
   useEffect(() => {
@@ -37,9 +129,16 @@ export default function AdminLayout() {
     }
   }, [mounted]);
 
+  const themeBgMap = {
+    zinc: "bg-[#F9F9FA] text-zinc-900",
+    dark: "bg-[#09090B] text-zinc-100 dark",
+  };
+
   return (
     <div
-      className="min-h-screen admin-scope font-roboto-admin bg-[#F8FAFC] text-slate-900 antialiased"
+      className={`min-h-screen admin-scope font-roboto-admin transition-colors duration-150 antialiased ${
+        themeBgMap[adminTheme] || themeBgMap.zinc
+      } ${isDark ? "dark" : ""}`}
       dir="ltr"
     >
       {/* ── Sidebar ── */}
@@ -67,28 +166,32 @@ export default function AdminLayout() {
               setIsCollapsed((prev) => !prev);
             }
           }}
+          onOpenShortcuts={() => setShortcutsOpen(true)}
           user={user}
           onLogout={logout}
         />
 
         {/* Content Area */}
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <Suspense
-            fallback={
-              <div className="w-full min-h-[50vh] flex items-center justify-center">
-                <div className="flex flex-col items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-full border-2 border-slate-200 border-t-[#032C48] animate-spin" />
-                  <span className="text-xs text-slate-400 font-medium">
-                    Loading...
-                  </span>
-                </div>
-              </div>
-            }
-          >
+          <Suspense fallback={<div className="w-full min-h-[10vh]" />}>
             <Outlet />
           </Suspense>
         </main>
       </div>
+
+      {/* ── Keyboard Shortcuts Cheat Sheet Modal ── */}
+      <AdminShortcutsModal
+        open={shortcutsOpen}
+        onClose={() => setShortcutsOpen(false)}
+      />
     </div>
+  );
+}
+
+export default function AdminLayout() {
+  return (
+    <AdminThemeProvider>
+      <AdminLayoutContent />
+    </AdminThemeProvider>
   );
 }
