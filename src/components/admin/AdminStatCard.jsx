@@ -16,22 +16,22 @@ export function AdminStatCard({
 
   const themeStyles = {
     zinc: {
-      card: "bg-white border-zinc-200/90 shadow-[0_1px_3px_rgba(24,24,27,0.04),0_0_0_1px_rgba(24,24,27,0.02)]",
-      hover: "hover:border-zinc-300",
+      card: "bg-white border border-zinc-200/80 shadow-[0_0_0_1px_rgba(0,0,0,0.05),0_4px_16px_-4px_rgba(0,0,0,0.06),0_12px_24px_-8px_rgba(0,0,0,0.08)]",
+      hover: "hover:border-zinc-300 hover:shadow-[0_0_0_1px_rgba(0,0,0,0.07),0_8px_24px_-4px_rgba(0,0,0,0.09),0_20px_36px_-8px_rgba(0,0,0,0.12)] hover:-translate-y-0.5",
       value: "text-zinc-900",
       sub: "text-zinc-400",
       label: "text-zinc-500",
-      icon: "text-zinc-400",
-      badgeDefault: "bg-zinc-100 text-zinc-600 border-zinc-200",
+      iconBox: "bg-zinc-50/80 border-zinc-200/70 text-zinc-600",
+      badgeDefault: "bg-zinc-100 text-zinc-700 border-zinc-200/70",
     },
     dark: {
-      card: "bg-[#121214] border-zinc-800 shadow-[0_1px_3px_rgba(0,0,0,0.5),0_0_0_1px_rgba(255,255,255,0.04)]",
-      hover: "hover:border-zinc-700",
-      value: "text-zinc-50",
-      sub: "text-zinc-500",
+      card: "bg-[#1c1c21] border border-zinc-800/90 shadow-[0_0_0_1px_rgba(255,255,255,0.06),0_8px_24px_-4px_rgba(0,0,0,0.55)]",
+      hover: "hover:border-zinc-700 hover:shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_16px_36px_-6px_rgba(0,0,0,0.7)] hover:-translate-y-0.5",
+      value: "text-zinc-100",
+      sub: "text-zinc-400",
       label: "text-zinc-400",
-      icon: "text-zinc-500",
-      badgeDefault: "bg-zinc-800 text-zinc-300 border-zinc-700",
+      iconBox: "bg-[#24242b] border-zinc-700/80 text-zinc-300",
+      badgeDefault: "bg-[#272730] text-zinc-300 border-zinc-700",
     },
   };
 
@@ -46,7 +46,7 @@ export function AdminStatCard({
   return (
     <div
       onClick={onClick}
-      className={`border rounded-xl p-5 flex flex-col justify-between transition-all ${th.card} ${
+      className={`rounded-2xl p-5 flex flex-col justify-between transition-all duration-150 ${th.card} ${
         onClick ? `${th.hover} cursor-pointer` : ""
       } ${className}`}
     >
@@ -54,14 +54,18 @@ export function AdminStatCard({
         <span className={`text-xs font-medium truncate ${th.label}`}>
           {label}
         </span>
-        {Icon && <Icon className={`w-4 h-4 shrink-0 ${th.icon}`} />}
+        {Icon && (
+          <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 border ${th.iconBox}`}>
+            <Icon className="w-3.5 h-3.5" />
+          </div>
+        )}
       </div>
 
       <div className="flex items-baseline gap-2">
         {loading ? (
           <div className="h-8 w-20 bg-zinc-200/60 dark:bg-zinc-800 rounded animate-pulse" />
         ) : (
-          <div className={`text-2xl font-semibold tracking-tight tabular-nums ${th.value}`}>
+          <div className={`text-2xl font-semibold tracking-tight font-mono tabular-nums ${th.value}`}>
             {value}
           </div>
         )}

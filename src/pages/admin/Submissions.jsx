@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import { createPortal } from "react-dom";
 import { api } from "@/api/apiClient";
 import {
@@ -25,7 +25,6 @@ import {
   CheckCircle2,
   Filter,
   Sparkles,
-  Eye,
   Edit3,
   Loader2,
   AtSign,
@@ -293,43 +292,43 @@ export const MODAL_THEMES = {
     label: "Matte Black & Titanium",
     shortLabel: "Matte Black",
     dot: "bg-zinc-200",
-    backdrop: "bg-black/80",
-    cardBg: "bg-[#121214]",
-    cardBorder: "border-zinc-800",
-    shadow: "shadow-[0_0_0_1px_rgba(255,255,255,0.06),0_12px_32px_-8px_rgba(0,0,0,0.85)]",
-    subStripBg: "bg-zinc-900/90",
+    backdrop: "bg-black/75",
+    cardBg: "bg-[#1c1c21]",
+    cardBorder: "border-zinc-800/90",
+    shadow: "shadow-[0_0_0_1px_rgba(255,255,255,0.06),0_12px_32px_-8px_rgba(0,0,0,0.65)]",
+    subStripBg: "bg-[#222228]",
     subStripBorder: "border-zinc-800",
-    headerBorder: "border-zinc-800",
-    footerBg: "bg-zinc-900/70",
+    headerBorder: "border-zinc-800/90",
+    footerBg: "bg-[#202025]",
     footerBorder: "border-zinc-800",
     textPrimary: "text-zinc-100",
     textSecondary: "text-zinc-300",
     textMuted: "text-zinc-500",
-    iconBoxBg: "bg-zinc-800/90 border-zinc-700/70 text-zinc-200",
+    iconBoxBg: "bg-[#272730] border-zinc-700/70 text-zinc-200",
     iconColor: "text-zinc-300",
-    segmentedTrack: "bg-zinc-900 border-zinc-800",
-    activeTab: "bg-zinc-800 text-zinc-100 shadow-[0_1px_2px_rgba(0,0,0,0.5)] border border-zinc-700/60 font-semibold",
+    segmentedTrack: "bg-[#17171c] border-zinc-800",
+    activeTab: "bg-[#272730] text-zinc-100 shadow-[0_1px_2px_rgba(0,0,0,0.4)] border border-zinc-700/60 font-semibold",
     inactiveTab: "text-zinc-400 hover:text-zinc-200",
-    badgeBg: "bg-zinc-800/90 text-zinc-300 border-zinc-700/70",
-    metricPill: "bg-zinc-800/90 border-zinc-700 text-zinc-400",
+    badgeBg: "bg-[#272730] text-zinc-300 border-zinc-700/70",
+    metricPill: "bg-[#272730] border-zinc-700 text-zinc-400",
     metricValue: "text-zinc-100",
-    inputBg: "bg-zinc-900/90 border-zinc-800 hover:border-zinc-700 text-zinc-100 placeholder:text-zinc-500 focus:ring-zinc-600 focus:border-zinc-600",
-    searchBg: "bg-zinc-900/90 hover:bg-zinc-850 focus:bg-[#121214] border-zinc-800 hover:border-zinc-700 text-zinc-100 placeholder:text-zinc-500 focus:ring-zinc-600 focus:border-zinc-600",
+    inputBg: "bg-[#17171c] border-zinc-800 hover:border-zinc-700 text-zinc-100 placeholder:text-zinc-500 focus:ring-zinc-600 focus:border-zinc-600 focus:bg-[#1c1c21]",
+    searchBg: "bg-[#17171c] hover:bg-[#1a1a20] focus:bg-[#1c1c21] border-zinc-800 hover:border-zinc-700 text-zinc-100 placeholder:text-zinc-500 focus:ring-zinc-600 focus:border-zinc-600",
     accentCheckbox: "accent-zinc-100",
     btnPrimary: "bg-zinc-100 hover:bg-white active:scale-[0.99] text-zinc-950 font-semibold shadow-[0_1px_2px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.2)]",
-    btnSecondary: "bg-zinc-900/80 border-zinc-800 hover:bg-zinc-800 hover:border-zinc-700 text-zinc-200 shadow-[0_1px_2px_rgba(0,0,0,0.2)]",
+    btnSecondary: "bg-[#202026] border-zinc-800 hover:bg-[#272730] hover:border-zinc-700 text-zinc-200 shadow-[0_1px_2px_rgba(0,0,0,0.2)]",
     tableBorder: "border-zinc-800",
-    tableHeaderBg: "bg-zinc-900/90 text-zinc-400 border-zinc-800",
+    tableHeaderBg: "bg-[#222228] text-zinc-400 border-zinc-800",
     tableDivide: "divide-zinc-800/80",
-    tableRowHover: "hover:bg-zinc-900/60",
-    avatarBg: "bg-zinc-800 border-zinc-700 text-zinc-200",
-    subBadge: "bg-zinc-800 text-zinc-300 border-zinc-700",
-    optOutBadge: "bg-zinc-900 text-zinc-500 border-zinc-800",
-    actionCardBg: "bg-zinc-900/60 border-zinc-800",
-    previewCardBg: "bg-[#09090B] border-zinc-800",
-    previewInnerBg: "bg-[#121214] border-zinc-800",
+    tableRowHover: "hover:bg-[#222228]",
+    avatarBg: "bg-[#272730] border-zinc-700 text-zinc-200",
+    subBadge: "bg-[#272730] text-zinc-300 border-zinc-700",
+    optOutBadge: "bg-[#17171c] text-zinc-500 border-zinc-800",
+    actionCardBg: "bg-[#17171c] border-zinc-800",
+    previewCardBg: "bg-[#151519] border-zinc-800",
+    previewInnerBg: "bg-[#1c1c21] border-zinc-800",
     previewHeaderBg: "bg-white border-zinc-200",
-    previewFooterBg: "bg-zinc-900 border-zinc-800 text-zinc-400",
+    previewFooterBg: "bg-[#202025] border-zinc-800 text-zinc-400",
     previewBadge: "bg-zinc-100 border-zinc-200 text-zinc-700",
   },
 };
@@ -590,14 +589,25 @@ export default function Submissions() {
   const [campaignTestEmail, setCampaignTestEmail] = useState("info.crossworldspain@gmail.com");
   const [isSendingCampaign, setIsSendingCampaign] = useState(false);
   const [isSendingTest, setIsSendingTest] = useState(false);
+  const [testEmailSent, setTestEmailSent] = useState(false);
   const [campaignPreviewMode, setCampaignPreviewMode] = useState(false);
   const [campaignSentReport, setCampaignSentReport] = useState(null);
+  const testEmailTimeoutRef = useRef(null);
 
+  useEffect(() => {
+    return () => {
+      if (testEmailTimeoutRef.current) clearTimeout(testEmailTimeoutRef.current);
+    };
+  }, []);
+
+
+  const [refreshing, setRefreshing] = useState(false);
 
   const load = async (skipCache = false) => {
     if (list.length === 0) {
       setLoading(true);
     }
+    setRefreshing(true);
     try {
       const data = await api.submissions.getAll({ skipCache });
       setList(Array.isArray(data) ? data : []);
@@ -605,6 +615,7 @@ export default function Submissions() {
       toast.error("Failed to load submissions");
     }
     setLoading(false);
+    setRefreshing(false);
   };
 
   useEffect(() => {
@@ -903,6 +914,7 @@ export default function Submissions() {
     const serviceLabel = currentCat?.shortLabel || "Spanish Immigration";
 
     setIsSendingTest(true);
+    setTestEmailSent(false);
     try {
       const res = await api.submissions.sendCampaign({
         recipients: [campaignTestEmail.trim()],
@@ -914,7 +926,12 @@ export default function Submissions() {
       });
 
       if (res?.success) {
-        toast.success(`Test email preview sent to ${campaignTestEmail} from info@crossworldspain.com`);
+        setTestEmailSent(true);
+        toast.success("Email sent successfully");
+        if (testEmailTimeoutRef.current) clearTimeout(testEmailTimeoutRef.current);
+        testEmailTimeoutRef.current = setTimeout(() => {
+          setTestEmailSent(false);
+        }, 3500);
       } else {
         toast.error(res?.message || "Failed to send test email");
       }
@@ -992,20 +1009,24 @@ export default function Submissions() {
         title={t("admin.submissions", "Client Inquiries")}
         description="Prospective immigration clients, consultation requests, and dossier evaluations"
         actions={
-          <div className="flex items-center gap-2">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
+            <AdminButton
+              variant="outline"
+              icon={RotateCw}
+              iconClassName={`text-emerald-500 dark:text-emerald-400 ${refreshing ? "animate-spin" : ""}`}
+              onClick={() => load(true)}
+              disabled={refreshing}
+              className="justify-center"
+            >
+              Refresh
+            </AdminButton>
             <AdminButton
               variant="primary"
               icon={Mail}
               onClick={() => setEmailListsModalOpen(true)}
+              className="justify-center"
             >
-              Email Lists by Service
-            </AdminButton>
-            <AdminButton
-              variant="outline"
-              icon={RotateCw}
-              onClick={() => load(true)}
-            >
-              Refresh Inquiries
+              Email Campaigns
             </AdminButton>
           </div>
         }
@@ -1014,7 +1035,7 @@ export default function Submissions() {
       {/* ── Filter & Search Toolbar ── */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         {/* Status Filter Tabs - High-End Segmented Control */}
-        <div className={`flex items-center p-1 rounded-xl border ${th.segmentedTrack} max-w-full overflow-x-auto`}>
+        <div className={`flex items-center p-1 rounded-xl border ${th.segmentedTrack} max-w-full overflow-x-auto no-scrollbar flex-nowrap`}>
           {[
             { id: "all", label: "All", count: list.length },
             { id: "new", label: "New", count: newCount, urgent: newCount > 0 },
@@ -1063,9 +1084,9 @@ export default function Submissions() {
         </div>
 
         {/* Right side: Custom Dropdown Service Filter + Custom Inset Search */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto">
           {/* Custom Service Filter Dropdown */}
-          <div className="min-w-[210px]">
+          <div className="w-full sm:min-w-[210px] sm:w-auto">
             <AdminDropdown
               options={serviceFilterOptions}
               value={filterService}
@@ -1093,7 +1114,7 @@ export default function Submissions() {
       {/* ── Submissions Ingestion Pipeline List ── */}
       <div className={`${th.cardBg} border ${th.cardBorder} ${th.shadow} rounded-2xl overflow-hidden transition-all duration-150`}>
         {/* Sub-header strip with metrics */}
-        <div className={`px-5 py-3 ${th.subStripBg} border-b ${th.subStripBorder} flex items-center justify-between text-xs`}>
+        <div className={`px-4 sm:px-5 py-3 ${th.subStripBg} border-b ${th.subStripBorder} flex items-center justify-between text-xs`}>
           <div className="flex items-center gap-2">
             <span className={`font-semibold ${th.textPrimary}`}>
               {filterStatus === "all" ? "All Inquiries" : `${filterStatus.toUpperCase()} Inquiries`}
@@ -1149,26 +1170,54 @@ export default function Submissions() {
                   }`}
                 >
                   {/* Master Row */}
-                  <div className="p-4 sm:px-5 flex flex-col md:grid md:grid-cols-12 md:items-center gap-3">
-                    {/* Left: Avatar (Circle) + Client Identity (col-span-5) */}
-                    <div className="flex items-center gap-3 min-w-0 md:col-span-5">
-                      <div className={`w-9 h-9 rounded-full ${th.avatarBg} font-mono text-xs font-semibold flex items-center justify-center shrink-0 border uppercase shadow-[0_1px_2px_rgba(0,0,0,0.04)]`}>
-                        {String(s.name || "C").slice(0, 1)}
-                      </div>
-                      <div className="min-w-0">
-                        <div className={`font-semibold ${th.textPrimary} truncate flex items-center gap-1.5 flex-wrap`}>
-                          <span>{s.name || "Valued Client"}</span>
-                          {isSubscribed && (
-                            <span
-                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/60"
-                              title="Client consented to future updates & emails"
-                            >
-                              <CheckCircle2 className="w-2.5 h-2.5" />
-                              Subscribed
-                            </span>
-                          )}
+                  <div className="p-3.5 sm:p-4 md:px-5">
+                    {/* Mobile View (< md) */}
+                    <div className="md:hidden space-y-3">
+                      {/* Top: Avatar + Name/Badge + Status Dropdown */}
+                      <div className="flex items-start justify-between gap-2.5">
+                        <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                          <div className={`w-9 h-9 rounded-full ${th.avatarBg} font-mono text-xs font-semibold flex items-center justify-center shrink-0 border uppercase shadow-[0_1px_2px_rgba(0,0,0,0.04)]`}>
+                            {String(s.name || "C").slice(0, 1)}
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <div className={`font-semibold ${th.textPrimary} truncate`}>
+                              {s.name || "Valued Client"}
+                            </div>
+                            <div className="flex items-center gap-1.5 flex-wrap mt-0.5">
+                              {isSubscribed && (
+                                <span
+                                  className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded-full text-[9px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/60"
+                                >
+                                  <CheckCircle2 className="w-2.5 h-2.5" />
+                                  Subscribed
+                                </span>
+                              )}
+                              <span className={`text-[10px] ${th.textMuted} tabular-nums font-mono`}>
+                                {formatDateTime(s.created_at || s.created_date, i18n.language)}
+                              </span>
+                            </div>
+                          </div>
                         </div>
-                        <div className={`text-[11px] ${th.textMuted} truncate flex items-center gap-2 mt-0.5`}>
+
+                        {/* Status Dropdown */}
+                        <div className="shrink-0">
+                          <AdminDropdown
+                            variant="pill"
+                            size="xs"
+                            options={SUBMISSION_STATUS_OPTIONS}
+                            value={status}
+                            onChange={(newVal) => updateStatus(s.id, newVal)}
+                            align="right"
+                          />
+                        </div>
+                      </div>
+
+                      {/* Middle: Service chip + Contact info */}
+                      <div className="flex flex-col gap-1 text-xs pl-11">
+                        <span className={`font-medium ${th.textPrimary} text-xs truncate`}>
+                          {s.service || "General Consultation"}
+                        </span>
+                        <div className={`text-[11px] ${th.textMuted} truncate flex items-center gap-2 flex-wrap`}>
                           {s.email && <span className={`font-mono ${th.textSecondary}`}>{s.email}</span>}
                           {s.phone && (
                             <>
@@ -1178,36 +1227,120 @@ export default function Submissions() {
                           )}
                         </div>
                       </div>
-                    </div>
 
-                    {/* Middle: Service & Timestamp (col-span-3) */}
-                    <div className="flex items-center gap-4 text-xs min-w-0 md:col-span-3">
-                      <div className="min-w-0">
-                        <span className={`font-medium ${th.textPrimary} truncate block`}>
-                          {s.service || "General Consultation"}
-                        </span>
-                        <span className={`text-[11px] ${th.textMuted} tabular-nums flex items-center gap-1 mt-0.5 font-mono`}>
-                          <Clock className={`w-3 h-3 ${th.textMuted}`} />
-                          {formatDateTime(s.created_at || s.created_date, i18n.language)}
-                        </span>
+                      {/* Bottom Row: Actions Bar */}
+                      <div className="flex items-center justify-between pt-2 border-t border-dashed border-zinc-200/60 dark:border-zinc-800/80 pl-11">
+                        <div className="flex items-center gap-1">
+                          {/* Copy details */}
+                          <button
+                            onClick={() => copyContact(s)}
+                            className={`p-1.5 rounded-lg ${th.textMuted} hover:${th.textPrimary} hover:${th.subStripBg} transition-colors cursor-pointer`}
+                            title="Copy contact information"
+                          >
+                            {copiedId === s.id ? (
+                              <Check className="w-3.5 h-3.5 text-emerald-600" />
+                            ) : (
+                              <Copy className="w-3.5 h-3.5" />
+                            )}
+                          </button>
+
+                          {/* WhatsApp Web link if phone exists */}
+                          {cleanPhone && (
+                            <a
+                              href={`https://wa.me/${cleanPhone.replace("+", "")}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="p-1.5 rounded-lg text-emerald-600 hover:bg-emerald-50 transition-colors"
+                              title="Chat on WhatsApp"
+                            >
+                              <ExternalLink className="w-3.5 h-3.5" />
+                            </a>
+                          )}
+
+                          {/* Delete */}
+                          <button
+                            onClick={() => del(s.id)}
+                            className={`p-1.5 rounded-lg ${th.textMuted} hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer`}
+                            title="Delete submission"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+
+                        {/* Expand / Collapse toggle */}
+                        <button
+                          onClick={() => toggleExpand(s.id)}
+                          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium ${th.textMuted} hover:${th.textPrimary} hover:${th.subStripBg} transition-colors cursor-pointer`}
+                        >
+                          <span>{isExpanded ? "Hide Details" : "View Details"}</span>
+                          {isExpanded ? (
+                            <ChevronUp className="w-3.5 h-3.5" />
+                          ) : (
+                            <ChevronDown className="w-3.5 h-3.5" />
+                          )}
+                        </button>
                       </div>
                     </div>
 
-                    {/* Dedicated Status Column: Aligned to Left without container (col-span-2) */}
-                    <div className="flex items-center justify-start md:col-span-2">
-                      <AdminDropdown
-                        variant="pill"
-                        size="xs"
-                        options={SUBMISSION_STATUS_OPTIONS}
-                        value={status}
-                        onChange={(newVal) => updateStatus(s.id, newVal)}
-                        align="left"
-                      />
-                    </div>
+                    {/* Desktop View (>= md) */}
+                    <div className="hidden md:grid md:grid-cols-12 md:items-center gap-3">
+                      {/* Left: Avatar (Circle) + Client Identity (col-span-5) */}
+                      <div className="flex items-center gap-3 min-w-0 md:col-span-5">
+                        <div className={`w-9 h-9 rounded-full ${th.avatarBg} font-mono text-xs font-semibold flex items-center justify-center shrink-0 border uppercase shadow-[0_1px_2px_rgba(0,0,0,0.04)]`}>
+                          {String(s.name || "C").slice(0, 1)}
+                        </div>
+                        <div className="min-w-0">
+                          <div className={`font-semibold ${th.textPrimary} truncate flex items-center gap-1.5 flex-wrap`}>
+                            <span>{s.name || "Valued Client"}</span>
+                            {isSubscribed && (
+                              <span
+                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/60"
+                                title="Client consented to future updates & emails"
+                              >
+                                <CheckCircle2 className="w-2.5 h-2.5" />
+                                Subscribed
+                              </span>
+                            )}
+                          </div>
+                          <div className={`text-[11px] ${th.textMuted} truncate flex items-center gap-2 mt-0.5`}>
+                            {s.email && <span className={`font-mono ${th.textSecondary}`}>{s.email}</span>}
+                            {s.phone && (
+                              <>
+                                <span>•</span>
+                                <span className="font-mono">{s.phone}</span>
+                              </>
+                            )}
+                          </div>
+                        </div>
+                      </div>
 
-                    {/* Right: Quick Action Buttons (col-span-2) */}
-                    <div className="flex items-center justify-between md:justify-end gap-1 shrink-0 md:col-span-2">
-                      <div className="flex items-center gap-1">
+                      {/* Middle: Service & Timestamp (col-span-3) */}
+                      <div className="flex items-center gap-4 text-xs min-w-0 md:col-span-3">
+                        <div className="min-w-0">
+                          <span className={`font-medium ${th.textPrimary} truncate block`}>
+                            {s.service || "General Consultation"}
+                          </span>
+                          <span className={`text-[11px] ${th.textMuted} tabular-nums flex items-center gap-1 mt-0.5 font-mono`}>
+                            <Clock className={`w-3 h-3 ${th.textMuted}`} />
+                            {formatDateTime(s.created_at || s.created_date, i18n.language)}
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Dedicated Status Column (col-span-2) */}
+                      <div className="flex items-center justify-start md:col-span-2">
+                        <AdminDropdown
+                          variant="pill"
+                          size="xs"
+                          options={SUBMISSION_STATUS_OPTIONS}
+                          value={status}
+                          onChange={(newVal) => updateStatus(s.id, newVal)}
+                          align="left"
+                        />
+                      </div>
+
+                      {/* Right: Quick Action Buttons (col-span-2) */}
+                      <div className="flex items-center justify-end gap-1 shrink-0 md:col-span-2">
                         {/* Copy details */}
                         <button
                           onClick={() => copyContact(s)}
@@ -1330,7 +1463,7 @@ export default function Submissions() {
       {emailListsModalOpen && (() => {
         const th = MODAL_THEMES[adminTheme] || MODAL_THEMES.slate;
         return createPortal(
-          <div className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-5 overflow-y-auto font-sans admin-scope font-roboto-admin">
+          <div className="fixed inset-0 z-[9999] flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto font-sans admin-scope font-roboto-admin">
             {/* Full-screen backdrop covering whole page with zero gap at top header */}
             <div
               className={`fixed inset-0 ${th.backdrop} backdrop-blur-md transition-opacity animate-in fade-in duration-150`}
@@ -1340,34 +1473,46 @@ export default function Submissions() {
             <div
               role="dialog"
               aria-modal="true"
-              className={`relative z-10 ${th.cardBg} rounded-2xl ${th.shadow} border ${th.cardBorder} w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-[0.98] duration-150`}
+              className={`relative z-10 ${th.cardBg} rounded-t-2xl sm:rounded-2xl ${th.shadow} border ${th.cardBorder} w-full max-w-4xl max-h-[94vh] sm:max-h-[92vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-[0.98] duration-150`}
             >
               {/* Modal Header */}
-              <div className={`px-6 py-4 border-b ${th.headerBorder} flex items-center justify-between ${th.cardBg} shrink-0`}>
-                <div className="flex items-center gap-3">
-                  <div className={`w-8 h-8 rounded-lg ${th.iconBoxBg} flex items-center justify-center shrink-0 shadow-[0_1px_2px_rgba(0,0,0,0.03)]`}>
-                    <Mail className={`w-4 h-4 ${th.iconColor}`} />
-                  </div>
-                  <div>
-                    <h3 className={`text-sm font-semibold ${th.textPrimary} tracking-tight leading-tight`}>
-                      Email Lists &amp; Campaigns
-                    </h3>
-                    <div className={`flex items-center gap-1.5 text-[11px] ${th.textMuted} font-normal mt-0.5`}>
-                      <span>Sender:</span>
-                      <span className={`font-mono ${th.textSecondary} ${th.subStripBg} px-1.5 py-0.2 rounded border ${th.subStripBorder}`}>
-                        info@crossworldspain.com
-                      </span>
+              <div className={`px-4 sm:px-6 py-3.5 sm:py-4 border-b ${th.headerBorder} flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${th.cardBg} shrink-0`}>
+                <div className="flex items-center justify-between w-full sm:w-auto">
+                  <div className="flex items-center gap-2.5">
+                    <div className={`w-8 h-8 rounded-lg ${th.iconBoxBg} flex items-center justify-center shrink-0 shadow-[0_1px_2px_rgba(0,0,0,0.03)]`}>
+                      <Mail className={`w-4 h-4 ${th.iconColor}`} />
+                    </div>
+                    <div>
+                      <h3 className={`text-xs sm:text-sm font-semibold ${th.textPrimary} tracking-tight leading-tight`}>
+                        Email Campaigns
+                      </h3>
+                      <div className={`flex items-center gap-1.5 text-[10px] sm:text-[11px] ${th.textMuted} font-normal mt-0.5`}>
+                        <span>Sender:</span>
+                        <span className={`font-mono ${th.textSecondary} ${th.subStripBg} px-1.5 py-0.2 rounded border ${th.subStripBorder}`}>
+                          info@crossworldspain.com
+                        </span>
+                      </div>
                     </div>
                   </div>
+
+                  {/* Close button on mobile top-right */}
+                  <button
+                    onClick={() => setEmailListsModalOpen(false)}
+                    className={`p-1.5 sm:hidden ${th.textMuted} hover:${th.textPrimary} hover:${th.subStripBg} rounded-md transition-colors cursor-pointer`}
+                    title="Close modal"
+                    aria-label="Close modal"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
                 </div>
 
-                {/* Right Header: Segmented Tabs + Close */}
-                <div className="flex items-center gap-2">
+                {/* Right Header: Segmented Tabs + Close on desktop */}
+                <div className="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto">
                   {/* High-End Segmented Tab Switcher */}
-                  <div className={`flex items-center p-0.5 rounded-lg text-xs border ${th.segmentedTrack}`}>
+                  <div className={`flex items-center p-0.5 rounded-lg text-xs border ${th.segmentedTrack} w-full sm:w-auto justify-center`}>
                     <button
                       onClick={() => setModalActiveTab("contacts")}
-                      className={`px-3 py-1 rounded-md transition-all cursor-pointer flex items-center gap-1.5 ${
+                      className={`flex-1 sm:flex-initial px-3 py-1 rounded-md transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                         modalActiveTab === "contacts"
                           ? th.activeTab
                           : `${th.inactiveTab} font-medium`
@@ -1382,7 +1527,7 @@ export default function Submissions() {
 
                     <button
                       onClick={() => setModalActiveTab("compose")}
-                      className={`px-3 py-1 rounded-md transition-all cursor-pointer flex items-center gap-1.5 ${
+                      className={`flex-1 sm:flex-initial px-3 py-1 rounded-md transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                         modalActiveTab === "compose"
                           ? th.activeTab
                           : `${th.inactiveTab} font-medium`
@@ -1395,8 +1540,9 @@ export default function Submissions() {
 
                   <button
                     onClick={() => setEmailListsModalOpen(false)}
-                    className={`p-1.5 ${th.textMuted} hover:${th.textPrimary} hover:${th.subStripBg} rounded-md transition-colors cursor-pointer ml-1`}
+                    className={`hidden sm:block p-1.5 ${th.textMuted} hover:${th.textPrimary} hover:${th.subStripBg} rounded-md transition-colors cursor-pointer ml-1`}
                     title="Close modal"
+                    aria-label="Close modal"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -1404,13 +1550,13 @@ export default function Submissions() {
               </div>
 
               {/* Sub-Header Strip: Custom Dropdown + Refined Metrics */}
-              <div className={`px-6 py-2.5 ${th.subStripBg} border-b ${th.subStripBorder} flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs shrink-0`}>
+              <div className={`px-4 sm:px-6 py-2.5 ${th.subStripBg} border-b ${th.subStripBorder} flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs shrink-0`}>
                 {/* Custom Segment Dropdown */}
-                <div className="flex items-center gap-2 min-w-0">
+                <div className="flex flex-col xs:flex-row xs:items-center gap-1.5 sm:gap-2 min-w-0 w-full sm:w-auto">
                   <label className={`text-xs font-medium ${th.textSecondary} shrink-0`}>
                     Target Segment:
                   </label>
-                  <div className="min-w-[210px]">
+                  <div className="w-full sm:min-w-[210px] sm:w-auto">
                     <AdminDropdown
                       options={modalSegmentOptions}
                       value={selectedSegmentService}
@@ -1421,21 +1567,21 @@ export default function Submissions() {
                 </div>
 
                 {/* Minimal metrics pills */}
-                <div className="flex items-center gap-2 text-[11px]">
-                  <span className={`px-2.5 py-1 rounded-md ${th.metricPill}`}>
+                <div className="flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-[11px] overflow-x-auto no-scrollbar flex-nowrap py-0.5">
+                  <span className={`px-2 sm:px-2.5 py-1 rounded-md ${th.metricPill} shrink-0`}>
                     Total: <strong className={`font-mono font-semibold ${th.metricValue}`}>{segmentContacts.length}</strong>
                   </span>
-                  <span className={`px-2.5 py-1 rounded-md ${th.metricPill}`}>
+                  <span className={`px-2 sm:px-2.5 py-1 rounded-md ${th.metricPill} shrink-0`}>
                     Unique: <strong className={`font-mono font-semibold ${th.metricValue}`}>{uniqueSegmentEmails.length}</strong>
                   </span>
-                  <span className={`px-2.5 py-1 rounded-md ${th.metricPill}`}>
+                  <span className={`px-2 sm:px-2.5 py-1 rounded-md ${th.metricPill} shrink-0`}>
                     Subscribed: <strong className={`font-mono font-semibold ${th.metricValue}`}>{optedInCount}</strong>
                   </span>
                 </div>
               </div>
 
               {/* Modal Scrollable Body */}
-              <div className="p-6 space-y-4 overflow-y-auto flex-1">
+              <div className="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1">
                 {/* ── TAB 1: Contacts & Export ── */}
                 {modalActiveTab === "contacts" && (
                   <div className="space-y-4 animate-in fade-in duration-100">
@@ -1758,32 +1904,44 @@ export default function Submissions() {
                     )}
 
                     {/* Minimal Action & Test Bar */}
-                    <div className={`p-3 ${th.actionCardBg} rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs`}>
-                      {/* Test email input */}
-                      <div className="flex items-center gap-1.5 flex-1 max-w-sm">
-                        <span className={`font-medium ${th.textMuted} shrink-0 text-[11px]`}>Test to:</span>
-                        <input
-                          type="email"
-                          value={campaignTestEmail}
-                          onChange={(e) => setCampaignTestEmail(e.target.value)}
-                          placeholder="your-email@example.com"
-                          className={`w-full px-3 py-1.5 rounded-lg text-xs ${th.inputBg} transition-all shadow-[inset_0_1px_2px_rgba(0,0,0,0.02)]`}
-                        />
-                        <button
-                          onClick={handleSendTestEmail}
-                          disabled={isSendingTest}
-                          className={`px-3 py-1.5 rounded-lg text-xs font-medium shrink-0 cursor-pointer transition-all flex items-center gap-1 ${th.btnSecondary} disabled:opacity-40`}
-                        >
-                          {isSendingTest ? <Loader2 className="w-3 h-3 animate-spin" /> : <Eye className="w-3 h-3" />}
-                          <span>{isSendingTest ? "..." : "Send Test"}</span>
-                        </button>
+                    <div className={`p-3 sm:p-3.5 ${th.actionCardBg} rounded-xl flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs`}>
+                      {/* Test email input & feedback container */}
+                      <div className="flex flex-col gap-1 w-full lg:max-w-md">
+                        <div className="flex flex-col xs:flex-row items-stretch xs:items-center gap-1.5">
+                          <span className={`font-medium ${th.textMuted} shrink-0 text-[11px]`}>Test to:</span>
+                          <div className="flex items-center gap-1.5 flex-1">
+                            <input
+                              type="email"
+                              value={campaignTestEmail}
+                              onChange={(e) => {
+                                setCampaignTestEmail(e.target.value);
+                                if (testEmailSent) setTestEmailSent(false);
+                              }}
+                              className={`w-full px-3 py-1.5 rounded-lg text-xs ${th.inputBg} transition-all shadow-[inset_0_1px_2px_rgba(0,0,0,0.02)]`}
+                            />
+                            <button
+                              onClick={handleSendTestEmail}
+                              disabled={isSendingTest}
+                              className={`px-3 py-1.5 rounded-lg text-xs font-medium shrink-0 cursor-pointer transition-all flex items-center justify-center gap-1.5 ${th.btnSecondary} disabled:opacity-50`}
+                            >
+                              {isSendingTest && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                              <span>{isSendingTest ? "Loading..." : "Send Test"}</span>
+                            </button>
+                          </div>
+                        </div>
+                        {testEmailSent && (
+                          <div className="flex items-center gap-1.5 text-[11px] text-emerald-600 dark:text-emerald-400 font-medium xs:pl-11 animate-in fade-in duration-150">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                            <span>email sent successfully</span>
+                          </div>
+                        )}
                       </div>
 
                       {/* Primary buttons */}
-                      <div className="flex items-center gap-2 self-end sm:self-auto">
+                      <div className="flex items-center gap-2 w-full lg:w-auto justify-end pt-1 lg:pt-0 border-t lg:border-t-0 border-zinc-200/50 dark:border-zinc-800/60">
                         <button
                           onClick={handleOpenInMailApp}
-                          className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-all flex items-center gap-1 ${th.btnSecondary}`}
+                          className={`flex-1 sm:flex-initial justify-center px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-all flex items-center gap-1 ${th.btnSecondary}`}
                           title="Open in default mail client"
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
@@ -1793,7 +1951,7 @@ export default function Submissions() {
                         <button
                           onClick={handleSendCampaign}
                           disabled={isSendingCampaign || campaignTargetEmails.length === 0}
-                          className={`px-4 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 ${th.btnPrimary} disabled:opacity-40 cursor-pointer`}
+                          className={`flex-1 sm:flex-initial justify-center px-4 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 ${th.btnPrimary} disabled:opacity-40 cursor-pointer`}
                         >
                           {isSendingCampaign ? (
                             <Loader2 className="w-3.5 h-3.5 animate-spin" />

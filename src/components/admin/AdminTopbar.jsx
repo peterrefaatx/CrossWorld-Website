@@ -1,7 +1,7 @@
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ExternalLink, LogOut, ChevronRight, Sun, Moon, Keyboard } from "lucide-react";
+import { ExternalLink, LogOut, ChevronRight, Sun, Moon, Keyboard, Menu } from "lucide-react";
 import { adminNavItems } from "./AdminSidebar";
 import { useAdminTheme } from "@/lib/AdminThemeContext";
 
@@ -19,40 +19,55 @@ export function AdminTopbar({ onOpenMobile, onToggleSidebar, onOpenShortcuts, _u
 
   const topbarThemeStyles = {
     zinc: {
-      header: "bg-white/95 border-zinc-200/90 text-zinc-900",
-      switcherTrack: "bg-zinc-100/90 border-zinc-200/90",
-      btnBorder: "border-zinc-200/80 text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100",
+      header: "bg-white/95 border-b border-zinc-200/80 text-zinc-900 shadow-[0_1px_2px_rgba(0,0,0,0.03)]",
+      switcherTrack: "bg-zinc-100/80 border border-zinc-200/70 p-0.5 rounded-xl",
+      btnBorder: "border border-zinc-200/80 hover:border-zinc-300 text-zinc-700 hover:text-zinc-900 hover:bg-zinc-50 rounded-lg shadow-[0_1px_2px_rgba(0,0,0,0.04)]",
       crumbText: "text-zinc-900",
       crumbMuted: "text-zinc-400 hover:text-zinc-700",
       crumbSlash: "text-zinc-300",
       toggleBtn: "text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100",
     },
     dark: {
-      header: "bg-[#09090B]/95 border-zinc-800/80 text-zinc-100",
-      switcherTrack: "bg-zinc-900/90 border-zinc-800",
-      btnBorder: "border-zinc-800 text-zinc-300 hover:text-white hover:bg-zinc-800/70",
+      header: "bg-[#18181c]/95 border-b border-zinc-800/90 text-zinc-100 shadow-[0_1px_3px_rgba(0,0,0,0.4)]",
+      switcherTrack: "bg-[#1f1f26] border border-zinc-800 p-0.5 rounded-xl",
+      btnBorder: "border border-zinc-800 hover:border-zinc-700 text-zinc-300 hover:text-white hover:bg-[#222228] rounded-lg shadow-[0_1px_2px_rgba(0,0,0,0.2)]",
       crumbText: "text-zinc-100",
       crumbMuted: "text-zinc-400 hover:text-zinc-200",
       crumbSlash: "text-zinc-600",
-      toggleBtn: "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/70",
+      toggleBtn: "text-zinc-400 hover:text-zinc-100 hover:bg-[#222228]",
     },
   };
   const tb = topbarThemeStyles[adminTheme] || topbarThemeStyles.zinc;
 
   return (
-    <header className={`sticky top-0 z-30 h-14 backdrop-blur-xs border-b px-4 sm:px-6 flex items-center justify-between gap-4 transition-colors ${tb.header}`}>
-      {/* Left: Logo & Breadcrumbs (Toggle button removed) */}
-      <div className="flex items-center gap-3 min-w-0">
+    <header className={`sticky top-0 z-30 h-14 backdrop-blur-xs border-b px-3 sm:px-6 flex items-center justify-between gap-3 sm:gap-4 transition-colors ${tb.header}`}>
+      {/* Left: Hamburger (mobile), Logo & Breadcrumbs */}
+      <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+        {/* Mobile menu toggle drawer trigger */}
+        <button
+          type="button"
+          onClick={onOpenMobile}
+          className={`p-2 -ml-1 rounded-lg lg:hidden transition-colors cursor-pointer shrink-0 ${
+            isDark
+              ? "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800"
+              : "text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100"
+          }`}
+          title="Open Menu"
+          aria-label="Open mobile navigation menu"
+        >
+          <Menu className="w-4 h-4" />
+        </button>
+
         {/* Logo in header next to breadcrumbs at the left */}
         <Link
           to="/islamworld"
-          className="flex items-center shrink-0 pr-1 transition-opacity hover:opacity-85"
+          className="flex items-center shrink-0 pr-0.5 sm:pr-1 transition-opacity hover:opacity-85"
           title="CrossWorld Admin"
         >
           <img
             src={isDark ? "/images/logofooterdark.svg" : "/images/logofooter.svg"}
             alt="CrossWorld"
-            className="h-6 w-auto object-contain"
+            className="h-5 sm:h-6 w-auto object-contain"
           />
         </Link>
 
@@ -66,7 +81,7 @@ export function AdminTopbar({ onOpenMobile, onToggleSidebar, onOpenShortcuts, _u
             Admin
           </Link>
           <ChevronRight className={`w-3.5 h-3.5 hidden sm:inline ${tb.crumbSlash}`} />
-          <span className={`font-semibold truncate ${tb.crumbText}`}>
+          <span className={`font-semibold truncate text-xs sm:text-xs ${tb.crumbText}`}>
             {currentItem ? t(`admin.${currentItem.key}`, currentItem.label) : "Overview"}
           </span>
         </nav>

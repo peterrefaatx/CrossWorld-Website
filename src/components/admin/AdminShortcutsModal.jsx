@@ -44,7 +44,7 @@ export function AdminShortcutsModal({ open, onClose }) {
               {group.title}
             </div>
             <div className={`divide-y rounded-xl border overflow-hidden ${
-              isDark ? "border-zinc-800/80 divide-zinc-800/60 bg-zinc-900/40" : "border-zinc-200/80 divide-zinc-100 bg-zinc-50/50"
+              isDark ? "border-zinc-800/80 divide-zinc-800/60 bg-[#18181d]" : "border-zinc-200/80 divide-zinc-100 bg-zinc-50/50"
             }`}>
               {group.items.map((item, i) => (
                 <div key={i} className="flex items-center justify-between px-3.5 py-2.5 gap-3">

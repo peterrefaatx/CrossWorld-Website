@@ -83,16 +83,16 @@ export function AdminDropdown({
       border: "border-zinc-800",
       borderHover: "hover:border-zinc-700",
       focusRing: "focus:ring-1 focus:ring-zinc-600 focus:border-zinc-600",
-      bgTrigger: "bg-[#121214] text-zinc-100",
+      bgTrigger: "bg-[#1c1c21] text-zinc-100",
       textPrimary: "text-zinc-100",
       textSecondary: "text-zinc-400",
       textMuted: "text-zinc-500",
-      popoverBg: "bg-[#121214]",
+      popoverBg: "bg-[#1c1c21]",
       popoverBorder: "border-zinc-800",
-      popoverShadow: "shadow-[0_8px_30px_rgba(0,0,0,0.8),0_0_0_1px_rgba(255,255,255,0.08)]",
-      itemHover: "hover:bg-zinc-800/80 text-zinc-300 hover:text-zinc-100",
-      itemActive: "bg-zinc-800 text-zinc-100 font-medium",
-      badgeBg: "bg-zinc-800/90 text-zinc-300 border-zinc-700/60",
+      popoverShadow: "shadow-[0_8px_30px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.08)]",
+      itemHover: "hover:bg-[#24242b] text-zinc-300 hover:text-zinc-100",
+      itemActive: "bg-[#272730] text-zinc-100 font-medium",
+      badgeBg: "bg-[#272730] text-zinc-300 border-zinc-700/60",
     },
   };
 
@@ -195,11 +195,11 @@ export function AdminDropdown({
       {isOpen && (
         <div
           role="listbox"
-          className={`absolute z-50 mt-1.5 min-w-[190px] max-w-sm rounded-xl border p-1 overflow-hidden animate-in fade-in zoom-in-95 duration-100 ${
+          className={`absolute z-50 mt-1.5 min-w-[190px] max-w-[calc(100vw-2rem)] sm:max-w-sm rounded-xl border p-1 overflow-hidden animate-in fade-in zoom-in-95 duration-100 ${
             align === "right" ? "right-0" : "left-0"
           } ${th.popoverBg} ${th.popoverBorder} ${th.popoverShadow}`}
         >
-          <div className="max-h-60 overflow-y-auto space-y-0.5 text-xs py-0.5">
+          <div className="max-h-60 overflow-y-auto space-y-0.5 text-xs py-0.5 no-scrollbar">
             {options.map((opt) => {
               const optValue = typeof opt === "object" ? opt.value : opt;
               const optLabel = typeof opt === "object" ? opt.label : opt;
@@ -216,7 +216,7 @@ export function AdminDropdown({
                     onChange(optValue);
                     setIsOpen(false);
                   }}
-                  className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left transition-colors cursor-pointer select-none group ${
+                  className={`w-full flex items-center justify-between px-3 py-2 sm:py-1.5 rounded-lg text-left transition-colors cursor-pointer select-none group min-h-[36px] ${
                     isSelected ? th.itemActive : th.itemHover
                   }`}
                   role="option"

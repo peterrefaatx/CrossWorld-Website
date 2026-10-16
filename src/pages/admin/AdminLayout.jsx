@@ -4,6 +4,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { useTranslation } from "react-i18next";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { AdminTopbar } from "@/components/admin/AdminTopbar";
+import { AdminMobileNav } from "@/components/admin/AdminMobileNav";
 import { AdminShortcutsModal } from "@/components/admin/AdminShortcutsModal";
 import { AdminThemeProvider, useAdminTheme } from "@/lib/AdminThemeContext";
 import { prefetchAdminData } from "@/api/apiClient";
@@ -129,9 +130,21 @@ function AdminLayoutContent() {
     }
   }, [mounted]);
 
+  // Lock background scroll when mobile sidebar drawer is open
+  useEffect(() => {
+    if (mobileOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
+
   const themeBgMap = {
     zinc: "bg-[#F9F9FA] text-zinc-900",
-    dark: "bg-[#09090B] text-zinc-100 dark",
+    dark: "bg-[#151518] text-zinc-100 dark",
   };
 
   return (
@@ -141,7 +154,7 @@ function AdminLayoutContent() {
       } ${isDark ? "dark" : ""}`}
       dir="ltr"
     >
-      {/* ── Sidebar ── */}
+      {/* ── Sidebar (Desktop Collapsible & Mobile Drawer) ── */}
       <AdminSidebar
         isCollapsed={isCollapsed}
         onToggleCollapse={() => setIsCollapsed((prev) => !prev)}
@@ -171,13 +184,16 @@ function AdminLayoutContent() {
           onLogout={logout}
         />
 
-        {/* Content Area */}
-        <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        {/* Content Area with Mobile Safe Bottom Padding */}
+        <main className="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 pb-24 lg:pb-8">
           <Suspense fallback={<div className="w-full min-h-[10vh]" />}>
             <Outlet />
           </Suspense>
         </main>
       </div>
+
+      {/* ── Native Feel Mobile Bottom Navigation Bar (< lg screens) ── */}
+      <AdminMobileNav onOpenDrawer={() => setMobileOpen(true)} />
 
       {/* ── Keyboard Shortcuts Cheat Sheet Modal ── */}
       <AdminShortcutsModal

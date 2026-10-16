@@ -64,8 +64,8 @@ export default function Testimonials() {
 
   const themeTabs = {
     zinc: {
-      track: "bg-zinc-100/90 border-zinc-200/80",
-      active: "bg-white text-zinc-900 shadow-[0_1px_2px_rgba(24,24,27,0.06)] font-semibold",
+      track: "bg-zinc-100/80 border-zinc-200/70",
+      active: "bg-white text-zinc-900 shadow-[0_1px_2px_rgba(0,0,0,0.06),0_0_0_1px_rgba(0,0,0,0.04)] font-semibold",
       inactive: "text-zinc-600 hover:text-zinc-900",
       badge: "bg-zinc-100 text-zinc-700 border-zinc-200/60",
     },
@@ -286,7 +286,7 @@ export default function Testimonials() {
       />
 
       {/* ── Filter Tabs - Theme Aware Segmented Control ── */}
-      <div className={`flex items-center p-1 rounded-xl border ${th.track} self-start`}>
+      <div className={`flex items-center p-1 rounded-xl border ${th.track} max-w-full overflow-x-auto no-scrollbar flex-nowrap shrink-0`}>
         {[
           { id: "approved", label: "Approved Reviews", count: approvedList.length },
           {
@@ -300,7 +300,7 @@ export default function Testimonials() {
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
-            className={`px-3 py-1.5 text-xs rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${
+            className={`px-3 py-1.5 text-xs rounded-lg transition-all cursor-pointer shrink-0 flex items-center gap-1.5 ${
               activeTab === tab.id ? th.active : th.inactive
             }`}
           >
@@ -344,15 +344,15 @@ export default function Testimonials() {
                           src={photoUrl}
                           alt={item.name}
                           onClick={() => setSelectedPhoto(photoUrl)}
-                          className={`w-10 h-10 rounded-full object-cover border shrink-0 cursor-pointer hover:opacity-90 transition-opacity ${
-                            isDark ? "border-zinc-800" : "border-zinc-200"
+                          className={`w-10 h-10 rounded-full object-cover border shrink-0 cursor-pointer hover:opacity-90 transition-opacity shadow-[0_1px_2px_rgba(0,0,0,0.04)] ${
+                            isDark ? "border-zinc-800" : "border-zinc-200/80"
                           }`}
                         />
                       ) : (
-                        <div className={`w-10 h-10 rounded-full border flex items-center justify-center font-semibold text-xs shrink-0 uppercase ${
+                        <div className={`w-10 h-10 rounded-full border flex items-center justify-center font-semibold text-xs shrink-0 uppercase font-mono shadow-[0_1px_2px_rgba(0,0,0,0.04)] ${
                           isDark
                             ? "bg-zinc-800 border-zinc-700 text-zinc-200"
-                            : "bg-zinc-100 border-zinc-200 text-zinc-700"
+                            : "bg-zinc-100 border-zinc-200/80 text-zinc-700"
                         }`}>
                           {String(item.name || "C").slice(0, 1)}
                         </div>
@@ -364,7 +364,7 @@ export default function Testimonials() {
                           {item.name}
                         </div>
                         <div className={`text-[11px] truncate ${
-                          isDark ? "text-zinc-400" : "text-zinc-400"
+                          isDark ? "text-zinc-400" : "text-zinc-500"
                         }`}>
                           {item.role || item.country || "Verified Client"}
                         </div>
@@ -386,9 +386,9 @@ export default function Testimonials() {
                 </div>
 
                 {/* Card Action Footer */}
-                <div className={`px-5 py-2.5 border-t flex items-center justify-between text-xs ${
+                <div className={`px-5 py-3 border-t flex items-center justify-between text-xs transition-colors ${
                   isDark
-                    ? "bg-zinc-900/60 border-zinc-800"
+                    ? "bg-zinc-900/90 border-zinc-800"
                     : "bg-zinc-50/70 border-zinc-100"
                 }`}>
                   <span className={`text-[11px] ${isDark ? "text-zinc-500" : "text-zinc-400"}`}>

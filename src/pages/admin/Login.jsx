@@ -59,7 +59,7 @@ export default function Login() {
         </div>
 
         {/* Authentication Card */}
-        <div className="bg-white border border-zinc-200/90 rounded-2xl p-6 sm:p-7 shadow-[0_1px_3px_rgba(24,24,27,0.04),0_0_0_1px_rgba(24,24,27,0.02)]">
+        <div className="bg-white border border-zinc-200/80 rounded-2xl p-6 sm:p-7 shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_8px_20px_-4px_rgba(0,0,0,0.08),0_24px_48px_-12px_rgba(0,0,0,0.12)]">
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Error Callout */}
             {error && (

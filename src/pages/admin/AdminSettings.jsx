@@ -17,6 +17,7 @@ import {
   AdminPageHeader,
   AdminCard,
   AdminCardHeader,
+  AdminCardSubStrip,
   AdminCardContent,
   AdminBadge,
   AdminButton,
@@ -315,14 +316,29 @@ export default function AdminSettings() {
                 }
               />
 
+              <AdminCardSubStrip>
+                <div className="flex items-center gap-2">
+                  <span className="font-semibold text-zinc-900 dark:text-zinc-100">Team Roster</span>
+                  <span className="text-[11px] px-2 py-0.2 rounded font-mono font-medium border bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border-zinc-200/60 dark:border-zinc-700/60">
+                    {users.length} members
+                  </span>
+                </div>
+                <div className="text-[11px] text-zinc-400 dark:text-zinc-500 hidden sm:flex items-center gap-2">
+                  <span className="flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    Role-based Access
+                  </span>
+                </div>
+              </AdminCardSubStrip>
+
               <div className="overflow-x-auto">
                 {users.length > 0 ? (
                   <table className="w-full text-left border-collapse">
                     <thead>
                       <tr className={`border-b text-[11px] font-semibold uppercase tracking-wider ${
                         isDark
-                          ? "border-zinc-800 bg-zinc-900/60 text-zinc-400"
-                          : "border-zinc-100 bg-zinc-50/60 text-zinc-400"
+                          ? "border-zinc-800 bg-zinc-900/90 text-zinc-400"
+                          : "border-zinc-100 bg-zinc-50/70 text-zinc-400"
                       }`}>
                         <th className="py-2.5 px-5">Team Member</th>
                         <th className="py-2.5 px-4 hidden sm:table-cell">Email</th>
@@ -330,20 +346,20 @@ export default function AdminSettings() {
                         <th className="py-2.5 px-5 text-right">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className={`divide-y text-xs ${isDark ? "divide-zinc-800" : "divide-zinc-100"}`}>
+                    <tbody className={`divide-y text-xs ${isDark ? "divide-zinc-800/80" : "divide-zinc-100"}`}>
                       {users.map((u) => (
                         <tr
                           key={u.id}
                           className={`transition-colors group ${
-                            isDark ? "hover:bg-zinc-850/60 hover:bg-zinc-800/40" : "hover:bg-zinc-50/70"
+                            isDark ? "hover:bg-zinc-900/60" : "hover:bg-zinc-50/70"
                           }`}
                         >
                           <td className="py-3 px-5">
                             <div className="flex items-center gap-3">
-                              <div className={`w-7 h-7 rounded-md border text-[11px] font-semibold flex items-center justify-center shrink-0 uppercase ${
+                              <div className={`w-8 h-8 rounded-full border text-[11px] font-semibold flex items-center justify-center shrink-0 uppercase font-mono shadow-[0_1px_2px_rgba(0,0,0,0.04)] ${
                                 isDark
-                                  ? "bg-zinc-800 border-zinc-700 text-zinc-100"
-                                  : "bg-zinc-100 border-zinc-200 text-zinc-800"
+                                  ? "bg-zinc-800 border-zinc-700 text-zinc-200"
+                                  : "bg-zinc-100 border-zinc-200/80 text-zinc-700"
                               }`}>
                                 {String(u.full_name || u.email || "U").slice(0, 1)}
                               </div>
@@ -351,14 +367,14 @@ export default function AdminSettings() {
                                 <div className={`font-semibold truncate ${isDark ? "text-zinc-100" : "text-zinc-900"}`}>
                                   {u.full_name || "Unnamed Member"}
                                 </div>
-                                <div className={`text-[11px] truncate sm:hidden ${isDark ? "text-zinc-400" : "text-zinc-400"}`}>
+                                <div className={`text-[11px] truncate sm:hidden font-mono ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
                                   {u.email}
                                 </div>
                               </div>
                             </div>
                           </td>
 
-                          <td className={`py-3 px-4 hidden sm:table-cell ${isDark ? "text-zinc-300" : "text-zinc-600"}`}>
+                          <td className={`py-3 px-4 hidden sm:table-cell font-mono text-xs ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
                             {u.email}
                           </td>
 

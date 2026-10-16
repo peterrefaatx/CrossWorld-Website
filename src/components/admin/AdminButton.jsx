@@ -10,6 +10,7 @@ export function AdminButton({
   disabled = false,
   className = "",
   icon: Icon,
+  iconClassName = "",
   type = "button",
   ...props
 }) {
@@ -79,9 +80,9 @@ export function AdminButton({
       {...props}
     >
       {loading ? (
-        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+        <Loader2 className={`w-3.5 h-3.5 animate-spin ${iconClassName}`} />
       ) : Icon ? (
-        <Icon className="w-3.5 h-3.5 shrink-0" />
+        <Icon className={`w-3.5 h-3.5 shrink-0 ${iconClassName}`} />
       ) : null}
       {children}
     </button>

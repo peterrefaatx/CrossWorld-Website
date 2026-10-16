@@ -17,6 +17,7 @@ import {
   AdminPageHeader,
   AdminCard,
   AdminCardHeader,
+  AdminCardSubStrip,
   AdminCardContent,
   AdminBadge,
   AdminButton,
@@ -417,7 +418,7 @@ export default function Articles() {
       {/* ── Filter & Search Toolbar ── */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         {/* Filter Tabs - Theme Aware Segmented Control */}
-        <div className={`flex items-center p-1 rounded-xl border ${th.track} self-start`}>
+        <div className={`flex items-center p-1 rounded-xl border ${th.track} max-w-full overflow-x-auto no-scrollbar flex-nowrap shrink-0`}>
           {[
             { id: "all", label: "All Articles", count: articles.length },
             {
@@ -434,7 +435,7 @@ export default function Articles() {
             <button
               key={tab.id}
               onClick={() => setFilterTab(tab.id)}
-              className={`px-3 py-1.5 text-xs rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${
+              className={`px-3 py-1.5 text-xs rounded-lg transition-all cursor-pointer shrink-0 flex items-center gap-1.5 ${
                 filterTab === tab.id ? th.active : th.inactive
               }`}
             >
@@ -462,16 +463,33 @@ export default function Articles() {
 
       {/* ── Articles Data Table ── */}
       <AdminCard>
-        <div className="overflow-x-auto">
+        <AdminCardSubStrip>
+          <div className="flex items-center gap-2">
+            <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+              {filterTab === "all" ? "All Articles" : filterTab === "published" ? "Published Articles" : "Draft Articles"}
+            </span>
+            <span className="text-[11px] px-2 py-0.2 rounded font-mono font-medium border bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border-zinc-200/60 dark:border-zinc-700/60">
+              {filteredArticles.length} of {articles.length}
+            </span>
+          </div>
+          <div className="text-[11px] text-zinc-400 dark:text-zinc-500 hidden sm:flex items-center gap-2">
+            <span className="flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              CMS Publishing
+            </span>
+          </div>
+        </AdminCardSubStrip>
+
+        <div className="overflow-x-auto -mx-4 sm:mx-0">
           {loading ? (
             <AdminTableSkeleton rows={5} columns={4} />
           ) : filteredArticles.length > 0 ? (
-            <table className="w-full text-left border-collapse">
+            <table className="w-full text-left border-collapse min-w-[520px]">
               <thead>
                 <tr className={`border-b text-[11px] font-semibold uppercase tracking-wider ${
                   isDark
-                    ? "border-zinc-800 bg-zinc-900/60 text-zinc-400"
-                    : "border-zinc-100 bg-zinc-50/60 text-zinc-400"
+                    ? "border-zinc-800 bg-zinc-900/90 text-zinc-400"
+                    : "border-zinc-100 bg-zinc-50/70 text-zinc-400"
                 }`}>
                   <th className="py-2.5 px-5">Article</th>
                   <th className="py-2.5 px-4 hidden md:table-cell">Date</th>
@@ -479,12 +497,12 @@ export default function Articles() {
                   <th className="py-2.5 px-5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className={`divide-y text-xs ${isDark ? "divide-zinc-800" : "divide-zinc-100"}`}>
+              <tbody className={`divide-y text-xs ${isDark ? "divide-zinc-800/80" : "divide-zinc-100"}`}>
                 {filteredArticles.map((a) => (
                   <tr
                     key={a.id}
                     className={`transition-colors group ${
-                      isDark ? "hover:bg-zinc-800/40" : "hover:bg-zinc-50/70"
+                      isDark ? "hover:bg-zinc-900/60" : "hover:bg-zinc-50/70"
                     }`}
                   >
                     {/* Article Thumbnail + Title */}
@@ -494,18 +512,18 @@ export default function Articles() {
                           <img
                             src={a.image}
                             alt=""
-                            className={`w-12 h-9 rounded object-cover border shrink-0 ${
-                              isDark ? "border-zinc-800 bg-zinc-900" : "border-zinc-200 bg-zinc-100"
+                            className={`w-12 h-9 rounded-lg object-cover border shrink-0 shadow-[0_1px_2px_rgba(0,0,0,0.04)] ${
+                              isDark ? "border-zinc-800 bg-zinc-900" : "border-zinc-200/80 bg-zinc-100"
                             }`}
                             onError={(e) => {
                               e.currentTarget.style.display = "none";
                             }}
                           />
                         ) : (
-                          <div className={`w-12 h-9 rounded flex items-center justify-center border shrink-0 ${
+                          <div className={`w-12 h-9 rounded-lg flex items-center justify-center border shrink-0 shadow-[0_1px_2px_rgba(0,0,0,0.04)] ${
                             isDark
-                              ? "bg-zinc-800/90 border-zinc-700/80 text-zinc-500"
-                              : "bg-zinc-100 border-zinc-200 text-zinc-400"
+                              ? "bg-zinc-800/90 border-zinc-700/80 text-zinc-400"
+                              : "bg-zinc-100 border-zinc-200/80 text-zinc-500"
                           }`}>
                             <Newspaper className="w-4 h-4" />
                           </div>
@@ -528,7 +546,7 @@ export default function Articles() {
                     </td>
 
                     {/* Date */}
-                    <td className={`py-3 px-4 hidden md:table-cell tabular-nums ${
+                    <td className={`py-3 px-4 hidden md:table-cell tabular-nums font-mono ${
                       isDark ? "text-zinc-400" : "text-zinc-500"
                     }`}>
                       {new Date(a.created_at || a.createdAt || Date.now()).toLocaleDateString("en-GB", {

@@ -18,6 +18,7 @@ import {
   AdminStatCard,
   AdminCard,
   AdminCardHeader,
+  AdminCardSubStrip,
   AdminCardContent,
   AdminBadge,
   AdminButton,
@@ -212,7 +213,7 @@ export default function Dashboard() {
         title={t("admin.dashboard", "Dashboard")}
         description={`Welcome back, ${user?.full_name || "Admin"}. Here is an overview of active inquiries and system activity.`}
         actions={
-          <div className="flex items-center gap-2 px-3 py-1.5 bg-white border border-slate-200 rounded-md text-xs text-slate-600 shadow-2xs">
+          <div className="hidden xs:flex items-center gap-2 px-3 py-1.5 bg-white border border-slate-200 rounded-md text-xs text-slate-600 shadow-2xs">
             <Calendar className="w-3.5 h-3.5 text-slate-400" />
             <span>
               {new Date().toLocaleDateString("en-US", {
@@ -227,7 +228,7 @@ export default function Dashboard() {
       />
 
       {/* ── Stat Cards Grid (Neutral, Quiet, Information-Dense) ── */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <AdminStatCard
           label={t("admin.totalSubmissions", "Total Inquiries")}
           value={stats.submissions}
@@ -298,11 +299,26 @@ export default function Dashboard() {
               }
             />
 
-            <div className="overflow-x-auto">
+            <AdminCardSubStrip>
+              <div className="flex items-center gap-2">
+                <span className="font-semibold text-zinc-900 dark:text-zinc-100">Recent Inquiries Stream</span>
+                <span className="text-[11px] px-2 py-0.2 rounded font-mono font-medium border bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border-zinc-200/60 dark:border-zinc-700/60">
+                  {recentSubs.length} of {stats.submissions}
+                </span>
+              </div>
+              <div className="text-[11px] text-zinc-400 dark:text-zinc-500 hidden sm:flex items-center gap-2">
+                <span className="flex items-center gap-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  Live Ingestion
+                </span>
+              </div>
+            </AdminCardSubStrip>
+
+            <div className="overflow-x-auto -mx-4 sm:mx-0">
               {loading ? (
                 <AdminTableSkeleton rows={4} columns={4} />
               ) : recentSubs.length > 0 ? (
-                <table className="w-full text-left border-collapse">
+                <table className="w-full text-left border-collapse min-w-[520px]">
                   <thead>
                     <tr className={`text-[11px] font-semibold uppercase tracking-wider ${th.tableHead}`}>
                       <th className="py-2.5 px-5">Client</th>
@@ -320,14 +336,14 @@ export default function Dashboard() {
                       >
                         <td className="py-3 px-5">
                           <div className="flex items-center gap-3">
-                            <div className={`w-7 h-7 rounded-full font-semibold flex items-center justify-center shrink-0 uppercase text-[11px] border ${th.clientAvatar}`}>
+                            <div className={`w-8 h-8 rounded-full font-mono text-xs font-semibold flex items-center justify-center shrink-0 uppercase border shadow-[0_1px_2px_rgba(0,0,0,0.04)] ${th.clientAvatar}`}>
                               {String(s.name || "C").slice(0, 1)}
                             </div>
                             <div className="min-w-0">
-                              <div className={`font-medium truncate ${th.clientName}`}>
+                              <div className={`font-semibold truncate ${th.clientName}`}>
                                 {s.name || "Anonymous Client"}
                               </div>
-                              <div className={`text-[11px] truncate ${th.clientEmail}`}>
+                              <div className={`text-[11px] truncate font-mono ${th.clientEmail}`}>
                                 {s.email || s.phone || "No contact info"}
                               </div>
                             </div>
@@ -335,12 +351,12 @@ export default function Dashboard() {
                         </td>
 
                         <td className={`py-3 px-4 hidden sm:table-cell ${th.serviceText}`}>
-                          <span className="truncate max-w-[180px] block">
+                          <span className="truncate max-w-[180px] block font-medium">
                             {s.service || "General Inquiry"}
                           </span>
                         </td>
 
-                        <td className={`py-3 px-4 hidden md:table-cell tabular-nums ${th.timeText}`}>
+                        <td className={`py-3 px-4 hidden md:table-cell tabular-nums font-mono ${th.timeText}`}>
                           <span className="inline-flex items-center gap-1.5 text-[11px]">
                             <Clock className="w-3 h-3 opacity-60" />
                             {formatDateTime(s.created_at || s.created_date, i18n.language)}
@@ -397,9 +413,9 @@ export default function Dashboard() {
                   <Link
                     key={i}
                     to={action.path}
-                    className={`flex items-center gap-3 p-3 rounded-xl border transition-colors group ${th.shortcutCard}`}
+                    className={`flex items-center gap-3 p-3 rounded-xl border border-zinc-200/70 dark:border-zinc-800 transition-colors group ${th.shortcutCard}`}
                   >
-                    <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors ${th.shortcutIconBox}`}>
+                    <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 border border-zinc-200/60 dark:border-zinc-700/60 transition-colors ${th.shortcutIconBox}`}>
                       <Icon className="w-4 h-4" />
                     </div>
                     <div className="min-w-0 flex-1">

@@ -56,19 +56,19 @@ export function AdminPageHeader({
           </nav>
         )}
 
-        <h1 className={`text-xl font-semibold tracking-tight ${th.title}`}>
+        <h1 className={`text-lg sm:text-xl font-semibold tracking-tight ${th.title}`}>
           {title}
         </h1>
 
         {description && (
-          <p className={`text-xs font-normal ${th.desc}`}>
+          <p className={`text-xs font-normal leading-relaxed ${th.desc}`}>
             {description}
           </p>
         )}
       </div>
 
       {actions && (
-        <div className="flex items-center gap-2 self-start sm:self-auto shrink-0 flex-wrap">
+        <div className="flex items-center gap-2 w-full sm:w-auto justify-start sm:justify-end shrink-0 flex-wrap pt-1 sm:pt-0">
           {actions}
         </div>
       )}

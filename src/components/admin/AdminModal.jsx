@@ -41,14 +41,14 @@ export function AdminModal({
       footerBg: "bg-zinc-50/70 border-zinc-100",
     },
     dark: {
-      backdrop: "bg-black/80",
-      card: "bg-[#121214] border-zinc-800 shadow-[0_0_0_1px_rgba(255,255,255,0.06),0_16px_40px_-8px_rgba(0,0,0,0.85)]",
-      headerBorder: "border-zinc-800",
+      backdrop: "bg-black/75",
+      card: "bg-[#1c1c21] border-zinc-800 shadow-[0_0_0_1px_rgba(255,255,255,0.06),0_16px_40px_-8px_rgba(0,0,0,0.7)]",
+      headerBorder: "border-zinc-800/90",
       title: "text-zinc-100",
       desc: "text-zinc-400",
-      closeBtn: "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800",
+      closeBtn: "text-zinc-400 hover:text-zinc-100 hover:bg-[#24242b]",
       body: "text-zinc-300",
-      footerBg: "bg-zinc-900/60 border-zinc-800",
+      footerBg: "bg-[#222228] border-zinc-800",
     },
   };
 
