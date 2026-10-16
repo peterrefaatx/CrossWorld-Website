@@ -17,7 +17,10 @@ import {
   MapPin,
   ArrowUpRight,
   FileText,
-  ShieldCheck
+  ShieldCheck,
+  BookOpen,
+  Newspaper,
+  Scale
 } from "lucide-react";
 import SEO from "@/components/SEO";
 import { motion, AnimatePresence } from "framer-motion";
@@ -32,6 +35,11 @@ export default function ArticlesList() {
   const isRTL = currentLang === "ar" || currentLang.startsWith("ar");
 
   const [searchParams, setSearchParams] = useSearchParams();
+
+  // Active tab: 'articles' (CrossWorld), 'spain-in-arabic', 'parainmigrantes'
+  const currentTab = searchParams.get("tab") || "articles";
+  // Active category filter for CrossWorld articles
+  const selectedCategory = searchParams.get("category") || "all";
 
   // Read initial page from URL query string ?page=X or sessionStorage
   const [currentPage, setCurrentPage] = useState(() => {
@@ -254,25 +262,62 @@ export default function ArticlesList() {
     }
   };
 
-  // Merge & Filter Articles
-  const allArticlesCombined = useMemo(() => {
-    const combined = [...articlesData, ...rssData, ...paraData];
-    return combined.sort((a, b) => {
-      const dateA = new Date(a.created_at || a.pubDate);
-      const dateB = new Date(b.created_at || b.pubDate);
-      return dateB - dateA;
+  // Extract unique categories from CrossWorld articles
+  const availableCategories = useMemo(() => {
+    const set = new Set();
+    articlesData.forEach((art) => {
+      const cat = isRTL
+        ? (art.category_ar || art.category)
+        : (art.category_en || art.categoryEn || art.category);
+      if (cat && typeof cat === "string" && cat.trim()) {
+        set.add(cat.trim());
+      }
     });
-  }, [articlesData, rssData, paraData]);
+    return Array.from(set);
+  }, [articlesData, isRTL]);
 
-  const filteredArticles = allArticlesCombined;
+  const getArticleCategory = (article) => {
+    if (!article) return "";
+    if (!isRTL) {
+      return article.category_en || article.categoryEn || article.category || "";
+    }
+    return article.category_ar || article.category || "";
+  };
 
-  // Pagination calculation
-  const totalPages = Math.ceil(filteredArticles.length / articlesPerPage) || 1;
+  const getReadingTime = (article) => {
+    const text = (article.content || article.content_ar || article.content_en || "") + " " + (article.description || "");
+    const wordCount = text.trim().split(/\s+/).length;
+    const minutes = Math.max(3, Math.ceil(wordCount / 180));
+    return isRTL ? `${minutes} دقائق قراءة` : `${minutes} min read`;
+  };
+
+  // Filtered dataset according to current tab and category
+  const currentTabArticles = useMemo(() => {
+    if (currentTab === "spain-in-arabic") {
+      return rssData;
+    }
+    if (currentTab === "parainmigrantes") {
+      return paraData;
+    }
+    // Tab "articles" (CrossWorld's original articles & guides)
+    if (selectedCategory && selectedCategory !== "all") {
+      return articlesData.filter((art) => {
+        const cat = isRTL
+          ? (art.category_ar || art.category)
+          : (art.category_en || art.categoryEn || art.category);
+        return cat?.trim().toLowerCase() === selectedCategory.trim().toLowerCase();
+      });
+    }
+    return articlesData;
+  }, [currentTab, rssData, paraData, articlesData, selectedCategory, isRTL]);
+
+  // Pagination calculation based on active tab
+  const totalPages = Math.ceil(currentTabArticles.length / articlesPerPage) || 1;
 
   const paginatedArticles = useMemo(() => {
     const startIndex = (currentPage - 1) * articlesPerPage;
-    return filteredArticles.slice(startIndex, startIndex + articlesPerPage);
-  }, [filteredArticles, currentPage, articlesPerPage]);
+    return currentTabArticles.slice(startIndex, startIndex + articlesPerPage);
+  }, [currentTabArticles, currentPage, articlesPerPage]);
 
   const getPageNumbers = () => {
     const pages = [];
@@ -288,6 +333,46 @@ export default function ArticlesList() {
       }
     }
     return pages;
+  };
+
+  const handleTabChange = (newTab) => {
+    if (newTab === currentTab) return;
+    setCurrentPage(1);
+    sessionStorage.removeItem("crossworld_last_articles_page");
+
+    const newParams = new URLSearchParams(searchParams);
+    if (newTab === "articles") {
+      newParams.delete("tab");
+    } else {
+      newParams.set("tab", newTab);
+    }
+    newParams.delete("category");
+    newParams.delete("page");
+    setSearchParams(newParams, { replace: false });
+
+    const element = document.getElementById("articles-main-section");
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  const handleCategoryChange = (cat) => {
+    setCurrentPage(1);
+    sessionStorage.removeItem("crossworld_last_articles_page");
+
+    const newParams = new URLSearchParams(searchParams);
+    if (!cat || cat === "all") {
+      newParams.delete("category");
+    } else {
+      newParams.set("category", cat);
+    }
+    newParams.delete("page");
+    setSearchParams(newParams, { replace: false });
+
+    const element = document.getElementById("articles-main-section");
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
   };
 
   const handlePageChange = (page) => {
@@ -316,6 +401,25 @@ export default function ArticlesList() {
   );
   const whatsappUrl = `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}?text=${whatsappMessage}`;
 
+  const listBreadcrumbs = useMemo(() => {
+    const crumbs = [
+      { name: isRTL ? "الرئيسية" : "Home", url: `https://www.crossworldspain.com/${currentLang}` },
+      { name: isRTL ? "المقالات" : "Articles", url: `https://www.crossworldspain.com/${currentLang}/articles` },
+    ];
+    if (currentTab === "spain-in-arabic") {
+      crumbs.push({
+        name: isRTL ? "إسبانيا بالعربي" : "Spain in Arabic",
+        url: `https://www.crossworldspain.com/${currentLang}/articles?tab=spain-in-arabic`,
+      });
+    } else if (currentTab === "parainmigrantes") {
+      crumbs.push({
+        name: "Parainmigrantes",
+        url: `https://www.crossworldspain.com/${currentLang}/articles?tab=parainmigrantes`,
+      });
+    }
+    return crumbs;
+  }, [isRTL, currentLang, currentTab]);
+
   const articlesListSchema = useMemo(() => {
     const list = articlesData && articlesData.length > 0 ? articlesData : staticArticles;
     const topItems = (list || []).slice(0, 10).map((art, idx) => {
@@ -332,7 +436,7 @@ export default function ArticlesList() {
     return {
       "@type": "CollectionPage",
       "name": isRTL
-        ? "أحدث مقالات وأخبار الهجرة والإقامة في إسبانيا | CrossWorld"
+        ? "أحدث مقالات الهجرة والإقامة في إسبانيا | CrossWorld"
         : "Latest Spain Immigration & Residency Articles | CrossWorld",
       "description": isRTL
         ? "دليل شامل ومقالات قانونية محدثة حول تأشيرات وإقامات إسبانيا، قانون الهجرة، وتجارب المستفيدين."
@@ -354,6 +458,7 @@ export default function ArticlesList() {
       <SEO
         titleKey="seo.articles.title"
         descriptionKey="seo.articles.description"
+        breadcrumbs={listBreadcrumbs}
         schema={articlesListSchema}
       />
 
@@ -374,18 +479,34 @@ export default function ArticlesList() {
 
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-4xl text-right rtl:text-right ltr:text-left rtl:mr-0 rtl:ml-auto ltr:ml-0 ltr:mr-auto">
-            {/* Breadcrumb Pill */}
-            <div className="inline-flex items-center gap-2 text-xs text-white/80 mb-3 bg-white/10 backdrop-blur-md px-3 py-1 rounded-[5px] border border-white/15">
-              <Link
-                to={`/${currentLang}`}
-                className="hover:text-[#F15F22] transition-colors flex items-center gap-1.5"
-              >
-                <Home className="w-3.5 h-3.5" />
-                <span>{t("news.backToHome", "الرئيسية")}</span>
-              </Link>
-              <span className="opacity-40">/</span>
-              <span className="text-white font-bold">{t("news.title", "أخبار ومستجدات")}</span>
-            </div>
+            {/* Breadcrumb Navigation */}
+            <nav aria-label="Breadcrumb" className="mb-3">
+              <ol className="inline-flex flex-wrap items-center gap-2 text-xs text-white/90 bg-white/10 backdrop-blur-md px-3.5 py-1.5 rounded-[5px] border border-white/15">
+                <li className="flex items-center gap-1.5">
+                  <Link
+                    to={`/${currentLang}`}
+                    className="hover:text-[#F15F22] transition-colors flex items-center gap-1.5 font-medium"
+                  >
+                    <Home className="w-3.5 h-3.5" />
+                    <span>{t("news.backToHome", "الرئيسية")}</span>
+                  </Link>
+                  <span className="opacity-40">/</span>
+                </li>
+                {currentTab === "articles" ? (
+                  <li className="text-white font-bold">
+                    <span aria-current="page">{isRTL ? "مقالات CrossWorld" : "CrossWorld Articles"}</span>
+                  </li>
+                ) : currentTab === "spain-in-arabic" ? (
+                  <li className="text-white font-bold">
+                    <span aria-current="page">{isRTL ? "إسبانيا بالعربي" : "Spain in Arabic"}</span>
+                  </li>
+                ) : (
+                  <li className="text-white font-bold">
+                    <span aria-current="page">Parainmigrantes</span>
+                  </li>
+                )}
+              </ol>
+            </nav>
 
             {/* Main Headline */}
             <h1
@@ -393,14 +514,26 @@ export default function ArticlesList() {
                 isRTL ? "font-cairo" : "font-roboto"
               }`}
             >
-              {isRTL ? "أخبار ومستجدات" : "News & Updates"}
+              {currentTab === "articles"
+                ? isRTL ? "مقالات الهجرة والإقامة" : "Immigration & Residency Articles"
+                : currentTab === "spain-in-arabic"
+                ? isRTL ? "أخبار إسبانيا بالعربي" : "Spain in Arabic News"
+                : isRTL ? "مستجدات Parainmigrantes" : "Parainmigrantes Updates"}
             </h1>
 
             {/* Subtitle */}
             <p className="text-xs sm:text-sm lg:text-[15px] text-white/90 leading-relaxed font-normal max-w-3xl drop-shadow-xs">
-              {isRTL
-                ? "متابعة شاملة ويومية لآخر الأخبار والمستجدات، الشؤون القانونية والمجتمعية، وكل ما يهم المقيمين والقادمين إلى إسبانيا."
-                : "Comprehensive daily coverage of news, legal affairs, and vital information for residents and newcomers to Spain."}
+              {currentTab === "articles"
+                ? isRTL
+                  ? "مقالات قانونية شاملة، شروط تفصيلية لكافة التأشيرات والإقامات في إسبانيا، وإجابات معتمدة على استفساراتكم."
+                  : "Comprehensive legal articles, thorough visa & residency requirements in Spain, and verified answers to your legal inquiries."
+                : currentTab === "spain-in-arabic"
+                ? isRTL
+                  ? "رصد وتغطية يومية منقولة عن صحيفة إسبانيا بالعربي الرسمية لمتابعة أحدث أخبار وقوانين الهجرة والمجتمع."
+                  : "Daily syndicated coverage directly from Spain in Arabic tracking current affairs and immigration news."
+                : isRTL
+                  ? "أحدث التحديثات القانونية الصادرة عن مكاتب المحاماة والهجرة في إسبانيا باللغة الإسبانية نقلاً عن Parainmigrantes."
+                  : "The latest legal updates and immigration reports in Spanish syndicated from Parainmigrantes."}
             </p>
           </div>
         </div>
@@ -424,7 +557,113 @@ export default function ArticlesList() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-start">
           
           {/* Main Articles Stream (8 cols) */}
-          <div className="lg:col-span-8 space-y-8">
+          <div className="lg:col-span-8 space-y-6">
+
+            {/* Minimal & Clean Source Tabs (Articles Side Only) */}
+            <div className="flex flex-wrap items-center gap-2">
+              {/* Tab 1: CrossWorld Articles */}
+              <button
+                type="button"
+                onClick={() => handleTabChange("articles")}
+                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-[5px] text-xs font-bold transition-all cursor-pointer ${
+                  currentTab === "articles"
+                    ? "bg-[#032C48] text-white shadow-xs"
+                    : "bg-white text-[#032C48]/75 hover:text-[#032C48] hover:bg-[#EEF4F8] border border-[#032C48]/10"
+                }`}
+              >
+                <BookOpen className={`w-3.5 h-3.5 ${currentTab === "articles" ? "text-[#F15F22]" : "text-[#032C48]/40"}`} />
+                <span>{isRTL ? "مقالات CrossWorld" : "CrossWorld Articles"}</span>
+              </button>
+
+              {/* Tab 2: Spain in Arabic */}
+              <button
+                type="button"
+                onClick={() => handleTabChange("spain-in-arabic")}
+                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-[5px] text-xs font-bold transition-all cursor-pointer ${
+                  currentTab === "spain-in-arabic"
+                    ? "bg-[#032C48] text-white shadow-xs"
+                    : "bg-white text-[#032C48]/75 hover:text-[#032C48] hover:bg-[#EEF4F8] border border-[#032C48]/10"
+                }`}
+              >
+                <Newspaper className={`w-3.5 h-3.5 ${currentTab === "spain-in-arabic" ? "text-[#F15F22]" : "text-[#032C48]/40"}`} />
+                <span>{isRTL ? "إسبانيا بالعربي" : "Spain in Arabic"}</span>
+              </button>
+
+              {/* Tab 3: Parainmigrantes */}
+              <button
+                type="button"
+                onClick={() => handleTabChange("parainmigrantes")}
+                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-[5px] text-xs font-bold transition-all cursor-pointer ${
+                  currentTab === "parainmigrantes"
+                    ? "bg-[#032C48] text-white shadow-xs"
+                    : "bg-white text-[#032C48]/75 hover:text-[#032C48] hover:bg-[#EEF4F8] border border-[#032C48]/10"
+                }`}
+              >
+                <Scale className={`w-3.5 h-3.5 ${currentTab === "parainmigrantes" ? "text-[#F15F22]" : "text-[#032C48]/40"}`} />
+                <span>Parainmigrantes</span>
+              </button>
+            </div>
+
+            {/* 2. Spain in Arabic Disclaimer Header (Visible only when Spain in Arabic tab is selected) */}
+            {currentTab === "spain-in-arabic" && (
+              <div className="p-4 sm:p-5 bg-white rounded-[5px] border border-[#032C48]/10 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#032C48]">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-[5px] bg-[#032C48] text-white flex items-center justify-center shrink-0 font-black text-sm">
+                    ES
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-sm text-[#032C48]">
+                      {isRTL ? "مستجدات إسبانيا بالعربي" : "Spain in Arabic News Feed"}
+                    </h3>
+                    <p className="text-[#032C48]/70 text-xs mt-0.5 leading-relaxed">
+                      {isRTL
+                        ? "تغطية إخبارية يومية منقولة مباشرة من صحيفة إسبانيا بالعربي لمواكبة شؤون الجالية وقرارات الهجرة."
+                        : "Daily syndicated news feed directly from Spain in Arabic covering immigration decisions and community updates."}
+                    </p>
+                  </div>
+                </div>
+                <a
+                  href="https://espanaenarabe.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[5px] bg-[#EEF4F8] hover:bg-[#032C48] text-[#032C48] hover:text-white transition-colors font-bold text-xs shrink-0 self-end sm:self-center"
+                >
+                  <span>{isRTL ? "زيارة الموقع الرسمي" : "Official Website"}</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            )}
+
+            {/* 3. Parainmigrantes Disclaimer Header (Visible only when Parainmigrantes tab is selected) */}
+            {currentTab === "parainmigrantes" && (
+              <div className="p-4 sm:p-5 bg-white rounded-[5px] border border-[#F15F22]/20 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#032C48]">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-[5px] bg-[#F15F22] text-white flex items-center justify-center shrink-0 font-black text-sm">
+                    PI
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-sm text-[#032C48]">
+                      {isRTL ? "أحدث الأخبار القانونية من Parainmigrantes" : "Parainmigrantes Legal News"}
+                    </h3>
+                    <p className="text-[#032C48]/70 text-xs mt-0.5 leading-relaxed">
+                      {isRTL
+                        ? "أخبار ومقالات قانونية متخصصة في شؤون الهجرة والإقامة في إسبانيا باللغة الإسبانية نقلاً عن Parainmigrantes."
+                        : "Specialized Spanish immigration law updates and reports directly from Parainmigrantes."}
+                    </p>
+                  </div>
+                </div>
+                <a
+                  href="https://www.parainmigrantes.info"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[5px] bg-[#FFF5F0] hover:bg-[#F15F22] text-[#F15F22] hover:text-white transition-colors font-bold text-xs shrink-0 self-end sm:self-center"
+                >
+                  <span>{isRTL ? "زيارة الموقع الرسمي" : "Official Website"}</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            )}
+
             <AnimatePresence mode="wait">
               {loading ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 animate-pulse">
@@ -443,7 +682,7 @@ export default function ArticlesList() {
                     <FileText className="w-7 h-7" />
                   </div>
                   <h3 className="text-base sm:text-lg font-bold text-[#032C48] mb-1">
-                    {t("news.noResults", "لا توجد مقالات متاحة حالياً")}
+                    {t("news.noResults", "لا توجد عناصر متاحة حالياً")}
                   </h3>
                   <p className="text-xs sm:text-sm text-[#032C48]/70 max-w-md">
                     {isRTL
@@ -453,7 +692,7 @@ export default function ArticlesList() {
                 </motion.div>
               ) : (
                 <motion.div
-                  key={currentPage + viewMode}
+                  key={currentTab + selectedCategory + currentPage + viewMode}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
@@ -464,19 +703,29 @@ export default function ArticlesList() {
                   <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#032C48]/10 text-xs text-[#032C48]/70">
                     <div className="flex items-center gap-2">
                       <span className="font-bold text-[#032C48]">
-                        {isRTL ? "جميع المقالات: " : "All Articles: "}
+                        {currentTab === "articles"
+                          ? isRTL ? "مقالات CrossWorld: " : "CrossWorld Articles: "
+                          : currentTab === "spain-in-arabic"
+                          ? isRTL ? "أخبار إسبانيا بالعربي: " : "Spain in Arabic News: "
+                          : isRTL ? "أخبار Parainmigrantes: " : "Parainmigrantes News: "}
                       </span>
                       <span>
-                        {filteredArticles.length}{" "}
-                        {isRTL ? "مقال وتقرير" : "articles & reports"}
+                        {currentTabArticles.length}{" "}
+                        {currentTab === "articles"
+                          ? isRTL ? "دليل ومقال قانوني" : "legal guides & articles"
+                          : isRTL ? "خبر وتقرير" : "news reports"}
                       </span>
-                      <span className="text-[#032C48]/30">|</span>
-                      <span>
-                        {isRTL ? "الصفحة " : "Page "}
-                        <span className="font-bold text-[#032C48]">{currentPage}</span>
-                        {isRTL ? " من " : " of "}
-                        <span className="font-bold text-[#032C48]">{totalPages}</span>
-                      </span>
+                      {currentTabArticles.length > 0 && (
+                        <>
+                          <span className="text-[#032C48]/30">|</span>
+                          <span>
+                            {isRTL ? "الصفحة " : "Page "}
+                            <span className="font-bold text-[#032C48]">{currentPage}</span>
+                            {isRTL ? " من " : " of "}
+                            <span className="font-bold text-[#032C48]">{totalPages}</span>
+                          </span>
+                        </>
+                      )}
                     </div>
 
                     {/* View Mode Switcher (Grid / List) */}
@@ -516,8 +765,8 @@ export default function ArticlesList() {
                   {viewMode === "grid" && (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
                       {paginatedArticles.map((article) => {
-                        const sourceBadge = getArticleSourceBadge(article);
-                        const isExternal = isExternalArticle(article);
+                        const isCrossWorld = currentTab === "articles";
+                        const isExternal = isExternalArticle(article) || !isCrossWorld;
                         const articleUrl = isExternal
                           ? article.link
                           : `/${currentLang}/article/${getArticleSlug(article)}`;
@@ -527,9 +776,11 @@ export default function ArticlesList() {
                           ? { href: articleUrl, target: "_blank", rel: "noopener noreferrer" }
                           : { to: articleUrl, state: { fromPage: currentPage } };
 
+                        const categoryName = getArticleCategory(article);
+
                         return (
                           <CardWrapper
-                            key={article.id || article.link}
+                            key={article.id || article.link || article.slug}
                             {...linkProps}
                             className="group flex flex-col bg-white rounded-[5px] border border-[#032C48]/10 hover:border-[#032C48]/30 shadow-xs hover:shadow-md transition-all duration-200 overflow-hidden relative"
                           >
@@ -552,21 +803,46 @@ export default function ArticlesList() {
                                 className={`absolute top-2.5 ${
                                   isRTL ? "right-2.5" : "left-2.5"
                                 } px-2.5 py-1 text-[11px] font-bold rounded-[5px] shadow-sm ${
-                                  sourceBadge.bg
+                                  isCrossWorld
+                                    ? "bg-[#032C48] text-white"
+                                    : isParaArticle(article)
+                                    ? "bg-[#F15F22] text-white"
+                                    : "bg-[#032C48] text-white"
                                 }`}
                               >
-                                {sourceBadge.label}
+                                {isCrossWorld
+                                  ? "CrossWorld"
+                                  : isParaArticle(article)
+                                  ? "Para Inmigrantes"
+                                  : (isRTL ? "إسبانيا بالعربي" : "Spain in Arabic")}
                               </div>
                             </div>
 
                             {/* Card Content */}
                             <div className="p-4 sm:p-5 flex flex-col flex-1 justify-between space-y-3">
                               <div className="space-y-2">
-                                {/* Date */}
-                                <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#032C48]/60">
-                                  <Calendar className="w-3.5 h-3.5 text-[#F15F22]" />
-                                  <span>{formatDate(getArticleDate(article))}</span>
+                                {/* Date & Reading Time */}
+                                <div className="flex items-center justify-between text-[11px] font-semibold text-[#032C48]/60">
+                                  <div className="flex items-center gap-1.5">
+                                    <Calendar className="w-3.5 h-3.5 text-[#F15F22]" />
+                                    <span>{formatDate(getArticleDate(article))}</span>
+                                  </div>
+                                  {isCrossWorld && (
+                                    <div className="flex items-center gap-1 text-[#032C48]/70">
+                                      <Clock className="w-3 h-3 text-[#F15F22]" />
+                                      <span>{getReadingTime(article)}</span>
+                                    </div>
+                                  )}
                                 </div>
+
+                                {/* Category Tag (For CrossWorld Articles) */}
+                                {isCrossWorld && categoryName && (
+                                  <div className="pt-0.5">
+                                    <span className="inline-block text-[11px] font-bold text-[#F15F22] bg-[#FFF5F0] border border-[#F15F22]/20 px-2 py-0.5 rounded-[4px]">
+                                      {categoryName}
+                                    </span>
+                                  </div>
+                                )}
 
                                 {/* Title */}
                                 <h3 className={`font-bold text-sm sm:text-base text-[#032C48] group-hover:text-[#F15F22] transition-colors leading-snug line-clamp-2 ${isRTL ? "font-cairo" : "font-heading"}`}>
@@ -581,7 +857,11 @@ export default function ArticlesList() {
 
                               {/* Footer Action */}
                               <div className="pt-3 border-t border-[#032C48]/10 flex items-center justify-between text-xs font-bold text-[#F15F22]">
-                                <span>{isRTL ? "قراءة التقرير بالكامل" : "Read Full Story"}</span>
+                                <span>
+                                  {isCrossWorld
+                                    ? (isRTL ? "قراءة الدليل بالكامل" : "Read Full Guide")
+                                    : (isRTL ? "قراءة الخبر في المصدر" : "Read on Source")}
+                                </span>
                                 {isExternal ? (
                                   <ExternalLink className="w-3.5 h-3.5" />
                                 ) : isRTL ? (
@@ -603,8 +883,8 @@ export default function ArticlesList() {
                   {viewMode === "list" && (
                     <div className="space-y-4">
                       {paginatedArticles.map((article) => {
-                        const sourceBadge = getArticleSourceBadge(article);
-                        const isExternal = isExternalArticle(article);
+                        const isCrossWorld = currentTab === "articles";
+                        const isExternal = isExternalArticle(article) || !isCrossWorld;
                         const articleUrl = isExternal
                           ? article.link
                           : `/${currentLang}/article/${getArticleSlug(article)}`;
@@ -614,9 +894,11 @@ export default function ArticlesList() {
                           ? { href: articleUrl, target: "_blank", rel: "noopener noreferrer" }
                           : { to: articleUrl, state: { fromPage: currentPage } };
 
+                        const categoryName = getArticleCategory(article);
+
                         return (
                           <CardWrapper
-                            key={article.id || article.link}
+                            key={article.id || article.link || article.slug}
                             {...linkProps}
                             className="group flex flex-col sm:flex-row bg-white rounded-[5px] border border-[#032C48]/10 hover:border-[#032C48]/30 shadow-xs hover:shadow-md transition-all duration-200 overflow-hidden relative gap-4 p-4 sm:p-5"
                           >
@@ -636,20 +918,45 @@ export default function ArticlesList() {
                                 className={`absolute top-2 ${
                                   isRTL ? "right-2" : "left-2"
                                 } px-2 py-0.5 text-[10px] font-bold rounded-[5px] shadow-sm ${
-                                  sourceBadge.bg
+                                  isCrossWorld
+                                    ? "bg-[#032C48] text-white"
+                                    : isParaArticle(article)
+                                    ? "bg-[#F15F22] text-white"
+                                    : "bg-[#032C48] text-white"
                                 }`}
                               >
-                                {sourceBadge.label}
+                                {isCrossWorld
+                                  ? "CrossWorld"
+                                  : isParaArticle(article)
+                                  ? "Para Inmigrantes"
+                                  : (isRTL ? "إسبانيا بالعربي" : "Spain in Arabic")}
                               </div>
                             </div>
 
                             {/* Content Body */}
                             <div className="flex flex-col flex-1 justify-between space-y-2">
                               <div>
-                                <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#032C48]/60 mb-1.5">
-                                  <Calendar className="w-3.5 h-3.5 text-[#F15F22]" />
-                                  <span>{formatDate(getArticleDate(article))}</span>
+                                <div className="flex items-center justify-between text-[11px] font-semibold text-[#032C48]/60 mb-1.5">
+                                  <div className="flex items-center gap-1.5">
+                                    <Calendar className="w-3.5 h-3.5 text-[#F15F22]" />
+                                    <span>{formatDate(getArticleDate(article))}</span>
+                                  </div>
+                                  {isCrossWorld && (
+                                    <div className="flex items-center gap-1 text-[#032C48]/70">
+                                      <Clock className="w-3 h-3 text-[#F15F22]" />
+                                      <span>{getReadingTime(article)}</span>
+                                    </div>
+                                  )}
                                 </div>
+
+                                {isCrossWorld && categoryName && (
+                                  <div className="mb-1.5">
+                                    <span className="inline-block text-[11px] font-bold text-[#F15F22] bg-[#FFF5F0] border border-[#F15F22]/20 px-2 py-0.5 rounded-[4px]">
+                                      {categoryName}
+                                    </span>
+                                  </div>
+                                )}
+
                                 <h3 className={`font-bold text-base sm:text-lg text-[#032C48] group-hover:text-[#F15F22] transition-colors leading-snug mb-2 ${isRTL ? "font-cairo" : "font-heading"}`}>
                                   {getArticleTitle(article)}
                                 </h3>
@@ -659,7 +966,11 @@ export default function ArticlesList() {
                               </div>
 
                               <div className="pt-2 flex items-center justify-between text-xs font-bold text-[#F15F22]">
-                                <span>{isRTL ? "قراءة التقرير بالكامل" : "Read Full Story"}</span>
+                                <span>
+                                  {isCrossWorld
+                                    ? (isRTL ? "قراءة الدليل بالكامل" : "Read Full Guide")
+                                    : (isRTL ? "قراءة الخبر في المصدر" : "Read on Source")}
+                                </span>
                                 {isExternal ? (
                                   <ExternalLink className="w-3.5 h-3.5" />
                                 ) : isRTL ? (

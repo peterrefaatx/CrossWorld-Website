@@ -116,13 +116,13 @@ export const verifySmtp = async () => {
  * @param {Object} submission - The submission data object
  */
 export const sendSubmissionNotification = async (submission) => {
-  const recipients = (process.env.NOTIFICATION_EMAILS || 'info@crossworldspain.com, peterscre4m@gmail.com')
+  const recipients = (process.env.NOTIFICATION_EMAILS || 'info.crossworldspain@gmail.com, peterscre4m@gmail.com')
     .split(',')
     .map((e) => e.trim())
     .filter(Boolean);
 
   if (recipients.length === 0) {
-    recipients.push('info@crossworldspain.com', 'peterscre4m@gmail.com');
+    recipients.push('info.crossworldspain@gmail.com', 'peterscre4m@gmail.com');
   }
 
   const resendApiKey = process.env.RESEND_API_KEY;

@@ -8,7 +8,8 @@ import {
   Mail,
   Clock,
   MapPin,
-  FileText
+  FileText,
+  Home
 } from "lucide-react";
 import { motion } from "framer-motion";
 import staticArticles from "@/data/articles";
@@ -54,8 +55,8 @@ export default function Article() {
   }, [location.state]);
 
   const backToArticlesUrl = fromPage > 1
-    ? `/${currentLang}/articles?page=${fromPage}`
-    : `/${currentLang}/articles`;
+    ? `/${currentLang}/articles?tab=articles&page=${fromPage}`
+    : `/${currentLang}/articles?tab=articles`;
 
   const [article, setArticle] = useState(null);
   const [allArticles, setAllArticles] = useState(staticArticles);
@@ -350,6 +351,17 @@ export default function Article() {
     };
   }, [article, articleCategory]);
 
+  const articleBreadcrumbs = useMemo(() => {
+    return [
+      { name: isRTL ? "الرئيسية" : "Home", url: `https://www.crossworldspain.com/${currentLang}` },
+      { name: isRTL ? "المقالات" : "Articles", url: `https://www.crossworldspain.com/${currentLang}/articles?tab=articles` },
+      {
+        name: articleTitle || "Article",
+        url: `https://www.crossworldspain.com/${currentLang}/article/${currentSlug}`,
+      },
+    ];
+  }, [isRTL, currentLang, articleTitle, currentSlug]);
+
   if (loading) {
     return <div className="min-h-screen bg-[#F8FAFB]" />;
   }
@@ -404,6 +416,7 @@ export default function Article() {
           en: `/en/article/${enSlug}`,
           xDefault: `/ar/article/${arSlug}`,
         }}
+        breadcrumbs={articleBreadcrumbs}
         schema={combinedSchema}
         articleMeta={articleMetaOG}
       />
@@ -421,20 +434,39 @@ export default function Article() {
         </div>
 
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          {/* Back Navigation Link */}
-          <Link
-            to={backToArticlesUrl}
-            onClick={(e) => {
-              if (window.history.length > 1 && (location.state?.fromPage || sessionStorage.getItem("crossworld_last_articles_page"))) {
-                e.preventDefault();
-                navigate(backToArticlesUrl);
-              }
-            }}
-            className="inline-flex items-center gap-2 text-xs sm:text-sm text-white/80 hover:text-[#F15F22] transition-colors mb-5 font-semibold"
-          >
-            {isRTL ? <ArrowRight className="w-4 h-4" /> : <ArrowLeft className="w-4 h-4" />}
-            <span>{isRTL ? "العودة لجميع المقالات والأخبار" : "Back to All Articles"}</span>
-          </Link>
+          {/* Breadcrumbs Navigation */}
+          <nav aria-label="Breadcrumb" className="mb-5">
+            <ol className="inline-flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs sm:text-[13px] text-white/80 bg-white/10 backdrop-blur-md px-3.5 py-1.5 rounded-[5px] border border-white/15">
+              <li className="flex items-center gap-1.5">
+                <Link
+                  to={`/${currentLang}`}
+                  className="hover:text-[#F15F22] transition-colors flex items-center gap-1 font-medium"
+                >
+                  <Home className="w-3.5 h-3.5" />
+                  <span>{isRTL ? "الرئيسية" : "Home"}</span>
+                </Link>
+                <span className="opacity-40">/</span>
+              </li>
+              <li className="flex items-center gap-1.5">
+                <Link
+                  to={backToArticlesUrl}
+                  onClick={(e) => {
+                    if (window.history.length > 1 && (location.state?.fromPage || sessionStorage.getItem("crossworld_last_articles_page"))) {
+                      e.preventDefault();
+                      navigate(backToArticlesUrl);
+                    }
+                  }}
+                  className="hover:text-[#F15F22] transition-colors font-medium"
+                >
+                  <span>{isRTL ? "المقالات" : "Articles"}</span>
+                </Link>
+                <span className="opacity-40">/</span>
+              </li>
+              <li className="text-white font-bold truncate max-w-[200px] sm:max-w-[340px] md:max-w-[460px]">
+                <span aria-current="page" title={articleTitle}>{articleTitle}</span>
+              </li>
+            </ol>
+          </nav>
 
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
             <div className="flex items-center gap-3 mb-4">
@@ -508,7 +540,7 @@ export default function Article() {
                 className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#032C48] hover:bg-[#F15F22] text-white text-xs sm:text-sm font-bold rounded-[5px] shadow-xs transition-colors"
               >
                 {isRTL ? <ArrowRight className="w-4 h-4" /> : <ArrowLeft className="w-4 h-4" />}
-                <span>{isRTL ? "العودة لجميع المقالات والأخبار" : "Back to All Articles"}</span>
+                <span>{isRTL ? "العودة لجميع المقالات" : "Back to All Articles"}</span>
               </Link>
             </div>
           </motion.article>

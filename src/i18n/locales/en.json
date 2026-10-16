@@ -82,7 +82,18 @@
     "spainInArabic": "Spain in Arabic",
     "paraInmigrantes": "parainmigrantes",
     "source": "Source",
-    "loadingFeed": "Loading feed..."
+    "loadingFeed": "Loading feed...",
+    "crossworldArticles": "CrossWorld Articles",
+    "spainInArabicTab": "Spain in Arabic",
+    "parainmigrantesTab": "Parainmigrantes",
+    "readFullGuide": "Read Full Guide",
+    "readOnSource": "Read on Source",
+    "allCategories": "All Categories",
+    "disclaimerSpainInArabic": "Daily news and updates syndicated directly from Spain in Arabic.",
+    "disclaimerPara": "Specialized legal updates and reports directly from Parainmigrantes.",
+    "visitOfficial": "Official Website",
+    "exclusiveGuide": "Exclusive Legal Guide",
+    "readingTime": "{{minutes}} min read"
   },
   "process": {
     "title": "Step-by-Step Process",

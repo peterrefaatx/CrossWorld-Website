@@ -82,7 +82,18 @@
     "spainInArabic": "إسبانيا بالعربي",
     "paraInmigrantes": "parainmigrantes",
     "source": "المصدر",
-    "loadingFeed": "جاري تحميل الأخبار..."
+    "loadingFeed": "جاري تحميل الأخبار...",
+    "crossworldArticles": "مقالات CrossWorld",
+    "spainInArabicTab": "إسبانيا بالعربي",
+    "parainmigrantesTab": "Parainmigrantes",
+    "readFullGuide": "قراءة الدليل بالكامل",
+    "readOnSource": "قراءة الخبر في المصدر",
+    "allCategories": "جميع التصنيفات",
+    "disclaimerSpainInArabic": "تغطية ومتابعة يومية منقولة مباشرة من صحيفة إسبانيا بالعربي الرسمية.",
+    "disclaimerPara": "تحديثات ومستجدات قانونية منقولة من منصة Parainmigrantes المتخصصة في شؤون الهجرة.",
+    "visitOfficial": "الموقع الرسمي",
+    "exclusiveGuide": "دليل قانوني حصري",
+    "readingTime": "{{minutes}} دقائق قراءة"
   },
   "process": {
     "title": "العملية خطوة بخطوة",
