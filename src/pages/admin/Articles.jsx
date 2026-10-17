@@ -67,28 +67,12 @@ export default function Articles() {
     setLoading(true);
     try {
       const data = await api.articles.getAllAdmin();
-      let list = Array.isArray(data) ? [...data] : [];
-
-      // Guarantee 100% article coverage: cross-check with published static articles
-      try {
-        const publishedJson = await api.articles.getPublished();
-        if (Array.isArray(publishedJson) && publishedJson.length > 0) {
-          const existingKeys = new Set(
-            list.map((a) => (a.slug || a.slug_ar || a.title || "").trim().toLowerCase())
-          );
-          publishedJson.forEach((pubArt) => {
-            const key = (pubArt.slug || pubArt.slug_ar || pubArt.title || "").trim().toLowerCase();
-            if (key && !existingKeys.has(key)) {
-              existingKeys.add(key);
-              list.push(pubArt);
-            }
-          });
-        }
-      } catch (err) {
-        console.warn("Could not merge published JSON fallback:", err);
+      if (Array.isArray(data) && data.length > 0) {
+        setArticles(data);
+      } else {
+        const fallback = await api.articles.getPublished();
+        setArticles(Array.isArray(fallback) ? fallback : []);
       }
-
-      setArticles(list);
     } catch (error) {
       try {
         const fallback = await api.articles.getPublished();
