@@ -451,8 +451,7 @@ export default function EmailCampaigns() {
           <AdminCard>
             <AdminCardHeader
               icon={Users}
-              title="1. Select Audience & Recipients"
-              description="Choose who receives this email: direct custom emails, segmented leads, or all inquiries"
+              title="Select Recipients"
               action={
                 <div className="flex items-center gap-1.5 font-mono text-xs">
                   <span className="text-[11px] px-2.5 py-1 rounded-full border bg-zinc-100 dark:bg-[#272730] text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-700 font-semibold">
@@ -547,9 +546,6 @@ export default function EmailCampaigns() {
                       </p>
                     )}
 
-                    <p className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-1">
-                      Send directly to anyone (lawyer, partner, outside client). Paste single or multiple emails.
-                    </p>
                   </div>
 
                   {/* Recipient Chips Container */}
@@ -811,8 +807,7 @@ export default function EmailCampaigns() {
           <AdminCard>
             <AdminCardHeader
               icon={Send}
-              title="2. Compose Message"
-              description="Draft your email content or select from pre-approved residency templates"
+              title="Compose Message"
             />
 
             {/* Small section under header for Templates */}
@@ -961,16 +956,13 @@ export default function EmailCampaigns() {
                 </div>
 
                 {/* Recipient summary indicator */}
-                <div className="flex items-center justify-between text-[11px] text-zinc-400 px-1">
-                  <span>
-                    Direct recipient delivery • Each recipient receives a private copy addressed directly to them.
-                  </span>
-                  {finalRecipients.length > 0 && (
+                {finalRecipients.length > 0 && (
+                  <div className="flex items-center justify-end text-[11px] text-zinc-400 px-1">
                     <span className="font-mono text-emerald-600 dark:text-emerald-400 font-medium">
                       {finalRecipients.length} queued
                     </span>
-                  )}
-                </div>
+                  </div>
+                )}
 
                 {/* Delivery Report Feedback (if recently sent, containerless) */}
                 {deliveryReport && (
@@ -1158,8 +1150,7 @@ export default function EmailCampaigns() {
           {/* ── CARD 4: SEND TEST PREVIEW ── */}
           <AdminCard>
             <AdminCardHeader
-              icon={Sparkles}
-              title="3. Test Deliverability"
+              title="Test Deliverability"
               description="Send an instant test preview to verify your inbox before launching"
             />
 
