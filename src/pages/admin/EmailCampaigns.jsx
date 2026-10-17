@@ -748,22 +748,29 @@ export default function EmailCampaigns() {
             </AdminCardContent>
           </AdminCard>
 
+          {/* ── Small Line Section: Authenticated Sender ── */}
+          <div className="flex items-center justify-between px-2 text-xs text-zinc-600 dark:text-zinc-400 -mb-2">
+            <div className="flex items-center gap-2">
+              <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
+              <span>
+                Authenticated Sender:{" "}
+                <strong className="text-zinc-900 dark:text-zinc-100 font-mono">
+                  info@crossworldspain.com
+                </strong>
+              </span>
+            </div>
+            <span className="text-[10px] uppercase font-mono font-bold tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+              Verified SMTP
+            </span>
+          </div>
+
           {/* ── CARD 2: COMPOSE STUDIO & TEMPLATES ── */}
           <AdminCard>
             <AdminCardHeader
-              icon={ShieldCheck}
+              icon={Send}
               title="2. Compose Message"
-              description={
-                <span className="flex items-center gap-1.5 flex-wrap">
-                  <span>Authenticated Sender:</span>
-                  <strong className="font-mono text-zinc-900 dark:text-zinc-100">
-                    info@crossworldspain.com
-                  </strong>
-                  <span className="text-[9px] uppercase font-mono font-bold tracking-wider text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 px-1.5 py-0.2 rounded">
-                    Verified SMTP
-                  </span>
-                </span>
-              }
+              description="Draft your email content or select from pre-approved residency templates"
             />
 
             {/* Small section under header for Templates */}
