@@ -1,0 +1,1027 @@
+import React, { useState, useEffect, useRef, useMemo } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import {
+  Mail,
+  Send,
+  Users,
+  UserPlus,
+  CheckCircle2,
+  AlertCircle,
+  Copy,
+  Check,
+  RotateCw,
+  ExternalLink,
+  Search,
+  Sparkles,
+  Smartphone,
+  Monitor,
+  Trash2,
+  X,
+  Layers,
+  ArrowRight,
+  ShieldCheck,
+  ChevronDown,
+  Eye,
+  AtSign,
+} from "lucide-react";
+import { api } from "@/api/apiClient";
+import { useAdminTheme } from "@/lib/AdminThemeContext";
+import {
+  AdminPageHeader,
+  AdminCard,
+  AdminCardHeader,
+  AdminCardContent,
+  AdminCardSubStrip,
+  AdminButton,
+  AdminInput,
+  AdminDropdown,
+  AdminEmptyState,
+} from "@/components/admin";
+import { toast } from "sonner";
+import {
+  SERVICE_CATEGORIES,
+  SERVICE_TEMPLATES,
+  matchesService,
+  formatDateTime,
+} from "./Submissions";
+
+export default function EmailCampaigns() {
+  const { t, i18n } = useTranslation();
+  const navigate = useNavigate();
+  const { adminTheme, isDark } = useAdminTheme();
+
+  // All submissions loaded from backend for lead segmentation
+  const [submissions, setSubmissions] = useState([]);
+  const [loadingLeads, setLoadingLeads] = useState(true);
+
+  // Audience Mode: "direct" (anybody) | "service" (website inquiries by category) | "all" (all inquiries)
+  const [audienceMode, setAudienceMode] = useState("direct");
+
+  // Direct / Custom Recipients (anybody without being a service user)
+  const [customEmails, setCustomEmails] = useState([]);
+  const [emailInput, setEmailInput] = useState("");
+  const [emailInputError, setEmailInputError] = useState("");
+
+  // Service Audience Selection
+  const [selectedService, setSelectedService] = useState("digital-nomad");
+  const [consentOnly, setConsentOnly] = useState(false);
+  const [leadSearchQuery, setLeadSearchQuery] = useState("");
+  const [showLeadList, setShowLeadList] = useState(false);
+
+  // Email Compose State
+  const [subject, setSubject] = useState("");
+  const [message, setMessage] = useState("");
+  const [selectedTemplateKey, setSelectedTemplateKey] = useState("custom");
+
+  // Delivery Execution State
+  const [testEmail, setTestEmail] = useState("info.crossworldspain@gmail.com");
+  const [isSendingTest, setIsSendingTest] = useState(false);
+  const [testEmailSent, setTestEmailSent] = useState(false);
+  const [isSendingCampaign, setIsSendingCampaign] = useState(false);
+  const [deliveryReport, setDeliveryReport] = useState(null);
+  const [previewDevice, setPreviewDevice] = useState("desktop"); // "desktop" | "mobile"
+  const [copiedEmails, setCopiedEmails] = useState(false);
+
+  const testTimeoutRef = useRef(null);
+
+  useEffect(() => {
+    document.title = "CrossWorld | Email Campaigns & Direct Mail";
+    return () => {
+      if (testTimeoutRef.current) clearTimeout(testTimeoutRef.current);
+    };
+  }, []);
+
+  // Fetch website submissions for audience segmentation
+  useEffect(() => {
+    let mounted = true;
+    const fetchLeads = async () => {
+      try {
+        const data = await api.submissions.getAll();
+        if (mounted) {
+          setSubmissions(Array.isArray(data) ? data : []);
+          setLoadingLeads(false);
+        }
+      } catch (err) {
+        console.error("Failed to load submissions for campaigns:", err);
+        if (mounted) setLoadingLeads(false);
+      }
+    };
+    fetchLeads();
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  // Set default message from template when selected
+  const handleSelectTemplate = (tplKey) => {
+    setSelectedTemplateKey(tplKey);
+    if (tplKey === "custom") {
+      return;
+    }
+    const tpl = SERVICE_TEMPLATES[tplKey] || SERVICE_TEMPLATES.default;
+    if (tpl) {
+      setSubject(tpl.subject || "");
+      setMessage(tpl.message || "");
+      toast.info(`Loaded "${tplKey}" template`);
+    }
+  };
+
+  // ── Helper: Parse and add custom emails from input (supports comma, space, semicolon, newline) ──
+  const addCustomEmail = (rawText) => {
+    setEmailInputError("");
+    const trimmed = (rawText || emailInput).trim();
+    if (!trimmed) return;
+
+    // Split by commas, semicolons, spaces, newlines
+    const parts = trimmed
+      .split(/[\s,;]+/)
+      .map((p) => p.trim().toLowerCase())
+      .filter(Boolean);
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const validToAdd = [];
+    let hasInvalid = false;
+
+    parts.forEach((p) => {
+      if (emailRegex.test(p)) {
+        if (!customEmails.includes(p) && !validToAdd.includes(p)) {
+          validToAdd.push(p);
+        }
+      } else {
+        hasInvalid = true;
+      }
+    });
+
+    if (validToAdd.length > 0) {
+      setCustomEmails((prev) => [...prev, ...validToAdd]);
+      setEmailInput("");
+      if (hasInvalid) {
+        setEmailInputError("Some entries were not valid email addresses and were skipped.");
+      }
+    } else if (hasInvalid) {
+      setEmailInputError("Please enter valid email address(es) e.g. client@example.com");
+    }
+  };
+
+  const removeCustomEmail = (em) => {
+    setCustomEmails((prev) => prev.filter((item) => item !== em));
+  };
+
+  const clearAllCustomEmails = () => {
+    setCustomEmails([]);
+    setEmailInput("");
+    setEmailInputError("");
+  };
+
+  // ── Service Leads Audience Computation ──
+  const serviceFilteredLeads = useMemo(() => {
+    return submissions.filter((s) => {
+      if (!s.email) return false;
+      const match = matchesService(s, selectedService);
+      if (!match) return false;
+      if (consentOnly) {
+        return (
+          s.marketingConsent !== false &&
+          s.marketingConsent !== "false" &&
+          s.marketingConsent !== undefined
+        );
+      }
+      return true;
+    });
+  }, [submissions, selectedService, consentOnly]);
+
+  const searchedServiceLeads = useMemo(() => {
+    if (!leadSearchQuery.trim()) return serviceFilteredLeads;
+    const q = leadSearchQuery.toLowerCase();
+    return serviceFilteredLeads.filter(
+      (s) =>
+        (s.name && s.name.toLowerCase().includes(q)) ||
+        (s.email && s.email.toLowerCase().includes(q)) ||
+        (s.phone && s.phone.includes(q))
+    );
+  }, [serviceFilteredLeads, leadSearchQuery]);
+
+  // All Leads across all categories
+  const allSubscribedLeads = useMemo(() => {
+    return submissions.filter((s) => {
+      if (!s.email) return false;
+      if (consentOnly) {
+        return (
+          s.marketingConsent !== false &&
+          s.marketingConsent !== "false" &&
+          s.marketingConsent !== undefined
+        );
+      }
+      return true;
+    });
+  }, [submissions, consentOnly]);
+
+  // ── Final Recipient List Determination ──
+  const finalRecipients = useMemo(() => {
+    const list = new Set();
+    if (audienceMode === "direct") {
+      customEmails.forEach((e) => list.add(e.toLowerCase()));
+    } else if (audienceMode === "service") {
+      serviceFilteredLeads.forEach((s) => {
+        if (s.email && s.email.includes("@")) list.add(s.email.toLowerCase().trim());
+      });
+      // Also include any custom emails added in direct box
+      customEmails.forEach((e) => list.add(e.toLowerCase()));
+    } else if (audienceMode === "all") {
+      allSubscribedLeads.forEach((s) => {
+        if (s.email && s.email.includes("@")) list.add(s.email.toLowerCase().trim());
+      });
+      customEmails.forEach((e) => list.add(e.toLowerCase()));
+    }
+    return Array.from(list);
+  }, [audienceMode, customEmails, serviceFilteredLeads, allSubscribedLeads]);
+
+  // Copy recipient emails to clipboard
+  const handleCopyRecipients = () => {
+    if (finalRecipients.length === 0) return;
+    navigator.clipboard.writeText(finalRecipients.join(", "));
+    setCopiedEmails(true);
+    toast.success(`Copied ${finalRecipients.length} email addresses`);
+    setTimeout(() => setCopiedEmails(false), 2000);
+  };
+
+  // ── Send Test Preview Email ──
+  const handleSendTestEmail = async () => {
+    if (!subject.trim()) {
+      toast.error("Please enter a subject line first.");
+      return;
+    }
+    if (!message.trim()) {
+      toast.error("Please enter an email body first.");
+      return;
+    }
+    if (!testEmail.trim() || !testEmail.includes("@")) {
+      toast.error("Please enter a valid test recipient email address.");
+      return;
+    }
+
+    setIsSendingTest(true);
+    setTestEmailSent(false);
+
+    try {
+      const activeLabel =
+        audienceMode === "direct"
+          ? "Direct Communication"
+          : SERVICE_CATEGORIES.find((c) => c.key === selectedService)?.shortLabel || "Spain Immigration Services";
+
+      await api.submissions.sendCampaign({
+        recipients: [testEmail.trim()],
+        subject: subject.trim(),
+        message: message.trim(),
+        serviceLabel: activeLabel,
+        isTest: true,
+        testEmail: testEmail.trim(),
+      });
+
+      setTestEmailSent(true);
+      toast.success(`Test email sent to ${testEmail.trim()}!`);
+
+      if (testTimeoutRef.current) clearTimeout(testTimeoutRef.current);
+      testTimeoutRef.current = setTimeout(() => {
+        setTestEmailSent(false);
+      }, 7000);
+    } catch (err) {
+      console.error("Test email error:", err);
+      toast.error(err.message || "Failed to send test email");
+    } finally {
+      setIsSendingTest(false);
+    }
+  };
+
+  // ── Launch Full Campaign / Send Direct Email ──
+  const handleLaunchCampaign = async () => {
+    if (finalRecipients.length === 0) {
+      toast.error(
+        audienceMode === "direct"
+          ? "Please add at least one recipient email address."
+          : "No recipients found for this audience filter."
+      );
+      return;
+    }
+    if (!subject.trim()) {
+      toast.error("Subject line is required.");
+      return;
+    }
+    if (!message.trim()) {
+      toast.error("Email message body is required.");
+      return;
+    }
+
+    const confirmText =
+      audienceMode === "direct" && finalRecipients.length === 1
+        ? `Send email directly to ${finalRecipients[0]} from info@crossworldspain.com?`
+        : `Send this email campaign to ${finalRecipients.length} recipients from info@crossworldspain.com?`;
+
+    if (!window.confirm(confirmText)) return;
+
+    setIsSendingCampaign(true);
+    setDeliveryReport(null);
+
+    try {
+      const activeLabel =
+        audienceMode === "direct"
+          ? "Direct Client Email"
+          : SERVICE_CATEGORIES.find((c) => c.key === selectedService)?.shortLabel || "Spain Immigration Services";
+
+      const res = await api.submissions.sendCampaign({
+        recipients: finalRecipients,
+        subject: subject.trim(),
+        message: message.trim(),
+        serviceLabel: activeLabel,
+        isTest: false,
+      });
+
+      setDeliveryReport({
+        count: finalRecipients.length,
+        recipients: finalRecipients,
+        sender: res?.data?.sender || "info@crossworldspain.com",
+        serviceLabel: activeLabel,
+        timestamp: new Date().toISOString(),
+        subject: subject.trim(),
+      });
+
+      toast.success(
+        `Email successfully delivered to ${finalRecipients.length} recipients!`
+      );
+    } catch (err) {
+      console.error("Campaign send error:", err);
+      toast.error(err.message || "Failed to send email campaign");
+    } finally {
+      setIsSendingCampaign(false);
+    }
+  };
+
+  // Fallback: Open in Mail Client via mailto:
+  const handleOpenMailClient = () => {
+    if (finalRecipients.length === 0) {
+      toast.error("No recipients selected");
+      return;
+    }
+    const bcc = encodeURIComponent(finalRecipients.join(","));
+    const subjectEncoded = encodeURIComponent(subject || "CrossWorld Updates");
+    const bodyEncoded = encodeURIComponent(message || "");
+    const mailtoUrl = `mailto:info@crossworldspain.com?bcc=${bcc}&subject=${subjectEncoded}&body=${bodyEncoded}`;
+    window.open(mailtoUrl, "_blank");
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* ── Page Header ── */}
+      <AdminPageHeader
+        title="Email Campaigns & Direct Mail"
+        description="Official communication studio: compose direct emails to any individual, or launch targeted editorial broadcasts by immigration service."
+        actions={
+          <div className="flex items-center gap-2">
+            <AdminButton
+              variant="outline"
+              size="sm"
+              onClick={() => navigate("/islamworld/submissions")}
+            >
+              <span>View Inquiries</span>
+              <ArrowRight className="w-3.5 h-3.5 ml-1" />
+            </AdminButton>
+          </div>
+        }
+      />
+
+      {/* ── Delivery Report Banner (When sent successfully) ── */}
+      {deliveryReport && (
+        <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 animate-in fade-in duration-200">
+          <div className="flex items-start gap-3">
+            <div className="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+              <CheckCircle2 className="w-5 h-5" />
+            </div>
+            <div>
+              <h4 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                Email Broadcast Successfully Delivered
+              </h4>
+              <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
+                Delivered to <strong>{deliveryReport.count} recipients</strong> in "
+                {deliveryReport.serviceLabel}" from <strong>{deliveryReport.sender}</strong>.
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setDeliveryReport(null)}
+            className="text-xs text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200 transition-colors cursor-pointer"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
+
+      {/* ── Main Two-Column Studio Layout ── */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Left Column (7 cols): Audience Selector + Compose Editor */}
+        <div className="lg:col-span-7 space-y-6">
+          {/* ── CARD 1: AUDIENCE SELECTOR ── */}
+          <AdminCard>
+            <AdminCardHeader
+              icon={Users}
+              title="1. Select Audience & Recipients"
+              description="Choose who receives this email: direct custom emails, segmented leads, or all inquiries"
+              action={
+                <div className="flex items-center gap-1.5 font-mono text-xs">
+                  <span className="text-[11px] px-2.5 py-1 rounded-full border bg-zinc-100 dark:bg-[#272730] text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-700 font-semibold">
+                    {finalRecipients.length} {finalRecipients.length === 1 ? "Recipient" : "Recipients"}
+                  </span>
+                </div>
+              }
+            />
+
+            <AdminCardContent className="space-y-4">
+              {/* Audience Mode Switcher (Pill Segments) */}
+              <div className="grid grid-cols-3 gap-2 p-1 rounded-xl bg-zinc-100 dark:bg-[#18181d] border border-zinc-200/80 dark:border-zinc-800">
+                <button
+                  type="button"
+                  onClick={() => setAudienceMode("direct")}
+                  className={`py-2 px-3 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                    audienceMode === "direct"
+                      ? "bg-white dark:bg-[#272730] text-zinc-950 dark:text-zinc-100 shadow-[0_1px_3px_rgba(0,0,0,0.08)]"
+                      : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
+                  }`}
+                >
+                  <AtSign className="w-3.5 h-3.5" />
+                  <span>Direct / Anybody</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setAudienceMode("service")}
+                  className={`py-2 px-3 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                    audienceMode === "service"
+                      ? "bg-white dark:bg-[#272730] text-zinc-950 dark:text-zinc-100 shadow-[0_1px_3px_rgba(0,0,0,0.08)]"
+                      : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
+                  }`}
+                >
+                  <Layers className="w-3.5 h-3.5" />
+                  <span>By Service Leads</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setAudienceMode("all")}
+                  className={`py-2 px-3 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                    audienceMode === "all"
+                      ? "bg-white dark:bg-[#272730] text-zinc-950 dark:text-zinc-100 shadow-[0_1px_3px_rgba(0,0,0,0.08)]"
+                      : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
+                  }`}
+                >
+                  <Users className="w-3.5 h-3.5" />
+                  <span>All Inquiries</span>
+                </button>
+              </div>
+
+              {/* ── MODE A: DIRECT / ANYBODY EMAILS ── */}
+              {audienceMode === "direct" && (
+                <div className="space-y-3 pt-1">
+                  <div>
+                    <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">
+                      To: Recipient Email Address(es)
+                    </label>
+                    <div className="flex gap-2">
+                      <div className="relative flex-1">
+                        <input
+                          type="text"
+                          value={emailInput}
+                          onChange={(e) => setEmailInput(e.target.value)}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter" || e.key === "," || e.key === ";") {
+                              e.preventDefault();
+                              addCustomEmail();
+                            }
+                          }}
+                          placeholder="Type or paste email(s) separated by comma, space or enter..."
+                          className="w-full text-xs px-3.5 py-2 rounded-xl bg-zinc-50 dark:bg-[#18181d] border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600 focus:bg-white dark:focus:bg-[#202026] transition-all"
+                        />
+                      </div>
+                      <AdminButton
+                        variant="secondary"
+                        size="sm"
+                        icon={UserPlus}
+                        onClick={() => addCustomEmail()}
+                      >
+                        Add
+                      </AdminButton>
+                    </div>
+
+                    {emailInputError && (
+                      <p className="text-[11px] text-rose-500 mt-1 flex items-center gap-1">
+                        <AlertCircle className="w-3 h-3 shrink-0" />
+                        {emailInputError}
+                      </p>
+                    )}
+
+                    <p className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-1">
+                      Send directly to anyone (lawyer, partner, outside client). Paste single or multiple emails.
+                    </p>
+                  </div>
+
+                  {/* Recipient Chips Container */}
+                  {customEmails.length > 0 ? (
+                    <div className="space-y-2 pt-2">
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="text-zinc-600 dark:text-zinc-400 font-medium">
+                          Custom Recipients List ({customEmails.length})
+                        </span>
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={handleCopyRecipients}
+                            className="text-[11px] text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors flex items-center gap-1 cursor-pointer"
+                          >
+                            {copiedEmails ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
+                            <span>{copiedEmails ? "Copied" : "Copy"}</span>
+                          </button>
+                          <span>•</span>
+                          <button
+                            type="button"
+                            onClick={clearAllCustomEmails}
+                            className="text-[11px] text-rose-500 hover:text-rose-600 transition-colors cursor-pointer"
+                          >
+                            Clear All
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto p-2 rounded-xl bg-zinc-50/80 dark:bg-[#18181d] border border-zinc-200/70 dark:border-zinc-800">
+                        {customEmails.map((email) => (
+                          <span
+                            key={email}
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono bg-white dark:bg-[#272730] border border-zinc-200 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 shadow-2xs"
+                          >
+                            <span>{email}</span>
+                            <button
+                              type="button"
+                              onClick={() => removeCustomEmail(email)}
+                              className="text-zinc-400 hover:text-rose-500 transition-colors cursor-pointer"
+                              title="Remove recipient"
+                            >
+                              <X className="w-3 h-3" />
+                            </button>
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="rounded-xl border border-dashed border-zinc-200 dark:border-zinc-800 p-4 text-center">
+                      <p className="text-xs text-zinc-400 dark:text-zinc-500">
+                        No custom recipients added yet. Enter an email above to send directly.
+                      </p>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* ── MODE B: SERVICE AUDIENCE ── */}
+              {audienceMode === "service" && (
+                <div className="space-y-4 pt-1">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">
+                        Target Immigration Service
+                      </label>
+                      <AdminDropdown
+                        options={SERVICE_CATEGORIES.map((c) => ({
+                          value: c.key,
+                          label: c.label,
+                        }))}
+                        value={selectedService}
+                        onChange={(val) => {
+                          setSelectedService(val);
+                          // Auto prompt template change if user wants
+                          if (SERVICE_TEMPLATES[val]) {
+                            handleSelectTemplate(val);
+                          }
+                        }}
+                        size="sm"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">
+                        Compliance Filter
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() => setConsentOnly((prev) => !prev)}
+                        className={`w-full py-2 px-3 rounded-lg border text-xs font-medium text-left flex items-center justify-between transition-colors cursor-pointer ${
+                          consentOnly
+                            ? "bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300"
+                            : "bg-zinc-50 dark:bg-[#18181d] border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300"
+                        }`}
+                      >
+                        <span className="flex items-center gap-2">
+                          <CheckCircle2
+                            className={`w-4 h-4 ${
+                              consentOnly ? "text-emerald-600 dark:text-emerald-400" : "text-zinc-400"
+                            }`}
+                          />
+                          <span>Opt-in Consent Only</span>
+                        </span>
+                        <span className="text-[10px] uppercase tracking-wider font-semibold opacity-70">
+                          {consentOnly ? "Strict" : "All Leads"}
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Summary Bar */}
+                  <div className="p-3 rounded-xl bg-zinc-50 dark:bg-[#18181d] border border-zinc-200 dark:border-zinc-800 flex items-center justify-between text-xs">
+                    <div className="flex items-center gap-2">
+                      <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                        {serviceFilteredLeads.length} Service Inquiries
+                      </span>
+                      <span className="text-zinc-400 dark:text-zinc-500">
+                        ({selectedService})
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setShowLeadList((prev) => !prev)}
+                      className="text-xs font-medium text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors flex items-center gap-1 cursor-pointer"
+                    >
+                      <span>{showLeadList ? "Hide List" : "Inspect List"}</span>
+                      <ChevronDown className={`w-3.5 h-3.5 transition-transform ${showLeadList ? "rotate-180" : ""}`} />
+                    </button>
+                  </div>
+
+                  {/* Collapsible Contact List */}
+                  {showLeadList && (
+                    <div className="space-y-2 border border-zinc-200 dark:border-zinc-800 rounded-xl p-3 bg-zinc-50/50 dark:bg-[#151518]">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="relative flex-1">
+                          <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-zinc-400" />
+                          <input
+                            type="text"
+                            placeholder="Filter contacts..."
+                            value={leadSearchQuery}
+                            onChange={(e) => setLeadSearchQuery(e.target.value)}
+                            className="w-full text-xs pl-8 pr-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#1c1c21] text-zinc-900 dark:text-zinc-100"
+                          />
+                        </div>
+                        <AdminButton variant="outline" size="xs" onClick={handleCopyRecipients}>
+                          {copiedEmails ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
+                          <span>Copy Emails</span>
+                        </AdminButton>
+                      </div>
+
+                      <div className="max-h-48 overflow-y-auto divide-y divide-zinc-200/60 dark:divide-zinc-800 text-xs">
+                        {searchedServiceLeads.map((s) => (
+                          <div key={s.id} className="py-2 flex items-center justify-between gap-2">
+                            <div className="min-w-0">
+                              <span className="font-semibold text-zinc-900 dark:text-zinc-100 truncate block">
+                                {s.name || "Client"}
+                              </span>
+                              <span className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400 truncate block">
+                                {s.email}
+                              </span>
+                            </div>
+                            <span className="text-[10px] font-mono text-zinc-400">
+                              {formatDateTime(s.created_at || s.created_date, i18n.language)}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Extra direct emails attachment */}
+                  <div className="pt-2 border-t border-dashed border-zinc-200 dark:border-zinc-800">
+                    <label className="block text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1">
+                      + Add Extra External Email(s) to this campaign (optional)
+                    </label>
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        value={emailInput}
+                        onChange={(e) => setEmailInput(e.target.value)}
+                        placeholder="Also include partner@lawyer.com, consultant@..."
+                        className="flex-1 text-xs px-3 py-1.5 rounded-lg bg-zinc-50 dark:bg-[#18181d] border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-zinc-100"
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") {
+                            e.preventDefault();
+                            addCustomEmail();
+                          }
+                        }}
+                      />
+                      <AdminButton variant="secondary" size="xs" onClick={() => addCustomEmail()}>
+                        Add
+                      </AdminButton>
+                    </div>
+
+                    {customEmails.length > 0 && (
+                      <div className="flex flex-wrap gap-1 mt-2">
+                        {customEmails.map((email) => (
+                          <span
+                            key={email}
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono bg-zinc-100 dark:bg-[#272730] text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700"
+                          >
+                            <span>{email}</span>
+                            <button
+                              type="button"
+                              onClick={() => removeCustomEmail(email)}
+                              className="text-zinc-400 hover:text-rose-500 cursor-pointer"
+                            >
+                              <X className="w-2.5 h-2.5" />
+                            </button>
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* ── MODE C: ALL WEBSITE INQUIRIES ── */}
+              {audienceMode === "all" && (
+                <div className="space-y-3 pt-1">
+                  <div className="p-4 rounded-xl bg-zinc-50 dark:bg-[#18181d] border border-zinc-200 dark:border-zinc-800 space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                        Broadcast to Entire Database
+                      </span>
+                      <span className="text-xs font-mono font-bold text-zinc-900 dark:text-zinc-100">
+                        {allSubscribedLeads.length} Recipients
+                      </span>
+                    </div>
+                    <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                      This will deliver the campaign message to all registered contact inquiries across every legal service (Digital Nomad, Non-Lucrative, Student, Arraigo, and General).
+                    </p>
+                  </div>
+                </div>
+              )}
+            </AdminCardContent>
+          </AdminCard>
+
+          {/* ── CARD 2: COMPOSE STUDIO & TEMPLATES ── */}
+          <AdminCard>
+            <AdminCardHeader
+              icon={Send}
+              title="2. Compose Message"
+              description="Draft your email content or select from pre-approved residency templates"
+              action={
+                <div className="flex items-center gap-2">
+                  <span className="text-xs text-zinc-400 hidden sm:inline">Templates:</span>
+                  <div className="w-44">
+                    <AdminDropdown
+                      options={[
+                        { value: "custom", label: "Custom Message (Blank)" },
+                        { value: "digital-nomad", label: "Digital Nomad Visa Updates" },
+                        { value: "non-lucrativa", label: "Non-Lucrative Residency" },
+                        { value: "study", label: "Student Visa Guidelines" },
+                        { value: "formacion-profesional", label: "Vocational Training FP" },
+                        { value: "arraigo", label: "Arraigo Regularization" },
+                        { value: "general", label: "General Legal Consultation" },
+                      ]}
+                      value={selectedTemplateKey}
+                      onChange={handleSelectTemplate}
+                      size="xs"
+                    />
+                  </div>
+                </div>
+              }
+            />
+
+            <AdminCardContent className="space-y-4">
+              {/* Subject Line */}
+              <div>
+                <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">
+                  Subject Line <span className="text-rose-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  value={subject}
+                  onChange={(e) => setSubject(e.target.value)}
+                  placeholder="e.g. Spain Digital Nomad Visa Updates & Requirements | CrossWorld"
+                  className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-[#18181d] border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600 focus:bg-white dark:focus:bg-[#202026] transition-all font-medium"
+                />
+              </div>
+
+              {/* Message Body */}
+              <div>
+                <div className="flex items-center justify-between mb-1.5">
+                  <label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                    Message Body <span className="text-rose-500">*</span>
+                  </label>
+                  <span className="text-[11px] font-mono text-zinc-400">
+                    {message.length} chars
+                  </span>
+                </div>
+                <textarea
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="Type your official email message here. Paragraphs separated by blank lines will format into clean editorial blocks..."
+                  rows={12}
+                  className="w-full text-xs sm:text-sm px-3.5 py-3 rounded-xl bg-zinc-50 dark:bg-[#18181d] border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600 focus:bg-white dark:focus:bg-[#202026] transition-all font-sans leading-relaxed resize-y"
+                />
+              </div>
+
+              {/* Verified Sender Footer */}
+              <div className="p-3 rounded-xl bg-zinc-50 dark:bg-[#18181d] border border-zinc-200 dark:border-zinc-800 flex items-center justify-between text-xs">
+                <div className="flex items-center gap-2 text-zinc-600 dark:text-zinc-400">
+                  <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
+                  <span>
+                    Authenticated Sender:{" "}
+                    <strong className="text-zinc-900 dark:text-zinc-100 font-mono">
+                      info@crossworldspain.com
+                    </strong>
+                  </span>
+                </div>
+                <span className="text-[10px] uppercase font-mono font-bold tracking-wider text-emerald-600 dark:text-emerald-400">
+                  Verified SMTP
+                </span>
+              </div>
+            </AdminCardContent>
+          </AdminCard>
+        </div>
+
+        {/* Right Column (5 cols): Live Preview & Delivery Action Center */}
+        <div className="lg:col-span-5 space-y-6">
+          {/* ── CARD 3: LIVE RESPONSIVE EMAIL PREVIEW ── */}
+          <AdminCard>
+            <AdminCardHeader
+              icon={Eye}
+              title="Live Email Preview"
+              description="Real-time rendering exactly as clients receive it in Gmail & Outlook"
+              action={
+                <div className="flex items-center p-0.5 rounded-lg bg-zinc-100 dark:bg-[#18181d] border border-zinc-200 dark:border-zinc-800">
+                  <button
+                    type="button"
+                    onClick={() => setPreviewDevice("desktop")}
+                    className={`p-1.5 rounded-md transition-all cursor-pointer ${
+                      previewDevice === "desktop"
+                        ? "bg-white dark:bg-[#272730] text-zinc-900 dark:text-zinc-100 shadow-2xs"
+                        : "text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200"
+                    }`}
+                    title="Desktop Preview"
+                  >
+                    <Monitor className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPreviewDevice("mobile")}
+                    className={`p-1.5 rounded-md transition-all cursor-pointer ${
+                      previewDevice === "mobile"
+                        ? "bg-white dark:bg-[#272730] text-zinc-900 dark:text-zinc-100 shadow-2xs"
+                        : "text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200"
+                    }`}
+                    title="Mobile Preview"
+                  >
+                    <Smartphone className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              }
+            />
+
+            {/* Email Canvas Stage */}
+            <div className="p-4 bg-zinc-100 dark:bg-[#151518] flex justify-center items-start overflow-hidden">
+              <div
+                className={`w-full transition-all duration-200 rounded-xl overflow-hidden shadow-md border border-zinc-200 dark:border-zinc-800 bg-white ${
+                  previewDevice === "mobile" ? "max-w-[340px]" : "max-w-full"
+                }`}
+              >
+                {/* Official Email Header */}
+                <div className="p-4 sm:p-5 border-b border-zinc-100 bg-[#FAFAFB]">
+                  <div className="flex items-center justify-between mb-3">
+                    <img
+                      src="/images/logofooter.svg"
+                      alt="CrossWorld"
+                      className="h-6 w-auto object-contain"
+                    />
+                    <span className="text-[10px] font-mono uppercase tracking-wider font-semibold text-zinc-400 px-2 py-0.5 rounded bg-zinc-100 border border-zinc-200/70">
+                      Official
+                    </span>
+                  </div>
+
+                  <h3 className="text-xs sm:text-sm font-bold text-zinc-900 leading-snug break-words">
+                    {subject || "(Subject Line Preview)"}
+                  </h3>
+                  <div className="text-[11px] text-zinc-500 mt-1 flex items-center gap-1.5 flex-wrap">
+                    <span>From: <strong>info@crossworldspain.com</strong></span>
+                    <span>•</span>
+                    <span>To: <strong>{finalRecipients.length} Recipient(s)</strong></span>
+                  </div>
+                </div>
+
+                {/* Email Body Content */}
+                <div className="p-4 sm:p-5 text-xs sm:text-[13px] text-slate-700 leading-relaxed space-y-3 min-h-[220px] max-h-[380px] overflow-y-auto">
+                  {message.trim() ? (
+                    message
+                      .split(/\n\s*\n/)
+                      .map((para, idx) => (
+                        <p key={idx} className="whitespace-pre-line leading-relaxed">
+                          {para}
+                        </p>
+                      ))
+                  ) : (
+                    <div className="py-12 text-center text-zinc-400 italic">
+                      Your message text will render here automatically with formatted paragraphs.
+                    </div>
+                  )}
+                </div>
+
+                {/* Email Footer */}
+                <div className="p-4 border-t border-zinc-100 bg-[#FAFAFB] text-[10px] text-zinc-400 text-center space-y-1">
+                  <p className="font-semibold text-zinc-600">CrossWorld Immigration Services</p>
+                  <p>Madrid & Barcelona, Spain • info@crossworldspain.com</p>
+                  <p className="text-[9px] text-zinc-400 pt-1">
+                    You received this official consultation message regarding Spanish residency regulations.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </AdminCard>
+
+          {/* ── CARD 4: DELIVERY & TEST CENTER ── */}
+          <AdminCard>
+            <AdminCardHeader
+              icon={Sparkles}
+              title="3. Test & Launch Broadcast"
+              description="Verify deliverability before launching to your client list"
+            />
+
+            <AdminCardContent className="space-y-4">
+              {/* Test Email Section */}
+              <div className="p-3.5 rounded-xl bg-zinc-50 dark:bg-[#18181d] border border-zinc-200 dark:border-zinc-800 space-y-2.5">
+                <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                  Send Test Preview
+                </label>
+                <div className="flex gap-2">
+                  <input
+                    type="email"
+                    value={testEmail}
+                    onChange={(e) => setTestEmail(e.target.value)}
+                    placeholder="Enter test recipient email..."
+                    className="flex-1 text-xs px-3 py-1.5 rounded-lg bg-white dark:bg-[#151518] border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-mono"
+                  />
+                  <AdminButton
+                    variant="outline"
+                    size="sm"
+                    loading={isSendingTest}
+                    onClick={handleSendTestEmail}
+                  >
+                    Send Test
+                  </AdminButton>
+                </div>
+
+                {testEmailSent && (
+                  <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium flex items-center gap-1.5 animate-in fade-in">
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    Test preview sent successfully! Check {testEmail}.
+                  </p>
+                )}
+              </div>
+
+              {/* Primary Action Buttons */}
+              <div className="space-y-2 pt-1">
+                <AdminButton
+                  variant="primary"
+                  size="md"
+                  icon={Send}
+                  loading={isSendingCampaign}
+                  disabled={finalRecipients.length === 0 || !subject.trim() || !message.trim()}
+                  onClick={handleLaunchCampaign}
+                  className="w-full justify-center text-sm py-2.5 font-semibold"
+                >
+                  {audienceMode === "direct" && finalRecipients.length === 1
+                    ? "Send Direct Email Now"
+                    : `Launch Email Campaign (${finalRecipients.length} Recipients)`}
+                </AdminButton>
+
+                {/* Secondary: Open in Native Desktop Mail Client */}
+                <AdminButton
+                  variant="outline"
+                  size="sm"
+                  icon={ExternalLink}
+                  onClick={handleOpenMailClient}
+                  className="w-full justify-center text-xs"
+                >
+                  Open in Desktop Mail Client (BCC)
+                </AdminButton>
+              </div>
+
+              {/* Informational Notes */}
+              <div className="text-[11px] text-zinc-400 dark:text-zinc-500 space-y-1 text-center pt-1">
+                <p>
+                  • Emails are sent asynchronously with individual delivery to prevent exposure of recipient addresses.
+                </p>
+                <p>
+                  • Replies will be directed straight to <strong>info@crossworldspain.com</strong>.
+                </p>
+              </div>
+            </AdminCardContent>
+          </AdminCard>
+        </div>
+      </div>
+    </div>
+  );
+}

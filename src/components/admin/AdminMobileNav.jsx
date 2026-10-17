@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import {
   LayoutDashboard,
   Mail,
+  Send,
   FileText,
   Newspaper,
   Menu,
@@ -26,6 +27,12 @@ export function AdminMobileNav({ onOpenDrawer }) {
       label: "Inquiries",
       path: "/islamworld/submissions",
       icon: Mail,
+    },
+    {
+      key: "campaigns",
+      label: "Campaigns",
+      path: "/islamworld/campaigns",
+      icon: Send,
     },
     {
       key: "invoices",

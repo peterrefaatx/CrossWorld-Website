@@ -10,6 +10,7 @@ import {
   Clock,
   ChevronRight,
   Calendar,
+  Send,
 } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 import { useTranslation } from "react-i18next";
@@ -181,6 +182,12 @@ export default function Dashboard() {
       sub: "Review incoming client contact forms",
       path: "/islamworld/submissions",
       icon: Mail,
+    },
+    {
+      label: "Email Campaigns",
+      sub: "Direct emails & segment broadcasts",
+      path: "/islamworld/campaigns",
+      icon: Send,
     },
     {
       label: t("admin.invoices", "Invoice Generator"),

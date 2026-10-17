@@ -19,7 +19,7 @@ export function AdminShortcutsModal({ open, onClose }) {
     {
       title: "Page Actions (when not typing)",
       items: [
-        { keys: ["M"], label: "Submissions: Open Email Lists & Campaigns modal" },
+        { keys: ["M"], label: "Submissions: Open Email Campaigns page" },
         { keys: ["R"], label: "Submissions & Dashboard: Refresh live pipeline" },
         { keys: ["N"], label: "Articles & Testimonials: Open new item modal" },
         { keys: ["H"], label: "Invoices: Open saved invoices archive modal" },

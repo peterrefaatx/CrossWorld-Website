@@ -40,6 +40,7 @@ const Testimonials = lazy(() => import('./pages/admin/Testimonials'));
 const Submissions = lazy(() => import('./pages/admin/Submissions'));
 const AdminSettings = lazy(() => import('./pages/admin/AdminSettings'));
 const InvoiceGenerator = lazy(() => import('./pages/admin/InvoiceGenerator'));
+const EmailCampaigns = lazy(() => import('./pages/admin/EmailCampaigns'));
 const Login = lazy(() => import('./pages/admin/Login'));
 
 // Custom Suspense wrapper that doesn't interfere with navbar state
@@ -100,6 +101,7 @@ const AuthenticatedApp = () => {
             <Route path="articles" element={<Articles />} />
             <Route path="testimonials" element={<Testimonials />} />
             <Route path="submissions" element={<Submissions />} />
+            <Route path="campaigns" element={<EmailCampaigns />} />
             <Route path="invoices" element={<InvoiceGenerator />} />
             <Route path="settings" element={<AdminSettings />} />
           </Route>
