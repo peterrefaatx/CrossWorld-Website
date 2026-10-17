@@ -184,7 +184,7 @@ export default function Dashboard() {
       icon: Mail,
     },
     {
-      label: "Email Campaigns",
+      label: "Emails",
       sub: "Direct emails & segment broadcasts",
       path: "/islamworld/campaigns",
       icon: Send,

@@ -36,7 +36,7 @@ export const adminNavItems = [
   },
   {
     key: "campaigns",
-    label: "Email Campaigns",
+    label: "Emails",
     path: "/islamworld/campaigns",
     icon: Send,
     group: "operations",

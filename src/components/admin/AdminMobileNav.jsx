@@ -30,7 +30,7 @@ export function AdminMobileNav({ onOpenDrawer }) {
     },
     {
       key: "campaigns",
-      label: "Campaigns",
+      label: "Emails",
       path: "/islamworld/campaigns",
       icon: Send,
     },

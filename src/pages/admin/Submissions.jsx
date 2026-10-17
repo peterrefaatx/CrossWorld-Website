@@ -755,7 +755,7 @@ export default function Submissions() {
               onClick={() => navigate("/islamworld/campaigns")}
               className="justify-center"
             >
-              Email Campaigns
+              Emails
             </AdminButton>
           </div>
         }
