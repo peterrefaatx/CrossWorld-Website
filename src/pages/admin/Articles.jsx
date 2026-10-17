@@ -67,9 +67,35 @@ export default function Articles() {
     setLoading(true);
     try {
       const data = await api.articles.getAllAdmin();
-      setArticles(Array.isArray(data) ? data : []);
+      let list = Array.isArray(data) ? [...data] : [];
+
+      // Guarantee 100% article coverage: cross-check with published static articles
+      try {
+        const publishedJson = await api.articles.getPublished();
+        if (Array.isArray(publishedJson) && publishedJson.length > 0) {
+          const existingKeys = new Set(
+            list.map((a) => (a.slug || a.slug_ar || a.title || "").trim().toLowerCase())
+          );
+          publishedJson.forEach((pubArt) => {
+            const key = (pubArt.slug || pubArt.slug_ar || pubArt.title || "").trim().toLowerCase();
+            if (key && !existingKeys.has(key)) {
+              existingKeys.add(key);
+              list.push(pubArt);
+            }
+          });
+        }
+      } catch (err) {
+        console.warn("Could not merge published JSON fallback:", err);
+      }
+
+      setArticles(list);
     } catch (error) {
-      toast.error("Failed to load articles");
+      try {
+        const fallback = await api.articles.getPublished();
+        setArticles(Array.isArray(fallback) ? fallback : []);
+      } catch {
+        toast.error("Failed to load articles");
+      }
     }
     setLoading(false);
   };
@@ -150,7 +176,7 @@ export default function Articles() {
     try {
       const data = { ...form, published: pub };
       if (editing) {
-        await api.articles.update(editing.id, data);
+        await api.articles.update(editing.id || editing._id, data);
       } else {
         await api.articles.create(data);
       }
@@ -184,8 +210,9 @@ export default function Articles() {
   };
 
   const toggle = async (a) => {
+    const articleId = a.id || a._id;
     try {
-      await api.articles.update(a.id, { ...a, published: !a.published });
+      await api.articles.update(articleId, { ...a, published: !a.published });
       toast.success(
         a.published ? "Article moved to drafts" : "Article published"
       );
@@ -253,11 +280,12 @@ export default function Articles() {
             <span>Back to Articles</span>
           </button>
 
-          <div className="flex items-center gap-2 self-start sm:self-auto">
+          <div className="flex items-center gap-2 w-full sm:w-auto">
             <AdminButton
               variant="outline"
               disabled={saving}
               onClick={() => save(false)}
+              className="flex-1 sm:flex-none justify-center"
             >
               {t("admin.saveDraft", "Save as Draft")}
             </AdminButton>
@@ -267,6 +295,7 @@ export default function Articles() {
               disabled={saving}
               loading={saving}
               onClick={() => save(true)}
+              className="flex-1 sm:flex-none justify-center"
             >
               {editing ? "Save & Publish" : t("admin.publish", "Publish Article")}
             </AdminButton>
@@ -417,29 +446,32 @@ export default function Articles() {
 
       {/* ── Filter & Search Toolbar ── */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        {/* Filter Tabs - Theme Aware Segmented Control */}
-        <div className={`flex items-center p-1 rounded-xl border ${th.track} max-w-full overflow-x-auto no-scrollbar flex-nowrap shrink-0`}>
+        {/* Filter Tabs - Responsive Segmented Control (Zero horizontal scroll on mobile) */}
+        <div className={`grid grid-cols-3 gap-1 p-1 rounded-xl border ${th.track} w-full sm:w-auto sm:flex sm:items-center`}>
           {[
-            { id: "all", label: "All Articles", count: articles.length },
+            { id: "all", label: "All", fullLabel: "All Articles", count: articles.length },
             {
               id: "published",
               label: "Published",
+              fullLabel: "Published",
               count: articles.filter((a) => a.published).length,
             },
             {
               id: "draft",
               label: "Drafts",
+              fullLabel: "Drafts",
               count: articles.filter((a) => !a.published).length,
             },
           ].map((tab) => (
             <button
               key={tab.id}
               onClick={() => setFilterTab(tab.id)}
-              className={`px-3 py-1.5 text-xs rounded-lg transition-all cursor-pointer shrink-0 flex items-center gap-1.5 ${
+              className={`px-2 sm:px-3 py-1.5 text-xs rounded-lg transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                 filterTab === tab.id ? th.active : th.inactive
               }`}
             >
-              <span>{tab.label}</span>
+              <span className="sm:hidden">{tab.label}</span>
+              <span className="hidden sm:inline">{tab.fullLabel}</span>
               <span
                 className={`text-[10px] px-1.5 py-0.2 rounded font-mono font-medium border ${th.badge}`}
               >
@@ -461,7 +493,7 @@ export default function Articles() {
         </div>
       </div>
 
-      {/* ── Articles Data Table ── */}
+      {/* ── Articles Data Container ── */}
       <AdminCard>
         <AdminCardSubStrip>
           <div className="flex items-center gap-2">
@@ -480,17 +512,145 @@ export default function Articles() {
           </div>
         </AdminCardSubStrip>
 
-        <div className="overflow-x-auto -mx-4 sm:mx-0">
+        {/* ── Mobile Article Cards List (< sm screens - No horizontal scroll!) ── */}
+        <div className="sm:hidden divide-y divide-zinc-200/80 dark:divide-zinc-800">
+          {loading ? (
+            <div className="p-4 space-y-3">
+              <div className="h-24 bg-zinc-100 dark:bg-zinc-800 rounded-xl animate-pulse" />
+              <div className="h-24 bg-zinc-100 dark:bg-zinc-800 rounded-xl animate-pulse" />
+              <div className="h-24 bg-zinc-100 dark:bg-zinc-800 rounded-xl animate-pulse" />
+            </div>
+          ) : filteredArticles.length > 0 ? (
+            filteredArticles.map((a) => (
+              <div
+                key={a.id || a._id}
+                className="p-3.5 space-y-2.5 transition-colors hover:bg-zinc-50/50 dark:hover:bg-zinc-900/40"
+              >
+                {/* Top Row: Thumbnail + Title + Status + Date */}
+                <div className="flex items-start gap-3">
+                  {a.image ? (
+                    <img
+                      src={a.image}
+                      alt=""
+                      className={`w-14 h-14 rounded-xl object-cover border shrink-0 shadow-2xs ${
+                        isDark ? "border-zinc-800 bg-zinc-900" : "border-zinc-200/80 bg-zinc-100"
+                      }`}
+                      onError={(e) => {
+                        e.currentTarget.style.display = "none";
+                      }}
+                    />
+                  ) : (
+                    <div
+                      className={`w-14 h-14 rounded-xl flex items-center justify-center border shrink-0 shadow-2xs ${
+                        isDark
+                          ? "bg-zinc-800/90 border-zinc-700/80 text-zinc-400"
+                          : "bg-zinc-100 border-zinc-200/80 text-zinc-500"
+                      }`}
+                    >
+                      <Newspaper className="w-5 h-5" />
+                    </div>
+                  )}
+
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <div className="flex items-center justify-between gap-1.5 flex-wrap">
+                      <AdminBadge status={a.published ? "published" : "draft"} />
+                      <span
+                        className={`text-[10px] font-mono tabular-nums ${
+                          isDark ? "text-zinc-500" : "text-zinc-400"
+                        }`}
+                      >
+                        {new Date(a.created_at || a.createdAt || Date.now()).toLocaleDateString("en-GB", {
+                          day: "numeric",
+                          month: "short",
+                          year: "numeric",
+                        })}
+                      </span>
+                    </div>
+
+                    <h4
+                      className={`text-xs font-semibold leading-snug line-clamp-2 ${
+                        isDark ? "text-zinc-100" : "text-zinc-900"
+                      }`}
+                    >
+                      {a.title}
+                    </h4>
+                  </div>
+                </div>
+
+                {/* Excerpt if present */}
+                {a.content && (
+                  <p
+                    className={`text-[11px] line-clamp-2 leading-relaxed ${
+                      isDark ? "text-zinc-400" : "text-zinc-500"
+                    }`}
+                  >
+                    {a.content.replace(/<[^>]*>?/gm, "").slice(0, 130)}
+                  </p>
+                )}
+
+                {/* Bottom Touch Actions Strip */}
+                <div className="flex items-center justify-between gap-2 pt-1 border-t border-dashed border-zinc-200/60 dark:border-zinc-800/80">
+                  <button
+                    type="button"
+                    onClick={() => toggle(a)}
+                    className={`flex-1 py-1.5 px-2 rounded-lg text-[11px] font-medium border flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+                      a.published
+                        ? "bg-amber-50/60 dark:bg-amber-950/20 text-amber-700 dark:text-amber-400 border-amber-200/80 dark:border-amber-900/40 hover:bg-amber-100/60"
+                        : "bg-emerald-50/60 dark:bg-emerald-950/20 text-emerald-700 dark:text-emerald-400 border-emerald-200/80 dark:border-emerald-900/40 hover:bg-emerald-100/60"
+                    }`}
+                  >
+                    {a.published ? <EyeOff className="w-3.5 h-3.5 shrink-0" /> : <Eye className="w-3.5 h-3.5 shrink-0" />}
+                    <span>{a.published ? "Move to Draft" : "Publish"}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => openEdit(a)}
+                    className="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-medium border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-700 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                  >
+                    <Pencil className="w-3.5 h-3.5 shrink-0" />
+                    <span>Edit</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => del(a.id || a._id)}
+                    className="py-1.5 px-2.5 rounded-lg text-[11px] font-medium border border-rose-200/80 dark:border-rose-900/40 bg-rose-50/40 dark:bg-rose-950/20 text-rose-600 dark:text-rose-400 hover:bg-rose-100/60 flex items-center justify-center gap-1 transition-colors cursor-pointer shrink-0"
+                    title="Delete article"
+                  >
+                    <Trash2 className="w-3.5 h-3.5 shrink-0" />
+                  </button>
+                </div>
+              </div>
+            ))
+          ) : (
+            <AdminEmptyState
+              icon={Newspaper}
+              title="No Articles Found"
+              description="No articles match your current filter. Create a new article or change your search terms."
+              action={
+                <AdminButton variant="accent" size="xs" onClick={openNew}>
+                  Create First Article
+                </AdminButton>
+              }
+            />
+          )}
+        </div>
+
+        {/* ── Desktop Data Table (hidden on mobile, shown on sm+) ── */}
+        <div className="hidden sm:block overflow-x-auto">
           {loading ? (
             <AdminTableSkeleton rows={5} columns={4} />
           ) : filteredArticles.length > 0 ? (
-            <table className="w-full text-left border-collapse min-w-[520px]">
+            <table className="w-full text-left border-collapse">
               <thead>
-                <tr className={`border-b text-[11px] font-semibold uppercase tracking-wider ${
-                  isDark
-                    ? "border-zinc-800 bg-zinc-900/90 text-zinc-400"
-                    : "border-zinc-100 bg-zinc-50/70 text-zinc-400"
-                }`}>
+                <tr
+                  className={`border-b text-[11px] font-semibold uppercase tracking-wider ${
+                    isDark
+                      ? "border-zinc-800 bg-zinc-900/90 text-zinc-400"
+                      : "border-zinc-100 bg-zinc-50/70 text-zinc-400"
+                  }`}
+                >
                   <th className="py-2.5 px-5">Article</th>
                   <th className="py-2.5 px-4 hidden md:table-cell">Date</th>
                   <th className="py-2.5 px-4 text-center">Status</th>
@@ -500,7 +660,7 @@ export default function Articles() {
               <tbody className={`divide-y text-xs ${isDark ? "divide-zinc-800/80" : "divide-zinc-100"}`}>
                 {filteredArticles.map((a) => (
                   <tr
-                    key={a.id}
+                    key={a.id || a._id}
                     className={`transition-colors group ${
                       isDark ? "hover:bg-zinc-900/60" : "hover:bg-zinc-50/70"
                     }`}
@@ -520,24 +680,30 @@ export default function Articles() {
                             }}
                           />
                         ) : (
-                          <div className={`w-12 h-9 rounded-lg flex items-center justify-center border shrink-0 shadow-[0_1px_2px_rgba(0,0,0,0.04)] ${
-                            isDark
-                              ? "bg-zinc-800/90 border-zinc-700/80 text-zinc-400"
-                              : "bg-zinc-100 border-zinc-200/80 text-zinc-500"
-                          }`}>
+                          <div
+                            className={`w-12 h-9 rounded-lg flex items-center justify-center border shrink-0 shadow-[0_1px_2px_rgba(0,0,0,0.04)] ${
+                              isDark
+                                ? "bg-zinc-800/90 border-zinc-700/80 text-zinc-400"
+                                : "bg-zinc-100 border-zinc-200/80 text-zinc-500"
+                            }`}
+                          >
                             <Newspaper className="w-4 h-4" />
                           </div>
                         )}
                         <div className="min-w-0 flex-1">
-                          <div className={`font-semibold transition-colors truncate max-w-md ${
-                            isDark ? "text-zinc-100" : "text-zinc-900"
-                          }`}>
+                          <div
+                            className={`font-semibold transition-colors truncate max-w-md ${
+                              isDark ? "text-zinc-100" : "text-zinc-900"
+                            }`}
+                          >
                             {a.title}
                           </div>
                           {a.content && (
-                            <div className={`text-[11px] truncate max-w-sm mt-0.5 ${
-                              isDark ? "text-zinc-400" : "text-zinc-500"
-                            }`}>
+                            <div
+                              className={`text-[11px] truncate max-w-sm mt-0.5 ${
+                                isDark ? "text-zinc-400" : "text-zinc-500"
+                              }`}
+                            >
                               {a.content.slice(0, 100)}
                             </div>
                           )}
@@ -546,9 +712,11 @@ export default function Articles() {
                     </td>
 
                     {/* Date */}
-                    <td className={`py-3 px-4 hidden md:table-cell tabular-nums font-mono ${
-                      isDark ? "text-zinc-400" : "text-zinc-500"
-                    }`}>
+                    <td
+                      className={`py-3 px-4 hidden md:table-cell tabular-nums font-mono ${
+                        isDark ? "text-zinc-400" : "text-zinc-500"
+                      }`}
+                    >
                       {new Date(a.created_at || a.createdAt || Date.now()).toLocaleDateString("en-GB", {
                         day: "numeric",
                         month: "short",
@@ -566,23 +734,19 @@ export default function Articles() {
                       <div className="flex items-center justify-end gap-1">
                         <button
                           onClick={() => toggle(a)}
-                          className={`p-1.5 rounded transition-colors ${
+                          className={`p-1.5 rounded transition-colors cursor-pointer ${
                             isDark
                               ? "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800"
                               : "text-zinc-400 hover:text-zinc-700 hover:bg-zinc-100"
                           }`}
                           title={a.published ? "Unpublish to draft" : "Publish article"}
                         >
-                          {a.published ? (
-                            <EyeOff className="w-3.5 h-3.5" />
-                          ) : (
-                            <Eye className="w-3.5 h-3.5" />
-                          )}
+                          {a.published ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                         </button>
 
                         <button
                           onClick={() => openEdit(a)}
-                          className={`p-1.5 rounded transition-colors ${
+                          className={`p-1.5 rounded transition-colors cursor-pointer ${
                             isDark
                               ? "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800"
                               : "text-zinc-400 hover:text-zinc-700 hover:bg-zinc-100"
@@ -593,8 +757,8 @@ export default function Articles() {
                         </button>
 
                         <button
-                          onClick={() => del(a.id)}
-                          className={`p-1.5 rounded transition-colors ${
+                          onClick={() => del(a.id || a._id)}
+                          className={`p-1.5 rounded transition-colors cursor-pointer ${
                             isDark
                               ? "text-zinc-400 hover:text-rose-400 hover:bg-rose-950/40"
                               : "text-zinc-400 hover:text-rose-600 hover:bg-rose-50"
