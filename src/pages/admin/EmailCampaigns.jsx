@@ -358,7 +358,9 @@ export default function EmailCampaigns() {
       });
 
       toast.success(
-        `Email successfully delivered to ${finalRecipients.length} recipients!`
+        finalRecipients.length === 1
+          ? "Message sent successfully"
+          : "Messages sent successfully"
       );
     } catch (err) {
       console.error("Campaign send error:", err);
@@ -936,7 +938,9 @@ export default function EmailCampaigns() {
                     <div className="flex items-center gap-1.5">
                       <CheckCircle2 className="w-4 h-4 shrink-0" />
                       <span>
-                        Successfully delivered to <strong>{deliveryReport.count} recipient(s)</strong> directly from info@crossworldspain.com!
+                        {deliveryReport.count === 1
+                          ? "Message sent successfully"
+                          : "Messages sent successfully"}
                       </span>
                     </div>
                     <button
