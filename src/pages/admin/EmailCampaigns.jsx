@@ -85,6 +85,7 @@ export default function EmailCampaigns() {
   const [deliveryReport, setDeliveryReport] = useState(null);
   const [previewDevice, setPreviewDevice] = useState("desktop"); // "desktop" | "mobile"
   const [copiedEmails, setCopiedEmails] = useState(false);
+  const [mobileTab, setMobileTab] = useState("compose"); // "compose" | "preview"
 
   const testTimeoutRef = useRef(null);
 
@@ -405,10 +406,47 @@ export default function EmailCampaigns() {
 
 
 
+      {/* ── Mobile Studio Tabs (Only visible on < lg screens) ── */}
+      <div className="lg:hidden flex items-center p-1 rounded-xl bg-zinc-100 dark:bg-[#18181d] border border-zinc-200/80 dark:border-zinc-800 shadow-2xs">
+        <button
+          type="button"
+          onClick={() => setMobileTab("compose")}
+          className={`flex-1 py-2 px-3 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+            mobileTab === "compose"
+              ? "bg-white dark:bg-[#272730] text-zinc-950 dark:text-zinc-100 shadow-[0_1px_3px_rgba(0,0,0,0.08)]"
+              : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
+          }`}
+        >
+          <Send className="w-3.5 h-3.5" />
+          <span>Compose</span>
+          {finalRecipients.length > 0 && (
+            <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-full bg-zinc-200/80 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300">
+              {finalRecipients.length}
+            </span>
+          )}
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setMobileTab("preview")}
+          className={`flex-1 py-2 px-3 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+            mobileTab === "preview"
+              ? "bg-white dark:bg-[#272730] text-zinc-950 dark:text-zinc-100 shadow-[0_1px_3px_rgba(0,0,0,0.08)]"
+              : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
+          }`}
+        >
+          <Eye className="w-3.5 h-3.5" />
+          <span>Live Preview &amp; Test</span>
+          {(subject.trim() || message.trim()) && (
+            <span className="w-1.5 h-1.5 rounded-full bg-[#F15F22]" />
+          )}
+        </button>
+      </div>
+
       {/* ── Main Two-Column Studio Layout ── */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Column (7 cols): Audience Selector + Compose Editor */}
-        <div className="lg:col-span-7 space-y-6">
+        <div className={`lg:col-span-7 space-y-6 ${mobileTab === "preview" ? "hidden lg:block" : ""}`}>
           {/* ── CARD 1: AUDIENCE SELECTOR ── */}
           <AdminCard>
             <AdminCardHeader
@@ -426,44 +464,46 @@ export default function EmailCampaigns() {
 
             <AdminCardContent className="space-y-4">
               {/* Audience Mode Switcher (Pill Segments) */}
-              <div className="grid grid-cols-3 gap-2 p-1 rounded-xl bg-zinc-100 dark:bg-[#18181d] border border-zinc-200/80 dark:border-zinc-800">
+              <div className="grid grid-cols-3 gap-1 sm:gap-2 p-1 rounded-xl bg-zinc-100 dark:bg-[#18181d] border border-zinc-200/80 dark:border-zinc-800">
                 <button
                   type="button"
                   onClick={() => setAudienceMode("direct")}
-                  className={`py-2 px-3 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                  className={`py-2 px-2 sm:px-3 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer ${
                     audienceMode === "direct"
                       ? "bg-white dark:bg-[#272730] text-zinc-950 dark:text-zinc-100 shadow-[0_1px_3px_rgba(0,0,0,0.08)]"
                       : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
                   }`}
                 >
-                  <AtSign className="w-3.5 h-3.5" />
-                  <span>Direct / Anybody</span>
+                  <AtSign className="w-3.5 h-3.5 shrink-0" />
+                  <span className="truncate sm:hidden">Direct</span>
+                  <span className="hidden sm:inline">Direct / Anybody</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setAudienceMode("service")}
-                  className={`py-2 px-3 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                  className={`py-2 px-2 sm:px-3 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer ${
                     audienceMode === "service"
                       ? "bg-white dark:bg-[#272730] text-zinc-950 dark:text-zinc-100 shadow-[0_1px_3px_rgba(0,0,0,0.08)]"
                       : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
                   }`}
                 >
-                  <Layers className="w-3.5 h-3.5" />
-                  <span>By Service Leads</span>
+                  <Layers className="w-3.5 h-3.5 shrink-0" />
+                  <span className="truncate sm:hidden">By Service</span>
+                  <span className="hidden sm:inline">By Service Leads</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setAudienceMode("all")}
-                  className={`py-2 px-3 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                  className={`py-2 px-2 sm:px-3 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer ${
                     audienceMode === "all"
                       ? "bg-white dark:bg-[#272730] text-zinc-950 dark:text-zinc-100 shadow-[0_1px_3px_rgba(0,0,0,0.08)]"
                       : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
                   }`}
                 >
-                  <Users className="w-3.5 h-3.5" />
-                  <span>All Inquiries</span>
+                  <Users className="w-3.5 h-3.5 shrink-0" />
+                  <span className="truncate">All Inquiries</span>
                 </button>
               </div>
 
@@ -776,7 +816,7 @@ export default function EmailCampaigns() {
             />
 
             {/* Small section under header for Templates */}
-            <AdminCardSubStrip className="flex items-center justify-between gap-3 flex-wrap">
+            <AdminCardSubStrip className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 sm:gap-3 py-2.5 sm:py-3">
               <div className="flex items-center gap-2 text-zinc-600 dark:text-zinc-400">
                 <Sparkles className="w-3.5 h-3.5 text-[#F15F22] shrink-0" />
                 <span className="font-medium text-zinc-800 dark:text-zinc-200">Templates:</span>
@@ -784,7 +824,7 @@ export default function EmailCampaigns() {
                   Select a pre-approved legal draft
                 </span>
               </div>
-              <div className="w-56 max-w-full">
+              <div className="w-full sm:w-56">
                 <AdminDropdown
                   options={[
                     { value: "custom", label: "Custom Message (Blank)" },
@@ -813,7 +853,7 @@ export default function EmailCampaigns() {
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
                   placeholder="e.g. Spain Digital Nomad Visa Updates & Requirements | CrossWorld"
-                  className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-[#18181d] border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600 focus:bg-white dark:focus:bg-[#202026] transition-all font-medium"
+                  className="w-full text-sm sm:text-xs px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-[#18181d] border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600 focus:bg-white dark:focus:bg-[#202026] transition-all font-medium"
                 />
               </div>
 
@@ -831,8 +871,8 @@ export default function EmailCampaigns() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Type your official email message here. Paragraphs separated by blank lines will format into clean editorial blocks..."
-                  rows={12}
-                  className="w-full text-xs sm:text-sm px-3.5 py-3 rounded-xl bg-zinc-50 dark:bg-[#18181d] border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600 focus:bg-white dark:focus:bg-[#202026] transition-all font-sans leading-relaxed resize-y"
+                  rows={8}
+                  className="w-full text-sm sm:text-xs px-3.5 py-3 rounded-xl bg-zinc-50 dark:bg-[#18181d] border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-600 focus:bg-white dark:focus:bg-[#202026] transition-all font-sans leading-relaxed resize-y sm:rows-[12]"
                 />
               </div>
 
@@ -952,13 +992,40 @@ export default function EmailCampaigns() {
                     </button>
                   </div>
                 )}
+
+                {/* Quick Jump to Preview Button on Mobile */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileTab("preview");
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  }}
+                  className="lg:hidden w-full py-2.5 px-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#18181d] text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-[#202026] transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-2xs mt-2"
+                >
+                  <Eye className="w-3.5 h-3.5 text-[#F15F22]" />
+                  <span>Preview Email Layout &amp; Test Inbox &rarr;</span>
+                </button>
               </div>
             </AdminCardContent>
           </AdminCard>
         </div>
 
         {/* Right Column (5 cols): Live Preview & Test Center */}
-        <div className="lg:col-span-5 space-y-6">
+        <div className={`lg:col-span-5 space-y-6 ${mobileTab === "compose" ? "hidden lg:block" : ""}`}>
+          {/* Mobile Return to Compose Bar */}
+          <div className="lg:hidden">
+            <button
+              type="button"
+              onClick={() => {
+                setMobileTab("compose");
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+              className="w-full py-2.5 px-3 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#272730] text-xs font-semibold text-zinc-700 dark:text-zinc-300 flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs hover:bg-zinc-50 dark:hover:bg-[#202026] transition-colors"
+            >
+              <ArrowRight className="w-3.5 h-3.5 rotate-180 text-zinc-500" />
+              <span>&larr; Back to Compose &amp; Audience</span>
+            </button>
+          </div>
           {/* ── CARD 3: LIVE RESPONSIVE EMAIL PREVIEW (100% UNIFIED WITH ACTUAL EMAIL) ── */}
           <AdminCard>
             <AdminCardHeader
@@ -996,7 +1063,7 @@ export default function EmailCampaigns() {
             />
 
             {/* Email Canvas Stage (Simulates Email Client Inbox) */}
-            <div className="p-4 sm:p-5 bg-[#f8fafc] dark:bg-[#121215] flex justify-center items-start overflow-hidden">
+            <div className="p-2 sm:p-5 bg-[#f8fafc] dark:bg-[#121215] flex justify-center items-start overflow-hidden">
               <div
                 className={`w-full transition-all duration-200 rounded-xl overflow-hidden shadow-sm border border-[#e2e8f0] bg-white text-left font-sans ${
                   previewDevice === "mobile" ? "max-w-[340px]" : "max-w-full"
@@ -1006,11 +1073,11 @@ export default function EmailCampaigns() {
                 <div className="h-[3px] bg-[#032C48] border-b-2 border-[#F15F22]" />
 
                 {/* 2. Official Brand Header */}
-                <div className="px-6 py-5 bg-white border-b border-[#f1f5f9] flex items-center justify-between">
+                <div className="px-4 sm:px-6 py-3.5 sm:py-5 bg-white border-b border-[#f1f5f9] flex items-center justify-between">
                   <img
                     src="https://www.crossworldspain.com/images/email-official-logo.png"
                     alt="CrossWorld"
-                    className="h-7 w-auto object-contain"
+                    className="h-6 sm:h-7 w-auto object-contain"
                   />
                   <div className="text-[10px] font-mono text-zinc-400 hidden sm:block">
                     info@crossworldspain.com
@@ -1018,14 +1085,14 @@ export default function EmailCampaigns() {
                 </div>
 
                 {/* 3. Content Area */}
-                <div className="px-6 py-6 sm:py-7 space-y-4">
+                <div className="px-4 sm:px-6 py-4 sm:py-7 space-y-4">
                   {/* Subject Heading */}
-                  <h1 className="text-lg sm:text-[20px] font-bold text-[#032C48] leading-[1.35] tracking-[-0.3px] m-0 break-words">
+                  <h1 className="text-base sm:text-[20px] font-bold text-[#032C48] leading-[1.35] tracking-[-0.3px] m-0 break-words">
                     {subject.trim() || "(Subject Line Preview)"}
                   </h1>
 
                   {/* Body Paragraphs */}
-                  <div className="text-[14px] sm:text-[15px] text-[#334155] leading-[1.65] space-y-3.5 max-h-[360px] overflow-y-auto pr-1">
+                  <div className="text-[13.5px] sm:text-[15px] text-[#334155] leading-[1.65] space-y-3.5 max-h-[320px] sm:max-h-[360px] overflow-y-auto pr-1">
                     {message.trim() ? (
                       message
                         .split(/\n\s*\n/)
