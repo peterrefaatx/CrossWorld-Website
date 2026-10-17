@@ -462,6 +462,8 @@ export const sendCampaignEmail = async ({
   testEmail = '',
   isDirect = false,
   showCtaButton = true,
+  showWhatsappButton = false,
+  whatsappNumber = '34624783598',
 }) => {
   const cleanSubject = String(subject || '').trim();
   const cleanMessage = String(message || '').trim();
@@ -510,17 +512,35 @@ export const sendCampaignEmail = async ({
     .map((paragraph) => `<p style="margin: 0 0 16px 0; font-size: 15px; line-height: 1.65; color: #334155;">${paragraph.replace(/\n/g, '<br/>')}</p>`)
     .join('');
 
-  const ctaButtonHtml = showCtaButton ? `
-              <!-- CTA Consultation Button (Orange Accent) -->
+  const cleanWaPhone = String(whatsappNumber || '34624783598').replace(/\D/g, '') || '34624783598';
+  const whatsappLink = `https://wa.me/${cleanWaPhone}?text=${encodeURIComponent('Hello CrossWorld, I received your email and would like to follow up.')}`;
+
+  let ctaButtonHtml = '';
+  if (showCtaButton || showWhatsappButton) {
+    ctaButtonHtml = `
+              <!-- CTA Action Buttons Container -->
               <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="margin: 28px 0 10px 0;">
                 <tr>
-                  <td align="left" style="border-radius: 8px; background-color: #F15F22;">
-                    <a href="https://crossworldspain.com/contact" target="_blank" style="display: inline-block; padding: 13px 26px; font-size: 14px; font-weight: 600; color: #ffffff; text-decoration: none; border-radius: 8px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+                  ${showCtaButton ? `
+                  <td align="left" style="border-radius: 8px; background-color: #F15F22; padding: 0;">
+                    <a href="https://crossworldspain.com/contact" target="_blank" style="display: inline-block; padding: 12px 22px; font-size: 13px; font-weight: 600; color: #ffffff; text-decoration: none; border-radius: 8px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; text-align: center;">
                       Schedule a Consultation / التواصل معنا
                     </a>
                   </td>
+                  ` : ''}
+                  ${showCtaButton && showWhatsappButton ? `
+                  <td width="12" style="width: 12px; font-size: 1px; line-height: 1px;">&nbsp;</td>
+                  ` : ''}
+                  ${showWhatsappButton ? `
+                  <td align="left" style="border-radius: 8px; background-color: #25D366; padding: 0;">
+                    <a href="${whatsappLink}" target="_blank" style="display: inline-block; padding: 12px 22px; font-size: 13px; font-weight: 600; color: #ffffff; text-decoration: none; border-radius: 8px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; text-align: center;">
+                      💬 Chat on WhatsApp / تواصل عبر واتساب
+                    </a>
+                  </td>
+                  ` : ''}
                 </tr>
-              </table>` : '';
+              </table>`;
+  }
 
   const noticeHtml = isDirect
     ? 'This is an official communication dispatched from CrossWorld Spain Legal &amp; Immigration Services.'
@@ -632,7 +652,7 @@ Service: ${serviceLabel}
 
 ${cleanMessage}
 
-${showCtaButton ? '---\nSchedule a Consultation: https://crossworldspain.com/contact\n' : ''}CrossWorld
+${showCtaButton ? '---\nSchedule a Consultation: https://crossworldspain.com/contact\n' : ''}${showWhatsappButton ? `Chat on WhatsApp: ${whatsappLink}\n` : ''}CrossWorld
 Email: info@crossworldspain.com
 Web: https://crossworldspain.com
 ${isDirect ? 'Official confidential message.' : 'Reply with "Unsubscribe" to stop receiving these updates.'}

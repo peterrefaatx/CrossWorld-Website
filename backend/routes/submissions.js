@@ -36,7 +36,18 @@ router.post('/', async (req, res) => {
 
 // Send targeted email campaign or direct message (admin only)
 router.post('/send-campaign', authenticateToken, async (req, res) => {
-  const { recipients, subject, message, serviceLabel, isTest, testEmail, isDirect, showCtaButton } = req.body;
+  const {
+    recipients,
+    subject,
+    message,
+    serviceLabel,
+    isTest,
+    testEmail,
+    isDirect,
+    showCtaButton,
+    showWhatsappButton,
+    whatsappNumber,
+  } = req.body;
 
   try {
     const result = await sendCampaignEmail({
@@ -48,6 +59,8 @@ router.post('/send-campaign', authenticateToken, async (req, res) => {
       testEmail,
       isDirect: !!isDirect,
       showCtaButton: showCtaButton !== undefined ? !!showCtaButton : true,
+      showWhatsappButton: !!showWhatsappButton,
+      whatsappNumber,
     });
 
     res.json({

@@ -74,6 +74,8 @@ export default function EmailCampaigns() {
   const [message, setMessage] = useState("");
   const [selectedTemplateKey, setSelectedTemplateKey] = useState("custom");
   const [showCtaButton, setShowCtaButton] = useState(true);
+  const [showWhatsappButton, setShowWhatsappButton] = useState(true);
+  const [whatsappNumber, setWhatsappNumber] = useState("34624783598");
 
   // Delivery Execution State
   const [testEmail, setTestEmail] = useState("info.crossworldspain@gmail.com");
@@ -280,6 +282,8 @@ export default function EmailCampaigns() {
         testEmail: testEmail.trim(),
         isDirect: audienceMode === "direct",
         showCtaButton,
+        showWhatsappButton,
+        whatsappNumber,
       });
 
       setTestEmailSent(true);
@@ -340,6 +344,8 @@ export default function EmailCampaigns() {
         isTest: false,
         isDirect: audienceMode === "direct",
         showCtaButton,
+        showWhatsappButton,
+        whatsappNumber,
       });
 
       setDeliveryReport({
@@ -846,20 +852,78 @@ export default function EmailCampaigns() {
                 </span>
               </div>
 
-              {/* Consultation Button Option */}
-              <div className="flex items-center justify-between text-xs text-zinc-600 dark:text-zinc-400 px-1 pt-1">
-                <label className="inline-flex items-center gap-2 cursor-pointer select-none">
-                  <input
-                    type="checkbox"
-                    checked={showCtaButton}
-                    onChange={(e) => setShowCtaButton(e.target.checked)}
-                    className="rounded border-zinc-300 dark:border-zinc-700 text-zinc-900 focus:ring-zinc-400 w-3.5 h-3.5 cursor-pointer"
-                  />
-                  <span>Include "Schedule a Consultation" Button in Email</span>
-                </label>
-                <span className="text-[11px] text-zinc-400 hidden sm:inline">
-                  Direct Recipient Delivery
-                </span>
+              {/* ── Interactive Email Buttons (Call to Actions) ── */}
+              <div className="space-y-2 pt-1">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                    Interactive Email Call-to-Actions (Buttons)
+                  </span>
+                  <span className="text-[11px] text-zinc-400">
+                    Live preview updates instantly
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {/* 1. Schedule Consultation CTA Card */}
+                  <div
+                    onClick={() => setShowCtaButton(!showCtaButton)}
+                    className={`p-3 rounded-xl border transition-all cursor-pointer select-none flex items-start gap-3 ${
+                      showCtaButton
+                        ? "bg-orange-50/60 dark:bg-orange-950/20 border-orange-200 dark:border-orange-800/60 shadow-2xs"
+                        : "bg-zinc-50/50 dark:bg-[#18181d] border-zinc-200/80 dark:border-zinc-800 opacity-60 hover:opacity-100"
+                    }`}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={showCtaButton}
+                      onChange={() => {}}
+                      className="mt-0.5 rounded border-zinc-300 text-orange-600 focus:ring-orange-500 w-4 h-4 cursor-pointer shrink-0"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                          Consultation Portal
+                        </span>
+                        <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300 font-medium">
+                          #F15F22
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5 truncate">
+                        Schedule a Consultation / التواصل معنا
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* 2. WhatsApp Direct Chat Button Card */}
+                  <div
+                    onClick={() => setShowWhatsappButton(!showWhatsappButton)}
+                    className={`p-3 rounded-xl border transition-all cursor-pointer select-none flex items-start gap-3 ${
+                      showWhatsappButton
+                        ? "bg-emerald-50/60 dark:bg-emerald-950/20 border-emerald-300 dark:border-emerald-800/60 shadow-2xs"
+                        : "bg-zinc-50/50 dark:bg-[#18181d] border-zinc-200/80 dark:border-zinc-800 opacity-60 hover:opacity-100"
+                    }`}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={showWhatsappButton}
+                      onChange={() => {}}
+                      className="mt-0.5 rounded border-zinc-300 text-emerald-600 focus:ring-emerald-500 w-4 h-4 cursor-pointer shrink-0"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 flex items-center gap-1">
+                          <span>WhatsApp Direct Chat</span>
+                        </span>
+                        <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 font-medium">
+                          +34 624 783 598
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5 truncate">
+                        💬 Chat on WhatsApp / تواصل عبر واتساب
+                      </p>
+                    </div>
+                  </div>
+                </div>
               </div>
 
               {/* ── Primary Action Dispatch Bar Directly Under Message Body ── */}
@@ -1012,12 +1076,20 @@ export default function EmailCampaigns() {
                     )}
                   </div>
 
-                  {/* CTA Consultation Button */}
-                  {showCtaButton && (
-                    <div className="pt-2 pb-1">
-                      <div className="inline-block bg-[#F15F22] text-white text-xs sm:text-[13px] font-semibold px-5 py-2.5 rounded-lg shadow-sm">
-                        Schedule a Consultation / التواصل معنا
-                      </div>
+                  {/* CTA Action Buttons Preview */}
+                  {(showCtaButton || showWhatsappButton) && (
+                    <div className="pt-2 pb-1 flex flex-wrap items-center gap-2.5">
+                      {showCtaButton && (
+                        <div className="inline-block bg-[#F15F22] text-white text-xs sm:text-[13px] font-semibold px-4 py-2.5 rounded-lg shadow-sm">
+                          Schedule a Consultation / التواصل معنا
+                        </div>
+                      )}
+                      {showWhatsappButton && (
+                        <div className="inline-flex items-center gap-1.5 bg-[#25D366] text-white text-xs sm:text-[13px] font-semibold px-4 py-2.5 rounded-lg shadow-sm">
+                          <span>💬</span>
+                          <span>Chat on WhatsApp / تواصل عبر واتساب</span>
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>
