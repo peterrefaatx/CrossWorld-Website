@@ -7,13 +7,25 @@ export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState('dark');
 
   useEffect(() => {
+    // When on admin routes, AdminThemeContext manages root styles
+    if (window.location.pathname.startsWith('/islamworld')) {
+      return;
+    }
+
     const root = window.document.documentElement;
+    const body = window.document.body;
     
     // Remove both classes first
     root.classList.remove('light', 'dark');
     
-    // Always add dark theme
+    // Always add dark theme for public site
     root.classList.add('dark');
+    root.style.colorScheme = 'dark';
+    root.style.backgroundColor = '#01111d';
+    body.style.backgroundColor = '#01111d';
+
+    const metas = document.querySelectorAll('meta[name="theme-color"]');
+    metas.forEach((m) => m.setAttribute('content', '#01111d'));
     
     // Save to localStorage
     localStorage.setItem('theme', 'dark');

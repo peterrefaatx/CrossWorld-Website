@@ -190,6 +190,8 @@ body {
     color-scheme: light;
   }
 
+  html.dark,
+  :root.dark,
   .admin-scope.dark,
   .admin-scope .dark {
     color-scheme: dark;
