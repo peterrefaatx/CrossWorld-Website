@@ -34,9 +34,9 @@ router.post('/', async (req, res) => {
   }
 });
 
-// Send targeted email campaign to segmented inquiry contacts (admin only)
+// Send targeted email campaign or direct message (admin only)
 router.post('/send-campaign', authenticateToken, async (req, res) => {
-  const { recipients, subject, message, serviceLabel, isTest, testEmail } = req.body;
+  const { recipients, subject, message, serviceLabel, isTest, testEmail, isDirect, showCtaButton } = req.body;
 
   try {
     const result = await sendCampaignEmail({
@@ -46,6 +46,8 @@ router.post('/send-campaign', authenticateToken, async (req, res) => {
       serviceLabel,
       isTest: !!isTest,
       testEmail,
+      isDirect: !!isDirect,
+      showCtaButton: showCtaButton !== undefined ? !!showCtaButton : true,
     });
 
     res.json({

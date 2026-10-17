@@ -73,6 +73,7 @@ export default function EmailCampaigns() {
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
   const [selectedTemplateKey, setSelectedTemplateKey] = useState("custom");
+  const [showCtaButton, setShowCtaButton] = useState(true);
 
   // Delivery Execution State
   const [testEmail, setTestEmail] = useState("info.crossworldspain@gmail.com");
@@ -277,6 +278,8 @@ export default function EmailCampaigns() {
         serviceLabel: activeLabel,
         isTest: true,
         testEmail: testEmail.trim(),
+        isDirect: audienceMode === "direct",
+        showCtaButton,
       });
 
       setTestEmailSent(true);
@@ -335,6 +338,8 @@ export default function EmailCampaigns() {
         message: message.trim(),
         serviceLabel: activeLabel,
         isTest: false,
+        isDirect: audienceMode === "direct",
+        showCtaButton,
       });
 
       setDeliveryReport({
@@ -840,18 +845,97 @@ export default function EmailCampaigns() {
                   Verified SMTP
                 </span>
               </div>
+
+              {/* Consultation Button Option */}
+              <div className="flex items-center justify-between text-xs text-zinc-600 dark:text-zinc-400 px-1 pt-1">
+                <label className="inline-flex items-center gap-2 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={showCtaButton}
+                    onChange={(e) => setShowCtaButton(e.target.checked)}
+                    className="rounded border-zinc-300 dark:border-zinc-700 text-zinc-900 focus:ring-zinc-400 w-3.5 h-3.5 cursor-pointer"
+                  />
+                  <span>Include "Schedule a Consultation" Button in Email</span>
+                </label>
+                <span className="text-[11px] text-zinc-400 hidden sm:inline">
+                  Direct Recipient Delivery
+                </span>
+              </div>
+
+              {/* ── Primary Action Dispatch Bar Directly Under Message Body ── */}
+              <div className="pt-2 border-t border-zinc-200/80 dark:border-zinc-800 space-y-3">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                  <AdminButton
+                    variant="primary"
+                    size="md"
+                    icon={Send}
+                    loading={isSendingCampaign}
+                    disabled={finalRecipients.length === 0 || !subject.trim() || !message.trim()}
+                    onClick={handleLaunchCampaign}
+                    className="flex-1 justify-center text-sm py-2.5 font-semibold shadow-sm"
+                  >
+                    {audienceMode === "direct" && finalRecipients.length === 1
+                      ? `Send Direct Email to ${finalRecipients[0]}`
+                      : audienceMode === "direct"
+                      ? `Send Direct Email (${finalRecipients.length} Recipients)`
+                      : `Launch Email Campaign (${finalRecipients.length} Recipients)`}
+                  </AdminButton>
+
+                  <AdminButton
+                    variant="outline"
+                    size="md"
+                    icon={ExternalLink}
+                    onClick={handleOpenMailClient}
+                    disabled={finalRecipients.length === 0}
+                    className="justify-center text-xs"
+                    title="Open in your default desktop mail application (BCC)"
+                  >
+                    Open Mail App
+                  </AdminButton>
+                </div>
+
+                {/* Recipient summary indicator */}
+                <div className="flex items-center justify-between text-[11px] text-zinc-400 px-1">
+                  <span>
+                    Direct recipient delivery • Each recipient receives a private copy addressed directly to them.
+                  </span>
+                  {finalRecipients.length > 0 && (
+                    <span className="font-mono text-emerald-600 dark:text-emerald-400 font-medium">
+                      {finalRecipients.length} queued
+                    </span>
+                  )}
+                </div>
+
+                {/* Delivery Report Feedback (if recently sent) */}
+                {deliveryReport && (
+                  <div className="p-3 rounded-xl border border-emerald-500/30 bg-emerald-50/70 dark:bg-emerald-950/20 text-emerald-800 dark:text-emerald-300 text-xs flex items-center justify-between gap-3 animate-in fade-in">
+                    <div className="flex items-center gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                      <span>
+                        Successfully delivered to <strong>{deliveryReport.count} recipient(s)</strong> directly from info@crossworldspain.com!
+                      </span>
+                    </div>
+                    <button
+                      onClick={() => setDeliveryReport(null)}
+                      className="text-[11px] underline opacity-80 hover:opacity-100 cursor-pointer"
+                    >
+                      Dismiss
+                    </button>
+                  </div>
+                )}
+              </div>
             </AdminCardContent>
           </AdminCard>
         </div>
 
-        {/* Right Column (5 cols): Live Preview & Delivery Action Center */}
+        {/* Right Column (5 cols): Live Preview & Test Center */}
         <div className="lg:col-span-5 space-y-6">
-          {/* ── CARD 3: LIVE RESPONSIVE EMAIL PREVIEW ── */}
+          {/* ── CARD 3: LIVE RESPONSIVE EMAIL PREVIEW (100% UNIFIED WITH ACTUAL EMAIL) ── */}
           <AdminCard>
             <AdminCardHeader
               icon={Eye}
               title="Live Email Preview"
-              description="Real-time rendering exactly as clients receive it in Gmail & Outlook"
+              description="Pixel-perfect rendering synchronized with actual Gmail & Outlook delivery"
               action={
                 <div className="flex items-center p-0.5 rounded-lg bg-zinc-100 dark:bg-[#18181d] border border-zinc-200 dark:border-zinc-800">
                   <button
@@ -882,78 +966,104 @@ export default function EmailCampaigns() {
               }
             />
 
-            {/* Email Canvas Stage */}
-            <div className="p-4 bg-zinc-100 dark:bg-[#151518] flex justify-center items-start overflow-hidden">
+            {/* Email Canvas Stage (Simulates Email Client Inbox) */}
+            <div className="p-4 sm:p-5 bg-[#f8fafc] dark:bg-[#121215] flex justify-center items-start overflow-hidden">
               <div
-                className={`w-full transition-all duration-200 rounded-xl overflow-hidden shadow-md border border-zinc-200 dark:border-zinc-800 bg-white ${
+                className={`w-full transition-all duration-200 rounded-xl overflow-hidden shadow-sm border border-[#e2e8f0] bg-white text-left font-sans ${
                   previewDevice === "mobile" ? "max-w-[340px]" : "max-w-full"
                 }`}
               >
-                {/* Official Email Header */}
-                <div className="p-4 sm:p-5 border-b border-zinc-100 bg-[#FAFAFB]">
-                  <div className="flex items-center justify-between mb-3">
-                    <img
-                      src="/images/logofooter.svg"
-                      alt="CrossWorld"
-                      className="h-6 w-auto object-contain"
-                    />
-                    <span className="text-[10px] font-mono uppercase tracking-wider font-semibold text-zinc-400 px-2 py-0.5 rounded bg-zinc-100 border border-zinc-200/70">
-                      Official
-                    </span>
-                  </div>
+                {/* 1. Top Accent Line (Navy #032C48 & Orange #F15F22) */}
+                <div className="h-[3px] bg-[#032C48] border-b-2 border-[#F15F22]" />
 
-                  <h3 className="text-xs sm:text-sm font-bold text-zinc-900 leading-snug break-words">
-                    {subject || "(Subject Line Preview)"}
-                  </h3>
-                  <div className="text-[11px] text-zinc-500 mt-1 flex items-center gap-1.5 flex-wrap">
-                    <span>From: <strong>info@crossworldspain.com</strong></span>
-                    <span>•</span>
-                    <span>To: <strong>{finalRecipients.length} Recipient(s)</strong></span>
+                {/* 2. Official Brand Header */}
+                <div className="px-6 py-5 bg-white border-b border-[#f1f5f9] flex items-center justify-between">
+                  <img
+                    src="https://www.crossworldspain.com/images/email-official-logo.png"
+                    alt="CrossWorld"
+                    className="h-7 w-auto object-contain"
+                  />
+                  <div className="text-[10px] font-mono text-zinc-400 hidden sm:block">
+                    info@crossworldspain.com
                   </div>
                 </div>
 
-                {/* Email Body Content */}
-                <div className="p-4 sm:p-5 text-xs sm:text-[13px] text-slate-700 leading-relaxed space-y-3 min-h-[220px] max-h-[380px] overflow-y-auto">
-                  {message.trim() ? (
-                    message
-                      .split(/\n\s*\n/)
-                      .map((para, idx) => (
-                        <p key={idx} className="whitespace-pre-line leading-relaxed">
-                          {para}
-                        </p>
-                      ))
-                  ) : (
-                    <div className="py-12 text-center text-zinc-400 italic">
-                      Your message text will render here automatically with formatted paragraphs.
+                {/* 3. Content Area */}
+                <div className="px-6 py-6 sm:py-7 space-y-4">
+                  {/* Subject Heading */}
+                  <h1 className="text-lg sm:text-[20px] font-bold text-[#032C48] leading-[1.35] tracking-[-0.3px] m-0 break-words">
+                    {subject.trim() || "(Subject Line Preview)"}
+                  </h1>
+
+                  {/* Body Paragraphs */}
+                  <div className="text-[14px] sm:text-[15px] text-[#334155] leading-[1.65] space-y-3.5 max-h-[360px] overflow-y-auto pr-1">
+                    {message.trim() ? (
+                      message
+                        .split(/\n\s*\n/)
+                        .map((para, idx) => (
+                          <p key={idx} className="m-0 whitespace-pre-line leading-relaxed">
+                            {para}
+                          </p>
+                        ))
+                    ) : (
+                      <p className="text-zinc-400 italic m-0">
+                        Type your message in the compose box to preview the exact formatted paragraphs...
+                      </p>
+                    )}
+                  </div>
+
+                  {/* CTA Consultation Button */}
+                  {showCtaButton && (
+                    <div className="pt-2 pb-1">
+                      <div className="inline-block bg-[#F15F22] text-white text-xs sm:text-[13px] font-semibold px-5 py-2.5 rounded-lg shadow-sm">
+                        Schedule a Consultation / التواصل معنا
+                      </div>
                     </div>
                   )}
                 </div>
 
-                {/* Email Footer */}
-                <div className="p-4 border-t border-zinc-100 bg-[#FAFAFB] text-[10px] text-zinc-400 text-center space-y-1">
-                  <p className="font-semibold text-zinc-600">CrossWorld Immigration Services</p>
-                  <p>Madrid & Barcelona, Spain • info@crossworldspain.com</p>
-                  <p className="text-[9px] text-zinc-400 pt-1">
-                    You received this official consultation message regarding Spanish residency regulations.
-                  </p>
+                {/* 4. Minimal Divider */}
+                <div className="px-6">
+                  <div className="border-t border-[#f1f5f9]" />
+                </div>
+
+                {/* 5. Official Footer */}
+                <div className="px-6 py-5 bg-[#fafafa] text-[11px] leading-[1.6] text-[#64748b] space-y-2">
+                  <div>
+                    <strong className="text-[#032C48] block text-xs font-bold tracking-[0.3px] mb-0.5">
+                      CrossWorld
+                    </strong>
+                    Official inquiries &amp; replies:{" "}
+                    <span className="text-[#F15F22] font-semibold">info@crossworldspain.com</span>
+                    {" "}&nbsp;|&nbsp;{" "}
+                    Website:{" "}
+                    <span className="text-[#032C48] font-medium">www.crossworldspain.com</span>
+                  </div>
+
+                  <div className="text-[10px] text-[#94a3b8] leading-[1.5] pt-1">
+                    {audienceMode === "direct"
+                      ? "This is an official communication dispatched from CrossWorld Spain Legal & Immigration Services."
+                      : `You are receiving this update because you inquired about ${
+                          SERVICE_CATEGORIES.find((c) => c.key === selectedService)?.shortLabel || "Spain Immigration Services"
+                        } on CrossWorld. To unsubscribe or update your email preferences, simply reply to this email with "Unsubscribe".`}
+                  </div>
                 </div>
               </div>
             </div>
           </AdminCard>
 
-          {/* ── CARD 4: DELIVERY & TEST CENTER ── */}
+          {/* ── CARD 4: SEND TEST PREVIEW ── */}
           <AdminCard>
             <AdminCardHeader
               icon={Sparkles}
-              title="3. Test & Launch Broadcast"
-              description="Verify deliverability before launching to your client list"
+              title="3. Test Deliverability"
+              description="Send an instant test preview to verify your inbox before launching"
             />
 
-            <AdminCardContent className="space-y-4">
-              {/* Test Email Section */}
+            <AdminCardContent className="space-y-3.5">
               <div className="p-3.5 rounded-xl bg-zinc-50 dark:bg-[#18181d] border border-zinc-200 dark:border-zinc-800 space-y-2.5">
                 <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300">
-                  Send Test Preview
+                  Recipient Test Email
                 </label>
                 <div className="flex gap-2">
                   <input
@@ -981,41 +1091,12 @@ export default function EmailCampaigns() {
                 )}
               </div>
 
-              {/* Primary Action Buttons */}
-              <div className="space-y-2 pt-1">
-                <AdminButton
-                  variant="primary"
-                  size="md"
-                  icon={Send}
-                  loading={isSendingCampaign}
-                  disabled={finalRecipients.length === 0 || !subject.trim() || !message.trim()}
-                  onClick={handleLaunchCampaign}
-                  className="w-full justify-center text-sm py-2.5 font-semibold"
-                >
-                  {audienceMode === "direct" && finalRecipients.length === 1
-                    ? "Send Direct Email Now"
-                    : `Launch Email Campaign (${finalRecipients.length} Recipients)`}
-                </AdminButton>
-
-                {/* Secondary: Open in Native Desktop Mail Client */}
-                <AdminButton
-                  variant="outline"
-                  size="sm"
-                  icon={ExternalLink}
-                  onClick={handleOpenMailClient}
-                  className="w-full justify-center text-xs"
-                >
-                  Open in Desktop Mail Client (BCC)
-                </AdminButton>
-              </div>
-
-              {/* Informational Notes */}
-              <div className="text-[11px] text-zinc-400 dark:text-zinc-500 space-y-1 text-center pt-1">
+              <div className="text-[11px] text-zinc-400 dark:text-zinc-500 space-y-1 text-center pt-0.5">
                 <p>
-                  • Emails are sent asynchronously with individual delivery to prevent exposure of recipient addresses.
+                  • Test email arrives with the exact same HTML template, header, and direct To: address.
                 </p>
                 <p>
-                  • Replies will be directed straight to <strong>info@crossworldspain.com</strong>.
+                  • Sender: <strong>info@crossworldspain.com</strong> with direct recipient delivery.
                 </p>
               </div>
             </AdminCardContent>

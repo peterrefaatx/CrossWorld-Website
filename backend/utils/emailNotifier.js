@@ -460,6 +460,8 @@ export const sendCampaignEmail = async ({
   serviceLabel = 'Immigration Services',
   isTest = false,
   testEmail = '',
+  isDirect = false,
+  showCtaButton = true,
 }) => {
   const cleanSubject = String(subject || '').trim();
   const cleanMessage = String(message || '').trim();
@@ -507,6 +509,22 @@ export const sendCampaignEmail = async ({
     .split(/\n\s*\n/)
     .map((paragraph) => `<p style="margin: 0 0 16px 0; font-size: 15px; line-height: 1.65; color: #334155;">${paragraph.replace(/\n/g, '<br/>')}</p>`)
     .join('');
+
+  const ctaButtonHtml = showCtaButton ? `
+              <!-- CTA Consultation Button (Orange Accent) -->
+              <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="margin: 28px 0 10px 0;">
+                <tr>
+                  <td align="left" style="border-radius: 8px; background-color: #F15F22;">
+                    <a href="https://crossworldspain.com/contact" target="_blank" style="display: inline-block; padding: 13px 26px; font-size: 14px; font-weight: 600; color: #ffffff; text-decoration: none; border-radius: 8px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+                      Schedule a Consultation / التواصل معنا
+                    </a>
+                  </td>
+                </tr>
+              </table>` : '';
+
+  const noticeHtml = isDirect
+    ? 'This is an official communication dispatched from CrossWorld Spain Legal &amp; Immigration Services.'
+    : `You are receiving this update because you inquired about <strong>${escapeHtml(serviceLabel)}</strong> on CrossWorld. To unsubscribe or update your email preferences, simply reply to this email with "Unsubscribe".`;
 
   const html = `
 <!DOCTYPE html>
@@ -571,17 +589,7 @@ export const sendCampaignEmail = async ({
               <div style="color: #334155; font-size: 15px;">
                 ${formattedHtmlContent}
               </div>
-
-              <!-- CTA Consultation Button (Orange Accent) -->
-              <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="margin: 30px 0 10px 0;">
-                <tr>
-                  <td align="left" style="border-radius: 8px; background-color: #F15F22;">
-                    <a href="https://crossworldspain.com/contact" target="_blank" style="display: inline-block; padding: 13px 26px; font-size: 14px; font-weight: 600; color: #ffffff; text-decoration: none; border-radius: 8px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
-                      Schedule a Consultation / التواصل معنا
-                    </a>
-                  </td>
-                </tr>
-              </table>
+${ctaButtonHtml}
             </td>
           </tr>
 
@@ -601,7 +609,7 @@ export const sendCampaignEmail = async ({
                     <strong style="color: #032C48; display: block; margin-bottom: 4px; font-size: 13px; font-weight: 700; letter-spacing: 0.3px;">CrossWorld</strong>
                     Official inquiries &amp; replies: <a href="mailto:info@crossworldspain.com" style="color: #F15F22; text-decoration: none; font-weight: 600;">info@crossworldspain.com</a> &nbsp;|&nbsp; Website: <a href="https://crossworldspain.com" target="_blank" style="color: #032C48; text-decoration: none; font-weight: 500;">www.crossworldspain.com</a>
                     <div style="margin-top: 14px; font-size: 11px; color: #94a3b8; line-height: 1.5;">
-                      You are receiving this update because you inquired about <strong>${escapeHtml(serviceLabel)}</strong> on CrossWorld. To unsubscribe or update your email preferences, simply reply to this email with "Unsubscribe".
+                      ${noticeHtml}
                     </div>
                   </td>
                 </tr>
@@ -624,12 +632,10 @@ Service: ${serviceLabel}
 
 ${cleanMessage}
 
----
-Schedule a Consultation: https://crossworldspain.com/contact
-CrossWorld
+${showCtaButton ? '---\nSchedule a Consultation: https://crossworldspain.com/contact\n' : ''}CrossWorld
 Email: info@crossworldspain.com
 Web: https://crossworldspain.com
-Reply with "Unsubscribe" to stop receiving these updates.
+${isDirect ? 'Official confidential message.' : 'Reply with "Unsubscribe" to stop receiving these updates.'}
   `.trim();
 
   const resendApiKey = process.env.RESEND_API_KEY;
@@ -639,8 +645,8 @@ Reply with "Unsubscribe" to stop receiving these updates.
     throw new Error('Neither Resend API key nor SMTP credentials are configured on the server');
   }
 
-  // If testing, send directly to test email
-  if (isTest) {
+  // Helper to send directly to a specific recipient address
+  const sendToRecipient = async (recipientEmail) => {
     if (resendApiKey) {
       const res = await fetch('https://api.resend.com/emails', {
         method: 'POST',
@@ -650,92 +656,69 @@ Reply with "Unsubscribe" to stop receiving these updates.
         },
         body: JSON.stringify({
           from: senderFrom,
-          to: [testEmail],
+          to: [recipientEmail],
           reply_to: replyToAddress,
           subject: effectiveSubject,
           html,
           text,
         }),
       });
-      if (res.ok) {
-        return { success: true, count: 1, isTest: true, sender: senderFrom };
+
+      if (!res.ok) {
+        const errorData = await res.json().catch(() => ({}));
+        throw new Error(errorData.message || `Resend error (${res.status})`);
       }
+      return true;
     }
 
     if (transporter) {
       await transporter.sendMail({
         from: senderFrom,
-        to: testEmail,
+        to: recipientEmail,
         replyTo: replyToAddress,
         subject: effectiveSubject,
         text,
         html,
         attachments,
       });
-      return { success: true, count: 1, isTest: true, sender: senderFrom };
+      return true;
     }
+  };
+
+  // If testing, send directly to test email
+  if (isTest) {
+    await sendToRecipient(testEmail.trim());
+    console.log(`✅ [Campaign:Test] Sent test preview to ${testEmail.trim()}`);
+    return { success: true, count: 1, isTest: true, sender: senderFrom };
   }
 
-  // Chunk recipients in batches of 40 (safe BCC batching)
-  const BATCH_SIZE = 40;
-  const batches = [];
-  for (let i = 0; i < targets.length; i += BATCH_SIZE) {
-    batches.push(targets.slice(i, i + BATCH_SIZE));
-  }
-
+  // Real send: deliver individually to each recipient
+  // This guarantees:
+  // 1. Recipient sees "To: their_email" in their mail client (identical to test email!)
+  // 2. info@crossworldspain.com NEVER receives a "Note to self"!
+  // 3. Complete recipient privacy (no recipient sees any other recipient)
+  // 4. Maximum deliverability with SPF/DKIM/DMARC
   let sentCount = 0;
-  let batchIndex = 0;
-
-  for (const batch of batches) {
-    batchIndex++;
-    if (resendApiKey) {
-      try {
-        const res = await fetch('https://api.resend.com/emails', {
-          method: 'POST',
-          headers: {
-            'Authorization': `Bearer ${resendApiKey}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            from: senderFrom,
-            to: ['CrossWorld Updates <info@crossworldspain.com>'],
-            bcc: batch,
-            reply_to: replyToAddress,
-            subject: cleanSubject,
-            html,
-            text,
-          }),
-        });
-        if (res.ok) {
-          sentCount += batch.length;
-          console.log(`✅ [Campaign:Resend] Batch ${batchIndex}/${batches.length} (${batch.length} recipients) delivered`);
-          continue;
-        }
-      } catch (err) {
-        console.warn(`⚠️ [Campaign:Resend] Batch ${batchIndex} failed via Resend, falling back to SMTP:`, err.message);
+  for (const target of targets) {
+    try {
+      await sendToRecipient(target);
+      sentCount++;
+      console.log(`✅ [Campaign:Deliver] Sent to ${target} (${sentCount}/${targets.length})`);
+    } catch (err) {
+      console.error(`❌ [Campaign:Deliver] Failed to send to ${target}:`, err.message);
+      if (targets.length === 1) {
+        throw err;
       }
     }
+  }
 
-    if (transporter) {
-      await transporter.sendMail({
-        from: senderFrom,
-        to: 'CrossWorld <info@crossworldspain.com>',
-        bcc: batch,
-        replyTo: replyToAddress,
-        subject: cleanSubject,
-        text,
-        html,
-        attachments,
-      });
-      sentCount += batch.length;
-      console.log(`✅ [Campaign:SMTP] Batch ${batchIndex}/${batches.length} (${batch.length} recipients) sent from ${senderFrom}`);
-    }
+  if (sentCount === 0 && targets.length > 0) {
+    throw new Error('Failed to deliver email to recipients. Check SMTP/Resend credentials.');
   }
 
   return {
     success: true,
     count: sentCount,
-    totalBatches: batches.length,
     sender: senderFrom,
     replyTo: replyToAddress,
   };
