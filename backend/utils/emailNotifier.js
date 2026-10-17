@@ -501,9 +501,9 @@ export const sendCampaignEmail = async ({
   const replyToAddress = process.env.SMTP_REPLY_TO || 'info@crossworldspain.com';
   const effectiveSubject = cleanSubject;
 
-  // Resolve official email logo asset (light mode: Navy text + Orange compass)
-  // Use public absolute HTTPS URL so logo renders reliably across all email clients (Gmail, Apple Mail, Outlook, Resend)
+  // Resolve official email logo and WhatsApp icon assets
   const logoSrc = 'https://www.crossworldspain.com/images/email-official-logo.png';
+  const whatsappIconSrc = 'https://www.crossworldspain.com/images/whatsapp-white.png';
   const attachments = [];
 
   // Format message into HTML paragraphs
@@ -518,27 +518,32 @@ export const sendCampaignEmail = async ({
   let ctaButtonHtml = '';
   if (showCtaButton || showWhatsappButton) {
     ctaButtonHtml = `
-              <!-- CTA Action Buttons Container -->
-              <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="margin: 28px 0 10px 0;">
+              <!-- CTA Action Buttons Container (Stacked Vertically) -->
+              <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="margin: 26px 0 10px 0;">
+                ${showCtaButton ? `
                 <tr>
-                  ${showCtaButton ? `
                   <td align="left" style="border-radius: 8px; background-color: #F15F22; padding: 0;">
-                    <a href="https://crossworldspain.com/contact" target="_blank" style="display: inline-block; padding: 12px 22px; font-size: 13px; font-weight: 600; color: #ffffff; text-decoration: none; border-radius: 8px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; text-align: center;">
+                    <a href="https://crossworldspain.com/contact" target="_blank" style="display: inline-block; padding: 12px 24px; font-size: 13.5px; font-weight: 600; color: #ffffff; text-decoration: none; border-radius: 8px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; text-align: center; letter-spacing: 0.2px;">
                       Schedule a Consultation / التواصل معنا
                     </a>
                   </td>
-                  ` : ''}
-                  ${showCtaButton && showWhatsappButton ? `
-                  <td width="12" style="width: 12px; font-size: 1px; line-height: 1px;">&nbsp;</td>
-                  ` : ''}
-                  ${showWhatsappButton ? `
+                </tr>
+                ` : ''}
+                ${showCtaButton && showWhatsappButton ? `
+                <tr>
+                  <td height="10" style="height: 10px; font-size: 1px; line-height: 1px;">&nbsp;</td>
+                </tr>
+                ` : ''}
+                ${showWhatsappButton ? `
+                <tr>
                   <td align="left" style="border-radius: 8px; background-color: #25D366; padding: 0;">
-                    <a href="${whatsappLink}" target="_blank" style="display: inline-block; padding: 12px 22px; font-size: 13px; font-weight: 600; color: #ffffff; text-decoration: none; border-radius: 8px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; text-align: center;">
-                      💬 Chat on WhatsApp / تواصل عبر واتساب
+                    <a href="${whatsappLink}" target="_blank" style="display: inline-block; padding: 12px 24px; font-size: 13.5px; font-weight: 600; color: #ffffff; text-decoration: none; border-radius: 8px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; text-align: center; letter-spacing: 0.2px;">
+                      <img src="${whatsappIconSrc}" width="16" height="16" alt="WhatsApp" style="vertical-align: -2.5px; margin-right: 8px; display: inline-block; border: 0;" />
+                      Chat on WhatsApp / تواصل عبر واتساب
                     </a>
                   </td>
-                  ` : ''}
                 </tr>
+                ` : ''}
               </table>`;
   }
 
