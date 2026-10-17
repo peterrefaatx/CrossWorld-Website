@@ -120,6 +120,18 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.crossworldspain.com/ar/arraigo-segunda-oportunidad" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.crossworldspain.com/en/arraigo-segunda-oportunidad" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.crossworldspain.com/ar/arraigo-segunda-oportunidad" />
+  <!-- Schengen Visa Egypt -->
+  <url>
+    <loc>https://www.crossworldspain.com/ar/schengen-visa-egypt</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.crossworldspain.com/ar/schengen-visa-egypt" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.crossworldspain.com/en/schengen-visa-egypt" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.crossworldspain.com/ar/schengen-visa-egypt" />
+  </url>
+  <url>
+    <loc>https://www.crossworldspain.com/en/schengen-visa-egypt</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.crossworldspain.com/ar/schengen-visa-egypt" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.crossworldspain.com/en/schengen-visa-egypt" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.crossworldspain.com/ar/schengen-visa-egypt" />
   </url>
 
   <!-- Articles (News & Updates) -->
@@ -637,6 +649,32 @@
   <url>
     <loc>https://www.crossworldspain.com/en/article/spain-citizenship-by-birth-rights-newborn-one-year-residency</loc>
     <lastmod>2026-10-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  <!-- Article 33: Remote Work Residence 3 Years (Autónomo Success Story) -->
+  <url>
+    <loc>https://www.crossworldspain.com/ar/article/caso-real-aprobacion-nomada-digital-egipto-autonomo-3-anos</loc>
+    <lastmod>2026-09-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.crossworldspain.com/en/article/real-case-approval-spain-digital-nomad-egypt-freelancer</loc>
+    <lastmod>2026-09-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Article 34: Spanish Citizenship for Child Born in Spain (Success Story) -->
+  <url>
+    <loc>https://www.crossworldspain.com/ar/article/aprobacion-residencia-menor-nacido-espana-nacionalidad-un-ano</loc>
+    <lastmod>2026-06-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.crossworldspain.com/en/article/approval-residency-child-born-spain-spanish-citizenship-one-year</loc>
+    <lastmod>2026-06-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
