@@ -751,31 +751,47 @@ export default function EmailCampaigns() {
           {/* ── CARD 2: COMPOSE STUDIO & TEMPLATES ── */}
           <AdminCard>
             <AdminCardHeader
-              icon={Send}
+              icon={ShieldCheck}
               title="2. Compose Message"
-              description="Draft your email content or select from pre-approved residency templates"
-              action={
-                <div className="flex items-center gap-2">
-                  <span className="text-xs text-zinc-400 hidden sm:inline">Templates:</span>
-                  <div className="w-44">
-                    <AdminDropdown
-                      options={[
-                        { value: "custom", label: "Custom Message (Blank)" },
-                        { value: "digital-nomad", label: "Digital Nomad Visa Updates" },
-                        { value: "non-lucrativa", label: "Non-Lucrative Residency" },
-                        { value: "study", label: "Student Visa Guidelines" },
-                        { value: "formacion-profesional", label: "Vocational Training FP" },
-                        { value: "arraigo", label: "Arraigo Regularization" },
-                        { value: "general", label: "General Legal Consultation" },
-                      ]}
-                      value={selectedTemplateKey}
-                      onChange={handleSelectTemplate}
-                      size="xs"
-                    />
-                  </div>
-                </div>
+              description={
+                <span className="flex items-center gap-1.5 flex-wrap">
+                  <span>Authenticated Sender:</span>
+                  <strong className="font-mono text-zinc-900 dark:text-zinc-100">
+                    info@crossworldspain.com
+                  </strong>
+                  <span className="text-[9px] uppercase font-mono font-bold tracking-wider text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 px-1.5 py-0.2 rounded">
+                    Verified SMTP
+                  </span>
+                </span>
               }
             />
+
+            {/* Small section under header for Templates */}
+            <AdminCardSubStrip className="flex items-center justify-between gap-3 flex-wrap">
+              <div className="flex items-center gap-2 text-zinc-600 dark:text-zinc-400">
+                <Sparkles className="w-3.5 h-3.5 text-[#F15F22] shrink-0" />
+                <span className="font-medium text-zinc-800 dark:text-zinc-200">Templates:</span>
+                <span className="text-zinc-400 dark:text-zinc-500 hidden sm:inline">
+                  Select a pre-approved legal draft
+                </span>
+              </div>
+              <div className="w-56 max-w-full">
+                <AdminDropdown
+                  options={[
+                    { value: "custom", label: "Custom Message (Blank)" },
+                    { value: "digital-nomad", label: "Digital Nomad Visa Updates" },
+                    { value: "non-lucrativa", label: "Non-Lucrative Residency" },
+                    { value: "study", label: "Student Visa Guidelines" },
+                    { value: "formacion-profesional", label: "Vocational Training FP" },
+                    { value: "arraigo", label: "Arraigo Regularization" },
+                    { value: "general", label: "General Legal Consultation" },
+                  ]}
+                  value={selectedTemplateKey}
+                  onChange={handleSelectTemplate}
+                  size="xs"
+                />
+              </div>
+            </AdminCardSubStrip>
 
             <AdminCardContent className="space-y-4">
               {/* Subject Line */}
@@ -811,21 +827,6 @@ export default function EmailCampaigns() {
                 />
               </div>
 
-              {/* Verified Sender Footer */}
-              <div className="p-3 rounded-xl bg-zinc-50 dark:bg-[#18181d] border border-zinc-200 dark:border-zinc-800 flex items-center justify-between text-xs">
-                <div className="flex items-center gap-2 text-zinc-600 dark:text-zinc-400">
-                  <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
-                  <span>
-                    Authenticated Sender:{" "}
-                    <strong className="text-zinc-900 dark:text-zinc-100 font-mono">
-                      info@crossworldspain.com
-                    </strong>
-                  </span>
-                </div>
-                <span className="text-[10px] uppercase font-mono font-bold tracking-wider text-emerald-600 dark:text-emerald-400">
-                  Verified SMTP
-                </span>
-              </div>
 
               {/* ── Interactive Email Buttons (Call to Actions) ── */}
               <div className="space-y-2.5 pt-1">
@@ -894,11 +895,7 @@ export default function EmailCampaigns() {
                     onClick={handleLaunchCampaign}
                     className="flex-1 justify-center text-sm py-2.5 font-semibold shadow-sm"
                   >
-                    {audienceMode === "direct" && finalRecipients.length === 1
-                      ? `Send Direct Email to ${finalRecipients[0]}`
-                      : audienceMode === "direct"
-                      ? `Send Direct Email (${finalRecipients.length} Recipients)`
-                      : `Launch Email Campaign (${finalRecipients.length} Recipients)`}
+                    Send
                   </AdminButton>
 
                   <AdminButton
