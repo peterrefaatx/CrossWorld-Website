@@ -246,6 +246,16 @@ body {
 }
 
 @layer utilities {
+  /* Prevent iOS Safari from automatically zooming into inputs on mobile (< 16px triggers iOS auto-zoom) */
+  @media screen and (max-width: 768px) {
+    .admin-scope input,
+    .admin-scope textarea,
+    .admin-scope select,
+    .admin-scope [contenteditable="true"] {
+      font-size: 16px !important;
+    }
+  }
+
   .admin-scope input,
   .admin-scope textarea,
   .admin-scope select {
