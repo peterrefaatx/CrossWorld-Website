@@ -501,9 +501,8 @@ export const sendCampaignEmail = async ({
   const replyToAddress = process.env.SMTP_REPLY_TO || 'info@crossworldspain.com';
   const effectiveSubject = cleanSubject;
 
-  // Resolve official email logo and WhatsApp icon assets
+  // Resolve official email logo asset
   const logoSrc = 'https://www.crossworldspain.com/images/email-official-logo.png';
-  const whatsappIconSrc = 'https://www.crossworldspain.com/images/whatsapp-white.png';
   const attachments = [];
 
   // Format message into HTML paragraphs
@@ -538,7 +537,6 @@ export const sendCampaignEmail = async ({
                 <tr>
                   <td align="left" style="border-radius: 8px; background-color: #25D366; padding: 0;">
                     <a href="${whatsappLink}" target="_blank" style="display: inline-block; padding: 12px 24px; font-size: 13.5px; font-weight: 600; color: #ffffff; text-decoration: none; border-radius: 8px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; text-align: center; letter-spacing: 0.2px;">
-                      <img src="${whatsappIconSrc}" width="16" height="16" alt="WhatsApp" style="vertical-align: -2.5px; margin-right: 8px; display: inline-block; border: 0;" />
                       Chat on WhatsApp / تواصل عبر واتساب
                     </a>
                   </td>
