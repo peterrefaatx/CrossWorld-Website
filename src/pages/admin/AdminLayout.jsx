@@ -171,7 +171,7 @@ function AdminLayoutContent() {
       <div className="min-h-screen flex flex-col transition-all duration-200 ease-out lg:ml-14">
         {/* Topbar */}
         <AdminTopbar
-          onOpenMobile={() => setMobileOpen(true)}
+          onOpenMobile={() => setMobileOpen((prev) => !prev)}
           onToggleSidebar={() => {
             if (window.innerWidth < 1024) {
               setMobileOpen((prev) => !prev);

@@ -238,7 +238,7 @@ export function AdminSidebar({
         } w-72 max-w-[85vw] lg:max-w-none ${
           mobileOpen
             ? `translate-x-0 ${th.flyoutShadow}`
-            : "-translate-x-full lg:translate-x-0"
+            : "-translate-x-full lg:translate-x-0 pointer-events-none lg:pointer-events-auto"
         }`}
       >
         {/* Sidebar Header */}

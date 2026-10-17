@@ -43,19 +43,19 @@ export function AdminTopbar({ onOpenMobile, onToggleSidebar, onOpenShortcuts, _u
     <header className={`sticky top-0 z-30 h-14 backdrop-blur-xs border-b px-3 sm:px-6 flex items-center justify-between gap-3 sm:gap-4 transition-colors ${tb.header}`}>
       {/* Left: Hamburger (mobile), Logo & Breadcrumbs */}
       <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-        {/* Mobile menu toggle drawer trigger */}
+        {/* Mobile menu toggle drawer trigger - High-responsiveness 44x44 touch target */}
         <button
           type="button"
           onClick={onOpenMobile}
-          className={`p-2 -ml-1 rounded-lg lg:hidden transition-colors cursor-pointer shrink-0 ${
+          className={`w-11 h-11 min-w-[44px] min-h-[44px] -ml-2 rounded-xl lg:hidden flex items-center justify-center transition-all cursor-pointer active:scale-95 touch-manipulation select-none shrink-0 ${
             isDark
-              ? "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800"
-              : "text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100"
+              ? "text-zinc-300 hover:text-white hover:bg-[#272730] active:bg-[#2f2f3a]"
+              : "text-zinc-700 hover:text-zinc-950 hover:bg-zinc-100 active:bg-zinc-200"
           }`}
           title="Open Menu"
           aria-label="Open mobile navigation menu"
         >
-          <Menu className="w-4 h-4" />
+          <Menu className="w-5 h-5 shrink-0" />
         </button>
 
         {/* Logo in header next to breadcrumbs at the left */}

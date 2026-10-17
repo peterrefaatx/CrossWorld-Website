@@ -3,6 +3,47 @@
 
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+
+  <!-- Instant Mobile & Safari Status Bar / Theme Color (evaluated before first paint) -->
+  <meta name="theme-color" id="theme-color-meta" content="#18181c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <script>
+    (function () {
+      try {
+        var pathname = window.location.pathname;
+        var isAdmin = pathname.indexOf('/islamworld') !== -1;
+        var savedAdminTheme = localStorage.getItem('cw_admin_theme');
+        var savedTheme = localStorage.getItem('theme');
+        var isDark = isAdmin ? (savedAdminTheme !== 'zinc') : (savedTheme !== 'light');
+
+        var root = document.documentElement;
+        var themeColor = isDark ? (isAdmin ? '#18181c' : '#01111d') : '#ffffff';
+        var bgColor = isDark ? (isAdmin ? '#151518' : '#01111d') : '#F9F9FA';
+
+        if (isDark) {
+          root.classList.add('dark');
+          root.style.colorScheme = 'dark';
+        } else {
+          root.classList.remove('dark');
+          root.style.colorScheme = 'light';
+        }
+        root.style.backgroundColor = bgColor;
+
+        var meta = document.getElementById('theme-color-meta');
+        if (meta) meta.content = themeColor;
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    html.dark, html.dark body {
+      background-color: #151518 !important;
+      color-scheme: dark !important;
+    }
+  </style>
 
   <!-- Google Consent Mode v2 (EEA compliance) - initialized before GTM -->
   <script>
@@ -95,8 +136,6 @@
   </script>
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=15" />
   <link rel="manifest" href="/site.webmanifest?v=15" />
-
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
 
   <!-- Primary Meta Tags -->
   <title>CrossWorld | الرئيسية</title>
@@ -303,13 +342,6 @@
       href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Open+Sans:wght@400;600;700&display=swap" />
   </noscript>
 
-  <!-- Mobile & Safari Status Bar & Theme Color -->
-  <meta name="theme-color" content="#18181c" />
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#18181c" />
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#18181c" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="msapplication-TileColor" content="#18181c" />
 
   <!-- TrustBox script -->
   <script type="text/javascript" src="//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" async></script>
