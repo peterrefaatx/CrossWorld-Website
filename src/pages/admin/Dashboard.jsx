@@ -77,19 +77,19 @@ export default function Dashboard() {
       systemValue: "text-zinc-900",
     },
     dark: {
-      tableHead: "border-b border-zinc-800 bg-zinc-900/90 text-zinc-400",
+      tableHead: "border-b border-zinc-800 bg-[#222228] text-zinc-400",
       tableDivide: "divide-zinc-800/80",
-      tableRow: "hover:bg-zinc-900/60",
+      tableRow: "hover:bg-[#202026]",
       clientName: "text-zinc-100",
       clientEmail: "text-zinc-400",
-      clientAvatar: "bg-zinc-800 text-zinc-200 border-zinc-700",
+      clientAvatar: "bg-[#272730] text-zinc-200 border-zinc-700",
       serviceText: "text-zinc-100",
-      timeText: "text-zinc-500",
+      timeText: "text-zinc-400",
       actionText: "text-zinc-400 hover:text-zinc-100 group-hover:text-zinc-100",
-      shortcutCard: "hover:bg-zinc-900/70 hover:border-zinc-800 border-transparent",
-      shortcutIconBox: "bg-zinc-800/90 text-zinc-300 group-hover:text-zinc-100",
+      shortcutCard: "hover:bg-[#202026] hover:border-zinc-800 border-transparent",
+      shortcutIconBox: "bg-[#272730] text-zinc-300 group-hover:text-zinc-100",
       shortcutTitle: "text-zinc-100",
-      shortcutSub: "text-zinc-500",
+      shortcutSub: "text-zinc-400",
       systemBorder: "border-zinc-800",
       systemLabel: "text-zinc-400",
       systemValue: "text-zinc-100",
@@ -302,7 +302,7 @@ export default function Dashboard() {
             <AdminCardSubStrip>
               <div className="flex items-center gap-2">
                 <span className="font-semibold text-zinc-900 dark:text-zinc-100">Recent Inquiries Stream</span>
-                <span className="text-[11px] px-2 py-0.2 rounded font-mono font-medium border bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border-zinc-200/60 dark:border-zinc-700/60">
+                <span className="text-[11px] px-2 py-0.2 rounded font-mono font-medium border bg-zinc-100 dark:bg-[#272730] text-zinc-700 dark:text-zinc-300 border-zinc-200/60 dark:border-zinc-700/60">
                   {recentSubs.length} of {stats.submissions}
                 </span>
               </div>
@@ -314,79 +314,148 @@ export default function Dashboard() {
               </div>
             </AdminCardSubStrip>
 
-            <div className="overflow-x-auto -mx-4 sm:mx-0">
+            <div>
               {loading ? (
-                <AdminTableSkeleton rows={4} columns={4} />
+                <div className="p-4">
+                  <AdminTableSkeleton rows={4} columns={4} />
+                </div>
               ) : recentSubs.length > 0 ? (
-                <table className="w-full text-left border-collapse min-w-[520px]">
-                  <thead>
-                    <tr className={`text-[11px] font-semibold uppercase tracking-wider ${th.tableHead}`}>
-                      <th className="py-2.5 px-5">Client</th>
-                      <th className="py-2.5 px-4 hidden sm:table-cell">Service</th>
-                      <th className="py-2.5 px-4 hidden md:table-cell">Received</th>
-                      <th className="py-2.5 px-4 text-left">Status</th>
-                      <th className="py-2.5 px-5 text-right">Action</th>
-                    </tr>
-                  </thead>
-                  <tbody className={`divide-y text-xs ${th.tableDivide}`}>
+                <>
+                  {/* ── Mobile View (< md): High-UX Responsive Card Rows (Zero Horizontal Scroll) ── */}
+                  <div className="md:hidden divide-y divide-zinc-100 dark:divide-zinc-800/80 text-xs">
                     {recentSubs.map((s) => (
-                      <tr
+                      <div
                         key={s.id}
-                        className={`transition-colors group ${th.tableRow}`}
+                        className="p-3.5 space-y-2.5 transition-colors hover:bg-zinc-50/70 dark:hover:bg-zinc-850/40"
                       >
-                        <td className="py-3 px-5">
-                          <div className="flex items-center gap-3">
-                            <div className={`w-8 h-8 rounded-full font-mono text-xs font-semibold flex items-center justify-center shrink-0 uppercase border shadow-[0_1px_2px_rgba(0,0,0,0.04)] ${th.clientAvatar}`}>
+                        {/* Top: Avatar + Client Name & Contact + Status */}
+                        <div className="flex items-start justify-between gap-2.5">
+                          <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                            <div className={`w-9 h-9 rounded-full font-mono text-xs font-semibold flex items-center justify-center shrink-0 uppercase border shadow-[0_1px_2px_rgba(0,0,0,0.04)] ${th.clientAvatar}`}>
                               {String(s.name || "C").slice(0, 1)}
                             </div>
-                            <div className="min-w-0">
-                              <div className={`font-semibold truncate ${th.clientName}`}>
+                            <div className="min-w-0 flex-1">
+                              <div className={`font-semibold truncate text-xs ${th.clientName}`}>
                                 {s.name || "Anonymous Client"}
                               </div>
-                              <div className={`text-[11px] truncate font-mono ${th.clientEmail}`}>
+                              <div className={`text-[11px] truncate font-mono ${th.clientEmail} mt-0.5`}>
                                 {s.email || s.phone || "No contact info"}
                               </div>
                             </div>
                           </div>
-                        </td>
 
-                        <td className={`py-3 px-4 hidden sm:table-cell ${th.serviceText}`}>
-                          <span className="truncate max-w-[180px] block font-medium">
+                          {/* Status Dropdown */}
+                          <div className="shrink-0">
+                            <AdminDropdown
+                              variant="pill"
+                              size="xs"
+                              options={SUBMISSION_STATUS_OPTIONS}
+                              value={s.status || "new"}
+                              onChange={(newVal) => updateStatus(s.id, newVal)}
+                              align="right"
+                            />
+                          </div>
+                        </div>
+
+                        {/* Middle: Service Title */}
+                        <div className="pl-11 pr-1 text-xs">
+                          <span className={`font-medium ${th.serviceText} truncate block`}>
                             {s.service || "General Inquiry"}
                           </span>
-                        </td>
+                        </div>
 
-                        <td className={`py-3 px-4 hidden md:table-cell tabular-nums font-mono ${th.timeText}`}>
-                          <span className="inline-flex items-center gap-1.5 text-[11px]">
+                        {/* Bottom: Date/Time + Open Link */}
+                        <div className="flex items-center justify-between pt-2 border-t border-dashed border-zinc-200/60 dark:border-zinc-800/80 pl-11 text-[11px]">
+                          <span className={`inline-flex items-center gap-1.5 tabular-nums font-mono ${th.timeText}`}>
                             <Clock className="w-3 h-3 opacity-60" />
                             {formatDateTime(s.created_at || s.created_date, i18n.language)}
                           </span>
-                        </td>
 
-                        <td className="py-3 px-4 text-left">
-                          <AdminDropdown
-                            variant="pill"
-                            size="xs"
-                            options={SUBMISSION_STATUS_OPTIONS}
-                            value={s.status || "new"}
-                            onChange={(newVal) => updateStatus(s.id, newVal)}
-                            align="left"
-                          />
-                        </td>
-
-                        <td className="py-3 px-5 text-right">
                           <Link
                             to="/islamworld/submissions"
-                            className={`inline-flex items-center text-xs font-medium transition-colors ${th.actionText}`}
+                            className={`inline-flex items-center gap-1 font-medium transition-colors ${th.actionText}`}
                           >
                             <span>Open</span>
                             <ChevronRight className="w-3.5 h-3.5 ml-0.5" />
                           </Link>
-                        </td>
-                      </tr>
+                        </div>
+                      </div>
                     ))}
-                  </tbody>
-                </table>
+                  </div>
+
+                  {/* ── Desktop View (>= md): Full Column Headers Table ── */}
+                  <div className="hidden md:block overflow-x-auto">
+                    <table className="w-full text-left border-collapse">
+                      <thead>
+                        <tr className={`text-[11px] font-semibold uppercase tracking-wider ${th.tableHead}`}>
+                          <th className="py-2.5 px-5">Client</th>
+                          <th className="py-2.5 px-4">Service</th>
+                          <th className="py-2.5 px-4">Received</th>
+                          <th className="py-2.5 px-4 text-left">Status</th>
+                          <th className="py-2.5 px-5 text-right">Action</th>
+                        </tr>
+                      </thead>
+                      <tbody className={`divide-y text-xs ${th.tableDivide}`}>
+                        {recentSubs.map((s) => (
+                          <tr
+                            key={s.id}
+                            className={`transition-colors group ${th.tableRow}`}
+                          >
+                            <td className="py-3 px-5">
+                              <div className="flex items-center gap-3">
+                                <div className={`w-8 h-8 rounded-full font-mono text-xs font-semibold flex items-center justify-center shrink-0 uppercase border shadow-[0_1px_2px_rgba(0,0,0,0.04)] ${th.clientAvatar}`}>
+                                  {String(s.name || "C").slice(0, 1)}
+                                </div>
+                                <div className="min-w-0">
+                                  <div className={`font-semibold truncate ${th.clientName}`}>
+                                    {s.name || "Anonymous Client"}
+                                  </div>
+                                  <div className={`text-[11px] truncate font-mono ${th.clientEmail}`}>
+                                    {s.email || s.phone || "No contact info"}
+                                  </div>
+                                </div>
+                              </div>
+                            </td>
+
+                            <td className={`py-3 px-4 ${th.serviceText}`}>
+                              <span className="truncate max-w-[180px] block font-medium">
+                                {s.service || "General Inquiry"}
+                              </span>
+                            </td>
+
+                            <td className={`py-3 px-4 tabular-nums font-mono ${th.timeText}`}>
+                              <span className="inline-flex items-center gap-1.5 text-[11px]">
+                                <Clock className="w-3 h-3 opacity-60" />
+                                {formatDateTime(s.created_at || s.created_date, i18n.language)}
+                              </span>
+                            </td>
+
+                            <td className="py-3 px-4 text-left">
+                              <AdminDropdown
+                                variant="pill"
+                                size="xs"
+                                options={SUBMISSION_STATUS_OPTIONS}
+                                value={s.status || "new"}
+                                onChange={(newVal) => updateStatus(s.id, newVal)}
+                                align="left"
+                              />
+                            </td>
+
+                            <td className="py-3 px-5 text-right">
+                              <Link
+                                to="/islamworld/submissions"
+                                className={`inline-flex items-center text-xs font-medium transition-colors ${th.actionText}`}
+                              >
+                                <span>Open</span>
+                                <ChevronRight className="w-3.5 h-3.5 ml-0.5" />
+                              </Link>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </>
               ) : (
                 <AdminEmptyState
                   icon={Mail}
