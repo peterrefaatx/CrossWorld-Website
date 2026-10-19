@@ -77,10 +77,10 @@ export default function Article() {
       try {
         setLoading(true);
 
-        // Strict SEO Check: Disable numeric IDs completely (e.g. /article/13)
+        // Strict SEO Check: Redirect legacy numeric IDs (e.g. /article/9, /article/13) to articles hub
         // Articles must only be accessed via their official SEO slug
         if (/^\d+$/.test(id?.trim())) {
-          setArticle(null);
+          navigate(`/${currentLang}/articles?tab=articles`, { replace: true });
           return;
         }
 
@@ -369,6 +369,11 @@ export default function Article() {
   if (!article) {
     return (
       <div dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-[#F8FAFB] flex items-center justify-center p-6 text-center">
+        <SEO
+          fallbackTitle={isRTL ? "المقال غير متوفر" : "Article Not Found"}
+          noindex={true}
+          noHreflang={true}
+        />
         <div className="max-w-md bg-white p-8 rounded-[5px] border border-[#032C48]/10 shadow-sm space-y-4">
           <FileText className="w-12 h-12 text-[#032C48]/40 mx-auto" />
           <h2 className="text-xl font-bold text-[#032C48]">

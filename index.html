@@ -284,9 +284,6 @@
     }
   </script>
 
-  <!-- Canonical URL (Self-referential, synchronized synchronously to current URL) -->
-  <link rel="canonical" href="https://www.crossworldspain.com/ar" />
-
   <!-- Alternate Languages (hreflang cluster) -->
   <link rel="alternate" hreflang="ar" href="https://www.crossworldspain.com/ar" />
   <link rel="alternate" hreflang="en" href="https://www.crossworldspain.com/en" />
@@ -303,7 +300,12 @@
         var subPath = activePath.replace(/^\/(?:ar|en)(?=\/|$)/, '') || '';
 
         var canonicalTag = document.querySelector('link[rel="canonical"]');
-        if (canonicalTag) canonicalTag.href = origin + activePath;
+        if (!canonicalTag) {
+          canonicalTag = document.createElement('link');
+          canonicalTag.setAttribute('rel', 'canonical');
+          document.head.appendChild(canonicalTag);
+        }
+        canonicalTag.href = origin + activePath;
 
         var arTag = document.querySelector('link[rel="alternate"][hreflang="ar"]');
         if (arTag) arTag.href = origin + '/ar' + subPath;
@@ -357,7 +359,19 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
 
-  <div id="root"></div>
+  <div id="root">
+    <div style="min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; font-family: 'Open Sans', system-ui, -apple-system, sans-serif; text-align: center; color: #032C48; background-color: #F8FAFB;">
+      <h1 style="font-size: 1.75rem; font-weight: 700; margin-bottom: 0.75rem; color: #032C48;">
+        CrossWorld Spain | Legal Immigration & Relocation Services
+      </h1>
+      <p style="max-width: 720px; font-size: 1rem; line-height: 1.6; color: #2D3748; margin-bottom: 1.25rem;">
+        Your trusted legal consultancy for living, working, and studying in Spain. Specializing in Digital Nomad Visas, Non-Lucrative Residency, Student Visas, Formación Profesional (FP), Arraigo Sociolaboral, Arraigo Socioformativo, and Spanish Nationality.
+      </p>
+      <div style="max-width: 720px; font-size: 0.95rem; line-height: 1.6; color: #4A5568;" dir="rtl">
+        خدمات قانونية معتمدة ومتكاملة لجميع أنواع الإقامات والتأشيرات في إسبانيا: فيزا وإقامة العمل عن بعد (ديجيتال نوماد)، الإقامة غير الربحية، الدراسة في الجامعات الإسبانية، التدريب المهني (FP)، تسوية الأوضاع بموجب قانون الأجانب (الأرايجو)، والجنسية الإسبانية.
+      </div>
+    </div>
+  </div>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 
