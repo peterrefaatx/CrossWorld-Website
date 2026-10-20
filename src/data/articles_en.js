@@ -2989,6 +2989,94 @@ Required documents include the child's literal Spanish birth certificate, valid 
 • [Royal Decree 557/2011 - Immigration Regulation (Article 193 on Children Born in Spain)](https://www.boe.es/buscar/act.php?id=BOE-A-2011-7703)  
 • [Ministry of Justice - Electronic Spanish Nationality by Residence Portal](https://sede.mjusticia.gob.es/es/tramites/nacionalidad-espanola)`
   },
+  40: {
+    description: "Another verified milestone from CrossWorld's proven track record: Official resolution from the Large Business Unit (UGE) in Madrid granting a 3-year Digital Nomad residence permit to a remote freelancer (Autónomo).",
+    title: "Official Approval Milestone: 3-Year Spain Digital Nomad Residency Granted to Remote Freelancer via UGE Madrid",
+    category: "Success Stories & Official Approvals",
+    slug: "official-concession-spain-digital-nomad-residency-autonomo",
+    content: `In another certified milestone added to CrossWorld's proven track record in Madrid, we are proud to share this official administrative resolution granting full Digital Nomad Residency (**CONCEDER la AUTORIZACIÓN**) for a full **3-year term** to one of our clients of Egyptian nationality, under independent contractor / freelancer status (**Autónomo**).
+
+Issued directly by the **Ministry of Inclusion, Social Security and Migration through the Large Business and Strategic Collectives Unit (UGE-CE)** in Madrid under Law 14/2013 and Startup Law 28/2022, this achievement demonstrates our team's precision and unmatched success rate in securing Spanish legal residency for global professionals.
+
+---
+
+## 1. Official Government Approval Resolution (UGE - Madrid)
+
+Below is the certified administrative resolution issued by the **General Directorate of Migration and the Large Business Unit (UGE-CE)** in Madrid, electronically signed by Director General Santiago Antonio Yerga Cobos:
+
+![Official Spanish Digital Nomad 3-Year Residence Grant for Freelancer issued by UGE Madrid](/images/articles/approval-digital-nomad-egypt-autonomo-uge.jpg)
+
+---
+
+## 2. Major Legal Milestones & Key Highlights
+
+**1. Direct 3-Year Residency Authorization (2026 – 2029):**
+By applying directly within Spain through the official UGE electronic portal, we secured an initial 3-year residence permit valid from **09/03/2026 through 08/03/2029**, providing long-term security far superior to the standard 1-year consular visa route.
+
+**2. Official Certification as Self-Employed / Freelancer (Autónomo):**
+The resolution explicitly records (*Empresa que desplaza: AUTONOMO*), confirming that remote freelancers contracting with international clients qualify smoothly without requiring traditional corporate employment contracts.
+
+**3. Immediate Legal Effectiveness (Plenos Efectos):**
+The resolution explicitly decrees:
+> *"produce plenos efectos frente a la administración y frente a terceros y su eficacia no se encuentra condicionada a la solicitud de la Tarjeta de Identidad de Extranjero"*
+This grants immediate legal rights for banking, leasing, Social Security registration, and daily life from day one, without waiting for the physical biometric card (TIE) to be manufactured.
+
+**4. Unrestricted Schengen Area Mobility:**
+The permit grants complete legal residence in Spain alongside visa-free travel across all 29 Schengen member states throughout its entire validity.
+
+**5. Direct Bridge to Permanent Residency & EU Citizenship:**
+All 3 continuous years count 100% toward the 5-year requirement for Spanish Permanent Residency and subsequent Spanish Nationality.
+
+---
+
+## 3. Step-by-Step Execution Roadmap
+
+| Phase | Legal Action Taken | Official Outcome |
+| :--- | :--- | :--- |
+| **1. File Audit & Curation** | Complete audit of freelance contracts, bank proof & sworn translations | Fully compliant dossier meeting financial solvency |
+| **2. Direct Digital Filing** | Direct official filing of the application | Official application registered with tracking number |
+| **3. Formal Concession Decree** | Comprehensive approval without requests or delays | 3-Year Residence Authorization Decree (CONCEDER) |
+| **4. Fingerprints & TIE Card** | National Police fingerprint appointment (Cita de Huellas) | Official Biometric Foreigner Identity Card (TIE) |
+
+---
+
+**Remote Worker or Freelancer Planning Your Relocation to Spain?**
+CrossWorld's Madrid legal team specializes in auditing freelance agreements and structuring bank dossiers to maximize approval speed and certainty. Explore our [Digital Nomad Services](/en/nomadas-digitales) or [Book an Expert Consultation Today](/en/contact?service=digital-nomad).
+
+---
+
+## Frequently Asked Questions (FAQ)
+
+Q: Can independent contractors and freelancers qualify for Spain's Digital Nomad residency without an employer?
+A: Yes. The official resolution explicitly certifies 'Empresa que desplaza: AUTONOMO' under Spanish Startup Law 28/2022, confirming that independent contractors and freelancers qualifying with remote client contracts obtain full residency.
+
+Q: What immediate legal rights does the official UGE resolution confer?
+A: Under Spanish law, the resolution produces full immediate legal effects before public administrations, banks, and Social Security without waiting for the physical TIE card, provided the applicant books their police fingerprint appointment within one month.
+
+Q: Why does in-country filing through UGE grant a 3-year permit instead of 1 year?
+A: Under Law 14/2013 and Startup Law 28/2022, direct digital filing within Spain before the UGE grants an immediate 3-year residence authorization, whereas foreign consular filings abroad only issue a 1-year visa.
+
+---
+
+## Official Certified Resources
+• [BOE - Law 28/2022 on the Promotion of the Startup Ecosystem (Digital Nomads)](https://www.boe.es/eli/es/l/2022/12/21/28)
+• [Ministry of Inclusion, Social Security and Migration - Large Business Unit (UGE-CE)](https://sede.administracionespublicas.gob.es/procedimientos/index/categoria/35)
+• [Law 14/2013 on Support for Entrepreneurs and their Internationalization](https://www.boe.es/buscar/act.php?id=BOE-A-2013-10074)`,
+    faqs: [
+      {
+        question: "Can independent contractors and freelancers qualify for Spain's Digital Nomad residency without an employer?",
+        answer: "Yes. The official resolution explicitly certifies 'Empresa que desplaza: AUTONOMO' under Spanish Startup Law 28/2022, confirming that independent contractors and freelancers qualifying with remote client contracts obtain full residency."
+      },
+      {
+        question: "What immediate legal rights does the official UGE resolution confer?",
+        answer: "Under Spanish law, the resolution produces full immediate legal effects before public administrations, banks, and Social Security without waiting for the physical TIE card, provided the applicant books their police fingerprint appointment within one month."
+      },
+      {
+        question: "Why does in-country filing through UGE grant a 3-year permit instead of 1 year?",
+        answer: "Under Law 14/2013 and Startup Law 28/2022, direct digital filing within Spain before the UGE grants an immediate 3-year residence authorization, whereas foreign consular filings abroad only issue a 1-year visa."
+      }
+    ]
+  },
 };
 
 export default articlesEn;

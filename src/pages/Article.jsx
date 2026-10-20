@@ -35,6 +35,7 @@ const HEX_ID_TO_SLUG = {
   "6a1b1b473b576e9395a31275": "lista-asociaciones-informe-vulnerabilidad-espana-2026",
   "digital-nomad-visa-egypt-approval-autonomo-2026": "caso-real-aprobacion-nomada-digital-egipto-autonomo-3-anos",
   "approval-residencia-menor-nacido-espana-2026": "aprobacion-residencia-menor-nacido-espana-nacionalidad-un-ano",
+  "concesion-nomada-digital-autonomo-madrid-2026": "concesion-oficial-residencia-nomada-digital-egipto-autonomo-madrid",
 };
 
 export default function Article() {

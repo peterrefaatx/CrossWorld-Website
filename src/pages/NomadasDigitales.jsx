@@ -191,6 +191,18 @@ function NomadasDigitales() {
         articleSlug: isRTL ? "caso-real-aprobacion-nomada-digital-egipto-autonomo-3-anos" : "real-case-approval-spain-digital-nomad-egypt-freelancer",
       },
       {
+        id: "nomad-autonomo-uge",
+        tag: isRTL ? "إقامة العمل عن بعد · UGE مدريد" : "Digital Nomad · UGE Madrid",
+        title: isRTL
+          ? "موافقة إقامة ٣ سنوات — مستقل عن بعد (Autónomo)"
+          : "3-Year Residence Grant — Remote Freelancer",
+        image: "/images/articles/approval-digital-nomad-egypt-autonomo-uge.jpg",
+        alt: isRTL ? "قرار منح رسمي لإقامة العمل عن بعد في إسبانيا لمدة 3 سنوات لمستقل" : "Official Spanish Digital Nomad 3-Year Residence Grant",
+        authority: "UGE-CE (Madrid)",
+        validity: isRTL ? "٣ سنوات مباشرة" : "Direct 3 Years",
+        articleSlug: isRTL ? "concesion-oficial-residencia-nomada-digital-egipto-autonomo-madrid" : "official-concession-spain-digital-nomad-residency-autonomo",
+      },
+      {
         id: "menor-espana",
         tag: isRTL ? "تسوية وضع عائلي · Extranjería" : "Family Regularization · Extranjería",
         title: isRTL
@@ -724,7 +736,7 @@ function NomadasDigitales() {
                 </div>
 
                 {/* Small Compact Cards Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
                   {clientProofs.map((proof) => (
                     <div
                       key={proof.id}
