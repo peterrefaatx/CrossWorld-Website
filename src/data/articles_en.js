@@ -2241,7 +2241,7 @@ A: Using your NIE number, passport, and UGE approval resolution, you can open ac
   },
   33: {
     description: "Another official milestone from CrossWorld's track record: Verified resolution from the Large Business Unit (UGE) in Madrid granting a 3-year Digital Nomad residence permit to a freelancer (Autónomo).",
-    title: "Official Approval Milestone: 3-Year Spain Digital Nomad Residency Granted for a Freelancer",
+    title: "Spain Digital Nomad 3-Year Residency Approved for Freelancer",
     category: "Success Stories & Official Approvals",
     slug: "real-case-approval-spain-digital-nomad-egypt-freelancer",
     content: `In another certified milestone added to CrossWorld's track record in Madrid, we are proud to share this official administrative resolution granting full Digital Nomad Residency (**AUTORIZACIÓN CONCEDIDA**) for a full **3-year term** to one of our clients of Egyptian nationality, under independent contractor / freelancer status (**Autónomo**).
@@ -2316,7 +2316,7 @@ A: In-country applications through UGE under Law 14/2013 grant an immediate 3-ye
   },
   34: {
     description: "Official approval milestone from CrossWorld's track record: Verified resolution granting legal residence to a child born in Spain, fast-tracking Spanish citizenship and an EU passport in just one year.",
-    title: "Official Approval Milestone: Residency Granted for a Child Born in Spain — Pathway to Citizenship in 1 Year",
+    title: "Residency Approved for Child Born in Spain: Citizenship in 1 Year",
     category: "Child Residency & Spanish Citizenship",
     slug: "approval-residency-child-born-spain-spanish-citizenship-one-year",
     content: `In another verified milestone added to CrossWorld's proven track record, we are proud to share this official administrative resolution granting full legal residence (**AUTORIZACIÓN CONCEDIDA**) to a child born on Spanish soil to a client family of Egyptian nationality.
@@ -2991,7 +2991,7 @@ Required documents include the child's literal Spanish birth certificate, valid 
   },
   40: {
     description: "Another verified milestone from CrossWorld's proven track record: Official resolution from the Large Business Unit (UGE) in Madrid granting a 3-year Digital Nomad residence permit to a remote freelancer (Autónomo).",
-    title: "Official Approval Milestone: 3-Year Spain Digital Nomad Residency Granted to Remote Freelancer via UGE Madrid",
+    title: "Spain Digital Nomad 3-Year Residency Approved via UGE Madrid",
     category: "Success Stories & Official Approvals",
     slug: "official-concession-spain-digital-nomad-residency-autonomo",
     content: `In another certified milestone added to CrossWorld's proven track record in Madrid, we are proud to share this official administrative resolution granting full Digital Nomad Residency (**CONCEDER la AUTORIZACIÓN**) for a full **3-year term** to one of our clients of Egyptian nationality, under independent contractor / freelancer status (**Autónomo**).
