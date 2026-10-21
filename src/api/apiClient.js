@@ -536,7 +536,6 @@ export const testimonials = {
   getPublished: async () => {
     if (isLocalhost) {
       try {
-        console.log('Fetching testimonials from local API...');
         const localData = await apiRequest('/testimonials');
         if (localData && localData.length > 0) {
           return localData;
@@ -551,7 +550,6 @@ export const testimonials = {
       if (data && data.length > 0) {
         return data;
       }
-      console.log('CDN testimonials JSON is empty, falling back to live API...');
       return await apiRequest('/testimonials');
     } catch (error) {
       console.warn('Failed to fetch testimonials from static JSON, falling back to live API:', error);
@@ -727,10 +725,6 @@ export const upload = {
             }),
 
           });
-
-          console.log('API response:', result);
-
-          console.log('URL from response:', result.url);
 
           resolve(result.url);
 

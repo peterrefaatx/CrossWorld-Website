@@ -12,6 +12,9 @@ export default defineConfig({
       'next/image': path.resolve(__dirname, './src/components/ui/NextImageShim.jsx'),
     },
   },
+  esbuild: {
+    drop: ['console', 'debugger'],
+  },
   build: {
     outDir: 'dist',
     assetsDir: 'assets',
@@ -41,6 +44,7 @@ export default defineConfig({
       compress: {
         drop_console: true,
         drop_debugger: true,
+        pure_funcs: ['console.log', 'console.info', 'console.debug', 'console.warn'],
       }
     },
     cssCodeSplit: true,
