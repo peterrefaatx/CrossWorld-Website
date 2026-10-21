@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
@@ -9,15 +9,10 @@ import {
   FileText,
   Send,
   Settings,
-  LogOut,
-  ChevronLeft,
   ChevronRight,
   ChevronDown,
   Globe,
-  Check,
-  Plus,
-  Shield,
-  X,
+  ExternalLink,
 } from "lucide-react";
 import { useAdminTheme } from "@/lib/AdminThemeContext";
 
@@ -94,22 +89,20 @@ export function AdminSidebar({
   const location = useLocation();
   const { t } = useTranslation();
   const { isDark } = useAdminTheme();
-  const sidebarRef = useRef(null);
-  const [propertyDropdownOpen, setPropertyDropdownOpen] = useState(false);
-  const [selectedProperty, setSelectedProperty] = useState("crossworldspain.com");
-  const propertyRef = useRef(null);
 
-  // Close property dropdown when clicking outside
-  useEffect(() => {
-    if (!propertyDropdownOpen) return;
-    const handlePointerDown = (e) => {
-      if (propertyRef.current && !propertyRef.current.contains(e.target)) {
-        setPropertyDropdownOpen(false);
-      }
-    };
-    document.addEventListener("pointerdown", handlePointerDown);
-    return () => document.removeEventListener("pointerdown", handlePointerDown);
-  }, [propertyDropdownOpen]);
+  // Collapsible section dropdowns (opened by default)
+  const [openSections, setOpenSections] = useState({
+    indexing: true,
+    operations: true,
+    system: true,
+  });
+
+  const toggleSection = (key) => {
+    setOpenSections((prev) => ({
+      ...prev,
+      [key]: !prev[key],
+    }));
+  };
 
   // Handle escape key on mobile drawer
   useEffect(() => {
@@ -155,31 +148,78 @@ export function AdminSidebar({
         to={item.path}
         onClick={handleNavClick}
         title={isCollapsedVisual ? item.label : undefined}
-        className={`group flex items-center gap-3.5 px-3 py-2 transition-all duration-150 select-none ${
-          isCollapsedVisual
-            ? "justify-center rounded-xl mx-1"
-            : "rounded-r-full mr-2 text-[13px]"
-        } ${
+        className={`group flex items-center h-10 px-1 mx-2 rounded-lg transition-colors select-none ${
           active
-            ? "bg-[#D3E3FD] dark:bg-[#004A77] text-[#041E49] dark:text-[#C2E7FF] font-semibold"
-            : "text-[#5F6368] dark:text-[#9AA0A6] font-medium hover:bg-[#E1E8F5] dark:hover:bg-[#202124] hover:text-[#202124] dark:hover:text-[#E8EAED]"
+            ? "bg-[#D3E3FD] dark:bg-[#004A77] text-[#202124] dark:text-[#C2E7FF] font-semibold"
+            : "text-[#5F6368] dark:text-[#9AA0A6] font-medium hover:bg-[#E1E8F5] dark:hover:bg-[#303134] hover:text-[#202124] dark:hover:text-[#E8EAED]"
         }`}
       >
-        <Icon
-          className={`w-[18px] h-[18px] shrink-0 transition-colors ${
-            active
-              ? "text-[#041E49] dark:text-[#C2E7FF]"
-              : "text-[#5F6368] dark:text-[#9AA0A6] group-hover:text-[#202124] dark:group-hover:text-[#E8EAED]"
-          }`}
-          strokeWidth={active ? 2.3 : 2}
-        />
+        <div className="w-10 h-10 flex items-center justify-center shrink-0">
+          <Icon
+            className={`w-[18px] h-[18px] shrink-0 transition-colors ${
+              active
+                ? "text-[#202124] dark:text-[#C2E7FF]"
+                : "text-[#5F6368] dark:text-[#9AA0A6] group-hover:text-[#202124] dark:group-hover:text-[#E8EAED]"
+            }`}
+            strokeWidth={active ? 2.3 : 2}
+          />
+        </div>
 
-        {isExpandedVisual && (
-          <span className={`truncate flex-1 font-gsc ${active ? "font-semibold" : "font-medium"}`}>
-            {item.label}
-          </span>
-        )}
+        <span
+          className={`text-[13px] font-gsc truncate whitespace-nowrap overflow-hidden transition-all duration-200 ease-out ${
+            active ? "font-semibold text-[#202124] dark:text-[#C2E7FF]" : "font-medium"
+          } ${
+            isCollapsedVisual
+              ? "max-w-0 opacity-0 pointer-events-none ml-0"
+              : "max-w-[170px] opacity-100 ml-1.5"
+          }`}
+        >
+          {item.label}
+        </span>
       </Link>
+    );
+  };
+
+  const renderSection = (key, title, items) => {
+    if (!items || items.length === 0) return null;
+    const isOpen = openSections[key] !== false;
+
+    return (
+      <div className="space-y-0.5">
+        <div
+          className={`overflow-hidden transition-all duration-200 ease-out ${
+            isCollapsedVisual
+              ? "max-h-0 opacity-0 py-0 pointer-events-none"
+              : "max-h-9 opacity-100"
+          }`}
+        >
+          <button
+            type="button"
+            onClick={() => toggleSection(key)}
+            className="w-full flex items-center justify-between px-3.5 pt-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED] transition-colors cursor-pointer select-none group font-gsc"
+            title={isOpen ? `Collapse ${title}` : `Expand ${title}`}
+          >
+            <span className="whitespace-nowrap truncate font-semibold">
+              {title}
+            </span>
+            <ChevronDown
+              className={`w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] group-hover:text-[#202124] dark:group-hover:text-[#E8EAED] transition-transform duration-200 shrink-0 ${
+                isOpen ? "rotate-0" : "-rotate-90"
+              }`}
+            />
+          </button>
+        </div>
+
+        <div
+          className={`overflow-hidden transition-all duration-200 ease-out space-y-0.5 ${
+            isOpen
+              ? "max-h-96 opacity-100"
+              : "max-h-0 opacity-0 pointer-events-none"
+          }`}
+        >
+          {items.map(renderNavItem)}
+        </div>
+      </div>
     );
   };
 
@@ -196,8 +236,7 @@ export function AdminSidebar({
 
       {/* ── Admin Left Sidebar (Starts strictly under header at top-16, matching layout background) ── */}
       <aside
-        ref={sidebarRef}
-        className={`fixed top-16 bottom-0 left-0 z-40 flex flex-col bg-[#F0F4F9] dark:bg-[#131314] border-0 shadow-none transition-all duration-200 ease-out select-none ${
+        className={`fixed top-16 bottom-0 left-0 z-40 flex flex-col bg-[#F0F4F9] dark:bg-[#202124] border-0 shadow-none transition-all duration-200 ease-out select-none overflow-x-hidden ${
           isCollapsed ? "lg:w-16" : "lg:w-64"
         } w-72 max-w-[85vw] lg:max-w-none ${
           mobileOpen
@@ -205,43 +244,38 @@ export function AdminSidebar({
             : "-translate-x-full lg:translate-x-0"
         }`}
       >
-        {/* ── Top Live Site Indicator (Property Selector Lookalike) ── */}
-        {isExpandedVisual ? (
-          <div className="p-3 pb-2 shrink-0">
-            <a
-              href="https://crossworldspain.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg bg-white dark:bg-[#1E1F20] text-[#202124] dark:text-[#E8EAED] hover:bg-white/80 dark:hover:bg-[#252729] transition-colors border-0 shadow-none"
-              title="Open crossworldspain.com"
-            >
-              <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-5 h-5 rounded-full bg-[#1A73E8] flex items-center justify-center shrink-0">
-                  <Globe className="w-3 h-3 text-white" />
-                </div>
-                <span className="text-xs font-semibold truncate font-gsc">
-                  crossworldspain.com
-                </span>
+        {/* ── Top Live Site Button (Direct external link to live site, no dropdown arrow) ── */}
+        <div className="p-2 pb-2 shrink-0">
+          <a
+            href="https://crossworldspain.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex items-center h-10 px-1 mx-auto rounded-lg bg-white dark:bg-[#282A2C] text-[#202124] dark:text-[#E8EAED] hover:bg-white/90 dark:hover:bg-[#303134] transition-colors border-0 shadow-none overflow-hidden select-none"
+            title="Open crossworldspain.com in new tab"
+          >
+            <div className="w-10 h-10 flex items-center justify-center shrink-0">
+              <div className="w-6 h-6 rounded-full bg-[#1A73E8] flex items-center justify-center shrink-0 shadow-sm">
+                <Globe className="w-3.5 h-3.5 text-white" />
               </div>
-              <ChevronDown className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
-            </a>
-          </div>
-        ) : (
-          <div className="py-3 flex justify-center shrink-0">
-            <a
-              href="https://crossworldspain.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-8 h-8 rounded-full bg-white dark:bg-[#1E1F20] flex items-center justify-center text-[#1A73E8] hover:bg-white/80 dark:hover:bg-[#252729] transition-colors border-0 shadow-none"
-              title="Open crossworldspain.com"
+            </div>
+
+            <div
+              className={`flex-1 flex items-center justify-between min-w-0 pr-2 transition-all duration-200 ease-out overflow-hidden ${
+                isCollapsedVisual
+                  ? "max-w-0 opacity-0 pointer-events-none ml-0"
+                  : "max-w-[180px] opacity-100 ml-1.5"
+              }`}
             >
-              <Globe className="w-4 h-4" />
-            </a>
-          </div>
-        )}
+              <span className="text-xs font-semibold truncate font-gsc whitespace-nowrap text-[#202124] dark:text-[#E8EAED]">
+                crossworldspain.com
+              </span>
+              <ExternalLink className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0 ml-1.5 opacity-60 group-hover:opacity-100 transition-opacity" />
+            </div>
+          </a>
+        </div>
 
         {/* ── Navigation Items List ── */}
-        <nav className="flex-1 py-1 overflow-y-auto space-y-3">
+        <nav className="flex-1 py-1 overflow-y-auto overflow-x-hidden space-y-1">
           {/* Overview Top Item */}
           {overviewItem && (
             <div className="space-y-0.5">
@@ -250,68 +284,45 @@ export function AdminSidebar({
           )}
 
           {/* Section: Indexing & Content */}
-          {indexingItems.length > 0 && (
-            <div className="space-y-0.5 pt-1">
-              {isExpandedVisual ? (
-                <div className="px-4 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#444746] dark:text-[#9AA0A6] flex items-center justify-between font-gsc">
-                  <span>Indexing & Content</span>
-                </div>
-              ) : (
-                <div className="w-8 mx-auto my-1.5" />
-              )}
-              {indexingItems.map(renderNavItem)}
-            </div>
-          )}
+          {renderSection("indexing", "Indexing & Content", indexingItems)}
 
           {/* Section: Operations & Pipeline */}
-          {operationItems.length > 0 && (
-            <div className="space-y-0.5 pt-1">
-              {isExpandedVisual ? (
-                <div className="px-4 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#444746] dark:text-[#9AA0A6] flex items-center justify-between font-gsc">
-                  <span>Operations & Pipeline</span>
-                </div>
-              ) : (
-                <div className="w-8 mx-auto my-1.5" />
-              )}
-              {operationItems.map(renderNavItem)}
-            </div>
-          )}
+          {renderSection("operations", "Operations & Pipeline", operationItems)}
 
           {/* Section: Settings & System */}
-          {systemItems.length > 0 && (
-            <div className="space-y-0.5 pt-1">
-              {isExpandedVisual ? (
-                <div className="px-4 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#444746] dark:text-[#9AA0A6] flex items-center justify-between font-gsc">
-                  <span>Settings & Access</span>
-                </div>
-              ) : (
-                <div className="w-8 mx-auto my-1.5" />
-              )}
-              {systemItems.map(renderNavItem)}
-            </div>
-          )}
+          {renderSection("system", "Settings & Access", systemItems)}
         </nav>
 
         {/* ── Footer: Collapse Button & Account Status ── */}
-        <div className="p-2 shrink-0 space-y-1 border-0 shadow-none">
+        <div className="p-2 shrink-0 border-0 shadow-none">
           {/* Desktop Collapse Toggle */}
           <button
             type="button"
             onClick={onToggleCollapse}
-            className="w-full hidden lg:flex items-center justify-start gap-3 px-3 py-2 rounded-r-full text-[#5F6368] dark:text-[#9AA0A6] hover:bg-[#E1E8F5] dark:hover:bg-[#202124] transition-colors cursor-pointer text-xs"
+            className="w-full hidden lg:flex items-center h-10 px-1 mx-auto rounded-lg text-[#5F6368] dark:text-[#9AA0A6] hover:bg-[#E1E8F5] dark:hover:bg-[#303134] hover:text-[#202124] dark:hover:text-[#E8EAED] transition-colors cursor-pointer text-xs select-none overflow-hidden"
             title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
-            {isCollapsed ? (
-              <ChevronRight className="w-4 h-4 mx-auto" />
-            ) : (
-              <>
-                <ChevronLeft className="w-4 h-4 shrink-0" />
-                <span className="font-gsc font-medium">Collapse menu</span>
-              </>
-            )}
+            <div className="w-10 h-10 flex items-center justify-center shrink-0">
+              <ChevronRight
+                className={`w-4 h-4 transition-transform duration-200 ${
+                  isCollapsed ? "" : "rotate-180"
+                }`}
+              />
+            </div>
+            <span
+              className={`font-gsc font-medium whitespace-nowrap overflow-hidden transition-all duration-200 ease-out ${
+                isCollapsedVisual
+                  ? "max-w-0 opacity-0 pointer-events-none ml-0"
+                  : "max-w-[140px] opacity-100 ml-1.5"
+              }`}
+            >
+              Collapse menu
+            </span>
           </button>
         </div>
       </aside>
     </>
   );
 }
+
+

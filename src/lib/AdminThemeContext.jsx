@@ -45,9 +45,9 @@ export function AdminThemeProvider({ children }) {
     if (isDark) {
       root.classList.add("dark");
       root.style.colorScheme = "dark";
-      root.style.backgroundColor = "#131314";
-      body.style.backgroundColor = "#131314";
-      setMetaThemeColor("#1E1F20");
+      root.style.backgroundColor = "#202124";
+      body.style.backgroundColor = "#202124";
+      setMetaThemeColor("#202124");
     } else {
       root.classList.remove("dark");
       root.style.colorScheme = "light";

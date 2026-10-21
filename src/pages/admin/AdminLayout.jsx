@@ -176,7 +176,7 @@ function AdminLayoutContent() {
 
   const themeBgMap = {
     zinc: "bg-[#F0F4F9] text-[#202124]",
-    dark: "bg-[#131314] text-[#E8EAED] dark",
+    dark: "bg-[#202124] text-[#E8EAED] dark",
   };
 
   return (

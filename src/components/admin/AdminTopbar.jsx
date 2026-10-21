@@ -457,7 +457,7 @@ export function AdminTopbar({
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 w-full z-50 h-16 bg-[#F0F4F9] dark:bg-[#131314] border-0 shadow-none px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 transition-colors duration-150 select-none">
+    <header className="fixed top-0 left-0 right-0 w-full z-50 h-16 bg-[#F0F4F9] dark:bg-[#202124] border-0 shadow-none px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 transition-colors duration-150 select-none">
       {/* ── Left: Hamburger Toggle & Brand ── */}
       <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
         <button
@@ -495,7 +495,7 @@ export function AdminTopbar({
         className="hidden sm:flex flex-1 max-w-xl mx-3 lg:mx-8 relative"
       >
         <form onSubmit={handleSearchSubmit} className="relative w-full">
-          <div className="flex items-center w-full h-10 px-4 rounded-full bg-[#E9EEF6] dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] border-0 focus-within:bg-white dark:focus-within:bg-[#1E1F20] focus-within:shadow-md transition-all duration-150">
+          <div className="flex items-center w-full h-10 px-4 rounded-full bg-[#E9EEF6] dark:bg-[#303134] text-[#202124] dark:text-[#E8EAED] border-0 focus-within:bg-white dark:focus-within:bg-[#202124] focus-within:ring-2 focus-within:ring-[#1A73E8]/30 dark:focus-within:ring-[#8AB4F8]/40 focus-within:shadow-md transition-all duration-150">
             <Search className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] shrink-0 mr-2.5" />
             <input
               ref={desktopInputRef}
@@ -525,7 +525,7 @@ export function AdminTopbar({
 
         {/* Desktop Live Search Dropdown */}
         {searchOpen && searchQuery.trim() && (
-          <div className="absolute top-full left-0 right-0 mt-2 z-50 rounded-lg bg-white dark:bg-[#1E1F20] shadow-xl border border-[#DADCE0] dark:border-[#3C4043] overflow-hidden max-h-[75vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-150 font-gsc">
+          <div className="absolute top-full left-0 right-0 mt-2 z-50 rounded-lg bg-white dark:bg-[#303134] shadow-2xl border-0 overflow-hidden max-h-[75vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-150 font-gsc">
             {renderResultsList()}
           </div>
         )}
@@ -533,7 +533,7 @@ export function AdminTopbar({
 
       {/* ── Mobile Search Overlay (< sm) ── */}
       {mobileSearchOpen && (
-        <div className="sm:hidden absolute inset-0 z-50 bg-[#F0F4F9] dark:bg-[#131314] px-2.5 flex items-center gap-2 animate-in fade-in duration-150">
+        <div className="sm:hidden absolute inset-0 z-50 bg-[#F0F4F9] dark:bg-[#202124] px-2.5 flex items-center gap-2 animate-in fade-in duration-150">
           <button
             type="button"
             onClick={() => {
@@ -547,7 +547,7 @@ export function AdminTopbar({
           </button>
 
           <form onSubmit={handleSearchSubmit} className="flex-1 min-w-0">
-            <div className="flex items-center w-full h-10 px-3 rounded-full bg-white dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] border border-[#DADCE0] dark:border-[#3C4043] shadow-sm">
+            <div className="flex items-center w-full h-10 px-3 rounded-full bg-white dark:bg-[#303134] text-[#202124] dark:text-[#E8EAED] border-0 shadow-sm">
               <Search className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] shrink-0 mr-2" />
               <input
                 ref={mobileInputRef}
@@ -667,8 +667,8 @@ export function AdminTopbar({
 
           {/* Profile Dropdown Menu */}
           {profileOpen && (
-            <div className="absolute right-0 mt-2 w-72 rounded-lg bg-white dark:bg-[#1E1F20] border-0 shadow-none p-3 z-50 animate-in fade-in zoom-in-95 duration-150 font-gsc">
-              <div className="flex items-center gap-3 p-2.5 rounded-lg bg-[#F8FAFD] dark:bg-[#252729] mb-2">
+            <div className="absolute right-0 mt-2 w-72 rounded-lg bg-white dark:bg-[#303134] border-0 shadow-2xl p-3 z-50 animate-in fade-in zoom-in-95 duration-150 font-gsc">
+              <div className="flex items-center gap-3 p-2.5 rounded-lg bg-[#F8FAFD] dark:bg-[#202124] mb-2 border-0">
                 <div className="w-10 h-10 rounded-full bg-[#1A73E8] text-white flex items-center justify-center font-medium text-sm shrink-0 uppercase">
                   {String(user?.full_name || user?.email || "A").slice(0, 1)}
                 </div>
@@ -689,7 +689,7 @@ export function AdminTopbar({
                 <Link
                   to="/islamworld/settings"
                   onClick={() => setProfileOpen(false)}
-                  className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[#202124] dark:text-[#E8EAED] hover:bg-[#F1F3F4] dark:hover:bg-[#2D2E30] transition-colors"
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[#202124] dark:text-[#E8EAED] hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] transition-colors"
                 >
                   <Settings className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6]" />
                   <span>Account Settings</span>
@@ -700,7 +700,7 @@ export function AdminTopbar({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setProfileOpen(false)}
-                  className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[#202124] dark:text-[#E8EAED] hover:bg-[#F1F3F4] dark:hover:bg-[#2D2E30] transition-colors"
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[#202124] dark:text-[#E8EAED] hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] transition-colors"
                 >
                   <ExternalLink className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6]" />
                   <span>Visit crossworldspain.com</span>

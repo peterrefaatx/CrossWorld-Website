@@ -72,10 +72,10 @@ export default function Testimonials() {
       badge: "bg-[#F0F4F9] text-[#3C4043]",
     },
     dark: {
-      track: "bg-[#252729]",
+      track: "bg-[#202124]",
       active: "bg-[#004A77] text-[#C2E7FF] font-medium shadow-none",
       inactive: "text-[#9AA0A6] hover:text-[#E8EAED]",
-      badge: "bg-[#1E1F20] text-[#BDC1C6]",
+      badge: "bg-[#303134] text-[#BDC1C6]",
     },
   };
   const th = themeTabs[adminTheme] || themeTabs.zinc;
@@ -278,9 +278,8 @@ export default function Testimonials() {
 
   return (
     <div className="space-y-6">
-      {/* ── Page Header ── */}
+      {/* ── Page Header Actions ── */}
       <AdminPageHeader
-        title={t("admin.testimonials", "Testimonials")}
         actions={
           <AdminButton
             variant="accent"

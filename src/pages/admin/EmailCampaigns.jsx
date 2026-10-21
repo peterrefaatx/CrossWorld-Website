@@ -26,7 +26,7 @@ import {
 import { api } from "@/api/apiClient";
 import { useAdminTheme } from "@/lib/AdminThemeContext";
 import {
-  AdminPageHeader,
+
   AdminCard,
   AdminCardHeader,
   AdminCardContent,
@@ -404,14 +404,6 @@ export default function EmailCampaigns() {
 
   return (
     <div className="space-y-6">
-      {/* ── Page Header ── */}
-      <AdminPageHeader
-        title="Email Campaigns & Direct Mail"
-      />
-
-
-
-
       {/* ── Mobile Studio Tabs (Only visible on < lg screens) ── */}
       <div className="lg:hidden flex items-center p-1 rounded-xl bg-[#E1E8F5] dark:bg-[#252729]">
         <button

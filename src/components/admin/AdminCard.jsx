@@ -4,7 +4,7 @@ import { useAdminTheme } from "@/lib/AdminThemeContext";
 export function AdminCard({ children, className = "", ...props }) {
   return (
     <div
-      className={`rounded-lg overflow-hidden transition-all duration-150 bg-white dark:bg-[#1E1F20] border-0 shadow-none ${className}`}
+      className={`rounded-lg overflow-hidden transition-all duration-150 bg-white dark:bg-[#282A2C] border-0 shadow-none ${className}`}
       {...props}
     >
       {children}
@@ -23,7 +23,7 @@ export function AdminCardHeader({
 }) {
   return (
     <div
-      className={`px-4 sm:px-5 py-3 sm:py-4 border-b border-[#F0F4F9] dark:border-[#282A2C] flex items-center justify-between gap-3 sm:gap-4 ${className}`}
+      className={`px-4 sm:px-5 py-3 sm:py-4 border-b border-[#F0F4F9] dark:border-[#202124] flex items-center justify-between gap-3 sm:gap-4 ${className}`}
       {...props}
     >
       {title ? (
@@ -48,7 +48,7 @@ export function AdminCardHeader({
 export function AdminCardSubStrip({ children, className = "", ...props }) {
   return (
     <div
-      className={`px-4 sm:px-5 py-2.5 border-b border-[#F0F4F9] dark:border-[#282A2C] bg-[#F8FAFD] dark:bg-[#252729] text-[#5F6368] dark:text-[#9AA0A6] flex items-center justify-between text-xs transition-colors ${className}`}
+      className={`px-4 sm:px-5 py-2.5 border-b border-[#F0F4F9] dark:border-[#202124] bg-[#F8FAFD] dark:bg-[#202124] text-[#5F6368] dark:text-[#9AA0A6] flex items-center justify-between text-xs transition-colors ${className}`}
       {...props}
     >
       {children}
@@ -67,7 +67,7 @@ export function AdminCardContent({ children, className = "", ...props }) {
 export function AdminCardFooter({ children, className = "", ...props }) {
   return (
     <div
-      className={`px-4 sm:px-5 py-3 border-t border-[#F0F4F9] dark:border-[#282A2C] bg-[#F8FAFD] dark:bg-[#252729] text-[#5F6368] dark:text-[#9AA0A6] flex items-center justify-between gap-3 text-xs ${className}`}
+      className={`px-4 sm:px-5 py-3 border-t border-[#F0F4F9] dark:border-[#202124] bg-[#F8FAFD] dark:bg-[#202124] text-[#5F6368] dark:text-[#9AA0A6] flex items-center justify-between gap-3 text-xs ${className}`}
       {...props}
     >
       {children}

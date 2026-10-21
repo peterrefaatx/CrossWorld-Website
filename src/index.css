@@ -940,14 +940,19 @@ html[dir="rtl"] [data-sonner-toast] [data-close-button] {
 .dark {
   --gsc-blue: #8ab4f8;
   --gsc-blue-hover: #aecbfa;
-  --gsc-blue-light: #303134;
+  --gsc-blue-light: #004a77;
   --gsc-blue-active-pill: #004a77;
   --gsc-blue-active-text: #c2e7ff;
-  --gsc-canvas: #131314;
-  --gsc-surface: #1e1f20;
-  --gsc-hover: #252729;
+  --gsc-canvas: #202124;
+  --gsc-surface: #282a2c;
+  --gsc-surface-elevated: #303134;
+  --gsc-border: #3c4043;
+  --gsc-hover: #35373a;
   --gsc-text-primary: #e8eaed;
   --gsc-text-secondary: #9aa0a6;
+  --gsc-green: #81c995;
+  --gsc-yellow: #fdd663;
+  --gsc-red: #f28b82;
 }
 
 .font-gsc {
@@ -974,7 +979,7 @@ html[dir="rtl"] [data-sonner-toast] [data-close-button] {
 }
 
 .dark .gsc-card {
-  background-color: #1e1f20;
+  background-color: #282a2c;
   border: none !important;
   border-radius: 8px !important;
   box-shadow: none !important;

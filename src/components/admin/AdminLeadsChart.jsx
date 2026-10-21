@@ -255,8 +255,8 @@ export function AdminLeadsChart({ submissions = [], loading = false }) {
     if (active && payload && payload.length) {
       const dataPoint = payload[0].payload;
       return (
-        <div className="bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] rounded-lg shadow-xl p-3 text-xs font-gsc min-w-[170px] pointer-events-none select-none animate-in fade-in zoom-in-95 duration-100">
-          <div className="text-[11px] font-medium text-[#5F6368] dark:text-[#9AA0A6] border-b border-[#F0F4F9] dark:border-[#2D2E30] pb-1.5 mb-2">
+        <div className="bg-white dark:bg-[#303134] border border-[#DADCE0] dark:border-[#3C4043] rounded-lg shadow-xl p-3 text-xs font-gsc min-w-[170px] pointer-events-none select-none animate-in fade-in zoom-in-95 duration-100">
+          <div className="text-[11px] font-medium text-[#5F6368] dark:text-[#9AA0A6] border-b border-[#F0F4F9] dark:border-[#3C4043] pb-1.5 mb-2">
             {dataPoint.fullDate}
           </div>
 
@@ -294,9 +294,9 @@ export function AdminLeadsChart({ submissions = [], loading = false }) {
   };
 
   return (
-    <div className="bg-white dark:bg-[#1E1F20] rounded-lg border-0 shadow-none overflow-hidden font-gsc transition-colors">
+    <div className="bg-white dark:bg-[#282A2C] rounded-lg border-0 shadow-none overflow-hidden font-gsc transition-colors">
       {/* ── Header: Title & Time Range Controls ── */}
-      <div className="p-4 sm:p-5 border-b border-[#F0F4F9] dark:border-[#282A2C] flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div className="p-4 sm:p-5 border-b border-[#F0F4F9] dark:border-[#202124] flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-full bg-[#E8F0FE] dark:bg-[#004A77] text-[#1A73E8] dark:text-[#C2E7FF] flex items-center justify-center shrink-0">
             <TrendingUp className="w-4 h-4" />
@@ -312,7 +312,7 @@ export function AdminLeadsChart({ submissions = [], loading = false }) {
         </div>
 
         {/* Range Selector Pills (Google Search Console segmented control) */}
-        <div className="flex items-center p-1 rounded-xl bg-[#E1E8F5] dark:bg-[#252729] max-w-full overflow-x-auto no-scrollbar flex-nowrap shrink-0">
+        <div className="flex items-center p-1 rounded-xl bg-[#E1E8F5] dark:bg-[#202124] max-w-full overflow-x-auto no-scrollbar flex-nowrap shrink-0">
           {[
             { id: "7d", label: "7 Days" },
             { id: "30d", label: "30 Days (Daily)" },
@@ -341,7 +341,7 @@ export function AdminLeadsChart({ submissions = [], loading = false }) {
 
       {/* ── Custom Date Pickers Drawer (when 'custom' is selected) ── */}
       {range === "custom" && (
-        <div className="px-4 sm:px-5 py-3 bg-[#F8FAFD] dark:bg-[#252729] border-b border-[#F0F4F9] dark:border-[#282A2C] flex flex-wrap items-center gap-3 animate-in fade-in duration-150 text-xs">
+        <div className="px-4 sm:px-5 py-3 bg-[#F8FAFD] dark:bg-[#202124] border-b border-[#F0F4F9] dark:border-[#202124] flex flex-wrap items-center gap-3 animate-in fade-in duration-150 text-xs">
           <div className="flex items-center gap-1.5 text-[#5F6368] dark:text-[#9AA0A6] font-medium shrink-0">
             <Calendar className="w-3.5 h-3.5" />
             <span>Date Range:</span>
@@ -352,14 +352,14 @@ export function AdminLeadsChart({ submissions = [], loading = false }) {
               type="date"
               value={customStart}
               onChange={(e) => setCustomStart(e.target.value)}
-              className="px-2.5 py-1 rounded-lg bg-white dark:bg-[#1E1F20] border border-[#DADCE0] dark:border-[#3C4043] text-xs text-[#202124] dark:text-[#E8EAED] outline-none focus:border-[#1A73E8] dark:focus:border-[#8AB4F8]"
+              className="px-2.5 py-1 rounded-lg bg-white dark:bg-[#303134] border-0 text-xs text-[#202124] dark:text-[#E8EAED] outline-none focus:ring-2 focus:ring-[#1A73E8]/30 dark:focus:ring-[#8AB4F8]/40"
             />
             <span className="text-[#5F6368] dark:text-[#9AA0A6]">&rarr;</span>
             <input
               type="date"
               value={customEnd}
               onChange={(e) => setCustomEnd(e.target.value)}
-              className="px-2.5 py-1 rounded-lg bg-white dark:bg-[#1E1F20] border border-[#DADCE0] dark:border-[#3C4043] text-xs text-[#202124] dark:text-[#E8EAED] outline-none focus:border-[#1A73E8] dark:focus:border-[#8AB4F8]"
+              className="px-2.5 py-1 rounded-lg bg-white dark:bg-[#303134] border-0 text-xs text-[#202124] dark:text-[#E8EAED] outline-none focus:ring-2 focus:ring-[#1A73E8]/30 dark:focus:ring-[#8AB4F8]/40"
             />
           </div>
 
@@ -370,15 +370,15 @@ export function AdminLeadsChart({ submissions = [], loading = false }) {
       )}
 
       {/* ── GSC Metric Tabs (Interactive Filter Pills) ── */}
-      <div className="p-4 sm:p-5 pb-2 border-b border-[#F0F4F9] dark:border-[#282A2C] grid grid-cols-3 gap-2.5 sm:gap-4">
+      <div className="p-4 sm:p-5 pb-2 border-b border-[#F0F4F9] dark:border-[#202124] grid grid-cols-3 gap-2.5 sm:gap-4">
         {/* Metric 1: Total Inquiries */}
         <button
           type="button"
           onClick={() => setActiveMetric("all")}
-          className={`p-3 sm:p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
+          className={`p-3 sm:p-3.5 rounded-xl text-left transition-all cursor-pointer ${
             activeMetric === "all"
-              ? "bg-[#E8F0FE]/60 dark:bg-[#004A77]/20 border-[#1A73E8] dark:border-[#8AB4F8] ring-1 ring-[#1A73E8]/20"
-              : "bg-white dark:bg-[#1E1F20] border-[#DADCE0] dark:border-[#3C4043] hover:bg-[#F8FAFD] dark:hover:bg-[#252729]"
+              ? "bg-[#E8F0FE]/60 dark:bg-[#004A77]/30 border border-[#1A73E8] dark:border-[#8AB4F8]"
+              : "bg-white dark:bg-[#202124] border-0 hover:bg-[#F8FAFD] dark:hover:bg-[#303134]"
           }`}
         >
           <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#5F6368] dark:text-[#9AA0A6]">
@@ -397,10 +397,10 @@ export function AdminLeadsChart({ submissions = [], loading = false }) {
         <button
           type="button"
           onClick={() => setActiveMetric("new")}
-          className={`p-3 sm:p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
+          className={`p-3 sm:p-3.5 rounded-xl text-left transition-all cursor-pointer ${
             activeMetric === "new"
-              ? "bg-amber-50/70 dark:bg-amber-950/20 border-amber-500 ring-1 ring-amber-500/20"
-              : "bg-white dark:bg-[#1E1F20] border-[#DADCE0] dark:border-[#3C4043] hover:bg-[#F8FAFD] dark:hover:bg-[#252729]"
+              ? "bg-amber-50/70 dark:bg-[#3D2F0B]/40 border border-amber-500 dark:border-[#FBBC04]"
+              : "bg-white dark:bg-[#202124] border-0 hover:bg-[#F8FAFD] dark:hover:bg-[#303134]"
           }`}
         >
           <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#5F6368] dark:text-[#9AA0A6]">
@@ -419,10 +419,10 @@ export function AdminLeadsChart({ submissions = [], loading = false }) {
         <button
           type="button"
           onClick={() => setActiveMetric("done")}
-          className={`p-3 sm:p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
+          className={`p-3 sm:p-3.5 rounded-xl text-left transition-all cursor-pointer ${
             activeMetric === "done"
-              ? "bg-emerald-50/70 dark:bg-emerald-950/20 border-emerald-500 ring-1 ring-emerald-500/20"
-              : "bg-white dark:bg-[#1E1F20] border-[#DADCE0] dark:border-[#3C4043] hover:bg-[#F8FAFD] dark:hover:bg-[#252729]"
+              ? "bg-emerald-50/70 dark:bg-[#133A20]/40 border border-emerald-500 dark:border-[#81C995]"
+              : "bg-white dark:bg-[#202124] border-0 hover:bg-[#F8FAFD] dark:hover:bg-[#303134]"
           }`}
         >
           <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#5F6368] dark:text-[#9AA0A6]">
@@ -484,7 +484,7 @@ export function AdminLeadsChart({ submissions = [], loading = false }) {
                 <CartesianGrid
                   strokeDasharray="3 3"
                   vertical={false}
-                  stroke={isDark ? "#282A2C" : "#F0F4F9"}
+                  stroke={isDark ? "#3C4043" : "#F0F4F9"}
                 />
 
                 {/* X Axis */}
@@ -493,7 +493,7 @@ export function AdminLeadsChart({ submissions = [], loading = false }) {
                   stroke={isDark ? "#5F6368" : "#9AA0A6"}
                   fontSize={11}
                   tickLine={false}
-                  axisLine={{ stroke: isDark ? "#282A2C" : "#DADCE0" }}
+                  axisLine={{ stroke: isDark ? "#3C4043" : "#DADCE0" }}
                   interval="preserveStartEnd"
                   minTickGap={24}
                 />
@@ -545,7 +545,7 @@ export function AdminLeadsChart({ submissions = [], loading = false }) {
         )}
 
         {/* Footer Info Strip */}
-        <div className="mt-3 pt-2 border-t border-[#F0F4F9] dark:border-[#282A2C] flex items-center justify-between text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
+        <div className="mt-3 pt-2 border-t border-[#F0F4F9] dark:border-[#202124] flex items-center justify-between text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
           <span className="flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
             <span>Updated live from CrossWorld website client forms</span>

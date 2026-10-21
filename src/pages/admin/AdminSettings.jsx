@@ -15,7 +15,7 @@ import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
 import { useAdminTheme } from "@/lib/AdminThemeContext";
 import {
-  AdminPageHeader,
+
   AdminCard,
   AdminCardHeader,
   AdminCardSubStrip,
@@ -204,10 +204,6 @@ export default function AdminSettings() {
 
   return (
     <div className="space-y-6">
-      {/* ── Page Header ── */}
-      <AdminPageHeader
-        title={t("admin.settings", "Settings")}
-      />
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
         {/* Left Column (1 col): Profile & Security */}

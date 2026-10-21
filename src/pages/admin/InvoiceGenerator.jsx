@@ -241,40 +241,40 @@ export default function InvoiceGenerator() {
 
   const themeStyles = {
     card: isDark
-      ? "bg-[#1E1F20] rounded-lg border-0 shadow-none p-5 sm:p-6 space-y-4 font-gsc"
-      : "bg-white rounded-lg border-0 shadow-none p-5 sm:p-6 space-y-4 font-gsc",
+      ? "bg-[#282A2C] rounded-xl border-0 shadow-none p-5 sm:p-6 space-y-6 font-gsc"
+      : "bg-white rounded-xl border-0 shadow-none p-5 sm:p-6 space-y-6 font-gsc",
     cardCompact: isDark
-      ? "bg-[#1E1F20] rounded-lg border-0 shadow-none p-5 sm:p-6 space-y-3.5 font-gsc"
-      : "bg-white rounded-lg border-0 shadow-none p-5 sm:p-6 space-y-3.5 font-gsc",
+      ? "bg-[#282A2C] rounded-xl border-0 shadow-none p-5 sm:p-6 space-y-4 font-gsc"
+      : "bg-white rounded-xl border-0 shadow-none p-5 sm:p-6 space-y-4 font-gsc",
     cardHeader: "flex items-center justify-between pb-2 border-0",
     cardTitle: isDark
-      ? "text-sm font-medium tracking-tight text-[#E8EAED] flex items-center gap-2 font-gsc"
-      : "text-sm font-medium tracking-tight text-[#202124] flex items-center gap-2 font-gsc",
+      ? "text-sm font-semibold tracking-tight text-[#E8EAED] font-gsc"
+      : "text-sm font-semibold tracking-tight text-[#202124] font-gsc",
     label: isDark ? "block text-xs font-medium text-[#E8EAED] mb-1.5 font-gsc" : "block text-xs font-medium text-[#202124] mb-1.5 font-gsc",
     subtext: isDark ? "text-[10px] text-[#9AA0A6] font-gsc" : "text-[10px] text-[#5F6368] font-gsc",
     input: isDark
-      ? "w-full px-3.5 py-2 bg-[#282A2C] rounded-lg border-0 text-xs font-normal text-[#E8EAED] placeholder:text-[#9AA0A6] focus:bg-[#1E1F20] focus:ring-2 focus:ring-[#8AB4F8]/40 outline-none transition font-gsc"
+      ? "w-full px-3.5 py-2 bg-[#202124] rounded-lg border-0 text-xs font-normal text-[#E8EAED] placeholder:text-[#9AA0A6] focus:bg-[#202124] focus:ring-2 focus:ring-[#8AB4F8]/40 outline-none transition font-gsc"
       : "w-full px-3.5 py-2 bg-[#F0F4F9] rounded-lg border-0 text-xs font-normal text-[#202124] placeholder:text-[#5F6368] focus:bg-white focus:ring-2 focus:ring-[#1A73E8]/40 outline-none transition font-gsc",
     inputMono: isDark
-      ? "w-full px-3.5 py-2 bg-[#282A2C] rounded-lg border-0 text-xs font-mono font-normal text-[#E8EAED] placeholder:text-[#9AA0A6] focus:bg-[#1E1F20] focus:ring-2 focus:ring-[#8AB4F8]/40 outline-none transition"
+      ? "w-full px-3.5 py-2 bg-[#202124] rounded-lg border-0 text-xs font-mono font-normal text-[#E8EAED] placeholder:text-[#9AA0A6] focus:bg-[#202124] focus:ring-2 focus:ring-[#8AB4F8]/40 outline-none transition"
       : "w-full px-3.5 py-2 bg-[#F0F4F9] rounded-lg border-0 text-xs font-mono font-normal text-[#202124] placeholder:text-[#5F6368] focus:bg-white focus:ring-2 focus:ring-[#1A73E8]/40 outline-none transition",
     inputBoldMono: isDark
-      ? "w-full px-3.5 py-2 bg-[#282A2C] rounded-lg border-0 text-xs font-mono font-medium text-[#E8EAED] placeholder:text-[#9AA0A6] focus:bg-[#1E1F20] focus:ring-2 focus:ring-[#8AB4F8]/40 outline-none transition"
+      ? "w-full px-3.5 py-2 bg-[#202124] rounded-lg border-0 text-xs font-mono font-medium text-[#E8EAED] placeholder:text-[#9AA0A6] focus:bg-[#202124] focus:ring-2 focus:ring-[#8AB4F8]/40 outline-none transition"
       : "w-full px-3.5 py-2 bg-[#F0F4F9] rounded-lg border-0 text-xs font-mono font-medium text-[#202124] placeholder:text-[#5F6368] focus:bg-white focus:ring-2 focus:ring-[#1A73E8]/40 outline-none transition",
     textarea: isDark
-      ? "w-full px-3.5 py-2 bg-[#282A2C] rounded-lg border-0 text-xs font-normal text-[#E8EAED] placeholder:text-[#9AA0A6] focus:bg-[#1E1F20] focus:ring-2 focus:ring-[#8AB4F8]/40 outline-none transition resize-none font-gsc"
+      ? "w-full px-3.5 py-2 bg-[#202124] rounded-lg border-0 text-xs font-normal text-[#E8EAED] placeholder:text-[#9AA0A6] focus:bg-[#202124] focus:ring-2 focus:ring-[#8AB4F8]/40 outline-none transition resize-none font-gsc"
       : "w-full px-3.5 py-2 bg-[#F0F4F9] rounded-lg border-0 text-xs font-normal text-[#202124] placeholder:text-[#5F6368] focus:bg-white focus:ring-2 focus:ring-[#1A73E8]/40 outline-none transition resize-none font-gsc",
     itemCard: isDark
-      ? "p-3.5 bg-[#252729] rounded-lg border-0 space-y-2.5 shadow-none font-gsc"
+      ? "p-3.5 bg-[#202124] rounded-lg border-0 space-y-2.5 shadow-none font-gsc"
       : "p-3.5 bg-[#F8FAFD] rounded-lg border-0 space-y-2.5 shadow-none font-gsc",
     btnSecondary: isDark
-      ? "text-xs font-medium text-[#8AB4F8] bg-[#282A2C] hover:bg-[#303134] px-3 py-1 rounded-full transition flex items-center gap-1.5 font-gsc"
+      ? "text-xs font-medium text-[#8AB4F8] bg-[#303134] hover:bg-[#3C4043] px-3 py-1 rounded-full transition flex items-center gap-1.5 font-gsc border-0"
       : "text-xs font-medium text-[#1A73E8] bg-[#F0F4F9] hover:bg-[#E8F0FE] px-3 py-1 rounded-full transition flex items-center gap-1.5 font-gsc",
     lockedBox: isDark
-      ? "w-full px-3.5 py-2 bg-[#282A2C] rounded-lg border-0 text-xs font-medium text-[#E8EAED] flex items-center justify-between select-none font-gsc"
+      ? "w-full px-3.5 py-2 bg-[#202124] rounded-lg border-0 text-xs font-medium text-[#E8EAED] flex items-center justify-between select-none font-gsc"
       : "w-full px-3.5 py-2 bg-[#F0F4F9] rounded-lg border-0 text-xs font-medium text-[#202124] flex items-center justify-between select-none font-gsc",
     badgeMuted: isDark
-      ? "text-[10px] text-[#BDC1C6] bg-[#282A2C] px-2 py-0.5 rounded-full font-mono font-medium"
+      ? "text-[10px] text-[#BDC1C6] bg-[#303134] px-2 py-0.5 rounded-full font-mono font-medium border-0"
       : "text-[10px] text-[#3C4043] bg-[#F0F4F9] px-2 py-0.5 rounded-full font-mono font-medium",
   };
 
@@ -359,7 +359,22 @@ export default function InvoiceGenerator() {
     return 0.72;
   });
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [actionMenuOpen, setActionMenuOpen] = useState(false);
+  const actionMenuRef = useRef(null);
   const printSheetRef = useRef(null);
+
+  // Close action dropdown menu on outside click
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (actionMenuRef.current && !actionMenuRef.current.contains(event.target)) {
+        setActionMenuOpen(false);
+      }
+    }
+    if (actionMenuOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+      return () => document.removeEventListener("mousedown", handleClickOutside);
+    }
+  }, [actionMenuOpen]);
 
   // Load all saved invoices from JSON database
   const loadSavedInvoices = async () => {
@@ -1135,98 +1150,7 @@ export default function InvoiceGenerator() {
 
   return (
     <div className={`space-y-6 text-left font-gsc ${isDark ? "text-zinc-100" : "text-zinc-900"}`} dir="ltr">
-      {/* ── TOP ACTION BAR ── */}
-      <div className={`rounded-lg px-4 sm:px-5 py-3 sm:py-3.5 flex flex-wrap items-center justify-between gap-3 sm:gap-4 print:hidden transition-all duration-150 ${
-        isDark
-          ? "bg-[#1E1F20] text-zinc-100"
-          : "bg-white text-zinc-900"
-      }`}>
-        {/* Title & Status */}
-        <div>
-          <div className="flex items-center gap-2.5">
-            <h1 className={`text-xl sm:text-[22px] font-medium tracking-tight font-gsc ${isDark ? "text-[#E8EAED]" : "text-[#202124]"}`}>
-              Invoice Generator
-            </h1>
-            <AdminDropdown
-              variant="pill"
-              size="xs"
-              value={invoice.paymentType || "One-Time Payment Only"}
-              options={[
-                { value: "One-Time Payment Only", label: "One-Time Payment Only" },
-                { value: "Full Settlement", label: "Full Settlement" },
-              ]}
-              onChange={(val) => setInvoice((prev) => ({ ...prev, paymentType: val }))}
-            />
-          </div>
-        </div>
 
-        {/* Action Toolbar */}
-        <div className="flex items-center flex-wrap gap-2 w-full sm:w-auto">
-          <AdminButton
-            variant="outline"
-            onClick={() => {
-              setIsHistoryOpen(true);
-              loadSavedInvoices();
-            }}
-            title="View all saved invoices in JSON database"
-          >
-            <FileText className="w-3.5 h-3.5 opacity-70" />
-            <span>Saved Invoices</span>
-            <span className={`text-[10px] font-medium font-mono px-1.5 py-0.2 rounded ml-1 ${
-              isDark ? "bg-[#282A2C] text-[#BDC1C6]" : "bg-[#F0F4F9] text-[#3C4043]"
-            }`}>
-              {savedInvoices.length}
-            </span>
-          </AdminButton>
-
-          <AdminButton
-            variant="outline"
-            onClick={handleSaveJSON}
-            disabled={isSaving}
-            loading={isSaving}
-            title="Save current invoice data to JSON database without exporting PDF"
-          >
-            <Save className="w-3.5 h-3.5 opacity-70" />
-            <span>{isSaving ? "Saving..." : "Save JSON"}</span>
-          </AdminButton>
-
-          <AdminButton
-            variant="outline"
-            onClick={handleLoadSample}
-            title="Load sample high-end agency package"
-          >
-            <RotateCcw className="w-3.5 h-3.5 opacity-70" />
-            <span>Load Sample</span>
-          </AdminButton>
-
-          <AdminButton
-            variant="outline"
-            onClick={handleReset}
-            title="Reset to blank template"
-          >
-            <RotateCcw className="w-3.5 h-3.5 opacity-70" />
-            <span>Reset</span>
-          </AdminButton>
-
-          <AdminButton
-            variant="outline"
-            onClick={handlePrint}
-          >
-            <Printer className="w-3.5 h-3.5 opacity-70" />
-            <span>Print</span>
-          </AdminButton>
-
-          <AdminButton
-            variant="primary"
-            onClick={handleDownloadPDF}
-            disabled={isExporting}
-            loading={isExporting}
-          >
-            <Download className="w-3.5 h-3.5" />
-            <span>{isExporting ? "Exporting..." : "Download PDF"}</span>
-          </AdminButton>
-        </div>
-      </div>
 
       {/* Mobile View Toggle */}
       <div className="lg:hidden flex rounded-xl p-1 bg-[#E1E8F5] dark:bg-[#252729]">
@@ -1281,48 +1205,369 @@ export default function InvoiceGenerator() {
             </div>
           )}
 
-          {/* 1. One-Time Payment Details */}
-          <div className={themeStyles.card}>
-            <div className={themeStyles.cardHeader}>
-              <span className={themeStyles.cardTitle}>
-                <DollarSign className="w-4 h-4 opacity-70" />
-                One-Time Payment Details
-              </span>
-              <span className={themeStyles.badgeMuted}>
-                Single Settlement
-              </span>
-            </div>
-
+          {/* ── UNIFIED INVOICE FORM CARD (All sections merged with seamless dividers) ── */}
+          <div className={`${themeStyles.card} divide-y divide-gray-100 dark:divide-white/5`}>
+            {/* 1. Client & Traveler Details (Moved to top) */}
             <div className="space-y-3.5">
-              {/* Total Payment Amount */}
+              <div className="flex items-center justify-between pb-1">
+                <span className={themeStyles.cardTitle}>
+                  Client & Traveler Details
+                </span>
+              </div>
+
               <div>
                 <label className={themeStyles.label}>
-                  Total Amount ({invoice.currencySymbol})
+                  Client Full Name <span className="text-rose-500">*</span>
                 </label>
                 <input
-                  type="number"
-                  min="0"
-                  step="any"
-                  value={invoice.totalAmount === 0 ? "" : invoice.totalAmount}
-                  onFocus={(e) => {
-                    if (Number(invoice.totalAmount) === 0) {
-                      handleTotalChange("");
-                    }
-                    e.target.select();
-                  }}
-                  onBlur={() => {
-                    if (invoice.totalAmount === "") {
-                      handleTotalChange(0);
-                    }
-                  }}
-                  onChange={(e) => handleTotalChange(e.target.value)}
-                  className={themeStyles.inputBoldMono}
-                  placeholder="0.00"
+                  type="text"
+                  value={invoice.clientName}
+                  onChange={(e) =>
+                    setInvoice((prev) => ({ ...prev, clientName: e.target.value }))
+                  }
+                  className={themeStyles.input}
+                  placeholder="e.g. Mohamed Al-Mansoor"
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
-                {/* Currency Selector */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className={themeStyles.label}>
+                    Passport / ID No.
+                  </label>
+                  <input
+                    type="text"
+                    value={invoice.passportNumber}
+                    onChange={(e) =>
+                      setInvoice((prev) => ({ ...prev, passportNumber: e.target.value }))
+                    }
+                    className={themeStyles.inputMono}
+                    placeholder="e.g. A12984572"
+                  />
+                </div>
+
+                <div>
+                  <label className={themeStyles.label}>
+                    Phone / WhatsApp
+                  </label>
+                  <input
+                    type="text"
+                    value={invoice.clientPhone}
+                    onChange={(e) =>
+                      setInvoice((prev) => ({ ...prev, clientPhone: e.target.value }))
+                    }
+                    className={themeStyles.input}
+                    placeholder="+34 600 000 000"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className={themeStyles.label}>
+                    Client Email
+                  </label>
+                  <input
+                    type="email"
+                    value={invoice.clientEmail}
+                    onChange={(e) =>
+                      setInvoice((prev) => ({ ...prev, clientEmail: e.target.value }))
+                    }
+                    className={themeStyles.input}
+                    placeholder="client@example.com"
+                  />
+                </div>
+
+                <div>
+                  <label className={themeStyles.label}>
+                    Country / Residence
+                  </label>
+                  <input
+                    type="text"
+                    value={invoice.clientAddress}
+                    onChange={(e) =>
+                      setInvoice((prev) => ({ ...prev, clientAddress: e.target.value }))
+                    }
+                    className={themeStyles.input}
+                    placeholder="e.g. Dubai, UAE"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* 2. Service Line Items */}
+            <div className="pt-6 space-y-3.5">
+              <div className="flex items-center justify-between pb-1 flex-wrap gap-2">
+                <span className={themeStyles.cardTitle}>
+                  Service Line Items
+                </span>
+
+                {/* Package Actions: Save Package, Load Package Dropdown, Manage Packages */}
+                <div className="flex items-center gap-2 flex-wrap">
+                  {/* Quick Save Current Items as Package */}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const fallbackName = invoice.destination
+                        ? `${invoice.destination} Package`
+                        : "Custom Travel Package";
+                      setQuickSaveName(fallbackName);
+                      setIsQuickSaveOpen(true);
+                    }}
+                    title="Save current invoice items as a reusable package"
+                    className={themeStyles.btnSecondary}
+                  >
+                    <BookmarkPlus className="w-3.5 h-3.5 opacity-70" />
+                    <span className="hidden sm:inline">Save Package</span>
+                  </button>
+
+                  {/* Preset Dropdown */}
+                  <div className="relative group">
+                    <button
+                      type="button"
+                      className={themeStyles.btnSecondary}
+                    >
+                      <Package className="w-3.5 h-3.5 opacity-70" />
+                      <span>Load Package</span>
+                      <ChevronDown className="w-3 h-3 opacity-60" />
+                    </button>
+                    <div className={`absolute right-0 mt-1 w-72 rounded-xl shadow-xl py-1.5 hidden group-hover:block group-focus-within:block z-30 border ${
+                      isDark ? "bg-[#18181b] border-zinc-800 text-zinc-100" : "bg-white border-zinc-200 text-zinc-700"
+                    }`}>
+                      <div className={`px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider border-b flex items-center justify-between ${
+                        isDark ? "text-zinc-400 border-zinc-800" : "text-zinc-400 border-zinc-100"
+                      }`}>
+                        <span>Saved Packages ({packages.length})</span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setIsPackagesModalOpen(true);
+                            setEditingPackage(null);
+                          }}
+                          className={`font-semibold hover:underline ${isDark ? "text-zinc-100" : "text-zinc-900"}`}
+                        >
+                          Manage
+                        </button>
+                      </div>
+                      <div className="max-h-60 overflow-y-auto py-1">
+                        {packages.map((pkg) => {
+                          const pkgTotal = (pkg.items || []).reduce(
+                            (sum, it) =>
+                              sum +
+                              (Number(it.amount) ||
+                                (Number(it.quantity) || 1) * (Number(it.rate) || 0)),
+                            0
+                          );
+                          return (
+                            <button
+                              key={pkg.id || pkg.name}
+                              type="button"
+                              onClick={() => handleApplyPreset(pkg)}
+                              className={`w-full text-left px-3 py-2 text-xs font-medium border-b last:border-none flex items-center justify-between gap-2 group/item transition-colors ${
+                                isDark
+                                  ? "hover:bg-zinc-800/80 text-zinc-300 hover:text-zinc-100 border-zinc-800"
+                                  : "hover:bg-zinc-50 text-zinc-700 hover:text-zinc-900 border-zinc-100"
+                              }`}
+                            >
+                              <span className="truncate">
+                                {pkg.name}
+                              </span>
+                              <span className={`text-[11px] font-mono font-semibold shrink-0 ${
+                                isDark ? "text-zinc-400" : "text-zinc-500"
+                              }`}>
+                                {invoice.currencySymbol || "€"}{pkgTotal.toLocaleString()}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                      <div className={`pt-1.5 mt-1 border-t px-2 space-y-1 ${
+                        isDark ? "border-zinc-800" : "border-zinc-100"
+                      }`}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const fallbackName = invoice.destination
+                              ? `${invoice.destination} Package`
+                              : "Custom Travel Package";
+                            setQuickSaveName(fallbackName);
+                            setIsQuickSaveOpen(true);
+                          }}
+                          className={`w-full text-left px-2 py-1.5 text-xs rounded-lg font-medium flex items-center gap-2 transition-colors ${
+                            isDark ? "text-zinc-300 hover:bg-zinc-800" : "text-zinc-700 hover:bg-zinc-100"
+                          }`}
+                        >
+                          <Plus className="w-3.5 h-3.5 opacity-70" />
+                          <span>Save Current Items as Package</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setIsPackagesModalOpen(true);
+                            setEditingPackage(null);
+                          }}
+                          className={`w-full text-left px-2 py-1.5 text-xs rounded-lg font-semibold flex items-center gap-2 transition-colors ${
+                            isDark ? "text-zinc-100 hover:bg-zinc-800" : "text-zinc-900 hover:bg-zinc-100"
+                          }`}
+                        >
+                          <Sliders className="w-3.5 h-3.5 opacity-70" />
+                          <span>Manage & Edit Packages...</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Direct Manage Button */}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsPackagesModalOpen(true);
+                      setEditingPackage(null);
+                    }}
+                    title="Open Saved Packages Manager"
+                    className={themeStyles.btnSecondary}
+                  >
+                    <Sliders className="w-3 h-3 opacity-70" />
+                    <span>Manage</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Items List */}
+              <div className="space-y-3">
+                {invoice.items.map((item, idx) => (
+                  <div
+                    key={item.id || idx}
+                    className={themeStyles.itemCard}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <input
+                        type="text"
+                        value={item.title}
+                        onChange={(e) => handleItemChange(idx, "title", e.target.value)}
+                        placeholder="Service Title"
+                        className={`${themeStyles.input} font-semibold`}
+                      />
+                      {invoice.items.length > 1 && (
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveItem(idx)}
+                          className={`p-1.5 rounded-lg transition-colors ${
+                            isDark
+                              ? "text-zinc-400 hover:text-rose-400 hover:bg-rose-950/40"
+                              : "text-zinc-400 hover:text-rose-600 hover:bg-rose-50"
+                          }`}
+                          title="Remove item"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      )}
+                    </div>
+
+                    <textarea
+                      value={item.description}
+                      onChange={(e) => handleItemChange(idx, "description", e.target.value)}
+                      placeholder="Service scope / description details..."
+                      rows={2}
+                      className={themeStyles.textarea}
+                    />
+
+                    <div className="grid grid-cols-3 gap-2">
+                      <div>
+                        <span className={`text-[11px] block mb-1 font-medium ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
+                          Quantity
+                        </span>
+                        <input
+                          type="number"
+                          min="1"
+                          value={item.quantity}
+                          onChange={(e) => handleItemChange(idx, "quantity", e.target.value)}
+                          className={`${themeStyles.input} text-center`}
+                        />
+                      </div>
+                      <div>
+                        <span className={`text-[11px] block mb-1 font-medium ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
+                          Rate ({invoice.currencySymbol})
+                        </span>
+                        <input
+                          type="number"
+                          min="0"
+                          step="any"
+                          value={item.rate}
+                          onChange={(e) => handleItemChange(idx, "rate", e.target.value)}
+                          className={`${themeStyles.inputMono} text-right`}
+                        />
+                      </div>
+                      <div>
+                        <span className={`text-[11px] block mb-1 font-medium ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
+                          Total ({invoice.currencySymbol})
+                        </span>
+                        <div className={`w-full px-2.5 py-2 rounded-lg border-0 text-xs font-bold text-right font-mono ${
+                          isDark
+                            ? "bg-[#202124] text-zinc-100"
+                            : "bg-zinc-100 text-zinc-800"
+                        }`}>
+                          {Number(item.amount || 0).toLocaleString()}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+
+                <button
+                  type="button"
+                  onClick={handleAddItem}
+                  className={`w-full py-2 border border-dashed rounded-lg text-xs font-medium flex items-center justify-center gap-1.5 transition-colors ${
+                    isDark
+                      ? "border-zinc-700 hover:border-zinc-600 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/60"
+                      : "border-zinc-300 hover:border-zinc-400 text-zinc-600 hover:text-zinc-900 hover:bg-zinc-50"
+                  }`}
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  Add Custom Service Item
+                </button>
+              </div>
+            </div>
+
+            {/* 3. Invoice Serial & Payment Method (Moved to bottom!) */}
+            <div className="pt-6 space-y-3.5">
+              <div className="flex items-center justify-between pb-1">
+                <span className={themeStyles.cardTitle}>
+                  Invoice Serial & Payment Method
+                </span>
+                <span className={themeStyles.badgeMuted}>
+                  Single Settlement
+                </span>
+              </div>
+
+              {/* Total Amount & Currency */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className={themeStyles.label}>
+                    Total Amount ({invoice.currencySymbol})
+                  </label>
+                  <input
+                    type="number"
+                    min="0"
+                    step="any"
+                    value={invoice.totalAmount === 0 ? "" : invoice.totalAmount}
+                    onFocus={(e) => {
+                      if (Number(invoice.totalAmount) === 0) {
+                        handleTotalChange("");
+                      }
+                      e.target.select();
+                    }}
+                    onBlur={() => {
+                      if (invoice.totalAmount === "") {
+                        handleTotalChange(0);
+                      }
+                    }}
+                    onChange={(e) => handleTotalChange(e.target.value)}
+                    className={themeStyles.inputBoldMono}
+                    placeholder="0.00"
+                  />
+                </div>
+
                 <div>
                   <AdminDropdown
                     label="Currency"
@@ -1332,13 +1577,27 @@ export default function InvoiceGenerator() {
                     size="sm"
                   />
                 </div>
+              </div>
 
-                {/* Payment Status */}
+              {/* Payment Method & Payment Status */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <AdminDropdown
+                    label="Payment Method"
+                    options={PAYMENT_METHODS.map((m) => ({ value: m, label: m }))}
+                    value={invoice.paymentMethod}
+                    onChange={(val) =>
+                      setInvoice((prev) => ({ ...prev, paymentMethod: val }))
+                    }
+                    size="sm"
+                  />
+                </div>
+
                 <div>
                   <label className={themeStyles.label}>
                     Payment Status
                   </label>
-                  <div className="pt-1">
+                  <div className="pt-0.5">
                     <AdminDropdown
                       variant="pill"
                       size="sm"
@@ -1352,440 +1611,91 @@ export default function InvoiceGenerator() {
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
 
-          {/* 2. Client & Traveler Details */}
-          <div className={themeStyles.cardCompact}>
-            <div className={themeStyles.cardHeader}>
-              <span className={themeStyles.cardTitle}>
-                <User className="w-4 h-4 opacity-70" />
-                Client & Traveler Details
-              </span>
-            </div>
-
-            <div>
-              <label className={themeStyles.label}>
-                Client Full Name <span className="text-rose-500">*</span>
-              </label>
-              <input
-                type="text"
-                value={invoice.clientName}
-                onChange={(e) =>
-                  setInvoice((prev) => ({ ...prev, clientName: e.target.value }))
-                }
-                className={themeStyles.input}
-                placeholder="e.g. Mohamed Al-Mansoor"
-              />
-            </div>
-
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className={themeStyles.label}>
-                  Passport / ID No.
-                </label>
-                <input
-                  type="text"
-                  value={invoice.passportNumber}
-                  onChange={(e) =>
-                    setInvoice((prev) => ({ ...prev, passportNumber: e.target.value }))
-                  }
-                  className={themeStyles.inputMono}
-                  placeholder="e.g. A12984572"
-                />
-              </div>
-
-              <div>
-                <label className={themeStyles.label}>
-                  Phone / WhatsApp
-                </label>
-                <input
-                  type="text"
-                  value={invoice.clientPhone}
-                  onChange={(e) =>
-                    setInvoice((prev) => ({ ...prev, clientPhone: e.target.value }))
-                  }
-                  className={themeStyles.input}
-                  placeholder="+34 600 000 000"
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className={themeStyles.label}>
-                  Client Email
-                </label>
-                <input
-                  type="email"
-                  value={invoice.clientEmail}
-                  onChange={(e) =>
-                    setInvoice((prev) => ({ ...prev, clientEmail: e.target.value }))
-                  }
-                  className={themeStyles.input}
-                  placeholder="client@example.com"
-                />
-              </div>
-
-              <div>
-                <label className={themeStyles.label}>
-                  Country / Residence
-                </label>
-                <input
-                  type="text"
-                  value={invoice.clientAddress}
-                  onChange={(e) =>
-                    setInvoice((prev) => ({ ...prev, clientAddress: e.target.value }))
-                  }
-                  className={themeStyles.input}
-                  placeholder="e.g. Dubai, UAE"
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* 3. Invoice Serial & Payment Method */}
-          <div className={themeStyles.cardCompact}>
-            <div className={themeStyles.cardHeader}>
-              <span className={themeStyles.cardTitle}>
-                <Calendar className="w-4 h-4 opacity-70" />
-                Invoice Serial & Payment Method
-              </span>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <div className="flex items-center justify-between mb-1.5">
-                  <label className={`text-xs font-semibold flex items-center gap-1.5 ${isDark ? "text-zinc-300" : "text-zinc-700"}`}>
-                    <span>Invoice Serial</span>
-                    <span className={`${themeStyles.badgeMuted} px-1.5 py-0.2 rounded font-medium flex items-center gap-0.5`}>
-                      <Lock className="w-2.5 h-2.5 opacity-60" /> Locked
-                    </span>
+              {/* Invoice Serial (Compact Integrated Actions) & Issue Date */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className={themeStyles.label}>
+                    Invoice Serial
                   </label>
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={handleCopyInvoiceNumber}
-                      title="Copy invoice number"
-                      className={`text-[11px] font-medium flex items-center gap-1 transition cursor-pointer ${
-                        isDark ? "text-zinc-400 hover:text-zinc-200" : "text-zinc-600 hover:text-zinc-900"
-                      }`}
-                    >
-                      <Copy className="w-3 h-3 opacity-60" />
-                      Copy
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handleSyncSerial}
-                      disabled={isSyncing}
-                      title="Sync latest synchronized serial across all admins"
-                      className={`text-[11px] font-medium flex items-center gap-1 transition cursor-pointer ${
-                        isDark ? "text-zinc-400 hover:text-zinc-200" : "text-zinc-600 hover:text-zinc-900"
-                      }`}
-                    >
-                      <RotateCcw className={`w-3 h-3 ${isSyncing ? "animate-spin text-amber-500" : "opacity-60"}`} />
-                      Sync
-                    </button>
-                  </div>
-                </div>
-                <input
-                  type="text"
-                  value={invoice.invoiceNumber}
-                  readOnly
-                  disabled
-                  className={`w-full px-3 py-2 select-none cursor-not-allowed rounded-lg border text-xs font-mono font-bold outline-none ${
-                    isDark
-                      ? "bg-zinc-900/90 text-zinc-200 border-zinc-800"
-                      : "bg-zinc-100 text-zinc-900 border-zinc-200"
-                  }`}
-                  title="Invoice serial number is synchronized across all admins and locked from manual editing."
-                />
-              </div>
-
-              <div>
-                <AdminDropdown
-                  label="Payment Method"
-                  options={PAYMENT_METHODS.map((m) => ({ value: m, label: m }))}
-                  value={invoice.paymentMethod}
-                  onChange={(val) =>
-                    setInvoice((prev) => ({ ...prev, paymentMethod: val }))
-                  }
-                  size="sm"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className={`${themeStyles.label} flex items-center justify-between`}>
-                <span>Issue Date</span>
-                <span className={`${themeStyles.subtext} font-normal`}>
-                  (Year change auto-updates serial)
-                </span>
-              </label>
-              <input
-                type="date"
-                value={invoice.issueDate}
-                onChange={(e) => handleIssueDateChange(e.target.value)}
-                className={themeStyles.input}
-              />
-            </div>
-          </div>
-
-          {/* 4. Service Line Items & Travel Agency Presets */}
-          <div className={themeStyles.card}>
-            <div className={`${themeStyles.cardHeader} flex-wrap gap-2`}>
-              <span className={themeStyles.cardTitle}>
-                <CreditCard className="w-4 h-4 opacity-70" />
-                Service Line Items
-              </span>
-
-              {/* Package Actions: Save Package, Load Package Dropdown, Manage Packages */}
-              <div className="flex items-center gap-2 flex-wrap">
-                {/* Quick Save Current Items as Package */}
-                <button
-                  type="button"
-                  onClick={() => {
-                    const fallbackName = invoice.destination
-                      ? `${invoice.destination} Package`
-                      : "Custom Travel Package";
-                    setQuickSaveName(fallbackName);
-                    setIsQuickSaveOpen(true);
-                  }}
-                  title="Save current invoice items as a reusable package"
-                  className={themeStyles.btnSecondary}
-                >
-                  <BookmarkPlus className="w-3.5 h-3.5 opacity-70" />
-                  <span className="hidden sm:inline">Save Package</span>
-                </button>
-
-                {/* Preset Dropdown */}
-                <div className="relative group">
-                  <button
-                    type="button"
-                    className={themeStyles.btnSecondary}
-                  >
-                    <Package className="w-3.5 h-3.5 opacity-70" />
-                    <span>Load Package</span>
-                    <ChevronDown className="w-3 h-3 opacity-60" />
-                  </button>
-                  <div className={`absolute right-0 mt-1 w-72 rounded-xl shadow-xl py-1.5 hidden group-hover:block group-focus-within:block z-30 border ${
-                    isDark ? "bg-[#18181b] border-zinc-800 text-zinc-100" : "bg-white border-zinc-200 text-zinc-700"
-                  }`}>
-                    <div className={`px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider border-b flex items-center justify-between ${
-                      isDark ? "text-zinc-400 border-zinc-800" : "text-zinc-400 border-zinc-100"
-                    }`}>
-                      <span>Saved Packages ({packages.length})</span>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setIsPackagesModalOpen(true);
-                          setEditingPackage(null);
-                        }}
-                        className={`font-semibold hover:underline ${isDark ? "text-zinc-100" : "text-zinc-900"}`}
-                      >
-                        Manage
-                      </button>
-                    </div>
-                    <div className="max-h-60 overflow-y-auto py-1">
-                      {packages.map((pkg) => {
-                        const pkgTotal = (pkg.items || []).reduce(
-                          (sum, it) =>
-                            sum +
-                            (Number(it.amount) ||
-                              (Number(it.quantity) || 1) * (Number(it.rate) || 0)),
-                          0
-                        );
-                        return (
-                          <button
-                            key={pkg.id || pkg.name}
-                            type="button"
-                            onClick={() => handleApplyPreset(pkg)}
-                            className={`w-full text-left px-3 py-2 text-xs font-medium border-b last:border-none flex items-center justify-between gap-2 group/item transition-colors ${
-                              isDark
-                                ? "hover:bg-zinc-800/80 text-zinc-300 hover:text-zinc-100 border-zinc-800"
-                                : "hover:bg-zinc-50 text-zinc-700 hover:text-zinc-900 border-zinc-100"
-                            }`}
-                          >
-                            <span className="truncate">
-                              {pkg.name}
-                            </span>
-                            <span className={`text-[11px] font-mono font-semibold shrink-0 ${
-                              isDark ? "text-zinc-400" : "text-zinc-500"
-                            }`}>
-                              {invoice.currencySymbol || "€"}{pkgTotal.toLocaleString()}
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                    <div className={`pt-1.5 mt-1 border-t px-2 space-y-1 ${
-                      isDark ? "border-zinc-800" : "border-zinc-100"
-                    }`}>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const fallbackName = invoice.destination
-                            ? `${invoice.destination} Package`
-                            : "Custom Travel Package";
-                          setQuickSaveName(fallbackName);
-                          setIsQuickSaveOpen(true);
-                        }}
-                        className={`w-full text-left px-2 py-1.5 text-xs rounded-lg font-medium flex items-center gap-2 transition-colors ${
-                          isDark ? "text-zinc-300 hover:bg-zinc-800" : "text-zinc-700 hover:bg-zinc-100"
-                        }`}
-                      >
-                        <Plus className="w-3.5 h-3.5 opacity-70" />
-                        <span>Save Current Items as Package</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setIsPackagesModalOpen(true);
-                          setEditingPackage(null);
-                        }}
-                        className={`w-full text-left px-2 py-1.5 text-xs rounded-lg font-semibold flex items-center gap-2 transition-colors ${
-                          isDark ? "text-zinc-100 hover:bg-zinc-800" : "text-zinc-900 hover:bg-zinc-100"
-                        }`}
-                      >
-                        <Sliders className="w-3.5 h-3.5 opacity-70" />
-                        <span>Manage & Edit Packages...</span>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Direct Manage Button */}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsPackagesModalOpen(true);
-                    setEditingPackage(null);
-                  }}
-                  title="Open Saved Packages Manager"
-                  className={themeStyles.btnSecondary}
-                >
-                  <Sliders className="w-3 h-3 opacity-70" />
-                  <span>Manage</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Items List */}
-            <div className="space-y-3">
-              {invoice.items.map((item, idx) => (
-                <div
-                  key={item.id || idx}
-                  className={themeStyles.itemCard}
-                >
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="relative flex items-center">
                     <input
                       type="text"
-                      value={item.title}
-                      onChange={(e) => handleItemChange(idx, "title", e.target.value)}
-                      placeholder="Service Title"
-                      className={`${themeStyles.input} font-semibold`}
+                      value={invoice.invoiceNumber}
+                      readOnly
+                      disabled
+                      className={`w-full pl-3 pr-20 py-2 select-none cursor-not-allowed rounded-lg text-xs font-mono font-bold outline-none border-0 ${
+                        isDark
+                          ? "bg-[#202124] text-[#E8EAED]"
+                          : "bg-gray-100 text-[#202124]"
+                      }`}
+                      title="Invoice serial number is synchronized across all admins and locked from manual editing."
                     />
-                    {invoice.items.length > 1 && (
+                    <div className="absolute right-1.5 flex items-center gap-0.5">
+                      <span
+                        title="Locked from manual editing"
+                        className="p-1 text-[#5F6368] dark:text-[#9AA0A6] opacity-70 select-none"
+                      >
+                        <Lock className="w-3.5 h-3.5" />
+                      </span>
                       <button
                         type="button"
-                        onClick={() => handleRemoveItem(idx)}
-                        className={`p-1.5 rounded-lg transition-colors ${
-                          isDark
-                            ? "text-zinc-400 hover:text-rose-400 hover:bg-rose-950/40"
-                            : "text-zinc-400 hover:text-rose-600 hover:bg-rose-50"
-                        }`}
-                        title="Remove item"
+                        onClick={handleCopyInvoiceNumber}
+                        title="Copy invoice serial"
+                        className="p-1 rounded text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
                       >
-                        <Trash2 className="w-3.5 h-3.5" />
+                        <Copy className="w-3.5 h-3.5" />
                       </button>
-                    )}
-                  </div>
-
-                  <textarea
-                    value={item.description}
-                    onChange={(e) => handleItemChange(idx, "description", e.target.value)}
-                    placeholder="Service scope / description details..."
-                    rows={2}
-                    className={themeStyles.textarea}
-                  />
-
-                  <div className="grid grid-cols-3 gap-2">
-                    <div>
-                      <span className={`text-[11px] block mb-1 font-medium ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
-                        Quantity
-                      </span>
-                      <input
-                        type="number"
-                        min="1"
-                        value={item.quantity}
-                        onChange={(e) => handleItemChange(idx, "quantity", e.target.value)}
-                        className={`${themeStyles.input} text-center`}
-                      />
-                    </div>
-                    <div>
-                      <span className={`text-[11px] block mb-1 font-medium ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
-                        Rate ({invoice.currencySymbol})
-                      </span>
-                      <input
-                        type="number"
-                        min="0"
-                        step="any"
-                        value={item.rate}
-                        onChange={(e) => handleItemChange(idx, "rate", e.target.value)}
-                        className={`${themeStyles.inputMono} text-right`}
-                      />
-                    </div>
-                    <div>
-                      <span className={`text-[11px] block mb-1 font-medium ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
-                        Total ({invoice.currencySymbol})
-                      </span>
-                      <div className={`w-full px-2.5 py-2 rounded-lg border text-xs font-bold text-right font-mono ${
-                        isDark
-                          ? "bg-zinc-800/90 text-zinc-100 border-zinc-700/80"
-                          : "bg-zinc-100/90 text-zinc-800 border-zinc-200"
-                      }`}>
-                        {Number(item.amount || 0).toLocaleString()}
-                      </div>
+                      <button
+                        type="button"
+                        onClick={handleSyncSerial}
+                        disabled={isSyncing}
+                        title="Sync latest synchronized serial across all admins"
+                        className="p-1 rounded text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer disabled:opacity-40"
+                      >
+                        <RotateCcw className={`w-3.5 h-3.5 ${isSyncing ? "animate-spin text-[#1A73E8] dark:text-[#8AB4F8]" : ""}`} />
+                      </button>
                     </div>
                   </div>
                 </div>
-              ))}
 
-              <button
-                type="button"
-                onClick={handleAddItem}
-                className={`w-full py-2 border border-dashed rounded-lg text-xs font-medium flex items-center justify-center gap-1.5 transition-colors ${
-                  isDark
-                    ? "border-zinc-700 hover:border-zinc-600 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/60"
-                    : "border-zinc-300 hover:border-zinc-400 text-zinc-600 hover:text-zinc-900 hover:bg-zinc-50"
-                }`}
-              >
-                <Plus className="w-3.5 h-3.5" />
-                Add Custom Service Item
-              </button>
-            </div>
-          </div>
-
-          {/* 5. Client Notes & Terms */}
-          <div className={themeStyles.cardCompact}>
-            <div className={themeStyles.cardHeader}>
-              <span className={themeStyles.cardTitle}>
-                <Building2 className="w-4 h-4 opacity-70" />
-                Notes & Terms
-              </span>
+                <div>
+                  <label className={`${themeStyles.label} flex items-center justify-between`}>
+                    <span>Issue Date</span>
+                    <span className={`${themeStyles.subtext} font-normal hidden sm:inline`}>
+                      (Auto-syncs serial year)
+                    </span>
+                  </label>
+                  <input
+                    type="date"
+                    value={invoice.issueDate}
+                    onChange={(e) => handleIssueDateChange(e.target.value)}
+                    className={themeStyles.input}
+                  />
+                </div>
+              </div>
             </div>
 
-            <div>
-              <label className={themeStyles.label}>
-                Client Notes / Payment Terms
-              </label>
-              <textarea
-                value={invoice.notes}
-                onChange={(e) => setInvoice((prev) => ({ ...prev, notes: e.target.value }))}
-                rows={3}
-                className={themeStyles.textarea}
-                placeholder="Notes or terms to appear on the invoice..."
-              />
+            {/* 4. Notes & Terms */}
+            <div className="pt-6 space-y-3.5">
+              <div className="flex items-center justify-between pb-1">
+                <span className={themeStyles.cardTitle}>
+                  Notes & Terms
+                </span>
+              </div>
+
+              <div>
+                <label className={themeStyles.label}>
+                  Client Notes / Payment Terms
+                </label>
+                <textarea
+                  value={invoice.notes}
+                  onChange={(e) => setInvoice((prev) => ({ ...prev, notes: e.target.value }))}
+                  rows={3}
+                  className={themeStyles.textarea}
+                  placeholder="Notes or terms to appear on the invoice..."
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -1923,6 +1833,181 @@ export default function InvoiceGenerator() {
               </div>
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* ── BOTTOM ACTION BAR CARD (Moved from top to bottom with Action Dropdown with select options) ── */}
+      <div className={`rounded-xl px-4 sm:px-5 py-3 sm:py-3.5 flex flex-wrap items-center justify-between gap-3 sm:gap-4 print:hidden transition-all duration-150 border-0 shadow-none ${
+        isDark
+          ? "bg-[#282A2C] text-zinc-100"
+          : "bg-white text-zinc-900"
+      }`}>
+        {/* Payment Type Selection */}
+        <div className="flex items-center gap-2.5">
+          <AdminDropdown
+            variant="pill"
+            size="xs"
+            value={invoice.paymentType || "One-Time Payment Only"}
+            options={[
+              { value: "One-Time Payment Only", label: "One-Time Payment Only" },
+              { value: "Full Settlement", label: "Full Settlement" },
+            ]}
+            onChange={(val) => setInvoice((prev) => ({ ...prev, paymentType: val }))}
+          />
+        </div>
+
+        {/* Action Dropdown Menu & Primary Download Button */}
+        <div className="flex items-center gap-2.5 flex-wrap">
+          {/* Action Dropdown Button with Select Options */}
+          <div className="relative" ref={actionMenuRef}>
+            <button
+              type="button"
+              onClick={() => setActionMenuOpen((prev) => !prev)}
+              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer select-none border-0 ${
+                isDark
+                  ? "bg-[#303134] hover:bg-[#3C4043] text-[#E8EAED]"
+                  : "bg-[#F0F4F9] hover:bg-[#E8F0FE] text-[#202124]"
+              }`}
+              title="More invoice actions"
+            >
+              <Sliders className="w-3.5 h-3.5 text-[#1A73E8] dark:text-[#8AB4F8]" />
+              <span>Actions</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] transition-transform duration-200 ${
+                  actionMenuOpen ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+
+            {actionMenuOpen && (
+              <div
+                className={`absolute right-0 bottom-full mb-2 w-64 rounded-xl py-1.5 z-50 border-0 shadow-2xl font-gsc divide-y divide-gray-100 dark:divide-white/5 animate-in fade-in zoom-in-95 duration-150 ${
+                  isDark ? "bg-[#303134] text-[#E8EAED]" : "bg-white text-[#202124]"
+                }`}
+              >
+                <div className="p-1 space-y-0.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActionMenuOpen(false);
+                      handleDownloadPDF();
+                    }}
+                    disabled={isExporting}
+                    className={`w-full text-left px-3 py-2 rounded-lg text-xs font-semibold flex items-center justify-between gap-2.5 transition-colors cursor-pointer ${
+                      isDark ? "hover:bg-[#3C4043] text-[#8AB4F8]" : "hover:bg-[#E8F0FE] text-[#1A73E8]"
+                    }`}
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <Download className="w-4 h-4 shrink-0" />
+                      <span>Download PDF</span>
+                    </div>
+                    <span className="text-[10px] uppercase font-mono tracking-wider opacity-60">
+                      Export
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActionMenuOpen(false);
+                      handleSaveJSON();
+                    }}
+                    disabled={isSaving}
+                    className={`w-full text-left px-3 py-2 rounded-lg text-xs font-medium flex items-center justify-between gap-2.5 transition-colors cursor-pointer ${
+                      isDark ? "hover:bg-[#3C4043] text-[#E8EAED]" : "hover:bg-[#F0F4F9] text-[#202124]"
+                    }`}
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <Save className="w-4 h-4 text-emerald-500 shrink-0" />
+                      <span>Save to Database</span>
+                    </div>
+                    <span className="text-[10px] font-mono opacity-50">Ctrl+S</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActionMenuOpen(false);
+                      setIsHistoryOpen(true);
+                      loadSavedInvoices();
+                    }}
+                    className={`w-full text-left px-3 py-2 rounded-lg text-xs font-medium flex items-center justify-between gap-2.5 transition-colors cursor-pointer ${
+                      isDark ? "hover:bg-[#3C4043] text-[#E8EAED]" : "hover:bg-[#F0F4F9] text-[#202124]"
+                    }`}
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <FileText className="w-4 h-4 text-[#1A73E8] dark:text-[#8AB4F8] shrink-0" />
+                      <span>Saved Invoices Archive</span>
+                    </div>
+                    <span className={`text-[10px] font-mono px-1.5 py-0.2 rounded font-semibold ${
+                      isDark ? "bg-[#282A2C] text-[#BDC1C6]" : "bg-[#E8F0FE] text-[#1A73E8]"
+                    }`}>
+                      {savedInvoices.length}
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActionMenuOpen(false);
+                      handlePrint();
+                    }}
+                    className={`w-full text-left px-3 py-2 rounded-lg text-xs font-medium flex items-center justify-between gap-2.5 transition-colors cursor-pointer ${
+                      isDark ? "hover:bg-[#3C4043] text-[#E8EAED]" : "hover:bg-[#F0F4F9] text-[#202124]"
+                    }`}
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <Printer className="w-4 h-4 text-purple-500 shrink-0" />
+                      <span>Print Invoice</span>
+                    </div>
+                    <span className="text-[10px] font-mono opacity-50">Ctrl+P</span>
+                  </button>
+                </div>
+
+                <div className="p-1 space-y-0.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActionMenuOpen(false);
+                      handleLoadSample();
+                    }}
+                    className={`w-full text-left px-3 py-2 rounded-lg text-xs font-medium flex items-center gap-2.5 transition-colors cursor-pointer ${
+                      isDark ? "hover:bg-[#3C4043] text-[#E8EAED]" : "hover:bg-[#F0F4F9] text-[#202124]"
+                    }`}
+                  >
+                    <RotateCcw className="w-4 h-4 text-amber-500 shrink-0" />
+                    <span>Load Sample Data</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActionMenuOpen(false);
+                      handleReset();
+                    }}
+                    className={`w-full text-left px-3 py-2 rounded-lg text-xs font-medium flex items-center gap-2.5 transition-colors cursor-pointer ${
+                      isDark ? "hover:bg-rose-950/40 text-rose-400" : "hover:bg-rose-50 text-rose-600"
+                    }`}
+                  >
+                    <Trash2 className="w-4 h-4 shrink-0" />
+                    <span>Reset to Blank</span>
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Primary Quick Download Button */}
+          <AdminButton
+            variant="primary"
+            onClick={handleDownloadPDF}
+            disabled={isExporting}
+            loading={isExporting}
+            title="Download official PDF invoice"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>{isExporting ? "Exporting..." : "Download PDF"}</span>
+          </AdminButton>
         </div>
       </div>
 

@@ -171,12 +171,8 @@ export default function Dashboard() {
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto font-gsc">
-      {/* ── GSC Page Title (No Subtitle Description) ── */}
-      <div className="flex items-center justify-between pb-1">
-        <h1 className="text-xl sm:text-[22px] font-medium text-[#202124] dark:text-[#E8EAED] tracking-tight">
-          Overview
-        </h1>
-
+      {/* ── Top Bar Action ── */}
+      <div className="flex items-center justify-end pb-1">
         <button
           type="button"
           onClick={() => loadData(true)}
@@ -248,7 +244,7 @@ export default function Dashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
         {/* Recent Submissions Table (2 cols) */}
         <div className="lg:col-span-2">
-          <div className="bg-white dark:bg-[#1E1F20] rounded-lg overflow-hidden border-0 shadow-none">
+          <div className="bg-white dark:bg-[#282A2C] rounded-lg overflow-hidden border-0 shadow-none">
             {/* Table Header Bar */}
             <div className="px-5 py-4 flex items-center justify-between gap-4 border-0">
               <div className="flex items-center gap-2.5">
@@ -339,7 +335,7 @@ export default function Dashboard() {
                   <div className="hidden md:block overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                       <thead>
-                        <tr className="text-[11px] font-medium text-[#5F6368] dark:text-[#9AA0A6] bg-[#F8FAFD] dark:bg-[#252729] border-0">
+                        <tr className="text-[11px] font-medium text-[#5F6368] dark:text-[#9AA0A6] bg-[#F8FAFD] dark:bg-[#202124] border-0">
                           <th className="py-2.5 px-5 font-medium">Client</th>
                           <th className="py-2.5 px-4 font-medium">Service</th>
                           <th className="py-2.5 px-4 font-medium">Received</th>
@@ -347,11 +343,11 @@ export default function Dashboard() {
                           <th className="py-2.5 px-5 font-medium text-right">Action</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#F0F4F9] dark:divide-[#282A2C] text-xs">
+                      <tbody className="divide-y divide-[#F0F4F9] dark:divide-[#202124] text-xs">
                         {recentSubs.map((s) => (
                           <tr
                             key={s.id}
-                            className="transition-colors hover:bg-[#F8FAFD] dark:hover:bg-[#252729]"
+                            className="transition-colors hover:bg-[#F8FAFD] dark:hover:bg-[#303134]"
                           >
                             <td className="py-3 px-5">
                               <div className="flex items-center gap-3">
@@ -422,7 +418,7 @@ export default function Dashboard() {
         {/* ── Right Column: Shortcuts & System Info ── */}
         <div className="space-y-6">
           {/* Quick Navigation Card */}
-          <div className="bg-white dark:bg-[#1E1F20] rounded-lg p-5 border-0 shadow-none">
+          <div className="bg-white dark:bg-[#282A2C] rounded-lg p-5 border-0 shadow-none">
             <h3 className="text-sm font-medium text-[#202124] dark:text-[#E8EAED] mb-3">
               Quick Navigation
             </h3>
@@ -434,7 +430,7 @@ export default function Dashboard() {
                   <Link
                     key={i}
                     to={action.path}
-                    className="flex items-center justify-between p-2.5 rounded-lg hover:bg-[#F0F4F9] dark:hover:bg-[#282A2C] transition-colors group"
+                    className="flex items-center justify-between p-2.5 rounded-lg hover:bg-[#F0F4F9] dark:hover:bg-[#303134] transition-colors group"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <div className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 bg-[#EEF3FB] dark:bg-[#004A77] text-[#1A73E8] dark:text-[#8AB4F8]">
@@ -452,7 +448,7 @@ export default function Dashboard() {
           </div>
 
           {/* System Status Overview */}
-          <div className="bg-white dark:bg-[#1E1F20] rounded-lg p-5 border-0 shadow-none space-y-3">
+          <div className="bg-white dark:bg-[#282A2C] rounded-lg p-5 border-0 shadow-none space-y-3">
             <h3 className="text-sm font-medium text-[#202124] dark:text-[#E8EAED]">
               System Status
             </h3>
