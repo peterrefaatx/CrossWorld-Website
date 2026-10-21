@@ -8,9 +8,10 @@ import {
   Plus,
   Pencil,
   Trash2,
+  Copy,
 } from "lucide-react";
 import { api } from "@/api/apiClient";
-import toast from "react-hot-toast";
+import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
 import { useAdminTheme } from "@/lib/AdminThemeContext";
 import {
@@ -24,6 +25,7 @@ import {
   AdminInput,
   AdminDropdown,
   AdminModal,
+  AdminConfirmModal,
 } from "@/components/admin";
 
 export default function AdminSettings() {
@@ -45,6 +47,7 @@ export default function AdminSettings() {
     newPassword: "",
   });
   const [passwordLoading, setPasswordLoading] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(null);
 
   useEffect(() => {
     if (user?.role === "admin") {
@@ -167,19 +170,25 @@ export default function AdminSettings() {
     }
   };
 
-  const handleDeleteUser = async (id, email) => {
+  const handleCopyEmail = (email) => {
+    navigator.clipboard
+      .writeText(email)
+      .then(() => toast.success("Email copied to clipboard"))
+      .catch(() => toast.error("Failed to copy email"));
+  };
+
+  const handleDeleteUser = (id, email) => {
     if (id === user?.id) {
       return toast.error(
         t("admin.cannotDeleteSelf", "You cannot delete your own account")
       );
     }
-    if (
-      !confirm(
-        t("admin.confirmDeleteUser", `Are you sure you want to delete user ${email}?`)
-      )
-    )
-      return;
+    setConfirmDelete({ id, email });
+  };
 
+  const handleConfirmDeleteUser = async () => {
+    const { id, email } = confirmDelete;
+    setConfirmDelete(null);
     try {
       await api.auth.deleteUser(id);
       toast.success(t("admin.deletedSuccess", "User deleted successfully"));
@@ -387,6 +396,18 @@ export default function AdminSettings() {
                           <td className="py-3 px-5 text-right">
                             <div className="flex items-center justify-end gap-1">
                               <button
+                                onClick={() => handleCopyEmail(u.email)}
+                                className={`p-1.5 rounded transition-colors ${
+                                  isDark
+                                    ? "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800"
+                                    : "text-zinc-400 hover:text-zinc-700 hover:bg-zinc-100"
+                                }`}
+                                title="Copy email address"
+                              >
+                                <Copy className="w-3.5 h-3.5" />
+                              </button>
+
+                              <button
                                 onClick={() => handleEditUser(u)}
                                 className={`p-1.5 rounded transition-colors ${
                                   isDark
@@ -520,6 +541,20 @@ export default function AdminSettings() {
           />
         </div>
       </AdminModal>
+
+      <AdminConfirmModal
+        open={!!confirmDelete}
+        onClose={() => setConfirmDelete(null)}
+        onConfirm={handleConfirmDeleteUser}
+        title={t("admin.confirmDeleteUser", `Delete user ${confirmDelete?.email || ""}?`)}
+        description={t(
+          "admin.confirmDeleteUserDesc",
+          "This action cannot be undone. The user account will be permanently removed."
+        )}
+        confirmLabel={t("admin.delete", "Delete")}
+        cancelLabel={t("admin.cancel", "Cancel")}
+        variant="danger"
+      />
     </div>
   );
 }

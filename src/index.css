@@ -698,4 +698,206 @@ img[alt*="CrossWorld"] {
   .animate-marquee-vertical {
     animation-play-state: paused;
   }
-}
+}
+
+/* ─── Google Material 3 Minimal Toast UI ───────────────────────── */
+[data-sonner-toaster] {
+  --font-family: 'Roboto', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+  font-family: var(--font-family) !important;
+  z-index: 99999 !important;
+}
+
+[data-sonner-toaster][data-y-position="bottom"] {
+  bottom: 24px !important;
+}
+
+[data-sonner-toaster][data-x-position="right"] {
+  right: 24px !important;
+}
+
+@media (max-width: 768px) {
+  [data-sonner-toaster][data-y-position="bottom"] {
+    bottom: 80px !important; /* Clearance above mobile navigation bars */
+    right: 16px !important;
+    left: 16px !important;
+  }
+}
+
+/* Base Toast Container */
+[data-sonner-toast] {
+  border-radius: 12px !important;
+  font-family: 'Roboto', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+  padding: 12px 16px !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  transition: all 0.22s cubic-bezier(0, 0, 0.2, 1) !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Light Mode: Google Material 3 Elevated Card */
+:root:not(.dark) [data-sonner-toast],
+[data-theme='light'] [data-sonner-toast] {
+  background-color: #ffffff !important;
+  color: #1f1f1f !important;
+  border-color: #e3e3e3 !important;
+  box-shadow: 0 1px 3px 0 rgba(60, 64, 67, 0.15), 0 4px 14px 2px rgba(60, 64, 67, 0.08) !important;
+}
+
+/* Dark Mode: Google Material 3 Charcoal Surface (#282A2C) */
+.dark [data-sonner-toast],
+[data-theme='dark'] [data-sonner-toast] {
+  background-color: #282a2c !important;
+  color: #f1f3f4 !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Typography */
+[data-sonner-toast] [data-title] {
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+  color: inherit !important;
+}
+
+[data-sonner-toast] [data-description] {
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  opacity: 0.8 !important;
+  color: inherit !important;
+}
+
+/* Google-Inspired Status Icons */
+[data-sonner-toast] [data-icon] {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 20px !important;
+  height: 20px !important;
+  flex-shrink: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Success: Google Green (#1E8E3E / #34A853) */
+[data-sonner-toast][data-type='success'] [data-icon] {
+  color: #1e8e3e !important;
+}
+.dark [data-sonner-toast][data-type='success'] [data-icon] {
+  color: #34a853 !important;
+}
+
+/* Error: Google Red (#D93025 / #EA4335) */
+[data-sonner-toast][data-type='error'] [data-icon] {
+  color: #d93025 !important;
+}
+.dark [data-sonner-toast][data-type='error'] [data-icon] {
+  color: #ea4335 !important;
+}
+
+/* Info: Google Blue (#1A73E8 / #4285F4) */
+[data-sonner-toast][data-type='info'] [data-icon] {
+  color: #1a73e8 !important;
+}
+.dark [data-sonner-toast][data-type='info'] [data-icon] {
+  color: #4285f4 !important;
+}
+
+/* Warning: Google Amber (#F29900 / #FBBC04) */
+[data-sonner-toast][data-type='warning'] [data-icon] {
+  color: #f29900 !important;
+}
+.dark [data-sonner-toast][data-type='warning'] [data-icon] {
+  color: #fbbc04 !important;
+}
+
+/* Google Minimal Close Button - Positioned Centered Inside the Card */
+[data-sonner-toast] {
+  position: relative !important;
+  padding: 12px 42px 12px 16px !important; /* Dedicated clearance on the right for the close button */
+}
+
+[data-sonner-toast] [data-close-button] {
+  position: absolute !important;
+  top: 50% !important;
+  right: 12px !important;
+  left: auto !important;
+  bottom: auto !important;
+  transform: translateY(-50%) !important; /* Perfectly centered vertically inside the card */
+  margin: 0 !important;
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  border: none !important;
+  cursor: pointer !important;
+  opacity: 0.55 !important;
+  transition: all 0.15s cubic-bezier(0.2, 0, 0, 1) !important;
+  color: inherit !important;
+  box-shadow: none !important;
+}
+
+[data-sonner-toast] [data-close-button] svg {
+  width: 14px !important;
+  height: 14px !important;
+}
+
+[data-sonner-toast] [data-close-button]:hover {
+  opacity: 1 !important;
+  background-color: rgba(60, 64, 67, 0.1) !important;
+  transform: translateY(-50%) scale(1.05) !important;
+}
+
+.dark [data-sonner-toast] [data-close-button]:hover {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* RTL Support for Toast */
+[dir="rtl"] [data-sonner-toast],
+html[dir="rtl"] [data-sonner-toast] {
+  padding: 12px 16px 12px 42px !important;
+}
+
+[dir="rtl"] [data-sonner-toast] [data-close-button],
+html[dir="rtl"] [data-sonner-toast] [data-close-button] {
+  right: auto !important;
+  left: 12px !important;
+}
+
+/* ─── Google Material 3 Dialog Animations ──────────────────────── */
+@keyframes google-scrim-enter {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes google-dialog-enter {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-google-scrim {
+  animation: google-scrim-enter 220ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+.animate-google-dialog {
+  animation: google-dialog-enter 280ms cubic-bezier(0.05, 0.7, 0.1, 1) forwards;
+  will-change: transform, opacity;
+}
+
+

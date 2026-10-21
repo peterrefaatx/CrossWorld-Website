@@ -10,6 +10,7 @@ import {
   ChevronLeft,
   ImageIcon,
   Search,
+  Copy,
 } from "lucide-react";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
@@ -25,6 +26,7 @@ import {
   AdminTextarea,
   AdminTableSkeleton,
   AdminEmptyState,
+  AdminConfirmModal,
 } from "@/components/admin";
 import { useAdminTheme } from "@/lib/AdminThemeContext";
 
@@ -62,6 +64,7 @@ export default function Articles() {
   const [uploading, setUploading] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [filterTab, setFilterTab] = useState("all"); // all | published | draft
+  const [confirmDelete, setConfirmDelete] = useState(null);
 
   const load = async () => {
     setLoading(true);
@@ -161,14 +164,15 @@ export default function Articles() {
       const data = { ...form, published: pub };
       if (editing) {
         await api.articles.update(editing.id || editing._id, data);
+        toast.success(t("admin.updateSuccess", "Article updated successfully"));
       } else {
         await api.articles.create(data);
+        toast.success(
+          pub
+            ? t("admin.publishedSuccess", "Article published successfully")
+            : t("admin.draftSavedSuccess", "Article saved as draft")
+        );
       }
-      toast.success(
-        pub
-          ? t("admin.publishedSuccess", "Published successfully")
-          : t("admin.draftSavedSuccess", "Saved as draft")
-      );
       setView("list");
       load();
     } catch (error) {
@@ -177,13 +181,20 @@ export default function Articles() {
     setSaving(false);
   };
 
-  const del = async (id) => {
-    if (
-      !confirm(
-        t("admin.confirmDeleteArticle", "Are you sure you want to delete this article?")
-      )
-    )
-      return;
+  const handleCopyLink = (a) => {
+    const slugOrId = a.slug || a.id || a._id;
+    const url = `${window.location.origin}/article/${slugOrId}`;
+    navigator.clipboard
+      .writeText(url)
+      .then(() => toast.success("Article link copied to clipboard!"))
+      .catch(() => toast.error("Failed to copy article link to clipboard"));
+  };
+
+  const del = (id) => setConfirmDelete(id);
+
+  const handleConfirmDelete = async () => {
+    const id = confirmDelete;
+    setConfirmDelete(null);
     try {
       await api.articles.delete(id);
       toast.success(t("admin.deletedSuccess", "Deleted successfully"));
@@ -409,6 +420,7 @@ export default function Articles() {
      LIST VIEW (Articles Table)
      ══════════════════════════════════════════ */
   return (
+    <>
     <div className="space-y-6">
       {/* ── Page Header ── */}
       <AdminPageHeader
@@ -741,6 +753,18 @@ export default function Articles() {
                         </button>
 
                         <button
+                          onClick={() => handleCopyLink(a)}
+                          className={`p-1.5 rounded transition-colors cursor-pointer ${
+                            isDark
+                              ? "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800"
+                              : "text-zinc-400 hover:text-zinc-700 hover:bg-zinc-100"
+                          }`}
+                          title="Copy article link"
+                        >
+                          <Copy className="w-3.5 h-3.5" />
+                        </button>
+
+                        <button
                           onClick={() => del(a.id || a._id)}
                           className={`p-1.5 rounded transition-colors cursor-pointer ${
                             isDark
@@ -772,5 +796,20 @@ export default function Articles() {
         </div>
       </AdminCard>
     </div>
+
+      <AdminConfirmModal
+        open={!!confirmDelete}
+        onClose={() => setConfirmDelete(null)}
+        onConfirm={handleConfirmDelete}
+        title={t("admin.confirmDeleteArticle", "Delete this article?")}
+        description={t(
+          "admin.confirmDeleteArticleDesc",
+          "This action cannot be undone. The article will be permanently removed."
+        )}
+        confirmLabel={t("admin.delete", "Delete")}
+        cancelLabel={t("admin.cancel", "Cancel")}
+        variant="danger"
+      />
+    </>
   );
 }

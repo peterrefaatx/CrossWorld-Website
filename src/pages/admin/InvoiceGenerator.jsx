@@ -35,7 +35,7 @@ import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
 import LuxuryInvoiceSheet from "@/components/invoice/LuxuryInvoiceSheet";
 import { api } from "@/api/apiClient";
-import { AdminButton, AdminDropdown } from "@/components/admin";
+import { AdminButton, AdminDropdown, AdminConfirmModal } from "@/components/admin";
 import { useAdminTheme } from "@/lib/AdminThemeContext";
 
 // Default preset packages for travel & immigration agencies
@@ -338,6 +338,7 @@ export default function InvoiceGenerator() {
   const [packageSearch, setPackageSearch] = useState("");
   const [isQuickSaveOpen, setIsQuickSaveOpen] = useState(false);
   const [quickSaveName, setQuickSaveName] = useState("");
+  const [confirmModalState, setConfirmModalState] = useState(null);
 
   // Sync saved packages to localStorage
   useEffect(() => {
@@ -468,6 +469,14 @@ export default function InvoiceGenerator() {
     recalculateFromItems(updated);
   };
 
+  const handleCopyInvoiceNumber = () => {
+    if (!invoice?.invoiceNumber) return;
+    navigator.clipboard
+      .writeText(invoice.invoiceNumber)
+      .then(() => toast.success(`Copied ${invoice.invoiceNumber} to clipboard`))
+      .catch(() => toast.error("Failed to copy invoice number"));
+  };
+
   const handleAddItem = () => {
     const newItem = {
       id: "item-" + Date.now(),
@@ -479,11 +488,13 @@ export default function InvoiceGenerator() {
     };
     const updated = [...invoice.items, newItem];
     recalculateFromItems(updated);
+    toast.success("Added new line item");
   };
 
   const handleRemoveItem = (index) => {
     const updated = invoice.items.filter((_, i) => i !== index);
     recalculateFromItems(updated);
+    toast.info("Removed line item");
   };
 
   // ── Package Management Handlers ──
@@ -600,13 +611,20 @@ export default function InvoiceGenerator() {
 
   const handleDeletePackage = (pkgId, pkgName, e) => {
     if (e) e.stopPropagation();
-    if (window.confirm(`Are you sure you want to delete the package "${pkgName}"?`)) {
-      setPackages((prev) => prev.filter((p) => p.id !== pkgId));
-      toast.success(`Deleted package: ${pkgName}`);
-      if (editingPackage && editingPackage.id === pkgId) {
-        setEditingPackage(null);
-      }
-    }
+    setConfirmModalState({
+      title: "Delete Service Package?",
+      description: `Are you sure you want to delete the package "${pkgName}"? This action cannot be undone.`,
+      confirmLabel: "Delete Package",
+      variant: "danger",
+      onConfirm: () => {
+        setPackages((prev) => prev.filter((p) => p.id !== pkgId));
+        toast.success(`Deleted package: ${pkgName}`);
+        if (editingPackage && editingPackage.id === pkgId) {
+          setEditingPackage(null);
+        }
+        setConfirmModalState(null);
+      },
+    });
   };
 
   const handleDuplicatePackage = (pkg, e) => {
@@ -621,14 +639,17 @@ export default function InvoiceGenerator() {
   };
 
   const handleResetDefaultPackages = () => {
-    if (
-      window.confirm(
-        "Are you sure you want to restore the default packages? Custom packages will be replaced."
-      )
-    ) {
-      setPackages(DEFAULT_PACKAGES);
-      toast.success("Restored default service packages");
-    }
+    setConfirmModalState({
+      title: "Restore Default Packages?",
+      description: "Are you sure you want to restore the default packages? Custom packages will be replaced.",
+      confirmLabel: "Restore Defaults",
+      variant: "warning",
+      onConfirm: () => {
+        setPackages(DEFAULT_PACKAGES);
+        toast.success("Restored default service packages");
+        setConfirmModalState(null);
+      },
+    });
   };
 
   const handleQuickSaveCurrentAsPackage = () => {
@@ -789,20 +810,28 @@ export default function InvoiceGenerator() {
   };
 
   // Delete invoice from JSON database
-  const handleDeleteSavedInvoice = async (id, invNum, e) => {
-    e.stopPropagation();
-    if (window.confirm(`Are you sure you want to delete invoice ${invNum} from JSON database?`)) {
-      try {
-        await api.invoices.delete(id);
-        toast.success(`Invoice ${invNum} deleted from JSON`);
-        loadSavedInvoices();
-        if (invoice.id === id) {
-          setIsEditingSaved(false);
+  const handleDeleteSavedInvoice = (id, invNum, e) => {
+    if (e) e.stopPropagation();
+    setConfirmModalState({
+      title: `Delete Invoice ${invNum}?`,
+      description: `Are you sure you want to delete invoice ${invNum} from JSON database? This action cannot be undone.`,
+      confirmLabel: "Delete Invoice",
+      variant: "danger",
+      onConfirm: async () => {
+        try {
+          await api.invoices.delete(id);
+          toast.success(`Invoice ${invNum} deleted from JSON`);
+          loadSavedInvoices();
+          if (invoice.id === id) {
+            setIsEditingSaved(false);
+          }
+        } catch {
+          toast.error("Failed to delete invoice");
+        } finally {
+          setConfirmModalState(null);
         }
-      } catch {
-        toast.error("Failed to delete invoice");
-      }
-    }
+      },
+    });
   };
 
   const handleLoadSample = () => {
@@ -818,44 +847,52 @@ export default function InvoiceGenerator() {
   };
 
   const handleReset = () => {
-    if (window.confirm("Are you sure you want to reset this invoice to a blank template?")) {
-      const yr = getYearFromDate(invoice.issueDate);
-      const currentSerial = extractSerialNumber(invoice.invoiceNumber);
-      const blank = {
-        ...SAMPLE_INVOICE,
-        id: undefined,
-        issueDate: invoice.issueDate,
-        invoiceNumber: formatInvoiceNumber(yr, currentSerial),
-        clientName: "",
-        passportNumber: "",
-        clientEmail: "",
-        clientPhone: "",
-        clientAddress: "",
-        items: [
-          {
-            id: "item-1",
-            title: "Travel & Visa Legal Service",
-            description: "Consultation, application filing, and document processing.",
-            quantity: 1,
-            rate: 1000,
-            amount: 1000,
-          },
-        ],
-        subtotal: 1000,
-        taxRate: 0,
-        taxAmount: 0,
-        totalAmount: 1000,
-        paymentMethod: "Bank Wire Transfer",
-        paymentStatus: "PAID",
-      };
-      setInvoice(blank);
-      setIsEditingSaved(false);
-      toast.info("Invoice reset to blank template.");
-    }
+    setConfirmModalState({
+      title: "Reset Invoice to Blank?",
+      description: "Are you sure you want to reset this invoice to a blank template? All unsaved edits will be cleared.",
+      confirmLabel: "Reset to Blank",
+      variant: "warning",
+      onConfirm: () => {
+        const yr = getYearFromDate(invoice.issueDate);
+        const currentSerial = extractSerialNumber(invoice.invoiceNumber);
+        const blank = {
+          ...SAMPLE_INVOICE,
+          id: undefined,
+          issueDate: invoice.issueDate,
+          invoiceNumber: formatInvoiceNumber(yr, currentSerial),
+          clientName: "",
+          passportNumber: "",
+          clientEmail: "",
+          clientPhone: "",
+          clientAddress: "",
+          items: [
+            {
+              id: "item-1",
+              title: "Travel & Visa Legal Service",
+              description: "Consultation, application filing, and document processing.",
+              quantity: 1,
+              rate: 1000,
+              amount: 1000,
+            },
+          ],
+          subtotal: 1000,
+          taxRate: 0,
+          taxAmount: 0,
+          totalAmount: 1000,
+          paymentMethod: "Bank Wire Transfer",
+          paymentStatus: "PAID",
+        };
+        setInvoice(blank);
+        setIsEditingSaved(false);
+        toast.info("Invoice reset to blank template.");
+        setConfirmModalState(null);
+      },
+    });
   };
 
   // 1-Click Print using clean print styling
   const handlePrint = () => {
+    toast.info("Opening system print dialog...");
     window.print();
   };
 
@@ -1437,18 +1474,31 @@ export default function InvoiceGenerator() {
                       <Lock className="w-2.5 h-2.5 opacity-60" /> Locked
                     </span>
                   </label>
-                  <button
-                    type="button"
-                    onClick={handleSyncSerial}
-                    disabled={isSyncing}
-                    title="Sync latest synchronized serial across all admins"
-                    className={`text-[11px] font-medium flex items-center gap-1 transition ${
-                      isDark ? "text-zinc-400 hover:text-zinc-200" : "text-zinc-600 hover:text-zinc-900"
-                    }`}
-                  >
-                    <RotateCcw className={`w-3 h-3 ${isSyncing ? "animate-spin text-amber-500" : "opacity-60"}`} />
-                    Sync
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handleCopyInvoiceNumber}
+                      title="Copy invoice number"
+                      className={`text-[11px] font-medium flex items-center gap-1 transition cursor-pointer ${
+                        isDark ? "text-zinc-400 hover:text-zinc-200" : "text-zinc-600 hover:text-zinc-900"
+                      }`}
+                    >
+                      <Copy className="w-3 h-3 opacity-60" />
+                      Copy
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleSyncSerial}
+                      disabled={isSyncing}
+                      title="Sync latest synchronized serial across all admins"
+                      className={`text-[11px] font-medium flex items-center gap-1 transition cursor-pointer ${
+                        isDark ? "text-zinc-400 hover:text-zinc-200" : "text-zinc-600 hover:text-zinc-900"
+                      }`}
+                    >
+                      <RotateCcw className={`w-3 h-3 ${isSyncing ? "animate-spin text-amber-500" : "opacity-60"}`} />
+                      Sync
+                    </button>
+                  </div>
                 </div>
                 <input
                   type="text"
@@ -2118,6 +2168,24 @@ export default function InvoiceGenerator() {
                       </button>
                       <button
                         type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          navigator.clipboard
+                            .writeText(inv.invoiceNumber)
+                            .then(() => toast.success(`Copied ${inv.invoiceNumber} to clipboard`))
+                            .catch(() => toast.error("Failed to copy invoice number"));
+                        }}
+                        title="Copy invoice number"
+                        className={`p-1.5 rounded-lg transition ${
+                          isDark
+                            ? "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800"
+                            : "text-slate-400 hover:text-slate-700 hover:bg-slate-100"
+                        }`}
+                      >
+                        <Copy className="w-4 h-4" />
+                      </button>
+                      <button
+                        type="button"
                         onClick={(e) => handleDeleteSavedInvoice(inv.id, inv.invoiceNumber, e)}
                         title="Delete from JSON archive"
                         className={`p-1.5 rounded-lg transition ${
@@ -2755,6 +2823,20 @@ export default function InvoiceGenerator() {
           </div>,
           document.body
         )}
+
+      {/* ── Admin Confirm Modal ── */}
+      {confirmModalState && (
+        <AdminConfirmModal
+          open={!!confirmModalState}
+          onClose={() => setConfirmModalState(null)}
+          onConfirm={confirmModalState.onConfirm}
+          title={confirmModalState.title}
+          description={confirmModalState.description}
+          confirmLabel={confirmModalState.confirmLabel}
+          cancelLabel={confirmModalState.cancelLabel || "Cancel"}
+          variant={confirmModalState.variant || "danger"}
+        />
+      )}
 
       {/* ── CSS PRINT & TYPOGRAPHY ISOLATION ── */}
       <style>{`

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
 import { Mail, Lock, Eye, EyeOff, ArrowRight, ShieldCheck } from "lucide-react";
+import { toast } from "sonner";
 import { AdminButton, AdminInput } from "@/components/admin";
 import SEO from "@/components/SEO";
 
@@ -26,9 +27,12 @@ export default function Login() {
 
     try {
       await login(email, password);
+      toast.success("Signed in successfully!");
       navigate("/islamworld");
     } catch (err) {
-      setError(err.message || "Invalid email or password. Please try again.");
+      const msg = err.message || "Invalid email or password. Please try again.";
+      setError(msg);
+      toast.error(msg);
     } finally {
       setLoading(false);
     }
@@ -120,7 +124,7 @@ export default function Login() {
               <button
                 type="button"
                 onClick={() =>
-                  alert(
+                  toast.info(
                     "Please contact the CrossWorld systems administrator to reset your credentials."
                   )
                 }

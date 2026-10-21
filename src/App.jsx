@@ -12,6 +12,7 @@ import { useTranslation } from 'react-i18next';
 
 // Lazy load non-critical toaster
 const Toaster = lazy(() => import("@/components/ui/toaster").then(m => ({ default: m.Toaster })));
+import { Toaster as SonnerToaster } from "sonner";
 
 // Statically import Home for instant initial render without round-trip delay
 import Home from './pages/Home';
@@ -171,6 +172,15 @@ function App() {
         <Suspense fallback={null}>
           <Toaster />
         </Suspense>
+        <SonnerToaster
+          position="bottom-right"
+          closeButton
+          offset="24px"
+          toastOptions={{
+            className: "google-toast-item",
+            duration: 3500,
+          }}
+        />
       </AuthProvider>
     </ThemeProvider>
   )

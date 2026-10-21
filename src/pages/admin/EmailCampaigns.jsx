@@ -37,6 +37,7 @@ import {
   AdminInput,
   AdminDropdown,
   AdminEmptyState,
+  AdminConfirmModal,
 } from "@/components/admin";
 import { toast } from "sonner";
 import {
@@ -86,6 +87,7 @@ export default function EmailCampaigns() {
   const [previewDevice, setPreviewDevice] = useState("desktop"); // "desktop" | "mobile"
   const [copiedEmails, setCopiedEmails] = useState(false);
   const [mobileTab, setMobileTab] = useState("compose"); // "compose" | "preview"
+  const [confirmSend, setConfirmSend] = useState(null);
 
   const testTimeoutRef = useRef(null);
 
@@ -160,19 +162,27 @@ export default function EmailCampaigns() {
     if (validToAdd.length > 0) {
       setCustomEmails((prev) => [...prev, ...validToAdd]);
       setEmailInput("");
+      toast.success(
+        `Added ${validToAdd.length} recipient${validToAdd.length > 1 ? "s" : ""}`
+      );
       if (hasInvalid) {
         setEmailInputError("Some entries were not valid email addresses and were skipped.");
       }
     } else if (hasInvalid) {
+      toast.error("Please enter valid email address(es)");
       setEmailInputError("Please enter valid email address(es) e.g. client@example.com");
     }
   };
 
   const removeCustomEmail = (em) => {
     setCustomEmails((prev) => prev.filter((item) => item !== em));
+    toast.info(`Removed ${em}`);
   };
 
   const clearAllCustomEmails = () => {
+    if (customEmails.length > 0) {
+      toast.info(`Cleared ${customEmails.length} custom recipient${customEmails.length > 1 ? "s" : ""}`);
+    }
     setCustomEmails([]);
     setEmailInput("");
     setEmailInputError("");
@@ -244,10 +254,16 @@ export default function EmailCampaigns() {
   // Copy recipient emails to clipboard
   const handleCopyRecipients = () => {
     if (finalRecipients.length === 0) return;
-    navigator.clipboard.writeText(finalRecipients.join(", "));
-    setCopiedEmails(true);
-    toast.success(`Copied ${finalRecipients.length} email addresses`);
-    setTimeout(() => setCopiedEmails(false), 2000);
+    navigator.clipboard
+      .writeText(finalRecipients.join(", "))
+      .then(() => {
+        setCopiedEmails(true);
+        toast.success(`Copied ${finalRecipients.length} email addresses`);
+        setTimeout(() => setCopiedEmails(false), 2000);
+      })
+      .catch(() => {
+        toast.error("Failed to copy email addresses to clipboard");
+      });
   };
 
   // ── Send Test Preview Email ──
@@ -303,7 +319,7 @@ export default function EmailCampaigns() {
   };
 
   // ── Launch Full Campaign / Send Direct Email ──
-  const handleLaunchCampaign = async () => {
+  const handleLaunchCampaign = () => {
     if (finalRecipients.length === 0) {
       toast.error(
         audienceMode === "direct"
@@ -326,8 +342,11 @@ export default function EmailCampaigns() {
         ? `Send email directly to ${finalRecipients[0]} from info@crossworldspain.com?`
         : `Send this email campaign to ${finalRecipients.length} recipients from info@crossworldspain.com?`;
 
-    if (!window.confirm(confirmText)) return;
+    setConfirmSend(confirmText);
+  };
 
+  const handleConfirmSend = async () => {
+    setConfirmSend(null);
     setIsSendingCampaign(true);
     setDeliveryReport(null);
 
@@ -377,6 +396,7 @@ export default function EmailCampaigns() {
       toast.error("No recipients selected");
       return;
     }
+    toast.info("Opening system mail client...");
     const bcc = encodeURIComponent(finalRecipients.join(","));
     const subjectEncoded = encodeURIComponent(subject || "CrossWorld Updates");
     const bodyEncoded = encodeURIComponent(message || "");
@@ -1197,6 +1217,17 @@ export default function EmailCampaigns() {
           </AdminCard>
         </div>
       </div>
+      <AdminConfirmModal
+        open={!!confirmSend}
+        onClose={() => setConfirmSend(null)}
+        onConfirm={handleConfirmSend}
+        title="Send Email Campaign"
+        description={confirmSend || ""}
+        confirmLabel="Send Now"
+        cancelLabel="Cancel"
+        variant="warning"
+        icon={Send}
+      />
     </div>
   );
 }

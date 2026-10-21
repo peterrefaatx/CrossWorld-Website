@@ -42,6 +42,7 @@ import {
   AdminTableSkeleton,
   AdminEmptyState,
   AdminDropdown,
+  AdminConfirmModal,
 } from "@/components/admin";
 
 export const SERVICE_CATEGORIES = [
@@ -576,6 +577,7 @@ export default function Submissions() {
   const th = MODAL_THEMES[adminTheme] || MODAL_THEMES.zinc;
 
   const [refreshing, setRefreshing] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(null);
 
   const load = async (skipCache = false) => {
     if (list.length === 0) {
@@ -646,16 +648,11 @@ export default function Submissions() {
     }
   };
 
-  const del = async (id) => {
-    if (
-      !confirm(
-        t(
-          "admin.confirmDeleteSubmission",
-          "Are you sure you want to delete this submission?"
-        )
-      )
-    )
-      return;
+  const del = (id) => setConfirmDelete(id);
+
+  const handleConfirmDelete = async () => {
+    const id = confirmDelete;
+    setConfirmDelete(null);
 
     // Optimistic delete
     setList((prev) => prev.filter((item) => item.id !== id));
@@ -682,10 +679,16 @@ export default function Submissions() {
     const text = `Name: ${s.name || ""}\nPhone: ${s.phone || ""}\nEmail: ${
       s.email || ""
     }\nService: ${s.service || ""}`;
-    navigator.clipboard.writeText(text);
-    setCopiedId(s.id);
-    toast.success("Contact details copied to clipboard");
-    setTimeout(() => setCopiedId(null), 2000);
+    navigator.clipboard
+      .writeText(text)
+      .then(() => {
+        setCopiedId(s.id);
+        toast.success("Contact details copied to clipboard");
+        setTimeout(() => setCopiedId(null), 2000);
+      })
+      .catch(() => {
+        toast.error("Failed to copy contact details to clipboard");
+      });
   };
 
   // Main table filtered list
@@ -1187,6 +1190,19 @@ export default function Submissions() {
           </div>
         )}
       </div>
+      <AdminConfirmModal
+        open={!!confirmDelete}
+        onClose={() => setConfirmDelete(null)}
+        onConfirm={handleConfirmDelete}
+        title={t("admin.confirmDeleteSubmission", "Delete this submission?")}
+        description={t(
+          "admin.confirmDeleteSubmissionDesc",
+          "This action cannot be undone. The submission record will be permanently removed."
+        )}
+        confirmLabel={t("admin.delete", "Delete")}
+        cancelLabel={t("admin.cancel", "Cancel")}
+        variant="danger"
+      />
     </div>
   );
 }

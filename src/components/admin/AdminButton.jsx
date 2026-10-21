@@ -2,18 +2,21 @@ import React from "react";
 import { Loader2 } from "lucide-react";
 import { useAdminTheme } from "@/lib/AdminThemeContext";
 
-export function AdminButton({
-  children,
-  variant = "secondary",
-  size = "sm",
-  loading = false,
-  disabled = false,
-  className = "",
-  icon: Icon,
-  iconClassName = "",
-  type = "button",
-  ...props
-}) {
+export const AdminButton = React.forwardRef(function AdminButton(
+  {
+    children,
+    variant = "secondary",
+    size = "sm",
+    loading = false,
+    disabled = false,
+    className = "",
+    icon: Icon,
+    iconClassName = "",
+    type = "button",
+    ...props
+  },
+  ref
+) {
   const { adminTheme } = useAdminTheme();
 
   const themePrimaryMap = {
@@ -74,6 +77,7 @@ export function AdminButton({
 
   return (
     <button
+      ref={ref}
       type={type}
       disabled={disabled || loading}
       className={`${baseClasses} ${currentVariant} ${currentSize} ${className}`}
@@ -87,4 +91,4 @@ export function AdminButton({
       {children}
     </button>
   );
-}
+});

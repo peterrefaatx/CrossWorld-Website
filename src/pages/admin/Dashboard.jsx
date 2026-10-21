@@ -28,7 +28,7 @@ import {
   AdminDropdown,
 } from "@/components/admin";
 import { SUBMISSION_STATUS_OPTIONS } from "./Submissions";
-import toast from "react-hot-toast";
+import { toast } from "sonner";
 import { useAdminTheme } from "@/lib/AdminThemeContext";
 
 export function formatDateTime(rawDate, lang = "en") {

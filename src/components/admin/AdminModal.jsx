@@ -58,7 +58,7 @@ export function AdminModal({
     <div className={`fixed inset-0 z-[9999] flex items-center justify-center p-4 admin-scope font-roboto-admin overflow-y-auto ${isDark ? "dark text-zinc-100" : "text-zinc-900"}`}>
       {/* Backdrop */}
       <div
-        className={`fixed inset-0 ${th.backdrop} backdrop-blur-md transition-opacity animate-in fade-in duration-150`}
+        className="fixed inset-0 bg-black/45 backdrop-blur-[3px] animate-google-scrim"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -68,7 +68,7 @@ export function AdminModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby={title ? "admin-modal-title" : undefined}
-        className={`relative z-10 w-full ${maxWidth} ${th.card} border rounded-2xl overflow-hidden animate-in zoom-in-95 duration-150 flex flex-col max-h-[90vh]`}
+        className={`relative z-10 w-full ${maxWidth} ${th.card} border rounded-2xl overflow-hidden animate-google-dialog flex flex-col max-h-[90vh] shadow-2xl`}
       >
         {/* Header */}
         {(title || description) && (

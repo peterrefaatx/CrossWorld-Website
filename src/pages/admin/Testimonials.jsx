@@ -9,6 +9,7 @@ import {
   Plus,
   Upload,
   User,
+  Copy,
 } from "lucide-react";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
@@ -21,6 +22,7 @@ import {
   AdminTextarea,
   AdminModal,
   AdminEmptyState,
+  AdminConfirmModal,
 } from "@/components/admin";
 import { useAdminTheme } from "@/lib/AdminThemeContext";
 
@@ -87,6 +89,7 @@ export default function Testimonials() {
   const [uploading, setUploading] = useState(false);
   const [activeTab, setActiveTab] = useState("approved");
   const [selectedPhoto, setSelectedPhoto] = useState(null);
+  const [confirmDelete, setConfirmDelete] = useState(null);
 
   const getPhotoUrl = (url) => {
     if (!url) return "";
@@ -219,13 +222,11 @@ export default function Testimonials() {
     setSaving(false);
   };
 
-  const del = async (id) => {
-    if (
-      !confirm(
-        t("admin.confirmDeleteTestimonial", "Are you sure you want to delete this testimonial?")
-      )
-    )
-      return;
+  const del = (id) => setConfirmDelete(id);
+
+  const handleConfirmDelete = async () => {
+    const id = confirmDelete;
+    setConfirmDelete(null);
     try {
       await api.testimonials.delete(id);
       toast.success(t("admin.deletedSuccess", "Deleted successfully"));
@@ -233,6 +234,13 @@ export default function Testimonials() {
     } catch (error) {
       toast.error("Failed to delete testimonial");
     }
+  };
+
+  const handleCopyReview = (text) => {
+    navigator.clipboard
+      .writeText(text)
+      .then(() => toast.success("Review text copied to clipboard"))
+      .catch(() => toast.error("Failed to copy review text"));
   };
 
   const approve = async (id) => {
@@ -417,6 +425,18 @@ export default function Testimonials() {
                         <X className="w-3.5 h-3.5" />
                       </button>
                     )}
+
+                    <button
+                      onClick={() => handleCopyReview(item.text)}
+                      className={`p-1.5 rounded transition-colors ${
+                        isDark
+                          ? "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800"
+                          : "text-zinc-400 hover:text-zinc-700 hover:bg-zinc-100"
+                      }`}
+                      title="Copy review text"
+                    >
+                      <Copy className="w-3.5 h-3.5" />
+                    </button>
 
                     <button
                       onClick={() => edit(item)}
@@ -614,6 +634,19 @@ export default function Testimonials() {
           </div>
         </AdminModal>
       )}
+      <AdminConfirmModal
+        open={!!confirmDelete}
+        onClose={() => setConfirmDelete(null)}
+        onConfirm={handleConfirmDelete}
+        title={t("admin.confirmDeleteTestimonial", "Delete this testimonial?")}
+        description={t(
+          "admin.confirmDeleteTestimonialDesc",
+          "This action cannot be undone. The testimonial will be permanently removed."
+        )}
+        confirmLabel={t("admin.delete", "Delete")}
+        cancelLabel={t("admin.cancel", "Cancel")}
+        variant="danger"
+      />
     </div>
   );
 }
