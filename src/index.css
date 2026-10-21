@@ -291,12 +291,12 @@ body:not(:has(.admin-scope)) {
     color: #f4f4f5 !important;
   }
 
-  .admin-scope input.bg-transparent,
-  .admin-scope input[class*="bg-transparent"],
-  .dark .admin-scope input.bg-transparent,
-  .dark .admin-scope input[class*="bg-transparent"],
-  .admin-scope.dark input.bg-transparent,
-  .admin-scope.dark input[class*="bg-transparent"] {
+  .admin-scope input.bg-transparent:not(:-webkit-autofill):not(:autofill),
+  .admin-scope input[class*="bg-transparent"]:not(:-webkit-autofill):not(:autofill),
+  .dark .admin-scope input.bg-transparent:not(:-webkit-autofill):not(:autofill),
+  .dark .admin-scope input[class*="bg-transparent"]:not(:-webkit-autofill):not(:autofill),
+  .admin-scope.dark input.bg-transparent:not(:-webkit-autofill):not(:autofill),
+  .admin-scope.dark input[class*="bg-transparent"]:not(:-webkit-autofill):not(:autofill) {
     background-color: transparent !important;
     border-color: transparent !important;
     box-shadow: none !important;
@@ -319,16 +319,45 @@ body:not(:has(.admin-scope)) {
     box-shadow: 0 0 0 1px rgba(161, 161, 170, 0.25) !important;
   }
 
+  /* ─── Browser Autofill & Saved Password Dark/Light Overrides ─── */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active,
+  input:autofill,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    -webkit-text-fill-color: #202124 !important;
+    color: #202124 !important;
+    -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+    box-shadow: 0 0 0 1000px #ffffff inset !important;
+    caret-color: #1a73e8 !important;
+    transition: background-color 5000000s ease-in-out 0s !important;
+  }
+
   .dark input:-webkit-autofill,
+  .dark input:-webkit-autofill:hover,
+  .dark input:-webkit-autofill:focus,
+  .dark input:-webkit-autofill:active,
+  .dark input:autofill,
   .dark textarea:-webkit-autofill,
   .dark select:-webkit-autofill,
+  .dark .admin-scope input:-webkit-autofill,
+  .dark .admin-scope input:-webkit-autofill:hover,
+  .dark .admin-scope input:-webkit-autofill:focus,
+  .dark .admin-scope input:-webkit-autofill:active,
+  .dark .admin-scope input:autofill,
   .admin-scope.dark input:-webkit-autofill,
-  .admin-scope.dark textarea:-webkit-autofill,
-  .admin-scope.dark select:-webkit-autofill {
-    -webkit-text-fill-color: #f4f4f5 !important;
-    -webkit-box-shadow: 0 0 0px 1000px #18181b inset !important;
-    box-shadow: 0 0 0px 1000px #18181b inset !important;
-    transition: background-color 5000s ease-in-out 0s;
+  .admin-scope.dark input:-webkit-autofill:hover,
+  .admin-scope.dark input:-webkit-autofill:focus,
+  .admin-scope.dark input:-webkit-autofill:active,
+  .admin-scope.dark input:autofill {
+    -webkit-text-fill-color: #E8EAED !important;
+    color: #E8EAED !important;
+    -webkit-box-shadow: 0 0 0 1000px #303134 inset !important;
+    box-shadow: 0 0 0 1000px #303134 inset !important;
+    caret-color: #8AB4F8 !important;
+    transition: background-color 5000000s ease-in-out 0s !important;
   }
 }
 
@@ -984,5 +1013,78 @@ html[dir="rtl"] [data-sonner-toast] [data-close-button] {
   border-radius: 8px !important;
   box-shadow: none !important;
 }
+
+@keyframes google-progress {
+  0% {
+    transform: translateX(-100%);
+    width: 30%;
+  }
+  50% {
+    transform: translateX(120%);
+    width: 65%;
+  }
+  100% {
+    transform: translateX(350%);
+    width: 30%;
+  }
+}
+
+.animate-google-progress {
+  animation: google-progress 1.3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* ─── Google Sonner Toaster LTR Alignment ─── */
+[data-sonner-toaster],
+[data-sonner-toast],
+.google-toast-item {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+[data-sonner-toast] [data-title],
+[data-sonner-toast] [data-description] {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+/* ─── Global Strict Autofill Overrides for Dark & Light Mode ─── */
+.dark input:-webkit-autofill,
+.dark input:-webkit-autofill:hover,
+.dark input:-webkit-autofill:focus,
+.dark input:-webkit-autofill:active,
+.dark input:-internal-autofill-selected,
+html.dark input:-webkit-autofill,
+html.dark input:-webkit-autofill:hover,
+html.dark input:-webkit-autofill:focus,
+html.dark input:-webkit-autofill:active,
+html.dark input:-internal-autofill-selected,
+.dark textarea:-webkit-autofill,
+.dark select:-webkit-autofill {
+  -webkit-text-fill-color: #E8EAED !important;
+  color: #E8EAED !important;
+  -webkit-box-shadow: 0 0 0 1000px #303134 inset !important;
+  box-shadow: 0 0 0 1000px #303134 inset !important;
+  caret-color: #8AB4F8 !important;
+  background-color: #303134 !important;
+  transition: background-color 5000000s ease-in-out 0s !important;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+input:-internal-autofill-selected,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-text-fill-color: #202124 !important;
+  color: #202124 !important;
+  -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+  box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+  caret-color: #1A73E8 !important;
+  background-color: #FFFFFF !important;
+  transition: background-color 5000000s ease-in-out 0s !important;
+}
+
+
 
 

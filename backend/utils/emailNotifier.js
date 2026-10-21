@@ -747,3 +747,306 @@ ${isDirect ? 'Official confidential message.' : 'Reply with "Unsubscribe" to sto
   };
 };
 
+/**
+ * Send 2-Step Verification OTP Email for Admin Login
+ * @param {Object} params
+ * @param {string} params.code - 6-digit verification code
+ * @param {string} [params.recipientEmail] - Target admin email (defaults to info@crossworldspain.com)
+ * @param {string} [params.ip] - IP address of the sign-in attempt
+ * @param {string} [params.userAgent] - Browser / device user agent
+ * @param {string} [params.deviceName] - Detected device name
+ */
+export const sendLoginVerificationEmail = async ({
+  code,
+  recipientEmail = 'info@crossworldspain.com',
+  ip = 'Unknown IP',
+  userAgent = 'Unknown Device / Browser',
+  deviceName = 'Web Browser',
+}) => {
+  // Strictly send ONLY to info@crossworldspain.com as requested
+  const recipients = ['info@crossworldspain.com'];
+
+  const formattedTime = new Date().toLocaleString('en-US', {
+    timeZone: 'Europe/Madrid',
+    dateStyle: 'medium',
+    timeStyle: 'medium',
+  });
+
+  const subject = `${code} is your CrossWorld verification code`;
+  const senderFrom = process.env.SMTP_FROM || '"CrossWorld Security" <info@crossworldspain.com>';
+
+  const cleanIp = (rawIp) => {
+    if (!rawIp) return 'Unknown IP';
+    let str = String(rawIp).trim();
+    if (str.startsWith('::ffff:')) str = str.replace('::ffff:', '');
+    if (str === '::1' || str === '127.0.0.1') return '127.0.0.1 (Localhost / Testing)';
+    return str;
+  };
+
+  const displayIp = cleanIp(ip);
+
+  const html = `
+    <!DOCTYPE html>
+    <html lang="en" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="color-scheme" content="light dark">
+      <meta name="supported-color-schemes" content="light dark">
+      <title>Verify it's you</title>
+      <style>
+        :root {
+          color-scheme: light dark;
+          supported-color-schemes: light dark;
+        }
+        body, table, td, p, span, div {
+          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Google Sans', Helvetica, Arial, sans-serif !important;
+        }
+        /* Native Dark Mode Styles */
+        @media (prefers-color-scheme: dark) {
+          body, .email-canvas {
+            background-color: #121212 !important;
+            background: #121212 !important;
+          }
+          .email-card {
+            background-color: #202124 !important;
+            background: #202124 !important;
+            border-color: #3C4043 !important;
+          }
+          .details-card {
+            background-color: #282A2C !important;
+            background: #282A2C !important;
+            border-color: #3C4043 !important;
+          }
+          .force-dark-text {
+            color: #E8EAED !important;
+            -webkit-text-fill-color: #E8EAED !important;
+          }
+          .force-gray-text {
+            color: #9AA0A6 !important;
+            -webkit-text-fill-color: #9AA0A6 !important;
+          }
+          .force-muted-text {
+            color: #80868B !important;
+            -webkit-text-fill-color: #80868B !important;
+          }
+          .code-pill {
+            background-color: #303134 !important;
+            background: #303134 !important;
+          }
+          .code-digits {
+            color: #8AB4F8 !important;
+            -webkit-text-fill-color: #8AB4F8 !important;
+          }
+        }
+        /* Outlook Specific Dark Mode Overrides */
+        [data-ogsc] body, [data-ogsc] .email-canvas {
+          background-color: #121212 !important;
+        }
+        [data-ogsc] .email-card {
+          background-color: #202124 !important;
+          border-color: #3C4043 !important;
+        }
+        [data-ogsc] .details-card {
+          background-color: #282A2C !important;
+          border-color: #3C4043 !important;
+        }
+        [data-ogsc] .force-dark-text {
+          color: #E8EAED !important;
+        }
+        [data-ogsc] .force-gray-text {
+          color: #9AA0A6 !important;
+        }
+        [data-ogsc] .force-muted-text {
+          color: #80868B !important;
+        }
+        [data-ogsc] .code-pill {
+          background-color: #303134 !important;
+        }
+        [data-ogsc] .code-digits {
+          color: #8AB4F8 !important;
+        }
+        [data-ogsb] body, [data-ogsb] .email-canvas {
+          background-color: #121212 !important;
+        }
+        [data-ogsb] .email-card {
+          background-color: #202124 !important;
+        }
+        [data-ogsb] .details-card {
+          background-color: #282A2C !important;
+        }
+        [data-ogsb] .code-pill {
+          background-color: #303134 !important;
+        }
+      </style>
+    </head>
+    <body class="email-canvas" style="margin: 0; padding: 0; background-color: #FFFFFF; color: #1F1F1F; -webkit-font-smoothing: antialiased;">
+      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" class="email-canvas" style="background-color: #FFFFFF; padding: 32px 16px;">
+        <tr>
+          <td align="center">
+            
+            <!-- Main Google Card -->
+            <table role="presentation" width="100%" class="email-card" style="max-width: 516px; background-color: #FFFFFF; border: 1px solid #DADCE0; border-radius: 12px; padding: 36px 32px; box-sizing: border-box; text-align: left;">
+              <tr>
+                <td>
+                  <!-- Brand Logo -->
+                  <div style="text-align: center; margin-bottom: 24px;">
+                    <img
+                      src="https://www.crossworldspain.com/images/logofooterdark.svg"
+                      alt="CrossWorld"
+                      style="height: 36px; width: auto; display: inline-block; border: 0;"
+                    />
+                  </div>
+
+                  <!-- Google Sans Title -->
+                  <h1 class="force-dark-text" style="font-family: 'Google Sans', Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; font-size: 24px; font-weight: 400; line-height: 1.3333; color: #1F1F1F !important; -webkit-text-fill-color: #1F1F1F !important; margin: 0 0 16px 0; text-align: center;">
+                    Verify it’s you
+                  </h1>
+
+                  <!-- Subtitle -->
+                  <p class="force-gray-text" style="font-size: 14px; line-height: 1.5; color: #444746 !important; -webkit-text-fill-color: #444746 !important; margin: 0 0 28px 0; text-align: center;">
+                    CrossWorld received a request to access your Admin Console. Use this verification code to complete sign-in:
+                  </p>
+
+                  <!-- Google Code Box (Clean Light Blue-Grey Pill Surface) -->
+                  <div style="text-align: center; margin: 0 0 28px 0;">
+                    <div class="code-pill" style="display: inline-block; background-color: #F0F4F9 !important; background: #F0F4F9 !important; background-image: linear-gradient(#F0F4F9, #F0F4F9) !important; border-radius: 12px; padding: 18px 40px; text-align: center;">
+                      <span class="code-digits" style="font-family: 'Google Sans', 'Roboto Mono', Roboto, Consolas, monospace, sans-serif; font-size: 36px; font-weight: 500; letter-spacing: 8px; color: #0B57D0 !important; -webkit-text-fill-color: #0B57D0 !important;">
+                        ${code}
+                      </span>
+                    </div>
+                    <div class="force-muted-text" style="font-size: 12px; color: #747775 !important; -webkit-text-fill-color: #747775 !important; margin-top: 10px;">
+                      This code expires in 10 minutes.
+                    </div>
+                  </div>
+
+                  <!-- Sign-in Details Box (Google Alert Card Style) -->
+                  <div class="details-card" style="background-color: #FFFFFF !important; background: #FFFFFF !important; background-image: linear-gradient(#FFFFFF, #FFFFFF) !important; border: 1px solid #DADCE0 !important; border-radius: 8px; padding: 16px 20px; margin: 24px 0 24px 0;">
+                    <div class="force-dark-text" style="font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; color: #1F1F1F !important; -webkit-text-fill-color: #1F1F1F !important; margin-bottom: 12px;">
+                      Sign-in details
+                    </div>
+                    <table width="100%" cellspacing="0" cellpadding="4" style="font-size: 13px; color: #444746;">
+                      <tr>
+                        <td class="force-muted-text" style="color: #747775 !important; -webkit-text-fill-color: #747775 !important; width: 35%;">Device:</td>
+                        <td class="force-dark-text" style="color: #1F1F1F !important; -webkit-text-fill-color: #1F1F1F !important; font-weight: 500;">${escapeHtml(deviceName)}</td>
+                      </tr>
+                      <tr>
+                        <td class="force-muted-text" style="color: #747775 !important; -webkit-text-fill-color: #747775 !important;">Time:</td>
+                        <td class="force-dark-text" style="color: #1F1F1F !important; -webkit-text-fill-color: #1F1F1F !important;">${formattedTime} (Madrid time)</td>
+                      </tr>
+                      <tr>
+                        <td class="force-muted-text" style="color: #747775 !important; -webkit-text-fill-color: #747775 !important;">IP Address:</td>
+                        <td class="force-dark-text" style="color: #1F1F1F !important; -webkit-text-fill-color: #1F1F1F !important; font-family: monospace;">${escapeHtml(displayIp)}</td>
+                      </tr>
+                    </table>
+                  </div>
+
+                  <!-- Divider -->
+                  <hr style="border: 0; border-top: 1px solid #DADCE0; margin: 24px 0 20px 0;" />
+
+                  <!-- Google Security Advisory -->
+                  <p class="force-muted-text" style="font-size: 12px; line-height: 1.6; color: #747775 !important; -webkit-text-fill-color: #747775 !important; margin: 0;">
+                    If you didn't ask for this code, someone may have entered your password. Please sign in to your administrator account and update your password immediately.
+                  </p>
+                </td>
+              </tr>
+            </table>
+
+            <!-- Outer Google Footer -->
+            <div class="force-muted-text" style="max-width: 516px; margin: 20px auto 0 auto; text-align: center; font-size: 11px; line-height: 1.6; color: #747775 !important; -webkit-text-fill-color: #747775 !important;">
+              You received this email because a sign-in attempt was made for the CrossWorld Admin Console.
+              <div style="margin-top: 6px; color: #444746 !important; -webkit-text-fill-color: #444746 !important;">CrossWorld Legal & Immigration Services • Madrid, Spain</div>
+            </div>
+
+          </td>
+        </tr>
+      </table>
+    </body>
+    </html>
+  `;
+
+  const text = `
+CrossWorld - Verify it's you
+
+Your 6-digit verification code is: ${code}
+(This code expires in 10 minutes)
+
+Sign-in details:
+- Device: ${deviceName}
+- Time: ${formattedTime} (Madrid time)
+- IP Address: ${displayIp}
+
+If you didn't ask for this code, someone may have entered your password. Please sign in to your administrator account and update your password immediately.
+  `.trim();
+
+  const resendApiKey = process.env.RESEND_API_KEY;
+  const transporter = getTransporter();
+
+  let sent = false;
+
+  // 1. Primary: Resend API over HTTPS
+  if (resendApiKey) {
+    try {
+      const customFrom = process.env.RESEND_FROM || process.env.SMTP_FROM || '"CrossWorld Security" <info@crossworldspain.com>';
+      const defaultFrom = 'CrossWorld Security <onboarding@resend.dev>';
+
+      const sendViaResend = async (fromSender) => {
+        const res = await fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${resendApiKey}`,
+          },
+          body: JSON.stringify({
+            from: fromSender,
+            to: recipients,
+            subject,
+            html,
+            text,
+          }),
+        });
+        const data = await res.json();
+        return { ok: res.ok, status: res.status, data };
+      };
+
+      let result = await sendViaResend(customFrom);
+      if (!result.ok && result.data?.name === 'validation_error') {
+        result = await sendViaResend(defaultFrom);
+      }
+
+      if (result.ok) {
+        console.log(`✅ [2FA:Resend] Verification code sent to ${recipients.join(', ')}`);
+        sent = true;
+      } else {
+        console.warn('⚠️ [2FA:Resend] Failed, falling back to SMTP...', result.data);
+      }
+    } catch (err) {
+      console.warn('⚠️ [2FA:Resend] Exception calling Resend, falling back to SMTP:', err.message);
+    }
+  }
+
+  // 2. Fallback: SMTP / Nodemailer
+  if (!sent && transporter) {
+    try {
+      await transporter.sendMail({
+        from: senderFrom,
+        to: recipients.join(', '),
+        subject,
+        html,
+        text,
+      });
+      console.log(`✅ [2FA:SMTP] Verification code sent to ${recipients.join(', ')}`);
+      sent = true;
+    } catch (err) {
+      console.error('❌ [2FA:SMTP] Failed to send verification code email:', err.message);
+    }
+  }
+
+  if (!sent) {
+    console.warn(`⚠️ [2FA:DEV-FALLBACK] No email provider succeeded. Verification Code: ${code} (sent to ${recipients.join(', ')})`);
+  }
+
+  return { success: true, recipients };
+};
+
+

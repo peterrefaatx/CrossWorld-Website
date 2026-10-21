@@ -33,11 +33,26 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const login = async (email, password) => {
+  const login = async (email, password, deviceId, deviceName) => {
     try {
-      const data = await api.auth.login(email, password);
-      setUser(data.user);
-      setIsAuthenticated(true);
+      const data = await api.auth.login(email, password, deviceId, deviceName);
+      if (data.status === 'success' && data.user) {
+        setUser(data.user);
+        setIsAuthenticated(true);
+      }
+      return data;
+    } catch (error) {
+      throw error;
+    }
+  };
+
+  const verify2FA = async ({ tempToken, code, deviceId, deviceName, trustDevice }) => {
+    try {
+      const data = await api.auth.verify2FA({ tempToken, code, deviceId, deviceName, trustDevice });
+      if (data.status === 'success' && data.user) {
+        setUser(data.user);
+        setIsAuthenticated(true);
+      }
       return data;
     } catch (error) {
       throw error;
@@ -57,6 +72,7 @@ export const AuthProvider = ({ children }) => {
       isLoadingAuth,
       authError,
       login,
+      verify2FA,
       logout,
       checkAuth
     }}>

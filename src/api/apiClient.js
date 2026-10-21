@@ -205,33 +205,43 @@ const apiRequest = async (endpoint, options = {}) => {
 
 
 // Auth API
-
 export const auth = {
-
-  login: async (email, password) => {
-
+  login: async (email, password, deviceId, deviceName) => {
     const data = await apiRequest('/auth/login', {
-
       method: 'POST',
-
-      body: JSON.stringify({ email, password }),
-
+      body: JSON.stringify({ email, password, deviceId, deviceName }),
     });
 
-    setToken(data.token);
+    if (data.token) {
+      setToken(data.token);
+    }
 
     return data;
-
   },
 
+  verify2FA: async ({ tempToken, code, deviceId, deviceName, trustDevice = true }) => {
+    const data = await apiRequest('/auth/verify-2fa', {
+      method: 'POST',
+      body: JSON.stringify({ tempToken, code, deviceId, deviceName, trustDevice }),
+    });
 
+    if (data.token) {
+      setToken(data.token);
+    }
+
+    return data;
+  },
+
+  resend2FA: async (tempToken) => {
+    return apiRequest('/auth/resend-2fa', {
+      method: 'POST',
+      body: JSON.stringify({ tempToken }),
+    });
+  },
 
   logout: () => {
-
     removeToken();
-
     window.location.href = '/islamworld/login';
-
   },
 
 

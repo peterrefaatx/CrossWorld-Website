@@ -20,6 +20,16 @@ const userSchema = new mongoose.Schema({
     enum: ['admin', 'editor'],
     default: 'editor',
   },
+  trusted_devices: [
+    {
+      device_id: { type: String, required: true },
+      device_name: { type: String, default: 'Web Browser' },
+      ip: { type: String },
+      user_agent: { type: String },
+      trusted_at: { type: Date, default: Date.now },
+      last_used: { type: Date, default: Date.now },
+    },
+  ],
 }, {
   timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' },
 });

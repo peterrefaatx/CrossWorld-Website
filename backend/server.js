@@ -167,8 +167,8 @@ const apiLimiter = rateLimit({
 
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: isDev ? 1000 : 5,
-  message: 'Too many login attempts, please try again later',
+  max: isDev ? 1000 : 100, // General flood protection; precise 5-attempt/4-hour limits are enforced in auth.js
+  message: 'Too many requests from this IP, please try again later',
   standardHeaders: true,
   legacyHeaders: false,
   validate: { xForwardedForHeader: false },
@@ -178,6 +178,8 @@ const authLimiter = rateLimit({
 app.use('/api/', apiLimiter);
 app.use('/api/auth/login', authLimiter);
 app.use('/api/auth/register', authLimiter);
+app.use('/api/auth/verify-2fa', authLimiter);
+app.use('/api/auth/resend-2fa', authLimiter);
 
 // Request ID tracking
 app.use((req, res, next) => {

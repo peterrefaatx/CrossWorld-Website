@@ -174,11 +174,16 @@ function App() {
         </Suspense>
         <SonnerToaster
           position="bottom-right"
+          dir="ltr"
           closeButton
           offset="24px"
           toastOptions={{
-            className: "google-toast-item",
+            className: "google-toast-item font-gsc",
             duration: 3500,
+            style: {
+              direction: "ltr",
+              textAlign: "left",
+            },
           }}
         />
       </AuthProvider>
