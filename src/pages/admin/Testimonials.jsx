@@ -66,16 +66,16 @@ export default function Testimonials() {
 
   const themeTabs = {
     zinc: {
-      track: "bg-zinc-100/80 border-zinc-200/70",
-      active: "bg-white text-zinc-900 shadow-[0_1px_2px_rgba(0,0,0,0.06),0_0_0_1px_rgba(0,0,0,0.04)] font-semibold",
-      inactive: "text-zinc-600 hover:text-zinc-900",
-      badge: "bg-zinc-100 text-zinc-700 border-zinc-200/60",
+      track: "bg-[#E1E8F5]",
+      active: "bg-white text-[#1A73E8] font-medium shadow-none",
+      inactive: "text-[#5F6368] hover:text-[#202124]",
+      badge: "bg-[#F0F4F9] text-[#3C4043]",
     },
     dark: {
-      track: "bg-zinc-900 border-zinc-800",
-      active: "bg-zinc-800 text-zinc-100 shadow-[0_1px_2px_rgba(0,0,0,0.5)] border border-zinc-700/60 font-semibold",
-      inactive: "text-zinc-400 hover:text-zinc-200",
-      badge: "bg-zinc-800 text-zinc-300 border-zinc-700/60",
+      track: "bg-[#252729]",
+      active: "bg-[#004A77] text-[#C2E7FF] font-medium shadow-none",
+      inactive: "text-[#9AA0A6] hover:text-[#E8EAED]",
+      badge: "bg-[#1E1F20] text-[#BDC1C6]",
     },
   };
   const th = themeTabs[adminTheme] || themeTabs.zinc;
@@ -281,7 +281,6 @@ export default function Testimonials() {
       {/* ── Page Header ── */}
       <AdminPageHeader
         title={t("admin.testimonials", "Testimonials")}
-        description="Moderate, approve, and manage client reviews displayed on the website"
         actions={
           <AdminButton
             variant="accent"
@@ -294,7 +293,7 @@ export default function Testimonials() {
       />
 
       {/* ── Filter Tabs - Theme Aware Segmented Control ── */}
-      <div className={`flex items-center p-1 rounded-xl border ${th.track} max-w-full overflow-x-auto no-scrollbar flex-nowrap shrink-0`}>
+      <div className={`flex items-center p-1 rounded-xl ${th.track} max-w-full overflow-x-auto no-scrollbar flex-nowrap shrink-0`}>
         {[
           { id: "approved", label: "Approved Reviews", count: approvedList.length },
           {
@@ -314,11 +313,11 @@ export default function Testimonials() {
           >
             <span>{tab.label}</span>
             <span
-              className={`text-[10px] px-1.5 py-0.2 rounded font-mono font-medium border ${
+              className={`text-[10px] px-1.5 py-0.2 rounded font-mono font-medium ${
                 tab.urgent
                   ? isDark
-                    ? "bg-amber-950/60 text-amber-300 border-amber-800/80"
-                    : "bg-amber-50 text-amber-700 border-amber-200"
+                    ? "bg-amber-950/60 text-amber-300"
+                    : "bg-amber-50 text-amber-700"
                   : th.badge
               }`}
             >
@@ -339,9 +338,7 @@ export default function Testimonials() {
             return (
               <AdminCard
                 key={item.id}
-                className={`flex flex-col justify-between transition-colors ${
-                  isDark ? "hover:border-zinc-700" : "hover:border-zinc-300"
-                }`}
+                className="flex flex-col justify-between"
               >
                 <div className="p-5 space-y-3">
                   {/* Author Header */}
@@ -352,16 +349,10 @@ export default function Testimonials() {
                           src={photoUrl}
                           alt={item.name}
                           onClick={() => setSelectedPhoto(photoUrl)}
-                          className={`w-10 h-10 rounded-full object-cover border shrink-0 cursor-pointer hover:opacity-90 transition-opacity shadow-[0_1px_2px_rgba(0,0,0,0.04)] ${
-                            isDark ? "border-zinc-800" : "border-zinc-200/80"
-                          }`}
+                          className="w-10 h-10 rounded-full object-cover shrink-0 cursor-pointer hover:opacity-90 transition-opacity"
                         />
                       ) : (
-                        <div className={`w-10 h-10 rounded-full border flex items-center justify-center font-semibold text-xs shrink-0 uppercase font-mono shadow-[0_1px_2px_rgba(0,0,0,0.04)] ${
-                          isDark
-                            ? "bg-zinc-800 border-zinc-700 text-zinc-200"
-                            : "bg-zinc-100 border-zinc-200/80 text-zinc-700"
-                        }`}>
+                        <div className="w-10 h-10 rounded-full bg-[#EEF3FB] dark:bg-[#004A77] text-[#1A73E8] dark:text-[#C2E7FF] flex items-center justify-center font-semibold text-xs shrink-0 uppercase font-mono">
                           {String(item.name || "C").slice(0, 1)}
                         </div>
                       )}
@@ -394,11 +385,7 @@ export default function Testimonials() {
                 </div>
 
                 {/* Card Action Footer */}
-                <div className={`px-5 py-3 border-t flex items-center justify-between text-xs transition-colors ${
-                  isDark
-                    ? "bg-zinc-900/90 border-zinc-800"
-                    : "bg-zinc-50/70 border-zinc-100"
-                }`}>
+                <div className="px-5 py-3 border-t flex items-center justify-between text-xs transition-colors bg-[#F8FAFD] dark:bg-[#252729] border-[#F0F4F9] dark:border-[#282A2C]">
                   <span className={`text-[11px] ${isDark ? "text-zinc-500" : "text-zinc-400"}`}>
                     {item.country || "Spain"}
                   </span>

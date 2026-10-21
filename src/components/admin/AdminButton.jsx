@@ -17,59 +17,31 @@ export const AdminButton = React.forwardRef(function AdminButton(
   },
   ref
 ) {
-  const { adminTheme } = useAdminTheme();
-
-  const themePrimaryMap = {
-    zinc: "bg-zinc-900 hover:bg-zinc-800 active:bg-zinc-950 text-white shadow-[0_1px_2px_rgba(24,24,27,0.1),inset_0_1px_0_rgba(255,255,255,0.15)]",
-    dark: "bg-zinc-100 hover:bg-white active:bg-zinc-200 text-zinc-950 font-semibold shadow-[0_1px_2px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.2)]",
-  };
-
-  const themeOutlineMap = {
-    zinc: "bg-white hover:bg-zinc-50/80 text-zinc-700 border border-zinc-200/90 shadow-[0_1px_2px_rgba(24,24,27,0.04)]",
-    dark: "bg-zinc-900/80 hover:bg-zinc-800 text-zinc-200 border border-zinc-700/80 hover:border-zinc-600 shadow-[0_1px_2px_rgba(0,0,0,0.2)]",
-  };
-
-  const themeSecondaryMap = {
-    zinc: "bg-zinc-100 hover:bg-zinc-200/80 text-zinc-800 border border-zinc-200/60 active:bg-zinc-200",
-    dark: "bg-zinc-800/90 hover:bg-zinc-700/80 text-zinc-200 border border-zinc-700/70 active:bg-zinc-700",
-  };
-
-  const themeGhostMap = {
-    zinc: "bg-transparent hover:bg-zinc-100/80 text-zinc-600 hover:text-zinc-900 active:bg-zinc-200/60",
-    dark: "bg-transparent hover:bg-zinc-800/80 text-zinc-400 hover:text-zinc-100 active:bg-zinc-800",
-  };
-
-  const themeDangerMap = {
-    zinc: "bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/80 active:bg-rose-200/80",
-    dark: "bg-rose-950/40 hover:bg-rose-950/60 text-rose-300 border border-rose-800/60 active:bg-rose-900/40",
-  };
-
-  const baseClasses =
-    "inline-flex items-center justify-center font-medium transition-all duration-150 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-500/20 disabled:opacity-50 disabled:pointer-events-none select-none shrink-0 cursor-pointer";
+  const { isDark } = useAdminTheme();
 
   const variantClasses = {
     primary:
-      themePrimaryMap[adminTheme] || themePrimaryMap.zinc,
+      "bg-[#1A73E8] hover:bg-[#1557B0] active:bg-[#174EA6] text-white shadow-[0_1px_2px_rgba(60,64,67,0.3)] font-medium",
     accent:
-      themePrimaryMap[adminTheme] || themePrimaryMap.zinc,
-    secondary:
-      themeSecondaryMap[adminTheme] || themeSecondaryMap.zinc,
+      "bg-[#1A73E8] hover:bg-[#1557B0] active:bg-[#174EA6] text-white shadow-[0_1px_2px_rgba(60,64,67,0.3)] font-medium",
     outline:
-      themeOutlineMap[adminTheme] || themeOutlineMap.zinc,
+      "border border-[#DADCE0] dark:border-[#5F6368] bg-white dark:bg-[#202124] text-[#1A73E8] dark:text-[#8AB4F8] hover:bg-[#F8FAFD] dark:hover:bg-[#282A2C] shadow-[0_1px_2px_rgba(60,64,67,0.06)] font-medium",
+    secondary:
+      "bg-[#F1F3F4] dark:bg-[#303134] text-[#202124] dark:text-[#E8EAED] hover:bg-[#E8EAED] dark:hover:bg-[#3C4043] border border-transparent font-medium",
     ghost:
-      themeGhostMap[adminTheme] || themeGhostMap.zinc,
+      "bg-transparent hover:bg-[#F1F3F4] dark:hover:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED]",
     danger:
-      themeDangerMap[adminTheme] || themeDangerMap.zinc,
+      "bg-[#FCE8E6] dark:bg-[#3C1E1E] text-[#D93025] dark:text-[#F28B82] border border-[#FAD2CF] dark:border-[#5C2B29] hover:bg-[#FAD2CF] dark:hover:bg-[#4C2424]",
   };
 
   const sizeClasses = {
-    xs: "text-[11px] h-6 px-2 gap-1 rounded",
-    sm: "text-xs h-8 px-2.5 gap-1.5",
-    md: "text-[13px] h-9 px-3.5 gap-2",
-    lg: "text-sm h-10 px-4 gap-2",
-    icon: "h-8 w-8 p-0 gap-0",
-    "icon-sm": "h-7 w-7 p-0 gap-0",
-    "icon-xs": "h-6 w-6 p-0 gap-0 rounded",
+    xs: "text-[11px] h-7 px-2.5 gap-1 rounded-full",
+    sm: "text-xs h-8 px-3.5 gap-1.5 rounded-full",
+    md: "text-[13px] h-9 px-4 gap-2 rounded-full",
+    lg: "text-sm h-10 px-5 gap-2 rounded-full",
+    icon: "h-8 w-8 p-0 gap-0 rounded-full",
+    "icon-sm": "h-7 w-7 p-0 gap-0 rounded-full",
+    "icon-xs": "h-6 w-6 p-0 gap-0 rounded-full",
   };
 
   const currentVariant = variantClasses[variant] || variantClasses.secondary;
@@ -80,7 +52,7 @@ export const AdminButton = React.forwardRef(function AdminButton(
       ref={ref}
       type={type}
       disabled={disabled || loading}
-      className={`${baseClasses} ${currentVariant} ${currentSize} ${className}`}
+      className={`inline-flex items-center justify-center font-gsc transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8]/40 disabled:opacity-50 disabled:pointer-events-none select-none shrink-0 cursor-pointer ${currentVariant} ${currentSize} ${className}`}
       {...props}
     >
       {loading ? (

@@ -15,7 +15,9 @@ function AdminLayoutContent() {
   const { user, logout } = useAuth();
   const { i18n } = useTranslation();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [isCollapsed, setIsCollapsed] = useState(true);
+  const [isCollapsed, setIsCollapsed] = useState(() =>
+    typeof window !== "undefined" && window.innerWidth >= 1024 ? false : true
+  );
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const { adminTheme, setAdminTheme, isDark } = useAdminTheme();
@@ -112,10 +114,12 @@ function AdminLayoutContent() {
     }
   }, [user]);
 
-  // Close sidebar and mobile drawer on route change
+  // Close mobile drawer on route change
   useEffect(() => {
     setMobileOpen(false);
-    setIsCollapsed(true);
+    if (typeof window !== "undefined" && window.innerWidth < 1024) {
+      setIsCollapsed(true);
+    }
   }, [location.pathname]);
 
   // Maintain browser tab title
@@ -142,19 +146,62 @@ function AdminLayoutContent() {
     };
   }, [mobileOpen]);
 
+  // Prevent mobile browsers (especially iOS Safari) from auto-zooming on input focus
+  useEffect(() => {
+    const lockViewport = (e) => {
+      const target = e.target;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT")
+      ) {
+        const meta = document.querySelector('meta[name="viewport"]');
+        if (meta) {
+          meta.setAttribute(
+            "content",
+            "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+          );
+        }
+      }
+    };
+
+    document.addEventListener("focusin", lockViewport, { passive: true });
+    document.addEventListener("touchstart", lockViewport, { passive: true });
+    return () => {
+      document.removeEventListener("focusin", lockViewport);
+      document.removeEventListener("touchstart", lockViewport);
+    };
+  }, []);
+
   const themeBgMap = {
-    zinc: "bg-[#F9F9FA] text-zinc-900",
-    dark: "bg-[#151518] text-zinc-100 dark",
+    zinc: "bg-[#F0F4F9] text-[#202124]",
+    dark: "bg-[#131314] text-[#E8EAED] dark",
   };
 
   return (
     <div
-      className={`min-h-screen admin-scope font-roboto-admin transition-colors duration-150 antialiased ${
+      className={`min-h-screen admin-scope font-gsc transition-colors duration-150 antialiased ${
         themeBgMap[adminTheme] || themeBgMap.zinc
       } ${isDark ? "dark" : ""}`}
       dir="ltr"
     >
-      {/* ── Sidebar (Desktop Collapsible & Mobile Drawer) ── */}
+      {/* ── Topbar (Full-width, Fixed Top-0, Stationary, Never moves) ── */}
+      <AdminTopbar
+        onOpenMobile={() => setMobileOpen((prev) => !prev)}
+        onToggleSidebar={() => {
+          if (typeof window !== "undefined" && window.innerWidth < 1024) {
+            setMobileOpen((prev) => !prev);
+          } else {
+            setIsCollapsed((prev) => !prev);
+          }
+        }}
+        onOpenShortcuts={() => setShortcutsOpen(true)}
+        user={user}
+        onLogout={logout}
+      />
+
+      {/* ── Sidebar (Desktop Collapsible & Mobile Drawer, Clipped strictly under header at top-16) ── */}
       <AdminSidebar
         isCollapsed={isCollapsed}
         onToggleCollapse={() => setIsCollapsed((prev) => !prev)}
@@ -166,24 +213,13 @@ function AdminLayoutContent() {
         onLogout={logout}
       />
 
-      {/* ── Main Layout Wrapper ── */}
+      {/* ── Main Layout Wrapper (Padded top by 16 to sit below fixed header, padded left beside sidebar) ── */}
       <SEO fallbackTitle="CrossWorld | Admin Panel" noindex={true} />
-      <div className="min-h-screen flex flex-col transition-all duration-200 ease-out lg:ml-14">
-        {/* Topbar */}
-        <AdminTopbar
-          onOpenMobile={() => setMobileOpen((prev) => !prev)}
-          onToggleSidebar={() => {
-            if (window.innerWidth < 1024) {
-              setMobileOpen((prev) => !prev);
-            } else {
-              setIsCollapsed((prev) => !prev);
-            }
-          }}
-          onOpenShortcuts={() => setShortcutsOpen(true)}
-          user={user}
-          onLogout={logout}
-        />
-
+      <div
+        className={`min-h-screen flex flex-col pt-16 transition-all duration-200 ease-out ${
+          isCollapsed ? "lg:pl-16" : "lg:pl-64"
+        }`}
+      >
         {/* Content Area with Mobile Safe Bottom Padding */}
         <main className="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 pb-24 lg:pb-8">
           <Suspense fallback={<div className="w-full min-h-[10vh]" />}>

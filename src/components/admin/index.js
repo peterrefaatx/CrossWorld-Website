@@ -13,4 +13,5 @@ export * from "./AdminEmptyState";
 export * from "./AdminDropdown";
 export * from "./AdminShortcutsModal";
 export * from "./AdminMobileNav";
+export * from "./AdminLeadsChart";
 

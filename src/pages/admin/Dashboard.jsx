@@ -9,23 +9,20 @@ import {
   ArrowUpRight,
   Clock,
   ChevronRight,
-  Calendar,
   Send,
+  FileText,
+  RotateCw,
 } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 import { useTranslation } from "react-i18next";
 import {
-  AdminPageHeader,
   AdminStatCard,
-  AdminCard,
-  AdminCardHeader,
-  AdminCardSubStrip,
-  AdminCardContent,
   AdminBadge,
   AdminButton,
   AdminTableSkeleton,
   AdminEmptyState,
   AdminDropdown,
+  AdminLeadsChart,
 } from "@/components/admin";
 import { SUBMISSION_STATUS_OPTIONS } from "./Submissions";
 import { toast } from "sonner";
@@ -54,49 +51,9 @@ export function formatDateTime(rawDate, lang = "en") {
 
 export default function Dashboard() {
   const { user } = useAuth();
-  const { t, i18n } = useTranslation();
+  const { i18n } = useTranslation();
   const navigate = useNavigate();
-  const { adminTheme } = useAdminTheme();
-
-  const themeDashboard = {
-    zinc: {
-      tableHead: "border-b border-zinc-100 bg-zinc-50/70 text-zinc-400",
-      tableDivide: "divide-zinc-100",
-      tableRow: "hover:bg-zinc-50/80",
-      clientName: "text-zinc-900",
-      clientEmail: "text-zinc-500",
-      clientAvatar: "bg-zinc-100 text-zinc-700 border-zinc-200/80",
-      serviceText: "text-zinc-900",
-      timeText: "text-zinc-400",
-      actionText: "text-zinc-500 hover:text-zinc-900 group-hover:text-zinc-900",
-      shortcutCard: "hover:bg-zinc-50 hover:border-zinc-200 border-transparent",
-      shortcutIconBox: "bg-zinc-100 text-zinc-700 group-hover:text-zinc-900",
-      shortcutTitle: "text-zinc-900",
-      shortcutSub: "text-zinc-400",
-      systemBorder: "border-zinc-100",
-      systemLabel: "text-zinc-500",
-      systemValue: "text-zinc-900",
-    },
-    dark: {
-      tableHead: "border-b border-zinc-800 bg-[#222228] text-zinc-400",
-      tableDivide: "divide-zinc-800/80",
-      tableRow: "hover:bg-[#202026]",
-      clientName: "text-zinc-100",
-      clientEmail: "text-zinc-400",
-      clientAvatar: "bg-[#272730] text-zinc-200 border-zinc-700",
-      serviceText: "text-zinc-100",
-      timeText: "text-zinc-400",
-      actionText: "text-zinc-400 hover:text-zinc-100 group-hover:text-zinc-100",
-      shortcutCard: "hover:bg-[#202026] hover:border-zinc-800 border-transparent",
-      shortcutIconBox: "bg-[#272730] text-zinc-300 group-hover:text-zinc-100",
-      shortcutTitle: "text-zinc-100",
-      shortcutSub: "text-zinc-400",
-      systemBorder: "border-zinc-800",
-      systemLabel: "text-zinc-400",
-      systemValue: "text-zinc-100",
-    },
-  };
-  const th = themeDashboard[adminTheme] || themeDashboard.zinc;
+  const { isDark } = useAdminTheme();
 
   const [stats, setStats] = useState({
     submissions: 0,
@@ -104,12 +61,13 @@ export default function Dashboard() {
     testimonials: 0,
     articles: 0,
   });
+  const [allSubmissions, setAllSubmissions] = useState([]);
   const [recentSubs, setRecentSubs] = useState([]);
   const [loading, setLoading] = useState(true);
 
   const loadData = async (showToast = false) => {
     try {
-      if (showToast) toast.loading("Refreshing dashboard...", { id: "dash-refresh" });
+      if (showToast) toast.loading("Refreshing data...", { id: "dash-refresh" });
       const [subs, tests, arts] = await Promise.all([
         api.submissions.getAll({ skipCache: showToast }),
         api.testimonials.getAllAdmin(),
@@ -119,6 +77,8 @@ export default function Dashboard() {
       const validSubs = Array.isArray(subs) ? subs : [];
       const validTests = Array.isArray(tests) ? tests : [];
       const validArts = Array.isArray(arts) ? arts : [];
+
+      setAllSubmissions(validSubs);
 
       setStats({
         submissions: validSubs.length,
@@ -130,10 +90,11 @@ export default function Dashboard() {
       });
 
       setRecentSubs(validSubs.slice(0, 6));
-      if (showToast) toast.success("Dashboard refreshed!", { id: "dash-refresh" });
+
+      if (showToast) toast.success("Data refreshed!", { id: "dash-refresh" });
     } catch (error) {
       console.error("Failed to load dashboard data:", error);
-      if (showToast) toast.error("Failed to refresh dashboard", { id: "dash-refresh" });
+      if (showToast) toast.error("Failed to refresh data", { id: "dash-refresh" });
     }
     setLoading(false);
   };
@@ -142,7 +103,7 @@ export default function Dashboard() {
     loadData();
   }, []);
 
-  // Keyboard shortcut: 'r' or 'R' to refresh dashboard
+  // Keyboard shortcut: 'r' or 'R' to refresh console
   useEffect(() => {
     const handleKeyDown = (e) => {
       const isInput =
@@ -170,7 +131,7 @@ export default function Dashboard() {
       setRecentSubs((prev) =>
         prev.map((s) => (s.id === id ? { ...s, status: newStatus } : s))
       );
-      toast.success("Status updated");
+      toast.success("Submission status updated");
     } catch (err) {
       toast.error(err.message || "Failed to update status");
     }
@@ -178,34 +139,29 @@ export default function Dashboard() {
 
   const quickActions = [
     {
-      label: t("admin.submissions", "Client Inquiries"),
-      sub: "Review incoming client contact forms",
+      label: "Submissions",
       path: "/islamworld/submissions",
       icon: Mail,
     },
     {
-      label: "Emails",
-      sub: "Direct emails & segment broadcasts",
+      label: "Email Campaigns",
       path: "/islamworld/campaigns",
       icon: Send,
     },
     {
-      label: t("admin.invoices", "Invoice Generator"),
-      sub: "Draft and export client payment receipts",
+      label: "Invoice Generator",
       path: "/islamworld/invoices",
-      icon: TrendingUp,
+      icon: FileText,
     },
     {
-      label: t("admin.newArticle", "Publish Article"),
-      sub: "Draft or update legal residency news",
+      label: "Articles",
       path: "/islamworld/articles",
       icon: Newspaper,
     },
     ...(user?.role === "admin"
       ? [
           {
-            label: t("admin.testimonials", "Moderate Reviews"),
-            sub: "Approve or review client testimonials",
+            label: "Testimonials",
             path: "/islamworld/testimonials",
             icon: MessageSquare,
           },
@@ -214,42 +170,41 @@ export default function Dashboard() {
   ];
 
   return (
-    <div className="space-y-6">
-      {/* ── Page Header ── */}
-      <AdminPageHeader
-        title={t("admin.dashboard", "Dashboard")}
-        description={`Welcome back, ${user?.full_name || "Admin"}. Here is an overview of active inquiries and system activity.`}
-        actions={
-          <div className="hidden xs:flex items-center gap-2 px-3 py-1.5 bg-white border border-slate-200 rounded-md text-xs text-slate-600 shadow-2xs">
-            <Calendar className="w-3.5 h-3.5 text-slate-400" />
-            <span>
-              {new Date().toLocaleDateString("en-US", {
-                weekday: "short",
-                year: "numeric",
-                month: "short",
-                day: "numeric",
-              })}
-            </span>
-          </div>
-        }
-      />
+    <div className="space-y-6 max-w-7xl mx-auto font-gsc">
+      {/* ── GSC Page Title (No Subtitle Description) ── */}
+      <div className="flex items-center justify-between pb-1">
+        <h1 className="text-xl sm:text-[22px] font-medium text-[#202124] dark:text-[#E8EAED] tracking-tight">
+          Overview
+        </h1>
 
-      {/* ── Stat Cards Grid (Neutral, Quiet, Information-Dense) ── */}
-      <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <button
+          type="button"
+          onClick={() => loadData(true)}
+          disabled={loading}
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1A73E8] dark:text-[#8AB4F8] hover:text-[#174EA6] dark:hover:text-[#AECBFA] transition-colors cursor-pointer disabled:opacity-50"
+          title="Refresh Admin Data (R)"
+        >
+          <RotateCw className={`w-3.5 h-3.5 text-[#1A73E8] dark:text-[#8AB4F8] ${loading ? "animate-spin" : ""}`} />
+          <span>Refresh</span>
+        </button>
+      </div>
+
+      {/* ── Stat Cards Grid (2 Lines / 2 Columns on Mobile, 4 on Desktop) ── */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
         <AdminStatCard
-          label={t("admin.totalSubmissions", "Total Inquiries")}
+          label="Total Inquiries"
           value={stats.submissions}
-          sub="All-time recorded submissions"
           icon={Mail}
+          accentColor="blue"
           loading={loading}
           onClick={() => navigate("/islamworld/submissions")}
         />
 
         <AdminStatCard
-          label={t("admin.newSubmissions", "New Inquiries")}
+          label="New Inquiries"
           value={stats.newSubs}
-          sub="Require review or response"
           icon={TrendingUp}
+          accentColor="amber"
           loading={loading}
           badgeText={stats.newSubs > 0 ? `${stats.newSubs} pending` : "Up to date"}
           badgeVariant={stats.newSubs > 0 ? "urgent" : "default"}
@@ -257,69 +212,63 @@ export default function Dashboard() {
         />
 
         <AdminStatCard
-          label={t("admin.publishedArticles", "Published Articles")}
+          label="Published Articles"
           value={stats.articles}
-          sub="Live articles on public website"
           icon={Newspaper}
+          accentColor="green"
           loading={loading}
           onClick={() => navigate("/islamworld/articles")}
         />
 
         {user?.role === "admin" ? (
           <AdminStatCard
-            label={t("admin.testimonials", "Testimonials")}
+            label="Client Testimonials"
             value={stats.testimonials}
-            sub="Client reviews in database"
             icon={MessageSquare}
+            accentColor="purple"
             loading={loading}
             onClick={() => navigate("/islamworld/testimonials")}
           />
         ) : (
           <AdminStatCard
-            label="Invoices Generated"
+            label="Invoice Receipts"
             value="Active"
-            sub="Official client billing"
-            icon={TrendingUp}
+            icon={FileText}
+            accentColor="purple"
             loading={loading}
             onClick={() => navigate("/islamworld/invoices")}
           />
         )}
       </div>
 
-      {/* ── Main Two-Column Grid ── */}
+      {/* ── Performance Trends Graph (Daily, Monthly, 3 Months & Custom Dates) ── */}
+      <AdminLeadsChart submissions={allSubmissions} loading={loading} />
+
+      {/* ── Main Two-Column Grid: Recent Inquiries Table & Shortcuts ── */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
         {/* Recent Submissions Table (2 cols) */}
         <div className="lg:col-span-2">
-          <AdminCard>
-            <AdminCardHeader
-              title={t("admin.recentSubmissions", "Recent Client Inquiries")}
-              description="Latest prospective clients requesting consultation or immigration assistance"
-              action={
-                <AdminButton
-                  variant="outline"
-                  size="xs"
-                  onClick={() => navigate("/islamworld/submissions")}
-                >
-                  <span>{t("admin.viewAll", "View All")}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </AdminButton>
-              }
-            />
-
-            <AdminCardSubStrip>
-              <div className="flex items-center gap-2">
-                <span className="font-semibold text-zinc-900 dark:text-zinc-100">Recent Inquiries Stream</span>
-                <span className="text-[11px] px-2 py-0.2 rounded font-mono font-medium border bg-zinc-100 dark:bg-[#272730] text-zinc-700 dark:text-zinc-300 border-zinc-200/60 dark:border-zinc-700/60">
+          <div className="bg-white dark:bg-[#1E1F20] rounded-lg overflow-hidden border-0 shadow-none">
+            {/* Table Header Bar */}
+            <div className="px-5 py-4 flex items-center justify-between gap-4 border-0">
+              <div className="flex items-center gap-2.5">
+                <h3 className="text-sm font-medium text-[#202124] dark:text-[#E8EAED]">
+                  Recent Inquiries
+                </h3>
+                <span className="text-[11px] px-2 py-0.2 rounded-full font-mono bg-[#F0F4F9] dark:bg-[#282A2C] text-[#5F6368] dark:text-[#9AA0A6]">
                   {recentSubs.length} of {stats.submissions}
                 </span>
               </div>
-              <div className="text-[11px] text-zinc-400 dark:text-zinc-500 hidden sm:flex items-center gap-2">
-                <span className="flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  Live Ingestion
-                </span>
-              </div>
-            </AdminCardSubStrip>
+
+              <AdminButton
+                variant="outline"
+                size="xs"
+                onClick={() => navigate("/islamworld/submissions")}
+              >
+                <span>View all</span>
+                <ArrowUpRight className="w-3.5 h-3.5 ml-1" />
+              </AdminButton>
+            </div>
 
             <div>
               {loading ? (
@@ -328,30 +277,28 @@ export default function Dashboard() {
                 </div>
               ) : recentSubs.length > 0 ? (
                 <>
-                  {/* ── Mobile View (< md): High-UX Responsive Card Rows (Zero Horizontal Scroll) ── */}
-                  <div className="md:hidden divide-y divide-zinc-100 dark:divide-zinc-800/80 text-xs">
+                  {/* Mobile Row Cards (< md) */}
+                  <div className="md:hidden divide-y divide-[#DADCE0] dark:divide-[#3C4043] text-xs">
                     {recentSubs.map((s) => (
                       <div
                         key={s.id}
-                        className="p-3.5 space-y-2.5 transition-colors hover:bg-zinc-50/70 dark:hover:bg-zinc-850/40"
+                        className="p-4 space-y-2.5 transition-colors hover:bg-[#F8F9FA] dark:hover:bg-[#282A2C]"
                       >
-                        {/* Top: Avatar + Client Name & Contact + Status */}
                         <div className="flex items-start justify-between gap-2.5">
                           <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                            <div className={`w-9 h-9 rounded-full font-mono text-xs font-semibold flex items-center justify-center shrink-0 uppercase border shadow-[0_1px_2px_rgba(0,0,0,0.04)] ${th.clientAvatar}`}>
+                            <div className="w-8 h-8 rounded-full bg-[#1A73E8] text-white text-xs font-medium flex items-center justify-center shrink-0 uppercase">
                               {String(s.name || "C").slice(0, 1)}
                             </div>
                             <div className="min-w-0 flex-1">
-                              <div className={`font-semibold truncate text-xs ${th.clientName}`}>
+                              <div className="font-medium truncate text-xs text-[#202124] dark:text-[#E8EAED]">
                                 {s.name || "Anonymous Client"}
                               </div>
-                              <div className={`text-[11px] truncate font-mono ${th.clientEmail} mt-0.5`}>
+                              <div className="text-[11px] truncate text-[#5F6368] dark:text-[#9AA0A6] mt-0.5">
                                 {s.email || s.phone || "No contact info"}
                               </div>
                             </div>
                           </div>
 
-                          {/* Status Dropdown */}
                           <div className="shrink-0">
                             <AdminDropdown
                               variant="pill"
@@ -364,73 +311,71 @@ export default function Dashboard() {
                           </div>
                         </div>
 
-                        {/* Middle: Service Title */}
-                        <div className="pl-11 pr-1 text-xs">
-                          <span className={`font-medium ${th.serviceText} truncate block`}>
+                        <div className="pl-10.5 pr-1 text-xs">
+                          <span className="text-[#202124] dark:text-[#E8EAED] truncate block">
                             {s.service || "General Inquiry"}
                           </span>
                         </div>
 
-                        {/* Bottom: Date/Time + Open Link */}
-                        <div className="flex items-center justify-between pt-2 border-t border-dashed border-zinc-200/60 dark:border-zinc-800/80 pl-11 text-[11px]">
-                          <span className={`inline-flex items-center gap-1.5 tabular-nums font-mono ${th.timeText}`}>
+                        <div className="flex items-center justify-between pt-2 pl-10.5 text-[11px] border-0">
+                          <span className="inline-flex items-center gap-1.5 text-[#5F6368] dark:text-[#9AA0A6]">
                             <Clock className="w-3 h-3 opacity-60" />
                             {formatDateTime(s.created_at || s.created_date, i18n.language)}
                           </span>
 
                           <Link
                             to="/islamworld/submissions"
-                            className={`inline-flex items-center gap-1 font-medium transition-colors ${th.actionText}`}
+                            className="inline-flex items-center gap-1 font-medium text-[#1A73E8] dark:text-[#8AB4F8] hover:underline"
                           >
-                            <span>Open</span>
-                            <ChevronRight className="w-3.5 h-3.5 ml-0.5" />
+                            <span>Inspect</span>
+                            <ChevronRight className="w-3.5 h-3.5" />
                           </Link>
                         </div>
                       </div>
                     ))}
                   </div>
 
-                  {/* ── Desktop View (>= md): Full Column Headers Table ── */}
+                  {/* Desktop Table View (>= md) */}
                   <div className="hidden md:block overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                       <thead>
-                        <tr className={`text-[11px] font-semibold uppercase tracking-wider ${th.tableHead}`}>
-                          <th className="py-2.5 px-5">Client</th>
-                          <th className="py-2.5 px-4">Service</th>
-                          <th className="py-2.5 px-4">Received</th>
-                          <th className="py-2.5 px-4 text-left">Status</th>
-                          <th className="py-2.5 px-5 text-right">Action</th>
+                        <tr className="text-[11px] font-medium text-[#5F6368] dark:text-[#9AA0A6] bg-[#F8FAFD] dark:bg-[#252729] border-0">
+                          <th className="py-2.5 px-5 font-medium">Client</th>
+                          <th className="py-2.5 px-4 font-medium">Service</th>
+                          <th className="py-2.5 px-4 font-medium">Received</th>
+                          <th className="py-2.5 px-4 font-medium text-left">Status</th>
+                          <th className="py-2.5 px-5 font-medium text-right">Action</th>
                         </tr>
                       </thead>
-                      <tbody className={`divide-y text-xs ${th.tableDivide}`}>
+                      <tbody className="divide-y divide-[#F0F4F9] dark:divide-[#282A2C] text-xs">
                         {recentSubs.map((s) => (
                           <tr
                             key={s.id}
-                            className={`transition-colors group ${th.tableRow}`}
+                            className="transition-colors hover:bg-[#F8FAFD] dark:hover:bg-[#252729]"
                           >
                             <td className="py-3 px-5">
                               <div className="flex items-center gap-3">
-                                <div className={`w-8 h-8 rounded-full font-mono text-xs font-semibold flex items-center justify-center shrink-0 uppercase border shadow-[0_1px_2px_rgba(0,0,0,0.04)] ${th.clientAvatar}`}>
+                                <div className="w-7 h-7 rounded-full bg-[#1A73E8] text-white text-[11px] font-medium flex items-center justify-center shrink-0 uppercase">
                                   {String(s.name || "C").slice(0, 1)}
                                 </div>
                                 <div className="min-w-0">
-                                  <div className={`font-semibold truncate ${th.clientName}`}>
+                                  <div className="font-medium truncate text-[#202124] dark:text-[#E8EAED]">
                                     {s.name || "Anonymous Client"}
                                   </div>
-                                  <div className={`text-[11px] truncate font-mono ${th.clientEmail}`}>
+                                  <div className="text-[11px] truncate text-[#5F6368] dark:text-[#9AA0A6]">
                                     {s.email || s.phone || "No contact info"}
                                   </div>
                                 </div>
                               </div>
                             </td>
 
-                            <td className={`py-3 px-4 ${th.serviceText}`}>
-                              <span className="truncate max-w-[180px] block font-medium">
+                            <td className="py-3 px-4 text-[#202124] dark:text-[#E8EAED]">
+                              <span className="truncate max-w-[180px] block font-normal">
                                 {s.service || "General Inquiry"}
                               </span>
                             </td>
 
-                            <td className={`py-3 px-4 tabular-nums font-mono ${th.timeText}`}>
+                            <td className="py-3 px-4 text-[#5F6368] dark:text-[#9AA0A6]">
                               <span className="inline-flex items-center gap-1.5 text-[11px]">
                                 <Clock className="w-3 h-3 opacity-60" />
                                 {formatDateTime(s.created_at || s.created_date, i18n.language)}
@@ -451,9 +396,9 @@ export default function Dashboard() {
                             <td className="py-3 px-5 text-right">
                               <Link
                                 to="/islamworld/submissions"
-                                className={`inline-flex items-center text-xs font-medium transition-colors ${th.actionText}`}
+                                className="inline-flex items-center text-xs font-medium text-[#1A73E8] dark:text-[#8AB4F8] hover:underline"
                               >
-                                <span>Open</span>
+                                <span>Inspect</span>
                                 <ChevronRight className="w-3.5 h-3.5 ml-0.5" />
                               </Link>
                             </td>
@@ -471,72 +416,69 @@ export default function Dashboard() {
                 />
               )}
             </div>
-          </AdminCard>
+          </div>
         </div>
 
-        {/* Quick Shortcuts & Summary (1 col) */}
+        {/* ── Right Column: Shortcuts & System Info ── */}
         <div className="space-y-6">
-          <AdminCard>
-            <AdminCardHeader
-              title={t("admin.quickActions", "Quick Shortcuts")}
-              description="Direct workflow navigation"
-            />
+          {/* Quick Navigation Card */}
+          <div className="bg-white dark:bg-[#1E1F20] rounded-lg p-5 border-0 shadow-none">
+            <h3 className="text-sm font-medium text-[#202124] dark:text-[#E8EAED] mb-3">
+              Quick Navigation
+            </h3>
 
-            <div className="p-3 space-y-1.5">
+            <div className="space-y-1">
               {quickActions.map((action, i) => {
                 const Icon = action.icon;
                 return (
                   <Link
                     key={i}
                     to={action.path}
-                    className={`flex items-center gap-3 p-3 rounded-xl border border-zinc-200/70 dark:border-zinc-800 transition-colors group ${th.shortcutCard}`}
+                    className="flex items-center justify-between p-2.5 rounded-lg hover:bg-[#F0F4F9] dark:hover:bg-[#282A2C] transition-colors group"
                   >
-                    <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 border border-zinc-200/60 dark:border-zinc-700/60 transition-colors ${th.shortcutIconBox}`}>
-                      <Icon className="w-4 h-4" />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className={`text-xs font-semibold transition-colors ${th.shortcutTitle}`}>
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 bg-[#EEF3FB] dark:bg-[#004A77] text-[#1A73E8] dark:text-[#8AB4F8]">
+                        <Icon className="w-3.5 h-3.5" />
+                      </div>
+                      <span className="text-xs font-medium text-[#202124] dark:text-[#E8EAED] truncate">
                         {action.label}
-                      </div>
-                      <div className={`text-[11px] truncate mt-0.5 ${th.shortcutSub}`}>
-                        {action.sub}
-                      </div>
+                      </span>
                     </div>
-                    <ChevronRight className="w-4 h-4 opacity-40 group-hover:opacity-100 transition-colors shrink-0" />
+                    <ChevronRight className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] opacity-40 group-hover:opacity-100 transition-colors shrink-0" />
                   </Link>
                 );
               })}
             </div>
-          </AdminCard>
+          </div>
 
-          {/* System Status Summary */}
-          <AdminCard>
-            <AdminCardHeader
-              title={t("admin.systemInfo", "System Overview")}
-              description="Platform operations summary"
-            />
-            <AdminCardContent className="space-y-3 pt-3">
-              <div className={`flex items-center justify-between text-xs pb-2 border-b ${th.systemBorder}`}>
-                <span className={th.systemLabel}>API Connection</span>
-                <span className="inline-flex items-center gap-1.5 text-emerald-600 font-medium">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  Connected
-                </span>
-              </div>
-              <div className={`flex items-center justify-between text-xs pb-2 border-b ${th.systemBorder}`}>
-                <span className={th.systemLabel}>Pending Actions</span>
-                <span className={`font-semibold tabular-nums ${th.systemValue}`}>
-                  {stats.newSubs} unreviewed
-                </span>
-              </div>
-              <div className="flex items-center justify-between text-xs">
-                <span className={th.systemLabel}>Active Role</span>
-                <span className={`font-semibold capitalize ${th.systemValue}`}>
-                  {user?.role || "Administrator"}
-                </span>
-              </div>
-            </AdminCardContent>
-          </AdminCard>
+          {/* System Status Overview */}
+          <div className="bg-white dark:bg-[#1E1F20] rounded-lg p-5 border-0 shadow-none space-y-3">
+            <h3 className="text-sm font-medium text-[#202124] dark:text-[#E8EAED]">
+              System Status
+            </h3>
+
+            <div className="flex items-center justify-between text-xs pb-2 border-0">
+              <span className="text-[#5F6368] dark:text-[#9AA0A6]">API Connection</span>
+              <span className="inline-flex items-center gap-1.5 text-[#1E8E3E] dark:text-[#81C995] font-medium">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#1E8E3E] animate-pulse" />
+                Connected
+              </span>
+            </div>
+
+            <div className="flex items-center justify-between text-xs pb-2 border-0">
+              <span className="text-[#5F6368] dark:text-[#9AA0A6]">Pending Actions</span>
+              <span className="font-medium text-[#202124] dark:text-[#E8EAED] font-mono">
+                {stats.newSubs} unreviewed
+              </span>
+            </div>
+
+            <div className="flex items-center justify-between text-xs">
+              <span className="text-[#5F6368] dark:text-[#9AA0A6]">Admin Role</span>
+              <span className="font-medium capitalize text-[#202124] dark:text-[#E8EAED]">
+                {user?.role || "Administrator"}
+              </span>
+            </div>
+          </div>
         </div>
       </div>
     </div>

@@ -1,5 +1,4 @@
 import React, { forwardRef } from "react";
-import { useAdminTheme } from "@/lib/AdminThemeContext";
 
 export const AdminTextarea = forwardRef(
   (
@@ -16,29 +15,16 @@ export const AdminTextarea = forwardRef(
     ref
   ) => {
     const textareaId = id || (label ? label.toLowerCase().replace(/\s+/g, "-") : undefined);
-    const { adminTheme, isDark } = useAdminTheme();
-
-    const themeStyles = {
-      zinc: {
-        textarea: "bg-white text-zinc-900 border-zinc-200/90 placeholder:text-zinc-400 focus:border-zinc-900 focus:ring-zinc-900/10 dark:bg-zinc-900/90 dark:text-zinc-100 dark:border-zinc-800 dark:placeholder:text-zinc-500 dark:focus:border-zinc-600 dark:focus:ring-zinc-600/20",
-        label: "text-zinc-700 dark:text-zinc-300",
-      },
-      dark: {
-        textarea: "bg-zinc-900/90 text-zinc-100 border-zinc-800 placeholder:text-zinc-500 focus:border-zinc-600 focus:ring-zinc-600/20",
-        label: "text-zinc-300",
-      },
-    };
-    const th = isDark ? themeStyles.dark : (themeStyles[adminTheme] || themeStyles.zinc);
 
     return (
-      <div className="w-full space-y-1.5">
+      <div className="w-full space-y-1.5 font-gsc">
         {label && (
           <label
             htmlFor={textareaId}
-            className={`block text-xs font-medium ${th.label}`}
+            className="block text-xs font-medium text-[#202124] dark:text-[#E8EAED]"
           >
             {label}
-            {required && <span className="text-rose-500 ml-0.5">*</span>}
+            {required && <span className="text-[#D93025] ml-0.5">*</span>}
           </label>
         )}
 
@@ -47,20 +33,20 @@ export const AdminTextarea = forwardRef(
           ref={ref}
           rows={rows}
           required={required}
-          className={`w-full px-3 py-2 text-xs border rounded-lg transition-colors focus:outline-none focus:ring-2 disabled:opacity-50 disabled:cursor-not-allowed ${
+          className={`w-full px-3 py-2 text-xs border rounded-lg transition-colors bg-white dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] placeholder:text-[#5F6368] dark:placeholder:text-[#9AA0A6] focus:outline-none focus:ring-2 disabled:opacity-50 disabled:cursor-not-allowed ${
             error
-              ? "border-rose-400 focus:border-rose-400 focus:ring-rose-500/15"
-              : th.textarea
+              ? "border-[#D93025] focus:border-[#D93025] focus:ring-[#D93025]/15"
+              : "border-[#DADCE0] dark:border-[#3C4043] focus:border-[#1A73E8] focus:ring-[#1A73E8]/20 dark:focus:border-[#8AB4F8] dark:focus:ring-[#8AB4F8]/20"
           } ${className}`}
           {...props}
         />
 
         {helperText && !error && (
-          <p className="text-[11px] text-slate-400">{helperText}</p>
+          <p className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">{helperText}</p>
         )}
 
         {error && (
-          <p className="text-[11px] text-rose-600 font-medium">{error}</p>
+          <p className="text-[11px] text-[#D93025] font-medium">{error}</p>
         )}
       </div>
     );

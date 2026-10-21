@@ -9,70 +9,69 @@ export function AdminStatCard({
   loading = false,
   badgeText,
   badgeVariant = "default", // default | urgent | success
+  accentColor = "blue", // blue | green | amber | purple
   onClick,
   className = "",
 }) {
-  const { adminTheme } = useAdminTheme();
+  const { isDark } = useAdminTheme();
 
-  const themeStyles = {
-    zinc: {
-      card: "bg-white border border-zinc-200/80 shadow-[0_0_0_1px_rgba(0,0,0,0.05),0_4px_16px_-4px_rgba(0,0,0,0.06),0_12px_24px_-8px_rgba(0,0,0,0.08)]",
-      hover: "hover:border-zinc-300 hover:shadow-[0_0_0_1px_rgba(0,0,0,0.07),0_8px_24px_-4px_rgba(0,0,0,0.09),0_20px_36px_-8px_rgba(0,0,0,0.12)] hover:-translate-y-0.5",
-      value: "text-zinc-900",
-      sub: "text-zinc-400",
-      label: "text-zinc-500",
-      iconBox: "bg-zinc-50/80 border-zinc-200/70 text-zinc-600",
-      badgeDefault: "bg-zinc-100 text-zinc-700 border-zinc-200/70",
-    },
-    dark: {
-      card: "bg-[#1c1c21] border border-zinc-800/90 shadow-[0_0_0_1px_rgba(255,255,255,0.06),0_8px_24px_-4px_rgba(0,0,0,0.55)]",
-      hover: "hover:border-zinc-700 hover:shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_16px_36px_-6px_rgba(0,0,0,0.7)] hover:-translate-y-0.5",
-      value: "text-zinc-100",
-      sub: "text-zinc-400",
-      label: "text-zinc-400",
-      iconBox: "bg-[#24242b] border-zinc-700/80 text-zinc-300",
-      badgeDefault: "bg-[#272730] text-zinc-300 border-zinc-700",
-    },
+  const accentDashMap = {
+    blue: "bg-[#1A73E8] dark:bg-[#8AB4F8]",
+    green: "bg-[#1E8E3E] dark:bg-[#81C995]",
+    amber: "bg-[#F29900] dark:bg-[#FBBC04]",
+    purple: "bg-[#9334E6] dark:bg-[#C58AF9]",
   };
 
-  const th = themeStyles[adminTheme] || themeStyles.zinc;
-
   const badgeClasses = {
-    default: th.badgeDefault,
-    urgent: adminTheme === "dark" ? "bg-rose-950/60 text-rose-300 border-rose-800/80" : "bg-rose-50 text-rose-700 border-rose-200",
-    success: adminTheme === "dark" ? "bg-emerald-950/60 text-emerald-300 border-emerald-800/80" : "bg-emerald-50 text-emerald-700 border-emerald-200",
+    default:
+      "bg-[#F1F3F4] dark:bg-[#282A2C] text-[#3C4043] dark:text-[#BDC1C6] border-[#DADCE0] dark:border-[#3C4043]",
+    urgent:
+      "bg-[#FCE8E6] dark:bg-[#3C1E1E] text-[#D93025] dark:text-[#F28B82] border-[#FAD2CF] dark:border-[#5C2B29]",
+    success:
+      "bg-[#E6F4EA] dark:bg-[#133A20] text-[#137333] dark:text-[#81C995] border-[#CEEAD6] dark:border-[#1D542E]",
   };
 
   return (
     <div
       onClick={onClick}
-      className={`rounded-2xl p-5 flex flex-col justify-between transition-all duration-150 ${th.card} ${
-        onClick ? `${th.hover} cursor-pointer` : ""
+      className={`rounded-lg p-3.5 sm:p-5 flex flex-col justify-between transition-all duration-150 bg-white dark:bg-[#1E1F20] border-0 shadow-none ${
+        onClick
+          ? "hover:bg-[#F8FAFD] dark:hover:bg-[#252729] cursor-pointer active:scale-[0.99]"
+          : ""
       } ${className}`}
     >
-      <div className="flex items-center justify-between gap-2 mb-3">
-        <span className={`text-xs font-medium truncate ${th.label}`}>
-          {label}
-        </span>
+      <div className="flex items-center justify-between gap-1.5 sm:gap-2 mb-2 sm:mb-3">
+        <div className="flex items-center gap-2 min-w-0">
+          <span
+            className={`w-3 h-1 rounded-full shrink-0 ${
+              accentDashMap[accentColor] || accentDashMap.blue
+            }`}
+          />
+          <span className="text-xs font-medium truncate text-[#5F6368] dark:text-[#9AA0A6] font-gsc">
+            {label}
+          </span>
+        </div>
         {Icon && (
-          <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 border ${th.iconBox}`}>
-            <Icon className="w-3.5 h-3.5" />
+          <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center shrink-0 bg-[#F1F3F4] dark:bg-[#282A2C] text-[#5F6368] dark:text-[#9AA0A6]">
+            <Icon className="w-3 sm:w-3.5 h-3 sm:h-3.5" />
           </div>
         )}
       </div>
 
-      <div className="flex items-baseline gap-2">
+      <div className="flex items-baseline gap-1.5 sm:gap-2 flex-wrap">
         {loading ? (
-          <div className="h-8 w-20 bg-zinc-200/60 dark:bg-zinc-800 rounded animate-pulse" />
+          <div className="h-7 sm:h-8 w-16 sm:w-20 bg-[#F1F3F4] dark:bg-[#303134] rounded animate-pulse" />
         ) : (
-          <div className={`text-2xl font-semibold tracking-tight font-mono tabular-nums ${th.value}`}>
+          <div className="text-xl sm:text-[26px] font-normal tracking-tight font-gsc tabular-nums text-[#202124] dark:text-[#E8EAED]">
             {value}
           </div>
         )}
 
         {badgeText && !loading && (
           <span
-            className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${badgeClasses[badgeVariant] || badgeClasses.default}`}
+            className={`text-[10px] font-medium px-2 py-0.5 rounded-full border ${
+              badgeClasses[badgeVariant] || badgeClasses.default
+            }`}
           >
             {badgeText}
           </span>
@@ -80,7 +79,7 @@ export function AdminStatCard({
       </div>
 
       {sub && (
-        <div className={`text-[11px] font-normal mt-1.5 truncate ${th.sub}`}>
+        <div className="text-[11px] font-normal mt-1.5 truncate text-[#5F6368] dark:text-[#9AA0A6]">
           {sub}
         </div>
       )}

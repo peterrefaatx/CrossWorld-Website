@@ -12,12 +12,12 @@ import { useAdminTheme } from "@/lib/AdminThemeContext";
 
 export function AdminMobileNav({ onOpenDrawer }) {
   const location = useLocation();
-  const { adminTheme, isDark } = useAdminTheme();
+  const { isDark } = useAdminTheme();
 
   const navItems = [
     {
       key: "dashboard",
-      label: "Dashboard",
+      label: "Overview",
       path: "/islamworld",
       exact: true,
       icon: LayoutDashboard,
@@ -53,29 +53,10 @@ export function AdminMobileNav({ onOpenDrawer }) {
       ? location.pathname === item.path
       : location.pathname.startsWith(item.path);
 
-  const themeStyles = {
-    zinc: {
-      bar: "bg-white/95 border-zinc-200/90 text-zinc-600 shadow-[0_-4px_16px_rgba(0,0,0,0.04)]",
-      activeText: "text-zinc-900 font-semibold",
-      activeIndicator: "bg-zinc-900",
-      inactiveText: "text-zinc-400 hover:text-zinc-700",
-      activeBg: "bg-zinc-100/90",
-    },
-    dark: {
-      bar: "bg-[#18181c]/95 border-zinc-800/90 text-zinc-400 shadow-[0_-4px_24px_rgba(0,0,0,0.5)]",
-      activeText: "text-zinc-100 font-semibold",
-      activeIndicator: "bg-zinc-100",
-      inactiveText: "text-zinc-500 hover:text-zinc-300",
-      activeBg: "bg-[#272730]",
-    },
-  };
-
-  const th = themeStyles[adminTheme] || themeStyles.zinc;
-
   return (
     <nav
       aria-label="Mobile Bottom Navigation"
-      className={`fixed bottom-0 left-0 right-0 z-30 lg:hidden border-t backdrop-blur-md px-2 py-1.5 transition-colors ${th.bar}`}
+      className="fixed bottom-0 left-0 right-0 z-30 lg:hidden border-0 shadow-none bg-[#F0F4F9]/95 dark:bg-[#131314]/95 backdrop-blur-md px-2 py-1.5 transition-colors"
       style={{ paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))" }}
     >
       <div className="flex items-center justify-around max-w-lg mx-auto">
@@ -88,39 +69,39 @@ export function AdminMobileNav({ onOpenDrawer }) {
               key={item.key}
               to={item.path}
               className={`flex flex-col items-center justify-center flex-1 py-1 px-1 rounded-xl transition-all min-h-[46px] select-none ${
-                active ? th.activeText : th.inactiveText
+                active
+                  ? "text-[#041E49] dark:text-[#C2E7FF] font-semibold"
+                  : "text-[#5F6368] dark:text-[#9AA0A6] font-medium hover:text-[#202124] dark:hover:text-[#E8EAED]"
               }`}
             >
               <div
-                className={`relative flex items-center justify-center w-8 h-7 rounded-lg transition-colors ${
-                  active ? th.activeBg : ""
+                className={`flex items-center justify-center w-10 h-7 rounded-full transition-colors ${
+                  active ? "bg-[#D3E3FD] dark:bg-[#004A77]" : ""
                 }`}
               >
-                <Icon className={`w-4 h-4 transition-transform ${active ? "scale-105" : ""}`} />
-                {active && (
-                  <span
-                    className={`absolute -bottom-0.5 w-1 h-1 rounded-full ${th.activeIndicator}`}
-                  />
-                )}
+                <Icon
+                  className="w-4 h-4"
+                  strokeWidth={active ? 2.3 : 2}
+                />
               </div>
-              <span className="text-[10px] tracking-tight mt-0.5 font-medium leading-none">
+              <span className={`text-[10px] tracking-tight mt-0.5 font-gsc leading-none ${active ? "font-semibold" : "font-medium"}`}>
                 {item.label}
               </span>
             </Link>
           );
         })}
 
-        {/* Menu / More Button */}
+        {/* Menu / More Drawer Button */}
         <button
           type="button"
           onClick={onOpenDrawer}
-          className={`flex flex-col items-center justify-center flex-1 py-1 px-1 rounded-xl transition-all min-h-[46px] select-none cursor-pointer ${th.inactiveText}`}
-          aria-label="Open navigation menu"
+          className="flex flex-col items-center justify-center flex-1 py-1 px-1 rounded-xl transition-all min-h-[46px] select-none cursor-pointer text-[#5F6368] dark:text-[#9AA0A6] font-medium hover:text-[#202124] dark:hover:text-[#E8EAED]"
+          aria-label="Open full admin menu"
         >
-          <div className="flex items-center justify-center w-8 h-7 rounded-lg">
+          <div className="flex items-center justify-center w-10 h-7 rounded-full">
             <Menu className="w-4 h-4" />
           </div>
-          <span className="text-[10px] tracking-tight mt-0.5 font-medium leading-none">
+          <span className="text-[10px] tracking-tight mt-0.5 font-gsc leading-none">
             Menu
           </span>
         </button>

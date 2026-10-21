@@ -241,43 +241,41 @@ export default function InvoiceGenerator() {
 
   const themeStyles = {
     card: isDark
-      ? "bg-[#1c1c21] rounded-2xl border border-zinc-800/90 p-5 shadow-[0_0_0_1px_rgba(255,255,255,0.06),0_12px_32px_-8px_rgba(0,0,0,0.65)] space-y-4"
-      : "bg-white rounded-2xl border border-zinc-200/80 p-5 shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_8px_20px_-4px_rgba(0,0,0,0.08),0_24px_48px_-12px_rgba(0,0,0,0.12)] space-y-4",
+      ? "bg-[#1E1F20] rounded-lg border-0 shadow-none p-5 sm:p-6 space-y-4 font-gsc"
+      : "bg-white rounded-lg border-0 shadow-none p-5 sm:p-6 space-y-4 font-gsc",
     cardCompact: isDark
-      ? "bg-[#1c1c21] rounded-2xl border border-zinc-800/90 p-5 shadow-[0_0_0_1px_rgba(255,255,255,0.06),0_12px_32px_-8px_rgba(0,0,0,0.65)] space-y-3.5"
-      : "bg-white rounded-2xl border border-zinc-200/80 p-5 shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_8px_20px_-4px_rgba(0,0,0,0.08),0_24px_48px_-12px_rgba(0,0,0,0.12)] space-y-3.5",
-    cardHeader: isDark
-      ? "flex items-center justify-between pb-3 border-b border-zinc-800/90"
-      : "flex items-center justify-between pb-3 border-b border-zinc-100",
+      ? "bg-[#1E1F20] rounded-lg border-0 shadow-none p-5 sm:p-6 space-y-3.5 font-gsc"
+      : "bg-white rounded-lg border-0 shadow-none p-5 sm:p-6 space-y-3.5 font-gsc",
+    cardHeader: "flex items-center justify-between pb-2 border-0",
     cardTitle: isDark
-      ? "text-xs font-semibold uppercase tracking-wider text-zinc-100 flex items-center gap-2"
-      : "text-xs font-semibold uppercase tracking-wider text-zinc-900 flex items-center gap-2",
-    label: isDark ? "block text-xs font-medium text-zinc-300 mb-1.5" : "block text-xs font-medium text-zinc-700 mb-1.5",
-    subtext: isDark ? "text-[10px] text-zinc-500" : "text-[10px] text-zinc-400",
+      ? "text-sm font-medium tracking-tight text-[#E8EAED] flex items-center gap-2 font-gsc"
+      : "text-sm font-medium tracking-tight text-[#202124] flex items-center gap-2 font-gsc",
+    label: isDark ? "block text-xs font-medium text-[#E8EAED] mb-1.5 font-gsc" : "block text-xs font-medium text-[#202124] mb-1.5 font-gsc",
+    subtext: isDark ? "text-[10px] text-[#9AA0A6] font-gsc" : "text-[10px] text-[#5F6368] font-gsc",
     input: isDark
-      ? "w-full px-3 py-2 bg-zinc-900/90 rounded-lg border border-zinc-800 text-xs font-medium text-zinc-100 placeholder:text-zinc-500 focus:border-zinc-600 focus:ring-2 focus:ring-zinc-600/20 outline-none transition shadow-[inset_0_1px_2px_rgba(0,0,0,0.02)]"
-      : "w-full px-3 py-2 bg-white rounded-lg border border-zinc-200/90 hover:border-zinc-300 text-xs font-medium text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10 outline-none transition shadow-[inset_0_1px_2px_rgba(0,0,0,0.02)]",
+      ? "w-full px-3.5 py-2 bg-[#282A2C] rounded-lg border-0 text-xs font-normal text-[#E8EAED] placeholder:text-[#9AA0A6] focus:bg-[#1E1F20] focus:ring-2 focus:ring-[#8AB4F8]/40 outline-none transition font-gsc"
+      : "w-full px-3.5 py-2 bg-[#F0F4F9] rounded-lg border-0 text-xs font-normal text-[#202124] placeholder:text-[#5F6368] focus:bg-white focus:ring-2 focus:ring-[#1A73E8]/40 outline-none transition font-gsc",
     inputMono: isDark
-      ? "w-full px-3 py-2 bg-zinc-900/90 rounded-lg border border-zinc-800 text-xs font-mono font-medium text-zinc-100 placeholder:text-zinc-500 focus:border-zinc-600 focus:ring-2 focus:ring-zinc-600/20 outline-none transition shadow-[inset_0_1px_2px_rgba(0,0,0,0.02)]"
-      : "w-full px-3 py-2 bg-white rounded-lg border border-zinc-200/90 hover:border-zinc-300 text-xs font-mono font-medium text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10 outline-none transition shadow-[inset_0_1px_2px_rgba(0,0,0,0.02)]",
+      ? "w-full px-3.5 py-2 bg-[#282A2C] rounded-lg border-0 text-xs font-mono font-normal text-[#E8EAED] placeholder:text-[#9AA0A6] focus:bg-[#1E1F20] focus:ring-2 focus:ring-[#8AB4F8]/40 outline-none transition"
+      : "w-full px-3.5 py-2 bg-[#F0F4F9] rounded-lg border-0 text-xs font-mono font-normal text-[#202124] placeholder:text-[#5F6368] focus:bg-white focus:ring-2 focus:ring-[#1A73E8]/40 outline-none transition",
     inputBoldMono: isDark
-      ? "w-full px-3 py-2 bg-zinc-900/90 rounded-lg border border-zinc-800 text-xs font-bold font-mono text-zinc-100 placeholder:text-zinc-500 focus:border-zinc-600 focus:ring-2 focus:ring-zinc-600/20 outline-none transition shadow-[inset_0_1px_2px_rgba(0,0,0,0.02)]"
-      : "w-full px-3 py-2 bg-white rounded-lg border border-zinc-200/90 hover:border-zinc-300 text-xs font-bold font-mono text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10 outline-none transition shadow-[inset_0_1px_2px_rgba(0,0,0,0.02)]",
+      ? "w-full px-3.5 py-2 bg-[#282A2C] rounded-lg border-0 text-xs font-mono font-medium text-[#E8EAED] placeholder:text-[#9AA0A6] focus:bg-[#1E1F20] focus:ring-2 focus:ring-[#8AB4F8]/40 outline-none transition"
+      : "w-full px-3.5 py-2 bg-[#F0F4F9] rounded-lg border-0 text-xs font-mono font-medium text-[#202124] placeholder:text-[#5F6368] focus:bg-white focus:ring-2 focus:ring-[#1A73E8]/40 outline-none transition",
     textarea: isDark
-      ? "w-full px-3 py-2 bg-zinc-900/90 rounded-lg border border-zinc-800 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-zinc-600 focus:ring-2 focus:ring-zinc-600/20 outline-none transition resize-none shadow-[inset_0_1px_2px_rgba(0,0,0,0.02)]"
-      : "w-full px-3 py-2 bg-white rounded-lg border border-zinc-200/90 hover:border-zinc-300 text-xs text-zinc-800 placeholder:text-zinc-400 focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10 outline-none transition resize-none shadow-[inset_0_1px_2px_rgba(0,0,0,0.02)]",
+      ? "w-full px-3.5 py-2 bg-[#282A2C] rounded-lg border-0 text-xs font-normal text-[#E8EAED] placeholder:text-[#9AA0A6] focus:bg-[#1E1F20] focus:ring-2 focus:ring-[#8AB4F8]/40 outline-none transition resize-none font-gsc"
+      : "w-full px-3.5 py-2 bg-[#F0F4F9] rounded-lg border-0 text-xs font-normal text-[#202124] placeholder:text-[#5F6368] focus:bg-white focus:ring-2 focus:ring-[#1A73E8]/40 outline-none transition resize-none font-gsc",
     itemCard: isDark
-      ? "p-3.5 bg-zinc-900/60 rounded-xl border border-zinc-800 space-y-2.5 shadow-[0_1px_2px_rgba(0,0,0,0.2)]"
-      : "p-3.5 bg-zinc-50/70 rounded-xl border border-zinc-200/80 space-y-2.5 shadow-[0_1px_2px_rgba(0,0,0,0.02)]",
+      ? "p-3.5 bg-[#252729] rounded-lg border-0 space-y-2.5 shadow-none font-gsc"
+      : "p-3.5 bg-[#F8FAFD] rounded-lg border-0 space-y-2.5 shadow-none font-gsc",
     btnSecondary: isDark
-      ? "text-xs font-medium text-zinc-300 bg-zinc-800/90 border border-zinc-700/80 hover:bg-zinc-700/80 px-2.5 py-1 rounded-lg transition flex items-center gap-1.5 shadow-[0_1px_2px_rgba(0,0,0,0.2)]"
-      : "text-xs font-medium text-zinc-700 bg-white border border-zinc-200 hover:bg-zinc-50 px-2.5 py-1 rounded-lg transition flex items-center gap-1.5 shadow-[0_1px_2px_rgba(0,0,0,0.04)]",
+      ? "text-xs font-medium text-[#8AB4F8] bg-[#282A2C] hover:bg-[#303134] px-3 py-1 rounded-full transition flex items-center gap-1.5 font-gsc"
+      : "text-xs font-medium text-[#1A73E8] bg-[#F0F4F9] hover:bg-[#E8F0FE] px-3 py-1 rounded-full transition flex items-center gap-1.5 font-gsc",
     lockedBox: isDark
-      ? "w-full px-3 py-2 bg-zinc-900/80 rounded-lg border border-zinc-800 text-xs font-bold text-zinc-200 flex items-center justify-between shadow-[inset_0_1px_2px_rgba(0,0,0,0.02)] select-none"
-      : "w-full px-3 py-2 bg-zinc-50/80 rounded-lg border border-zinc-200 text-xs font-bold text-zinc-800 flex items-center justify-between shadow-[inset_0_1px_2px_rgba(0,0,0,0.02)] select-none",
+      ? "w-full px-3.5 py-2 bg-[#282A2C] rounded-lg border-0 text-xs font-medium text-[#E8EAED] flex items-center justify-between select-none font-gsc"
+      : "w-full px-3.5 py-2 bg-[#F0F4F9] rounded-lg border-0 text-xs font-medium text-[#202124] flex items-center justify-between select-none font-gsc",
     badgeMuted: isDark
-      ? "text-[10px] text-zinc-400 bg-zinc-800 border border-zinc-700 px-2 py-0.5 rounded-full font-mono font-medium"
-      : "text-[10px] text-zinc-500 bg-zinc-100 border border-zinc-200 px-2 py-0.5 rounded-full font-mono font-medium",
+      ? "text-[10px] text-[#BDC1C6] bg-[#282A2C] px-2 py-0.5 rounded-full font-mono font-medium"
+      : "text-[10px] text-[#3C4043] bg-[#F0F4F9] px-2 py-0.5 rounded-full font-mono font-medium",
   };
 
   const [invoice, setInvoice] = useState(() => {
@@ -1136,17 +1134,17 @@ export default function InvoiceGenerator() {
   });
 
   return (
-    <div className={`space-y-6 text-left ${isDark ? "text-zinc-100" : "text-zinc-900"}`} dir="ltr">
+    <div className={`space-y-6 text-left font-gsc ${isDark ? "text-zinc-100" : "text-zinc-900"}`} dir="ltr">
       {/* ── TOP ACTION BAR ── */}
-      <div className={`border rounded-2xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-4 print:hidden transition-all duration-150 ${
+      <div className={`rounded-lg px-4 sm:px-5 py-3 sm:py-3.5 flex flex-wrap items-center justify-between gap-3 sm:gap-4 print:hidden transition-all duration-150 ${
         isDark
-          ? "bg-[#1c1c21] border-zinc-800/90 shadow-[0_0_0_1px_rgba(255,255,255,0.06),0_12px_32px_-8px_rgba(0,0,0,0.65)]"
-          : "bg-white border-zinc-200/80 shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_8px_20px_-4px_rgba(0,0,0,0.08),0_24px_48px_-12px_rgba(0,0,0,0.12)]"
+          ? "bg-[#1E1F20] text-zinc-100"
+          : "bg-white text-zinc-900"
       }`}>
         {/* Title & Status */}
         <div>
           <div className="flex items-center gap-2.5">
-            <h1 className={`text-base font-semibold tracking-tight ${isDark ? "text-zinc-100" : "text-zinc-900"}`}>
+            <h1 className={`text-xl sm:text-[22px] font-medium tracking-tight font-gsc ${isDark ? "text-[#E8EAED]" : "text-[#202124]"}`}>
               Invoice Generator
             </h1>
             <AdminDropdown
@@ -1163,7 +1161,7 @@ export default function InvoiceGenerator() {
         </div>
 
         {/* Action Toolbar */}
-        <div className="flex items-center flex-wrap gap-2">
+        <div className="flex items-center flex-wrap gap-2 w-full sm:w-auto">
           <AdminButton
             variant="outline"
             onClick={() => {
@@ -1174,8 +1172,8 @@ export default function InvoiceGenerator() {
           >
             <FileText className="w-3.5 h-3.5 opacity-70" />
             <span>Saved Invoices</span>
-            <span className={`text-[10px] font-semibold px-1.5 py-0.2 rounded-full border ml-1 ${
-              isDark ? "bg-zinc-800 text-zinc-300 border-zinc-700" : "bg-zinc-100 text-zinc-700 border-zinc-200"
+            <span className={`text-[10px] font-medium font-mono px-1.5 py-0.2 rounded ml-1 ${
+              isDark ? "bg-[#282A2C] text-[#BDC1C6]" : "bg-[#F0F4F9] text-[#3C4043]"
             }`}>
               {savedInvoices.length}
             </span>
@@ -1231,33 +1229,23 @@ export default function InvoiceGenerator() {
       </div>
 
       {/* Mobile View Toggle */}
-      <div className={`lg:hidden flex border rounded-lg overflow-hidden p-0.5 ${
-        isDark ? "border-zinc-800 bg-zinc-900" : "border-zinc-200 bg-zinc-100"
-      }`}>
+      <div className="lg:hidden flex rounded-xl p-1 bg-[#E1E8F5] dark:bg-[#252729]">
         <button
           onClick={() => setActiveTab("form")}
-          className={`flex-1 py-1.5 text-xs font-semibold text-center rounded transition ${
+          className={`flex-1 py-1.5 text-xs font-medium text-center rounded-lg transition ${
             activeTab === "form"
-              ? isDark
-                ? "bg-zinc-800 text-zinc-100 shadow-2xs"
-                : "bg-white text-zinc-900 shadow-2xs"
-              : isDark
-              ? "text-zinc-400 hover:text-zinc-200"
-              : "text-zinc-600 hover:text-zinc-900"
+              ? "bg-white dark:bg-[#004A77] text-[#1A73E8] dark:text-[#C2E7FF] shadow-none"
+              : "text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED]"
           }`}
         >
           Edit Invoice Details
         </button>
         <button
           onClick={() => setActiveTab("preview")}
-          className={`flex-1 py-1.5 text-xs font-semibold text-center rounded transition ${
+          className={`flex-1 py-1.5 text-xs font-medium text-center rounded-lg transition ${
             activeTab === "preview"
-              ? isDark
-                ? "bg-zinc-800 text-zinc-100 shadow-2xs"
-                : "bg-white text-zinc-900 shadow-2xs"
-              : isDark
-              ? "text-zinc-400 hover:text-zinc-200"
-              : "text-zinc-600 hover:text-zinc-900"
+              ? "bg-white dark:bg-[#004A77] text-[#1A73E8] dark:text-[#C2E7FF] shadow-none"
+              : "text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED]"
           }`}
         >
           Live Preview
@@ -1910,7 +1898,7 @@ export default function InvoiceGenerator() {
           </div>
 
           {/* Document Canvas Stage */}
-          <div className={`w-full p-4 sm:p-6 rounded-2xl border flex justify-center items-start overflow-auto max-h-[calc(100vh-140px)] transition-colors ${
+          <div className={`w-full p-4 sm:p-6 rounded-lg border flex justify-center items-start overflow-auto max-h-[calc(100vh-140px)] transition-colors ${
             isDark
               ? "bg-[#151518] border-zinc-800/90 shadow-xl"
               : "bg-slate-300/40 border-slate-300/70 shadow-inner"
@@ -1986,23 +1974,21 @@ export default function InvoiceGenerator() {
       {isHistoryOpen &&
         createPortal(
           <div
-            className={`fixed inset-0 top-0 left-0 w-screen h-screen z-[9999] overflow-hidden flex items-center justify-center p-4 print:hidden animate-in fade-in duration-150 ${
-              isDark ? "bg-black/70 backdrop-blur-xs" : "bg-slate-900/60 backdrop-blur-xs"
+            className={`fixed inset-0 top-0 left-0 w-screen h-screen z-[9999] overflow-hidden flex items-center justify-center p-4 print:hidden admin-scope font-gsc animate-in fade-in duration-150 ${
+              isDark ? "bg-black/70 backdrop-blur-xs" : "bg-black/40 backdrop-blur-xs"
             }`}
             onClick={() => setIsHistoryOpen(false)}
           >
             <div
-              className={`w-full max-w-3xl rounded-2xl border flex flex-col max-h-[85vh] overflow-hidden ${
+              className={`w-full max-w-3xl rounded-lg border-0 shadow-none flex flex-col max-h-[85vh] overflow-hidden ${
                 isDark
-                  ? "bg-[#1c1c21] border-zinc-800 text-zinc-100 shadow-[0_0_0_1px_rgba(255,255,255,0.06),0_12px_32px_-8px_rgba(0,0,0,0.65)]"
-                  : "bg-white border-zinc-200/80 text-zinc-900 shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_8px_20px_-4px_rgba(0,0,0,0.08),0_24px_48px_-12px_rgba(0,0,0,0.12)]"
+                  ? "bg-[#1E1F20] text-zinc-100"
+                  : "bg-white text-zinc-900"
               }`}
               onClick={(e) => e.stopPropagation()}
             >
               {/* Header */}
-            <div className={`px-6 py-4 border-b flex items-center justify-between ${
-              isDark ? "border-zinc-800 bg-zinc-900/60" : "border-slate-100 bg-slate-50/80"
-            }`}>
+              <div className="px-6 py-4 border-b border-[#F0F4F9] dark:border-[#282A2C] bg-[#F8FAFD] dark:bg-[#252729] flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className={`w-9 h-9 rounded-xl flex items-center justify-center shadow-xs ${
                   isDark ? "bg-zinc-800 text-zinc-100" : "bg-slate-900 text-white"
@@ -2015,21 +2001,18 @@ export default function InvoiceGenerator() {
                   }`}>
                     <span>Saved Invoices (JSON Archive)</span>
                     <span className={`text-xs px-2 py-0.5 rounded-full font-bold ${
-                      isDark ? "bg-zinc-800 text-zinc-300" : "bg-slate-200 text-slate-700"
+                      isDark ? "bg-[#282A2C] text-zinc-300" : "bg-[#F0F4F9] text-slate-700"
                     }`}>
                       {savedInvoices.length}
                     </span>
                   </h3>
-                  <p className={`text-xs ${isDark ? "text-zinc-400" : "text-slate-500"}`}>
-                    One-time payment invoices saved upon download or manual save.
-                  </p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setIsHistoryOpen(false)}
                 className={`p-2 rounded-xl transition ${
-                  isDark ? "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800" : "text-slate-400 hover:text-slate-700 hover:bg-slate-200/60"
+                  isDark ? "text-zinc-400 hover:text-zinc-100 hover:bg-[#282A2C]" : "text-slate-400 hover:text-slate-700 hover:bg-slate-100"
                 }`}
               >
                 <X className="w-5 h-5" />
@@ -2037,9 +2020,7 @@ export default function InvoiceGenerator() {
             </div>
 
             {/* Search Filter Bar */}
-            <div className={`px-6 py-3 border-b ${
-              isDark ? "border-zinc-800 bg-[#1c1c21]" : "border-slate-100 bg-white"
-            }`}>
+            <div className="px-6 py-3 border-b border-[#F0F4F9] dark:border-[#282A2C] bg-white dark:bg-[#1E1F20]">
               <div className="relative">
                 <Search className={`w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 ${
                   isDark ? "text-zinc-500" : "text-slate-400"
@@ -2049,10 +2030,10 @@ export default function InvoiceGenerator() {
                   placeholder="Search by client name, serial (e.g. CW2026INV190), passport, or destination..."
                   value={historySearch}
                   onChange={(e) => setHistorySearch(e.target.value)}
-                  className={`w-full pl-9 pr-8 py-2 rounded-xl text-xs outline-none transition ${
+                  className={`w-full pl-9 pr-8 py-2 rounded-xl text-xs outline-none transition border-0 ${
                     isDark
-                      ? "bg-[#17171c] border border-zinc-800 text-zinc-100 placeholder:text-zinc-500 focus:border-zinc-700 focus:ring-1 focus:ring-zinc-700"
-                      : "bg-slate-50 border border-slate-200 text-slate-800 focus:bg-white focus:border-slate-400 focus:ring-1 focus:ring-slate-400"
+                      ? "bg-[#282A2C] text-zinc-100 placeholder:text-zinc-500"
+                      : "bg-[#F0F4F9] text-slate-800"
                   }`}
                 />
                 {historySearch && (
@@ -2071,7 +2052,7 @@ export default function InvoiceGenerator() {
 
             {/* Invoices List */}
             <div className={`flex-1 overflow-y-auto p-6 space-y-3 ${
-              isDark ? "bg-[#151518]/60" : "bg-slate-50/50"
+              isDark ? "bg-[#131314]" : "bg-[#F0F4F9]"
             }`}>
               {isLoadingHistory ? (
                 <div className={`py-12 text-center ${isDark ? "text-zinc-500" : "text-slate-400"}`}>
@@ -2094,18 +2075,18 @@ export default function InvoiceGenerator() {
                 filteredInvoices.map((inv) => (
                   <div
                     key={inv.id || inv.invoiceNumber}
-                    className={`border rounded-2xl p-4 transition-all duration-150 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 ${
+                    className={`rounded-lg p-4 transition-all duration-150 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-0 shadow-none ${
                       isDark
-                        ? "bg-[#1c1c21] border-zinc-800 hover:border-zinc-700 shadow-[0_0_0_1px_rgba(255,255,255,0.04),0_2px_8px_rgba(0,0,0,0.3)]"
-                        : "bg-white border-zinc-200/80 hover:border-zinc-300 shadow-[0_0_0_1px_rgba(0,0,0,0.04),0_2px_6px_rgba(0,0,0,0.04)]"
+                        ? "bg-[#1E1F20]"
+                        : "bg-white"
                     }`}
                   >
                     <div className="space-y-1.5 flex-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className={`font-mono font-bold text-xs px-2 py-0.5 rounded border ${
+                        <span className={`font-mono font-semibold text-xs px-2 py-0.5 rounded ${
                           isDark
-                            ? "text-zinc-200 bg-zinc-900 border-zinc-800"
-                            : "text-slate-900 bg-slate-100 border-slate-200"
+                            ? "text-zinc-200 bg-[#282A2C]"
+                            : "text-slate-900 bg-[#F0F4F9]"
                         }`}>
                           {inv.invoiceNumber}
                         </span>
@@ -2113,11 +2094,11 @@ export default function InvoiceGenerator() {
                           className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider ${
                             isDark
                               ? (inv.paymentStatus || "").includes("PAID")
-                                ? "bg-emerald-950/60 text-emerald-400 border border-emerald-900/80"
-                                : "bg-amber-950/60 text-amber-400 border border-amber-900/80"
+                                ? "bg-emerald-950/60 text-emerald-400"
+                                : "bg-amber-950/60 text-amber-400"
                               : (inv.paymentStatus || "").includes("PAID")
-                                ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                                : "bg-amber-50 text-amber-700 border border-amber-200"
+                                ? "bg-emerald-50 text-emerald-700"
+                                : "bg-amber-50 text-amber-700"
                           }`}
                         >
                           {inv.paymentStatus || "PAID IN FULL"}
@@ -2157,13 +2138,13 @@ export default function InvoiceGenerator() {
                       <button
                         type="button"
                         onClick={() => handleLoadSavedInvoice(inv)}
-                        className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition shadow-xs flex items-center gap-1.5 ${
+                        className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition flex items-center gap-1.5 ${
                           isDark
-                            ? "bg-zinc-100 text-zinc-950 hover:bg-zinc-200"
-                            : "bg-slate-900 hover:bg-slate-800 text-white"
+                            ? "bg-[#282A2C] text-zinc-100 hover:bg-[#303134]"
+                            : "bg-[#1A73E8] hover:bg-[#1557B0] text-white"
                         }`}
                       >
-                        <Sliders className="w-3 h-3 text-[#D4AF37]" />
+                        <Sliders className="w-3 h-3" />
                         <span>Edit / Re-download</span>
                       </button>
                       <button
@@ -2178,7 +2159,7 @@ export default function InvoiceGenerator() {
                         title="Copy invoice number"
                         className={`p-1.5 rounded-lg transition ${
                           isDark
-                            ? "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800"
+                            ? "text-zinc-400 hover:text-zinc-200 hover:bg-[#282A2C]"
                             : "text-slate-400 hover:text-slate-700 hover:bg-slate-100"
                         }`}
                       >
@@ -2203,20 +2184,18 @@ export default function InvoiceGenerator() {
             </div>
 
             {/* Footer */}
-            <div className={`px-6 py-3 border-t flex items-center justify-between text-xs ${
-              isDark ? "border-zinc-800 bg-[#1c1c21] text-zinc-400" : "border-slate-100 bg-white text-slate-500"
-            }`}>
+            <div className="px-6 py-3 border-t border-[#F0F4F9] dark:border-[#282A2C] bg-[#F8FAFD] dark:bg-[#252729] flex items-center justify-between text-xs text-[#5F6368] dark:text-[#9AA0A6]">
               <span className="flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-500" />
                 Synchronized JSON Database (<code className={`px-1 py-0.2 rounded font-mono text-[11px] ${
-                  isDark ? "bg-zinc-800 text-zinc-300" : "bg-slate-100 text-slate-700"
+                  isDark ? "bg-[#282A2C] text-zinc-300" : "bg-[#F0F4F9] text-slate-700"
                 }`}>backend/db/data.json</code>)
               </span>
               <button
                 type="button"
                 onClick={() => setIsHistoryOpen(false)}
                 className={`px-4 py-1.5 text-xs font-semibold rounded-lg transition ${
-                  isDark ? "text-zinc-300 hover:bg-zinc-800 hover:text-zinc-100" : "text-slate-700 hover:bg-slate-100"
+                  isDark ? "text-zinc-300 hover:bg-[#282A2C] hover:text-zinc-100" : "text-slate-700 hover:bg-slate-100"
                 }`}
               >
                 Close
@@ -2227,20 +2206,20 @@ export default function InvoiceGenerator() {
         document.body
       )}
 
-      {/* ── SAVED PACKAGES MANAGER MODAL (MINIMAL & CLEAN) ── */}
+      {/* ── SAVED PACKAGES MANAGER MODAL ── */}
       {isPackagesModalOpen &&
         createPortal(
           <div
-            className={`fixed inset-0 top-0 left-0 w-screen h-screen z-[9999] backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 overflow-y-auto animate-in fade-in duration-150 ${
-              isDark ? "bg-black/70" : "bg-slate-900/60"
+            className={`fixed inset-0 top-0 left-0 w-screen h-screen z-[9999] backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 overflow-y-auto admin-scope font-gsc animate-in fade-in duration-150 ${
+              isDark ? "bg-black/70" : "bg-black/40"
             }`}
             onClick={(e) => {
               if (e.target === e.currentTarget) setIsPackagesModalOpen(false);
             }}
           >
             <div
-              className={`rounded-xl border shadow-xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150 ${
-                isDark ? "bg-[#1c1c21] border-zinc-800 text-zinc-100" : "bg-white border-slate-200"
+              className={`rounded-lg border-0 shadow-none w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150 ${
+                isDark ? "bg-[#1E1F20] text-zinc-100" : "bg-white text-zinc-900"
               }`}
               onClick={(e) => e.stopPropagation()}
             >
@@ -2248,15 +2227,13 @@ export default function InvoiceGenerator() {
             {editingPackage ? (
               <>
                 {/* Header */}
-                <div className={`px-5 py-3.5 border-b flex items-center justify-between ${
-                  isDark ? "border-zinc-800 bg-[#1c1c21]" : "border-slate-100 bg-white"
-                }`}>
+                <div className="px-5 py-3.5 border-b border-[#F0F4F9] dark:border-[#282A2C] bg-[#F8FAFD] dark:bg-[#252729] flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={() => setEditingPackage(null)}
                       className={`p-1 rounded-md transition mr-0.5 ${
-                        isDark ? "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800" : "text-slate-400 hover:text-slate-700 hover:bg-slate-100"
+                        isDark ? "text-zinc-400 hover:text-zinc-200 hover:bg-[#282A2C]" : "text-slate-400 hover:text-slate-700 hover:bg-slate-100"
                       }`}
                       title="Back to package list"
                     >
@@ -2276,7 +2253,7 @@ export default function InvoiceGenerator() {
                       type="button"
                       onClick={() => setEditingPackage(null)}
                       className={`px-2.5 py-1 text-xs font-medium rounded-lg transition ${
-                        isDark ? "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800" : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+                        isDark ? "text-zinc-400 hover:text-zinc-200 hover:bg-[#282A2C]" : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
                       }`}
                     >
                       Cancel
@@ -2284,9 +2261,7 @@ export default function InvoiceGenerator() {
                     <button
                       type="button"
                       onClick={handleSavePackage}
-                      className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition shadow-2xs flex items-center gap-1.5 ${
-                        isDark ? "bg-zinc-100 text-zinc-950 hover:bg-zinc-200 font-semibold" : "text-white bg-slate-900 hover:bg-slate-800"
-                      }`}
+                      className="px-3.5 py-1.5 text-xs font-semibold rounded-lg transition flex items-center gap-1.5 bg-[#1A73E8] hover:bg-[#1557B0] text-white"
                     >
                       <Save className="w-3.5 h-3.5" />
                       <span>Save Package</span>
@@ -2296,10 +2271,10 @@ export default function InvoiceGenerator() {
 
                 {/* Form Body */}
                 <div className={`flex-1 overflow-y-auto p-5 space-y-4 ${
-                  isDark ? "bg-[#1c1c21]" : "bg-white"
+                  isDark ? "bg-[#131314]" : "bg-[#F0F4F9]"
                 }`}>
                   {/* Package Name */}
-                  <div>
+                  <div className="bg-white dark:bg-[#1E1F20] p-4 rounded-lg">
                     <label className={`text-xs font-semibold block mb-1 ${
                       isDark ? "text-zinc-300" : "text-slate-700"
                     }`}>
@@ -2312,10 +2287,10 @@ export default function InvoiceGenerator() {
                         setEditingPackage((prev) => ({ ...prev, name: e.target.value }))
                       }
                       placeholder="e.g. Schengen Visa & Flight Verification Dossier"
-                      className={`w-full px-3 py-2 rounded-lg border text-xs font-semibold outline-none transition shadow-2xs ${
+                      className={`w-full px-3 py-2 rounded-xl border-0 text-xs font-semibold outline-none transition ${
                         isDark
-                          ? "bg-zinc-900 border-zinc-800 text-zinc-100 placeholder:text-zinc-500 focus:border-zinc-700 focus:ring-1 focus:ring-zinc-700"
-                          : "bg-white border-slate-200 text-slate-900 focus:border-slate-400 focus:ring-1 focus:ring-slate-400"
+                          ? "bg-[#282A2C] text-zinc-100 placeholder:text-zinc-500"
+                          : "bg-[#F0F4F9] text-slate-900"
                       }`}
                     />
                   </div>
@@ -2342,8 +2317,8 @@ export default function InvoiceGenerator() {
                     {editingPackage.items.map((item, idx) => (
                       <div
                         key={item.id || idx}
-                        className={`p-3 rounded-lg border space-y-2.5 ${
-                          isDark ? "bg-zinc-900/60 border-zinc-800" : "bg-slate-50/70 border-slate-200"
+                        className={`p-4 rounded-lg space-y-2.5 border-0 shadow-none ${
+                          isDark ? "bg-[#1E1F20]" : "bg-white"
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
@@ -2352,10 +2327,10 @@ export default function InvoiceGenerator() {
                             value={item.title}
                             onChange={(e) => handlePackageItemChange(idx, "title", e.target.value)}
                             placeholder="Service Title"
-                            className={`w-full px-2.5 py-1.5 rounded-md border text-xs font-semibold outline-none transition shadow-2xs ${
+                            className={`w-full px-2.5 py-1.5 rounded-xl border-0 text-xs font-semibold outline-none transition ${
                               isDark
-                                ? "bg-[#17171c] border-zinc-800 text-zinc-100 focus:border-zinc-700"
-                                : "bg-white border-slate-200 text-slate-900 focus:border-slate-400"
+                                ? "bg-[#282A2C] text-zinc-100"
+                                : "bg-[#F0F4F9] text-slate-900"
                             }`}
                           />
                           {editingPackage.items.length > 1 && (
@@ -2377,10 +2352,10 @@ export default function InvoiceGenerator() {
                           onChange={(e) => handlePackageItemChange(idx, "description", e.target.value)}
                           placeholder="Description details..."
                           rows={2}
-                          className={`w-full px-2.5 py-1.5 rounded-md border text-xs outline-none transition resize-none shadow-2xs ${
+                          className={`w-full px-2.5 py-1.5 rounded-xl border-0 text-xs outline-none transition resize-none ${
                             isDark
-                              ? "bg-[#17171c] border-zinc-800 text-zinc-300 focus:border-zinc-700"
-                              : "bg-white border-slate-200 text-slate-600 focus:border-slate-400"
+                              ? "bg-[#282A2C] text-zinc-300"
+                              : "bg-[#F0F4F9] text-slate-600"
                           }`}
                         />
 
@@ -2392,10 +2367,10 @@ export default function InvoiceGenerator() {
                               min="1"
                               value={item.quantity}
                               onChange={(e) => handlePackageItemChange(idx, "quantity", e.target.value)}
-                              className={`w-full px-2 py-1 rounded-md border text-xs font-mono outline-none transition shadow-2xs ${
+                              className={`w-full px-2 py-1 rounded-xl border-0 text-xs font-mono outline-none transition ${
                                 isDark
-                                  ? "bg-[#17171c] border-zinc-800 text-zinc-200 focus:border-zinc-700"
-                                  : "bg-white border-slate-200 text-slate-800 focus:border-slate-400"
+                                  ? "bg-[#282A2C] text-zinc-200"
+                                  : "bg-[#F0F4F9] text-slate-800"
                               }`}
                             />
                           </div>
@@ -2406,19 +2381,19 @@ export default function InvoiceGenerator() {
                               min="0"
                               value={item.rate}
                               onChange={(e) => handlePackageItemChange(idx, "rate", e.target.value)}
-                              className={`w-full px-2 py-1 rounded-md border text-xs font-mono outline-none transition shadow-2xs ${
+                              className={`w-full px-2 py-1 rounded-xl border-0 text-xs font-mono outline-none transition ${
                                 isDark
-                                  ? "bg-[#17171c] border-zinc-800 text-zinc-200 focus:border-zinc-700"
-                                  : "bg-white border-slate-200 text-slate-800 focus:border-slate-400"
+                                  ? "bg-[#282A2C] text-zinc-200"
+                                  : "bg-[#F0F4F9] text-slate-800"
                               }`}
                             />
                           </div>
                           <div>
                             <span className={`text-[10px] block mb-0.5 ${isDark ? "text-zinc-400" : "text-slate-500"}`}>Line Total</span>
-                            <div className={`w-full px-2 py-1 rounded-md border text-xs font-mono font-bold ${
+                            <div className={`w-full px-2 py-1 rounded-xl text-xs font-mono font-bold ${
                               isDark
-                                ? "bg-zinc-800/80 border-zinc-700 text-zinc-200"
-                                : "bg-slate-100 border-slate-200 text-slate-800"
+                                ? "bg-[#282A2C] text-zinc-200"
+                                : "bg-[#F0F4F9] text-slate-800"
                             }`}>
                               {invoice.currencySymbol || "€"}{(Number(item.amount) || 0).toLocaleString()}
                             </div>
@@ -2430,10 +2405,10 @@ export default function InvoiceGenerator() {
                     <button
                       type="button"
                       onClick={handlePackageAddItem}
-                      className={`w-full py-2 border border-dashed rounded-lg text-xs font-medium flex items-center justify-center gap-1.5 transition ${
+                      className={`w-full py-2.5 rounded-xl text-xs font-medium flex items-center justify-center gap-1.5 transition ${
                         isDark
-                          ? "border-zinc-800 hover:border-zinc-700 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/50"
-                          : "border-slate-300 hover:border-slate-400 text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+                          ? "bg-[#1E1F20] hover:bg-[#282A2C] text-zinc-300"
+                          : "bg-white hover:bg-[#F8FAFD] text-slate-700"
                       }`}
                     >
                       <Plus className="w-3.5 h-3.5" />
@@ -2443,9 +2418,7 @@ export default function InvoiceGenerator() {
                 </div>
 
                 {/* Footer */}
-                <div className={`px-5 py-3 border-t flex items-center justify-between ${
-                  isDark ? "border-zinc-800 bg-[#1c1c21]" : "border-slate-100 bg-white"
-                }`}>
+                <div className="px-5 py-3 border-t border-[#F0F4F9] dark:border-[#282A2C] bg-[#F8FAFD] dark:bg-[#252729] flex items-center justify-between">
                   <span className={`text-xs ${isDark ? "text-zinc-400" : "text-slate-500"}`}>
                     Total:{" "}
                     <strong className={`font-mono font-bold ${isDark ? "text-zinc-100" : "text-slate-900"}`}>
@@ -2460,7 +2433,7 @@ export default function InvoiceGenerator() {
                       type="button"
                       onClick={() => setEditingPackage(null)}
                       className={`px-3 py-1.5 text-xs font-medium rounded-lg transition ${
-                        isDark ? "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800" : "text-slate-600 hover:bg-slate-100"
+                        isDark ? "text-zinc-400 hover:text-zinc-200 hover:bg-[#282A2C]" : "text-slate-600 hover:bg-slate-100"
                       }`}
                     >
                       Cancel
@@ -2468,9 +2441,7 @@ export default function InvoiceGenerator() {
                     <button
                       type="button"
                       onClick={handleSavePackage}
-                      className={`px-4 py-1.5 text-xs font-semibold rounded-lg transition shadow-2xs flex items-center gap-1.5 ${
-                        isDark ? "bg-zinc-100 text-zinc-950 hover:bg-zinc-200 font-semibold" : "text-white bg-slate-900 hover:bg-slate-800"
-                      }`}
+                      className="px-4 py-1.5 text-xs font-semibold rounded-lg transition flex items-center gap-1.5 bg-[#1A73E8] hover:bg-[#1557B0] text-white"
                     >
                       <Save className="w-3.5 h-3.5" />
                       <span>Save Package</span>
@@ -2482,9 +2453,7 @@ export default function InvoiceGenerator() {
               /* ── MODE 2: PACKAGE LIST ── */
               <>
                 {/* Header */}
-                <div className={`px-5 py-3.5 border-b flex items-center justify-between ${
-                  isDark ? "border-zinc-800 bg-[#1c1c21]" : "border-slate-100 bg-white"
-                }`}>
+                <div className="px-5 py-3.5 border-b border-[#F0F4F9] dark:border-[#282A2C] bg-[#F8FAFD] dark:bg-[#252729] flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <CreditCard className={`w-4 h-4 ${isDark ? "text-zinc-500" : "text-slate-400"}`} />
                     <h3 className={`text-xs font-bold uppercase tracking-wider ${
@@ -2492,8 +2461,8 @@ export default function InvoiceGenerator() {
                     }`}>
                       Saved Service Packages
                     </h3>
-                    <span className={`text-[10px] font-mono font-semibold px-1.5 py-0.2 rounded-full border ${
-                      isDark ? "text-zinc-300 bg-zinc-800 border-zinc-700" : "text-slate-500 bg-slate-100 border-slate-200"
+                    <span className={`text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full ${
+                      isDark ? "text-zinc-300 bg-[#282A2C]" : "text-slate-700 bg-[#F0F4F9]"
                     }`}>
                       {packages.length}
                     </span>
@@ -2513,9 +2482,7 @@ export default function InvoiceGenerator() {
                     <button
                       type="button"
                       onClick={handleStartCreatePackage}
-                      className={`px-3 py-1 text-xs font-medium rounded-lg transition shadow-2xs flex items-center gap-1 ${
-                        isDark ? "bg-zinc-100 text-zinc-950 hover:bg-zinc-200 font-semibold" : "text-white bg-slate-900 hover:bg-slate-800"
-                      }`}
+                      className="px-3 py-1 text-xs font-medium rounded-lg transition flex items-center gap-1 bg-[#1A73E8] hover:bg-[#1557B0] text-white"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>New Package</span>
@@ -2524,7 +2491,7 @@ export default function InvoiceGenerator() {
                       type="button"
                       onClick={() => setIsPackagesModalOpen(false)}
                       className={`p-1 rounded transition ml-1 ${
-                        isDark ? "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800" : "text-slate-400 hover:text-slate-600 hover:bg-slate-100"
+                        isDark ? "text-zinc-400 hover:text-zinc-200 hover:bg-[#282A2C]" : "text-slate-400 hover:text-slate-600 hover:bg-slate-100"
                       }`}
                     >
                       <X className="w-4 h-4" />
@@ -2533,9 +2500,7 @@ export default function InvoiceGenerator() {
                 </div>
 
                 {/* Search Bar */}
-                <div className={`px-5 py-2 border-b ${
-                  isDark ? "border-zinc-800 bg-[#1c1c21]" : "border-slate-100 bg-white"
-                }`}>
+                <div className="px-5 py-2 border-b border-[#F0F4F9] dark:border-[#282A2C] bg-white dark:bg-[#1E1F20]">
                   <div className="relative">
                     <Search className={`w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 ${
                       isDark ? "text-zinc-500" : "text-slate-400"
@@ -2545,10 +2510,10 @@ export default function InvoiceGenerator() {
                       placeholder="Search packages by title or item..."
                       value={packageSearch}
                       onChange={(e) => setPackageSearch(e.target.value)}
-                      className={`w-full pl-8 pr-7 py-1.5 rounded-lg text-xs outline-none transition shadow-2xs ${
+                      className={`w-full pl-8 pr-7 py-1.5 rounded-xl text-xs outline-none transition border-0 ${
                         isDark
-                          ? "bg-zinc-900 border border-zinc-800 text-zinc-100 placeholder:text-zinc-500 focus:bg-[#1c1c21] focus:border-zinc-700"
-                          : "bg-slate-50 border border-slate-200 text-slate-800 focus:bg-white focus:border-slate-400"
+                          ? "bg-[#282A2C] text-zinc-100 placeholder:text-zinc-500"
+                          : "bg-[#F0F4F9] text-slate-800"
                       }`}
                     />
                     {packageSearch && (
@@ -2559,7 +2524,7 @@ export default function InvoiceGenerator() {
                           isDark ? "text-zinc-400 hover:text-zinc-200" : "text-slate-400 hover:text-slate-600"
                         }`}
                       >
-                        <X className="w-3 h-3" />
+                        <X className="w-3.5 h-3.5" />
                       </button>
                     )}
                   </div>
@@ -2567,7 +2532,7 @@ export default function InvoiceGenerator() {
 
                 {/* Package List */}
                 <div className={`flex-1 overflow-y-auto p-4 space-y-2.5 ${
-                  isDark ? "bg-[#151518]/60" : "bg-slate-50/40"
+                  isDark ? "bg-[#131314]" : "bg-[#F0F4F9]"
                 }`}>
                   {filteredPackages.length === 0 ? (
                     <div className={`py-10 text-center ${isDark ? "text-zinc-500" : "text-slate-400"}`}>
@@ -2579,9 +2544,7 @@ export default function InvoiceGenerator() {
                         <button
                           type="button"
                           onClick={handleStartCreatePackage}
-                          className={`px-3 py-1.5 text-xs font-medium rounded-lg transition shadow-2xs ${
-                            isDark ? "bg-zinc-100 text-zinc-950 hover:bg-zinc-200 font-semibold" : "text-white bg-slate-900 hover:bg-slate-800"
-                          }`}
+                          className="px-3 py-1.5 text-xs font-medium rounded-lg transition bg-[#1A73E8] hover:bg-[#1557B0] text-white"
                         >
                           + Create Package
                         </button>
@@ -2599,10 +2562,10 @@ export default function InvoiceGenerator() {
                       return (
                         <div
                           key={pkg.id || pkg.name}
-                          className={`border rounded-xl p-3.5 transition shadow-2xs space-y-2 ${
+                          className={`rounded-lg p-4 transition space-y-2 border-0 shadow-none ${
                             isDark
-                              ? "bg-[#1c1c21] border-zinc-800 hover:border-zinc-700"
-                              : "bg-white border-slate-200 hover:border-slate-300"
+                              ? "bg-[#1E1F20]"
+                              : "bg-white"
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2">
@@ -2630,9 +2593,7 @@ export default function InvoiceGenerator() {
                                   handleApplyPreset(pkg);
                                   setIsPackagesModalOpen(false);
                                 }}
-                                className={`px-2.5 py-1 text-xs font-medium rounded-lg transition shadow-2xs ${
-                                  isDark ? "bg-zinc-100 text-zinc-950 hover:bg-zinc-200 font-semibold" : "bg-slate-900 hover:bg-slate-800 text-white"
-                                }`}
+                                className="px-2.5 py-1 text-xs font-medium rounded-lg transition bg-[#1A73E8] hover:bg-[#1557B0] text-white"
                               >
                                 Apply
                               </button>
@@ -2641,7 +2602,7 @@ export default function InvoiceGenerator() {
                                 onClick={() => handleStartEditPackage(pkg)}
                                 title="Edit package"
                                 className={`p-1 rounded-md transition ${
-                                  isDark ? "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800" : "text-slate-400 hover:text-slate-700 hover:bg-slate-100"
+                                  isDark ? "text-zinc-400 hover:text-zinc-200 hover:bg-[#282A2C]" : "text-slate-400 hover:text-slate-700 hover:bg-slate-100"
                                 }`}
                               >
                                 <Edit2 className="w-3.5 h-3.5" />
@@ -2651,7 +2612,7 @@ export default function InvoiceGenerator() {
                                 onClick={(e) => handleDuplicatePackage(pkg, e)}
                                 title="Duplicate package"
                                 className={`p-1 rounded-md transition ${
-                                  isDark ? "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800" : "text-slate-400 hover:text-slate-700 hover:bg-slate-100"
+                                  isDark ? "text-zinc-400 hover:text-zinc-200 hover:bg-[#282A2C]" : "text-slate-400 hover:text-slate-700 hover:bg-slate-100"
                                 }`}
                               >
                                 <Copy className="w-3.5 h-3.5" />
@@ -2670,9 +2631,7 @@ export default function InvoiceGenerator() {
                           </div>
 
                           {/* Compact preview of items in the package */}
-                          <div className={`pt-1.5 border-t space-y-1 ${
-                            isDark ? "border-zinc-800" : "border-slate-100"
-                          }`}>
+                          <div className="pt-2 border-t border-[#F0F4F9] dark:border-[#282A2C] space-y-1">
                             {(pkg.items || []).map((it, itIdx) => (
                               <div
                                 key={it.id || itIdx}
@@ -2698,15 +2657,13 @@ export default function InvoiceGenerator() {
                 </div>
 
                 {/* Footer */}
-                <div className={`px-5 py-2.5 border-t flex items-center justify-between text-xs ${
-                  isDark ? "border-zinc-800 bg-[#1c1c21] text-zinc-400" : "border-slate-100 bg-white text-slate-400"
-                }`}>
+                <div className="px-5 py-2.5 border-t border-[#F0F4F9] dark:border-[#282A2C] bg-[#F8FAFD] dark:bg-[#252729] flex items-center justify-between text-xs text-[#5F6368] dark:text-[#9AA0A6]">
                   <span className="text-[11px]">Saved packages stored in browser session</span>
                   <button
                     type="button"
                     onClick={() => setIsPackagesModalOpen(false)}
                     className={`text-xs font-medium px-2.5 py-1 rounded-md transition ${
-                      isDark ? "text-zinc-300 hover:text-zinc-100 hover:bg-zinc-800" : "text-slate-700 hover:text-slate-900 hover:bg-slate-100"
+                      isDark ? "text-zinc-300 hover:text-zinc-100 hover:bg-[#282A2C]" : "text-slate-700 hover:text-slate-900 hover:bg-slate-100"
                     }`}
                   >
                     Close
@@ -2719,26 +2676,24 @@ export default function InvoiceGenerator() {
         document.body
       )}
 
-      {/* ── QUICK SAVE CURRENT SERVICES AS PACKAGE MODAL (MINIMAL & CLEAN) ── */}
+      {/* ── QUICK SAVE CURRENT SERVICES AS PACKAGE MODAL ── */}
       {isQuickSaveOpen &&
         createPortal(
           <div
-            className={`fixed inset-0 top-0 left-0 w-screen h-screen z-[9999] backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-150 ${
-              isDark ? "bg-black/70" : "bg-slate-900/60"
+            className={`fixed inset-0 top-0 left-0 w-screen h-screen z-[9999] backdrop-blur-xs flex items-center justify-center p-4 admin-scope font-gsc animate-in fade-in duration-150 ${
+              isDark ? "bg-black/70" : "bg-black/40"
             }`}
             onClick={(e) => {
               if (e.target === e.currentTarget) setIsQuickSaveOpen(false);
             }}
           >
             <div
-              className={`rounded-xl border shadow-xl w-full max-w-sm overflow-hidden animate-in fade-in zoom-in-95 duration-150 ${
-                isDark ? "bg-[#1c1c21] border-zinc-800 text-zinc-100 shadow-2xl" : "bg-white border-slate-200"
+              className={`rounded-lg border-0 shadow-none w-full max-w-sm overflow-hidden animate-in fade-in zoom-in-95 duration-150 ${
+                isDark ? "bg-[#1E1F20] text-zinc-100" : "bg-white text-zinc-900"
               }`}
               onClick={(e) => e.stopPropagation()}
             >
-              <div className={`px-4 py-3 border-b flex items-center justify-between ${
-                isDark ? "border-zinc-800" : "border-slate-100"
-              }`}>
+              <div className="px-4 py-3 border-b border-[#F0F4F9] dark:border-[#282A2C] bg-[#F8FAFD] dark:bg-[#252729] flex items-center justify-between">
                 <span className={`text-xs font-bold uppercase tracking-wider ${
                   isDark ? "text-zinc-200" : "text-slate-800"
                 }`}>
@@ -2748,7 +2703,7 @@ export default function InvoiceGenerator() {
                   type="button"
                   onClick={() => setIsQuickSaveOpen(false)}
                   className={`p-0.5 rounded transition ${
-                    isDark ? "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800" : "text-slate-400 hover:text-slate-600 hover:bg-slate-100"
+                    isDark ? "text-zinc-400 hover:text-zinc-200 hover:bg-[#282A2C]" : "text-slate-400 hover:text-slate-600 hover:bg-slate-100"
                   }`}
                 >
                   <X className="w-4 h-4" />
@@ -2774,18 +2729,18 @@ export default function InvoiceGenerator() {
                         handleQuickSaveCurrentAsPackage();
                       }
                     }}
-                    className={`w-full px-3 py-2 rounded-lg border text-xs font-semibold outline-none transition shadow-2xs ${
+                    className={`w-full px-3 py-2 rounded-xl border-0 text-xs font-semibold outline-none transition ${
                       isDark
-                        ? "bg-zinc-900 border-zinc-800 text-zinc-100 placeholder:text-zinc-500 focus:border-zinc-700 focus:ring-1 focus:ring-zinc-700"
-                        : "bg-white border-slate-200 text-slate-900 focus:border-slate-400 focus:ring-1 focus:ring-slate-400"
+                        ? "bg-[#282A2C] text-zinc-100 placeholder:text-zinc-500"
+                        : "bg-[#F0F4F9] text-slate-900"
                     }`}
                   />
                 </div>
 
-                <div className={`flex items-center justify-between text-xs px-3 py-2 rounded-lg border ${
+                <div className={`flex items-center justify-between text-xs px-3 py-2 rounded-xl ${
                   isDark
-                    ? "bg-zinc-900/60 border-zinc-800 text-zinc-400"
-                    : "bg-slate-50 border-slate-200 text-slate-500"
+                    ? "bg-[#282A2C] text-zinc-400"
+                    : "bg-[#F0F4F9] text-slate-500"
                 }`}>
                   <span>{invoice.items.length} service items</span>
                   <span className={`font-mono font-bold ${
@@ -2796,14 +2751,12 @@ export default function InvoiceGenerator() {
                 </div>
               </div>
 
-              <div className={`px-4 py-2.5 border-t flex items-center justify-end gap-2 ${
-                isDark ? "border-zinc-800 bg-zinc-900/50" : "border-slate-100 bg-slate-50/50"
-              }`}>
+              <div className="px-4 py-2.5 border-t border-[#F0F4F9] dark:border-[#282A2C] bg-[#F8FAFD] dark:bg-[#252729] flex items-center justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setIsQuickSaveOpen(false)}
                   className={`text-xs font-medium px-3 py-1.5 rounded-lg transition ${
-                    isDark ? "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800" : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+                    isDark ? "text-zinc-400 hover:text-zinc-200 hover:bg-[#282A2C]" : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
                   }`}
                 >
                   Cancel
@@ -2811,9 +2764,7 @@ export default function InvoiceGenerator() {
                 <button
                   type="button"
                   onClick={handleQuickSaveCurrentAsPackage}
-                  className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition shadow-2xs flex items-center gap-1.5 ${
-                    isDark ? "bg-zinc-100 text-zinc-950 hover:bg-zinc-200 font-semibold" : "text-white bg-slate-900 hover:bg-slate-800"
-                  }`}
+                  className="px-3.5 py-1.5 text-xs font-semibold rounded-lg transition flex items-center gap-1.5 bg-[#1A73E8] hover:bg-[#1557B0] text-white"
                 >
                   <Save className="w-3.5 h-3.5" />
                   <span>Save Package</span>

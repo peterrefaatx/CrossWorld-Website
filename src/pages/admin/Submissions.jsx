@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { api } from "@/api/apiClient";
 import {
   Trash2,
@@ -246,91 +246,91 @@ export function exportToCSV(contacts, filename = "crossworld_contacts.csv") {
 export const MODAL_THEMES = {
   zinc: {
     id: "zinc",
-    label: "Linear Zinc & Titanium",
-    shortLabel: "Linear Zinc",
-    dot: "bg-zinc-700",
-    backdrop: "bg-zinc-950/45",
+    label: "Light",
+    shortLabel: "Light",
+    dot: "bg-[#1A73E8]",
+    backdrop: "bg-black/40",
     cardBg: "bg-white",
-    cardBorder: "border-zinc-200/80",
-    shadow: "shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_8px_20px_-4px_rgba(0,0,0,0.08),0_24px_48px_-12px_rgba(0,0,0,0.12)]",
-    subStripBg: "bg-zinc-50/70",
-    subStripBorder: "border-zinc-200/70",
-    headerBorder: "border-zinc-100",
-    footerBg: "bg-zinc-50/40",
-    footerBorder: "border-zinc-100",
-    textPrimary: "text-zinc-900",
-    textSecondary: "text-zinc-600",
-    textMuted: "text-zinc-400",
-    iconBoxBg: "bg-zinc-100/90 border-zinc-200/80 text-zinc-800",
-    iconColor: "text-zinc-700",
-    segmentedTrack: "bg-zinc-100/80 border-zinc-200/70",
-    activeTab: "bg-white text-zinc-900 shadow-[0_1px_2px_rgba(0,0,0,0.06),0_0_0_1px_rgba(0,0,0,0.04)]",
-    inactiveTab: "text-zinc-600 hover:text-zinc-900",
-    badgeBg: "bg-zinc-100 text-zinc-700 border-zinc-200/50",
-    metricPill: "bg-white border-zinc-200/80 text-zinc-500",
-    metricValue: "text-zinc-900",
-    inputBg: "bg-white border-zinc-200/90 hover:border-zinc-300 text-zinc-900 placeholder:text-zinc-400 focus:ring-zinc-900 focus:border-zinc-900",
-    searchBg: "bg-zinc-50/60 hover:bg-white focus:bg-white border-zinc-200/90 hover:border-zinc-300 text-zinc-900 placeholder:text-zinc-400 focus:ring-zinc-900 focus:border-zinc-900",
-    accentCheckbox: "accent-zinc-900",
-    btnPrimary: "bg-zinc-900 hover:bg-zinc-800 active:scale-[0.99] text-white shadow-[0_1px_2px_rgba(0,0,0,0.1),inset_0_1px_0_rgba(255,255,255,0.15)]",
-    btnSecondary: "bg-white border-zinc-200/90 hover:bg-zinc-50 hover:border-zinc-300 text-zinc-700 shadow-[0_1px_2px_rgba(0,0,0,0.04)]",
-    tableBorder: "border-zinc-200/90",
-    tableHeaderBg: "bg-zinc-50/90 text-zinc-500 border-zinc-100",
-    tableDivide: "divide-zinc-100",
-    tableRowHover: "hover:bg-zinc-50/70",
-    avatarBg: "bg-zinc-100 border-zinc-200/80 text-zinc-700",
-    subBadge: "bg-zinc-100 text-zinc-700 border-zinc-200/80",
-    optOutBadge: "bg-zinc-50 text-zinc-400 border-zinc-200/60",
-    actionCardBg: "bg-zinc-50/70 border-zinc-200/80",
-    previewCardBg: "bg-zinc-100/40 border-zinc-200/90",
-    previewInnerBg: "bg-white border-zinc-200/90",
-    previewHeaderBg: "bg-white border-zinc-100",
-    previewFooterBg: "bg-zinc-50 border-zinc-100 text-zinc-500",
-    previewBadge: "bg-zinc-100 border-zinc-200 text-zinc-700",
+    cardBorder: "border-0",
+    shadow: "shadow-none",
+    subStripBg: "bg-[#F8FAFD]",
+    subStripBorder: "border-b border-[#F0F4F9]",
+    headerBorder: "border-b border-[#F0F4F9]",
+    footerBg: "bg-[#F8FAFD]",
+    footerBorder: "border-t border-[#F0F4F9]",
+    textPrimary: "text-[#202124]",
+    textSecondary: "text-[#5F6368]",
+    textMuted: "text-[#5F6368]",
+    iconBoxBg: "bg-[#EEF3FB] text-[#1A73E8]",
+    iconColor: "text-[#1A73E8]",
+    segmentedTrack: "bg-[#F0F4F9]",
+    activeTab: "bg-white text-[#1A73E8] font-medium",
+    inactiveTab: "text-[#5F6368] hover:text-[#202124]",
+    badgeBg: "bg-[#F0F4F9] text-[#3C4043]",
+    metricPill: "bg-white text-[#5F6368]",
+    metricValue: "text-[#202124]",
+    inputBg: "bg-[#F0F4F9] text-[#202124] placeholder:text-[#5F6368] focus:bg-white focus:ring-2 focus:ring-[#1A73E8]/40",
+    searchBg: "bg-[#F0F4F9] hover:bg-white focus:bg-white text-[#202124] placeholder:text-[#5F6368] focus:ring-2 focus:ring-[#1A73E8]/40",
+    accentCheckbox: "accent-[#1A73E8]",
+    btnPrimary: "bg-[#1A73E8] hover:bg-[#1557B0] active:scale-[0.99] text-white",
+    btnSecondary: "bg-[#F0F4F9] hover:bg-[#E8F0FE] text-[#1A73E8]",
+    tableBorder: "border-0",
+    tableHeaderBg: "bg-[#F8FAFD] text-[#5F6368]",
+    tableDivide: "divide-[#F0F4F9]",
+    tableRowHover: "hover:bg-[#F8FAFD]",
+    avatarBg: "bg-[#1A73E8] text-white",
+    subBadge: "bg-[#E6F4EA] text-[#137333]",
+    optOutBadge: "bg-[#F1F3F4] text-[#80868B]",
+    actionCardBg: "bg-[#F8FAFD]",
+    previewCardBg: "bg-[#F8FAFD]",
+    previewInnerBg: "bg-white",
+    previewHeaderBg: "bg-white",
+    previewFooterBg: "bg-[#F8FAFD] text-[#5F6368]",
+    previewBadge: "bg-[#F0F4F9] text-[#3C4043]",
   },
   dark: {
     id: "dark",
-    label: "Matte Black & Titanium",
-    shortLabel: "Matte Black",
-    dot: "bg-zinc-200",
-    backdrop: "bg-black/75",
-    cardBg: "bg-[#1c1c21]",
-    cardBorder: "border-zinc-800/90",
-    shadow: "shadow-[0_0_0_1px_rgba(255,255,255,0.06),0_12px_32px_-8px_rgba(0,0,0,0.65)]",
-    subStripBg: "bg-[#222228]",
-    subStripBorder: "border-zinc-800",
-    headerBorder: "border-zinc-800/90",
-    footerBg: "bg-[#202025]",
-    footerBorder: "border-zinc-800",
-    textPrimary: "text-zinc-100",
-    textSecondary: "text-zinc-300",
-    textMuted: "text-zinc-500",
-    iconBoxBg: "bg-[#272730] border-zinc-700/70 text-zinc-200",
-    iconColor: "text-zinc-300",
-    segmentedTrack: "bg-[#17171c] border-zinc-800",
-    activeTab: "bg-[#272730] text-zinc-100 shadow-[0_1px_2px_rgba(0,0,0,0.4)] border border-zinc-700/60 font-semibold",
-    inactiveTab: "text-zinc-400 hover:text-zinc-200",
-    badgeBg: "bg-[#272730] text-zinc-300 border-zinc-700/70",
-    metricPill: "bg-[#272730] border-zinc-700 text-zinc-400",
-    metricValue: "text-zinc-100",
-    inputBg: "bg-[#17171c] border-zinc-800 hover:border-zinc-700 text-zinc-100 placeholder:text-zinc-500 focus:ring-zinc-600 focus:border-zinc-600 focus:bg-[#1c1c21]",
-    searchBg: "bg-[#17171c] hover:bg-[#1a1a20] focus:bg-[#1c1c21] border-zinc-800 hover:border-zinc-700 text-zinc-100 placeholder:text-zinc-500 focus:ring-zinc-600 focus:border-zinc-600",
-    accentCheckbox: "accent-zinc-100",
-    btnPrimary: "bg-zinc-100 hover:bg-white active:scale-[0.99] text-zinc-950 font-semibold shadow-[0_1px_2px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.2)]",
-    btnSecondary: "bg-[#202026] border-zinc-800 hover:bg-[#272730] hover:border-zinc-700 text-zinc-200 shadow-[0_1px_2px_rgba(0,0,0,0.2)]",
-    tableBorder: "border-zinc-800",
-    tableHeaderBg: "bg-[#222228] text-zinc-400 border-zinc-800",
-    tableDivide: "divide-zinc-800/80",
-    tableRowHover: "hover:bg-[#222228]",
-    avatarBg: "bg-[#272730] border-zinc-700 text-zinc-200",
-    subBadge: "bg-[#272730] text-zinc-300 border-zinc-700",
-    optOutBadge: "bg-[#17171c] text-zinc-500 border-zinc-800",
-    actionCardBg: "bg-[#17171c] border-zinc-800",
-    previewCardBg: "bg-[#151519] border-zinc-800",
-    previewInnerBg: "bg-[#1c1c21] border-zinc-800",
-    previewHeaderBg: "bg-white border-zinc-200",
-    previewFooterBg: "bg-[#202025] border-zinc-800 text-zinc-400",
-    previewBadge: "bg-zinc-100 border-zinc-200 text-zinc-700",
+    label: "Dark",
+    shortLabel: "Dark",
+    dot: "bg-[#8AB4F8]",
+    backdrop: "bg-black/70",
+    cardBg: "bg-[#1E1F20]",
+    cardBorder: "border-0",
+    shadow: "shadow-none",
+    subStripBg: "bg-[#252729]",
+    subStripBorder: "border-b border-[#282A2C]",
+    headerBorder: "border-b border-[#282A2C]",
+    footerBg: "bg-[#252729]",
+    footerBorder: "border-t border-[#282A2C]",
+    textPrimary: "text-[#E8EAED]",
+    textSecondary: "text-[#9AA0A6]",
+    textMuted: "text-[#9AA0A6]",
+    iconBoxBg: "bg-[#004A77] text-[#8AB4F8]",
+    iconColor: "text-[#8AB4F8]",
+    segmentedTrack: "bg-[#282A2C]",
+    activeTab: "bg-[#004A77] text-[#C2E7FF] font-medium",
+    inactiveTab: "text-[#9AA0A6] hover:text-[#E8EAED]",
+    badgeBg: "bg-[#282A2C] text-[#BDC1C6]",
+    metricPill: "bg-[#282A2C] text-[#9AA0A6]",
+    metricValue: "text-[#E8EAED]",
+    inputBg: "bg-[#282A2C] text-[#E8EAED] placeholder:text-[#9AA0A6] focus:bg-[#1E1F20] focus:ring-2 focus:ring-[#8AB4F8]/40",
+    searchBg: "bg-[#282A2C] hover:bg-[#1E1F20] focus:bg-[#1E1F20] text-[#E8EAED] placeholder:text-[#9AA0A6] focus:ring-2 focus:ring-[#8AB4F8]/40",
+    accentCheckbox: "accent-[#8AB4F8]",
+    btnPrimary: "bg-[#8AB4F8] hover:bg-[#AECBFA] active:scale-[0.99] text-[#202124] font-medium",
+    btnSecondary: "bg-[#252729] hover:bg-[#282A2C] text-[#8AB4F8]",
+    tableBorder: "border-0",
+    tableHeaderBg: "bg-[#252729] text-[#9AA0A6]",
+    tableDivide: "divide-[#282A2C]",
+    tableRowHover: "hover:bg-[#252729]",
+    avatarBg: "bg-[#004A77] text-[#C2E7FF]",
+    subBadge: "bg-[#133A20] text-[#81C995]",
+    optOutBadge: "bg-[#282A2C] text-[#80868B]",
+    actionCardBg: "bg-[#252729]",
+    previewCardBg: "bg-[#1E1F20]",
+    previewInnerBg: "bg-[#252729]",
+    previewHeaderBg: "bg-[#252729]",
+    previewFooterBg: "bg-[#252729] text-[#9AA0A6]",
+    previewBadge: "bg-[#282A2C] text-[#BDC1C6]",
   },
 };
 
@@ -565,15 +565,45 @@ export default function Submissions() {
   const { t, i18n } = useTranslation();
   const [list, setList] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const urlQuery = searchParams.get("q") || "";
+  const [searchQuery, setSearchQuery] = useState(urlQuery);
   const [filterStatus, setFilterStatus] = useState("all");
   const [filterService, setFilterService] = useState("all");
   const navigate = useNavigate();
+
+  // Keep searchQuery synced when URL search parameter changes
+  useEffect(() => {
+    const q = searchParams.get("q") || "";
+    if (q !== searchQuery) {
+      setSearchQuery(q);
+      if (q.trim()) {
+        setFilterStatus("all");
+        setFilterService("all");
+      }
+    }
+  }, [searchParams]);
   const [expandedIds, setExpandedIds] = useState(new Set());
   const [copiedId, setCopiedId] = useState(null);
 
+  // Auto-expand inquiry row if single match from search
+  useEffect(() => {
+    const q = (searchParams.get("q") || "").trim().toLowerCase();
+    if (q && list.length > 0) {
+      const matched = list.filter((s) => {
+        const matchName = String(s.name || "").toLowerCase().includes(q);
+        const matchEmail = String(s.email || "").toLowerCase().includes(q);
+        const matchPhone = String(s.phone || "").toLowerCase().includes(q);
+        return matchName || matchEmail || matchPhone;
+      });
+      if (matched.length === 1) {
+        setExpandedIds((prev) => new Set([...prev, matched[0].id]));
+      }
+    }
+  }, [searchParams, list]);
+
   // Theme Context for table styling
-  const { adminTheme } = useAdminTheme();
+  const { adminTheme, isDark } = useAdminTheme();
   const th = MODAL_THEMES[adminTheme] || MODAL_THEMES.zinc;
 
   const [refreshing, setRefreshing] = useState(false);
@@ -739,35 +769,23 @@ export default function Submissions() {
       {/* ── Page Header ── */}
       <AdminPageHeader
         title={t("admin.submissions", "Client Inquiries")}
-        description="Prospective immigration clients, consultation requests, and dossier evaluations"
         actions={
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
-            <AdminButton
-              variant="outline"
-              icon={RotateCw}
-              iconClassName={`text-emerald-500 dark:text-emerald-400 ${refreshing ? "animate-spin" : ""}`}
-              onClick={() => load(true)}
-              disabled={refreshing}
-              className="justify-center"
-            >
-              Refresh
-            </AdminButton>
-            <AdminButton
-              variant="primary"
-              icon={Send}
-              onClick={() => navigate("/islamworld/campaigns")}
-              className="justify-center"
-            >
-              Emails
-            </AdminButton>
-          </div>
+          <button
+            type="button"
+            onClick={() => load(true)}
+            disabled={refreshing}
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1A73E8] dark:text-[#8AB4F8] hover:text-[#174EA6] dark:hover:text-[#AECBFA] transition-colors cursor-pointer disabled:opacity-50"
+          >
+            <RotateCw className={`w-3.5 h-3.5 text-[#1A73E8] dark:text-[#8AB4F8] ${refreshing ? "animate-spin" : ""}`} />
+            <span>Refresh</span>
+          </button>
         }
       />
 
       {/* ── Filter & Search Toolbar ── */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        {/* Status Filter Tabs - High-End Segmented Control */}
-        <div className={`flex items-center p-1 rounded-xl border ${th.segmentedTrack} max-w-full overflow-x-auto no-scrollbar flex-nowrap`}>
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 font-gsc">
+        {/* Status Filter Tabs - Theme Aware Segmented Control */}
+        <div className="flex items-center p-1 rounded-xl bg-[#E1E8F5] dark:bg-[#252729] max-w-full overflow-x-auto no-scrollbar flex-nowrap shrink-0">
           {[
             { id: "all", label: "All", count: list.length },
             { id: "new", label: "New", count: newCount, urgent: newCount > 0 },
@@ -797,16 +815,16 @@ export default function Submissions() {
               onClick={() => setFilterStatus(tab.id)}
               className={`px-3 py-1.5 text-xs rounded-lg transition-all cursor-pointer shrink-0 flex items-center gap-1.5 ${
                 filterStatus === tab.id
-                  ? `${th.activeTab} font-semibold`
-                  : `${th.inactiveTab} font-medium`
+                  ? "bg-white dark:bg-[#004A77] text-[#1A73E8] dark:text-[#C2E7FF] font-medium"
+                  : "text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED]"
               }`}
             >
               <span>{tab.label}</span>
               <span
-                className={`text-[10px] px-1.5 py-0.2 rounded font-mono font-medium border ${
+                className={`text-[10px] px-1.5 py-0.2 rounded font-mono font-medium ${
                   tab.urgent
-                    ? "bg-rose-50 text-rose-700 border-rose-200"
-                    : th.badgeBg
+                    ? "bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300"
+                    : "bg-[#F0F4F9] dark:bg-[#1E1F20] text-[#3C4043] dark:text-[#BDC1C6]"
                 }`}
               >
                 {tab.count}
@@ -815,7 +833,7 @@ export default function Submissions() {
           ))}
         </div>
 
-        {/* Right side: Custom Dropdown Service Filter + Custom Inset Search */}
+        {/* Right side: Custom Dropdown Service Filter + Standard Admin Search */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto">
           {/* Custom Service Filter Dropdown */}
           <div className="w-full sm:min-w-[210px] sm:w-auto">
@@ -828,25 +846,31 @@ export default function Submissions() {
             />
           </div>
 
-          {/* Custom Search Input with Theme Inset Styling */}
-          <div className="relative w-full sm:w-64">
-            <Search className={`w-3.5 h-3.5 ${th.textMuted} absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none`} />
-            <input
-              type="text"
+          {/* Standard Admin Search Input */}
+          <div className="w-full sm:w-64">
+            <AdminInput
+              icon={Search}
               data-shortcut="search"
               placeholder="Search inquiries... (/)"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className={`w-full text-xs pl-8 pr-3 py-1.5 rounded-lg ${th.searchBg} transition-all shadow-[inset_0_1px_2px_rgba(0,0,0,0.02)]`}
+              onChange={(e) => {
+                const val = e.target.value;
+                setSearchQuery(val);
+                if (val.trim()) {
+                  setSearchParams({ q: val }, { replace: true });
+                } else {
+                  setSearchParams({}, { replace: true });
+                }
+              }}
             />
           </div>
         </div>
       </div>
 
       {/* ── Submissions Ingestion Pipeline List ── */}
-      <div className={`${th.cardBg} border ${th.cardBorder} ${th.shadow} rounded-2xl overflow-hidden transition-all duration-150`}>
+      <div className={`${th.cardBg} rounded-lg overflow-hidden`}>
         {/* Sub-header strip with metrics */}
-        <div className={`px-4 sm:px-5 py-3 ${th.subStripBg} border-b ${th.subStripBorder} flex items-center justify-between text-xs`}>
+        <div className={`px-4 sm:px-5 py-3 ${th.subStripBg} border-b border-[#F0F4F9] dark:border-[#282A2C] flex items-center justify-between text-xs`}>
           <div className="flex items-center gap-2">
             <span className={`font-semibold ${th.textPrimary}`}>
               {filterStatus === "all" ? "All Inquiries" : `${filterStatus.toUpperCase()} Inquiries`}
@@ -867,9 +891,9 @@ export default function Submissions() {
         </div>
 
         {/* Column Headers for Desktop */}
-        <div className={`hidden md:grid md:grid-cols-12 gap-3 px-5 py-2.5 border-b text-[11px] font-semibold uppercase tracking-wider ${th.textMuted} ${th.subStripBg}`}>
+        <div className={`hidden md:grid md:grid-cols-12 gap-3 px-5 py-2.5 border-b border-[#F0F4F9] dark:border-[#282A2C] text-[12px] font-medium ${th.textMuted} ${th.subStripBg}`}>
           <div className="col-span-5">Client</div>
-          <div className="col-span-3">Service &amp; Date</div>
+          <div className="col-span-3">Service & Date</div>
           <div className="col-span-2 text-left">Status</div>
           <div className="col-span-2 text-right">Actions</div>
         </div>
@@ -908,7 +932,7 @@ export default function Submissions() {
                       {/* Top: Avatar + Name/Badge + Status Dropdown */}
                       <div className="flex items-start justify-between gap-2.5">
                         <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                          <div className={`w-9 h-9 rounded-full ${th.avatarBg} font-mono text-xs font-semibold flex items-center justify-center shrink-0 border uppercase shadow-[0_1px_2px_rgba(0,0,0,0.04)]`}>
+                          <div className={`w-9 h-9 rounded-full ${th.avatarBg} font-mono text-xs font-semibold flex items-center justify-center shrink-0 uppercase`}>
                             {String(s.name || "C").slice(0, 1)}
                           </div>
                           <div className="min-w-0 flex-1">
@@ -918,7 +942,7 @@ export default function Submissions() {
                             <div className="flex items-center gap-1.5 flex-wrap mt-0.5">
                               {isSubscribed && (
                                 <span
-                                  className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded-full text-[9px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/60"
+                                  className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded-full text-[9px] font-medium bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800"
                                 >
                                   <CheckCircle2 className="w-2.5 h-2.5" />
                                   Subscribed
@@ -982,7 +1006,7 @@ export default function Submissions() {
                               href={`https://wa.me/${cleanPhone.replace("+", "")}`}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="p-1.5 rounded-lg text-emerald-600 hover:bg-emerald-50 transition-colors"
+                              className="p-1.5 rounded-lg text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition-colors"
                               title="Chat on WhatsApp"
                             >
                               <ExternalLink className="w-3.5 h-3.5" />
@@ -1018,7 +1042,7 @@ export default function Submissions() {
                     <div className="hidden md:grid md:grid-cols-12 md:items-center gap-3">
                       {/* Left: Avatar (Circle) + Client Identity (col-span-5) */}
                       <div className="flex items-center gap-3 min-w-0 md:col-span-5">
-                        <div className={`w-9 h-9 rounded-full ${th.avatarBg} font-mono text-xs font-semibold flex items-center justify-center shrink-0 border uppercase shadow-[0_1px_2px_rgba(0,0,0,0.04)]`}>
+                        <div className={`w-9 h-9 rounded-full ${th.avatarBg} font-mono text-xs font-semibold flex items-center justify-center shrink-0 uppercase`}>
                           {String(s.name || "C").slice(0, 1)}
                         </div>
                         <div className="min-w-0">
@@ -1026,7 +1050,7 @@ export default function Submissions() {
                             <span>{s.name || "Valued Client"}</span>
                             {isSubscribed && (
                               <span
-                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/60"
+                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800"
                                 title="Client consented to future updates & emails"
                               >
                                 <CheckCircle2 className="w-2.5 h-2.5" />
@@ -1139,7 +1163,7 @@ export default function Submissions() {
                               return (
                                 <div
                                   key={item.key}
-                                  className={`p-3 ${th.cardBg} border ${th.cardBorder} rounded-xl shadow-2xs space-y-1`}
+                                  className={`p-3 ${th.cardBg} rounded-lg space-y-1`}
                                 >
                                   <div className={`flex items-center gap-1.5 ${th.textMuted} text-[10px] font-medium`}>
                                     <Icon className="w-3 h-3 shrink-0" />
@@ -1169,7 +1193,7 @@ export default function Submissions() {
                           <div className={`text-[10px] font-semibold uppercase tracking-wider ${th.textMuted} mb-1.5`}>
                             {displayMessage.label}
                           </div>
-                          <div className={`p-3.5 ${th.cardBg} border ${th.cardBorder} rounded-xl text-xs ${th.textPrimary} leading-relaxed whitespace-pre-wrap font-sans shadow-2xs`}>
+                          <div className={`p-3.5 ${th.cardBg} rounded-lg text-xs ${th.textPrimary} leading-relaxed whitespace-pre-wrap font-sans`}>
                             {displayMessage.text}
                           </div>
                         </div>

@@ -89,7 +89,7 @@ export function AdminConfirmModal({
 
   return createPortal(
     <div
-      className={`fixed inset-0 z-[9999] flex items-center justify-center p-4 admin-scope font-roboto-admin selection:bg-zinc-200 ${
+      className={`fixed inset-0 z-[9999] flex items-center justify-center p-4 admin-scope font-gsc selection:bg-zinc-200 ${
         isDark ? "dark text-zinc-100" : "text-zinc-900"
       }`}
     >
@@ -100,23 +100,21 @@ export function AdminConfirmModal({
         aria-hidden="true"
       />
 
-      {/* Google Material Dialog Card - reduced rounded corners (rounded-2xl) */}
+      {/* Google Material Dialog Card - reduced rounded corners (rounded-lg) */}
       <div
         role="alertdialog"
         aria-modal="true"
         aria-labelledby="confirm-modal-title"
         aria-describedby="confirm-modal-desc"
-        className={`relative z-10 w-full max-w-[420px] rounded-2xl p-5 sm:p-6 shadow-2xl transition-all animate-google-dialog ${
-          isDark
-            ? "bg-[#282A2C] border border-white/[0.08] shadow-[0_16px_40px_rgba(0,0,0,0.65)]"
-            : "bg-white border border-[#E0E0E0]/80 shadow-[0_1px_3px_0_rgba(60,64,67,0.2),0_4px_8px_3px_rgba(60,64,67,0.1),0_8px_28px_rgba(60,64,67,0.12)]"
+        className={`relative z-10 w-full max-w-[420px] rounded-lg p-5 sm:p-6 transition-all animate-google-dialog border-0 shadow-none ${
+          isDark ? "bg-[#1E1F20]" : "bg-white"
         }`}
       >
         {/* Top Header Row: Icon on start, Close X on opposite side (never above each other) */}
         <div className="flex items-start justify-between gap-4 mb-3.5">
           {/* Status Icon Badge with reduced corners */}
           <div
-            className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+            className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
               iconStyles[variant] || iconStyles.danger
             }`}
           >
@@ -172,7 +170,7 @@ export function AdminConfirmModal({
             type="button"
             onClick={onConfirm}
             disabled={loading}
-            className={`rounded-lg px-5 py-2 text-xs font-semibold shadow-xs flex items-center justify-center gap-2 transition-all hover:shadow-md cursor-pointer disabled:opacity-50 ${
+            className={`rounded-lg px-5 py-2 text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50 ${
               confirmBtnStyles[variant] || confirmBtnStyles.danger
             }`}
           >

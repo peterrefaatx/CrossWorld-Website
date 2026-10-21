@@ -40,7 +40,7 @@ export default function Login() {
 
   return (
     <div
-      className="min-h-screen bg-[#F9F9FA] text-zinc-900 flex flex-col justify-center items-center p-4 sm:p-6 admin-scope font-roboto-admin selection:bg-zinc-200"
+      className="min-h-screen bg-[#F8F9FA] dark:bg-[#1F1F1F] text-[#202124] dark:text-[#E8EAED] flex flex-col justify-center items-center p-4 sm:p-6 admin-scope font-gsc selection:bg-[#D3E3FD]"
       dir="ltr"
     >
       <SEO fallbackTitle="CrossWorld | Admin Panel" noindex={true} />
@@ -53,17 +53,14 @@ export default function Login() {
             className="h-8 w-auto object-contain"
           />
           <div>
-            <h1 className="text-lg font-semibold text-zinc-900 tracking-tight">
+            <h1 className="text-xl font-medium text-[#202124] dark:text-[#E8EAED] tracking-tight">
               Admin Platform
             </h1>
-            <p className="text-xs text-zinc-500 mt-0.5">
-              Sign in with your authorized credentials
-            </p>
           </div>
         </div>
 
         {/* Authentication Card */}
-        <div className="bg-white border border-zinc-200/80 rounded-2xl p-6 sm:p-7 shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_8px_20px_-4px_rgba(0,0,0,0.08),0_24px_48px_-12px_rgba(0,0,0,0.12)]">
+        <div className="bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] rounded-lg p-6 sm:p-7 shadow-[0_1px_2px_rgba(60,64,67,0.12),0_1px_3px_1px_rgba(60,64,67,0.08)]">
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Error Callout */}
             {error && (
@@ -111,12 +108,12 @@ export default function Login() {
 
             {/* Remember Me */}
             <div className="flex items-center justify-between text-xs pt-1">
-              <label className="flex items-center gap-2 cursor-pointer select-none text-slate-600 hover:text-slate-900">
+              <label className="flex items-center gap-2 cursor-pointer select-none text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED]">
                 <input
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="w-3.5 h-3.5 rounded border-slate-300 text-slate-900 focus:ring-slate-400 cursor-pointer"
+                  className="w-3.5 h-3.5 rounded border-[#DADCE0] dark:border-[#5F6368] accent-[#1A73E8] cursor-pointer"
                 />
                 <span>Remember this device</span>
               </label>
@@ -128,7 +125,7 @@ export default function Login() {
                     "Please contact the CrossWorld systems administrator to reset your credentials."
                   )
                 }
-                className="text-slate-500 hover:text-slate-800 transition-colors font-medium text-[11px]"
+                className="text-[#1A73E8] dark:text-[#8AB4F8] hover:underline transition-colors font-medium text-[11px]"
               >
                 Forgot password?
               </button>

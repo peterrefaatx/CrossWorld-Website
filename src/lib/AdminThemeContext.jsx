@@ -45,15 +45,15 @@ export function AdminThemeProvider({ children }) {
     if (isDark) {
       root.classList.add("dark");
       root.style.colorScheme = "dark";
-      root.style.backgroundColor = "#151518";
-      body.style.backgroundColor = "#151518";
-      setMetaThemeColor("#18181c"); // Seamlessly matches topbar & bottom nav in Safari
+      root.style.backgroundColor = "#131314";
+      body.style.backgroundColor = "#131314";
+      setMetaThemeColor("#1E1F20");
     } else {
       root.classList.remove("dark");
       root.style.colorScheme = "light";
-      root.style.backgroundColor = "#F9F9FA";
-      body.style.backgroundColor = "#F9F9FA";
-      setMetaThemeColor("#ffffff");
+      root.style.backgroundColor = "#F0F4F9";
+      body.style.backgroundColor = "#F0F4F9";
+      setMetaThemeColor("#FFFFFF");
     }
 
     return () => {

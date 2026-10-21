@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import { api } from "@/api/apiClient";
 import {
   Plus,
@@ -36,16 +37,16 @@ export default function Articles() {
 
   const themeTabs = {
     zinc: {
-      track: "bg-zinc-100/90 border-zinc-200/80",
-      active: "bg-white text-zinc-900 shadow-[0_1px_2px_rgba(24,24,27,0.06)] font-semibold",
-      inactive: "text-zinc-600 hover:text-zinc-900",
-      badge: "bg-zinc-100 text-zinc-700 border-zinc-200/60",
+      track: "bg-[#E1E8F5]",
+      active: "bg-white text-[#1A73E8] font-medium shadow-none",
+      inactive: "text-[#5F6368] hover:text-[#202124]",
+      badge: "bg-[#F0F4F9] text-[#3C4043]",
     },
     dark: {
-      track: "bg-zinc-900 border-zinc-800",
-      active: "bg-zinc-800 text-zinc-100 shadow-[0_1px_2px_rgba(0,0,0,0.5)] border border-zinc-700/60 font-semibold",
-      inactive: "text-zinc-400 hover:text-zinc-200",
-      badge: "bg-zinc-800 text-zinc-300 border-zinc-700/60",
+      track: "bg-[#252729]",
+      active: "bg-[#004A77] text-[#C2E7FF] font-medium shadow-none",
+      inactive: "text-[#9AA0A6] hover:text-[#E8EAED]",
+      badge: "bg-[#1E1F20] text-[#BDC1C6]",
     },
   };
   const th = themeTabs[adminTheme] || themeTabs.zinc;
@@ -61,9 +62,18 @@ export default function Articles() {
     published: true,
   });
   const [saving, setSaving] = useState(false);
-  const [uploading, setUploading] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const urlQuery = searchParams.get("q") || "";
+  const [searchQuery, setSearchQuery] = useState(urlQuery);
   const [filterTab, setFilterTab] = useState("all"); // all | published | draft
+
+  // Sync searchQuery when URL search parameter changes
+  useEffect(() => {
+    const q = searchParams.get("q") || "";
+    if (q !== searchQuery) {
+      setSearchQuery(q);
+    }
+  }, [searchParams]);
   const [confirmDelete, setConfirmDelete] = useState(null);
 
   const load = async () => {
@@ -262,35 +272,35 @@ export default function Articles() {
     return (
       <div className="space-y-6">
         {/* Navigation Toolbar */}
-        <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b ${
-          isDark ? "border-zinc-800" : "border-zinc-200"
+        <div className={`flex items-center justify-between gap-3 pb-2 border-b flex-wrap ${
+          isDark ? "border-[#282A2C]" : "border-[#F0F4F9]"
         }`}>
           <button
             onClick={() => setView("list")}
-            className={`inline-flex items-center gap-1.5 text-xs font-medium transition-colors self-start cursor-pointer ${
-              isDark ? "text-zinc-400 hover:text-zinc-100" : "text-zinc-600 hover:text-zinc-900"
+            className={`inline-flex items-center gap-1.5 text-xs font-medium transition-colors cursor-pointer ${
+              isDark ? "text-[#9AA0A6] hover:text-[#E8EAED]" : "text-[#5F6368] hover:text-[#202124]"
             }`}
           >
             <ChevronLeft className="w-4 h-4 opacity-70" />
             <span>Back to Articles</span>
           </button>
 
-          <div className="flex items-center gap-2 w-full sm:w-auto">
+          <div className="flex items-center gap-2">
             <AdminButton
               variant="outline"
+              size="sm"
               disabled={saving}
               onClick={() => save(false)}
-              className="flex-1 sm:flex-none justify-center"
             >
               {t("admin.saveDraft", "Save as Draft")}
             </AdminButton>
 
             <AdminButton
               variant="accent"
+              size="sm"
               disabled={saving}
               loading={saving}
               onClick={() => save(true)}
-              className="flex-1 sm:flex-none justify-center"
             >
               {editing ? "Save & Publish" : t("admin.publish", "Publish Article")}
             </AdminButton>
@@ -304,7 +314,6 @@ export default function Articles() {
             <AdminCard>
               <AdminCardHeader
                 title={editing ? "Edit Article" : "New Article"}
-                description="Draft the article title, summary, and body text"
               />
               <AdminCardContent className="space-y-4">
                 <AdminInput
@@ -425,10 +434,6 @@ export default function Articles() {
       {/* ── Page Header ── */}
       <AdminPageHeader
         title={t("admin.articles", "Articles")}
-        description={t(
-          "admin.addArticleDesc",
-          "Manage published articles, immigration legal news, and drafts"
-        )}
         actions={
           <AdminButton
             variant="accent"
@@ -442,34 +447,31 @@ export default function Articles() {
 
       {/* ── Filter & Search Toolbar ── */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        {/* Filter Tabs - Responsive Segmented Control (Zero horizontal scroll on mobile) */}
-        <div className={`grid grid-cols-3 gap-1 p-1 rounded-xl border ${th.track} w-full sm:w-auto sm:flex sm:items-center`}>
+        {/* Filter Tabs - Theme Aware Segmented Control */}
+        <div className={`flex items-center p-1 rounded-xl ${th.track} max-w-full overflow-x-auto no-scrollbar flex-nowrap shrink-0`}>
           {[
-            { id: "all", label: "All", fullLabel: "All Articles", count: articles.length },
+            { id: "all", label: "All Articles", count: articles.length },
             {
               id: "published",
               label: "Published",
-              fullLabel: "Published",
               count: articles.filter((a) => a.published).length,
             },
             {
               id: "draft",
               label: "Drafts",
-              fullLabel: "Drafts",
               count: articles.filter((a) => !a.published).length,
             },
           ].map((tab) => (
             <button
               key={tab.id}
               onClick={() => setFilterTab(tab.id)}
-              className={`px-2 sm:px-3 py-1.5 text-xs rounded-lg transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+              className={`px-3 py-1.5 text-xs rounded-lg transition-all cursor-pointer shrink-0 flex items-center gap-1.5 ${
                 filterTab === tab.id ? th.active : th.inactive
               }`}
             >
-              <span className="sm:hidden">{tab.label}</span>
-              <span className="hidden sm:inline">{tab.fullLabel}</span>
+              <span>{tab.label}</span>
               <span
-                className={`text-[10px] px-1.5 py-0.2 rounded font-mono font-medium border ${th.badge}`}
+                className={`text-[10px] px-1.5 py-0.2 rounded font-mono font-medium ${th.badge}`}
               >
                 {tab.count}
               </span>
@@ -484,7 +486,15 @@ export default function Articles() {
             data-shortcut="search"
             placeholder="Search articles... (/)"
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={(e) => {
+              const val = e.target.value;
+              setSearchQuery(val);
+              if (val.trim()) {
+                setSearchParams({ q: val }, { replace: true });
+              } else {
+                setSearchParams({}, { replace: true });
+              }
+            }}
           />
         </div>
       </div>
@@ -496,7 +506,7 @@ export default function Articles() {
             <span className="font-semibold text-zinc-900 dark:text-zinc-100">
               {filterTab === "all" ? "All Articles" : filterTab === "published" ? "Published Articles" : "Draft Articles"}
             </span>
-            <span className="text-[11px] px-2 py-0.2 rounded font-mono font-medium border bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border-zinc-200/60 dark:border-zinc-700/60">
+            <span className="text-[11px] px-2 py-0.2 rounded font-mono font-medium bg-[#F0F4F9] dark:bg-[#282A2C] text-zinc-700 dark:text-zinc-300">
               {filteredArticles.length} of {articles.length}
             </span>
           </div>
@@ -509,18 +519,18 @@ export default function Articles() {
         </AdminCardSubStrip>
 
         {/* ── Mobile Article Cards List (< sm screens - No horizontal scroll!) ── */}
-        <div className="sm:hidden divide-y divide-zinc-200/80 dark:divide-zinc-800">
+        <div className="sm:hidden divide-y divide-[#F0F4F9] dark:divide-[#282A2C]">
           {loading ? (
             <div className="p-4 space-y-3">
-              <div className="h-24 bg-zinc-100 dark:bg-zinc-800 rounded-xl animate-pulse" />
-              <div className="h-24 bg-zinc-100 dark:bg-zinc-800 rounded-xl animate-pulse" />
-              <div className="h-24 bg-zinc-100 dark:bg-zinc-800 rounded-xl animate-pulse" />
+              <div className="h-24 bg-[#F8FAFD] dark:bg-[#252729] rounded-lg animate-pulse" />
+              <div className="h-24 bg-[#F8FAFD] dark:bg-[#252729] rounded-lg animate-pulse" />
+              <div className="h-24 bg-[#F8FAFD] dark:bg-[#252729] rounded-lg animate-pulse" />
             </div>
           ) : filteredArticles.length > 0 ? (
             filteredArticles.map((a) => (
               <div
                 key={a.id || a._id}
-                className="p-3.5 space-y-2.5 transition-colors hover:bg-zinc-50/50 dark:hover:bg-zinc-900/40"
+                className="p-3.5 space-y-2.5 transition-colors hover:bg-[#F8FAFD] dark:hover:bg-[#252729]"
               >
                 {/* Top Row: Thumbnail + Title + Status + Date */}
                 <div className="flex items-start gap-3">
@@ -528,8 +538,8 @@ export default function Articles() {
                     <img
                       src={a.image}
                       alt=""
-                      className={`w-14 h-14 rounded-xl object-cover border shrink-0 shadow-2xs ${
-                        isDark ? "border-zinc-800 bg-zinc-900" : "border-zinc-200/80 bg-zinc-100"
+                      className={`w-14 h-14 rounded-lg object-cover shrink-0 ${
+                        isDark ? "bg-zinc-900" : "bg-zinc-100"
                       }`}
                       onError={(e) => {
                         e.currentTarget.style.display = "none";
@@ -537,10 +547,10 @@ export default function Articles() {
                     />
                   ) : (
                     <div
-                      className={`w-14 h-14 rounded-xl flex items-center justify-center border shrink-0 shadow-2xs ${
+                      className={`w-14 h-14 rounded-lg flex items-center justify-center shrink-0 ${
                         isDark
-                          ? "bg-zinc-800/90 border-zinc-700/80 text-zinc-400"
-                          : "bg-zinc-100 border-zinc-200/80 text-zinc-500"
+                          ? "bg-zinc-800/90 text-zinc-400"
+                          : "bg-zinc-100 text-zinc-500"
                       }`}
                     >
                       <Newspaper className="w-5 h-5" />
@@ -640,26 +650,18 @@ export default function Articles() {
           ) : filteredArticles.length > 0 ? (
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr
-                  className={`border-b text-[11px] font-semibold uppercase tracking-wider ${
-                    isDark
-                      ? "border-zinc-800 bg-zinc-900/90 text-zinc-400"
-                      : "border-zinc-100 bg-zinc-50/70 text-zinc-400"
-                  }`}
-                >
-                  <th className="py-2.5 px-5">Article</th>
-                  <th className="py-2.5 px-4 hidden md:table-cell">Date</th>
-                  <th className="py-2.5 px-4 text-center">Status</th>
-                  <th className="py-2.5 px-5 text-right">Actions</th>
+                <tr className="border-b border-[#F0F4F9] dark:border-[#282A2C] text-[12px] font-medium text-[#5F6368] dark:text-[#9AA0A6] bg-[#F8FAFD] dark:bg-[#252729]">
+                  <th className="py-2.5 px-5 font-medium">Article</th>
+                  <th className="py-2.5 px-4 font-medium hidden md:table-cell">Date</th>
+                  <th className="py-2.5 px-4 font-medium text-center">Status</th>
+                  <th className="py-2.5 px-5 font-medium text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className={`divide-y text-xs ${isDark ? "divide-zinc-800/80" : "divide-zinc-100"}`}>
+              <tbody className="divide-y divide-[#F0F4F9] dark:divide-[#282A2C] text-xs">
                 {filteredArticles.map((a) => (
                   <tr
                     key={a.id || a._id}
-                    className={`transition-colors group ${
-                      isDark ? "hover:bg-zinc-900/60" : "hover:bg-zinc-50/70"
-                    }`}
+                    className="transition-colors group hover:bg-[#F8FAFD] dark:hover:bg-[#252729]"
                   >
                     {/* Article Thumbnail + Title */}
                     <td className="py-3 px-5">
@@ -668,9 +670,7 @@ export default function Articles() {
                           <img
                             src={a.image}
                             alt=""
-                            className={`w-12 h-9 rounded-lg object-cover border shrink-0 shadow-[0_1px_2px_rgba(0,0,0,0.04)] ${
-                              isDark ? "border-zinc-800 bg-zinc-900" : "border-zinc-200/80 bg-zinc-100"
-                            }`}
+                            className="w-12 h-9 rounded-lg object-cover border border-[#DADCE0] dark:border-[#3C4043] shrink-0 shadow-[0_1px_2px_rgba(0,0,0,0.04)] bg-zinc-100 dark:bg-zinc-900"
                             onError={(e) => {
                               e.currentTarget.style.display = "none";
                             }}

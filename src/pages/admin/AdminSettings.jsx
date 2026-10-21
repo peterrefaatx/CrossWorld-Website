@@ -207,7 +207,6 @@ export default function AdminSettings() {
       {/* ── Page Header ── */}
       <AdminPageHeader
         title={t("admin.settings", "Settings")}
-        description="Manage your account profile, security credentials, and administrative team members"
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
@@ -218,29 +217,24 @@ export default function AdminSettings() {
             <AdminCardHeader
               icon={User}
               title="Profile Overview"
-              description="Current session account information"
             />
             <AdminCardContent className="space-y-3">
-              <div className={`flex items-center gap-3 pb-3 border-b ${isDark ? "border-zinc-800" : "border-zinc-100"}`}>
-                <div className={`w-10 h-10 rounded-full border text-sm font-semibold flex items-center justify-center shrink-0 uppercase ${
-                  isDark
-                    ? "bg-zinc-800 border-zinc-700 text-zinc-100"
-                    : "bg-zinc-100 border-zinc-200 text-zinc-800"
-                }`}>
+              <div className="flex items-center gap-3 pb-3 border-b border-[#F0F4F9] dark:border-[#282A2C]">
+                <div className="w-10 h-10 rounded-full bg-[#1A73E8] text-white text-sm font-medium flex items-center justify-center shrink-0 uppercase">
                   {String(user?.full_name || user?.email || "A").slice(0, 1)}
                 </div>
                 <div className="min-w-0">
-                  <div className={`text-xs font-semibold truncate ${isDark ? "text-zinc-100" : "text-zinc-900"}`}>
+                  <div className="text-xs font-medium truncate text-[#202124] dark:text-[#E8EAED] font-gsc">
                     {user?.full_name || "Administrator"}
                   </div>
-                  <div className={`text-[11px] truncate ${isDark ? "text-zinc-400" : "text-zinc-400"}`}>
+                  <div className="text-[11px] truncate text-[#5F6368] dark:text-[#9AA0A6]">
                     {user?.email}
                   </div>
                 </div>
               </div>
 
               <div className="flex items-center justify-between text-xs pt-1">
-                <span className={isDark ? "text-zinc-400" : "text-zinc-500"}>System Role</span>
+                <span className="text-[#5F6368] dark:text-[#9AA0A6]">Admin Role</span>
                 <AdminBadge status={user?.role === "admin" ? "admin" : "editor"} />
               </div>
 
@@ -258,7 +252,6 @@ export default function AdminSettings() {
             <AdminCardHeader
               icon={KeyRound}
               title="Security & Password"
-              description="Update your admin authentication password"
             />
             <AdminCardContent>
               <form onSubmit={handlePasswordChange} className="space-y-4">
@@ -312,7 +305,6 @@ export default function AdminSettings() {
               <AdminCardHeader
                 icon={Users}
                 title="Team Management"
-                description="Manage team member accounts and access permissions"
                 action={
                   <AdminButton
                     variant="accent"
@@ -328,7 +320,7 @@ export default function AdminSettings() {
               <AdminCardSubStrip>
                 <div className="flex items-center gap-2">
                   <span className="font-semibold text-zinc-900 dark:text-zinc-100">Team Roster</span>
-                  <span className="text-[11px] px-2 py-0.2 rounded font-mono font-medium border bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border-zinc-200/60 dark:border-zinc-700/60">
+                  <span className="text-[11px] px-2 py-0.2 rounded font-mono font-medium bg-[#F0F4F9] dark:bg-[#282A2C] text-zinc-700 dark:text-zinc-300">
                     {users.length} members
                   </span>
                 </div>
@@ -344,39 +336,29 @@ export default function AdminSettings() {
                 {users.length > 0 ? (
                   <table className="w-full text-left border-collapse">
                     <thead>
-                      <tr className={`border-b text-[11px] font-semibold uppercase tracking-wider ${
-                        isDark
-                          ? "border-zinc-800 bg-zinc-900/90 text-zinc-400"
-                          : "border-zinc-100 bg-zinc-50/70 text-zinc-400"
-                      }`}>
+                      <tr className="border-b text-[12px] font-medium border-[#F0F4F9] dark:border-[#282A2C] bg-[#F8FAFD] dark:bg-[#252729] text-[#5F6368] dark:text-[#9AA0A6]">
                         <th className="py-2.5 px-5">Team Member</th>
                         <th className="py-2.5 px-4 hidden sm:table-cell">Email</th>
                         <th className="py-2.5 px-4 text-center">Role</th>
                         <th className="py-2.5 px-5 text-right">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className={`divide-y text-xs ${isDark ? "divide-zinc-800/80" : "divide-zinc-100"}`}>
+                    <tbody className="divide-y text-xs divide-[#F0F4F9] dark:divide-[#282A2C]">
                       {users.map((u) => (
                         <tr
                           key={u.id}
-                          className={`transition-colors group ${
-                            isDark ? "hover:bg-zinc-900/60" : "hover:bg-zinc-50/70"
-                          }`}
+                          className="transition-colors group hover:bg-[#F8FAFD] dark:hover:bg-[#252729]"
                         >
                           <td className="py-3 px-5">
                             <div className="flex items-center gap-3">
-                              <div className={`w-8 h-8 rounded-full border text-[11px] font-semibold flex items-center justify-center shrink-0 uppercase font-mono shadow-[0_1px_2px_rgba(0,0,0,0.04)] ${
-                                isDark
-                                  ? "bg-zinc-800 border-zinc-700 text-zinc-200"
-                                  : "bg-zinc-100 border-zinc-200/80 text-zinc-700"
-                              }`}>
+                              <div className="w-8 h-8 rounded-full bg-[#EEF3FB] dark:bg-[#004A77] text-[#1A73E8] dark:text-[#8AB4F8] text-[11px] font-medium flex items-center justify-center shrink-0 uppercase font-mono">
                                 {String(u.full_name || u.email || "U").slice(0, 1)}
                               </div>
                               <div className="min-w-0">
-                                <div className={`font-semibold truncate ${isDark ? "text-zinc-100" : "text-zinc-900"}`}>
+                                <div className="font-medium truncate text-[#202124] dark:text-[#E8EAED] font-gsc">
                                   {u.full_name || "Unnamed Member"}
                                 </div>
-                                <div className={`text-[11px] truncate sm:hidden font-mono ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
+                                <div className="text-[11px] truncate sm:hidden font-mono text-[#5F6368] dark:text-[#9AA0A6]">
                                   {u.email}
                                 </div>
                               </div>
@@ -450,7 +432,6 @@ export default function AdminSettings() {
               <AdminCardHeader
                 icon={Shield}
                 title="Access Restrictions"
-                description="Administrative controls"
               />
               <AdminCardContent>
                 <div className="p-6 text-center text-xs text-slate-500 space-y-1">
