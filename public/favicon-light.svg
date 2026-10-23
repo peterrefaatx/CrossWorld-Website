@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Generator: Adobe Illustrator 23.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
-<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
-	 viewBox="0 0 1490 1455" style="enable-background:new 0 0 1490 1455;" xml:space="preserve">
-<style type="text/css">
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+  viewBox="0 0 1863 1863" width="1863" height="1863">
+  <!-- White circle background for Google Search favicon -->
+  <circle cx="932" cy="932" r="932" fill="#FFFFFF"/>
+  <!-- Original logo, offset to center with margins -->
+  <g transform="translate(187, 204)">
+    <style type="text/css">
 	.st0 { fill: #F86026; }
 	.st1 { fill: #032C48; }
 	.st2 { fill: #FBFCFD; }
@@ -46,4 +49,5 @@
 </g>
 <path class="st2" d="M592.4,1294.7c-1.2-0.1-2.3-0.2-3.5-0.3c0.5-0.7,1.2-1.4,1.8-2C591.3,1293.1,591.9,1293.9,592.4,1294.7L592.4,1294.7z"/>
 <path class="st3" d="M776.1,53"/>
+  </g>
 </svg>

@@ -126,14 +126,14 @@
   </script>
 
   <!-- Favicon: Dynamic Dark & Light mode (white & orange in dark mode, navy & orange in light mode) -->
-  <link id="favicon-svg" rel="icon" type="image/svg+xml" href="/favicon-light.svg?v=15" />
-  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=15" />
-  <link rel="shortcut icon" href="/favicon.ico?v=15" />
+  <link id="favicon-svg" rel="icon" type="image/svg+xml" href="/favicon-light.svg?v=16" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=16" />
+  <link rel="shortcut icon" href="/favicon.ico?v=16" />
   <script>
     (function () {
       function syncFavicon() {
         var isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var iconUrl = isDark ? '/favicon-dark.svg?v=15' : '/favicon-light.svg?v=15';
+        var iconUrl = isDark ? '/favicon-dark.svg?v=16' : '/favicon-light.svg?v=16';
         var current = document.getElementById('favicon-svg');
         if (current && current.getAttribute('href') === iconUrl) return;
         if (current) current.remove();
@@ -155,8 +155,8 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=15" />
-  <link rel="manifest" href="/site.webmanifest?v=15" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=16" />
+  <link rel="manifest" href="/site.webmanifest?v=16" />
 
   <!-- Primary Meta Tags -->
   <title>CrossWorld | الرئيسية</title>
