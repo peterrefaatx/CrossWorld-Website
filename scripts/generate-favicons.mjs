@@ -17,7 +17,7 @@ const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 const LOGO_SVG = path.join(PUBLIC_DIR, 'favicon-light.svg');
 
 // Margin ratio — logo occupies ~60% of the canvas (20% margin on each side)
-const MARGIN_RATIO = 0.10;
+const MARGIN_RATIO = 0.07;
 
 /**
  * Create a white circle background with the logo centered and padded.
@@ -196,16 +196,10 @@ async function main() {
   // ICO with multiple resolutions
   await generateIco(path.join(PUBLIC_DIR, 'favicon.ico'));
 
-  // Update SVG favicons with white circle background
-  // Both use the LIGHT svg (navy globe) as source since white globe lines
-  // would be invisible on the white circle background
+  // Update SVG favicon with white circle background (light only)
   await updateSvgFavicon(
     path.join(PUBLIC_DIR, 'favicon-light.svg.bak'),
     path.join(PUBLIC_DIR, 'favicon-light.svg')
-  );
-  await updateSvgFavicon(
-    path.join(PUBLIC_DIR, 'favicon-light.svg.bak'),
-    path.join(PUBLIC_DIR, 'favicon-dark.svg')
   );
 
   console.log('\n✅ All favicon files generated successfully!\n');
