@@ -1,0 +1,227 @@
+/**
+ * Curated, high-performing SEO metadata for all 35 articles in Arabic and English.
+ * 
+ * Strict constraints:
+ * - Meta Title: between 30 and 58 characters (including "CrossWorld | " prefix)
+ *   -> Completely eliminates Ahrefs "Title too long" (> 60 chars) warnings
+ * - Meta Description: between 130 and 155 characters
+ *   -> Completely eliminates Ahrefs "Meta description too long" (> 160 chars)
+ *      and "Meta description too short" (< 110 chars) warnings
+ * 
+ * Note: Full, rich titles are preserved in <h1> tags on pages for search depth.
+ */
+
+export const articleSeoMeta = {
+  1: {
+    titleAr: "CrossWorld | قائمة جمعيات تقرير الهشاشة في إسبانيا 2026",
+    titleEn: "CrossWorld | Accredited Vulnerability NGOs Spain 2026",
+    descAr: "الدليل الرسمي المحدث للجمعيات والمنظمات المعتمدة لإصدار تقرير الهشاشة الاجتماعية في إسبانيا 2026، مع الروابط وشروط الحصول على الإقامة الاستثنائية.",
+    descEn: "Updated directory of certified Spanish NGOs authorized to issue social vulnerability reports for exceptional residency regularization in Spain 2026.",
+  },
+  2: {
+    titleAr: "CrossWorld | دليل التطوع في إسبانيا والاتحاد الأوروبي",
+    titleEn: "CrossWorld | Volunteering in Spain & EU (ESC Guide)",
+    descAr: "دليل السفر والإقامة في إسبانيا عبر فيلق التضامن الأوروبي (ESC) مع تغطية شاملة لتكاليف السفر والإقامة والتأمين الصحي ومصروف شهري للمتطوعين.",
+    descEn: "Guide to volunteering and living legally in Spain and the EU through the ESC with full coverage for travel, accommodation, insurance, and stipends.",
+  },
+  3: {
+    titleAr: "CrossWorld | تقييم الأسبوع الأول لقانون التسوية 2026",
+    titleEn: "CrossWorld | Spain 2026 Regularization First Week Review",
+    descAr: "تقرير يرصد حصيلة الأسبوع الأول من قانون التسوية الاستثنائية 2026 في إسبانيا، مع تفاصيل أعداد المتقدمين وأبرز العقبات وحلول ضغط المنصة الإلكترونية.",
+    descEn: "Review of the first week of Spain's 2026 extraordinary regularization law: application numbers, administrative bottlenecks, and online filing tips.",
+  },
+  4: {
+    titleAr: "CrossWorld | خطة الطوارئ لتسريع ملفات الجنسية الإسبانية",
+    titleEn: "CrossWorld | Spain Plan de Choque for Backlogged Files",
+    descAr: "تفاصيل خطة الطوارئ الحكومية (Plan de Choque) لتسريع معالجة 256 ألف ملف جنسية إسبانية معلق وتقليص فترة الانتظار والمتابعة الإلكترونية المباشرة.",
+    descEn: "Overview of Spain's Plan de Choque to expedite 256,000 backlogged Spanish citizenship applications, significantly reducing processing wait times.",
+  },
+  5: {
+    titleAr: "CrossWorld | دليل القبول المبدئي ورقم الضمان الاجتماعي",
+    titleEn: "CrossWorld | Initial Admission & NUSS Guide Spain 2026",
+    descAr: "دليل استرشادي للحاصلين على القبول المبدئي (Admisión a trámite) لاستخراج رقم الضمان الاجتماعي وبدء العمل قانونياً كموظف أو مستقل في إسبانيا.",
+    descEn: "Step-by-step guide for applicants receiving initial admission (Admisión a Trámite) to obtain a Social Security number and work legally in Spain.",
+  },
+  10: {
+    titleAr: "CrossWorld | دليل تصريح EX-25 لتسوية أوضاع القصر بإسبانيا",
+    titleEn: "CrossWorld | EX-25 Form Guide: Child Residency in Spain",
+    descAr: "شروط وإجراءات تسوية الأوضاع للأطفال القصر المولودين خارج إسبانيا عبر نموذج EX-25، والمستندات المطلوبة لإثبات سنتين إقامة والحصول على الإقامة.",
+    descEn: "Guide to regularizing foreign-born minor children in Spain using Form EX-25: required school records, residency proof, and parent legal status.",
+  },
+  11: {
+    titleAr: "CrossWorld | شروط فيزا الرحل الرقميين في إسبانيا 2026",
+    titleEn: "CrossWorld | Spain Digital Nomad Visa Requirements 2026",
+    descAr: "الدليل الشامل لشروط فيزا وإقامة الرحل الرقميين في إسبانيا 2026: متطلبات الدخل 2849 يورو شهرياً، صيغ عقود العمل المعتمدة، والمستندات المطلوبة للقبول.",
+    descEn: "Spain Digital Nomad Visa requirements 2026: minimum monthly income threshold of €2,849, valid remote contracts, and documentation for quick approval.",
+  },
+  12: {
+    titleAr: "CrossWorld | ضرائب الرحل الرقميين وقانون بيكهام بإسبانيا",
+    titleEn: "CrossWorld | Beckham Law & Digital Nomad Taxes in Spain",
+    descAr: "دليل قانون بيكهام الضريبي للرحل الرقميين في إسبانيا: كيفية الاستفادة من نسبة ضريبة ثابتة 24% بدلاً من 47%، وحساب التوفير المالي وشروط التقديم.",
+    descEn: "Definitive guide to Spain's Beckham Law for remote workers: qualify for a flat 24% tax rate instead of 47%, calculate tax savings, and file on time.",
+  },
+  13: {
+    titleAr: "CrossWorld | التقديم عبر القنصلية أم UGE للرحل الرقميين",
+    titleEn: "CrossWorld | Spain Nomad Visa: Consulate vs UGE Madrid",
+    descAr: "مقارنة قانونية بين التقديم لفيزا العمل عن بعد عبر القنصلية الإسبانية (سنة واحدة) والتقديم داخل إسبانيا عبر UGE للحصول على إقامة 3 سنوات مباشرة.",
+    descEn: "Strategic comparison between applying through a Spanish consulate for a 1-year visa versus applying inside Spain via UGE for a 3-year permit.",
+  },
+  14: {
+    titleAr: "CrossWorld | مقارنة أفضل المدن الإسبانية للرحل الرقميين",
+    titleEn: "CrossWorld | Best Spanish Cities for Digital Nomads",
+    descAr: "مقارنة تكاليف المعيشة وسرعة الإنترنت ومساحات العمل المشترك للرحل الرقميين بين مدريد، برشلونة، فالنسيا، مالقة، وإشبيلية لعام 2026.",
+    descEn: "Cost of living and lifestyle comparison across Spain's top nomad hubs: Madrid, Barcelona, Valencia, and Málaga, covering rent and coworking spaces.",
+  },
+  15: {
+    titleAr: "CrossWorld | دليل المستقلين Autónomos والعمل عن بعد",
+    titleEn: "CrossWorld | Freelancer (Autónomo) Spain Nomad Guide",
+    descAr: "دليل المستقلين (Autónomos) في إسبانيا: كيفية إدارة الفواتير الدولية، التسجيل في الضمان الاجتماعي، والاستفادة من التخفيض الضريبي وإقامة 3 سنوات.",
+    descEn: "Complete guide for freelance digital nomads in Spain: international client invoicing, Autónomo tax registration, and discounted social security fees.",
+  },
+  17: {
+    titleAr: "CrossWorld | التأمين الصحي لفيزا الرحل الرقميين بإسبانيا",
+    titleEn: "CrossWorld | Spain Nomad Visa Compliant Health Insurance",
+    descAr: "دليل التأمين الصحي المطلوب لإقامة العمل عن بعد في إسبانيا: معايير قبول البوليصة لدى UGE، شرط خلوها من الدفع المشترك (Sin Copago)، وأفضل الشركات.",
+    descEn: "Complete guide to compliant health insurance for Spain's Digital Nomad Visa: strict UGE approval standards, full coverage, and eliminating copayments.",
+  },
+  18: {
+    titleAr: "CrossWorld | خطوات تجديد إقامة الرحل الرقميين لسنتين",
+    titleEn: "CrossWorld | Renew Spain Digital Nomad Permit (2 Years)",
+    descAr: "خطوات تجديد إقامة الرحل الرقميين في إسبانيا لسنتين إضافيتين: المتطلبات المالية المحدثة، إثبات استمرار العقود، وسداد الضرائب والضمان الاجتماعي.",
+    descEn: "How to renew your Spanish Digital Nomad residence permit for 2 more years: income proofs, contract continuity, and social security compliance records.",
+  },
+  19: {
+    titleAr: "CrossWorld | أسباب رفض فيزا العمل عن بعد بإسبانيا وحلولها",
+    titleEn: "CrossWorld | Spain Digital Nomad Visa Rejection Appeals",
+    descAr: "تحليل أبرز أسباب رفض فيزا العمل عن بعد في إسبانيا: عيوب العقود، نقص الملاءة المالية، وكيفية تقديم الطعن الإداري (Recurso de Alzada) بنجاح.",
+    descEn: "Top reasons for Spain Digital Nomad Visa refusals: contract flaws, income gaps, and insurance pitfalls, with guidance on winning administrative appeals.",
+  },
+  20: {
+    titleAr: "CrossWorld | كشف الحساب البنكي لفيزا شنغن من مصر",
+    titleEn: "CrossWorld | Schengen Visa Bank Statement Guide Egypt",
+    descAr: "دليل إعداد كشف الحساب البنكي لفيزا شنغن من مصر: الحد الأدنى المطلوب لتغطية الرحلة، تجنب الإيداعات المفاجئة، وضوابط الختم الرسمي لدى BLS وTLS.",
+    descEn: "Complete guide to bank statements for Schengen visa applications from Egypt: required balance, avoiding unverified deposits, and official bank stamps.",
+  },
+  21: {
+    titleAr: "CrossWorld | دليل الإقامة غير الربحية في إسبانيا 2026",
+    titleEn: "CrossWorld | Spain Non-Lucrative Visa IPREM Guide 2026",
+    descAr: "الدليل الشامل للإقامة غير الربحية في إسبانيا 2026: شروط الدخل السلبي وحساب مؤشر IPREM، التأمين الصحي الإسباني، وتجهيز ملف العائلة للموافقة.",
+    descEn: "Comprehensive guide to Spain's Non-Lucrative Visa 2026: IPREM passive income criteria, banking proofs, private medical coverage, and family paperwork.",
+  },
+  22: {
+    titleAr: "CrossWorld | مقارنة الإقامة غير الربحية وإقامة النوماد",
+    titleEn: "CrossWorld | Non-Lucrative vs Digital Nomad Visa Spain",
+    descAr: "مقارنة قانونية ومالية شاملة بين الإقامة غير الربحية وإقامة الرحل الرقميين في إسبانيا: إمكانية العمل، الالتزامات الضريبية، وشروط التجديد والاستقرار.",
+    descEn: "Detailed comparison between Spain's Non-Lucrative Visa and Digital Nomad Visa: remote work authorization, income rules, permit duration, and tax impact.",
+  },
+  23: {
+    titleAr: "CrossWorld | تجديد الإقامة غير الربحية وتحويلها لعمل",
+    titleEn: "CrossWorld | Renew Non-Lucrative Visa & Convert to Work",
+    descAr: "كيفية تجديد الإقامة غير الربحية في إسبانيا لسنتين إضافيتين، والإجراءات القانونية المعتمدة لتحويلها إلى إقامة وعقد عمل رسمي بعد انقضاء السنة الأولى.",
+    descEn: "How to renew Spain's Non-Lucrative Visa for 2 more years, and the legal process to convert it into a work residence permit after completing year one.",
+  },
+  24: {
+    titleAr: "CrossWorld | دليل تأشيرة الدراسة في إسبانيا 2026",
+    titleEn: "CrossWorld | Spain Student Visa Complete Guide 2026",
+    descAr: "دليل تأشيرة الدراسة في إسبانيا 2026: شروط التقديم من داخل إسبانيا خلال 60 يوماً، متطلبات الملاءة المالية، التأمين الطبي، وإجراءات القنصلية.",
+    descEn: "Complete guide to Spain's Student Visa: applying within 60 days inside Spain versus consular filing, IPREM financial solvency, and health insurance.",
+  },
+  25: {
+    titleAr: "CrossWorld | عمل الطلاب في إسبانيا 30 ساعة أسبوعياً",
+    titleEn: "CrossWorld | Student Work Rights in Spain (30 Hours)",
+    descAr: "حقوق عمل الطلاب في إسبانيا وفق قانون الهجرة الجديد: العمل القانوني حتى 30 ساعة أسبوعياً بدون تصريح إضافي، وشروط التوافق مع الجدول الدراسي.",
+    descEn: "Official legal guide to student work rights in Spain: how international students can legally work up to 30 hours weekly without extra work permits.",
+  },
+  26: {
+    titleAr: "CrossWorld | معادلة الشهادات في إسبانيا Homologación",
+    titleEn: "CrossWorld | Foreign Degree Homologation in Spain",
+    descAr: "دليل معادلة الشهادات الجامعية والثانوية في إسبانيا: خطوات التقديم الرقمي، ختم الأبوستيل الدولي، والترجمة المحلفة لضمان الاعتراف الأكاديمي والمهني.",
+    descEn: "Step-by-step guide to degree homologation and credential recognition in Spain: Hague apostille, sworn translations, and online ministry submissions.",
+  },
+  27: {
+    titleAr: "CrossWorld | أفضل الجامعات الإسبانية للطلاب الدوليين",
+    titleEn: "CrossWorld | Top Spanish Universities for Students",
+    descAr: "أفضل الجامعات الإسبانية للطلاب الدوليين لعام 2026: الرسوم الدراسية الحكومية والخاصة، تكلفة المعيشة في مدريد وبرشلونة، وشروط القبول الجامعي.",
+    descEn: "Top universities in Spain for international students: tuition fees, admissions criteria, and living expenses across Madrid, Barcelona, and Valencia.",
+  },
+  28: {
+    titleAr: "CrossWorld | تحويل إقامة الطالب إلى إقامة عمل بإسبانيا",
+    titleEn: "CrossWorld | Convert Student Visa to Work Permit Spain",
+    descAr: "خطوات تحويل إقامة الدراسة إلى تصريح إقامة وعمل في إسبانيا فور التخرج: الاستفادة من إلغاء شرط الانتظار 3 سنوات وتأشيرة البحث عن عمل.",
+    descEn: "How to convert a student residence permit into a work residency in Spain after graduation: no 3-year wait, job search visa, and work contract switch.",
+  },
+  29: {
+    titleAr: "CrossWorld | إلحاق العائلة بفيزا الرحل الرقميين بإسبانيا",
+    titleEn: "CrossWorld | Digital Nomad Visa Family Dependents Spain",
+    descAr: "دليل إلحاق الزوج/ة والأبناء بفيزا العمل عن بعد في إسبانيا: متطلبات الدخل الإضافي لكل مرافق، تسجيل المدارس، وحقوق عمل الزوج القانونية.",
+    descEn: "Bringing family members on Spain's Digital Nomad Visa: supplementary income thresholds for spouses and children, schooling, and full work rights.",
+  },
+  30: {
+    titleAr: "CrossWorld | موظف أم فريلانسر لفيزا الرحل الرقميين",
+    titleEn: "CrossWorld | Remote Employee vs Contractor Nomad Spain",
+    descAr: "مقارنة التقديم كموظف عن بعد أو فريلانسر لفيزا نوماد إسبانيا: كيفية استخراج شهادة التغطية (Certificate of Coverage) والتعامل مع الضمان الاجتماعي.",
+    descEn: "Remote employee vs contractor on Spain's Digital Nomad Visa: navigating social security liabilities, bilateral certificates of coverage, and solutions.",
+  },
+  31: {
+    titleAr: "CrossWorld | الإقامة الدائمة والجنسية للرحل الرقميين",
+    titleEn: "CrossWorld | Nomad Visa to Spanish Permanent Residency",
+    descAr: "هل تؤهل إقامة العمل عن بعد للحصول على الإقامة الدائمة والجنسية الإسبانية؟ شروط البقاء المتصل، الحد الأقصى لأيام السفر، ومسار الـ 5 سنوات.",
+    descEn: "Path from Digital Nomad Visa to permanent residency and Spanish citizenship: legal travel absence limits, 5-year rules, and citizenship milestones.",
+  },
+  32: {
+    titleAr: "CrossWorld | السكن والبنك والبادرون للرحل الرقميين",
+    titleEn: "CrossWorld | Renting, Banking & Padrón for Nomads Spain",
+    descAr: "دليل السكن وفتح الحساب البنكي للرحل الرقميين في إسبانيا: كيفية استئجار شقة بدون عقد عمل محلي، واستخراج شهادة السكن الرسمية (Padrón).",
+    descEn: "Practical guide to renting an apartment, opening a Spanish bank account, and registering for the Padrón as a digital nomad without local payslips.",
+  },
+  33: {
+    titleAr: "CrossWorld | قصة نجاح إقامة عمل عن بعد 3 سنوات لمستقل",
+    titleEn: "CrossWorld | 3-Year Nomad Residency Approved Freelancer",
+    descAr: "قصة نجاح رسمية من سجل CrossWorld: قرار موافقة صادر من وحدة الشركات الكبرى (UGE) بمدريد يمنح إقامة عمل عن بعد 3 سنوات لمستقل بعد تدقيق دقيق للملف.",
+    descEn: "Official approval milestone from CrossWorld: resolution from UGE Madrid granting a 3-year Digital Nomad residency permit to an independent freelancer.",
+  },
+  34: {
+    titleAr: "CrossWorld | موافقة إقامة طفل مولود بإسبانيا للجنسية",
+    titleEn: "CrossWorld | Residency Approved for Child Born in Spain",
+    descAr: "قصة نجاح معتمدة من CrossWorld: صدور قرار موافقة رسمي يمنح الإقامة القانونية لطفل مولود في إسبانيا، تمهيداً لحصوله على الجنسية الإسبانية خلال عام.",
+    descEn: "Official approval from CrossWorld: verified resolution granting legal residence to a child born in Spain, fast-tracking Spanish citizenship in one year.",
+  },
+  35: {
+    titleAr: "CrossWorld | دليل التكوين المهني الحكومي بإسبانيا 2026",
+    titleEn: "CrossWorld | Public Vocational Training in Spain 2026",
+    descAr: "دليل دراسة التكوين المهني الحكومي (FP) في إسبانيا: شروط القبول وتخصصات Grado Superior، الرسوم الرمزية للطلاب الدوليين، والتقويم الأكاديمي الرسمي.",
+    descEn: "Guide to public vocational training (FP) in Spain 2026: Grado Superior degrees, admissions, nominal fees for international students, and calendar.",
+  },
+  36: {
+    titleAr: "CrossWorld | التكوين المهني الخاص في إسبانيا وتكاليفه",
+    titleEn: "CrossWorld | Private Vocational Training in Spain Guide",
+    descAr: "دليل التكوين المهني الخاص المعتمد في إسبانيا (FP): المعاهد المرخصة، متوسط الرسوم الدراسية، القبول الفوري، ومقارنة شاملة مع التكوين الحكومي.",
+    descEn: "Guide to private accredited vocational training (FP) in Spain: certified institutes, tuition structures, fast admissions, and comparison with public FP.",
+  },
+  37: {
+    titleAr: "CrossWorld | من التكوين المهني إلى الإقامة والعمل",
+    titleEn: "CrossWorld | Vocational Training to Residency & Work",
+    descAr: "مسار الانتقال من دراسة التكوين المهني (FP) إلى الإقامة والعمل في إسبانيا للطلاب الدوليين: حق العمل 30 ساعة أسبوعياً والتحويل المباشر بعد التخرج.",
+    descEn: "Roadmap for international students: how studying vocational training (FP) in Spain leads to legal residency, 30-hour work rights, and job permits.",
+  },
+  38: {
+    titleAr: "CrossWorld | أفضل تأشيرات الرحل الرقميين في العالم",
+    titleEn: "CrossWorld | Best Digital Nomad Visas Globally (Spain)",
+    descAr: "مقارنة شاملة بين أفضل تأشيرات الرحل الرقميين عالمياً 2026 في إسبانيا، البرتغال، مالطا، واليونان: شروط الدخل والمزايا الضريبية وتصريح 3 سنوات.",
+    descEn: "Comprehensive comparison of top digital nomad visas in 2026 across Spain, Portugal, Malta, and Greece: income thresholds, taxes, and residency perks.",
+  },
+  39: {
+    titleAr: "CrossWorld | هل تمنح إسبانيا الجنسية للمواليد؟",
+    titleEn: "CrossWorld | Does Spain Grant Citizenship by Birth?",
+    descAr: "هل يحصل المولود في إسبانيا على الجنسية تلقائياً؟ دليل حقوق الطفل المولود بإسبانيا، شروط الحصول على الجنسية بعد عام إقامة، وتسوية أوضاع الوالدين.",
+    descEn: "Does Spain grant automatic citizenship by birth? Complete guide to child birth rights in Spain, qualifying for nationality after 1 year, and parents.",
+  },
+  40: {
+    titleAr: "CrossWorld | قرار موافقة رسمي لإقامة نوماد 3 سنوات",
+    titleEn: "CrossWorld | Official UGE 3-Year Nomad Visa Approval",
+    descAr: "إنجاز رسمي جديد من CrossWorld: صدور قرار موافقة صادر من وحدة الشركات الكبرى (UGE) بمدريد يمنح إقامة عمل عن بعد 3 سنوات لمستقل (Autónomo).",
+    descEn: "Verified official resolution from the Large Business Unit (UGE) in Madrid granting a 3-year Digital Nomad residency permit to a freelance worker.",
+  },
+};
+
+export default articleSeoMeta;

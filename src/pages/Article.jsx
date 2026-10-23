@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 import staticArticles from "@/data/articles";
+import { articleSeoMeta } from "@/data/articleSeoData";
 import { articles as apiArticles } from "@/api/apiClient";
 import { CONTACT } from "@/config/constants";
 import RichArticleBody from "@/components/article/RichArticleBody";
@@ -246,12 +247,20 @@ export default function Article() {
     return articleContent.substring(0, 160).replace(/\s+/g, " ").trim();
   }, [article, articleContent, isRTL]);
 
+  const seoData = article ? articleSeoMeta[article.id] : null;
+  const articleMetaTitle = seoData
+    ? (isRTL ? seoData.titleAr : seoData.titleEn)
+    : (articleTitle || "CrossWorld");
+  const articleMetaDesc = seoData
+    ? (isRTL ? seoData.descAr : seoData.descEn)
+    : articleDesc;
+
   const articleSchema = useMemo(() => {
     if (!article) return null;
     const schema = {
       "@type": "Article",
       "headline": articleTitle,
-      "description": articleDesc,
+      "description": articleMetaDesc,
       "inLanguage": isRTL ? "ar" : "en",
       "author": {
         "@type": "Organization",
@@ -411,8 +420,8 @@ export default function Article() {
       className="min-h-screen bg-[#F8FAFB] text-[#032C48] selection:bg-[#F15F22] selection:text-white"
     >
       <SEO
-        fallbackTitle={articleTitle || "CrossWorld"}
-        fallbackDesc={articleDesc}
+        fallbackTitle={articleMetaTitle || "CrossWorld"}
+        fallbackDesc={articleMetaDesc}
         canonicalPath={`/${currentLang}/article/${currentSlug}`}
         ogType="article"
         image={article?.image || undefined}

@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { articles } from '../src/data/articles.js';
+import { articleSeoMeta } from '../src/data/articleSeoData.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -12,6 +13,96 @@ const TEMPLATE_PATH = path.resolve(DIST_DIR, 'index.html');
 
 const arLocales = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../src/i18n/locales/ar.json'), 'utf8'));
 const enLocales = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../src/i18n/locales/en.json'), 'utf8'));
+
+/**
+ * Optimizes meta description lengths between 120 and 155 characters for Ahrefs / Google SERPs.
+ */
+export function optimizeMetaDescription(desc, max = 155, min = 120) {
+  if (!desc) return '';
+  let clean = desc.replace(/\s+/g, ' ').trim();
+  if (clean.length <= max) {
+    return clean;
+  }
+  const searchSlice = clean.slice(0, max);
+  const lastSentenceEnd = Math.max(
+    searchSlice.lastIndexOf('. '),
+    searchSlice.lastIndexOf('.\n'),
+    searchSlice.lastIndexOf('? '),
+    searchSlice.lastIndexOf('! ')
+  );
+  if (lastSentenceEnd >= min) {
+    return searchSlice.slice(0, lastSentenceEnd + 1).trim();
+  }
+  const lastClauseEnd = Math.max(
+    searchSlice.lastIndexOf('، '),
+    searchSlice.lastIndexOf(', '),
+    searchSlice.lastIndexOf('; '),
+    searchSlice.lastIndexOf(' - ')
+  );
+  if (lastClauseEnd >= min) {
+    const cut = searchSlice.slice(0, lastClauseEnd).trim();
+    return cut.endsWith('.') ? cut : cut + '.';
+  }
+  const lastSpace = searchSlice.lastIndexOf(' ');
+  if (lastSpace >= min) {
+    let cut = searchSlice.slice(0, lastSpace).trim();
+    cut = cut.replace(/[\s,،;:\-–—\.]+$/, '');
+    return cut + '.';
+  }
+  return searchSlice.slice(0, max - 1).trim() + '.';
+}
+
+/**
+ * Formats browser titles strictly to "CrossWorld | [Page Name]" format (<= 60 chars).
+ */
+export function optimizeMetaTitle(rawTitle, max = 60) {
+  if (!rawTitle) return 'CrossWorld';
+  let clean = rawTitle
+    .replace(/^CrossWorld\s*[\|\-–—:]\s*/i, '')
+    .replace(/\s*[\|\-–—:]\s*CrossWorld$/i, '')
+    .trim();
+
+  if (!clean || clean.toLowerCase() === 'crossworld') {
+    return 'CrossWorld';
+  }
+
+  const candidate = `CrossWorld | ${clean}`;
+  if (candidate.length <= max) {
+    return candidate;
+  }
+
+  let shortened = clean
+    .replace(/^(The\s+)?Comprehensive\s+Guide\s+to\s+/i, '')
+    .replace(/^(The\s+)?Definitive\s+Guide\s+to\s+/i, '')
+    .replace(/^Complete\s+Guide\s+to\s+/i, '')
+    .replace(/^Guide\s+to\s+/i, '')
+    .replace(/^الدليل الشامل لـ\s*/i, '')
+    .replace(/^الدليل الشامل:\s*/i, '')
+    .replace(/^دليل\s+/i, '')
+    .trim();
+
+  if (`CrossWorld | ${shortened}`.length <= max) {
+    return `CrossWorld | ${shortened}`;
+  }
+
+  const separators = [':', '?', '؟', ' - ', ' | '];
+  for (const sep of separators) {
+    if (shortened.includes(sep)) {
+      const firstPart = shortened.split(sep)[0].trim();
+      if (firstPart && `CrossWorld | ${firstPart}`.length <= max && `CrossWorld | ${firstPart}`.length >= 25) {
+        return `CrossWorld | ${firstPart}`;
+      }
+    }
+  }
+
+  const maxCoreLen = max - 14;
+  const slice = shortened.slice(0, maxCoreLen);
+  const lastSpace = slice.lastIndexOf(' ');
+  const trimmed = lastSpace > 20 ? slice.slice(0, lastSpace) : slice;
+  const finalCore = trimmed.replace(/[\s,،;:\-–—\.]+$/, '').trim();
+
+  return `CrossWorld | ${finalCore}`;
+}
 
 // Static pages configuration with rich SEO data and semantic body text
 const STATIC_SERVICES = [
@@ -546,8 +637,10 @@ export function prerender() {
       const locales = isAr ? arLocales : enLocales;
       const seoInfo = locales?.seo?.[page.seoKey] || {};
 
-      const title = seoInfo.title || (isAr ? page.h1Ar : page.h1En);
-      const description = seoInfo.description || (isAr ? page.leadAr : page.leadEn);
+      const rawTitle = seoInfo.title || (isAr ? page.h1Ar : page.h1En);
+      const rawDescription = seoInfo.description || (isAr ? page.leadAr : page.leadEn);
+      const title = optimizeMetaTitle(rawTitle, 60);
+      const description = optimizeMetaDescription(rawDescription, 155, 120);
       const h1Text = isAr ? page.h1Ar : page.h1En;
       const leadText = isAr ? page.leadAr : page.leadEn;
 
@@ -640,9 +733,17 @@ export function prerender() {
       const altUrl = isAr ? enUrl : arUrl;
       const slug = isAr ? slugAr : slugEn;
 
-      const title = isAr ? art.title_ar || art.title : art.title_en || art.title;
-      const formattedTitle = `CrossWorld | ${title}`;
-      const description = (isAr ? art.description_ar || art.description : art.description_en || art.description) || title;
+      const seoData = articleSeoMeta[art.id] || {};
+      const fullArtTitle = isAr ? art.title_ar || art.title : art.title_en || art.title;
+      const rawTitle = isAr
+        ? (seoData.titleAr || `CrossWorld | ${fullArtTitle}`)
+        : (seoData.titleEn || `CrossWorld | ${fullArtTitle}`);
+      const rawDesc = isAr
+        ? (seoData.descAr || art.description_ar || art.description)
+        : (seoData.descEn || art.description_en || art.description);
+
+      const title = optimizeMetaTitle(rawTitle, 60);
+      const description = optimizeMetaDescription(rawDesc || fullArtTitle, 155, 120);
       const contentRaw = isAr ? art.content_ar || art.content : art.content_en || art.content;
       const contentHtml = markdownToSemanticHtml(contentRaw);
 
@@ -685,7 +786,7 @@ export function prerender() {
                   <span>•</span>
                   <span>${isAr ? 'فريق CrossWorld القانوني' : 'CrossWorld Legal Team'}</span>
                 </div>
-                <h1 class="text-2xl md:text-4xl font-extrabold text-slate-100 leading-tight mb-4">${title}</h1>
+                <h1 class="text-2xl md:text-4xl font-extrabold text-slate-100 leading-tight mb-4">${fullArtTitle}</h1>
                 <p class="text-base md:text-lg text-slate-300 leading-relaxed">${description}</p>
               </header>
 
@@ -718,7 +819,7 @@ export function prerender() {
       const schemaJson = {
         '@context': 'https://schema.org',
         '@type': 'Article',
-        headline: title,
+        headline: fullArtTitle,
         description: description,
         datePublished: datePublished,
         dateModified: datePublished,
@@ -744,7 +845,7 @@ export function prerender() {
       const finalHtml = renderHtmlFile({
         template,
         lang,
-        title: formattedTitle,
+        title,
         description,
         canonicalUrl,
         arUrl,

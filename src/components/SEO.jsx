@@ -44,11 +44,49 @@ function setLinkTag(rel, href, extraAttr = null, extraVal = null) {
 }
 
 /**
- * Formats browser titles strictly to "CrossWorld | [Page Name]" format.
+ * Optimizes meta description lengths between 120 and 155 characters for Ahrefs / Google SERPs.
  */
-function formatTitle(rawTitle) {
+export function optimizeMetaDescription(desc, max = 155, min = 120) {
+  if (!desc) return '';
+  let clean = desc.replace(/\s+/g, ' ').trim();
+  if (clean.length <= max) {
+    return clean;
+  }
+  const searchSlice = clean.slice(0, max);
+  const lastSentenceEnd = Math.max(
+    searchSlice.lastIndexOf('. '),
+    searchSlice.lastIndexOf('.\n'),
+    searchSlice.lastIndexOf('? '),
+    searchSlice.lastIndexOf('! ')
+  );
+  if (lastSentenceEnd >= min) {
+    return searchSlice.slice(0, lastSentenceEnd + 1).trim();
+  }
+  const lastClauseEnd = Math.max(
+    searchSlice.lastIndexOf('، '),
+    searchSlice.lastIndexOf(', '),
+    searchSlice.lastIndexOf('; '),
+    searchSlice.lastIndexOf(' - ')
+  );
+  if (lastClauseEnd >= min) {
+    const cut = searchSlice.slice(0, lastClauseEnd).trim();
+    return cut.endsWith('.') ? cut : cut + '.';
+  }
+  const lastSpace = searchSlice.lastIndexOf(' ');
+  if (lastSpace >= min) {
+    let cut = searchSlice.slice(0, lastSpace).trim();
+    cut = cut.replace(/[\s,،;:\-–—\.]+$/, '');
+    return cut + '.';
+  }
+  return searchSlice.slice(0, max - 1).trim() + '.';
+}
+
+/**
+ * Formats browser titles strictly to "CrossWorld | [Page Name]" format (<= 60 chars).
+ */
+export function formatTitle(rawTitle, max = 60) {
   if (!rawTitle) return 'CrossWorld';
-  const clean = rawTitle
+  let clean = rawTitle
     .replace(/^CrossWorld\s*[\|\-–—:]\s*/i, '')
     .replace(/\s*[\|\-–—:]\s*CrossWorld$/i, '')
     .trim();
@@ -56,7 +94,44 @@ function formatTitle(rawTitle) {
   if (!clean || clean.toLowerCase() === 'crossworld') {
     return 'CrossWorld';
   }
-  return `CrossWorld | ${clean}`;
+
+  const candidate = `CrossWorld | ${clean}`;
+  if (candidate.length <= max) {
+    return candidate;
+  }
+
+  // Strip verbose prefixes
+  let shortened = clean
+    .replace(/^(The\s+)?Comprehensive\s+Guide\s+to\s+/i, '')
+    .replace(/^(The\s+)?Definitive\s+Guide\s+to\s+/i, '')
+    .replace(/^Complete\s+Guide\s+to\s+/i, '')
+    .replace(/^Guide\s+to\s+/i, '')
+    .replace(/^الدليل الشامل لـ\s*/i, '')
+    .replace(/^الدليل الشامل:\s*/i, '')
+    .replace(/^دليل\s+/i, '')
+    .trim();
+
+  if (`CrossWorld | ${shortened}`.length <= max) {
+    return `CrossWorld | ${shortened}`;
+  }
+
+  const separators = [':', '?', '؟', ' - ', ' | '];
+  for (const sep of separators) {
+    if (shortened.includes(sep)) {
+      const firstPart = shortened.split(sep)[0].trim();
+      if (firstPart && `CrossWorld | ${firstPart}`.length <= max && `CrossWorld | ${firstPart}`.length >= 25) {
+        return `CrossWorld | ${firstPart}`;
+      }
+    }
+  }
+
+  const maxCoreLen = max - 14;
+  const slice = shortened.slice(0, maxCoreLen);
+  const lastSpace = slice.lastIndexOf(' ');
+  const trimmed = lastSpace > 20 ? slice.slice(0, lastSpace) : slice;
+  const finalCore = trimmed.replace(/[\s,،;:\-–—\.]+$/, '').trim();
+
+  return `CrossWorld | ${finalCore}`;
 }
 
 /**
@@ -131,6 +206,7 @@ export default function SEO({
     if (!resolvedDesc && fallbackDesc) {
       resolvedDesc = fallbackDesc;
     }
+    const finalDesc = optimizeMetaDescription(resolvedDesc, 155, 120);
 
     // 3. Robots meta tag
     const robotsDirective = noindex ? 'noindex, nofollow' : 'index, follow';
@@ -187,14 +263,14 @@ export default function SEO({
     }
 
     // 5. Primary Description Meta
-    if (resolvedDesc) {
-      setMetaTag('name', 'description', resolvedDesc);
+    if (finalDesc) {
+      setMetaTag('name', 'description', finalDesc);
     }
 
     // 6. Open Graph Tags
     setMetaTag('property', 'og:title', finalTitle);
-    if (resolvedDesc) {
-      setMetaTag('property', 'og:description', resolvedDesc);
+    if (finalDesc) {
+      setMetaTag('property', 'og:description', finalDesc);
     }
     setMetaTag('property', 'og:url', canonicalUrl);
     setMetaTag('property', 'og:type', ogType);
@@ -212,8 +288,8 @@ export default function SEO({
     // 7. Twitter Card Tags
     setMetaTag('name', 'twitter:card', 'summary_large_image');
     setMetaTag('name', 'twitter:title', finalTitle);
-    if (resolvedDesc) {
-      setMetaTag('name', 'twitter:description', resolvedDesc);
+    if (finalDesc) {
+      setMetaTag('name', 'twitter:description', finalDesc);
     }
     setMetaTag('name', 'twitter:image', resolvedImage);
 

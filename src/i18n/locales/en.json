@@ -1390,8 +1390,8 @@
   "seo": {
     "home": {
       "title": "CrossWorld | Home",
-      "description": "Specialized legal and relocation services for living in Spain. Expert guidance for Digital Nomad visas, student residency, non-lucrative permits, and residency regularization.",
-      "desc": "Specialized legal and relocation services for living in Spain. Expert guidance for Digital Nomad visas, student residency, non-lucrative permits, and residency regularization."
+      "description": "Specialized legal and relocation services for living in Spain. Expert guidance for Digital Nomad visas, student residency, and non-lucrative permits.",
+      "desc": "Specialized legal and relocation services for living in Spain. Expert guidance for Digital Nomad visas, student residency, and non-lucrative permits."
     },
     "about": {
       "title": "CrossWorld | About Us",
@@ -1405,8 +1405,8 @@
     },
     "digitalNomad": {
       "title": "CrossWorld | Digital Nomad Residency Spain",
-      "description": "Comprehensive legal guide to obtaining Spain's Digital Nomad Residency. Requirements, income criteria, remote work regulations, and professional application support.",
-      "desc": "Comprehensive legal guide to obtaining Spain's Digital Nomad Residency. Requirements, income criteria, remote work regulations, and professional application support."
+      "description": "Legal guide to Spain's Digital Nomad Residency: income criteria, remote work contracts, Beckham Law 24% tax rate, and 3-year residence permits.",
+      "desc": "Legal guide to Spain's Digital Nomad Residency: income criteria, remote work contracts, Beckham Law 24% tax rate, and 3-year residence permits."
     },
     "studySpain": {
       "title": "CrossWorld | Study in Spain",
@@ -1414,9 +1414,9 @@
       "desc": "Complete guidance for international and Arab students studying in Spain. Higher education admission, student residency permit requirements, and visa procedures."
     },
     "formacionProfesional": {
-      "title": "CrossWorld | Vocational Training in Spain (Formación Profesional)",
-      "description": "Comprehensive guide to Vocational Training (FP) in Spain, public and private. Admission requirements, degree homologation, student visa, and 30-hour work rights.",
-      "desc": "Comprehensive guide to Vocational Training (FP) in Spain, public and private. Admission requirements, degree homologation, student visa, and 30-hour work rights."
+      "title": "CrossWorld | Vocational Training in Spain (FP)",
+      "description": "Complete guide to Vocational Training (FP) in Spain: public and private admission criteria, degree homologation, student visa, and 30-hour work rights.",
+      "desc": "Complete guide to Vocational Training (FP) in Spain: public and private admission criteria, degree homologation, student visa, and 30-hour work rights."
     },
     "nonLucrativa": {
       "title": "CrossWorld | Non-Lucrative Residency",
@@ -1444,9 +1444,9 @@
       "desc": "Official updates and legal guidance on Spain's extraordinary regularization procedures and residency requirements."
     },
     "schengenVisa": {
-      "title": "CrossWorld | Schengen Visa File Preparation from Egypt",
-      "description": "Complete Schengen visa file preparation from Egypt for any European destination. Flight reservations, hotels, travel insurance, custom cover letter, and document audit.",
-      "desc": "Complete Schengen visa file preparation from Egypt for any European destination. Flight reservations, hotels, travel insurance, custom cover letter, and document audit."
+      "title": "CrossWorld | Schengen Visa File Preparation Egypt",
+      "description": "Complete Schengen visa file preparation from Egypt: flight reservations, hotel bookings, accredited travel insurance, and custom cover letters.",
+      "desc": "Complete Schengen visa file preparation from Egypt: flight reservations, hotel bookings, accredited travel insurance, and custom cover letters."
     },
     "articles": {
       "title": "CrossWorld | Articles & Updates",
@@ -1460,13 +1460,13 @@
     },
     "privacyPolicy": {
       "title": "CrossWorld | Privacy Policy",
-      "description": "CrossWorld official privacy policy and data protection practices in accordance with European GDPR standards.",
-      "desc": "CrossWorld official privacy policy and data protection practices in accordance with European GDPR standards."
+      "description": "Official privacy policy and data protection principles of CrossWorld Spain in full compliance with European Union GDPR regulations and privacy standards.",
+      "desc": "Official privacy policy and data protection principles of CrossWorld Spain in full compliance with European Union GDPR regulations and privacy standards."
     },
     "refundPolicy": {
       "title": "CrossWorld | Refund Policy",
-      "description": "Official refund policy, terms, and conditions for CrossWorld Spain services and consultations.",
-      "desc": "Official refund policy, terms, and conditions for CrossWorld Spain services and consultations."
+      "description": "Official refund policy, service guarantees, and fee cancellation terms for legal immigration and relocation services at CrossWorld Spain consultancy.",
+      "desc": "Official refund policy, service guarantees, and fee cancellation terms for legal immigration and relocation services at CrossWorld Spain consultancy."
     }
   },
   "admin": {
