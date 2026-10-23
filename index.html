@@ -49,10 +49,18 @@
     })();
   </script>
 
+  <script>
+    document.documentElement.classList.add('js');
+  </script>
+
   <style>
     html.dark, html.dark body {
       background-color: #151518 !important;
       color-scheme: dark !important;
+    }
+    /* Hide static pre-rendered fallback content when JavaScript is enabled */
+    html.js #prerender-seo-content {
+      display: none !important;
     }
   </style>
 

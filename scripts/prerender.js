@@ -589,10 +589,10 @@ function renderHtmlFile({
     html = html.replace('</head>', `${schemaScript}</head>`);
   }
 
-  // 7. Inject Body inside <div id="root">
+  // 7. Inject Body inside <div id="root"> wrapped in #prerender-seo-content
   html = html.replace(
     /<div id="root"><\/div>/i,
-    `<div id="root">\n${bodyContentHtml}\n</div>`
+    `<div id="root">\n<div id="prerender-seo-content" class="prerender-seo-fallback">\n${bodyContentHtml}\n</div>\n</div>`
   );
 
   return html;
@@ -712,11 +712,6 @@ export function prerender() {
 
       const writeDir = page.path ? `${lang}/${page.path}` : `${lang}`;
       writeHtml(writeDir, finalHtml);
-
-      // If it's Arabic home, also update dist/index.html
-      if (lang === 'ar' && !page.path) {
-        fs.writeFileSync(path.resolve(DIST_DIR, 'index.html'), finalHtml, 'utf8');
-      }
     }
   }
 
