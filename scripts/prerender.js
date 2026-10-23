@@ -317,15 +317,15 @@ function markdownToSemanticHtml(md) {
 function buildHeaderHtml(lang, currentPath, altUrl) {
   const isAr = lang === 'ar';
   const navLinks = [
-    { href: `/${lang}`, label: isAr ? 'الرئيسية' : 'Home' },
-    { href: `/${lang}/nomadas-digitales`, label: isAr ? 'إقامة الرحل الرقميين' : 'Digital Nomad' },
-    { href: `/${lang}/estudiar-en-espana`, label: isAr ? 'الدراسة في إسبانيا' : 'Study in Spain' },
-    { href: `/${lang}/formacion-profesional`, label: isAr ? 'التكوين المهني FP' : 'Vocational FP' },
-    { href: `/${lang}/non-lucrativa`, label: isAr ? 'الإقامة غير الربحية' : 'Non-Lucrative' },
-    { href: `/${lang}/arraigo-sociolaboral`, label: isAr ? 'إقامة العمل Arraigo' : 'Arraigo Work' },
-    { href: `/${lang}/schengen-visa-egypt`, label: isAr ? 'تأشيرة شنغن' : 'Schengen Visa' },
-    { href: `/${lang}/articles`, label: isAr ? 'المقالات والدلائل' : 'Articles & Guides' },
-    { href: `/${lang}/contact`, label: isAr ? 'تواصل معنا' : 'Contact Us' },
+    { href: `/${lang}/`, label: isAr ? 'الرئيسية' : 'Home' },
+    { href: `/${lang}/nomadas-digitales/`, label: isAr ? 'إقامة الرحل الرقميين' : 'Digital Nomad' },
+    { href: `/${lang}/estudiar-en-espana/`, label: isAr ? 'الدراسة في إسبانيا' : 'Study in Spain' },
+    { href: `/${lang}/formacion-profesional/`, label: isAr ? 'التكوين المهني FP' : 'Vocational FP' },
+    { href: `/${lang}/non-lucrativa/`, label: isAr ? 'الإقامة غير الربحية' : 'Non-Lucrative' },
+    { href: `/${lang}/arraigo-sociolaboral/`, label: isAr ? 'إقامة العمل Arraigo' : 'Arraigo Work' },
+    { href: `/${lang}/schengen-visa-egypt/`, label: isAr ? 'تأشيرة شنغن' : 'Schengen Visa' },
+    { href: `/${lang}/articles/`, label: isAr ? 'المقالات والدلائل' : 'Articles & Guides' },
+    { href: `/${lang}/contact/`, label: isAr ? 'تواصل معنا' : 'Contact Us' },
   ];
 
   const linksHtml = navLinks
@@ -340,7 +340,7 @@ function buildHeaderHtml(lang, currentPath, altUrl) {
   return `
     <header role="banner" class="w-full bg-[#151518] border-b border-slate-800 text-slate-100 sticky top-0 z-50">
       <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
-        <a href="/${lang}" class="flex items-center gap-2 font-bold text-xl text-amber-400">
+        <a href="/${lang}/" class="flex items-center gap-2 font-bold text-xl text-amber-400">
           <img src="/images/Logo%20Vertical%20-%20Final.svg" alt="CrossWorld Logo" width="36" height="36" class="h-9 w-auto" />
           <span>CrossWorld</span>
         </a>
@@ -384,33 +384,33 @@ function buildFooterHtml(lang) {
         <div>
           <h3 class="text-slate-100 font-semibold mb-3 text-sm">${isAr ? 'خدمات الإقامة في إسبانيا' : 'Residency Services'}</h3>
           <ul class="space-y-2 text-xs">
-            <li><a href="/${lang}/nomadas-digitales" class="hover:text-amber-400">${isAr ? 'إقامة الرحل الرقميين 2026' : 'Digital Nomad Visa'}</a></li>
-            <li><a href="/${lang}/estudiar-en-espana" class="hover:text-amber-400">${isAr ? 'الدراسة والقبول الجامعي' : 'Study in Spain'}</a></li>
-            <li><a href="/${lang}/formacion-profesional" class="hover:text-amber-400">${isAr ? 'التكوين المهني في إسبانيا (FP)' : 'Vocational Training (FP)'}</a></li>
-            <li><a href="/${lang}/non-lucrativa" class="hover:text-amber-400">${isAr ? 'الإقامة غير الربحية' : 'Non-Lucrative Visa'}</a></li>
-            <li><a href="/${lang}/arraigo-sociolaboral" class="hover:text-amber-400">${isAr ? 'إقامة العمل (Arraigo Sociolaboral)' : 'Arraigo Sociolaboral'}</a></li>
-            <li><a href="/${lang}/schengen-visa-egypt" class="hover:text-amber-400">${isAr ? 'تأشيرة شنغن من مصر' : 'Schengen Visa Egypt'}</a></li>
+            <li><a href="/${lang}/nomadas-digitales/" class="hover:text-amber-400">${isAr ? 'إقامة الرحل الرقميين 2026' : 'Digital Nomad Visa'}</a></li>
+            <li><a href="/${lang}/estudiar-en-espana/" class="hover:text-amber-400">${isAr ? 'الدراسة والقبول الجامعي' : 'Study in Spain'}</a></li>
+            <li><a href="/${lang}/formacion-profesional/" class="hover:text-amber-400">${isAr ? 'التكوين المهني في إسبانيا (FP)' : 'Vocational Training (FP)'}</a></li>
+            <li><a href="/${lang}/non-lucrativa/" class="hover:text-amber-400">${isAr ? 'الإقامة غير الربحية' : 'Non-Lucrative Visa'}</a></li>
+            <li><a href="/${lang}/arraigo-sociolaboral/" class="hover:text-amber-400">${isAr ? 'إقامة العمل (Arraigo Sociolaboral)' : 'Arraigo Sociolaboral'}</a></li>
+            <li><a href="/${lang}/schengen-visa-egypt/" class="hover:text-amber-400">${isAr ? 'تأشيرة شنغن من مصر' : 'Schengen Visa Egypt'}</a></li>
           </ul>
         </div>
 
         <div>
           <h3 class="text-slate-100 font-semibold mb-3 text-sm">${isAr ? 'المقالات القانونية' : 'Legal Guides'}</h3>
           <ul class="space-y-2 text-xs">
-            <li><a href="/${lang}/articles" class="hover:text-amber-400">${isAr ? 'جميع مقالات ودلائل الهجرة' : 'All Legal Guides'}</a></li>
-            <li><a href="/${lang}/article/digital-nomad-visa-spain-requirements-2026" class="hover:text-amber-400">${isAr ? 'شروط فيزا الرحل الرقميين 2026' : 'Nomad Visa Requirements'}</a></li>
-            <li><a href="/${lang}/article/beckham-law-digital-nomad-spain-taxes-2026" class="hover:text-amber-400">${isAr ? 'قانون بيكهام الضريبي 24%' : 'Beckham Law 24% Taxes'}</a></li>
-            <li><a href="/${lang}/article/study-visa-spain-complete-guide-requirements-2026" class="hover:text-amber-400">${isAr ? 'دليل تأشيرة الدراسة 2026' : 'Study Visa Complete Guide'}</a></li>
-            <li><a href="/${lang}/article/non-lucrative-visa-spain-requirements-iprem-2026" class="hover:text-amber-400">${isAr ? 'شروط الإقامة غير الربحية IPREM' : 'Non-Lucrative Requirements'}</a></li>
+            <li><a href="/${lang}/articles/" class="hover:text-amber-400">${isAr ? 'جميع مقالات ودلائل الهجرة' : 'All Legal Guides'}</a></li>
+            <li><a href="/${lang}/article/digital-nomad-visa-spain-requirements-2026/" class="hover:text-amber-400">${isAr ? 'شروط فيزا الرحل الرقميين 2026' : 'Nomad Visa Requirements'}</a></li>
+            <li><a href="/${lang}/article/beckham-law-digital-nomad-spain-taxes-2026/" class="hover:text-amber-400">${isAr ? 'قانون بيكهام الضريبي 24%' : 'Beckham Law 24% Taxes'}</a></li>
+            <li><a href="/${lang}/article/study-visa-spain-complete-guide-requirements-2026/" class="hover:text-amber-400">${isAr ? 'دليل تأشيرة الدراسة 2026' : 'Study Visa Complete Guide'}</a></li>
+            <li><a href="/${lang}/article/non-lucrative-visa-spain-requirements-iprem-2026/" class="hover:text-amber-400">${isAr ? 'شروط الإقامة غير الربحية IPREM' : 'Non-Lucrative Requirements'}</a></li>
           </ul>
         </div>
 
         <div>
           <h3 class="text-slate-100 font-semibold mb-3 text-sm">${isAr ? 'روابط قانونية وتواصل' : 'Legal & Contact'}</h3>
           <ul class="space-y-2 text-xs">
-            <li><a href="/${lang}/contact" class="hover:text-amber-400">${isAr ? 'حجز استشارة قانونية' : 'Book a Consultation'}</a></li>
-            <li><a href="/${lang}/share-experience" class="hover:text-amber-400">${isAr ? 'تقييمات وآراء العملاء' : 'Customer Reviews'}</a></li>
-            <li><a href="/${lang}/privacy-policy" class="hover:text-amber-400">${isAr ? 'سياسة الخصوصية' : 'Privacy Policy'}</a></li>
-            <li><a href="/${lang}/refund-policy" class="hover:text-amber-400">${isAr ? 'سياسة الاسترداد' : 'Refund Policy'}</a></li>
+            <li><a href="/${lang}/contact/" class="hover:text-amber-400">${isAr ? 'حجز استشارة قانونية' : 'Book a Consultation'}</a></li>
+            <li><a href="/${lang}/share-experience/" class="hover:text-amber-400">${isAr ? 'تقييمات وآراء العملاء' : 'Customer Reviews'}</a></li>
+            <li><a href="/${lang}/privacy-policy/" class="hover:text-amber-400">${isAr ? 'سياسة الخصوصية' : 'Privacy Policy'}</a></li>
+            <li><a href="/${lang}/refund-policy/" class="hover:text-amber-400">${isAr ? 'سياسة الاسترداد' : 'Refund Policy'}</a></li>
           </ul>
         </div>
       </div>
@@ -538,9 +538,9 @@ export function prerender() {
     for (const lang of ['ar', 'en']) {
       const isAr = lang === 'ar';
       const subPath = page.path ? `/${page.path}` : '';
-      const canonicalUrl = `${BASE_URL}/${lang}${subPath}`;
-      const arUrl = `${BASE_URL}/ar${subPath}`;
-      const enUrl = `${BASE_URL}/en${subPath}`;
+      const canonicalUrl = `${BASE_URL}/${lang}${subPath}/`;
+      const arUrl = `${BASE_URL}/ar${subPath}/`;
+      const enUrl = `${BASE_URL}/en${subPath}/`;
       const altUrl = isAr ? enUrl : arUrl;
 
       const locales = isAr ? arLocales : enLocales;
@@ -567,7 +567,7 @@ export function prerender() {
         <main id="main-content" class="min-h-screen bg-[#151518] text-slate-100 py-12 px-4">
           <div class="max-w-4xl mx-auto">
             <nav aria-label="Breadcrumb" class="text-xs text-slate-400 mb-6 flex items-center gap-2">
-              <a href="/${lang}" class="hover:text-amber-400">${isAr ? 'الرئيسية' : 'Home'}</a>
+              <a href="/${lang}/" class="hover:text-amber-400">${isAr ? 'الرئيسية' : 'Home'}</a>
               <span>/</span>
               <span class="text-amber-400">${page.category}</span>
             </nav>
@@ -631,8 +631,8 @@ export function prerender() {
   for (const art of articles) {
     const slugAr = art.slug_ar || art.slug;
     const slugEn = art.slug_en || art.slug;
-    const arUrl = `${BASE_URL}/ar/article/${slugAr}`;
-    const enUrl = `${BASE_URL}/en/article/${slugEn}`;
+    const arUrl = `${BASE_URL}/ar/article/${slugAr}/`;
+    const enUrl = `${BASE_URL}/en/article/${slugEn}/`;
 
     for (const lang of ['ar', 'en']) {
       const isAr = lang === 'ar';
@@ -657,7 +657,7 @@ export function prerender() {
           const relTitle = isAr ? rel.title_ar || rel.title : rel.title_en || rel.title;
           return `
             <li class="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-amber-400 transition-colors">
-              <a href="/${lang}/article/${relSlug}" class="text-sm font-semibold text-slate-200 hover:text-amber-400 block">
+              <a href="/${lang}/article/${relSlug}/" class="text-sm font-semibold text-slate-200 hover:text-amber-400 block">
                 ${relTitle}
               </a>
             </li>
@@ -666,13 +666,13 @@ export function prerender() {
         .join('\n');
 
       const bodyContentHtml = `
-        ${buildHeaderHtml(lang, `/article/${slug}`, altUrl)}
+        ${buildHeaderHtml(lang, `/article/${slug}/`, altUrl)}
         <main id="main-content" class="min-h-screen bg-[#151518] text-slate-100 py-12 px-4">
           <div class="max-w-4xl mx-auto">
             <nav aria-label="Breadcrumb" class="text-xs text-slate-400 mb-6 flex items-center gap-2">
-              <a href="/${lang}" class="hover:text-amber-400">${isAr ? 'الرئيسية' : 'Home'}</a>
+              <a href="/${lang}/" class="hover:text-amber-400">${isAr ? 'الرئيسية' : 'Home'}</a>
               <span>/</span>
-              <a href="/${lang}/articles" class="hover:text-amber-400">${isAr ? 'المقالات' : 'Articles'}</a>
+              <a href="/${lang}/articles/" class="hover:text-amber-400">${isAr ? 'المقالات' : 'Articles'}</a>
               <span>/</span>
               <span class="text-amber-400">${category}</span>
             </nav>

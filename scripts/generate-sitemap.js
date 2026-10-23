@@ -44,8 +44,8 @@ export function generateSitemap() {
   // 1. Static Pages
   for (const page of STATIC_PAGES) {
     const subPath = page.path ? `/${page.path}` : '';
-    const arUrl = `${BASE_URL}/ar${subPath}`;
-    const enUrl = `${BASE_URL}/en${subPath}`;
+    const arUrl = `${BASE_URL}/ar${subPath}/`;
+    const enUrl = `${BASE_URL}/en${subPath}/`;
 
     // Arabic URL
     urlEntries.push(
@@ -76,8 +76,8 @@ export function generateSitemap() {
   for (const art of articles) {
     const slugAr = art.slug_ar || art.slug;
     const slugEn = art.slug_en || art.slug;
-    const arUrl = `${BASE_URL}/ar/article/${slugAr}`;
-    const enUrl = `${BASE_URL}/en/article/${slugEn}`;
+    const arUrl = `${BASE_URL}/ar/article/${slugAr}/`;
+    const enUrl = `${BASE_URL}/en/article/${slugEn}/`;
     const lastmod = art.date || TODAY;
 
     // Arabic article URL
