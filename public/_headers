@@ -24,38 +24,51 @@
 /robots.txt
   Cache-Control: public, max-age=86400, stale-while-revalidate=3600
 
-# 4. AI Agent Discovery & Protocols (CORS enabled for LLMs and bots)
+# 4. AI Agent Discovery & Protocols (CORS enabled for LLMs, noindex for human search engines)
 /llms.txt
   Content-Type: text/plain; charset=utf-8
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Cache-Control: public, max-age=86400, stale-while-revalidate=3600
 
 /llms-full.txt
   Content-Type: text/plain; charset=utf-8
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Cache-Control: public, max-age=86400, stale-while-revalidate=3600
 
 /agents.json
   Content-Type: application/json; charset=utf-8
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Cache-Control: public, max-age=86400, stale-while-revalidate=3600
 
-/.well-known/agents.json
+/ai-catalog.json
   Content-Type: application/json; charset=utf-8
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=86400, stale-while-revalidate=3600
+
+/.well-known/*
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Cache-Control: public, max-age=86400, stale-while-revalidate=3600
 
 /mcp.json
   Content-Type: application/json; charset=utf-8
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Cache-Control: public, max-age=86400, stale-while-revalidate=3600
 
-/.well-known/mcp.json
-  Content-Type: application/json; charset=utf-8
-  Access-Control-Allow-Origin: *
-  Cache-Control: public, max-age=86400, stale-while-revalidate=3600
+# 5. Prevent Search Indexing for Internal Uploads & Utility Pages
+/uploads/*
+  X-Robots-Tag: noindex, nofollow
 
-# 5. Prevent Search & AI Indexing for Legal Policy Pages
+/linktree
+  X-Robots-Tag: noindex, nofollow
+
+# 6. Prevent Search & AI Indexing for Legal Policy Pages
 /ar/privacy-policy
   X-Robots-Tag: noindex, nofollow
 /en/privacy-policy

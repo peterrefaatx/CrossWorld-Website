@@ -22,8 +22,6 @@ const STATIC_PAGES = [
   { path: 'articles', priorityAr: '0.9', priorityEn: '0.85', changefreq: 'daily' },
   { path: 'contact', priorityAr: '0.8', priorityEn: '0.75', changefreq: 'monthly' },
   { path: 'share-experience', priorityAr: '0.7', priorityEn: '0.65', changefreq: 'monthly' },
-  { path: 'privacy-policy', priorityAr: '0.5', priorityEn: '0.5', changefreq: 'monthly' },
-  { path: 'refund-policy', priorityAr: '0.5', priorityEn: '0.5', changefreq: 'monthly' },
 ];
 
 function buildUrlEntry({ loc, arUrl, enUrl, lastmod, changefreq, priority }) {
