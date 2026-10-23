@@ -24,41 +24,41 @@
 /robots.txt
   Cache-Control: public, max-age=86400, stale-while-revalidate=3600
 
-# 4. AI Agent Discovery & Protocols (CORS enabled for LLMs, noindex for human search engines)
+# 4. AI Agent Discovery & Protocols (CORS enabled for LLMs, hidden only from Google & Bing human search)
 /llms.txt
   Content-Type: text/plain; charset=utf-8
   Access-Control-Allow-Origin: *
-  X-Robots-Tag: noindex
+  X-Robots-Tag: googlebot: noindex, bingbot: noindex
   Cache-Control: public, max-age=86400, stale-while-revalidate=3600
 
 /llms-full.txt
   Content-Type: text/plain; charset=utf-8
   Access-Control-Allow-Origin: *
-  X-Robots-Tag: noindex
+  X-Robots-Tag: googlebot: noindex, bingbot: noindex
   Cache-Control: public, max-age=86400, stale-while-revalidate=3600
 
 /agents.json
   Content-Type: application/json; charset=utf-8
   Access-Control-Allow-Origin: *
-  X-Robots-Tag: noindex
+  X-Robots-Tag: googlebot: noindex, bingbot: noindex
   Cache-Control: public, max-age=86400, stale-while-revalidate=3600
 
 /ai-catalog.json
   Content-Type: application/json; charset=utf-8
   Access-Control-Allow-Origin: *
-  X-Robots-Tag: noindex
+  X-Robots-Tag: googlebot: noindex, bingbot: noindex
   Cache-Control: public, max-age=86400, stale-while-revalidate=3600
 
 /.well-known/*
   Content-Type: application/json; charset=utf-8
   Access-Control-Allow-Origin: *
-  X-Robots-Tag: noindex
+  X-Robots-Tag: googlebot: noindex, bingbot: noindex
   Cache-Control: public, max-age=86400, stale-while-revalidate=3600
 
 /mcp.json
   Content-Type: application/json; charset=utf-8
   Access-Control-Allow-Origin: *
-  X-Robots-Tag: noindex
+  X-Robots-Tag: googlebot: noindex, bingbot: noindex
   Cache-Control: public, max-age=86400, stale-while-revalidate=3600
 
 # 5. Prevent Search Indexing for Internal Uploads & Utility Pages
