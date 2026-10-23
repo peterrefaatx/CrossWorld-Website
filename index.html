@@ -295,44 +295,11 @@
     }
   </script>
 
-  <!-- Alternate Languages (hreflang cluster) -->
+  <!-- Canonical & Alternate Languages (hreflang cluster) -->
+  <link rel="canonical" href="https://www.crossworldspain.com/ar" />
   <link rel="alternate" hreflang="ar" href="https://www.crossworldspain.com/ar" />
   <link rel="alternate" hreflang="en" href="https://www.crossworldspain.com/en" />
   <link rel="alternate" hreflang="x-default" href="https://www.crossworldspain.com/ar" />
-
-  <script>
-    (function() {
-      try {
-        var origin = 'https://www.crossworldspain.com';
-        var pathname = window.location.pathname;
-        var cleanPath = pathname.replace(/\/+$/, '') || '/';
-        // When visiting root '/', default language route is /ar
-        var activePath = (cleanPath === '/') ? '/ar' : cleanPath;
-        var subPath = activePath.replace(/^\/(?:ar|en)(?=\/|$)/, '') || '';
-
-        var canonicalTag = document.querySelector('link[rel="canonical"]');
-        if (!canonicalTag) {
-          canonicalTag = document.createElement('link');
-          canonicalTag.setAttribute('rel', 'canonical');
-          document.head.appendChild(canonicalTag);
-        }
-        canonicalTag.href = origin + activePath;
-
-        var arTag = document.querySelector('link[rel="alternate"][hreflang="ar"]');
-        if (arTag) arTag.href = origin + '/ar' + subPath;
-
-        var enTag = document.querySelector('link[rel="alternate"][hreflang="en"]');
-        if (enTag) enTag.href = origin + '/en' + subPath;
-
-        var defTag = document.querySelector('link[rel="alternate"][hreflang="x-default"]');
-        if (defTag) defTag.href = origin + '/ar' + subPath;
-
-        if (cleanPath === '/en') {
-          document.title = 'CrossWorld | Home';
-        }
-      } catch (e) {}
-    })();
-  </script>
 
   <!-- Cache Control -->
   <meta http-equiv="Cache-Control" content="public, max-age=3600" />

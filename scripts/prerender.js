@@ -1,0 +1,765 @@
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import { articles } from '../src/data/articles.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const BASE_URL = 'https://www.crossworldspain.com';
+const DIST_DIR = path.resolve(__dirname, '../dist');
+const TEMPLATE_PATH = path.resolve(DIST_DIR, 'index.html');
+
+const arLocales = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../src/i18n/locales/ar.json'), 'utf8'));
+const enLocales = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../src/i18n/locales/en.json'), 'utf8'));
+
+// Static pages configuration with rich SEO data and semantic body text
+const STATIC_SERVICES = [
+  {
+    path: '',
+    seoKey: 'home',
+    h1Ar: 'خدمات قانونية متخصصة في الهجرة والإقامة في إسبانيا',
+    h1En: 'Specialized Legal & Relocation Services in Spain',
+    category: 'Home',
+    leadAr: 'شركة CrossWorld متخصصة في تقديم الاستشارات والخدمات القانونية الشاملة للهجرة والاستقرار القانوني في إسبانيا. فريقنا القانوني المعتمد في مدريد يساعد الأفراد، المستقلين، الطلاب، والعائلات في استخراج وتجديد مختلف أنواع تصاريح الإقامة والتأشيرات الأوروبية.',
+    leadEn: 'CrossWorld is a leading legal and relocation consultancy in Madrid, Spain. Our certified immigration experts provide end-to-end guidance for digital nomads, international students, investors, and families seeking legal residency in Spain.',
+    sectionsAr: [
+      {
+        title: 'مسارات الإقامة القانونية المتاحة في إسبانيا 2026',
+        content: `توفر إسبانيا العديد من المسارات القانونية الميسرة للحصول على الإقامة، ومن أبرزها:
+• إقامة الرحل الرقميين (Digital Nomad Visa): للموظفين عن بعد والمستقلين، تمنح إقامة 3 سنوات مع الاستفادة من قانون بيكهام الضريبي بنسبة 24% فقط.
+• تأشيرة وتصريح إقامة الدراسة (Estudios en España): للطلاب الدوليين مع إمكانية العمل القانوني حتى 30 ساعة أسبوعياً.
+• دراسة التكوين المهني (Formación Profesional): مسار مهني معتمد يفتح أبواب الإقامة والعمل في سوق العمل الإسباني.
+• الإقامة غير الربحية (Residencia No Lucrativa): للمتقاعدين وأصحاب الملاءة المالية المستقلة والدخل السلبي.
+• تسوية الأوضاع (Arraigo Sociolaboral & Socioformativo): تسوية أوضاع المقيمين في إسبانيا بشكل قانوني ورسمي.
+• تأشيرة شنغن السياحية من مصر (Schengen Visa): تجهيز احترافي للملف وحجوزات الطيران والفنادق والتأمين لتفادي الرفض.`
+      },
+      {
+        title: 'لماذا تختار CrossWorld لمتابعة ملفك القانوني؟',
+        content: `• إشراف قانوني مباشر: متابعة دقيقة من محامين ومستشارين خبراء في قانون الهجرة الإسباني (Ley de Extranjería).
+• نسب قبول قياسية: خبرة عملية في التعامل مع منصة مكاتب الهجرة (UGE & Mercurio).
+• دعم شامل بلغتك: خدمة استشارات قانونية باللغات العربية والإنجليزية والإسبانية.
+• سرعة الإنجاز والشفافية الكاملة: خطة عمل واضحة وتحديثات مستمرة حول تقدم ملفك.`
+      }
+    ]
+  },
+  {
+    path: 'nomadas-digitales',
+    seoKey: 'digitalNomad',
+    h1Ar: 'إقامة وتأشيرة الرحل الرقميين في إسبانيا 2026 (Digital Nomad Visa)',
+    h1En: 'Spain Digital Nomad Visa & Residency 2026',
+    category: 'Digital Nomad',
+    leadAr: 'الدليل القانوني الشامل لفيزا وإقامة الرحل الرقميين في إسبانيا للمستقلين (Autónomos) والموظفين عن بعد. إقامة رسمية لمدة 3 سنوات قابلة للتجديد حتى 5 سنوات ثم الإقامة الدائمة والجنسية الإسبانية.',
+    leadEn: 'Complete legal guide to Spain’s Digital Nomad Visa and Residency under the Startup Act. Live and work remotely from Spain for up to 3 years with the 24% flat Beckham Law tax rate.',
+    sectionsAr: [
+      {
+        title: 'شروط الدخل المالي وعقود العمل المطلوبة لعام 2026',
+        content: `وفقاً للتحديثات الرسمية المنظمة لقانون الشركات الناشئة (Ley de Startups):
+• الحد الأدنى للدخل الشهري: يجب إثبات دخل شهري لا يقل عن 2,849 يورو (ما يعادل 200% من الحد الأدنى للأجور SMI في إسبانيا لعام 2026).
+• للموظف عن بعد: عقد عمل سارٍ مع شركة خارج إسبانيا وموافقة رسمية صريحة على أداء العمل عن بعد من إسبانيا.
+• للمستقل (Autónomo): عقود تعاقدية مع عملاء خارج إسبانيا تثبت استمرار التعامل التجاري لأكثر من 3 أشهر سابقة.
+• المؤهل العلمي أو الخبرة: شهادة جامعية أو خبرة مهنية موثقة لا تقل عن 3 سنوات في مجال عملك.`
+      },
+      {
+        title: 'مزايا قانون بيكهام الضريبي (Beckham Law)',
+        content: `يحق للحاصلين على إقامة الرحل الرقميين التقدم بطلب للاستفادة من النظام الضريبي الخاص (قانون بيكهام):
+• دفع ضريبة دخل ثابتة بنسبة 24% فقط على الدخل المحقق داخل إسبانيا بدلاً من الشرائح التصاعدية التي قد تصل إلى 47%.
+• إعفاء الدخل المحقق من أصول وعقارات واستثمارات خارج إسبانيا من الضرائب الإسبانية.
+• إمكانية شمل الزوج/الزوجة والأبناء في نفس ملف الإقامة.`
+      }
+    ]
+  },
+  {
+    path: 'estudiar-en-espana',
+    seoKey: 'studySpain',
+    h1Ar: 'الدراسة في إسبانيا والقبول الجامعي وتأشيرة الطالب',
+    h1En: 'Study in Spain: University Admissions & Student Residency',
+    category: 'Education',
+    leadAr: 'خدمات التقديم والقبول الجامعي في الجامعات الإسبانية الحكومية والخاصة للبكالوريوس والماجستير، معادلة الشهادات الثانوية، وتصريح إقامة الدراسة مع حق العمل القانوني حتى 30 ساعة أسبوعياً.',
+    leadEn: 'Comprehensive guidance for international students studying in Spain: university admissions, degree homologation, student visa application, and 30-hour weekly work authorization.',
+    sectionsAr: [
+      {
+        title: 'متطلبات فيزا وتصريح إقامة الدراسة في إسبانيا',
+        content: `• خطاب قبول رسمي غير مشروط من مؤسسة تعليمية أو جامعة إسبانية معتمدة.
+• إثبات الملاءة المالية: كشف حساب بنكي يغطي نفقات المعيشة (100% من مؤشر IPREM شهرياً).
+• تأمين صحي خاص شامل بدون دفع مشترك (Sin Copago) من شركة تأمين مرخصة في إسبانيا.
+• شهادة خلو من السوابق الجنائية وشهادة طبية رسمية.`
+      },
+      {
+        title: 'حق العمل وتعديل الإقامة بعد التخرج',
+        content: `• يمنح القانون الإسباني الطلاب الأجانب تصريح عمل قانوني تلقائي حتى 30 ساعة أسبوعياً.
+• بعد إتمام الدراسة بنجاح، يمكن للطلاب تعديل إقامة الطالب مباشرة إلى إقامة عمل لحساب الغير أو لحسابهم الخاص.`
+      }
+    ]
+  },
+  {
+    path: 'formacion-profesional',
+    seoKey: 'formacionProfesional',
+    h1Ar: 'دراسة التكوين المهني في إسبانيا (Formación Profesional - FP)',
+    h1En: 'Vocational Training in Spain (Formación Profesional - FP)',
+    category: 'Vocational Training',
+    leadAr: 'برامج التكوين المهني المعتمدة في إسبانيا (FP) بدرجتيها المتوسطة والعليا. تدريب تطبيقي يؤهلك لسوق العمل الإسباني والحصول على إقامة عمل قانونية.',
+    leadEn: 'Certified Vocational Training (FP) programs in Spain: public and private institutes, degree validation, student visa, and pathways to residency and employment.',
+    sectionsAr: [
+      {
+        title: 'مميزات دراسة التكوين المهني FP في إسبانيا',
+        content: `• برامج دراسية تطبيقية مدتها سنتان تركز على التخصصات الأكثر طلباً في سوق العمل الإسباني.
+• تدريب عملي إلزامي مدفوع أو مؤهل للتوظيف في كبرى الشركات الإسبانية (FCT / FP Dual).
+• رسوم دراسية منخفضة مقارنة بالجامعات، مع إمكانية تحويل الإقامة إلى إقامة عمل فور التخرج.`
+      }
+    ]
+  },
+  {
+    path: 'non-lucrativa',
+    seoKey: 'nonLucrativa',
+    h1Ar: 'تأشيرة الإقامة غير الربحية في إسبانيا (Non-Lucrative Residence)',
+    h1En: 'Spain Non-Lucrative Residency Visa (Residencia No Lucrativa)',
+    category: 'Non-Lucrative',
+    leadAr: 'دليل الإقامة غير الربحية في إسبانيا (Residencia No Lucrativa) لأصحاب الدخل السلبي، المستثمرين، والمتقاعدين الراغبين في العيش في إسبانيا دون ممارسة نشاط تجاري محلي.',
+    leadEn: 'Complete legal guide to Spain’s Non-Lucrative Residency permit for financially independent individuals and retirees seeking to reside in Spain.',
+    sectionsAr: [
+      {
+        title: 'الشروط المالية المطلوبة للإقامة غير الربحية',
+        content: `• إثبات ملاءة مالية سنوية تعادل 400% من مؤشر IPREM للمتقدم الرئيسي (حوالي 28,800 يورو سنوياً).
+• إضافة 100% من مؤشر IPREM لكل فرد من أفراد الأسرة المرافقين.
+• إثبات مصادر دخل دورية سلبية (أرباح شركات، عوائد عقارات، معاشات تقاعدية، أو فوائد استثمارية).
+• بوليصة تأمين صحي إسباني شامل بدون دفع مشترك وعقد إيجار أو ملكية سكن في إسبانيا.`
+      }
+    ]
+  },
+  {
+    path: 'arraigo-sociolaboral',
+    seoKey: 'arraigoSociolaboral',
+    h1Ar: 'تسوية الأوضاع عبر إقامة العمل في إسبانيا (Arraigo Sociolaboral)',
+    h1En: 'Arraigo Sociolaboral: Legal Residency & Work Permit in Spain',
+    category: 'Arraigo',
+    leadAr: 'شروط وإجراءات تسوية الوضع القانوني في إسبانيا عبر الإقامة الاجتماعية العمالية (Arraigo Sociolaboral). تحويل إقامتك غير النظامية إلى إقامة رسمية وعقد عمل سليم.',
+    leadEn: 'Requirements and legal procedure for regularizing your residency in Spain through Arraigo Sociolaboral. Obtain legal residency and work authorization.',
+    sectionsAr: [
+      {
+        title: 'الشروط الأساسية لتقديم ملف Arraigo Sociolaboral',
+        content: `• إثبات الإقامة المستمرة في إسبانيا لمدة لا تقل عن سنتين (عبر شهادة السكن Padrón والوثائق الرسمية).
+• توفير عقد عمل قانوني لمدة لا تقل عن سنة واحدة ومطابق للحد الأدنى للأجور SMI.
+• عدم وجود سوابق جنائية في إسبانيا أو في بلد المنشأ خلال السنوات الخمس الأخيرة.
+• تقديم تقرير الاندماج الاجتماعي (Informe de Inserción Social) أو إثبات علاقات أسرية وثيقة.`
+      }
+    ]
+  },
+  {
+    path: 'arraigo-socioformativo',
+    seoKey: 'arraigoSocioformativo',
+    h1Ar: 'الإقامة عبر التدريب والتأهيل المهني في إسبانيا (Arraigo Socioformativo)',
+    h1En: 'Arraigo Socioformativo: Residency through Training in Spain',
+    category: 'Arraigo',
+    leadAr: 'الحصول على تصريح إقامة قانونية في إسبانيا عبر التسجيل في دورات تدريب مهني معتمدة، مع إمكانية تحويلها إلى تصريح إقامة وعمل رسمي بعد إتمام التدريب.',
+    leadEn: 'Legal guide to obtaining residency in Spain through certified vocational training programs under Arraigo Socioformativo.',
+    sectionsAr: [
+      {
+        title: 'خطوات ومسار إقامة Arraigo Socioformativo',
+        content: `• إثبات الإقامة الفعلية في إسبانيا لمدة سنتين على الأقل.
+• الالتزام بالتسجيل في دورة تدريب مهني معتمدة من وزارة العمل أو مكاتب التشغيل (SEPE).
+• الحصول على إقامة لمدة سنة قابلة للتمديد أثناء فترة الدراسة، والتحويل إلى إقامة عمل فور تلقي عرض عمل بعد التخرج.`
+      }
+    ]
+  },
+  {
+    path: 'arraigo-segunda-oportunidad',
+    seoKey: 'arraigoSegunda',
+    h1Ar: 'استعادة تصريح الإقامة في إسبانيا (Arraigo Segunda Oportunidad)',
+    h1En: 'Arraigo Segunda Oportunidad: Recover Your Spanish Residence Permit',
+    category: 'Arraigo',
+    leadAr: 'المسار القانوني لاستعادة وتجديد تصريح الإقامة لمن فقدوا إقامتهم السابقة في إسبانيا بسبب انقطاع العمل أو عدم استيفاء شروط التجديد في الموعد المحدد.',
+    leadEn: 'Legal guide to recovering your lost Spanish residence permit through Arraigo Segunda Oportunidad for former legal residents.',
+    sectionsAr: [
+      {
+        title: 'شروط استعادة الإقامة السابقة',
+        content: `• أن يكون المتقدم قد حصل سابقاً على تصريح إقامة قانوني في إسبانيا ولم يتمكن من تجديده.
+• إثبات الإقامة المستمرة في إسبانيا لمدة سنتين سابقتين على الأقل.
+• خلو السجل الجنائي من أي إدانات في إسبانيا.`
+      }
+    ]
+  },
+  {
+    path: 'schengen-visa-egypt',
+    seoKey: 'schengenVisa',
+    h1Ar: 'تجهيز ملف تأشيرة شنغن من مصر باحترافية وتفادي أسباب الرفض',
+    h1En: 'Schengen Visa File Preparation from Egypt & Rejection Prevention',
+    category: 'Schengen',
+    leadAr: 'خدمة شاملة لتجهيز ومراجعة ملفات تأشيرة شنغن من مصر لكافة دول الاتحاد الأوروبي. حجز طيران وفنادق مؤكدة، تأمين سفر دولي معتمد، وصياغة خطابات التغطية الاحترافية.',
+    leadEn: 'Complete Schengen visa application preparation from Egypt. Flight reservations, hotel bookings, international travel insurance, and expert review to prevent visa refusals.',
+    sectionsAr: [
+      {
+        title: 'عناصر النجاح وتفادي البندين 10 و 13 لرفض تأشيرة شنغن',
+        content: `• تدقيق حركة كشف الحساب البنكي للأشهر الستة الأخيرة لتجنب الإيداعات المفاجئة غير المبررة.
+• صياغة خطاب تغطية (Cover Letter) مخصص يشرح خطة الرحلة والروابط الوثيقة بمصر لإثبات نية العودة.
+• تأمين حجوزات طيران وإقامة فندقية مؤكدة وقابلة للتحقق من قنصليات الاتحاد الأوروبي في القاهرة والإسكندرية.`
+      }
+    ]
+  },
+  {
+    path: 'articles',
+    seoKey: 'articles',
+    h1Ar: 'دليل ومقالات الهجرة والإقامة في إسبانيا',
+    h1En: 'Spain Immigration & Legal Residency Articles & Guides',
+    category: 'Articles',
+    leadAr: 'مكتبة قانونية ومعرفية شاملة تضم أحدث مقالات وتوجيهات خبراء CrossWorld حول قوانين الإقامة في إسبانيا، إجراءات التقديم، الضرائب، والدراسة الجامعية.',
+    leadEn: 'Complete legal guides, practical tutorials, and regulatory updates for moving, studying, and establishing residency in Spain.',
+    sectionsAr: [
+      {
+        title: 'أقسام ودلائل المقالات المتاحة',
+        content: `• إقامة الرحل الرقميين والعمل عن بعد وقانون بيكهام الضريبي.
+• الدراسة في الجامعات الإسبانية ومعادلة الشهادات وبرامج التكوين المهني FP.
+• الإقامة غير الربحية وحساب مؤشر IPREM للملاءة المالية.
+• قوانين تسوية الأوضاع (Arraigo) وتحديثات مكاتب الهجرة في مدريد وبرشلونة.`
+      }
+    ]
+  },
+  {
+    path: 'contact',
+    seoKey: 'contact',
+    h1Ar: 'تواصل مع مستشاري CrossWorld في مدريد',
+    h1En: 'Contact CrossWorld Legal Consultants in Madrid',
+    category: 'Contact',
+    leadAr: 'يسعدنا استقبال استفساراتكم وحجز استشارتكم القانونية المباشرة مع مستشارينا في مدريد لمناقشة ملف هجرتكم وإقامتكم في إسبانيا.',
+    leadEn: 'Get in touch with CrossWorld’s legal and relocation advisors in Madrid to discuss your residency application or consultation needs.',
+    sectionsAr: [
+      {
+        title: 'بيانات التواصل الرسمية',
+        content: `• العنوان: Av. de los Pirineos, 9, 28703 San Sebastián de los Reyes, Madrid, Spain
+• الهاتف والواتساب: +34 624 78 35 98
+• البريد الإلكتروني: info@crossworldspain.com
+• ساعات العمل: من الإثنين إلى الجمعة من الساعة 9:00 صباحاً حتى 6:00 مساءً (توقيت مدريد).`
+      }
+    ]
+  },
+  {
+    path: 'share-experience',
+    seoKey: 'shareExperience',
+    h1Ar: 'شارك تجربتك مع خدمات CrossWorld',
+    h1En: 'Share Your Experience with CrossWorld',
+    category: 'Testimonials',
+    leadAr: 'نعتز بثقة عملائنا ويسعدنا دائماً الاستماع إلى تجاربكم وملاحظاتكم لمواصلة تقديم أفضل مستوى من الخدمات القانونية للهجرة في إسبانيا.',
+    leadEn: 'We value your trust. Share your experience with CrossWorld relocation and legal residency services in Spain.',
+    sectionsAr: [
+      {
+        title: 'قصص نجاح عملائنا',
+        content: `ساعدنا مئات المهنيين والعائلات والطلاب على الانتقال القانوني والاستقرار السلس في مختلف المدن الإسبانية.`
+      }
+    ]
+  },
+  {
+    path: 'privacy-policy',
+    seoKey: 'privacyPolicy',
+    h1Ar: 'سياسة الخصوصية وحماية البيانات الشخصية',
+    h1En: 'Privacy Policy & Personal Data Protection',
+    category: 'Legal',
+    leadAr: 'تلتزم CrossWorld بأعلى معايير حماية البيانات الشخصية والسرية وفق اللائحة العامة لحماية البيانات في الاتحاد الأوروبي (GDPR).',
+    leadEn: 'CrossWorld is committed to protecting your personal data in full compliance with European GDPR regulations.',
+    sectionsAr: [
+      {
+        title: 'معالجة البيانات والسرية',
+        content: `يتم استخدام البيانات المدخلة حصرياً لغايات دراسة ومعالجة طلبات الاستشارة وخدمات الهجرة، ولا يتم مشاركتها إطلاقاً مع أي أطراف ثالثة خارج الإطار القانوني لطلبك.`
+      }
+    ]
+  },
+  {
+    path: 'refund-policy',
+    seoKey: 'refundPolicy',
+    h1Ar: 'سياسة وشروط استرداد الرسوم',
+    h1En: 'Refund Policy & Terms',
+    category: 'Legal',
+    leadAr: 'شروط وضوابط استرداد الرسوم لخدمات واستشارات شركة CrossWorld لضمان حقوق عملائنا والشفافية التامة.',
+    leadEn: 'Terms and conditions governing fee refunds and service commitments at CrossWorld Spain.',
+    sectionsAr: [
+      {
+        title: 'سياسة الاسترداد والضمان',
+        content: `توضح هذه السياسة حقوق والتزامات الطرفين في حال طلب إلغاء الاستشارة أو مراجعة شروط الخدمة وفق العقود المبرمة مع العميل.`
+      }
+    ]
+  }
+];
+
+function markdownToSemanticHtml(md) {
+  if (!md) return '';
+  return md
+    .split(/\n\s*\n/)
+    .map((block) => {
+      block = block.trim();
+      if (!block) return '';
+      if (block === '---') return '<hr class="my-6 border-slate-700" />';
+      if (block.startsWith('### ')) {
+        return `<h3 class="text-xl font-bold text-slate-100 mt-6 mb-3">${block.replace('### ', '').trim()}</h3>`;
+      }
+      if (block.startsWith('## ')) {
+        return `<h2 class="text-2xl font-bold text-slate-100 mt-8 mb-4 border-b border-slate-700 pb-2">${block.replace('## ', '').trim()}</h2>`;
+      }
+      if (block.startsWith('# ')) {
+        return `<h2 class="text-2xl font-bold text-slate-100 mt-8 mb-4">${block.replace('# ', '').trim()}</h2>`;
+      }
+      // Bullet list
+      const lines = block.split('\n').map((l) => l.trim()).filter(Boolean);
+      if (lines.every((l) => l.startsWith('•') || l.startsWith('-') || l.startsWith('*'))) {
+        const items = lines
+          .map((l) => `<li class="mb-2 leading-relaxed text-slate-300">${l.replace(/^[•\-\*]\s*/, '').trim()}</li>`)
+          .join('');
+        return `<ul class="list-disc list-inside my-4 space-y-1">${items}</ul>`;
+      }
+      // Formatted paragraph
+      let html = block
+        .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-slate-100">$1</strong>')
+        .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" class="text-amber-400 underline hover:text-amber-300">$1</a>')
+        .replace(/\n/g, '<br />');
+      return `<p class="my-4 text-base leading-relaxed text-slate-300">${html}</p>`;
+    })
+    .join('\n');
+}
+
+function buildHeaderHtml(lang, currentPath, altUrl) {
+  const isAr = lang === 'ar';
+  const navLinks = [
+    { href: `/${lang}`, label: isAr ? 'الرئيسية' : 'Home' },
+    { href: `/${lang}/nomadas-digitales`, label: isAr ? 'إقامة الرحل الرقميين' : 'Digital Nomad' },
+    { href: `/${lang}/estudiar-en-espana`, label: isAr ? 'الدراسة في إسبانيا' : 'Study in Spain' },
+    { href: `/${lang}/formacion-profesional`, label: isAr ? 'التكوين المهني FP' : 'Vocational FP' },
+    { href: `/${lang}/non-lucrativa`, label: isAr ? 'الإقامة غير الربحية' : 'Non-Lucrative' },
+    { href: `/${lang}/arraigo-sociolaboral`, label: isAr ? 'إقامة العمل Arraigo' : 'Arraigo Work' },
+    { href: `/${lang}/schengen-visa-egypt`, label: isAr ? 'تأشيرة شنغن' : 'Schengen Visa' },
+    { href: `/${lang}/articles`, label: isAr ? 'المقالات والدلائل' : 'Articles & Guides' },
+    { href: `/${lang}/contact`, label: isAr ? 'تواصل معنا' : 'Contact Us' },
+  ];
+
+  const linksHtml = navLinks
+    .map(
+      (l) =>
+        `<a href="${l.href}" class="text-sm font-medium text-slate-300 hover:text-amber-400 transition-colors">${l.label}</a>`
+    )
+    .join('\n');
+
+  const switchLangLabel = isAr ? 'English' : 'العربية';
+
+  return `
+    <header role="banner" class="w-full bg-[#151518] border-b border-slate-800 text-slate-100 sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+        <a href="/${lang}" class="flex items-center gap-2 font-bold text-xl text-amber-400">
+          <img src="/images/Logo%20Vertical%20-%20Final.svg" alt="CrossWorld Logo" width="36" height="36" class="h-9 w-auto" />
+          <span>CrossWorld</span>
+        </a>
+        <nav aria-label="Main Navigation" class="hidden md:flex items-center gap-5 flex-wrap">
+          ${linksHtml}
+        </nav>
+        <div class="flex items-center gap-3">
+          <a href="${altUrl}" class="text-xs font-semibold px-3 py-1.5 rounded-full border border-slate-700 bg-slate-800 text-slate-200 hover:border-amber-400 hover:text-amber-400 transition-colors">
+            ${switchLangLabel}
+          </a>
+          <a href="https://wa.me/34624783598" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center text-xs font-bold px-4 py-2 rounded-lg bg-amber-500 text-slate-950 hover:bg-amber-400 transition-colors">
+            ${isAr ? 'واتساب مباشر' : 'WhatsApp'}
+          </a>
+        </div>
+      </div>
+    </header>
+  `;
+}
+
+function buildFooterHtml(lang) {
+  const isAr = lang === 'ar';
+  return `
+    <footer role="contentinfo" class="w-full bg-[#0d0d10] border-t border-slate-800 text-slate-400 py-12 px-4 mt-16">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <div class="flex items-center gap-2 text-slate-100 font-bold text-lg mb-3">
+            <img src="/images/Logo%20Vertical%20-%20Final.svg" alt="CrossWorld Logo" width="28" height="28" class="h-7 w-auto" />
+            <span>CrossWorld Spain</span>
+          </div>
+          <p class="text-sm leading-relaxed text-slate-400 mb-4">
+            ${
+              isAr
+                ? 'خدمات قانونية معتمدة للهجرة والإقامة في إسبانيا. نساعدك في تحقيق انتقال سلس وقانوني للعيش والعمل والدراسة.'
+                : 'Certified legal and relocation advisory for living, working, and studying in Spain.'
+            }
+          </p>
+          <p class="text-xs text-slate-500">Av. de los Pirineos, 9, 28703 Madrid, Spain</p>
+          <p class="text-xs text-slate-500 mt-1">Tel: +34 624 78 35 98 | info@crossworldspain.com</p>
+        </div>
+
+        <div>
+          <h3 class="text-slate-100 font-semibold mb-3 text-sm">${isAr ? 'خدمات الإقامة في إسبانيا' : 'Residency Services'}</h3>
+          <ul class="space-y-2 text-xs">
+            <li><a href="/${lang}/nomadas-digitales" class="hover:text-amber-400">${isAr ? 'إقامة الرحل الرقميين 2026' : 'Digital Nomad Visa'}</a></li>
+            <li><a href="/${lang}/estudiar-en-espana" class="hover:text-amber-400">${isAr ? 'الدراسة والقبول الجامعي' : 'Study in Spain'}</a></li>
+            <li><a href="/${lang}/formacion-profesional" class="hover:text-amber-400">${isAr ? 'التكوين المهني في إسبانيا (FP)' : 'Vocational Training (FP)'}</a></li>
+            <li><a href="/${lang}/non-lucrativa" class="hover:text-amber-400">${isAr ? 'الإقامة غير الربحية' : 'Non-Lucrative Visa'}</a></li>
+            <li><a href="/${lang}/arraigo-sociolaboral" class="hover:text-amber-400">${isAr ? 'إقامة العمل (Arraigo Sociolaboral)' : 'Arraigo Sociolaboral'}</a></li>
+            <li><a href="/${lang}/schengen-visa-egypt" class="hover:text-amber-400">${isAr ? 'تأشيرة شنغن من مصر' : 'Schengen Visa Egypt'}</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-slate-100 font-semibold mb-3 text-sm">${isAr ? 'المقالات القانونية' : 'Legal Guides'}</h3>
+          <ul class="space-y-2 text-xs">
+            <li><a href="/${lang}/articles" class="hover:text-amber-400">${isAr ? 'جميع مقالات ودلائل الهجرة' : 'All Legal Guides'}</a></li>
+            <li><a href="/${lang}/article/digital-nomad-visa-spain-requirements-2026" class="hover:text-amber-400">${isAr ? 'شروط فيزا الرحل الرقميين 2026' : 'Nomad Visa Requirements'}</a></li>
+            <li><a href="/${lang}/article/beckham-law-digital-nomad-spain-taxes-2026" class="hover:text-amber-400">${isAr ? 'قانون بيكهام الضريبي 24%' : 'Beckham Law 24% Taxes'}</a></li>
+            <li><a href="/${lang}/article/study-visa-spain-complete-guide-requirements-2026" class="hover:text-amber-400">${isAr ? 'دليل تأشيرة الدراسة 2026' : 'Study Visa Complete Guide'}</a></li>
+            <li><a href="/${lang}/article/non-lucrative-visa-spain-requirements-iprem-2026" class="hover:text-amber-400">${isAr ? 'شروط الإقامة غير الربحية IPREM' : 'Non-Lucrative Requirements'}</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-slate-100 font-semibold mb-3 text-sm">${isAr ? 'روابط قانونية وتواصل' : 'Legal & Contact'}</h3>
+          <ul class="space-y-2 text-xs">
+            <li><a href="/${lang}/contact" class="hover:text-amber-400">${isAr ? 'حجز استشارة قانونية' : 'Book a Consultation'}</a></li>
+            <li><a href="/${lang}/share-experience" class="hover:text-amber-400">${isAr ? 'تقييمات وآراء العملاء' : 'Customer Reviews'}</a></li>
+            <li><a href="/${lang}/privacy-policy" class="hover:text-amber-400">${isAr ? 'سياسة الخصوصية' : 'Privacy Policy'}</a></li>
+            <li><a href="/${lang}/refund-policy" class="hover:text-amber-400">${isAr ? 'سياسة الاسترداد' : 'Refund Policy'}</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="max-w-7xl mx-auto border-t border-slate-800 mt-8 pt-6 text-center text-xs text-slate-500">
+        © ${new Date().getFullYear()} CrossWorld Spain. All rights reserved.
+      </div>
+    </footer>
+  `;
+}
+
+function renderHtmlFile({
+  template,
+  lang,
+  title,
+  description,
+  canonicalUrl,
+  arUrl,
+  enUrl,
+  ogType = 'website',
+  bodyContentHtml,
+  schemaJson,
+}) {
+  const isAr = lang === 'ar';
+  const dir = isAr ? 'rtl' : 'ltr';
+
+  let html = template;
+
+  // 1. html lang & dir
+  html = html.replace(/<html[^>]*>/i, `<html lang="${lang}" dir="${dir}">`);
+
+  // 2. title
+  html = html.replace(/<title>.*?<\/title>/i, `<title>${title}</title>`);
+  html = html.replace(/<meta\s+name="title"\s+content=".*?"\s*\/?>/i, `<meta name="title" content="${title}" />`);
+
+  // 3. description
+  html = html.replace(
+    /<meta\s+name="description"[\s\S]*?content=".*?"\s*\/?>/i,
+    `<meta name="description" content="${description}" />`
+  );
+
+  // 4. OpenGraph & Twitter
+  html = html.replace(/<meta\s+property="og:title"\s+content=".*?"\s*\/?>/i, `<meta property="og:title" content="${title}" />`);
+  html = html.replace(
+    /<meta\s+property="og:description"[\s\S]*?content=".*?"\s*\/?>/i,
+    `<meta property="og:description" content="${description}" />`
+  );
+  html = html.replace(/<meta\s+property="og:url"\s+content=".*?"\s*\/?>/i, `<meta property="og:url" content="${canonicalUrl}" />`);
+  html = html.replace(/<meta\s+property="og:type"\s+content=".*?"\s*\/?>/i, `<meta property="og:type" content="${ogType}" />`);
+  html = html.replace(
+    /<meta\s+property="og:locale"\s+content=".*?"\s*\/?>/i,
+    `<meta property="og:locale" content="${isAr ? 'ar_AR' : 'en_US'}" />`
+  );
+
+  html = html.replace(/<meta\s+name="twitter:title"\s+content=".*?"\s*\/?>/i, `<meta name="twitter:title" content="${title}" />`);
+  html = html.replace(
+    /<meta\s+name="twitter:description"[\s\S]*?content=".*?"\s*\/?>/i,
+    `<meta name="twitter:description" content="${description}" />`
+  );
+  html = html.replace(/<meta\s+name="twitter:url"\s+content=".*?"\s*\/?>/i, `<meta name="twitter:url" content="${canonicalUrl}" />`);
+
+  // 5. Canonical and Hreflangs
+  const seoTagsBlock = `  <link rel="canonical" href="${canonicalUrl}" />
+  <link rel="alternate" hreflang="ar" href="${arUrl}" />
+  <link rel="alternate" hreflang="en" href="${enUrl}" />
+  <link rel="alternate" hreflang="x-default" href="${arUrl}" />`;
+
+  // Replace existing canonical and alternates block in head
+  html = html.replace(
+    /<!-- Canonical & Alternate Languages \(hreflang cluster\) -->[\s\S]*?<link rel="alternate" hreflang="x-default" href=".*?" \/>/i,
+    `<!-- Canonical & Alternate Languages (hreflang cluster) -->\n${seoTagsBlock}`
+  );
+
+  // If not matched, try general replacement or insert
+  if (!html.includes(canonicalUrl)) {
+    html = html.replace(
+      /(<link\s+rel="canonical"[\s\S]*?\/>|<link\s+rel="alternate"\s+hreflang=".*?"[\s\S]*?\/>)+/gi,
+      ''
+    );
+    html = html.replace('</head>', `${seoTagsBlock}\n</head>`);
+  }
+
+  // 6. Schema JSON-LD injection before </head>
+  if (schemaJson) {
+    const schemaScript = `\n  <script type="application/ld+json">\n${JSON.stringify(schemaJson, null, 2)}\n  </script>\n`;
+    html = html.replace('</head>', `${schemaScript}</head>`);
+  }
+
+  // 7. Inject Body inside <div id="root">
+  html = html.replace(
+    /<div id="root"><\/div>/i,
+    `<div id="root">\n${bodyContentHtml}\n</div>`
+  );
+
+  return html;
+}
+
+export function prerender() {
+  if (!fs.existsSync(TEMPLATE_PATH)) {
+    console.error(`[Prerender Error] ${TEMPLATE_PATH} does not exist. Run "vite build" first.`);
+    process.exit(1);
+  }
+
+  const template = fs.readFileSync(TEMPLATE_PATH, 'utf8');
+  let renderedCount = 0;
+
+  console.log('[Prerender] Starting static pre-rendering for all routes...');
+
+  // Helper to write file safely (both /path/index.html and /path.html for Render static site engine)
+  const writeHtml = (subDir, content) => {
+    const targetDir = path.resolve(DIST_DIR, subDir);
+    fs.mkdirSync(targetDir, { recursive: true });
+    const targetFile = path.resolve(targetDir, 'index.html');
+    fs.writeFileSync(targetFile, content, 'utf8');
+
+    // Also write direct .html file for hosts like Render that match /path to /path.html
+    const directFile = path.resolve(DIST_DIR, `${subDir}.html`);
+    fs.mkdirSync(path.dirname(directFile), { recursive: true });
+    fs.writeFileSync(directFile, content, 'utf8');
+
+    renderedCount++;
+  };
+
+  // 1. Pre-render Static Pages (ar & en)
+  for (const page of STATIC_SERVICES) {
+    for (const lang of ['ar', 'en']) {
+      const isAr = lang === 'ar';
+      const subPath = page.path ? `/${page.path}` : '';
+      const canonicalUrl = `${BASE_URL}/${lang}${subPath}`;
+      const arUrl = `${BASE_URL}/ar${subPath}`;
+      const enUrl = `${BASE_URL}/en${subPath}`;
+      const altUrl = isAr ? enUrl : arUrl;
+
+      const locales = isAr ? arLocales : enLocales;
+      const seoInfo = locales?.seo?.[page.seoKey] || {};
+
+      const title = seoInfo.title || (isAr ? page.h1Ar : page.h1En);
+      const description = seoInfo.description || (isAr ? page.leadAr : page.leadEn);
+      const h1Text = isAr ? page.h1Ar : page.h1En;
+      const leadText = isAr ? page.leadAr : page.leadEn;
+
+      const sectionsHtml = (page.sectionsAr || [])
+        .map(
+          (sec) => `
+            <div class="my-8">
+              <h2 class="text-2xl font-bold text-slate-100 mb-4 border-b border-slate-700 pb-2">${sec.title}</h2>
+              <div class="text-base leading-relaxed text-slate-300 whitespace-pre-line">${sec.content}</div>
+            </div>
+          `
+        )
+        .join('\n');
+
+      const bodyContentHtml = `
+        ${buildHeaderHtml(lang, subPath, altUrl)}
+        <main id="main-content" class="min-h-screen bg-[#151518] text-slate-100 py-12 px-4">
+          <div class="max-w-4xl mx-auto">
+            <nav aria-label="Breadcrumb" class="text-xs text-slate-400 mb-6 flex items-center gap-2">
+              <a href="/${lang}" class="hover:text-amber-400">${isAr ? 'الرئيسية' : 'Home'}</a>
+              <span>/</span>
+              <span class="text-amber-400">${page.category}</span>
+            </nav>
+            <h1 class="text-3xl md:text-5xl font-extrabold text-slate-100 mb-6 leading-tight">${h1Text}</h1>
+            <p class="text-lg md:text-xl text-slate-300 leading-relaxed mb-8 bg-slate-900/60 p-6 rounded-xl border border-slate-800">${leadText}</p>
+            ${sectionsHtml}
+            <div class="my-10 p-6 rounded-2xl bg-gradient-to-r from-amber-500/10 to-amber-500/5 border border-amber-500/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div>
+                <h3 class="text-xl font-bold text-amber-400">${isAr ? 'هل تحتاج إلى استشارة قانونية مخصصة؟' : 'Need Specialized Legal Assistance?'}</h3>
+                <p class="text-sm text-slate-300 mt-1">${isAr ? 'تواصل مباشرة مع فريق المحامين في مدريد عبر الواتساب' : 'Speak directly with our immigration lawyers in Madrid'}</p>
+              </div>
+              <a href="https://wa.me/34624783598" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl bg-amber-500 text-slate-950 font-bold hover:bg-amber-400 transition-colors">
+                ${isAr ? 'تواصل عبر واتساب (+34624783598)' : 'Contact on WhatsApp'}
+              </a>
+            </div>
+          </div>
+        </main>
+        ${buildFooterHtml(lang)}
+      `;
+
+      const schemaJson = {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: h1Text,
+        description: description,
+        provider: {
+          '@type': 'Organization',
+          name: 'CrossWorld',
+          url: BASE_URL,
+        },
+        areaServed: {
+          '@type': 'Country',
+          name: 'Spain',
+        },
+      };
+
+      const finalHtml = renderHtmlFile({
+        template,
+        lang,
+        title,
+        description,
+        canonicalUrl,
+        arUrl,
+        enUrl,
+        ogType: 'website',
+        bodyContentHtml,
+        schemaJson,
+      });
+
+      const writeDir = page.path ? `${lang}/${page.path}` : `${lang}`;
+      writeHtml(writeDir, finalHtml);
+
+      // If it's Arabic home, also update dist/index.html
+      if (lang === 'ar' && !page.path) {
+        fs.writeFileSync(path.resolve(DIST_DIR, 'index.html'), finalHtml, 'utf8');
+      }
+    }
+  }
+
+  // 2. Pre-render All 35 Articles (ar & en)
+  for (const art of articles) {
+    const slugAr = art.slug_ar || art.slug;
+    const slugEn = art.slug_en || art.slug;
+    const arUrl = `${BASE_URL}/ar/article/${slugAr}`;
+    const enUrl = `${BASE_URL}/en/article/${slugEn}`;
+
+    for (const lang of ['ar', 'en']) {
+      const isAr = lang === 'ar';
+      const canonicalUrl = isAr ? arUrl : enUrl;
+      const altUrl = isAr ? enUrl : arUrl;
+      const slug = isAr ? slugAr : slugEn;
+
+      const title = isAr ? art.title_ar || art.title : art.title_en || art.title;
+      const formattedTitle = `CrossWorld | ${title}`;
+      const description = (isAr ? art.description_ar || art.description : art.description_en || art.description) || title;
+      const contentRaw = isAr ? art.content_ar || art.content : art.content_en || art.content;
+      const contentHtml = markdownToSemanticHtml(contentRaw);
+
+      const category = isAr ? art.category_ar || art.category : art.category_en || art.category;
+      const datePublished = art.date || '2026-04-20';
+
+      const relatedArticlesHtml = articles
+        .filter((a) => a.id !== art.id)
+        .slice(0, 3)
+        .map((rel) => {
+          const relSlug = isAr ? rel.slug_ar || rel.slug : rel.slug_en || rel.slug;
+          const relTitle = isAr ? rel.title_ar || rel.title : rel.title_en || rel.title;
+          return `
+            <li class="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-amber-400 transition-colors">
+              <a href="/${lang}/article/${relSlug}" class="text-sm font-semibold text-slate-200 hover:text-amber-400 block">
+                ${relTitle}
+              </a>
+            </li>
+          `;
+        })
+        .join('\n');
+
+      const bodyContentHtml = `
+        ${buildHeaderHtml(lang, `/article/${slug}`, altUrl)}
+        <main id="main-content" class="min-h-screen bg-[#151518] text-slate-100 py-12 px-4">
+          <div class="max-w-4xl mx-auto">
+            <nav aria-label="Breadcrumb" class="text-xs text-slate-400 mb-6 flex items-center gap-2">
+              <a href="/${lang}" class="hover:text-amber-400">${isAr ? 'الرئيسية' : 'Home'}</a>
+              <span>/</span>
+              <a href="/${lang}/articles" class="hover:text-amber-400">${isAr ? 'المقالات' : 'Articles'}</a>
+              <span>/</span>
+              <span class="text-amber-400">${category}</span>
+            </nav>
+
+            <article class="bg-[#18181c] p-6 md:p-10 rounded-2xl border border-slate-800 shadow-2xl">
+              <header class="mb-8 border-b border-slate-800 pb-6">
+                <div class="flex items-center gap-3 text-xs text-amber-400 font-semibold mb-3">
+                  <span class="px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/20">${category}</span>
+                  <time datetime="${datePublished}">${datePublished}</time>
+                  <span>•</span>
+                  <span>${isAr ? 'فريق CrossWorld القانوني' : 'CrossWorld Legal Team'}</span>
+                </div>
+                <h1 class="text-2xl md:text-4xl font-extrabold text-slate-100 leading-tight mb-4">${title}</h1>
+                <p class="text-base md:text-lg text-slate-300 leading-relaxed">${description}</p>
+              </header>
+
+              <div class="article-body prose prose-invert max-w-none text-slate-300">
+                ${contentHtml}
+              </div>
+
+              <div class="my-10 p-6 rounded-2xl bg-gradient-to-r from-amber-500/10 to-amber-500/5 border border-amber-500/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                  <h3 class="text-xl font-bold text-amber-400">${isAr ? 'استشارة قانونية في مدريد' : 'Immigration Consultation in Madrid'}</h3>
+                  <p class="text-sm text-slate-300 mt-1">${isAr ? 'تواصل معنا مباشرة عبر واتساب لبدء دراسة ملفك' : 'Contact our team on WhatsApp for expert evaluation'}</p>
+                </div>
+                <a href="https://wa.me/34624783598" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl bg-amber-500 text-slate-950 font-bold hover:bg-amber-400 transition-colors">
+                  ${isAr ? 'واتساب مباشر (+34624783598)' : 'WhatsApp Chat'}
+                </a>
+              </div>
+
+              <section class="mt-12 pt-8 border-t border-slate-800">
+                <h3 class="text-xl font-bold text-slate-100 mb-4">${isAr ? 'مقالات ذات صلة' : 'Related Articles'}</h3>
+                <ul class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  ${relatedArticlesHtml}
+                </ul>
+              </section>
+            </article>
+          </div>
+        </main>
+        ${buildFooterHtml(lang)}
+      `;
+
+      const schemaJson = {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: title,
+        description: description,
+        datePublished: datePublished,
+        dateModified: datePublished,
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': canonicalUrl,
+        },
+        author: {
+          '@type': 'Organization',
+          name: 'CrossWorld Spain',
+          url: BASE_URL,
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'CrossWorld',
+          logo: {
+            '@type': 'ImageObject',
+            url: `${BASE_URL}/images/Logo%20Vertical%20-%20Final.svg`,
+          },
+        },
+      };
+
+      const finalHtml = renderHtmlFile({
+        template,
+        lang,
+        title: formattedTitle,
+        description,
+        canonicalUrl,
+        arUrl,
+        enUrl,
+        ogType: 'article',
+        bodyContentHtml,
+        schemaJson,
+      });
+
+      writeHtml(`${lang}/article/${slug}`, finalHtml);
+    }
+  }
+
+  console.log(`[Prerender Success] Successfully generated ${renderedCount} fully static, SEO-complete HTML pages!`);
+}
+
+// Run if called directly
+prerender();

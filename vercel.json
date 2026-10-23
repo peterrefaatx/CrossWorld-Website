@@ -8,7 +8,7 @@
     {
       "source": "/",
       "destination": "/ar",
-      "permanent": false
+      "permanent": true
     }
   ],
   "rewrites": [
