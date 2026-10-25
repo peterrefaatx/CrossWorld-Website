@@ -1663,7 +1663,15 @@ With the historic modernization enacted under **Royal Decree 889/2022**, univers
 ---
 
 ## 1. Key Differences: Full Homologación vs. Academic Equivalencia
-Distinguishing accurately between these two official legal procedures is crucial to prevent filing delays:
+Distinguishing accurately between these two official legal procedures is crucial to prevent filing delays or official refusals:
+
+| Feature & Scope | Full Professional Homologation (Homologación) | Academic Degree Equivalence (Equivalencia) |
+| :--- | :--- | :--- |
+| **Applicable Fields** | Strictly Regulated Professions (Doctors, Dentists, Architects, Lawyers) | All Unregulated Degrees (Business, Computer Science, Marketing, Arts) |
+| **Legal Impact** | Full professional license & Colegios Oficiales membership | Official recognition of academic level (Bachelor's or Master's) |
+| **Career Rights** | Practice medicine/engineering in hospitals & private/public sector | Corporate jobs, executive roles, and Master's/PhD admissions |
+| **Governing Body & Tasa** | Ministry of Universities (Tasa 790 - Código 107) | Ministry of Universities (Tasa 790 - Código 107) |
+
 • **Full Professional Homologation (Homologación)**:
   - Strictly limited to **Officially Regulated Professions in Spain (Profesiones Reguladas)**, including physicians, dentists, pharmacists, architects, and licensed consultants.
   - Grants full legal professional equivalence, authorizing compulsory enrollment in Spanish Professional Associations (Colegios Oficiales).
@@ -2427,6 +2435,14 @@ A: Yes. The resolution explicitly stamps: 'AUTORIZA A RESIDIR Y TRABAJAR POR CUE
     content: `**Public Vocational Training in Spain (Formación Profesional Pública - FP)** represents the most cost-effective and practical educational pathway for international students aiming to build an EU technical career and obtain legal European settlement. Supervised directly by **Spain's Ministry of Education, Vocational Training & Sports (Ministerio de Educación)**, public institutes offer government-accredited degrees with nominal registration fees and automatic legal authorization to work up to **30 hours per week** under modern immigration regulations.
 
 In this practical roadmap by CrossWorld's Madrid advisory team, we detail everything you need to know regarding **Grado Superior (Higher Vocational Training)**, premier job specialties, homologation steps, and the official 2026 academic calendar.
+
+---
+
+## Is Public Vocational Training (FP) Free in Spain? Can It Lead to Legal Residency?
+* **Is it Tuition-Free?** Spanish public institutes (FP Pública) are heavily subsidized by regional governments. International students pay **zero heavy tuition fees**, only nominal administrative registration fees ranging from **€180 to €400 per academic year** depending on the Autonomous Community.
+* **Residency & Work Rights:** Enrolling in an official FP program grants a lawful Spanish Student Permit (Estancia por Estudios) with:
+  1. Direct, automatic right to work up to **30 hours per week** earning the statutory minimum wage (~€8.50 to €9.00/hour).
+  2. Direct eligibility upon completing the 2-year cycle to **switch straight into a full Spanish Work & Residence Permit** without leaving the country.
 
 ---
 
