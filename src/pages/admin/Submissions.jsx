@@ -30,6 +30,9 @@ import {
   AtSign,
   AlertCircle,
   Palette,
+  Globe,
+  Compass,
+  Tag,
 } from "lucide-react";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
@@ -530,6 +533,50 @@ function getSubmittedDetails(s) {
     });
   }
 
+  // Lead Traffic Source Attribution
+  const traffic = s.trafficSource;
+  if (traffic && typeof traffic === "object") {
+    if (traffic.source) {
+      const srcText = traffic.medium && traffic.medium !== "none"
+        ? `${traffic.source} (${traffic.medium})`
+        : traffic.source;
+      details.push({
+        key: "trafficSource",
+        label: "Lead Source",
+        value: srcText,
+        isPositive: true,
+        icon: Globe,
+      });
+    }
+
+    if (traffic.campaign) {
+      details.push({
+        key: "trafficCampaign",
+        label: "Campaign",
+        value: String(traffic.campaign),
+        icon: Tag,
+      });
+    }
+
+    if (traffic.landingPage) {
+      details.push({
+        key: "landingPage",
+        label: "Landing Page",
+        value: String(traffic.landingPage),
+        icon: Compass,
+      });
+    }
+
+    if (traffic.referrerUrl && typeof window !== 'undefined' && !traffic.referrerUrl.includes(window.location.hostname)) {
+      details.push({
+        key: "referrerUrl",
+        label: "Referrer",
+        value: String(traffic.referrerUrl),
+        icon: ExternalLink,
+      });
+    }
+  }
+
   return details;
 }
 
@@ -947,6 +994,14 @@ export default function Submissions() {
                                   Subscribed
                                 </span>
                               )}
+                              {s.trafficSource?.source && (
+                                <span
+                                  className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded-full text-[9px] font-medium bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-400 border border-blue-200/60 dark:border-blue-800"
+                                >
+                                  <Globe className="w-2.5 h-2.5" />
+                                  {s.trafficSource.source}
+                                </span>
+                              )}
                               <span className={`text-[10px] ${th.textMuted} tabular-nums font-mono`}>
                                 {formatDateTime(s.created_at || s.created_date, i18n.language)}
                               </span>
@@ -1054,6 +1109,16 @@ export default function Submissions() {
                               >
                                 <CheckCircle2 className="w-2.5 h-2.5" />
                                 Subscribed
+                              </span>
+                            )}
+                            {s.trafficSource?.source && (
+                              <span
+                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-400 border border-blue-200/60 dark:border-blue-800"
+                                title={`Lead Source: ${s.trafficSource.source}${s.trafficSource.medium && s.trafficSource.medium !== 'none' ? ` (${s.trafficSource.medium})` : ''}${s.trafficSource.campaign ? ` | Campaign: ${s.trafficSource.campaign}` : ''}`}
+                              >
+                                <Globe className="w-2.5 h-2.5" />
+                                {s.trafficSource.source}
+                                {s.trafficSource.medium && s.trafficSource.medium !== 'none' ? ` · ${s.trafficSource.medium}` : ''}
                               </span>
                             )}
                           </div>

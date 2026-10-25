@@ -1,6 +1,7 @@
 import { BrowserRouter as Router, Route, Routes, Navigate, useParams, useNavigate, useLocation } from 'react-router-dom';
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { trackPageView } from '@/lib/analytics';
+import { initTrafficTracker } from './utils/trafficTracker';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import { ThemeProvider } from '@/lib/ThemeContext';
@@ -141,9 +142,13 @@ const AuthenticatedApp = () => {
   );
 };
 
-// Track SPA route changes in Google Analytics
+// Track SPA route changes in Google Analytics & capture traffic attribution
 const AnalyticsRouteTracker = () => {
   const location = useLocation();
+
+  useEffect(() => {
+    initTrafficTracker();
+  }, []);
 
   useEffect(() => {
     trackPageView(location.pathname + location.search, document.title);

@@ -209,6 +209,46 @@ Residency Questionnaire:
     `.trim();
   }
 
+  // Lead Attribution & Traffic Source Dossier
+  const traffic = submission.trafficSource;
+  let trafficHtml = '';
+  let trafficText = '';
+
+  if (traffic && typeof traffic === 'object') {
+    const sourceDisplay = traffic.source || 'Direct / Unknown';
+    const mediumDisplay = traffic.medium && traffic.medium !== 'none' ? ` (${traffic.medium})` : '';
+    const campaignDisplay = traffic.campaign || null;
+    const landingDisplay = traffic.landingPage || null;
+    const referrerDisplay = traffic.referrerUrl || null;
+    const deviceDisplay = traffic.device ? `${traffic.device}${traffic.screenResolution ? ` (${traffic.screenResolution})` : ''}` : null;
+
+    trafficHtml = `
+      <div style="margin: 24px 0; padding: 18px 22px; background-color: #f8fafc; border: 1px solid #e2e8f0; border-left: 3px solid #2563eb; border-radius: 8px;">
+        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #2563eb; margin-bottom: 12px;">
+          📍 Lead Attribution & Traffic Source
+        </div>
+        <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse: collapse; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px;">
+          <tr>
+            <td style="padding: 6px 0; color: #64748b; width: 40%; border-bottom: 1px solid #f1f5f9;">Source / Medium</td>
+            <td style="padding: 6px 0; color: #0f172a; font-weight: 600; border-bottom: 1px solid #f1f5f9;">${escapeHtml(sourceDisplay + mediumDisplay)}</td>
+          </tr>
+          ${campaignDisplay ? `<tr><td style="padding: 6px 0; color: #64748b; border-bottom: 1px solid #f1f5f9;">Campaign</td><td style="padding: 6px 0; color: #0f172a; font-weight: 600; border-bottom: 1px solid #f1f5f9;">${escapeHtml(campaignDisplay)}</td></tr>` : ''}
+          ${traffic.term ? `<tr><td style="padding: 6px 0; color: #64748b; border-bottom: 1px solid #f1f5f9;">Keyword / Term</td><td style="padding: 6px 0; color: #0f172a; border-bottom: 1px solid #f1f5f9;">${escapeHtml(traffic.term)}</td></tr>` : ''}
+          ${traffic.content ? `<tr><td style="padding: 6px 0; color: #64748b; border-bottom: 1px solid #f1f5f9;">Ad Content</td><td style="padding: 6px 0; color: #0f172a; border-bottom: 1px solid #f1f5f9;">${escapeHtml(traffic.content)}</td></tr>` : ''}
+          ${landingDisplay ? `<tr><td style="padding: 6px 0; color: #64748b; border-bottom: 1px solid #f1f5f9;">Landing Page</td><td style="padding: 6px 0; color: #0f172a; font-family: monospace; font-size: 12px; border-bottom: 1px solid #f1f5f9; word-break: break-all;">${escapeHtml(landingDisplay)}</td></tr>` : ''}
+          ${referrerDisplay ? `<tr><td style="padding: 6px 0; color: #64748b; border-bottom: 1px solid #f1f5f9;">Referrer</td><td style="padding: 6px 0; color: #0f172a; font-size: 12px; border-bottom: 1px solid #f1f5f9; word-break: break-all;">${escapeHtml(referrerDisplay)}</td></tr>` : ''}
+          ${deviceDisplay ? `<tr><td style="padding: 6px 0; color: #64748b;">Device / Environment</td><td style="padding: 6px 0; color: #0f172a;">${escapeHtml(deviceDisplay)}</td></tr>` : ''}
+        </table>
+      </div>
+    `;
+
+    trafficText = `
+Lead Attribution & Traffic Source:
+- Source: ${sourceDisplay + mediumDisplay}
+${campaignDisplay ? `- Campaign: ${campaignDisplay}\n` : ''}${landingDisplay ? `- Landing Page: ${landingDisplay}\n` : ''}${referrerDisplay ? `- Referrer: ${referrerDisplay}\n` : ''}${deviceDisplay ? `- Device: ${deviceDisplay}\n` : ''}
+    `.trim();
+  }
+
   // Clean, minimal, editorial HTML email
   const html = `
 <!DOCTYPE html>
@@ -303,6 +343,8 @@ Residency Questionnaire:
 
                 ${questionnaireHtml}
 
+                ${trafficHtml}
+
                 <!-- Client Message (Editorial Quote) -->
                 ${message ? `
                   <div style="margin-bottom: 32px;">
@@ -367,6 +409,7 @@ Date:      ${dateFormatted}
 Message:
 ${message || '(No message provided)'}
 ${questionnaireText ? '\n\n' + questionnaireText : ''}
+${trafficText ? '\n\n' + trafficText : ''}
 
 Admin Dashboard: ${adminUrl}
   `.trim();

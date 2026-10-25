@@ -20,6 +20,8 @@ import {
 import { toast } from "sonner";
 import { CONTACT, VALIDATION } from "@/config/constants";
 import { useTranslation } from "react-i18next";
+import { getTrafficAttribution } from "@/utils/trafficTracker";
+import { trackFormSubmit } from "@/lib/analytics";
 import SEO from "../components/SEO";
 
 function Contact() {
@@ -357,9 +359,11 @@ function Contact() {
           created_at: new Date().toISOString(),
           created_date: new Date().toISOString(),
           marketingConsent: form.marketingConsent !== false,
+          trafficSource: getTrafficAttribution(),
         };
 
         await api.submissions.create(submissionData);
+        trackFormSubmit('contact_form');
         setSent(true);
         toast.success(t("contact.form.toast.success", "تم إرسال رسالتك بنجاح"));
         setForm({

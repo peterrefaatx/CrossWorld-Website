@@ -74,6 +74,10 @@ const submissionSchema = new mongoose.Schema({
     type: mongoose.Schema.Types.Mixed,
     default: null
   },
+  trafficSource: {
+    type: mongoose.Schema.Types.Mixed,
+    default: null
+  },
   created_date: {
     type: String
   }
