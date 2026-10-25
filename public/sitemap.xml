@@ -942,4 +942,24 @@
     <priority>0.75</priority>
   </url>
 
+  <url>
+    <loc>https://www.crossworldspain.com/ar/article/nueva-ley-nacionalidad-espanola-propuesta-pp-requisitos-2026/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.crossworldspain.com/ar/article/nueva-ley-nacionalidad-espanola-propuesta-pp-requisitos-2026/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.crossworldspain.com/en/article/nueva-ley-nacionalidad-espanola-propuesta-pp-requisitos-2026/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.crossworldspain.com/ar/article/nueva-ley-nacionalidad-espanola-propuesta-pp-requisitos-2026/" />
+    <lastmod>2026-10-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <url>
+    <loc>https://www.crossworldspain.com/en/article/nueva-ley-nacionalidad-espanola-propuesta-pp-requisitos-2026/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.crossworldspain.com/ar/article/nueva-ley-nacionalidad-espanola-propuesta-pp-requisitos-2026/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.crossworldspain.com/en/article/nueva-ley-nacionalidad-espanola-propuesta-pp-requisitos-2026/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.crossworldspain.com/ar/article/nueva-ley-nacionalidad-espanola-propuesta-pp-requisitos-2026/" />
+    <lastmod>2026-10-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+
 </urlset>

@@ -222,6 +222,12 @@ export const articleSeoMeta = {
     descAr: "إنجاز رسمي جديد من CrossWorld: صدور قرار موافقة صادر من وحدة الشركات الكبرى (UGE) بمدريد يمنح إقامة عمل عن بعد 3 سنوات لمستقل (Autónomo).",
     descEn: "Verified official resolution from the Large Business Unit (UGE) in Madrid granting a 3-year Digital Nomad residency permit to a freelance worker.",
   },
+  41: {
+    titleAr: "CrossWorld | مقترح قانون الجنسية الإسبانية الجديد 2026",
+    titleEn: "CrossWorld | Spain New Nationality Law Proposal PP 2026",
+    descAr: "تفاصيل مقترح الحزب الشعبي (PP) لإقرار قانون جديد للجنسية الإسبانية وتشديد شروط جواز السفر، والفرق بين الوعود الانتخابية والوضع القانوني الراهن للمهاجرين.",
+    descEn: "Details on the Spanish PP party proposal for a new standalone Nationality Law, tighter passport requirements, and why current applicants must file now.",
+  },
 };
 
 export default articleSeoMeta;
