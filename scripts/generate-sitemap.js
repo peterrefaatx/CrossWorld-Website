@@ -14,7 +14,6 @@ const STATIC_PAGES = [
   { path: 'nomadas-digitales', priorityAr: '0.9', priorityEn: '0.85', changefreq: 'weekly' },
   { path: 'estudiar-en-espana', priorityAr: '0.9', priorityEn: '0.85', changefreq: 'weekly' },
   { path: 'formacion-profesional', priorityAr: '0.9', priorityEn: '0.85', changefreq: 'weekly' },
-  { path: 'traduccion-jurada-legalizacion', priorityAr: '0.9', priorityEn: '0.85', changefreq: 'weekly' },
   { path: 'non-lucrativa', priorityAr: '0.9', priorityEn: '0.85', changefreq: 'weekly' },
   { path: 'arraigo-sociolaboral', priorityAr: '0.9', priorityEn: '0.85', changefreq: 'weekly' },
   { path: 'arraigo-socioformativo', priorityAr: '0.9', priorityEn: '0.85', changefreq: 'weekly' },
