@@ -21,7 +21,8 @@ export const WHATSAPP_MESSAGES = {
   arraigo: 'مرحباً، أود الاستفسار عن إقامة Arraigo Sociolaboral',
   regularization: 'مرحباً، أود الاستفسار عن التسوية الاستثنائية',
   schengenVisa: 'مرحباً، أود الاستفسار عن خدمة تجهيز ملف تأشيرة شنغن من مصر',
-  formacionProfesional: 'مرحباً، أود الاستفسار عن دراسة التكوين المهني (Formación Profesional) في إسبانيا'
+  formacionProfesional: 'مرحباً، أود الاستفسار عن دراسة التكوين المهني (Formación Profesional) في إسبانيا',
+  translationLegalization: 'مرحباً، أود الاستفسار عن خدمة الترجمة المحلفة وتوثيق المستندات في إسبانيا'
 };
 
 // Social Links
@@ -67,6 +68,12 @@ export const SERVICES = [
     name: 'التكوين المهني في إسبانيا',
     path: '/formacion-profesional',
     description: 'دراسة التكوين المهني الحكومي والخاص'
+  },
+  {
+    id: 'traduccion-legalizacion',
+    name: 'الترجمة المحلفة وتوثيق المستندات',
+    path: '/traduccion-jurada-legalizacion',
+    description: 'ترجمة معتمدة وتصديق الخارجية والسفارات من الباب للباب'
   }
 ];
 

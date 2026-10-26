@@ -201,6 +201,30 @@ const STATIC_SERVICES = [
     ]
   },
   {
+    path: 'traduccion-jurada-legalizacion',
+    seoKey: 'traduccionLegalizacion',
+    h1Ar: 'الترجمة المحلفة وتوثيق المستندات في إسبانيا من الباب للباب',
+    h1En: 'Certified Translation & Legalization in Spain (Door-to-Door)',
+    category: 'Translation & Legalization',
+    leadAr: 'ترجمة محلفة معتمدة رسمياً من وزارة الخارجية الإسبانية (MAEC) لجميع المستندات، وتوثيق الأوراق لدى وزارة العدل والخارجية والسفارة المصرية بمدريد مع التوصيل داخل إسبانيا وحول العالم. مراجعة وتقييم خلال 24 ساعة.',
+    leadEn: 'MAEC-certified sworn translation and complete concierge authentication at the Ministry of Justice, Foreign Affairs, and Egyptian Embassy in Madrid. Insured doorstep delivery worldwide with a 24-hour dossier review.',
+    sectionsAr: [
+      {
+        title: 'الجهات الحكومية المعتمدة للتوثيق والتصديق في مدريد',
+        content: `• وزارة العدل الإسبانية (Ministerio de Justicia): إصدار أختام أبوستيل لاهاي (Apostille) للأحكام وسجلات السوابق والشهادات الإسبانية.
+• وزارة الخارجية الإسبانية (MAEC): تصديق المستندات الدبلوماسية والتجارية الموجهة للاستخدام خارج إسبانيا.
+• سفارة وقنصلية جمهورية مصر العربية بمدريد: تصديق التوكيلات، شهادات الميلاد، عقود الزواج، الشهادات الجامعية، والأوراق التجارية.
+• سائر القنصليات العربية والأجنبية: إنهاء كافة المصادقات القنصلية حضورياً بمدريد.`
+      },
+      {
+        title: 'خدمة الشحن والتوصيل من الباب للباب',
+        content: `• شحن سريع ومؤمن إلى كافة المقاطعات والمدن الإسبانية (24 - 48 ساعة).
+• شحن دولي مؤمّن عبر DHL أو FedEx إلى مصر، دول الخليج، وأوروبا مع كود تتبع فوري.
+• إصدار نسخة رقمية معتمدة بالتوقيع الإلكتروني الرسمي (Firma Digital con CSV) للتقديم الفوري عبر منصات الهجرة.`
+      }
+    ]
+  },
+  {
     path: 'non-lucrativa',
     seoKey: 'nonLucrativa',
     h1Ar: 'تأشيرة الإقامة غير الربحية في إسبانيا (Non-Lucrative Residence)',
