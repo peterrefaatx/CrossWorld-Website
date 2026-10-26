@@ -47,6 +47,10 @@ const getNavLinks = (t, lang) => [
         path: `/${lang}/formacion-profesional`,
       },
       {
+        label: lang === 'ar' ? 'الترجمة المحلفة وتوثيق المستندات' : 'Certified Translation & Legalization',
+        path: `/${lang}/traduccion-jurada-legalizacion`,
+      },
+      {
         label: t('services.schengenVisa.title'),
         path: `/${lang}/schengen-visa-egypt`,
       },

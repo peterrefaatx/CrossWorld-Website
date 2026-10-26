@@ -26,6 +26,7 @@ const ArraigoSegundaOportunidad = lazy(() => import('./pages/ArraigoSegundaOport
 const EstudiosEspana = lazy(() => import('./pages/EstudiosEspana'));
 const FormacionProfesional = lazy(() => import('./pages/FormacionProfesional'));
 const SchengenVisa = lazy(() => import('./pages/SchengenVisa'));
+const TraduccionLegalizacion = lazy(() => import('./pages/TraduccionLegalizacion'));
 
 const Article = lazy(() => import('./pages/Article'));
 const ArticlesList = lazy(() => import('./pages/ArticlesList'));
@@ -122,6 +123,9 @@ const AuthenticatedApp = () => {
             <Route path="schengen-visa-egypt" element={<SchengenVisa />} />
             <Route path="formacion-profesional" element={<FormacionProfesional />} />
             <Route path="fp-spain" element={<Navigate to="../formacion-profesional" replace />} />
+            <Route path="traduccion-jurada-legalizacion" element={<TraduccionLegalizacion />} />
+            <Route path="certified-translation-legalization" element={<Navigate to="../traduccion-jurada-legalizacion" replace />} />
+            <Route path="traduccion-jurada" element={<Navigate to="../traduccion-jurada-legalizacion" replace />} />
             <Route path="estudios" element={<Navigate to="../estudiar-en-espana" replace />} />
             <Route path="study-spain" element={<Navigate to="../estudiar-en-espana" replace />} />
 

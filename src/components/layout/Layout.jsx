@@ -28,6 +28,7 @@ export default function Layout() {
       p.includes("estudiar-en-espana") ||
       p.includes("schengen-visa-egypt") ||
       p.includes("formacion-profesional") ||
+      p.includes("traduccion-jurada-legalizacion") ||
       p.includes("estudios") ||
       p.includes("contact") ||
       p.includes("articles") ||
