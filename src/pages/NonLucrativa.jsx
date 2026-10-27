@@ -810,7 +810,7 @@ function NonLucrativa() {
                   ].map((guide, idx) => (
                     <Link
                       key={idx}
-                      to={`/${currentLang}/article/${guide.slug}`}
+                      to={`/${currentLang}/article/${guide.slug}/`}
                       className="group flex flex-col justify-between p-5 bg-white rounded-[5px] border border-[#032C48]/10 hover:border-[#F15F22] hover:shadow-md transition-all duration-200"
                     >
                       <div className="space-y-2.5">

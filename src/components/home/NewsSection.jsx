@@ -321,7 +321,7 @@ function NewsSection() {
                     </a>
                   ) : (
                     <Link
-                      to={`/${currentLang}/article/${getArticleSlug(featuredArticle)}`}
+                      to={`/${currentLang}/article/${getArticleSlug(featuredArticle)}/`}
                       className="group relative block w-full h-full min-h-[360px] sm:min-h-[420px] lg:min-h-[460px] rounded-md overflow-hidden border border-black/10 hover:border-black/25 shadow-md hover:shadow-xl transition-all duration-300"
                     >
                       <img
@@ -472,7 +472,7 @@ function NewsSection() {
                             {content}
                           </a>
                         ) : (
-                          <Link to={`/${currentLang}/article/${getArticleSlug(article)}`} className="block h-full">
+                          <Link to={`/${currentLang}/article/${getArticleSlug(article)}/`} className="block h-full">
                             {content}
                           </Link>
                         )}
@@ -550,7 +550,7 @@ function NewsSection() {
                           {cardContent}
                         </a>
                       ) : (
-                        <Link to={`/${currentLang}/article/${getArticleSlug(article)}`} className="block">
+                        <Link to={`/${currentLang}/article/${getArticleSlug(article)}/`} className="block">
                           {cardContent}
                         </Link>
                       )}

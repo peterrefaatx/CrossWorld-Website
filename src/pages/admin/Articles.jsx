@@ -193,7 +193,7 @@ export default function Articles() {
 
   const handleCopyLink = (a) => {
     const slugOrId = a.slug || a.id || a._id;
-    const url = `${window.location.origin}/article/${slugOrId}`;
+    const url = `${window.location.origin}/ar/article/${slugOrId}/`;
     navigator.clipboard
       .writeText(url)
       .then(() => toast.success("Article link copied to clipboard!"))

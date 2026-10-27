@@ -429,7 +429,7 @@ export default function ArticlesList() {
         "@type": "ListItem",
         "position": idx + 1,
         "name": title,
-        "url": `https://www.crossworldspain.com/${currentLang}/article/${slug}`,
+        "url": `https://www.crossworldspain.com/${currentLang}/article/${slug}/`,
       };
     });
 
@@ -769,7 +769,7 @@ export default function ArticlesList() {
                         const isExternal = isExternalArticle(article) || !isCrossWorld;
                         const articleUrl = isExternal
                           ? article.link
-                          : `/${currentLang}/article/${getArticleSlug(article)}`;
+                          : `/${currentLang}/article/${getArticleSlug(article)}/`;
 
                         const CardWrapper = isExternal ? "a" : Link;
                         const linkProps = isExternal
@@ -887,7 +887,7 @@ export default function ArticlesList() {
                         const isExternal = isExternalArticle(article) || !isCrossWorld;
                         const articleUrl = isExternal
                           ? article.link
-                          : `/${currentLang}/article/${getArticleSlug(article)}`;
+                          : `/${currentLang}/article/${getArticleSlug(article)}/`;
 
                         const CardWrapper = isExternal ? "a" : Link;
                         const linkProps = isExternal

@@ -9,7 +9,8 @@ import {
   Clock,
   MapPin,
   FileText,
-  Home
+  Home,
+  Share2
 } from "lucide-react";
 import { motion } from "framer-motion";
 import staticArticles from "@/data/articles";
@@ -225,7 +226,7 @@ export default function Article() {
       ? (article.slug_ar || article.slug)
       : (article.slug_en || article.slugEn || article.slug);
     if (targetSlug && id !== targetSlug && /^[0-9a-fA-F]{24}$/.test(id)) {
-      navigate(`/${currentLang}/article/${targetSlug}`, { replace: true });
+      navigate(`/${currentLang}/article/${targetSlug}/`, { replace: true });
     }
   }, [article, id, isRTL, currentLang, navigate]);
 
@@ -269,7 +270,7 @@ export default function Article() {
       },
       "mainEntityOfPage": {
         "@type": "WebPage",
-        "@id": `https://www.crossworldspain.com/${currentLang}/article/${currentSlug}`,
+        "@id": `https://www.crossworldspain.com/${currentLang}/article/${currentSlug}/`,
       },
       "publisher": {
         "@type": "Organization",
@@ -367,7 +368,7 @@ export default function Article() {
       { name: isRTL ? "المقالات" : "Articles", url: `https://www.crossworldspain.com/${currentLang}/articles?tab=articles` },
       {
         name: articleTitle || "Article",
-        url: `https://www.crossworldspain.com/${currentLang}/article/${currentSlug}`,
+        url: `https://www.crossworldspain.com/${currentLang}/article/${currentSlug}/`,
       },
     ];
   }, [isRTL, currentLang, articleTitle, currentSlug]);
@@ -422,14 +423,14 @@ export default function Article() {
       <SEO
         fallbackTitle={articleMetaTitle || "CrossWorld"}
         fallbackDesc={articleMetaDesc}
-        canonicalPath={`/${currentLang}/article/${currentSlug}`}
+        canonicalPath={`/${currentLang}/article/${currentSlug}/`}
         ogType="article"
         image={article?.image || undefined}
         noHreflang={false}
         hreflangAlternates={{
-          ar: `/ar/article/${arSlug}`,
-          en: `/en/article/${enSlug}`,
-          xDefault: `/ar/article/${arSlug}`,
+          ar: `/ar/article/${arSlug}/`,
+          en: `/en/article/${enSlug}/`,
+          xDefault: `/ar/article/${arSlug}/`,
         }}
         breadcrumbs={articleBreadcrumbs}
         schema={combinedSchema}
@@ -497,6 +498,23 @@ export default function Article() {
                   <span>{formattedDate}</span>
                 </span>
               )}
+
+              <button
+                type="button"
+                onClick={() => {
+                  const shareUrl = `https://www.crossworldspain.com/${currentLang}/article/${currentSlug}/`;
+                  if (navigator.share) {
+                    navigator.share({ title: articleTitle, url: shareUrl }).catch(() => {});
+                  } else {
+                    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(articleTitle + '\n' + shareUrl)}`, '_blank');
+                  }
+                }}
+                className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-600/90 hover:bg-emerald-600 text-white text-xs font-bold rounded-[5px] transition-colors shadow-xs ml-auto rtl:mr-auto rtl:ml-0 cursor-pointer"
+                title={isRTL ? "مشاركة المقال عبر واتساب" : "Share via WhatsApp"}
+              >
+                <Share2 className="w-3.5 h-3.5" />
+                <span>{isRTL ? "مشاركة" : "Share"}</span>
+              </button>
             </div>
 
             <h1 className={`text-xl sm:text-3xl lg:text-4xl font-black text-white leading-normal sm:leading-[1.55] lg:leading-[1.6] max-w-4xl drop-shadow-sm ${isRTL ? "font-cairo" : "font-heading"}`}>

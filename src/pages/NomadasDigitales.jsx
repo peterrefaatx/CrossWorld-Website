@@ -780,7 +780,7 @@ function NomadasDigitales() {
                             {isRTL ? "معاينة الوثيقة" : "Inspect"}
                           </button>
                           <Link
-                            to={`/${currentLang}/article/${proof.articleSlug}`}
+                            to={`/${currentLang}/article/${proof.articleSlug}/`}
                             className="inline-flex items-center gap-0.5 text-[11px] font-bold text-[#032C48] hover:text-[#F15F22] transition-colors"
                           >
                             <span>{isRTL ? "التفاصيل" : "Details"}</span>
@@ -992,7 +992,7 @@ function NomadasDigitales() {
                   ].map((guide, idx) => (
                     <Link
                       key={idx}
-                      to={`/${currentLang}/article/${guide.slug}`}
+                      to={`/${currentLang}/article/${guide.slug}/`}
                       className="group flex flex-col justify-between p-5 bg-white rounded-[5px] border border-[#032C48]/10 hover:border-[#F15F22] hover:shadow-md transition-all duration-200"
                     >
                       <div className="space-y-2.5">
@@ -1119,7 +1119,7 @@ function NomadasDigitales() {
               </div>
               <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
                 <Link
-                  to={`/${currentLang}/article/${selectedProof.articleSlug}`}
+                  to={`/${currentLang}/article/${selectedProof.articleSlug}/`}
                   className="px-3.5 py-1.5 bg-[#032C48] hover:bg-[#071F32] text-white font-bold rounded-[5px] transition-colors inline-flex items-center gap-1 shadow-xs"
                   onClick={() => setSelectedProof(null)}
                 >

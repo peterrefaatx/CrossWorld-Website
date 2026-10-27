@@ -169,7 +169,7 @@ export default function RelatedArticles({
             >
               {/* Image Container */}
               <Link
-                to={`/${currentLang}/article/${slug}`}
+                to={`/${currentLang}/article/${slug}/`}
                 className="aspect-video w-full overflow-hidden bg-[#032C48]/5 relative block"
               >
                 <img
@@ -201,7 +201,7 @@ export default function RelatedArticles({
                   )}
 
                   <h3 className="font-bold text-sm sm:text-base text-[#032C48] group-hover:text-[#F15F22] transition-colors line-clamp-2 leading-snug">
-                    <Link to={`/${currentLang}/article/${slug}`}>
+                    <Link to={`/${currentLang}/article/${slug}/`}>
                       {title}
                     </Link>
                   </h3>
@@ -215,7 +215,7 @@ export default function RelatedArticles({
 
                 <div className="pt-2 border-t border-[#032C48]/5 flex items-center justify-between">
                   <Link
-                    to={`/${currentLang}/article/${slug}`}
+                    to={`/${currentLang}/article/${slug}/`}
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-[#F15F22] group-hover:text-[#d94f18] transition-colors"
                   >
                     <span>{isRTL ? "اقرأ المقال" : "Read Article"}</span>
