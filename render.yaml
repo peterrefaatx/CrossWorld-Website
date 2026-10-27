@@ -9,6 +9,357 @@ services:
       - type: redirect
         source: /
         destination: /ar/
+      - type: redirect
+        source: /ar/estudios
+        destination: /ar/estudiar-en-espana/
+      - type: redirect
+        source: /en/estudios
+        destination: /en/estudiar-en-espana/
+      - type: redirect
+        source: /ar/study-spain
+        destination: /ar/estudiar-en-espana/
+      - type: redirect
+        source: /en/study-spain
+        destination: /en/estudiar-en-espana/
+      - type: redirect
+        source: /ar/fp-spain
+        destination: /ar/formacion-profesional/
+      - type: redirect
+        source: /en/fp-spain
+        destination: /en/formacion-profesional/
+      - type: redirect
+        source: /ar/traduccion-jurada
+        destination: /ar/traduccion-jurada-legalizacion/
+      - type: redirect
+        source: /en/traduccion-jurada
+        destination: /en/traduccion-jurada-legalizacion/
+      - type: redirect
+        source: /ar/certified-translation-legalization
+        destination: /ar/traduccion-jurada-legalizacion/
+      - type: redirect
+        source: /en/certified-translation-legalization
+        destination: /en/traduccion-jurada-legalizacion/
+      - type: redirect
+        source: /ar/privacy
+        destination: /ar/privacy-policy/
+      - type: redirect
+        source: /en/privacy
+        destination: /en/privacy-policy/
+      - type: redirect
+        source: /ar/refund
+        destination: /ar/refund-policy/
+      - type: redirect
+        source: /en/refund
+        destination: /en/refund-policy/
+      - type: redirect
+        source: /ar/about
+        destination: /ar/
+      - type: redirect
+        source: /en/about
+        destination: /en/
+      - type: redirect
+        source: /about
+        destination: /ar/
+      - type: rewrite
+        source: /ar/nomadas-digitales
+        destination: /ar/nomadas-digitales/index.html
+      - type: rewrite
+        source: /en/nomadas-digitales
+        destination: /en/nomadas-digitales/index.html
+      - type: rewrite
+        source: /ar/estudiar-en-espana
+        destination: /ar/estudiar-en-espana/index.html
+      - type: rewrite
+        source: /en/estudiar-en-espana
+        destination: /en/estudiar-en-espana/index.html
+      - type: rewrite
+        source: /ar/formacion-profesional
+        destination: /ar/formacion-profesional/index.html
+      - type: rewrite
+        source: /en/formacion-profesional
+        destination: /en/formacion-profesional/index.html
+      - type: rewrite
+        source: /ar/traduccion-jurada-legalizacion
+        destination: /ar/traduccion-jurada-legalizacion/index.html
+      - type: rewrite
+        source: /en/traduccion-jurada-legalizacion
+        destination: /en/traduccion-jurada-legalizacion/index.html
+      - type: rewrite
+        source: /ar/non-lucrativa
+        destination: /ar/non-lucrativa/index.html
+      - type: rewrite
+        source: /en/non-lucrativa
+        destination: /en/non-lucrativa/index.html
+      - type: rewrite
+        source: /ar/arraigo-sociolaboral
+        destination: /ar/arraigo-sociolaboral/index.html
+      - type: rewrite
+        source: /en/arraigo-sociolaboral
+        destination: /en/arraigo-sociolaboral/index.html
+      - type: rewrite
+        source: /ar/arraigo-socioformativo
+        destination: /ar/arraigo-socioformativo/index.html
+      - type: rewrite
+        source: /en/arraigo-socioformativo
+        destination: /en/arraigo-socioformativo/index.html
+      - type: rewrite
+        source: /ar/arraigo-segunda-oportunidad
+        destination: /ar/arraigo-segunda-oportunidad/index.html
+      - type: rewrite
+        source: /en/arraigo-segunda-oportunidad
+        destination: /en/arraigo-segunda-oportunidad/index.html
+      - type: rewrite
+        source: /ar/schengen-visa-egypt
+        destination: /ar/schengen-visa-egypt/index.html
+      - type: rewrite
+        source: /en/schengen-visa-egypt
+        destination: /en/schengen-visa-egypt/index.html
+      - type: rewrite
+        source: /ar/articles
+        destination: /ar/articles/index.html
+      - type: rewrite
+        source: /en/articles
+        destination: /en/articles/index.html
+      - type: rewrite
+        source: /ar/contact
+        destination: /ar/contact/index.html
+      - type: rewrite
+        source: /en/contact
+        destination: /en/contact/index.html
+      - type: rewrite
+        source: /ar/share-experience
+        destination: /ar/share-experience/index.html
+      - type: rewrite
+        source: /en/share-experience
+        destination: /en/share-experience/index.html
+      - type: rewrite
+        source: /ar/privacy-policy
+        destination: /ar/privacy-policy/index.html
+      - type: rewrite
+        source: /en/privacy-policy
+        destination: /en/privacy-policy/index.html
+      - type: rewrite
+        source: /ar/refund-policy
+        destination: /ar/refund-policy/index.html
+      - type: rewrite
+        source: /en/refund-policy
+        destination: /en/refund-policy/index.html
+      - type: rewrite
+        source: /ar/article/lista-asociaciones-informe-vulnerabilidad-espana-2026
+        destination: /ar/article/lista-asociaciones-informe-vulnerabilidad-espana-2026/index.html
+      - type: rewrite
+        source: /en/article/lista-asociaciones-informe-vulnerabilidad-espana-2026
+        destination: /en/article/lista-asociaciones-informe-vulnerabilidad-espana-2026/index.html
+      - type: rewrite
+        source: /ar/article/voluntariado-espana-union-europea-cuerpo-solidaridad
+        destination: /ar/article/voluntariado-espana-union-europea-cuerpo-solidaridad/index.html
+      - type: rewrite
+        source: /en/article/voluntariado-espana-union-europea-cuerpo-solidaridad
+        destination: /en/article/voluntariado-espana-union-europea-cuerpo-solidaridad/index.html
+      - type: rewrite
+        source: /ar/article/semana-primera-ley-regularizacion-inmigrantes-espana-2026
+        destination: /ar/article/semana-primera-ley-regularizacion-inmigrantes-espana-2026/index.html
+      - type: rewrite
+        source: /en/article/semana-primera-ley-regularizacion-inmigrantes-espana-2026
+        destination: /en/article/semana-primera-ley-regularizacion-inmigrantes-espana-2026/index.html
+      - type: rewrite
+        source: /ar/article/plan-choque-agilizar-nacionalidad-espanola-2026
+        destination: /ar/article/plan-choque-agilizar-nacionalidad-espanola-2026/index.html
+      - type: rewrite
+        source: /en/article/plan-choque-agilizar-nacionalidad-espanola-2026
+        destination: /en/article/plan-choque-agilizar-nacionalidad-espanola-2026/index.html
+      - type: rewrite
+        source: /ar/article/admision-a-tramite-numero-seguridad-social-regularizacion-2026
+        destination: /ar/article/admision-a-tramite-numero-seguridad-social-regularizacion-2026/index.html
+      - type: rewrite
+        source: /en/article/admision-a-tramite-numero-seguridad-social-regularizacion-2026
+        destination: /en/article/admision-a-tramite-numero-seguridad-social-regularizacion-2026/index.html
+      - type: rewrite
+        source: /ar/article/digital-nomad-visa-spain-requirements-2026
+        destination: /ar/article/digital-nomad-visa-spain-requirements-2026/index.html
+      - type: rewrite
+        source: /en/article/digital-nomad-visa-spain-requirements-2026
+        destination: /en/article/digital-nomad-visa-spain-requirements-2026/index.html
+      - type: rewrite
+        source: /ar/article/beckham-law-digital-nomad-spain-taxes-2026
+        destination: /ar/article/beckham-law-digital-nomad-spain-taxes-2026/index.html
+      - type: rewrite
+        source: /en/article/beckham-law-digital-nomad-spain-taxes-2026
+        destination: /en/article/beckham-law-digital-nomad-spain-taxes-2026/index.html
+      - type: rewrite
+        source: /ar/article/digital-nomad-spain-consulate-vs-uge-application-2026
+        destination: /ar/article/digital-nomad-spain-consulate-vs-uge-application-2026/index.html
+      - type: rewrite
+        source: /en/article/digital-nomad-spain-consulate-vs-uge-application-2026
+        destination: /en/article/digital-nomad-spain-consulate-vs-uge-application-2026/index.html
+      - type: rewrite
+        source: /ar/article/autonomo-freelancer-spain-digital-nomad-guide-2026
+        destination: /ar/article/autonomo-freelancer-spain-digital-nomad-guide-2026/index.html
+      - type: rewrite
+        source: /en/article/autonomo-freelancer-spain-digital-nomad-guide-2026
+        destination: /en/article/autonomo-freelancer-spain-digital-nomad-guide-2026/index.html
+      - type: rewrite
+        source: /ar/article/best-spanish-cities-digital-nomads-cost-comparison-2026
+        destination: /ar/article/best-spanish-cities-digital-nomads-cost-comparison-2026/index.html
+      - type: rewrite
+        source: /en/article/best-spanish-cities-digital-nomads-cost-comparison-2026
+        destination: /en/article/best-spanish-cities-digital-nomads-cost-comparison-2026/index.html
+      - type: rewrite
+        source: /ar/article/seguro-medico-nomadas-digitales-espana-2026
+        destination: /ar/article/seguro-medico-nomadas-digitales-espana-2026/index.html
+      - type: rewrite
+        source: /en/article/seguro-medico-nomadas-digitales-espana-2026
+        destination: /en/article/seguro-medico-nomadas-digitales-espana-2026/index.html
+      - type: rewrite
+        source: /ar/article/renovacion-residencia-nomada-digital-espana-2-anos
+        destination: /ar/article/renovacion-residencia-nomada-digital-espana-2-anos/index.html
+      - type: rewrite
+        source: /en/article/renovacion-residencia-nomada-digital-espana-2-anos
+        destination: /en/article/renovacion-residencia-nomada-digital-espana-2-anos/index.html
+      - type: rewrite
+        source: /ar/article/motivos-denegacion-visa-nomada-digital-espana-soluciones
+        destination: /ar/article/motivos-denegacion-visa-nomada-digital-espana-soluciones/index.html
+      - type: rewrite
+        source: /en/article/motivos-denegacion-visa-nomada-digital-espana-soluciones
+        destination: /en/article/motivos-denegacion-visa-nomada-digital-espana-soluciones/index.html
+      - type: rewrite
+        source: /ar/article/reasons-schengen-visa-rejection-egypt-solutions
+        destination: /ar/article/reasons-schengen-visa-rejection-egypt-solutions/index.html
+      - type: rewrite
+        source: /en/article/reasons-schengen-visa-rejection-egypt-solutions
+        destination: /en/article/reasons-schengen-visa-rejection-egypt-solutions/index.html
+      - type: rewrite
+        source: /ar/article/bank-statement-schengen-visa-egypt-guide-2026
+        destination: /ar/article/bank-statement-schengen-visa-egypt-guide-2026/index.html
+      - type: rewrite
+        source: /en/article/bank-statement-schengen-visa-egypt-guide-2026
+        destination: /en/article/bank-statement-schengen-visa-egypt-guide-2026/index.html
+      - type: rewrite
+        source: /ar/article/non-lucrative-visa-spain-requirements-iprem-2026
+        destination: /ar/article/non-lucrative-visa-spain-requirements-iprem-2026/index.html
+      - type: rewrite
+        source: /en/article/non-lucrative-visa-spain-requirements-iprem-2026
+        destination: /en/article/non-lucrative-visa-spain-requirements-iprem-2026/index.html
+      - type: rewrite
+        source: /ar/article/non-lucrative-vs-digital-nomad-visa-spain-comparison
+        destination: /ar/article/non-lucrative-vs-digital-nomad-visa-spain-comparison/index.html
+      - type: rewrite
+        source: /en/article/non-lucrative-vs-digital-nomad-visa-spain-comparison
+        destination: /en/article/non-lucrative-vs-digital-nomad-visa-spain-comparison/index.html
+      - type: rewrite
+        source: /ar/article/renewal-non-lucrative-visa-spain-convert-work-permit
+        destination: /ar/article/renewal-non-lucrative-visa-spain-convert-work-permit/index.html
+      - type: rewrite
+        source: /en/article/renewal-non-lucrative-visa-spain-convert-work-permit
+        destination: /en/article/renewal-non-lucrative-visa-spain-convert-work-permit/index.html
+      - type: rewrite
+        source: /ar/article/study-visa-spain-complete-guide-requirements-2026
+        destination: /ar/article/study-visa-spain-complete-guide-requirements-2026/index.html
+      - type: rewrite
+        source: /en/article/study-visa-spain-complete-guide-requirements-2026
+        destination: /en/article/study-visa-spain-complete-guide-requirements-2026/index.html
+      - type: rewrite
+        source: /ar/article/student-work-rights-spain-30-hours-law
+        destination: /ar/article/student-work-rights-spain-30-hours-law/index.html
+      - type: rewrite
+        source: /en/article/student-work-rights-spain-30-hours-law
+        destination: /en/article/student-work-rights-spain-30-hours-law/index.html
+      - type: rewrite
+        source: /ar/article/homologacion-titulos-universitarios-bachillerato-espana
+        destination: /ar/article/homologacion-titulos-universitarios-bachillerato-espana/index.html
+      - type: rewrite
+        source: /en/article/homologacion-titulos-universitarios-bachillerato-espana
+        destination: /en/article/homologacion-titulos-universitarios-bachillerato-espana/index.html
+      - type: rewrite
+        source: /ar/article/best-universities-spain-international-students-tuition
+        destination: /ar/article/best-universities-spain-international-students-tuition/index.html
+      - type: rewrite
+        source: /en/article/best-universities-spain-international-students-tuition
+        destination: /en/article/best-universities-spain-international-students-tuition/index.html
+      - type: rewrite
+        source: /ar/article/convert-student-visa-to-work-residence-spain
+        destination: /ar/article/convert-student-visa-to-work-residence-spain/index.html
+      - type: rewrite
+        source: /en/article/convert-student-visa-to-work-residence-spain
+        destination: /en/article/convert-student-visa-to-work-residence-spain/index.html
+      - type: rewrite
+        source: /ar/article/spain-digital-nomad-visa-family-dependents
+        destination: /ar/article/spain-digital-nomad-visa-family-dependents/index.html
+      - type: rewrite
+        source: /en/article/spain-digital-nomad-visa-family-dependents
+        destination: /en/article/spain-digital-nomad-visa-family-dependents/index.html
+      - type: rewrite
+        source: /ar/article/remote-employee-vs-contractor-spain-digital-nomad-social-security
+        destination: /ar/article/remote-employee-vs-contractor-spain-digital-nomad-social-security/index.html
+      - type: rewrite
+        source: /en/article/remote-employee-vs-contractor-spain-digital-nomad-social-security
+        destination: /en/article/remote-employee-vs-contractor-spain-digital-nomad-social-security/index.html
+      - type: rewrite
+        source: /ar/article/spain-digital-nomad-visa-permanent-residency-citizenship-travel-limits
+        destination: /ar/article/spain-digital-nomad-visa-permanent-residency-citizenship-travel-limits/index.html
+      - type: rewrite
+        source: /en/article/spain-digital-nomad-visa-permanent-residency-citizenship-travel-limits
+        destination: /en/article/spain-digital-nomad-visa-permanent-residency-citizenship-travel-limits/index.html
+      - type: rewrite
+        source: /ar/article/renting-apartment-banking-padron-digital-nomads-spain
+        destination: /ar/article/renting-apartment-banking-padron-digital-nomads-spain/index.html
+      - type: rewrite
+        source: /en/article/renting-apartment-banking-padron-digital-nomads-spain
+        destination: /en/article/renting-apartment-banking-padron-digital-nomads-spain/index.html
+      - type: rewrite
+        source: /ar/article/caso-real-aprobacion-nomada-digital-egipto-autonomo-3-anos
+        destination: /ar/article/caso-real-aprobacion-nomada-digital-egipto-autonomo-3-anos/index.html
+      - type: rewrite
+        source: /en/article/real-case-approval-spain-digital-nomad-egypt-freelancer
+        destination: /en/article/real-case-approval-spain-digital-nomad-egypt-freelancer/index.html
+      - type: rewrite
+        source: /ar/article/aprobacion-residencia-menor-nacido-espana-nacionalidad-un-ano
+        destination: /ar/article/aprobacion-residencia-menor-nacido-espana-nacionalidad-un-ano/index.html
+      - type: rewrite
+        source: /en/article/approval-residency-child-born-spain-spanish-citizenship-one-year
+        destination: /en/article/approval-residency-child-born-spain-spanish-citizenship-one-year/index.html
+      - type: rewrite
+        source: /ar/article/formacion-profesional-publica-espana-guia-completa-2026
+        destination: /ar/article/formacion-profesional-publica-espana-guia-completa-2026/index.html
+      - type: rewrite
+        source: /en/article/formacion-profesional-publica-espana-guia-completa-2026
+        destination: /en/article/formacion-profesional-publica-espana-guia-completa-2026/index.html
+      - type: rewrite
+        source: /ar/article/formacion-profesional-privada-espana-centros-autorizados-costes
+        destination: /ar/article/formacion-profesional-privada-espana-centros-autorizados-costes/index.html
+      - type: rewrite
+        source: /en/article/formacion-profesional-privada-espana-centros-autorizados-costes
+        destination: /en/article/formacion-profesional-privada-espana-centros-autorizados-costes/index.html
+      - type: rewrite
+        source: /ar/article/formacion-profesional-residencia-trabajo-estudiantes-espana
+        destination: /ar/article/formacion-profesional-residencia-trabajo-estudiantes-espana/index.html
+      - type: rewrite
+        source: /en/article/formacion-profesional-residencia-trabajo-estudiantes-espana
+        destination: /en/article/formacion-profesional-residencia-trabajo-estudiantes-espana/index.html
+      - type: rewrite
+        source: /ar/article/afdal-baramij-taashirat-albadw-ar-raqamiyin-muqaranah-isbania
+        destination: /ar/article/afdal-baramij-taashirat-albadw-ar-raqamiyin-muqaranah-isbania/index.html
+      - type: rewrite
+        source: /en/article/best-digital-nomad-visas-comparison-spain-residency
+        destination: /en/article/best-digital-nomad-visas-comparison-spain-residency/index.html
+      - type: rewrite
+        source: /ar/article/hal-tamnah-isbania-aljinsiyah-lilmawalid-huquq-al-tifl-sanah
+        destination: /ar/article/hal-tamnah-isbania-aljinsiyah-lilmawalid-huquq-al-tifl-sanah/index.html
+      - type: rewrite
+        source: /en/article/spain-citizenship-by-birth-rights-newborn-one-year-residency
+        destination: /en/article/spain-citizenship-by-birth-rights-newborn-one-year-residency/index.html
+      - type: rewrite
+        source: /ar/article/concesion-oficial-residencia-nomada-digital-egipto-autonomo-madrid
+        destination: /ar/article/concesion-oficial-residencia-nomada-digital-egipto-autonomo-madrid/index.html
+      - type: rewrite
+        source: /en/article/official-concession-spain-digital-nomad-residency-autonomo
+        destination: /en/article/official-concession-spain-digital-nomad-residency-autonomo/index.html
+      - type: rewrite
+        source: /ar/article/nueva-ley-nacionalidad-espanola-propuesta-pp-requisitos-2026
+        destination: /ar/article/nueva-ley-nacionalidad-espanola-propuesta-pp-requisitos-2026/index.html
+      - type: rewrite
+        source: /en/article/nueva-ley-nacionalidad-espanola-propuesta-pp-requisitos-2026
+        destination: /en/article/nueva-ley-nacionalidad-espanola-propuesta-pp-requisitos-2026/index.html
       - type: rewrite
         source: /*
         destination: /index.html

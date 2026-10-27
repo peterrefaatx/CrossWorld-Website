@@ -4,6 +4,13 @@
 /ar/study-spain         /ar/estudiar-en-espana    301!
 /en/study-spain         /en/estudiar-en-espana    301!
 
+/ar/fp-spain            /ar/formacion-profesional 301!
+/en/fp-spain            /en/formacion-profesional 301!
+/ar/traduccion-jurada   /ar/traduccion-jurada-legalizacion 301!
+/en/traduccion-jurada   /en/traduccion-jurada-legalizacion 301!
+/ar/certified-translation-legalization /ar/traduccion-jurada-legalizacion 301!
+/en/certified-translation-legalization /en/traduccion-jurada-legalizacion 301!
+
 # Legal Policy Aliases
 /ar/privacy             /ar/privacy-policy        301!
 /en/privacy             /en/privacy-policy        301!
@@ -18,6 +25,10 @@
 # Removed Articles Redirects
 /ar/article/tramites-tie-nie-huellas-nomadas-digitales-espana    /ar/articles    301!
 /en/article/tramites-tie-nie-huellas-nomadas-digitales-espana    /en/articles    301!
+
+# Static HTML Rewrites for Non-Trailing-Slash Requests
+/ar/article/:slug       /ar/article/:slug/index.html 200
+/en/article/:slug       /en/article/:slug/index.html 200
 
 # SPA Fallback for all other routes
 /*                      /index.html               200

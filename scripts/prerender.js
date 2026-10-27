@@ -109,6 +109,7 @@ const STATIC_SERVICES = [
   {
     path: '',
     seoKey: 'home',
+    image: '/images/services/digital-nomad.webp',
     h1Ar: 'خدمات قانونية متخصصة في الهجرة والإقامة في إسبانيا',
     h1En: 'Specialized Legal & Relocation Services in Spain',
     category: 'Home',
@@ -137,6 +138,7 @@ const STATIC_SERVICES = [
   {
     path: 'nomadas-digitales',
     seoKey: 'digitalNomad',
+    image: '/images/services/digital-nomad.webp',
     h1Ar: 'إقامة وتأشيرة الرحل الرقميين في إسبانيا 2026 (Digital Nomad Visa)',
     h1En: 'Spain Digital Nomad Visa & Residency 2026',
     category: 'Digital Nomad',
@@ -163,6 +165,7 @@ const STATIC_SERVICES = [
   {
     path: 'estudiar-en-espana',
     seoKey: 'studySpain',
+    image: '/images/services/study-spain.webp',
     h1Ar: 'الدراسة في إسبانيا والقبول الجامعي وتأشيرة الطالب',
     h1En: 'Study in Spain: University Admissions & Student Residency',
     category: 'Education',
@@ -186,6 +189,7 @@ const STATIC_SERVICES = [
   {
     path: 'formacion-profesional',
     seoKey: 'formacionProfesional',
+    image: '/images/services/formacion-profesional.webp',
     h1Ar: 'دراسة التكوين المهني في إسبانيا (Formación Profesional - FP)',
     h1En: 'Vocational Training in Spain (Formación Profesional - FP)',
     category: 'Vocational Training',
@@ -203,6 +207,7 @@ const STATIC_SERVICES = [
   {
     path: 'traduccion-jurada-legalizacion',
     seoKey: 'traduccionLegalizacion',
+    image: '/images/services/degree-homologation-desk.webp',
     h1Ar: 'الترجمة المحلفة وتوثيق المستندات في إسبانيا من الباب للباب',
     h1En: 'Certified Translation & Legalization in Spain (Door-to-Door)',
     category: 'Translation & Legalization',
@@ -227,6 +232,7 @@ const STATIC_SERVICES = [
   {
     path: 'non-lucrativa',
     seoKey: 'nonLucrativa',
+    image: '/images/services/non-lucrativa.webp',
     h1Ar: 'تأشيرة الإقامة غير الربحية في إسبانيا (Non-Lucrative Residence)',
     h1En: 'Spain Non-Lucrative Residency Visa (Residencia No Lucrativa)',
     category: 'Non-Lucrative',
@@ -245,6 +251,7 @@ const STATIC_SERVICES = [
   {
     path: 'arraigo-sociolaboral',
     seoKey: 'arraigoSociolaboral',
+    image: '/images/services/arraigo-sociolaboral.webp',
     h1Ar: 'تسوية الأوضاع عبر إقامة العمل في إسبانيا (Arraigo Sociolaboral)',
     h1En: 'Arraigo Sociolaboral: Legal Residency & Work Permit in Spain',
     category: 'Arraigo',
@@ -263,6 +270,7 @@ const STATIC_SERVICES = [
   {
     path: 'arraigo-socioformativo',
     seoKey: 'arraigoSocioformativo',
+    image: '/images/services/arraigo-socioformativo.webp',
     h1Ar: 'الإقامة عبر التدريب والتأهيل المهني في إسبانيا (Arraigo Socioformativo)',
     h1En: 'Arraigo Socioformativo: Residency through Training in Spain',
     category: 'Arraigo',
@@ -280,6 +288,7 @@ const STATIC_SERVICES = [
   {
     path: 'arraigo-segunda-oportunidad',
     seoKey: 'arraigoSegunda',
+    image: '/images/services/arraigo-segunda.webp',
     h1Ar: 'استعادة تصريح الإقامة في إسبانيا (Arraigo Segunda Oportunidad)',
     h1En: 'Arraigo Segunda Oportunidad: Recover Your Spanish Residence Permit',
     category: 'Arraigo',
@@ -297,6 +306,7 @@ const STATIC_SERVICES = [
   {
     path: 'schengen-visa-egypt',
     seoKey: 'schengenVisa',
+    image: '/images/services/schengen-egypt.webp',
     h1Ar: 'تجهيز ملف تأشيرة شنغن من مصر باحترافية وتفادي أسباب الرفض',
     h1En: 'Schengen Visa File Preparation from Egypt & Rejection Prevention',
     category: 'Schengen',
@@ -314,6 +324,7 @@ const STATIC_SERVICES = [
   {
     path: 'articles',
     seoKey: 'articles',
+    image: '/images/Logo%20Vertical%20-%20Final.svg',
     h1Ar: 'دليل ومقالات الهجرة والإقامة في إسبانيا',
     h1En: 'Spain Immigration & Legal Residency Articles & Guides',
     category: 'Articles',
@@ -332,6 +343,7 @@ const STATIC_SERVICES = [
   {
     path: 'contact',
     seoKey: 'contact',
+    image: '/images/Logo%20Vertical%20-%20Final.svg',
     h1Ar: 'تواصل مع مستشاري CrossWorld في مدريد',
     h1En: 'Contact CrossWorld Legal Consultants in Madrid',
     category: 'Contact',
@@ -350,6 +362,7 @@ const STATIC_SERVICES = [
   {
     path: 'share-experience',
     seoKey: 'shareExperience',
+    image: '/images/Logo%20Vertical%20-%20Final.svg',
     h1Ar: 'شارك تجربتك مع خدمات CrossWorld',
     h1En: 'Share Your Experience with CrossWorld',
     category: 'Testimonials',
@@ -365,6 +378,7 @@ const STATIC_SERVICES = [
   {
     path: 'privacy-policy',
     seoKey: 'privacyPolicy',
+    image: '/images/Logo%20Vertical%20-%20Final.svg',
     h1Ar: 'سياسة الخصوصية وحماية البيانات الشخصية',
     h1En: 'Privacy Policy & Personal Data Protection',
     category: 'Legal',
@@ -380,6 +394,7 @@ const STATIC_SERVICES = [
   {
     path: 'refund-policy',
     seoKey: 'refundPolicy',
+    image: '/images/Logo%20Vertical%20-%20Final.svg',
     h1Ar: 'سياسة وشروط استرداد الرسوم',
     h1En: 'Refund Policy & Terms',
     category: 'Legal',
@@ -545,6 +560,7 @@ function renderHtmlFile({
   arUrl,
   enUrl,
   ogType = 'website',
+  image,
   bodyContentHtml,
   schemaJson,
 }) {
@@ -578,6 +594,12 @@ function renderHtmlFile({
     /<meta\s+property="og:locale"\s+content=".*?"\s*\/?>/i,
     `<meta property="og:locale" content="${isAr ? 'ar_AR' : 'en_US'}" />`
   );
+
+  if (image) {
+    const fullImageUrl = image.startsWith('http') ? image : `${BASE_URL}${image}`;
+    html = html.replace(/<meta\s+property="og:image"\s+content=".*?"\s*\/?>/i, `<meta property="og:image" content="${fullImageUrl}" />`);
+    html = html.replace(/<meta\s+name="twitter:image"\s+content=".*?"\s*\/?>/i, `<meta name="twitter:image" content="${fullImageUrl}" />`);
+  }
 
   html = html.replace(/<meta\s+name="twitter:title"\s+content=".*?"\s*\/?>/i, `<meta name="twitter:title" content="${title}" />`);
   html = html.replace(
@@ -730,6 +752,7 @@ export function prerender() {
         arUrl,
         enUrl,
         ogType: 'website',
+        image: page.image,
         bodyContentHtml,
         schemaJson,
       });
@@ -870,6 +893,7 @@ export function prerender() {
         arUrl,
         enUrl,
         ogType: 'article',
+        image: art.image,
         bodyContentHtml,
         schemaJson,
       });
@@ -879,7 +903,71 @@ export function prerender() {
   }
 
   console.log(`[Prerender Success] Successfully generated ${renderedCount} fully static, SEO-complete HTML pages!`);
+
+  // Synchronize Render static routing blueprint with clean URL rewrites
+  updateRenderYaml(STATIC_SERVICES, articles);
+}
+
+export function updateRenderYaml(staticServices, articlesList) {
+  const renderYamlPath = path.resolve(__dirname, '../render.yaml');
+  if (!fs.existsSync(renderYamlPath)) return;
+
+  const content = fs.readFileSync(renderYamlPath, 'utf8');
+
+  // Build the list of explicit rewrites for all static services and articles
+  const routes = [];
+
+  // 1. Root redirect to /ar/
+  routes.push('      - type: redirect\n        source: /\n        destination: /ar/');
+
+  // 2. Standard 301 aliases
+  routes.push('      - type: redirect\n        source: /ar/estudios\n        destination: /ar/estudiar-en-espana/');
+  routes.push('      - type: redirect\n        source: /en/estudios\n        destination: /en/estudiar-en-espana/');
+  routes.push('      - type: redirect\n        source: /ar/study-spain\n        destination: /ar/estudiar-en-espana/');
+  routes.push('      - type: redirect\n        source: /en/study-spain\n        destination: /en/estudiar-en-espana/');
+  routes.push('      - type: redirect\n        source: /ar/fp-spain\n        destination: /ar/formacion-profesional/');
+  routes.push('      - type: redirect\n        source: /en/fp-spain\n        destination: /en/formacion-profesional/');
+  routes.push('      - type: redirect\n        source: /ar/traduccion-jurada\n        destination: /ar/traduccion-jurada-legalizacion/');
+  routes.push('      - type: redirect\n        source: /en/traduccion-jurada\n        destination: /en/traduccion-jurada-legalizacion/');
+  routes.push('      - type: redirect\n        source: /ar/certified-translation-legalization\n        destination: /ar/traduccion-jurada-legalizacion/');
+  routes.push('      - type: redirect\n        source: /en/certified-translation-legalization\n        destination: /en/traduccion-jurada-legalizacion/');
+  routes.push('      - type: redirect\n        source: /ar/privacy\n        destination: /ar/privacy-policy/');
+  routes.push('      - type: redirect\n        source: /en/privacy\n        destination: /en/privacy-policy/');
+  routes.push('      - type: redirect\n        source: /ar/refund\n        destination: /ar/refund-policy/');
+  routes.push('      - type: redirect\n        source: /en/refund\n        destination: /en/refund-policy/');
+  routes.push('      - type: redirect\n        source: /ar/about\n        destination: /ar/');
+  routes.push('      - type: redirect\n        source: /en/about\n        destination: /en/');
+  routes.push('      - type: redirect\n        source: /about\n        destination: /ar/');
+
+  // 3. Static service rewrites (for clean non-trailing-slash requests to serve prerendered index.html)
+  for (const page of staticServices) {
+    if (!page.path) continue;
+    routes.push(`      - type: rewrite\n        source: /ar/${page.path}\n        destination: /ar/${page.path}/index.html`);
+    routes.push(`      - type: rewrite\n        source: /en/${page.path}\n        destination: /en/${page.path}/index.html`);
+  }
+
+  // 4. Articles rewrites (for clean non-trailing-slash requests to serve prerendered index.html)
+  for (const art of articlesList) {
+    const slugAr = art.slug_ar || art.slug;
+    const slugEn = art.slug_en || art.slug;
+    routes.push(`      - type: rewrite\n        source: /ar/article/${slugAr}\n        destination: /ar/article/${slugAr}/index.html`);
+    if (slugEn && slugEn !== slugAr) {
+      routes.push(`      - type: rewrite\n        source: /en/article/${slugEn}\n        destination: /en/article/${slugEn}/index.html`);
+    } else {
+      routes.push(`      - type: rewrite\n        source: /en/article/${slugAr}\n        destination: /en/article/${slugAr}/index.html`);
+    }
+  }
+
+  // 5. Global catch-all SPA rewrite for any client-side routes
+  routes.push('      - type: rewrite\n        source: /*\n        destination: /index.html');
+
+  const newRoutesBlock = `    routes:\n${routes.join('\n')}`;
+
+  const updatedContent = content.replace(/ {4}routes:[\s\S]*?(?=\n {2}#|\n\n|\n[a-z]|$)/i, newRoutesBlock);
+  fs.writeFileSync(renderYamlPath, updatedContent, 'utf8');
+  console.log(`[Render Config] Synchronized render.yaml with ${routes.length} routing and rewrite rules.`);
 }
 
 // Run if called directly
 prerender();
+
