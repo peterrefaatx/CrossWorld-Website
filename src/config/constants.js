@@ -35,37 +35,37 @@ export const SERVICES = [
   {
     id: 'digital-nomad',
     name: 'إقامة الرحل الرقميين',
-    path: '/nomadas-digitales',
+    path: '/nomadas-digitales/',
     description: 'للعاملين عن بُعد والمستقلين'
   },
   {
     id: 'non-lucrativa',
     name: 'تأشيرة الإقامة غير الربحية',
-    path: '/non-lucrativa',
+    path: '/non-lucrativa/',
     description: 'للمتقاعدين وأصحاب الدخل السلبي'
   },
   {
     id: 'arraigo',
     name: 'إقامة Arraigo Sociolaboral',
-    path: '/arraigo-sociolaboral',
+    path: '/arraigo-sociolaboral/',
     description: 'للمقيمين في إسبانيا لمدة سنتين'
   },
   {
     id: 'regularization',
     name: 'التسوية الاستثنائية',
-    path: '/regularizacion-excepcional',
+    path: '/regularizacion-excepcional/',
     description: 'برنامج التسوية الحكومي'
   },
   {
     id: 'schengen-visa',
     name: 'تجهيز ملف تأشيرة شنغن',
-    path: '/schengen-visa-egypt',
+    path: '/schengen-visa-egypt/',
     description: 'تجهيز ملف شنغن احترافي من مصر'
   },
   {
     id: 'formacion-profesional',
     name: 'التكوين المهني في إسبانيا',
-    path: '/formacion-profesional',
+    path: '/formacion-profesional/',
     description: 'دراسة التكوين المهني الحكومي والخاص'
   }
 ];

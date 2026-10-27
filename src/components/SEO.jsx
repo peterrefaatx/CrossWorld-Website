@@ -44,61 +44,87 @@ function setLinkTag(rel, href, extraAttr = null, extraVal = null) {
 }
 
 /**
- * Optimizes meta description lengths between 120 and 155 characters for Ahrefs / Google SERPs.
+ * Sanitizes Arabic strings with embedded Latin letters/words (e.g. CrossWorld, UGE, SMI, FP)
+ * by applying Unicode Bidirectional markers (RLM: \u200F) to prevent punctuation & sentence inversion
+ * in social media and chat previews (WhatsApp, Messenger, Telegram, Twitter, etc.).
  */
-export function optimizeMetaDescription(desc, max = 155, min = 120) {
-  if (!desc) return '';
-  let clean = desc.replace(/\s+/g, ' ').trim();
-  if (clean.length <= max) {
-    return clean;
+export function sanitizeArabicBidi(text) {
+  if (!text) return '';
+  let str = String(text).trim();
+  // 1. Isolate neutral punctuation following Latin letters: e.g. "CrossWorld: " -> "CrossWorld\u200F: "
+  str = str.replace(/([A-Za-z0-9])\s*([:\-–—|؛،,])\s*/g, '$1\u200F $2 ');
+  // 2. Isolate parentheses wrapping Latin words: e.g. "(UGE)" -> "\u200F(UGE)\u200F"
+  str = str.replace(/\(([^()\u0600-\u06FF]*[A-Za-z][^()\u0600-\u06FF]*)\)/g, '\u200F($1)\u200F');
+  // 3. Ensure string starts with Unicode Right-to-Left Mark (RLM)
+  if (!str.startsWith('\u200F')) {
+    str = '\u200F' + str;
   }
-  const searchSlice = clean.slice(0, max);
-  const lastSentenceEnd = Math.max(
-    searchSlice.lastIndexOf('. '),
-    searchSlice.lastIndexOf('.\n'),
-    searchSlice.lastIndexOf('? '),
-    searchSlice.lastIndexOf('! ')
-  );
-  if (lastSentenceEnd >= min) {
-    return searchSlice.slice(0, lastSentenceEnd + 1).trim();
+  // 4. Ensure string ends with Unicode Right-to-Left Mark (RLM)
+  if (!str.endsWith('\u200F')) {
+    str = str + '\u200F';
   }
-  const lastClauseEnd = Math.max(
-    searchSlice.lastIndexOf('، '),
-    searchSlice.lastIndexOf(', '),
-    searchSlice.lastIndexOf('; '),
-    searchSlice.lastIndexOf(' - ')
-  );
-  if (lastClauseEnd >= min) {
-    const cut = searchSlice.slice(0, lastClauseEnd).trim();
-    return cut.endsWith('.') ? cut : cut + '.';
-  }
-  const lastSpace = searchSlice.lastIndexOf(' ');
-  if (lastSpace >= min) {
-    let cut = searchSlice.slice(0, lastSpace).trim();
-    cut = cut.replace(/[\s,،;:\-–—\.]+$/, '');
-    return cut + '.';
-  }
-  return searchSlice.slice(0, max - 1).trim() + '.';
+  return str.replace(/\u200F+/g, '\u200F').replace(/\s+/g, ' ').trim();
 }
 
 /**
- * Formats browser titles strictly to "CrossWorld | [Page Name]" format (<= 60 chars).
+ * Optimizes meta description lengths between 120 and 155 characters for Ahrefs / Google SERPs.
  */
-export function formatTitle(rawTitle, max = 60) {
+export function optimizeMetaDescription(desc, max = 155, min = 120, lang = 'ar') {
+  if (!desc) return '';
+  let clean = desc.replace(/\u200F/g, '').replace(/\s+/g, ' ').trim();
+  let result = clean;
+  if (clean.length > max) {
+    const searchSlice = clean.slice(0, max);
+    const lastSentenceEnd = Math.max(
+      searchSlice.lastIndexOf('. '),
+      searchSlice.lastIndexOf('.\n'),
+      searchSlice.lastIndexOf('? '),
+      searchSlice.lastIndexOf('! ')
+    );
+    if (lastSentenceEnd >= min) {
+      result = searchSlice.slice(0, lastSentenceEnd + 1).trim();
+    } else {
+      const lastClauseEnd = Math.max(
+        searchSlice.lastIndexOf('، '),
+        searchSlice.lastIndexOf(', '),
+        searchSlice.lastIndexOf('; '),
+        searchSlice.lastIndexOf(' - ')
+      );
+      if (lastClauseEnd >= min) {
+        const cut = searchSlice.slice(0, lastClauseEnd).trim();
+        result = cut.endsWith('.') ? cut : cut + '.';
+      } else {
+        const lastSpace = searchSlice.lastIndexOf(' ');
+        if (lastSpace >= min) {
+          let cut = searchSlice.slice(0, lastSpace).trim();
+          cut = cut.replace(/[\s,،;:\-–—\.]+$/, '');
+          result = cut + '.';
+        } else {
+          result = searchSlice.slice(0, max - 1).trim() + '.';
+        }
+      }
+    }
+  }
+  const isAr = lang === 'ar' || /[\u0600-\u06FF]/.test(result);
+  return isAr ? sanitizeArabicBidi(result) : result;
+}
+
+/**
+ * Formats browser titles strictly to "Page Title | CrossWorld" (Arabic) or "CrossWorld | Page Title" (English) <= 60 chars.
+ */
+export function formatTitle(rawTitle, max = 60, lang = 'ar') {
   if (!rawTitle) return 'CrossWorld';
   let clean = rawTitle
     .replace(/^CrossWorld\s*[\|\-–—:]\s*/i, '')
     .replace(/\s*[\|\-–—:]\s*CrossWorld$/i, '')
+    .replace(/\u200F/g, '')
     .trim();
 
   if (!clean || clean.toLowerCase() === 'crossworld') {
     return 'CrossWorld';
   }
 
-  const candidate = `CrossWorld | ${clean}`;
-  if (candidate.length <= max) {
-    return candidate;
-  }
+  const isAr = lang === 'ar' || /[\u0600-\u06FF]/.test(clean);
 
   // Strip verbose prefixes
   let shortened = clean
@@ -111,27 +137,37 @@ export function formatTitle(rawTitle, max = 60) {
     .replace(/^دليل\s+/i, '')
     .trim();
 
-  if (`CrossWorld | ${shortened}`.length <= max) {
-    return `CrossWorld | ${shortened}`;
-  }
-
-  const separators = [':', '?', '؟', ' - ', ' | '];
-  for (const sep of separators) {
-    if (shortened.includes(sep)) {
-      const firstPart = shortened.split(sep)[0].trim();
-      if (firstPart && `CrossWorld | ${firstPart}`.length <= max && `CrossWorld | ${firstPart}`.length >= 25) {
-        return `CrossWorld | ${firstPart}`;
+  const maxCoreLen = max - 14;
+  let core = clean;
+  if ((isAr ? `${clean} | CrossWorld` : `CrossWorld | ${clean}`).length > max) {
+    if ((isAr ? `${shortened} | CrossWorld` : `CrossWorld | ${shortened}`).length <= max) {
+      core = shortened;
+    } else {
+      const separators = [':', '?', '؟', ' - ', ' | '];
+      let found = false;
+      for (const sep of separators) {
+        if (shortened.includes(sep)) {
+          const firstPart = shortened.split(sep)[0].trim();
+          if (firstPart && firstPart.length <= maxCoreLen && firstPart.length >= 20) {
+            core = firstPart;
+            found = true;
+            break;
+          }
+        }
+      }
+      if (!found) {
+        const slice = shortened.slice(0, maxCoreLen);
+        const lastSpace = slice.lastIndexOf(' ');
+        const trimmed = lastSpace > 20 ? slice.slice(0, lastSpace) : slice;
+        core = trimmed.replace(/[\s,،;:\-–—\.]+$/, '').trim();
       }
     }
   }
 
-  const maxCoreLen = max - 14;
-  const slice = shortened.slice(0, maxCoreLen);
-  const lastSpace = slice.lastIndexOf(' ');
-  const trimmed = lastSpace > 20 ? slice.slice(0, lastSpace) : slice;
-  const finalCore = trimmed.replace(/[\s,،;:\-–—\.]+$/, '').trim();
-
-  return `CrossWorld | ${finalCore}`;
+  if (isAr) {
+    return sanitizeArabicBidi(`${core} | CrossWorld`);
+  }
+  return `CrossWorld | ${core}`;
 }
 
 /**
@@ -180,7 +216,7 @@ export default function SEO({
       resolvedTitle = fallbackTitle;
     }
 
-    const finalTitle = formatTitle(resolvedTitle);
+    const finalTitle = formatTitle(resolvedTitle, 60, currentLang);
     document.title = finalTitle;
 
     // 2. Resolve localized description
@@ -206,18 +242,16 @@ export default function SEO({
     if (!resolvedDesc && fallbackDesc) {
       resolvedDesc = fallbackDesc;
     }
-    const finalDesc = optimizeMetaDescription(resolvedDesc, 155, 120);
+    const finalDesc = optimizeMetaDescription(resolvedDesc, 155, 120, currentLang);
 
     // 3. Robots meta tag
     const robotsDirective = noindex ? 'noindex, nofollow' : 'index, follow';
     setMetaTag('name', 'robots', robotsDirective);
 
-    // 4. Canonical URL & Hreflang
+    // 4. Canonical URL & Hreflang with strict trailing slash
     const rawPath = canonicalPath || location.pathname;
-    // Strip trailing slashes, queries, hashes
-    const cleanPath = rawPath.split('?')[0].split('#')[0].replace(/\/+$/, '') || '/';
-    // If cleanPath is root '/', normalize to '/ar' since root redirects to '/ar'
-    const normalizedCanonicalPath = cleanPath === '/' ? '/ar' : cleanPath;
+    const cleanPath = rawPath.split('?')[0].split('#')[0].replace(/\/+$/, '');
+    const normalizedCanonicalPath = cleanPath ? `${cleanPath}/` : '/ar/';
     const canonicalUrl = `${BASE_URL}${normalizedCanonicalPath}`;
 
     if (noindex) {
@@ -232,24 +266,25 @@ export default function SEO({
       if (!noHreflang) {
         if (hreflangAlternates && typeof hreflangAlternates === 'object') {
           if (hreflangAlternates.ar) {
-            const arUrl = hreflangAlternates.ar.startsWith('http') ? hreflangAlternates.ar : `${BASE_URL}${hreflangAlternates.ar}`;
+            const arUrl = hreflangAlternates.ar.startsWith('http') ? hreflangAlternates.ar : `${BASE_URL}${hreflangAlternates.ar.replace(/\/+$/, '')}/`;
             setLinkTag('alternate', arUrl, 'hreflang', 'ar');
           }
           if (hreflangAlternates.en) {
-            const enUrl = hreflangAlternates.en.startsWith('http') ? hreflangAlternates.en : `${BASE_URL}${hreflangAlternates.en}`;
+            const enUrl = hreflangAlternates.en.startsWith('http') ? hreflangAlternates.en : `${BASE_URL}${hreflangAlternates.en.replace(/\/+$/, '')}/`;
             setLinkTag('alternate', enUrl, 'hreflang', 'en');
           }
           const defaultTarget = hreflangAlternates.xDefault || hreflangAlternates.ar || hreflangAlternates.en;
           if (defaultTarget) {
-            const defaultUrl = defaultTarget.startsWith('http') ? defaultTarget : `${BASE_URL}${defaultTarget}`;
+            const defaultUrl = defaultTarget.startsWith('http') ? defaultTarget : `${BASE_URL}${defaultTarget.replace(/\/+$/, '')}/`;
             setLinkTag('alternate', defaultUrl, 'hreflang', 'x-default');
           }
         } else {
-          // Compute multilingual alternate URLs automatically
-          const subPath = normalizedCanonicalPath.replace(/^\/(?:ar|en)(?=\/|$)/, '') || '';
-          const arUrl = `${BASE_URL}/ar${subPath}`;
-          const enUrl = `${BASE_URL}/en${subPath}`;
-          const xDefaultUrl = `${BASE_URL}/ar${subPath}`;
+          // Compute multilingual alternate URLs automatically with trailing slash
+          const subPath = normalizedCanonicalPath.replace(/^\/(?:ar|en)(?=\/|$)/, '').replace(/\/+$/, '');
+          const subPathClean = subPath ? `${subPath}/` : '/';
+          const arUrl = `${BASE_URL}/ar${subPathClean}`;
+          const enUrl = `${BASE_URL}/en${subPathClean}`;
+          const xDefaultUrl = `${BASE_URL}/ar${subPathClean}`;
 
           setLinkTag('alternate', arUrl, 'hreflang', 'ar');
           setLinkTag('alternate', enUrl, 'hreflang', 'en');

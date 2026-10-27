@@ -7,30 +7,30 @@ import { useTranslation } from 'react-i18next';
 
 // Navigation links generated from translations
 const getNavLinks = (t, lang) => [
-  { id: 'home', label: t('nav.home', 'الرئيسية'), path: `/${lang}` },
+  { id: 'home', label: t('nav.home', 'الرئيسية'), path: `/${lang}/` },
   {
     id: 'residencies',
     label: t('nav.residencies', 'الإقامات'),
     megaMenu: [
       {
         label: t('services.digitalNomad.title'),
-        path: `/${lang}/nomadas-digitales`,
+        path: `/${lang}/nomadas-digitales/`,
       },
       {
         label: t('services.nonLucrativa.title'),
-        path: `/${lang}/non-lucrativa`,
+        path: `/${lang}/non-lucrativa/`,
       },
       {
         label: t('services.arraigoSociolaboral.title'),
-        path: `/${lang}/arraigo-sociolaboral`,
+        path: `/${lang}/arraigo-sociolaboral/`,
       },
       {
         label: t('services.arraigoSocioformativo.title'),
-        path: `/${lang}/arraigo-socioformativo`,
+        path: `/${lang}/arraigo-socioformativo/`,
       },
       {
         label: t('services.arraigoSegunda.title'),
-        path: `/${lang}/arraigo-segunda-oportunidad`,
+        path: `/${lang}/arraigo-segunda-oportunidad/`,
       },
     ],
   },
@@ -40,24 +40,24 @@ const getNavLinks = (t, lang) => [
     megaMenu: [
       {
         label: t('services.studySpain.title'),
-        path: `/${lang}/estudiar-en-espana`,
+        path: `/${lang}/estudiar-en-espana/`,
       },
       {
         label: t('services.formacionProfesional.title', 'التكوين المهني (FP)'),
-        path: `/${lang}/formacion-profesional`,
+        path: `/${lang}/formacion-profesional/`,
       },
       {
         label: lang === 'ar' ? 'الترجمة المحلفة وتوثيق المستندات' : 'Certified Translation & Legalization',
-        path: `/${lang}/traduccion-jurada-legalizacion`,
+        path: `/${lang}/traduccion-jurada-legalizacion/`,
       },
       {
         label: t('services.schengenVisa.title'),
-        path: `/${lang}/schengen-visa-egypt`,
+        path: `/${lang}/schengen-visa-egypt/`,
       },
     ],
   },
-  { id: 'news', label: t('nav.news', 'الأخبار والمقالات'), path: `/${lang}/articles` },
-  { id: 'contact', label: t('nav.contact', 'تواصل معنا'), path: `/${lang}/contact` },
+  { id: 'news', label: t('nav.news', 'الأخبار والمقالات'), path: `/${lang}/articles/` },
+  { id: 'contact', label: t('nav.contact', 'تواصل معنا'), path: `/${lang}/contact/` },
 ];
 
 export default function Navbar() {

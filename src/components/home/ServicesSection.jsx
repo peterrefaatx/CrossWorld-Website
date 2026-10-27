@@ -35,7 +35,7 @@ function ServicesSection() {
             : "For remote workers and freelancers, legal residence in Spain while keeping your clients abroad.",
         }
       ),
-      href: `/${currentLang}/nomadas-digitales`,
+      href: `/${currentLang}/nomadas-digitales/`,
       image: "/images/digitalnomadhero.webp",
     },
     {
@@ -53,7 +53,7 @@ function ServicesSection() {
             : "For residents with stable income from outside Spain without needing to work inside.",
         }
       ),
-      href: `/${currentLang}/non-lucrativa`,
+      href: `/${currentLang}/non-lucrativa/`,
       image: "/images/services/non-lucrativa.webp",
     },
     {
@@ -71,7 +71,7 @@ function ServicesSection() {
             : "Accredited admission to top Spanish universities, diploma homologation, and a student visa granting up to 30 hours weekly work and post-grad work transition.",
         }
       ),
-      href: `/${currentLang}/estudiar-en-espana`,
+      href: `/${currentLang}/estudiar-en-espana/`,
       image: "/images/services/study-spain.webp",
     },
     {
@@ -89,7 +89,7 @@ function ServicesSection() {
             : "Complete Schengen visa file preparation from Egypt for any European country. Includes reservations, cover letter, and document review.",
         }
       ),
-      href: `/${currentLang}/schengen-visa-egypt`,
+      href: `/${currentLang}/schengen-visa-egypt/`,
       image: "/images/services/schengen-egypt.webp",
     },
     {
@@ -107,7 +107,7 @@ function ServicesSection() {
             : "Complete guide for vocational training (FP) in Spain — public and private — with enrollment, admission, and legal residency and work pathways.",
         }
       ),
-      href: `/${currentLang}/formacion-profesional`,
+      href: `/${currentLang}/formacion-profesional/`,
       image: "/images/services/formacion-profesional.webp",
     },
     {
@@ -125,7 +125,7 @@ function ServicesSection() {
             : "For residents in Spain, regularize legal status through employment contract and social integration.",
         }
       ),
-      href: `/${currentLang}/arraigo-sociolaboral`,
+      href: `/${currentLang}/arraigo-sociolaboral/`,
       image: "/images/services/arraigo-sociolaboral.webp",
     },
     {
@@ -143,7 +143,7 @@ function ServicesSection() {
             : "Legal residence through official training, opportunity to study and work part-time in Spain.",
         }
       ),
-      href: `/${currentLang}/arraigo-socioformativo`,
+      href: `/${currentLang}/arraigo-socioformativo/`,
       image: "/images/services/arraigo-socioformativo.webp",
     },
     {
@@ -161,7 +161,7 @@ function ServicesSection() {
             : "Second chance for those who lost their previous residence, multiple pathways to obtain new residence.",
         }
       ),
-      href: `/${currentLang}/arraigo-segunda-oportunidad`,
+      href: `/${currentLang}/arraigo-segunda-oportunidad/`,
       image: "/images/services/arraigo-segunda.webp",
     },
   ];

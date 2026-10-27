@@ -58,49 +58,49 @@ function Footer() {
   const residencies = [
     {
       title: t("services.digitalNomad.title", "الإقامة للرحل الرقميين"),
-      path: `/${currentLang}/nomadas-digitales`,
+      path: `/${currentLang}/nomadas-digitales/`,
       tag: isRTL ? "عن بُعد" : "Remote",
     },
     {
       title: t("services.nonLucrativa.title", "الإقامة غير الربحية"),
-      path: `/${currentLang}/non-lucrativa`,
+      path: `/${currentLang}/non-lucrativa/`,
       tag: isRTL ? "دخل سلبي" : "Passive",
     },
     {
       title: t("services.arraigoSociolaboral.title", "تسوية الوضع بالعمل"),
-      path: `/${currentLang}/arraigo-sociolaboral`,
+      path: `/${currentLang}/arraigo-sociolaboral/`,
     },
     {
       title: t("services.arraigoSocioformativo.title", "التكوين المهني والدراسة"),
-      path: `/${currentLang}/arraigo-socioformativo`,
+      path: `/${currentLang}/arraigo-socioformativo/`,
     },
     {
       title: t("services.arraigoSegunda.title", "استعادة الإقامة"),
-      path: `/${currentLang}/arraigo-segunda-oportunidad`,
+      path: `/${currentLang}/arraigo-segunda-oportunidad/`,
     },
   ];
 
   const otherServices = [
     {
       title: t("services.schengenVisa.title", isRTL ? "تأشيرة شنجن (مصر 🇪🇬)" : "Schengen Visa (Egypt)"),
-      path: `/${currentLang}/schengen-visa-egypt`,
+      path: `/${currentLang}/schengen-visa-egypt/`,
     },
     {
       title: t("services.studySpain.title", isRTL ? "الدراسة وتأشيرة الطالب" : "Study in Spain"),
-      path: `/${currentLang}/estudiar-en-espana`,
+      path: `/${currentLang}/estudiar-en-espana/`,
     },
     {
       title: t("services.formacionProfesional.title", isRTL ? "التكوين المهني (FP)" : "Vocational Training (FP)"),
-      path: `/${currentLang}/formacion-profesional`,
+      path: `/${currentLang}/formacion-profesional/`,
     },
   ];
 
   const quickLinks = [
-    { label: t("nav.home", isRTL ? "الرئيسية" : "Home"), path: `/${currentLang}` },
-    { label: t("nav.news", isRTL ? "الأخبار والمقالات" : "News & Articles"), path: `/${currentLang}/articles` },
-    { label: t("nav.contact", isRTL ? "تواصل معنا" : "Contact"), path: `/${currentLang}/contact` },
-    { label: isRTL ? "سياسة الخصوصية" : "Privacy Policy", path: `/${currentLang}/privacy-policy`, rel: "nofollow" },
-    { label: isRTL ? "سياسة الاسترجاع" : "Refund Policy", path: `/${currentLang}/refund-policy`, rel: "nofollow" },
+    { label: t("nav.home", isRTL ? "الرئيسية" : "Home"), path: `/${currentLang}/` },
+    { label: t("nav.news", isRTL ? "الأخبار والمقالات" : "News & Articles"), path: `/${currentLang}/articles/` },
+    { label: t("nav.contact", isRTL ? "تواصل معنا" : "Contact"), path: `/${currentLang}/contact/` },
+    { label: isRTL ? "سياسة الخصوصية" : "Privacy Policy", path: `/${currentLang}/privacy-policy/`, rel: "nofollow" },
+    { label: isRTL ? "سياسة الاسترجاع" : "Refund Policy", path: `/${currentLang}/refund-policy/`, rel: "nofollow" },
   ];
 
   return (

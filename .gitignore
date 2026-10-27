@@ -44,3 +44,6 @@ favicon package/
 
 # Root media folder (assets are served from public/Herosecvideos/)
 /Herosecvideos/
+
+# Archify diagram artifacts
+.archify/

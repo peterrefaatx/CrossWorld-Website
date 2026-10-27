@@ -161,12 +161,27 @@ const AnalyticsRouteTracker = () => {
   return null;
 };
 
+// Automatically syncs browser address bar to canonical trailing slash on client route changes
+const TrailingSlashEnforcer = () => {
+  const location = useLocation();
+
+  useEffect(() => {
+    const p = location.pathname;
+    if (p && p.length > 1 && !p.endsWith('/') && !p.includes('.') && (p.startsWith('/ar') || p.startsWith('/en'))) {
+      window.history.replaceState(null, '', p + '/' + location.search + location.hash);
+    }
+  }, [location]);
+
+  return null;
+};
+
 function App() {
   return (
     <ThemeProvider>
       <AuthProvider>
         <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
           <AnalyticsRouteTracker />
+          <TrailingSlashEnforcer />
           {/* Skip to main content link for accessibility */}
           <a 
             href="#main-content" 

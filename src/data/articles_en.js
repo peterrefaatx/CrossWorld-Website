@@ -507,7 +507,7 @@ Applicants must satisfy one of the following criteria:
 ---
 
 💡 CrossWorld Legal Consultation:
-Before applying, you can have your contracts and bank records reviewed by our Madrid legal experts. Explore our [Spain Digital Nomad Visa Services](/en/nomadas-digitales) and request a free profile assessment.
+Before applying, you can have your contracts and bank records reviewed by our Madrid legal experts. Explore our [Spain Digital Nomad Visa Services](/en/nomadas-digitales/) and request a free profile assessment.
 
 ---
 
@@ -595,7 +595,7 @@ Spain maintains comprehensive Double Taxation Treaties (Convenios de Doble Impos
 ---
 
 💡 CrossWorld Tax Planning:
-Maximizing tax savings under the Beckham Law requires precise timing and correct documentation. Consult our Madrid tax specialists through our [Digital Nomad Services](/en/nomadas-digitales).
+Maximizing tax savings under the Beckham Law requires precise timing and correct documentation. Consult our Madrid tax specialists through our [Digital Nomad Services](/en/nomadas-digitales/).
 
 ---
 
@@ -693,7 +693,7 @@ In both pathways, applicants enjoy comprehensive family rights:
 ---
 
 💡 CrossWorld Advisory:
-Most of our international clients choose the in-country UGE route to secure the 3-year permit immediately. We handle the complete electronic submission directly with the Madrid authorities on our [Digital Nomad Services](/en/nomadas-digitales).
+Most of our international clients choose the in-country UGE route to secure the 3-year permit immediately. We handle the complete electronic submission directly with the Madrid authorities on our [Digital Nomad Services](/en/nomadas-digitales/).
 
 ---
 
@@ -769,7 +769,7 @@ Once your residency permit is approved, you must complete two mandatory registra
 ---
 
 💡 CrossWorld Accounting Support:
-Our team helps digital nomads register as Autónomos and submit quarterly tax filings. Learn more on our [Contact Page](/en/contact).
+Our team helps digital nomads register as Autónomos and submit quarterly tax filings. Learn more on our [Contact Page](/en/contact/).
 
 ---
 
@@ -851,7 +851,7 @@ When relocating, remote professionals face a key choice: Should you settle in dy
 ---
 
 💡 CrossWorld Relocation Services:
-Whether you choose Madrid, Valencia, or Andalusia, CrossWorld handles your complete legal dossier, NIE acquisition, and residency permits. Explore our [Digital Nomad Services](/en/nomadas-digitales) and get in touch today.
+Whether you choose Madrid, Valencia, or Andalusia, CrossWorld handles your complete legal dossier, NIE acquisition, and residency permits. Explore our [Digital Nomad Services](/en/nomadas-digitales/) and get in touch today.
 
 ---
 
@@ -928,7 +928,7 @@ The insurance company must be registered and licensed in Spain with the DGSFP. T
 ---
 
 💡 CrossWorld Assistance:
-We assist our clients with contracting pre-approved, compliant health insurance policies issued directly with official Spanish certificates (Certificado para Extranjería). Explore our [Digital Nomad Services](/en/nomadas-digitales).
+We assist our clients with contracting pre-approved, compliant health insurance policies issued directly with official Spanish certificates (Certificado para Extranjería). Explore our [Digital Nomad Services](/en/nomadas-digitales/).
 
 ---
 
@@ -1014,7 +1014,7 @@ While international teleworkers enjoy flexible travel, applicants targeting 5-ye
 ---
 
 💡 CrossWorld Renewal Services:
-Our Madrid immigration specialists audit your tax certificates, retrieve social security clearances, and file your electronic renewal directly with the UGE. Explore our [Digital Nomad Services](/en/nomadas-digitales).
+Our Madrid immigration specialists audit your tax certificates, retrieve social security clearances, and file your electronic renewal directly with the UGE. Explore our [Digital Nomad Services](/en/nomadas-digitales/).
 
 ---
 
@@ -1088,7 +1088,7 @@ If an administrative appeal is rejected, applicants have two pathways:
 ---
 
 💡 CrossWorld Legal Appeals:
-Our licensed immigration specialists specialize in overturning refusals and filing successful appeals before the UGE with a success rate exceeding 98%. Contact us via [CrossWorld Legal Consultations](/en/contact).
+Our licensed immigration specialists specialize in overturning refusals and filing successful appeals before the UGE with a success rate exceeding 98%. Contact us via [CrossWorld Legal Consultations](/en/contact/).
 
 ---
 
@@ -1407,7 +1407,7 @@ While both grant legal residency and full Schengen travel freedom, their legal r
 ---
 
 💡 CrossWorld Advisory:
-Schedule an evaluation with our team in Madrid at [CrossWorld Advisory](/en/contact) to select your ideal pathway and review your documentation.
+Schedule an evaluation with our team in Madrid at [CrossWorld Advisory](/en/contact/) to select your ideal pathway and review your documentation.
 
 ---
 
@@ -1957,7 +1957,7 @@ CrossWorld strongly recommends simultaneous filing to ensure unified processing 
 ---
 
 💡 CrossWorld Family Relocation Advisory:
-Our team handles joint electronic applications, translations, and apostilles for the whole family. Explore our [Digital Nomad Services](/en/nomadas-digitales) to schedule a consultation.
+Our team handles joint electronic applications, translations, and apostilles for the whole family. Explore our [Digital Nomad Services](/en/nomadas-digitales/) to schedule a consultation.
 
 ---
 
@@ -2036,7 +2036,7 @@ When applying as a freelancer, you sign a formal commitment (Declaración Respon
 ---
 
 💡 Contract Structuring Support:
-If your employer has concerns about Spanish social security compliance, CrossWorld structures compliant contractor agreements accepted by the UGE. Learn more on our [Contact Page](/en/contact).
+If your employer has concerns about Spanish social security compliance, CrossWorld structures compliant contractor agreements accepted by the UGE. Learn more on our [Contact Page](/en/contact/).
 
 ---
 
@@ -2123,7 +2123,7 @@ When eligible, candidates must pass two official exams administered by the Insti
 ---
 
 💡 Citizenship Planning Advisory:
-Our team documents residency continuity and tracks travel absences to ensure immediate eligibility for permanent residency and citizenship. Explore our [Digital Nomad Services](/en/nomadas-digitales).
+Our team documents residency continuity and tracks travel absences to ensure immediate eligibility for permanent residency and citizenship. Explore our [Digital Nomad Services](/en/nomadas-digitales/).
 
 ---
 
@@ -2219,7 +2219,7 @@ Upon opening your account, proactively ask the branch manager to complete your e
 ---
 
 💡 Relocation & Settlement Assistance:
-CrossWorld assists clients with municipal Padrón appointments, lease reviews, and banking setup. Contact our Madrid relocation specialists via our [Digital Nomad Services](/en/nomadas-digitales).
+CrossWorld assists clients with municipal Padrón appointments, lease reviews, and banking setup. Contact our Madrid relocation specialists via our [Digital Nomad Services](/en/nomadas-digitales/).
 
 ---
 
@@ -2294,7 +2294,7 @@ These three continuous years count fully toward the 5-year requirement for Spani
 ---
 
 **Remote Worker or Freelancer Planning Your Relocation to Spain?**
-CrossWorld's specialized team in Madrid audits contracts and prepares your dossier for maximum approval speed and certainty. Explore our [Digital Nomad Services](/en/nomadas-digitales) or [Book a Profile Consultation Today](/en/contact?service=digital-nomad).
+CrossWorld's specialized team in Madrid audits contracts and prepares your dossier for maximum approval speed and certainty. Explore our [Digital Nomad Services](/en/nomadas-digitales/) or [Book a Profile Consultation Today](/en/contact/?service=).
 
 ---
 
@@ -2372,7 +2372,7 @@ A newborn's legal residency provides solid protection for the family, and enable
 ---
 
 **Welcomed a Child in Spain or Planning Your Family Relocation?**
-CrossWorld's specialized team in Spain oversees the entire legal process—from initial civil registry and immigration filings to citizenship applications before the Ministry of Justice. [Book a Consultation with Our Experts Today](/en/contact?service=general).
+CrossWorld's specialized team in Spain oversees the entire legal process—from initial civil registry and immigration filings to citizenship applications before the Ministry of Justice. [Book a Consultation with Our Experts Today](/en/contact/?service=).
 
 ---
 
@@ -2521,7 +2521,7 @@ From our headquarters in Madrid, CrossWorld manages your entire relocation journ
 
 > **Critical Madrid Advisor Notice:** Because diploma homologation and sworn translations require 3 to 5 months prior to the June application window, **we strongly advise initiating your dossier starting from November of the previous year (8 to 10 months before classes begin)** to secure your placement.
 
-Learn more on our [Vocational Training Service Page](/en/formacion-profesional) or [book your consultation with our Madrid legal team](/en/contact?service=fp).
+Learn more on our [Vocational Training Service Page](/en/formacion-profesional/) or [book your consultation with our Madrid legal team](/en/contact/?service=).
 
 ---
 
@@ -2620,7 +2620,7 @@ Our Madrid legal and educational advisors verify the official registry status (*
 
 > **Madrid Advisor Notice:** To finish homologation, complete visa interviews, and relocate smoothly before the September academic intake, **we advise launching your application starting from November of the previous year (8 to 10 months ahead)**.
 
-Explore our [Vocational Training Service in Spain](/en/formacion-profesional) or [book your consultation today](/en/contact?service=fp).
+Explore our [Vocational Training Service in Spain](/en/formacion-profesional/) or [book your consultation today](/en/contact/?service=).
 
 ---
 
@@ -2712,7 +2712,7 @@ Previously, immigration law mandated that students remain in Spain for 3 full ye
 
 > **Critical Timeline Advice:** Spanish programs start annually in September. Due to administrative lead times for homologation and consular visas, **we strongly recommend beginning your dossier starting from November of the previous year (8 to 10 months before intake)**.
 
-Learn more on our [Vocational Training Service Page](/en/formacion-profesional) or [book your consultation with our Madrid legal team](/en/contact?service=fp).
+Learn more on our [Vocational Training Service Page](/en/formacion-profesional/) or [book your consultation with our Madrid legal team](/en/contact/?service=).
 
 ---
 
@@ -2829,7 +2829,7 @@ Portugal pioneered digital nomad visas via the D8 scheme, but regulatory shifts 
 4. **Resolution Tracking & Biometric Card Issuance:** Securing the formal 3-year approval resolution, fingerprint booking, and TIE physical card collection.
 
 > **Wondering if your remote employment contract or freelancing income qualifies for Spain's 3-year residency?**  
-> Explore our [Spain Digital Nomad Visa Service](/en/nomadas-digitales) or [book a comprehensive evaluation with our experts](/en/contact?service=nomad).
+> Explore our [Spain Digital Nomad Visa Service](/en/nomadas-digitales/) or [book a comprehensive evaluation with our experts](/en/contact/?service=).
 
 ---
 
@@ -2977,7 +2977,7 @@ A child's birth in Spain provides critical immigration relief for parents who ma
 The CrossWorld team in Madrid regularly secures official approvals for foreign families welcoming children in Spain. Review an authenticated immigration approval issued by the Government Delegation in Gipuzkoa in our dedicated case study: [Certified Success Story: Official Residency Approval for a Child Born in Spain Leading to Citizenship in 1 Year](/en/article/aprobacion-residencia-menor-nacido-espana-nacionalidad-un-ano).
 
 > **Did you recently welcome a newborn in Spain, or are you planning your family's relocation and naturalization?**  
-> Explore our [Spanish Immigration & Residency Services](/en/services) or [book a consultation via WhatsApp](/en/contact?service=general).
+> Explore our [Spanish Immigration & Residency Services](/en/#services) or [book a consultation via WhatsApp](/en/contact/?service=).
 
 ---
 
@@ -3057,7 +3057,7 @@ All 3 continuous years count 100% toward the 5-year requirement for Spanish Perm
 ---
 
 **Remote Worker or Freelancer Planning Your Relocation to Spain?**
-CrossWorld's Madrid legal team specializes in auditing freelance agreements and structuring bank dossiers to maximize approval speed and certainty. Explore our [Digital Nomad Services](/en/nomadas-digitales) or [Book an Expert Consultation Today](/en/contact?service=digital-nomad).
+CrossWorld's Madrid legal team specializes in auditing freelance agreements and structuring bank dossiers to maximize approval speed and certainty. Explore our [Digital Nomad Services](/en/nomadas-digitales/) or [Book an Expert Consultation Today](/en/contact/?service=).
 
 ---
 

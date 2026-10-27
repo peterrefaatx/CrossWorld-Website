@@ -15,61 +15,87 @@ const arLocales = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../src/i18
 const enLocales = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../src/i18n/locales/en.json'), 'utf8'));
 
 /**
- * Optimizes meta description lengths between 120 and 155 characters for Ahrefs / Google SERPs.
+ * Sanitizes Arabic strings with embedded Latin letters/words (e.g. CrossWorld, UGE, SMI, FP)
+ * by applying Unicode Bidirectional markers (RLM: \u200F) to prevent punctuation & sentence inversion
+ * in social media and chat previews (WhatsApp, Messenger, Telegram, Twitter, etc.).
  */
-export function optimizeMetaDescription(desc, max = 155, min = 120) {
-  if (!desc) return '';
-  let clean = desc.replace(/\s+/g, ' ').trim();
-  if (clean.length <= max) {
-    return clean;
+export function sanitizeArabicBidi(text) {
+  if (!text) return '';
+  let str = String(text).trim();
+  // 1. Isolate neutral punctuation following Latin letters: e.g. "CrossWorld: " -> "CrossWorld\u200F: "
+  str = str.replace(/([A-Za-z0-9])\s*([:\-–—|؛،,])\s*/g, '$1\u200F $2 ');
+  // 2. Isolate parentheses wrapping Latin words: e.g. "(UGE)" -> "\u200F(UGE)\u200F"
+  str = str.replace(/\(([^()\u0600-\u06FF]*[A-Za-z][^()\u0600-\u06FF]*)\)/g, '\u200F($1)\u200F');
+  // 3. Ensure string starts with Unicode Right-to-Left Mark (RLM)
+  if (!str.startsWith('\u200F')) {
+    str = '\u200F' + str;
   }
-  const searchSlice = clean.slice(0, max);
-  const lastSentenceEnd = Math.max(
-    searchSlice.lastIndexOf('. '),
-    searchSlice.lastIndexOf('.\n'),
-    searchSlice.lastIndexOf('? '),
-    searchSlice.lastIndexOf('! ')
-  );
-  if (lastSentenceEnd >= min) {
-    return searchSlice.slice(0, lastSentenceEnd + 1).trim();
+  // 4. Ensure string ends with Unicode Right-to-Left Mark (RLM)
+  if (!str.endsWith('\u200F')) {
+    str = str + '\u200F';
   }
-  const lastClauseEnd = Math.max(
-    searchSlice.lastIndexOf('، '),
-    searchSlice.lastIndexOf(', '),
-    searchSlice.lastIndexOf('; '),
-    searchSlice.lastIndexOf(' - ')
-  );
-  if (lastClauseEnd >= min) {
-    const cut = searchSlice.slice(0, lastClauseEnd).trim();
-    return cut.endsWith('.') ? cut : cut + '.';
-  }
-  const lastSpace = searchSlice.lastIndexOf(' ');
-  if (lastSpace >= min) {
-    let cut = searchSlice.slice(0, lastSpace).trim();
-    cut = cut.replace(/[\s,،;:\-–—\.]+$/, '');
-    return cut + '.';
-  }
-  return searchSlice.slice(0, max - 1).trim() + '.';
+  return str.replace(/\u200F+/g, '\u200F').replace(/\s+/g, ' ').trim();
 }
 
 /**
- * Formats browser titles strictly to "CrossWorld | [Page Name]" format (<= 60 chars).
+ * Optimizes meta description lengths between 120 and 155 characters for Ahrefs / Google SERPs.
  */
-export function optimizeMetaTitle(rawTitle, max = 60) {
+export function optimizeMetaDescription(desc, max = 155, min = 120, lang = 'ar') {
+  if (!desc) return '';
+  let clean = desc.replace(/\u200F/g, '').replace(/\s+/g, ' ').trim();
+  let result = clean;
+  if (clean.length > max) {
+    const searchSlice = clean.slice(0, max);
+    const lastSentenceEnd = Math.max(
+      searchSlice.lastIndexOf('. '),
+      searchSlice.lastIndexOf('.\n'),
+      searchSlice.lastIndexOf('? '),
+      searchSlice.lastIndexOf('! ')
+    );
+    if (lastSentenceEnd >= min) {
+      result = searchSlice.slice(0, lastSentenceEnd + 1).trim();
+    } else {
+      const lastClauseEnd = Math.max(
+        searchSlice.lastIndexOf('، '),
+        searchSlice.lastIndexOf(', '),
+        searchSlice.lastIndexOf('; '),
+        searchSlice.lastIndexOf(' - ')
+      );
+      if (lastClauseEnd >= min) {
+        const cut = searchSlice.slice(0, lastClauseEnd).trim();
+        result = cut.endsWith('.') ? cut : cut + '.';
+      } else {
+        const lastSpace = searchSlice.lastIndexOf(' ');
+        if (lastSpace >= min) {
+          let cut = searchSlice.slice(0, lastSpace).trim();
+          cut = cut.replace(/[\s,،;:\-–—\.]+$/, '');
+          result = cut + '.';
+        } else {
+          result = searchSlice.slice(0, max - 1).trim() + '.';
+        }
+      }
+    }
+  }
+  const isAr = lang === 'ar' || /[\u0600-\u06FF]/.test(result);
+  return isAr ? sanitizeArabicBidi(result) : result;
+}
+
+/**
+ * Formats browser titles strictly to "Page Title | CrossWorld" (Arabic) or "CrossWorld | Page Title" (English) <= 60 chars.
+ */
+export function optimizeMetaTitle(rawTitle, max = 60, lang = 'ar') {
   if (!rawTitle) return 'CrossWorld';
   let clean = rawTitle
     .replace(/^CrossWorld\s*[\|\-–—:]\s*/i, '')
     .replace(/\s*[\|\-–—:]\s*CrossWorld$/i, '')
+    .replace(/\u200F/g, '')
     .trim();
 
   if (!clean || clean.toLowerCase() === 'crossworld') {
     return 'CrossWorld';
   }
 
-  const candidate = `CrossWorld | ${clean}`;
-  if (candidate.length <= max) {
-    return candidate;
-  }
+  const isAr = lang === 'ar' || /[\u0600-\u06FF]/.test(clean);
 
   let shortened = clean
     .replace(/^(The\s+)?Comprehensive\s+Guide\s+to\s+/i, '')
@@ -81,27 +107,37 @@ export function optimizeMetaTitle(rawTitle, max = 60) {
     .replace(/^دليل\s+/i, '')
     .trim();
 
-  if (`CrossWorld | ${shortened}`.length <= max) {
-    return `CrossWorld | ${shortened}`;
-  }
-
-  const separators = [':', '?', '؟', ' - ', ' | '];
-  for (const sep of separators) {
-    if (shortened.includes(sep)) {
-      const firstPart = shortened.split(sep)[0].trim();
-      if (firstPart && `CrossWorld | ${firstPart}`.length <= max && `CrossWorld | ${firstPart}`.length >= 25) {
-        return `CrossWorld | ${firstPart}`;
+  const maxCoreLen = max - 14;
+  let core = clean;
+  if ((isAr ? `${clean} | CrossWorld` : `CrossWorld | ${clean}`).length > max) {
+    if ((isAr ? `${shortened} | CrossWorld` : `CrossWorld | ${shortened}`).length <= max) {
+      core = shortened;
+    } else {
+      const separators = [':', '?', '؟', ' - ', ' | '];
+      let found = false;
+      for (const sep of separators) {
+        if (shortened.includes(sep)) {
+          const firstPart = shortened.split(sep)[0].trim();
+          if (firstPart && firstPart.length <= maxCoreLen && firstPart.length >= 20) {
+            core = firstPart;
+            found = true;
+            break;
+          }
+        }
+      }
+      if (!found) {
+        const slice = shortened.slice(0, maxCoreLen);
+        const lastSpace = slice.lastIndexOf(' ');
+        const trimmed = lastSpace > 20 ? slice.slice(0, lastSpace) : slice;
+        core = trimmed.replace(/[\s,،;:\-–—\.]+$/, '').trim();
       }
     }
   }
 
-  const maxCoreLen = max - 14;
-  const slice = shortened.slice(0, maxCoreLen);
-  const lastSpace = slice.lastIndexOf(' ');
-  const trimmed = lastSpace > 20 ? slice.slice(0, lastSpace) : slice;
-  const finalCore = trimmed.replace(/[\s,،;:\-–—\.]+$/, '').trim();
-
-  return `CrossWorld | ${finalCore}`;
+  if (isAr) {
+    return sanitizeArabicBidi(`${core} | CrossWorld`);
+  }
+  return `CrossWorld | ${core}`;
 }
 
 // Static pages configuration with rich SEO data and semantic body text
@@ -567,26 +603,29 @@ function renderHtmlFile({
   const isAr = lang === 'ar';
   const dir = isAr ? 'rtl' : 'ltr';
 
+  const cleanTitle = isAr ? sanitizeArabicBidi(title) : title;
+  const cleanDesc = isAr ? sanitizeArabicBidi(description) : description;
+
   let html = template;
 
   // 1. html lang & dir
   html = html.replace(/<html[^>]*>/i, `<html lang="${lang}" dir="${dir}">`);
 
   // 2. title
-  html = html.replace(/<title>.*?<\/title>/i, `<title>${title}</title>`);
-  html = html.replace(/<meta\s+name="title"\s+content=".*?"\s*\/?>/i, `<meta name="title" content="${title}" />`);
+  html = html.replace(/<title>.*?<\/title>/i, `<title>${cleanTitle}</title>`);
+  html = html.replace(/<meta\s+name="title"\s+content=".*?"\s*\/?>/i, `<meta name="title" content="${cleanTitle}" />`);
 
   // 3. description
   html = html.replace(
     /<meta\s+name="description"[\s\S]*?content=".*?"\s*\/?>/i,
-    `<meta name="description" content="${description}" />`
+    `<meta name="description" content="${cleanDesc}" />`
   );
 
   // 4. OpenGraph & Twitter
-  html = html.replace(/<meta\s+property="og:title"\s+content=".*?"\s*\/?>/i, `<meta property="og:title" content="${title}" />`);
+  html = html.replace(/<meta\s+property="og:title"\s+content=".*?"\s*\/?>/i, `<meta property="og:title" content="${cleanTitle}" />`);
   html = html.replace(
     /<meta\s+property="og:description"[\s\S]*?content=".*?"\s*\/?>/i,
-    `<meta property="og:description" content="${description}" />`
+    `<meta property="og:description" content="${cleanDesc}" />`
   );
   html = html.replace(/<meta\s+property="og:url"\s+content=".*?"\s*\/?>/i, `<meta property="og:url" content="${canonicalUrl}" />`);
   html = html.replace(/<meta\s+property="og:type"\s+content=".*?"\s*\/?>/i, `<meta property="og:type" content="${ogType}" />`);
@@ -601,10 +640,10 @@ function renderHtmlFile({
     html = html.replace(/<meta\s+name="twitter:image"\s+content=".*?"\s*\/?>/i, `<meta name="twitter:image" content="${fullImageUrl}" />`);
   }
 
-  html = html.replace(/<meta\s+name="twitter:title"\s+content=".*?"\s*\/?>/i, `<meta name="twitter:title" content="${title}" />`);
+  html = html.replace(/<meta\s+name="twitter:title"\s+content=".*?"\s*\/?>/i, `<meta name="twitter:title" content="${cleanTitle}" />`);
   html = html.replace(
     /<meta\s+name="twitter:description"[\s\S]*?content=".*?"\s*\/?>/i,
-    `<meta name="twitter:description" content="${description}" />`
+    `<meta name="twitter:description" content="${cleanDesc}" />`
   );
   html = html.replace(/<meta\s+name="twitter:url"\s+content=".*?"\s*\/?>/i, `<meta name="twitter:url" content="${canonicalUrl}" />`);
 
@@ -685,8 +724,8 @@ export function prerender() {
 
       const rawTitle = seoInfo.title || (isAr ? page.h1Ar : page.h1En);
       const rawDescription = seoInfo.description || (isAr ? page.leadAr : page.leadEn);
-      const title = optimizeMetaTitle(rawTitle, 60);
-      const description = optimizeMetaDescription(rawDescription, 155, 120);
+      const title = optimizeMetaTitle(rawTitle, 60, lang);
+      const description = optimizeMetaDescription(rawDescription, 155, 120, lang);
       const h1Text = isAr ? page.h1Ar : page.h1En;
       const leadText = isAr ? page.leadAr : page.leadEn;
 
@@ -784,8 +823,8 @@ export function prerender() {
         ? (seoData.descAr || art.description_ar || art.description)
         : (seoData.descEn || art.description_en || art.description);
 
-      const title = optimizeMetaTitle(rawTitle, 60);
-      const description = optimizeMetaDescription(rawDesc || fullArtTitle, 155, 120);
+      const title = optimizeMetaTitle(rawTitle, 60, lang);
+      const description = optimizeMetaDescription(rawDesc || fullArtTitle, 155, 120, lang);
       const contentRaw = isAr ? art.content_ar || art.content : art.content_en || art.content;
       const contentHtml = markdownToSemanticHtml(contentRaw);
 
