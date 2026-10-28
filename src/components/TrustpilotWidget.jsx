@@ -52,6 +52,7 @@ export default function TrustpilotWidget({
       data-token={token}
       data-style-height={height}
       data-style-width={width}
+      data-theme="light"
       style={style}
     >
       <a

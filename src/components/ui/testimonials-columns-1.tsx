@@ -1,6 +1,5 @@
 "use client";
-import React from "react";
-import { motion } from "framer-motion";
+import React, { memo } from "react";
 import { Star } from "lucide-react";
 
 export interface TestimonialItem {
@@ -17,12 +16,12 @@ const testimonials: TestimonialItem[] = [];
 
 const isArabic = (str?: string) => Boolean(str && /[\u0600-\u06FF]/.test(str));
 
-export const TestimonialsColumn = (props: {
+export const TestimonialsColumn = memo((props: {
   className?: string;
   testimonials: typeof testimonials;
   duration?: number;
 }) => {
-  const duration = props.duration || 18;
+  const duration = props.duration || 20;
 
   return (
     <div className={props.className}>
@@ -30,7 +29,6 @@ export const TestimonialsColumn = (props: {
         className="animate-marquee-vertical flex flex-col gap-3 sm:gap-6 pb-6 bg-transparent w-full"
         style={{
           "--marquee-duration": `${duration}s`,
-          transform: "translate3d(0, 0, 0)",
         } as React.CSSProperties}
       >
         {[
@@ -43,7 +41,7 @@ export const TestimonialsColumn = (props: {
 
                 return (
                   <div
-                    className="p-3.5 sm:p-7 lg:p-8 rounded-[7px] bg-[#EAEFF3] border-0 shadow-sm hover:shadow-md transition-all duration-300 w-full flex flex-col justify-between"
+                    className="p-3.5 sm:p-7 lg:p-8 rounded-[7px] bg-[#EAEFF3] border-0 shadow-sm hover:shadow-md transition-shadow duration-200 w-full flex flex-col justify-between"
                     key={`${index}-${i}`}
                     dir={rtl ? "rtl" : "ltr"}
                   >
@@ -85,6 +83,7 @@ export const TestimonialsColumn = (props: {
                         alt={name}
                         className="h-8 w-8 sm:h-11 sm:w-11 rounded-full object-cover shrink-0 ring-2 ring-white/90 shadow-2xs"
                         loading="lazy"
+                        decoding="async"
                       />
                       <div className="flex flex-col min-w-0">
                         <div className="font-bold tracking-tight text-xs sm:text-sm text-[#032C48] truncate">
@@ -104,6 +103,8 @@ export const TestimonialsColumn = (props: {
       </div>
     </div>
   );
-};
+});
+
+TestimonialsColumn.displayName = "TestimonialsColumn";
 
 export default TestimonialsColumn;

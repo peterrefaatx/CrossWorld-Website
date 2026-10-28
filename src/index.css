@@ -734,16 +734,25 @@ img[alt*="CrossWorld"] {
 /* ─── GPU-Accelerated Marquee (Off-Main-Thread Composited) ─────── */
 @keyframes marquee-vertical {
   0% {
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translateY(-50%);
+    transform: translate3d(0, -50%, 0);
   }
 }
 
 .animate-marquee-vertical {
-  animation: marquee-vertical var(--marquee-duration, 18s) linear infinite;
+  animation: marquee-vertical var(--marquee-duration, 20s) linear infinite;
   will-change: transform;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  contain: layout paint;
+}
+
+.animate-marquee-vertical:hover,
+.animate-marquee-vertical:focus-within {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {

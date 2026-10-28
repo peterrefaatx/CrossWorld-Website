@@ -77,6 +77,7 @@ const thirdColumn = testimonials.slice(6, 9);
 
 export interface TestimonialsProps {
   testimonials?: TestimonialData[];
+  duration?: number;
   title?: string | React.ReactNode;
   subtitle?: string | React.ReactNode | null;
   description?: string | React.ReactNode | null;
@@ -93,6 +94,7 @@ export interface TestimonialsProps {
 
 export const Testimonials = ({
   testimonials: customTestimonials,
+  duration = 20,
   title = "Client Reviews",
   subtitle = null,
   description = null,
@@ -136,7 +138,7 @@ export const Testimonials = ({
     <section
       id={id}
       dir={dir}
-      className={`bg-[#F8FAFC] py-16 sm:py-24 relative overflow-hidden ${className}`}
+      className={`bg-white py-16 sm:py-24 relative overflow-hidden ${className}`}
     >
       {/* Soft luminous light ambient gradient */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-48 bg-gradient-to-b from-sky-100/30 via-transparent to-transparent pointer-events-none" />
@@ -168,7 +170,7 @@ export const Testimonials = ({
           ) : null}
 
           {/* Centered Official Trustpilot Widget */}
-          <div className="mt-4 w-full max-w-[280px] flex items-center justify-center">
+          <div className="mt-4 w-full max-w-[280px] flex items-center justify-center mix-blend-multiply">
             <TrustpilotWidget height="52px" width="100%" />
           </div>
         </motion.div>
@@ -176,23 +178,23 @@ export const Testimonials = ({
         {/* 2-Column Marquee on Mobile, 3-Column on Desktop: GPU-Friendly Overlays */}
         <div className="relative flex justify-center gap-3 sm:gap-6 mt-6 max-h-[720px] overflow-hidden w-full">
           {/* Top and Bottom soft gradient fade overlays (0 GPU mask penalty) */}
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#F8FAFC] to-transparent z-10" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#F8FAFC] to-transparent z-10" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-white to-transparent z-10" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white to-transparent z-10" />
 
           <TestimonialsColumn
             testimonials={col1.length ? col1 : firstColumn}
-            duration={16}
+            duration={duration}
             className="flex-1 min-w-0"
           />
           <TestimonialsColumn
             testimonials={col2.length ? col2 : secondColumn}
-            duration={20}
+            duration={duration}
             className="flex-1 min-w-0"
           />
           <TestimonialsColumn
             testimonials={col3.length ? col3 : thirdColumn}
             className="hidden lg:block flex-1 min-w-0"
-            duration={18}
+            duration={duration}
           />
         </div>
 

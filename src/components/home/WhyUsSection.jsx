@@ -89,7 +89,7 @@ function WhyUsSection() {
         {/* Mobile View (< lg):
             1. Photo at the top in 5:4 aspect ratio with 3 rounded corners (7px), bottom-left sharp
             2. Big Title in Cairo font for Arabic
-            3. Each of the 4 points in a single line (stacked 1 column) */}
+            3. 4 Points arranged in 2 lines (2x2 grid) */}
         <div className="lg:hidden flex flex-col">
           {/* Top Photo in 5:4 ratio on mobile, rounded 7px on 3 corners (bottom-left kept sharp) */}
           <div className="w-full aspect-[5/4] overflow-hidden bg-neutral-100 mb-6 sm:mb-8 rounded-tl-[7px] rounded-tr-[7px] rounded-br-[7px] rounded-bl-none">
@@ -116,21 +116,21 @@ function WhyUsSection() {
             </span>
           </h2>
 
-          {/* 4 Points: Each point in a single full-width line on mobile */}
-          <div className="grid grid-cols-1 gap-6 sm:gap-7">
+          {/* 4 Points: Arranged in 2 lines (2x2 grid) on mobile */}
+          <div className="grid grid-cols-2 gap-x-4 sm:gap-x-6 gap-y-6 sm:gap-y-8">
             {points.map((pt, idx) => {
               const IconComponent = pt.icon;
               return (
-                <div key={idx} className="flex flex-col text-start">
-                  {/* Circular Light-Blue Badge matching screenshot */}
-                  <div className="w-12 h-12 rounded-full bg-[#8faec4] flex items-center justify-center text-white mb-3 shadow-xs shrink-0">
-                    <IconComponent className="w-6 h-6 text-white stroke-[2.2]" />
+                <div key={idx} className="flex flex-col items-center text-center">
+                  {/* Circular Light-Blue Badge */}
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#8faec4] flex items-center justify-center text-white mb-2.5 sm:mb-3 shadow-xs shrink-0">
+                    <IconComponent className="w-5 h-5 sm:w-6 sm:h-6 text-white stroke-[2.2]" />
                   </div>
                   <h3
-                    className={`font-bold text-[#032C48] mb-1.5 ${
+                    className={`font-bold text-[#032C48] mb-1 sm:mb-1.5 ${
                       isRTL
-                        ? "font-cairo text-base sm:text-lg"
-                        : "uppercase tracking-wider text-base"
+                        ? "font-cairo text-sm sm:text-base"
+                        : "uppercase tracking-wider text-xs sm:text-sm"
                     }`}
                   >
                     {pt.title}
