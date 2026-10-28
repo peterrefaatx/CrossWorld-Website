@@ -16,3 +16,12 @@ export const authenticateToken = (req, res, next) => {
     next();
   });
 };
+
+export const requireRole = (role) => (req, res, next) => {
+  if (!req.user || req.user.role !== role) {
+    return res.status(403).json({ message: `Access denied: ${role} privileges required` });
+  }
+  next();
+};
+
+export const requireAdmin = requireRole('admin');

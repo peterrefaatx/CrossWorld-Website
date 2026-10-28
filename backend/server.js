@@ -136,7 +136,11 @@ const allowedOrigins = process.env.NODE_ENV === 'production'
 
 app.use(cors({
   origin: (origin, callback) => {
-    // Allow requests with no origin (mobile apps, Postman, etc.)
+    // Block literal 'null' origin in production (e.g. sandboxed iframes/untrusted origins)
+    if (origin === 'null' && process.env.NODE_ENV === 'production') {
+      return callback(new Error('Not allowed by CORS'));
+    }
+    // Allow requests with no origin (server-to-server, mobile apps, curl)
     if (!origin) return callback(null, true);
     
     if (allowedOrigins.includes(origin)) {
@@ -174,12 +178,37 @@ const authLimiter = rateLimit({
   validate: { xForwardedForHeader: false },
 });
 
+const submissionLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: isDev ? 500 : 15, // 15 contact/testimonial submissions per 15 min
+  message: 'Too many submissions from this IP, please try again later',
+  standardHeaders: true,
+  legacyHeaders: false,
+  validate: { xForwardedForHeader: false },
+});
+
 // Apply rate limiting
 app.use('/api/', apiLimiter);
-app.use('/api/auth/login', authLimiter);
-app.use('/api/auth/register', authLimiter);
-app.use('/api/auth/verify-2fa', authLimiter);
-app.use('/api/auth/resend-2fa', authLimiter);
+
+// Protect authentication routes (both v1 and legacy paths)
+const authProtectedPaths = [
+  '/api/v1/auth/login',
+  '/api/auth/login',
+  '/api/v1/auth/register',
+  '/api/auth/register',
+  '/api/v1/auth/verify-2fa',
+  '/api/auth/verify-2fa',
+  '/api/v1/auth/resend-2fa',
+  '/api/auth/resend-2fa',
+];
+authProtectedPaths.forEach(path => app.use(path, authLimiter));
+
+// Protect public form submission routes from spam / flood
+app.use(['/api/v1/submissions', '/api/submissions'], (req, res, next) => {
+  if (req.method === 'POST') return submissionLimiter(req, res, next);
+  next();
+});
+app.use(['/api/v1/testimonials/public', '/api/testimonials/public'], submissionLimiter);
 
 // Request ID tracking
 app.use((req, res, next) => {

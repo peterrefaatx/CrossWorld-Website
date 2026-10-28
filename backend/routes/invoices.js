@@ -1,7 +1,11 @@
 import express from 'express';
 import { database } from '../db/database.js';
+import { authenticateToken, requireAdmin } from '../middleware/auth.js';
 
 const router = express.Router();
+
+// Protect all invoice endpoints - require valid authentication
+router.use(authenticateToken);
 
 /**
  * GET /api/v1/invoices/next-serial
@@ -65,9 +69,9 @@ router.post('/', async (req, res) => {
 
 /**
  * DELETE /api/v1/invoices/:id
- * Deletes an invoice record
+ * Deletes an invoice record (Admin only)
  */
-router.delete('/:id', async (req, res) => {
+router.delete('/:id', requireAdmin, async (req, res) => {
   try {
     const success = await database.invoices.delete(req.params.id);
     if (!success) {

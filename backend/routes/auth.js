@@ -1,6 +1,7 @@
 import express from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
+import crypto from 'crypto';
 import { v4 as uuidv4 } from 'uuid';
 import { body, validationResult } from 'express-validator';
 import { database } from '../db/database.js';
@@ -203,19 +204,9 @@ router.post('/register', (req, res) => {
   return res.status(403).json({ message: 'Public registration is disabled. Only authorized administrators can create accounts.' });
 });
 
-// Helper to extract clean IP address across proxies, cloud hosts (Render/Cloudflare), and localhost
+// Helper to extract clean IP address safely using Express trust proxy sanitization
 const getClientIp = (req) => {
-  const forwarded = req.headers['x-forwarded-for'];
-  let ip = '';
-  if (forwarded) {
-    ip = forwarded.split(',')[0].trim();
-  } else {
-    ip = req.headers['cf-connecting-ip'] ||
-         req.headers['x-real-ip'] ||
-         req.ip ||
-         req.socket?.remoteAddress ||
-         '';
-  }
+  let ip = req.ip || req.socket?.remoteAddress || '';
   if (ip.startsWith('::ffff:')) {
     ip = ip.replace('::ffff:', '');
   }
@@ -324,7 +315,7 @@ router.post('/login',
     // Record code sent
     const codeSendResult = recordCodeSent(ip, normalizedEmail);
 
-    const code = Math.floor(100000 + Math.random() * 900000).toString();
+    const code = crypto.randomInt(100000, 1000000).toString();
     const tempToken = uuidv4();
     const now = Date.now();
 
@@ -523,8 +514,8 @@ router.post('/resend-2fa',
       });
     }
 
-    // Generate fresh 6-digit code
-    const newCode = Math.floor(100000 + Math.random() * 900000).toString();
+    // Generate fresh cryptographically secure 6-digit code
+    const newCode = crypto.randomInt(100000, 1000000).toString();
     challenge.code = newCode;
     challenge.attemptsLeft = 5;
     challenge.expiresAt = now + 10 * 60 * 1000;

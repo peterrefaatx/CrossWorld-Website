@@ -47,3 +47,7 @@ favicon package/
 
 # Archify diagram artifacts
 .archify/
+
+# Sensitive database local storage & backups
+backend/db/data.json
+backend/backups/

@@ -1,6 +1,6 @@
 import express from 'express';
 import { database } from '../db/database.js';
-import { authenticateToken } from '../middleware/auth.js';
+import { authenticateToken, requireAdmin } from '../middleware/auth.js';
 import { sendSubmissionNotification, sendCampaignEmail } from '../utils/emailNotifier.js';
 
 const router = express.Router();
@@ -35,7 +35,7 @@ router.post('/', async (req, res) => {
 });
 
 // Send targeted email campaign or direct message (admin only)
-router.post('/send-campaign', authenticateToken, async (req, res) => {
+router.post('/send-campaign', authenticateToken, requireAdmin, async (req, res) => {
   const {
     recipients,
     subject,
@@ -99,8 +99,8 @@ router.put('/:id', authenticateToken, async (req, res) => {
   }
 });
 
-// Delete submission
-router.delete('/:id', authenticateToken, async (req, res) => {
+// Delete submission (admin only)
+router.delete('/:id', authenticateToken, requireAdmin, async (req, res) => {
   try {
     const deleted = await database.submissions.delete(req.params.id);
     if (!deleted) {

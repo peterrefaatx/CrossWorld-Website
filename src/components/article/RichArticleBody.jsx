@@ -65,7 +65,14 @@ export default function RichArticleBody({
       const mdMatch = part.match(/^\[([^\]]+)\]\(([^\)]+)\)$/);
       if (mdMatch) {
         const linkText = mdMatch[1];
-        const linkUrl = mdMatch[2];
+        const linkUrl = (mdMatch[2] || '').trim();
+
+        // Security check: Only allow safe protocols (http, https, relative paths, mailto, tel)
+        const isSafeUrl = /^(https?:\/\/|\/|mailto:|tel:)/i.test(linkUrl);
+        if (!isSafeUrl) {
+          return <span key={index}>{linkText}</span>;
+        }
+
         const isInternal = linkUrl.startsWith('/');
 
         if (isInternal) {

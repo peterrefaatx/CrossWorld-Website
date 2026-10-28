@@ -41,8 +41,8 @@ const getTransporter = () => {
       secure,
       auth: { user, pass },
       tls: {
-        ciphers: 'SSLv3',
-        rejectUnauthorized: process.env.SMTP_REJECT_UNAUTHORIZED === 'true',
+        minVersion: 'TLSv1.2',
+        rejectUnauthorized: process.env.SMTP_REJECT_UNAUTHORIZED !== 'false',
       },
     });
   }

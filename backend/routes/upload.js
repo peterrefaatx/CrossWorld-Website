@@ -53,8 +53,8 @@ router.post('/image', authenticateToken, async (req, res) => {
       
       console.log(`Image optimized: ${metadata.format} (${(imageBuffer.length / 1024).toFixed(2)}KB) → WebP (${(optimizedBuffer.length / 1024).toFixed(2)}KB)`);
     } catch (optimizeError) {
-      console.warn('Image optimization failed, using original:', optimizeError.message);
-      optimizedBuffer = imageBuffer;
+      console.warn('Image processing rejected:', optimizeError.message);
+      return res.status(400).json({ message: 'Invalid or unsupported image file' });
     }
 
     // Check if Cloudinary is configured. If not, use local file storage fallback for development.

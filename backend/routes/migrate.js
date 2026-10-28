@@ -6,8 +6,26 @@ import UserModel from '../models/mongoose/User.js';
 import ArticleModel from '../models/Article.js';
 import TestimonialModel from '../models/Testimonial.js';
 import SubmissionModel from '../models/Submission.js';
+import { authenticateToken } from '../middleware/auth.js';
 
 const router = express.Router();
+
+// Migration routes require admin privileges
+router.use(authenticateToken);
+
+const checkMigrationAllowed = (req, res, next) => {
+  if (req.user?.role !== 'admin') {
+    return res.status(403).json({ message: 'Access denied: Admin privileges required' });
+  }
+  if (process.env.NODE_ENV === 'production' && process.env.ALLOW_PROD_MIGRATION !== 'true') {
+    return res.status(403).json({
+      message: 'Migration routes are disabled in production environment for data safety'
+    });
+  }
+  next();
+};
+
+router.use(checkMigrationAllowed);
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);

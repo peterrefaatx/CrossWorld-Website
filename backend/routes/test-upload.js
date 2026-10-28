@@ -1,8 +1,18 @@
 import express from 'express';
 import { publishArticlesJson, publishTestimonialsJson, publishRssFeedsJson } from '../utils/publishStatic.js';
 import { verifySmtp } from '../utils/emailNotifier.js';
+import { authenticateToken } from '../middleware/auth.js';
 
 const router = express.Router();
+
+// Only authenticated admins can trigger upload tests or inspect mail diagnostics
+router.use(authenticateToken);
+router.use((req, res, next) => {
+  if (req.user?.role !== 'admin') {
+    return res.status(403).json({ message: 'Access denied: Admin privileges required' });
+  }
+  next();
+});
 
 // Test endpoint to manually trigger uploads and see errors
 router.get('/trigger-uploads', async (req, res) => {

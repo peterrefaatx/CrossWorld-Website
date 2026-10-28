@@ -82,7 +82,7 @@ const submissionSchema = new mongoose.Schema({
     type: String
   }
 }, {
-  strict: false,
+  strict: true,
   timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' }
 });
 

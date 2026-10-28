@@ -1,6 +1,6 @@
 import express from 'express';
 import { database } from '../db/database.js';
-import { authenticateToken } from '../middleware/auth.js';
+import { authenticateToken, requireAdmin } from '../middleware/auth.js';
 import { publishTestimonialsJson } from '../utils/publishStatic.js';
 
 const router = express.Router();
@@ -21,8 +21,9 @@ router.get('/admin', authenticateToken, async (req, res) => {
     const { status } = req.query;
     let testimonials;
     
-    if (status) {
-      // Filter by status (pending, approved, rejected)
+    const validStatuses = ['pending', 'approved', 'rejected'];
+    if (status && typeof status === 'string' && validStatuses.includes(status)) {
+      // Filter by validated status (pending, approved, rejected)
       testimonials = await database.testimonials.findByStatus(status);
     } else {
       testimonials = await database.testimonials.findAll();
@@ -116,8 +117,8 @@ router.put('/:id', authenticateToken, async (req, res) => {
   }
 });
 
-// Delete testimonial
-router.delete('/:id', authenticateToken, async (req, res) => {
+// Delete testimonial (admin only)
+router.delete('/:id', authenticateToken, requireAdmin, async (req, res) => {
   try {
     const deleted = await database.testimonials.delete(req.params.id);
     if (!deleted) {

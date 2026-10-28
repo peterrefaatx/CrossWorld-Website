@@ -85,8 +85,16 @@ router.get('/image-proxy', async (req, res) => {
       throw new Error(`Failed to fetch image from source: ${imgRes.status}`);
     }
 
-    const contentType = imgRes.headers.get('content-type');
-    const contentLength = imgRes.headers.get('content-length');
+    const contentType = imgRes.headers.get('content-type') || '';
+    if (!contentType.startsWith('image/')) {
+      return res.status(400).json({ error: 'Source URL does not return a valid image' });
+    }
+
+    const contentLength = parseInt(imgRes.headers.get('content-length') || '0', 10);
+    const MAX_IMAGE_SIZE = 10 * 1024 * 1024; // 10MB
+    if (contentLength > MAX_IMAGE_SIZE) {
+      return res.status(413).json({ error: 'Image exceeds maximum allowed proxy size (10MB)' });
+    }
 
     // Set the headers and stream the image response back
     res.setHeader('Content-Type', contentType || 'image/jpeg');
@@ -100,6 +108,9 @@ router.get('/image-proxy', async (req, res) => {
     res.setHeader('Cache-Control', 'public, max-age=2592000, stale-while-revalidate=86400'); // Cache for 30 days
 
     const blob = await imgRes.arrayBuffer();
+    if (blob.byteLength > MAX_IMAGE_SIZE) {
+      return res.status(413).json({ error: 'Image exceeds maximum allowed proxy size (10MB)' });
+    }
     res.send(Buffer.from(blob));
   } catch (error) {
     console.error('Error in image proxy:', error);
