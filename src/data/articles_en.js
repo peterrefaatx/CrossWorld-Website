@@ -3197,6 +3197,7 @@ A: Original legalized and apostilled birth certificate (translated by a sworn tr
     description: "Avoid rejection for Spain Non-Profit / Non-Lucrative Visa 2026: financial proof pitfalls, passive income rules, and filing a successful consular appeal.",
     title: "Spain Non-Profit Residency Visa Rejection: Top Causes, Bank Statement Pitfalls & Consular Appeals Guide",
     slug: "reasons-non-lucrative-visa-rejection-spain-appeals",
+    image: "/images/articles/non-lucrative-rejection-appeal.jpg",
     category: "Non-Profit Residency (Non-Lucrative)",
     content: `Spain's **Non-Lucrative Visa (NLV)**, commonly referred to globally as the **Non-Profit Residency Visa** or retirement residence permit, is widely recognized as one of Europe's premier immigration pathways for financially independent individuals, retirees, and investors wishing to live in Spain without entering the local Spanish job market.
 
@@ -3317,6 +3318,7 @@ A: Non-profit visas are filed via consulates abroad and prohibit all active labo
     description: "Official guide to bank statements & passive income proofs for Spain's Non-Profit Visa 2026: accepted dividends, pensions, rental income, and IPREM funds.",
     title: "Spain Non-Profit Residency Bank Statement & Passive Income Guide 2026: IPREM Family Calculations & Proof of Funds",
     slug: "passive-income-bank-statement-non-lucrative-visa-spain",
+    image: "/images/articles/non-lucrative-bank-income-iprem.jpg",
     category: "Non-Profit Residency (Non-Lucrative)",
     content: `Demonstrating genuine **financial solvency through qualifying passive income and liquid capital** is the cornerstone of securing **Spain's Non-Profit Residency Visa** (officially known as the **Visado de Residencia No Lucrativa** or **Non-Lucrative Visa**). 
 

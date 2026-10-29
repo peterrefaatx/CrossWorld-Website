@@ -40,12 +40,12 @@ export default function RichArticleBody({
     setTimeout(() => setCopied(false), 2000);
   };
 
-  // Helper to parse markdown links and bare URLs inside text strings
+  // Helper to parse markdown links, bare URLs, bold text, and isolate parenthesized Latin phrases
   const renderFormattedText = (text) => {
     if (!text) return null;
 
-    // Pattern matches: [linkText](url), https://..., and **boldText**
-    const tokenRegex = /(\[[^\]]+\]\([^\)]+\)|https?:\/\/[^\s]+|\*\*[^*]+\*\*)/g;
+    // Pattern matches: [linkText](url), https://..., **boldText**, and parenthesized Latin phrases like (IPREM) or (RD 557/2011)
+    const tokenRegex = /(\[[^\]]+\]\([^\)]+\)|https?:\/\/[^\s]+|\*\*[^*]+\*\*|\([A-Za-z0-9\s\-_+%/€.,&]+\))/g;
     const parts = text.split(tokenRegex);
 
     return parts.map((part, index) => {
@@ -56,8 +56,17 @@ export default function RichArticleBody({
       if (boldMatch) {
         return (
           <strong key={index} className="font-bold text-[#032C48]">
-            {boldMatch[1]}
+            <bdi>{boldMatch[1]}</bdi>
           </strong>
+        );
+      }
+
+      // Parenthesized Latin / mixed phrases in RTL context e.g. (NLV), (RD 557/2011)
+      if (isRTL && /^\([A-Za-z0-9\s\-_+%/€.,&]+\)$/.test(part)) {
+        return (
+          <bdi key={index} dir="ltr" className="inline-block mx-0.5">
+            {part}
+          </bdi>
         );
       }
 
@@ -441,6 +450,7 @@ export default function RichArticleBody({
                     className={`w-full border-collapse text-xs sm:text-sm ${
                       isRTL ? 'text-right' : 'text-left'
                     }`}
+                    style={{ unicodeBidi: 'plaintext' }}
                   >
                     <thead>
                       <tr className="bg-[#032C48] text-white border-b border-[#032C48]/20">
@@ -453,7 +463,7 @@ export default function RichArticleBody({
                               className={`py-3.5 px-4 font-bold tracking-tight whitespace-nowrap ${
                                 align === 'center' ? 'text-center' : isRTL ? 'text-right' : 'text-left'
                               }`}
-                              style={{ textAlign: align }}
+                              style={{ textAlign: align, unicodeBidi: 'plaintext' }}
                             >
                               {renderFormattedText(h)}
                             </th>
@@ -478,7 +488,7 @@ export default function RichArticleBody({
                                 className={`py-3 px-4 text-[#032C48]/85 leading-relaxed font-normal align-middle ${
                                   align === 'center' ? 'text-center' : isRTL ? 'text-right' : 'text-left'
                                 }`}
-                                style={{ textAlign: align }}
+                                style={{ textAlign: align, unicodeBidi: 'plaintext' }}
                               >
                                 {renderFormattedText(cell)}
                               </td>
