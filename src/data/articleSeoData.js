@@ -228,6 +228,18 @@ export const articleSeoMeta = {
     descAr: "تفاصيل مقترح الحزب الشعبي (PP) لإقرار قانون جديد للجنسية الإسبانية وتشديد شروط جواز السفر، والفرق بين الوعود الانتخابية والوضع القانوني الراهن للمهاجرين.",
     descEn: "Details on the Spanish PP party proposal for a new standalone Nationality Law, tighter passport requirements, and why current applicants must file now.",
   },
+  42: {
+    titleAr: "أسباب رفض الإقامة غير الربحية بإسبانيا | CrossWorld",
+    titleEn: "CrossWorld | Non-Profit Visa Spain Rejection & Appeals",
+    descAr: "تعرف على أسباب رفض الإقامة غير الربحية في إسبانيا 2026: أخطاء كشف الحساب البنكي، إثبات الدخل السلبي، وكيفية تقديم طعن تظلم ناجح للقنصلية الإسبانية.",
+    descEn: "Avoid rejection for Spain Non-Profit / Non-Lucrative Visa 2026: financial proof pitfalls, passive income rules, and filing a successful consular appeal.",
+  },
+  43: {
+    titleAr: "كشف الحساب للإقامة غير الربحية بإسبانيا | CrossWorld",
+    titleEn: "CrossWorld | Non-Profit Visa Spain Bank Statement Guide",
+    descAr: "دليل الملاءة المالية وكشف الحساب للإقامة غير الربحية بإسبانيا 2026: مصادر الدخل السلبي المقبولة، حساب IPREM للعائلة، والتحويلات البنكية المعتمدة.",
+    descEn: "Official guide to bank statements & passive income proofs for Spain's Non-Profit Visa 2026: accepted dividends, pensions, rental income, and IPREM funds.",
+  },
 };
 
 export default articleSeoMeta;

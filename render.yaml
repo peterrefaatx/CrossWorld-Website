@@ -361,6 +361,18 @@ services:
         source: /en/article/nueva-ley-nacionalidad-espanola-propuesta-pp-requisitos-2026
         destination: /en/article/nueva-ley-nacionalidad-espanola-propuesta-pp-requisitos-2026/index.html
       - type: rewrite
+        source: /ar/article/motivos-denegacion-visado-residencia-no-lucrativa-espana-recursos
+        destination: /ar/article/motivos-denegacion-visado-residencia-no-lucrativa-espana-recursos/index.html
+      - type: rewrite
+        source: /en/article/reasons-non-lucrative-visa-rejection-spain-appeals
+        destination: /en/article/reasons-non-lucrative-visa-rejection-spain-appeals/index.html
+      - type: rewrite
+        source: /ar/article/guia-demostracion-fondos-ingresos-pasivos-residencia-no-lucrativa
+        destination: /ar/article/guia-demostracion-fondos-ingresos-pasivos-residencia-no-lucrativa/index.html
+      - type: rewrite
+        source: /en/article/passive-income-bank-statement-non-lucrative-visa-spain
+        destination: /en/article/passive-income-bank-statement-non-lucrative-visa-spain/index.html
+      - type: rewrite
         source: /*
         destination: /index.html
 
