@@ -479,7 +479,7 @@ export const articles = {
 
   getAllAdmin: async () => {
 
-    return apiRequest('/articles/admin');
+    return apiRequest('/articles/admin', { skipCache: true });
 
   },
 
@@ -559,7 +559,7 @@ export const testimonials = {
 
   getAllAdmin: async () => {
 
-    return apiRequest('/testimonials/admin');
+    return apiRequest('/testimonials/admin', { skipCache: true });
 
   },
 

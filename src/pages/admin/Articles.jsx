@@ -76,20 +76,31 @@ export default function Articles() {
   }, [searchParams]);
   const [confirmDelete, setConfirmDelete] = useState(null);
 
+  const sortArticles = (list) => {
+    return [...list].sort((a, b) => {
+      const dateA = new Date(a.created_at || a.createdAt || 0).getTime();
+      const dateB = new Date(b.created_at || b.createdAt || 0).getTime();
+      if (dateB !== dateA) return dateB - dateA;
+      const idA = Number(a.custom_id || a.id) || 0;
+      const idB = Number(b.custom_id || b.id) || 0;
+      return idB - idA;
+    });
+  };
+
   const load = async () => {
     setLoading(true);
     try {
       const data = await api.articles.getAllAdmin();
       if (Array.isArray(data) && data.length > 0) {
-        setArticles(data);
+        setArticles(sortArticles(data));
       } else {
         const fallback = await api.articles.getPublished();
-        setArticles(Array.isArray(fallback) ? fallback : []);
+        setArticles(Array.isArray(fallback) ? sortArticles(fallback) : []);
       }
     } catch (error) {
       try {
         const fallback = await api.articles.getPublished();
-        setArticles(Array.isArray(fallback) ? fallback : []);
+        setArticles(Array.isArray(fallback) ? sortArticles(fallback) : []);
       } catch {
         toast.error("Failed to load articles");
       }
@@ -192,7 +203,7 @@ export default function Articles() {
   };
 
   const handleCopyLink = (a) => {
-    const slugOrId = a.slug || a.id || a._id;
+    const slugOrId = a.slug || a.slug_ar || a.custom_id || a.id || a._id;
     const url = `${window.location.origin}/ar/article/${slugOrId}/`;
     navigator.clipboard
       .writeText(url)
