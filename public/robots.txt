@@ -52,21 +52,25 @@ Disallow: /islamworld/*
 # Internal data & raw dumps
 Disallow: /uploads/
 Disallow: /uploads/*
-Disallow: /*.json$
 
 # Standalone utility & social bio page (QR codes only, not for SEO)
 Disallow: /linktree
 Disallow: /linktree/*
 
-# Machine & AI protocols (hidden from human SERP results, served via API/direct fetch)
-Disallow: /llms.txt
-Disallow: /llms-full.txt
-Disallow: /agents.json
-Disallow: /ai-catalog.json
-Disallow: /mcp.json
-Disallow: /.well-known/
-Disallow: /.well-known/*
-Disallow: /site.webmanifest
+# Explicitly allow AI Agent protocols & discovery
+Allow: /.well-known/
+Allow: /.well-known/*
+Allow: /ard.json
+Allow: /ai-catalog.json
+Allow: /agents.json
+Allow: /mcp.json
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /site.webmanifest
+
+# Agent Resource Discovery (ARD) Maps
+Agentmap: https://www.crossworldspain.com/.well-known/ard.json
+Agentmap: https://www.crossworldspain.com/.well-known/ai-catalog.json
 
 # Sitemap location
 Sitemap: https://www.crossworldspain.com/sitemap.xml

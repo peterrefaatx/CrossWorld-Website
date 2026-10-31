@@ -1,0 +1,46 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ards-project/ard-spec/main/spec/schemas/ai-catalog.schema.json",
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "CrossWorld Spain",
+    "identifier": "did:web:www.crossworldspain.com",
+    "documentationUrl": "https://www.crossworldspain.com/llms.txt",
+    "logoUrl": "https://www.crossworldspain.com/images/Navbarlogo.svg"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:www.crossworldspain.com:mcp:default",
+      "displayName": "CrossWorld MCP Server",
+      "type": "application/mcp-server-card+json",
+      "description": "CrossWorld Model Context Protocol server exposing immigration guidance, visa services, and articles catalog.",
+      "url": "https://www.crossworldspain.com/.well-known/mcp.json",
+      "capabilities": [
+        "ImmigrationGuidance",
+        "VisaServices",
+        "ArticlesSearch"
+      ],
+      "representativeQueries": [
+        "How to apply for Spanish Digital Nomad Visa",
+        "Non-Lucrative residence requirements in Spain",
+        "Arraigo residency procedures in Spain",
+        "Book legal consultation for relocating to Spain"
+      ]
+    },
+    {
+      "identifier": "urn:air:www.crossworldspain.com:agents:advisor",
+      "displayName": "CrossWorld Immigration Agent",
+      "type": "application/a2a-agent-card+json",
+      "description": "Autonomous agent specification for Spanish residency and relocation advisory.",
+      "url": "https://www.crossworldspain.com/.well-known/agents.json",
+      "capabilities": [
+        "ResidencyAdvisor",
+        "LegalConsultation"
+      ],
+      "representativeQueries": [
+        "Get list of residency services in Spain",
+        "Search legal immigration articles"
+      ]
+    }
+  ]
+}
+

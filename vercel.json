@@ -82,7 +82,7 @@
       ]
     },
     {
-      "source": "/(llms.*\\.txt|agents\\.json|ai-catalog\\.json|mcp\\.json|\\.well-known/.*)",
+      "source": "/(llms.*\\.txt|agents\\.json|ai-catalog\\.json|ard\\.json|mcp\\.json|\\.well-known/.*)",
       "headers": [
         {
           "key": "Access-Control-Allow-Origin",
