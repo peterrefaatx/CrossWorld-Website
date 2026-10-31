@@ -95,7 +95,7 @@ function WhyUsSection() {
           <div className="w-full aspect-[5/4] overflow-hidden bg-neutral-100 mb-6 sm:mb-8 rounded-2xl border border-slate-200/80 shadow-sm">
             <img
               src="/images/why-us-family-future.webp"
-              alt={isRTL ? "لماذا تختار كروس وورلد إسبانيا - حرية وأمان عائلي" : "Why Choose CrossWorld Spain - Family Freedom"}
+              alt={isRTL ? "لماذا تختار كروس وورلد - حرية وأمان عائلي" : "Why Choose CrossWorld - Family Freedom"}
               width="600"
               height="480"
               loading="lazy"
@@ -196,7 +196,7 @@ function WhyUsSection() {
             <div className="w-full h-full overflow-hidden bg-neutral-100 shadow-none rounded-2xl border border-slate-200/80 shadow-sm">
               <img
                 src="/images/why-us-family-future.webp"
-                alt={isRTL ? "لماذا تختار كروس وورلد إسبانيا - حرية وأمان عائلي" : "Why Choose CrossWorld Spain - Family Freedom"}
+                alt={isRTL ? "لماذا تختار كروس وورلد - حرية وأمان عائلي" : "Why Choose CrossWorld - Family Freedom"}
                 width="600"
                 height="480"
                 loading="lazy"

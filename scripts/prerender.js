@@ -435,7 +435,7 @@ const STATIC_SERVICES = [
     h1En: 'Refund Policy & Terms',
     category: 'Legal',
     leadAr: 'شروط وضوابط استرداد الرسوم لخدمات واستشارات شركة CrossWorld لضمان حقوق عملائنا والشفافية التامة.',
-    leadEn: 'Terms and conditions governing fee refunds and service commitments at CrossWorld Spain.',
+    leadEn: 'Terms and conditions governing fee refunds and service commitments at CrossWorld.',
     sectionsAr: [
       {
         title: 'سياسة الاسترداد والضمان',
@@ -534,7 +534,7 @@ function buildFooterHtml(lang) {
         <div>
           <div class="flex items-center gap-2 text-slate-100 font-bold text-lg mb-3">
             <img src="/images/Logo%20Vertical%20-%20Final.svg" alt="CrossWorld Logo" width="28" height="28" class="h-7 w-auto" />
-            <span>CrossWorld Spain</span>
+            <span>CrossWorld</span>
           </div>
           <p class="text-sm leading-relaxed text-slate-400 mb-4">
             ${
@@ -581,7 +581,7 @@ function buildFooterHtml(lang) {
         </div>
       </div>
       <div class="max-w-7xl mx-auto border-t border-slate-800 mt-8 pt-6 text-center text-xs text-slate-500">
-        © ${new Date().getFullYear()} CrossWorld Spain. All rights reserved.
+        © ${new Date().getFullYear()} CrossWorld. All rights reserved.
       </div>
     </footer>
   `;
@@ -910,7 +910,7 @@ export function prerender() {
         },
         author: {
           '@type': 'Organization',
-          name: 'CrossWorld Spain',
+          name: 'CrossWorld',
           url: BASE_URL,
         },
         publisher: {

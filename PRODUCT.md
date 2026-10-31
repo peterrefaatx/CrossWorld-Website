@@ -1,12 +1,12 @@
-# PRODUCT.md — CrossWorld Spain
+# PRODUCT.md — CrossWorld
 
-> **Ground truth product context for CrossWorld Spain (`crossworldspain.com`).**
+> **Ground truth product context for CrossWorld (`crossworldspain.com`).**
 
 ---
 
 ## 1. Product Purpose & Value Proposition
 
-CrossWorld Spain is an elite, full-service legal immigration and relocation consultancy headquartered in Madrid, Spain.
+CrossWorld is an elite, full-service legal immigration and relocation consultancy headquartered in Madrid, Spain.
 
 We specialize in guiding non-EU high-earning remote professionals, entrepreneurs, students, and families to achieve legal residency, tax optimization (Beckham Law), and permanent European integration.
 

@@ -617,7 +617,7 @@ export const privacyPolicyContent = {
         title: "تواصل معنا",
         lead: "للأسئلة والاستفسارات وطلبات ممارسة حقوق الخصوصية وحماية البيانات، يُرجى التواصل معنا عبر:",
         contactDetails: {
-          name: "CrossWorld Spain",
+          name: "CrossWorld",
           website: "https://www.crossworldspain.com",
           email: CONTACT.email || "info@crossworldspain.com",
           address: CONTACT.address || "Av. de los Pirineos, 9, 28703 San Sebastián de los Reyes, Madrid, Spain",

@@ -1,13 +1,13 @@
-# DESIGN.md — CrossWorld Spain Design System
+# DESIGN.md — CrossWorld Design System
 
-> **Official visual and aesthetic specification for CrossWorld Spain (`crossworldspain.com`).**  
+> **Official visual and aesthetic specification for CrossWorld (`crossworldspain.com`).**  
 > Formatted according to the Google Stitch & Awesome `DESIGN.md` specification.
 
 ---
 
 ## 1. Brand Identity & Atmosphere
 
-- **Brand Name:** CrossWorld / CrossWorld Spain (كروس وورلد)
+- **Brand Name:** CrossWorld (كروس وورلد)
 - **Domain:** `https://www.crossworldspain.com`
 - **Core Industry:** Elite Legal & Immigration Consultancy in Madrid, Spain (Specializing in Digital Nomad Visa, Non-Lucrative Residency, Golden Visa, Student Visas, and Arraigo).
 - **Design Personality:** **Authoritative, Trusted, Prestigious, and Welcoming.** It merges Spanish legal rigor with modern, frictionless digital hospitality for international expats and professionals.

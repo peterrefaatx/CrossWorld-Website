@@ -1,7 +1,7 @@
 {
   "specVersion": "1.0",
   "host": {
-    "displayName": "CrossWorld Spain",
+    "displayName": "CrossWorld",
     "identifier": "did:web:www.crossworldspain.com",
     "documentationUrl": "https://www.crossworldspain.com/llms.txt",
     "logoUrl": "https://www.crossworldspain.com/images/Navbarlogo.svg"
