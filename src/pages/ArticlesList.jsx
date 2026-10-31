@@ -17,10 +17,7 @@ import {
   MapPin,
   ArrowUpRight,
   FileText,
-  ShieldCheck,
-  BookOpen,
-  Newspaper,
-  Scale
+  ShieldCheck
 } from "lucide-react";
 import SEO from "@/components/SEO";
 import { motion, AnimatePresence } from "framer-motion";
@@ -494,7 +491,7 @@ export default function ArticlesList() {
                 </li>
                 {currentTab === "articles" ? (
                   <li className="text-white font-bold">
-                    <span aria-current="page">{isRTL ? "مقالات CrossWorld" : "CrossWorld Articles"}</span>
+                    <span aria-current="page">CrossWorld</span>
                   </li>
                 ) : currentTab === "spain-in-arabic" ? (
                   <li className="text-white font-bold">
@@ -551,31 +548,24 @@ export default function ArticlesList() {
           {/* Main Articles Stream (8 cols) */}
           <div className="lg:col-span-8 space-y-6">
 
-            {/* Editorial Baseline Tabs (Centered, Clean, 100% Width) */}
+            {/* Editorial Baseline Tabs (Clean 3-Col Grid, No Icons, Full Mobile Visibility) */}
             <div className="w-full border-b border-slate-200/90 pb-px">
               <nav
                 aria-label={isRTL ? "أقسام المقالات ومصادر التغطية" : "Articles sections and news feeds"}
                 className="grid grid-cols-3 -mb-px w-full"
               >
-                {/* Tab 1: CrossWorld Articles */}
+                {/* Tab 1: CrossWorld */}
                 <button
                   type="button"
                   onClick={() => handleTabChange("articles")}
-                  className={`group relative flex items-center justify-center gap-2 sm:gap-2.5 py-3.5 px-2 sm:px-4 border-b-2 transition-all duration-200 cursor-pointer text-center ${
+                  className={`group relative flex items-center justify-center py-3.5 px-1 sm:px-4 border-b-2 transition-all duration-200 cursor-pointer text-center ${
                     currentTab === "articles"
                       ? "border-[#F15F22] text-[#032C48]"
                       : "border-transparent text-slate-500 hover:text-[#032C48] hover:border-slate-300"
                   }`}
                 >
-                  <BookOpen
-                    className={`w-4 h-4 shrink-0 transition-colors duration-200 ${
-                      currentTab === "articles"
-                        ? "text-[#F15F22]"
-                        : "text-slate-400 group-hover:text-[#032C48]"
-                    }`}
-                  />
-                  <span className={`text-xs sm:text-sm lg:text-[15px] font-bold truncate leading-tight ${currentTab === "articles" ? "text-[#032C48]" : "text-slate-700 group-hover:text-[#032C48]"} ${isRTL ? "font-cairo" : "font-heading"}`}>
-                    {isRTL ? "مقالات CrossWorld" : "CrossWorld Articles"}
+                  <span className={`text-[11px] min-[380px]:text-xs sm:text-sm lg:text-[15px] font-bold whitespace-nowrap leading-tight ${currentTab === "articles" ? "text-[#032C48]" : "text-slate-700 group-hover:text-[#032C48]"} ${isRTL ? "font-cairo" : "font-heading"}`}>
+                    CrossWorld
                   </span>
                 </button>
 
@@ -583,20 +573,13 @@ export default function ArticlesList() {
                 <button
                   type="button"
                   onClick={() => handleTabChange("spain-in-arabic")}
-                  className={`group relative flex items-center justify-center gap-2 sm:gap-2.5 py-3.5 px-2 sm:px-4 border-b-2 transition-all duration-200 cursor-pointer text-center ${
+                  className={`group relative flex items-center justify-center py-3.5 px-1 sm:px-4 border-b-2 transition-all duration-200 cursor-pointer text-center ${
                     currentTab === "spain-in-arabic"
                       ? "border-[#F15F22] text-[#032C48]"
                       : "border-transparent text-slate-500 hover:text-[#032C48] hover:border-slate-300"
                   }`}
                 >
-                  <Newspaper
-                    className={`w-4 h-4 shrink-0 transition-colors duration-200 ${
-                      currentTab === "spain-in-arabic"
-                        ? "text-[#F15F22]"
-                        : "text-slate-400 group-hover:text-[#032C48]"
-                    }`}
-                  />
-                  <span className={`text-xs sm:text-sm lg:text-[15px] font-bold truncate leading-tight ${currentTab === "spain-in-arabic" ? "text-[#032C48]" : "text-slate-700 group-hover:text-[#032C48]"} ${isRTL ? "font-cairo" : "font-heading"}`}>
+                  <span className={`text-[11px] min-[380px]:text-xs sm:text-sm lg:text-[15px] font-bold whitespace-nowrap leading-tight ${currentTab === "spain-in-arabic" ? "text-[#032C48]" : "text-slate-700 group-hover:text-[#032C48]"} ${isRTL ? "font-cairo" : "font-heading"}`}>
                     {isRTL ? "إسبانيا بالعربي" : "Spain in Arabic"}
                   </span>
                 </button>
@@ -605,20 +588,13 @@ export default function ArticlesList() {
                 <button
                   type="button"
                   onClick={() => handleTabChange("parainmigrantes")}
-                  className={`group relative flex items-center justify-center gap-2 sm:gap-2.5 py-3.5 px-2 sm:px-4 border-b-2 transition-all duration-200 cursor-pointer text-center ${
+                  className={`group relative flex items-center justify-center py-3.5 px-1 sm:px-4 border-b-2 transition-all duration-200 cursor-pointer text-center ${
                     currentTab === "parainmigrantes"
                       ? "border-[#F15F22] text-[#032C48]"
                       : "border-transparent text-slate-500 hover:text-[#032C48] hover:border-slate-300"
                   }`}
                 >
-                  <Scale
-                    className={`w-4 h-4 shrink-0 transition-colors duration-200 ${
-                      currentTab === "parainmigrantes"
-                        ? "text-[#F15F22]"
-                        : "text-slate-400 group-hover:text-[#032C48]"
-                    }`}
-                  />
-                  <span className={`text-xs sm:text-sm lg:text-[15px] font-bold truncate leading-tight ${currentTab === "parainmigrantes" ? "text-[#032C48]" : "text-slate-700 group-hover:text-[#032C48]"} ${isRTL ? "font-cairo" : "font-heading"}`}>
+                  <span className={`text-[11px] min-[380px]:text-xs sm:text-sm lg:text-[15px] font-bold whitespace-nowrap leading-tight ${currentTab === "parainmigrantes" ? "text-[#032C48]" : "text-slate-700 group-hover:text-[#032C48]"} ${isRTL ? "font-cairo" : "font-heading"}`}>
                     Parainmigrantes
                   </span>
                 </button>
@@ -701,7 +677,7 @@ export default function ArticlesList() {
                     <div className="flex items-center gap-2">
                       <span className="font-bold text-[#032C48]">
                         {currentTab === "articles"
-                          ? isRTL ? "مقالات CrossWorld: " : "CrossWorld Articles: "
+                          ? "CrossWorld: "
                           : currentTab === "spain-in-arabic"
                           ? isRTL ? "أخبار إسبانيا بالعربي: " : "Spain in Arabic News: "
                           : isRTL ? "أخبار Parainmigrantes: " : "Parainmigrantes News: "}
