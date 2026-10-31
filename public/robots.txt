@@ -68,9 +68,5 @@ Allow: /llms.txt
 Allow: /llms-full.txt
 Allow: /site.webmanifest
 
-# Agent Resource Discovery (ARD) Maps
-Agentmap: https://www.crossworldspain.com/.well-known/ard.json
-Agentmap: https://www.crossworldspain.com/.well-known/ai-catalog.json
-
 # Sitemap location
 Sitemap: https://www.crossworldspain.com/sitemap.xml
