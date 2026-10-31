@@ -26,7 +26,7 @@ export const TestimonialsColumn = memo((props: {
   return (
     <div className={props.className}>
       <div
-        className="animate-marquee-vertical flex flex-col gap-3 sm:gap-6 pb-6 bg-transparent w-full"
+        className="animate-marquee-vertical flex flex-col gap-3 sm:gap-6 pb-6 bg-transparent w-full hover:[animation-play-state:paused]"
         style={{
           "--marquee-duration": `${duration}s`,
         } as React.CSSProperties}
@@ -41,7 +41,7 @@ export const TestimonialsColumn = memo((props: {
 
                 return (
                   <div
-                    className="p-3.5 sm:p-7 lg:p-8 rounded-[7px] bg-[#EAEFF3] border-0 shadow-sm hover:shadow-md transition-shadow duration-200 w-full flex flex-col justify-between"
+                    className="p-5 sm:p-7 lg:p-8 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 shadow-xs hover:shadow-md hover:bg-white hover:border-slate-300 transition-all duration-200 w-full flex flex-col justify-between"
                     key={`${index}-${i}`}
                     dir={rtl ? "rtl" : "ltr"}
                   >
@@ -53,7 +53,7 @@ export const TestimonialsColumn = memo((props: {
                             key={starIdx}
                             className={`w-3 h-3 sm:w-3.5 sm:h-3.5 ${
                               starIdx < rating
-                                ? "text-[#E87A10] fill-[#E87A10]"
+                                ? "text-[#F15F22] fill-[#F15F22]"
                                 : "text-slate-300/80"
                             }`}
                           />

@@ -1460,13 +1460,13 @@
     },
     "privacyPolicy": {
       "title": "CrossWorld | Privacy Policy",
-      "description": "Official privacy policy and data protection principles of CrossWorld Spain in full compliance with European Union GDPR regulations and privacy standards.",
-      "desc": "Official privacy policy and data protection principles of CrossWorld Spain in full compliance with European Union GDPR regulations and privacy standards."
+      "description": "Official privacy policy and data protection principles of CrossWorld in full compliance with European Union GDPR regulations and privacy standards.",
+      "desc": "Official privacy policy and data protection principles of CrossWorld in full compliance with European Union GDPR regulations and privacy standards."
     },
     "refundPolicy": {
       "title": "CrossWorld | Refund Policy",
-      "description": "Official refund policy, service guarantees, and fee cancellation terms for legal immigration and relocation services at CrossWorld Spain consultancy.",
-      "desc": "Official refund policy, service guarantees, and fee cancellation terms for legal immigration and relocation services at CrossWorld Spain consultancy."
+      "description": "Official refund policy, service guarantees, and fee cancellation terms for legal immigration and relocation services at CrossWorld consultancy.",
+      "desc": "Official refund policy, service guarantees, and fee cancellation terms for legal immigration and relocation services at CrossWorld consultancy."
     }
   },
   "admin": {

@@ -43,7 +43,7 @@ export function StencilLoader({ className = "", isFullScreen = true }) {
         <motion.img
           src="/images/logostencil-orange.svg"
           alt="CrossWorld"
-          className="w-28 h-28 sm:w-36 sm:h-36 md:w-40 md:h-40 object-contain select-none pointer-events-none drop-shadow-[0_4px_20px_rgba(3,44,72,0.3)] drop-shadow-[0_0_25px_rgba(241,95,34,0.45)]"
+          className="w-28 h-28 sm:w-36 sm:h-36 md:w-40 md:h-40 object-contain select-none pointer-events-none drop-shadow-[0_8px_20px_rgba(3,44,72,0.25)]"
           animate={{
             opacity: [0.4, 1, 0.4],
             scale: [0.95, 1.03, 0.95],
@@ -351,7 +351,7 @@ export default function PageTransition() {
         <motion.img
           src="/images/logostencil-orange.svg"
           alt="CrossWorld"
-          className="w-28 h-28 sm:w-36 sm:h-36 md:w-40 md:h-40 object-contain select-none pointer-events-none drop-shadow-[0_4px_20px_rgba(3,44,72,0.3)] drop-shadow-[0_0_25px_rgba(241,95,34,0.45)]"
+          className="w-28 h-28 sm:w-36 sm:h-36 md:w-40 md:h-40 object-contain select-none pointer-events-none drop-shadow-[0_8px_20px_rgba(3,44,72,0.25)]"
           animate={{
             opacity: [0.4, 1, 0.4],
             scale: [0.95, 1.03, 0.95],

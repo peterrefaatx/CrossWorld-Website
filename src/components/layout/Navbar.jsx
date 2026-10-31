@@ -135,21 +135,25 @@ export default function Navbar() {
         className="absolute top-0 left-0 right-0 mx-auto z-50 w-[95%] ltr:font-roboto rtl:font-baloo"
       >
         {/* Slim Decorative Accent Strip: Half Navy Blue (#032C48) & Half Orange (#F15F22) */}
-        <div className="w-full h-1 sm:h-[4px] flex select-none shadow-sm overflow-hidden" aria-hidden="true">
+        <div className="w-full h-[2px] sm:h-[3px] flex select-none shadow-sm overflow-hidden" aria-hidden="true">
           <div className="w-1/2 h-full bg-[#032C48]" />
           <div className="w-1/2 h-full bg-[#F15F22]" />
         </div>
 
-        {/* Dedicated Logo Space - Static, Non-Clickable, No Hover Movement */}
-        <div className="absolute top-1.5 sm:top-3.5 md:top-4 ltr:left-2 ltr:sm:left-4 ltr:lg:left-6 rtl:right-2 rtl:sm:right-4 rtl:lg:right-6 z-30 pointer-events-none select-none">
+        {/* Dedicated Logo Space - Clickable Brand Link to Home */}
+        <Link
+          to={`/${currentLang}/`}
+          className="absolute top-1.5 sm:top-3 md:top-3.5 ltr:left-2 ltr:sm:left-4 ltr:lg:left-6 rtl:right-2 rtl:sm:right-4 rtl:lg:right-6 z-30 transition-transform duration-200 hover:opacity-95 active:scale-95 focus:outline-none"
+          aria-label="CrossWorld Home"
+        >
           <img
             src="/images/logostencil.svg"
             alt="CrossWorld"
             width="96"
             height="96"
-            className="h-[84px] sm:h-18 md:h-20 lg:h-24 w-auto object-contain drop-shadow-[0_4px_16px_rgba(0,0,0,0.6)]"
+            className="h-[84px] sm:h-18 md:h-20 lg:h-24 w-auto object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.25)]"
           />
-        </div>
+        </Link>
 
         <div className="w-full relative shadow-none bg-transparent border-b border-transparent">
           <div className="w-full px-4 sm:px-6 lg:px-8">
@@ -268,7 +272,7 @@ export default function Navbar() {
                   <Link
                     to={`/${currentLang}/contact`}
                     onClick={handleLinkClick}
-                    className="inline-flex items-center justify-center px-5 sm:px-6 py-2.5 bg-[#032C48] text-[#FBF7F4] hover:text-[#F15F22] text-sm font-semibold tracking-wide rounded-xl shadow-lg border border-white/20 transition-all duration-200 hover:border-white/30"
+                    className="inline-flex items-center justify-center px-5 sm:px-6 py-2.5 bg-[#032C48] text-[#FBF7F4] hover:text-[#F15F22] text-sm font-semibold tracking-wide rounded-full shadow-md border border-white/15 transition-all duration-200 hover:border-white/30 hover:bg-[#04375a]"
                   >
                     <span>{t('nav.freeConsultation')}</span>
                   </Link>

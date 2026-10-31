@@ -54,7 +54,7 @@ const Sidebar = memo(() => {
   return (
     <aside className="space-y-6 lg:sticky lg:top-24 self-start hidden lg:block">
       {/* Primary Action Card */}
-      <div className="bg-[#032C48] text-white p-7 rounded-[5px] border-0 shadow-xl relative overflow-hidden">
+      <div className="bg-[#032C48] text-white p-7 rounded-2xl border-0 shadow-xl relative overflow-hidden">
         {/* Subtle Watermark */}
         <div
           className="absolute -bottom-10 -right-10 rtl:-left-10 rtl:right-auto w-40 h-40 opacity-10 pointer-events-none select-none"
@@ -68,7 +68,7 @@ const Sidebar = memo(() => {
         </div>
 
         <div className="relative z-10">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-[5px] bg-[#F15F22] text-white tracking-wide mb-4">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-full bg-[#F15F22] text-white tracking-wide mb-4">
             {isRTL ? "🇪🇬 من مصر فقط حالياً" : "🇪🇬 Egypt Only (Currently)"}
           </span>
 
@@ -85,7 +85,7 @@ const Sidebar = memo(() => {
           <div className="space-y-3">
             <Link
               to={`/${currentLang}/contact?service=schengen-visa`}
-              className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-sm transition-colors rounded-[5px] shadow-md"
+              className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-sm transition-colors rounded-full shadow-md hover:-translate-y-0.5"
             >
               <span>{isRTL ? "ابدأ تجهيز ملفك الآن" : "Start Your File Now"}</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -95,7 +95,7 @@ const Sidebar = memo(() => {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-white/10 hover:bg-white/15 text-white border border-white/20 backdrop-blur-xs font-bold text-sm transition-all rounded-[5px] shadow-xs active:scale-98"
+              className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-white/10 hover:bg-white/15 text-white border border-white/20 backdrop-blur-xs font-bold text-sm transition-all rounded-full shadow-xs hover:-translate-y-0.5 active:scale-98"
             >
               <MessageCircle className="w-4 h-4 text-[#25D366]" />
               <span>{isRTL ? "تواصل عبر واتساب" : "Chat on WhatsApp"}</span>
@@ -105,19 +105,19 @@ const Sidebar = memo(() => {
       </div>
 
       {/* Table of Contents */}
-      <div className="bg-white p-6 rounded-[5px] border border-[#032C48]/10 shadow-xs">
-        <h4 className="text-sm font-bold text-[#032C48] mb-4 pb-2.5 border-b border-[#032C48]/10 flex items-center justify-between">
+      <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+        <h4 className="text-sm font-bold text-[#032C48] mb-4 pb-3 border-b border-slate-100 flex items-center justify-between">
           <span>{isRTL ? "محتويات الدليل" : "Guide Contents"}</span>
-          <span className="w-2 h-2 rounded-[5px] bg-[#F15F22]" />
+          <span className="w-2 h-2 rounded-full bg-[#F15F22]" />
         </h4>
         <ul className="space-y-2">
           {tocItems.map((item) => (
             <li key={item.id}>
               <a
                 href={`#${item.id}`}
-                className="flex items-center gap-2.5 px-3 py-2 text-xs sm:text-[13px] text-[#032C48]/75 hover:text-[#F15F22] hover:bg-[#EEF4F8] transition-colors rounded-[5px] font-medium"
+                className="flex items-center gap-2.5 px-3 py-2 text-xs sm:text-[13px] text-[#032C48]/75 hover:text-[#F15F22] hover:bg-[#EEF4F8] transition-colors rounded-xl font-medium"
               >
-                <span className="w-1.5 h-1.5 rounded-[5px] bg-[#032C48]/30 shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#032C48]/30 shrink-0" />
                 <span className="truncate">{item.label}</span>
               </a>
             </li>
@@ -126,8 +126,8 @@ const Sidebar = memo(() => {
       </div>
 
       {/* Madrid Headquarters Contacts */}
-      <div className="bg-[#F8FAFC] p-6 rounded-[5px] border border-[#032C48]/10 shadow-xs text-xs space-y-3.5">
-        <div className="flex items-center gap-2 font-bold text-sm text-[#032C48] pb-2 border-b border-[#032C48]/10">
+      <div className="bg-[#F8FAFC] p-6 rounded-2xl border border-slate-200/80 shadow-xs text-xs space-y-3.5">
+        <div className="flex items-center gap-2 font-bold text-sm text-[#032C48] pb-3 border-b border-slate-200/60">
           <MapPin className="w-4 h-4 text-[#F15F22]" />
           <span>{isRTL ? "مكتب مدريد الرسمي" : "Madrid Headquarters"}</span>
         </div>
@@ -432,7 +432,7 @@ function SchengenVisa() {
     <div
       dir={isRTL ? "rtl" : "ltr"}
       className={`bg-[#F8FAFB] text-[#032C48] min-h-screen ${
-        isRTL ? "font-baloo" : "font-roboto"
+        isRTL ? "font-cairo" : "font-heading"
       }`}
     >
       <SEO
@@ -473,7 +473,7 @@ function SchengenVisa() {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="w-full text-center mx-auto">
-            <h1 className={`text-2xl sm:text-3xl lg:text-4xl xl:text-[38px] font-black tracking-tight text-white leading-tight drop-shadow-sm ${isRTL ? "font-cairo" : "font-roboto"}`}>
+            <h1 className={`text-2xl sm:text-3xl lg:text-4xl xl:text-[38px] font-black tracking-tight text-white leading-tight  ${isRTL ? "font-cairo" : "font-heading"}`}>
               {isRTL ? "تجهيز ملف تأشيرة شنغن" : "Schengen Visa File Preparation"}
             </h1>
             <p className="mt-2 text-sm sm:text-base text-white/70 font-medium">
@@ -486,9 +486,9 @@ function SchengenVisa() {
       {/* ─────────────────────────────────────────────────────────────
           3. Key Highlights Bar
          ───────────────────────────────────────────────────────────── */}
-      <section className="bg-[#E6EFF6] text-[#032C48] py-3 sm:py-6 lg:py-7 border-t border-[#032C48]/10 relative z-20 shadow-2xs">
+      <section className="bg-[#E6EFF6] text-[#032C48] py-3 sm:py-6 lg:py-7 border-t border-slate-200/80 relative z-20 shadow-2xs">
         <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-4 gap-1 sm:gap-4 lg:gap-8 divide-x divide-[#032C48]/10 rtl:divide-x-reverse items-center">
+          <div className="grid grid-cols-4 gap-1 sm:gap-4 lg:gap-8 divide-x divide-slate-200/80 rtl:divide-x-reverse items-center">
             {keyStats.map((st, idx) => (
               <div
                 key={idx}
@@ -522,7 +522,7 @@ function SchengenVisa() {
                   <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
                     {isRTL ? "ما هي خدمة تجهيز ملف الشنغن؟" : "What is Schengen File Preparation?"}
                   </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
 
                 <div className="text-base sm:text-lg text-[#1E293B] leading-relaxed sm:leading-loose space-y-4">
@@ -550,7 +550,7 @@ function SchengenVisa() {
                   <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
                     {isRTL ? "ماذا تشمل الباقة الشاملة؟" : "What Does the Full Package Include?"}
                   </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
 
                 <div className="grid grid-cols-2 gap-2.5 sm:gap-4 pt-3">
@@ -559,10 +559,10 @@ function SchengenVisa() {
                     return (
                       <div
                         key={idx}
-                        className={`p-3 sm:p-6 ${item.bg} rounded-[5px] border-0 shadow-2xs flex flex-col justify-between hover:shadow-md transition-all duration-300`}
+                        className={`p-3 sm:p-6 ${item.bg} rounded-2xl border-0 shadow-xs flex flex-col justify-between hover:shadow-md transition-all duration-300`}
                       >
                         <div>
-                          <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-[5px] bg-white text-[#F15F22] flex items-center justify-center mb-2 sm:mb-4 shadow-xs">
+                          <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-white text-[#F15F22] flex items-center justify-center mb-2 sm:mb-4 shadow-xs">
                             <Icon className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
                           </div>
                           <h3 className="text-xs sm:text-lg font-bold text-[#032C48] mb-1 sm:mb-2 leading-snug">
@@ -581,7 +581,7 @@ function SchengenVisa() {
               {/* ─── SECTION: Legal Alert Banner ─── */}
               <div
                 id="alert"
-                className="bg-[#FFF8F0] border-l-4 rtl:border-l-0 rtl:border-r-4 border-[#F15F22] p-6 sm:p-7 rounded-[5px] shadow-xs"
+                className="bg-[#FFF8F0] border-l-4 rtl:border-l-0 rtl:border-r-4 border-[#F15F22] p-6 sm:p-7 rounded-2xl shadow-xs border border-orange-200/60"
               >
                 <div className="flex items-center gap-3 mb-2.5">
                   <AlertTriangle className="w-5 h-5 text-[#F15F22] shrink-0" />
@@ -602,7 +602,7 @@ function SchengenVisa() {
                   <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
                     {isRTL ? "المستندات المطلوبة منك" : "Documents You Need to Provide"}
                   </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-4">
@@ -611,9 +611,9 @@ function SchengenVisa() {
                     return (
                       <div
                         key={idx}
-                        className="p-4 sm:p-5 bg-white rounded-[5px] border border-[#032C48]/10 shadow-xs flex items-start gap-3 sm:gap-4 hover:border-[#032C48]/25 transition-colors"
+                        className="p-5 sm:p-6 bg-white rounded-2xl border border-slate-200/80 shadow-xs flex items-start gap-3 sm:gap-4 hover:border-slate-300 transition-colors"
                       >
-                        <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-[5px] bg-[#EEF4F8] text-[#F15F22] flex items-center justify-center shrink-0">
+                        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#EEF4F8] text-[#F15F22] flex items-center justify-center shrink-0">
                           <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                         </div>
                         <div className="min-w-0">
@@ -636,7 +636,7 @@ function SchengenVisa() {
                   <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
                     {isRTL ? "خطوات العمل" : "Our Process"}
                   </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
 
                 <div className="space-y-4">
@@ -667,7 +667,7 @@ function SchengenVisa() {
                   <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
                     {isRTL ? "معلومات سريعة عن تأشيرة شنغن" : "Schengen Visa Quick Facts"}
                   </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
 
                 <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
@@ -676,9 +676,9 @@ function SchengenVisa() {
                     return (
                       <div
                         key={idx}
-                        className="p-3 sm:p-6 bg-white rounded-[5px] border border-[#032C48]/10 shadow-xs flex flex-col sm:flex-row items-start gap-2 sm:gap-4 hover:border-[#032C48]/25 transition-colors"
+                        className="p-5 sm:p-6 bg-white rounded-2xl border border-slate-200/80 shadow-xs flex flex-col sm:flex-row items-start gap-2 sm:gap-4 hover:border-[#032C48]/25 transition-colors"
                       >
-                        <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-[5px] bg-[#EEF4F8] text-[#F15F22] flex items-center justify-center shrink-0">
+                        <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-[#EEF4F8] text-[#F15F22] flex items-center justify-center shrink-0">
                           <Icon className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
                         </div>
                         <div className="min-w-0">
@@ -701,7 +701,7 @@ function SchengenVisa() {
                   <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
                     {isRTL ? "إرشادات وملاحظات مهمة" : "Important Notes & Tips"}
                   </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
 
                 <div className="space-y-3">
@@ -724,7 +724,7 @@ function SchengenVisa() {
                   ].map((note, idx) => (
                     <div
                       key={idx}
-                      className="flex items-start gap-3 px-4 py-3 bg-white rounded-[5px] shadow-2xs"
+                      className="flex items-start gap-3 p-4 sm:p-5 bg-white rounded-xl border border-slate-200/80 shadow-xs"
                     >
                       <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 text-[#F15F22] shrink-0 mt-0.5" />
                       <p className="text-sm sm:text-base text-[#032C48]/85 leading-relaxed">
@@ -742,7 +742,7 @@ function SchengenVisa() {
                     <h2 className={`text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight ${isRTL ? "font-cairo" : "font-heading"}`}>
                       {isRTL ? "أدلة وإرشادات شاملة لتأشيرة شنغن" : "Comprehensive Schengen Visa Guides"}
                     </h2>
-                    <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
+                    <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                   </div>
                   <Link
                     to={`/${currentLang}/articles`}
@@ -779,11 +779,11 @@ function SchengenVisa() {
                     <Link
                       key={idx}
                       to={`/${currentLang}/article/${guide.slug}/`}
-                      className="group flex flex-col justify-between p-5 bg-white rounded-[5px] border border-[#032C48]/10 hover:border-[#F15F22] hover:shadow-md transition-all duration-200"
+                      className="group flex flex-col justify-between p-5 sm:p-6 bg-white rounded-2xl border border-slate-200/80 hover:border-[#F15F22] shadow-xs hover:shadow-md transition-all duration-200"
                     >
                       <div className="space-y-2.5">
                         <div className="flex items-center justify-between">
-                          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-[3px] bg-[#EEF4F8] text-[#032C48] group-hover:bg-[#F15F22] group-hover:text-white transition-colors">
+                          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-[#EEF4F8] text-[#032C48] group-hover:bg-[#F15F22] group-hover:text-white transition-colors">
                             {guide.tag}
                           </span>
                           <span className="text-xs text-[#032C48]/40 group-hover:text-[#F15F22] transition-colors">
@@ -797,7 +797,7 @@ function SchengenVisa() {
                           {guide.desc}
                         </p>
                       </div>
-                      <div className="mt-4 pt-3 border-t border-[#032C48]/10 flex items-center justify-between text-[11px] font-bold text-[#F15F22]">
+                      <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold text-[#F15F22]">
                         <span>{isRTL ? "اقرأ الدليل الكامل" : "Read Full Guide"}</span>
                         <span>←</span>
                       </div>
@@ -812,7 +812,7 @@ function SchengenVisa() {
                   <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
                     {isRTL ? "الأسئلة الشائعة" : "Frequently Asked Questions"}
                   </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
 
                 <div className="space-y-3">
@@ -821,7 +821,7 @@ function SchengenVisa() {
                     return (
                       <div
                         key={idx}
-                        className={`rounded-[5px] border transition-all duration-300 ${
+                        className={`rounded-2xl border transition-all duration-300 ${
                           isOpen
                             ? "border-[#F15F22]/30 shadow-md bg-white"
                             : "border-[#032C48]/10 shadow-xs bg-white hover:border-[#032C48]/20"

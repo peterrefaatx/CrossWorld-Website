@@ -176,21 +176,7 @@ function ServicesSection() {
       dir={isRTL ? "rtl" : "ltr"}
       className="relative py-16 sm:py-20 lg:py-24 bg-[#F8FAFB] text-[#032C48] overflow-hidden font-opensans"
     >
-      {/* Background Ambient Mesh Gradients (hidden on mobile for performance) */}
-      <div className="hidden sm:block absolute inset-0 pointer-events-none -z-10 overflow-hidden" aria-hidden="true">
-        <div
-          className="absolute -top-24 right-1/4 w-[500px] h-[350px] rounded-full blur-3xl opacity-25"
-          style={{
-            background: "radial-gradient(circle, rgba(241, 95, 34, 0.15) 0%, rgba(241, 95, 34, 0) 70%)",
-          }}
-        />
-        <div
-          className="absolute bottom-0 left-1/4 w-[550px] h-[400px] rounded-full blur-3xl opacity-30"
-          style={{
-            background: "radial-gradient(circle, rgba(3, 44, 72, 0.12) 0%, rgba(3, 44, 72, 0) 70%)",
-          }}
-        />
-      </div>
+{/* Clean Architectural Neutral Surface */}
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Bento Grid: Title & Description is Card 0 inside the grid */}
@@ -202,7 +188,7 @@ function ServicesSection() {
             whileInView={{ y: 0, opacity: 1 }}
             transition={{ ease: "easeOut", duration: 0.4 }}
             viewport={{ once: true, margin: "120px 0px" }}
-            className="sm:col-span-5 col-span-12 flex flex-col justify-center h-auto sm:min-h-[360px] lg:h-[420px] py-5 px-5 sm:p-8 lg:p-10 bg-[#EAEFF3] transition-all duration-300 relative overflow-hidden rounded-[7px]"
+            className="sm:col-span-5 col-span-12 flex flex-col justify-center h-auto sm:min-h-[360px] lg:h-[420px] py-5 px-5 sm:p-8 lg:p-10 bg-[#EAEFF3] border border-slate-200/80 shadow-xs transition-all duration-300 relative overflow-hidden rounded-2xl"
           >
             {/* Logo Stencil Watermark in Section Background Color (#F8FAFB) */}
             <div
@@ -261,9 +247,9 @@ function ServicesSection() {
               >
                 <Link
                   to={service.href}
-                  className="group relative h-[320px] sm:h-[370px] lg:h-[420px] w-full overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 block rounded-[7px]"
+                  className="group relative h-[320px] sm:h-[370px] lg:h-[420px] w-full overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 block rounded-2xl"
                 >
-                  <div className="w-full h-full overflow-hidden rounded-[7px]">
+                  <div className="w-full h-full overflow-hidden rounded-2xl">
                     <img
                       src={service.image}
                       alt={service.title}
@@ -280,11 +266,11 @@ function ServicesSection() {
                   {/* Bottom Content Bar (Title + Description + Arrow) */}
                   <div className="absolute bottom-4 sm:bottom-5 inset-x-0 px-5 sm:px-6 flex justify-between items-end gap-3 z-10">
                     <div className="flex-1 min-w-0">
-                      <h3 className="text-base sm:text-lg lg:text-xl font-black text-white drop-shadow-md group-hover:text-[#F15F22] transition-colors duration-300 leading-snug mb-1.5 rtl:font-cairo">
+                      <h3 className="text-base sm:text-lg lg:text-xl font-black text-white group-hover:text-[#F15F22] transition-colors duration-300 leading-snug mb-1.5 rtl:font-cairo">
                         {service.title}
                       </h3>
                       {service.description && (
-                        <p className="text-xs sm:text-sm text-white/85 line-clamp-3 sm:line-clamp-4 leading-relaxed font-normal drop-shadow-sm">
+                        <p className="text-xs sm:text-sm text-white/85 line-clamp-3 sm:line-clamp-4 leading-relaxed font-normal">
                           {service.description}
                         </p>
                       )}

@@ -48,6 +48,12 @@ favicon package/
 # Archify diagram artifacts
 .archify/
 
+# Agent skills & local agent configurations
+.agents/
+.github/agents/
+.github/hooks/
+.github/skills/
+
 # Sensitive database local storage & backups
 backend/db/data.json
 backend/backups/

@@ -46,7 +46,7 @@ const Sidebar = memo(({ isRTL, t, currentLang }) => {
   return (
     <aside className="space-y-6 lg:sticky lg:top-24 self-start hidden lg:block">
       {/* Primary Action Card */}
-      <div className="bg-[#032C48] text-white p-7 rounded-[5px] border-0 shadow-xl relative overflow-hidden">
+      <div className="bg-[#032C48] text-white p-7 rounded-2xl border-0 shadow-xl relative overflow-hidden">
         {/* Subtle Stencil Watermark */}
         <div
           className="absolute -bottom-10 -right-10 rtl:-left-10 rtl:right-auto w-40 h-40 opacity-10 pointer-events-none select-none"
@@ -60,11 +60,11 @@ const Sidebar = memo(({ isRTL, t, currentLang }) => {
         </div>
 
         <div className="relative z-10">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-[5px] bg-[#F15F22] text-white tracking-wide mb-4">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-md bg-[#F15F22] text-white tracking-wide mb-4 shadow-2xs">
             {isRTL ? "تقييم أولي مجاني" : "Free Assessment"}
           </span>
 
-          <h3 className="text-xl font-bold text-white mb-2 leading-snug">
+          <h3 className={`text-xl font-bold text-white mb-2 leading-snug ${isRTL ? "font-cairo" : "font-heading"}`}>
             {t("nonLucrativa.sidebar.cta.title", "هل ترغب في الاستقرار بإسبانيا؟")}
           </h3>
 
@@ -78,9 +78,9 @@ const Sidebar = memo(({ isRTL, t, currentLang }) => {
           <div className="space-y-3">
             <Link
               to={`/${currentLang}/contact?service=non-lucrativa`}
-              className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-sm transition-colors rounded-[5px] shadow-md"
+              className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-sm transition-all duration-200 rounded-full shadow-md hover:-translate-y-0.5"
             >
-              <span>{t("nonLucrativa.sidebar.cta.button", "احجز إستشارتك المجانية")}</span>
+              <span className={isRTL ? "font-cairo" : "font-heading"}>{t("nonLucrativa.sidebar.cta.button", "احجز إستشارتك المجانية")}</span>
               <ArrowUpRight className="w-4 h-4" />
             </Link>
 
@@ -88,29 +88,29 @@ const Sidebar = memo(({ isRTL, t, currentLang }) => {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-white/10 hover:bg-white/15 text-white border border-white/20 backdrop-blur-xs font-bold text-sm transition-all rounded-[5px] shadow-xs active:scale-98"
+              className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 bg-white/10 hover:bg-white/15 text-white border border-white/20 backdrop-blur-xs font-bold text-sm transition-all duration-200 rounded-full shadow-xs hover:-translate-y-0.5 active:scale-98"
             >
               <MessageCircle className="w-4 h-4 text-[#25D366]" />
-              <span>{t("nonLucrativa.sidebar.cta.whatsapp", "تواصل عبر واتساب")}</span>
+              <span className={isRTL ? "font-cairo" : "font-heading"}>{t("nonLucrativa.sidebar.cta.whatsapp", "تواصل عبر واتساب")}</span>
             </a>
           </div>
         </div>
       </div>
 
       {/* Table of Contents */}
-      <div className="bg-white p-6 rounded-[5px] border border-[#032C48]/10 shadow-xs">
-        <h4 className="text-sm font-bold text-[#032C48] mb-4 pb-2.5 border-b border-[#032C48]/10 flex items-center justify-between">
+      <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+        <h4 className={`text-sm font-bold text-[#032C48] mb-4 pb-2.5 border-b border-slate-100 flex items-center justify-between ${isRTL ? "font-cairo" : "font-heading"}`}>
           <span>{t("nonLucrativa.sidebar.toc.title", "محتويات الدليل")}</span>
-          <span className="w-2 h-2 rounded-[5px] bg-[#F15F22]" />
+          <span className="w-2 h-2 rounded-full bg-[#F15F22]" />
         </h4>
-        <ul className="space-y-2">
+        <ul className="space-y-1.5">
           {tocItems.map((item) => (
             <li key={item.id}>
               <a
                 href={`#${item.id}`}
-                className="flex items-center gap-2.5 px-3 py-2 text-xs sm:text-[13px] text-[#032C48]/75 hover:text-[#F15F22] hover:bg-[#EEF4F8] transition-colors rounded-[5px] font-medium"
+                className="flex items-center gap-2.5 px-3 py-2 text-xs sm:text-[13px] text-[#032C48]/75 hover:text-[#F15F22] hover:bg-slate-50 transition-colors rounded-xl font-medium"
               >
-                <span className="w-1.5 h-1.5 rounded-[5px] bg-[#032C48]/30 shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#032C48]/30 shrink-0" />
                 <span className="truncate">{item.label}</span>
               </a>
             </li>
@@ -119,8 +119,8 @@ const Sidebar = memo(({ isRTL, t, currentLang }) => {
       </div>
 
       {/* Madrid Headquarters Contacts */}
-      <div className="bg-[#F8FAFC] p-6 rounded-[5px] border border-[#032C48]/10 shadow-xs text-xs space-y-3.5">
-        <div className="flex items-center gap-2 font-bold text-sm text-[#032C48] pb-2 border-b border-[#032C48]/10">
+      <div className="bg-[#F8FAFC] p-6 rounded-2xl border border-slate-200/80 shadow-xs text-xs space-y-3.5">
+        <div className={`flex items-center gap-2 font-bold text-sm text-[#032C48] pb-2 border-b border-slate-200/80 ${isRTL ? "font-cairo" : "font-heading"}`}>
           <MapPin className="w-4 h-4 text-[#F15F22]" />
           <span>{isRTL ? "مكتب مدريد الرسمي" : "Madrid Headquarters"}</span>
         </div>
@@ -327,7 +327,7 @@ function NonLucrativa() {
     <div
       dir={isRTL ? "rtl" : "ltr"}
       className={`bg-[#F8FAFB] text-[#032C48] min-h-screen ${
-        isRTL ? "font-baloo" : "font-roboto"
+        isRTL ? "font-cairo" : "font-heading"
       }`}
     >
       <SEO
@@ -372,8 +372,8 @@ function NonLucrativa() {
           <div className="w-full text-center mx-auto">
             {/* Main Headline with Cairo */}
             <h1
-              className={`text-2xl sm:text-3xl lg:text-4xl xl:text-[38px] font-black tracking-tight text-white leading-tight drop-shadow-sm ${
-                isRTL ? "font-cairo" : "font-roboto"
+              className={`text-2xl sm:text-3xl lg:text-4xl xl:text-[38px] font-black tracking-tight text-white leading-tight ${
+                isRTL ? "font-cairo" : "font-heading"
               }`}
             >
               {isRTL ? "الإقامة غير الربحية في إسبانيا" : "Spain Non-Lucrative Residency"}
@@ -385,9 +385,9 @@ function NonLucrativa() {
       {/* ─────────────────────────────────────────────────────────────
           3. Key Highlights / Bullets Bar (1 Line in Mobile View)
          ───────────────────────────────────────────────────────────── */}
-      <section className="bg-[#E6EFF6] text-[#032C48] py-3 sm:py-6 lg:py-7 border-t border-[#032C48]/10 relative z-20 shadow-2xs">
+      <section className="bg-[#E6EFF6] text-[#032C48] py-3 sm:py-6 lg:py-7 border-t border-slate-200/80 relative z-20 shadow-2xs">
         <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-4 gap-1 sm:gap-4 lg:gap-8 divide-x divide-[#032C48]/10 rtl:divide-x-reverse items-center">
+          <div className="grid grid-cols-4 gap-1 sm:gap-4 lg:gap-8 divide-x divide-slate-200/80 rtl:divide-x-reverse items-center">
             {keyStats.map((st, idx) => (
               <div
                 key={idx}
@@ -418,12 +418,12 @@ function NonLucrativa() {
               {/* ─── SECTION: What is Non-Lucrativa? ─── */}
               <div id="what-is" className="scroll-mt-28 space-y-6">
                 <div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
+                  <h2 className={`text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight ${isRTL ? "font-cairo" : "font-heading"}`}>
                     {isRTL
                       ? "ما هي الإقامة غير الربحية (Residencia No Lucrativa)؟"
                       : "What is the Non-Lucrative Residency?"}
                   </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
 
                 <div className="text-base sm:text-lg text-[#1E293B] leading-relaxed sm:leading-loose space-y-4">
@@ -463,10 +463,10 @@ function NonLucrativa() {
                   ].map((item, idx) => (
                     <div
                       key={idx}
-                      className="p-3 sm:p-6 bg-white rounded-[5px] border border-[#032C48]/10 shadow-2xs hover:border-[#F15F22]/40 transition-colors flex flex-col justify-between"
+                      className="p-3.5 sm:p-6 bg-white rounded-2xl border border-slate-200/80 shadow-xs hover:border-[#F15F22]/40 hover:shadow-md transition-all duration-200 flex flex-col justify-between"
                     >
                       <div>
-                        <div className="flex items-center gap-1.5 sm:gap-2.5 mb-1.5 sm:mb-2 font-bold text-[#032C48] text-xs sm:text-base leading-snug">
+                        <div className={`flex items-center gap-1.5 sm:gap-2.5 mb-1.5 sm:mb-2 font-bold text-[#032C48] text-xs sm:text-base leading-snug ${isRTL ? "font-cairo" : "font-heading"}`}>
                           <CheckCircle2 className="w-3.5 h-3.5 sm:w-5 sm:h-5 text-[#F15F22] shrink-0" />
                           <span>{item.title}</span>
                         </div>
@@ -482,10 +482,10 @@ function NonLucrativa() {
               {/* ─── SECTION: Key Benefits Pillars ─── */}
               <div id="benefits" className="scroll-mt-28 space-y-6">
                 <div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
+                  <h2 className={`text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight ${isRTL ? "font-cairo" : "font-heading"}`}>
                     {t("nonLucrativa.benefits.title", "أهم مزايا وحقوق الإقامة غير الربحية")}
                   </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
 
                 <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
@@ -494,13 +494,13 @@ function NonLucrativa() {
                     return (
                       <div
                         key={idx}
-                        className={`p-3 sm:p-6 ${pillar.bg} rounded-[5px] border-0 shadow-2xs flex flex-col justify-between hover:shadow-md transition-all duration-300`}
+                        className={`p-3.5 sm:p-6 ${pillar.bg} rounded-2xl border-0 shadow-xs flex flex-col justify-between hover:shadow-md transition-all duration-300`}
                       >
                         <div>
-                          <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-[5px] bg-white text-[#F15F22] flex items-center justify-center mb-2 sm:mb-4 shadow-xs">
-                            <Icon className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
+                          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-white text-[#F15F22] flex items-center justify-center mb-2 sm:mb-4 shadow-xs">
+                            <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                           </div>
-                          <h3 className="text-xs sm:text-lg font-bold text-[#032C48] mb-1 sm:mb-2 leading-snug">
+                          <h3 className={`text-xs sm:text-lg font-bold text-[#032C48] mb-1 sm:mb-2 leading-snug ${isRTL ? "font-cairo" : "font-heading"}`}>
                             {pillar.title}
                           </h3>
                           <p className="text-[11px] sm:text-sm text-[#032C48]/75 leading-snug sm:leading-relaxed">
@@ -516,11 +516,11 @@ function NonLucrativa() {
               {/* ─── SECTION: 2026 Legal Alert Banner ─── */}
               <div
                 id="alert"
-                className="bg-[#FFF8F0] border-l-4 rtl:border-l-0 rtl:border-r-4 border-[#F15F22] p-6 sm:p-7 rounded-[5px] shadow-xs"
+                className="bg-[#FFF8F0] border-l-4 rtl:border-l-0 rtl:border-r-4 border-[#F15F22] p-6 sm:p-7 rounded-2xl border-y border-r rtl:border-r-4 rtl:border-l border-orange-200/60 shadow-xs"
               >
                 <div className="flex items-center gap-3 mb-2.5">
                   <AlertTriangle className="w-5 h-5 text-[#F15F22] shrink-0" />
-                  <h3 className="text-sm sm:text-base font-bold text-[#032C48] uppercase tracking-wider">
+                  <h3 className={`text-sm sm:text-base font-bold text-[#032C48] uppercase tracking-wider ${isRTL ? "font-cairo" : "font-heading"}`}>
                     {t("nonLucrativa.alert.title", "تنبيه قانوني هام حول شروط التقديم")}
                   </h3>
                 </div>
@@ -535,10 +535,10 @@ function NonLucrativa() {
               {/* ─── SECTION: Quick Facts & Criteria Table ─── */}
               <div id="facts" className="scroll-mt-28 space-y-6">
                 <div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
+                  <h2 className={`text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight ${isRTL ? "font-cairo" : "font-heading"}`}>
                     {t("nonLucrativa.quickFacts.title", "المعايير والبيانات الرسمية للإقامة غير الربحية")}
                   </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
 
                 {/* Mobile View: Compact 2-Column Bento Grid */}
@@ -548,9 +548,9 @@ function NonLucrativa() {
                     return (
                       <div
                         key={idx}
-                        className="p-3 bg-white rounded-[5px] border border-[#032C48]/10 shadow-xs flex flex-col items-start gap-1.5"
+                        className="p-3.5 bg-white rounded-xl border border-slate-200/80 shadow-xs flex flex-col items-start gap-1.5"
                       >
-                        <div className="w-7 h-7 rounded-[5px] bg-[#EEF4F8] text-[#032C48] flex items-center justify-center shrink-0">
+                        <div className="w-8 h-8 rounded-lg bg-slate-100 text-[#032C48] flex items-center justify-center shrink-0">
                           <Icon className="w-3.5 h-3.5 text-[#F15F22]" />
                         </div>
                         <div className="min-w-0 flex-1 w-full">
@@ -567,21 +567,21 @@ function NonLucrativa() {
                 </div>
 
                 {/* Desktop View: Preserved Table as is */}
-                <div className="hidden sm:block bg-white rounded-[5px] border border-[#032C48]/10 overflow-hidden shadow-xs">
+                <div className="hidden sm:block bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs">
                   {quickFacts.map((fact, idx) => {
                     const Icon = fact.icon;
                     return (
                       <div
                         key={idx}
                         className={`flex flex-col sm:flex-row sm:items-center justify-between p-4 sm:p-5 gap-3 ${
-                          idx < quickFacts.length - 1 ? "border-b border-[#032C48]/10" : ""
+                          idx < quickFacts.length - 1 ? "border-b border-slate-100" : ""
                         } hover:bg-[#F8FAFC] transition-colors`}
                       >
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-[5px] bg-[#EEF4F8] text-[#F15F22] flex items-center justify-center shrink-0">
+                          <div className="w-9 h-9 rounded-xl bg-slate-100 text-[#F15F22] flex items-center justify-center shrink-0">
                             <Icon className="w-4 h-4" />
                           </div>
-                          <span className="font-bold text-sm sm:text-base text-[#032C48]">
+                          <span className={`font-bold text-sm sm:text-base text-[#032C48] ${isRTL ? "font-cairo" : "font-heading"}`}>
                             {fact.label}
                           </span>
                         </div>
@@ -597,10 +597,10 @@ function NonLucrativa() {
               {/* ─── SECTION: Financial & Legal Eligibility Breakdown ─── */}
               <div id="eligibility" className="scroll-mt-28 space-y-6">
                 <div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
+                  <h2 className={`text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight ${isRTL ? "font-cairo" : "font-heading"}`}>
                     {t("nonLucrativa.eligibility.title", "شروط الأهلية والقدرة المالية (معيار IPREM)")}
                   </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
 
                 <p className="text-base sm:text-lg text-[#1E293B] leading-relaxed">
@@ -611,7 +611,7 @@ function NonLucrativa() {
                 </p>
 
                 {/* Financial Table */}
-                <div className="bg-white rounded-[5px] border border-[#032C48]/10 overflow-hidden shadow-xs">
+                <div className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs">
                   <div className="grid grid-cols-2 bg-[#032C48] text-white text-xs sm:text-sm font-bold p-4">
                     <div className="text-right rtl:text-right ltr:text-left">
                       {t("nonLucrativa.eligibility.financial.tableHeaders.family", "فرد العائلة / المتقدم")}
@@ -629,7 +629,7 @@ function NonLucrativa() {
                       key={i}
                       className={`grid grid-cols-2 p-4 text-xs sm:text-sm items-center ${
                         i % 2 === 0 ? "bg-[#F8FAFC]" : "bg-white"
-                      } border-b border-[#032C48]/5 last:border-b-0`}
+                      } border-b border-slate-100 last:border-b-0`}
                     >
                       <div className="font-semibold text-[#032C48]">{row[0]}</div>
                       <div className="text-center font-black text-[#F15F22] font-mono text-sm sm:text-base">
@@ -639,7 +639,7 @@ function NonLucrativa() {
                   ))}
                 </div>
 
-                <div className="p-5 bg-[#EEF4F8] rounded-[5px] text-xs sm:text-sm text-[#032C48]/80 leading-relaxed flex items-start gap-3">
+                <div className="p-5 sm:p-6 bg-[#EEF4F8]/80 rounded-2xl border border-slate-200/60 text-xs sm:text-sm text-[#032C48]/80 leading-relaxed flex items-start gap-3">
                   <CheckCircle2 className="w-5 h-5 text-[#F15F22] shrink-0 mt-0.5" />
                   <p>
                     {t(
@@ -651,7 +651,7 @@ function NonLucrativa() {
 
                 {/* Basic Legal Checklist */}
                 <div className="space-y-3 pt-2">
-                  <h3 className="text-lg font-bold text-[#032C48]">
+                  <h3 className={`text-lg font-bold text-[#032C48] ${isRTL ? "font-cairo" : "font-heading"}`}>
                     {t("nonLucrativa.eligibility.basic.title", "المتطلبات والوثائق القانونية الأساسية")}
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -665,7 +665,7 @@ function NonLucrativa() {
                     ].map((doc, idx) => (
                       <div
                         key={idx}
-                        className="p-3.5 bg-white rounded-[5px] border border-[#032C48]/10 flex items-start gap-2.5 text-xs sm:text-sm text-[#032C48]/85"
+                        className="p-4 bg-white rounded-xl border border-slate-200/80 shadow-2xs flex items-start gap-2.5 text-xs sm:text-sm text-[#032C48]/85"
                       >
                         <CheckCircle2 className="w-4 h-4 text-[#F15F22] shrink-0 mt-0.5" />
                         <span>{doc}</span>
@@ -678,13 +678,13 @@ function NonLucrativa() {
               {/* ─── SECTION: Application Pathway ─── */}
               <div id="paths" className="scroll-mt-28 space-y-6">
                 <div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
+                  <h2 className={`text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight ${isRTL ? "font-cairo" : "font-heading"}`}>
                     {t("nonLucrativa.paths.title", "مسار وإجراءات التقديم")}
                   </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
 
-                <div className="p-8 bg-gradient-to-br from-[#124570] via-[#165282] to-[#0F3C62] text-white rounded-[5px] shadow-xl relative overflow-hidden">
+                <div className="p-8 bg-gradient-to-br from-[#124570] via-[#165282] to-[#0F3C62] text-white rounded-2xl shadow-xl relative overflow-hidden border-0">
                   <div
                     className="absolute -bottom-12 -right-12 rtl:-left-12 rtl:right-auto w-48 h-48 opacity-10 pointer-events-none"
                     aria-hidden="true"
@@ -697,10 +697,10 @@ function NonLucrativa() {
                   </div>
 
                   <div className="relative z-10 space-y-4">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold bg-[#F15F22] text-white rounded-[5px]">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold bg-[#F15F22] text-white rounded-md shadow-2xs">
                       {t("nonLucrativa.paths.only.label", "المسار القنصلي الإلزامي")}
                     </span>
-                    <h3 className="text-xl sm:text-2xl font-bold text-white leading-snug">
+                    <h3 className={`text-xl sm:text-2xl font-bold text-white leading-snug ${isRTL ? "font-cairo" : "font-heading"}`}>
                       {t("nonLucrativa.paths.only.title", "التقديم المباشر عبر القنصلية الإسبانية")}
                     </h3>
                     <p className="text-sm sm:text-base text-white/85 leading-relaxed max-w-2xl">
@@ -716,10 +716,10 @@ function NonLucrativa() {
               {/* ─── SECTION: Strategic Notes & Rules ─── */}
               <div id="notes" className="scroll-mt-28 space-y-6">
                 <div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
+                  <h2 className={`text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight ${isRTL ? "font-cairo" : "font-heading"}`}>
                     {t("nonLucrativa.notes.title", "إرشادات وملاحظات قانونية هامة")}
                   </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -743,10 +743,10 @@ function NonLucrativa() {
                   ].map((note, idx) => (
                     <div
                       key={idx}
-                      className="p-5 bg-white rounded-[5px] border border-[#032C48]/10 shadow-2xs space-y-1.5"
+                      className="p-5 sm:p-6 bg-white rounded-2xl border border-slate-200/80 shadow-xs hover:border-[#F15F22]/30 transition-all duration-200 space-y-1.5"
                     >
-                      <h4 className="font-bold text-sm sm:text-base text-[#032C48] flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-[5px] bg-[#F15F22]" />
+                      <h4 className={`font-bold text-sm sm:text-base text-[#032C48] flex items-center gap-2 ${isRTL ? "font-cairo" : "font-heading"}`}>
+                        <span className="w-2 h-2 rounded-full bg-[#F15F22]" />
                         <span>{note.title}</span>
                       </h4>
                       <p className="text-xs sm:text-sm text-[#032C48]/75 leading-relaxed">
@@ -764,7 +764,7 @@ function NonLucrativa() {
                     <h2 className={`text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight ${isRTL ? "font-cairo" : "font-heading"}`}>
                       {isRTL ? "أدلة وإرشادات شاملة للإقامة غير الربحية" : "Comprehensive Non-Lucrative Residency Guides"}
                     </h2>
-                    <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
+                    <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                   </div>
                   <Link
                     to={`/${currentLang}/articles`}
@@ -811,11 +811,11 @@ function NonLucrativa() {
                     <Link
                       key={idx}
                       to={`/${currentLang}/article/${guide.slug}/`}
-                      className="group flex flex-col justify-between p-5 bg-white rounded-[5px] border border-[#032C48]/10 hover:border-[#F15F22] hover:shadow-md transition-all duration-200"
+                      className="group flex flex-col justify-between p-5 bg-white rounded-2xl border border-slate-200/80 hover:border-[#F15F22] hover:shadow-md transition-all duration-200"
                     >
                       <div className="space-y-2.5">
                         <div className="flex items-center justify-between">
-                          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-[3px] bg-[#EEF4F8] text-[#032C48] group-hover:bg-[#F15F22] group-hover:text-white transition-colors">
+                          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-[#EEF4F8] text-[#032C48] group-hover:bg-[#F15F22] group-hover:text-white transition-colors">
                             {guide.tag}
                           </span>
                           <span className="text-xs text-[#032C48]/40 group-hover:text-[#F15F22] transition-colors">
@@ -829,7 +829,7 @@ function NonLucrativa() {
                           {guide.desc}
                         </p>
                       </div>
-                      <div className="mt-4 pt-3 border-t border-[#032C48]/10 flex items-center justify-between text-[11px] font-bold text-[#F15F22]">
+                      <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold text-[#F15F22]">
                         <span>{isRTL ? "اقرأ الدليل الكامل" : "Read Full Guide"}</span>
                         <span>←</span>
                       </div>
@@ -841,10 +841,10 @@ function NonLucrativa() {
               {/* ─── SECTION: Frequently Asked Questions ─── */}
               <div id="faq" className="scroll-mt-28 space-y-6">
                 <div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
+                  <h2 className={`text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight ${isRTL ? "font-cairo" : "font-heading"}`}>
                     {t("nonLucrativa.faq.title", "الأسئلة الشائعة حول الإقامة غير الربحية")}
                   </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
 
                 <div className="space-y-3">
@@ -853,7 +853,7 @@ function NonLucrativa() {
                     return (
                       <div
                         key={idx}
-                        className="bg-white rounded-[5px] border border-[#032C48]/10 overflow-hidden shadow-2xs transition-colors"
+                        className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-2xs transition-colors"
                       >
                         <button
                           type="button"
@@ -862,7 +862,7 @@ function NonLucrativa() {
                         >
                           <div className="flex items-center gap-3">
                             <HelpCircle className="w-5 h-5 text-[#F15F22] shrink-0" />
-                            <span>{faq.q}</span>
+                            <span className={isRTL ? "font-cairo" : "font-heading"}>{faq.q}</span>
                           </div>
                           <ChevronDown
                             className={`w-5 h-5 text-[#032C48]/40 shrink-0 transition-transform duration-200 ${
@@ -871,7 +871,7 @@ function NonLucrativa() {
                           />
                         </button>
                         {isOpen && (
-                          <div className="px-6 pb-6 pt-1 text-sm sm:text-base text-[#032C48]/80 leading-relaxed border-t border-[#032C48]/5">
+                          <div className="px-6 pb-6 pt-1 text-sm sm:text-base text-[#032C48]/80 leading-relaxed border-t border-slate-100">
                             {faq.a}
                           </div>
                         )}

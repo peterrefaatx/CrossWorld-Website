@@ -138,10 +138,10 @@ export const Testimonials = ({
     <section
       id={id}
       dir={dir}
-      className={`bg-white py-16 sm:py-24 relative overflow-hidden ${className}`}
+      className={`bg-white py-16 sm:py-24 relative overflow-hidden border-t border-slate-200/60 ${className}`}
     >
       {/* Soft luminous light ambient gradient */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-48 bg-gradient-to-b from-sky-100/30 via-transparent to-transparent pointer-events-none" />
+      {/* Clean solid white header canvas */}
 
       {/* Main Container */}
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -170,8 +170,8 @@ export const Testimonials = ({
           ) : null}
 
           {/* Centered Official Trustpilot Widget */}
-          <div className="mt-4 w-full max-w-[280px] flex items-center justify-center mix-blend-multiply">
-            <TrustpilotWidget height="52px" width="100%" />
+          <div className="mt-3.5 w-full max-w-[260px] flex items-center justify-center">
+            <TrustpilotWidget height="42px" width="100%" />
           </div>
         </motion.div>
 
@@ -203,9 +203,9 @@ export const Testimonials = ({
           <div className="flex justify-center mt-8 sm:mt-10 relative z-20">
             <Link
               to={shareUrl || `/${currentLang}/share-experience`}
-              className="inline-flex items-center gap-2.5 px-6 sm:px-8 py-3 sm:py-3.5 rounded-[7px] bg-[#032C48] text-white hover:bg-[#E87A10] active:scale-98 text-sm sm:text-base font-bold shadow-md hover:shadow-lg transition-all duration-300 group font-cairo cursor-pointer"
+              className="inline-flex items-center gap-2.5 px-6 sm:px-8 py-3 sm:py-3.5 rounded-full bg-[#032C48] text-white hover:bg-[#F15F22] active:scale-98 text-sm sm:text-base font-semibold shadow-sm hover:shadow-md transition-all duration-300 group font-cairo cursor-pointer px-7 sm:px-9"
             >
-              <MessageSquarePlus className="w-4 h-4 text-[#E87A10] group-hover:text-white transition-colors duration-300" />
+              <MessageSquarePlus className="w-4 h-4 text-[#F15F22] group-hover:text-white transition-colors duration-300" />
               <span>
                 {shareText || t("testimonials.shareBtn", isRTL ? "أضف تجربتك معنا" : "Add Your Experience")}
               </span>

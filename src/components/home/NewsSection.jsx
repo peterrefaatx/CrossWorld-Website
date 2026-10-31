@@ -188,23 +188,9 @@ function NewsSection() {
     <section
       id="news"
       dir={isRTL ? "rtl" : "ltr"}
-      className="relative py-14 sm:py-16 lg:py-20 bg-[#EAF0F5] text-[#032C48] overflow-hidden font-opensans"
+      className="relative py-16 sm:py-20 lg:py-24 bg-white text-[#032C48] overflow-hidden border-t border-slate-200/60"
     >
-      {/* Background Ambient Mesh Gradients - slightly deeper tones */}
-      <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden" aria-hidden="true">
-        <div
-          className="absolute -top-24 left-1/4 w-[500px] h-[350px] rounded-full blur-3xl opacity-30"
-          style={{
-            background: "radial-gradient(circle, rgba(3, 44, 72, 0.15) 0%, rgba(3, 44, 72, 0) 70%)",
-          }}
-        />
-        <div
-          className="absolute bottom-0 right-1/4 w-[550px] h-[400px] rounded-full blur-3xl opacity-25"
-          style={{
-            background: "radial-gradient(circle, rgba(241, 95, 34, 0.12) 0%, rgba(241, 95, 34, 0) 70%)",
-          }}
-        />
-      </div>
+{/* Clean Architectural White Surface */}
 
       {/* 100% Width Full Container (No Title or Description) */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
@@ -226,7 +212,7 @@ function NewsSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "120px 0px" }}
                 transition={{ duration: 0.35 }}
-                className="p-5 sm:p-6 rounded-md bg-[#D9E3EC] transition-all duration-300 relative overflow-hidden shadow-xs"
+                className="p-6 sm:p-8 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 transition-all duration-300 relative overflow-hidden shadow-xs"
               >
                 {/* Logo Stencil Watermark in Section Background Color (#EAF0F5) */}
                 <div
@@ -278,7 +264,7 @@ function NewsSection() {
                       href={featuredArticle.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group relative block w-full h-full min-h-[360px] sm:min-h-[420px] lg:min-h-[460px] rounded-md overflow-hidden border border-black/10 hover:border-black/25 shadow-md hover:shadow-xl transition-all duration-300"
+                      className="group relative block w-full h-full min-h-[360px] sm:min-h-[420px] lg:min-h-[460px] rounded-2xl overflow-hidden border border-slate-200/80 hover:border-slate-300 shadow-md hover:shadow-xl transition-all duration-300"
                     >
                       <img
                         src={getArticleImage(featuredArticle)}
@@ -308,7 +294,7 @@ function NewsSection() {
                           {getArticleContent(featuredArticle, 160)}
                         </p>
                         <div className="pt-1">
-                          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-white/15 group-hover:bg-white text-white group-hover:text-black text-xs font-semibold rounded-md border border-white/30 backdrop-blur-sm transition-all duration-300 shadow-sm">
+                          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-white/15 group-hover:bg-white text-white group-hover:text-black text-xs font-semibold rounded-full border border-white/30 backdrop-blur-sm transition-all duration-300 shadow-sm">
                             <span>{t("services.readMore")}</span>
                             {isRTL ? (
                               <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-x-1" />
@@ -322,7 +308,7 @@ function NewsSection() {
                   ) : (
                     <Link
                       to={`/${currentLang}/article/${getArticleSlug(featuredArticle)}/`}
-                      className="group relative block w-full h-full min-h-[360px] sm:min-h-[420px] lg:min-h-[460px] rounded-md overflow-hidden border border-black/10 hover:border-black/25 shadow-md hover:shadow-xl transition-all duration-300"
+                      className="group relative block w-full h-full min-h-[360px] sm:min-h-[420px] lg:min-h-[460px] rounded-2xl overflow-hidden border border-slate-200/80 hover:border-slate-300 shadow-md hover:shadow-xl transition-all duration-300"
                     >
                       <img
                         src={getArticleImage(featuredArticle)}
@@ -352,7 +338,7 @@ function NewsSection() {
                           {getArticleContent(featuredArticle, 160)}
                         </p>
                         <div className="pt-1">
-                          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-white/15 group-hover:bg-white text-white group-hover:text-black text-xs font-semibold rounded-md border border-white/30 backdrop-blur-sm transition-all duration-300 shadow-sm">
+                          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-white/15 group-hover:bg-white text-white group-hover:text-black text-xs font-semibold rounded-full border border-white/30 backdrop-blur-sm transition-all duration-300 shadow-sm">
                             <span>{t("services.readMore")}</span>
                             {isRTL ? (
                               <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-x-1" />
@@ -375,7 +361,7 @@ function NewsSection() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "120px 0px" }}
                   transition={{ duration: 0.35 }}
-                  className="hidden lg:flex flex-1 flex-col justify-center p-5 sm:p-6 rounded-md bg-[#D9E3EC] transition-all duration-300 relative overflow-hidden"
+                  className="hidden lg:flex flex-1 flex-col justify-center p-6 sm:p-8 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 transition-all duration-300 relative overflow-hidden shadow-xs"
                 >
                   {/* Logo Stencil Watermark in Section Background Color (#EAF0F5) */}
                   <div
@@ -414,9 +400,9 @@ function NewsSection() {
                 {/* 2. Remaining List Articles */}
                 {listArticles.map((article, index) => {
                   const content = (
-                      <div className="group flex items-center gap-3.5 sm:gap-4 p-3.5 sm:p-4 rounded-md bg-white/80 hover:bg-white border border-black/10 hover:border-black/20 shadow-sm hover:shadow-md transition-all duration-300 h-full">
+                      <div className="group flex items-center gap-3.5 sm:gap-4 p-4 sm:p-4.5 rounded-2xl bg-[#F8FAFC]/90 hover:bg-white border border-slate-200/80 hover:border-slate-300 shadow-xs hover:shadow-sm transition-all duration-300 h-full">
                         {/* Thumbnail Image */}
-                        <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-md overflow-hidden shrink-0 border border-black/5 relative bg-slate-100">
+                        <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden shrink-0 border border-slate-200/60 relative bg-slate-100">
                           <img
                             src={getArticleImage(article)}
                             alt={getArticleTitle(article)}
@@ -487,7 +473,7 @@ function NewsSection() {
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mt-2">
                 {gridArticles.map((article, index) => {
                   const cardContent = (
-                    <div className="group relative block w-full min-h-[300px] sm:min-h-[330px] rounded-md overflow-hidden border border-black/10 hover:border-black/25 shadow-md hover:shadow-xl transition-all duration-300">
+                    <div className="group relative block w-full min-h-[300px] sm:min-h-[330px] rounded-2xl overflow-hidden border border-slate-200/80 hover:border-slate-300 shadow-md hover:shadow-xl transition-all duration-300">
                       {/* Background Image */}
                       <img
                         src={getArticleImage(article)}
@@ -524,7 +510,7 @@ function NewsSection() {
                         </p>
 
                         <div className="pt-1">
-                          <span className="inline-flex items-center gap-2 px-3 py-1.5 bg-white/15 group-hover:bg-white text-white group-hover:text-black text-xs font-semibold rounded-md border border-white/30 backdrop-blur-sm transition-all duration-300 shadow-sm">
+                          <span className="inline-flex items-center gap-2 px-3 py-1.5 bg-white/15 group-hover:bg-white text-white group-hover:text-black text-xs font-semibold rounded-full border border-white/30 backdrop-blur-sm transition-all duration-300 shadow-sm">
                             <span>{t("services.readMore")}</span>
                             {isRTL ? (
                               <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-x-1" />

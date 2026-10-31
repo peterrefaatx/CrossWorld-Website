@@ -44,7 +44,7 @@ const Sidebar = memo(({ isRTL, t, currentLang }) => {
   return (
     <aside className="space-y-6 lg:sticky lg:top-24 self-start hidden lg:block">
       {/* Primary Action Card */}
-      <div className="bg-[#032C48] text-white p-7 rounded-[5px] border-0 shadow-xl relative overflow-hidden">
+      <div className="bg-[#032C48] text-white p-7 rounded-2xl border-0 shadow-xl relative overflow-hidden">
         {/* Subtle Stencil Watermark */}
         <div
           className="absolute -bottom-10 -right-10 rtl:-left-10 rtl:right-auto w-40 h-40 opacity-10 pointer-events-none select-none"
@@ -58,11 +58,11 @@ const Sidebar = memo(({ isRTL, t, currentLang }) => {
         </div>
 
         <div className="relative z-10">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-[5px] bg-[#F15F22] text-white tracking-wide mb-4">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-md bg-[#F15F22] text-white tracking-wide mb-4 shadow-2xs">
             {isRTL ? "تقييم أولي مجاني" : "Free Assessment"}
           </span>
 
-          <h3 className="text-xl font-bold text-white mb-2 leading-snug">
+          <h3 className={`text-xl font-bold text-white mb-2 leading-snug ${isRTL ? "font-cairo" : "font-heading"}`}>
             {t("arraigoSociolaboralPage.sidebar.cta.title", "هل تريد تسوية وضعك القانوني؟")}
           </h3>
 
@@ -76,9 +76,9 @@ const Sidebar = memo(({ isRTL, t, currentLang }) => {
           <div className="space-y-3">
             <Link
               to={`/${currentLang}/contact?service=arraigo-sociolaboral`}
-              className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-sm transition-colors rounded-[5px] shadow-md"
+              className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-sm transition-all duration-200 rounded-full shadow-md hover:-translate-y-0.5"
             >
-              <span>{t("arraigoSociolaboralPage.sidebar.cta.button", "احجز إستشارتك المجانية")}</span>
+              <span className={isRTL ? "font-cairo" : "font-heading"}>{t("arraigoSociolaboralPage.sidebar.cta.button", "احجز إستشارتك المجانية")}</span>
               <ArrowUpRight className="w-4 h-4" />
             </Link>
 
@@ -86,29 +86,29 @@ const Sidebar = memo(({ isRTL, t, currentLang }) => {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-white/10 hover:bg-white/15 text-white border border-white/20 backdrop-blur-xs font-bold text-sm transition-all rounded-[5px] shadow-xs active:scale-98"
+              className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 bg-white/10 hover:bg-white/15 text-white border border-white/20 backdrop-blur-xs font-bold text-sm transition-all duration-200 rounded-full shadow-xs hover:-translate-y-0.5 active:scale-98"
             >
               <MessageCircle className="w-4 h-4 text-[#25D366]" />
-              <span>{t("arraigoSociolaboralPage.sidebar.cta.whatsapp", "تواصل عبر واتساب")}</span>
+              <span className={isRTL ? "font-cairo" : "font-heading"}>{t("arraigoSociolaboralPage.sidebar.cta.whatsapp", "تواصل عبر واتساب")}</span>
             </a>
           </div>
         </div>
       </div>
 
       {/* Table of Contents */}
-      <div className="bg-white p-6 rounded-[5px] border border-[#032C48]/10 shadow-xs">
-        <h4 className="text-sm font-bold text-[#032C48] mb-4 pb-2.5 border-b border-[#032C48]/10 flex items-center justify-between">
+      <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+        <h4 className={`text-sm font-bold text-[#032C48] mb-4 pb-2.5 border-b border-slate-100 flex items-center justify-between ${isRTL ? "font-cairo" : "font-heading"}`}>
           <span>{t("arraigoSociolaboralPage.sidebar.toc.title", "محتويات الدليل")}</span>
-          <span className="w-2 h-2 rounded-[5px] bg-[#F15F22]" />
+          <span className="w-2 h-2 rounded-full bg-[#F15F22]" />
         </h4>
-        <ul className="space-y-2">
+        <ul className="space-y-1.5">
           {tocItems.map((item) => (
             <li key={item.id}>
               <a
                 href={`#${item.id}`}
-                className="flex items-center gap-2.5 px-3 py-2 text-xs sm:text-[13px] text-[#032C48]/75 hover:text-[#F15F22] hover:bg-[#EEF4F8] transition-colors rounded-[5px] font-medium"
+                className="flex items-center gap-2.5 px-3 py-2 text-xs sm:text-[13px] text-[#032C48]/75 hover:text-[#F15F22] hover:bg-slate-50 transition-colors rounded-xl font-medium"
               >
-                <span className="w-1.5 h-1.5 rounded-[5px] bg-[#032C48]/30 shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#032C48]/30 shrink-0" />
                 <span className="truncate">{item.label}</span>
               </a>
             </li>
@@ -117,8 +117,8 @@ const Sidebar = memo(({ isRTL, t, currentLang }) => {
       </div>
 
       {/* Madrid Headquarters Contacts */}
-      <div className="bg-[#F8FAFC] p-6 rounded-[5px] border border-[#032C48]/10 shadow-xs text-xs space-y-3.5">
-        <div className="flex items-center gap-2 font-bold text-sm text-[#032C48] pb-2 border-b border-[#032C48]/10">
+      <div className="bg-[#F8FAFC] p-6 rounded-2xl border border-slate-200/80 shadow-xs text-xs space-y-3.5">
+        <div className={`flex items-center gap-2 font-bold text-sm text-[#032C48] pb-2 border-b border-slate-100 ${isRTL ? "font-cairo" : "font-heading"}`}>
           <MapPin className="w-4 h-4 text-[#F15F22]" />
           <span>{isRTL ? "مكتب مدريد الرسمي" : "Madrid Headquarters"}</span>
         </div>
@@ -359,7 +359,7 @@ function ArraigoSociolaboral() {
     <div
       dir={isRTL ? "rtl" : "ltr"}
       className={`bg-[#F8FAFB] text-[#032C48] min-h-screen ${
-        isRTL ? "font-baloo" : "font-roboto"
+        isRTL ? "font-cairo" : "font-heading"
       }`}
     >
       <SEO
@@ -404,8 +404,8 @@ function ArraigoSociolaboral() {
           <div className="w-full text-center mx-auto">
             {/* Main Headline with Cairo */}
             <h1
-              className={`text-2xl sm:text-3xl lg:text-4xl xl:text-[38px] font-black tracking-tight text-white leading-tight drop-shadow-sm ${
-                isRTL ? "font-cairo" : "font-roboto"
+              className={`text-2xl sm:text-3xl lg:text-4xl xl:text-[38px] font-black tracking-tight text-white leading-tight ${
+                isRTL ? "font-cairo" : "font-heading"
               }`}
             >
               {isRTL ? "تسوية الوضع بالعمل" : "Spain Arraigo Sociolaboral Regularization"}
@@ -417,9 +417,9 @@ function ArraigoSociolaboral() {
       {/* ─────────────────────────────────────────────────────────────
           3. Key Highlights / Bullets Bar (1 Line in Mobile View)
          ───────────────────────────────────────────────────────────── */}
-      <section className="bg-[#E6EFF6] text-[#032C48] py-3 sm:py-6 lg:py-7 border-t border-[#032C48]/10 relative z-20 shadow-2xs">
+      <section className="bg-[#E6EFF6] text-[#032C48] py-3 sm:py-6 lg:py-7 border-t border-slate-200/80 relative z-20 shadow-2xs">
         <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-4 gap-1 sm:gap-4 lg:gap-8 divide-x divide-[#032C48]/10 rtl:divide-x-reverse items-center">
+          <div className="grid grid-cols-4 gap-1 sm:gap-4 lg:gap-8 divide-x divide-slate-200/80 rtl:divide-x-reverse items-center">
             {keyStats.map((st, idx) => (
               <div
                 key={idx}
@@ -450,12 +450,12 @@ function ArraigoSociolaboral() {
               {/* ─── SECTION: What is Arraigo Sociolaboral? ─── */}
               <div id="what-is" className="scroll-mt-28 space-y-6">
                 <div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
+                  <h2 className={`text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight ${isRTL ? "font-cairo" : "font-heading"}`}>
                     {isRTL
                       ? "ما هي إقامة الجذور بالعمل (Arraigo Sociolaboral)؟"
                       : "What is Arraigo Sociolaboral in Spain?"}
                   </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
 
                 <div className="text-base sm:text-lg text-[#1E293B] leading-relaxed sm:leading-loose space-y-4">
@@ -480,13 +480,13 @@ function ArraigoSociolaboral() {
                     return (
                       <div
                         key={idx}
-                        className={`p-3 sm:p-6 ${pillar.bg} rounded-[5px] border-0 shadow-2xs flex flex-col justify-between hover:shadow-md transition-all duration-300`}
+                        className={`p-3.5 sm:p-6 ${pillar.bg} rounded-2xl border-0 shadow-xs flex flex-col justify-between hover:shadow-md transition-all duration-300`}
                       >
                         <div>
-                          <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-[5px] bg-white text-[#F15F22] flex items-center justify-center mb-2 sm:mb-4 shadow-xs">
-                            <Icon className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
+                          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-white text-[#F15F22] flex items-center justify-center mb-2 sm:mb-4 shadow-xs">
+                            <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                           </div>
-                          <h3 className="text-xs sm:text-lg font-bold text-[#032C48] mb-1 sm:mb-2 leading-snug">
+                          <h3 className={`text-xs sm:text-lg font-bold text-[#032C48] mb-1 sm:mb-2 leading-snug ${isRTL ? "font-cairo" : "font-heading"}`}>
                             {pillar.title}
                           </h3>
                           <p className="text-[11px] sm:text-sm text-[#032C48]/75 leading-snug sm:leading-relaxed">
@@ -502,11 +502,11 @@ function ArraigoSociolaboral() {
               {/* ─── SECTION: 2026 Legal Alert Banner ─── */}
               <div
                 id="alert"
-                className="bg-[#FFF8F0] border-l-4 rtl:border-l-0 rtl:border-r-4 border-[#F15F22] p-6 sm:p-7 rounded-[5px] shadow-xs"
+                className="bg-[#FFF8F0] border-l-4 rtl:border-l-0 rtl:border-r-4 border-[#F15F22] p-6 sm:p-7 rounded-2xl border-y border-r rtl:border-r-4 rtl:border-l border-orange-200/60 shadow-xs"
               >
                 <div className="flex items-center gap-3 mb-2.5">
                   <AlertTriangle className="w-5 h-5 text-[#F15F22] shrink-0" />
-                  <h3 className="text-sm sm:text-base font-bold text-[#032C48] uppercase tracking-wider">
+                  <h3 className={`text-sm sm:text-base font-bold text-[#032C48] uppercase tracking-wider ${isRTL ? "font-cairo" : "font-heading"}`}>
                     {t("arraigoSociolaboralPage.alert.title", "تنبيه قانوني — تحديثات متطلبات عقود العمل")}
                   </h3>
                 </div>
@@ -521,12 +521,12 @@ function ArraigoSociolaboral() {
               {/* ─── SECTION: Quick Facts & Criteria Table ─── */}
               <div id="facts" className="scroll-mt-28 space-y-6">
                 <div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
+                  <h2 className={`text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight ${isRTL ? "font-cairo" : "font-heading"}`}>
                     {isRTL
                       ? "المعايير الرسمية لإقامة Arraigo Sociolaboral"
                       : "Official Arraigo Sociolaboral Criteria"}
                   </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
 
                 {/* Mobile View: Compact 2-Column Bento Grid */}
@@ -536,9 +536,9 @@ function ArraigoSociolaboral() {
                     return (
                       <div
                         key={idx}
-                        className="p-3 bg-white rounded-[5px] border border-[#032C48]/10 shadow-xs flex flex-col items-start gap-1.5"
+                        className="p-3.5 bg-white rounded-xl border border-slate-200/80 shadow-xs flex flex-col items-start gap-1.5"
                       >
-                        <div className="w-7 h-7 rounded-[5px] bg-[#EEF4F8] text-[#032C48] flex items-center justify-center shrink-0">
+                        <div className="w-8 h-8 rounded-lg bg-slate-100 text-[#032C48] flex items-center justify-center shrink-0">
                           <Icon className="w-3.5 h-3.5 text-[#F15F22]" />
                         </div>
                         <div className="min-w-0 flex-1 w-full">
@@ -555,21 +555,21 @@ function ArraigoSociolaboral() {
                 </div>
 
                 {/* Desktop View: Preserved Table as is */}
-                <div className="hidden sm:block bg-white rounded-[5px] border border-[#032C48]/10 overflow-hidden shadow-xs">
+                <div className="hidden sm:block bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs">
                   {quickFacts.map((fact, idx) => {
                     const Icon = fact.icon;
                     return (
                       <div
                         key={idx}
                         className={`flex flex-col sm:flex-row sm:items-center justify-between p-4 sm:p-5 gap-3 ${
-                          idx < quickFacts.length - 1 ? "border-b border-[#032C48]/10" : ""
+                          idx < quickFacts.length - 1 ? "border-b border-slate-100" : ""
                         } hover:bg-[#F8FAFC] transition-colors`}
                       >
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-[5px] bg-[#EEF4F8] text-[#F15F22] flex items-center justify-center shrink-0">
+                          <div className="w-9 h-9 rounded-xl bg-slate-100 text-[#F15F22] flex items-center justify-center shrink-0">
                             <Icon className="w-4 h-4" />
                           </div>
-                          <span className="font-bold text-sm sm:text-base text-[#032C48]">
+                          <span className={`font-bold text-sm sm:text-base text-[#032C48] ${isRTL ? "font-cairo" : "font-heading"}`}>
                             {fact.label}
                           </span>
                         </div>
@@ -585,12 +585,12 @@ function ArraigoSociolaboral() {
               {/* ─── SECTION: Detailed Eligibility Requirements ─── */}
               <div id="eligibility" className="scroll-mt-28 space-y-6">
                 <div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
+                  <h2 className={`text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight ${isRTL ? "font-cairo" : "font-heading"}`}>
                     {isRTL
                       ? "شروط الأهلية القانونية (الإقامة، عقد العمل، والسجل الجنائي)"
                       : "Legal Eligibility Requirements"}
                   </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
 
                 <p className="text-base sm:text-lg text-[#1E293B] leading-relaxed">
@@ -602,11 +602,11 @@ function ArraigoSociolaboral() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   {/* Pillar 1: Residence */}
-                  <div className="p-6 bg-white rounded-[5px] border border-[#032C48]/10 shadow-xs space-y-3">
-                    <div className="w-8 h-8 rounded-[5px] bg-[#EEF4F8] text-[#F15F22] flex items-center justify-center">
+                  <div className="p-6 bg-white rounded-2xl border border-slate-200/80 shadow-xs space-y-3">
+                    <div className="w-9 h-9 rounded-xl bg-slate-100 text-[#F15F22] flex items-center justify-center">
                       <Clock className="w-4 h-4" />
                     </div>
-                    <h3 className="font-bold text-base text-[#032C48]">
+                    <h3 className={`font-bold text-base text-[#032C48] ${isRTL ? "font-cairo" : "font-heading"}`}>
                       {t("arraigoSociolaboralPage.eligibility.residence.title", "١. الإقامة المستمرة (سنتان)")}
                     </h3>
                     <ul className="text-xs sm:text-sm text-[#032C48]/75 space-y-2 leading-relaxed">
@@ -616,11 +616,11 @@ function ArraigoSociolaboral() {
                   </div>
 
                   {/* Pillar 2: Employment Contract */}
-                  <div className="p-6 bg-white rounded-[5px] border border-[#032C48]/10 shadow-xs space-y-3">
-                    <div className="w-8 h-8 rounded-[5px] bg-[#EEF4F8] text-[#F15F22] flex items-center justify-center">
+                  <div className="p-6 bg-white rounded-2xl border border-slate-200/80 shadow-xs space-y-3">
+                    <div className="w-9 h-9 rounded-xl bg-slate-100 text-[#F15F22] flex items-center justify-center">
                       <Briefcase className="w-4 h-4" />
                     </div>
-                    <h3 className="font-bold text-base text-[#032C48]">
+                    <h3 className={`font-bold text-base text-[#032C48] ${isRTL ? "font-cairo" : "font-heading"}`}>
                       {t("arraigoSociolaboralPage.eligibility.contract.title", "٢. عقد العمل المعتمد")}
                     </h3>
                     <ul className="text-xs sm:text-sm text-[#032C48]/75 space-y-2 leading-relaxed">
@@ -630,11 +630,11 @@ function ArraigoSociolaboral() {
                   </div>
 
                   {/* Pillar 3: Clean Record */}
-                  <div className="p-6 bg-white rounded-[5px] border border-[#032C48]/10 shadow-xs space-y-3">
-                    <div className="w-8 h-8 rounded-[5px] bg-[#EEF4F8] text-[#F15F22] flex items-center justify-center">
+                  <div className="p-6 bg-white rounded-2xl border border-slate-200/80 shadow-xs space-y-3">
+                    <div className="w-9 h-9 rounded-xl bg-slate-100 text-[#F15F22] flex items-center justify-center">
                       <ShieldCheck className="w-4 h-4" />
                     </div>
-                    <h3 className="font-bold text-base text-[#032C48]">
+                    <h3 className={`font-bold text-base text-[#032C48] ${isRTL ? "font-cairo" : "font-heading"}`}>
                       {t("arraigoSociolaboralPage.eligibility.criminal.title", "٣. السجل الجنائي النظيف")}
                     </h3>
                     <ul className="text-xs sm:text-sm text-[#032C48]/75 space-y-2 leading-relaxed">
@@ -648,23 +648,23 @@ function ArraigoSociolaboral() {
               {/* ─── SECTION: 6-Step Application Roadmap ─── */}
               <div id="checklist" className="scroll-mt-28 space-y-6">
                 <div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
+                  <h2 className={`text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight ${isRTL ? "font-cairo" : "font-heading"}`}>
                     {t("arraigoSociolaboralPage.steps.title", "مراحل وخطوات الحصول على الإقامة")}
                   </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
 
                 <div className="space-y-3">
                   {steps.map((step, idx) => (
                     <div
                       key={idx}
-                      className="p-5 bg-white rounded-[5px] border border-[#032C48]/10 shadow-2xs flex items-start gap-4 hover:border-[#F15F22]/30 transition-colors"
+                      className="p-5 bg-white rounded-2xl border border-slate-200/80 shadow-xs flex items-start gap-4 hover:border-[#F15F22]/30 hover:shadow-md transition-all duration-200"
                     >
-                      <div className="w-8 h-8 rounded-[5px] bg-[#032C48] text-[#F15F22] font-black text-sm flex items-center justify-center shrink-0">
+                      <div className="w-9 h-9 rounded-xl bg-[#032C48] text-[#F15F22] font-black text-sm flex items-center justify-center shrink-0 shadow-2xs">
                         {idx + 1}
                       </div>
                       <div className="space-y-1">
-                        <h4 className="font-bold text-sm sm:text-base text-[#032C48]">
+                        <h4 className={`font-bold text-sm sm:text-base text-[#032C48] ${isRTL ? "font-cairo" : "font-heading"}`}>
                           {step.title}
                         </h4>
                         <p className="text-xs sm:text-sm text-[#032C48]/75 leading-relaxed">
@@ -679,18 +679,18 @@ function ArraigoSociolaboral() {
               {/* ─── SECTION: Comparison between Arraigo Modalities ─── */}
               <div id="comparison" className="scroll-mt-28 space-y-6">
                 <div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
+                  <h2 className={`text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight ${isRTL ? "font-cairo" : "font-heading"}`}>
                     {isRTL ? "مقارنة بين أنواع تصاريح الجذور (Arraigo) في إسبانيا" : "Comparison of Arraigo Pathways"}
                   </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="p-6 bg-[#032C48] text-white rounded-[5px] shadow-md space-y-2 border-t-4 border-[#F15F22]">
-                    <span className="text-[11px] font-bold text-[#F15F22] uppercase tracking-wider block">
+                  <div className="p-6 bg-[#032C48] text-white rounded-2xl shadow-xl space-y-2 border-t-4 border-[#F15F22]">
+                    <span className="text-[11px] font-bold text-[#F15F22] uppercase tracking-wider block font-mono">
                       {isRTL ? "المسار الحالي الأكثر طلباً" : "Most Popular"}
                     </span>
-                    <h3 className="text-lg font-bold text-white">
+                    <h3 className={`text-lg font-bold text-white ${isRTL ? "font-cairo" : "font-heading"}`}>
                       Arraigo Sociolaboral
                     </h3>
                     <p className="text-xs text-white/80 leading-relaxed">
@@ -700,11 +700,11 @@ function ArraigoSociolaboral() {
                     </p>
                   </div>
 
-                  <div className="p-6 bg-white rounded-[5px] border border-[#032C48]/10 shadow-2xs space-y-2">
-                    <span className="text-[11px] font-bold text-[#032C48]/60 uppercase tracking-wider block">
+                  <div className="p-6 bg-white rounded-2xl border border-slate-200/80 shadow-xs space-y-2">
+                    <span className="text-[11px] font-bold text-[#032C48]/60 uppercase tracking-wider block font-mono">
                       {isRTL ? "مسار التكوين المهني" : "Training Pathway"}
                     </span>
-                    <h3 className="text-lg font-bold text-[#032C48]">
+                    <h3 className={`text-lg font-bold text-[#032C48] ${isRTL ? "font-cairo" : "font-heading"}`}>
                       Arraigo Socioformativo
                     </h3>
                     <p className="text-xs text-[#032C48]/75 leading-relaxed">
@@ -714,11 +714,11 @@ function ArraigoSociolaboral() {
                     </p>
                   </div>
 
-                  <div className="p-6 bg-white rounded-[5px] border border-[#032C48]/10 shadow-2xs space-y-2">
-                    <span className="text-[11px] font-bold text-[#032C48]/60 uppercase tracking-wider block">
+                  <div className="p-6 bg-white rounded-2xl border border-slate-200/80 shadow-xs space-y-2">
+                    <span className="text-[11px] font-bold text-[#032C48]/60 uppercase tracking-wider block font-mono">
                       {isRTL ? "مسار الروابط العائلية" : "Family Pathway"}
                     </span>
-                    <h3 className="text-lg font-bold text-[#032C48]">
+                    <h3 className={`text-lg font-bold text-[#032C48] ${isRTL ? "font-cairo" : "font-heading"}`}>
                       Arraigo Familiar
                     </h3>
                     <p className="text-xs text-[#032C48]/75 leading-relaxed">
@@ -733,10 +733,10 @@ function ArraigoSociolaboral() {
               {/* ─── SECTION: Frequently Asked Questions ─── */}
               <div id="faq" className="scroll-mt-28 space-y-6">
                 <div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
+                  <h2 className={`text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight ${isRTL ? "font-cairo" : "font-heading"}`}>
                     {t("arraigoSociolaboralPage.faq.title", "الأسئلة الشائعة حول Arraigo Sociolaboral")}
                   </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
 
                 <div className="space-y-3">
@@ -745,7 +745,7 @@ function ArraigoSociolaboral() {
                     return (
                       <div
                         key={idx}
-                        className="bg-white rounded-[5px] border border-[#032C48]/10 overflow-hidden shadow-2xs transition-colors"
+                        className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-2xs transition-colors"
                       >
                         <button
                           type="button"
@@ -754,7 +754,7 @@ function ArraigoSociolaboral() {
                         >
                           <div className="flex items-center gap-3">
                             <HelpCircle className="w-5 h-5 text-[#F15F22] shrink-0" />
-                            <span>{faq.q}</span>
+                            <span className={isRTL ? "font-cairo" : "font-heading"}>{faq.q}</span>
                           </div>
                           <ChevronDown
                             className={`w-5 h-5 text-[#032C48]/40 shrink-0 transition-transform duration-200 ${
@@ -763,7 +763,7 @@ function ArraigoSociolaboral() {
                           />
                         </button>
                         {isOpen && (
-                          <div className="px-6 pb-6 pt-1 text-sm sm:text-base text-[#032C48]/80 leading-relaxed border-t border-[#032C48]/5">
+                          <div className="px-6 pb-6 pt-1 text-sm sm:text-base text-[#032C48]/80 leading-relaxed border-t border-slate-100">
                             {faq.a}
                           </div>
                         )}

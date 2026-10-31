@@ -1,7 +1,6 @@
 import * as React from "react";
-import { MoveLeft, MoveRight, MoveDown, PhoneCall } from "lucide-react";
+import { MoveDown, PhoneCall } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { HeroLogoMediaPlayer } from "@/components/ui/HeroLogoMediaPlayer";
 
 function Hero({
@@ -21,21 +20,11 @@ function Hero({
       className="w-full min-h-[95vh] lg:min-h-screen pt-36 pb-12 sm:pb-16 lg:pb-20 flex flex-col justify-end relative overflow-hidden font-opensans px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20"
       dir={isRTL ? "rtl" : "ltr"}
     >
-      {/* Background Ambient Mesh Gradients (hidden on mobile to save GPU memory and eliminate scroll jank) */}
-      <div className="hidden sm:block absolute inset-0 pointer-events-none -z-10 overflow-hidden">
-        <div
-          className="absolute -top-32 -right-32 w-[700px] h-[700px] rounded-full blur-3xl opacity-40"
-          style={{
-            background: "radial-gradient(circle, rgba(241, 95, 34, 0.12) 0%, rgba(241, 95, 34, 0) 70%)",
-          }}
-        />
-        <div
-          className="absolute -bottom-32 -left-32 w-[650px] h-[650px] rounded-full blur-3xl opacity-50"
-          style={{
-            background: "radial-gradient(circle, rgba(179, 222, 226, 0.35) 0%, rgba(179, 222, 226, 0) 70%)",
-          }}
-        />
-      </div>
+      {/* Refined Directional Scrim for Optimal Contrast without Artificial Radial Glows */}
+      <div
+        className="absolute inset-0 bg-gradient-to-t from-[#01111d]/90 via-[#01111d]/40 to-transparent pointer-events-none -z-10"
+        aria-hidden="true"
+      />
 
       {/* Unified Full-Height Video Media Canvas */}
       <HeroLogoMediaPlayer isRTL={isRTL} />
@@ -47,12 +36,12 @@ function Hero({
             <h1
               className={`${
                 isRTL ? "text-[35px] xs:text-[38px] sm:text-4xl" : "text-[23px] sm:text-4xl"
-              } md:text-5xl lg:text-6xl xl:text-[64px] 2xl:text-[70px] font-bold tracking-tight ltr:text-left rtl:text-right text-[#FBF7F4] ltr:leading-[1.15] sm:ltr:leading-[1.15] rtl:leading-[1.20] sm:rtl:leading-[1.24] whitespace-pre-line drop-shadow-md`}
+              } md:text-5xl lg:text-6xl xl:text-[64px] 2xl:text-[70px] font-bold tracking-tight ltr:text-left rtl:text-right text-[#FBF7F4] ltr:leading-[1.15] sm:ltr:leading-[1.15] rtl:leading-[1.20] sm:rtl:leading-[1.24] whitespace-pre-line`}
             >
               {title}
             </h1>
             <p
-              className="text-base sm:text-lg md:text-xl lg:text-2xl leading-relaxed tracking-normal text-[#FBF7F4]/95 max-w-xl lg:max-w-3xl ltr:mr-auto ltr:ml-0 ltr:text-left rtl:ml-auto rtl:mr-0 rtl:text-right font-medium drop-shadow"
+              className="text-base sm:text-lg md:text-xl lg:text-2xl leading-relaxed tracking-normal text-[#FBF7F4]/95 max-w-xl lg:max-w-3xl ltr:mr-auto ltr:ml-0 ltr:text-left rtl:ml-auto rtl:mr-0 rtl:text-right font-medium"
             >
               {description}
             </p>
@@ -66,7 +55,7 @@ function Hero({
             >
               <Button
                 size="lg"
-                className="gap-2.5 sm:gap-3 bg-[#F15F22] hover:bg-[#d94f18] text-white shadow-xl hover:shadow-2xl font-semibold text-base sm:text-lg px-6 sm:px-7 py-6 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+                className="gap-2.5 sm:gap-3 rounded-full bg-[#F15F22] hover:bg-[#d94f18] text-white shadow-md hover:shadow-lg font-semibold text-base sm:text-lg px-7 sm:px-8 py-6 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
               >
                 <span>{primaryCtaText}</span>
                 <MoveDown className="w-4 h-4 transition-transform group-hover:translate-y-0.5" />
@@ -80,7 +69,7 @@ function Hero({
             >
               <Button
                 size="lg"
-                className="gap-2.5 sm:gap-3 border-white/40 bg-white/15 backdrop-blur-md text-white hover:bg-white/30 hover:border-white/70 shadow-lg font-semibold text-base sm:text-lg px-6 sm:px-7 py-6 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+                className="gap-2.5 sm:gap-3 rounded-full border border-white/30 bg-white/10 hover:bg-white/20 hover:border-white/60 backdrop-blur-md text-white shadow-sm font-semibold text-base sm:text-lg px-7 sm:px-8 py-6 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
                 variant="outline"
               >
                 <PhoneCall className="w-4 h-4 text-[#F15F22]" />

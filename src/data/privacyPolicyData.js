@@ -4,9 +4,9 @@ export const privacyPolicyContent = {
   en: {
     title: "Privacy Policy",
     lastUpdated: "September 2026",
-    subtitle: "At CrossWorld Spain, we respect your privacy and are committed to protecting the personal information and documents entrusted to us.",
+    subtitle: "At CrossWorld, we respect your privacy and are committed to protecting the personal information and documents entrusted to us.",
     introLead:
-      "This Privacy Policy explains how CrossWorld Spain (\"CrossWorld\", \"we\", \"us\", or \"our\") collects, uses, stores, shares, and protects personal information when you visit our website, contact us, request our services, or become a client.",
+      "This Privacy Policy explains how CrossWorld(\"CrossWorld\", \"we\", \"us\", or \"our\") collects, uses, stores, shares, and protects personal information when you visit our website, contact us, request our services, or become a client.",
     introAgreement:
       "By using our website or providing information to us, you acknowledge that you have read and understood this Privacy Policy.",
     tableOfContents: "Table of Contents",
@@ -16,7 +16,7 @@ export const privacyPolicyContent = {
         num: "1",
         title: "Who We Are",
         content: [
-          "CrossWorld Spain provides relocation, immigration, residency, education, university admission, document preparation, translation coordination, and related support services in Spain.",
+          "CrossWorld provides relocation, immigration, residency, education, university admission, document preparation, translation coordination, and related support services in Spain.",
           "For privacy and data protection purposes, CrossWorld may act as the data controller for personal information that we collect and process in connection with our services.",
           "For certain activities, we may process information on behalf of or in cooperation with third-party professionals or service providers.",
         ],
@@ -304,7 +304,7 @@ export const privacyPolicyContent = {
         title: "Contact Us",
         lead: "For privacy-related questions, requests, or concerns, please contact:",
         contactDetails: {
-          name: "CrossWorld Spain",
+          name: "CrossWorld",
           website: "https://www.crossworldspain.com",
           email: CONTACT.email || "info@crossworldspain.com",
           address: CONTACT.address || "Av. de los Pirineos, 9, 28703 San Sebastián de los Reyes, Madrid, Spain",
@@ -312,7 +312,7 @@ export const privacyPolicyContent = {
       },
     ],
     legalDisclaimer:
-      "This Privacy Policy is intended to explain CrossWorld Spain's general data-processing practices. It should be reviewed and adapted by a qualified legal or data-protection professional before publication to ensure that it accurately reflects CrossWorld's legal entity, services, technologies, contracts, retention periods, international transfers, and applicable jurisdictions.",
+      "This Privacy Policy is intended to explain CrossWorld's general data-processing practices. It should be reviewed and adapted by a qualified legal or data-protection professional before publication to ensure that it accurately reflects CrossWorld's legal entity, services, technologies, contracts, retention periods, international transfers, and applicable jurisdictions.",
   },
   ar: {
     title: "سياسة الخصوصية",

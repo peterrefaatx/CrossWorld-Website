@@ -24,7 +24,7 @@ function PrivacyPolicy() {
 
         <div className="space-y-6 text-[15px] sm:text-base leading-relaxed text-slate-800 font-normal">
           <p>
-            This Privacy Policy explains how CrossWorld Spain ("CrossWorld", "we", "us", or "our") collects, uses, stores, shares, and protects personal information when you visit our website, contact us, request our services, or become a client.
+            This Privacy Policy explains how CrossWorld ("CrossWorld", "we", "us", or "our") collects, uses, stores, shares, and protects personal information when you visit our website, contact us, request our services, or become a client.
           </p>
 
           <p>

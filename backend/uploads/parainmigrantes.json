@@ -7,6 +7,57 @@
   },
   "articles": [
     {
+      "id": "https://www.parainmigrantes.info/?p=351480",
+      "titleOriginal": "Problemas con las Citas en el Nuevo Centro de Solicitud de Visados en CUBA",
+      "descriptionOriginal": "Te contamos cómo están llegando las citas en el NUEVO Centro de Solicitud de Visados en Cuba y los problemas que están surgiendo.",
+      "content": "Te contamos cómo están llegando las citas en el NUEVO Centro de Solicitud de Visados en Cuba y los problemas que están surgiendo.",
+      "link": "https://www.parainmigrantes.info/visado-a-espana-desde-cuba-nuevo-punto-de-solicitud-operativo/",
+      "pubDate": "Fri, 30 Oct 2026 08:34:00 +0000",
+      "image": null,
+      "source": "parainmigrantes.info",
+      "author": "Alma Parainmigrantes",
+      "title": "مشاكل في المواعيد في مركز طلبات التأشيرة الجديد في كوبا",
+      "titleEs": "Problemas con las Citas en el Nuevo Centro de Solicitud de Visados en CUBA",
+      "titleEn": "Problems with Appointments at the New Visa Application Center in CUBA",
+      "description": "نخبرك بكيفية وصول المواعيد إلى مركز طلبات التأشيرة الجديد في كوبا والمشاكل التي تنشأ.",
+      "descriptionEs": "Te contamos cómo están llegando las citas en el NUEVO Centro de Solicitud de Visados en Cuba y los problemas que están surgiendo.",
+      "descriptionEn": "We tell you how appointments are arriving at the NEW Visa Application Center in Cuba and the problems that are arising."
+    },
+    {
+      "id": "https://www.parainmigrantes.info/?p=174235",
+      "titleOriginal": "SÓLO UN 0,5% DE LOS DESCENDIENTES TIENE PRUEBAS DEL EXILIO",
+      "descriptionOriginal": "Tan sólo un 0,5% de los nacionalizados por Ley de Memoria Democrática a través del supuesto del exilio, ha podido demostrar y certificar que realmente son descendientes de exiliados y podrán votar en...",
+      "content": "Tan sólo un 0,5% de los nacionalizados por Ley de Memoria Democrática a través del supuesto del exilio, ha podido demostrar y certificar que realmente son descendientes de exiliados y podrán votar en las elecciones. Te lo contamos todo aquí.",
+      "link": "https://www.parainmigrantes.info/nacionalidad-espanola-nueva-ley-de-memoria-democratica/",
+      "pubDate": "Thu, 29 Oct 2026 09:40:00 +0000",
+      "image": "https://www.parainmigrantes.info/wp-content/uploads/2026/10/zgp-2a708dy.jpg",
+      "source": "parainmigrantes.info",
+      "author": "Estefanía Parainmigrantes",
+      "title": "فقط 0.5% من الأحفاد لديهم دليل على المنفى",
+      "titleEs": "SÓLO UN 0,5% DE LOS DESCENDIENTES TIENE PRUEBAS DEL EXILIO",
+      "titleEn": "ONLY 0.5% OF THE DESCENDANTS HAVE PROOF OF EXILE",
+      "description": "فقط 0.5% من الذين تم تأميمهم بموجب قانون الذاكرة الديمقراطية عبر افتراض المنفى، تمكنوا من الإثبات والشهادة بأنهم حقا من نسل المنفيين وسيتمكنون من التصويت في...",
+      "descriptionEs": "Tan sólo un 0,5% de los nacionalizados por Ley de Memoria Democrática a través del supuesto del exilio, ha podido demostrar y certificar que realmente son descendientes de exiliados y podrán votar en...",
+      "descriptionEn": "Only 0.5% of those nationalized by the Democratic Memory Law through the assumption of exile, have been able to demonstrate and certify that they are really descendants of exiles and will be able to vote in..."
+    },
+    {
+      "id": "https://www.parainmigrantes.info/?p=351542",
+      "titleOriginal": "Jornada Online sobre Estudiantes, Homologación, Convalidación y Equivalencia de Títulos: 18 noviembre 2026- Últimas Plazas",
+      "descriptionOriginal": "Inscríbete en la I Jornada Online sobre Estudiantes, homologación, convalidación y equivalencia de títulos extranjeros. PLAZAS LIMITADAS",
+      "content": "Inscríbete en la I Jornada Online sobre Estudiantes, homologación, convalidación y equivalencia de títulos extranjeros. PLAZAS LIMITADAS",
+      "link": "https://www.parainmigrantes.info/jornada-online-sobre-estudiantes-homologacion-convalidacion-y-equivalencia-de-titulos-18-noviembre-2026-plazas-limitadas/",
+      "pubDate": "Thu, 29 Oct 2026 08:29:00 +0000",
+      "image": "https://www.parainmigrantes.info/wp-content/uploads/2026/10/jornadas-estudiantes-noviembre.jpg",
+      "source": "parainmigrantes.info",
+      "author": "Estefanía Parainmigrantes",
+      "title": "مؤتمر عبر الإنترنت حول الطلاب والتجانس والتحقق من صحة ومعادلة الدرجات العلمية: 18 نوفمبر 2026 - الأماكن الأخيرة",
+      "titleEs": "Jornada Online sobre Estudiantes, Homologación, Convalidación y Equivalencia de Títulos: 18 noviembre 2026- Últimas Plazas",
+      "titleEn": "Online Conference on Students, Homologation, Validation and Equivalence of Degrees: November 18, 2026 - Last Places",
+      "description": "قم بالتسجيل في المؤتمر الإلكتروني الأول للطلاب، تجانس وتصديق ومعادلة الدرجات الأجنبية. أماكن محدودة",
+      "descriptionEs": "Inscríbete en la I Jornada Online sobre Estudiantes, homologación, convalidación y equivalencia de títulos extranjeros. PLAZAS LIMITADAS",
+      "descriptionEn": "Sign up for the 1st Online Conference on Students, homologation, validation and equivalence of foreign degrees. LIMITED PLACES"
+    },
+    {
       "id": "https://www.parainmigrantes.info/?p=45876",
       "titleOriginal": "Residencia para familiares de Españoles: Familia Extensa",
       "descriptionOriginal": "Si eres español te cuento qué autorización puedes gestionar para tus familiares a través de la Familia Extensa.",
@@ -39,40 +90,6 @@
       "description": "العدالة صعبة وتزايد عدد حالات الإنكار في الأشهر الأخيرة. أقول لك كل شيء هنا.",
       "descriptionEs": "Justicia se pone dura y eleva el número de denegaciones en los últimos meses. Te lo cuento todo aquí.",
       "descriptionEn": "Justice is tough and the number of denials has increased in recent months. I tell you everything here."
-    },
-    {
-      "id": "https://www.parainmigrantes.info/?p=351480",
-      "titleOriginal": "Asignación de Citas en el Nuevo Centro de Solicitud de Visados en CUBA",
-      "descriptionOriginal": "Así están llegando las citas en el NUEVO Centro de Solicitud de Visados en Cuba. Te cuento como debe llegarte.",
-      "content": "Así están llegando las citas en el NUEVO Centro de Solicitud de Visados en Cuba. Te cuento como debe llegarte.",
-      "link": "https://www.parainmigrantes.info/visado-a-espana-desde-cuba-nuevo-punto-de-solicitud-operativo/",
-      "pubDate": "Tue, 27 Oct 2026 08:34:00 +0000",
-      "image": null,
-      "source": "parainmigrantes.info",
-      "author": "Alma Parainmigrantes",
-      "title": "تعيين المواعيد في مركز طلب التأشيرة الجديد في كوبا",
-      "titleEs": "Asignación de Citas en el Nuevo Centro de Solicitud de Visados en CUBA",
-      "titleEn": "Appointment Assignment at the New Visa Application Center in CUBA",
-      "description": "هذه هي الطريقة التي تصل بها المواعيد إلى مركز طلبات التأشيرة الجديد في كوبا. سأخبرك كيف يجب أن يصل إليك.",
-      "descriptionEs": "Así están llegando las citas en el NUEVO Centro de Solicitud de Visados en Cuba. Te cuento como debe llegarte.",
-      "descriptionEn": "This is how appointments are arriving at the NEW Visa Application Center in Cuba. I'll tell you how it should arrive to you."
-    },
-    {
-      "id": "https://www.parainmigrantes.info/?p=174235",
-      "titleOriginal": "LOS AGUJEROS NEGROS DE LA LMD – ÚLTIMAS NOVEDADES",
-      "descriptionOriginal": "Te cuento la última hora sobre las lagunas legales en las que se está ahora reparando en cuanto a la \"Ley de Nietos\" y el derecho a voto de los ciudadanos españoles en el exterior.",
-      "content": "Te cuento la última hora sobre las lagunas legales en las que se está ahora reparando en cuanto a la \"Ley de Nietos\" y el derecho a voto de los ciudadanos españoles en el exterior.",
-      "link": "https://www.parainmigrantes.info/nacionalidad-espanola-nueva-ley-de-memoria-democratica/",
-      "pubDate": "Mon, 26 Oct 2026 07:40:00 +0000",
-      "image": "https://www.parainmigrantes.info/wp-content/uploads/2026/10/zgp-2a708dy.jpg",
-      "source": "parainmigrantes.info",
-      "author": "Estefanía Parainmigrantes",
-      "title": "الثقوب السوداء في LMD – آخر الأخبار",
-      "titleEs": "LOS AGUJEROS NEGROS DE LA LMD – ÚLTIMAS NOVEDADES",
-      "titleEn": "THE BLACK HOLES OF THE LMD – LATEST NEWS",
-      "description": "سأخبركم بآخر الأخبار حول الثغرات القانونية التي يتم الآن إصلاحها فيما يتعلق بـ \"قانون الأحفاد\" وحق التصويت للمواطنين الإسبان في الخارج.",
-      "descriptionEs": "Te cuento la última hora sobre las lagunas legales en las que se está ahora reparando en cuanto a la \"Ley de Nietos\" y el derecho a voto de los ciudadanos españoles en el exterior.",
-      "descriptionEn": "I'll tell you the latest news about the legal loopholes that are now being repaired regarding the \"Grandchildren Law\" and the right to vote of Spanish citizens abroad."
     },
     {
       "id": "https://www.parainmigrantes.info/?p=227855",
@@ -245,23 +262,6 @@
       "descriptionEn": "Thousands of new job offers have just been published. If you are looking for a new opportunity or change jobs, check out all the information here. We tell you where you can look for your next em..."
     },
     {
-      "id": "https://www.parainmigrantes.info/?p=351542",
-      "titleOriginal": "Jornada Online sobre Estudiantes, Homologación, Convalidación y Equivalencia de Títulos: 18 noviembre 2026- Plazas Limitadas",
-      "descriptionOriginal": "Inscríbete en la I Jornada Online sobre Estudiantes, homologación, convalidación y equivalencia de títulos extranjeros. PLAZAS LIMITADAS",
-      "content": "Inscríbete en la I Jornada Online sobre Estudiantes, homologación, convalidación y equivalencia de títulos extranjeros. PLAZAS LIMITADAS",
-      "link": "https://www.parainmigrantes.info/jornada-online-sobre-estudiantes-homologacion-convalidacion-y-equivalencia-de-titulos-18-noviembre-2026-plazas-limitadas/",
-      "pubDate": "Thu, 08 Oct 2026 10:29:47 +0000",
-      "image": "https://www.parainmigrantes.info/wp-content/uploads/2026/10/jornadas-estudiantes-noviembre.jpg",
-      "source": "parainmigrantes.info",
-      "author": "Estefanía Parainmigrantes",
-      "title": "مؤتمر عبر الإنترنت حول الطلاب والتجانس والتحقق من صحة ومعادلة الدرجات العلمية: 18 نوفمبر 2026 - أماكن محدودة",
-      "titleEs": "Jornada Online sobre Estudiantes, Homologación, Convalidación y Equivalencia de Títulos: 18 noviembre 2026- Plazas Limitadas",
-      "titleEn": "Online Conference on Students, Homologation, Validation and Equivalence of Degrees: November 18, 2026 - Limited Places",
-      "description": "قم بالتسجيل في المؤتمر الإلكتروني الأول للطلاب، تجانس وتصديق ومعادلة الدرجات الأجنبية. أماكن محدودة",
-      "descriptionEs": "Inscríbete en la I Jornada Online sobre Estudiantes, homologación, convalidación y equivalencia de títulos extranjeros. PLAZAS LIMITADAS",
-      "descriptionEn": "Sign up for the 1st Online Conference on Students, homologation, validation and equivalence of foreign degrees. LIMITED PLACES"
-    },
-    {
       "id": "https://www.parainmigrantes.info/?p=351302",
       "titleOriginal": "¿Expedirán mi Tarjeta de Residencia por Regularización si le quedan menos de 6 meses de vigencia a mi permiso?",
       "descriptionOriginal": "Hablamos sobre una de las dudas más frecuentes los últimos días: sobre si expedirán o no la Tarjeta Física, (más conocida como TIE) por Regularización cuando le queden menos de 6 meses de vigencia al...",
@@ -347,5 +347,5 @@
       "descriptionEn": "If you already have your residence granted through the Regularization process, we explain which family members you will be able to reunite with and bring with you to Spain."
     }
   ],
-  "cachedAt": "2026-10-28T17:45:59.420Z"
+  "cachedAt": "2026-10-31T02:41:54.625Z"
 }

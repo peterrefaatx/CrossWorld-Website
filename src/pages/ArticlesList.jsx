@@ -481,7 +481,7 @@ export default function ArticlesList() {
           <div className="max-w-4xl text-right rtl:text-right ltr:text-left rtl:mr-0 rtl:ml-auto ltr:ml-0 ltr:mr-auto">
             {/* Breadcrumb Navigation */}
             <nav aria-label="Breadcrumb" className="mb-3">
-              <ol className="inline-flex flex-wrap items-center gap-2 text-xs text-white/90 bg-white/10 backdrop-blur-md px-3.5 py-1.5 rounded-[5px] border border-white/15">
+              <ol className="inline-flex flex-wrap items-center gap-2 text-xs text-white/95 bg-black/40 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/20 shadow-xs">
                 <li className="flex items-center gap-1.5">
                   <Link
                     to={`/${currentLang}`}
@@ -510,8 +510,8 @@ export default function ArticlesList() {
 
             {/* Main Headline */}
             <h1
-              className={`text-2xl sm:text-3xl lg:text-4xl xl:text-[40px] font-black tracking-tight text-white leading-snug sm:leading-tight mb-2.5 drop-shadow-md ${
-                isRTL ? "font-cairo" : "font-roboto"
+              className={`text-2xl sm:text-3xl lg:text-4xl xl:text-[40px] font-black tracking-tight text-white leading-snug sm:leading-tight mb-2.5 ${
+                isRTL ? "font-cairo" : "font-heading"
               }`}
             >
               {currentTab === "articles"
@@ -522,7 +522,7 @@ export default function ArticlesList() {
             </h1>
 
             {/* Subtitle */}
-            <p className="text-xs sm:text-sm lg:text-[15px] text-white/90 leading-relaxed font-normal max-w-3xl drop-shadow-xs">
+            <p className="text-xs sm:text-sm lg:text-[15px] text-white/85 leading-relaxed font-normal max-w-3xl">
               {currentTab === "articles"
                 ? isRTL
                   ? "مقالات قانونية شاملة، شروط تفصيلية لكافة التأشيرات والإقامات في إسبانيا، وإجابات معتمدة على استفساراتكم."
@@ -540,14 +540,6 @@ export default function ArticlesList() {
       </section>
 
       {/* ─────────────────────────────────────────────────────────────
-          Decorative Section (Same color as bullets section: #E6EFF6)
-         ───────────────────────────────────────────────────────────── */}
-      <section
-        aria-hidden="true"
-        className="w-full h-8 sm:h-10 lg:h-12 bg-[#E6EFF6] border-t border-[#032C48]/10 relative z-20"
-      />
-
-      {/* ─────────────────────────────────────────────────────────────
           2. Main Articles Section & Sticky Architectural Sidebar
          ───────────────────────────────────────────────────────────── */}
       <section
@@ -559,74 +551,91 @@ export default function ArticlesList() {
           {/* Main Articles Stream (8 cols) */}
           <div className="lg:col-span-8 space-y-6">
 
-            {/* Minimal & Clean Source Tabs (Articles Side Only) */}
-            <div className="flex flex-wrap items-center gap-2">
-              {/* Tab 1: CrossWorld Articles */}
-              <button
-                type="button"
-                onClick={() => handleTabChange("articles")}
-                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-[5px] text-xs font-bold transition-all cursor-pointer ${
-                  currentTab === "articles"
-                    ? "bg-[#032C48] text-white shadow-xs"
-                    : "bg-white text-[#032C48]/75 hover:text-[#032C48] hover:bg-[#EEF4F8] border border-[#032C48]/10"
-                }`}
+            {/* Editorial Baseline Tabs (Centered, Clean, 100% Width) */}
+            <div className="w-full border-b border-slate-200/90 pb-px">
+              <nav
+                aria-label={isRTL ? "أقسام المقالات ومصادر التغطية" : "Articles sections and news feeds"}
+                className="grid grid-cols-3 -mb-px w-full"
               >
-                <BookOpen className={`w-3.5 h-3.5 ${currentTab === "articles" ? "text-[#F15F22]" : "text-[#032C48]/40"}`} />
-                <span>{isRTL ? "مقالات CrossWorld" : "CrossWorld Articles"}</span>
-              </button>
+                {/* Tab 1: CrossWorld Articles */}
+                <button
+                  type="button"
+                  onClick={() => handleTabChange("articles")}
+                  className={`group relative flex items-center justify-center gap-2 sm:gap-2.5 py-3.5 px-2 sm:px-4 border-b-2 transition-all duration-200 cursor-pointer text-center ${
+                    currentTab === "articles"
+                      ? "border-[#F15F22] text-[#032C48]"
+                      : "border-transparent text-slate-500 hover:text-[#032C48] hover:border-slate-300"
+                  }`}
+                >
+                  <BookOpen
+                    className={`w-4 h-4 shrink-0 transition-colors duration-200 ${
+                      currentTab === "articles"
+                        ? "text-[#F15F22]"
+                        : "text-slate-400 group-hover:text-[#032C48]"
+                    }`}
+                  />
+                  <span className={`text-xs sm:text-sm lg:text-[15px] font-bold truncate leading-tight ${currentTab === "articles" ? "text-[#032C48]" : "text-slate-700 group-hover:text-[#032C48]"} ${isRTL ? "font-cairo" : "font-heading"}`}>
+                    {isRTL ? "مقالات CrossWorld" : "CrossWorld Articles"}
+                  </span>
+                </button>
 
-              {/* Tab 2: Spain in Arabic */}
-              <button
-                type="button"
-                onClick={() => handleTabChange("spain-in-arabic")}
-                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-[5px] text-xs font-bold transition-all cursor-pointer ${
-                  currentTab === "spain-in-arabic"
-                    ? "bg-[#032C48] text-white shadow-xs"
-                    : "bg-white text-[#032C48]/75 hover:text-[#032C48] hover:bg-[#EEF4F8] border border-[#032C48]/10"
-                }`}
-              >
-                <Newspaper className={`w-3.5 h-3.5 ${currentTab === "spain-in-arabic" ? "text-[#F15F22]" : "text-[#032C48]/40"}`} />
-                <span>{isRTL ? "إسبانيا بالعربي" : "Spain in Arabic"}</span>
-              </button>
+                {/* Tab 2: Spain in Arabic */}
+                <button
+                  type="button"
+                  onClick={() => handleTabChange("spain-in-arabic")}
+                  className={`group relative flex items-center justify-center gap-2 sm:gap-2.5 py-3.5 px-2 sm:px-4 border-b-2 transition-all duration-200 cursor-pointer text-center ${
+                    currentTab === "spain-in-arabic"
+                      ? "border-[#F15F22] text-[#032C48]"
+                      : "border-transparent text-slate-500 hover:text-[#032C48] hover:border-slate-300"
+                  }`}
+                >
+                  <Newspaper
+                    className={`w-4 h-4 shrink-0 transition-colors duration-200 ${
+                      currentTab === "spain-in-arabic"
+                        ? "text-[#F15F22]"
+                        : "text-slate-400 group-hover:text-[#032C48]"
+                    }`}
+                  />
+                  <span className={`text-xs sm:text-sm lg:text-[15px] font-bold truncate leading-tight ${currentTab === "spain-in-arabic" ? "text-[#032C48]" : "text-slate-700 group-hover:text-[#032C48]"} ${isRTL ? "font-cairo" : "font-heading"}`}>
+                    {isRTL ? "إسبانيا بالعربي" : "Spain in Arabic"}
+                  </span>
+                </button>
 
-              {/* Tab 3: Parainmigrantes */}
-              <button
-                type="button"
-                onClick={() => handleTabChange("parainmigrantes")}
-                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-[5px] text-xs font-bold transition-all cursor-pointer ${
-                  currentTab === "parainmigrantes"
-                    ? "bg-[#032C48] text-white shadow-xs"
-                    : "bg-white text-[#032C48]/75 hover:text-[#032C48] hover:bg-[#EEF4F8] border border-[#032C48]/10"
-                }`}
-              >
-                <Scale className={`w-3.5 h-3.5 ${currentTab === "parainmigrantes" ? "text-[#F15F22]" : "text-[#032C48]/40"}`} />
-                <span>Parainmigrantes</span>
-              </button>
+                {/* Tab 3: Parainmigrantes */}
+                <button
+                  type="button"
+                  onClick={() => handleTabChange("parainmigrantes")}
+                  className={`group relative flex items-center justify-center gap-2 sm:gap-2.5 py-3.5 px-2 sm:px-4 border-b-2 transition-all duration-200 cursor-pointer text-center ${
+                    currentTab === "parainmigrantes"
+                      ? "border-[#F15F22] text-[#032C48]"
+                      : "border-transparent text-slate-500 hover:text-[#032C48] hover:border-slate-300"
+                  }`}
+                >
+                  <Scale
+                    className={`w-4 h-4 shrink-0 transition-colors duration-200 ${
+                      currentTab === "parainmigrantes"
+                        ? "text-[#F15F22]"
+                        : "text-slate-400 group-hover:text-[#032C48]"
+                    }`}
+                  />
+                  <span className={`text-xs sm:text-sm lg:text-[15px] font-bold truncate leading-tight ${currentTab === "parainmigrantes" ? "text-[#032C48]" : "text-slate-700 group-hover:text-[#032C48]"} ${isRTL ? "font-cairo" : "font-heading"}`}>
+                    Parainmigrantes
+                  </span>
+                </button>
+              </nav>
             </div>
 
             {/* 2. Spain in Arabic Disclaimer Header (Visible only when Spain in Arabic tab is selected) */}
             {currentTab === "spain-in-arabic" && (
-              <div className="p-4 sm:p-5 bg-white rounded-[5px] border border-[#032C48]/10 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#032C48]">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-[5px] bg-[#032C48] text-white flex items-center justify-center shrink-0 font-black text-sm">
-                    ES
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-sm text-[#032C48]">
-                      {isRTL ? "مستجدات إسبانيا بالعربي" : "Spain in Arabic News Feed"}
-                    </h3>
-                    <p className="text-[#032C48]/70 text-xs mt-0.5 leading-relaxed">
-                      {isRTL
-                        ? "تغطية إخبارية يومية منقولة مباشرة من صحيفة إسبانيا بالعربي لمواكبة شؤون الجالية وقرارات الهجرة."
-                        : "Daily syndicated news feed directly from Spain in Arabic covering immigration decisions and community updates."}
-                    </p>
-                  </div>
-                </div>
+              <div className="p-4 sm:p-5 bg-white rounded-2xl border-0 shadow-xs flex items-center justify-between gap-4 text-xs text-[#032C48]">
+                <h3 className={`font-bold text-sm sm:text-base text-[#032C48] ${isRTL ? "font-cairo" : "font-heading"}`}>
+                  {isRTL ? "مستجدات إسبانيا بالعربي" : "Spain in Arabic News Feed"}
+                </h3>
                 <a
                   href="https://espanaenarabe.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[5px] bg-[#EEF4F8] hover:bg-[#032C48] text-[#032C48] hover:text-white transition-colors font-bold text-xs shrink-0 self-end sm:self-center"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-100 hover:bg-[#032C48] text-slate-800 hover:text-white transition-all duration-200 font-semibold text-xs shrink-0 cursor-pointer shadow-2xs"
                 >
                   <span>{isRTL ? "زيارة الموقع الرسمي" : "Official Website"}</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -636,27 +645,15 @@ export default function ArticlesList() {
 
             {/* 3. Parainmigrantes Disclaimer Header (Visible only when Parainmigrantes tab is selected) */}
             {currentTab === "parainmigrantes" && (
-              <div className="p-4 sm:p-5 bg-white rounded-[5px] border border-[#F15F22]/20 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#032C48]">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-[5px] bg-[#F15F22] text-white flex items-center justify-center shrink-0 font-black text-sm">
-                    PI
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-sm text-[#032C48]">
-                      {isRTL ? "أحدث الأخبار القانونية من Parainmigrantes" : "Parainmigrantes Legal News"}
-                    </h3>
-                    <p className="text-[#032C48]/70 text-xs mt-0.5 leading-relaxed">
-                      {isRTL
-                        ? "أخبار ومقالات قانونية متخصصة في شؤون الهجرة والإقامة في إسبانيا باللغة الإسبانية نقلاً عن Parainmigrantes."
-                        : "Specialized Spanish immigration law updates and reports directly from Parainmigrantes."}
-                    </p>
-                  </div>
-                </div>
+              <div className="p-4 sm:p-5 bg-white rounded-2xl border-0 shadow-xs flex items-center justify-between gap-4 text-xs text-[#032C48]">
+                <h3 className={`font-bold text-sm sm:text-base text-[#032C48] ${isRTL ? "font-cairo" : "font-heading"}`}>
+                  {isRTL ? "أحدث الأخبار القانونية من Parainmigrantes" : "Parainmigrantes Legal News"}
+                </h3>
                 <a
                   href="https://www.parainmigrantes.info"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[5px] bg-[#FFF5F0] hover:bg-[#F15F22] text-[#F15F22] hover:text-white transition-colors font-bold text-xs shrink-0 self-end sm:self-center"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-orange-50 hover:bg-[#F15F22] text-[#F15F22] hover:text-white transition-all duration-200 font-semibold text-xs shrink-0 cursor-pointer shadow-2xs"
                 >
                   <span>{isRTL ? "زيارة الموقع الرسمي" : "Official Website"}</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -668,7 +665,7 @@ export default function ArticlesList() {
               {loading ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 animate-pulse">
                   {[...Array(4)].map((_, i) => (
-                    <div key={i} className="h-64 bg-white/50 rounded-[5px] border border-[#032C48]/5" />
+                    <div key={i} className="h-64 bg-white rounded-2xl border border-slate-200/80 shadow-xs" />
                   ))}
                 </div>
               ) : paginatedArticles.length === 0 ? (
@@ -676,15 +673,15 @@ export default function ArticlesList() {
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
-                  className="flex flex-col items-center justify-center text-center py-20 px-6 bg-white rounded-[5px] border border-[#032C48]/10"
+                  className="flex flex-col items-center justify-center text-center py-20 px-6 bg-white rounded-2xl border border-slate-200/80 shadow-xs"
                 >
-                  <div className="w-14 h-14 rounded-[5px] bg-[#EEF4F8] flex items-center justify-center text-[#032C48]/60 mb-4">
+                  <div className="w-14 h-14 rounded-2xl bg-slate-100 flex items-center justify-center text-[#032C48]/60 mb-4">
                     <FileText className="w-7 h-7" />
                   </div>
                   <h3 className="text-base sm:text-lg font-bold text-[#032C48] mb-1">
                     {t("news.noResults", "لا توجد عناصر متاحة حالياً")}
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#032C48]/70 max-w-md">
+                  <p className="text-xs sm:text-sm text-slate-600 max-w-md">
                     {isRTL
                       ? "تابعنا باستمرار للاطلاع على أحدث قرارات وتحديثات الهجرة والإقامة في إسبانيا."
                       : "Stay tuned for the latest immigration decisions and residency updates in Spain."}
@@ -729,14 +726,14 @@ export default function ArticlesList() {
                     </div>
 
                     {/* View Mode Switcher (Grid / List) */}
-                    <div className="flex items-center gap-1 bg-white p-1 rounded-[5px] border border-[#032C48]/10 shadow-2xs">
+                    <div className="flex items-center gap-1 bg-white p-1 rounded-full border border-slate-200/80 shadow-2xs">
                       <button
                         type="button"
                         onClick={() => setViewMode("grid")}
-                        className={`p-1.5 rounded-[5px] transition-colors cursor-pointer ${
+                        className={`p-1.5 rounded-full transition-colors cursor-pointer ${
                           viewMode === "grid"
-                            ? "bg-[#032C48] text-white"
-                            : "text-[#032C48]/60 hover:text-[#032C48]"
+                            ? "bg-[#032C48] text-white shadow-2xs"
+                            : "text-slate-500 hover:text-[#032C48]"
                         }`}
                         title={isRTL ? "عرض شبكي" : "Grid View"}
                         aria-label="Grid View"
@@ -746,10 +743,10 @@ export default function ArticlesList() {
                       <button
                         type="button"
                         onClick={() => setViewMode("list")}
-                        className={`p-1.5 rounded-[5px] transition-colors cursor-pointer ${
+                        className={`p-1.5 rounded-full transition-colors cursor-pointer ${
                           viewMode === "list"
-                            ? "bg-[#032C48] text-white"
-                            : "text-[#032C48]/60 hover:text-[#032C48]"
+                            ? "bg-[#032C48] text-white shadow-2xs"
+                            : "text-slate-500 hover:text-[#032C48]"
                         }`}
                         title={isRTL ? "عرض قائمة" : "List View"}
                         aria-label="List View"
@@ -782,32 +779,32 @@ export default function ArticlesList() {
                           <CardWrapper
                             key={article.id || article.link || article.slug}
                             {...linkProps}
-                            className="group flex flex-col bg-white rounded-[5px] border border-[#032C48]/10 hover:border-[#032C48]/30 shadow-xs hover:shadow-md transition-all duration-200 overflow-hidden relative"
+                            className="group flex flex-col bg-white rounded-2xl border border-slate-200/80 hover:border-slate-300 shadow-xs hover:shadow-lg transition-all duration-300 overflow-hidden relative hover:-translate-y-0.5"
                           >
                             {/* Card Image */}
-                            <div className="relative h-44 sm:h-48 overflow-hidden bg-[#EEF4F8] shrink-0">
+                            <div className="relative h-48 sm:h-52 overflow-hidden bg-slate-100 shrink-0">
                               <img
                                 src={getArticleImage(article)}
                                 alt={getArticleTitle(article)}
-                                className={`w-full h-full object-cover transition-transform duration-300 group-hover:scale-103 ${
+                                className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 ${
                                   getArticleImage(article).includes("123.svg")
                                     ? "bg-white object-contain p-6"
                                     : "object-cover"
                                 }`}
                                 loading="lazy"
                               />
-                              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80" />
+                              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-75" />
 
                               {/* Source Badge */}
                               <div
-                                className={`absolute top-2.5 ${
-                                  isRTL ? "right-2.5" : "left-2.5"
-                                } px-2.5 py-1 text-[11px] font-bold rounded-[5px] shadow-sm ${
+                                className={`absolute top-3 ${
+                                  isRTL ? "right-3" : "left-3"
+                                } px-3 py-1 text-[11px] font-semibold rounded-full shadow-sm backdrop-blur-md ${
                                   isCrossWorld
-                                    ? "bg-[#032C48] text-white"
+                                    ? "bg-[#032C48]/90 text-white border border-white/20"
                                     : isParaArticle(article)
-                                    ? "bg-[#F15F22] text-white"
-                                    : "bg-[#032C48] text-white"
+                                    ? "bg-[#F15F22]/90 text-white border border-white/20"
+                                    : "bg-[#032C48]/90 text-white border border-white/20"
                                 }`}
                               >
                                 {isCrossWorld
@@ -819,16 +816,16 @@ export default function ArticlesList() {
                             </div>
 
                             {/* Card Content */}
-                            <div className="p-4 sm:p-5 flex flex-col flex-1 justify-between space-y-3">
-                              <div className="space-y-2">
+                            <div className="p-5 sm:p-6 flex flex-col flex-1 justify-between space-y-4">
+                              <div className="space-y-2.5">
                                 {/* Date & Reading Time */}
-                                <div className="flex items-center justify-between text-[11px] font-semibold text-[#032C48]/60">
+                                <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500">
                                   <div className="flex items-center gap-1.5">
                                     <Calendar className="w-3.5 h-3.5 text-[#F15F22]" />
                                     <span>{formatDate(getArticleDate(article))}</span>
                                   </div>
                                   {isCrossWorld && (
-                                    <div className="flex items-center gap-1 text-[#032C48]/70">
+                                    <div className="flex items-center gap-1 text-slate-500">
                                       <Clock className="w-3 h-3 text-[#F15F22]" />
                                       <span>{getReadingTime(article)}</span>
                                     </div>
@@ -838,25 +835,25 @@ export default function ArticlesList() {
                                 {/* Category Tag (For CrossWorld Articles) */}
                                 {isCrossWorld && categoryName && (
                                   <div className="pt-0.5">
-                                    <span className="inline-block text-[11px] font-bold text-[#F15F22] bg-[#FFF5F0] border border-[#F15F22]/20 px-2 py-0.5 rounded-[4px]">
+                                    <span className="inline-block text-[11px] font-semibold text-[#F15F22] bg-[#FFF5F0] border border-[#F15F22]/20 px-2.5 py-0.5 rounded-full">
                                       {categoryName}
                                     </span>
                                   </div>
                                 )}
 
                                 {/* Title */}
-                                <h3 className={`font-bold text-sm sm:text-base text-[#032C48] group-hover:text-[#F15F22] transition-colors leading-snug line-clamp-2 ${isRTL ? "font-cairo" : "font-heading"}`}>
+                                <h3 className={`font-bold text-base sm:text-lg text-[#032C48] group-hover:text-[#F15F22] transition-colors leading-snug line-clamp-2 ${isRTL ? "font-cairo" : "font-heading"}`}>
                                   {getArticleTitle(article)}
                                 </h3>
 
                                 {/* Snippet */}
-                                <p className="text-xs sm:text-[13px] text-[#032C48]/75 leading-relaxed line-clamp-3">
+                                <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed line-clamp-3">
                                   {getArticleDescription(article, 140)}
                                 </p>
                               </div>
 
                               {/* Footer Action */}
-                              <div className="pt-3 border-t border-[#032C48]/10 flex items-center justify-between text-xs font-bold text-[#F15F22]">
+                              <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#F15F22]">
                                 <span>
                                   {isCrossWorld
                                     ? (isRTL ? "قراءة الدليل بالكامل" : "Read Full Guide")
@@ -880,7 +877,7 @@ export default function ArticlesList() {
                   {/* ─────────────────────────────────────────────────────────
                       List Mode View
                      ───────────────────────────────────────────────────────── */}
-                  {viewMode === "list" && (
+                                    {viewMode === "list" && (
                     <div className="space-y-4">
                       {paginatedArticles.map((article) => {
                         const isCrossWorld = currentTab === "articles";
@@ -900,14 +897,14 @@ export default function ArticlesList() {
                           <CardWrapper
                             key={article.id || article.link || article.slug}
                             {...linkProps}
-                            className="group flex flex-col sm:flex-row bg-white rounded-[5px] border border-[#032C48]/10 hover:border-[#032C48]/30 shadow-xs hover:shadow-md transition-all duration-200 overflow-hidden relative gap-4 p-4 sm:p-5"
+                            className="group flex flex-col sm:flex-row bg-white rounded-2xl border border-slate-200/80 hover:border-slate-300 shadow-xs hover:shadow-lg transition-all duration-300 overflow-hidden relative gap-5 p-4 sm:p-5 hover:-translate-y-0.5"
                           >
                             {/* Image Thumbnail */}
-                            <div className="w-full sm:w-48 md:w-56 h-40 sm:h-auto rounded-[5px] overflow-hidden bg-[#EEF4F8] shrink-0 relative">
+                            <div className="w-full sm:w-48 md:w-56 h-44 sm:h-auto rounded-xl overflow-hidden bg-slate-100 shrink-0 relative">
                               <img
                                 src={getArticleImage(article)}
                                 alt={getArticleTitle(article)}
-                                className={`w-full h-full object-cover transition-transform duration-300 group-hover:scale-103 ${
+                                className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 ${
                                   getArticleImage(article).includes("123.svg")
                                     ? "bg-white object-contain p-4"
                                     : "object-cover"
@@ -915,14 +912,14 @@ export default function ArticlesList() {
                                 loading="lazy"
                               />
                               <div
-                                className={`absolute top-2 ${
-                                  isRTL ? "right-2" : "left-2"
-                                } px-2 py-0.5 text-[10px] font-bold rounded-[5px] shadow-sm ${
+                                className={`absolute top-2.5 ${
+                                  isRTL ? "right-2.5" : "left-2.5"
+                                } px-2.5 py-0.5 text-[10px] font-semibold rounded-full shadow-sm backdrop-blur-md ${
                                   isCrossWorld
-                                    ? "bg-[#032C48] text-white"
+                                    ? "bg-[#032C48]/90 text-white border border-white/20"
                                     : isParaArticle(article)
-                                    ? "bg-[#F15F22] text-white"
-                                    : "bg-[#032C48] text-white"
+                                    ? "bg-[#F15F22]/90 text-white border border-white/20"
+                                    : "bg-[#032C48]/90 text-white border border-white/20"
                                 }`}
                               >
                                 {isCrossWorld
@@ -934,15 +931,15 @@ export default function ArticlesList() {
                             </div>
 
                             {/* Content Body */}
-                            <div className="flex flex-col flex-1 justify-between space-y-2">
+                            <div className="flex flex-col flex-1 justify-between space-y-3">
                               <div>
-                                <div className="flex items-center justify-between text-[11px] font-semibold text-[#032C48]/60 mb-1.5">
+                                <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500 mb-2">
                                   <div className="flex items-center gap-1.5">
                                     <Calendar className="w-3.5 h-3.5 text-[#F15F22]" />
                                     <span>{formatDate(getArticleDate(article))}</span>
                                   </div>
                                   {isCrossWorld && (
-                                    <div className="flex items-center gap-1 text-[#032C48]/70">
+                                    <div className="flex items-center gap-1 text-slate-500">
                                       <Clock className="w-3 h-3 text-[#F15F22]" />
                                       <span>{getReadingTime(article)}</span>
                                     </div>
@@ -950,8 +947,8 @@ export default function ArticlesList() {
                                 </div>
 
                                 {isCrossWorld && categoryName && (
-                                  <div className="mb-1.5">
-                                    <span className="inline-block text-[11px] font-bold text-[#F15F22] bg-[#FFF5F0] border border-[#F15F22]/20 px-2 py-0.5 rounded-[4px]">
+                                  <div className="mb-2">
+                                    <span className="inline-block text-[11px] font-semibold text-[#F15F22] bg-[#FFF5F0] border border-[#F15F22]/20 px-2.5 py-0.5 rounded-full">
                                       {categoryName}
                                     </span>
                                   </div>
@@ -960,12 +957,12 @@ export default function ArticlesList() {
                                 <h3 className={`font-bold text-base sm:text-lg text-[#032C48] group-hover:text-[#F15F22] transition-colors leading-snug mb-2 ${isRTL ? "font-cairo" : "font-heading"}`}>
                                   {getArticleTitle(article)}
                                 </h3>
-                                <p className="text-xs sm:text-sm text-[#032C48]/75 leading-relaxed line-clamp-2 sm:line-clamp-3">
+                                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-2 sm:line-clamp-3">
                                   {getArticleDescription(article, 190)}
                                 </p>
                               </div>
 
-                              <div className="pt-2 flex items-center justify-between text-xs font-bold text-[#F15F22]">
+                              <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#F15F22]">
                                 <span>
                                   {isCrossWorld
                                     ? (isRTL ? "قراءة الدليل بالكامل" : "Read Full Guide")
@@ -990,13 +987,13 @@ export default function ArticlesList() {
                       Pagination Controls
                      ───────────────────────────────────────────────────────── */}
                   {totalPages > 1 && (
-                    <div className="flex items-center justify-center gap-1.5 pt-8 flex-wrap">
+                    <div className="flex items-center justify-center gap-2 pt-8 flex-wrap">
                       {/* Prev Button */}
                       <button
                         type="button"
                         onClick={() => handlePageChange(currentPage - 1)}
                         disabled={currentPage === 1}
-                        className="h-9 px-3 flex items-center justify-center rounded-[5px] border border-[#032C48]/15 bg-white text-[#032C48] hover:border-[#032C48] disabled:opacity-30 disabled:pointer-events-none transition-all text-xs font-bold cursor-pointer"
+                        className="h-9 px-4 flex items-center justify-center rounded-full border border-slate-200/80 bg-white text-slate-700 hover:border-slate-400 hover:bg-slate-50 disabled:opacity-30 disabled:pointer-events-none transition-all text-xs font-semibold cursor-pointer shadow-2xs"
                         aria-label="Previous Page"
                       >
                         {isRTL ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
@@ -1010,12 +1007,12 @@ export default function ArticlesList() {
                           type="button"
                           onClick={() => handlePageChange(page)}
                           disabled={page === "..."}
-                          className={`h-9 min-w-9 px-3 flex items-center justify-center rounded-[5px] text-xs font-bold transition-all cursor-pointer border ${
+                          className={`h-9 min-w-9 px-3.5 flex items-center justify-center rounded-full text-xs font-semibold transition-all cursor-pointer border ${
                             currentPage === page
                               ? "bg-[#032C48] border-[#032C48] text-white shadow-xs"
                               : page === "..."
-                              ? "border-transparent bg-transparent text-[#032C48]/40 cursor-default"
-                              : "border-[#032C48]/15 bg-white text-[#032C48] hover:border-[#032C48]"
+                              ? "border-transparent bg-transparent text-slate-500 cursor-default"
+                              : "border-slate-200/80 bg-white text-slate-700 hover:border-slate-400 hover:bg-slate-50 shadow-2xs"
                           }`}
                         >
                           {page}
@@ -1027,7 +1024,7 @@ export default function ArticlesList() {
                         type="button"
                         onClick={() => handlePageChange(currentPage + 1)}
                         disabled={currentPage === totalPages}
-                        className="h-9 px-3 flex items-center justify-center rounded-[5px] border border-[#032C48]/15 bg-white text-[#032C48] hover:border-[#032C48] disabled:opacity-30 disabled:pointer-events-none transition-all text-xs font-bold cursor-pointer"
+                        className="h-9 px-4 flex items-center justify-center rounded-full border border-slate-200/80 bg-white text-slate-700 hover:border-slate-400 hover:bg-slate-50 disabled:opacity-30 disabled:pointer-events-none transition-all text-xs font-semibold cursor-pointer shadow-2xs"
                         aria-label="Next Page"
                       >
                         <span className="me-1">{isRTL ? "التالي" : "Next"}</span>
@@ -1046,7 +1043,7 @@ export default function ArticlesList() {
           <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-24 self-start">
             
             {/* Card 1: Free Preliminary Case Assessment CTA */}
-            <div className="bg-[#032C48] text-white p-6 sm:p-7 rounded-[5px] shadow-xl relative overflow-hidden">
+            <div className="bg-[#032C48] text-white p-6 sm:p-8 rounded-2xl border border-white/10 shadow-xl relative overflow-hidden">
               {/* Subtle Watermark */}
               <div
                 className="absolute -bottom-8 -right-8 rtl:-left-8 rtl:right-auto w-36 h-36 opacity-10 pointer-events-none select-none"
@@ -1059,8 +1056,8 @@ export default function ArticlesList() {
                 />
               </div>
 
-              <div className="relative z-10 space-y-3.5">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-bold rounded-[5px] bg-[#F15F22] text-white tracking-wide">
+              <div className="relative z-10 space-y-4">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-semibold rounded-full bg-[#F15F22] text-white tracking-wide shadow-xs">
                   {isRTL ? "استشارة مجانية" : "Free Consultation"}
                 </span>
 
@@ -1076,10 +1073,10 @@ export default function ArticlesList() {
                     : "Our team in Madrid reviews your situation and advises on the exact pathway best suited for your profile."}
                 </p>
 
-                <div className="pt-2 space-y-2.5">
+                <div className="pt-2 space-y-3">
                   <Link
                     to={`/${currentLang}/contact`}
-                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-sm transition-colors rounded-[5px] shadow-md cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-[#F15F22] hover:bg-[#d94f18] text-white font-semibold text-sm transition-all duration-200 rounded-full shadow-md hover:-translate-y-0.5 cursor-pointer"
                   >
                     <span>{isRTL ? "احجز إستشارتك المجانية" : "Book Free Consultation"}</span>
                     <ArrowUpRight className="w-4 h-4" />
@@ -1089,7 +1086,7 @@ export default function ArticlesList() {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 bg-white/10 hover:bg-white/15 text-white border border-white/20 backdrop-blur-xs font-bold text-xs sm:text-sm transition-all rounded-[5px] shadow-xs cursor-pointer active:scale-98"
+                    className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-5 bg-white/10 hover:bg-white/15 text-white border border-white/20 backdrop-blur-xs font-semibold text-xs sm:text-sm transition-all duration-200 rounded-full shadow-xs hover:-translate-y-0.5 cursor-pointer active:scale-98"
                   >
                     <MessageCircle className="w-4 h-4 text-[#25D366]" />
                     <span>{isRTL ? "تحدث معنا عبر واتساب" : "Chat on WhatsApp"}</span>
@@ -1099,48 +1096,48 @@ export default function ArticlesList() {
             </div>
 
             {/* Card 2: Sources & Verification Methodology */}
-            <div className="bg-white p-5 sm:p-6 rounded-[5px] border border-[#032C48]/10 shadow-xs space-y-3">
-              <div className="flex items-center justify-between pb-2.5 border-b border-[#032C48]/10">
+            <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-3.5">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4 text-[#F15F22]" />
                   <h4 className="text-xs sm:text-sm font-bold text-[#032C48]">
                     {isRTL ? "مصادر التغطية الإخبارية" : "Verified News Sources"}
                   </h4>
                 </div>
-                <span className="w-2 h-2 rounded-[5px] bg-[#F15F22]" />
+                <span className="w-2 h-2 rounded-full bg-[#F15F22]" />
               </div>
-              <p className="text-xs text-[#032C48]/75 leading-relaxed">
+              <p className="text-xs text-slate-600 leading-relaxed">
                 {isRTL
                   ? "تعتمد تغطيتنا على الجريدة الرسمية للدولة الإسبانية (BOE)، ووزارة الإدماج والضمان الاجتماعي والهجرة، بالإضافة إلى أبرز وكالات الإعلام المتخصصة في شؤون المغتربين."
                   : "Our reports are based on the Official State Gazette (BOE), Ministry of Inclusion & Migration announcements, and leading specialized immigration media."}
               </p>
               <div className="pt-1 flex flex-wrap gap-1.5">
-                <span className="px-2 py-0.5 rounded-[5px] bg-[#EEF4F8] text-[#032C48] text-[11px] font-bold">
+                <span className="px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200/60 text-[11px] font-medium">
                   BOE Oficial
                 </span>
-                <span className="px-2 py-0.5 rounded-[5px] bg-[#EEF4F8] text-[#032C48] text-[11px] font-bold">
+                <span className="px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200/60 text-[11px] font-medium">
                   España en Árabe
                 </span>
-                <span className="px-2 py-0.5 rounded-[5px] bg-[#EEF4F8] text-[#032C48] text-[11px] font-bold">
+                <span className="px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200/60 text-[11px] font-medium">
                   Parainmigrantes
                 </span>
               </div>
             </div>
 
             {/* Card 3: Madrid Headquarters Info */}
-            <div className="bg-[#EEF4F8] p-5 sm:p-6 rounded-[5px] border border-[#032C48]/10 shadow-xs text-xs space-y-3">
-              <div className="flex items-center gap-2 font-bold text-sm text-[#032C48] pb-2 border-b border-[#032C48]/10">
+            <div className="bg-[#F8FAFC] p-6 rounded-2xl border border-slate-200/80 shadow-xs text-xs space-y-3.5">
+              <div className="flex items-center gap-2 font-bold text-sm text-[#032C48] pb-3 border-b border-slate-200/60">
                 <MapPin className="w-4 h-4 text-[#F15F22]" />
                 <span>{isRTL ? "المقر الرئيسي في مدريد" : "Madrid Headquarters"}</span>
               </div>
-              <p className="text-[#032C48]/80 leading-relaxed font-medium">
+              <p className="text-slate-700 leading-relaxed font-medium">
                 {CONTACT.address}
               </p>
-              <div className="flex items-center gap-2 text-[#032C48]/80">
+              <div className="flex items-center gap-2 text-slate-600">
                 <Clock className="w-3.5 h-3.5 text-[#F15F22] shrink-0" />
                 <span>{isRTL ? CONTACT.workingHours : CONTACT.workingHoursEn}</span>
               </div>
-              <div className="flex items-center gap-2 text-[#032C48]/80">
+              <div className="flex items-center gap-2 text-slate-600">
                 <Mail className="w-3.5 h-3.5 text-[#F15F22] shrink-0" />
                 <a
                   href={`mailto:${CONTACT.email}`}

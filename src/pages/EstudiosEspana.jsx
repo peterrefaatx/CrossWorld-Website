@@ -50,7 +50,7 @@ const Sidebar = memo(() => {
   return (
     <aside className="space-y-6 lg:sticky lg:top-24 self-start hidden lg:block">
       {/* Primary Action Card */}
-      <div className="bg-[#032C48] text-white p-7 rounded-[5px] border-0 shadow-xl relative overflow-hidden">
+      <div className="bg-[#032C48] text-white p-7 rounded-2xl border-0 shadow-xl relative overflow-hidden">
         {/* Subtle Stencil Watermark */}
         <div
           className="absolute -bottom-10 -right-10 rtl:-left-10 rtl:right-auto w-40 h-40 opacity-10 pointer-events-none select-none"
@@ -64,7 +64,7 @@ const Sidebar = memo(() => {
         </div>
 
         <div className="relative z-10">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-[5px] bg-[#F15F22] text-white tracking-wide mb-4">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-full bg-[#F15F22] text-white tracking-wide mb-4">
             {isRTL ? "تقييم أكاديمي وقانوني مجاني" : "Free Assessment"}
           </span>
 
@@ -81,7 +81,7 @@ const Sidebar = memo(() => {
           <div className="space-y-3">
             <Link
               to={`/${currentLang}/contact?service=study`}
-              className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-sm transition-colors rounded-[5px] shadow-md"
+              className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-sm transition-colors rounded-full shadow-md hover:-translate-y-0.5"
             >
               <span>{isRTL ? "احجز إستشارتك المجانية" : "Book Free Consultation"}</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -91,7 +91,7 @@ const Sidebar = memo(() => {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-white/10 hover:bg-white/15 text-white border border-white/20 backdrop-blur-xs font-bold text-sm transition-all rounded-[5px] shadow-xs active:scale-98"
+              className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-white/10 hover:bg-white/15 text-white border border-white/20 backdrop-blur-xs font-bold text-sm transition-all rounded-full shadow-xs hover:-translate-y-0.5 active:scale-98"
             >
               <MessageCircle className="w-4 h-4 text-[#25D366]" />
               <span>{isRTL ? "تواصل عبر واتساب" : "Chat on WhatsApp"}</span>
@@ -101,19 +101,19 @@ const Sidebar = memo(() => {
       </div>
 
       {/* Table of Contents */}
-      <div className="bg-white p-6 rounded-[5px] border border-[#032C48]/10 shadow-xs">
-        <h4 className="text-sm font-bold text-[#032C48] mb-4 pb-2.5 border-b border-[#032C48]/10 flex items-center justify-between">
+      <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+        <h4 className="text-sm font-bold text-[#032C48] mb-4 pb-3 border-b border-slate-100 flex items-center justify-between">
           <span>{isRTL ? "محتويات الدليل" : "Guide Contents"}</span>
-          <span className="w-2 h-2 rounded-[5px] bg-[#F15F22]" />
+          <span className="w-2 h-2 rounded-full bg-[#F15F22]" />
         </h4>
         <ul className="space-y-2">
           {tocItems.map((item) => (
             <li key={item.id}>
               <a
                 href={`#${item.id}`}
-                className="flex items-center gap-2.5 px-3 py-2 text-xs sm:text-[13px] text-[#032C48]/75 hover:text-[#F15F22] hover:bg-[#EEF4F8] transition-colors rounded-[5px] font-medium"
+                className="flex items-center gap-2.5 px-3 py-2 text-xs sm:text-[13px] text-[#032C48]/75 hover:text-[#F15F22] hover:bg-[#EEF4F8] transition-colors rounded-xl font-medium"
               >
-                <span className="w-1.5 h-1.5 rounded-[5px] bg-[#032C48]/30 shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#032C48]/30 shrink-0" />
                 <span className="truncate">{item.label}</span>
               </a>
             </li>
@@ -122,8 +122,8 @@ const Sidebar = memo(() => {
       </div>
 
       {/* Madrid Headquarters Contacts */}
-      <div className="bg-[#F8FAFC] p-6 rounded-[5px] border border-[#032C48]/10 shadow-xs text-xs space-y-3.5">
-        <div className="flex items-center gap-2 font-bold text-sm text-[#032C48] pb-2 border-b border-[#032C48]/10">
+      <div className="bg-[#F8FAFC] p-6 rounded-2xl border border-slate-200/80 shadow-xs text-xs space-y-3.5">
+        <div className="flex items-center gap-2 font-bold text-sm text-[#032C48] pb-3 border-b border-slate-200/60">
           <MapPin className="w-4 h-4 text-[#F15F22]" />
           <span>{isRTL ? "مكتب مدريد الرسمي" : "Madrid Headquarters"}</span>
         </div>
@@ -364,7 +364,7 @@ function EstudiosEspana() {
     <div
       dir={isRTL ? "rtl" : "ltr"}
       className={`bg-[#F8FAFB] text-[#032C48] min-h-screen ${
-        isRTL ? "font-baloo" : "font-roboto"
+        isRTL ? "font-cairo" : "font-heading"
       }`}
     >
       <SEO
@@ -413,8 +413,8 @@ function EstudiosEspana() {
           <div className="w-full text-center mx-auto">
             {/* Main Headline with Cairo */}
             <h1
-              className={`text-2xl sm:text-3xl lg:text-4xl xl:text-[38px] font-black tracking-tight text-white leading-tight drop-shadow-sm ${
-                isRTL ? "font-cairo" : "font-roboto"
+              className={`text-2xl sm:text-3xl lg:text-4xl xl:text-[38px] font-black tracking-tight text-white leading-tight  ${
+                isRTL ? "font-cairo" : "font-heading"
               }`}
             >
               {isRTL
@@ -428,9 +428,9 @@ function EstudiosEspana() {
       {/* ─────────────────────────────────────────────────────────────
           3. Key Highlights / Bullets Bar (1 Line in Mobile View)
          ───────────────────────────────────────────────────────────── */}
-      <section className="bg-[#E6EFF6] text-[#032C48] py-3 sm:py-6 lg:py-7 border-t border-[#032C48]/10 relative z-20 shadow-2xs">
+      <section className="bg-[#E6EFF6] text-[#032C48] py-3 sm:py-6 lg:py-7 border-t border-slate-200/80 relative z-20 shadow-2xs">
         <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-4 gap-1 sm:gap-4 lg:gap-8 divide-x divide-[#032C48]/10 rtl:divide-x-reverse items-center">
+          <div className="grid grid-cols-4 gap-1 sm:gap-4 lg:gap-8 divide-x divide-slate-200/80 rtl:divide-x-reverse items-center">
             {keyStats.map((st, idx) => (
               <div
                 key={idx}
@@ -466,7 +466,7 @@ function EstudiosEspana() {
                       ? "ما هي إقامة وتأشيرة الطالب في إسبانيا؟"
                       : "What is the Spanish Student Residency?"}
                   </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
 
                 <div className="text-base sm:text-lg text-[#1E293B] leading-relaxed sm:leading-loose space-y-4">
@@ -489,10 +489,10 @@ function EstudiosEspana() {
                     return (
                       <div
                         key={idx}
-                        className={`p-3 sm:p-6 ${pillar.bg} rounded-[5px] border-0 shadow-2xs flex flex-col justify-between hover:shadow-md transition-all duration-300`}
+                        className={`p-3 sm:p-6 ${pillar.bg} rounded-2xl border-0 shadow-xs flex flex-col justify-between hover:shadow-md transition-all duration-300`}
                       >
                         <div>
-                          <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-[5px] bg-white text-[#F15F22] flex items-center justify-center mb-2 sm:mb-4 shadow-xs">
+                          <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-white text-[#F15F22] flex items-center justify-center mb-2 sm:mb-4 shadow-xs">
                             <Icon className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
                           </div>
                           <h3 className="text-xs sm:text-lg font-bold text-[#032C48] mb-1 sm:mb-2 leading-snug">
@@ -511,7 +511,7 @@ function EstudiosEspana() {
               {/* ─── SECTION: 2026 Legal Reform Alert ─── */}
               <div
                 id="alert"
-                className="bg-[#FFF8F0] border-l-4 rtl:border-l-0 rtl:border-r-4 border-[#F15F22] p-6 sm:p-7 rounded-[5px] shadow-xs"
+                className="bg-[#FFF8F0] border-l-4 rtl:border-l-0 rtl:border-r-4 border-[#F15F22] p-6 sm:p-7 rounded-2xl shadow-xs border border-orange-200/60"
               >
                 <div className="flex items-center gap-3 mb-2.5">
                   <AlertTriangle className="w-5 h-5 text-[#F15F22] shrink-0" />
@@ -536,7 +536,7 @@ function EstudiosEspana() {
                       ? "نظرة سريعة ومعايير أساسية — دراسة ٢٠٢٦"
                       : "Quick Facts & Core Criteria — 2026"}
                   </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
 
                 <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
@@ -545,9 +545,9 @@ function EstudiosEspana() {
                     return (
                       <div
                         key={idx}
-                        className="p-3 sm:p-6 bg-white rounded-[5px] border border-[#032C48]/10 shadow-xs flex flex-col sm:flex-row items-start gap-2 sm:gap-4 hover:border-[#032C48]/25 transition-colors"
+                        className="p-5 sm:p-6 bg-white rounded-2xl border border-slate-200/80 shadow-xs flex flex-col sm:flex-row items-start gap-2 sm:gap-4 hover:border-[#032C48]/25 transition-colors"
                       >
-                        <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-[5px] bg-[#EEF4F8] text-[#032C48] flex items-center justify-center shrink-0">
+                        <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-[#EEF4F8] text-[#032C48] flex items-center justify-center shrink-0">
                           <Icon className="w-3.5 h-3.5 sm:w-5 sm:h-5 text-[#F15F22]" />
                         </div>
                         <div className="min-w-0 flex-1 w-full">
@@ -572,7 +572,7 @@ function EstudiosEspana() {
                       ? "شروط الأهلية والقدرة المالية المعتمدة"
                       : "Eligibility & Financial Means"}
                   </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
 
                 <p className="text-base sm:text-lg text-[#1E293B] leading-relaxed">
@@ -623,7 +623,7 @@ function EstudiosEspana() {
                       : "2. Monthly & Annual Financial Means (IPREM Standard)"}
                   </h3>
 
-                  <div className="rounded-[5px] border border-[#032C48]/15 overflow-hidden shadow-xs">
+                  <div className="rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs">
                     <div className="grid grid-cols-3 bg-[#032C48] text-white p-3.5 text-xs sm:text-sm font-bold text-center">
                       <div>{isRTL ? "مقدم الطلب" : "Applicant Category"}</div>
                       <div>{isRTL ? "المتطلب الشهري" : "Monthly Requirement"}</div>
@@ -652,7 +652,7 @@ function EstudiosEspana() {
                     ].map((row, i) => (
                       <div
                         key={i}
-                        className={`grid grid-cols-3 p-4 text-center text-xs sm:text-sm border-t border-[#032C48]/10 items-center ${
+                        className={`grid grid-cols-3 p-4 text-center text-xs sm:text-sm border-t border-slate-100 items-center ${
                           i % 2 === 0 ? "bg-white" : "bg-[#F8FAFC]"
                         }`}
                       >
@@ -663,8 +663,8 @@ function EstudiosEspana() {
                     ))}
                   </div>
 
-                  <div className="p-3.5 sm:p-4 bg-[#EEF4F8] rounded-[5px] border border-[#032C48]/10 text-xs sm:text-sm text-[#032C48]/85 font-medium flex items-start gap-3">
-                    <span className="p-1.5 rounded bg-[#F15F22]/10 text-[#F15F22] shrink-0 mt-0.5 inline-flex items-center justify-center">
+                  <div className="p-4 sm:p-5 bg-[#EEF4F8] rounded-xl border border-slate-200/80 text-xs sm:text-sm text-[#032C48]/85 font-medium flex items-start gap-3">
+                    <span className="p-1.5 rounded-lg bg-[#F15F22]/10 text-[#F15F22] shrink-0 mt-0.5 inline-flex items-center justify-center">
                       <Lightbulb className="w-4 h-4" />
                     </span>
                     <p className="leading-relaxed">
@@ -684,12 +684,12 @@ function EstudiosEspana() {
                       ? "مسارات التقديم على إقامة الطالب في إسبانيا"
                       : "Two Application Pathways"}
                   </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   {/* Path A */}
-                  <div className="p-7 bg-[#EAEFF5] border-t-4 border-t-[#032C48] rounded-[5px] shadow-xs flex flex-col justify-between">
+                  <div className="p-7 bg-[#EAEFF5] border-t-4 border-t-[#032C48] rounded-2xl border border-slate-200/80 shadow-xs flex flex-col justify-between">
                     <div>
                       <span className="text-xs font-bold text-[#032C48] uppercase tracking-wider block mb-2 font-mono">
                         {isRTL ? "المسار الأول" : "Pathway A"}
@@ -703,13 +703,13 @@ function EstudiosEspana() {
                           : "Book an appointment at the Spanish consulate in your home country and obtain a student visa sticker granting legal entry and initial residence authorization."}
                       </p>
                     </div>
-                    <div className="text-xs font-semibold text-[#032C48]/60 border-t border-[#032C48]/10 pt-3">
+                    <div className="text-xs font-semibold text-[#032C48]/60 border-t border-slate-200/60 pt-3">
                       ✓ {isRTL ? "السفر بتأشيرة رسمية جاهزة قبل الإقلاع" : "Ideal for traveling with verified visa in hand"}
                     </div>
                   </div>
 
                   {/* Path B */}
-                  <div className="p-7 bg-[#EEF4F8] border-t-4 border-t-[#F15F22] rounded-[5px] shadow-xs flex flex-col justify-between">
+                  <div className="p-7 bg-[#EEF4F8] border-t-4 border-t-[#F15F22] rounded-2xl border border-slate-200/80 shadow-xs flex flex-col justify-between">
                     <div>
                       <span className="text-xs font-bold text-[#F15F22] uppercase tracking-wider block mb-2 font-mono">
                         {isRTL ? "المسار الثاني (الأكثر سرعة)" : "Pathway B (Direct in Spain)"}
@@ -723,7 +723,7 @@ function EstudiosEspana() {
                           : "Enter Spain under a Schengen tourist visa and submit your complete student residency file directly to immigration authorities within your first 60 days."}
                       </p>
                     </div>
-                    <div className="text-xs font-semibold text-[#F15F22] border-t border-[#032C48]/10 pt-3">
+                    <div className="text-xs font-semibold text-[#F15F22] border-t border-slate-200/60 pt-3">
                       ★ {isRTL ? "معالجة أسرع وتفادي مواعيد القنصليات المعقدة" : "Faster resolution without consulate waiting queues"}
                     </div>
                   </div>
@@ -738,7 +738,7 @@ function EstudiosEspana() {
                       ? "التحويل لإقامة عمل بعد التخرج (Modificación)"
                       : "Direct Post-Graduation Work Permit (Modificación)"}
                   </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
 
                 <p className="text-base sm:text-lg text-[#1E293B] leading-relaxed">
@@ -748,7 +748,7 @@ function EstudiosEspana() {
                 </p>
 
                 {/* Transition Feature Bento Card */}
-                <div className="p-8 sm:p-10 bg-gradient-to-br from-[#124570] via-[#165282] to-[#0F3C62] text-white rounded-[5px] shadow-xl relative overflow-hidden">
+                <div className="p-8 sm:p-10 bg-gradient-to-br from-[#124570] via-[#165282] to-[#0F3C62] text-white rounded-2xl shadow-xl relative overflow-hidden">
                   <div
                     className="absolute -bottom-12 -right-12 rtl:-left-12 rtl:right-auto w-48 h-48 opacity-10 pointer-events-none"
                     aria-hidden="true"
@@ -762,7 +762,7 @@ function EstudiosEspana() {
 
                   <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
                     <div className="md:col-span-8 space-y-3">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold bg-[#F15F22] text-white rounded-[5px]">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold bg-[#F15F22] text-white rounded-full">
                         {isRTL ? "ميزة التعديل القانوني الفوري" : "Instant Modification Benefit"}
                       </span>
                       <h3 className="text-2xl sm:text-3xl font-bold text-white leading-tight">
@@ -777,7 +777,7 @@ function EstudiosEspana() {
                       </p>
                     </div>
 
-                    <div className="md:col-span-4 flex flex-col items-center justify-center p-6 bg-white/10 rounded-[5px] border border-white/15 backdrop-blur-xs text-center">
+                    <div className="md:col-span-4 flex flex-col items-center justify-center p-6 bg-white/10 rounded-2xl border border-white/15 backdrop-blur-xs text-center">
                       <div className="text-3xl sm:text-4xl font-black text-white font-mono">
                         {isRTL ? "تحويل مباشر" : "Direct"}
                       </div>
@@ -796,7 +796,7 @@ function EstudiosEspana() {
                     <h2 className={`text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight ${isRTL ? "font-cairo" : "font-heading"}`}>
                       {isRTL ? "أدلة وإرشادات شاملة للدراسة والعمل في إسبانيا" : "Comprehensive Study & Work Guides in Spain"}
                     </h2>
-                    <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
+                    <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                   </div>
                   <Link
                     to={`/${currentLang}/articles`}
@@ -863,11 +863,11 @@ function EstudiosEspana() {
                     <Link
                       key={idx}
                       to={`/${currentLang}/article/${guide.slug}/`}
-                      className="group flex flex-col justify-between p-5 bg-white rounded-[5px] border border-[#032C48]/10 hover:border-[#F15F22] hover:shadow-md transition-all duration-200"
+                      className="group flex flex-col justify-between p-5 sm:p-6 bg-white rounded-2xl border border-slate-200/80 hover:border-[#F15F22] shadow-xs hover:shadow-md transition-all duration-200"
                     >
                       <div className="space-y-2.5">
                         <div className="flex items-center justify-between">
-                          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-[3px] bg-[#EEF4F8] text-[#032C48] group-hover:bg-[#F15F22] group-hover:text-white transition-colors">
+                          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-[#EEF4F8] text-[#032C48] group-hover:bg-[#F15F22] group-hover:text-white transition-colors">
                             {guide.tag}
                           </span>
                           <span className="text-xs text-[#032C48]/40 group-hover:text-[#F15F22] transition-colors">
@@ -881,7 +881,7 @@ function EstudiosEspana() {
                           {guide.desc}
                         </p>
                       </div>
-                      <div className="mt-4 pt-3 border-t border-[#032C48]/10 flex items-center justify-between text-[11px] font-bold text-[#F15F22]">
+                      <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold text-[#F15F22]">
                         <span>{isRTL ? "اقرأ الدليل الكامل" : "Read Full Guide"}</span>
                         <span>←</span>
                       </div>
@@ -898,7 +898,7 @@ function EstudiosEspana() {
                       ? "الأسئلة الشائعة حول إقامة وتأشيرة الطالب"
                       : "Frequently Asked Questions"}
                   </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
 
                 <div className="space-y-3">
@@ -907,7 +907,7 @@ function EstudiosEspana() {
                     return (
                       <div
                         key={idx}
-                        className="bg-white rounded-[5px] border border-[#032C48]/10 overflow-hidden shadow-2xs transition-colors"
+                        className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs transition-colors"
                       >
                         <button
                           type="button"
@@ -925,7 +925,7 @@ function EstudiosEspana() {
                           />
                         </button>
                         {isOpen && (
-                          <div className="px-6 pb-6 pt-1 text-sm sm:text-base text-[#032C48]/80 leading-relaxed border-t border-[#032C48]/5">
+                          <div className="px-6 pb-6 pt-1 text-sm sm:text-base text-[#032C48]/80 leading-relaxed border-t border-slate-100">
                             {faq.a}
                           </div>
                         )}

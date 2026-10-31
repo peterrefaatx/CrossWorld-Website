@@ -43,25 +43,34 @@ export default function TrustpilotWidget({
   }, [templateId, businessUnitId, token, locale]);
 
   return (
-    <div
-      ref={widgetRef}
-      className={`trustpilot-widget ${className}`}
-      data-locale={locale}
-      data-template-id={templateId}
-      data-businessunit-id={businessUnitId}
-      data-token={token}
-      data-style-height={height}
-      data-style-width={width}
-      data-theme="light"
-      style={style}
-    >
-      <a
-        href="https://www.trustpilot.com/review/crossworldspain.com"
-        target="_blank"
-        rel="noopener noreferrer"
+    <>
+      <style>{`
+        .trustpilot-widget,
+        .trustpilot-widget iframe {
+          background-color: transparent !important;
+          color-scheme: light !important;
+        }
+      `}</style>
+      <div
+        ref={widgetRef}
+        className={`trustpilot-widget ${className}`}
+        data-locale={locale}
+        data-template-id={templateId}
+        data-businessunit-id={businessUnitId}
+        data-token={token}
+        data-style-height={height}
+        data-style-width={width}
+        data-theme="light"
+        style={{ backgroundColor: "transparent", minHeight: height, ...style }}
       >
-        Trustpilot
-      </a>
-    </div>
+        <a
+          href="https://www.trustpilot.com/review/crossworldspain.com"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Trustpilot
+        </a>
+      </div>
+    </>
   );
 }

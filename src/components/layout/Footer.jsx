@@ -115,25 +115,12 @@ function Footer() {
             isRTL ? "font-baloo" : "font-roboto"
           }`}
         >
-          {/* Subtle Ambient Brand Glow */}
-          <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-            <div
-              className="absolute -top-24 right-1/4 w-[500px] h-[350px] rounded-full blur-3xl opacity-20"
-              style={{
-                background: "radial-gradient(circle, rgba(241, 95, 34, 0.25) 0%, transparent 70%)",
-              }}
-            />
-            <div
-              className="absolute bottom-0 left-10 w-[450px] h-[350px] rounded-full blur-3xl opacity-20"
-              style={{
-                background: "radial-gradient(circle, rgba(179, 222, 226, 0.2) 0%, transparent 70%)",
-              }}
-            />
-          </div>
+          {/* Architectural Background Scrim (no AI radial glows) */}
+          <div className="absolute inset-0 bg-gradient-to-r from-black/25 via-transparent to-black/15 pointer-events-none" aria-hidden="true" />
 
           {/* Logo Stencil Watermark */}
           <div
-            className="absolute -bottom-14 -right-14 rtl:-left-14 rtl:right-auto sm:top-1/2 sm:-translate-y-1/2 sm:-right-10 sm:rtl:-left-10 sm:rtl:right-auto w-64 h-64 sm:w-80 sm:h-80 lg:w-[420px] lg:h-[420px] pointer-events-none select-none z-0 opacity-15"
+            className="absolute -bottom-14 -right-14 rtl:-left-14 rtl:right-auto sm:top-1/2 sm:-translate-y-1/2 sm:-right-10 sm:rtl:-left-10 sm:rtl:right-auto w-64 h-64 sm:w-80 sm:h-80 lg:w-[420px] lg:h-[420px] pointer-events-none select-none z-0 opacity-10"
             aria-hidden="true"
           >
             <img
@@ -161,7 +148,7 @@ function Footer() {
               <div className="flex-shrink-0">
                 <Link
                   to={`/${currentLang}/contact`}
-                  className="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-[7px] bg-white text-[#032C48] hover:bg-[#F15F22] hover:text-white font-bold text-sm sm:text-base shadow-xl transition-all duration-200 hover:scale-105 active:scale-95 group focus:outline-none"
+                  className="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-white text-[#032C48] hover:bg-[#F15F22] hover:text-white font-semibold text-sm sm:text-base shadow-md transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 group focus:outline-none px-9 py-4"
                 >
                   <span>{isRTL ? "إستشارة مجانية" : "Free Consultation"}</span>
                   <ArrowHeadIcon className="w-4 h-4 text-[#F15F22] group-hover:text-white transition-colors" />
@@ -180,21 +167,8 @@ function Footer() {
           isRTL ? "font-baloo" : "font-roboto"
         }`}
       >
-      {/* Subtle Ambient Brand Glow */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-        <div
-          className="absolute -top-32 right-1/4 w-[600px] h-[400px] rounded-full blur-3xl opacity-30"
-          style={{
-            background: "radial-gradient(circle, rgba(241, 95, 34, 0.1) 0%, rgba(241, 95, 34, 0) 70%)",
-          }}
-        />
-        <div
-          className="absolute -bottom-40 left-10 w-[500px] h-[500px] rounded-full blur-3xl opacity-40"
-          style={{
-            background: "radial-gradient(circle, rgba(3, 44, 72, 0.08) 0%, rgba(3, 44, 72, 0) 70%)",
-          }}
-        />
-      </div>
+      {/* Clean Architectural Light Surface */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#032C48]/[0.02] to-transparent pointer-events-none" aria-hidden="true" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-12 sm:pt-16 pb-12 sm:pb-16">
         <div className="flex flex-col lg:flex-row items-start justify-between gap-10 lg:gap-12 xl:gap-16">

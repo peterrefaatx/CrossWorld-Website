@@ -199,7 +199,7 @@ function CookieConsent() {
                 )}
               </p>
 
-              <div className="mb-5 text-xs text-slate-400">
+              <div className="mb-5 text-xs text-slate-200">
                 <span>{isRTL ? "لمزيد من التفاصيل، يُرجى الاطلاع على " : "For more details, please review our "}</span>
                 <Link
                   to={`/${currentLang}/privacy-policy#section-9`}

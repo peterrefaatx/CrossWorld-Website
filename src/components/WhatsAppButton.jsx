@@ -1,719 +1,238 @@
-import { FloatingWhatsApp } from "@carlos8a/react-whatsapp-floating-button";
-import { useEffect } from "react";
-import { useTranslation } from 'react-i18next';
-import { useLocation } from 'react-router-dom';
+import { useState, useEffect, useRef } from "react";
+import { useTranslation } from "react-i18next";
+import { useLocation } from "react-router-dom";
+import { X } from "lucide-react";
+
+function WhatsAppIcon({ className = "w-6 h-6", ...props }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+      {...props}
+    >
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.11 7.44C8.94 7.44 8.67 7.51 8.44 7.76C8.21 8.01 7.56 8.63 7.56 9.88C7.56 11.13 8.47 12.35 8.6 12.52C8.73 12.69 10.4 15.27 12.96 16.37C15.1 17.29 15.53 17.11 16 17.06C16.47 17.01 17.52 16.44 17.74 15.82C17.96 15.2 17.96 14.67 17.89 14.56C17.82 14.45 17.65 14.38 17.39 14.25C17.13 14.12 15.84 13.49 15.6 13.4C15.36 13.31 15.19 13.27 15.02 13.52C14.85 13.77 14.36 14.38 14.21 14.56C14.06 14.74 13.91 14.76 13.65 14.63C13.39 14.5 12.56 14.23 11.58 13.35C10.82 12.67 10.3 11.83 10.15 11.58C10 11.33 10.13 11.19 10.26 11.06C10.38 10.94 10.53 10.74 10.66 10.59C10.79 10.44 10.83 10.33 10.92 10.16C11.01 10 10.97 9.85 10.9 9.72C10.83 9.59 10.26 8.21 10.02 7.64C9.79 7.08 9.56 7.16 9.39 7.15C9.23 7.15 9.04 7.44 9.11 7.44Z" />
+    </svg>
+  );
+}
 
 export default function WhatsAppButton() {
-  const { t, i18n } = useTranslation();
+  const { i18n } = useTranslation();
   const location = useLocation();
+  const [isOpen, setIsOpen] = useState(false);
+  const [isSpinning, setIsSpinning] = useState(false);
+  const chatboxRef = useRef(null);
 
   // Detect language directly from URL path or i18n
-  const currentLang = location.pathname.startsWith('/en')
-    ? 'en'
-    : location.pathname.startsWith('/ar')
-    ? 'ar'
-    : (i18n.language && i18n.language.startsWith('en'))
-    ? 'en'
-    : 'ar';
-  const isRTL = currentLang === 'ar';
+  const currentLang = location.pathname.startsWith("/en")
+    ? "en"
+    : location.pathname.startsWith("/ar")
+    ? "ar"
+    : i18n.language && i18n.language.startsWith("en")
+    ? "en"
+    : "ar";
+  const isRTL = currentLang === "ar";
 
-  // Ensure document direction matches language
+  const phone = "34624783598";
+  const clientMessage = isRTL
+    ? "مرحباً! وجدت معلومات التواصل الخاصة بكم على موقعكم. أود التحدث معكم بخصوص خيارات الإقامة في إسبانيا."
+    : "Hello! I found your contact information on your website. I would like to talk to you about residence options in Spain.";
+
+  const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(clientMessage)}`;
+
+  // Handle open/close toggle with spin animation
+  const toggleOpen = () => {
+    setIsSpinning(true);
+    setTimeout(() => setIsSpinning(false), 550);
+    setIsOpen((prev) => !prev);
+  };
+
+  // Close on Escape or click outside
   useEffect(() => {
-    const expectedDir = isRTL ? 'rtl' : 'ltr';
-    if (document.documentElement.dir !== expectedDir) {
-      document.documentElement.dir = expectedDir;
-      document.documentElement.lang = currentLang;
-    }
-  }, [isRTL, currentLang]);
-
-  // Click handler on WhatsApp button: spin animation and toggle open/close
-  useEffect(() => {
-    const btn = document.querySelector(".floating-whatsapp-button, div[class*='_whatsappButton_']");
-    if (!btn) return;
-
-    const handleBtnClick = () => {
-      // 1. Spin animation without layout thrashing / forced reflow
-      btn.classList.remove("whatsapp-spin-anim");
-      requestAnimationFrame(() => {
-        btn.classList.add("whatsapp-spin-anim");
-        setTimeout(() => {
-          btn.classList.remove("whatsapp-spin-anim");
-        }, 580);
-      });
-
-      // 2. Toggle open/close: if already open, click close button
-      const chatbox = document.querySelector("div[class*='_whatsappChatBox_']");
-      if (chatbox) {
-        const isAlreadyOpen = chatbox.className.includes("_open_") || 
-                              chatbox.className.includes("open") ||
-                              (chatbox.style.height && chatbox.style.height !== "0px" && chatbox.style.height !== "0");
-        if (isAlreadyOpen) {
-          const closeBtn = chatbox.querySelector("button[class*='_close_'], button[type='button']");
-          if (closeBtn) {
-            closeBtn.click();
-          }
-        }
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape" && isOpen) {
+        setIsOpen(false);
+      }
+    };
+    const handleClickOutside = (e) => {
+      if (
+        isOpen &&
+        chatboxRef.current &&
+        !chatboxRef.current.contains(e.target) &&
+        !e.target.closest(".whatsapp-main-trigger")
+      ) {
+        setIsOpen(false);
       }
     };
 
-    btn.addEventListener("click", handleBtnClick);
+    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("mousedown", handleClickOutside);
     return () => {
-      btn.removeEventListener("click", handleBtnClick);
+      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("mousedown", handleClickOutside);
     };
-  }, []);
-
-  // Click handler on tooltip to also open/toggle WhatsApp chat
-  useEffect(() => {
-    const handleTooltipClick = (e) => {
-      const tooltip = e.target.closest("div[class*='_tooltip_']");
-      if (tooltip) {
-        const btn = document.querySelector(".floating-whatsapp-button, div[class*='_whatsappButton_']");
-        if (btn) {
-          btn.click();
-        }
-      }
-    };
-
-    document.addEventListener("click", handleTooltipClick);
-    return () => {
-      document.removeEventListener("click", handleTooltipClick);
-    };
-  }, []);
-
-  // Ensure closed WhatsApp chatbox has no focusable descendants (fixes PageSpeed [aria-hidden="true"] audit)
-  useEffect(() => {
-    const updateInertAndFocus = () => {
-      const chatbox = document.querySelector("div[class*='_whatsappChatBox_'], .floating-whatsapp-chatbox");
-      if (!chatbox) return;
-      const isClosed =
-        chatbox.getAttribute("aria-hidden") === "true" ||
-        chatbox.className.includes("_close_") ||
-        chatbox.style.height === "0px" ||
-        chatbox.style.height === "0";
-
-      if (isClosed) {
-        chatbox.setAttribute("inert", "");
-        chatbox.querySelectorAll("button, input, textarea, a").forEach((el) => {
-          el.setAttribute("tabindex", "-1");
-        });
-      } else {
-        chatbox.removeAttribute("inert");
-        chatbox.querySelectorAll("button, input, textarea, a").forEach((el) => {
-          el.removeAttribute("tabindex");
-        });
-      }
-    };
-
-    updateInertAndFocus();
-
-    const observer = new MutationObserver(updateInertAndFocus);
-    const target = document.querySelector("div[class*='_floatingWhatsapp_'], .floating-whatsapp, body");
-    if (target) {
-      observer.observe(target, { attributes: true, subtree: true, attributeFilter: ["class", "style", "aria-hidden"] });
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
-  // Custom CSS rules to ensure brand font, same #25D366 green, circular button, rounded start chat button, and proper RTL alignment
-  useEffect(() => {
-    let style = document.getElementById("crossworld-whatsapp-custom-style");
-    if (!style) {
-      style = document.createElement('style');
-      style.id = "crossworld-whatsapp-custom-style";
-      document.head.appendChild(style);
-    }
-
-    style.textContent = `
-      /* Closed chatbox must not be focusable or visible to assistive tech */
-      div[class*="_whatsappChatBox_"][aria-hidden="true"],
-      div[class*="_whatsappChatBox_"][class*="_close_"],
-      .floating-whatsapp-chatbox[aria-hidden="true"] {
-        visibility: hidden !important;
-        pointer-events: none !important;
-      }
-      div[class*="_whatsappChatBox_"][class*="_open_"],
-      .floating-whatsapp-chatbox[class*="_open_"] {
-        visibility: visible !important;
-        pointer-events: auto !important;
-      }
-      /* Spin Animation on Click */
-      @keyframes whatsapp-btn-spin {
-        0% { transform: rotate(0deg) scale(1); }
-        35% { transform: rotate(180deg) scale(0.86); }
-        75% { transform: rotate(375deg) scale(1.08); }
-        100% { transform: rotate(360deg) scale(1); }
-      }
-
-      .whatsapp-spin-anim {
-        animation: whatsapp-btn-spin 0.55s cubic-bezier(0.25, 1, 0.5, 1) !important;
-      }
-
-      /* Brand Typography */
-      html[dir="rtl"] .floating-whatsapp,
-      html[dir="rtl"] .floating-whatsapp *,
-      html[dir="rtl"] div[class*="_floatingWhatsapp_"],
-      html[dir="rtl"] div[class*="_floatingWhatsapp_"] *,
-      html[dir="rtl"] div[class*="_whatsappChatBox_"] * {
-        font-family: 'Baloo Bhaijaan 2', 'Cairo', 'Mada', sans-serif !important;
-      }
-
-      html[dir="ltr"] .floating-whatsapp,
-      html[dir="ltr"] .floating-whatsapp *,
-      html[dir="ltr"] div[class*="_floatingWhatsapp_"],
-      html[dir="ltr"] div[class*="_floatingWhatsapp_"] *,
-      html[dir="ltr"] div[class*="_whatsappChatBox_"] * {
-        font-family: 'Roboto', 'Outfit', 'Inter', sans-serif !important;
-      }
-
-      div[class*="_statusTitle_"] {
-        font-weight: 700 !important;
-        font-size: 16px !important;
-        letter-spacing: -0.01em !important;
-      }
-
-      /* When Cookie Consent is active, keep WhatsApp button underneath / hidden until user decides */
-      body.cookie-consent-active .floating-whatsapp-button,
-      body.cookie-consent-active div[class*="_whatsappButton_"],
-      body.cookie-consent-active div[class*="_floatingWhatsapp_"] {
-        z-index: 10 !important;
-        opacity: 0 !important;
-        pointer-events: none !important;
-        transform: scale(0.8) !important;
-        transition: opacity 0.3s ease, transform 0.3s ease !important;
-      }
-
-      /* Rounded Circle Floating Button (#25D366) */
-      .floating-whatsapp-button,
-      div[class*="_whatsappButton_"] {
-        border-radius: 50% !important;
-        bottom: 14px !important;
-        background-color: #25D366 !important;
-        box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4) !important;
-        transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease !important;
-        width: 60px !important;
-        height: 60px !important;
-        z-index: 9990 !important;
-      }
-
-      html[dir="rtl"] div[class*="_whatsappButton_"],
-      .crossworld-whatsapp-rtl div[class*="_whatsappButton_"] {
-        right: 14px !important;
-        left: auto !important;
-      }
-
-      html[dir="ltr"] div[class*="_whatsappButton_"],
-      .crossworld-whatsapp-ltr div[class*="_whatsappButton_"] {
-        left: 14px !important;
-        right: auto !important;
-      }
-
-      .floating-whatsapp-button:hover,
-      div[class*="_whatsappButton_"]:hover {
-        transform: scale(1.06);
-        background-color: #1EBE5D !important;
-        box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5) !important;
-      }
-
-      .floating-whatsapp-button:after,
-      div[class*="_whatsappButton_"]:after {
-        border-radius: 50% !important;
-      }
-
-      /* Chat Header: Official WhatsApp Dark Green #075E54, Sharp Corners */
-      .floating-whatsapp-chatbox header,
-      .floating-whatsapp-chatbox-header,
-      header[class*="_chatHeader_"],
-      div[class*="_chatHeader_"] {
-        background-color: #075E54 !important;
-        border-radius: 7px 7px 0 0 !important;
-        border-top-left-radius: 7px !important;
-        border-top-right-radius: 7px !important;
-        padding: 14px 16px !important;
-        min-height: 72px !important;
-        box-sizing: border-box !important;
-      }
-
-      /* RTL Header Layout */
-      html[dir="rtl"] div[class*="_chatHeader_"] {
-        direction: rtl !important;
-        text-align: right !important;
-        display: flex !important;
-        flex-direction: row !important;
-        align-items: center !important;
-        justify-content: space-between !important;
-        gap: 10px !important;
-      }
-
-      html[dir="rtl"] div[class*="_status_"] {
-        direction: rtl !important;
-        text-align: right !important;
-        align-items: flex-start !important;
-        flex: 1 !important;
-        margin: 0 !important;
-        padding: 0 !important;
-      }
-
-      html[dir="rtl"] div[class*="_statusTitle_"] {
-        text-align: right !important;
-        width: 100% !important;
-        color: #ffffff !important;
-      }
-
-      html[dir="rtl"] div[class*="_statusSubtitle_"] {
-        text-align: right !important;
-        width: 100% !important;
-        color: rgba(255, 255, 255, 0.9) !important;
-      }
-
-      html[dir="rtl"] button[class*="_close_"] {
-        margin-right: auto !important;
-        margin-left: 0 !important;
-        padding: 6px !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-      }
-
-      html[dir="rtl"] button[class*="_close_"] svg {
-        fill: #ffffff !important;
-      }
-
-      /* LTR Header Layout */
-      html[dir="ltr"] div[class*="_chatHeader_"] {
-        direction: ltr !important;
-        text-align: left !important;
-        display: flex !important;
-        flex-direction: row !important;
-        align-items: center !important;
-        justify-content: space-between !important;
-        gap: 10px !important;
-      }
-
-      html[dir="ltr"] div[class*="_status_"] {
-        direction: ltr !important;
-        text-align: left !important;
-        align-items: flex-start !important;
-        flex: 1 !important;
-        margin: 0 !important;
-        padding: 0 !important;
-      }
-
-      html[dir="ltr"] div[class*="_statusTitle_"] {
-        text-align: left !important;
-        width: 100% !important;
-        color: #ffffff !important;
-      }
-
-      html[dir="ltr"] div[class*="_statusSubtitle_"] {
-        text-align: left !important;
-        width: 100% !important;
-        color: rgba(255, 255, 255, 0.9) !important;
-      }
-
-      html[dir="ltr"] button[class*="_close_"] {
-        margin-left: auto !important;
-        margin-right: 0 !important;
-        padding: 6px !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-      }
-
-      html[dir="ltr"] button[class*="_close_"] svg {
-        fill: #ffffff !important;
-      }
-
-      /* ChatBox Positioning & Frame (7px rounded corners, slightly increased width 360px) */
-      div[class*="_whatsappChatBox_"],
-      .floating-whatsapp-chatbox {
-        border-radius: 7px !important;
-        width: 360px !important;
-        bottom: 82px !important;
-        box-shadow: 0 10px 32px rgba(0, 0, 0, 0.22) !important;
-        overflow: hidden !important;
-      }
-
-      html[dir="rtl"] div[class*="_whatsappChatBox_"],
-      .crossworld-whatsapp-rtl div[class*="_whatsappChatBox_"] {
-        direction: rtl !important;
-        right: 14px !important;
-        left: auto !important;
-      }
-
-      html[dir="ltr"] div[class*="_whatsappChatBox_"],
-      .crossworld-whatsapp-ltr div[class*="_whatsappChatBox_"] {
-        direction: ltr !important;
-        left: 14px !important;
-        right: auto !important;
-      }
-
-      @media (max-width: 575px) {
-        html[dir="rtl"] div[class*="_whatsappChatBox_"],
-        .crossworld-whatsapp-rtl div[class*="_whatsappChatBox_"] {
-          right: 14px !important;
-          left: auto !important;
-          width: 360px !important;
-          max-width: calc(100% - 28px) !important;
-          margin: 0 !important;
-          border-radius: 7px !important;
-        }
-        html[dir="ltr"] div[class*="_whatsappChatBox_"],
-        .crossworld-whatsapp-ltr div[class*="_whatsappChatBox_"] {
-          left: 14px !important;
-          right: auto !important;
-          width: 360px !important;
-          max-width: calc(100% - 28px) !important;
-          margin: 0 !important;
-          border-radius: 7px !important;
-        }
-      }
-
-      /* CHAT BODY & MESSAGE BUBBLE - RTL (ARABIC) */
-      html[dir="rtl"] div[class*="_chatBody_"] {
-        direction: rtl !important;
-        text-align: right !important;
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: flex-start !important; /* In RTL, aligns to right edge */
-        padding: 18px !important;
-      }
-
-      html[dir="rtl"] div[class*="_message_"] {
-        direction: rtl !important;
-        text-align: right !important;
-        align-self: flex-start !important;
-        margin-right: 10px !important;
-        margin-left: auto !important;
-        border-radius: 8px 0 8px 8px !important; /* Sharp top-right corner where tail is */
-        position: relative !important;
-        max-width: calc(100% - 50px) !important;
-        background-color: #DCF8C6 !important;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15) !important;
-      }
-
-      html[dir="rtl"] div[class*="_message_"] span[class*="_triangle_"] {
-        position: absolute !important;
-        top: 0 !important;
-        right: -10px !important;
-        left: auto !important;
-        width: 0 !important;
-        height: 0 !important;
-        border-style: solid !important;
-        border-width: 0 0 20px 20px !important;
-        border-color: transparent transparent transparent #DCF8C6 !important;
-      }
-
-      html[dir="rtl"] span[class*="_accountName_"] {
-        display: block !important;
-        text-align: right !important;
-        direction: rtl !important;
-        font-weight: 700 !important;
-      }
-
-      html[dir="rtl"] p[class*="_messageBody_"] {
-        text-align: right !important;
-        direction: rtl !important;
-        font-size: 14px !important;
-        line-height: 1.6 !important;
-        margin-top: 4px !important;
-        color: #111827 !important;
-        white-space: pre-line !important;
-      }
-
-      html[dir="rtl"] span[class*="_messageTime_"] {
-        display: flex !important;
-        justify-content: flex-start !important;
-        direction: ltr !important;
-        margin-top: 6px !important;
-        font-size: 11px !important;
-        color: #6b7280 !important;
-      }
-
-      /* CHAT BODY & MESSAGE BUBBLE - LTR (ENGLISH) */
-      html[dir="ltr"] div[class*="_chatBody_"] {
-        direction: ltr !important;
-        text-align: left !important;
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: flex-start !important;
-        padding: 18px !important;
-      }
-
-      html[dir="ltr"] div[class*="_message_"] {
-        direction: ltr !important;
-        text-align: left !important;
-        align-self: flex-start !important;
-        margin-left: 10px !important;
-        margin-right: auto !important;
-        border-radius: 0 8px 8px 8px !important;
-        position: relative !important;
-        max-width: calc(100% - 50px) !important;
-        background-color: #DCF8C6 !important;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15) !important;
-      }
-
-      html[dir="ltr"] div[class*="_message_"] span[class*="_triangle_"] {
-        position: absolute !important;
-        top: 0 !important;
-        left: -10px !important;
-        right: auto !important;
-        width: 0 !important;
-        height: 0 !important;
-        border-style: solid !important;
-        border-width: 0 20px 20px 0 !important;
-        border-color: transparent #DCF8C6 transparent transparent !important;
-      }
-
-      html[dir="ltr"] span[class*="_accountName_"] {
-        display: block !important;
-        text-align: left !important;
-        direction: ltr !important;
-        font-weight: 700 !important;
-      }
-
-      html[dir="ltr"] p[class*="_messageBody_"] {
-        text-align: left !important;
-        direction: ltr !important;
-        font-size: 14px !important;
-        line-height: 1.6 !important;
-        margin-top: 4px !important;
-        color: #111827 !important;
-        white-space: pre-line !important;
-      }
-
-      html[dir="ltr"] span[class*="_messageTime_"] {
-        display: flex !important;
-        justify-content: flex-end !important;
-        direction: ltr !important;
-        margin-top: 6px !important;
-        font-size: 11px !important;
-        color: #6b7280 !important;
-      }
-
-      /* START CHAT BUTTON: ROUNDED CORNERS (#075E54) */
-      button[class*="startChatButton"],
-      button[class*="_startChatButton_"],
-      .floating-whatsapp-chatbox button[type="submit"],
-      div[class*="_whatsappChatBox_"] button[type="submit"],
-      div[class*="_chatFooterForm_"] button {
-        border-radius: 7px !important;
-        background-color: #075E54 !important;
-        color: #ffffff !important;
-        padding: 10px 24px !important;
-        font-weight: 600 !important;
-        font-size: 14px !important;
-        box-shadow: 0 2px 8px rgba(7, 94, 84, 0.35) !important;
-        transition: all 0.2s ease-in-out !important;
-        display: inline-flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        gap: 8px !important;
-      }
-
-      button[class*="startChatButton"]:hover,
-      button[class*="_startChatButton_"]:hover,
-      div[class*="_chatFooterForm_"] button:hover {
-        background-color: #054c44 !important;
-        transform: translateY(-1px) !important;
-        box-shadow: 0 4px 12px rgba(7, 94, 84, 0.5) !important;
-      }
-
-      html[dir="rtl"] svg[class*="_whatsappIconWrapper_"] {
-        margin-left: 6px !important;
-        margin-right: 0 !important;
-      }
-
-      html[dir="ltr"] svg[class*="_whatsappIconWrapper_"] {
-        margin-right: 6px !important;
-        margin-left: 0 !important;
-      }
-
-      /* Logo Stencil Avatar */
-      .floating-whatsapp-avatar,
-      div[class*="_avatar_"] {
-        width: 44px !important;
-        height: 44px !important;
-        min-width: 44px !important;
-        min-height: 44px !important;
-        max-width: 44px !important;
-        max-height: 44px !important;
-        background: transparent !important;
-        background-color: transparent !important;
-        border-radius: 0 !important;
-        padding: 0 !important;
-        box-shadow: none !important;
-        border: none !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        position: relative !important;
-        overflow: visible !important;
-      }
-
-      .floating-whatsapp-avatar img,
-      div[class*="_avatar_"] img {
-        width: 100% !important;
-        height: 100% !important;
-        max-width: 44px !important;
-        max-height: 44px !important;
-        background: transparent !important;
-        background-color: transparent !important;
-        border-radius: 0 !important;
-        padding: 0 !important;
-        box-shadow: none !important;
-        border: none !important;
-        object-fit: contain !important;
-      }
-
-      /* Status indicator dot */
-      div[class*="_avatar_"]:after {
-        bottom: 0px !important;
-        right: 0px !important;
-        width: 10px !important;
-        height: 10px !important;
-        background-color: #25D366 !important;
-        border: 2px solid #075E54 !important;
-        border-radius: 50% !important;
-        z-index: 5 !important;
-      }
-
-      /* Tooltip with Light Grey Background */
-      div[class*="_tooltip_"] {
-        background-color: #f3f4f6 !important;
-        background: #f3f4f6 !important;
-        color: #1f2937 !important;
-        border: 1px solid #e5e7eb !important;
-        border-radius: 20px !important;
-        padding: 8px 16px !important;
-        font-size: 13px !important;
-        font-weight: 600 !important;
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1) !important;
-        z-index: 9998 !important;
-        cursor: pointer !important;
-        white-space: nowrap !important;
-        line-height: 1.4 !important;
-        display: flex !important;
-        align-items: center !important;
-        transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
-        user-select: none !important;
-      }
-
-      div[class*="_tooltip_"]:hover {
-        background-color: #e5e7eb !important;
-        background: #e5e7eb !important;
-        transform: translateY(-2px) !important;
-        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15) !important;
-      }
-
-      div[class*="_tooltip_"] span {
-        color: #1f2937 !important;
-        font-weight: 600 !important;
-        font-size: 13px !important;
-      }
-
-      /* RTL Tooltip Positioning & Arrow */
-      html[dir="rtl"] div[class*="_tooltip_"],
-      .crossworld-whatsapp-rtl div[class*="_tooltip_"] {
-        right: 84px !important;
-        left: auto !important;
-        bottom: 24px !important;
-        direction: rtl !important;
-      }
-
-      html[dir="rtl"] div[class*="_tooltipArrow_"],
-      .crossworld-whatsapp-rtl div[class*="_tooltipArrow_"] {
-        left: 100% !important;
-        right: auto !important;
-        top: 50% !important;
-        margin-top: -6px !important;
-        border-width: 6px !important;
-        border-style: solid !important;
-        border-color: transparent transparent transparent #f3f4f6 !important;
-      }
-
-      html[dir="rtl"] div[class*="_tooltip_"]:hover div[class*="_tooltipArrow_"],
-      .crossworld-whatsapp-rtl div[class*="_tooltip_"]:hover div[class*="_tooltipArrow_"] {
-        border-color: transparent transparent transparent #e5e7eb !important;
-      }
-
-      /* LTR Tooltip Positioning & Arrow */
-      html[dir="ltr"] div[class*="_tooltip_"],
-      .crossworld-whatsapp-ltr div[class*="_tooltip_"] {
-        left: 84px !important;
-        right: auto !important;
-        bottom: 24px !important;
-        direction: ltr !important;
-      }
-
-      html[dir="ltr"] div[class*="_tooltipArrow_"],
-      .crossworld-whatsapp-ltr div[class*="_tooltipArrow_"] {
-        right: 100% !important;
-        left: auto !important;
-        top: 50% !important;
-        margin-top: -6px !important;
-        border-width: 6px !important;
-        border-style: solid !important;
-        border-color: transparent #f3f4f6 transparent transparent !important;
-      }
-
-      html[dir="ltr"] div[class*="_tooltip_"]:hover div[class*="_tooltipArrow_"],
-      .crossworld-whatsapp-ltr div[class*="_tooltip_"]:hover div[class*="_tooltipArrow_"] {
-        border-color: transparent #e5e7eb transparent transparent !important;
-      }
-
-      @media (max-width: 480px) {
-        div[class*="_tooltip_"] {
-          font-size: 12px !important;
-          padding: 6px 12px !important;
-        }
-      }
-    `;
-
-    return () => {
-      // Keep style active across updates
-    };
-  }, []);
+  }, [isOpen]);
+
+  const currentTime = new Date().toLocaleTimeString([], {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 
   return (
     <div
       dir={isRTL ? "rtl" : "ltr"}
-      className={isRTL ? "crossworld-whatsapp-rtl" : "crossworld-whatsapp-ltr"}
+      className="whatsapp-floating-container fixed z-[9990] select-none"
+      style={{
+        bottom: "14px",
+        ...(isRTL ? { right: "14px" } : { left: "14px" }),
+      }}
     >
-      <FloatingWhatsApp
-        key={isRTL ? "whatsapp-ar" : "whatsapp-en"}
-        phoneNumber="34624783598"
-        accountName="CrossWorld"
-        avatar="/images/logostencil.svg"
-        statusMessage={isRTL ? "نرد عادة خلال دقائق" : "Usually replies within minutes"}
-        tooltipText={isRTL ? "تحتاج مساعدة؟ تحدث معنا" : "Need help? Chat with us."}
-        initialMessageByServer={isRTL 
-          ? "مرحباً بك!\nاجعل حلم الإقامة في إسبانيا واقعاً سلساً.. ما نوع الإقامة التي تهمك؟"
-          : "Welcome to CrossWorld!\nMake living in Spain a seamless reality.. What type of residency are you interested in?"
+      {/* 1. Tooltip (Visible when closed) */}
+      {!isOpen && (
+        <div
+          onClick={toggleOpen}
+          className={`absolute bottom-2.5 flex items-center gap-1.5 py-2 px-3.5 bg-[#f3f4f6] hover:bg-[#e5e7eb] text-[#1f2937] text-xs font-semibold rounded-full border-0 shadow-md cursor-pointer whitespace-nowrap transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 select-none ${
+            isRTL ? "right-[72px]" : "left-[72px]"
+          }`}
+        >
+          <span>{isRTL ? "تحتاج مساعدة؟ تحدث معنا" : "Need help? Chat with us."}</span>
+          {/* Tooltip pointer arrow */}
+          <span
+            className={`absolute top-1/2 -translate-y-1/2 w-0 h-0 border-y-[6px] border-y-transparent ${
+              isRTL
+                ? "-right-1.5 border-l-[6px] border-l-[#f3f4f6]"
+                : "-left-1.5 border-r-[6px] border-r-[#f3f4f6]"
+            }`}
+          />
+        </div>
+      )}
+
+      {/* 2. Floating Circular WhatsApp Button */}
+      <button
+        type="button"
+        onClick={toggleOpen}
+        aria-label={isOpen ? "Close WhatsApp chat" : "Open WhatsApp chat"}
+        className={`whatsapp-main-trigger w-[60px] h-[60px] rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white flex items-center justify-center shadow-[0_4px_16px_rgba(37,211,102,0.4)] hover:shadow-[0_6px_20px_rgba(37,211,102,0.5)] transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer relative z-10 border-0 outline-none focus:outline-none ring-0 focus:ring-0 ${
+          isSpinning ? "whatsapp-spin-anim" : ""
+        }`}
+      >
+        <WhatsAppIcon className="w-8 h-8 fill-white" />
+      </button>
+
+      {/* 3. WhatsApp Chat Box */}
+      {isOpen && (
+        <div
+          ref={chatboxRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="WhatsApp Chatbox"
+          className={`absolute bottom-[72px] w-[350px] max-w-[calc(100vw-28px)] bg-white rounded-2xl shadow-[0_12px_36px_rgba(0,0,0,0.25)] border-0 overflow-hidden flex flex-col z-20 animate-in fade-in-0 zoom-in-95 duration-200 ${
+            isRTL ? "right-0" : "left-0"
+          }`}
+        >
+          {/* Header */}
+          <div className="bg-[#075E54] text-white p-4 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="relative w-10 h-10 rounded-full bg-white/10 flex items-center justify-center shrink-0 p-1">
+                <img
+                  src="/images/logostencil.svg"
+                  alt="CrossWorld"
+                  className="w-full h-full object-contain"
+                />
+                <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-[#25D366]" />
+              </div>
+              <div className="flex flex-col min-w-0">
+                <span className={`font-bold text-sm text-white leading-tight ${isRTL ? "font-cairo" : "font-heading"}`}>
+                  CrossWorld
+                </span>
+                <span className="text-[11px] text-white/85 leading-tight mt-0.5">
+                  {isRTL ? "نرد عادة خلال دقائق" : "Usually replies within minutes"}
+                </span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setIsOpen(false)}
+              className="w-7 h-7 rounded-full flex items-center justify-center text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer border-0 outline-none"
+              aria-label="Close"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+
+          {/* Chat Body */}
+          <div
+            className="p-4 bg-[#EFEAE2] flex flex-col gap-2 min-h-[160px] max-h-[260px] overflow-y-auto"
+            style={{
+              backgroundImage:
+                "radial-gradient(rgba(0,0,0,0.04) 1px, transparent 1px)",
+              backgroundSize: "16px 16px",
+            }}
+          >
+            <div className="self-start max-w-[85%] bg-[#DCF8C6] text-slate-800 p-3 rounded-xl rounded-tr-none text-xs leading-relaxed shadow-xs relative">
+              <span className="block font-bold text-[11px] text-[#075E54] mb-1">
+                CrossWorld
+              </span>
+              <p className="whitespace-pre-line text-slate-800 font-normal">
+                {isRTL
+                  ? "مرحباً بك!\nاجعل حلم الإقامة في إسبانيا واقعاً سلساً.. ما نوع الإقامة التي تهمك؟"
+                  : "Welcome to CrossWorld!\nMake living in Spain a seamless reality.. What type of residency are you interested in?"}
+              </p>
+              <span className="block text-[10px] text-slate-500 mt-1.5 text-end font-medium">
+                {currentTime}
+              </span>
+            </div>
+          </div>
+
+          {/* Footer with Direct Universal WhatsApp Link */}
+          <div className="p-3 bg-[#F0F2F5] border-0">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setIsOpen(false)}
+              className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl bg-[#075E54] hover:bg-[#054c44] text-white font-bold text-sm shadow-sm transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer border-0 outline-none"
+            >
+              <WhatsAppIcon className="w-5 h-5 fill-current" />
+              <span className={isRTL ? "font-cairo" : "font-heading"}>
+                {isRTL ? "ابدأ المحادثة" : "Start Chat"}
+              </span>
+            </a>
+          </div>
+        </div>
+      )}
+
+      {/* Inline styles for spin animation & cookie consent suppression */}
+      <style>{`
+        @keyframes whatsapp-spin-anim-kf {
+          0% { transform: rotate(0deg) scale(1); }
+          40% { transform: rotate(180deg) scale(0.9); }
+          80% { transform: rotate(375deg) scale(1.08); }
+          100% { transform: rotate(360deg) scale(1); }
         }
-        initialMessageByClient={isRTL
-          ? "مرحباً! وجدت معلومات التواصل الخاصة بكم على موقعكم. أود التحدث معكم بخصوص خيارات الإقامة في إسبانيا."
-          : "Hello! I found your contact information on your website. I would like to talk to you about residence options in Spain."
+        .whatsapp-spin-anim {
+          animation: whatsapp-spin-anim-kf 0.55s cubic-bezier(0.25, 1, 0.5, 1) !important;
         }
-        startChatText={isRTL ? "ابدأ المحادثة" : "Start Chat"}
-        allowClickAway={true}
-        allowEsc={true}
-        darkMode={false}
-        notification={false}
-        buttonStyle={{
-          bottom: "14px",
-          left: isRTL ? "auto" : "14px",
-          right: isRTL ? "14px" : "auto",
-          borderRadius: "50%",
-        }}
-        chatboxStyle={{
-          bottom: "82px",
-          left: isRTL ? "auto" : "14px",
-          right: isRTL ? "14px" : "auto",
-          borderRadius: "7px",
-          width: "360px",
-        }}
-      />
+        .whatsapp-main-trigger {
+          border: none !important;
+          outline: none !important;
+          -webkit-tap-highlight-color: transparent !important;
+        }
+        .whatsapp-main-trigger:focus,
+        .whatsapp-main-trigger:focus-visible,
+        .whatsapp-main-trigger:active {
+          border: none !important;
+          outline: none !important;
+          box-shadow: 0 4px 16px rgba(37,211,102,0.4) !important;
+        }
+        body.cookie-consent-active .whatsapp-floating-container {
+          opacity: 0 !important;
+          pointer-events: none !important;
+          transform: scale(0.85) !important;
+          transition: opacity 0.3s ease, transform 0.3s ease !important;
+        }
+      `}</style>
     </div>
   );
 }

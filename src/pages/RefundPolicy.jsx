@@ -19,7 +19,7 @@ function RefundPolicy() {
 
         <div className="space-y-6 text-[15px] sm:text-base leading-relaxed text-slate-800 font-normal">
           <p>
-            CrossWorld Spain would like to advise and make aware that all fees are set based on the common standard of process and that if additional requirements are requested, additional fees may apply.
+            CrossWorld would like to advise and make aware that all fees are set based on the common standard of process and that if additional requirements are requested, additional fees may apply.
           </p>
 
           <div className="pt-4">
@@ -27,7 +27,7 @@ function RefundPolicy() {
               1. Rejections
             </h2>
             <p>
-              Fees paid by the client are fully non-refundable in the case where a file has been rejected for reasons the respective governments deem inadmissible. If a file has been rejected due to negligence on behalf of CrossWorld Spain, fees paid may be refunded.
+              Fees paid by the client are fully non-refundable in the case where a file has been rejected for reasons the respective governments deem inadmissible. If a file has been rejected due to negligence on behalf of CrossWorld, fees paid may be refunded.
             </p>
           </div>
 
@@ -36,7 +36,7 @@ function RefundPolicy() {
               2. Discontinuation of Services
             </h2>
             <p>
-              In the case of a client providing written notice to CrossWorld Spain to discontinue services in progress, CrossWorld Spain shall immediately take all steps necessary to cancel the client’s application. However, the client acknowledges and agrees that fees have been fully earned by CrossWorld Spain and are non-refundable. The client further acknowledges and agrees that the fees are intended to reimburse CrossWorld Spain’s professional consulting time, services and legal expenses directly incurred by CrossWorld Spain on behalf of the CLIENT pursuant to their service agreement.
+              In the case of a client providing written notice to CrossWorld to discontinue services in progress, CrossWorld shall immediately take all steps necessary to cancel the client’s application. However, the client acknowledges and agrees that fees have been fully earned by CrossWorld and are non-refundable. The client further acknowledges and agrees that the fees are intended to reimburse CrossWorld’s professional consulting time, services and legal expenses directly incurred by CrossWorld on behalf of the CLIENT pursuant to their service agreement.
             </p>
           </div>
 
@@ -51,7 +51,6 @@ function RefundPolicy() {
               </a>
             </p>
             <p>Address:</p>
-            <p className="font-medium text-slate-900">CrossWorld Spain</p>
             <p className="text-slate-700">
               {CONTACT.address || "Av. de los Pirineos, 9, 28703 San Sebastián de los Reyes, Madrid, Spain"}
             </p>

@@ -70,7 +70,7 @@ function FollowUsSection() {
     <section
       id="follow-us"
       aria-label="Location and Social Media"
-      className="py-2.5 sm:py-3.5 bg-white border-b border-gray-100/80 shadow-[0_1px_3px_rgba(0,0,0,0.02)]"
+      className="py-3 sm:py-3.5 bg-white border-b border-slate-200/60 shadow-xs"
     >
       <div
         dir="ltr"

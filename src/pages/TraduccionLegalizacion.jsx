@@ -56,7 +56,7 @@ const Sidebar = memo(() => {
   return (
     <aside className="space-y-6 lg:sticky lg:top-24 self-start hidden lg:block">
       {/* Primary Action Card */}
-      <div className="bg-[#032C48] text-white p-7 rounded-[5px] border-0 shadow-xl relative overflow-hidden">
+      <div className="bg-[#032C48] text-white p-7 rounded-2xl border-0 shadow-xl relative overflow-hidden">
         {/* Subtle Stencil Watermark */}
         <div
           className="absolute -bottom-10 -right-10 rtl:-left-10 rtl:right-auto w-40 h-40 opacity-10 pointer-events-none select-none"
@@ -70,7 +70,7 @@ const Sidebar = memo(() => {
         </div>
 
         <div className="relative z-10">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-[5px] bg-[#F15F22] text-white tracking-wide mb-4">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-full bg-[#F15F22] text-white tracking-wide mb-4">
             {isRTL ? "مترجمون محلفون معتمدون (MAEC)" : "Official Sworn Translators"}
           </span>
 
@@ -89,7 +89,7 @@ const Sidebar = memo(() => {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-sm transition-colors rounded-[5px] shadow-md"
+              className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-sm transition-colors rounded-full shadow-md hover:-translate-y-0.5"
             >
               <span>{isRTL ? "إرسال الأوراق عبر واتساب" : "Send via WhatsApp"}</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -99,7 +99,7 @@ const Sidebar = memo(() => {
               href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(
                 isRTL ? "طلب ترجمة وتوثيق مستندات" : "Document Translation & Legalization Request"
               )}`}
-              className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-white/10 hover:bg-white/15 text-white border border-white/20 backdrop-blur-xs font-bold text-sm transition-all rounded-[5px] shadow-xs active:scale-98"
+              className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-white/10 hover:bg-white/15 text-white border border-white/20 backdrop-blur-xs font-bold text-sm transition-all rounded-full shadow-xs hover:-translate-y-0.5 active:scale-98"
             >
               <Mail className="w-4 h-4 text-white" />
               <span>{isRTL ? "تواصل عبر الإيميل" : "Contact via Email"}</span>
@@ -109,19 +109,19 @@ const Sidebar = memo(() => {
       </div>
 
       {/* Table of Contents */}
-      <div className="bg-white p-6 rounded-[5px] border border-[#032C48]/10 shadow-xs">
-        <h4 className="text-sm font-bold text-[#032C48] mb-4 pb-2.5 border-b border-[#032C48]/10 flex items-center justify-between">
+      <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+        <h4 className="text-sm font-bold text-[#032C48] mb-4 pb-3 border-b border-slate-100 flex items-center justify-between">
           <span>{isRTL ? "محتويات الدليل" : "Guide Contents"}</span>
-          <span className="w-2 h-2 rounded-[5px] bg-[#F15F22]" />
+          <span className="w-2 h-2 rounded-full bg-[#F15F22]" />
         </h4>
         <ul className="space-y-2">
           {tocItems.map((item) => (
             <li key={item.id}>
               <a
                 href={`#${item.id}`}
-                className="flex items-center gap-2.5 px-3 py-2 text-xs sm:text-[13px] text-[#032C48]/75 hover:text-[#F15F22] hover:bg-[#EEF4F8] transition-colors rounded-[5px] font-medium"
+                className="flex items-center gap-2.5 px-3 py-2 text-xs sm:text-[13px] text-[#032C48]/75 hover:text-[#F15F22] hover:bg-[#EEF4F8] transition-colors rounded-xl font-medium"
               >
-                <span className="w-1.5 h-1.5 rounded-[5px] bg-[#032C48]/30 shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#032C48]/30 shrink-0" />
                 <span className="truncate">{item.label}</span>
               </a>
             </li>
@@ -130,8 +130,8 @@ const Sidebar = memo(() => {
       </div>
 
       {/* Madrid Headquarters Contacts */}
-      <div className="bg-[#F8FAFC] p-6 rounded-[5px] border border-[#032C48]/10 shadow-xs text-xs space-y-3.5">
-        <div className="flex items-center gap-2 font-bold text-sm text-[#032C48] pb-2 border-b border-[#032C48]/10">
+      <div className="bg-[#F8FAFC] p-6 rounded-2xl border border-slate-200/80 shadow-xs text-xs space-y-3.5">
+        <div className="flex items-center gap-2 font-bold text-sm text-[#032C48] pb-3 border-b border-slate-200/60">
           <MapPin className="w-4 h-4 text-[#F15F22]" />
           <span>{isRTL ? "مكتب مدريد الرسمي" : "Madrid Headquarters"}</span>
         </div>
@@ -409,7 +409,7 @@ export default function TraduccionLegalizacion() {
     <div
       dir={isRTL ? "rtl" : "ltr"}
       className={`bg-[#F8FAFB] text-[#032C48] min-h-screen ${
-        isRTL ? "font-baloo" : "font-roboto"
+        isRTL ? "font-cairo" : "font-heading"
       }`}
     >
       <SEO
@@ -458,7 +458,7 @@ export default function TraduccionLegalizacion() {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="w-full text-center mx-auto">
-            <h1 className={`text-2xl sm:text-3xl lg:text-4xl xl:text-[38px] font-black tracking-tight text-white leading-tight drop-shadow-sm ${isRTL ? "font-cairo" : "font-roboto"}`}>
+            <h1 className={`text-2xl sm:text-3xl lg:text-4xl xl:text-[38px] font-black tracking-tight text-white leading-tight  ${isRTL ? "font-cairo" : "font-heading"}`}>
               {isRTL ? "الترجمة المحلفة وتوثيق المستندات في إسبانيا" : "Certified Translation & Legalization in Spain"}
             </h1>
             <p className="mt-2 text-sm sm:text-base text-white/70 font-medium">
@@ -473,9 +473,9 @@ export default function TraduccionLegalizacion() {
       {/* ─────────────────────────────────────────────────────────────
           3. Key Highlights Bar
          ───────────────────────────────────────────────────────────── */}
-      <section className="bg-[#E6EFF6] text-[#032C48] py-3 sm:py-6 lg:py-7 border-t border-[#032C48]/10 relative z-20 shadow-2xs">
+      <section className="bg-[#E6EFF6] text-[#032C48] py-3 sm:py-6 lg:py-7 border-t border-slate-200/80 relative z-20 shadow-2xs">
         <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-4 gap-1 sm:gap-4 lg:gap-8 divide-x divide-[#032C48]/10 rtl:divide-x-reverse items-center">
+          <div className="grid grid-cols-4 gap-1 sm:gap-4 lg:gap-8 divide-x divide-slate-200/80 rtl:divide-x-reverse items-center">
             {keyStats.map((st, idx) => (
               <div
                 key={idx}
@@ -509,7 +509,7 @@ export default function TraduccionLegalizacion() {
                   <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
                     {isRTL ? "خدمة متكاملة للترجمة والتوثيق من الباب للباب" : "Complete Door-to-Door Legalization Service"}
                   </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
 
                 <div className="text-base sm:text-lg text-[#1E293B] leading-relaxed sm:leading-loose space-y-4">
@@ -537,10 +537,10 @@ export default function TraduccionLegalizacion() {
                     return (
                       <div
                         key={idx}
-                        className={`p-3 sm:p-6 ${pillar.bg} rounded-[5px] border-0 shadow-2xs flex flex-col justify-between hover:shadow-md transition-all duration-300`}
+                        className={`p-3 sm:p-6 ${pillar.bg} rounded-2xl border-0 shadow-xs flex flex-col justify-between hover:shadow-md transition-all duration-300`}
                       >
                         <div>
-                          <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-[5px] bg-white text-[#F15F22] flex items-center justify-center mb-2 sm:mb-4 shadow-xs">
+                          <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-white text-[#F15F22] flex items-center justify-center mb-2 sm:mb-4 shadow-xs">
                             <Icon className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
                           </div>
                           <h3 className="text-xs sm:text-lg font-bold text-[#032C48] mb-1 sm:mb-2 leading-snug">
@@ -559,7 +559,7 @@ export default function TraduccionLegalizacion() {
               {/* ─── SECTION: 24h Legal Commitment Alert Banner ─── */}
               <div
                 id="alert"
-                className="bg-[#FFF8F0] border-l-4 rtl:border-l-0 rtl:border-r-4 border-[#F15F22] p-6 sm:p-7 rounded-[5px] shadow-xs"
+                className="bg-[#FFF8F0] border-l-4 rtl:border-l-0 rtl:border-r-4 border-[#F15F22] p-6 sm:p-7 rounded-2xl shadow-xs border border-orange-200/60"
               >
                 <div className="flex items-center gap-3 mb-2.5">
                   <Clock className="w-5 h-5 text-[#F15F22] shrink-0" />
@@ -580,7 +580,7 @@ export default function TraduccionLegalizacion() {
                   <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#032C48] tracking-tight leading-tight whitespace-nowrap">
                     {isRTL ? "نظرة سريعة على الخدمة" : "Quick Facts & Standards"}
                   </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
 
                 <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
@@ -589,9 +589,9 @@ export default function TraduccionLegalizacion() {
                     return (
                       <div
                         key={idx}
-                        className="p-3 sm:p-6 bg-white rounded-[5px] border border-[#032C48]/10 shadow-xs flex flex-col sm:flex-row items-start gap-2 sm:gap-4 hover:border-[#032C48]/25 transition-colors"
+                        className="p-5 sm:p-6 bg-white rounded-2xl border border-slate-200/80 shadow-xs flex flex-col sm:flex-row items-start gap-2 sm:gap-4 hover:border-[#032C48]/25 transition-colors"
                       >
-                        <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-[5px] bg-[#EEF4F8] text-[#032C48] flex items-center justify-center shrink-0">
+                        <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-[#EEF4F8] text-[#032C48] flex items-center justify-center shrink-0">
                           <Icon className="w-3.5 h-3.5 sm:w-5 sm:h-5 text-[#F15F22]" />
                         </div>
                         <div className="min-w-0 flex-1">
@@ -614,7 +614,7 @@ export default function TraduccionLegalizacion() {
                   <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
                     {isRTL ? "الجهات الحكومية والقنصلية المعتمدة بمدريد" : "Accredited Ministries & Consulates in Madrid"}
                   </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
 
                 <p className="text-base sm:text-lg text-[#1E293B] leading-relaxed">
@@ -625,8 +625,8 @@ export default function TraduccionLegalizacion() {
 
                 <div className="space-y-4">
                   {/* Ministry of Justice */}
-                  <div className="p-5 sm:p-6 bg-white rounded-[5px] border border-[#032C48]/10 shadow-xs flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-[5px] bg-[#EEF4F8] text-[#032C48] flex items-center justify-center shrink-0">
+                  <div className="p-5 sm:p-6 bg-white rounded-2xl border border-slate-200/80 shadow-xs flex items-start gap-4">
+                    <div className="w-10 h-10 rounded-xl bg-[#EEF4F8] text-[#032C48] flex items-center justify-center shrink-0">
                       <Scale className="w-5 h-5 text-[#F15F22]" />
                     </div>
                     <div>
@@ -642,8 +642,8 @@ export default function TraduccionLegalizacion() {
                   </div>
 
                   {/* MAEC */}
-                  <div className="p-5 sm:p-6 bg-white rounded-[5px] border border-[#032C48]/10 shadow-xs flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-[5px] bg-[#EEF4F8] text-[#032C48] flex items-center justify-center shrink-0">
+                  <div className="p-5 sm:p-6 bg-white rounded-2xl border border-slate-200/80 shadow-xs flex items-start gap-4">
+                    <div className="w-10 h-10 rounded-xl bg-[#EEF4F8] text-[#032C48] flex items-center justify-center shrink-0">
                       <Building2 className="w-5 h-5 text-[#F15F22]" />
                     </div>
                     <div>
@@ -659,8 +659,8 @@ export default function TraduccionLegalizacion() {
                   </div>
 
                   {/* Egyptian Embassy in Madrid */}
-                  <div className="p-5 sm:p-6 bg-white rounded-[5px] border-2 border-[#F15F22]/20 shadow-xs flex items-start gap-4 bg-[#FFFBF8]">
-                    <div className="w-10 h-10 rounded-[5px] bg-[#F15F22]/10 text-[#F15F22] flex items-center justify-center shrink-0">
+                  <div className="p-5 sm:p-6 bg-white rounded-2xl border-2 border-[#F15F22]/20 shadow-xs flex items-start gap-4 bg-[#FFFBF8]">
+                    <div className="w-10 h-10 rounded-xl bg-[#F15F22]/10 text-[#F15F22] flex items-center justify-center shrink-0">
                       <Landmark className="w-5 h-5 text-[#F15F22]" />
                     </div>
                     <div>
@@ -668,7 +668,7 @@ export default function TraduccionLegalizacion() {
                         <h3 className="font-bold text-base sm:text-lg text-[#032C48]">
                           {isRTL ? "سفارة وقنصلية جمهورية مصر العربية بمدريد 🇪🇬" : "Embassy & Consulate of Egypt in Madrid 🇪🇬"}
                         </h3>
-                        <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded-[5px] bg-[#F15F22] text-white">
+                        <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-[#F15F22] text-white">
                           {isRTL ? "خدمة خاصة" : "Featured"}
                         </span>
                       </div>
@@ -681,8 +681,8 @@ export default function TraduccionLegalizacion() {
                   </div>
 
                   {/* Arab & International Consulates */}
-                  <div className="p-5 sm:p-6 bg-white rounded-[5px] border border-[#032C48]/10 shadow-xs flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-[5px] bg-[#EEF4F8] text-[#032C48] flex items-center justify-center shrink-0">
+                  <div className="p-5 sm:p-6 bg-white rounded-2xl border border-slate-200/80 shadow-xs flex items-start gap-4">
+                    <div className="w-10 h-10 rounded-xl bg-[#EEF4F8] text-[#032C48] flex items-center justify-center shrink-0">
                       <Globe2 className="w-5 h-5 text-[#F15F22]" />
                     </div>
                     <div>
@@ -705,7 +705,7 @@ export default function TraduccionLegalizacion() {
                   <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
                     {isRTL ? "خدمة الشحن والتوصيل من الباب للباب" : "Door-to-Door Delivery Across Spain & Worldwide"}
                   </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
 
                 <p className="text-base sm:text-lg text-[#1E293B] leading-relaxed">
@@ -715,7 +715,7 @@ export default function TraduccionLegalizacion() {
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="p-5 bg-white rounded-[5px] border border-[#032C48]/10 shadow-xs">
+                  <div className="p-6 bg-white rounded-2xl border border-slate-200/80 shadow-xs">
                     <div className="flex items-center gap-2 text-[#032C48] font-bold mb-2">
                       <MapPin className="w-5 h-5 text-[#F15F22]" />
                       <span>{isRTL ? "داخل إسبانيا" : "Inside Spain"}</span>
@@ -725,12 +725,12 @@ export default function TraduccionLegalizacion() {
                         ? "شحن سريع إلى كافة المدن والمقاطعات الإسبانية (برشلونة، فالنسيا، مالقة، إشبيلية، جزر الكناري والباليار) مع إمكانية استلام الأوراق من منزلك."
                         : "Express courier to all Spanish provinces (Barcelona, Valencia, Málaga, Seville, Canary & Balearic Islands) with home pickup."}
                     </p>
-                    <span className="inline-block text-xs font-bold px-2.5 py-1 rounded-[5px] bg-[#EEF4F8] text-[#032C48]">
+                    <span className="inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-[#032C48]">
                       {isRTL ? "تسليم خلال ٢٤ - ٤٨ ساعة" : "24 - 48h Courier"}
                     </span>
                   </div>
 
-                  <div className="p-5 bg-white rounded-[5px] border border-[#032C48]/10 shadow-xs">
+                  <div className="p-6 bg-white rounded-2xl border border-slate-200/80 shadow-xs">
                     <div className="flex items-center gap-2 text-[#032C48] font-bold mb-2">
                       <Globe2 className="w-5 h-5 text-[#F15F22]" />
                       <span>{isRTL ? "حول العالم (دولي)" : "Worldwide Courier"}</span>
@@ -740,15 +740,15 @@ export default function TraduccionLegalizacion() {
                         ? "شحن دولي مؤمّن وموثوق عبر DHL أو FedEx إلى مصر، دول الخليج العربي، أوروبا، وأمريكا الشمالية مع رقم تتبع فوري حتى باب بيتك."
                         : "Secured international express air courier via DHL or FedEx to Egypt, the GCC, Europe, and North America with live parcel tracking."}
                     </p>
-                    <span className="inline-block text-xs font-bold px-2.5 py-1 rounded-[5px] bg-[#E4ECE7] text-[#032C48]">
+                    <span className="inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-[#032C48]">
                       {isRTL ? "شحن دولي مؤمن ومغلق" : "Insured International Express"}
                     </span>
                   </div>
                 </div>
 
                 {/* Digital Delivery Callout */}
-                <div className="p-4 bg-[#EEF4F8] rounded-[5px] border border-[#032C48]/10 text-xs sm:text-sm text-[#032C48]/85 font-medium flex items-start gap-3">
-                  <span className="p-1.5 rounded bg-[#F15F22]/10 text-[#F15F22] shrink-0 mt-0.5 inline-flex items-center justify-center">
+                <div className="p-4 sm:p-5 bg-[#EEF4F8] rounded-xl border border-slate-200/80 text-xs sm:text-sm text-[#032C48]/85 font-medium flex items-start gap-3">
+                  <span className="p-1.5 rounded-lg bg-[#F15F22]/10 text-[#F15F22] shrink-0 mt-0.5 inline-flex items-center justify-center">
                     <Lightbulb className="w-4 h-4" />
                   </span>
                   <p className="leading-relaxed">
@@ -766,16 +766,16 @@ export default function TraduccionLegalizacion() {
                   <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#032C48] tracking-tight leading-tight whitespace-nowrap">
                     {isRTL ? "خطوات العمل — الرد خلال ٢٤ ساعة" : "How It Works — 24h Assessment"}
                   </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
 
                 <div className="space-y-4">
                   {processSteps.map((st, idx) => (
                     <div
                       key={idx}
-                      className="p-5 sm:p-6 bg-white rounded-[5px] border border-[#032C48]/10 shadow-xs flex items-start gap-4 hover:border-[#032C48]/25 transition-colors"
+                      className="p-5 sm:p-6 bg-white rounded-2xl border border-slate-200/80 shadow-xs flex items-start gap-4 hover:border-[#032C48]/25 transition-colors"
                     >
-                      <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-[5px] bg-[#032C48] text-white flex items-center justify-center font-bold text-sm sm:text-base shrink-0 shadow-xs">
+                      <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#032C48] text-white flex items-center justify-center font-bold text-sm sm:text-base shrink-0 shadow-xs">
                         {st.step}
                       </div>
                       <div className="min-w-0 flex-1">
@@ -797,7 +797,7 @@ export default function TraduccionLegalizacion() {
                   <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
                     {isRTL ? "المستندات التي نترجمها ونوثقها بانتظام" : "Eligible Documents We Regularly Translate & Legalize"}
                   </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -839,7 +839,7 @@ export default function TraduccionLegalizacion() {
                       descEn: "Official medical certificates confirming compliance with International Health Regulations for visa filings."
                     }
                   ].map((doc, idx) => (
-                    <div key={idx} className="p-4 bg-white rounded-[5px] border border-[#032C48]/10 shadow-xs">
+                    <div key={idx} className="p-5 bg-white rounded-2xl border border-slate-200/80 shadow-xs">
                       <div className="flex items-center gap-2 font-bold text-[#032C48] mb-1.5 text-sm sm:text-base">
                         <CheckCircle2 className="w-4 h-4 text-[#F15F22] shrink-0" />
                         <span>{isRTL ? doc.titleAr : doc.titleEn}</span>
@@ -858,7 +858,7 @@ export default function TraduccionLegalizacion() {
                   <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
                     {isRTL ? "الأسئلة الشائعة" : "Frequently Asked Questions"}
                   </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-[5px]" />
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
 
                 <div className="space-y-3">
@@ -867,7 +867,7 @@ export default function TraduccionLegalizacion() {
                     return (
                       <div
                         key={index}
-                        className="rounded-[5px] border border-[#032C48]/10 bg-white overflow-hidden shadow-xs transition"
+                        className="rounded-2xl border border-slate-200/80 bg-white overflow-hidden shadow-xs transition"
                       >
                         <button
                           onClick={() => toggleFaq(index)}
@@ -883,7 +883,7 @@ export default function TraduccionLegalizacion() {
                           />
                         </button>
                         {isOpen && (
-                          <div className="p-4 sm:p-5 pt-0 text-xs sm:text-sm text-[#032C48]/80 leading-relaxed border-t border-[#032C48]/5 bg-white">
+                          <div className="p-4 sm:p-5 pt-0 text-xs sm:text-sm text-[#032C48]/80 leading-relaxed border-t border-slate-100 bg-white">
                             {faq.a}
                           </div>
                         )}
@@ -894,7 +894,7 @@ export default function TraduccionLegalizacion() {
               </div>
 
               {/* Mobile CTA Card */}
-              <div className="block lg:hidden bg-[#032C48] text-white p-6 rounded-[5px] shadow-xl text-center space-y-3">
+              <div className="block lg:hidden bg-[#032C48] text-white p-7 rounded-2xl shadow-xl text-center space-y-3">
                 <h3 className="text-lg font-bold">
                   {isRTL ? "هل لديك مستندات ترغب بترجمتها وتوثيقها؟" : "Have Documents to Translate & Legalize?"}
                 </h3>
@@ -905,7 +905,7 @@ export default function TraduccionLegalizacion() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-[#F15F22] text-white font-bold text-sm rounded-[5px] shadow-md"
+                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-[#F15F22] text-white font-bold text-sm rounded-full shadow-md hover:-translate-y-0.5"
                 >
                   <MessageCircle className="w-4 h-4 text-white" />
                   <span>{isRTL ? "إرسال المستندات عبر واتساب" : "Send via WhatsApp"}</span>

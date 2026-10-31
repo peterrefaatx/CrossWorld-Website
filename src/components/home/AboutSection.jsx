@@ -25,13 +25,13 @@ function AboutSection() {
       id="about-crossworld"
       dir={isRTL ? "rtl" : "ltr"}
       aria-label={title}
-      className="py-12 sm:py-16 lg:py-24 bg-[#E6F0F8] text-[#032C48] relative overflow-hidden font-opensans"
+      className="py-16 sm:py-20 lg:py-24 bg-[#F8FAFC] text-[#032C48] relative overflow-hidden border-t border-slate-200/60"
     >
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Mobile View (< lg) */}
         <div className="lg:hidden flex flex-col">
           {/* Top Photo */}
-          <div className="w-full aspect-[5/4] overflow-hidden bg-neutral-100 mb-6 sm:mb-8 rounded-tl-[7px] rounded-tr-[7px] rounded-br-[7px] rounded-bl-none shadow-sm">
+          <div className="w-full aspect-[5/4] overflow-hidden bg-neutral-100 mb-6 sm:mb-8 rounded-2xl border border-slate-200/80 shadow-sm">
             <img
               src="/images/about-us-advisor-handshake.webp"
               alt={title}
@@ -54,7 +54,7 @@ function AboutSection() {
           </div>
 
           {/* Pure Text Editorial Paragraphs (Concise) */}
-          <div className="space-y-3.5 text-xs sm:text-sm text-[#032C48]/85 leading-relaxed font-normal mb-6 text-start">
+          <div className="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed font-normal mb-6 text-start">
             {isRTL ? (
               <>
                 <p>
@@ -92,7 +92,7 @@ function AboutSection() {
         <div className="hidden lg:grid lg:grid-cols-12 gap-10 xl:gap-14 items-stretch">
           {/* Photo Column */}
           <div className="lg:col-span-4 xl:col-span-4 order-1 flex">
-            <div className="w-full h-full overflow-hidden bg-neutral-100 shadow-sm rounded-tl-[7px] rounded-tr-[7px] rounded-br-[7px] rounded-bl-none">
+            <div className="w-full h-full overflow-hidden bg-neutral-100 shadow-sm rounded-2xl border border-slate-200/80 shadow-sm">
               <img
                 src="/images/about-us-advisor-handshake.webp"
                 alt={title}

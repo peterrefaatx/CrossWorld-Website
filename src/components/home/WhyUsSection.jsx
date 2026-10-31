@@ -83,7 +83,7 @@ function WhyUsSection() {
       id="why-us"
       dir={isRTL ? "rtl" : "ltr"}
       aria-label={isRTL ? "لماذا نحن" : "Why Choose Us"}
-      className="py-12 sm:py-16 lg:py-24 bg-white relative overflow-hidden font-opensans"
+      className="py-16 sm:py-20 lg:py-24 bg-white relative overflow-hidden border-t border-slate-200/60"
     >
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Mobile View (< lg):
@@ -92,14 +92,14 @@ function WhyUsSection() {
             3. 4 Points arranged in 2 lines (2x2 grid) */}
         <div className="lg:hidden flex flex-col">
           {/* Top Photo in 5:4 ratio on mobile, rounded 7px on 3 corners (bottom-left kept sharp) */}
-          <div className="w-full aspect-[5/4] overflow-hidden bg-neutral-100 mb-6 sm:mb-8 rounded-tl-[7px] rounded-tr-[7px] rounded-br-[7px] rounded-bl-none">
+          <div className="w-full aspect-[5/4] overflow-hidden bg-neutral-100 mb-6 sm:mb-8 rounded-2xl border border-slate-200/80 shadow-sm">
             <img
               src="/images/why-us-family-future.webp"
               alt={isRTL ? "لماذا تختار كروس وورلد إسبانيا - حرية وأمان عائلي" : "Why Choose CrossWorld Spain - Family Freedom"}
               width="600"
               height="480"
               loading="lazy"
-              className="w-full h-full object-cover object-center grayscale contrast-[1.05] rounded-tl-[7px] rounded-tr-[7px] rounded-br-[7px] rounded-bl-none"
+              className="w-full h-full object-cover object-center grayscale contrast-[1.05]"
             />
           </div>
 
@@ -193,14 +193,14 @@ function WhyUsSection() {
 
           {/* Photo Column: Order 2 (Right in English LTR, Left in Arabic RTL) */}
           <div className="lg:col-span-4 xl:col-span-4 order-2 flex">
-            <div className="w-full h-full overflow-hidden bg-neutral-100 shadow-none rounded-tl-[7px] rounded-tr-[7px] rounded-br-[7px] rounded-bl-none">
+            <div className="w-full h-full overflow-hidden bg-neutral-100 shadow-none rounded-2xl border border-slate-200/80 shadow-sm">
               <img
                 src="/images/why-us-family-future.webp"
                 alt={isRTL ? "لماذا تختار كروس وورلد إسبانيا - حرية وأمان عائلي" : "Why Choose CrossWorld Spain - Family Freedom"}
                 width="600"
                 height="480"
                 loading="lazy"
-                className="w-full h-full object-cover object-center grayscale contrast-[1.05] rounded-tl-[7px] rounded-tr-[7px] rounded-br-[7px] rounded-bl-none"
+                className="w-full h-full object-cover object-center grayscale contrast-[1.05]"
               />
             </div>
           </div>
