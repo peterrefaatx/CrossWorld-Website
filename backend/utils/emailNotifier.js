@@ -149,6 +149,7 @@ export const sendSubmissionNotification = async (submission) => {
   const message = submission.message || '';
   const nomad = submission.digitalNomadDetails;
   const nlv = submission.nonLucrativaDetails;
+  const fp = submission.vocationalTrainingDetails;
   const createdAt = submission.created_at || new Date().toISOString();
   const dateFormatted = new Date(createdAt).toLocaleString('en-US', {
     dateStyle: 'full',
@@ -206,6 +207,29 @@ Residency Questionnaire:
 - Source of Funds: ${nlv.incomeSourceLabel || nlv.incomeSource || 'N/A'}
 - Savings ≥ €30,000: ${nlv.savings30000Label || nlv.savings30000 || 'N/A'}
 - Accompanying Family: ${nlv.familyMembersLabel || nlv.familyMembers || 'N/A'}
+    `.trim();
+  } else if (fp && typeof fp === 'object') {
+    questionnaireHtml = `
+      <div style="margin: 28px 0; padding: 22px 24px; background-color: #fafafa; border: 1px solid #eaeaea; border-radius: 8px;">
+        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #71717a; margin-bottom: 14px;">
+          Vocational Training (FP) Questionnaire Dossier
+        </div>
+        <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse: collapse; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px;">
+          ${fp.educationLabel || fp.education ? `<tr><td style="padding: 8px 0; color: #71717a; width: 44%; border-bottom: 1px solid #f0f0f2;">Academic Qualification</td><td style="padding: 8px 0; color: #18181b; font-weight: 600; border-bottom: 1px solid #f0f0f2;">${escapeHtml(fp.educationLabel || fp.education)}</td></tr>` : ''}
+          ${fp.spanishLevelLabel || fp.spanishLevel ? `<tr><td style="padding: 8px 0; color: #71717a; border-bottom: 1px solid #f0f0f2;">Spanish Level</td><td style="padding: 8px 0; color: #18181b; font-weight: 600; border-bottom: 1px solid #f0f0f2;">${escapeHtml(fp.spanishLevelLabel || fp.spanishLevel)}</td></tr>` : ''}
+          ${fp.fieldLabel || fp.field ? `<tr><td style="padding: 8px 0; color: #71717a; border-bottom: 1px solid #f0f0f2;">Desired Specialty</td><td style="padding: 8px 0; color: #18181b; font-weight: 600; border-bottom: 1px solid #f0f0f2;">${escapeHtml(fp.fieldLabel || fp.field)}</td></tr>` : ''}
+          ${fp.locationLabel || fp.location ? `<tr><td style="padding: 8px 0; color: #71717a; border-bottom: 1px solid #f0f0f2;">Current Location</td><td style="padding: 8px 0; color: #18181b; font-weight: 600; border-bottom: 1px solid #f0f0f2;">${escapeHtml(fp.locationLabel || fp.location)}</td></tr>` : ''}
+          ${fp.financialLabel || fp.financial ? `<tr><td style="padding: 8px 0; color: #71717a;">Financial Solvency (€7k-€8k)</td><td style="padding: 8px 0; color: #18181b; font-weight: 600;">${escapeHtml(fp.financialLabel || fp.financial)}</td></tr>` : ''}
+        </table>
+      </div>
+    `;
+    questionnaireText = `
+Vocational Training (FP) Questionnaire:
+- Qualification: ${fp.educationLabel || fp.education || 'N/A'}
+- Spanish Level: ${fp.spanishLevelLabel || fp.spanishLevel || 'N/A'}
+- Desired Field: ${fp.fieldLabel || fp.field || 'N/A'}
+- Current Location: ${fp.locationLabel || fp.location || 'N/A'}
+- Financial Solvency: ${fp.financialLabel || fp.financial || 'N/A'}
     `.trim();
   }
 

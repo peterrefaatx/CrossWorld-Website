@@ -9,6 +9,7 @@ import {
   Euro,
   FileCheck2,
   GraduationCap,
+  BookOpen,
   ChevronDown,
   ChevronUp,
   Search,
@@ -518,6 +519,79 @@ function getSubmittedDetails(s) {
       label: "Applicants / Family",
       value: String(family),
       icon: Users,
+    });
+  }
+
+  // Vocational Training (FP) Details
+  const fp = s.vocationalTrainingDetails || {};
+
+  const education =
+    s.fpEducation !== undefined && s.fpEducation !== null
+      ? s.fpEducation
+      : fp.educationLabel || fp.education;
+  if (hasField(education)) {
+    details.push({
+      key: "fpEducation",
+      label: "Qualification",
+      value: String(education),
+      icon: GraduationCap,
+    });
+  }
+
+  const spanishLevel =
+    s.fpSpanishLevel !== undefined && s.fpSpanishLevel !== null
+      ? s.fpSpanishLevel
+      : fp.spanishLevelLabel || fp.spanishLevel;
+  if (hasField(spanishLevel)) {
+    details.push({
+      key: "fpSpanishLevel",
+      label: "Spanish Level",
+      value: String(spanishLevel),
+      icon: BookOpen,
+    });
+  }
+
+  const fpField =
+    s.fpField !== undefined && s.fpField !== null
+      ? s.fpField
+      : fp.fieldLabel || fp.field;
+  if (hasField(fpField)) {
+    details.push({
+      key: "fpField",
+      label: "FP Specialty",
+      value: String(fpField),
+      icon: Briefcase,
+    });
+  }
+
+  const fpLocation =
+    s.fpLocation !== undefined && s.fpLocation !== null
+      ? s.fpLocation
+      : fp.locationLabel || fp.location;
+  if (hasField(fpLocation)) {
+    details.push({
+      key: "fpLocation",
+      label: "Current Location",
+      value: String(fpLocation),
+      icon: Globe,
+    });
+  }
+
+  const fpFinancial =
+    s.fpFinancial !== undefined && s.fpFinancial !== null
+      ? s.fpFinancial
+      : fp.financialLabel || fp.financial;
+  if (hasField(fpFinancial)) {
+    const isPositive =
+      fpFinancial === "yes" ||
+      String(fpFinancial).includes("نعم") ||
+      String(fpFinancial).toLowerCase().includes("yes");
+    details.push({
+      key: "fpFinancial",
+      label: "Solvency (€7k-€8k)",
+      value: String(fpFinancial),
+      isPositive,
+      icon: Euro,
     });
   }
 

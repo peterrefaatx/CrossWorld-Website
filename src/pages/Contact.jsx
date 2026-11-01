@@ -48,6 +48,13 @@ function Contact() {
     incomeSource: "",
     savings30000: "",
     familyMembers: "",
+    // Vocational Training (FP)
+    fpEducation: "",
+    fpSpanishLevel: "",
+    fpField: "",
+    fpFieldCustom: "",
+    fpLocation: "",
+    fpFinancial: "",
     name: "",
     phone: "",
     email: "",
@@ -220,6 +227,32 @@ function Contact() {
           ? "يرجى تحديد أفراد الأسرة المرافقين"
           : "Please select an answer";
       }
+    } else if (form.service === "formacion-profesional") {
+      if (!form.fpEducation) {
+        newErrors.fpEducation = isRTL
+          ? "يرجى تحديد آخر مؤهل دراسي حصلت عليه"
+          : "Please select your highest academic qualification";
+      }
+      if (!form.fpSpanishLevel) {
+        newErrors.fpSpanishLevel = isRTL
+          ? "يرجى تحديد مستواك في اللغة الإسبانية حالياً"
+          : "Please select your current Spanish language level";
+      }
+      if (!form.fpField) {
+        newErrors.fpField = isRTL
+          ? "يرجى تحديد المجال أو التخصص الذي ترغب في دراسته"
+          : "Please select your desired field of study";
+      }
+      if (!form.fpLocation) {
+        newErrors.fpLocation = isRTL
+          ? "يرجى تحديد مكان تواجدك الحالي"
+          : "Please select your current location";
+      }
+      if (!form.fpFinancial) {
+        newErrors.fpFinancial = isRTL
+          ? "يرجى تحديد موقف كشف الحساب البنكي والملاءة المالية"
+          : "Please select your financial solvency status";
+      }
     } else {
       if (!form.message || form.message.trim().length < VALIDATION.message.minLength) {
         newErrors.message = t("contact.form.errors.messageShort", "التفاصيل قصيرة جداً، نرجو التوضيح أكثر");
@@ -326,6 +359,56 @@ function Contact() {
             parts.push(`• ملاحظات إضافية: ${form.message.trim()}`);
           }
           compiledMessage = parts.join("\n");
+        } else if (form.service === "formacion-profesional") {
+          const educationMap = {
+            high_school: isRTL ? "ثانوية عامة / بكالوريا" : "High School Diploma / Baccalaureate",
+            middle_school: isRTL ? "شهادة إعدادية / تعليم أساسي" : "Middle School / Basic Education",
+            university: isRTL ? "خريج جامعة / معهد عالي" : "University Degree / Higher Institute",
+            current_student: isRTL ? "طالب حالياً (سأتخرج هذا العام)" : "Currently a student (graduating this year)",
+          };
+          const spanishMap = {
+            beginner: isRTL ? "مبتدئ / لا أتحدث الإسبانية" : "Beginner / Do not speak Spanish",
+            intermediate: isRTL ? "متوسط (A2 - B1)" : "Intermediate (A2 - B1)",
+            advanced: isRTL ? "متقدم / أتقن اللغة (B2 فأعلى)" : "Advanced / Fluent (B2 or above)",
+          };
+          const fieldMap = {
+            tech: isRTL ? "البرمجة وتكنولوجيا المعلومات والشبكات (DAW / DAM / ASIR)" : "Software, IT & Networking (DAW / DAM / ASIR)",
+            health: isRTL ? "التمريض والرعاية الصحية والمختبرات (Sanidad)" : "Nursing, Healthcare & Labs (Sanidad)",
+            business: isRTL ? "إدارة الأعمال والمالية والتسويق (Administración y Finanzas)" : "Business Admin, Finance & Marketing",
+            mechanics_energy: isRTL ? "الكهرباء والميكانيكا والطاقة المتجددة" : "Electricity, Mechanics & Renewable Energy",
+            tourism_hospitality: isRTL ? "السياحة وفنون الطهي والضيافة" : "Tourism, Culinary Arts & Hospitality",
+            other: isRTL ? (form.fpFieldCustom ? `تخصص آخر (${form.fpFieldCustom})` : "تخصص آخر (Other)") : (form.fpFieldCustom ? `Other (${form.fpFieldCustom})` : "Other"),
+            undecided: isRTL ? "لست متأكداً بعد / أحتاج استشارة لاختيار التخصص" : "Not sure yet / Need academic counseling",
+          };
+          const locationMap = {
+            outside_spain: isRTL ? "خارج إسبانيا" : "Outside Spain",
+            inside_spain_tourist: isRTL ? "داخل إسبانيا بتأشيرة شنغن سياحية" : "Inside Spain on Schengen tourist visa",
+            inside_spain_arraigo: isRTL ? "داخل إسبانيا (وضع غير نظامي / تسوية Arraigo Socioformativo)" : "Inside Spain (Irregular / Arraigo Socioformativo)",
+            inside_spain_student: isRTL ? "داخل إسبانيا بإقامة طالب سارية (أرغب بالتجديد أو التحويل)" : "Inside Spain with valid student residence",
+          };
+          const financialMap = {
+            yes: isRTL ? "نعم، متوفر" : "Yes, available",
+            soon: isRTL ? "لا، ولكن يمكنني توفيره قبل موعد التقديم" : "No, but can provide it before filing",
+            inquire: isRTL ? "غير متوفر / أستفسر عن التكاليف والشروط أولاً" : "Not available / Inquiring about costs first",
+          };
+
+          const eduText = educationMap[form.fpEducation] || form.fpEducation;
+          const spanishText = spanishMap[form.fpSpanishLevel] || form.fpSpanishLevel;
+          const fieldText = fieldMap[form.fpField] || form.fpField;
+          const locText = locationMap[form.fpLocation] || form.fpLocation;
+          const finText = financialMap[form.fpFinancial] || form.fpFinancial;
+
+          const parts = [
+            `• المؤهل الدراسي الحالي: ${eduText}`,
+            `• مستوى اللغة الإسبانية: ${spanishText}`,
+            `• المجال أو التخصص المرغوب: ${fieldText}`,
+            `• مكان التواجد الحالي: ${locText}`,
+            `• كشف الحساب البنكي والملاءة المالية: ${finText}`,
+          ];
+          if (form.message && form.message.trim()) {
+            parts.push(`• ملاحظات إضافية: ${form.message.trim()}`);
+          }
+          compiledMessage = parts.join("\n");
         }
 
         const submissionData = {
@@ -356,6 +439,41 @@ function Contact() {
               : (isRTL ? "مع العائلة (الزوج والأبناء)" : "With Family"),
             notes: form.message?.trim() || ""
           } : null,
+          vocationalTrainingDetails: form.service === "formacion-profesional" ? {
+            education: form.fpEducation,
+            educationLabel: form.fpEducation === "high_school" ? (isRTL ? "ثانوية عامة / بكالوريا" : "High School Diploma / Baccalaureate")
+              : form.fpEducation === "middle_school" ? (isRTL ? "شهادة إعدادية / تعليم أساسي" : "Middle School / Basic Education")
+              : form.fpEducation === "university" ? (isRTL ? "خريج جامعة / معهد عالي" : "University Degree / Higher Institute")
+              : form.fpEducation === "current_student" ? (isRTL ? "طالب حالياً (سأتخرج هذا العام)" : "Currently a student (graduating this year)")
+              : form.fpEducation,
+            spanishLevel: form.fpSpanishLevel,
+            spanishLevelLabel: form.fpSpanishLevel === "beginner" ? (isRTL ? "مبتدئ / لا أتحدث الإسبانية" : "Beginner / Do not speak Spanish")
+              : form.fpSpanishLevel === "intermediate" ? (isRTL ? "متوسط (A2 - B1)" : "Intermediate (A2 - B1)")
+              : form.fpSpanishLevel === "advanced" ? (isRTL ? "متقدم / أتقن اللغة (B2 فأعلى)" : "Advanced / Fluent (B2 or above)")
+              : form.fpSpanishLevel,
+            field: form.fpField,
+            fieldLabel: form.fpField === "tech" ? (isRTL ? "البرمجة وتكنولوجيا المعلومات والشبكات (DAW / DAM / ASIR)" : "Software, IT & Networking (DAW/DAM/ASIR)")
+              : form.fpField === "health" ? (isRTL ? "التمريض والرعاية الصحية والمختبرات (Sanidad)" : "Nursing, Healthcare & Labs (Sanidad)")
+              : form.fpField === "business" ? (isRTL ? "إدارة الأعمال والمالية والتسويق (Administración y Finanzas)" : "Business Admin, Finance & Marketing")
+              : form.fpField === "mechanics_energy" ? (isRTL ? "الكهرباء والميكانيكا والطاقة المتجددة" : "Electricity, Mechanics & Renewable Energy")
+              : form.fpField === "tourism_hospitality" ? (isRTL ? "السياحة وفنون الطهي والضيافة" : "Tourism, Culinary Arts & Hospitality")
+              : form.fpField === "other" ? (isRTL ? (form.fpFieldCustom ? `تخصص آخر (${form.fpFieldCustom})` : "تخصص آخر") : (form.fpFieldCustom ? `Other (${form.fpFieldCustom})` : "Other"))
+              : form.fpField === "undecided" ? (isRTL ? "لست متأكداً بعد / أحتاج استشارة لاختيار التخصص" : "Not sure yet / Need academic counseling")
+              : form.fpField,
+            fieldCustom: form.fpFieldCustom || "",
+            location: form.fpLocation,
+            locationLabel: form.fpLocation === "outside_spain" ? (isRTL ? "خارج إسبانيا" : "Outside Spain")
+              : form.fpLocation === "inside_spain_tourist" ? (isRTL ? "داخل إسبانيا بتأشيرة شنغن سياحية" : "Inside Spain on Schengen tourist visa")
+              : form.fpLocation === "inside_spain_arraigo" ? (isRTL ? "داخل إسبانيا (وضع غير نظامي / تسوية Arraigo Socioformativo)" : "Inside Spain (Irregular / Arraigo Socioformativo)")
+              : form.fpLocation === "inside_spain_student" ? (isRTL ? "داخل إسبانيا بإقامة طالب سارية (أرغب بالتجديد أو التحويل)" : "Inside Spain with valid student residence")
+              : form.fpLocation,
+            financial: form.fpFinancial,
+            financialLabel: form.fpFinancial === "yes" ? (isRTL ? "نعم، متوفر" : "Yes, available")
+              : form.fpFinancial === "soon" ? (isRTL ? "لا، ولكن يمكنني توفيره قبل موعد التقديم" : "No, but can provide it before filing")
+              : form.fpFinancial === "inquire" ? (isRTL ? "غير متوفر / أستفسر عن التكاليف والشروط أولاً" : "Not available / Inquiring about costs first")
+              : form.fpFinancial,
+            notes: form.message?.trim() || ""
+          } : null,
           created_at: new Date().toISOString(),
           created_date: new Date().toISOString(),
           marketingConsent: form.marketingConsent !== false,
@@ -376,6 +494,12 @@ function Contact() {
           incomeSource: "",
           savings30000: "",
           familyMembers: "",
+          fpEducation: "",
+          fpSpanishLevel: "",
+          fpField: "",
+          fpFieldCustom: "",
+          fpLocation: "",
+          fpFinancial: "",
           name: "",
           phone: "",
           email: "",
@@ -1097,6 +1221,386 @@ function Contact() {
                             isRTL
                               ? "أي معلومات إضافية عن وضعك المالي أو بلد إقامتك الحالي..."
                               : "Any other details you wish to add..."
+                          }
+                          dir={isRTL ? "rtl" : "ltr"}
+                          style={{ backgroundColor: "#ffffff", color: "#032C48" }}
+                          className="w-full p-3 text-xs sm:text-sm rounded-xl !bg-white !text-[#032C48] border !border-slate-200 hover:!border-slate-400 transition-colors shadow-2xs outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 resize-none"
+                        />
+                      </div>
+                    </motion.div>
+                  ) : form.service === "formacion-profesional" ? (
+                    <motion.div
+                      key="formacion-profesional-fields"
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.2 }}
+                      className="p-6 sm:p-8 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 space-y-6 sm:space-y-7"
+                    >
+                      <div className="pb-3 border-b border-[#032C48]/10">
+                        <h3 className="text-xs sm:text-sm font-bold text-[#032C48]">
+                          {isRTL
+                            ? "أسئلة تقييم دراسة التكوين المهني في إسبانيا (Formación Profesional - FP)"
+                            : "Vocational Training (FP) Eligibility Questions"}
+                        </h3>
+                      </div>
+
+                      {/* Question 1: المؤهل الدراسي الحالي */}
+                      <div>
+                        <label className="block text-xs sm:text-sm font-bold text-[#032C48] mb-2.5">
+                          {isRTL
+                            ? "ما هو آخر مؤهل دراسي حصلت عليه؟"
+                            : "What is your highest academic qualification?"}{" "}
+                          <span className="text-[#F15F22]">*</span>
+                        </label>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                          {[
+                            {
+                              value: "high_school",
+                              label: isRTL ? "ثانوية عامة / بكالوريا" : "High School Diploma / Baccalaureate",
+                            },
+                            {
+                              value: "middle_school",
+                              label: isRTL ? "شهادة إعدادية / تعليم أساسي" : "Middle School / Basic Education",
+                            },
+                            {
+                              value: "university",
+                              label: isRTL ? "خريج جامعة / معهد عالي" : "University Degree / Higher Institute",
+                            },
+                            {
+                              value: "current_student",
+                              label: isRTL ? "طالب حالياً (سأتخرج هذا العام)" : "Currently a student (graduating this year)",
+                            },
+                          ].map((opt) => {
+                            const isSelected = form.fpEducation === opt.value;
+                            return (
+                              <button
+                                key={opt.value}
+                                type="button"
+                                onClick={() => handleFieldChange("fpEducation", opt.value)}
+                                className="inline-flex items-center gap-2.5 cursor-pointer py-1 select-none group text-left rtl:text-right"
+                              >
+                                <span
+                                  className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-all ${
+                                    isSelected
+                                      ? "!bg-[#032C48] !border-[#032C48] text-white shadow-xs"
+                                      : "!bg-white !border-[#032C48]/30 group-hover:!border-[#032C48]"
+                                  }`}
+                                >
+                                  {isSelected && <Check className="w-3.5 h-3.5 stroke-[3] text-white" />}
+                                </span>
+                                <span
+                                  className={`text-xs sm:text-sm leading-snug transition-colors ${
+                                    isSelected ? "font-bold text-[#032C48]" : "font-normal text-[#032C48]/85 group-hover:text-[#032C48]"
+                                  }`}
+                                >
+                                  {opt.label}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                        {errors.fpEducation && (
+                          <p className="text-xs text-red-600 mt-1.5 font-medium">{errors.fpEducation}</p>
+                        )}
+                      </div>
+
+                      {/* Question 2: مستوى اللغة الإسبانية الحالي */}
+                      <div>
+                        <label className="block text-xs sm:text-sm font-bold text-[#032C48] mb-2.5">
+                          {isRTL
+                            ? "ما هو مستواك في اللغة الإسبانية حالياً؟"
+                            : "What is your current level of Spanish?"}{" "}
+                          <span className="text-[#F15F22]">*</span>
+                        </label>
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                          {[
+                            {
+                              value: "beginner",
+                              label: isRTL ? "مبتدئ / لا أتحدث الإسبانية" : "Beginner / Do not speak Spanish",
+                            },
+                            {
+                              value: "intermediate",
+                              label: isRTL ? "متوسط (A2 - B1)" : "Intermediate (A2 - B1)",
+                            },
+                            {
+                              value: "advanced",
+                              label: isRTL ? "متقدم / أتقن اللغة (B2 فأعلى)" : "Advanced / Fluent (B2 or above)",
+                            },
+                          ].map((opt) => {
+                            const isSelected = form.fpSpanishLevel === opt.value;
+                            return (
+                              <button
+                                key={opt.value}
+                                type="button"
+                                onClick={() => handleFieldChange("fpSpanishLevel", opt.value)}
+                                className="inline-flex items-center gap-2.5 cursor-pointer py-1 select-none group text-left rtl:text-right"
+                              >
+                                <span
+                                  className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-all ${
+                                    isSelected
+                                      ? "!bg-[#032C48] !border-[#032C48] text-white shadow-xs"
+                                      : "!bg-white !border-[#032C48]/30 group-hover:!border-[#032C48]"
+                                  }`}
+                                >
+                                  {isSelected && <Check className="w-3.5 h-3.5 stroke-[3] text-white" />}
+                                </span>
+                                <span
+                                  className={`text-xs sm:text-sm leading-snug transition-colors ${
+                                    isSelected ? "font-bold text-[#032C48]" : "font-normal text-[#032C48]/85 group-hover:text-[#032C48]"
+                                  }`}
+                                >
+                                  {opt.label}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                        {errors.fpSpanishLevel && (
+                          <p className="text-xs text-red-600 mt-1.5 font-medium">{errors.fpSpanishLevel}</p>
+                        )}
+                      </div>
+
+                      {/* Question 3: المجال أو التخصص المرغوب */}
+                      <div>
+                        <label className="block text-xs sm:text-sm font-bold text-[#032C48] mb-2.5">
+                          {isRTL
+                            ? "ما هو المجال أو التخصص الذي ترغب في دراسته؟"
+                            : "What field or specialty would you like to study?"}{" "}
+                          <span className="text-[#F15F22]">*</span>
+                        </label>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                          {[
+                            {
+                              value: "tech",
+                              label: isRTL
+                                ? "البرمجة وتكنولوجيا المعلومات والشبكات (DAW / DAM / ASIR)"
+                                : "Software, IT & Networking (DAW / DAM / ASIR)",
+                            },
+                            {
+                              value: "health",
+                              label: isRTL
+                                ? "التمريض والرعاية الصحية والمختبرات (Sanidad)"
+                                : "Nursing, Healthcare & Labs (Sanidad)",
+                            },
+                            {
+                              value: "business",
+                              label: isRTL
+                                ? "إدارة الأعمال والمالية والتسويق (Administración y Finanzas)"
+                                : "Business Admin, Finance & Marketing",
+                            },
+                            {
+                              value: "mechanics_energy",
+                              label: isRTL
+                                ? "الكهرباء والميكانيكا والطاقة المتجددة"
+                                : "Electricity, Mechanics & Renewable Energy",
+                            },
+                            {
+                              value: "tourism_hospitality",
+                              label: isRTL
+                                ? "السياحة وفنون الطهي والضيافة"
+                                : "Tourism, Culinary Arts & Hospitality",
+                            },
+                            {
+                              value: "other",
+                              label: isRTL
+                                ? "تخصص آخر (Other)"
+                                : "Other",
+                            },
+                            {
+                              value: "undecided",
+                              label: isRTL
+                                ? "لست متأكداً بعد / أحتاج استشارة لاختيار التخصص"
+                                : "Not sure yet / Need academic counseling",
+                            },
+                          ].map((opt) => {
+                            const isSelected = form.fpField === opt.value;
+                            return (
+                              <button
+                                key={opt.value}
+                                type="button"
+                                onClick={() => handleFieldChange("fpField", opt.value)}
+                                className="inline-flex items-center gap-2.5 cursor-pointer py-1 select-none group text-left rtl:text-right"
+                              >
+                                <span
+                                  className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-all ${
+                                    isSelected
+                                      ? "!bg-[#032C48] !border-[#032C48] text-white shadow-xs"
+                                      : "!bg-white !border-[#032C48]/30 group-hover:!border-[#032C48]"
+                                  }`}
+                                >
+                                  {isSelected && <Check className="w-3.5 h-3.5 stroke-[3] text-white" />}
+                                </span>
+                                <span
+                                  className={`text-xs sm:text-sm leading-snug transition-colors ${
+                                    isSelected ? "font-bold text-[#032C48]" : "font-normal text-[#032C48]/85 group-hover:text-[#032C48]"
+                                  }`}
+                                >
+                                  {opt.label}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                        {form.fpField === "other" && (
+                          <div className="pt-2">
+                            <input
+                              type="text"
+                              value={form.fpFieldCustom || ""}
+                              onChange={(e) => handleFieldChange("fpFieldCustom", e.target.value)}
+                              placeholder={
+                                isRTL
+                                  ? "يرجى كتابة التخصص أو المجال الذي ترغب بدراسته (اختياري)..."
+                                  : "Please specify your desired field or specialty (optional)..."
+                              }
+                              dir={isRTL ? "rtl" : "ltr"}
+                              style={{ backgroundColor: "#ffffff", color: "#032C48" }}
+                              className="w-full h-11 px-4 text-xs sm:text-sm rounded-xl !bg-white !text-[#032C48] border !border-slate-200 hover:!border-slate-400 transition-colors shadow-2xs outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40"
+                            />
+                          </div>
+                        )}
+                        {errors.fpField && (
+                          <p className="text-xs text-red-600 mt-1.5 font-medium">{errors.fpField}</p>
+                        )}
+                      </div>
+
+                      {/* Question 4: مكان تواجدك الحالي وحالتك القانونية */}
+                      <div>
+                        <label className="block text-xs sm:text-sm font-bold text-[#032C48] mb-2.5">
+                          {isRTL
+                            ? "أين تتواجد حالياً؟"
+                            : "Where are you currently located?"}{" "}
+                          <span className="text-[#F15F22]">*</span>
+                        </label>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                          {[
+                            {
+                              value: "outside_spain",
+                              label: isRTL ? "خارج إسبانيا" : "Outside Spain",
+                            },
+                            {
+                              value: "inside_spain_tourist",
+                              label: isRTL ? "داخل إسبانيا بتأشيرة شنغن سياحية" : "Inside Spain on Schengen tourist visa",
+                            },
+                            {
+                              value: "inside_spain_arraigo",
+                              label: isRTL
+                                ? "داخل إسبانيا (وضع غير نظامي / تسوية Arraigo Socioformativo)"
+                                : "Inside Spain (Irregular / Arraigo Socioformativo)",
+                            },
+                            {
+                              value: "inside_spain_student",
+                              label: isRTL
+                                ? "داخل إسبانيا بإقامة طالب سارية (أرغب بالتجديد أو التحويل)"
+                                : "Inside Spain with valid student residence",
+                            },
+                          ].map((opt) => {
+                            const isSelected = form.fpLocation === opt.value;
+                            return (
+                              <button
+                                key={opt.value}
+                                type="button"
+                                onClick={() => handleFieldChange("fpLocation", opt.value)}
+                                className="inline-flex items-center gap-2.5 cursor-pointer py-1 select-none group text-left rtl:text-right"
+                              >
+                                <span
+                                  className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-all ${
+                                    isSelected
+                                      ? "!bg-[#032C48] !border-[#032C48] text-white shadow-xs"
+                                      : "!bg-white !border-[#032C48]/30 group-hover:!border-[#032C48]"
+                                  }`}
+                                >
+                                  {isSelected && <Check className="w-3.5 h-3.5 stroke-[3] text-white" />}
+                                </span>
+                                <span
+                                  className={`text-xs sm:text-sm leading-snug transition-colors ${
+                                    isSelected ? "font-bold text-[#032C48]" : "font-normal text-[#032C48]/85 group-hover:text-[#032C48]"
+                                  }`}
+                                >
+                                  {opt.label}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                        {errors.fpLocation && (
+                          <p className="text-xs text-red-600 mt-1.5 font-medium">{errors.fpLocation}</p>
+                        )}
+                      </div>
+
+                      {/* Question 5: القدرة المالية / كشف الحساب البنكي */}
+                      <div>
+                        <label className="block text-xs sm:text-sm font-bold text-[#032C48] mb-2.5">
+                          {isRTL
+                            ? "هل يتوفر لديك (أو لدى أحد الوالدين كضامن) كشف حساب بنكي يغطي نفقات الدراسة والمعيشة (حوالي 7,000 إلى 8,000 يورو)؟"
+                            : "Do you or a parent guarantor have a bank statement covering study and living expenses (~€7,000 - €8,000)?"}{" "}
+                          <span className="text-[#F15F22]">*</span>
+                        </label>
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                          {[
+                            {
+                              value: "yes",
+                              label: isRTL ? "نعم، متوفر" : "Yes, available",
+                            },
+                            {
+                              value: "soon",
+                              label: isRTL ? "لا، ولكن يمكنني توفيره قبل موعد التقديم" : "No, but can provide it before filing",
+                            },
+                            {
+                              value: "inquire",
+                              label: isRTL ? "غير متوفر / أستفسر عن التكاليف والشروط أولاً" : "Not available / Inquiring about costs first",
+                            },
+                          ].map((opt) => {
+                            const isSelected = form.fpFinancial === opt.value;
+                            return (
+                              <button
+                                key={opt.value}
+                                type="button"
+                                onClick={() => handleFieldChange("fpFinancial", opt.value)}
+                                className="inline-flex items-center gap-2.5 cursor-pointer py-1 select-none group text-left rtl:text-right"
+                              >
+                                <span
+                                  className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-all ${
+                                    isSelected
+                                      ? "!bg-[#032C48] !border-[#032C48] text-white shadow-xs"
+                                      : "!bg-white !border-[#032C48]/30 group-hover:!border-[#032C48]"
+                                  }`}
+                                >
+                                  {isSelected && <Check className="w-3.5 h-3.5 stroke-[3] text-white" />}
+                                </span>
+                                <span
+                                  className={`text-xs sm:text-sm leading-snug transition-colors ${
+                                    isSelected ? "font-bold text-[#032C48]" : "font-normal text-[#032C48]/85 group-hover:text-[#032C48]"
+                                  }`}
+                                >
+                                  {opt.label}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                        {errors.fpFinancial && (
+                          <p className="text-xs text-red-600 mt-1.5 font-medium">{errors.fpFinancial}</p>
+                        )}
+                      </div>
+
+                      {/* Optional Notes for FP */}
+                      <div>
+                        <label
+                          htmlFor="message"
+                          className="block text-xs font-bold text-[#032C48] mb-1.5"
+                        >
+                          {isRTL ? "ملاحظات أو استفسارات إضافية (اختياري)" : "Additional Notes or Questions (Optional)"}
+                        </label>
+                        <textarea
+                          id="message"
+                          name="message"
+                          rows={2}
+                          value={form.message}
+                          onChange={(e) => handleFieldChange("message", e.target.value)}
+                          placeholder={
+                            isRTL
+                              ? "أي تفاصيل إضافية تود مشاركتها حول مؤهلك، المدينة المفضلة، أو خطتك..."
+                              : "Any other details you wish to add regarding your studies, preferred city, or plan..."
                           }
                           dir={isRTL ? "rtl" : "ltr"}
                           style={{ backgroundColor: "#ffffff", color: "#032C48" }}
