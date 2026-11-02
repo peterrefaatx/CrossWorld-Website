@@ -63,6 +63,9 @@ const Sidebar = memo(() => {
           <img
             src="/images/logostencil.svg"
             alt=""
+            width="160"
+            height="160"
+            decoding="async"
             className="w-full h-full object-contain"
           />
         </div>
@@ -118,7 +121,7 @@ const Sidebar = memo(() => {
                 href={`#${item.id}`}
                 className="flex items-center gap-2.5 px-3 py-2 text-xs sm:text-[13px] text-[#032C48]/75 hover:text-[#F15F22] hover:bg-slate-50 transition-colors rounded-xl font-medium"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#032C48]/30 shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#032C48]/50 shrink-0" />
                 <span className="truncate">{item.label}</span>
               </a>
             </li>
@@ -438,7 +441,11 @@ function NomadasDigitales() {
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
           <img
             src="/images/digitalnomadhero.png"
-            alt="Digital Nomad Spain"
+            alt={isRTL ? "مكتب عمل حديث للرحل الرقميين في إسبانيا" : "Modern remote workspace for digital nomads in Spain"}
+            fetchPriority="high"
+            decoding="async"
+            width="1920"
+            height="560"
             className="w-full h-full object-cover object-[center_55%] transition-transform duration-200"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20" />
@@ -457,6 +464,9 @@ function NomadasDigitales() {
           <img
             src="/images/logostencil.svg"
             alt=""
+            width="128"
+            height="128"
+            decoding="async"
             className="w-full h-full object-contain"
           />
         </div>
@@ -555,10 +565,12 @@ function NomadasDigitales() {
               {/* ─── SECTION: 2026 Legal Alert Banner ─── */}
               <div
                 id="alert"
-                className="bg-[#FFF8F0] border-l-4 rtl:border-l-0 rtl:border-r-4 border-[#F15F22] p-5 sm:p-7 rounded-2xl border-y border-r rtl:border-r-4 rtl:border-l border-orange-200/60 shadow-xs"
+                className="bg-[#FFF8F0] border border-orange-200/80 p-5 sm:p-7 rounded-2xl shadow-xs relative overflow-hidden"
               >
                 <div className="flex items-center gap-3 mb-2.5">
-                  <AlertTriangle className="w-5 h-5 text-[#F15F22] shrink-0" />
+                  <div className="w-8 h-8 rounded-lg bg-[#F15F22]/10 text-[#F15F22] flex items-center justify-center shrink-0">
+                    <AlertTriangle className="w-4 h-4 text-[#F15F22]" />
+                  </div>
                   <h3 className={`text-sm sm:text-base font-bold text-[#032C48] uppercase tracking-wider ${isRTL ? "font-cairo" : "font-heading"}`}>
                     {t("digitalNomad.alert.title", "تنبيه قانوني: تحديث متطلبات ٢٠٢٦")}
                   </h3>
@@ -592,7 +604,7 @@ function NomadasDigitales() {
                           <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-[#F15F22]" />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <div className="text-[10px] sm:text-xs font-semibold text-[#032C48]/60 uppercase tracking-wider">
+                          <div className="text-[10px] sm:text-xs font-semibold text-[#032C48]/75 uppercase tracking-wider">
                             {fact.label}
                           </div>
                           <div className={`text-xs sm:text-base font-bold text-[#032C48] mt-0.5 sm:mt-1 leading-snug break-words ${isRTL ? "font-cairo" : "font-heading"}`}>
@@ -701,7 +713,7 @@ function NomadasDigitales() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                   {/* Path A */}
-                  <div className="p-4 sm:p-7 bg-[#EAEFF5] border-t-4 border-t-[#032C48] rounded-2xl shadow-xs border-x border-b border-slate-200/60 flex flex-col justify-between">
+                  <div className="p-4 sm:p-7 bg-[#EAEFF5] rounded-2xl shadow-xs border border-slate-300/80 flex flex-col justify-between hover:border-[#032C48]/30 transition-all duration-200">
                     <div>
                       <span className="text-[10px] sm:text-xs font-bold text-[#032C48] uppercase tracking-wider block mb-1 sm:mb-2 font-mono">
                         {t("digitalNomad.paths.pathA.label", "المسار الأول")}
@@ -716,13 +728,13 @@ function NomadasDigitales() {
                         )}
                       </p>
                     </div>
-                    <div className="text-[10px] sm:text-xs font-semibold text-[#032C48]/60 border-t border-[#032C48]/10 pt-2 sm:pt-3">
+                    <div className="text-[10px] sm:text-xs font-semibold text-[#032C48]/75 border-t border-[#032C48]/10 pt-2 sm:pt-3">
                       ✓ {isRTL ? "مناسب لمن يريد السفر بتأشيرة جاهزة مسبقاً" : "Ideal for applying before traveling to Spain"}
                     </div>
                   </div>
 
                   {/* Path B */}
-                  <div className="p-4 sm:p-7 bg-[#EEF4F8] border-t-4 border-t-[#F15F22] rounded-2xl shadow-xs border-x border-b border-slate-200/60 flex flex-col justify-between">
+                  <div className="p-4 sm:p-7 bg-[#EEF4F8] rounded-2xl shadow-xs border border-orange-200/90 flex flex-col justify-between hover:border-[#F15F22]/40 transition-all duration-200">
                     <div>
                       <span className="text-[10px] sm:text-xs font-bold text-[#F15F22] uppercase tracking-wider block mb-1 sm:mb-2 font-mono">
                         {t("digitalNomad.paths.pathB.label", "المسار الثاني (الأكثر طلباً)")}
@@ -871,7 +883,7 @@ function NomadasDigitales() {
                     </h2>
                     <div className="h-1 w-10 bg-[#F15F22] mt-2 rounded-full" />
                   </div>
-                  <span className="text-xs text-[#032C48]/60 font-medium">
+                  <span className="text-xs text-[#032C48]/75 font-medium">
                     {isRTL ? "تم حجب البيانات الشخصية حفاظاً على الخصوصية" : "Personal data redacted for privacy"}
                   </span>
                 </div>
@@ -886,12 +898,15 @@ function NomadasDigitales() {
                       <button
                         type="button"
                         onClick={() => setSelectedProof(proof)}
-                        className="relative group w-16 h-20 sm:w-20 sm:h-24 rounded-xl overflow-hidden border border-slate-200/80 bg-[#F8FAFC] shrink-0 cursor-pointer shadow-2xs focus:outline-none block"
+                        className="relative group w-16 h-20 sm:w-20 sm:h-24 rounded-xl overflow-hidden border border-slate-200/80 bg-[#F8FAFC] shrink-0 cursor-pointer shadow-2xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F15F22] block"
                       >
                         <img
                           src={proof.image}
                           alt={proof.alt}
                           loading="lazy"
+                          decoding="async"
+                          width="80"
+                          height="96"
                           className="w-full h-full object-cover object-top transition-transform duration-200 group-hover:scale-105"
                         />
                         <div className="absolute inset-0 bg-[#032C48]/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
@@ -1007,6 +1022,9 @@ function NomadasDigitales() {
                       <img
                         src="/images/logostencil.svg"
                         alt=""
+                        width="160"
+                        height="160"
+                        decoding="async"
                         className="w-full h-full object-contain"
                       />
                     </div>
@@ -1237,7 +1255,7 @@ function NomadasDigitales() {
                       </div>
                       <div className="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-[#F15F22]">
                         <span>{isRTL ? "اقرأ الدليل كاملاً" : "Read Full Guide"}</span>
-                        <span className="text-[#032C48]/40 font-mono text-[11px]">2026</span>
+                        <span className="text-[#032C48]/70 font-mono text-[11px]">2026</span>
                       </div>
                     </Link>
                   ))}
@@ -1263,8 +1281,11 @@ function NomadasDigitales() {
                       >
                         <button
                           type="button"
+                          id={`faq-button-${idx}`}
+                          aria-expanded={isOpen}
+                          aria-controls={`faq-answer-${idx}`}
                           onClick={() => toggleFaq(idx)}
-                          className="w-full p-4 sm:p-6 text-right rtl:text-right ltr:text-left flex items-start justify-between gap-3 font-bold text-sm sm:text-base lg:text-lg text-[#032C48] hover:text-[#F15F22] transition-colors focus:outline-none"
+                          className="w-full p-4 sm:p-6 text-right rtl:text-right ltr:text-left flex items-start justify-between gap-3 font-bold text-sm sm:text-base lg:text-lg text-[#032C48] hover:text-[#F15F22] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F15F22] focus-visible:ring-offset-2"
                         >
                           <div className="flex items-start gap-2.5 sm:gap-3 flex-1 min-w-0">
                             <HelpCircle className="w-4 h-4 sm:w-5 sm:h-5 text-[#F15F22] shrink-0 mt-0.5" />
@@ -1277,7 +1298,12 @@ function NomadasDigitales() {
                           />
                         </button>
                         {isOpen && (
-                          <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-1 text-sm sm:text-base text-[#032C48]/80 leading-relaxed border-t border-slate-100 break-words">
+                          <div
+                            id={`faq-answer-${idx}`}
+                            role="region"
+                            aria-labelledby={`faq-button-${idx}`}
+                            className="px-5 sm:px-6 pb-5 sm:pb-6 pt-1 text-sm sm:text-base text-[#032C48]/80 leading-relaxed border-t border-slate-100 break-words"
+                          >
                             {faq.a}
                           </div>
                         )}
@@ -1302,7 +1328,8 @@ function NomadasDigitales() {
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto animate-in fade-in duration-150"
+          aria-labelledby="proof-modal-title"
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto animate-in fade-in duration-150 motion-reduce:animate-none"
           onClick={() => setSelectedProof(null)}
         >
           <div
@@ -1311,16 +1338,19 @@ function NomadasDigitales() {
           >
             {/* Minimal Clean Header Without FAVORABLE Tag */}
             <div className="bg-white px-5 py-3 border-b border-slate-100 flex items-center justify-between gap-3 shrink-0">
-              <h3 className={`text-xs sm:text-sm font-bold text-[#032C48] break-words line-clamp-2 ${isRTL ? "font-cairo" : "font-heading"}`}>
+              <h3
+                id="proof-modal-title"
+                className={`text-xs sm:text-sm font-bold text-[#032C48] break-words line-clamp-2 ${isRTL ? "font-cairo" : "font-heading"}`}
+              >
                 {selectedProof.title}
               </h3>
               <button
                 type="button"
                 onClick={() => setSelectedProof(null)}
-                className="w-8 h-8 rounded-full text-[#032C48]/60 hover:text-[#032C48] hover:bg-neutral-100 flex items-center justify-center transition-colors shrink-0 cursor-pointer"
-                aria-label="Close"
+                className="w-10 h-10 rounded-full text-[#032C48]/75 hover:text-[#032C48] hover:bg-neutral-100 flex items-center justify-center transition-colors shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F15F22]"
+                aria-label={isRTL ? "إغلاق النافذة" : "Close dialog"}
               >
-                <X className="w-4 h-4" />
+                <X className="w-5 h-5" />
               </button>
             </div>
 
@@ -1346,7 +1376,7 @@ function NomadasDigitales() {
               <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
                 <Link
                   to={`/${currentLang}/article/${selectedProof.articleSlug}/`}
-                  className="px-4 py-2 bg-[#032C48] hover:bg-[#071F32] text-white font-bold rounded-full transition-all duration-200 inline-flex items-center gap-1 shadow-xs hover:-translate-y-0.5"
+                  className="px-4 py-2 bg-[#032C48] hover:bg-[#071F32] text-white font-bold rounded-full transition-all duration-200 inline-flex items-center gap-1 shadow-xs hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F15F22]"
                   onClick={() => setSelectedProof(null)}
                 >
                   <span className={isRTL ? "font-cairo" : "font-heading"}>{isRTL ? "قراءة دراسة الحالة" : "Read Case Study"}</span>
@@ -1355,7 +1385,7 @@ function NomadasDigitales() {
                 <button
                   type="button"
                   onClick={() => setSelectedProof(null)}
-                  className="px-4 py-2 border border-slate-200 hover:bg-neutral-50 text-[#032C48] font-bold rounded-full transition-colors cursor-pointer"
+                  className="px-4 py-2 border border-slate-200 hover:bg-neutral-50 text-[#032C48] font-bold rounded-full transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#032C48]"
                 >
                   <span className={isRTL ? "font-cairo" : "font-heading"}>{isRTL ? "إغلاق" : "Close"}</span>
                 </button>
