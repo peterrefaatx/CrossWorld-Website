@@ -219,13 +219,13 @@ export default function Article() {
 
   const currentSlug = isRTL ? arSlug : enSlug;
 
-  // Canonical SEO URL redirect: if accessed via raw hex ObjectId, redirect to canonical slug
+  // Canonical SEO URL redirect: if accessed via alternate language slug or raw hex ObjectId, redirect to canonical slug
   useEffect(() => {
     if (!article || !id) return;
     const targetSlug = isRTL
       ? (article.slug_ar || article.slug)
       : (article.slug_en || article.slugEn || article.slug);
-    if (targetSlug && id !== targetSlug && /^[0-9a-fA-F]{24}$/.test(id)) {
+    if (targetSlug && id !== targetSlug) {
       navigate(`/${currentLang}/article/${targetSlug}/`, { replace: true });
     }
   }, [article, id, isRTL, currentLang, navigate]);
