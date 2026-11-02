@@ -303,27 +303,27 @@
       "countries": "countries"
     },
     "whatIs": {
-      "title": "What is Digital Nomad Residency?",
-      "intro1": "The Digital Nomad visa in Spain is a residence program designed for non-EU citizens, allowing them to live legally in Spain while working remotely for companies or clients outside the country.",
-      "intro2": "This visa was launched under the Startup Law to attract international talent and support the modern internet-based work style. It is one of the best options for people who want to combine remote work with stability in an advanced European environment.",
-      "intro3": "This visa offers great flexibility in application, as you can apply from outside Spain through the consulate, or from within Spain while on a tourist visa. It also allows adding family members and enjoying a high standard of living and strong infrastructure.",
+      "title": "What is Spain's Digital Nomad Visa & Remote Work Permit?",
+      "intro1": "The Spain Digital Nomad Visa is an official legal residency program for non-EU citizens, allowing them to live lawfully in Spain while working remotely for foreign companies, global clients, or their own remote enterprise.",
+      "intro2": "Enacted under Spain's Startup Act (Ley de Startups 28/2022), this residency pathway was designed to attract top international tech talent, remote executives, and specialized freelancers seeking European lifestyle and long-term security.",
+      "intro3": "The program provides tremendous flexibility: you can apply either through the Spanish consulate in your home country (1-year visa) or directly inside Spain on a tourist Schengen visa for an immediate 3-year residency permit with full family inclusion.",
       "benefits": {
-        "title": "Benefits include:",
-        "legal": "Legal residence in Spain",
-        "remote": "Ability to work remotely officially",
-        "duration": "Residence period up to 3 years (depending on application method)",
-        "renewal": "Possibility of renewal and conversion to permanent residence",
-        "family": "Ability to bring family members"
+        "title": "Core Benefits:",
+        "legal": "Full legal residency in Spain",
+        "remote": "Authorized 100% remote work freedom",
+        "duration": "Direct 3-year permit when applying within Spain",
+        "renewal": "Clear path to permanent residency and citizenship",
+        "family": "Full family inclusion with work rights for spouses"
       },
-      "requirements": "To obtain the visa, you must prove remote work for an entity outside Spain, provide stable income, in addition to valid health insurance.",
-      "conclusion": "Spain provides an ideal environment for digital nomads, thanks to quality of life, internet speed, and city diversity, making it a distinguished destination for work and living at the same time."
+      "requirements": "To qualify, you must demonstrate ongoing remote work for foreign clients or employers, meet the statutory income threshold (€2,850/month), and maintain compliant private health insurance.",
+      "conclusion": "Spain offers an unbeatable combination of safety, high internet speeds, dynamic international communities, and premier quality of life, making it Europe's #1 digital nomad destination."
     },
     "alert": {
-      "title": "Legal Notice — 2026",
-      "text": "The Spanish government now strictly enforces the monthly income requirement of €2,849 and social coverage certificates."
+      "title": "Legal Notice — 2026 Requirements Update",
+      "text": "The Spanish immigration authority strictly enforces the €2,850/mo minimum income and social coverage certification or Spanish Autónomo registration."
     },
     "quickFacts": {
-      "title": "Quick Overview — 2026",
+      "title": "Spain Digital Nomad Visa Key Facts & Benchmarks (2026)",
       "validity": "Initial Validity",
       "validityValue": "1 year (consulate) or 3 years (within Spain)",
       "renewal": "Renewal",
@@ -338,15 +338,15 @@
       "spanishClientsValue": "Allowed (up to 20% of total income)"
     },
     "eligibility": {
-      "title": "Eligibility Requirements — 2026 Update",
-      "intro": "To qualify, you must meet three axes: professional profile, company stability, and financial solvency.",
+      "title": "Spain Digital Nomad Visa Requirements & Income Criteria (€2,850/mo)",
+      "intro": "To qualify, you must satisfy two core pillars: professional credentials and documented financial solvency.",
       "professional": {
         "title": "1. Professional Profile and Experience",
-        "degree": "Recognized university degree, or 3 years of experience in your current field.",
-        "proof": "Proof of working with your company or clients for at least 3 months before application."
+        "degree": "Recognized university degree, or 3 years of verified professional experience in your current field.",
+        "proof": "Proof of active contractual relationship with your foreign employer or clients for at least 3 months prior to applying."
       },
       "financial": {
-        "title": "2. Financial Requirements",
+        "title": "2. Financial Solvency Requirements",
         "tableHeaders": {
           "family": "Family Composition",
           "monthly": "Monthly Requirement",
@@ -357,48 +357,77 @@
           "spouse": "+ Spouse/Partner",
           "child": "+ Each Child"
         },
-        "tip": "Tip: We recommend showing at least €3,000 monthly to ensure smooth approval."
+        "tip": "Expert Tip: We recommend presenting verifiable bank statements showing at least €3,000 monthly for seamless approval."
       }
     },
     "paths": {
-      "title": "Application Paths",
+      "title": "Application Pathways: Spanish Consulate vs. Fast-Track UGE Madrid",
       "pathA": {
-        "label": "Path A",
-        "title": "Via Consulate (1 Year)",
-        "desc": "Applied at the Spanish consulate in your country. Best for those who want peace of mind before traveling."
+        "label": "Pathway A",
+        "title": "Via Spanish Consulate (1-Year Visa)",
+        "desc": "Submitted at the Spanish consulate in your country of residence. Best for applicants who prefer obtaining a travel visa prior to entering Spain."
       },
       "pathB": {
-        "label": "Path B",
-        "title": "From Within Spain (3 Years)",
-        "desc": "Enter as a tourist and apply via UGE-CE portal. Faster processing and immediate 3-year residence."
+        "label": "Pathway B (Most Popular)",
+        "title": "From Within Spain (Direct 3-Year Permit)",
+        "desc": "Enter Spain on a Schengen tourist visa and submit electronically to the UGE-CE in Madrid. Grants an immediate 3-year permit within 20 working days."
       }
     },
     "taxes": {
-      "title": "Taxes and Beckham Law",
-      "intro": "Digital nomad residence holders are eligible for the Beckham Law — a fixed 24% tax instead of progressive brackets.",
+      "title": "Spain Digital Nomad Taxes: Standard Net Profit (IRPF) vs. Beckham Law (24%)",
+      "intro": "Spain does not impose a single mandatory tax regime on remote workers and contractors. Spanish law allows you to choose the most advantageous tax route based on your gross income and deductible business expenses:",
+      "standard": {
+        "title": "Tax on «Net Profit» After Expense Deductions (IRPF)",
+        "subtitle": "You only pay tax on your actual net profits after deducting all qualifying business and operational expenses.",
+        "p1": "Full Deduction of Business Expenses: Software subscriptions, cloud hosting (AWS, GitHub, ChatGPT), hardware, laptops, coworking memberships, and internet/phone bills.",
+        "p2": "Home Office Expense Deductions: Legally deduct up to 30% of residential utilities (electricity, water, gas, internet) allocated to your dedicated home workspace.",
+        "p3": "Personal & Family Allowances: The first €5,550 of net income is completely tax-free (0% bracket), increasing automatically with dependent children or non-working spouse.",
+        "p4": "Automatic 5% to 7% Generic Deduction: Applied automatically for hard-to-document operational expenses (Gastos de Difícil Justificación).",
+        "verdict": "Best suited for: Remote professionals with deductible operating expenses or net annual earnings below €50,000–€55,000, where the effective tax rate is substantially below 24%."
+      },
       "beckham": {
-        "label": "Beckham Law (DNV)",
-        "rate": "24%",
-        "desc": "Fixed tax, wealth exemption, no form 720, guaranteed 6 years"
+        "title": "Fixed 24% Flat Rate on Gross Income (Beckham Law)",
+        "subtitle": "Shield high earnings from progressive Spanish tax brackets that reach up to 47%.",
+        "p1": "Fixed 24% flat rate applied on worldwide employment income up to €600,000/year, guaranteed for 6 continuous tax years.",
+        "p2": "Complete Wealth Tax Exemption on worldwide assets, properties, and capital held outside of Spanish territory.",
+        "p3": "Form 720 Exemption: Full waiver from the mandatory annual declaration of foreign bank accounts and overseas assets.",
+        "p4": "No Expense Deductions: Tax is assessed directly on gross earnings without the ability to deduct operating costs.",
+        "verdict": "Best suited for: Senior tech executives, consultants, and contractors earning over €55,000–€60,000/year with minimal business overhead."
+      },
+      "simulation": {
+        "title": "Comparative Tax Simulation by CrossWorld Madrid",
+        "desc": "Never guess your numbers. Our certified tax accountants in Madrid (Gestoría Fiscal) analyze your contracts and projected expenses, running a side-by-side simulation to pinpoint the legally optimal regime, while managing all quarterly and annual filings (Modelo 130, IRPF, Renta) directly with the Spanish Tax Agency (Hacienda)."
       }
     },
     "faq": {
-      "title": "Frequently Asked Questions",
+      "title": "Frequently Asked Questions About Spain's Digital Nomad Visa",
       "q1": {
-        "q": "Can I work with Spanish clients?",
-        "a": "Yes, working with Spanish clients is allowed provided their income does not exceed 20% of your total annual income."
+        "q": "Can I work with Spanish clients on a Digital Nomad Visa?",
+        "a": "Yes. Spanish law allows remote workers and freelancers to derive up to 20% of their total gross income from clients or companies established within Spain."
       },
       "q2": {
-        "q": "Can I add family members?",
-        "a": "Yes, you can add spouse and minor children as dependents with increased income requirements."
+        "q": "Can I add family members to the Digital Nomad application?",
+        "a": "Yes. Spouses, legal partners, and dependent children can be included simultaneously. Adult dependents receive open work authorization across Spain from day one."
       },
       "q3": {
-        "q": "What happens after 3 years?",
-        "a": "The residence can be renewed for an additional 2 years, and after 5 years you can apply for permanent residence."
+        "q": "Can Spain Digital Nomad Visa lead to permanent residency and citizenship?",
+        "a": "Yes. All years spent on Spain's Digital Nomad Residence permit count 100% toward the 5-year requirement for Spanish and EU Permanent Residency (Residencia de Larga Duración), as well as Spanish citizenship and passport eligibility."
       },
       "q4": {
-        "q": "Do I need a Spanish bank account?",
-        "a": "Not a requirement for application, but practically necessary for daily life and some administrative procedures."
+        "q": "What is the difference between applying at a Spanish consulate vs. inside Spain via UGE?",
+        "a": "Consular applications grant a 1-year visa and are subject to embassy appointment queues. Applying from within Spain (on a tourist Schengen visa) grants an immediate 3-year residency permit processed directly by the UGE-CE in Madrid in 20 working days under the favorable administrative silence doctrine."
+      },
+      "q5": {
+        "q": "Which is better for me: the Beckham Law (24%) or the standard Autónomo tax regime on net profit?",
+        "a": "It depends on your gross revenue and overhead: If you earn over €55,000–€60,000 annually with low business costs, the Beckham Law (24% flat rate) saves you substantial taxes compared to standard progressive brackets reaching 47%. Conversely, if your income is moderate or you have significant deductible business expenses, the standard Autónomo regime allows you to deduct expenses and pay tax solely on net profits, yielding an effective rate below 24%. Our tax team runs a pre-filing simulation to identify your best option."
+      },
+      "q6": {
+        "q": "Does Spain accept remote contractor agreements from platforms like Deel and Upwork?",
+        "a": "Yes. The Spanish UGE officially recognizes remote contractor agreements, invoices, and payment summaries from platforms like Deel, Upwork, and foreign LLCs, provided contracts have been active for at least 3 months with bank statements proving income of at least €2,850/month."
+      },
+      "q7": {
+        "q": "What private health insurance is required for Spain's Digital Nomad Visa?",
+        "a": "Applicants must provide a comprehensive private health insurance policy from an authorized Spanish insurer with zero copay (Sin Copago), zero waiting periods (Sin Carencia), and full coverage equivalent to the Spanish National Health System."
       }
     },
     "sidebar": {
@@ -415,7 +444,8 @@
         "eligibility": "Eligibility Requirements",
         "paths": "Application Paths",
         "taxes": "Taxes",
-        "faq": "Frequently Asked Questions"
+        "faq": "Frequently Asked Questions",
+        "gulfEgypt": "Gulf Expats & Egypt Tech Talent"
       },
       "contact": {
         "title": "Contact Us",
@@ -426,6 +456,37 @@
     "cta": {
       "title": "Ready to Start? We're Here",
       "highlight": "to Help You"
+    },
+    "gulfEgypt": {
+      "toc": "Gulf Expats & Egypt Tech Talent",
+      "badge": "Specialized Pathway · GCC & Egypt",
+      "title": "Spain Digital Nomad Residency for Gulf Expats & Senior Tech Freelancers in Egypt",
+      "desc": "Engineered for tech leads, remote consultants, and entrepreneurs earning hard currency (USD / EUR / SAR / AED) seeking European permanent stability (Plan B) and Schengen mobility for their families without disrupting their global contracts.",
+      "gulfCard": {
+        "badge": "🇸🇦 KSA · 🇦🇪 UAE · 🇶🇦 Qatar · 🇰🇼 Kuwait",
+        "title": "Permanent European Mobility: The Ultimate Plan B Beyond Temporary Work Visas",
+        "subtitle": "A strategic pathway for high-earning professionals in the GCC seeking permanent European residency and future passport eligibility for their families.",
+        "point1Title": "Direct 3-Year UGE Permit in 20 Working Days",
+        "point1Desc": "Skip consular appointment delays in Riyadh or Dubai. Enter Spain on a valid Schengen visa and file directly with the UGE-CE in Madrid for an expedited 3-year residency permit.",
+        "point2Title": "Immediate Family Inclusion & European Education",
+        "point2Desc": "Include your spouse and children from day one. Spouses receive full open work authorization, and your children gain access to Spain's world-class public education and healthcare.",
+        "point3Title": "Beckham Law Tax Shield (24% Flat Rate)",
+        "point3Desc": "Moving to Europe does not mean paying 48% tax. The Beckham Law caps your Spanish personal tax at a fixed 24% on income up to €600,000 for 6 continuous tax years.",
+        "cta": "Consult Gulf Expat Specialist (WhatsApp)"
+      },
+      "egyptCard": {
+        "badge": "🇪🇬 Senior Tech Freelancers & Remote Talent (USD / EUR)",
+        "title": "Turn Remote Foreign Contracts into European Residency & Global Banking Freedom",
+        "subtitle": "For senior engineers, developers, and agency owners in Egypt earning foreign income through Deel, Upwork, or foreign entities.",
+        "point1Title": "Deel, Upwork & Foreign LLC Contracts Fully Accepted",
+        "point1Desc": "Contracts and invoices via platforms like Deel or Upwork or direct foreign client agreements qualify 100% when backed with 3 months of bank statements and proof of experience.",
+        "point2Title": "Spanish Autónomo Registration with Reduced €80/Mo Tarifa Plana",
+        "point2Desc": "Because Egypt lacks a bilateral social security agreement with Spain, we register you as a Spanish Autónomo with the discounted flat contribution rate (€80/month for year one).",
+        "point3Title": "Unrestricted European Banking & Multi-Currency Freedom",
+        "point3Desc": "Official Spanish IBAN bank accounts, global payment gateway access (Stripe / PayPal), and zero restrictions or currency conversion risks on hard currency transfers.",
+        "cta": "Evaluate Freelance Profile (Egypt)"
+      },
+      "proofCallout": "Inspect Official 3-Year UGE Madrid Approval Issued for an Egyptian Tech Contractor"
     }
   },
   "nonLucrativa": {
@@ -1404,9 +1465,9 @@
       "desc": "Contact CrossWorld's legal and relocation team in Madrid for consultation regarding Spanish visas, residency applications, and university admissions."
     },
     "digitalNomad": {
-      "title": "CrossWorld | Digital Nomad Residency Spain",
-      "description": "Legal guide to Spain's Digital Nomad Residency: income criteria, remote work contracts, Beckham Law 24% tax rate, and 3-year residence permits.",
-      "desc": "Legal guide to Spain's Digital Nomad Residency: income criteria, remote work contracts, Beckham Law 24% tax rate, and 3-year residence permits."
+      "title": "Spain Digital Nomad Visa (2026 3-Year Guide) | CrossWorld",
+      "description": "Apply for Spain Digital Nomad Visa (3-year permit via UGE Madrid). Complete guide to €2,850 monthly income, remote contracts, Beckham Law 24%, and family.",
+      "desc": "Apply for Spain Digital Nomad Visa (3-year permit via UGE Madrid). Complete guide to €2,850 monthly income, remote contracts, Beckham Law 24%, and family."
     },
     "studySpain": {
       "title": "CrossWorld | Study in Spain",

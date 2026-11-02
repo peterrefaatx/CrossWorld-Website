@@ -585,8 +585,13 @@ export default function Article() {
               <ArticleIndex sections={sections} isRTL={isRTL} isMobile={false} />
             </div>
 
-            {/* 2. Free Consultation Card (Minimal & Clean) */}
-            <ConsultationCard currentLang={currentLang} isRTL={isRTL} />
+            {/* 2. Free Consultation Card (Context-Aware for Digital Nomads & General) */}
+            <ConsultationCard
+              currentLang={currentLang}
+              isRTL={isRTL}
+              category={articleCategory}
+              articleId={article?.id}
+            />
 
             {/* 3. Madrid Headquarters Office Card */}
             <div className="bg-[#F8FAFB] p-5 rounded-[6px] border border-[#032C48]/10 shadow-xs text-xs space-y-3">

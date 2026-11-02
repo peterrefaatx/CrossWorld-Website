@@ -15,13 +15,22 @@ export const CONTACT = {
 
 // WhatsApp Messages
 export const WHATSAPP_MESSAGES = {
-  default: 'مرحباً، أود الاستفسار عن خدماتكم',
-  digitalNomad: 'مرحباً، أود الاستفسار عن إقامة الرحل الرقميين',
-  nonLucrativa: 'مرحباً، أود الاستفسار عن تأشيرة الإقامة غير الربحية',
-  arraigo: 'مرحباً، أود الاستفسار عن إقامة Arraigo Sociolaboral',
-  regularization: 'مرحباً، أود الاستفسار عن التسوية الاستثنائية',
+  default: 'مرحباً، أود الاستفسار عن خدماتكم في إسبانيا',
+  defaultEn: 'Hello, I would like to inquire about your Spanish residency and legal services.',
+  digitalNomad: 'مرحباً، أعمل عن بُعد / فريلانسر بدخل يتجاوز 2850€ شهرياً، وأود فحص أهليتي لإقامة الرحل الرقميين في إسبانيا (UGE 3 سنوات).',
+  digitalNomadEn: 'Hello, I am a remote worker/contractor earning over €2,850/mo and would like to check my eligibility for Spain’s 3-Year Digital Nomad Residency (UGE).',
+  digitalNomadGulf: 'مرحباً كروس وورلد، أنا مقيم في الخليج (السعودية / الإمارات / قطر / الكويت) وأعمل عن بُعد / فريلانسر بدخل مؤهل. أود استشارة حول مسار إقامة الـ 3 سنوات للرحل الرقميين عبر UGE مدريد.',
+  digitalNomadGulfEn: 'Hello CrossWorld, I am an expat/freelancer in the GCC (Saudi / UAE / Qatar / Kuwait) with qualifying remote income. I would like a consultation on the 3-Year Digital Nomad route via UGE Madrid.',
+  digitalNomadEgypt: 'مرحباً كروس وورلد، أنا فريلانسر / مهندس برمجيات من مصر بعقود أجنبية ودخل يتجاوز 2850€ شهرياً. أود فحص متطلبات إقامة الرحل الرقميين وتجهيز ملف الـ 3 سنوات.',
+  digitalNomadEgyptEn: 'Hello CrossWorld, I am a senior tech freelancer/contractor in Egypt with foreign clients earning qualifying income. I would like to assess my eligibility for the 3-Year Spain Digital Nomad permit.',
+  nonLucrativa: 'مرحباً، أود الاستفسار عن تأشيرة الإقامة غير الربحية في إسبانيا (توفر مدخرات بنكية أو دخل سلبي)',
+  nonLucrativaEn: 'Hello, I would like to inquire about Spain’s Non-Lucrative Visa (sufficient savings/passive income).',
+  arraigo: 'مرحباً، أود الاستفسار عن إقامة Arraigo Sociolaboral والتسوية في إسبانيا',
+  regularization: 'مرحباً، أود الاستفسار عن التسوية الاستثنائية 2026',
   schengenVisa: 'مرحباً، أود الاستفسار عن خدمة تجهيز ملف تأشيرة شنغن من مصر',
-  formacionProfesional: 'مرحباً، أود الاستفسار عن دراسة التكوين المهني (Formación Profesional) في إسبانيا'
+  schengenVisaEn: 'Hello, I would like to inquire about the Schengen visa application preparation service from Egypt.',
+  formacionProfesional: 'مرحباً، أود الاستفسار عن شروط وتكاليف دراسة التكوين المهني (FP) في إسبانيا للمستوى الدراسي [تحديد مؤهلي]',
+  formacionProfesionalEn: 'Hello, I would like to inquire about Vocational Training (FP) programs and admission requirements in Spain.'
 };
 
 // Social Links

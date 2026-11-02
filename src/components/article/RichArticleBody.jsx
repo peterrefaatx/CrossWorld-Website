@@ -7,8 +7,11 @@ import {
   Check,
   ExternalLink,
   Lightbulb,
-  AlertCircle
+  AlertCircle,
+  ArrowUpRight,
+  MessageCircle
 } from 'lucide-react';
+import { CONTACT, WHATSAPP_MESSAGES } from '@/config/constants';
 
 /**
  * Enhanced, minimal article body component.
@@ -39,6 +42,20 @@ export default function RichArticleBody({
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
+
+  const isNomadArticle = useMemo(() => {
+    const cat = (category || '').toLowerCase();
+    const txt = (content || '').toLowerCase();
+    return (
+      cat.includes('nomad') ||
+      cat.includes('الرحل') ||
+      cat.includes('العمل عن بعد') ||
+      cat.includes('freelanc') ||
+      cat.includes('beckham') ||
+      txt.includes('nomadas-digitales') ||
+      txt.includes('digital nomad')
+    );
+  }, [category, content]);
 
   // Helper to parse markdown links, bare URLs, bold text, and isolate parenthesized Latin phrases
   const renderFormattedText = (text) => {
@@ -684,6 +701,55 @@ export default function RichArticleBody({
             })}
           </div>
         </section>
+      )}
+
+      {/* ─────────────────────────────────────────────────────────────
+          4.5. High-Intent In-Article Conversion Card for Digital Nomads
+         ───────────────────────────────────────────────────────────── */}
+      {isNomadArticle && (
+        <div className="my-8 p-6 sm:p-7 bg-[#032C48] text-white rounded-2xl relative overflow-hidden shadow-md">
+          <div className="relative z-10 space-y-4">
+            <span className="inline-block px-3 py-1 text-xs font-bold rounded-md bg-[#F15F22] text-white">
+              {isRTL ? "المسار السريع UGE بمدريد (3 سنوات)" : "Fast-Track UGE 3-Year Permit"}
+            </span>
+
+            <h3 className={`text-lg sm:text-xl font-bold text-white leading-snug ${isRTL ? "font-cairo" : "font-heading"}`}>
+              {isRTL
+                ? "هل ترغب في الحصول على إقامة 3 سنوات للعمل عن بُعد في إسبانيا؟"
+                : "Looking to Relocate to Spain on the 3-Year Digital Nomad Permit?"}
+            </h3>
+
+            <p className="text-xs sm:text-sm text-white/80 leading-relaxed max-w-2xl">
+              {isRTL
+                ? "فريق CrossWorld في مدريد يساعدك في مراجعة عقود العمل الحر والتوظيف الأجنبي، إثبات الدخل المالي (2,850€ شهرياً)، والاستفادة من ضريبة 24% الثابتة (قانون بيكهام) لمعالجة سريعة خلال 20 يوم عمل."
+                : "CrossWorld's Madrid legal team helps remote employees and independent contractors review qualifying contracts, verify the €2,850 monthly income requirement, and secure 24% Beckham Law flat tax savings."}
+            </p>
+
+            <div className="pt-2 flex flex-col sm:flex-row items-center gap-3">
+              <Link
+                to={`/${currentLang}/nomadas-digitales/`}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-2.5 px-5 rounded-xl bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-xs sm:text-sm shadow-sm transition-colors"
+              >
+                <span>{isRTL ? "دليل ومسار إقامة الرحل الرقميين" : "Explore Digital Nomad Residency"}</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+
+              <a
+                href={`https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(
+                  isRTL
+                    ? (WHATSAPP_MESSAGES.digitalNomad || "مرحباً، أود الاستفسار عن إقامة وتأشيرة الرحل الرقميين في إسبانيا")
+                    : "Hello, I would like to consult about Spain's Digital Nomad 3-Year Residency"
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm border border-white/20 transition-colors"
+              >
+                <MessageCircle className="w-4 h-4 text-[#25D366]" />
+                <span>{isRTL ? "استشر محامي العمل عن بعد" : "Chat with Nomad Counsel"}</span>
+              </a>
+            </div>
+          </div>
+        </div>
       )}
 
       {/* ─────────────────────────────────────────────────────────────

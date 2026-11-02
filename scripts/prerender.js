@@ -109,8 +109,8 @@ export function optimizeMetaTitle(rawTitle, max = 60, lang = 'ar') {
 
   const maxCoreLen = max - 14;
   let core = clean;
-  if ((isAr ? `${clean} | CrossWorld` : `CrossWorld | ${clean}`).length > max) {
-    if ((isAr ? `${shortened} | CrossWorld` : `CrossWorld | ${shortened}`).length <= max) {
+  if (`${clean} | CrossWorld`.length > max) {
+    if (`${shortened} | CrossWorld`.length <= max) {
       core = shortened;
     } else {
       const separators = [':', '?', '؟', ' - ', ' | '];
@@ -137,7 +137,7 @@ export function optimizeMetaTitle(rawTitle, max = 60, lang = 'ar') {
   if (isAr) {
     return sanitizeArabicBidi(`${core} | CrossWorld`);
   }
-  return `CrossWorld | ${core}`;
+  return `${core} | CrossWorld`;
 }
 
 // Static pages configuration with rich SEO data and semantic body text

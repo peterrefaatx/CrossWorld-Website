@@ -156,9 +156,6 @@ export const sendSubmissionNotification = async (submission) => {
     timeStyle: 'short',
   });
 
-  const adminUrl = process.env.FRONTEND_URL
-    ? `${process.env.FRONTEND_URL}/islamworld/submissions`
-    : 'https://crossworldspain.com/islamworld/submissions';
 
   const rawDigits = phone && phone !== 'N/A' ? phone.replace(/[^0-9]/g, '') : '';
   const whatsappUrl = rawDigits.length >= 8 ? `https://wa.me/${rawDigits}` : null;
@@ -378,21 +375,17 @@ ${campaignDisplay ? `- Campaign: ${campaignDisplay}\n` : ''}${landingDisplay ? `
                 ` : ''}
 
                 <!-- Actions -->
+                ${email && email !== 'N/A' ? `
                 <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin-bottom: 12px;">
                   <tr>
                     <td>
-                      <a href="${adminUrl}" style="background-color: #09090b; color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; font-weight: 600; text-decoration: none; padding: 12px 22px; border-radius: 6px; display: inline-block;">
-                        View in Admin Dashboard &rarr;
+                      <a href="mailto:${escapeHtml(email)}?subject=Re:%20CrossWorld%20Consultation%20Inquiry" style="background-color: #09090b; color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; font-weight: 600; text-decoration: none; padding: 12px 22px; border-radius: 6px; display: inline-block;">
+                        Reply to ${escapeHtml(name)} &rarr;
                       </a>
-                      ${email && email !== 'N/A' ? `
-                        <span style="display: inline-block; width: 8px;"></span>
-                        <a href="mailto:${escapeHtml(email)}?subject=Re:%20CrossWorld%20Consultation%20Inquiry" style="color: #52525b; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; font-weight: 500; text-decoration: none; padding: 11px 18px; border: 1px solid #e4e4e7; border-radius: 6px; display: inline-block; background-color: #ffffff;">
-                          Reply to ${escapeHtml(name)}
-                        </a>
-                      ` : ''}
                     </td>
                   </tr>
                 </table>
+                ` : ''}
 
               </td>
             </tr>
@@ -434,8 +427,6 @@ Message:
 ${message || '(No message provided)'}
 ${questionnaireText ? '\n\n' + questionnaireText : ''}
 ${trafficText ? '\n\n' + trafficText : ''}
-
-Admin Dashboard: ${adminUrl}
   `.trim();
 
   // 1. Primary on cloud platforms (Render): Resend HTTPS API (never blocked by port firewalls)

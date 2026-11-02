@@ -22,9 +22,7 @@ import {
   HelpCircle,
   ArrowUpRight,
   Lightbulb,
-  Sparkles,
   ZoomIn,
-  Eye,
   X,
 } from "lucide-react";
 import SEO from "../components/SEO";
@@ -46,6 +44,8 @@ const Sidebar = memo(() => {
     { id: "facts", label: t("digitalNomad.sidebar.toc.facts", "نظرة سريعة ومعايير ٢٠٢٦") },
     { id: "eligibility", label: t("digitalNomad.sidebar.toc.eligibility", "شروط الأهلية والدخل المطلوب") },
     { id: "paths", label: t("digitalNomad.sidebar.toc.paths", "مسارات التقديم (قنصلية أو داخل إسبانيا)") },
+    { id: "gulf-egypt", label: t("digitalNomad.sidebar.toc.gulfEgypt", isRTL ? "لمقيمي الخليج ومستقلي مصر" : "Gulf Expats & Egypt Tech Talent") },
+    { id: "proofs", label: isRTL ? "موافقات رسمية معتمدة" : "Client Approvals" },
     { id: "taxes", label: t("digitalNomad.sidebar.toc.taxes", "الضرائب وقانون بيكهام ٢٤٪") },
     { id: "guides", label: isRTL ? "أدلة وإرشادات الإقامة" : "Residency Guides" },
     { id: "faq", label: t("digitalNomad.sidebar.toc.faq", "الأسئلة الشائعة") },
@@ -337,7 +337,7 @@ function NomadasDigitales() {
     [t]
   );
 
-  // FAQs
+  // FAQs (Enhanced for High-Intent Organic Search Queries & Rich Snippets)
   const faqs = useMemo(
     () => [
       {
@@ -346,21 +346,37 @@ function NomadasDigitales() {
       },
       {
         q: t("digitalNomad.faq.q2.q", "هل يمكن إضافة أفراد الأسرة في نفس الطلب؟"),
-        a: t("digitalNomad.faq.q2.a", "نعم، يمكنك إضافة الزوج أو الشريك المسجل والأطفال المعالين. يحصل المرافقون البالغون على حق العمل والإقامة المباشرة."),
+        a: t("digitalNomad.faq.q2.a", "نعم، يمكنك إضافة الزوج أو الشريك المسجل والأطفال المعالين. يحصل المرافقون البالغون على حق العمل المباشر وحق التعليم لأطفالك."),
       },
       {
-        q: t("digitalNomad.faq.q3.q", "ماذا يحدث بعد انتهاء مدة الـ ٣ سنوات؟"),
-        a: t("digitalNomad.faq.q3.a", "تستطيع تجديد الإقامة لسنتين إضافيتين طالما استمرت الشروط. وبإتمام ٥ سنوات متصلة تصبح مؤهلاً للتقديم على الإقامة الدائمة."),
+        q: t("digitalNomad.faq.q3.q", isRTL ? "هل تؤدي إقامة الرحل الرقميين في إسبانيا إلى الإقامة الدائمة والجنسية الإسبانية؟" : "Can Spain Digital Nomad Visa lead to permanent residency and citizenship?"),
+        a: t("digitalNomad.faq.q3.a", isRTL
+          ? "نعم، تُحتسب سنوات إقامة العمل عن بعد (ديجيتال نوماد) بنسبة 100% ضمن فترة الـ 5 سنوات المطلوبة قانونياً للتقديم على الإقامة الدائمة في الاتحاد الأوروبي (Larga Duración)، كما تؤهل حامليها للتقديم على الجنسية الإسبانية وجواز السفر بعد استيفاء المدة القانونية المقررة."
+          : "Yes. All years spent on Spain's Digital Nomad Residence permit count 100% toward the 5-year requirement for Spanish and EU Permanent Residency (Residencia de Larga Duración), as well as Spanish citizenship and passport eligibility."),
       },
       {
-        q: t("digitalNomad.faq.q4.q", "هل يجب تقديم الطلب من بلدي الأم أم من داخل إسبانيا؟"),
-        a: t("digitalNomad.faq.q4.a", "يمكنك الاختيار بين مسارين: التقديم عبر القنصلية للحصول على تأشيرة سنة، أو الدخول كسائح والتقديم مباشرة للحصول على إقامة ٣ سنوات فورية بمعالجة سريعة خلال ٢٠ يوم عمل."),
+        q: t("digitalNomad.faq.q4.q", isRTL ? "ما هو الفرق بين التقديم عبر قنصلية إسبانيا والتقديم من داخل إسبانيا عبر UGE؟" : "What is the difference between applying at a Spanish consulate vs. inside Spain via UGE?"),
+        a: t("digitalNomad.faq.q4.a", isRTL
+          ? "التقديم عبر القنصلية يمنحك تأشيرة لسنة واحدة ويخضع لمواعيد قنصلية قد تتأخر لشهور. بينما التقديم من داخل إسبانيا (بتأشيرة شنغن سياحية) يمنحك تصريح إقامة مباشراً لمدة 3 سنوات تصدره وحدة كبار المستثمرين بمدريد (UGE-CE) خلال 20 يوم عمل فقط مع تطبيق قاعدة الصمت الإداري الإيجابي (Silencio Positivo)."
+          : "Consular applications grant a 1-year visa and are subject to embassy appointment queues. Applying from within Spain (on a tourist Schengen visa) grants an immediate 3-year residency permit processed directly by the UGE-CE in Madrid in 20 working days under the favorable administrative silence doctrine."),
       },
       {
-        q: isRTL ? "ما هي شروط الاستفادة من قانون بيكهام الضريبي (٢٤٪)؟" : "What are the rules for the Beckham Law 24% tax rate?",
-        a: isRTL
-          ? "يجب ألا تكون قد أقمت ضريبياً في إسبانيا خلال السنوات الـ ٥ السابقة لطلبك، وتقديم الطلب خلال ٦ أشهر من التسجيل بالضمان الاجتماعي الإسباني."
-          : "You must not have been a tax resident in Spain during the 5 previous years, and must file within 6 months of social security registration.",
+        q: t("digitalNomad.faq.q5.q", isRTL ? "هل الأفضل لي اختيار قانون بيكهام (24%) أم نظام ضرائب الأوتونومو على صافي الربح؟" : "Which is better for me: the Beckham Law (24%) or the standard Autónomo tax regime on net profit?"),
+        a: t("digitalNomad.faq.q5.a", isRTL
+          ? "يعتمد ذلك على حجم دخلك ونفقاتك: إذا كان دخلك يتجاوز 55,000€–60,000€ سنوياً ومصروفاتك المهنية منخفضة، فإن قانون بيكهام (24% ثابتة) يوفر لك مبالغ طائلة مقارنة بشرائح IRPF التصاعدية (التي تصل إلى 47%). أما إذا كان دخلك معتدلاً أو لديك نفقات عمل تشغيلية مرتفعة قابلة للخصم، فإن نظام الأوتونومو يتيح لك خصم كافة المصاريف وسداد الضريبة على صافي الربح فقط، مما يجعل نسبتك الفعلية أقل بكثير. يجري خبراؤنا محاكاة ضريبية مسبقة لتحديد الأوفر لك."
+          : "It depends on your gross revenue and overhead: If you earn over €55,000–€60,000 annually with low business costs, the Beckham Law (24% flat rate) saves you substantial taxes compared to standard progressive brackets reaching 47%. Conversely, if your income is moderate or you have significant deductible business expenses, the standard Autónomo regime allows you to deduct expenses and pay tax solely on net profits, yielding an effective rate below 24%. Our tax team runs a pre-filing simulation to identify your best option."),
+      },
+      {
+        q: t("digitalNomad.faq.q6.q", isRTL ? "هل تقبل الهجرة الإسبانية عقود وفواتير العمل الحر عبر منصات مثل Deel وUpwork؟" : "Does Spain accept remote contractor agreements from platforms like Deel and Upwork?"),
+        a: t("digitalNomad.faq.q6.a", isRTL
+          ? "نعم رسمياً، تعتمد وحدة الهجرة الإسبانية (UGE) عقود العمل الحر وفواتير المنصات الرقمية مثل Deel وUpwork وFiverr Workspace والشركات الأجنبية، شريطة إثبات استمرار التعاقد لأكثر من 3 أشهر وتقديم كشف حساب بنكي يثبت استلام 2,850€ شهرياً على الأقل."
+          : "Yes. The Spanish UGE officially recognizes remote contractor agreements, invoices, and payment summaries from platforms like Deel, Upwork, and foreign LLCs, provided contracts have been active for at least 3 months with bank statements proving income of at least €2,850/month."),
+      },
+      {
+        q: t("digitalNomad.faq.q7.q", isRTL ? "ما هي شروط التأمين الطبي المطلوب لفيزا الرحل الرقميين في إسبانيا؟" : "What private health insurance is required for Spain's Digital Nomad Visa?"),
+        a: t("digitalNomad.faq.q7.a", isRTL
+          ? "يُشترط تقديم وثيقة تأمين صحي إسباني خاص من شركة مرخصة في إسبانيا، يغطي كامل مدة الإقامة، وشاملاً لجميع الخدمات الطبية بدون دفع مشترك (Sin Copago) وبدون فترات انتظار (Sin Carencia) مساوياً للتغطية الوطنية الإسبانية."
+          : "Applicants must provide a comprehensive private health insurance policy from an authorized Spanish insurer with zero copay (Sin Copago), zero waiting periods (Sin Carencia), and full coverage equivalent to the Spanish National Health System."),
       },
     ],
     [t, isRTL]
@@ -432,7 +448,7 @@ function NomadasDigitales() {
       {/* ─────────────────────────────────────────────────────────────
           2. Title & Description Section (Navy Blue Background)
          ───────────────────────────────────────────────────────────── */}
-      <section className="bg-[#032C48] text-white py-5 sm:py-6 lg:py-7 relative overflow-hidden shadow-md">
+      <section className="bg-[#032C48] text-white py-6 sm:py-8 lg:py-10 relative overflow-hidden shadow-md">
         {/* Subtle Stencil Watermark */}
         <div
           className="absolute -bottom-6 -right-6 rtl:-left-6 rtl:right-auto w-24 h-24 sm:w-32 sm:h-32 opacity-10 pointer-events-none select-none"
@@ -446,11 +462,18 @@ function NomadasDigitales() {
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="w-full text-center mx-auto">
+          <div className="w-full max-w-4xl text-center mx-auto space-y-3">
             {/* Main Headline with Cairo */}
-            <h1 className={`text-2xl sm:text-3xl lg:text-4xl xl:text-[38px] font-black tracking-tight text-white leading-tight ${isRTL ? "font-cairo" : "font-heading"}`}>
-              {isRTL ? "إقامة الرحل الرقميين" : "Digital Nomad Residency"}
+            <h1 className={`text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-[38px] font-black tracking-tight text-white leading-snug sm:leading-tight break-words px-1 ${isRTL ? "font-cairo" : "font-heading"}`}>
+              {isRTL
+                ? "إقامة وفيزا الرحل الرقميين في إسبانيا (ديجيتال نوماد 2026)"
+                : "Spain Digital Nomad Visa & 3-Year Residency Guide (2026)"}
             </h1>
+            <p className="text-xs sm:text-sm lg:text-base text-white/85 leading-relaxed max-w-3xl mx-auto break-words px-1">
+              {isRTL
+                ? "الدليل القانوني الشامل للحصول على تصريح إقامة العمل عن بُعد لمدة 3 سنوات عبر UGE بمدريد، شروط الدخل 2,850€، ومزايا قانون بيكهام الضريبي (24%)."
+                : "Complete legal roadmap to Spain's 3-year remote work permit via UGE Madrid, €2,850 monthly income criteria, and 24% Beckham Law flat tax shield."}
+            </p>
           </div>
         </div>
       </section>
@@ -466,10 +489,10 @@ function NomadasDigitales() {
                 key={idx}
                 className="flex flex-col items-center justify-center text-center px-1 sm:px-3 lg:px-6 min-w-0"
               >
-                <div className="text-xs sm:text-xl lg:text-2xl xl:text-[28px] font-black text-[#032C48] tracking-tight text-center truncate w-full">
+                <div className="text-xs sm:text-lg lg:text-2xl xl:text-[28px] font-black text-[#032C48] tracking-tight text-center leading-tight">
                   {st.value}
                 </div>
-                <div className="text-[9px] sm:text-xs lg:text-sm text-[#032C48]/75 font-semibold mt-0.5 sm:mt-1 leading-tight text-center truncate w-full">
+                <div className="text-[9px] sm:text-xs lg:text-sm text-[#032C48]/75 font-semibold mt-0.5 sm:mt-1 leading-tight text-center break-words">
                   {st.label}
                 </div>
               </div>
@@ -491,8 +514,8 @@ function NomadasDigitales() {
               {/* ─── SECTION: What is Digital Nomad Visa? ─── */}
               <div id="what-is" className="scroll-mt-28 space-y-6">
                 <div>
-                  <h2 className={`text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight ${isRTL ? "font-cairo" : "font-heading"}`}>
-                    {t("digitalNomad.whatIs.title", "ما هي إقامة الرحل الرقميين في إسبانيا؟")}
+                  <h2 className={`text-xl sm:text-2xl lg:text-3xl font-black text-[#032C48] tracking-tight leading-snug break-words ${isRTL ? "font-cairo" : "font-heading"}`}>
+                    {t("digitalNomad.whatIs.title", isRTL ? "ما هي إقامة وفيزا ديجيتال نوماد في إسبانيا (Digital Nomad Visa)؟" : "What is Spain's Digital Nomad Visa & Remote Work Permit?")}
                   </h2>
                   <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
@@ -516,7 +539,7 @@ function NomadasDigitales() {
                           <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-white text-[#F15F22] flex items-center justify-center mb-2 sm:mb-4 shadow-xs">
                             <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                           </div>
-                          <h3 className={`text-xs sm:text-lg font-bold text-[#032C48] mb-1 sm:mb-2 leading-snug ${isRTL ? "font-cairo" : "font-heading"}`}>
+                          <h3 className={`text-xs sm:text-base lg:text-lg font-bold text-[#032C48] mb-1 sm:mb-2 leading-snug break-words ${isRTL ? "font-cairo" : "font-heading"}`}>
                             {pillar.title}
                           </h3>
                           <p className="text-[11px] sm:text-sm text-[#032C48]/75 leading-snug sm:leading-relaxed">
@@ -532,7 +555,7 @@ function NomadasDigitales() {
               {/* ─── SECTION: 2026 Legal Alert Banner ─── */}
               <div
                 id="alert"
-                className="bg-[#FFF8F0] border-l-4 rtl:border-l-0 rtl:border-r-4 border-[#F15F22] p-6 sm:p-7 rounded-2xl border-y border-r rtl:border-r-4 rtl:border-l border-orange-200/60 shadow-xs"
+                className="bg-[#FFF8F0] border-l-4 rtl:border-l-0 rtl:border-r-4 border-[#F15F22] p-5 sm:p-7 rounded-2xl border-y border-r rtl:border-r-4 rtl:border-l border-orange-200/60 shadow-xs"
               >
                 <div className="flex items-center gap-3 mb-2.5">
                   <AlertTriangle className="w-5 h-5 text-[#F15F22] shrink-0" />
@@ -551,8 +574,8 @@ function NomadasDigitales() {
               {/* ─── SECTION: Quick Facts Bento Grid ─── */}
               <div id="facts" className="scroll-mt-28 space-y-6">
                 <div>
-                  <h2 className={`text-xl sm:text-2xl lg:text-3xl font-black text-[#032C48] tracking-tight leading-tight whitespace-nowrap ${isRTL ? "font-cairo" : "font-heading"}`}>
-                    {t("digitalNomad.quickFacts.title", "نظرة سريعة — ٢٠٢٦")}
+                  <h2 className={`text-xl sm:text-2xl lg:text-3xl font-black text-[#032C48] tracking-tight leading-snug break-words ${isRTL ? "font-cairo" : "font-heading"}`}>
+                    {t("digitalNomad.quickFacts.title", isRTL ? "معايير وأرقام إقامة العمل عن بعد في إسبانيا (تحديث 2026)" : "Spain Digital Nomad Visa Key Facts & Benchmarks (2026)")}
                   </h2>
                   <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
@@ -572,7 +595,7 @@ function NomadasDigitales() {
                           <div className="text-[10px] sm:text-xs font-semibold text-[#032C48]/60 uppercase tracking-wider">
                             {fact.label}
                           </div>
-                          <div className={`text-xs sm:text-base font-bold text-[#032C48] mt-0.5 sm:mt-1 leading-snug ${isRTL ? "font-cairo" : "font-heading"}`}>
+                          <div className={`text-xs sm:text-base font-bold text-[#032C48] mt-0.5 sm:mt-1 leading-snug break-words ${isRTL ? "font-cairo" : "font-heading"}`}>
                             {fact.value}
                           </div>
                         </div>
@@ -585,8 +608,8 @@ function NomadasDigitales() {
               {/* ─── SECTION: Eligibility & Financial Breakdown ─── */}
               <div id="eligibility" className="scroll-mt-28 space-y-6">
                 <div>
-                  <h2 className={`text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight ${isRTL ? "font-cairo" : "font-heading"}`}>
-                    {t("digitalNomad.eligibility.title", "شروط الأهلية والحد الأدنى للدخل")}
+                  <h2 className={`text-xl sm:text-2xl lg:text-3xl font-black text-[#032C48] tracking-tight leading-snug break-words ${isRTL ? "font-cairo" : "font-heading"}`}>
+                    {t("digitalNomad.eligibility.title", isRTL ? "شروط فيزا الرحل الرقميين في إسبانيا والحد الأدنى للدخل (2,850€)" : "Spain Digital Nomad Visa Requirements & Income Criteria (€2,850/mo)")}
                   </h2>
                   <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
@@ -670,20 +693,20 @@ function NomadasDigitales() {
               {/* ─── SECTION: Two Application Pathways ─── */}
               <div id="paths" className="scroll-mt-28 space-y-6">
                 <div>
-                  <h2 className={`text-xl sm:text-2xl lg:text-3xl font-black text-[#032C48] tracking-tight leading-tight whitespace-nowrap ${isRTL ? "font-cairo" : "font-heading"}`}>
-                    {t("digitalNomad.paths.title", "مسارات التقديم")}
+                  <h2 className={`text-xl sm:text-2xl lg:text-3xl font-black text-[#032C48] tracking-tight leading-snug break-words ${isRTL ? "font-cairo" : "font-heading"}`}>
+                    {t("digitalNomad.paths.title", isRTL ? "مسارات التقديم: قنصلية إسبانيا أم التقديم الداخلي السريع عبر UGE مدريد؟" : "Application Pathways: Spanish Consulate vs. Fast-Track UGE Madrid")}
                   </h2>
                   <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
 
-                <div className="grid grid-cols-2 gap-2.5 sm:gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                   {/* Path A */}
                   <div className="p-4 sm:p-7 bg-[#EAEFF5] border-t-4 border-t-[#032C48] rounded-2xl shadow-xs border-x border-b border-slate-200/60 flex flex-col justify-between">
                     <div>
                       <span className="text-[10px] sm:text-xs font-bold text-[#032C48] uppercase tracking-wider block mb-1 sm:mb-2 font-mono">
                         {t("digitalNomad.paths.pathA.label", "المسار الأول")}
                       </span>
-                      <h3 className={`text-xs sm:text-lg lg:text-xl font-bold text-[#032C48] mb-1.5 sm:mb-3 leading-snug ${isRTL ? "font-cairo" : "font-heading"}`}>
+                      <h3 className={`text-base sm:text-lg lg:text-xl font-bold text-[#032C48] mb-1.5 sm:mb-3 leading-snug break-words ${isRTL ? "font-cairo" : "font-heading"}`}>
                         {t("digitalNomad.paths.pathA.title", "عبر القنصلية الإسبانية (تأشيرة سنة)")}
                       </h3>
                       <p className="text-[11px] sm:text-sm text-[#032C48]/75 leading-relaxed mb-3 sm:mb-6">
@@ -704,7 +727,7 @@ function NomadasDigitales() {
                       <span className="text-[10px] sm:text-xs font-bold text-[#F15F22] uppercase tracking-wider block mb-1 sm:mb-2 font-mono">
                         {t("digitalNomad.paths.pathB.label", "المسار الثاني (الأكثر طلباً)")}
                       </span>
-                      <h3 className={`text-xs sm:text-lg lg:text-xl font-bold text-[#032C48] mb-1.5 sm:mb-3 leading-snug ${isRTL ? "font-cairo" : "font-heading"}`}>
+                      <h3 className={`text-base sm:text-lg lg:text-xl font-bold text-[#032C48] mb-1.5 sm:mb-3 leading-snug break-words ${isRTL ? "font-cairo" : "font-heading"}`}>
                         {t("digitalNomad.paths.pathB.title", "من داخل إسبانيا (إقامة ٣ سنوات مباشرة)")}
                       </h3>
                       <p className="text-[11px] sm:text-sm text-[#032C48]/75 leading-relaxed mb-3 sm:mb-6">
@@ -721,11 +744,129 @@ function NomadasDigitales() {
                 </div>
               </div>
 
+              {/* ─── SECTION: Specialized Focus for Gulf Expats & Egyptian Tech Talent ─── */}
+              <div id="gulf-egypt" className="scroll-mt-28 space-y-8 bg-white p-4 sm:p-8 lg:p-10 rounded-2xl border border-slate-200/80 shadow-2xs">
+                <div>
+                  <h2 className={`text-xl sm:text-2xl lg:text-3xl font-black text-[#032C48] tracking-tight leading-snug break-words ${isRTL ? "font-cairo" : "font-heading"}`}>
+                    {isRTL
+                      ? "إقامة الرحل الرقميين لمقيمي الخليج العربي وكبار المستقلين في مصر (ديجيتال نوماد 2026)"
+                      : "Spain Digital Nomad Residency for GCC Expats & Remote Tech Talent (2026)"}
+                  </h2>
+                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
+                </div>
+
+                <p className="text-base sm:text-lg text-[#1E293B] leading-relaxed">
+                  {isRTL
+                    ? "صُمم هذا المسار الاستراتيجي خصيصاً للمحترفين، المستشارين التقنيين، ورواد الأعمال الذين يحققون دخلاً بالعملات الأجنبية (USD / EUR / SAR / AED) ويبحثون عن خطة استقرار أوروبية بديلة (Plan B) وتأمين مستقبل عائلاتهم وحرية حركتهم في فضاء شنغن دون التنازل عن أعمالهم أو عقودهم الحالية."
+                    : "This strategic pathway is engineered specifically for consultants, senior tech engineers, and entrepreneurs earning foreign income (USD / EUR / SAR / AED) who seek a reliable European Plan B, permanent family security, and unhindered Schengen mobility without interrupting their existing contracts."}
+                </p>
+
+                {/* Part 1: Gulf Expats Narrative */}
+                <div className="space-y-4 pt-4 border-t border-slate-100">
+                  <h3 className={`text-base sm:text-lg lg:text-xl font-bold text-[#032C48] leading-snug flex items-start gap-2.5 break-words ${isRTL ? "font-cairo" : "font-heading"}`}>
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#F15F22] shrink-0 mt-1.5" />
+                    <span>
+                      {isRTL
+                        ? "أولاً: لمقيمي دول الخليج العربي — الانتقال من الإقامات المؤقتة إلى الاستقرار الأوروبي الدائم عبر UGE"
+                        : "1. For GCC Residents: Moving from Temporary Work Visas to Permanent European Stability via UGE"}
+                    </span>
+                  </h3>
+
+                  <div className="text-sm sm:text-base text-slate-700 leading-relaxed sm:leading-loose space-y-3.5">
+                    <p>
+                      {isRTL ? (
+                        <>
+                          يواجه العديد من المستشارين، مديري المشاريع، ورواد الأعمال المقيمين في <strong>المملكة العربية السعودية، دولة الإمارات، قطر، والكويت</strong> مفارقة مهنية شائعة: تحقيق دخل شهري مرتفع واستقرار وظيفي ممتاز، في مقابل حقيقة قانونية ثابتة تتمثل في غياب أي أفق للحصول على إقامة دائمة غير مشروطة أو جنسية تكفل أمان العائلة واستقرار الأبناء على المدى الطويل.
+                        </>
+                      ) : (
+                        <>
+                          Many senior consultants, project managers, and executives residing across <strong>Saudi Arabia, the UAE, Qatar, and Kuwait</strong> face a well-known paradox: high monthly earnings in hard currency (SAR / AED / USD) paired with the reality of temporary employer-sponsored visas with no pathway to permanent residency or citizenship for their children.
+                        </>
+                      )}
+                    </p>
+
+                    <p>
+                      {isRTL ? (
+                        <>
+                          هنا تمثل <strong>إقامة الرحل الرقميين في إسبانيا (ديجيتال نوماد 2026)</strong> البديل القانوني الأمثل؛ حيث يتيح لك القانون الإسباني الدخول بتأشيرة شنغن سياحية والتقديم المباشر من داخل إسبانيا أمام <strong>وحدة الشركات الكبرى (UGE-CE) بمدريد</strong>، للحصول على <strong>إقامة قانونية مباشرة لمدة 3 سنوات قابلة للتجديد خلال 20 يوم عمل فقط</strong>، متجاوزاً المواعيد القنصلية الطويلة والتعقيدات البيروقراطية في السفارات بالخارج.
+                        </>
+                      ) : (
+                        <>
+                          <strong>Spain's Digital Nomad Visa (2026 Framework)</strong> offers the ultimate strategic solution. Spanish immigration law allows GCC residents holding a valid Schengen tourist visa to apply directly from inside Spain before the <strong>Large Business Unit (UGE-CE) in Madrid</strong>, securing a direct <strong>3-year residence permit within 20 working days</strong>, bypassing backlogged consular queues in Riyadh or Dubai.
+                        </>
+                      )}
+                    </p>
+
+                    <p>
+                      {isRTL ? (
+                        <>
+                          يضمن هذا المسار حماية مالية استثنائية عبر مظلة <strong>قانون بيكهام الضريبي (ضريبة 24% ثابتة)</strong> على الدخل حتى 600 ألف يورو سنوياً لمدة 6 سنوات، متفادياً الشرائح التصاعدية الأوروبية المرتفعة، مع شمول الزوجة والأبناء ببطاقات إقامة بيومترية (TIE) تمنح الزوجة حق العمل الفوري وتكفل للأبناء التعليم المجاني والرعاية الصحية الأوروبية الشاملة وحرية التنقل الدائم في 29 دولة أوروبية.
+                        </>
+                      ) : (
+                        <>
+                          Financially, applicants benefit from Spain's <strong>Beckham Law tax regime (24% flat rate)</strong> on income up to €600,000 annually for 6 full years—protecting hard currency earnings against high progressive European brackets—while granting spouses immediate open work rights and children access to accredited European education and healthcare throughout the 29 Schengen member states.
+                        </>
+                      )}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Part 2: Egyptian Top Freelancers & Tech Engineers Narrative */}
+                <div className="space-y-4 pt-4 border-t border-slate-100">
+                  <h3 className={`text-base sm:text-lg lg:text-xl font-bold text-[#032C48] leading-snug flex items-start gap-2.5 break-words ${isRTL ? "font-cairo" : "font-heading"}`}>
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0 mt-1.5" />
+                    <span>
+                      {isRTL
+                        ? "ثانياً: لكبار المستقلين ومطوري البرمجيات في مصر — اعتماد عقود Deel وUpwork ونظام Autónomo"
+                        : "2. For Senior Egyptian Tech Freelancers & Developers: Deel/Upwork Contracts, Autónomo & Global Banking"}
+                    </span>
+                  </h3>
+
+                  <div className="text-sm sm:text-base text-slate-700 leading-relaxed sm:leading-loose space-y-3.5">
+                    <p>
+                      {isRTL ? (
+                        <>
+                          بالنسبة لكبار <strong>مهندسي البرمجيات، معماريي السحاب، ومستقلي التقنية في مصر</strong> الذين يتقاضون أجورهم بالدولار أو اليورو من عملاء وشركات في أمريكا الشمالية وأوروبا، فإن التحدي الفعلي لا يتعلق بالملاءة المالية—إذ يتجاوز دخلهم عادة شرط <strong>الحد الأدنى للدخل (2,850€ شهرياً أو ما يعادل 3,100$ تقريباً)</strong>—بل يرتبط بالقيود المصرفية المحلية على حركة العملات الأجنبية والحاجة الملحة لتحقيق استقرار مصرفي وعائلي مستدام.
+                        </>
+                      ) : (
+                        <>
+                          For senior <strong>software engineers, cloud architects, and tech contractors in Egypt</strong> earning hard currency from clients across North America, Europe, and the Gulf, the primary hurdle is rarely the income threshold—they comfortably exceed the statutory <strong>minimum requirement of €2,850/month (~$3,100 USD)</strong>—but rather domestic foreign exchange banking constraints and the desire for international mobility.
+                        </>
+                      )}
+                    </p>
+
+                    <p>
+                      {isRTL ? (
+                        <>
+                          من الناحية القانونية، تعتمد وحدة الهجرة الإسبانية (UGE) عقود العمل الحر وفواتير المنصات الرقمية مثل <strong>Deel وUpwork والشركات الدولية</strong> متى أثبتت الاستمرارية لأكثر من 3 أشهر مصحوبة بكشوف الحسابات البنكية المطابقة. ولتجاوز عقبة عدم وجود اتفاقية تأمينات ثنائية بين مصر وإسبانيا، يتولى مكتبنا في مدريد تسجيلك رسمياً كـ <strong>Autónomo</strong> مع الاستفادة من اشتراك الضمان الاجتماعي المخفض المدعوم حكومياً <strong>(Tarifa Plana بقيمة 80€ شهرياً فقط)</strong> دون الحاجة لفرض أي التزامات ضريبية أو تأمينية على عملائك بالخارج.
+                        </>
+                      ) : (
+                        <>
+                          Under Spanish immigration doctrine, the UGE officially recognizes remote contractor agreements and platform invoices from <strong>Deel, Upwork, and foreign LLCs</strong> provided contracts are at least 3 months old and backed by matching bank statements. To resolve the absence of a bilateral social security agreement between Egypt and Spain, our Madrid team registers you as an independent contractor (<strong>Autónomo</strong>) under the government-subsidized <strong>Tarifa Plana (€80/month flat social security contribution)</strong>, requiring zero payroll or tax compliance from your foreign clients.
+                        </>
+                      )}
+                    </p>
+
+                    <p>
+                      {isRTL ? (
+                        <>
+                          يمكّنك هذا المسار من فتح <strong>حسابات بنكية أوروبية برقم IBAN رسمي</strong>، وربط بوابات الدفع العالمية مثل Stripe وPayPal دون أي وسيط أو قيود تحويل، مع العيش في أفضل المدن التقنية مثل فالنسيا، مدريد، ومالقة، ووضع أولى خطوات الحصول على الإقامة الدائمة الأوروبية لك ولأسرتك.
+                        </>
+                      ) : (
+                        <>
+                          This unlocks unrestricted European banking with an <strong>official Spanish IBAN</strong>, seamless integration with global payment processors like Stripe and PayPal without currency devaluation risk, and the ability to establish your home in thriving tech hubs like Valencia, Madrid, or Málaga while placing your family on the direct path to permanent EU residency.
+                        </>
+                      )}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
               {/* ─── SECTION: Verified Official Approvals & Proofs (Small Cards) ─── */}
               <div id="proofs" className="scroll-mt-28 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
                   <div>
-                    <h2 className={`text-xl sm:text-2xl font-black text-[#032C48] tracking-tight leading-tight ${isRTL ? "font-cairo" : "font-heading"}`}>
+                    <h2 className={`text-xl sm:text-2xl font-black text-[#032C48] tracking-tight leading-snug break-words ${isRTL ? "font-cairo" : "font-heading"}`}>
                       {isRTL ? "إثباتات وموافقات رسمية معتمدة" : "Verified Client Approvals"}
                     </h2>
                     <div className="h-1 w-10 bg-[#F15F22] mt-2 rounded-full" />
@@ -763,7 +904,7 @@ function NomadasDigitales() {
                           <span className="text-[10px] font-bold text-[#F15F22] uppercase tracking-wider block font-mono">
                             {proof.tag}
                           </span>
-                          <h3 className={`text-xs sm:text-sm font-bold text-[#032C48] mt-0.5 leading-snug line-clamp-2 ${isRTL ? "font-cairo" : "font-heading"}`}>
+                          <h3 className={`text-xs sm:text-sm font-bold text-[#032C48] mt-0.5 leading-snug line-clamp-2 break-words ${isRTL ? "font-cairo" : "font-heading"}`}>
                             {proof.title}
                           </h3>
                           <p className="text-[11px] text-[#032C48]/60 mt-1 truncate">
@@ -793,11 +934,11 @@ function NomadasDigitales() {
                 </div>
               </div>
 
-              {/* ─── SECTION: Beckham Law & Taxes ─── */}
+              {/* ─── SECTION: Taxes — Net Profit (IRPF) vs. Beckham Law ─── */}
               <div id="taxes" className="scroll-mt-28 space-y-6">
                 <div>
-                  <h2 className={`text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight ${isRTL ? "font-cairo" : "font-heading"}`}>
-                    {t("digitalNomad.taxes.title", "الضرائب وقانون بيكهام (ضريبة مخفضة ٢٤٪)")}
+                  <h2 className={`text-xl sm:text-2xl lg:text-3xl font-black text-[#032C48] tracking-tight leading-snug break-words ${isRTL ? "font-cairo" : "font-heading"}`}>
+                    {t("digitalNomad.taxes.title", isRTL ? "ضرائب الرحل الرقميين في إسبانيا: نظام صافي الربح (IRPF) أم قانون بيكهام (24%)؟" : "Spain Digital Nomad Taxes: Standard Net Profit (IRPF) vs. Beckham Law (24%)")}
                   </h2>
                   <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
@@ -805,46 +946,131 @@ function NomadasDigitales() {
                 <p className="text-base sm:text-lg text-[#1E293B] leading-relaxed">
                   {t(
                     "digitalNomad.taxes.intro",
-                    "حاملو إقامة الرحل الرقميين في إسبانيا مؤهلون رسمياً للاستفادة من النظام الضريبي الخاص المعروف بـ 'قانون بيكهام' (Beckham Law)، الذي يمنحك خفضاً ضريبياً هائلاً مقارنة بالشرائح الضريبية العامة."
+                    isRTL
+                      ? "لا تفرض إسبانيا نظاماً ضريبياً إجبارياً واحداً على العاملين عن بُعد والمستقلين؛ بل يتيح لك القانون الإسباني اختيار المسار الضريبي الأوفر بناءً على حجم دخلك ونفقات عملك القابلة للخصم:"
+                      : "Spain does not impose a single mandatory tax regime on remote workers and contractors. Spanish law allows you to choose the most advantageous tax route based on your gross income and deductible business expenses:"
                   )}
                 </p>
 
-                {/* Beckham Law Feature Bento Card */}
-                <div className="p-8 sm:p-10 bg-gradient-to-br from-[#124570] via-[#165282] to-[#0F3C62] text-white rounded-2xl shadow-xl relative overflow-hidden border-0">
-                  <div
-                    className="absolute -bottom-12 -right-12 rtl:-left-12 rtl:right-auto w-48 h-48 opacity-10 pointer-events-none"
-                    aria-hidden="true"
-                  >
-                    <img
-                      src="/images/logostencil.svg"
-                      alt=""
-                      className="w-full h-full object-contain"
-                    />
+                {/* Two Tax Systems Comparison Grid */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6 items-stretch">
+                  {/* Regime 1: Standard Autónomo Net Profit (IRPF) */}
+                  <div className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-7 shadow-xs hover:border-[#032C48]/30 transition-all flex flex-col justify-between">
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-end">
+                        <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200/60">
+                          {isRTL ? "خصم كافة النفقات" : "100% Deductions"}
+                        </span>
+                      </div>
+
+                      <div>
+                        <h3 className={`text-lg sm:text-xl font-bold text-[#032C48] leading-snug break-words ${isRTL ? "font-cairo" : "font-heading"}`}>
+                          {t("digitalNomad.taxes.standard.title", isRTL ? "الضريبة على «صافي الربح» بعد خصم المصروفات (IRPF)" : "Tax on «Net Profit» After Expense Deductions (IRPF)")}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-[#032C48]/75 leading-relaxed mt-1">
+                          {t("digitalNomad.taxes.standard.subtitle", isRTL ? "تُحسب الضريبة فقط على صافي الأرباح بعد خصم كافة نفقات العمل وتكاليف نشاطك المهني." : "You only pay tax on your actual net profits after deducting all qualifying business and operational expenses.")}
+                        </p>
+                      </div>
+
+                      <ul className="space-y-2.5 text-xs sm:text-sm text-[#032C48]/85 leading-relaxed border-t border-slate-100 pt-3">
+                        <li className="flex items-start gap-2.5">
+                          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                          <span>{t("digitalNomad.taxes.standard.p1", isRTL ? "خصم كامل تكاليف العمل: اشتراكات البرمجيات والسحابة (AWS, GitHub, ChatGPT)، شراء الحواسيب والمعدات، ومساحات العمل (Coworking)." : "Full Deduction of Business Expenses: Software subscriptions, cloud hosting (AWS, GitHub, ChatGPT), hardware, laptops, and coworking memberships.")}</span>
+                        </li>
+                        <li className="flex items-start gap-2.5">
+                          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                          <span>{t("digitalNomad.taxes.standard.p2", isRTL ? "خصم مصاريف المنزل (Home Office): خصم قانوني يصل حتى 30% من استهلاك فواتير المنزل (كهرباء، مياه، إنترنت) المخصصة للعمل." : "Home Office Expense Deductions: Legally deduct up to 30% of residential utilities (electricity, water, internet) allocated to your home workspace.")}</span>
+                        </li>
+                        <li className="flex items-start gap-2.5">
+                          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                          <span>{t("digitalNomad.taxes.standard.p3", isRTL ? "إعفاءات شخصية وعائلية أساسية: أول 5,550€ من صافي الدخل معفاة تماماً (0%)، وتزداد قيمة الإعفاء في وجود أطفال أو زوج غير عامل." : "Personal & Family Allowances: The first €5,550 of net income is completely tax-free (0% bracket), increasing automatically with dependent family members.")}</span>
+                        </li>
+                        <li className="flex items-start gap-2.5">
+                          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                          <span>{t("digitalNomad.taxes.standard.p4", isRTL ? "خصم إضافي 5% إلى 7%: يُخصم تلقائياً لمقابلة المصروفات العامة صعبة الإثبات (Gastos de Difícil Justificación)." : "Automatic 5% to 7% Generic Deduction: Applied automatically for hard-to-document operational expenses (Gastos de Difícil Justificación).")}</span>
+                        </li>
+                      </ul>
+                    </div>
+
+                    <div className="p-3.5 bg-[#F8FAFC] rounded-xl border border-slate-100 text-xs text-[#032C48]/85 leading-relaxed font-medium mt-5">
+                      <span className="font-bold text-[#032C48] block mb-0.5">{isRTL ? "الأنسب لمن؟" : "Best Suited For:"}</span>
+                      {t("digitalNomad.taxes.standard.verdict", isRTL ? "أصحاب النفقات التشغيلية المرتفعة، أو لمن يقل دخلهم الصافي عن 50,000€–55,000€ سنوياً، حيث تكون الضريبة الفعلية أقل بكثير من 24%." : "Remote professionals with deductible operating expenses or net annual earnings below €50,000–€55,000, where the effective tax rate is substantially below 24%.")}
+                    </div>
                   </div>
 
-                  <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-                    <div className="md:col-span-8 space-y-3">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold bg-[#F15F22] text-white rounded-md shadow-2xs">
-                        {t("digitalNomad.taxes.beckham.label", "الميزة الضريبية الرسمية")}
-                      </span>
-                      <h3 className={`text-2xl sm:text-3xl font-bold text-white leading-tight ${isRTL ? "font-cairo" : "font-heading"}`}>
-                        {isRTL ? "ضريبة دخل ثابتة بنسبة ٢٤٪ فقط" : "Flat 24% Fixed Income Tax"}
-                      </h3>
-                      <p className="text-sm sm:text-base text-white/85 leading-relaxed">
-                        {isRTL
-                          ? "بدلاً من الشرائح التصاعدية التي قد تصل إلى ٤٨٪، يتيح لك هذا النظام سداد نسبة مقطوعة ٢٤٪ على الدخل حتى ٦٠٠٬٠٠٠€ سنوياً ولمدة ٦ سنوات كاملة، مع إعفاءات من ضرائب الثروة."
-                          : "Instead of progressive tax brackets reaching up to 48%, pay a fixed 24% flat tax on income up to €600,000 for up to 6 continuous tax years."}
-                      </p>
+                  {/* Regime 2: Beckham Law (24% Flat Rate) */}
+                  <div className="p-6 sm:p-7 bg-gradient-to-br from-[#124570] via-[#165282] to-[#0F3C62] text-white rounded-2xl shadow-xl relative overflow-hidden border-0 flex flex-col justify-between">
+                    <div
+                      className="absolute -bottom-10 -right-10 rtl:-left-10 rtl:right-auto w-40 h-40 opacity-10 pointer-events-none"
+                      aria-hidden="true"
+                    >
+                      <img
+                        src="/images/logostencil.svg"
+                        alt=""
+                        className="w-full h-full object-contain"
+                      />
                     </div>
 
-                    <div className="md:col-span-4 flex flex-col items-center justify-center p-6 bg-white/10 rounded-2xl border border-white/15 backdrop-blur-xs">
-                      <div className="text-4xl sm:text-5xl font-black text-white font-mono">
-                        {isRTL ? "٢٤٪" : "24%"}
+                    <div className="space-y-4 relative z-10">
+                      <div className="flex items-center justify-end">
+                        <span className="text-xl sm:text-2xl font-black font-mono text-white bg-white/10 px-3 py-0.5 rounded-lg border border-white/20">
+                          24%
+                        </span>
                       </div>
-                      <div className="text-xs text-white/80 font-bold uppercase tracking-wider mt-1 text-center">
-                        {isRTL ? "ضريبة ثابتة مضمونة ٦ سنوات" : "Guaranteed 6 Years"}
+
+                      <div>
+                        <h3 className={`text-lg sm:text-xl font-bold text-white leading-snug break-words ${isRTL ? "font-cairo" : "font-heading"}`}>
+                          {t("digitalNomad.taxes.beckham.title", isRTL ? "ضريبة ثابتة 24% على الإجمالي (قانون بيكهام)" : "Fixed 24% Flat Rate on Gross Income (Beckham Law)")}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-white/80 leading-relaxed mt-1">
+                          {t("digitalNomad.taxes.beckham.subtitle", isRTL ? "حماية المداخيل المرتفعة من الشرائح التصاعدية الأوروبية (التي تصل إلى 47%)." : "Shield high earnings from progressive Spanish tax brackets that reach up to 47%.")}
+                        </p>
                       </div>
+
+                      <ul className="space-y-2.5 text-xs sm:text-sm text-white/90 leading-relaxed border-t border-white/10 pt-3">
+                        <li className="flex items-start gap-2.5">
+                          <CheckCircle2 className="w-4 h-4 text-[#F15F22] shrink-0 mt-0.5" />
+                          <span>{t("digitalNomad.taxes.beckham.p1", isRTL ? "نسبة ضريبية مقطوعة 24% على الدخل حتى 600,000€ سنوياً مضمونة لمدة 6 سنوات متتالية." : "Fixed 24% flat rate applied on income up to €600,000/year, guaranteed for 6 continuous tax years.")}</span>
+                        </li>
+                        <li className="flex items-start gap-2.5">
+                          <CheckCircle2 className="w-4 h-4 text-[#F15F22] shrink-0 mt-0.5" />
+                          <span>{t("digitalNomad.taxes.beckham.p2", isRTL ? "إعفاء كامل من ضريبة الثروة على الأصول والممتلكات والعقارات الموجودة خارج إسبانيا." : "Complete Wealth Tax Exemption on worldwide assets, properties, and capital held outside of Spanish territory.")}</span>
+                        </li>
+                        <li className="flex items-start gap-2.5">
+                          <CheckCircle2 className="w-4 h-4 text-[#F15F22] shrink-0 mt-0.5" />
+                          <span>{t("digitalNomad.taxes.beckham.p3", isRTL ? "إعفاء من نموذج الإفصاح المالي الخارجي (Modelo 720) الخاص بالممتلكات خارج إسبانيا." : "Form 720 Exemption: Full waiver from the mandatory annual declaration of foreign bank accounts and overseas assets.")}</span>
+                        </li>
+                        <li className="flex items-start gap-2.5">
+                          <CheckCircle2 className="w-4 h-4 text-[#F15F22] shrink-0 mt-0.5" />
+                          <span>{t("digitalNomad.taxes.beckham.p4", isRTL ? "لا يسمح بخصم المصروفات المهنية أو النفقات، حيث تُسدد الضريبة على إجمالي الدخل." : "No Expense Deductions: Tax is assessed directly on gross earnings without the ability to deduct operating costs.")}</span>
+                        </li>
+                      </ul>
                     </div>
+
+                    <div className="p-3.5 bg-white/10 rounded-xl border border-white/15 text-xs text-white/95 leading-relaxed font-medium mt-5 relative z-10 backdrop-blur-xs">
+                      <span className="font-bold text-white block mb-0.5">{isRTL ? "الأنسب لمن؟" : "Best Suited For:"}</span>
+                      {t("digitalNomad.taxes.beckham.verdict", isRTL ? "كبار المستشارين والمهندسين ذوي الدخل المرتفع (أكثر من 55,000€–60,000€ سنوياً) مع نفقات عمل منخفضة." : "Senior tech executives, consultants, and contractors earning over €55,000–€60,000/year with minimal business overhead.")}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Advisory & Tax Simulation Callout */}
+                <div className="p-5 sm:p-6 bg-[#EEF4F8] rounded-2xl border border-slate-200/80 flex flex-col sm:flex-row items-start gap-4 shadow-2xs">
+                  <div className="p-2.5 rounded-xl bg-[#F15F22]/10 text-[#F15F22] shrink-0 inline-flex items-center justify-center">
+                    <Lightbulb className="w-5 h-5 text-[#F15F22]" />
+                  </div>
+                  <div className="space-y-1.5 flex-1 min-w-0">
+                    <h4 className={`text-sm sm:text-base font-bold text-[#032C48] ${isRTL ? "font-cairo" : "font-heading"}`}>
+                      {t("digitalNomad.taxes.simulation.title", isRTL ? "محاكاة واستشارة ضريبية مقارنة من مكتبنا في مدريد" : "Comparative Tax Simulation by CrossWorld Madrid")}
+                    </h4>
+                    <p className="text-xs sm:text-sm text-[#032C48]/85 leading-relaxed">
+                      {t(
+                        "digitalNomad.taxes.simulation.desc",
+                        isRTL
+                          ? "لا داعي للتخمين؛ يقوم خبراؤنا المحاسبيون المعتمدون بمدريد (Gestoría Fiscal) بدراسة عقودك ونفقاتك وإجراء محاكاة ضريبية دقيقة لاختيار النظام الأوفر لك قانونياً، مع تولي كافة الإقرارات الدورية نيابة عنك أمام مصلحة الضرائب الإسبانية (Hacienda)."
+                          : "Never guess your numbers. Our certified tax accountants in Madrid (Gestoría Fiscal) analyze your contracts and projected expenses, running a side-by-side simulation to pinpoint the legally optimal regime, while managing all quarterly and annual filings directly with the Spanish Tax Agency (Hacienda)."
+                      )}
+                    </p>
                   </div>
                 </div>
               </div>
@@ -853,7 +1079,7 @@ function NomadasDigitales() {
               <div id="guides" className="scroll-mt-28 space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                   <div>
-                    <h2 className={`text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight ${isRTL ? "font-cairo" : "font-heading"}`}>
+                    <h2 className={`text-xl sm:text-2xl lg:text-3xl font-black text-[#032C48] tracking-tight leading-snug break-words ${isRTL ? "font-cairo" : "font-heading"}`}>
                       {isRTL ? "أدلة وإرشادات شاملة للرحل الرقميين" : "Comprehensive Guides for Digital Nomads"}
                     </h2>
                     <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
@@ -1021,8 +1247,8 @@ function NomadasDigitales() {
               {/* ─── SECTION: Frequently Asked Questions ─── */}
               <div id="faq" className="scroll-mt-28 space-y-6">
                 <div>
-                  <h2 className={`text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight ${isRTL ? "font-cairo" : "font-heading"}`}>
-                    {t("digitalNomad.faq.title", "الأسئلة الشائعة حول إقامة العمل عن بُعد")}
+                  <h2 className={`text-xl sm:text-2xl lg:text-3xl font-black text-[#032C48] tracking-tight leading-snug break-words ${isRTL ? "font-cairo" : "font-heading"}`}>
+                    {t("digitalNomad.faq.title", isRTL ? "الأسئلة الشائعة حول إقامة وفيزا الرحل الرقميين في إسبانيا" : "Frequently Asked Questions About Spain's Digital Nomad Visa")}
                   </h2>
                   <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
@@ -1038,20 +1264,20 @@ function NomadasDigitales() {
                         <button
                           type="button"
                           onClick={() => toggleFaq(idx)}
-                          className="w-full p-5 sm:p-6 text-right rtl:text-right ltr:text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-[#032C48] hover:text-[#F15F22] transition-colors focus:outline-none"
+                          className="w-full p-4 sm:p-6 text-right rtl:text-right ltr:text-left flex items-start justify-between gap-3 font-bold text-sm sm:text-base lg:text-lg text-[#032C48] hover:text-[#F15F22] transition-colors focus:outline-none"
                         >
-                          <div className="flex items-center gap-3">
-                            <HelpCircle className="w-5 h-5 text-[#F15F22] shrink-0" />
-                            <span className={isRTL ? "font-cairo" : "font-heading"}>{faq.q}</span>
+                          <div className="flex items-start gap-2.5 sm:gap-3 flex-1 min-w-0">
+                            <HelpCircle className="w-4 h-4 sm:w-5 sm:h-5 text-[#F15F22] shrink-0 mt-0.5" />
+                            <span className={`break-words ${isRTL ? "font-cairo" : "font-heading"}`}>{faq.q}</span>
                           </div>
                           <ChevronDown
-                            className={`w-5 h-5 text-[#032C48]/40 shrink-0 transition-transform duration-200 ${
+                            className={`w-5 h-5 text-[#032C48]/40 shrink-0 transition-transform duration-200 mt-0.5 ${
                               isOpen ? "rotate-180 text-[#F15F22]" : ""
                             }`}
                           />
                         </button>
                         {isOpen && (
-                          <div className="px-6 pb-6 pt-1 text-sm sm:text-base text-[#032C48]/80 leading-relaxed border-t border-slate-100">
+                          <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-1 text-sm sm:text-base text-[#032C48]/80 leading-relaxed border-t border-slate-100 break-words">
                             {faq.a}
                           </div>
                         )}
@@ -1085,7 +1311,7 @@ function NomadasDigitales() {
           >
             {/* Minimal Clean Header Without FAVORABLE Tag */}
             <div className="bg-white px-5 py-3 border-b border-slate-100 flex items-center justify-between gap-3 shrink-0">
-              <h3 className={`text-xs sm:text-sm font-bold text-[#032C48] truncate ${isRTL ? "font-cairo" : "font-heading"}`}>
+              <h3 className={`text-xs sm:text-sm font-bold text-[#032C48] break-words line-clamp-2 ${isRTL ? "font-cairo" : "font-heading"}`}>
                 {selectedProof.title}
               </h3>
               <button
