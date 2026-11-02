@@ -472,14 +472,22 @@ function NomadasDigitales() {
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="w-full max-w-4xl text-center mx-auto space-y-3">
+          <div className="w-full max-w-6xl text-center mx-auto space-y-3">
             {/* Main Headline with Cairo */}
-            <h1 className={`text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-[38px] font-black tracking-tight text-white leading-snug sm:leading-tight break-words px-1 ${isRTL ? "font-cairo" : "font-heading"}`}>
-              {isRTL
-                ? "إقامة وفيزا الرحل الرقميين في إسبانيا (ديجيتال نوماد 2026)"
-                : "Spain Digital Nomad Visa & 3-Year Residency Guide (2026)"}
+            <h1 className={`text-xl sm:text-2xl md:text-3xl lg:text-[30px] xl:text-[36px] font-black tracking-tight text-white leading-snug sm:leading-tight lg:leading-tight break-words lg:break-normal lg:whitespace-nowrap text-balance px-1 ${isRTL ? "font-cairo" : "font-heading"}`}>
+              {isRTL ? (
+                <>
+                  إقامة وفيزا الرحل الرقميين في إسبانيا{" "}
+                  <span className="inline-block whitespace-nowrap">(ديجيتال نوماد 2026)</span>
+                </>
+              ) : (
+                <>
+                  Spain Digital Nomad Visa & 3-Year Residency{" "}
+                  <span className="inline-block whitespace-nowrap">Guide (2026)</span>
+                </>
+              )}
             </h1>
-            <p className="text-xs sm:text-sm lg:text-base text-white/85 leading-relaxed max-w-3xl mx-auto break-words px-1">
+            <p className="text-xs sm:text-sm lg:text-base text-white/85 leading-relaxed max-w-4xl mx-auto break-words text-balance px-1">
               {isRTL
                 ? "الدليل القانوني الشامل للحصول على تصريح إقامة العمل عن بُعد لمدة 3 سنوات عبر UGE بمدريد، شروط الدخل 2,850€، ومزايا قانون بيكهام الضريبي (24%)."
                 : "Complete legal roadmap to Spain's 3-year remote work permit via UGE Madrid, €2,850 monthly income criteria, and 24% Beckham Law flat tax shield."}
