@@ -1071,26 +1071,6 @@ function NomadasDigitales() {
                     </div>
                   </div>
                 </div>
-
-                {/* Advisory & Tax Simulation Callout */}
-                <div className="p-5 sm:p-6 bg-[#EEF4F8] rounded-2xl border border-slate-200/80 flex flex-col sm:flex-row items-start gap-4 shadow-2xs">
-                  <div className="p-2.5 rounded-xl bg-[#F15F22]/10 text-[#F15F22] shrink-0 inline-flex items-center justify-center">
-                    <Lightbulb className="w-5 h-5 text-[#F15F22]" />
-                  </div>
-                  <div className="space-y-1.5 flex-1 min-w-0">
-                    <h4 className={`text-sm sm:text-base font-bold text-[#032C48] ${isRTL ? "font-cairo" : "font-heading"}`}>
-                      {t("digitalNomad.taxes.simulation.title", isRTL ? "محاكاة واستشارة ضريبية مقارنة من مكتبنا في مدريد" : "Comparative Tax Simulation by CrossWorld Madrid")}
-                    </h4>
-                    <p className="text-xs sm:text-sm text-[#032C48]/85 leading-relaxed">
-                      {t(
-                        "digitalNomad.taxes.simulation.desc",
-                        isRTL
-                          ? "لا داعي للتخمين؛ يقوم خبراؤنا المحاسبيون المعتمدون بمدريد (Gestoría Fiscal) بدراسة عقودك ونفقاتك وإجراء محاكاة ضريبية دقيقة لاختيار النظام الأوفر لك قانونياً، مع تولي كافة الإقرارات الدورية نيابة عنك أمام مصلحة الضرائب الإسبانية (Hacienda)."
-                          : "Never guess your numbers. Our certified tax accountants in Madrid (Gestoría Fiscal) analyze your contracts and projected expenses, running a side-by-side simulation to pinpoint the legally optimal regime, while managing all quarterly and annual filings directly with the Spanish Tax Agency (Hacienda)."
-                      )}
-                    </p>
-                  </div>
-                </div>
               </div>
 
               {/* ─── SECTION: Related Legal Guides & In-depth Articles ─── */}
