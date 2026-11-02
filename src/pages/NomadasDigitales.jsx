@@ -44,7 +44,7 @@ const Sidebar = memo(() => {
     { id: "facts", label: t("digitalNomad.sidebar.toc.facts", "نظرة سريعة ومعايير ٢٠٢٦") },
     { id: "eligibility", label: t("digitalNomad.sidebar.toc.eligibility", "شروط الأهلية والدخل المطلوب") },
     { id: "paths", label: t("digitalNomad.sidebar.toc.paths", "مسارات التقديم (قنصلية أو داخل إسبانيا)") },
-    { id: "gulf-egypt", label: t("digitalNomad.sidebar.toc.gulfEgypt", isRTL ? "لمقيمي الخليج ومستقلي مصر" : "Gulf Expats & Egypt Tech Talent") },
+    { id: "gulf-egypt", label: t("digitalNomad.sidebar.toc.gulfEgypt", isRTL ? "لمقيمي الخليج والـ Tech Freelancers" : "Gulf Expats & Egypt Tech Talent") },
     { id: "proofs", label: isRTL ? "موافقات رسمية معتمدة" : "Client Approvals" },
     { id: "taxes", label: t("digitalNomad.sidebar.toc.taxes", "الضرائب وقانون بيكهام ٢٤٪") },
     { id: "guides", label: isRTL ? "أدلة وإرشادات الإقامة" : "Residency Guides" },
@@ -182,8 +182,8 @@ function NomadasDigitales() {
         id: "nomad-egypt",
         tag: isRTL ? "إقامة العمل عن بعد · UGE-CE" : "Digital Nomad · UGE Madrid",
         title: isRTL
-          ? "موافقة إقامة ٣ سنوات — مستقل (Autónomo)"
-          : "3-Year Residence Approval — Remote Freelancer",
+          ? "موافقة إقامة ٣ سنوات: كـ Freelancer (Autónomo)"
+          : "3-Year Residence Approval: Remote Freelancer",
         image: "/images/articles/approval-digital-nomad-egypt-autonomo.jpg",
         alt: isRTL ? "موافقة رسمية لإقامة الرحل الرقميين في إسبانيا" : "Official Spain Digital Nomad Resolution",
         authority: "UGE-CE (Madrid)",
@@ -194,8 +194,8 @@ function NomadasDigitales() {
         id: "nomad-autonomo-uge",
         tag: isRTL ? "إقامة العمل عن بعد · UGE مدريد" : "Digital Nomad · UGE Madrid",
         title: isRTL
-          ? "موافقة إقامة ٣ سنوات — مستقل عن بعد (Autónomo)"
-          : "3-Year Residence Grant — Remote Freelancer",
+          ? "موافقة إقامة ٣ سنوات عن بُعد كـ Freelancer (Autónomo)"
+          : "3-Year Residence Grant: Remote Freelancer",
         image: "/images/articles/approval-digital-nomad-egypt-autonomo-uge.jpg",
         alt: isRTL ? "قرار منح رسمي لإقامة العمل عن بعد في إسبانيا لمدة 3 سنوات لمستقل" : "Official Spanish Digital Nomad 3-Year Residence Grant",
         authority: "UGE-CE (Madrid)",
@@ -560,7 +560,7 @@ function NomadasDigitales() {
                 <div className="flex items-center gap-3 mb-2.5">
                   <AlertTriangle className="w-5 h-5 text-[#F15F22] shrink-0" />
                   <h3 className={`text-sm sm:text-base font-bold text-[#032C48] uppercase tracking-wider ${isRTL ? "font-cairo" : "font-heading"}`}>
-                    {t("digitalNomad.alert.title", "تنبيه قانوني — تحديث متطلبات ٢٠٢٦")}
+                    {t("digitalNomad.alert.title", "تنبيه قانوني: تحديث متطلبات ٢٠٢٦")}
                   </h3>
                 </div>
                 <p className="text-sm sm:text-base text-[#032C48]/85 leading-relaxed">
@@ -749,7 +749,7 @@ function NomadasDigitales() {
                 <div>
                   <h2 className={`text-xl sm:text-2xl lg:text-3xl font-black text-[#032C48] tracking-tight leading-snug break-words ${isRTL ? "font-cairo" : "font-heading"}`}>
                     {isRTL
-                      ? "إقامة الرحل الرقميين لمقيمي الخليج العربي وكبار المستقلين في مصر (ديجيتال نوماد 2026)"
+                      ? "إقامة الرحل الرقميين لمقيمي الخليج العربي وكبار الـ Tech Freelancers في مصر (ديجيتال نوماد 2026)"
                       : "Spain Digital Nomad Residency for GCC Expats & Remote Tech Talent (2026)"}
                   </h2>
                   <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
@@ -757,7 +757,7 @@ function NomadasDigitales() {
 
                 <p className="text-base sm:text-lg text-[#1E293B] leading-relaxed">
                   {isRTL
-                    ? "صُمم هذا المسار الاستراتيجي خصيصاً للمحترفين، المستشارين التقنيين، ورواد الأعمال الذين يحققون دخلاً بالعملات الأجنبية (USD / EUR / SAR / AED) ويبحثون عن خطة استقرار أوروبية بديلة (Plan B) وتأمين مستقبل عائلاتهم وحرية حركتهم في فضاء شنغن دون التنازل عن أعمالهم أو عقودهم الحالية."
+                    ? "صُمم هذا المسار الاستراتيجي خصيصاً للكوادر المهنية من Tech Consultants، و Project Managers، والـ Software Engineers، ورواد الأعمال والـ Founders الذين يحققون دخلاً بالعملات الأجنبية (USD / EUR / SAR / AED) ويبحثون عن خطة استقرار أوروبية بديلة (Plan B) وتأمين مستقبل عائلاتهم وحرية حركتهم في فضاء شنغن دون التنازل عن أعمالهم أو عقودهم الحالية."
                     : "This strategic pathway is engineered specifically for consultants, senior tech engineers, and entrepreneurs earning foreign income (USD / EUR / SAR / AED) who seek a reliable European Plan B, permanent family security, and unhindered Schengen mobility without interrupting their existing contracts."}
                 </p>
 
@@ -767,7 +767,7 @@ function NomadasDigitales() {
                     <span className="w-2.5 h-2.5 rounded-full bg-[#F15F22] shrink-0 mt-1.5" />
                     <span>
                       {isRTL
-                        ? "أولاً: لمقيمي دول الخليج العربي — الانتقال من الإقامات المؤقتة إلى الاستقرار الأوروبي الدائم عبر UGE"
+                        ? "أولاً: لمقيمي دول الخليج العربي: الانتقال من الإقامات المؤقتة إلى الاستقرار الأوروبي الدائم عبر UGE"
                         : "1. For GCC Residents: Moving from Temporary Work Visas to Permanent European Stability via UGE"}
                     </span>
                   </h3>
@@ -776,7 +776,7 @@ function NomadasDigitales() {
                     <p>
                       {isRTL ? (
                         <>
-                          يواجه العديد من المستشارين، مديري المشاريع، ورواد الأعمال المقيمين في <strong>المملكة العربية السعودية، دولة الإمارات، قطر، والكويت</strong> مفارقة مهنية شائعة: تحقيق دخل شهري مرتفع واستقرار وظيفي ممتاز، في مقابل حقيقة قانونية ثابتة تتمثل في غياب أي أفق للحصول على إقامة دائمة غير مشروطة أو جنسية تكفل أمان العائلة واستقرار الأبناء على المدى الطويل.
+                          يواجه العديد من الـ <strong>Senior Consultants، و Project Managers، والكوادر التنفيذية (Executives & Founders)</strong> المقيمين في <strong>المملكة العربية السعودية، دولة الإمارات، قطر، والكويت</strong> مفارقة مهنية شائعة: تحقيق دخل شهري مرتفع واستقرار وظيفي ممتاز، في مقابل حقيقة قانونية ثابتة تتمثل في غياب أي أفق للحصول على إقامة دائمة غير مشروطة أو جنسية تكفل أمان العائلة واستقرار الأبناء على المدى الطويل.
                         </>
                       ) : (
                         <>
@@ -804,7 +804,7 @@ function NomadasDigitales() {
                         </>
                       ) : (
                         <>
-                          Financially, applicants benefit from Spain's <strong>Beckham Law tax regime (24% flat rate)</strong> on income up to €600,000 annually for 6 full years—protecting hard currency earnings against high progressive European brackets—while granting spouses immediate open work rights and children access to accredited European education and healthcare throughout the 29 Schengen member states.
+                          Financially, applicants benefit from Spain's <strong>Beckham Law tax regime (24% flat rate)</strong> on income up to €600,000 annually for 6 full years (protecting hard currency earnings against high progressive European brackets), while granting spouses immediate open work rights and children access to accredited European education and healthcare throughout the 29 Schengen member states.
                         </>
                       )}
                     </p>
@@ -817,7 +817,7 @@ function NomadasDigitales() {
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0 mt-1.5" />
                     <span>
                       {isRTL
-                        ? "ثانياً: لكبار المستقلين ومطوري البرمجيات في مصر — اعتماد عقود Deel وUpwork ونظام Autónomo"
+                        ? "ثانياً: للـ Senior Software Engineers والـ Tech Freelancers في مصر: اعتماد عقود Deel وUpwork ونظام Autónomo"
                         : "2. For Senior Egyptian Tech Freelancers & Developers: Deel/Upwork Contracts, Autónomo & Global Banking"}
                     </span>
                   </h3>
@@ -826,11 +826,11 @@ function NomadasDigitales() {
                     <p>
                       {isRTL ? (
                         <>
-                          بالنسبة لكبار <strong>مهندسي البرمجيات، معماريي السحاب، ومستقلي التقنية في مصر</strong> الذين يتقاضون أجورهم بالدولار أو اليورو من عملاء وشركات في أمريكا الشمالية وأوروبا، فإن التحدي الفعلي لا يتعلق بالملاءة المالية—إذ يتجاوز دخلهم عادة شرط <strong>الحد الأدنى للدخل (2,850€ شهرياً أو ما يعادل 3,100$ تقريباً)</strong>—بل يرتبط بالقيود المصرفية المحلية على حركة العملات الأجنبية والحاجة الملحة لتحقيق استقرار مصرفي وعائلي مستدام.
+                          بالنسبة لكبار الـ <strong>Software Engineers، و Cloud Architects، والـ DevOps Engineers، والـ Tech Freelancers في مصر</strong> الذين يتقاضون أجورهم بالدولار أو اليورو من عملاء وشركات في أمريكا الشمالية وأوروبا، فإن التحدي الفعلي لا يتعلق بالملاءة المالية، إذ يتجاوز دخلهم عادة شرط <strong>الحد الأدنى للدخل (2,850€ شهرياً أو ما يعادل 3,100$ تقريباً)</strong>، بل يرتبط بالقيود المصرفية المحلية على حركة العملات الأجنبية والحاجة الملحة لتحقيق استقرار مصرفي وعائلي مستدام.
                         </>
                       ) : (
                         <>
-                          For senior <strong>software engineers, cloud architects, and tech contractors in Egypt</strong> earning hard currency from clients across North America, Europe, and the Gulf, the primary hurdle is rarely the income threshold—they comfortably exceed the statutory <strong>minimum requirement of €2,850/month (~$3,100 USD)</strong>—but rather domestic foreign exchange banking constraints and the desire for international mobility.
+                          For senior <strong>software engineers, cloud architects, and tech contractors in Egypt</strong> earning hard currency from clients across North America, Europe, and the Gulf, the primary hurdle is rarely the income threshold, as they comfortably exceed the statutory <strong>minimum requirement of €2,850/month (~$3,100 USD)</strong>, but rather face domestic foreign exchange banking constraints and the desire for international mobility.
                         </>
                       )}
                     </p>
@@ -934,7 +934,7 @@ function NomadasDigitales() {
                 </div>
               </div>
 
-              {/* ─── SECTION: Taxes — Net Profit (IRPF) vs. Beckham Law ─── */}
+              {/* ─── SECTION: Taxes: Net Profit (IRPF) vs. Beckham Law ─── */}
               <div id="taxes" className="scroll-mt-28 space-y-6">
                 <div>
                   <h2 className={`text-xl sm:text-2xl lg:text-3xl font-black text-[#032C48] tracking-tight leading-snug break-words ${isRTL ? "font-cairo" : "font-heading"}`}>
@@ -1049,7 +1049,7 @@ function NomadasDigitales() {
 
                     <div className="p-3.5 bg-white/10 rounded-xl border border-white/15 text-xs text-white/95 leading-relaxed font-medium mt-5 relative z-10 backdrop-blur-xs">
                       <span className="font-bold text-white block mb-0.5">{isRTL ? "الأنسب لمن؟" : "Best Suited For:"}</span>
-                      {t("digitalNomad.taxes.beckham.verdict", isRTL ? "كبار المستشارين والمهندسين ذوي الدخل المرتفع (أكثر من 55,000€–60,000€ سنوياً) مع نفقات عمل منخفضة." : "Senior tech executives, consultants, and contractors earning over €55,000–€60,000/year with minimal business overhead.")}
+                      {t("digitalNomad.taxes.beckham.verdict", isRTL ? "كبار الـ Senior Consultants و Software Engineers ذوي الدخل المرتفع (أكثر من 55,000€–60,000€ سنوياً) مع نفقات عمل منخفضة." : "Senior tech executives, consultants, and contractors earning over €55,000–€60,000/year with minimal business overhead.")}
                     </div>
                   </div>
                 </div>
@@ -1339,8 +1339,8 @@ function NomadasDigitales() {
                 <ShieldCheck className="w-3.5 h-3.5 text-[#059669] shrink-0" />
                 <span>
                   {isRTL
-                    ? "وثيقة معتمدة — حُجبت البيانات الشخصية للخصوصية."
-                    : "Certified resolution — personal data redacted for privacy."}
+                    ? "وثيقة معتمدة: حُجبت البيانات الشخصية للخصوصية."
+                    : "Certified resolution: personal data redacted for privacy."}
                 </span>
               </div>
               <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
