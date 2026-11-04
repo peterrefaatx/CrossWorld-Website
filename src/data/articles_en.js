@@ -2977,7 +2977,7 @@ A child's birth in Spain provides critical immigration relief for parents who ma
 The CrossWorld team in Madrid regularly secures official approvals for foreign families welcoming children in Spain. Review an authenticated immigration approval issued by the Government Delegation in Gipuzkoa in our dedicated case study: [Certified Success Story: Official Residency Approval for a Child Born in Spain Leading to Citizenship in 1 Year](/en/article/aprobacion-residencia-menor-nacido-espana-nacionalidad-un-ano).
 
 > **Did you recently welcome a newborn in Spain, or are you planning your family's relocation and naturalization?**  
-> Explore our [Spanish Immigration & Residency Services](/en/#services) or [book a consultation via WhatsApp](/en/contact/?service=).
+> CrossWorld's legal experts manage your application end-to-end—from the Civil Registry and Immigration Office through to passport issuance. [Consult our legal team in Madrid](/en/contact/) or [book a consultation via WhatsApp](/en/contact/?service=).
 
 ---
 

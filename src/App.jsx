@@ -58,6 +58,13 @@ const NavbarFriendlySuspense = ({ children, fallback }) => {
 // No nested loader under PageLoader
 const RouteLoader = () => <div data-page-loading="true" className="hidden" />;
 
+// Redirect /services and /:lang/services to home page #services section
+const ServicesRedirect = () => {
+  const { lang } = useParams();
+  const targetLang = (lang === 'en' || lang === 'ar') ? lang : 'ar';
+  return <Navigate to={`/${targetLang}#services`} replace />;
+};
+
 // Language wrapper component that syncs URL with i18n
 const LanguageWrapper = ({ children }) => {
   const { lang } = useParams();
@@ -95,6 +102,7 @@ const AuthenticatedApp = () => {
 
           {/* Standalone linktree page (no layout - for QR code scanning) */}
           <Route path="/linktree" element={<Linktree />} />
+          <Route path="/services" element={<Navigate to="/ar#services" replace />} />
 
 
           {/* Admin routes (no language prefix) - must come before :lang to avoid conflicts */}
@@ -113,6 +121,7 @@ const AuthenticatedApp = () => {
           <Route path="/:lang" element={<LanguageWrapper><Layout /></LanguageWrapper>}>
             <Route index element={<Home />} />
             <Route path="about" element={<Navigate to=".." replace />} />
+            <Route path="services" element={<ServicesRedirect />} />
             <Route path="contact" element={<Contact />} />
             <Route path="nomadas-digitales" element={<NomadasDigitales />} />
             <Route path="non-lucrativa" element={<NonLucrativa />} />

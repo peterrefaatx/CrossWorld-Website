@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useParams, useLocation } from "react-router-dom";
 import { Hero } from "@/components/ui/hero-with-group-of-images-text-and-two-buttons";
@@ -59,6 +59,18 @@ export default function Home() {
       ]
     };
   }, []);
+
+  useEffect(() => {
+    if (location.hash === "#services" || location.hash === "#services-new") {
+      const timer = setTimeout(() => {
+        const target = document.getElementById("services") || document.getElementById("services-new");
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth" });
+        }
+      }, 150);
+      return () => clearTimeout(timer);
+    }
+  }, [location.hash]);
 
   return (
     <div className="bg-[#F8FAFB] min-h-screen text-[#032C48] font-opensans overflow-x-hidden w-full">
