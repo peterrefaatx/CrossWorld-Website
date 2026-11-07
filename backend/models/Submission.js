@@ -74,6 +74,38 @@ const submissionSchema = new mongoose.Schema({
     type: mongoose.Schema.Types.Mixed,
     default: null
   },
+  vocationalTrainingDetails: {
+    type: mongoose.Schema.Types.Mixed,
+    default: null
+  },
+  fpEducation: {
+    type: String,
+    default: ''
+  },
+  fpAge: {
+    type: String,
+    default: ''
+  },
+  fpSpanishLevel: {
+    type: String,
+    default: ''
+  },
+  fpField: {
+    type: String,
+    default: ''
+  },
+  fpFieldCustom: {
+    type: String,
+    default: ''
+  },
+  fpLocation: {
+    type: String,
+    default: ''
+  },
+  fpFinancial: {
+    type: String,
+    default: ''
+  },
   trafficSource: {
     type: mongoose.Schema.Types.Mixed,
     default: null

@@ -50,6 +50,7 @@ function Contact() {
     familyMembers: "",
     // Vocational Training (FP)
     fpEducation: "",
+    fpAge: "",
     fpSpanishLevel: "",
     fpField: "",
     fpFieldCustom: "",
@@ -233,6 +234,18 @@ function Contact() {
           ? "يرجى تحديد آخر مؤهل دراسي حصلت عليه"
           : "Please select your highest academic qualification";
       }
+      if (!form.fpAge || String(form.fpAge).trim() === "") {
+        newErrors.fpAge = isRTL
+          ? "يرجى إدخال عمرك"
+          : "Please enter your age";
+      } else {
+        const ageNum = parseInt(form.fpAge, 10);
+        if (isNaN(ageNum) || ageNum < 15 || ageNum > 80) {
+          newErrors.fpAge = isRTL
+            ? "يرجى إدخال عمر صحيح (بين 15 و 80 عاماً)"
+            : "Please enter a valid age (between 15 and 80)";
+        }
+      }
       if (!form.fpSpanishLevel) {
         newErrors.fpSpanishLevel = isRTL
           ? "يرجى تحديد مستواك في اللغة الإسبانية حالياً"
@@ -393,6 +406,9 @@ function Contact() {
           };
 
           const eduText = educationMap[form.fpEducation] || form.fpEducation;
+          const ageText = form.fpAge
+            ? (isRTL ? `${form.fpAge} سنة` : `${form.fpAge} years old`)
+            : "";
           const spanishText = spanishMap[form.fpSpanishLevel] || form.fpSpanishLevel;
           const fieldText = fieldMap[form.fpField] || form.fpField;
           const locText = locationMap[form.fpLocation] || form.fpLocation;
@@ -400,6 +416,7 @@ function Contact() {
 
           const parts = [
             `• المؤهل الدراسي الحالي: ${eduText}`,
+            `• العمر: ${ageText}`,
             `• مستوى اللغة الإسبانية: ${spanishText}`,
             `• المجال أو التخصص المرغوب: ${fieldText}`,
             `• مكان التواجد الحالي: ${locText}`,
@@ -446,6 +463,10 @@ function Contact() {
               : form.fpEducation === "university" ? (isRTL ? "خريج جامعة / معهد عالي" : "University Degree / Higher Institute")
               : form.fpEducation === "current_student" ? (isRTL ? "طالب حالياً (سأتخرج هذا العام)" : "Currently a student (graduating this year)")
               : form.fpEducation,
+            age: form.fpAge,
+            ageLabel: form.fpAge
+              ? (isRTL ? `${form.fpAge} سنة` : `${form.fpAge} years old`)
+              : "",
             spanishLevel: form.fpSpanishLevel,
             spanishLevelLabel: form.fpSpanishLevel === "beginner" ? (isRTL ? "مبتدئ / لا أتحدث الإسبانية" : "Beginner / Do not speak Spanish")
               : form.fpSpanishLevel === "intermediate" ? (isRTL ? "متوسط (A2 - B1)" : "Intermediate (A2 - B1)")
@@ -495,6 +516,7 @@ function Contact() {
           savings30000: "",
           familyMembers: "",
           fpEducation: "",
+          fpAge: "",
           fpSpanishLevel: "",
           fpField: "",
           fpFieldCustom: "",
@@ -1304,7 +1326,76 @@ function Contact() {
                         )}
                       </div>
 
-                      {/* Question 2: مستوى اللغة الإسبانية الحالي */}
+                      {/* Question 2: كم يبلغ عمرك حالياً؟ (Specific Age Input & Quick Selector) */}
+                      <div>
+                        <label
+                          htmlFor="fpAge"
+                          className="block text-xs sm:text-sm font-bold text-[#032C48] mb-2"
+                        >
+                          {isRTL
+                            ? "كم يبلغ عمرك حالياً؟"
+                            : "How old are you?"}{" "}
+                          <span className="text-[#F15F22]">*</span>
+                        </label>
+                        <div className="space-y-2.5">
+                          <div className="relative max-w-xs">
+                            <input
+                              id="fpAge"
+                              name="fpAge"
+                              type="number"
+                              min="15"
+                              max="80"
+                              inputMode="numeric"
+                              value={form.fpAge}
+                              onChange={(e) => handleFieldChange("fpAge", e.target.value)}
+                              placeholder={isRTL ? "أدخل عمرك (مثال: 22)" : "Enter your age (e.g. 22)"}
+                              dir={isRTL ? "rtl" : "ltr"}
+                              style={{ backgroundColor: "#ffffff", color: "#032C48" }}
+                              className={`w-full h-11 px-4 ${
+                                isRTL ? "pl-16 text-right" : "pr-16 text-left"
+                              } text-xs sm:text-sm rounded-xl !bg-white !text-[#032C48] border transition-colors shadow-2xs outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 ${
+                                errors.fpAge ? "!border-red-500 !bg-red-50/20" : "!border-slate-200 hover:!border-slate-400"
+                              }`}
+                            />
+                            <span
+                              className={`absolute inset-y-0 ${
+                                isRTL ? "left-3.5" : "right-3.5"
+                              } flex items-center text-xs font-semibold text-[#032C48]/50 pointer-events-none select-none`}
+                            >
+                              {isRTL ? "سنة" : "years"}
+                            </span>
+                          </div>
+
+                          {/* Quick-Pick Age Selector Chips */}
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="text-[11px] text-[#032C48]/60 font-medium me-1">
+                              {isRTL ? "اختيار سريع:" : "Quick select:"}
+                            </span>
+                            {[18, 20, 22, 24, 26, 28, 30, 35].map((quickAge) => {
+                              const isSelected = String(form.fpAge) === String(quickAge);
+                              return (
+                                <button
+                                  key={quickAge}
+                                  type="button"
+                                  onClick={() => handleFieldChange("fpAge", String(quickAge))}
+                                  className={`px-2.5 py-1 text-xs rounded-lg border transition-all cursor-pointer select-none ${
+                                    isSelected
+                                      ? "!bg-[#032C48] text-white !border-[#032C48] font-bold shadow-xs"
+                                      : "!bg-white text-[#032C48]/80 !border-slate-200 hover:!border-[#032C48]/50 hover:text-[#032C48]"
+                                  }`}
+                                >
+                                  {quickAge}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+                        {errors.fpAge && (
+                          <p className="text-xs text-red-600 mt-1.5 font-medium">{errors.fpAge}</p>
+                        )}
+                      </div>
+
+                      {/* Question 3: مستوى اللغة الإسبانية الحالي */}
                       <div>
                         <label className="block text-xs sm:text-sm font-bold text-[#032C48] mb-2.5">
                           {isRTL
@@ -1360,7 +1451,7 @@ function Contact() {
                         )}
                       </div>
 
-                      {/* Question 3: المجال أو التخصص المرغوب */}
+                      {/* Question 4: المجال أو التخصص المرغوب */}
                       <div>
                         <label className="block text-xs sm:text-sm font-bold text-[#032C48] mb-2.5">
                           {isRTL
@@ -1463,7 +1554,7 @@ function Contact() {
                         )}
                       </div>
 
-                      {/* Question 4: مكان تواجدك الحالي وحالتك القانونية */}
+                      {/* Question 5: مكان تواجدك الحالي وحالتك القانونية */}
                       <div>
                         <label className="block text-xs sm:text-sm font-bold text-[#032C48] mb-2.5">
                           {isRTL
@@ -1527,7 +1618,7 @@ function Contact() {
                         )}
                       </div>
 
-                      {/* Question 5: القدرة المالية / كشف الحساب البنكي */}
+                      {/* Question 6: القدرة المالية / كشف الحساب البنكي */}
                       <div>
                         <label className="block text-xs sm:text-sm font-bold text-[#032C48] mb-2.5">
                           {isRTL

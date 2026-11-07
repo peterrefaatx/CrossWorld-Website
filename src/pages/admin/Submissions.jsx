@@ -10,6 +10,7 @@ import {
   FileCheck2,
   GraduationCap,
   BookOpen,
+  Calendar,
   ChevronDown,
   ChevronUp,
   Search,
@@ -535,6 +536,23 @@ function getSubmittedDetails(s) {
       label: "Qualification",
       value: String(education),
       icon: GraduationCap,
+    });
+  }
+
+  const age =
+    s.fpAge !== undefined && s.fpAge !== null
+      ? s.fpAge
+      : fp.ageLabel || fp.age;
+  if (hasField(age)) {
+    const ageVal = String(age);
+    const ageDisplay = ageVal.includes("سنة") || ageVal.toLowerCase().includes("year")
+      ? ageVal
+      : `${ageVal} years old`;
+    details.push({
+      key: "fpAge",
+      label: "Age",
+      value: ageDisplay,
+      icon: Calendar,
     });
   }
 

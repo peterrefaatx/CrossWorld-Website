@@ -213,6 +213,7 @@ Residency Questionnaire:
         </div>
         <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse: collapse; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px;">
           ${fp.educationLabel || fp.education ? `<tr><td style="padding: 8px 0; color: #71717a; width: 44%; border-bottom: 1px solid #f0f0f2;">Academic Qualification</td><td style="padding: 8px 0; color: #18181b; font-weight: 600; border-bottom: 1px solid #f0f0f2;">${escapeHtml(fp.educationLabel || fp.education)}</td></tr>` : ''}
+          ${fp.ageLabel || fp.age ? `<tr><td style="padding: 8px 0; color: #71717a; border-bottom: 1px solid #f0f0f2;">Age</td><td style="padding: 8px 0; color: #18181b; font-weight: 600; border-bottom: 1px solid #f0f0f2;">${escapeHtml(fp.ageLabel || fp.age)}</td></tr>` : ''}
           ${fp.spanishLevelLabel || fp.spanishLevel ? `<tr><td style="padding: 8px 0; color: #71717a; border-bottom: 1px solid #f0f0f2;">Spanish Level</td><td style="padding: 8px 0; color: #18181b; font-weight: 600; border-bottom: 1px solid #f0f0f2;">${escapeHtml(fp.spanishLevelLabel || fp.spanishLevel)}</td></tr>` : ''}
           ${fp.fieldLabel || fp.field ? `<tr><td style="padding: 8px 0; color: #71717a; border-bottom: 1px solid #f0f0f2;">Desired Specialty</td><td style="padding: 8px 0; color: #18181b; font-weight: 600; border-bottom: 1px solid #f0f0f2;">${escapeHtml(fp.fieldLabel || fp.field)}</td></tr>` : ''}
           ${fp.locationLabel || fp.location ? `<tr><td style="padding: 8px 0; color: #71717a; border-bottom: 1px solid #f0f0f2;">Current Location</td><td style="padding: 8px 0; color: #18181b; font-weight: 600; border-bottom: 1px solid #f0f0f2;">${escapeHtml(fp.locationLabel || fp.location)}</td></tr>` : ''}
@@ -223,6 +224,7 @@ Residency Questionnaire:
     questionnaireText = `
 Vocational Training (FP) Questionnaire:
 - Qualification: ${fp.educationLabel || fp.education || 'N/A'}
+- Age: ${fp.ageLabel || fp.age || 'N/A'}
 - Spanish Level: ${fp.spanishLevelLabel || fp.spanishLevel || 'N/A'}
 - Desired Field: ${fp.fieldLabel || fp.field || 'N/A'}
 - Current Location: ${fp.locationLabel || fp.location || 'N/A'}
