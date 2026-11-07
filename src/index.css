@@ -689,22 +689,40 @@ img[alt*="CrossWorld"] {
 }
 
 /* ─── Light Container Form Inputs (Immune to Dark Mode) ────────── */
+html.contact-active,
+html.contact-active body,
+.contact-page,
+.contact-page *,
+.contact-form-light,
+.contact-form-light *,
 .contact-form-light input,
-.contact-form-light textarea {
+.contact-form-light textarea,
+.contact-form-light select,
+.contact-form-light button {
+  color-scheme: light !important;
+}
+
+.contact-form-light input,
+.contact-form-light textarea,
+.contact-form-light select {
   background-color: #ffffff !important;
   color: #032C48 !important;
   border-color: rgba(3, 44, 72, 0.15) !important;
+  -webkit-text-fill-color: #032C48 !important;
 }
 
 .contact-form-light input::placeholder,
 .contact-form-light textarea::placeholder {
   color: rgba(3, 44, 72, 0.4) !important;
+  -webkit-text-fill-color: rgba(3, 44, 72, 0.4) !important;
 }
 
 .contact-form-light input:-webkit-autofill,
 .contact-form-light textarea:-webkit-autofill {
   -webkit-box-shadow: 0 0 0px 1000px #ffffff inset !important;
   -webkit-text-fill-color: #032C48 !important;
+  color: #032C48 !important;
+  caret-color: #032C48 !important;
 }
 
 /* ─── GPU-Accelerated Marquee (Off-Main-Thread Composited) ─────── */

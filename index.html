@@ -37,11 +37,15 @@
       try {
         var pathname = window.location.pathname;
         var isAdmin = pathname.indexOf('/islamworld') !== -1;
+        var isContact = pathname.indexOf('/contact') !== -1;
         var savedAdminTheme = localStorage.getItem('cw_admin_theme');
         var savedTheme = localStorage.getItem('theme');
-        var isDark = isAdmin ? (savedAdminTheme !== 'zinc') : (savedTheme !== 'light');
+        var isDark = isAdmin ? (savedAdminTheme !== 'zinc') : (!isContact && savedTheme !== 'light');
 
         var root = document.documentElement;
+        if (isContact) {
+          root.classList.add('contact-active');
+        }
         var themeColor = isDark ? (isAdmin ? '#18181c' : '#01111d') : '#ffffff';
         var bgColor = isDark ? (isAdmin ? '#151518' : '#01111d') : '#F9F9FA';
 
@@ -65,9 +69,13 @@
   </script>
 
   <style>
-    html.dark, html.dark body {
+    html.dark:not(.contact-active), html.dark:not(.contact-active) body {
       background-color: #151518 !important;
       color-scheme: dark !important;
+    }
+    html.contact-active, html.contact-active body {
+      background-color: #F8FAFB !important;
+      color-scheme: light !important;
     }
     /* Hide static pre-rendered fallback content when JavaScript is enabled */
     html.js #prerender-seo-content {

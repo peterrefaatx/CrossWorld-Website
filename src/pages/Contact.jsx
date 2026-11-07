@@ -77,6 +77,27 @@ function Contact() {
     }
   }, [searchParams]);
 
+  // Ensure the entire Contact page and all its form fields are strictly light mode
+  useEffect(() => {
+    const root = document.documentElement;
+    const body = document.body;
+    root.classList.add("contact-active");
+    root.classList.remove("dark");
+    root.classList.add("light");
+    root.style.colorScheme = "light";
+    body.style.colorScheme = "light";
+    body.style.backgroundColor = "#F8FAFB";
+
+    return () => {
+      root.classList.remove("contact-active");
+      if (!window.location.pathname.startsWith("/islamworld")) {
+        root.classList.remove("light");
+        root.classList.add("dark");
+        root.style.colorScheme = "dark";
+      }
+    };
+  }, []);
+
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
   const [errors, setErrors] = useState({});
@@ -618,7 +639,8 @@ function Contact() {
   return (
     <div
       dir={isRTL ? "rtl" : "ltr"}
-      className={`bg-[#F8FAFB] text-[#032C48] min-h-screen ${
+      style={{ colorScheme: "light" }}
+      className={`bg-[#F8FAFB] text-[#032C48] min-h-screen contact-page ${
         isRTL ? "font-cairo" : "font-heading"
       }`}
     >
@@ -675,7 +697,10 @@ function Contact() {
             
             {/* Main Column: Consultation Form (7 cols on lg) */}
             <div className="lg:col-span-7">
-              <div className="bg-white p-6 sm:p-8 lg:p-10 rounded-2xl border border-slate-200/80 shadow-xs">
+              <div
+                style={{ colorScheme: "light", backgroundColor: "#ffffff" }}
+                className="bg-white p-6 sm:p-8 lg:p-10 rounded-2xl border border-slate-200/80 shadow-xs"
+              >
                 
                 {/* Header Title */}
                 <div className="mb-8">
@@ -697,6 +722,7 @@ function Contact() {
                 {/* Form Elements */}
                 <form
                   onSubmit={handleSubmit}
+                  style={{ colorScheme: "light" }}
                   className="space-y-7 sm:space-y-8 contact-form-light"
                   noValidate
                   data-mcp-action="contact"
@@ -719,7 +745,7 @@ function Contact() {
                       type="button"
                       id="service"
                       onClick={() => setServiceDropdownOpen((prev) => !prev)}
-                      style={{ backgroundColor: "#ffffff", color: "#032C48" }}
+                      style={{ colorScheme: "light", backgroundColor: "#ffffff", color: "#032C48" }}
                       className={`w-full h-12 px-4 text-sm rounded-xl !bg-white !text-[#032C48] border transition-colors flex items-center justify-between outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 text-left rtl:text-right cursor-pointer shadow-2xs ${
                         errors.service
                           ? "!border-red-500 !bg-red-50/20"
@@ -820,7 +846,7 @@ function Contact() {
                               : "e.g. Software Engineer, Graphic Designer, Marketing Manager..."
                           }
                           dir={isRTL ? "rtl" : "ltr"}
-                          style={{ backgroundColor: "#ffffff", color: "#032C48" }}
+                          style={{ colorScheme: "light", backgroundColor: "#ffffff", color: "#032C48" }}
                           className={`w-full h-12 px-4 text-sm rounded-xl !bg-white !text-[#032C48] border transition-colors shadow-2xs outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 ${
                             errors.currentJob ? "!border-red-500 !bg-red-50/20" : "!border-[#032C48]/15"
                           }`}
@@ -1044,7 +1070,7 @@ function Contact() {
                               : "Any other details you wish to add..."
                           }
                           dir={isRTL ? "rtl" : "ltr"}
-                          style={{ backgroundColor: "#ffffff", color: "#032C48" }}
+                          style={{ colorScheme: "light", backgroundColor: "#ffffff", color: "#032C48" }}
                           className="w-full p-3 text-xs sm:text-sm rounded-xl !bg-white !text-[#032C48] border !border-slate-200 hover:!border-slate-400 transition-colors shadow-2xs outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 resize-none"
                         />
                       </div>
@@ -1245,7 +1271,7 @@ function Contact() {
                               : "Any other details you wish to add..."
                           }
                           dir={isRTL ? "rtl" : "ltr"}
-                          style={{ backgroundColor: "#ffffff", color: "#032C48" }}
+                          style={{ colorScheme: "light", backgroundColor: "#ffffff", color: "#032C48" }}
                           className="w-full p-3 text-xs sm:text-sm rounded-xl !bg-white !text-[#032C48] border !border-slate-200 hover:!border-slate-400 transition-colors shadow-2xs outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 resize-none"
                         />
                       </div>
@@ -1694,7 +1720,7 @@ function Contact() {
                               : "Any other details you wish to add regarding your studies, preferred city, or plan..."
                           }
                           dir={isRTL ? "rtl" : "ltr"}
-                          style={{ backgroundColor: "#ffffff", color: "#032C48" }}
+                          style={{ colorScheme: "light", backgroundColor: "#ffffff", color: "#032C48" }}
                           className="w-full p-3 text-xs sm:text-sm rounded-xl !bg-white !text-[#032C48] border !border-slate-200 hover:!border-slate-400 transition-colors shadow-2xs outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 resize-none"
                         />
                       </div>
@@ -1720,7 +1746,7 @@ function Contact() {
                             : "Please briefly describe your current situation, income, or residency goals..."
                         }
                         dir={isRTL ? "rtl" : "ltr"}
-                        style={{ backgroundColor: "#ffffff", color: "#032C48" }}
+                        style={{ colorScheme: "light", backgroundColor: "#ffffff", color: "#032C48" }}
                         className={`w-full p-3.5 text-sm rounded-xl !bg-white !text-[#032C48] border transition-colors shadow-2xs outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 resize-none ${
                           errors.message ? "!border-red-500 !bg-red-50/20" : "!border-[#032C48]/15"
                         }`}
@@ -1751,7 +1777,7 @@ function Contact() {
                           onChange={(e) => handleFieldChange("name", e.target.value)}
                           placeholder={isRTL ? "مثال: محمد أحمد" : "e.g. John Doe"}
                           dir={isRTL ? "rtl" : "ltr"}
-                          style={{ backgroundColor: "#ffffff", color: "#032C48" }}
+                          style={{ colorScheme: "light", backgroundColor: "#ffffff", color: "#032C48" }}
                           className={`w-full h-12 px-4 text-sm rounded-xl !bg-white !text-[#032C48] border transition-colors shadow-2xs outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 ${
                             errors.name ? "!border-red-500 !bg-red-50/20" : "!border-[#032C48]/15"
                           }`}
@@ -1777,7 +1803,7 @@ function Contact() {
                           onChange={(e) => handleFieldChange("phone", e.target.value)}
                           placeholder="+34 ..."
                           dir="ltr"
-                          style={{ backgroundColor: "#ffffff", color: "#032C48" }}
+                          style={{ colorScheme: "light", backgroundColor: "#ffffff", color: "#032C48" }}
                           className={`w-full h-12 px-4 text-sm rounded-xl !bg-white !text-[#032C48] border transition-colors shadow-2xs outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 ${
                             errors.phone ? "!border-red-500 !bg-red-50/20" : "!border-[#032C48]/15"
                           }`}
@@ -1805,7 +1831,7 @@ function Contact() {
                         onChange={(e) => handleFieldChange("email", e.target.value)}
                         placeholder="name@example.com"
                         dir="ltr"
-                        style={{ backgroundColor: "#ffffff", color: "#032C48" }}
+                        style={{ colorScheme: "light", backgroundColor: "#ffffff", color: "#032C48" }}
                         className={`w-full h-12 px-4 text-sm rounded-xl !bg-white !text-[#032C48] border transition-colors shadow-2xs outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 ${
                           errors.email ? "!border-red-500 !bg-red-50/20" : "!border-[#032C48]/15"
                         }`}

@@ -7,8 +7,8 @@ export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState('dark');
 
   useEffect(() => {
-    // When on admin routes, AdminThemeContext manages root styles
-    if (window.location.pathname.startsWith('/islamworld')) {
+    // When on admin routes or contact page, don't force dark mode
+    if (window.location.pathname.startsWith('/islamworld') || window.location.pathname.includes('/contact')) {
       return;
     }
 
