@@ -69,7 +69,7 @@ export default function ConsultationCard({ currentLang = 'ar', isRTL = true, cat
             </Link>
           ) : (
             <Link
-              to={`/${currentLang}/contact`}
+              to={`/${currentLang}/contact/`}
               className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 bg-[#032C48] hover:bg-[#021D30] text-white font-semibold text-xs rounded-[5px] transition-colors shadow-2xs group"
             >
               <span>{isRTL ? "احجز استشارتك الآن" : "Book Free Consultation"}</span>

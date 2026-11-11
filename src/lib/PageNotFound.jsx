@@ -67,7 +67,7 @@ export default function PageNotFound() {
         <div className="mt-8 flex justify-center">
           <button
             type="button"
-            onClick={() => navigate(isRTL ? "/ar" : "/en")}
+            onClick={() => navigate(isRTL ? "/ar/" : "/en/")}
             className="inline-flex items-center justify-center gap-2 rounded-[5px] bg-[#032C48] px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#F15F22] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F15F22] cursor-pointer"
           >
             <Home className="h-4 w-4" />

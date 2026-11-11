@@ -75,7 +75,7 @@ const Sidebar = memo(({ isRTL, t, currentLang }) => {
 
           <div className="space-y-3">
             <Link
-              to={`/${currentLang}/contact?service=arraigo-sociolaboral`}
+              to={`/${currentLang}/contact/?service=arraigo-sociolaboral`}
               className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-sm transition-all duration-200 rounded-full shadow-md hover:-translate-y-0.5"
             >
               <span className={isRTL ? "font-cairo" : "font-heading"}>{t("arraigoSociolaboralPage.sidebar.cta.button", "احجز إستشارتك المجانية")}</span>

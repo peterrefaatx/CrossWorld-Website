@@ -953,47 +953,58 @@ export function updateRenderYaml(staticServices, articlesList) {
 
   const content = fs.readFileSync(renderYamlPath, 'utf8');
 
-  // Build the list of explicit rewrites for all static services and articles
+  // Build the list of canonical 301 redirects for non-trailing-slash URLs and legacy aliases
   const routes = [];
 
-  // 1. Root redirect to /ar/
+  // 1. Root & bare language prefix redirects to canonical trailing-slash URLs
   routes.push('      - type: redirect\n        source: /\n        destination: /ar/');
+  routes.push('      - type: redirect\n        source: /ar\n        destination: /ar/');
+  routes.push('      - type: redirect\n        source: /en\n        destination: /en/');
 
-  // 2. Standard 301 aliases
-  routes.push('      - type: redirect\n        source: /ar/estudios\n        destination: /ar/estudiar-en-espana/');
-  routes.push('      - type: redirect\n        source: /en/estudios\n        destination: /en/estudiar-en-espana/');
-  routes.push('      - type: redirect\n        source: /ar/study-spain\n        destination: /ar/estudiar-en-espana/');
-  routes.push('      - type: redirect\n        source: /en/study-spain\n        destination: /en/estudiar-en-espana/');
-  routes.push('      - type: redirect\n        source: /ar/fp-spain\n        destination: /ar/formacion-profesional/');
-  routes.push('      - type: redirect\n        source: /en/fp-spain\n        destination: /en/formacion-profesional/');
-  routes.push('      - type: redirect\n        source: /ar/traduccion-jurada\n        destination: /ar/traduccion-jurada-legalizacion/');
-  routes.push('      - type: redirect\n        source: /en/traduccion-jurada\n        destination: /en/traduccion-jurada-legalizacion/');
-  routes.push('      - type: redirect\n        source: /ar/certified-translation-legalization\n        destination: /ar/traduccion-jurada-legalizacion/');
-  routes.push('      - type: redirect\n        source: /en/certified-translation-legalization\n        destination: /en/traduccion-jurada-legalizacion/');
-  routes.push('      - type: redirect\n        source: /ar/privacy\n        destination: /ar/privacy-policy/');
-  routes.push('      - type: redirect\n        source: /en/privacy\n        destination: /en/privacy-policy/');
-  routes.push('      - type: redirect\n        source: /ar/refund\n        destination: /ar/refund-policy/');
-  routes.push('      - type: redirect\n        source: /en/refund\n        destination: /en/refund-policy/');
-  routes.push('      - type: redirect\n        source: /ar/about\n        destination: /ar/');
-  routes.push('      - type: redirect\n        source: /en/about\n        destination: /en/');
-  routes.push('      - type: redirect\n        source: /about\n        destination: /ar/');
-
-  // 3. Static service rewrites (for clean non-trailing-slash requests to serve prerendered index.html)
-  for (const page of staticServices) {
-    if (!page.path) continue;
-    routes.push(`      - type: rewrite\n        source: /ar/${page.path}\n        destination: /ar/${page.path}/index.html`);
-    routes.push(`      - type: rewrite\n        source: /en/${page.path}\n        destination: /en/${page.path}/index.html`);
+  // 2. Standard 301 aliases (both without and with trailing slash)
+  const aliases = [
+    ['/ar/estudios', '/ar/estudiar-en-espana/'],
+    ['/en/estudios', '/en/estudiar-en-espana/'],
+    ['/ar/study-spain', '/ar/estudiar-en-espana/'],
+    ['/en/study-spain', '/en/estudiar-en-espana/'],
+    ['/ar/fp-spain', '/ar/formacion-profesional/'],
+    ['/en/fp-spain', '/en/formacion-profesional/'],
+    ['/ar/traduccion-jurada', '/ar/traduccion-jurada-legalizacion/'],
+    ['/en/traduccion-jurada', '/en/traduccion-jurada-legalizacion/'],
+    ['/ar/certified-translation-legalization', '/ar/traduccion-jurada-legalizacion/'],
+    ['/en/certified-translation-legalization', '/en/traduccion-jurada-legalizacion/'],
+    ['/ar/privacy', '/ar/privacy-policy/'],
+    ['/en/privacy', '/en/privacy-policy/'],
+    ['/ar/refund', '/ar/refund-policy/'],
+    ['/en/refund', '/en/refund-policy/'],
+    ['/ar/about', '/ar/'],
+    ['/en/about', '/en/'],
+    ['/about', '/ar/'],
+    ['/services', '/ar/'],
+    ['/ar/article/tramites-tie-nie-huellas-nomadas-digitales-espana', '/ar/articles/'],
+    ['/en/article/tramites-tie-nie-huellas-nomadas-digitales-espana', '/en/articles/'],
+  ];
+  for (const [src, dest] of aliases) {
+    routes.push(`      - type: redirect\n        source: ${src}\n        destination: ${dest}`);
+    routes.push(`      - type: redirect\n        source: ${src}/\n        destination: ${dest}`);
   }
 
-  // 4. Articles rewrites (for clean non-trailing-slash requests to serve prerendered index.html)
+  // 3. Static service non-trailing-slash 301 redirects (trailing-slash URLs serve /.../index.html directly)
+  for (const page of staticServices) {
+    if (!page.path) continue;
+    routes.push(`      - type: redirect\n        source: /ar/${page.path}\n        destination: /ar/${page.path}/`);
+    routes.push(`      - type: redirect\n        source: /en/${page.path}\n        destination: /en/${page.path}/`);
+  }
+
+  // 4. Articles non-trailing-slash 301 redirects (trailing-slash URLs serve /.../index.html directly)
   for (const art of articlesList) {
     const slugAr = art.slug_ar || art.slug;
     const slugEn = art.slug_en || art.slug;
-    routes.push(`      - type: rewrite\n        source: /ar/article/${slugAr}\n        destination: /ar/article/${slugAr}/index.html`);
+    routes.push(`      - type: redirect\n        source: /ar/article/${slugAr}\n        destination: /ar/article/${slugAr}/`);
     if (slugEn && slugEn !== slugAr) {
-      routes.push(`      - type: rewrite\n        source: /en/article/${slugEn}\n        destination: /en/article/${slugEn}/index.html`);
+      routes.push(`      - type: redirect\n        source: /en/article/${slugEn}\n        destination: /en/article/${slugEn}/`);
     } else {
-      routes.push(`      - type: rewrite\n        source: /en/article/${slugAr}\n        destination: /en/article/${slugAr}/index.html`);
+      routes.push(`      - type: redirect\n        source: /en/article/${slugAr}\n        destination: /en/article/${slugAr}/`);
     }
   }
 

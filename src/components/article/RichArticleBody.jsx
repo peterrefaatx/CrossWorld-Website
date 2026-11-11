@@ -12,6 +12,7 @@ import {
   MessageCircle
 } from 'lucide-react';
 import { CONTACT, WHATSAPP_MESSAGES } from '@/config/constants';
+import { getOptimizedImageUrl } from '@/utils/imageOptimizer';
 
 /**
  * Enhanced, minimal article body component.
@@ -600,7 +601,7 @@ export default function RichArticleBody({
               <figure key={index} className="my-6 space-y-2">
                 <div className="rounded-[6px] overflow-hidden border border-[#032C48]/15 bg-[#F8FAFB] shadow-xs">
                   <img
-                    src={el.src}
+                    src={getOptimizedImageUrl(el.src, { variant: 'full', width: 960 })}
                     alt={el.alt}
                     className="w-full h-auto object-contain max-h-[750px] mx-auto block"
                     loading="lazy"
@@ -658,7 +659,7 @@ export default function RichArticleBody({
                 {s.image && (
                   <div className="rounded-[5px] overflow-hidden border border-[#032C48]/10 bg-white p-2 max-w-xl mx-auto shadow-2xs">
                     <img
-                      src={s.image}
+                      src={getOptimizedImageUrl(s.image, { variant: 'full', width: 960 })}
                       alt={s.title || "Step Image"}
                       className="w-full h-auto object-contain max-h-[420px] rounded-[3px]"
                       loading="lazy"

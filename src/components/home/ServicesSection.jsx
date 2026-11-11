@@ -2,7 +2,7 @@ import React, { memo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams, useLocation } from "react-router-dom";
 import { MoveUpRight, MoveUpLeft, ArrowLeft, ArrowRight } from "lucide-react";
-import { motion } from "framer-motion";
+import ScrollReveal from "@/components/ui/ScrollReveal";
 
 function ServicesSection() {
   const { t, i18n } = useTranslation();
@@ -183,11 +183,9 @@ function ServicesSection() {
         <div className="grid grid-cols-12 gap-4 lg:gap-6">
           
           {/* Card 0: Title & Description Slot with unique slightly darker background - Adapts height to fit full text on mobile */}
-          <motion.div
-            initial={{ y: 20, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            transition={{ ease: "easeOut", duration: 0.4 }}
-            viewport={{ once: true, margin: "120px 0px" }}
+          <ScrollReveal
+            y={20}
+            rootMargin="120px 0px"
             className="sm:col-span-5 col-span-12 flex flex-col justify-center h-auto sm:min-h-[360px] lg:h-[420px] py-5 px-5 sm:p-8 lg:p-10 bg-[#EAEFF3] border border-slate-200/80 shadow-xs transition-all duration-300 relative overflow-hidden rounded-2xl"
           >
             {/* Logo Stencil Watermark in Section Background Color (#F8FAFB) */}
@@ -227,7 +225,7 @@ function ServicesSection() {
                 }
               )}
             </p>
-          </motion.div>
+          </ScrollReveal>
 
           {/* Service Cards (Row 1: Card 1 is sm:col-span-7 next to Title card; Rows 2+: lg:col-span-4 for 3 cards per row) */}
           {visibleServices.map((service, idx) => {
@@ -237,12 +235,12 @@ function ServicesSection() {
                 : "lg:col-span-4 sm:col-span-6 col-span-12";
 
             return (
-              <motion.article
+              <ScrollReveal
+                as="article"
                 key={service.id}
-                initial={{ y: 20, opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
-                transition={{ ease: "easeOut", duration: 0.4, delay: (idx % 3) * 0.05 }}
-                viewport={{ once: true, margin: "160px 0px 50px 0px" }}
+                y={20}
+                delay={(idx % 3) * 0.05}
+                rootMargin="160px 0px 50px 0px"
                 className={`${colSpanClass} block`}
               >
                 <Link
@@ -280,7 +278,7 @@ function ServicesSection() {
                     </div>
                   </div>
                 </Link>
-              </motion.article>
+              </ScrollReveal>
             );
           })}
         </div>

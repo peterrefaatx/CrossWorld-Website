@@ -24,6 +24,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import staticArticles from "@/data/articles";
 import { articles as apiArticles, rss } from "@/api/apiClient";
 import { CONTACT, WHATSAPP_MESSAGES } from "@/config/constants";
+import { getOptimizedImageUrl } from "@/utils/imageOptimizer";
 
 export default function ArticlesList() {
   const { t, i18n } = useTranslation();
@@ -241,9 +242,12 @@ export default function ArticlesList() {
     }
     if (isRssArticle(article) && article.image) {
       const apiBaseUrl = (import.meta.env.VITE_API_URL || "http://localhost:5000/api").replace(/\/$/, "");
-      return `${apiBaseUrl}/v1/rss/image-proxy?url=${encodeURIComponent(article.image)}`;
+      return getOptimizedImageUrl(
+        `${apiBaseUrl}/v1/rss/image-proxy?url=${encodeURIComponent(article.image)}`,
+        { variant: "thumb", width: 520 }
+      );
     }
-    return article.image || "/images/sspp11.jpeg";
+    return getOptimizedImageUrl(article.image || "/images/sspp11.jpeg", { variant: "thumb", width: 520 });
   };
 
   const formatDate = (date) => {
@@ -400,18 +404,18 @@ export default function ArticlesList() {
 
   const listBreadcrumbs = useMemo(() => {
     const crumbs = [
-      { name: isRTL ? "الرئيسية" : "Home", url: `https://www.crossworldspain.com/${currentLang}` },
-      { name: isRTL ? "المقالات" : "Articles", url: `https://www.crossworldspain.com/${currentLang}/articles` },
+      { name: isRTL ? "الرئيسية" : "Home", url: `https://www.crossworldspain.com/${currentLang}/` },
+      { name: isRTL ? "المقالات" : "Articles", url: `https://www.crossworldspain.com/${currentLang}/articles/` },
     ];
     if (currentTab === "spain-in-arabic") {
       crumbs.push({
         name: isRTL ? "إسبانيا بالعربي" : "Spain in Arabic",
-        url: `https://www.crossworldspain.com/${currentLang}/articles?tab=spain-in-arabic`,
+        url: `https://www.crossworldspain.com/${currentLang}/articles/?tab=spain-in-arabic`,
       });
     } else if (currentTab === "parainmigrantes") {
       crumbs.push({
         name: "Parainmigrantes",
-        url: `https://www.crossworldspain.com/${currentLang}/articles?tab=parainmigrantes`,
+        url: `https://www.crossworldspain.com/${currentLang}/articles/?tab=parainmigrantes`,
       });
     }
     return crumbs;
@@ -438,7 +442,7 @@ export default function ArticlesList() {
       "description": isRTL
         ? "دليل شامل ومقالات قانونية محدثة حول تأشيرات وإقامات إسبانيا، قانون الهجرة، وتجارب المستفيدين."
         : "Comprehensive guide and updated legal articles on Spanish visas, residency, immigration law, and practical procedures.",
-      "url": `https://www.crossworldspain.com/${currentLang}/articles`,
+      "url": `https://www.crossworldspain.com/${currentLang}/articles/`,
       "mainEntity": {
         "@type": "ItemList",
         "numberOfItems": (list || []).length,
@@ -481,7 +485,7 @@ export default function ArticlesList() {
               <ol className="inline-flex flex-wrap items-center gap-2 text-xs text-white/95 bg-black/40 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/20 shadow-xs">
                 <li className="flex items-center gap-1.5">
                   <Link
-                    to={`/${currentLang}`}
+                    to={`/${currentLang}/`}
                     className="hover:text-[#F15F22] transition-colors flex items-center gap-1.5 font-medium"
                   >
                     <Home className="w-3.5 h-3.5" />
@@ -1051,7 +1055,7 @@ export default function ArticlesList() {
 
                 <div className="pt-2 space-y-3">
                   <Link
-                    to={`/${currentLang}/contact`}
+                    to={`/${currentLang}/contact/`}
                     className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-[#F15F22] hover:bg-[#d94f18] text-white font-semibold text-sm transition-all duration-200 rounded-full shadow-md hover:-translate-y-0.5 cursor-pointer"
                   >
                     <span>{isRTL ? "احجز إستشارتك المجانية" : "Book Free Consultation"}</span>

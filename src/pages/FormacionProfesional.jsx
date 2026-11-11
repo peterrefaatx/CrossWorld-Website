@@ -88,7 +88,7 @@ const Sidebar = memo(() => {
 
           <div className="space-y-3">
             <Link
-              to={`/${currentLang}/contact?service=fp`}
+              to={`/${currentLang}/contact/?service=fp`}
               className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-sm transition-colors rounded-full shadow-md hover:-translate-y-0.5"
             >
               <span>{isRTL ? "احجز استشارتك الأكاديمية" : "Book Free Consultation"}</span>
@@ -509,7 +509,7 @@ function FormacionProfesional() {
       <SEO
         titleKey="seo.formacionProfesional.title"
         descriptionKey="seo.formacionProfesional.description"
-        canonicalPath={`/${currentLang}/formacion-profesional`}
+        canonicalPath={`/${currentLang}/formacion-profesional/`}
         image="/images/services/formacion-profesional.webp"
         schema={structuredData}
       />
@@ -980,7 +980,7 @@ function FormacionProfesional() {
                     <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                   </div>
                   <Link
-                    to={`/${currentLang}/articles`}
+                    to={`/${currentLang}/articles/`}
                     className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#F15F22] hover:text-[#032C48] transition-colors"
                   >
                     <span>{isRTL ? "عرض جميع المقالات" : "View All Articles"}</span>

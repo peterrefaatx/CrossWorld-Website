@@ -1,10 +1,11 @@
-import React, { memo, useMemo, useState, useEffect } from "react";
+import React, { memo, useMemo, useState, useEffect, useRef } from "react";
 import { articles, rss } from "@/api/apiClient";
 import staticArticles from "@/data/articles";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Calendar } from "lucide-react";
-import { motion } from "framer-motion";
+import ScrollReveal from "@/components/ui/ScrollReveal";
+import { getOptimizedImageUrl } from "@/utils/imageOptimizer";
 
 function NewsSection() {
   const { t, i18n } = useTranslation();
@@ -14,8 +15,32 @@ function NewsSection() {
   const [rssData, setRssData] = useState([]);
   const [paraData, setParaData] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [shouldFetchLive, setShouldFetchLive] = useState(false);
+  const sectionRef = useRef(null);
 
   useEffect(() => {
+    if (shouldFetchLive) return;
+    if (typeof IntersectionObserver === "undefined" || !sectionRef.current) {
+      setShouldFetchLive(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setShouldFetchLive(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "500px 0px", threshold: 0.01 }
+    );
+
+    observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, [shouldFetchLive]);
+
+  useEffect(() => {
+    if (!shouldFetchLive) return;
     let isMounted = true;
     const loadAllData = async () => {
       try {
@@ -72,7 +97,7 @@ function NewsSection() {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [shouldFetchLive]);
 
   const formatDate = (date) =>
     new Date(date).toLocaleDateString(isRTL ? "ar-EG" : "en-GB", {
@@ -107,15 +132,16 @@ function NewsSection() {
     return "CrossWorld";
   };
 
-  const getArticleImage = (article) => {
+  const getArticleImage = (article, variant = "thumb", width = 520) => {
     if (article.image && !article.image.includes("123.svg")) {
       if (isRssArticle(article)) {
         const apiBaseUrl = (import.meta.env.VITE_API_URL || "http://localhost:5000/api").replace(/\/$/, "");
-        return `${apiBaseUrl}/v1/rss/image-proxy?url=${encodeURIComponent(article.image)}`;
+        const proxyUrl = `${apiBaseUrl}/v1/rss/image-proxy?url=${encodeURIComponent(article.image)}`;
+        return getOptimizedImageUrl(proxyUrl, { variant, width });
       }
-      return article.image;
+      return getOptimizedImageUrl(article.image, { variant, width });
     }
-    return "/images/sspp11.jpeg";
+    return getOptimizedImageUrl("/images/sspp11.jpeg", { variant, width });
   };
 
   const getArticleSlug = (article) => {
@@ -186,6 +212,7 @@ function NewsSection() {
 
   return (
     <section
+      ref={sectionRef}
       id="news"
       dir={isRTL ? "rtl" : "ltr"}
       className="relative py-16 sm:py-20 lg:py-24 bg-white text-[#032C48] overflow-hidden border-t border-slate-200/60"
@@ -207,11 +234,9 @@ function NewsSection() {
             
             {/* Mobile View: Title Card is the FIRST card on small/tablet screens */}
             <div className="block lg:hidden">
-              <motion.div
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "120px 0px" }}
-                transition={{ duration: 0.35 }}
+              <ScrollReveal
+                y={15}
+                rootMargin="120px 0px"
                 className="p-6 sm:p-8 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 transition-all duration-300 relative overflow-hidden shadow-xs"
               >
                 {/* Logo Stencil Watermark in Section Background Color (#EAF0F5) */}
@@ -244,7 +269,7 @@ function NewsSection() {
                     "متابعة شاملة ويومية لآخر الأخبار والمستجدات، الشؤون القانونية والمجتمعية، وكل ما يهم المقيمين والقادمين إلى إسبانيا."
                   )}
                 </p>
-              </motion.div>
+              </ScrollReveal>
             </div>
 
             {/* PART 1: Top Mixed Block (Featured Card + List View Side-by-Side) */}
@@ -252,11 +277,9 @@ function NewsSection() {
               
               {/* Featured Large Card (60% / 7 cols) */}
               {featuredArticle && (
-                <motion.div
-                  initial={{ opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "150px 0px 50px 0px" }}
-                  transition={{ duration: 0.4 }}
+                <ScrollReveal
+                  y={15}
+                  rootMargin="150px 0px 50px 0px"
                   className="lg:col-span-7 flex flex-col"
                 >
                   {isExternalArticle(featuredArticle) ? (
@@ -267,7 +290,7 @@ function NewsSection() {
                       className="group relative block w-full h-full min-h-[360px] sm:min-h-[420px] lg:min-h-[460px] rounded-2xl overflow-hidden border border-slate-200/80 hover:border-slate-300 shadow-md hover:shadow-xl transition-all duration-300"
                     >
                       <img
-                        src={getArticleImage(featuredArticle)}
+                        src={getArticleImage(featuredArticle, "full", 960)}
                         alt={getArticleTitle(featuredArticle)}
                         loading="lazy"
                         className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
@@ -311,7 +334,7 @@ function NewsSection() {
                       className="group relative block w-full h-full min-h-[360px] sm:min-h-[420px] lg:min-h-[460px] rounded-2xl overflow-hidden border border-slate-200/80 hover:border-slate-300 shadow-md hover:shadow-xl transition-all duration-300"
                     >
                       <img
-                        src={getArticleImage(featuredArticle)}
+                        src={getArticleImage(featuredArticle, "full", 960)}
                         alt={getArticleTitle(featuredArticle)}
                         loading="lazy"
                         className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
@@ -350,17 +373,15 @@ function NewsSection() {
                       </div>
                     </Link>
                   )}
-                </motion.div>
+                </ScrollReveal>
               )}
 
               {/* List View Beside Featured (40% / 5 cols) */}
               <div className="lg:col-span-5 flex flex-col justify-between gap-3.5 sm:gap-4">
                 {/* 1. Title Slot (Desktop only - on mobile it appears as the first card above) */}
-                <motion.div
-                  initial={{ opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "120px 0px" }}
-                  transition={{ duration: 0.35 }}
+                <ScrollReveal
+                  y={15}
+                  rootMargin="120px 0px"
                   className="hidden lg:flex flex-1 flex-col justify-center p-6 sm:p-8 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 transition-all duration-300 relative overflow-hidden shadow-xs"
                 >
                   {/* Logo Stencil Watermark in Section Background Color (#EAF0F5) */}
@@ -395,7 +416,7 @@ function NewsSection() {
                       "متابعة شاملة ويومية لآخر الأخبار والمستجدات، الشؤون القانونية والمجتمعية، وكل ما يهم المقيمين والقادمين إلى إسبانيا."
                     )}
                   </p>
-                </motion.div>
+                </ScrollReveal>
 
                 {/* 2. Remaining List Articles */}
                 {listArticles.map((article, index) => {
@@ -404,7 +425,7 @@ function NewsSection() {
                         {/* Thumbnail Image */}
                         <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden shrink-0 border border-slate-200/60 relative bg-slate-100">
                           <img
-                            src={getArticleImage(article)}
+                            src={getArticleImage(article, "thumb", 240)}
                             alt={getArticleTitle(article)}
                             width="112"
                             height="112"
@@ -445,12 +466,11 @@ function NewsSection() {
                     );
 
                     return (
-                      <motion.div
+                      <ScrollReveal
                         key={article.link || article.id || index}
-                        initial={{ opacity: 0, y: 15 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, margin: "150px 0px 50px 0px" }}
-                        transition={{ duration: 0.35, delay: index * 0.05 }}
+                        y={15}
+                        delay={index * 0.05}
+                        rootMargin="150px 0px 50px 0px"
                         className="flex-1"
                       >
                         {isExternalArticle(article) ? (
@@ -462,7 +482,7 @@ function NewsSection() {
                             {content}
                           </Link>
                         )}
-                      </motion.div>
+                      </ScrollReveal>
                     );
                   })}
                 </div>
@@ -476,7 +496,7 @@ function NewsSection() {
                     <div className="group relative block w-full min-h-[300px] sm:min-h-[330px] rounded-2xl overflow-hidden border border-slate-200/80 hover:border-slate-300 shadow-md hover:shadow-xl transition-all duration-300">
                       {/* Background Image */}
                       <img
-                        src={getArticleImage(article)}
+                        src={getArticleImage(article, "thumb", 520)}
                         alt={getArticleTitle(article)}
                         width="380"
                         height="330"
@@ -524,12 +544,11 @@ function NewsSection() {
                   );
 
                   return (
-                    <motion.div
+                    <ScrollReveal
                       key={article.link || article.id || index}
-                      initial={{ opacity: 0, y: 15 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, margin: "160px 0px 50px 0px" }}
-                      transition={{ duration: 0.35, delay: index * 0.05 }}
+                      y={15}
+                      delay={index * 0.05}
+                      rootMargin="160px 0px 50px 0px"
                     >
                       {isExternalArticle(article) ? (
                         <a href={article.link} target="_blank" rel="noopener noreferrer" className="block">
@@ -540,7 +559,7 @@ function NewsSection() {
                           {cardContent}
                         </Link>
                       )}
-                    </motion.div>
+                    </ScrollReveal>
                   );
                 })}
               </div>
@@ -549,7 +568,7 @@ function NewsSection() {
             {/* PART 3: Bottom CTA to View All Articles (Clickable text aligned Left in Arabic, Right in English) */}
             <div className="mt-6 sm:mt-8 flex justify-end">
               <Link
-                to={`/${currentLang}/articles`}
+                to={`/${currentLang}/articles/`}
                 className="group inline-flex items-center gap-1.5 text-sm sm:text-base font-bold text-[#032C48] hover:text-[#F15F22] transition-colors duration-200 cursor-pointer select-none"
               >
                 <span>{t("news.exploreAll") || (isRTL ? "عرض جميع الأخبار" : "View All News")}</span>

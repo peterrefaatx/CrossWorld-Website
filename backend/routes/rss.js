@@ -3,6 +3,7 @@ import Parser from 'rss-parser';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import sharp from 'sharp';
 
 const router = express.Router();
 const __filename = fileURLToPath(import.meta.url);
@@ -96,22 +97,41 @@ router.get('/image-proxy', async (req, res) => {
       return res.status(413).json({ error: 'Image exceeds maximum allowed proxy size (10MB)' });
     }
 
-    // Set the headers and stream the image response back
-    res.setHeader('Content-Type', contentType || 'image/jpeg');
-    res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
-    
-    if (contentLength) {
-      res.setHeader('Content-Length', contentLength);
-    }
-    
-    // Set caching headers so the client/CDN caches the proxied image
-    res.setHeader('Cache-Control', 'public, max-age=2592000, stale-while-revalidate=86400'); // Cache for 30 days
-
     const blob = await imgRes.arrayBuffer();
     if (blob.byteLength > MAX_IMAGE_SIZE) {
       return res.status(413).json({ error: 'Image exceeds maximum allowed proxy size (10MB)' });
     }
-    res.send(Buffer.from(blob));
+
+    let outputBuffer = Buffer.from(blob);
+    let outputContentType = contentType || 'image/jpeg';
+
+    const requestedWidth = parseInt(req.query.w, 10);
+    const isResizableFormat =
+      contentType.startsWith('image/') &&
+      !contentType.includes('svg') &&
+      !contentType.includes('gif');
+
+    if (isResizableFormat && Number.isFinite(requestedWidth) && requestedWidth > 0) {
+      const clampedWidth = Math.min(Math.max(requestedWidth, 100), 1200);
+      try {
+        outputBuffer = await sharp(outputBuffer)
+          .rotate()
+          .resize({ width: clampedWidth, withoutEnlargement: true })
+          .webp({ quality: 78, effort: 4 })
+          .toBuffer();
+        outputContentType = 'image/webp';
+      } catch (sharpErr) {
+        // Fallback silently to original image buffer if sharp cannot decode
+      }
+    }
+
+    // Set headers and caching so the client/CDN caches the optimized image
+    res.setHeader('Content-Type', outputContentType);
+    res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
+    res.setHeader('Content-Length', outputBuffer.length);
+    res.setHeader('Cache-Control', 'public, max-age=2592000, stale-while-revalidate=86400'); // Cache for 30 days
+
+    res.send(outputBuffer);
   } catch (error) {
     console.error('Error in image proxy:', error);
     res.status(500).json({ error: 'Failed to proxy image', message: error.message });

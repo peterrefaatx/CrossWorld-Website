@@ -79,7 +79,7 @@ function AboutSection() {
           {/* CTA Link */}
           <div className="flex justify-start">
             <Link
-              to={`/${currentLang}/contact`}
+              to={`/${currentLang}/contact/`}
               className="inline-flex items-center gap-2 text-sm sm:text-base font-bold text-[#032C48] hover:text-[#F15F22] transition-colors group select-none"
             >
               <span>{ctaText}</span>
@@ -145,7 +145,7 @@ function AboutSection() {
             {/* CTA Link */}
             <div className="pt-2 flex justify-start">
               <Link
-                to={`/${currentLang}/contact`}
+                to={`/${currentLang}/contact/`}
                 className="inline-flex items-center gap-2 text-sm sm:text-base font-bold text-[#032C48] hover:text-[#F15F22] transition-colors group select-none"
               >
                 <span>{ctaText}</span>

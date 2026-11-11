@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { MessageSquarePlus } from "lucide-react";
 import { TestimonialsColumn } from "@/components/ui/testimonials-columns-1";
-import { motion } from "framer-motion";
+import ScrollReveal from "@/components/ui/ScrollReveal";
 import TrustpilotWidget from "@/components/TrustpilotWidget";
 
 export interface TestimonialData {
@@ -146,11 +146,9 @@ export const Testimonials = ({
       {/* Main Container */}
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Minimal Clean Center Stage Header */}
-        <motion.div
-          initial={{ y: 20, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          transition={{ ease: "easeOut", duration: 0.4 }}
-          viewport={{ once: true, margin: "120px 0px" }}
+        <ScrollReveal
+          y={20}
+          rootMargin="120px 0px"
           className="w-full max-w-3xl mx-auto flex flex-col items-center text-center mb-10 sm:mb-14 px-4"
         >
           {/* Heading */}
@@ -173,7 +171,7 @@ export const Testimonials = ({
           <div className="mt-3.5 w-full max-w-[260px] flex items-center justify-center">
             <TrustpilotWidget height="42px" width="100%" />
           </div>
-        </motion.div>
+        </ScrollReveal>
 
         {/* 2-Column Marquee on Mobile, 3-Column on Desktop: GPU-Friendly Overlays */}
         <div className="relative flex justify-center gap-3 sm:gap-6 mt-6 max-h-[720px] overflow-hidden w-full">
@@ -202,7 +200,7 @@ export const Testimonials = ({
         {showShareButton && (
           <div className="flex justify-center mt-8 sm:mt-10 relative z-20">
             <Link
-              to={shareUrl || `/${currentLang}/share-experience`}
+              to={shareUrl || `/${currentLang}/share-experience/`}
               className="inline-flex items-center gap-2.5 px-6 sm:px-8 py-3 sm:py-3.5 rounded-full bg-[#032C48] text-white hover:bg-[#F15F22] active:scale-98 text-sm sm:text-base font-semibold shadow-sm hover:shadow-md transition-all duration-300 group font-cairo cursor-pointer px-7 sm:px-9"
             >
               <MessageSquarePlus className="w-4 h-4 text-[#F15F22] group-hover:text-white transition-colors duration-300" />

@@ -1,8 +1,36 @@
 import React, { useEffect, useRef } from "react";
 
+const TRUSTPILOT_SCRIPT_SRC = "https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js";
+let trustpilotScriptPromise = null;
+
+function ensureTrustpilotScript() {
+  if (typeof window === "undefined") return Promise.resolve();
+  if (window.Trustpilot) return Promise.resolve();
+  if (trustpilotScriptPromise) return trustpilotScriptPromise;
+
+  trustpilotScriptPromise = new Promise((resolve) => {
+    const existing = document.querySelector(`script[src*="widget.trustpilot.com/bootstrap"]`);
+    if (existing) {
+      existing.addEventListener("load", () => resolve(), { once: true });
+      existing.addEventListener("error", () => resolve(), { once: true });
+      return;
+    }
+
+    const script = document.createElement("script");
+    script.src = TRUSTPILOT_SCRIPT_SRC;
+    script.async = true;
+    script.onload = () => resolve();
+    script.onerror = () => resolve();
+    document.head.appendChild(script);
+  });
+
+  return trustpilotScriptPromise;
+}
+
 /**
  * TrustpilotWidget Component
- * Automatically re-initializes Trustpilot widget on mount & route changes.
+ * Lazily loads Trustpilot bootstrap script only when scrolled near the viewport,
+ * preventing early forced reflows and third-party overhead on initial page paint.
  */
 export default function TrustpilotWidget({
   templateId = "56278e9abfbbba0bdcd568bc",
@@ -17,29 +45,37 @@ export default function TrustpilotWidget({
   const widgetRef = useRef(null);
 
   useEffect(() => {
-    const initWidget = () => {
-      if (window.Trustpilot && widgetRef.current) {
+    let cancelled = false;
+
+    const loadAndInit = async () => {
+      await ensureTrustpilotScript();
+      if (!cancelled && window.Trustpilot && widgetRef.current) {
         window.Trustpilot.loadFromElement(widgetRef.current, true);
-        return true;
       }
-      return false;
     };
 
-    // Attempt immediate init if script is already cached/loaded
-    if (!initWidget()) {
-      // Poll briefly if bootstrap script is still downloading
-      const interval = setInterval(() => {
-        if (initWidget()) {
-          clearInterval(interval);
-        }
-      }, 300);
-
-      const timeout = setTimeout(() => clearInterval(interval), 5000);
+    if (typeof IntersectionObserver === "undefined" || !widgetRef.current) {
+      loadAndInit();
       return () => {
-        clearInterval(interval);
-        clearTimeout(timeout);
+        cancelled = true;
       };
     }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          observer.disconnect();
+          loadAndInit();
+        }
+      },
+      { rootMargin: "300px 0px", threshold: 0.01 }
+    );
+
+    observer.observe(widgetRef.current);
+    return () => {
+      cancelled = true;
+      observer.disconnect();
+    };
   }, [templateId, businessUnitId, token, locale]);
 
   return (

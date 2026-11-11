@@ -147,7 +147,7 @@ function Footer() {
 
               <div className="flex-shrink-0">
                 <Link
-                  to={`/${currentLang}/contact`}
+                  to={`/${currentLang}/contact/`}
                   className="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-white text-[#032C48] hover:bg-[#F15F22] hover:text-white font-semibold text-sm sm:text-base shadow-md transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 group focus:outline-none px-9 py-4"
                 >
                   <span>{isRTL ? "إستشارة مجانية" : "Free Consultation"}</span>
@@ -175,7 +175,7 @@ function Footer() {
           {/* Column 1: Brand & Headquarters */}
           <div className="w-full lg:w-4/12 xl:w-[32%] flex flex-col justify-between space-y-6 shrink-0">
             <div>
-              <Link to={`/${currentLang}`} className="inline-flex items-center gap-3 mb-5">
+              <Link to={`/${currentLang}/`} className="inline-flex items-center gap-3 mb-5">
                 <img
                   src="/images/logofooter.svg"
                   alt="CrossWorld"
@@ -339,21 +339,21 @@ function Footer() {
 
           <div className="flex items-center flex-wrap justify-center md:justify-end gap-3 sm:gap-6 font-medium">
             <Link
-              to={`/${currentLang}/privacy-policy`}
+              to={`/${currentLang}/privacy-policy/`}
               rel="nofollow"
               className="hover:text-[#F15F22] transition-colors"
             >
               {isRTL ? "سياسة الخصوصية" : "Privacy Policy"}
             </Link>
             <Link
-              to={`/${currentLang}/refund-policy`}
+              to={`/${currentLang}/refund-policy/`}
               rel="nofollow"
               className="hover:text-[#F15F22] transition-colors"
             >
               {isRTL ? "سياسة الاسترجاع" : "Refund Policy"}
             </Link>
             <Link
-              to={`/${currentLang}/contact`}
+              to={`/${currentLang}/contact/`}
               className="hover:text-[#F15F22] transition-colors"
             >
               {t("nav.contact", "تواصل معنا")}

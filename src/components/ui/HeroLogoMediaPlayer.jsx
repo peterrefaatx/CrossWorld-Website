@@ -19,17 +19,49 @@ const getIsMobile = () =>
 export function HeroLogoMediaPlayer({ isRTL = false }) {
   const [isMobile, setIsMobile] = useState(getIsMobile);
   const [activeSlot, setActiveSlot] = useState(0);
-  const [video0Src, setVideo0Src] = useState(() => {
-    if (typeof window !== "undefined" && navigator.connection?.saveData) {
-      return undefined;
-    }
-    return getIsMobile() ? VIDEOS[0].mobile : VIDEOS[0].desktop;
-  });
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+  const [video0Ready, setVideo0Ready] = useState(false);
   const [loadSlot1, setLoadSlot1] = useState(false);
   const containerRef = useRef(null);
   const videoRef0 = useRef(null);
   const videoRef1 = useRef(null);
   const isTransitioningRef = useRef(false);
+
+  const video0Src =
+    shouldLoadVideo && !(typeof window !== "undefined" && navigator.connection?.saveData)
+      ? isMobile
+        ? VIDEOS[0].mobile
+        : VIDEOS[0].desktop
+      : undefined;
+
+  // Defer hero MP4 download until after initial paint & load so the 14.5 KB WebP poster achieves fast LCP
+  useEffect(() => {
+    if (typeof window === "undefined" || navigator.connection?.saveData) return;
+
+    let cancelled = false;
+    const activateVideo = () => {
+      if (!cancelled) setShouldLoadVideo(true);
+    };
+
+    const scheduleVideo = () => {
+      if ("requestIdleCallback" in window) {
+        window.requestIdleCallback(() => setTimeout(activateVideo, 600), { timeout: 2200 });
+      } else {
+        setTimeout(activateVideo, 1000);
+      }
+    };
+
+    if (document.readyState === "complete") {
+      scheduleVideo();
+    } else {
+      window.addEventListener("load", scheduleVideo, { once: true });
+    }
+
+    return () => {
+      cancelled = true;
+      window.removeEventListener("load", scheduleVideo);
+    };
+  }, []);
 
   // Track window resize for mobile vs desktop video source
   useEffect(() => {
@@ -185,24 +217,24 @@ export function HeroLogoMediaPlayer({ isRTL = false }) {
         />
       </picture>
 
-      {/* Slot 0: Instant Fast-Start Video Canvas */}
+      {/* Slot 0: Deferred Fast-Start Video Canvas */}
       <video
         ref={videoRef0}
         src={video0Src}
-        poster={isMobile ? posterMobile : posterDesktop}
-        autoPlay
+        autoPlay={Boolean(video0Src)}
         muted
         playsInline
         webkit-playsinline="true"
         x5-playsinline="true"
         disablePictureInPicture
         disableRemotePlayback
-        preload="auto"
+        preload={video0Src ? "auto" : "none"}
+        onLoadedData={() => setVideo0Ready(true)}
         onTimeUpdate={() => handleTimeUpdate(0)}
         onEnded={() => handleEnded(0)}
         onError={() => {}}
         className={`block absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out ${
-          activeSlot === 0 && video0Src ? "opacity-100 z-10" : "opacity-0 z-0"
+          activeSlot === 0 && video0Ready ? "opacity-100 z-10" : "opacity-0 z-0"
         }`}
       />
 
@@ -210,14 +242,13 @@ export function HeroLogoMediaPlayer({ isRTL = false }) {
       <video
         ref={videoRef1}
         src={video1Src}
-        poster={isMobile ? posterMobile : posterDesktop}
         muted
         playsInline
         webkit-playsinline="true"
         x5-playsinline="true"
         disablePictureInPicture
         disableRemotePlayback
-        preload="auto"
+        preload={video1Src ? "auto" : "none"}
         onTimeUpdate={() => handleTimeUpdate(1)}
         onEnded={() => handleEnded(1)}
         onError={() => {}}

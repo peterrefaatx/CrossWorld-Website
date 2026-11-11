@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
   <!-- Instant Mobile & Safari Status Bar / Theme Color (evaluated before first paint) -->
   <meta name="theme-color" id="theme-color-meta" content="#18181c" />
@@ -83,7 +83,7 @@
     }
   </style>
 
-  <!-- Google Consent Mode v2 (EEA compliance) - initialized before GTM -->
+  <!-- Google Consent Mode v2 (EEA compliance) & Deferred Google Tag Manager -->
   <script>
     window.GA_MEASUREMENT_ID = 'G-4J9QP61N4W';
     window.dataLayer = window.dataLayer || [];
@@ -113,35 +113,46 @@
       cookie_flags: 'SameSite=None;Secure'
     });
 
-    // Defer loading heavy gtag.js (175 KiB) until after window load / idle to prevent blocking initial paint
-    function loadGtagScript() {
-      if (window._gtagScriptLoaded) return;
-      window._gtagScriptLoaded = true;
-      var s = document.createElement('script');
-      s.async = true;
-      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-4J9QP61N4W';
-      document.head.appendChild(s);
-    }
-    if (document.readyState === 'complete') {
-      setTimeout(loadGtagScript, 1000);
-    } else {
-      window.addEventListener('load', function() {
-        setTimeout(loadGtagScript, 800);
-      });
-    }
-  </script>
+    // Load GTM once after initial paint/idle or first user interaction (GTM manages GA4 G-4J9QP61N4W)
+    (function() {
+      var loaded = false;
+      function loadGTM() {
+        if (loaded) return;
+        loaded = true;
+        ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function(evt) {
+          window.removeEventListener(evt, loadGTM, { passive: true });
+        });
+        window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+        var f = document.getElementsByTagName('script')[0];
+        var j = document.createElement('script');
+        j.async = true;
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MKRXKBGV';
+        f.parentNode.insertBefore(j, f);
+      }
 
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-MKRXKBGV');</script>
-  <!-- End Google Tag Manager -->
+      ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function(evt) {
+        window.addEventListener(evt, loadGTM, { once: true, passive: true });
+      });
+
+      var scheduleLoad = function() {
+        if ('requestIdleCallback' in window) {
+          requestIdleCallback(function() { setTimeout(loadGTM, 1200); }, { timeout: 3000 });
+        } else {
+          setTimeout(loadGTM, 1800);
+        }
+      };
+
+      if (document.readyState === 'complete') {
+        scheduleLoad();
+      } else {
+        window.addEventListener('load', scheduleLoad, { once: true });
+      }
+    })();
+  </script>
 
   <!-- DebugBear RUM Analytics -->
   <link rel="preload" as="fetch" crossorigin="anonymous" href="https://cdn.debugbear.com/TFCGMCDPaRwT.config.json">
-  <script>(function(){var d="dbbRum",w=window,o=document,a=addEventListener,scr=o.createElement("script");scr.async=!0;w[d]=w[d]||[];["error","unhandledrejection"].forEach(function(t){a(t,function(e){w[d].push([t,e])})});scr.integrity="sha384-wA6xxR4Y+V47lZakpRBHErH3CcxyOyPzaGqERX5OJZhkeQYJl9lbBON7lyPmIln2";scr.crossOrigin="anonymous";scr.src="https://cdn.debugbear.com/rum-1.1.1.js";scr.setAttribute("snippetKey","TFCGMCDPaRwT");o.head.appendChild(scr);})()</script>
+  <script>(function(){var d="dbbRum",w=window,o=document,a=addEventListener,scr=o.createElement("script");scr.async=!0;w[d]=w[d]||[];["error","unhandledrejection"].forEach(function(t){a(t,function(e){w[d].push([t,e])})});scr.integrity="sha384-wA6xxR4Y+V47lZakpRBhERh3CcxyOyPzaGqERX5OJZhkeQYJl91bBON7LyPmfLm2";scr.crossOrigin="anonymous";scr.src="https://cdn.debugbear.com/rum-1.1.1.js";scr.setAttribute("snippetKey","TFCGMCDPaRwT");o.head.appendChild(scr);})()</script>
 
   <script>
     if ('scrollRestoration' in history) {
@@ -273,7 +284,7 @@
               "@type": "Service",
               "name": "Digital Nomad Visa & Residency",
               "description": "إقامة وتأشيرة العمل عن بعد في إسبانيا للمستقلين وموظفي الشركات العالمية",
-              "url": "https://www.crossworldspain.com/ar/nomadas-digitales"
+              "url": "https://www.crossworldspain.com/ar/nomadas-digitales/"
             }
           },
           {
@@ -282,7 +293,7 @@
               "@type": "Service",
               "name": "Study in Spain & Student Residency",
               "description": "القبول الجامعي وتصريح إقامة الدراسة في إسبانيا للطلاب الدوليين والعرب",
-              "url": "https://www.crossworldspain.com/ar/estudiar-en-espana"
+              "url": "https://www.crossworldspain.com/ar/estudiar-en-espana/"
             }
           },
           {
@@ -291,7 +302,7 @@
               "@type": "Service",
               "name": "Non-Lucrative Residency",
               "description": "تأشيرة الإقامة غير الربحية للمتقاعدين وأصحاب الملاءة المالية المستقلة",
-              "url": "https://www.crossworldspain.com/ar/non-lucrativa"
+              "url": "https://www.crossworldspain.com/ar/non-lucrativa/"
             }
           },
           {
@@ -300,7 +311,7 @@
               "@type": "Service",
               "name": "Arraigo Sociolaboral",
               "description": "تسوية الوضع القانوني في إسبانيا عبر الإقامة الاجتماعية العمالية",
-              "url": "https://www.crossworldspain.com/ar/arraigo-sociolaboral"
+              "url": "https://www.crossworldspain.com/ar/arraigo-sociolaboral/"
             }
           }
         ]
@@ -323,10 +334,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-  <!-- Preload Critical LCP Hero Poster & Video for Instant Playback -->
+  <!-- Preload Critical LCP Hero Poster for Instant Paint -->
   <link rel="preload" as="image" href="/Herosecvideos/hero-poster-mobile.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high" />
   <link rel="preload" as="image" href="/Herosecvideos/hero-poster.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high" />
-  <link rel="preload" as="video" href="/Herosecvideos/hero_1_mobile.mp4" type="video/mp4" media="(max-width: 768px)" />
   <link rel="preload" as="style"
     href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&family=Roboto:wght@300;400;500;600;700&display=swap" />
   <link rel="stylesheet"
@@ -336,11 +346,6 @@
     <link rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&family=Roboto:wght@300;400;500;600;700&display=swap" />
   </noscript>
-
-
-  <!-- TrustBox script -->
-  <script type="text/javascript" src="//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" async></script>
-  <!-- End TrustBox script -->
 
 </head>
 

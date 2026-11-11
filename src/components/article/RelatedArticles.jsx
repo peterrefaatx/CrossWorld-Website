@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { Calendar, ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { Calendar, ArrowLeft, ArrowRight } from 'lucide-react';
 import staticArticles from '@/data/articles';
+import { getOptimizedImageUrl } from '@/utils/imageOptimizer';
 
 // Categorize articles into coherent thematic clusters
 const detectArticleTopic = (art) => {
@@ -144,7 +145,7 @@ export default function RelatedArticles({
         </div>
 
         <Link
-          to={`/${currentLang}/articles`}
+          to={`/${currentLang}/articles/`}
           className="inline-flex items-center gap-1.5 text-xs font-bold text-[#F15F22] hover:text-[#d94f18] transition-colors self-start sm:self-auto shrink-0"
         >
           <span>{isRTL ? "تصفح جميع المقالات" : "View All Articles"}</span>
@@ -160,7 +161,8 @@ export default function RelatedArticles({
           const cat = getArticleCategory(item);
           const excerpt = getArticleExcerpt(item);
           const dateStr = formatDate(item.created_at || item.date);
-          const imgUrl = item.image || item.image_url || item.imageUrl || '/images/articles/nomad-visa-requirements.jpg';
+          const rawImgUrl = item.image || item.image_url || item.imageUrl || '/images/articles/nomad-visa-requirements.jpg';
+          const imgUrl = getOptimizedImageUrl(rawImgUrl, { variant: 'thumb', width: 520 });
 
           return (
             <article
@@ -178,8 +180,9 @@ export default function RelatedArticles({
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
                   onError={(e) => {
-                    if (e.currentTarget.src !== '/images/articles/nomad-visa-requirements.jpg') {
-                      e.currentTarget.src = '/images/articles/nomad-visa-requirements.jpg';
+                    if (!e.currentTarget.dataset.fallbackApplied) {
+                      e.currentTarget.dataset.fallbackApplied = '1';
+                      e.currentTarget.src = '/images/articles/nomad-visa-requirements-thumb.webp';
                     }
                   }}
                 />

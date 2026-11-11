@@ -1036,6 +1036,36 @@ html[dir="rtl"] [data-sonner-toast] [data-close-button] {
   animation: google-progress 1.3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
+@keyframes cookie-slide-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-cookie-slide-up {
+  animation: cookie-slide-up 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes modal-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-modal-pop {
+  animation: modal-pop 0.2s ease-out forwards;
+}
+
 /* ─── Google Sonner Toaster LTR Alignment ─── */
 [data-sonner-toaster],
 [data-sonner-toast],

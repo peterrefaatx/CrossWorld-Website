@@ -22,6 +22,7 @@ import ArticleIndex from "@/components/article/ArticleIndex";
 import ConsultationCard from "@/components/article/ConsultationCard";
 import RelatedArticles from "@/components/article/RelatedArticles";
 import { extractArticleSections } from "@/components/article/sectionUtils";
+import { getOptimizedImageUrl } from "@/utils/imageOptimizer";
 
 const HEX_ID_TO_SLUG = {
   "6ac28ae63e8d70c69df97254": "autonomo-freelancer-spain-digital-nomad-guide-2026",
@@ -58,8 +59,8 @@ export default function Article() {
   }, [location.state]);
 
   const backToArticlesUrl = fromPage > 1
-    ? `/${currentLang}/articles?tab=articles&page=${fromPage}`
-    : `/${currentLang}/articles?tab=articles`;
+    ? `/${currentLang}/articles/?tab=articles&page=${fromPage}`
+    : `/${currentLang}/articles/?tab=articles`;
 
   const [article, setArticle] = useState(null);
   const [allArticles, setAllArticles] = useState(staticArticles);
@@ -72,7 +73,7 @@ export default function Article() {
   useEffect(() => {
     // Immediate redirect if accessed via a legacy hex ObjectId (e.g. 6ac28ae63e8d70c69df97254)
     if (id && HEX_ID_TO_SLUG[id]) {
-      navigate(`/${currentLang}/article/${HEX_ID_TO_SLUG[id]}`, { replace: true });
+      navigate(`/${currentLang}/article/${HEX_ID_TO_SLUG[id]}/`, { replace: true });
       return;
     }
 
@@ -83,7 +84,7 @@ export default function Article() {
         // Strict SEO Check: Redirect legacy numeric IDs (e.g. /article/9, /article/13) to articles hub
         // Articles must only be accessed via their official SEO slug
         if (/^\d+$/.test(id?.trim())) {
-          navigate(`/${currentLang}/articles?tab=articles`, { replace: true });
+          navigate(`/${currentLang}/articles/?tab=articles`, { replace: true });
           return;
         }
 
@@ -364,8 +365,8 @@ export default function Article() {
 
   const articleBreadcrumbs = useMemo(() => {
     return [
-      { name: isRTL ? "الرئيسية" : "Home", url: `https://www.crossworldspain.com/${currentLang}` },
-      { name: isRTL ? "المقالات" : "Articles", url: `https://www.crossworldspain.com/${currentLang}/articles?tab=articles` },
+      { name: isRTL ? "الرئيسية" : "Home", url: `https://www.crossworldspain.com/${currentLang}/` },
+      { name: isRTL ? "المقالات" : "Articles", url: `https://www.crossworldspain.com/${currentLang}/articles/?tab=articles` },
       {
         name: articleTitle || "Article",
         url: `https://www.crossworldspain.com/${currentLang}/article/${currentSlug}/`,
@@ -455,7 +456,7 @@ export default function Article() {
             <ol className="inline-flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs sm:text-[13px] text-white/80 bg-white/10 backdrop-blur-md px-3.5 py-1.5 rounded-[5px] border border-white/15">
               <li className="flex items-center gap-1.5">
                 <Link
-                  to={`/${currentLang}`}
+                  to={`/${currentLang}/`}
                   className="hover:text-[#F15F22] transition-colors flex items-center gap-1 font-medium"
                 >
                   <Home className="w-3.5 h-3.5" />
@@ -541,7 +542,7 @@ export default function Article() {
             {article.image && (
               <div className="w-full rounded-[6px] overflow-hidden shadow-xs border border-[#032C48]/10 bg-white aspect-video max-h-[460px]">
                 <img
-                  src={article.image}
+                  src={getOptimizedImageUrl(article.image, { variant: "full", width: 960 })}
                   alt={articleTitle}
                   className="w-full h-full object-cover"
                 />

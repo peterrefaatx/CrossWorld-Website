@@ -208,7 +208,7 @@ export default function ShareExperience() {
                     {t('shareExperience.success.shareAnother')}
                   </button>
                   <Link
-                    to={`/${currentLang}`}
+                    to={`/${currentLang}/`}
                     className="px-6 py-3 bg-white border border-[#032C48]/20 text-[#032C48] font-semibold rounded-[7px] hover:bg-[#F8FAFB] transition-colors inline-flex items-center justify-center gap-2"
                   >
                     {t('shareExperience.success.backHome')}

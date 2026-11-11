@@ -62,7 +62,7 @@ const RouteLoader = () => <div data-page-loading="true" className="hidden" />;
 const ServicesRedirect = () => {
   const { lang } = useParams();
   const targetLang = (lang === 'en' || lang === 'ar') ? lang : 'ar';
-  return <Navigate to={`/${targetLang}#services`} replace />;
+  return <Navigate to={`/${targetLang}/#services`} replace />;
 };
 
 // Language wrapper component that syncs URL with i18n
@@ -82,7 +82,7 @@ const LanguageWrapper = ({ children }) => {
       document.documentElement.lang = lang;
     } else if (lang && !validLangs.includes(lang)) {
       // Invalid language, redirect to default
-      navigate('/ar', { replace: true });
+      navigate('/ar/', { replace: true });
     }
   }, [lang, i18n, navigate]);
 
@@ -98,11 +98,11 @@ const AuthenticatedApp = () => {
       <NavbarFriendlySuspense fallback={<RouteLoader />}>
         <Routes>
           {/* Redirect root to default language */}
-          <Route path="/" element={<Navigate to={`/${(i18n.language === 'ar' || i18n.language === 'en') ? i18n.language : 'ar'}`} replace />} />
+          <Route path="/" element={<Navigate to={`/${(i18n.language === 'ar' || i18n.language === 'en') ? i18n.language : 'ar'}/`} replace />} />
 
           {/* Standalone linktree page (no layout - for QR code scanning) */}
           <Route path="/linktree" element={<Linktree />} />
-          <Route path="/services" element={<Navigate to="/ar#services" replace />} />
+          <Route path="/services" element={<Navigate to="/ar/#services" replace />} />
 
 
           {/* Admin routes (no language prefix) - must come before :lang to avoid conflicts */}

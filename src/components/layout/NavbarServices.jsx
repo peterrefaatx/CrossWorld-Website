@@ -149,7 +149,7 @@ export default function NavbarServices() {
             {/* 1. Start Side: Clickable Logo with logofooter.svg */}
             <div className="flex items-center shrink-0 z-20">
               <Link
-                to={`/${currentLang}`}
+                to={`/${currentLang}/`}
                 onClick={handleLinkClick}
                 className="flex items-center gap-2 group"
                 title="CrossWorld"
@@ -263,7 +263,7 @@ export default function NavbarServices() {
               <LanguageSwitcher theme="light" className="text-[#032C48] hover:text-[#F15F22]" />
 
               <Link
-                to={`/${currentLang}/contact`}
+                to={`/${currentLang}/contact/`}
                 onClick={handleLinkClick}
                 className="inline-flex items-center justify-center px-5 sm:px-6 py-2 sm:py-2.5 bg-[#032C48] hover:bg-[#F15F22] text-white text-xs sm:text-sm font-bold tracking-wide rounded-[5px] shadow-sm hover:shadow-md transition-all whitespace-nowrap"
               >
@@ -313,7 +313,7 @@ export default function NavbarServices() {
               {/* Drawer Header */}
               <div className="p-4 sm:p-5 flex items-center justify-between border-b border-[#032C48]/10 bg-[#FAFCFD]">
                 <Link
-                  to={`/${currentLang}`}
+                  to={`/${currentLang}/`}
                   onClick={handleLinkClick}
                   className="flex items-center gap-2"
                 >
@@ -443,7 +443,7 @@ export default function NavbarServices() {
               {/* Drawer Bottom CTA & Quick Support */}
               <div className="p-4 sm:p-5 border-t border-[#032C48]/10 bg-[#FAFCFD] space-y-2.5">
                 <Link
-                  to={`/${currentLang}/contact`}
+                  to={`/${currentLang}/contact/`}
                   onClick={handleLinkClick}
                   className="w-full inline-flex items-center justify-center gap-2 py-3 sm:py-3.5 bg-[#032C48] hover:bg-[#F15F22] text-white font-bold text-sm rounded-[5px] shadow-sm transition-colors active:scale-[0.99]"
                 >

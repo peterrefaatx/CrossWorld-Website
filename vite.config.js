@@ -20,21 +20,34 @@ export default defineConfig({
     assetsDir: 'assets',
     rollupOptions: {
       output: {
-        manualChunks: {
-          'react-vendor': ['react', 'react-dom', 'react-router-dom'],
-          'motion-vendor': ['framer-motion'],
-          'ui-vendor': ['lucide-react'],
-          'radix-vendor': [
-            '@radix-ui/react-accordion',
-            '@radix-ui/react-dialog',
-            '@radix-ui/react-dropdown-menu',
-            '@radix-ui/react-navigation-menu',
-            '@radix-ui/react-popover',
-            '@radix-ui/react-select',
-            '@radix-ui/react-tabs',
-            '@radix-ui/react-toast'
-          ],
-          'form-vendor': ['react-hook-form', '@hookform/resolvers', 'zod']
+        manualChunks(id) {
+          const normalized = id.replace(/\\/g, '/');
+          if (!normalized.includes('/node_modules/')) return;
+          if (
+            normalized.includes('/node_modules/react/') ||
+            normalized.includes('/node_modules/react-dom/') ||
+            normalized.includes('/node_modules/react-router-dom/') ||
+            normalized.includes('/node_modules/react-router/') ||
+            normalized.includes('/node_modules/scheduler/')
+          ) {
+            return 'react-vendor';
+          }
+          if (normalized.includes('/node_modules/framer-motion/')) {
+            return 'motion-vendor';
+          }
+          if (normalized.includes('/node_modules/lucide-react/')) {
+            return 'ui-vendor';
+          }
+          if (normalized.includes('/node_modules/@radix-ui/')) {
+            return 'radix-vendor';
+          }
+          if (
+            normalized.includes('/node_modules/react-hook-form/') ||
+            normalized.includes('/node_modules/@hookform/resolvers/') ||
+            normalized.includes('/node_modules/zod/')
+          ) {
+            return 'form-vendor';
+          }
         },
       }
     },

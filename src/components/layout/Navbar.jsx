@@ -1,7 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import { Menu, X, ChevronDown, ArrowLeft, ArrowRight } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
 import LanguageSwitcher from "../LanguageSwitcher";
 import { useTranslation } from 'react-i18next';
 
@@ -186,53 +185,49 @@ export default function Navbar() {
                               }`}
                             >
                               <span>{link.label}</span>
-                              <motion.div
-                                animate={{ rotate: isOpen ? 180 : 0 }}
-                                transition={{ duration: 0.2 }}
-                              >
-                                <ChevronDown className={`w-4 h-4 transition-colors ${isButtonActive ? "text-[#F15F22]" : "text-[#FBF7F4]"}`} />
-                              </motion.div>
+                              <ChevronDown
+                                className={`w-4 h-4 transition-all duration-200 ${
+                                  isOpen ? "rotate-180" : ""
+                                } ${isButtonActive ? "text-[#F15F22]" : "text-[#FBF7F4]"}`}
+                              />
                             </button>
 
                             {/* Mega Menu Dropdown with Palette */}
-                            <AnimatePresence>
-                              {isOpen && (
-                                <motion.div
-                                  initial={{ opacity: 0, y: 8, scale: 0.98 }}
-                                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                                  exit={{ opacity: 0, y: 6, scale: 0.98 }}
-                                  transition={{ duration: 0.18 }}
-                                  className={`absolute top-full mt-2.5 w-64 sm:w-72 bg-[#032C48]/95 backdrop-blur-md border border-white/20 rounded-xl shadow-2xl overflow-hidden z-50 p-2 ${
-                                    isRTL ? "right-0" : "left-0"
-                                  }`}
-                                >
-                                  <div className="flex flex-col space-y-1">
-                                    {link.megaMenu.map((item) => {
-                                      const isCurrent = location.pathname === item.path;
-                                      return (
-                                        <Link
-                                          key={item.path}
-                                          to={item.path}
-                                          onClick={handleLinkClick}
-                                          className={`px-3.5 py-2.5 rounded-lg transition-all flex items-center justify-between text-xs sm:text-[13px] font-bold group ${
-                                            isCurrent
-                                              ? "bg-white/15 text-[#F15F22]"
-                                              : "text-white hover:bg-white/10 hover:text-[#F15F22]"
-                                          }`}
-                                        >
-                                          <span className="truncate">{item.label}</span>
-                                          {isRTL ? (
-                                            <ArrowLeft className={`w-3.5 h-3.5 transition-all shrink-0 ms-2 ${isCurrent ? "text-[#F15F22]" : "text-white/50 group-hover:text-[#F15F22] group-hover:-translate-x-0.5"}`} />
-                                          ) : (
-                                            <ArrowRight className={`w-3.5 h-3.5 transition-all shrink-0 ms-2 ${isCurrent ? "text-[#F15F22]" : "text-white/50 group-hover:text-[#F15F22] group-hover:translate-x-0.5"}`} />
-                                          )}
-                                        </Link>
-                                      );
-                                    })}
-                                  </div>
-                                </motion.div>
-                              )}
-                            </AnimatePresence>
+                            <div
+                              className={`absolute top-full mt-2.5 w-64 sm:w-72 bg-[#032C48]/95 backdrop-blur-md border border-white/20 rounded-xl shadow-2xl overflow-hidden z-50 p-2 transition-all duration-150 origin-top ${
+                                isRTL ? "right-0" : "left-0"
+                              } ${
+                                isOpen
+                                  ? "opacity-100 translate-y-0 scale-100 pointer-events-auto visible"
+                                  : "opacity-0 translate-y-1.5 scale-[0.98] pointer-events-none invisible"
+                              }`}
+                              aria-hidden={!isOpen}
+                            >
+                              <div className="flex flex-col space-y-1">
+                                {link.megaMenu.map((item) => {
+                                  const isCurrent = location.pathname === item.path;
+                                  return (
+                                    <Link
+                                      key={item.path}
+                                      to={item.path}
+                                      onClick={handleLinkClick}
+                                      className={`px-3.5 py-2.5 rounded-lg transition-all flex items-center justify-between text-xs sm:text-[13px] font-bold group ${
+                                        isCurrent
+                                          ? "bg-white/15 text-[#F15F22]"
+                                          : "text-white hover:bg-white/10 hover:text-[#F15F22]"
+                                      }`}
+                                    >
+                                      <span className="truncate">{item.label}</span>
+                                      {isRTL ? (
+                                        <ArrowLeft className={`w-3.5 h-3.5 transition-all shrink-0 ms-2 ${isCurrent ? "text-[#F15F22]" : "text-white/50 group-hover:text-[#F15F22] group-hover:-translate-x-0.5"}`} />
+                                      ) : (
+                                        <ArrowRight className={`w-3.5 h-3.5 transition-all shrink-0 ms-2 ${isCurrent ? "text-[#F15F22]" : "text-white/50 group-hover:text-[#F15F22] group-hover:translate-x-0.5"}`} />
+                                      )}
+                                    </Link>
+                                  );
+                                })}
+                              </div>
+                            </div>
                           </li>
                         );
                       }
@@ -265,18 +260,15 @@ export default function Navbar() {
               {/* CTA & Language Switcher - Positioned Near Edge (#FBF7F4) */}
               <div className="hidden lg:flex items-center gap-3 ms-auto justify-end z-20">
                 <LanguageSwitcher className="text-[#FBF7F4] hover:text-white" />
-                <motion.div
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                >
+                <div className="transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98]">
                   <Link
-                    to={`/${currentLang}/contact`}
+                    to={`/${currentLang}/contact/`}
                     onClick={handleLinkClick}
                     className="inline-flex items-center justify-center px-5 sm:px-6 py-2.5 bg-[#032C48] text-[#FBF7F4] hover:text-[#F15F22] text-sm font-semibold tracking-wide rounded-full shadow-md border border-white/15 transition-all duration-200 hover:border-white/30 hover:bg-[#04375a]"
                   >
                     <span>{t('nav.freeConsultation')}</span>
                   </Link>
-                </motion.div>
+                </div>
               </div>
 
               {/* Mobile Header Controls */}
@@ -296,131 +288,121 @@ export default function Navbar() {
       </nav>
 
       {/* Mobile Drawer Menu */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 bg-[#032C48]/40 backdrop-blur-sm lg:hidden"
-            onClick={toggleMobile}
-          >
-            <motion.div
-              initial={{ x: isRTL ? "100%" : "-100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: isRTL ? "100%" : "-100%" }}
-              transition={{ type: "spring", damping: 28, stiffness: 280 }}
-              className={`fixed top-0 bottom-0 ${
-                isRTL ? "right-0" : "left-0"
-              } w-5/6 max-w-sm bg-[#F8FAFB] shadow-2xl p-6 flex flex-col justify-between overflow-y-auto z-50 border-r border-[#CAD2C5]`}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="space-y-6">
-                <div className="flex items-center justify-end pb-4 border-b border-[#CAD2C5]">
-                  <button
-                    onClick={toggleMobile}
-                    className="p-2 rounded-lg text-[#7681B3] hover:text-[#032C48]"
-                  >
-                    <X className="w-5 h-5" />
-                  </button>
-                </div>
+      <div
+        className={`fixed inset-0 z-40 bg-[#032C48]/40 backdrop-blur-sm lg:hidden transition-opacity duration-200 ${
+          mobileOpen ? "opacity-100 pointer-events-auto visible" : "opacity-0 pointer-events-none invisible"
+        }`}
+        onClick={toggleMobile}
+        aria-hidden={!mobileOpen}
+      >
+        <div
+          className={`fixed top-0 bottom-0 ${
+            isRTL ? "right-0" : "left-0"
+          } w-5/6 max-w-sm bg-[#F8FAFB] shadow-2xl p-6 flex flex-col justify-between overflow-y-auto z-50 border-r border-[#CAD2C5] transition-transform duration-300 ease-out ${
+            mobileOpen ? "translate-x-0" : isRTL ? "translate-x-full" : "-translate-x-full"
+          }`}
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div className="space-y-6">
+            <div className="flex items-center justify-end pb-4 border-b border-[#CAD2C5]">
+              <button
+                onClick={toggleMobile}
+                className="p-2 rounded-lg text-[#7681B3] hover:text-[#032C48]"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
 
-                {/* Mobile Links */}
-                <div className="space-y-1.5">
-                  {navLinks.map((link) => {
-                    const menuId = link.id || link.label;
-                    if (link.megaMenu) {
-                      const isMobileMenuOpen = mobileOpenDropdown === menuId;
-                      const isSubActive = link.megaMenu.some(
-                        (sub) => location.pathname === sub.path || location.pathname.startsWith(sub.path)
-                      );
+            {/* Mobile Links */}
+            <div className="space-y-1.5">
+              {navLinks.map((link) => {
+                const menuId = link.id || link.label;
+                if (link.megaMenu) {
+                  const isMobileMenuOpen = mobileOpenDropdown === menuId;
+                  const isSubActive = link.megaMenu.some(
+                    (sub) => location.pathname === sub.path || location.pathname.startsWith(sub.path)
+                  );
 
-                      return (
-                        <div key={menuId} className="space-y-1">
-                          <button
-                            type="button"
-                            onClick={() => setMobileOpenDropdown((prev) => (prev === menuId ? null : menuId))}
-                            className={`w-full flex items-center justify-between px-3.5 py-3 rounded-xl font-semibold text-sm hover:bg-[#B3DEE2]/20 transition-colors cursor-pointer ${
-                              isSubActive ? "text-[#F15F22] font-bold bg-[#F15F22]/5" : "text-[#032C48]"
-                            }`}
-                          >
-                            <span>{link.label}</span>
-                            <ChevronDown
-                              className={`w-4 h-4 transition-transform duration-200 ${
-                                isMobileMenuOpen ? "rotate-180 text-[#F15F22]" : "text-[#7681B3]"
-                              }`}
-                            />
-                          </button>
-                          <AnimatePresence>
-                            {isMobileMenuOpen && (
-                              <motion.div
-                                initial={{ opacity: 0, height: 0 }}
-                                animate={{ opacity: 1, height: "auto" }}
-                                exit={{ opacity: 0, height: 0 }}
-                                className="pl-3 pr-3 space-y-1 overflow-hidden"
-                              >
-                                {link.megaMenu.map((item) => {
-                                  const isCurrent = location.pathname === item.path;
-                                  return (
-                                    <Link
-                                      key={item.path}
-                                      to={item.path}
-                                      onClick={handleLinkClick}
-                                      className={`block px-3.5 py-2.5 text-xs font-semibold rounded-lg transition-colors ${
-                                        isCurrent
-                                          ? "bg-[#F15F22]/10 text-[#F15F22] font-bold"
-                                          : "text-[#7681B3] hover:text-[#F15F22] hover:bg-[#B3DEE2]/15"
-                                      }`}
-                                    >
-                                      {item.label}
-                                    </Link>
-                                  );
-                                })}
-                              </motion.div>
-                            )}
-                          </AnimatePresence>
-                        </div>
-                      );
-                    }
-
-                    const isHome = link.path === `/${currentLang}` || link.path === `/${currentLang}/` || link.path === '/';
-                    const isLinkActive = isHome
-                      ? location.pathname === `/${currentLang}` || location.pathname === `/${currentLang}/` || location.pathname === '/'
-                      : location.pathname === link.path || (link.path !== '/' && location.pathname.startsWith(link.path));
-
-                    return (
-                      <Link
-                        key={link.label}
-                        to={link.path}
-                        onClick={handleLinkClick}
-                        className={`block px-3.5 py-3 rounded-md font-semibold text-sm transition-colors ${
-                          isLinkActive
-                            ? "bg-[#F15F22]/10 text-[#F15F22] font-bold"
-                            : "text-[#032C48] hover:bg-[#B3DEE2]/20 hover:text-[#F15F22]"
+                  return (
+                    <div key={menuId} className="space-y-1">
+                      <button
+                        type="button"
+                        onClick={() => setMobileOpenDropdown((prev) => (prev === menuId ? null : menuId))}
+                        className={`w-full flex items-center justify-between px-3.5 py-3 rounded-xl font-semibold text-sm hover:bg-[#B3DEE2]/20 transition-colors cursor-pointer ${
+                          isSubActive ? "text-[#F15F22] font-bold bg-[#F15F22]/5" : "text-[#032C48]"
                         }`}
                       >
-                        {link.label}
-                      </Link>
-                    );
-                  })}
-                </div>
-              </div>
+                        <span>{link.label}</span>
+                        <ChevronDown
+                          className={`w-4 h-4 transition-transform duration-200 ${
+                            isMobileMenuOpen ? "rotate-180 text-[#F15F22]" : "text-[#7681B3]"
+                          }`}
+                        />
+                      </button>
+                      <div
+                        className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
+                          isMobileMenuOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                        }`}
+                      >
+                        <div className="pl-3 pr-3 space-y-1 overflow-hidden">
+                          {link.megaMenu.map((item) => {
+                            const isCurrent = location.pathname === item.path;
+                            return (
+                              <Link
+                                key={item.path}
+                                to={item.path}
+                                onClick={handleLinkClick}
+                                className={`block px-3.5 py-2.5 text-xs font-semibold rounded-lg transition-colors ${
+                                  isCurrent
+                                    ? "bg-[#F15F22]/10 text-[#F15F22] font-bold"
+                                    : "text-[#7681B3] hover:text-[#F15F22] hover:bg-[#B3DEE2]/15"
+                                }`}
+                              >
+                                {item.label}
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                }
 
-              {/* Mobile Bottom CTA */}
-              <div className="pt-6 border-t border-[#CAD2C5]">
-                <Link
-                  to={`/${currentLang}/contact`}
-                  onClick={handleLinkClick}
-                  className="w-full inline-flex items-center justify-center py-3.5 bg-[#032C48] text-white font-semibold text-sm rounded-md shadow-lg shadow-[#032C48]/30 hover:bg-[#021f33] border border-[#032C48]/40 transition-all duration-200"
-                >
-                  <span>{t('nav.freeConsultation')}</span>
-                </Link>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+                const isHome = link.path === `/${currentLang}` || link.path === `/${currentLang}/` || link.path === '/';
+                const isLinkActive = isHome
+                  ? location.pathname === `/${currentLang}` || location.pathname === `/${currentLang}/` || location.pathname === '/'
+                  : location.pathname === link.path || (link.path !== '/' && location.pathname.startsWith(link.path));
+
+                return (
+                  <Link
+                    key={link.label}
+                    to={link.path}
+                    onClick={handleLinkClick}
+                    className={`block px-3.5 py-3 rounded-md font-semibold text-sm transition-colors ${
+                      isLinkActive
+                        ? "bg-[#F15F22]/10 text-[#F15F22] font-bold"
+                        : "text-[#032C48] hover:bg-[#B3DEE2]/20 hover:text-[#F15F22]"
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Mobile Bottom CTA */}
+          <div className="pt-6 border-t border-[#CAD2C5]">
+            <Link
+              to={`/${currentLang}/contact/`}
+              onClick={handleLinkClick}
+              className="w-full inline-flex items-center justify-center py-3.5 bg-[#032C48] text-white font-semibold text-sm rounded-md shadow-lg shadow-[#032C48]/30 hover:bg-[#021f33] border border-[#032C48]/40 transition-all duration-200"
+            >
+              <span>{t('nav.freeConsultation')}</span>
+            </Link>
+          </div>
+        </div>
+      </div>
     </header>
   );
 }

@@ -1,7 +1,6 @@
 import React, { useState, useEffect, memo } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { motion, AnimatePresence } from "framer-motion";
 import { X, ShieldCheck, BarChart3 } from "lucide-react";
 
 const COOKIE_STORAGE_KEY = "crossworld_cookie_consent_v2";
@@ -101,24 +100,19 @@ function CookieConsent() {
 
   return (
     <>
-      <AnimatePresence>
-        {isVisible && (
+      {isVisible && (
+        <div
+          dir={isRTL ? "rtl" : "ltr"}
+          className="fixed bottom-0 inset-x-0 w-full z-[99999] pointer-events-auto animate-cookie-slide-up"
+          aria-live="polite"
+          role="region"
+          aria-label={isRTL ? "موافقة ملفات تعريف الارتباط" : "Cookie Consent"}
+        >
           <div
-            dir={isRTL ? "rtl" : "ltr"}
-            className="fixed bottom-0 inset-x-0 w-full z-[99999] pointer-events-auto"
-            aria-live="polite"
-            role="region"
-            aria-label={isRTL ? "موافقة ملفات تعريف الارتباط" : "Cookie Consent"}
+            className={`w-full bg-[#032C48] text-white border-t border-white/15 shadow-[0_-10px_35px_rgba(0,0,0,0.55)] px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 ${
+              isRTL ? "font-baloo" : "font-roboto"
+            }`}
           >
-            <motion.div
-              initial={{ y: "100%", opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: "100%", opacity: 0 }}
-              transition={{ type: "spring", damping: 26, stiffness: 260 }}
-              className={`w-full bg-[#032C48] text-white border-t border-white/15 shadow-[0_-10px_35px_rgba(0,0,0,0.55)] px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 ${
-                isRTL ? "font-baloo" : "font-roboto"
-              }`}
-            >
               <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3.5 sm:gap-6">
                 {/* Notice Body Text + Inline Learn More Link */}
                 <div className="flex-1 text-xs sm:text-sm text-slate-100/95 leading-relaxed font-normal text-center md:text-start">
@@ -155,29 +149,23 @@ function CookieConsent() {
                   </button>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
-        )}
-      </AnimatePresence>
+      )}
 
       {/* Learn More / Policy Details Modal */}
-      <AnimatePresence>
-        {showModal && (
+      {showModal && (
+        <div
+          dir={isRTL ? "rtl" : "ltr"}
+          className="fixed inset-0 z-[100000] flex items-center justify-center p-4 bg-black/65 backdrop-blur-xs"
+          role="dialog"
+          aria-modal="true"
+        >
           <div
-            dir={isRTL ? "rtl" : "ltr"}
-            className="fixed inset-0 z-[100000] flex items-center justify-center p-4 bg-black/65 backdrop-blur-xs"
-            role="dialog"
-            aria-modal="true"
+            className={`bg-[#032C48] text-white rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-white/15 relative overflow-hidden animate-modal-pop ${
+              isRTL ? "font-baloo text-right" : "font-roboto text-left"
+            }`}
           >
-            <motion.div
-              initial={{ scale: 0.95, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.95, opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              className={`bg-[#032C48] text-white rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-white/15 relative overflow-hidden ${
-                isRTL ? "font-baloo text-right" : "font-roboto text-left"
-              }`}
-            >
               {/* Close Button */}
               <button
                 type="button"
@@ -202,7 +190,7 @@ function CookieConsent() {
               <div className="mb-5 text-xs text-slate-200">
                 <span>{isRTL ? "لمزيد من التفاصيل، يُرجى الاطلاع على " : "For more details, please review our "}</span>
                 <Link
-                  to={`/${currentLang}/privacy-policy#section-9`}
+                  to={`/${currentLang}/privacy-policy/#section-9`}
                   rel="nofollow"
                   onClick={() => setShowModal(false)}
                   className="text-[#B3DEE2] hover:underline font-medium inline-flex items-center gap-1"
@@ -261,10 +249,9 @@ function CookieConsent() {
                   {t("cookies.accept", "Accept")}
                 </button>
               </div>
-            </motion.div>
+            </div>
           </div>
-        )}
-      </AnimatePresence>
+      )}
     </>
   );
 }

@@ -2974,7 +2974,7 @@ A child's birth in Spain provides critical immigration relief for parents who ma
 
 ## Real Approvals from CrossWorld's Legal Track Record
 
-The CrossWorld team in Madrid regularly secures official approvals for foreign families welcoming children in Spain. Review an authenticated immigration approval issued by the Government Delegation in Gipuzkoa in our dedicated case study: [Certified Success Story: Official Residency Approval for a Child Born in Spain Leading to Citizenship in 1 Year](/en/article/aprobacion-residencia-menor-nacido-espana-nacionalidad-un-ano).
+The CrossWorld team in Madrid regularly secures official approvals for foreign families welcoming children in Spain. Review an authenticated immigration approval issued by the Government Delegation in Gipuzkoa in our dedicated case study: [Certified Success Story: Official Residency Approval for a Child Born in Spain Leading to Citizenship in 1 Year](/en/article/aprobacion-residencia-menor-nacido-espana-nacionalidad-un-ano/).
 
 > **Did you recently welcome a newborn in Spain, or are you planning your family's relocation and naturalization?**  
 > CrossWorld's legal experts manage your application end-to-end—from the Civil Registry and Immigration Office through to passport issuance. [Consult our legal team in Madrid](/en/contact/) or [book a consultation via WhatsApp](/en/contact/?service=).
@@ -3217,7 +3217,7 @@ Spanish consulates deny non-profit residency primarily due to **suspected active
 ### Reason 1: The Remote Work Trap (Suspected Active Labor)
 This is currently the most prevalent cause of denial:
 • If an applicant indicates on application forms or during the consular interview that they intend to "continue working remotely from Spain for overseas clients or employers," consular officers will immediately issue a refusal under Article 46 of Royal Decree 557/2011.
-• **The Strict Legal Rule:** Non-profit residency strictly bars all gainful professional, commercial, or employment activities. Remote workers must apply for the [Spain Digital Nomad Visa](/en/nomadas-digitales) rather than the non-lucrative route.
+• **The Strict Legal Rule:** Non-profit residency strictly bars all gainful professional, commercial, or employment activities. Remote workers must apply for the [Spain Digital Nomad Visa](/en/nomadas-digitales/) rather than the non-lucrative route.
 
 ### Reason 2: Deficient Banking Records & Sudden Deposits
 Consular officers evaluate historical account behaviour rather than a static snapshot balance:
@@ -3286,7 +3286,7 @@ A: Refusals predicated on financial documentation or administrative criteria do 
 A: Absolutely. Transferring a qualifying portion of your funds into a licensed Spanish banking institution (such as BBVA, CaixaBank, or Santander) serves as indisputable evidence of financial stability and sincere settlement intent.
 
 ### Q: What is the main difference between non-profit visa rejection and digital nomad visa rejection?
-A: Non-profit visas are filed via consulates abroad and prohibit all active labor, while Digital Nomad residence permits can be filed directly inside Spain via the Large Business Unit (UGE) and require ongoing employment contracts. For an in-depth breakdown, see our guide: [Non-Lucrative vs Digital Nomad Visa Comparison](/en/article/non-lucrative-vs-digital-nomad-visa-spain-comparison).
+A: Non-profit visas are filed via consulates abroad and prohibit all active labor, while Digital Nomad residence permits can be filed directly inside Spain via the Large Business Unit (UGE) and require ongoing employment contracts. For an in-depth breakdown, see our guide: [Non-Lucrative vs Digital Nomad Visa Comparison](/en/article/non-lucrative-vs-digital-nomad-visa-spain-comparison/).
 
 ---
 
@@ -3294,7 +3294,7 @@ A: Non-profit visas are filed via consulates abroad and prohibit all active labo
 • [Official State Gazette (BOE) - Royal Decree 557/2011 Regulating the Rights and Freedoms of Foreigners in Spain](https://www.boe.es/buscar/act.php?id=BOE-A-2011-7703)
 • [Spanish Ministry of Foreign Affairs, European Union and Cooperation - Non-Lucrative Visa Regulations](https://www.exteriores.gob.es/)
 • [Ministry of Inclusion, Social Security and Migration - Solvency Standards and IPREM Guidelines](https://www.inclusion.gob.es/)
-• [CrossWorld Non-Profit Residency Legal Services](/en/non-lucrativa)`,
+• [CrossWorld Non-Profit Residency Legal Services](/en/non-lucrativa/)`,
     faqs: [
       {
         question: "Can I simply reapply instead of filing an administrative appeal?",
@@ -3365,7 +3365,7 @@ Securing consular approval depends heavily on proving that your funds are **stri
    - Readily accessible cash balances in reputable international banks that sufficiently cover living costs across the initial multi-year residency term.
 
 ### Prohibited & Disqualified Income Sources
-• **Remote Work & Employment Salaries:** Documenting recurring salaries from active employment or teleworking immediately disqualifies the applicant from the non-profit category. Remote workers must apply under the [Spain Digital Nomad Visa scheme](/en/nomadas-digitales).
+• **Remote Work & Employment Salaries:** Documenting recurring salaries from active employment or teleworking immediately disqualifies the applicant from the non-profit category. Remote workers must apply under the [Spain Digital Nomad Visa scheme](/en/nomadas-digitales/).
 • **Active Consulting & Freelance Fees:** Any income stream requiring your active, ongoing daily professional labor is classified as active work and prohibited under this residency.
 • **Unconverted Cryptocurrency Portfolios:** Consular posts generally do not evaluate raw crypto balances; assets must be converted into recognized fiat currency deposited in established commercial banks.
 
@@ -3402,7 +3402,7 @@ A: Either option is acceptable. Married couples may utilize joint bank accounts 
 • [Official IPREM Multi-Purpose Indicator Portal](https://www.iprem.com.es/)
 • [Official State Gazette (BOE) - Royal Decree 557/2011 Regulating Solvency for Foreigners](https://www.boe.es/buscar/act.php?id=BOE-A-2011-7703)
 • [Spanish Ministry of Inclusion, Social Security and Migration](https://www.inclusion.gob.es/)
-• [CrossWorld Non-Profit Residency Guidance & Application Management](/en/non-lucrativa)`,
+• [CrossWorld Non-Profit Residency Guidance & Application Management](/en/non-lucrativa/)`,
     faqs: [
       {
         question: "Can I combine liquid savings with recurring monthly passive income?",

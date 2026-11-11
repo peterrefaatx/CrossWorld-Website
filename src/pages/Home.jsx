@@ -111,7 +111,7 @@ export default function Home() {
           }
         }}
         secondaryCtaText={isRTL ? "احجز إستشارة هاتفية" : "Book a call"}
-        secondaryCtaLink={`/${currentLang}/contact`}
+        secondaryCtaLink={`/${currentLang}/contact/`}
         isRTL={isRTL}
       />
       

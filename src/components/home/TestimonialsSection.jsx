@@ -1,4 +1,4 @@
-import React, { memo, useState, useEffect } from "react";
+import React, { memo, useState, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Testimonials } from "@/components/ui/demo";
 import staticTestimonials from "@/data/testimonials";
@@ -9,8 +9,32 @@ function TestimonialsSection() {
   const currentLang = i18n.language || "ar";
   const isRTL = currentLang === "ar" || currentLang.startsWith("ar");
   const [testimonialsData, setTestimonialsData] = useState(staticTestimonials);
+  const [shouldFetchLive, setShouldFetchLive] = useState(false);
+  const sectionRef = useRef(null);
 
   useEffect(() => {
+    if (shouldFetchLive) return;
+    if (typeof IntersectionObserver === "undefined" || !sectionRef.current) {
+      setShouldFetchLive(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setShouldFetchLive(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "500px 0px", threshold: 0.01 }
+    );
+
+    observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, [shouldFetchLive]);
+
+  useEffect(() => {
+    if (!shouldFetchLive) return;
     let isMounted = true;
     const fetchLiveTestimonials = async () => {
       try {
@@ -26,7 +50,7 @@ function TestimonialsSection() {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [shouldFetchLive]);
 
   const formattedTestimonials = (testimonialsData || []).map((item) => ({
     text: item.text || item.quote || "",
@@ -39,15 +63,17 @@ function TestimonialsSection() {
   }));
 
   return (
-    <Testimonials
-      id="testimonials"
-      dir={isRTL ? "rtl" : "ltr"}
-      title={t("testimonials.title", isRTL ? "آراء العملاء" : "Client Reviews")}
-      badge={null}
-      tag={null}
-      subtitle={null}
-      testimonials={formattedTestimonials}
-    />
+    <div ref={sectionRef}>
+      <Testimonials
+        id="testimonials"
+        dir={isRTL ? "rtl" : "ltr"}
+        title={t("testimonials.title", isRTL ? "آراء العملاء" : "Client Reviews")}
+        badge={null}
+        tag={null}
+        subtitle={null}
+        testimonials={formattedTestimonials}
+      />
+    </div>
   );
 }
 

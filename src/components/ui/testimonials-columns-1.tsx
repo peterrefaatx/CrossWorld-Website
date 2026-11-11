@@ -1,6 +1,7 @@
 "use client";
 import React, { memo } from "react";
 import { Star } from "lucide-react";
+import { getOptimizedImageUrl } from "@/utils/imageOptimizer";
 
 export interface TestimonialItem {
   text: string;
@@ -75,11 +76,12 @@ export const TestimonialsColumn = memo((props: {
                       <img
                         width={42}
                         height={42}
-                        src={
+                        src={getOptimizedImageUrl(
                           image ||
-                          photo ||
-                          "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=faces"
-                        }
+                            photo ||
+                            "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=faces",
+                          { width: 96, height: 96, crop: "fill", faceGravity: true }
+                        )}
                         alt={name}
                         className="h-8 w-8 sm:h-11 sm:w-11 rounded-full object-cover shrink-0 ring-2 ring-white/90 shadow-2xs"
                         loading="lazy"
