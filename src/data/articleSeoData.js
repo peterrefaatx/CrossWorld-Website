@@ -240,6 +240,12 @@ export const articleSeoMeta = {
     descAr: "دليل الملاءة المالية وكشف الحساب للإقامة غير الربحية بإسبانيا 2026: مصادر الدخل السلبي المقبولة، حساب IPREM للعائلة، والتحويلات البنكية المعتمدة.",
     descEn: "Official guide to bank statements & passive income proofs for Spain's Non-Profit Visa 2026: accepted dividends, pensions, rental income, and IPREM funds.",
   },
+  44: {
+    titleAr: "موافقة إقامة نوماد بالصمت الإداري | CrossWorld",
+    titleEn: "Nomad Visa Approved: Positive Silence | CrossWorld",
+    descAr: "قصة نجاح معتمدة من CrossWorld: صدور قرار منح إقامة الرحل الرقميين بإسبانيا 3 سنوات لمستقل مصري بالصمت الإداري الإيجابي وفق القانون 14/2013 والمادة 24.",
+    descEn: "Verified approval from CrossWorld Madrid: 3-year Spain Digital Nomad residency granted to an Egyptian freelancer via positive administrative silence.",
+  },
 };
 
 export default articleSeoMeta;

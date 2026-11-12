@@ -589,6 +589,12 @@ services:
       - type: redirect
         source: /en/article/passive-income-bank-statement-non-lucrative-visa-spain
         destination: /en/article/passive-income-bank-statement-non-lucrative-visa-spain/
+      - type: redirect
+        source: /ar/article/aprobacion-nomada-digital-espana-silencio-administrativo-positivo
+        destination: /ar/article/aprobacion-nomada-digital-espana-silencio-administrativo-positivo/
+      - type: redirect
+        source: /en/article/spain-digital-nomad-visa-approved-positive-administrative-silence
+        destination: /en/article/spain-digital-nomad-visa-approved-positive-administrative-silence/
       - type: rewrite
         source: /*
         destination: /index.html

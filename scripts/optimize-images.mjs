@@ -10,6 +10,7 @@ const PUBLIC_DIR = path.resolve(__dirname, "../public");
 const ARTICLE_IMAGE_FILES = [
   "/images/articles/approval-digital-nomad-egypt-autonomo-uge.jpg",
   "/images/articles/approval-digital-nomad-egypt-autonomo.jpg",
+  "/images/articles/approval-digital-nomad-egypt-silencio-positivo.jpg",
   "/images/articles/approval-residencia-menor-nacido-espana.jpg",
   "/images/articles/best-digital-nomad-visas-spain.jpg",
   "/images/articles/nomad-beckham-taxes.jpg",

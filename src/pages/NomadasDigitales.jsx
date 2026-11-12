@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import SEO from "../components/SEO";
 import { CONTACT, WHATSAPP_MESSAGES } from "@/config/constants";
+import { getOptimizedImageUrl } from "@/utils/imageOptimizer";
 
 // Sticky Architectural Sidebar matching HomeNew aesthetic with rounded-2xl
 const Sidebar = memo(() => {
@@ -181,6 +182,22 @@ function NomadasDigitales() {
   // Verified Official Approvals Data (Small Cards)
   const clientProofs = useMemo(
     () => [
+      {
+        id: "nomad-silencio-positivo",
+        tag: isRTL ? "صمت إداري إيجابي · UGE مدريد" : "Positive Silence · UGE Madrid",
+        title: isRTL
+          ? "موافقة إقامة ٣ سنوات: بالصمت الإداري الإيجابي (Autónomo)"
+          : "3-Year Residence Grant: Positive Administrative Silence",
+        image: "/images/articles/approval-digital-nomad-egypt-silencio-positivo.jpg",
+        alt: isRTL
+          ? "قرار موافقة إقامة الرحل الرقميين في إسبانيا 3 سنوات بالصمت الإداري الإيجابي"
+          : "Official Spain Digital Nomad 3-Year Residence Approval via Positive Administrative Silence",
+        authority: "UGE-CE (Madrid)",
+        validity: isRTL ? "٣ سنوات حتى ٢٠٢٩" : "3 Years (Nov 2029)",
+        articleSlug: isRTL
+          ? "aprobacion-nomada-digital-espana-silencio-administrativo-positivo"
+          : "spain-digital-nomad-visa-approved-positive-administrative-silence",
+      },
       {
         id: "nomad-egypt",
         tag: isRTL ? "إقامة العمل عن بعد · UGE-CE" : "Digital Nomad · UGE Madrid",
@@ -897,7 +914,7 @@ function NomadasDigitales() {
                 </div>
 
                 {/* Small Compact Cards Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   {clientProofs.map((proof) => (
                     <div
                       key={proof.id}
@@ -909,7 +926,7 @@ function NomadasDigitales() {
                         className="relative group w-16 h-20 sm:w-20 sm:h-24 rounded-xl overflow-hidden border border-slate-200/80 bg-[#F8FAFC] shrink-0 cursor-pointer shadow-2xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F15F22] block"
                       >
                         <img
-                          src={proof.image}
+                          src={getOptimizedImageUrl(proof.image, { variant: "thumb", width: 520 })}
                           alt={proof.alt}
                           loading="lazy"
                           decoding="async"
@@ -1345,7 +1362,7 @@ function NomadasDigitales() {
             {/* Clean Image Canvas */}
             <div className="p-4 sm:p-6 bg-[#F8FAFC] overflow-y-auto flex items-center justify-center min-h-[300px]">
               <img
-                src={selectedProof.image}
+                src={getOptimizedImageUrl(selectedProof.image, { variant: "full", width: 960 })}
                 alt={selectedProof.alt}
                 className="max-h-[64vh] w-auto object-contain rounded-xl shadow-sm border border-slate-200/80 bg-white"
               />

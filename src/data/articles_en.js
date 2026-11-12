@@ -3422,6 +3422,101 @@ A: Either option is acceptable. Married couples may utilize joint bank accounts 
       }
     ]
   },
+  44: {
+    description: "Verified CrossWorld Madrid milestone: 3-year Spain Digital Nomad residence permit granted to an Egyptian freelancer (Autónomo) via Positive Administrative Silence (Silencio Administrativo Positivo) until November 2029.",
+    title: "Spain Digital Nomad 3-Year Residency Approved via Positive Administrative Silence",
+    category: "Success Stories & Official Approvals",
+    slug: "spain-digital-nomad-visa-approved-positive-administrative-silence",
+    content: `In a landmark legal milestone added to **CrossWorld's** track record in Madrid, we are proud to share this official resolution issued by Spain's **General Directorate of Migration and the Large Business Unit (UGE-CE)** estimating and approving an initial Digital Nomad residence permit (**ESTIMAR la AUTORIZACIÓN DE RESIDENCIA INICIAL PARA TELETRABAJADORES DE CARÁCTER INTERNACIONAL**) for one of our **Egyptian** clients working as an independent contractor (**AUTONOMO**), valid for **3 full years through 09/11/2029**, secured under **Positive Administrative Silence (*Silencio Administrativo Positivo*)**.
+
+This resolution highlights the strength of the statutory guarantees built into **Spain's Entrepreneurs Law 14/2013** and **Common Administrative Procedure Law 39/2015** when an application dossier is prepared and tracked thoroughly before UGE-CE in Madrid.
+
+---
+
+## 1. Official Approval Resolution via Positive Administrative Silence (UGE - Madrid)
+
+Below is the official administrative resolution issued by Spain's **Ministry of Inclusion, Social Security and Migration – Directorate General of Migration Management (UGE-CE)** in Madrid *(sensitive personal identifiers redacted for client privacy)*:
+
+![Official Spain Digital Nomad 3-Year Residence Approval for Egyptian Freelancer via Positive Administrative Silence - UGE Madrid](/images/articles/approval-digital-nomad-egypt-silencio-positivo.jpg)
+
+---
+
+## 2. How Positive Administrative Silence Works for Digital Nomad Applications
+
+When filing an initial Digital Nomad residence application electronically from inside Spain with the **Large Business Unit (UGE-CE)**, the law establishes a strict statutory clock:
+
+1. **20-Working-Day Statutory Deadline:** Under **Article 76.1 of Law 14/2013**, UGE-CE must adjudicate the application within **20 working days** from electronic submission.
+2. **Statutory Expiration Without Refusal or Request:** Once the 20-working-day period elapses without an express refusal resolution or an official request for additional documents (*Requerimiento*), the permit is legally deemed approved by operation of law.
+3. **Mandatory Formal Approval Resolution (*ESTIMAR*):** Pursuant to **Article 24 of Law 39/2015** on Common Administrative Procedure (*LRJ-PAC*), explicitly cited in this resolution, the authority issues a binding resolution confirming **ESTIMAR la AUTORIZACIÓN** with full 3-year validity and legal standing.
+
+> **Key Legal Note from CrossWorld:** Positive administrative silence only protects a **complete, legally compliant dossier**. If contracts, financial solvency, insurance, or criminal background certificates contain gaps, UGE-CE issues a *Requerimiento* or denial before the clock runs out. Rigorous front-end preparation from day one is essential.
+
+---
+
+## 3. Verified Legal Highlights from This Resolution
+
+* **Full 3-Year Validity Through 09/11/2029:** Grants uninterrupted legal residency in Spain until **November 9, 2029**—the maximum initial duration available through direct in-country filing.
+* **Approved Freelancer Status (*AUTONOMO*):** Explicitly certifies (*Empresa que desplaza: AUTONOMO*), confirming eligibility for Egyptian and international freelancers contracting remotely with clients outside Spain.
+* **Immediate Full Legal Effect (*Plenos Efectos*):** Explicitly confirms the authorization produces full legal effects before public administrations and third parties immediately, independent of physical **TIE** card issuance, while obligating the applicant to apply for their TIE fingerprint card within 1 month under **Article 4.2 of Organic Law 4/2000**.
+* **Schengen Mobility & Path to Permanent Residency:** Grants visa-free travel across the 29 Schengen countries and counts 100% toward the 5-year threshold for Spanish Permanent Residency and future Spanish Citizenship.
+
+---
+
+## 4. Case Timeline & Execution Roadmap
+
+| Phase | Action Executed by CrossWorld | Legal Outcome |
+| :--- | :--- | :--- |
+| **1. Dossier Audit & Structuring** | Audited freelance agreements, bank statements, apostilled certificates & sworn translations | 100% compliant application package |
+| **2. Electronic UGE-CE Filing** | Submitted online before the Large Business Unit in Madrid | Started the 20-working-day statutory review clock |
+| **3. Statutory Silence Enforcement** | Monitored deadline under Art. 76.1 Law 14/2013 & Art. 24 Law 39/2015 | Requested formal *ESTIMAR* approval confirmation |
+| **4. Official Resolution & TIE** | Received signed resolution valid until **09/11/2029** | 3-year residency secured; ready for police TIE fingerprints |
+
+---
+
+**Planning to Apply for Spain's Digital Nomad Residency as a Freelancer or Remote Employee?**
+CrossWorld's Madrid immigration team prepares every document cleanly from day one and tracks statutory deadlines before UGE-CE to protect your rights. Explore our [Spain Digital Nomad Visa Service](/en/nomadas-digitales/) or [Book Your Legal Consultation Today](/en/contact/?service=digital-nomad).
+
+---
+
+## Frequently Asked Questions (FAQ)
+
+### Q: What is Positive Administrative Silence (Silencio Administrativo Positivo) for Spain's Digital Nomad Visa?
+A: Under Article 76.1 of Law 14/2013, UGE-CE has 20 working days to decide on an in-country Digital Nomad residency application. If the statutory deadline expires without a denial or document request, the application is approved by operation of law and confirmed via a formal *ESTIMAR* resolution under Article 24 of Law 39/2015.
+
+### Q: Does an approval via Positive Administrative Silence provide the exact same 3-year validity and rights?
+A: Yes. As verified in this resolution for an Egyptian freelancer (*AUTONOMO*), the General Directorate of Migration granted a full 3-year residence authorization valid until 09/11/2029 with immediate legal effect before all administrations and third parties.
+
+### Q: Can any application win through Positive Administrative Silence automatically?
+A: No. The dossier must be complete, accurately translated, apostilled, and legally compliant from submission; any missing document triggers a formal request (*Requerimiento*) or refusal that stops or ends the statutory clock.
+
+### Q: What is the next step after receiving the ESTIMAR approval resolution?
+A: The resolution takes immediate legal effect for banking and Social Security, and the resident must book a National Police fingerprint appointment (*Cita de Huellas*) within one month under Article 4.2 of Organic Law 4/2000 to collect the physical TIE card.
+
+---
+
+## Official Certified Resources
+• [BOE - Law 14/2013 on Support for Entrepreneurs and Their Internationalization (Art. 76)](https://www.boe.es/buscar/act.php?id=BOE-A-2013-10074)
+• [BOE - Law 39/2015 on Common Administrative Procedure (Art. 24 – Administrative Silence)](https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565)
+• [Ministry of Inclusion, Social Security and Migration – Large Business Unit (UGE-CE)](https://sede.administracionespublicas.gob.es/procedimientos/index/categoria/35)`,
+    faqs: [
+      {
+        question: "What is Positive Administrative Silence (Silencio Administrativo Positivo) for Spain's Digital Nomad Visa?",
+        answer: "Under Article 76.1 of Law 14/2013, UGE-CE has 20 working days to adjudicate an in-country Digital Nomad application; if no denial or request is issued in time, approval takes effect by operation of law under Article 24 of Law 39/2015."
+      },
+      {
+        question: "Does Positive Administrative Silence grant the exact same 3-year validity and rights?",
+        answer: "Yes. In this verified Egyptian freelancer (AUTONOMO) case, UGE-CE issued a full 3-year permit valid until 09/11/2029 with immediate legal effectiveness."
+      },
+      {
+        question: "Does any application qualify for Positive Administrative Silence automatically?",
+        answer: "No. Your dossier must be complete and legally compliant at filing without missing documents that would trigger a Requerimiento or denial before the 20-working-day clock expires."
+      },
+      {
+        question: "What is required after the ESTIMAR resolution is issued?",
+        answer: "The permit has immediate legal standing, and the holder must book a police fingerprint appointment (TIE) within one month under Article 4.2 of Organic Law 4/2000."
+      }
+    ]
+  },
 };
 
 export default articlesEn;

@@ -6,6 +6,7 @@
 const OPTIMIZED_LOCAL_BASES = new Set([
   "/images/articles/approval-digital-nomad-egypt-autonomo-uge",
   "/images/articles/approval-digital-nomad-egypt-autonomo",
+  "/images/articles/approval-digital-nomad-egypt-silencio-positivo",
   "/images/articles/approval-residencia-menor-nacido-espana",
   "/images/articles/best-digital-nomad-visas-spain",
   "/images/articles/nomad-beckham-taxes",
