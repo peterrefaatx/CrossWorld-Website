@@ -599,6 +599,7 @@ function renderHtmlFile({
   image,
   bodyContentHtml,
   schemaJson,
+  isHome = false,
 }) {
   const isAr = lang === 'ar';
   const dir = isAr ? 'rtl' : 'ltr';
@@ -607,6 +608,13 @@ function renderHtmlFile({
   const cleanDesc = isAr ? sanitizeArabicBidi(description) : description;
 
   let html = template;
+
+  // Strip homepage hero poster preloads on non-home subpages to avoid unused-preload warnings
+  if (!isHome) {
+    html = html
+      .replace(/<!--\s*Preload Critical LCP Hero Poster[\s\S]*?-->\s*/gi, '')
+      .replace(/<link\s+rel="preload"[^>]*\/Herosecvideos\/hero-poster[^>]*>\s*/gi, '');
+  }
 
   // 1. html lang & dir
   html = html.replace(/<html[^>]*>/i, `<html lang="${lang}" dir="${dir}">`);
@@ -794,6 +802,7 @@ export function prerender() {
         image: page.image,
         bodyContentHtml,
         schemaJson,
+        isHome: page.path === '',
       });
 
       const writeDir = page.path ? `${lang}/${page.path}` : `${lang}`;
@@ -935,6 +944,7 @@ export function prerender() {
         image: art.image,
         bodyContentHtml,
         schemaJson,
+        isHome: false,
       });
 
       writeHtml(`${lang}/article/${slug}`, finalHtml);
