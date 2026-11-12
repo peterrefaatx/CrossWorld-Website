@@ -57,7 +57,20 @@ export default defineConfig({
       compress: {
         drop_console: true,
         drop_debugger: true,
-        pure_funcs: ['console.log', 'console.info', 'console.debug', 'console.warn'],
+        pure_funcs: [
+          'console.log',
+          'console.info',
+          'console.debug',
+          'console.warn',
+          'console.error',
+          'console.trace',
+          'console.table',
+          'console.dir',
+          'console.assert',
+          'console.group',
+          'console.groupCollapsed',
+          'console.groupEnd',
+        ],
       }
     },
     cssCodeSplit: true,

@@ -8,15 +8,35 @@
   <!-- Instant Mobile & Safari Status Bar / Theme Color (evaluated before first paint) -->
   <meta name="theme-color" id="theme-color-meta" content="#18181c" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <!-- Disable browser console logs immediately on page load -->
+  <!-- Disable all browser console output and error logging immediately on page load -->
   <script>
     (function () {
       try {
         var noop = function () {};
-        window.console.log = noop;
-        window.console.info = noop;
-        window.console.debug = noop;
-        window.console.warn = noop;
+        var methods = [
+          'log', 'info', 'debug', 'warn', 'error', 'trace', 'table',
+          'dir', 'dirxml', 'group', 'groupCollapsed', 'groupEnd',
+          'assert', 'clear', 'count', 'countReset', 'time', 'timeEnd',
+          'timeLog', 'profile', 'profileEnd', 'timeStamp'
+        ];
+        var c = window.console;
+        if (c) {
+          for (var i = 0; i < methods.length; i++) {
+            try { c[methods[i]] = noop; } catch (err) {}
+          }
+          for (var key in c) {
+            if (typeof c[key] === 'function') {
+              try { c[key] = noop; } catch (err2) {}
+            }
+          }
+        }
+        window.onerror = function () { return true; };
+        window.addEventListener('error', function (e) {
+          if (e && typeof e.preventDefault === 'function') e.preventDefault();
+        });
+        window.addEventListener('unhandledrejection', function (e) {
+          if (e && typeof e.preventDefault === 'function') e.preventDefault();
+        });
       } catch (e) {}
     })();
   </script>
@@ -149,10 +169,6 @@
       }
     })();
   </script>
-
-  <!-- DebugBear RUM Analytics -->
-  <link rel="preload" as="fetch" crossorigin="anonymous" href="https://cdn.debugbear.com/TFCGMCDPaRwT.config.json">
-  <script>(function(){var d="dbbRum",w=window,o=document,a=addEventListener,scr=o.createElement("script");scr.async=!0;w[d]=w[d]||[];["error","unhandledrejection"].forEach(function(t){a(t,function(e){w[d].push([t,e])})});scr.integrity="sha384-wA6xxR4Y+V47lZakpRBhERh3CcxyOyPzaGqERX5OJZhkeQYJl91bBON7LyPmfLm2";scr.crossOrigin="anonymous";scr.src="https://cdn.debugbear.com/rum-1.1.1.js";scr.setAttribute("snippetKey","TFCGMCDPaRwT");o.head.appendChild(scr);})()</script>
 
   <script>
     if ('scrollRestoration' in history) {
