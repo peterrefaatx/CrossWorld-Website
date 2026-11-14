@@ -52,7 +52,6 @@ const TeamLogin = lazyWithRetry(() => import('./pages/team/TeamLogin'));
 const TeamLayout = lazyWithRetry(() => import('./pages/team/TeamLayout'));
 const TeamFiles = lazyWithRetry(() => import('./pages/team/TeamFiles'));
 const TeamTasks = lazyWithRetry(() => import('./pages/team/TeamTasks'));
-const TeamCalendar = lazyWithRetry(() => import('./pages/team/TeamCalendar'));
 const TeamSettings = lazyWithRetry(() => import('./pages/team/TeamSettings'));
 
 // Custom Suspense wrapper that doesn't interfere with navbar state
@@ -131,7 +130,7 @@ const AuthenticatedApp = () => {
             <Route index element={<Navigate to="/team/files" replace />} />
             <Route path="files" element={<TeamFiles />} />
             <Route path="tasks" element={<TeamTasks />} />
-            <Route path="calendar" element={<TeamCalendar />} />
+            <Route path="calendar" element={<Navigate to="/team/tasks" replace />} />
             <Route path="settings" element={<TeamSettings />} />
           </Route>
 

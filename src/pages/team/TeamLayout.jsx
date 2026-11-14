@@ -1,9 +1,8 @@
-import React, { useState } from "react";
-import { Outlet, NavLink, useNavigate, Navigate } from "react-router-dom";
+import React, { useState, useEffect } from "react";
+import { Outlet, NavLink, useNavigate, Navigate, useLocation } from "react-router-dom";
 import {
   FolderKanban,
   CheckSquare,
-  CalendarDays,
   Users,
   Plus,
   X,
@@ -12,8 +11,20 @@ import {
   Shield,
   Briefcase,
   Pin,
+  Sun,
+  Moon,
+  Building2,
+  Lock,
 } from "lucide-react";
 import { useTeamData } from "./teamStore";
+import { AdminThemeProvider, useAdminTheme } from "@/lib/AdminThemeContext";
+import {
+  AdminButton,
+  AdminModal,
+  AdminInput,
+  AdminSelect,
+  AdminTextarea,
+} from "@/components/admin";
 import SEO from "@/components/SEO";
 
 const POPULAR_PROGRAMS = [
@@ -28,13 +39,15 @@ const POPULAR_PROGRAMS = [
   "Other Legal Service",
 ];
 
-export default function TeamLayout() {
+function TeamLayoutContent() {
   const { clients, tasks, teamMembers, currentUser, store } = useTeamData();
   const navigate = useNavigate();
+  const location = useLocation();
+  const { adminTheme, setAdminTheme, isDark } = useAdminTheme();
 
   const [quickAddOpen, setQuickAddOpen] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
-  const [newType, setNewType] = useState("task"); // Default to task
+  const [newType, setNewType] = useState("task"); // 'task' | 'client'
 
   // New Client Form State
   const [clientForm, setClientForm] = useState({
@@ -49,11 +62,22 @@ export default function TeamLayout() {
   const [taskForm, setTaskForm] = useState({
     title: "",
     description: "",
-    clientId: "", // Empty means standalone task!
+    clientId: "",
     assignedToId: "",
     priority: "high",
     dueDate: new Date(Date.now() + 86400000 * 3).toISOString().split("T")[0],
   });
+
+  // Enforce LTR and English language on document
+  useEffect(() => {
+    document.documentElement.dir = "ltr";
+    document.documentElement.lang = "en";
+  }, []);
+
+  // Close profile dropdown on navigation
+  useEffect(() => {
+    setProfileMenuOpen(false);
+  }, [location.pathname]);
 
   // Guard: If not logged in, redirect to /team/login
   if (!currentUser) {
@@ -130,39 +154,53 @@ export default function TeamLayout() {
     navigate("/team/tasks");
   };
 
+  const toggleTheme = () => {
+    setAdminTheme(isDark ? "zinc" : "dark");
+  };
+
   return (
-    <div className="min-h-screen bg-[#070d14] text-slate-100 font-sans antialiased flex flex-col selection:bg-[#F15F22] selection:text-white pb-24">
+    <div
+      className={`min-h-screen admin-scope font-gsc transition-colors duration-150 antialiased ${
+        isDark ? "bg-[#202124] text-[#E8EAED] dark" : "bg-[#F0F4F9] text-[#202124]"
+      }`}
+      dir="ltr"
+    >
       <SEO
         title="CrossWorld Team Portal"
-        description="Private internal portal for CrossWorld legal team members."
+        description="Private internal workspace for CrossWorld legal team."
         noindex={true}
       />
 
-      {/* Top Mobile Bar */}
-      <header className="sticky top-0 z-30 bg-[#070d14]/90 backdrop-blur-xl border-b border-white/10 px-4 py-3 pt-[calc(env(safe-area-inset-top,0px)+0.75rem)]">
-        <div className="max-w-2xl mx-auto flex items-center justify-between">
+      {/* ── Topbar (Fixed Top, Matching Admin Panel Style) ── */}
+      <header className="sticky top-0 z-30 bg-white/95 dark:bg-[#282A2C]/95 backdrop-blur-md border-b border-[#DADCE0] dark:border-[#3C4043] px-4 py-2.5 transition-colors">
+        <div className="max-w-5xl mx-auto flex items-center justify-between">
+          {/* Brand Left */}
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#F15F22] to-[#c74510] flex items-center justify-center shadow-lg shadow-[#F15F22]/20">
-              <img
-                src="/images/logo-official-brand.png"
-                alt="CW"
-                className="w-6 h-6 object-contain brightness-0 invert"
-              />
+            <div className="w-8 h-8 rounded-lg bg-[#1A73E8] text-white flex items-center justify-center shadow-sm">
+              <Building2 className="w-4 h-4" />
             </div>
             <div>
-              <div className="flex items-center gap-1.5">
-                <span className="font-bold tracking-tight text-base text-white">CrossWorld</span>
-                <span className="text-[10px] font-semibold tracking-wider uppercase px-1.5 py-0.5 rounded-full bg-[#F15F22]/20 text-[#F15F22] border border-[#F15F22]/30">
-                  Team
+              <div className="flex items-center gap-2">
+                <span className="font-semibold text-sm tracking-tight text-[#202124] dark:text-[#E8EAED]">
+                  CrossWorld
+                </span>
+                <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#E8F0FE] text-[#1967D2] dark:bg-[#004A77] dark:text-[#C2E7FF]">
+                  Team Portal
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400">Madrid Immigration Operations</p>
+              <p className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] hidden sm:block">
+                Madrid Immigration Workspace
+              </p>
             </div>
           </div>
 
+          {/* Controls Right */}
           <div className="flex items-center gap-2">
             {/* Quick Add Button */}
-            <button
+            <AdminButton
+              variant="primary"
+              size="sm"
+              icon={Plus}
               onClick={() => {
                 setTaskForm({
                   title: "",
@@ -174,49 +212,66 @@ export default function TeamLayout() {
                 });
                 setQuickAddOpen(true);
               }}
-              className="w-9 h-9 rounded-full bg-[#F15F22] hover:bg-[#d94f18] text-white flex items-center justify-center shadow-md active:scale-95 transition-all cursor-pointer"
-              aria-label="Create New"
             >
-              <Plus className="w-5 h-5" />
-            </button>
+              <span className="hidden sm:inline">New</span>
+            </AdminButton>
 
-            {/* Logged In User Profile & Sign Out Button */}
+            {/* Dark / Light Theme Toggle */}
+            <AdminButton
+              variant="ghost"
+              size="icon-sm"
+              onClick={toggleTheme}
+              title={isDark ? "Switch to light theme" : "Switch to dark theme"}
+              aria-label="Toggle theme"
+            >
+              {isDark ? <Sun className="w-4 h-4 text-[#FDD663]" /> : <Moon className="w-4 h-4" />}
+            </AdminButton>
+
+            {/* User Profile Pill & Dropdown */}
             <div className="relative">
               <button
                 onClick={() => setProfileMenuOpen(!profileMenuOpen)}
-                className="flex items-center gap-1.5 pl-2 pr-2.5 py-1 rounded-full bg-slate-800/80 border border-slate-700/60 text-xs font-medium text-slate-200 active:scale-95 transition-all cursor-pointer"
+                className="flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-full bg-[#F1F3F4] dark:bg-[#303134] hover:bg-[#E8EAED] dark:hover:bg-[#3C4043] border border-transparent text-xs font-medium text-[#202124] dark:text-[#E8EAED] transition-colors cursor-pointer"
               >
                 <div
-                  className={`w-6 h-6 rounded-full ${currentUser.color} flex items-center justify-center text-[10px] font-bold text-white shadow-sm`}
+                  className={`w-6 h-6 rounded-full ${currentUser.color || "bg-blue-600"} text-white text-[10px] font-bold flex items-center justify-center`}
                 >
                   {currentUser.avatar}
                 </div>
-                <span className="max-w-[75px] truncate">{currentUser.name.split(" ")[0]}</span>
-                <ChevronDown className="w-3 h-3 text-slate-400" />
+                <span className="max-w-[80px] truncate text-xs">{currentUser.name.split(" ")[0]}</span>
+                <ChevronDown className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6]" />
               </button>
 
               {profileMenuOpen && (
-                <div className="absolute right-0 mt-2 w-64 rounded-2xl bg-[#0c1522] border border-white/15 shadow-2xl p-3 z-50 animate-in fade-in zoom-in-95 duration-150 space-y-2">
-                  <div className="flex items-center gap-2.5 pb-2.5 border-b border-white/10">
+                <div className="absolute right-0 mt-2 w-64 rounded-xl bg-white dark:bg-[#282A2C] border border-[#DADCE0] dark:border-[#3C4043] shadow-lg p-3 z-50 animate-in fade-in zoom-in-95 duration-150 space-y-2">
+                  <div className="flex items-center gap-2.5 pb-2.5 border-b border-[#F0F4F9] dark:border-[#3C4043]">
                     <div
-                      className={`w-9 h-9 rounded-full ${currentUser.color} flex items-center justify-center text-xs font-bold text-white`}
+                      className={`w-9 h-9 rounded-full ${currentUser.color || "bg-blue-600"} text-white text-xs font-bold flex items-center justify-center shrink-0`}
                     >
                       {currentUser.avatar}
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="font-bold text-xs text-white truncate">{currentUser.name}</div>
-                      <div className="text-[10px] text-slate-400 truncate">{currentUser.email}</div>
-                      <div className="text-[9px] font-semibold text-[#F15F22] uppercase tracking-wider mt-0.5">
+                      <div className="font-semibold text-xs text-[#202124] dark:text-[#E8EAED] truncate">
+                        {currentUser.name}
+                      </div>
+                      <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate font-mono">
+                        {currentUser.email}
+                      </div>
+                      <div className="text-[10px] font-medium text-[#1A73E8] dark:text-[#8AB4F8] mt-0.5">
                         {currentUser.role}
                       </div>
                     </div>
                   </div>
 
-                  <div className="text-[11px] text-slate-400 px-1 py-1">
+                  <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] px-1 py-0.5">
                     {currentUser.isAdmin ? (
-                      <span className="text-emerald-400 font-medium">🛡️ Admin (Manage Accounts)</span>
+                      <span className="text-[#137333] dark:text-[#81C995] font-medium flex items-center gap-1">
+                        <Shield className="w-3.5 h-3.5" /> Administrator
+                      </span>
                     ) : (
-                      <span className="text-blue-400 font-medium">🔒 Team Member View</span>
+                      <span className="text-[#1A73E8] dark:text-[#8AB4F8] font-medium flex items-center gap-1">
+                        <Lock className="w-3.5 h-3.5" /> Team Member
+                      </span>
                     )}
                   </div>
 
@@ -225,18 +280,18 @@ export default function TeamLayout() {
                       setProfileMenuOpen(false);
                       navigate("/team/settings");
                     }}
-                    className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-left text-xs font-semibold text-slate-300 hover:bg-white/5 transition-colors cursor-pointer"
+                    className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-left text-xs font-medium text-[#202124] dark:text-[#E8EAED] hover:bg-[#F1F3F4] dark:hover:bg-[#303134] transition-colors cursor-pointer"
                   >
-                    <Users className="w-4 h-4 text-[#F15F22]" />
+                    <Users className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6]" />
                     <span>{currentUser.isAdmin ? "Manage Team Accounts" : "Team & App Info"}</span>
                   </button>
 
                   <button
                     onClick={handleLogout}
-                    className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-left text-xs font-semibold text-red-400 hover:bg-red-500/15 transition-colors cursor-pointer"
+                    className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-left text-xs font-medium text-[#D93025] hover:bg-[#FCE8E6] dark:hover:bg-[#3C1E1E] transition-colors cursor-pointer"
                   >
                     <LogOut className="w-4 h-4" />
-                    <span>Sign Out of Workspace</span>
+                    <span>Sign Out</span>
                   </button>
                 </div>
               )}
@@ -245,326 +300,293 @@ export default function TeamLayout() {
         </div>
       </header>
 
-      {/* Main Screen Outlet */}
-      <main className="flex-1 max-w-2xl w-full mx-auto px-4 py-4">
+      {/* ── Main Outlet Content ── */}
+      <main className="max-w-5xl mx-auto px-3.5 sm:px-6 py-5 pb-24">
         <Outlet />
       </main>
 
-      {/* Bottom iOS Native Blur Navigation Bar */}
-      <nav className="fixed bottom-0 left-0 right-0 z-40 bg-[#070d14]/92 backdrop-blur-2xl border-t border-white/10 pb-[env(safe-area-inset-bottom,0.5rem)]">
-        <div className="max-w-md mx-auto grid grid-cols-4 items-center px-3 py-1.5">
+      {/* ── Bottom Navigation Bar (Matching AdminMobileNav 3-Tab Style) ── */}
+      <nav
+        aria-label="Team Navigation"
+        className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#282A2C]/95 backdrop-blur-md border-t border-[#DADCE0] dark:border-[#3C4043] px-2 py-1.5 transition-colors"
+        style={{ paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))" }}
+      >
+        <div className="flex items-center justify-around max-w-md mx-auto">
+          {/* Tab 1: Opened Files */}
           <NavLink
             to="/team/files"
             className={({ isActive }) =>
-              `flex flex-col items-center justify-center py-1.5 gap-1 rounded-xl transition-all ${
+              `flex flex-col items-center justify-center flex-1 py-1 px-1 rounded-xl transition-all min-h-[46px] select-none ${
                 isActive
-                  ? "text-[#F15F22] font-semibold"
-                  : "text-slate-400 hover:text-slate-200"
+                  ? "text-[#041E49] dark:text-[#C2E7FF] font-semibold"
+                  : "text-[#5F6368] dark:text-[#9AA0A6] font-medium hover:text-[#202124] dark:hover:text-[#E8EAED]"
               }`
             }
           >
-            <div className="relative">
-              <FolderKanban className="w-5 h-5" />
-              {clients.length > 0 && (
-                <span className="absolute -top-1 -right-2 px-1 min-w-[14px] h-[14px] rounded-full bg-slate-700 text-white text-[9px] font-bold flex items-center justify-center">
-                  {clients.length}
+            {({ isActive }) => (
+              <>
+                <div
+                  className={`flex items-center justify-center w-12 h-7 rounded-full transition-colors relative ${
+                    isActive ? "bg-[#D3E3FD] dark:bg-[#004A77]" : ""
+                  }`}
+                >
+                  <FolderKanban className="w-4 h-4" strokeWidth={isActive ? 2.3 : 2} />
+                  {clients.length > 0 && (
+                    <span className="absolute -top-1 -right-1 px-1 min-w-[14px] h-[14px] rounded-full bg-[#5F6368] text-white text-[9px] font-bold flex items-center justify-center">
+                      {clients.length}
+                    </span>
+                  )}
+                </div>
+                <span className="text-[10px] tracking-tight mt-0.5 font-gsc leading-none">
+                  Opened Files
                 </span>
-              )}
-            </div>
-            <span className="text-[10px] tracking-tight">Opened Files</span>
+              </>
+            )}
           </NavLink>
 
+          {/* Tab 2: Tasks */}
           <NavLink
             to="/team/tasks"
             className={({ isActive }) =>
-              `flex flex-col items-center justify-center py-1.5 gap-1 rounded-xl transition-all ${
+              `flex flex-col items-center justify-center flex-1 py-1 px-1 rounded-xl transition-all min-h-[46px] select-none ${
                 isActive
-                  ? "text-[#F15F22] font-semibold"
-                  : "text-slate-400 hover:text-slate-200"
+                  ? "text-[#041E49] dark:text-[#C2E7FF] font-semibold"
+                  : "text-[#5F6368] dark:text-[#9AA0A6] font-medium hover:text-[#202124] dark:hover:text-[#E8EAED]"
               }`
             }
           >
-            <div className="relative">
-              <CheckSquare className="w-5 h-5" />
-              {pendingTasksCount > 0 && (
-                <span
-                  className={`absolute -top-1 -right-2 px-1 min-w-[14px] h-[14px] rounded-full text-white text-[9px] font-bold flex items-center justify-center ${
-                    urgentTasksCount > 0 ? "bg-red-500 animate-pulse" : "bg-[#F15F22]"
+            {({ isActive }) => (
+              <>
+                <div
+                  className={`flex items-center justify-center w-12 h-7 rounded-full transition-colors relative ${
+                    isActive ? "bg-[#D3E3FD] dark:bg-[#004A77]" : ""
                   }`}
                 >
-                  {pendingTasksCount}
+                  <CheckSquare className="w-4 h-4" strokeWidth={isActive ? 2.3 : 2} />
+                  {pendingTasksCount > 0 && (
+                    <span
+                      className={`absolute -top-1 -right-1 px-1 min-w-[14px] h-[14px] rounded-full text-white text-[9px] font-bold flex items-center justify-center ${
+                        urgentTasksCount > 0 ? "bg-[#D93025]" : "bg-[#1A73E8]"
+                      }`}
+                    >
+                      {pendingTasksCount}
+                    </span>
+                  )}
+                </div>
+                <span className="text-[10px] tracking-tight mt-0.5 font-gsc leading-none">
+                  Tasks
                 </span>
-              )}
-            </div>
-            <span className="text-[10px] tracking-tight">Tasks</span>
+              </>
+            )}
           </NavLink>
 
-          <NavLink
-            to="/team/calendar"
-            className={({ isActive }) =>
-              `flex flex-col items-center justify-center py-1.5 gap-1 rounded-xl transition-all ${
-                isActive
-                  ? "text-[#F15F22] font-semibold"
-                  : "text-slate-400 hover:text-slate-200"
-              }`
-            }
-          >
-            <div className="relative">
-              <CalendarDays className="w-5 h-5" />
-              {urgentTasksCount > 0 && (
-                <span className="absolute top-0 right-0 w-2 h-2 rounded-full bg-red-500" />
-              )}
-            </div>
-            <span className="text-[10px] tracking-tight">Deadlines</span>
-          </NavLink>
-
+          {/* Tab 3: Team & Users */}
           <NavLink
             to="/team/settings"
             className={({ isActive }) =>
-              `flex flex-col items-center justify-center py-1.5 gap-1 rounded-xl transition-all ${
+              `flex flex-col items-center justify-center flex-1 py-1 px-1 rounded-xl transition-all min-h-[46px] select-none ${
                 isActive
-                  ? "text-[#F15F22] font-semibold"
-                  : "text-slate-400 hover:text-slate-200"
+                  ? "text-[#041E49] dark:text-[#C2E7FF] font-semibold"
+                  : "text-[#5F6368] dark:text-[#9AA0A6] font-medium hover:text-[#202124] dark:hover:text-[#E8EAED]"
               }`
             }
           >
-            <Users className="w-5 h-5" />
-            <span className="text-[10px] tracking-tight">Profile & iOS</span>
+            {({ isActive }) => (
+              <>
+                <div
+                  className={`flex items-center justify-center w-12 h-7 rounded-full transition-colors ${
+                    isActive ? "bg-[#D3E3FD] dark:bg-[#004A77]" : ""
+                  }`}
+                >
+                  <Users className="w-4 h-4" strokeWidth={isActive ? 2.3 : 2} />
+                </div>
+                <span className="text-[10px] tracking-tight mt-0.5 font-gsc leading-none">
+                  Team & Users
+                </span>
+              </>
+            )}
           </NavLink>
         </div>
       </nav>
 
-      {/* Quick Add Modal */}
-      {quickAddOpen && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/75 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="w-full sm:max-w-lg bg-[#0c1522] border-t sm:border border-white/15 rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
-            {/* Header */}
-            <div className="px-5 py-4 border-b border-white/10 flex items-center justify-between">
-              <div className="flex items-center gap-2 bg-slate-800/60 p-1 rounded-xl border border-white/5">
-                <button
-                  onClick={() => setNewType("task")}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                    newType === "task"
-                      ? "bg-[#F15F22] text-white shadow-sm"
-                      : "text-slate-400 hover:text-white"
-                  }`}
+      {/* ── Quick Add Modal (AdminModal) ── */}
+      <AdminModal
+        open={quickAddOpen}
+        onClose={() => setQuickAddOpen(false)}
+        title={newType === "task" ? "Create New Task" : "Add Client (Open File)"}
+        description={
+          newType === "task"
+            ? "Create an office duty or client-linked action item"
+            : "Register a new client in the shared office directory"
+        }
+      >
+        <div className="space-y-4">
+          {/* Type Selector Pills */}
+          <div className="flex items-center gap-2 p-1 rounded-lg bg-[#F1F3F4] dark:bg-[#303134]">
+            <button
+              type="button"
+              onClick={() => setNewType("task")}
+              className={`flex-1 py-1.5 px-3 rounded-md text-xs font-medium transition-colors cursor-pointer ${
+                newType === "task"
+                  ? "bg-white dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] shadow-sm font-semibold"
+                  : "text-[#5F6368] dark:text-[#9AA0A6]"
+              }`}
+            >
+              Task
+            </button>
+            <button
+              type="button"
+              onClick={() => setNewType("client")}
+              className={`flex-1 py-1.5 px-3 rounded-md text-xs font-medium transition-colors cursor-pointer ${
+                newType === "client"
+                  ? "bg-white dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] shadow-sm font-semibold"
+                  : "text-[#5F6368] dark:text-[#9AA0A6]"
+              }`}
+            >
+              Client (Opened File)
+            </button>
+          </div>
+
+          {newType === "task" ? (
+            <form onSubmit={handleCreateTask} className="space-y-3">
+              <AdminInput
+                label="Task Title"
+                required
+                placeholder="e.g. Submit digital certificate renewal"
+                value={taskForm.title}
+                onChange={(e) => setTaskForm({ ...taskForm, title: e.target.value })}
+              />
+
+              <AdminSelect
+                label="Link to Client File (Optional)"
+                value={taskForm.clientId}
+                onChange={(e) => setTaskForm({ ...taskForm, clientId: e.target.value })}
+              >
+                <option value="">📌 General Office Task (No file linked)</option>
+                {clients.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    📁 {c.fullName} ({c.program})
+                  </option>
+                ))}
+              </AdminSelect>
+
+              <div className="grid grid-cols-2 gap-3">
+                <AdminSelect
+                  label="Assign To"
+                  value={taskForm.assignedToId || currentUser.id}
+                  onChange={(e) => setTaskForm({ ...taskForm, assignedToId: e.target.value })}
                 >
-                  ✅ New Task
-                </button>
-                <button
-                  onClick={() => setNewType("client")}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                    newType === "client"
-                      ? "bg-[#F15F22] text-white shadow-sm"
-                      : "text-slate-400 hover:text-white"
-                  }`}
+                  {teamMembers.map((m) => (
+                    <option key={m.id} value={m.id}>
+                      {m.name} {m.id === currentUser.id ? "(You)" : ""}
+                    </option>
+                  ))}
+                </AdminSelect>
+
+                <AdminSelect
+                  label="Priority"
+                  value={taskForm.priority}
+                  onChange={(e) => setTaskForm({ ...taskForm, priority: e.target.value })}
                 >
-                  👤 Opened File (Client)
-                </button>
+                  <option value="urgent">🔴 Urgent</option>
+                  <option value="high">🟡 High</option>
+                  <option value="normal">🔵 Normal</option>
+                </AdminSelect>
               </div>
 
-              <button
-                onClick={() => setQuickAddOpen(false)}
-                className="w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer"
+              <AdminInput
+                label="Due Date"
+                type="date"
+                value={taskForm.dueDate}
+                onChange={(e) => setTaskForm({ ...taskForm, dueDate: e.target.value })}
+              />
+
+              <AdminTextarea
+                label="Description / Instructions"
+                rows={2}
+                placeholder="Instructions, document references, or notes..."
+                value={taskForm.description}
+                onChange={(e) => setTaskForm({ ...taskForm, description: e.target.value })}
+              />
+
+              <div className="pt-2 flex justify-end gap-2">
+                <AdminButton variant="secondary" onClick={() => setQuickAddOpen(false)}>
+                  Cancel
+                </AdminButton>
+                <AdminButton variant="primary" type="submit">
+                  Save Task
+                </AdminButton>
+              </div>
+            </form>
+          ) : (
+            <form onSubmit={handleCreateClient} className="space-y-3">
+              <AdminInput
+                label="Client Full Name"
+                required
+                placeholder="e.g. Mina Kamal Aziz"
+                value={clientForm.fullName}
+                onChange={(e) => setClientForm({ ...clientForm, fullName: e.target.value })}
+              />
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <AdminInput
+                  label="Phone / WhatsApp"
+                  required
+                  type="tel"
+                  placeholder="+346XXXXXXXX"
+                  value={clientForm.phone}
+                  onChange={(e) => setClientForm({ ...clientForm, phone: e.target.value })}
+                />
+
+                <AdminInput
+                  label="Email Address"
+                  type="email"
+                  placeholder="client@email.com"
+                  value={clientForm.email}
+                  onChange={(e) => setClientForm({ ...clientForm, email: e.target.value })}
+                />
+              </div>
+
+              <AdminSelect
+                label="Program Applying For"
+                value={clientForm.program}
+                onChange={(e) => setClientForm({ ...clientForm, program: e.target.value })}
               >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
+                {POPULAR_PROGRAMS.map((prog) => (
+                  <option key={prog} value={prog}>
+                    {prog}
+                  </option>
+                ))}
+              </AdminSelect>
 
-            {/* Form Body */}
-            <div className="p-5 overflow-y-auto flex-1">
-              {newType === "task" ? (
-                <form onSubmit={handleCreateTask} className="space-y-4">
-                  <div>
-                    <label className="block text-xs font-medium text-slate-300 mb-1">
-                      Task Title *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="e.g. Renew certificate, Call client, Review contract..."
-                      value={taskForm.title}
-                      onChange={(e) => setTaskForm({ ...taskForm, title: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-[#F15F22]"
-                    />
-                  </div>
+              <AdminTextarea
+                label="Client Notes"
+                rows={2}
+                placeholder="Contract details, nationality, appointment schedule..."
+                value={clientForm.notes}
+                onChange={(e) => setClientForm({ ...clientForm, notes: e.target.value })}
+              />
 
-                  {/* Standalone vs Client-Linked Option */}
-                  <div>
-                    <label className="block text-xs font-medium text-slate-300 mb-1">
-                      Link to Client (Optional)
-                    </label>
-                    <select
-                      value={taskForm.clientId}
-                      onChange={(e) => setTaskForm({ ...taskForm, clientId: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-white text-sm focus:outline-none focus:border-[#F15F22]"
-                    >
-                      <option value="">📌 Standalone General Task (No client linked)</option>
-                      {clients.map((c) => (
-                        <option key={c.id} value={c.id}>
-                          👤 {c.fullName} ({c.program})
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-3">
-                    <div>
-                      <label className="block text-xs font-medium text-slate-300 mb-1">
-                        Assign To
-                      </label>
-                      <select
-                        value={taskForm.assignedToId || currentUser.id}
-                        onChange={(e) => setTaskForm({ ...taskForm, assignedToId: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-white text-sm focus:outline-none focus:border-[#F15F22]"
-                      >
-                        {teamMembers.map((m) => (
-                          <option key={m.id} value={m.id}>
-                            {m.name} {m.id === currentUser.id ? "(You)" : ""}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-medium text-slate-300 mb-1">
-                        Priority
-                      </label>
-                      <select
-                        value={taskForm.priority}
-                        onChange={(e) => setTaskForm({ ...taskForm, priority: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-white text-sm focus:outline-none focus:border-[#F15F22]"
-                      >
-                        <option value="urgent">🔴 Urgent</option>
-                        <option value="high">🟡 High</option>
-                        <option value="normal">🔵 Normal</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-medium text-slate-300 mb-1">
-                      Due Date
-                    </label>
-                    <input
-                      type="date"
-                      value={taskForm.dueDate}
-                      onChange={(e) => setTaskForm({ ...taskForm, dueDate: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-white text-sm focus:outline-none focus:border-[#F15F22]"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-medium text-slate-300 mb-1">
-                      Description / Instructions
-                    </label>
-                    <textarea
-                      rows={2}
-                      placeholder="Add details, instructions or links..."
-                      value={taskForm.description}
-                      onChange={(e) => setTaskForm({ ...taskForm, description: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-[#F15F22]"
-                    />
-                  </div>
-
-                  <div className="pt-2">
-                    <button
-                      type="submit"
-                      className="w-full py-3 rounded-xl bg-[#F15F22] hover:bg-[#d94f18] text-white font-semibold text-sm shadow-lg shadow-[#F15F22]/25 active:scale-[0.98] transition-all cursor-pointer"
-                    >
-                      Save Task
-                    </button>
-                  </div>
-                </form>
-              ) : (
-                <form onSubmit={handleCreateClient} className="space-y-4">
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-300 mb-1">
-                      Client Full Name *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="e.g. Mina Kamal Aziz"
-                      value={clientForm.fullName}
-                      onChange={(e) => setClientForm({ ...clientForm, fullName: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-[#F15F22]"
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-300 mb-1">
-                        Phone (WhatsApp) *
-                      </label>
-                      <input
-                        type="tel"
-                        required
-                        placeholder="+346XXXXXXXX"
-                        value={clientForm.phone}
-                        onChange={(e) => setClientForm({ ...clientForm, phone: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-[#F15F22]"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-300 mb-1">
-                        Email Address
-                      </label>
-                      <input
-                        type="email"
-                        placeholder="client@email.com"
-                        value={clientForm.email}
-                        onChange={(e) => setClientForm({ ...clientForm, email: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-[#F15F22]"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-300 mb-1">
-                      Program Applying For *
-                    </label>
-                    <select
-                      value={clientForm.program}
-                      onChange={(e) => setClientForm({ ...clientForm, program: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-white text-sm focus:outline-none focus:border-[#F15F22]"
-                    >
-                      {POPULAR_PROGRAMS.map((prog) => (
-                        <option key={prog} value={prog}>
-                          {prog}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-300 mb-1">
-                      Client Notes / Details
-                    </label>
-                    <textarea
-                      rows={2}
-                      placeholder="Notes about background, contract, or nationality..."
-                      value={clientForm.notes}
-                      onChange={(e) => setClientForm({ ...clientForm, notes: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-[#F15F22]"
-                    />
-                  </div>
-
-                  <div className="pt-2">
-                    <button
-                      type="submit"
-                      className="w-full py-3 rounded-xl bg-[#F15F22] hover:bg-[#d94f18] text-white font-semibold text-sm shadow-lg shadow-[#F15F22]/25 active:scale-[0.98] transition-all cursor-pointer"
-                    >
-                      Save Client File
-                    </button>
-                  </div>
-                </form>
-              )}
-            </div>
-          </div>
+              <div className="pt-2 flex justify-end gap-2">
+                <AdminButton variant="secondary" onClick={() => setQuickAddOpen(false)}>
+                  Cancel
+                </AdminButton>
+                <AdminButton variant="primary" type="submit">
+                  Save Client File
+                </AdminButton>
+              </div>
+            </form>
+          )}
         </div>
-      )}
+      </AdminModal>
     </div>
+  );
+}
+
+export default function TeamLayout() {
+  return (
+    <AdminThemeProvider>
+      <TeamLayoutContent />
+    </AdminThemeProvider>
   );
 }

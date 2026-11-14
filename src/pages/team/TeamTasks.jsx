@@ -11,27 +11,52 @@ import {
   Pin,
   Shield,
   Layers,
+  Calendar,
 } from "lucide-react";
 import { useTeamData } from "./teamStore";
+import {
+  AdminPageHeader,
+  AdminCard,
+  AdminCardHeader,
+  AdminCardContent,
+  AdminCardSubStrip,
+  AdminButton,
+  AdminBadge,
+  AdminInput,
+  AdminSelect,
+  AdminTextarea,
+  AdminModal,
+  AdminEmptyState,
+} from "@/components/admin";
 
 export default function TeamTasks() {
-  const { tasks, teamMembers, currentUser, store } = useTeamData();
+  const { tasks, clients, teamMembers, currentUser, store } = useTeamData();
 
-  // Admin view toggle (Admin can see all or their own; non-admin strictly sees their own)
+  // Admin view toggle (Admin can see all tasks or their own)
   const [adminViewAll, setAdminViewAll] = useState(false);
-  const [filter, setFilter] = useState("pending"); // 'pending', 'standalone', 'files', 'urgent', 'done'
+  const [filter, setFilter] = useState("pending"); // 'pending' | 'standalone' | 'files' | 'urgent' | 'done'
   const [newChecklistText, setNewChecklistText] = useState({});
+  const [isAddOpen, setIsAddOpen] = useState(false);
+
+  // New task form state
+  const [taskForm, setTaskForm] = useState({
+    title: "",
+    description: "",
+    clientId: "",
+    assignedToId: currentUser?.id || "tm_1",
+    priority: "high",
+    dueDate: new Date(Date.now() + 86400000 * 3).toISOString().split("T")[0],
+  });
 
   // Base tasks for current user
   const userVisibleTasks = useMemo(() => {
     if (currentUser?.isAdmin && adminViewAll) {
       return tasks;
     }
-    // Strictly tasks assigned to current user
     return tasks.filter((t) => t.assignedToId === currentUser?.id);
   }, [tasks, currentUser, adminViewAll]);
 
-  // Filter tasks
+  // Filtered tasks
   const filteredTasks = useMemo(() => {
     return userVisibleTasks.filter((t) => {
       const isClientLinked = Boolean(t.clientId || t.fileId);
@@ -39,7 +64,6 @@ export default function TeamTasks() {
       if (filter === "files") return isClientLinked && t.status !== "done";
       if (filter === "urgent") return t.priority === "urgent" && t.status !== "done";
       if (filter === "done") return t.status === "done";
-      // 'pending' shows all pending tasks
       return t.status !== "done";
     });
   }, [userVisibleTasks, filter]);
@@ -51,23 +75,11 @@ export default function TeamTasks() {
   const getPriorityBadge = (priority) => {
     switch (priority) {
       case "urgent":
-        return (
-          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-500/20 text-red-400 border border-red-500/30 flex items-center gap-1">
-            <AlertCircle className="w-3 h-3" /> Urgent
-          </span>
-        );
+        return <AdminBadge status="new">Urgent</AdminBadge>;
       case "high":
-        return (
-          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/30">
-            High
-          </span>
-        );
+        return <AdminBadge status="pending">High</AdminBadge>;
       default:
-        return (
-          <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">
-            Normal
-          </span>
-        );
+        return <AdminBadge status="read">Normal</AdminBadge>;
     }
   };
 
@@ -81,15 +93,31 @@ export default function TeamTasks() {
     const diffDays = Math.ceil((due - today) / (1000 * 60 * 60 * 24));
 
     if (diffDays < 0) {
-      return <span className="text-red-400 font-bold">⚠️ Overdue by {Math.abs(diffDays)}d</span>;
+      return (
+        <span className="text-[#D93025] font-semibold text-xs flex items-center gap-1">
+          <AlertCircle className="w-3 h-3" /> Overdue ({Math.abs(diffDays)}d)
+        </span>
+      );
     }
     if (diffDays === 0) {
-      return <span className="text-amber-400 font-bold">⏰ Due Today</span>;
+      return (
+        <span className="text-[#B06000] font-semibold text-xs flex items-center gap-1">
+          <Clock className="w-3 h-3" /> Due Today
+        </span>
+      );
     }
     if (diffDays === 1) {
-      return <span className="text-amber-300">Due Tomorrow</span>;
+      return (
+        <span className="text-[#B06000] text-xs flex items-center gap-1">
+          <Clock className="w-3 h-3" /> Tomorrow
+        </span>
+      );
     }
-    return <span className="text-slate-400">Due in {diffDays} days</span>;
+    return (
+      <span className="text-[#5F6368] dark:text-[#9AA0A6] text-xs flex items-center gap-1">
+        <Calendar className="w-3 h-3" /> {dueDate}
+      </span>
+    );
   };
 
   const handleAddChecklist = (taskId, e) => {
@@ -110,60 +138,97 @@ export default function TeamTasks() {
     setNewChecklistText({ ...newChecklistText, [taskId]: "" });
   };
 
+  const handleCreateTask = (e) => {
+    e.preventDefault();
+    if (!taskForm.title.trim()) return;
+
+    const linkedClient = taskForm.clientId
+      ? clients.find((c) => c.id === taskForm.clientId)
+      : null;
+
+    store.addTask({
+      title: taskForm.title.trim(),
+      description: taskForm.description.trim(),
+      clientId: linkedClient ? linkedClient.id : null,
+      clientName: linkedClient ? linkedClient.fullName : null,
+      assignedToId: taskForm.assignedToId || currentUser.id,
+      priority: taskForm.priority,
+      dueDate: taskForm.dueDate,
+      status: "todo",
+      checklist: [],
+    });
+
+    setTaskForm({
+      title: "",
+      description: "",
+      clientId: "",
+      assignedToId: currentUser.id,
+      priority: "high",
+      dueDate: new Date(Date.now() + 86400000 * 3).toISOString().split("T")[0],
+    });
+    setIsAddOpen(false);
+  };
+
   const pendingCount = userVisibleTasks.filter((t) => t.status !== "done").length;
-  const urgentCount = userVisibleTasks.filter((t) => t.priority === "urgent" && t.status !== "done").length;
+  const urgentCount = userVisibleTasks.filter(
+    (t) => t.priority === "urgent" && t.status !== "done"
+  ).length;
 
   return (
-    <div className="space-y-4">
-      {/* Title & Header */}
-      <div className="flex items-start justify-between">
-        <div>
-          <h1 className="text-xl font-bold tracking-tight text-white flex items-center gap-2">
-            <span>{adminViewAll ? "All Team Tasks" : "My Tasks"}</span>
-            <span className="text-sm font-semibold text-slate-400">({pendingCount})</span>
-          </h1>
-          <p className="text-xs text-slate-400">
-            {adminViewAll
-              ? "Director Overview: Showing tasks across all members"
-              : `Logged in as ${currentUser?.name} • Personal assignments`}
-          </p>
-        </div>
+    <div className="space-y-4 font-gsc" dir="ltr">
+      {/* Page Header (Admin Style) */}
+      <AdminPageHeader
+        title={adminViewAll ? `All Team Tasks (${pendingCount})` : `My Tasks (${pendingCount})`}
+        breadcrumbs={[
+          { label: "Team Workspace", path: "/team" },
+          { label: adminViewAll ? "All Operations Tasks" : `${currentUser?.name} Assignments` },
+        ]}
+        actions={
+          <div className="flex items-center gap-2">
+            {currentUser?.isAdmin && (
+              <AdminButton
+                variant={adminViewAll ? "primary" : "outline"}
+                size="sm"
+                icon={Shield}
+                onClick={() => setAdminViewAll(!adminViewAll)}
+              >
+                {adminViewAll ? "Showing All" : "Admin View"}
+              </AdminButton>
+            )}
 
-        {/* Admin Overview Switcher (Only visible to Admin) */}
-        {currentUser?.isAdmin && (
-          <button
-            onClick={() => setAdminViewAll(!adminViewAll)}
-            className={`px-2.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 border transition-all cursor-pointer ${
-              adminViewAll
-                ? "bg-[#F15F22] text-white border-[#F15F22] shadow-md shadow-[#F15F22]/20"
-                : "bg-slate-800 text-slate-300 border-white/10 hover:text-white"
-            }`}
-          >
-            <Shield className="w-3.5 h-3.5" />
-            <span>{adminViewAll ? "Showing All" : "Admin View"}</span>
-          </button>
-        )}
-      </div>
+            <AdminButton
+              variant="primary"
+              size="sm"
+              icon={Plus}
+              onClick={() => setIsAddOpen(true)}
+            >
+              Add Task
+            </AdminButton>
+          </div>
+        }
+      />
 
-      {/* Filter Tabs */}
-      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 text-xs">
+      {/* Filter Tabs (Google Style Filter Chips) */}
+      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 text-xs">
         <button
+          type="button"
           onClick={() => setFilter("pending")}
-          className={`px-3 py-1.5 rounded-full font-semibold whitespace-nowrap transition-all cursor-pointer ${
+          className={`px-3 py-1 rounded-full whitespace-nowrap transition-colors cursor-pointer font-medium text-xs ${
             filter === "pending"
-              ? "bg-[#F15F22] text-white shadow-md shadow-[#F15F22]/20"
-              : "bg-slate-800/80 text-slate-400 hover:text-white border border-white/5"
+              ? "bg-[#D3E3FD] text-[#041E49] dark:bg-[#004A77] dark:text-[#C2E7FF] font-semibold"
+              : "bg-white dark:bg-[#282A2C] border border-[#DADCE0] dark:border-[#3C4043] text-[#5F6368] dark:text-[#9AA0A6] hover:bg-[#F8FAFD] dark:hover:bg-[#303134]"
           }`}
         >
           All Pending ({pendingCount})
         </button>
 
         <button
+          type="button"
           onClick={() => setFilter("standalone")}
-          className={`px-3 py-1.5 rounded-full font-semibold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1 ${
+          className={`px-3 py-1 rounded-full whitespace-nowrap transition-colors cursor-pointer font-medium text-xs flex items-center gap-1 ${
             filter === "standalone"
-              ? "bg-[#F15F22] text-white shadow-md shadow-[#F15F22]/20"
-              : "bg-slate-800/80 text-slate-400 hover:text-white border border-white/5"
+              ? "bg-[#D3E3FD] text-[#041E49] dark:bg-[#004A77] dark:text-[#C2E7FF] font-semibold"
+              : "bg-white dark:bg-[#282A2C] border border-[#DADCE0] dark:border-[#3C4043] text-[#5F6368] dark:text-[#9AA0A6] hover:bg-[#F8FAFD] dark:hover:bg-[#303134]"
           }`}
         >
           <Pin className="w-3 h-3" />
@@ -171,11 +236,12 @@ export default function TeamTasks() {
         </button>
 
         <button
+          type="button"
           onClick={() => setFilter("files")}
-          className={`px-3 py-1.5 rounded-full font-semibold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1 ${
+          className={`px-3 py-1 rounded-full whitespace-nowrap transition-colors cursor-pointer font-medium text-xs flex items-center gap-1 ${
             filter === "files"
-              ? "bg-[#F15F22] text-white shadow-md shadow-[#F15F22]/20"
-              : "bg-slate-800/80 text-slate-400 hover:text-white border border-white/5"
+              ? "bg-[#D3E3FD] text-[#041E49] dark:bg-[#004A77] dark:text-[#C2E7FF] font-semibold"
+              : "bg-white dark:bg-[#282A2C] border border-[#DADCE0] dark:border-[#3C4043] text-[#5F6368] dark:text-[#9AA0A6] hover:bg-[#F8FAFD] dark:hover:bg-[#303134]"
           }`}
         >
           <FolderOpen className="w-3 h-3" />
@@ -184,198 +250,291 @@ export default function TeamTasks() {
 
         {urgentCount > 0 && (
           <button
+            type="button"
             onClick={() => setFilter("urgent")}
-            className={`px-3 py-1.5 rounded-full font-semibold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1 ${
+            className={`px-3 py-1 rounded-full whitespace-nowrap transition-colors cursor-pointer font-medium text-xs flex items-center gap-1 ${
               filter === "urgent"
-                ? "bg-red-500 text-white shadow-md shadow-red-500/20"
-                : "bg-slate-800/80 text-red-400 hover:text-red-300 border border-red-500/20"
+                ? "bg-[#FCE8E6] text-[#C5221F] dark:bg-[#3C1E1E] dark:text-[#F28B82] font-semibold"
+                : "bg-white dark:bg-[#282A2C] border border-[#FAD2CF] text-[#D93025] hover:bg-[#FCE8E6]"
             }`}
           >
-            <span>🔥 Urgent ({urgentCount})</span>
+            <span>Urgent ({urgentCount})</span>
           </button>
         )}
 
         <button
+          type="button"
           onClick={() => setFilter("done")}
-          className={`px-3 py-1.5 rounded-full font-semibold whitespace-nowrap transition-all cursor-pointer ${
+          className={`px-3 py-1 rounded-full whitespace-nowrap transition-colors cursor-pointer font-medium text-xs ${
             filter === "done"
-              ? "bg-emerald-600 text-white shadow-md"
-              : "bg-slate-800/80 text-slate-400 hover:text-white border border-white/5"
+              ? "bg-[#E6F4EA] text-[#137333] dark:bg-[#0F5132]/30 dark:text-[#81C995] font-semibold"
+              : "bg-white dark:bg-[#282A2C] border border-[#DADCE0] dark:border-[#3C4043] text-[#5F6368] dark:text-[#9AA0A6] hover:bg-[#F8FAFD] dark:hover:bg-[#303134]"
           }`}
         >
           Completed
         </button>
       </div>
 
-      {/* Tasks List */}
+      {/* Task List */}
       <div className="space-y-3">
         {filteredTasks.length === 0 ? (
-          <div className="text-center py-12 px-4 rounded-3xl bg-slate-900/50 border border-white/5">
-            <CheckCircle2 className="w-10 h-10 text-emerald-500 mx-auto mb-2" />
-            <p className="text-sm font-medium text-slate-300">No tasks in this list</p>
-            <p className="text-xs text-slate-500 mt-1">Tap the (+) button above to create one</p>
-          </div>
+          <AdminCard>
+            <AdminEmptyState
+              icon={CheckSquare}
+              title="No Tasks Found"
+              description="No tasks currently match this filter."
+              action={
+                <AdminButton
+                  variant="primary"
+                  size="sm"
+                  icon={Plus}
+                  onClick={() => setIsAddOpen(true)}
+                >
+                  Create Task
+                </AdminButton>
+              }
+            />
+          </AdminCard>
         ) : (
           filteredTasks.map((task) => {
             const assignee = getAssignee(task.assignedToId);
-            const isAssignedToMe = task.assignedToId === currentUser?.id;
-            const completedCount = task.checklist?.filter((c) => c.completed).length || 0;
-            const totalCount = task.checklist?.length || 0;
+            const totalCount = task.checklist ? task.checklist.length : 0;
+            const completedCount = task.checklist
+              ? task.checklist.filter((i) => i.completed).length
+              : 0;
 
             return (
-              <div
+              <AdminCard
                 key={task.id}
-                className={`p-4 rounded-2xl border transition-all ${
-                  task.status === "done"
-                    ? "bg-slate-900/40 border-white/5 opacity-60"
-                    : "bg-gradient-to-br from-slate-900/90 to-[#0e1724]/90 border-white/10 shadow-lg shadow-black/20"
+                className={`border border-[#DADCE0] dark:border-[#3C4043] transition-all ${
+                  task.status === "done" ? "opacity-75" : ""
                 }`}
               >
-                {/* Header: Checkbox + Title + Priority */}
-                <div className="flex items-start gap-3">
-                  <button
-                    onClick={() => store.toggleTaskStatus(task.id)}
-                    className="mt-0.5 text-slate-400 hover:text-[#F15F22] active:scale-90 transition-transform cursor-pointer"
-                  >
-                    {task.status === "done" ? (
-                      <CheckSquare className="w-5 h-5 text-emerald-400" />
-                    ) : (
-                      <Square className="w-5 h-5" />
-                    )}
-                  </button>
+                {/* Header: Checkbox, Title, Priority, Delete */}
+                <AdminCardHeader
+                  className="bg-white dark:bg-[#282A2C]"
+                  action={
+                    <div className="flex items-center gap-2 shrink-0">
+                      {getPriorityBadge(task.priority)}
+                      <AdminButton
+                        variant="ghost"
+                        size="icon-xs"
+                        onClick={() => {
+                          if (confirm(`Delete task "${task.title}"?`)) {
+                            store.deleteTask(task.id);
+                          }
+                        }}
+                        title="Delete Task"
+                      >
+                        <Trash2 className="w-3.5 h-3.5 text-[#5F6368] hover:text-[#D93025]" />
+                      </AdminButton>
+                    </div>
+                  }
+                >
+                  <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                    <button
+                      type="button"
+                      onClick={() => store.toggleTaskStatus(task.id)}
+                      className="mt-0.5 text-[#5F6368] hover:text-[#1A73E8] cursor-pointer shrink-0"
+                    >
+                      {task.status === "done" ? (
+                        <CheckSquare className="w-4 h-4 text-[#1E8E3E]" />
+                      ) : (
+                        <Square className="w-4 h-4" />
+                      )}
+                    </button>
 
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="min-w-0 flex-1">
                       <h3
-                        className={`text-sm font-bold text-white leading-snug ${
-                          task.status === "done" ? "line-through text-slate-400" : ""
+                        className={`text-sm font-semibold tracking-tight text-[#202124] dark:text-[#E8EAED] leading-snug ${
+                          task.status === "done" ? "line-through text-[#5F6368] dark:text-[#9AA0A6]" : ""
                         }`}
                       >
                         {task.title}
                       </h3>
-                      {getPriorityBadge(task.priority)}
+                      {task.description && (
+                        <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-0.5 leading-relaxed">
+                          {task.description}
+                        </p>
+                      )}
                     </div>
+                  </div>
+                </AdminCardHeader>
 
-                    {task.description && (
-                      <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-                        {task.description}
-                      </p>
+                {/* Content: Scope Tag + Checklist */}
+                <AdminCardContent className="space-y-3 py-3 bg-white dark:bg-[#282A2C]">
+                  {/* Scope Tag: Client File vs General Office Task */}
+                  <div>
+                    {task.clientId || task.fileId ? (
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#E8F0FE] dark:bg-[#004A77] text-[#1967D2] dark:text-[#C2E7FF] text-[11px] font-medium">
+                        <FolderOpen className="w-3.5 h-3.5" />
+                        <span>Case: {task.clientName || "Client File"}</span>
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#FEF7E0] dark:bg-[#3C2E00] text-[#B06000] dark:text-[#FEEFC3] text-[11px] font-medium">
+                        <Pin className="w-3.5 h-3.5" />
+                        <span>General Office Task (No file linked)</span>
+                      </span>
                     )}
                   </div>
-                </div>
 
-                {/* Scope Tag: Client File vs Standalone General Task */}
-                <div className="mt-2.5">
-                  {(task.clientId || task.fileId) ? (
-                    <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-500/10 border border-blue-500/20 text-[11px] text-blue-300 font-medium">
-                      <FolderOpen className="w-3.5 h-3.5 text-blue-400" />
-                      <span>Case: {task.clientName || "Client File"}</span>
-                    </div>
-                  ) : (
-                    <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-500/20 text-[11px] text-amber-300 font-medium">
-                      <Pin className="w-3.5 h-3.5 text-amber-400" />
-                      <span>General Office Task (No file linked)</span>
-                    </div>
-                  )}
-                </div>
-
-                {/* Checklist (Subtasks) */}
-                {task.checklist && task.checklist.length > 0 && (
-                  <div className="mt-3 pt-3 border-t border-white/5 space-y-1.5">
-                    <div className="flex items-center justify-between text-[11px] text-slate-400 mb-1">
-                      <span>Checklist</span>
-                      <span>
-                        {completedCount} / {totalCount} completed
-                      </span>
-                    </div>
-
-                    {task.checklist.map((item) => (
-                      <div
-                        key={item.id}
-                        onClick={() => store.toggleChecklistItem(task.id, item.id)}
-                        className="flex items-center gap-2 text-xs py-1 px-1.5 rounded-lg hover:bg-white/5 cursor-pointer"
-                      >
-                        {item.completed ? (
-                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                        ) : (
-                          <Square className="w-3.5 h-3.5 text-slate-500 shrink-0" />
-                        )}
-                        <span
-                          className={`text-slate-300 truncate ${
-                            item.completed ? "line-through text-slate-500" : ""
-                          }`}
-                        >
-                          {item.text}
+                  {/* Checklist Subtasks */}
+                  {task.checklist && task.checklist.length > 0 && (
+                    <div className="space-y-1 pt-1 border-t border-[#F0F4F9] dark:border-[#3C4043]">
+                      <div className="flex items-center justify-between text-[11px] text-[#5F6368] dark:text-[#9AA0A6] mb-1">
+                        <span>Checklist</span>
+                        <span>
+                          {completedCount} of {totalCount} completed
                         </span>
                       </div>
-                    ))}
-                  </div>
-                )}
 
-                {/* Add checklist item form */}
-                <form
-                  onSubmit={(e) => handleAddChecklist(task.id, e)}
-                  className="mt-2 flex gap-1.5"
-                >
-                  <input
-                    type="text"
-                    placeholder="+ Add checklist step..."
-                    value={newChecklistText[task.id] || ""}
-                    onChange={(e) =>
-                      setNewChecklistText({
-                        ...newChecklistText,
-                        [task.id]: e.target.value,
-                      })
-                    }
-                    className="flex-1 px-2.5 py-1 rounded-lg bg-slate-950/60 border border-white/10 text-white placeholder-slate-500 text-[11px] focus:outline-none focus:border-[#F15F22]"
-                  />
-                  {newChecklistText[task.id] && (
-                    <button
-                      type="submit"
-                      className="px-2.5 py-1 rounded-lg bg-[#F15F22] text-white text-[11px] font-semibold"
-                    >
-                      Add
-                    </button>
-                  )}
-                </form>
-
-                {/* Footer: Due date + Assignee */}
-                <div className="mt-3 pt-2.5 border-t border-white/5 flex items-center justify-between text-[11px]">
-                  <div className="flex items-center gap-2">
-                    <Clock className="w-3.5 h-3.5 text-slate-500" />
-                    {getDueDateDisplay(task.dueDate)}
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <div className="flex items-center gap-1.5">
-                      <div
-                        className={`w-5 h-5 rounded-full ${assignee.color} flex items-center justify-center text-[9px] font-bold text-white`}
-                      >
-                        {assignee.avatar}
-                      </div>
-                      <span className="text-slate-300">
-                        {isAssignedToMe ? "You" : assignee.name.split(" ")[0]}
-                      </span>
+                      {task.checklist.map((item) => (
+                        <div
+                          key={item.id}
+                          onClick={() => store.toggleChecklistItem(task.id, item.id)}
+                          className="flex items-center gap-2 text-xs py-1 px-1.5 rounded-lg hover:bg-[#F8FAFD] dark:hover:bg-[#303134] cursor-pointer transition-colors"
+                        >
+                          {item.completed ? (
+                            <CheckCircle2 className="w-3.5 h-3.5 text-[#1E8E3E] shrink-0" />
+                          ) : (
+                            <Square className="w-3.5 h-3.5 text-[#5F6368] shrink-0" />
+                          )}
+                          <span
+                            className={`text-xs ${
+                              item.completed
+                                ? "line-through text-[#5F6368] dark:text-[#9AA0A6]"
+                                : "text-[#202124] dark:text-[#E8EAED]"
+                            }`}
+                          >
+                            {item.text}
+                          </span>
+                        </div>
+                      ))}
                     </div>
+                  )}
 
-                    <button
-                      onClick={() => {
-                        if (confirm("Delete this task?")) {
-                          store.deleteTask(task.id);
-                        }
-                      }}
-                      className="text-slate-500 hover:text-red-400 p-1 rounded transition-colors"
-                      title="Delete Task"
+                  {/* Quick add checklist item */}
+                  <form
+                    onSubmit={(e) => handleAddChecklist(task.id, e)}
+                    className="flex items-center gap-1.5 pt-1"
+                  >
+                    <input
+                      type="text"
+                      placeholder="Add subtask step..."
+                      value={newChecklistText[task.id] || ""}
+                      onChange={(e) =>
+                        setNewChecklistText({
+                          ...newChecklistText,
+                          [task.id]: e.target.value,
+                        })
+                      }
+                      className="flex-1 px-2.5 py-1 text-xs border border-[#DADCE0] dark:border-[#3C4043] rounded-md bg-white dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] placeholder:text-[#5F6368] focus:outline-none focus:border-[#1A73E8]"
+                    />
+                    <AdminButton variant="secondary" size="xs" type="submit">
+                      Add
+                    </AdminButton>
+                  </form>
+                </AdminCardContent>
+
+                {/* SubStrip: Assignee & Due Date */}
+                <AdminCardSubStrip className="bg-[#F8FAFD] dark:bg-[#202124]">
+                  <div className="flex items-center gap-2 text-xs">
+                    <div
+                      className={`w-5 h-5 rounded-full ${assignee.color || "bg-blue-600"} text-white text-[9px] font-bold flex items-center justify-center`}
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
+                      {assignee.avatar}
+                    </div>
+                    <span className="text-[#5F6368] dark:text-[#9AA0A6]">
+                      {assignee.name} {assignee.id === currentUser?.id ? "(You)" : ""}
+                    </span>
                   </div>
-                </div>
-              </div>
+
+                  <div>{getDueDateDisplay(task.dueDate)}</div>
+                </AdminCardSubStrip>
+              </AdminCard>
             );
           })
         )}
       </div>
+
+      {/* Add Task Modal (AdminModal) */}
+      <AdminModal
+        open={isAddOpen}
+        onClose={() => setIsAddOpen(false)}
+        title="Create New Task"
+        description="Assign a duty or client case action item"
+      >
+        <form onSubmit={handleCreateTask} className="space-y-3">
+          <AdminInput
+            label="Task Title"
+            required
+            placeholder="e.g. Prepare written appeal for Extranjería"
+            value={taskForm.title}
+            onChange={(e) => setTaskForm({ ...taskForm, title: e.target.value })}
+          />
+
+          <AdminSelect
+            label="Link to Client File (Optional)"
+            value={taskForm.clientId}
+            onChange={(e) => setTaskForm({ ...taskForm, clientId: e.target.value })}
+          >
+            <option value="">📌 General Office Task (No file linked)</option>
+            {clients.map((c) => (
+              <option key={c.id} value={c.id}>
+                📁 {c.fullName} ({c.program})
+              </option>
+            ))}
+          </AdminSelect>
+
+          <div className="grid grid-cols-2 gap-3">
+            <AdminSelect
+              label="Assign To"
+              value={taskForm.assignedToId || currentUser.id}
+              onChange={(e) => setTaskForm({ ...taskForm, assignedToId: e.target.value })}
+            >
+              {teamMembers.map((m) => (
+                <option key={m.id} value={m.id}>
+                  {m.name} {m.id === currentUser.id ? "(You)" : ""}
+                </option>
+              ))}
+            </AdminSelect>
+
+            <AdminSelect
+              label="Priority"
+              value={taskForm.priority}
+              onChange={(e) => setTaskForm({ ...taskForm, priority: e.target.value })}
+            >
+              <option value="urgent">🔴 Urgent</option>
+              <option value="high">🟡 High</option>
+              <option value="normal">🔵 Normal</option>
+            </AdminSelect>
+          </div>
+
+          <AdminInput
+            label="Due Date"
+            type="date"
+            value={taskForm.dueDate}
+            onChange={(e) => setTaskForm({ ...taskForm, dueDate: e.target.value })}
+          />
+
+          <AdminTextarea
+            label="Description / Instructions"
+            rows={2}
+            placeholder="Details, requirements, or links..."
+            value={taskForm.description}
+            onChange={(e) => setTaskForm({ ...taskForm, description: e.target.value })}
+          />
+
+          <div className="pt-2 flex justify-end gap-2">
+            <AdminButton variant="secondary" onClick={() => setIsAddOpen(false)}>
+              Cancel
+            </AdminButton>
+            <AdminButton variant="primary" type="submit">
+              Save Task
+            </AdminButton>
+          </div>
+        </form>
+      </AdminModal>
     </div>
   );
 }
