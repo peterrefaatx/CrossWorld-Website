@@ -14,6 +14,7 @@ function Hero({
   secondaryCtaLink = "#",
   onSecondaryCtaClick,
   isRTL = false,
+  onVideoReady,
 }) {
   return (
     <div
@@ -27,7 +28,7 @@ function Hero({
       />
 
       {/* Unified Full-Height Video Media Canvas */}
-      <HeroLogoMediaPlayer isRTL={isRTL} />
+      <HeroLogoMediaPlayer isRTL={isRTL} onVideoReady={onVideoReady} />
 
       {/* Hero Content Positioned: Left for English (LTR), Right for Arabic (RTL) */}
       <div className="relative z-20 w-full max-w-2xl lg:max-w-4xl xl:max-w-5xl ltr:ml-0 ltr:mr-auto rtl:ml-auto rtl:mr-0 flex flex-col items-start">

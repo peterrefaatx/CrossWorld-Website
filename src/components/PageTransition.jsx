@@ -112,6 +112,9 @@ function PageTransitionController() {
   const runTransition = useCallback(async (targetPath, targetHash) => {
     if (isTransitioning.current) return;
     isTransitioning.current = true;
+    if (typeof window !== "undefined") {
+      window.__cw_page_transition = true;
+    }
 
     try {
       setIsVisible(true);
@@ -157,6 +160,19 @@ function PageTransitionController() {
         await document.fonts.ready;
       }
 
+      // Wait for hero video if navigating to a page with hero media
+      const heroVideo = document.querySelector('video[data-hero-video="true"]');
+      if (heroVideo && heroVideo.readyState < 2) {
+        await Promise.race([
+          new Promise((resolve) => {
+            heroVideo.addEventListener("loadeddata", resolve, { once: true });
+            heroVideo.addEventListener("canplay", resolve, { once: true });
+          }),
+          wait(900),
+        ]);
+        heroVideo.play().catch(() => {});
+      }
+
       // 6. Slide curtain UP
       document.body.style.overflow = "";
       setCurtainOpen(false);
@@ -164,6 +180,9 @@ function PageTransitionController() {
     } catch {
       setCurtainOpen(false);
     } finally {
+      if (typeof window !== "undefined") {
+        window.__cw_page_transition = false;
+      }
       document.body.style.overflow = "";
       setIsVisible(false);
       isTransitioning.current = false;

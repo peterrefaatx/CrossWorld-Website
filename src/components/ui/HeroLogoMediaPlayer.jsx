@@ -16,52 +16,31 @@ const VIDEOS = [
 const getIsMobile = () =>
   typeof window !== "undefined" && window.innerWidth <= 768;
 
-export function HeroLogoMediaPlayer({ isRTL = false }) {
+export function HeroLogoMediaPlayer({ isRTL = false, onVideoReady }) {
   const [isMobile, setIsMobile] = useState(getIsMobile);
   const [activeSlot, setActiveSlot] = useState(0);
-  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
-  const [video0Ready, setVideo0Ready] = useState(false);
   const [loadSlot1, setLoadSlot1] = useState(false);
   const containerRef = useRef(null);
   const videoRef0 = useRef(null);
   const videoRef1 = useRef(null);
   const isTransitioningRef = useRef(false);
+  const hasNotifiedReadyRef = useRef(false);
 
-  const video0Src =
-    shouldLoadVideo && !(typeof window !== "undefined" && navigator.connection?.saveData)
-      ? isMobile
-        ? VIDEOS[0].mobile
-        : VIDEOS[0].desktop
-      : undefined;
+  const video0Src = isMobile ? VIDEOS[0].mobile : VIDEOS[0].desktop;
 
-  // Defer hero MP4 download until after initial paint & load so the 14.5 KB WebP poster achieves fast LCP
-  useEffect(() => {
-    if (typeof window === "undefined" || navigator.connection?.saveData) return;
-
-    let cancelled = false;
-    const activateVideo = () => {
-      if (!cancelled) setShouldLoadVideo(true);
-    };
-
-    const scheduleVideo = () => {
-      if ("requestIdleCallback" in window) {
-        window.requestIdleCallback(() => setTimeout(activateVideo, 600), { timeout: 2200 });
-      } else {
-        setTimeout(activateVideo, 1000);
+  const notifyVideoReady = useCallback(() => {
+    if (hasNotifiedReadyRef.current) return;
+    hasNotifiedReadyRef.current = true;
+    if (videoRef0.current) {
+      const playPromise = videoRef0.current.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {});
       }
-    };
-
-    if (document.readyState === "complete") {
-      scheduleVideo();
-    } else {
-      window.addEventListener("load", scheduleVideo, { once: true });
     }
-
-    return () => {
-      cancelled = true;
-      window.removeEventListener("load", scheduleVideo);
-    };
-  }, []);
+    if (onVideoReady) {
+      onVideoReady();
+    }
+  }, [onVideoReady]);
 
   // Track window resize for mobile vs desktop video source
   useEffect(() => {
@@ -75,13 +54,18 @@ export function HeroLogoMediaPlayer({ isRTL = false }) {
 
   // When mounted or source changes, ensure video 0 starts playing immediately
   useEffect(() => {
-    if (video0Src && videoRef0.current) {
+    if (videoRef0.current) {
+      videoRef0.current.muted = true;
+      videoRef0.current.defaultMuted = true;
       const playPromise = videoRef0.current.play();
       if (playPromise !== undefined) {
         playPromise.catch(() => {});
       }
+      if (videoRef0.current.readyState >= 2) {
+        notifyVideoReady();
+      }
     }
-  }, [video0Src]);
+  }, [video0Src, notifyVideoReady]);
 
   // Pause video when scrolled out of view to save battery & GPU on mobile
   useEffect(() => {
@@ -195,50 +179,37 @@ export function HeroLogoMediaPlayer({ isRTL = false }) {
   };
 
   const video1Src = loadSlot1 ? (isMobile ? VIDEOS[1].mobile : VIDEOS[1].desktop) : undefined;
-  const posterMobile = "/Herosecvideos/hero-poster-mobile.webp";
-  const posterDesktop = "/Herosecvideos/hero-poster.webp";
 
   return (
     <div
       ref={containerRef}
-      className="absolute inset-0 w-full h-full select-none pointer-events-none overflow-hidden z-0 bg-[#032C48]"
+      className="absolute inset-0 w-full h-full select-none pointer-events-none overflow-hidden z-0 bg-[#01111d]"
       aria-hidden="true"
     >
-      {/* Instant High-Performance Visual Poster: exact 0.0s frame (0 CLS, Instant Paint) */}
-      <picture className="absolute inset-0 w-full h-full z-0">
-        <source media="(max-width: 768px)" srcSet={posterMobile} type="image/webp" />
-        <img
-          src={posterDesktop}
-          alt=""
-          width="1280"
-          height="720"
-          fetchPriority="high"
-          className="absolute inset-0 w-full h-full object-cover z-0"
-        />
-      </picture>
-
-      {/* Slot 0: Deferred Fast-Start Video Canvas */}
+      {/* Slot 0: Immediate-Start Video Canvas */}
       <video
         ref={videoRef0}
+        data-hero-video="true"
         src={video0Src}
-        autoPlay={Boolean(video0Src)}
+        autoPlay
         muted
         playsInline
         webkit-playsinline="true"
         x5-playsinline="true"
         disablePictureInPicture
         disableRemotePlayback
-        preload={video0Src ? "auto" : "none"}
-        onLoadedData={() => setVideo0Ready(true)}
+        preload="auto"
+        onLoadedData={notifyVideoReady}
+        onCanPlay={notifyVideoReady}
         onTimeUpdate={() => handleTimeUpdate(0)}
         onEnded={() => handleEnded(0)}
         onError={() => {}}
         className={`block absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out ${
-          activeSlot === 0 && video0Ready ? "opacity-100 z-10" : "opacity-0 z-0"
+          activeSlot === 0 ? "opacity-100 z-10" : "opacity-0 z-0"
         }`}
       />
 
-      {/* Slot 1: Secondary Fast-Start Video Canvas */}
+      {/* Slot 1: Secondary Seamless Video Canvas */}
       <video
         ref={videoRef1}
         src={video1Src}

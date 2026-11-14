@@ -609,9 +609,11 @@ function renderHtmlFile({
 
   let html = template;
 
-  // Strip homepage hero poster preloads on non-home subpages to avoid unused-preload warnings
+  // Strip homepage hero video/poster preloads on non-home subpages to avoid unused-preload warnings
   if (!isHome) {
     html = html
+      .replace(/<!--\s*Preload Critical Hero Video[\s\S]*?-->\s*/gi, '')
+      .replace(/<link\s+rel="preload"[^>]*\/Herosecvideos\/hero_1[^>]*>\s*/gi, '')
       .replace(/<!--\s*Preload Critical LCP Hero Poster[\s\S]*?-->\s*/gi, '')
       .replace(/<link\s+rel="preload"[^>]*\/Herosecvideos\/hero-poster[^>]*>\s*/gi, '');
   }

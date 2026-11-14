@@ -1,4 +1,4 @@
-import { useMemo, useEffect } from "react";
+import { useMemo, useEffect, useState, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { useParams, useLocation } from "react-router-dom";
 import { Hero } from "@/components/ui/hero-with-group-of-images-text-and-two-buttons";
@@ -72,8 +72,68 @@ export default function Home() {
     }
   }, [location.hash]);
 
+  // Disable this opener during internal in-app page transitions or once initial site entry has already completed
+  const shouldSkipLoader =
+    typeof window !== "undefined" &&
+    (Boolean(window.__cw_page_transition) || Boolean(window.__cw_has_initial_loaded));
+
+  const [isVideoLoaded, setIsVideoLoaded] = useState(shouldSkipLoader);
+  const [shouldRenderLoader, setShouldRenderLoader] = useState(!shouldSkipLoader);
+
+  const handleHeroVideoReady = useCallback(() => {
+    setIsVideoLoaded(true);
+    if (typeof window !== "undefined") {
+      window.__cw_has_initial_loaded = true;
+    }
+  }, []);
+
+  // Safety fallback: reveal page after 1.8s even on slow connections or disabled video
+  useEffect(() => {
+    if (shouldSkipLoader) {
+      if (typeof window !== "undefined") {
+        window.__cw_has_initial_loaded = true;
+      }
+      return;
+    }
+    const timer = setTimeout(() => {
+      setIsVideoLoaded(true);
+      if (typeof window !== "undefined") {
+        window.__cw_has_initial_loaded = true;
+      }
+    }, 1800);
+    return () => clearTimeout(timer);
+  }, [shouldSkipLoader]);
+
+  // Remove loader overlay from DOM once fade-out completes
+  useEffect(() => {
+    if (isVideoLoaded && shouldRenderLoader) {
+      const timer = setTimeout(() => {
+        setShouldRenderLoader(false);
+      }, 700);
+      return () => clearTimeout(timer);
+    }
+  }, [isVideoLoaded, shouldRenderLoader]);
+
   return (
     <div className="bg-[#F8FAFB] min-h-screen text-[#032C48] font-opensans overflow-x-hidden w-full">
+      {/* Full-screen cinematic page opener until hero video is ready */}
+      {shouldRenderLoader && (
+        <div
+          className={`fixed inset-0 z-[99999] flex flex-col items-center justify-center bg-[#01111d] transition-opacity duration-700 ease-out ${
+            isVideoLoaded ? "opacity-0 pointer-events-none" : "opacity-100"
+          }`}
+          aria-hidden="true"
+        >
+          <div className="relative flex flex-col items-center justify-center p-6">
+            <img
+              src="/images/logostencil-orange.svg"
+              alt="CrossWorld"
+              className="w-24 h-24 sm:w-32 sm:h-32 object-contain select-none pointer-events-none drop-shadow-[0_8px_24px_rgba(241,95,34,0.3)] animate-pulse"
+            />
+          </div>
+        </div>
+      )}
+
       <SEO
         titleKey="seo.home.title"
         descriptionKey="seo.home.description"
@@ -83,6 +143,7 @@ export default function Home() {
 
       {/* Integrated Hero Section with Group of Images, Text and Two Buttons */}
       <Hero
+        onVideoReady={handleHeroVideoReady}
         title={
           isRTL ? (
             <>
