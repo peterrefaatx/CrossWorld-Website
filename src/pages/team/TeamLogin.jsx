@@ -9,14 +9,12 @@ import SEO from "@/components/SEO";
 function TeamLoginContent() {
   const navigate = useNavigate();
   const { adminTheme, setAdminTheme, isDark } = useAdminTheme();
-  const { teamMembers, store } = useTeamData();
+  const { store } = useTeamData();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-
-  const accounts = teamMembers || [];
 
   useEffect(() => {
     document.documentElement.dir = "ltr";
@@ -44,12 +42,6 @@ function TeamLoginContent() {
         setError(res.error || "Invalid credentials.");
       }
     }, 200);
-  };
-
-  const handleQuickSelect = (account) => {
-    setEmail(account.email);
-    setPassword(account.password);
-    setError("");
   };
 
   const toggleTheme = () => {
@@ -148,41 +140,6 @@ function TeamLoginContent() {
               Sign In to Workspace
             </AdminButton>
           </form>
-
-          {/* Quick Log In Account Selector */}
-          {accounts.length > 0 && (
-            <div className="pt-4 border-t border-[#F0F4F9] dark:border-[#3C4043] space-y-2">
-              <p className="text-[11px] font-medium uppercase tracking-wider text-[#5F6368] dark:text-[#9AA0A6]">
-                Quick Log In as:
-              </p>
-              <div className="grid grid-cols-2 gap-2">
-                {accounts.map((acc) => (
-                  <button
-                    key={acc.id}
-                    type="button"
-                    onClick={() => handleQuickSelect(acc)}
-                    className={`p-2 rounded-xl text-left border transition-colors cursor-pointer flex items-center gap-2 ${
-                      email.toLowerCase() === acc.email.toLowerCase()
-                        ? "bg-[#E8F0FE] border-[#1A73E8] text-[#1A73E8] dark:bg-[#004A77] dark:border-[#8AB4F8] dark:text-[#C2E7FF]"
-                        : "bg-[#F8FAFD] dark:bg-[#202124] border-[#DADCE0] dark:border-[#3C4043] text-[#202124] dark:text-[#E8EAED] hover:bg-[#F1F3F4] dark:hover:bg-[#303134]"
-                    }`}
-                  >
-                    <div
-                      className={`w-6 h-6 rounded-full ${acc.color || "bg-blue-600"} text-white text-[10px] font-bold flex items-center justify-center shrink-0`}
-                    >
-                      {acc.avatar}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="text-xs font-medium truncate">{acc.name.split(" ")[0]}</div>
-                      <div className="text-[10px] text-[#5F6368] dark:text-[#9AA0A6] truncate">
-                        {acc.isAdmin ? "Admin" : acc.role ? acc.role.split(" ")[0] : "Member"}
-                      </div>
-                    </div>
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
         </div>
       </div>
 
