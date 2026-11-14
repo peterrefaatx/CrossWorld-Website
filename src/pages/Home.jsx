@@ -21,15 +21,15 @@ export default function Home() {
     (location.pathname.startsWith("/en")
       ? "en"
       : i18n.language?.startsWith("en")
-      ? "en"
-      : "ar");
+        ? "en"
+        : "ar");
   const isRTL = currentLang === "ar";
 
   const homeSchema = useMemo(() => {
     return {
       "@type": "LocalBusiness",
       "name": "CrossWorld",
-      "image": "https://www.crossworldspain.com/images/Logo%20Vertical%20-%20Final.svg",
+      "image": "https://www.crossworldspain.com/images/logo-official-brand.png",
       "telephone": "+34624783598",
       "email": "info@crossworldspain.com",
       "url": "https://www.crossworldspain.com",
@@ -77,10 +77,10 @@ export default function Home() {
       <SEO
         titleKey="seo.home.title"
         descriptionKey="seo.home.description"
-        image="/images/Logo%20Vertical%20-%20Final.svg"
+        image="/images/logo-official-brand.png"
         schema={homeSchema}
       />
-      
+
       {/* Integrated Hero Section with Group of Images, Text and Two Buttons */}
       <Hero
         title={
@@ -114,7 +114,7 @@ export default function Home() {
         secondaryCtaLink={`/${currentLang}/contact/`}
         isRTL={isRTL}
       />
-      
+
       {/* Follow Us Social Icons (B&W Minimal) */}
       <FollowUsSection />
 
@@ -133,7 +133,7 @@ export default function Home() {
 
       {/* About CrossWorld Section - Editorial Navy Blue Pure Text (Between Why Us & Testimonials) */}
       <AboutSection />
-      
+
       <TestimonialsSection />
     </div>
   );

@@ -360,7 +360,7 @@ const STATIC_SERVICES = [
   {
     path: 'articles',
     seoKey: 'articles',
-    image: '/images/Logo%20Vertical%20-%20Final.svg',
+    image: '/images/logo-official-brand.png',
     h1Ar: 'دليل ومقالات الهجرة والإقامة في إسبانيا',
     h1En: 'Spain Immigration & Legal Residency Articles & Guides',
     category: 'Articles',
@@ -379,7 +379,7 @@ const STATIC_SERVICES = [
   {
     path: 'contact',
     seoKey: 'contact',
-    image: '/images/Logo%20Vertical%20-%20Final.svg',
+    image: '/images/logo-official-brand.png',
     h1Ar: 'تواصل مع مستشاري CrossWorld في مدريد',
     h1En: 'Contact CrossWorld Legal Consultants in Madrid',
     category: 'Contact',
@@ -398,7 +398,7 @@ const STATIC_SERVICES = [
   {
     path: 'share-experience',
     seoKey: 'shareExperience',
-    image: '/images/Logo%20Vertical%20-%20Final.svg',
+    image: '/images/logo-official-brand.png',
     h1Ar: 'شارك تجربتك مع خدمات CrossWorld',
     h1En: 'Share Your Experience with CrossWorld',
     category: 'Testimonials',
@@ -414,7 +414,7 @@ const STATIC_SERVICES = [
   {
     path: 'privacy-policy',
     seoKey: 'privacyPolicy',
-    image: '/images/Logo%20Vertical%20-%20Final.svg',
+    image: '/images/logo-official-brand.png',
     h1Ar: 'سياسة الخصوصية وحماية البيانات الشخصية',
     h1En: 'Privacy Policy & Personal Data Protection',
     category: 'Legal',
@@ -430,7 +430,7 @@ const STATIC_SERVICES = [
   {
     path: 'refund-policy',
     seoKey: 'refundPolicy',
-    image: '/images/Logo%20Vertical%20-%20Final.svg',
+    image: '/images/logo-official-brand.png',
     h1Ar: 'سياسة وشروط استرداد الرسوم',
     h1En: 'Refund Policy & Terms',
     category: 'Legal',
@@ -507,7 +507,7 @@ function buildHeaderHtml(lang, currentPath, altUrl) {
     <header role="banner" class="w-full bg-[#151518] border-b border-slate-800 text-slate-100 sticky top-0 z-50">
       <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
         <a href="/${lang}/" class="flex items-center gap-2 font-bold text-xl text-amber-400">
-          <img src="/images/Logo%20Vertical%20-%20Final.svg" alt="CrossWorld Logo" width="36" height="36" class="h-9 w-auto" />
+          <img src="/images/logo-official-brand.png" alt="CrossWorld Logo" width="36" height="36" class="h-9 w-auto" />
           <span>CrossWorld</span>
         </a>
         <nav aria-label="Main Navigation" class="hidden md:flex items-center gap-5 flex-wrap">
@@ -533,7 +533,7 @@ function buildFooterHtml(lang) {
       <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
         <div>
           <div class="flex items-center gap-2 text-slate-100 font-bold text-lg mb-3">
-            <img src="/images/Logo%20Vertical%20-%20Final.svg" alt="CrossWorld Logo" width="28" height="28" class="h-7 w-auto" />
+            <img src="/images/logo-official-brand.png" alt="CrossWorld Logo" width="28" height="28" class="h-7 w-auto" />
             <span>CrossWorld</span>
           </div>
           <p class="text-sm leading-relaxed text-slate-400 mb-4">
@@ -927,7 +927,9 @@ export function prerender() {
           name: 'CrossWorld',
           logo: {
             '@type': 'ImageObject',
-            url: `${BASE_URL}/images/Logo%20Vertical%20-%20Final.svg`,
+            url: `${BASE_URL}/images/logo-official-brand.png`,
+            width: 1024,
+            height: 1024,
           },
         },
       };

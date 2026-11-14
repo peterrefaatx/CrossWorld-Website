@@ -592,7 +592,7 @@ function Contact() {
       {
         "@type": "LocalBusiness",
         "name": "CrossWorld",
-        "image": "https://www.crossworldspain.com/images/Logo%20Vertical%20-%20Final.svg",
+        "image": "https://www.crossworldspain.com/images/logo-official-brand.png",
         "telephone": "+34624783598",
         "email": "info@crossworldspain.com",
         "url": "https://www.crossworldspain.com",
@@ -647,7 +647,7 @@ function Contact() {
       <SEO
         titleKey="seo.contact.title"
         descriptionKey="seo.contact.description"
-        image="/images/Logo%20Vertical%20-%20Final.svg"
+        image="/images/logo-official-brand.png"
         schema={contactSchema}
       />
 

@@ -6,8 +6,18 @@ Allow: /
 Disallow: /islamworld/
 Disallow: /islamworld/*
 
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /islamworld/
+Disallow: /islamworld/*
+
 User-agent: ChatGPT-User
 Allow: /
+
+User-agent: Bingbot
+Allow: /
+Disallow: /islamworld/
+Disallow: /islamworld/*
 
 User-agent: ClaudeBot
 Allow: /
