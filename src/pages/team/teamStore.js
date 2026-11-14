@@ -101,7 +101,6 @@ export const INITIAL_TASKS = [
     clientName: null,
     assignedToId: "tm_1", // Michel
     priority: "urgent",
-    dueDate: "2026-11-19",
     status: "in_progress",
     checklist: [
       { id: "c_s1", text: "Request code on FNMT website", completed: true },
@@ -117,7 +116,6 @@ export const INITIAL_TASKS = [
     clientName: null,
     assignedToId: "tm_4", // Karim
     priority: "normal",
-    dueDate: "2026-11-20",
     status: "todo",
     checklist: [],
     createdAt: "2026-11-12",
@@ -130,7 +128,6 @@ export const INITIAL_TASKS = [
     clientName: null,
     assignedToId: "tm_2", // Mina Samir
     priority: "high",
-    dueDate: "2026-11-21",
     status: "todo",
     checklist: [],
     createdAt: "2026-11-14",
@@ -145,7 +142,6 @@ export const INITIAL_TASKS = [
     clientName: "Ahmed Hassan Ibrahim",
     assignedToId: "tm_1", // Michel
     priority: "urgent",
-    dueDate: "2026-11-18",
     status: "in_progress",
     checklist: [
       { id: "c1", text: "Get updated Vida Laboral from hiring company", completed: true },
@@ -161,7 +157,6 @@ export const INITIAL_TASKS = [
     clientName: "Mina Kamal Aziz",
     assignedToId: "tm_2", // Mina Samir
     priority: "high",
-    dueDate: "2026-11-17",
     status: "todo",
     checklist: [],
     createdAt: "2026-11-12",
@@ -174,7 +169,6 @@ export const INITIAL_TASKS = [
     clientName: "Tarek Mohamed El-Sayed",
     assignedToId: "tm_3", // Sara
     priority: "normal",
-    dueDate: "2026-11-23",
     status: "in_progress",
     checklist: [
       { id: "c8", text: "Fill EX-17 form with NIE", completed: true },
@@ -187,7 +181,7 @@ export const INITIAL_TASKS = [
 // Storage keys
 const STORAGE_USERS_KEY = "cw_team_users_v4";
 const STORAGE_CLIENTS_KEY = "cw_team_clients_v4";
-const STORAGE_TASKS_KEY = "cw_team_tasks_v4";
+const STORAGE_TASKS_KEY = "cw_team_tasks_v5";
 const STORAGE_AUTH_SESSION = "cw_team_auth_session_v4";
 
 const listeners = new Set();

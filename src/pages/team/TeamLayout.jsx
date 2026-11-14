@@ -65,7 +65,6 @@ function TeamLayoutContent() {
     clientId: "",
     assignedToId: "",
     priority: "high",
-    dueDate: new Date(Date.now() + 86400000 * 3).toISOString().split("T")[0],
   });
 
   // Enforce LTR and English language on document
@@ -137,7 +136,6 @@ function TeamLayoutContent() {
       clientName: linkedClient ? linkedClient.fullName : null,
       assignedToId: taskForm.assignedToId || currentUser.id,
       priority: taskForm.priority,
-      dueDate: taskForm.dueDate,
       status: "todo",
       checklist: [],
     });
@@ -149,7 +147,6 @@ function TeamLayoutContent() {
       clientId: "",
       assignedToId: currentUser.id,
       priority: "high",
-      dueDate: new Date(Date.now() + 86400000 * 3).toISOString().split("T")[0],
     });
     navigate("/team/tasks");
   };
@@ -208,7 +205,6 @@ function TeamLayoutContent() {
                   clientId: "",
                   assignedToId: currentUser.id,
                   priority: "high",
-                  dueDate: new Date(Date.now() + 86400000 * 3).toISOString().split("T")[0],
                 });
                 setQuickAddOpen(true);
               }}
@@ -493,13 +489,6 @@ function TeamLayoutContent() {
                   <option value="normal">🔵 Normal</option>
                 </AdminSelect>
               </div>
-
-              <AdminInput
-                label="Due Date"
-                type="date"
-                value={taskForm.dueDate}
-                onChange={(e) => setTaskForm({ ...taskForm, dueDate: e.target.value })}
-              />
 
               <AdminTextarea
                 label="Description / Instructions"

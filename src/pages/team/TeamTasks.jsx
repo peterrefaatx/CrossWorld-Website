@@ -2,7 +2,6 @@ import React, { useState, useMemo } from "react";
 import {
   CheckSquare,
   Square,
-  Clock,
   AlertCircle,
   FolderOpen,
   Plus,
@@ -11,7 +10,6 @@ import {
   Pin,
   Shield,
   Layers,
-  Calendar,
 } from "lucide-react";
 import { useTeamData } from "./teamStore";
 import {
@@ -45,7 +43,6 @@ export default function TeamTasks() {
     clientId: "",
     assignedToId: currentUser?.id || "tm_1",
     priority: "high",
-    dueDate: new Date(Date.now() + 86400000 * 3).toISOString().split("T")[0],
   });
 
   // Base tasks for current user
@@ -83,43 +80,6 @@ export default function TeamTasks() {
     }
   };
 
-  const getDueDateDisplay = (dueDate) => {
-    if (!dueDate) return null;
-    const due = new Date(dueDate);
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    due.setHours(0, 0, 0, 0);
-
-    const diffDays = Math.ceil((due - today) / (1000 * 60 * 60 * 24));
-
-    if (diffDays < 0) {
-      return (
-        <span className="text-[#D93025] font-semibold text-xs flex items-center gap-1">
-          <AlertCircle className="w-3 h-3" /> Overdue ({Math.abs(diffDays)}d)
-        </span>
-      );
-    }
-    if (diffDays === 0) {
-      return (
-        <span className="text-[#B06000] font-semibold text-xs flex items-center gap-1">
-          <Clock className="w-3 h-3" /> Due Today
-        </span>
-      );
-    }
-    if (diffDays === 1) {
-      return (
-        <span className="text-[#B06000] text-xs flex items-center gap-1">
-          <Clock className="w-3 h-3" /> Tomorrow
-        </span>
-      );
-    }
-    return (
-      <span className="text-[#5F6368] dark:text-[#9AA0A6] text-xs flex items-center gap-1">
-        <Calendar className="w-3 h-3" /> {dueDate}
-      </span>
-    );
-  };
-
   const handleAddChecklist = (taskId, e) => {
     e.preventDefault();
     const text = newChecklistText[taskId]?.trim();
@@ -153,7 +113,6 @@ export default function TeamTasks() {
       clientName: linkedClient ? linkedClient.fullName : null,
       assignedToId: taskForm.assignedToId || currentUser.id,
       priority: taskForm.priority,
-      dueDate: taskForm.dueDate,
       status: "todo",
       checklist: [],
     });
@@ -164,7 +123,6 @@ export default function TeamTasks() {
       clientId: "",
       assignedToId: currentUser.id,
       priority: "high",
-      dueDate: new Date(Date.now() + 86400000 * 3).toISOString().split("T")[0],
     });
     setIsAddOpen(false);
   };
@@ -436,7 +394,7 @@ export default function TeamTasks() {
                   </form>
                 </AdminCardContent>
 
-                {/* SubStrip: Assignee & Due Date */}
+                {/* SubStrip: Assignee */}
                 <AdminCardSubStrip className="bg-[#F8FAFD] dark:bg-[#202124]">
                   <div className="flex items-center gap-2 text-xs">
                     <div
@@ -445,11 +403,9 @@ export default function TeamTasks() {
                       {assignee.avatar}
                     </div>
                     <span className="text-[#5F6368] dark:text-[#9AA0A6]">
-                      {assignee.name} {assignee.id === currentUser?.id ? "(You)" : ""}
+                      Assigned to: <strong className="text-[#202124] dark:text-[#E8EAED]">{assignee.name}</strong> {assignee.id === currentUser?.id ? "(You)" : ""}
                     </span>
                   </div>
-
-                  <div>{getDueDateDisplay(task.dueDate)}</div>
                 </AdminCardSubStrip>
               </AdminCard>
             );
@@ -509,13 +465,6 @@ export default function TeamTasks() {
               <option value="normal">🔵 Normal</option>
             </AdminSelect>
           </div>
-
-          <AdminInput
-            label="Due Date"
-            type="date"
-            value={taskForm.dueDate}
-            onChange={(e) => setTaskForm({ ...taskForm, dueDate: e.target.value })}
-          />
 
           <AdminTextarea
             label="Description / Instructions"
