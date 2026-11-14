@@ -715,6 +715,33 @@ export const teamStore = {
     }
   },
 
+  updateTask: (taskId, updates) => {
+    const tasks = teamStore.getTasks();
+    let updatedTask = null;
+    const updated = tasks.map((t) => {
+      if (t.id === taskId) {
+        updatedTask = {
+          ...t,
+          ...updates,
+          id: taskId,
+        };
+        return updatedTask;
+      }
+      return t;
+    });
+    teamStore.saveTasks(updated);
+
+    if (API_URL && updatedTask) {
+      fetch(`${API_URL}/v1/team/tasks/${taskId}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(updatedTask),
+      }).catch(() => {});
+    }
+
+    return updatedTask;
+  },
+
   deleteTask: (taskId) => {
     const tasks = teamStore.getTasks();
     const updated = tasks.filter((t) => t.id !== taskId);

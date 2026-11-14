@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import {
   Search,
   Phone,
@@ -7,6 +7,7 @@ import {
   Plus,
   Pencil,
   Trash2,
+  ChevronDown,
   X,
   Briefcase,
   Users,
@@ -44,9 +45,27 @@ export default function TeamFiles() {
   const [editingClientId, setEditingClientId] = useState(null);
   const [copiedId, setCopiedId] = useState(null);
 
+  // File options dropdown menu state
+  const [menuOpenClientId, setMenuOpenClientId] = useState(null);
+
   // In-DOM Delete Confirmation Modal State
   const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
   const [clientToDelete, setClientToDelete] = useState(null);
+
+  // Close file action dropdown on click outside or Escape
+  useEffect(() => {
+    if (!menuOpenClientId) return;
+    const handleOutside = () => setMenuOpenClientId(null);
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setMenuOpenClientId(null);
+    };
+    window.addEventListener("click", handleOutside);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("click", handleOutside);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [menuOpenClientId]);
 
   // Client Form State (Add / Edit)
   const [form, setForm] = useState({
@@ -396,25 +415,59 @@ export default function TeamFiles() {
                           </a>
                         )}
 
-                        {/* Edit */}
-                        <AdminButton
-                          variant="ghost"
-                          size="icon-xs"
-                          onClick={() => handleOpenEdit(client)}
-                          title="Edit client file"
-                        >
-                          <Pencil className="w-3.5 h-3.5 text-[#5F6368] hover:text-[#1A73E8]" />
-                        </AdminButton>
+                        {/* Arrow Options Dropdown with Edit and Delete */}
+                        <div className="relative">
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setMenuOpenClientId(menuOpenClientId === client.id ? null : client.id);
+                            }}
+                            className={`p-1 rounded-md text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED] hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] transition-colors cursor-pointer ${
+                              menuOpenClientId === client.id ? "bg-[#F1F3F4] dark:bg-[#3C4043] text-[#202124] dark:text-[#E8EAED]" : ""
+                            }`}
+                            title="File actions"
+                            aria-label="File actions"
+                          >
+                            <ChevronDown
+                              className={`w-3.5 h-3.5 transition-transform duration-150 ${
+                                menuOpenClientId === client.id ? "rotate-180" : ""
+                              }`}
+                            />
+                          </button>
 
-                        {/* Delete */}
-                        <AdminButton
-                          variant="ghost"
-                          size="icon-xs"
-                          onClick={() => handlePromptDelete(client)}
-                          title="Delete client file"
-                        >
-                          <Trash2 className="w-3.5 h-3.5 text-[#5F6368] hover:text-[#D93025]" />
-                        </AdminButton>
+                          {menuOpenClientId === client.id && (
+                            <div
+                              role="menu"
+                              className="absolute right-0 mt-1 z-30 w-32 rounded-xl border border-[#DADCE0] dark:border-[#3C4043] bg-white dark:bg-[#202124] shadow-[0_4px_24px_rgba(60,64,67,0.2)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.6)] p-1 overflow-hidden animate-in fade-in zoom-in-95 duration-100"
+                            >
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setMenuOpenClientId(null);
+                                  handleOpenEdit(client);
+                                }}
+                                className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#202124] dark:text-[#E8EAED] hover:bg-[#F1F3F4] dark:hover:bg-[#282A2C] transition-colors text-left cursor-pointer"
+                              >
+                                <Pencil className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6]" />
+                                <span>Edit</span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setMenuOpenClientId(null);
+                                  handlePromptDelete(client);
+                                }}
+                                className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#D93025] dark:text-[#F28B82] hover:bg-[#FCE8E6] dark:hover:bg-[#3C1E1E] transition-colors text-left cursor-pointer"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                                <span>Delete</span>
+                              </button>
+                            </div>
+                          )}
+                        </div>
                       </div>
                     </div>
 
@@ -458,23 +511,59 @@ export default function TeamFiles() {
                             <Phone className="w-3.5 h-3.5" />
                           </a>
 
-                          <button
-                            type="button"
-                            onClick={() => handleOpenEdit(client)}
-                            className="w-7 h-7 rounded-full flex items-center justify-center text-[#5F6368] hover:text-[#1A73E8]"
-                            title="Edit file"
-                          >
-                            <Pencil className="w-3.5 h-3.5" />
-                          </button>
+                          {/* Options Arrow Dropdown with Edit and Delete */}
+                          <div className="relative">
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setMenuOpenClientId(menuOpenClientId === client.id ? null : client.id);
+                              }}
+                              className={`w-7 h-7 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED] hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] transition-colors cursor-pointer ${
+                                menuOpenClientId === client.id ? "bg-[#F1F3F4] dark:bg-[#3C4043] text-[#202124] dark:text-[#E8EAED]" : ""
+                              }`}
+                              title="File actions"
+                              aria-label="File actions"
+                            >
+                              <ChevronDown
+                                className={`w-3.5 h-3.5 transition-transform duration-150 ${
+                                  menuOpenClientId === client.id ? "rotate-180" : ""
+                                }`}
+                              />
+                            </button>
 
-                          <button
-                            type="button"
-                            onClick={() => handlePromptDelete(client)}
-                            className="w-7 h-7 rounded-full flex items-center justify-center text-[#5F6368] hover:text-[#D93025]"
-                            title="Delete file"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
+                            {menuOpenClientId === client.id && (
+                              <div
+                                role="menu"
+                                className="absolute right-0 mt-1 z-30 w-32 rounded-xl border border-[#DADCE0] dark:border-[#3C4043] bg-white dark:bg-[#202124] shadow-[0_4px_24px_rgba(60,64,67,0.2)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.6)] p-1 overflow-hidden animate-in fade-in zoom-in-95 duration-100"
+                              >
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    setMenuOpenClientId(null);
+                                    handleOpenEdit(client);
+                                  }}
+                                  className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#202124] dark:text-[#E8EAED] hover:bg-[#F1F3F4] dark:hover:bg-[#282A2C] transition-colors text-left cursor-pointer"
+                                >
+                                  <Pencil className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6]" />
+                                  <span>Edit</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    setMenuOpenClientId(null);
+                                    handlePromptDelete(client);
+                                  }}
+                                  className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#D93025] dark:text-[#F28B82] hover:bg-[#FCE8E6] dark:hover:bg-[#3C1E1E] transition-colors text-left cursor-pointer"
+                                >
+                                  <Trash2 className="w-3.5 h-3.5" />
+                                  <span>Delete</span>
+                                </button>
+                              </div>
+                            )}
+                          </div>
                         </div>
                       </div>
 
