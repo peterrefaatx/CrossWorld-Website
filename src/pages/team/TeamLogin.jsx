@@ -19,7 +19,10 @@ function TeamLoginContent() {
   useEffect(() => {
     document.documentElement.dir = "ltr";
     document.documentElement.lang = "en";
-    setAccounts(teamStore.getUsers());
+    const refresh = () => setAccounts(teamStore.getUsers());
+    refresh();
+    window.addEventListener("storage", refresh);
+    return () => window.removeEventListener("storage", refresh);
   }, []);
 
   const handleLogin = (e) => {

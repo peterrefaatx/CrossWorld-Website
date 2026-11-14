@@ -10,6 +10,8 @@ import {
   Pin,
   Shield,
   Layers,
+  Bell,
+  User,
 } from "lucide-react";
 import { useTeamData } from "./teamStore";
 import {
@@ -30,9 +32,8 @@ import {
 export default function TeamTasks() {
   const { tasks, clients, teamMembers, currentUser, store } = useTeamData();
 
-  // Admin view toggle (Admin can see all tasks or their own)
-  const [adminViewAll, setAdminViewAll] = useState(false);
-  const [filter, setFilter] = useState("pending"); // 'pending' | 'standalone' | 'files' | 'urgent' | 'done'
+  // Filter: all tasks appear across all members
+  const [filter, setFilter] = useState("all"); // 'all' | 'my' | 'reminder' | 'standalone' | 'files' | 'urgent' | 'done'
   const [newChecklistText, setNewChecklistText] = useState({});
   const [isAddOpen, setIsAddOpen] = useState(false);
 
@@ -41,32 +42,52 @@ export default function TeamTasks() {
     title: "",
     description: "",
     clientId: "",
-    assignedToId: currentUser?.id || "tm_1",
-    priority: "high",
+    assignedToId: "reminder", // Default or select member
+    priority: "normal",
   });
 
-  // Base tasks for current user
-  const userVisibleTasks = useMemo(() => {
-    if (currentUser?.isAdmin && adminViewAll) {
-      return tasks;
-    }
-    return tasks.filter((t) => t.assignedToId === currentUser?.id);
-  }, [tasks, currentUser, adminViewAll]);
-
-  // Filtered tasks
+  // Filtered tasks (ALL tasks appear across all members by default)
   const filteredTasks = useMemo(() => {
-    return userVisibleTasks.filter((t) => {
+    return tasks.filter((t) => {
       const isClientLinked = Boolean(t.clientId || t.fileId);
-      if (filter === "standalone") return !isClientLinked && t.status !== "done";
+      const isReminder = t.assignedToId === "reminder";
+      const isMine = t.assignedToId === currentUser?.id;
+
+      if (filter === "my") return isMine && t.status !== "done";
+      if (filter === "reminder") return isReminder && t.status !== "done";
+      if (filter === "standalone") return !isClientLinked && !isReminder && t.status !== "done";
       if (filter === "files") return isClientLinked && t.status !== "done";
       if (filter === "urgent") return t.priority === "urgent" && t.status !== "done";
       if (filter === "done") return t.status === "done";
+      // 'all' shows all pending tasks
       return t.status !== "done";
     });
-  }, [userVisibleTasks, filter]);
+  }, [tasks, filter, currentUser]);
 
-  const getAssignee = (assignedId) => {
-    return teamMembers.find((m) => m.id === assignedId) || teamMembers[0];
+  const getAssigneeInfo = (assignedId) => {
+    if (assignedId === "reminder") {
+      return {
+        id: "reminder",
+        name: "Reminder (Team-Wide)",
+        avatar: "🔔",
+        color: "bg-[#FEF7E0] dark:bg-[#3C2E00] text-[#B06000] dark:text-[#FEEFC3]",
+        isReminder: true,
+      };
+    }
+    const member = teamMembers.find((m) => m.id === assignedId);
+    if (member) {
+      return {
+        ...member,
+        isReminder: false,
+      };
+    }
+    return {
+      id: "unknown",
+      name: "Team",
+      avatar: "CW",
+      color: "bg-blue-600 text-white",
+      isReminder: false,
+    };
   };
 
   const getPriorityBadge = (priority) => {
@@ -111,7 +132,7 @@ export default function TeamTasks() {
       description: taskForm.description.trim(),
       clientId: linkedClient ? linkedClient.id : null,
       clientName: linkedClient ? linkedClient.fullName : null,
-      assignedToId: taskForm.assignedToId || currentUser.id,
+      assignedToId: taskForm.assignedToId || "reminder",
       priority: taskForm.priority,
       status: "todo",
       checklist: [],
@@ -121,14 +142,20 @@ export default function TeamTasks() {
       title: "",
       description: "",
       clientId: "",
-      assignedToId: currentUser.id,
-      priority: "high",
+      assignedToId: "reminder",
+      priority: "normal",
     });
     setIsAddOpen(false);
   };
 
-  const pendingCount = userVisibleTasks.filter((t) => t.status !== "done").length;
-  const urgentCount = userVisibleTasks.filter(
+  const pendingCount = tasks.filter((t) => t.status !== "done").length;
+  const myTasksCount = tasks.filter(
+    (t) => t.assignedToId === currentUser?.id && t.status !== "done"
+  ).length;
+  const remindersCount = tasks.filter(
+    (t) => t.assignedToId === "reminder" && t.status !== "done"
+  ).length;
+  const urgentCount = tasks.filter(
     (t) => t.priority === "urgent" && t.status !== "done"
   ).length;
 
@@ -136,48 +163,61 @@ export default function TeamTasks() {
     <div className="space-y-4 font-gsc" dir="ltr">
       {/* Page Header (Admin Style) */}
       <AdminPageHeader
-        title={adminViewAll ? `All Team Tasks (${pendingCount})` : `My Tasks (${pendingCount})`}
+        title={`Team Tasks (${pendingCount})`}
         breadcrumbs={[
           { label: "Team Workspace", path: "/team" },
-          { label: adminViewAll ? "All Operations Tasks" : `${currentUser?.name} Assignments` },
+          { label: "Operations Tasks & Reminders" },
         ]}
         actions={
-          <div className="flex items-center gap-2">
-            {currentUser?.isAdmin && (
-              <AdminButton
-                variant={adminViewAll ? "primary" : "outline"}
-                size="sm"
-                icon={Shield}
-                onClick={() => setAdminViewAll(!adminViewAll)}
-              >
-                {adminViewAll ? "Showing All" : "Admin View"}
-              </AdminButton>
-            )}
-
-            <AdminButton
-              variant="primary"
-              size="sm"
-              icon={Plus}
-              onClick={() => setIsAddOpen(true)}
-            >
-              Add Task
-            </AdminButton>
-          </div>
+          <AdminButton
+            variant="primary"
+            size="sm"
+            icon={Plus}
+            onClick={() => setIsAddOpen(true)}
+          >
+            Add Task
+          </AdminButton>
         }
       />
 
-      {/* Filter Tabs (Google Style Filter Chips) */}
+      {/* Filter Tabs (All tasks appear across all members) */}
       <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 text-xs">
         <button
           type="button"
-          onClick={() => setFilter("pending")}
+          onClick={() => setFilter("all")}
           className={`px-3 py-1 rounded-full whitespace-nowrap transition-colors cursor-pointer font-medium text-xs ${
-            filter === "pending"
+            filter === "all"
               ? "bg-[#D3E3FD] text-[#041E49] dark:bg-[#004A77] dark:text-[#C2E7FF] font-semibold"
               : "bg-white dark:bg-[#282A2C] border border-[#DADCE0] dark:border-[#3C4043] text-[#5F6368] dark:text-[#9AA0A6] hover:bg-[#F8FAFD] dark:hover:bg-[#303134]"
           }`}
         >
-          All Pending ({pendingCount})
+          All Tasks ({pendingCount})
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setFilter("my")}
+          className={`px-3 py-1 rounded-full whitespace-nowrap transition-colors cursor-pointer font-medium text-xs flex items-center gap-1 ${
+            filter === "my"
+              ? "bg-[#D3E3FD] text-[#041E49] dark:bg-[#004A77] dark:text-[#C2E7FF] font-semibold"
+              : "bg-white dark:bg-[#282A2C] border border-[#DADCE0] dark:border-[#3C4043] text-[#5F6368] dark:text-[#9AA0A6] hover:bg-[#F8FAFD] dark:hover:bg-[#303134]"
+          }`}
+        >
+          <User className="w-3 h-3" />
+          <span>My Tasks ({myTasksCount})</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setFilter("reminder")}
+          className={`px-3 py-1 rounded-full whitespace-nowrap transition-colors cursor-pointer font-medium text-xs flex items-center gap-1 ${
+            filter === "reminder"
+              ? "bg-[#FEF7E0] text-[#B06000] dark:bg-[#3C2E00] dark:text-[#FEEFC3] font-semibold"
+              : "bg-white dark:bg-[#282A2C] border border-[#DADCE0] dark:border-[#3C4043] text-[#5F6368] dark:text-[#9AA0A6] hover:bg-[#F8FAFD] dark:hover:bg-[#303134]"
+          }`}
+        >
+          <Bell className="w-3 h-3" />
+          <span>Reminders ({remindersCount})</span>
         </button>
 
         <button
@@ -190,7 +230,7 @@ export default function TeamTasks() {
           }`}
         >
           <Pin className="w-3 h-3" />
-          <span>General Tasks</span>
+          <span>General</span>
         </button>
 
         <button
@@ -255,7 +295,7 @@ export default function TeamTasks() {
           </AdminCard>
         ) : (
           filteredTasks.map((task) => {
-            const assignee = getAssignee(task.assignedToId);
+            const assignee = getAssigneeInfo(task.assignedToId);
             const totalCount = task.checklist ? task.checklist.length : 0;
             const completedCount = task.checklist
               ? task.checklist.filter((i) => i.completed).length
@@ -328,10 +368,15 @@ export default function TeamTasks() {
                         <FolderOpen className="w-3.5 h-3.5" />
                         <span>Case: {task.clientName || "Client File"}</span>
                       </span>
-                    ) : (
+                    ) : task.assignedToId === "reminder" ? (
                       <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#FEF7E0] dark:bg-[#3C2E00] text-[#B06000] dark:text-[#FEEFC3] text-[11px] font-medium">
+                        <Bell className="w-3.5 h-3.5" />
+                        <span>General Team Reminder</span>
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#F1F3F4] dark:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6] text-[11px] font-medium">
                         <Pin className="w-3.5 h-3.5" />
-                        <span>General Office Task (No file linked)</span>
+                        <span>Office Duty (No file linked)</span>
                       </span>
                     )}
                   </div>
@@ -394,18 +439,29 @@ export default function TeamTasks() {
                   </form>
                 </AdminCardContent>
 
-                {/* SubStrip: Assignee */}
+                {/* SubStrip: Assignee / Reminder */}
                 <AdminCardSubStrip className="bg-[#F8FAFD] dark:bg-[#202124]">
-                  <div className="flex items-center gap-2 text-xs">
-                    <div
-                      className={`w-5 h-5 rounded-full ${assignee.color || "bg-blue-600"} text-white text-[9px] font-bold flex items-center justify-center`}
-                    >
-                      {assignee.avatar}
+                  {assignee.isReminder ? (
+                    <div className="flex items-center gap-1.5 text-xs text-[#B06000] dark:text-[#FEEFC3] font-medium">
+                      <Bell className="w-3.5 h-3.5 text-[#B06000]" />
+                      <span>Reminder (Team-Wide)</span>
                     </div>
-                    <span className="text-[#5F6368] dark:text-[#9AA0A6]">
-                      Assigned to: <strong className="text-[#202124] dark:text-[#E8EAED]">{assignee.name}</strong> {assignee.id === currentUser?.id ? "(You)" : ""}
-                    </span>
-                  </div>
+                  ) : (
+                    <div className="flex items-center gap-2 text-xs">
+                      <div
+                        className={`w-5 h-5 rounded-full ${assignee.color || "bg-blue-600"} text-white text-[9px] font-bold flex items-center justify-center`}
+                      >
+                        {assignee.avatar}
+                      </div>
+                      <span className="text-[#5F6368] dark:text-[#9AA0A6]">
+                        Assigned to:{" "}
+                        <strong className="text-[#202124] dark:text-[#E8EAED]">
+                          {assignee.name}
+                        </strong>{" "}
+                        {assignee.id === currentUser?.id ? "(You)" : ""}
+                      </span>
+                    </div>
+                  )}
                 </AdminCardSubStrip>
               </AdminCard>
             );
@@ -418,7 +474,7 @@ export default function TeamTasks() {
         open={isAddOpen}
         onClose={() => setIsAddOpen(false)}
         title="Create New Task"
-        description="Assign a duty or client case action item"
+        description="Assign a duty, client case, or office reminder"
       >
         <form onSubmit={handleCreateTask} className="space-y-3">
           <AdminInput
@@ -443,14 +499,16 @@ export default function TeamTasks() {
           </AdminSelect>
 
           <div className="grid grid-cols-2 gap-3">
+            {/* Assign To with Reminder option */}
             <AdminSelect
               label="Assign To"
-              value={taskForm.assignedToId || currentUser.id}
+              value={taskForm.assignedToId}
               onChange={(e) => setTaskForm({ ...taskForm, assignedToId: e.target.value })}
             >
+              <option value="reminder">🔔 Reminder (Team-Wide)</option>
               {teamMembers.map((m) => (
                 <option key={m.id} value={m.id}>
-                  {m.name} {m.id === currentUser.id ? "(You)" : ""}
+                  👤 {m.name} {m.id === currentUser.id ? "(You)" : ""}
                 </option>
               ))}
             </AdminSelect>

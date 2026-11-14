@@ -89,10 +89,27 @@ export const INITIAL_CLIENTS = [
   },
 ];
 
-// Initial seed: Team Tasks (Standalone general office tasks + Client-linked tasks)
-// Tasks are assigned to specific team members so each member only sees their own work.
+// Initial seed: Team Tasks (Standalone general office tasks + Client-linked tasks + Reminders)
+// All tasks appear across all members. Tasks can be assigned to a specific member or set as "reminder".
 export const INITIAL_TASKS = [
-  // Standalone general tasks (NO FILE/CLIENT LINKED)
+  // Team Reminder
+  {
+    id: "tsk_rem_1",
+    title: "Official office holiday notice for Spanish Constitution Day",
+    description: "Office closed on Dec 6. Send advance notification emails to active clients.",
+    clientId: null,
+    clientName: null,
+    assignedToId: "reminder", // Reminder for everyone
+    priority: "normal",
+    status: "todo",
+    checklist: [
+      { id: "c_r1", text: "Draft notice in English and Arabic", completed: true },
+      { id: "c_r2", text: "Set automated WhatsApp reply message", completed: false },
+    ],
+    createdAt: "2026-11-14",
+  },
+
+  // Standalone general tasks
   {
     id: "tsk_stand_1",
     title: "Renew office Digital Certificate on FNMT Portal",
@@ -178,14 +195,14 @@ export const INITIAL_TASKS = [
   },
 ];
 
-// Storage keys
-const STORAGE_USERS_KEY = "cw_team_users_v4";
-const STORAGE_CLIENTS_KEY = "cw_team_clients_v4";
+// Persistent storage keys (v5 fresh store)
+const STORAGE_USERS_KEY = "cw_team_users_v5";
+const STORAGE_CLIENTS_KEY = "cw_team_clients_v5";
 const STORAGE_TASKS_KEY = "cw_team_tasks_v5";
-const STORAGE_AUTH_SESSION = "cw_team_auth_session_v4";
+const STORAGE_AUTH_SESSION = "cw_team_auth_session_v5";
 
 const listeners = new Set();
-const notifyListeners = () => {
+export const notifyListeners = () => {
   listeners.forEach((listener) => {
     try {
       listener();
@@ -313,6 +330,13 @@ export const teamStore = {
     const updatedUsers = users.filter((u) => u.id !== id);
     teamStore.saveUsers(updatedUsers);
 
+    // Reassign tasks that were assigned to the deleted user to "reminder" so they don't break
+    const tasks = teamStore.getTasks();
+    const remappedTasks = tasks.map((t) =>
+      t.assignedToId === id ? { ...t, assignedToId: "reminder" } : t
+    );
+    teamStore.saveTasks(remappedTasks);
+
     // If the deleted user is the current user, log out
     const current = teamStore.getCurrentUser();
     if (current && current.id === id) {
@@ -352,7 +376,14 @@ export const teamStore = {
   getCurrentUser: () => {
     try {
       const data = localStorage.getItem(STORAGE_AUTH_SESSION);
-      return data ? JSON.parse(data) : null;
+      if (data) {
+        const parsed = JSON.parse(data);
+        // Verify user still exists in current users list
+        const users = teamStore.getUsers();
+        const active = users.find((u) => u.id === parsed.id);
+        if (active) return active;
+      }
+      return null;
     } catch {
       return null;
     }
@@ -411,7 +442,7 @@ export const teamStore = {
     teamStore.saveClients(updated);
   },
 
-  // ================= TASKS (ASSIGNED TO USERS) =================
+  // ================= TASKS (VISIBLE ACROSS ALL MEMBERS) =================
   getTasks: () => {
     try {
       const data = localStorage.getItem(STORAGE_TASKS_KEY);
@@ -442,7 +473,7 @@ export const teamStore = {
       id: `tsk_${Date.now()}`,
       clientId: taskData.clientId || null,
       clientName: taskData.clientName || null,
-      assignedToId: taskData.assignedToId,
+      assignedToId: taskData.assignedToId || "reminder",
       status: taskData.status || "todo",
       checklist: taskData.checklist || [],
       createdAt: new Date().toISOString().split("T")[0],

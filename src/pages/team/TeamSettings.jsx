@@ -50,6 +50,12 @@ export default function TeamSettings() {
   const [editingUserId, setEditingUserId] = useState(null);
   const [formError, setFormError] = useState("");
 
+  // In-DOM Confirm Modal State (Never blocked by mobile browsers)
+  const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
+  const [userToDelete, setUserToDelete] = useState(null);
+  const [deleteError, setDeleteError] = useState("");
+  const [resetConfirmOpen, setResetConfirmOpen] = useState(false);
+
   const [userForm, setUserForm] = useState({
     name: "",
     email: "",
@@ -131,34 +137,32 @@ export default function TeamSettings() {
     setModalOpen(false);
   };
 
-  const handleDeleteUser = (user) => {
-    if (user.id === currentUser?.id) {
-      if (
-        !confirm(
-          `Are you sure you want to delete your own account (${user.name})? You will be logged out immediately.`
-        )
-      ) {
-        return;
-      }
-    } else {
-      if (!confirm(`Delete team account for "${user.name}" (${user.email})?`)) {
-        return;
-      }
-    }
-
-    const res = store.deleteUser(user.id);
-    if (!res.success) {
-      alert(res.error || "Could not delete user.");
-    }
+  const handlePromptDelete = (user) => {
+    setDeleteError("");
+    setUserToDelete(user);
+    setDeleteConfirmOpen(true);
   };
 
-  const handleResetData = () => {
-    if (confirm("Reset local files, tasks, and team users to initial defaults?")) {
-      localStorage.removeItem("cw_team_clients_v4");
-      localStorage.removeItem("cw_team_tasks_v4");
-      localStorage.removeItem("cw_team_users_v4");
-      window.location.reload();
+  const handleConfirmDelete = () => {
+    if (!userToDelete) return;
+    setDeleteError("");
+
+    const res = store.deleteUser(userToDelete.id);
+    if (!res.success) {
+      setDeleteError(res.error || "Could not delete user.");
+      return;
     }
+
+    setDeleteConfirmOpen(false);
+    setUserToDelete(null);
+  };
+
+  const handleConfirmReset = () => {
+    localStorage.removeItem("cw_team_clients_v5");
+    localStorage.removeItem("cw_team_tasks_v5");
+    localStorage.removeItem("cw_team_users_v5");
+    localStorage.removeItem("cw_team_auth_session_v5");
+    window.location.reload();
   };
 
   const handleLogout = () => {
@@ -176,6 +180,23 @@ export default function TeamSettings() {
           { label: "Settings & Users" },
         ]}
       />
+
+      {/* Delete error notification if any */}
+      {deleteError && (
+        <div className="p-3 rounded-lg bg-[#FCE8E6] dark:bg-[#3C1E1E] text-[#D93025] dark:text-[#F28B82] text-xs flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 shrink-0" />
+            <span>{deleteError}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setDeleteError("")}
+            className="text-xs font-semibold hover:underline"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
 
       {/* Current User Card */}
       <AdminCard className="border border-[#DADCE0] dark:border-[#3C4043]">
@@ -294,7 +315,7 @@ export default function TeamSettings() {
                       <AdminButton
                         variant="ghost"
                         size="icon-xs"
-                        onClick={() => handleDeleteUser(member)}
+                        onClick={() => handlePromptDelete(member)}
                         title="Delete User"
                       >
                         <Trash2 className="w-3.5 h-3.5 text-[#5F6368] hover:text-[#D93025]" />
@@ -379,7 +400,7 @@ export default function TeamSettings() {
             variant="outline"
             size="sm"
             icon={RotateCcw}
-            onClick={handleResetData}
+            onClick={() => setResetConfirmOpen(true)}
             className="w-full"
           >
             Reset Sample Files, Tasks & Accounts
@@ -479,6 +500,41 @@ export default function TeamSettings() {
           </div>
         </form>
       </AdminModal>
+
+      {/* Delete User Confirmation Modal (AdminConfirmModal) */}
+      <AdminConfirmModal
+        open={deleteConfirmOpen}
+        onClose={() => {
+          setDeleteConfirmOpen(false);
+          setUserToDelete(null);
+        }}
+        onConfirm={handleConfirmDelete}
+        title={
+          userToDelete?.id === currentUser?.id
+            ? "Delete Your Account?"
+            : `Delete "${userToDelete?.name}"?`
+        }
+        description={
+          userToDelete?.id === currentUser?.id
+            ? "You are about to delete your own account. You will be logged out immediately."
+            : `Are you sure you want to delete the account for ${userToDelete?.name} (${userToDelete?.email})? This user will no longer be able to log in.`
+        }
+        confirmLabel="Delete Account"
+        cancelLabel="Keep Account"
+        variant="danger"
+      />
+
+      {/* Reset Data Confirmation Modal (AdminConfirmModal) */}
+      <AdminConfirmModal
+        open={resetConfirmOpen}
+        onClose={() => setResetConfirmOpen(false)}
+        onConfirm={handleConfirmReset}
+        title="Reset All Local Data?"
+        description="This will restore all client files, tasks, and accounts back to the initial defaults. Any new clients, tasks, or users you created will be reset."
+        confirmLabel="Reset Everything"
+        cancelLabel="Cancel"
+        variant="danger"
+      />
     </div>
   );
 }

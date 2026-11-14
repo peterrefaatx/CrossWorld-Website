@@ -469,12 +469,13 @@ function TeamLayoutContent() {
               <div className="grid grid-cols-2 gap-3">
                 <AdminSelect
                   label="Assign To"
-                  value={taskForm.assignedToId || currentUser.id}
+                  value={taskForm.assignedToId || "reminder"}
                   onChange={(e) => setTaskForm({ ...taskForm, assignedToId: e.target.value })}
                 >
+                  <option value="reminder">🔔 Reminder (Team-Wide)</option>
                   {teamMembers.map((m) => (
                     <option key={m.id} value={m.id}>
-                      {m.name} {m.id === currentUser.id ? "(You)" : ""}
+                      👤 {m.name} {m.id === currentUser.id ? "(You)" : ""}
                     </option>
                   ))}
                 </AdminSelect>
