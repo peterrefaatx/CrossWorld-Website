@@ -48,6 +48,7 @@ const EmailCampaigns = lazyWithRetry(() => import('./pages/admin/EmailCampaigns'
 const Login = lazyWithRetry(() => import('./pages/admin/Login'));
 
 // Mobile-first iOS Team App (Expedientes & Tasks)
+const TeamLogin = lazyWithRetry(() => import('./pages/team/TeamLogin'));
 const TeamLayout = lazyWithRetry(() => import('./pages/team/TeamLayout'));
 const TeamFiles = lazyWithRetry(() => import('./pages/team/TeamFiles'));
 const TeamTasks = lazyWithRetry(() => import('./pages/team/TeamTasks'));
@@ -125,6 +126,7 @@ const AuthenticatedApp = () => {
           </Route>
 
           {/* iOS Mobile-First Team App (Expedientes & Tasks) */}
+          <Route path="/team/login" element={<TeamLogin />} />
           <Route path="/team" element={<TeamLayout />}>
             <Route index element={<Navigate to="/team/files" replace />} />
             <Route path="files" element={<TeamFiles />} />

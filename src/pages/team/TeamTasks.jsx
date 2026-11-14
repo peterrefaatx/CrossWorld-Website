@@ -5,29 +5,44 @@ import {
   Clock,
   AlertCircle,
   FolderOpen,
-  User,
   Plus,
   Trash2,
-  Calendar,
   CheckCircle2,
-  Filter,
+  Pin,
+  Shield,
+  Layers,
 } from "lucide-react";
 import { useTeamData } from "./teamStore";
 
 export default function TeamTasks() {
   const { tasks, teamMembers, currentUser, store } = useTeamData();
-  const [filter, setFilter] = useState("all"); // 'all', 'my', 'urgent', 'done'
+
+  // Admin view toggle (Admin can see all or their own; non-admin strictly sees their own)
+  const [adminViewAll, setAdminViewAll] = useState(false);
+  const [filter, setFilter] = useState("pending"); // 'pending', 'standalone', 'files', 'urgent', 'done'
   const [newChecklistText, setNewChecklistText] = useState({});
 
+  // Base tasks for current user
+  const userVisibleTasks = useMemo(() => {
+    if (currentUser?.isAdmin && adminViewAll) {
+      return tasks;
+    }
+    // Strictly tasks assigned to current user
+    return tasks.filter((t) => t.assignedToId === currentUser?.id);
+  }, [tasks, currentUser, adminViewAll]);
+
+  // Filter tasks
   const filteredTasks = useMemo(() => {
-    return tasks.filter((t) => {
-      if (filter === "my") return t.assignedToId === currentUser.id && t.status !== "done";
+    return userVisibleTasks.filter((t) => {
+      const isClientLinked = Boolean(t.clientId || t.fileId);
+      if (filter === "standalone") return !isClientLinked && t.status !== "done";
+      if (filter === "files") return isClientLinked && t.status !== "done";
       if (filter === "urgent") return t.priority === "urgent" && t.status !== "done";
       if (filter === "done") return t.status === "done";
-      // 'all' shows pending tasks
+      // 'pending' shows all pending tasks
       return t.status !== "done";
     });
-  }, [tasks, filter, currentUser]);
+  }, [userVisibleTasks, filter]);
 
   const getAssignee = (assignedId) => {
     return teamMembers.find((m) => m.id === assignedId) || teamMembers[0];
@@ -95,68 +110,100 @@ export default function TeamTasks() {
     setNewChecklistText({ ...newChecklistText, [taskId]: "" });
   };
 
+  const pendingCount = userVisibleTasks.filter((t) => t.status !== "done").length;
+  const urgentCount = userVisibleTasks.filter((t) => t.priority === "urgent" && t.status !== "done").length;
+
   return (
     <div className="space-y-4">
-      {/* Title & Stats */}
-      <div className="flex items-center justify-between">
+      {/* Title & Header */}
+      <div className="flex items-start justify-between">
         <div>
           <h1 className="text-xl font-bold tracking-tight text-white flex items-center gap-2">
-            <span>Team Tasks</span>
-            <span className="text-sm font-semibold text-slate-400">
-              ({tasks.filter((t) => t.status !== "done").length})
-            </span>
+            <span>{adminViewAll ? "All Team Tasks" : "My Tasks"}</span>
+            <span className="text-sm font-semibold text-slate-400">({pendingCount})</span>
           </h1>
-          <p className="text-xs text-slate-400">CrossWorld operations & legal assignments</p>
+          <p className="text-xs text-slate-400">
+            {adminViewAll
+              ? "Director Overview: Showing tasks across all members"
+              : `Logged in as ${currentUser?.name} • Personal assignments`}
+          </p>
         </div>
+
+        {/* Admin Overview Switcher (Only visible to Admin) */}
+        {currentUser?.isAdmin && (
+          <button
+            onClick={() => setAdminViewAll(!adminViewAll)}
+            className={`px-2.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 border transition-all cursor-pointer ${
+              adminViewAll
+                ? "bg-[#F15F22] text-white border-[#F15F22] shadow-md shadow-[#F15F22]/20"
+                : "bg-slate-800 text-slate-300 border-white/10 hover:text-white"
+            }`}
+          >
+            <Shield className="w-3.5 h-3.5" />
+            <span>{adminViewAll ? "Showing All" : "Admin View"}</span>
+          </button>
+        )}
       </div>
 
       {/* Filter Tabs */}
       <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 text-xs">
         <button
-          onClick={() => setFilter("all")}
-          className={`px-3.5 py-1.5 rounded-full font-semibold whitespace-nowrap transition-all cursor-pointer ${
-            filter === "all"
+          onClick={() => setFilter("pending")}
+          className={`px-3 py-1.5 rounded-full font-semibold whitespace-nowrap transition-all cursor-pointer ${
+            filter === "pending"
               ? "bg-[#F15F22] text-white shadow-md shadow-[#F15F22]/20"
               : "bg-slate-800/80 text-slate-400 hover:text-white border border-white/5"
           }`}
         >
-          All Pending ({tasks.filter((t) => t.status !== "done").length})
+          All Pending ({pendingCount})
         </button>
 
         <button
-          onClick={() => setFilter("my")}
-          className={`px-3.5 py-1.5 rounded-full font-semibold whitespace-nowrap transition-all cursor-pointer ${
-            filter === "my"
+          onClick={() => setFilter("standalone")}
+          className={`px-3 py-1.5 rounded-full font-semibold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1 ${
+            filter === "standalone"
               ? "bg-[#F15F22] text-white shadow-md shadow-[#F15F22]/20"
               : "bg-slate-800/80 text-slate-400 hover:text-white border border-white/5"
           }`}
         >
-          Assigned to Me ({tasks.filter((t) => t.assignedToId === currentUser.id && t.status !== "done").length})
+          <Pin className="w-3 h-3" />
+          <span>General Tasks</span>
         </button>
 
         <button
-          onClick={() => setFilter("urgent")}
-          className={`px-3.5 py-1.5 rounded-full font-semibold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${
-            filter === "urgent"
-              ? "bg-red-500 text-white shadow-md shadow-red-500/20"
+          onClick={() => setFilter("files")}
+          className={`px-3 py-1.5 rounded-full font-semibold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1 ${
+            filter === "files"
+              ? "bg-[#F15F22] text-white shadow-md shadow-[#F15F22]/20"
               : "bg-slate-800/80 text-slate-400 hover:text-white border border-white/5"
           }`}
         >
-          <span>🔥 Urgent</span>
-          <span className="opacity-80 text-[10px]">
-            ({tasks.filter((t) => t.priority === "urgent" && t.status !== "done").length})
-          </span>
+          <FolderOpen className="w-3 h-3" />
+          <span>Client Cases</span>
         </button>
+
+        {urgentCount > 0 && (
+          <button
+            onClick={() => setFilter("urgent")}
+            className={`px-3 py-1.5 rounded-full font-semibold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1 ${
+              filter === "urgent"
+                ? "bg-red-500 text-white shadow-md shadow-red-500/20"
+                : "bg-slate-800/80 text-red-400 hover:text-red-300 border border-red-500/20"
+            }`}
+          >
+            <span>🔥 Urgent ({urgentCount})</span>
+          </button>
+        )}
 
         <button
           onClick={() => setFilter("done")}
-          className={`px-3.5 py-1.5 rounded-full font-semibold whitespace-nowrap transition-all cursor-pointer ${
+          className={`px-3 py-1.5 rounded-full font-semibold whitespace-nowrap transition-all cursor-pointer ${
             filter === "done"
               ? "bg-emerald-600 text-white shadow-md"
               : "bg-slate-800/80 text-slate-400 hover:text-white border border-white/5"
           }`}
         >
-          Completed ({tasks.filter((t) => t.status === "done").length})
+          Completed
         </button>
       </div>
 
@@ -165,12 +212,13 @@ export default function TeamTasks() {
         {filteredTasks.length === 0 ? (
           <div className="text-center py-12 px-4 rounded-3xl bg-slate-900/50 border border-white/5">
             <CheckCircle2 className="w-10 h-10 text-emerald-500 mx-auto mb-2" />
-            <p className="text-sm font-medium text-slate-300">All clear!</p>
-            <p className="text-xs text-slate-500 mt-1">No tasks matching this filter</p>
+            <p className="text-sm font-medium text-slate-300">No tasks in this list</p>
+            <p className="text-xs text-slate-500 mt-1">Tap the (+) button above to create one</p>
           </div>
         ) : (
           filteredTasks.map((task) => {
             const assignee = getAssignee(task.assignedToId);
+            const isAssignedToMe = task.assignedToId === currentUser?.id;
             const completedCount = task.checklist?.filter((c) => c.completed).length || 0;
             const totalCount = task.checklist?.length || 0;
 
@@ -216,13 +264,20 @@ export default function TeamTasks() {
                   </div>
                 </div>
 
-                {/* Linked Client File (if any) */}
-                {task.clientName && (
-                  <div className="mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800/60 border border-white/5 text-[11px] text-slate-300">
-                    <FolderOpen className="w-3.5 h-3.5 text-[#F15F22]" />
-                    <span>File: {task.clientName}</span>
-                  </div>
-                )}
+                {/* Scope Tag: Client File vs Standalone General Task */}
+                <div className="mt-2.5">
+                  {(task.clientId || task.fileId) ? (
+                    <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-500/10 border border-blue-500/20 text-[11px] text-blue-300 font-medium">
+                      <FolderOpen className="w-3.5 h-3.5 text-blue-400" />
+                      <span>Case: {task.clientName || "Client File"}</span>
+                    </div>
+                  ) : (
+                    <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-500/20 text-[11px] text-amber-300 font-medium">
+                      <Pin className="w-3.5 h-3.5 text-amber-400" />
+                      <span>General Office Task (No file linked)</span>
+                    </div>
+                  )}
+                </div>
 
                 {/* Checklist (Subtasks) */}
                 {task.checklist && task.checklist.length > 0 && (
@@ -264,7 +319,7 @@ export default function TeamTasks() {
                 >
                   <input
                     type="text"
-                    placeholder="+ Add subtask checklist item..."
+                    placeholder="+ Add checklist step..."
                     value={newChecklistText[task.id] || ""}
                     onChange={(e) =>
                       setNewChecklistText({
@@ -284,7 +339,7 @@ export default function TeamTasks() {
                   )}
                 </form>
 
-                {/* Footer: Due date + Assignee + Delete */}
+                {/* Footer: Due date + Assignee */}
                 <div className="mt-3 pt-2.5 border-t border-white/5 flex items-center justify-between text-[11px]">
                   <div className="flex items-center gap-2">
                     <Clock className="w-3.5 h-3.5 text-slate-500" />
@@ -298,7 +353,9 @@ export default function TeamTasks() {
                       >
                         {assignee.avatar}
                       </div>
-                      <span className="text-slate-300">{assignee.name.split(" ")[0]}</span>
+                      <span className="text-slate-300">
+                        {isAssignedToMe ? "You" : assignee.name.split(" ")[0]}
+                      </span>
                     </div>
 
                     <button
@@ -322,4 +379,3 @@ export default function TeamTasks() {
     </div>
   );
 }
-

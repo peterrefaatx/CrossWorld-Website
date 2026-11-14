@@ -1,348 +1,437 @@
 import { useState, useEffect } from "react";
 
-// Initial seed data for team members
-const INITIAL_TEAM_MEMBERS = [
-  { id: "tm_1", name: "Michel Refaat", role: "Legal Director", avatar: "MR", color: "bg-blue-600" },
-  { id: "tm_2", name: "Mina Samir", role: "Senior Immigration Lawyer", avatar: "MS", color: "bg-emerald-600" },
-  { id: "tm_3", name: "Sara Ahmed", role: "Case Coordinator", avatar: "SA", color: "bg-purple-600" },
-  { id: "tm_4", name: "Karim Tarek", role: "Legal Assistant", avatar: "KT", color: "bg-amber-600" },
-];
-
-// Initial seed data for opened client files (Expedientes)
-const INITIAL_FILES = [
+// Initial seed accounts for CrossWorld
+export const INITIAL_ACCOUNTS = [
   {
-    id: "CW-2026-081",
-    client: {
-      fullName: "Mina Kamal Aziz",
-      phone: "+34612345678",
-      email: "mina.kamal@example.com",
-      nationality: "Egyptian",
-      passportOrNie: "A28194012 / Y9812401M",
-    },
-    procedure: {
-      type: "nomadas_digitales",
-      typeName: "Digital Nomad Visa (3 Years)",
-      typeNameAr: "إقامة الرحل الرقميين (ديجيتال نوماد 3 سنوات)",
-      authority: "UGE_CE",
-      authorityName: "UGE Madrid (Grandes Empresas)",
-      expedienteNumber: "28/019284/26",
-      submissionDate: "2026-10-28",
-      targetResolutionDate: "2026-11-20",
-    },
-    stage: "submitted",
-    assignedLawyerId: "tm_2",
-    documents: [
-      { id: "doc_1", title: "Remote Employment Contract (UK)", category: "contract", date: "2026-10-25", size: "1.4 MB" },
-      { id: "doc_2", title: "Social Security Certificate A1", category: "legal", date: "2026-10-26", size: "820 KB" },
-      { id: "doc_3", title: "Bank Statements (Last 3 Months)", category: "finance", date: "2026-10-27", size: "2.1 MB" },
-      { id: "doc_4", title: "UGE Filing Receipt (Justificante)", category: "receipt", date: "2026-10-28", size: "450 KB" },
-    ],
-    notes: [
-      { id: "n_1", author: "Mina Samir", text: "Expediente submitted to UGE via electronic registry. Awaiting administrative silence or positive resolution.", date: "2026-10-28 11:30" },
-      { id: "n_2", author: "Sara Ahmed", text: "Client informed via WhatsApp with the official justificante.", date: "2026-10-28 12:15" },
-    ],
-    createdAt: "2026-10-20",
-    updatedAt: "2026-10-28",
+    id: "tm_1",
+    email: "michel@crossworldspain.com",
+    name: "Michel Refaat",
+    role: "Legal Director",
+    isAdmin: true,
+    avatar: "MR",
+    color: "bg-blue-600",
+    password: "123",
   },
   {
-    id: "CW-2026-079",
-    client: {
-      fullName: "Ahmed Hassan Ibrahim",
-      phone: "+34698765432",
-      email: "ahmed.hassan@example.com",
-      nationality: "Egyptian",
-      passportOrNie: "B71829011",
-    },
-    procedure: {
-      type: "arraigo_sociolaboral",
-      typeName: "Arraigo Sociolaboral",
-      typeNameAr: "تصريح إقامة بالارايجو العمالي",
-      authority: "EXTRANJERIA_MADRID",
-      authorityName: "Oficina de Extranjería (Calle Silva)",
-      expedienteNumber: "28/008471/26",
-      submissionDate: "2026-09-14",
-      targetResolutionDate: "2026-11-18",
-    },
-    stage: "requerimiento",
-    assignedLawyerId: "tm_1",
-    documents: [
-      { id: "doc_11", title: "Passport Full Copy", category: "passport", date: "2026-09-10", size: "3.2 MB" },
-      { id: "doc_12", title: "Hostelería Employment Contract (40h)", category: "contract", date: "2026-09-12", size: "1.1 MB" },
-      { id: "doc_13", title: "Empadronamiento Histórico (2 Years)", category: "padron", date: "2026-09-11", size: "620 KB" },
-      { id: "doc_14", title: "Requerimiento Notice - Notificaciones 060", category: "alert", date: "2026-11-10", size: "380 KB" },
-    ],
-    notes: [
-      { id: "n_11", author: "Michel Refaat", text: "URGENT: Extranjería requested updated Vida Laboral from the hiring company. 10 business days deadline.", date: "2026-11-10 16:45" },
-    ],
-    createdAt: "2026-09-05",
-    updatedAt: "2026-11-10",
+    id: "tm_2",
+    email: "mina@crossworldspain.com",
+    name: "Mina Samir",
+    role: "Senior Immigration Lawyer",
+    isAdmin: false,
+    avatar: "MS",
+    color: "bg-emerald-600",
+    password: "123",
   },
   {
-    id: "CW-2026-083",
-    client: {
-      fullName: "Maria Clara Dos Santos",
-      phone: "+34654321987",
-      email: "maria.santos@example.com",
-      nationality: "Brazilian",
-      passportOrNie: "BR4819201",
-    },
-    procedure: {
-      type: "no_lucrativa",
-      typeName: "Non-Lucrative Residency",
-      typeNameAr: "الإقامة غير الربحية (إقامة التمويل الذاتي)",
-      authority: "CONSULATE",
-      authorityName: "Spanish Consulate São Paulo",
-      expedienteNumber: "SP/2026/NL-491",
-      submissionDate: "2026-11-04",
-      targetResolutionDate: "2026-12-05",
-    },
-    stage: "collecting_docs",
-    assignedLawyerId: "tm_2",
-    documents: [
-      { id: "doc_21", title: "Criminal Record Certificate (Apostilled)", category: "legal", date: "2026-11-01", size: "1.8 MB" },
-      { id: "doc_22", title: "Medical Certificate (Format 2026)", category: "medical", date: "2026-11-02", size: "540 KB" },
-    ],
-    notes: [
-      { id: "n_21", author: "Karim Tarek", text: "Waiting for sworn translation of bank investment portfolio (400% IPREM).", date: "2026-11-04 10:00" },
-    ],
-    createdAt: "2026-11-01",
-    updatedAt: "2026-11-04",
+    id: "tm_3",
+    email: "sara@crossworldspain.com",
+    name: "Sara Ahmed",
+    role: "Case Coordinator",
+    isAdmin: false,
+    avatar: "SA",
+    color: "bg-purple-600",
+    password: "123",
   },
   {
-    id: "CW-2026-074",
-    client: {
-      fullName: "Tarek Mohamed El-Sayed",
-      phone: "+34623456789",
-      email: "tarek.elsayed@example.com",
-      nationality: "Egyptian",
-      passportOrNie: "A91028471 / Z1092841X",
-    },
-    procedure: {
-      type: "estudio",
-      typeName: "Student Stay (FP Grado Superior)",
-      typeNameAr: "تصريح دراسة وتدريب مهني (FP)",
-      authority: "EXTRANJERIA_MADRID",
-      authorityName: "Delegación del Gobierno Madrid",
-      expedienteNumber: "28/005912/26",
-      submissionDate: "2026-08-20",
-      targetResolutionDate: "2026-10-15",
-    },
-    stage: "favorable",
-    assignedLawyerId: "tm_3",
-    documents: [
-      { id: "doc_31", title: "FP Enrollment Letter & Payment Proof", category: "school", date: "2026-08-15", size: "1.9 MB" },
-      { id: "doc_32", title: "Sanitas Student Health Insurance", category: "insurance", date: "2026-08-18", size: "750 KB" },
-      { id: "doc_33", title: "RESOLUCIÓN CONCEDIDA (Resolución Favorable)", category: "resolution", date: "2026-10-18", size: "910 KB" },
-    ],
-    notes: [
-      { id: "n_31", author: "Sara Ahmed", text: "Favorable resolution received! Cita for Huellas (fingerprints) booked at Aluche for Nov 24.", date: "2026-10-18 14:20" },
-    ],
-    createdAt: "2026-08-10",
-    updatedAt: "2026-10-18",
+    id: "tm_4",
+    email: "karim@crossworldspain.com",
+    name: "Karim Tarek",
+    role: "Legal Assistant",
+    isAdmin: false,
+    avatar: "KT",
+    color: "bg-amber-600",
+    password: "123",
   },
 ];
 
-// Initial seed data for Team Tasks
-const INITIAL_TASKS = [
+// Initial seed: Clients (Opened Files)
+// NOTE: Opened files belong to the whole office / team and are NOT assigned to any single user.
+export const INITIAL_CLIENTS = [
   {
-    id: "tsk_1",
-    title: "Answer Requerimiento for Ahmed Hassan (Vida Laboral)",
-    description: "Submit updated company vida laboral and tax clearance before deadline to Extranjería.",
-    fileId: "CW-2026-079",
-    clientName: "Ahmed Hassan Ibrahim",
-    assignedToId: "tm_1",
+    id: "cli_1",
+    fullName: "Mina Kamal Aziz",
+    phone: "+34612345678",
+    email: "mina.kamal@example.com",
+    program: "Digital Nomad Visa (3 Years)",
+    notes: "UK software engineer, submitted to UGE Madrid.",
+    status: "Active",
+    createdAt: "2026-10-28",
+  },
+  {
+    id: "cli_2",
+    fullName: "Ahmed Hassan Ibrahim",
+    phone: "+34698765432",
+    email: "ahmed.hassan@example.com",
+    program: "Arraigo Sociolaboral",
+    notes: "Madrid restaurant employment contract, answering requerimiento.",
+    status: "Active",
+    createdAt: "2026-09-14",
+  },
+  {
+    id: "cli_3",
+    fullName: "Maria Clara Dos Santos",
+    phone: "+34654321987",
+    email: "maria.santos@example.com",
+    program: "Non-Lucrative Residency",
+    notes: "São Paulo Consulate application, preparing bank translations.",
+    status: "Active",
+    createdAt: "2026-11-04",
+  },
+  {
+    id: "cli_4",
+    fullName: "Tarek Mohamed El-Sayed",
+    phone: "+34623456789",
+    email: "tarek.elsayed@example.com",
+    program: "Student Stay (FP / Master)",
+    notes: "Favorable resolution granted. Fingerprint appointment booked.",
+    status: "Concedido",
+    createdAt: "2026-08-20",
+  },
+];
+
+// Initial seed: Team Tasks (Standalone general office tasks + Client-linked tasks)
+// Tasks are assigned to specific team members so each member only sees their own work.
+export const INITIAL_TASKS = [
+  // Standalone general tasks (NO FILE/CLIENT LINKED)
+  {
+    id: "tsk_stand_1",
+    title: "Renew office Digital Certificate on FNMT Portal",
+    description: "General office task: FNMT software certificate expires this month.",
+    clientId: null,
+    clientName: null,
+    assignedToId: "tm_1", // Michel
     priority: "urgent",
-    dueDate: "2026-11-18",
+    dueDate: "2026-11-19",
     status: "in_progress",
     checklist: [
-      { id: "c1", text: "Contact hiring manager for updated TC2", completed: true },
-      { id: "c2", text: "Draft legal response escrito de alegaciones", completed: true },
-      { id: "c3", text: "Sign with digital certificate and submit via Mercurio", completed: false },
+      { id: "c_s1", text: "Request code on FNMT website", completed: true },
+      { id: "c_s2", text: "Identity verification at Agencia Tributaria", completed: false },
     ],
     createdAt: "2026-11-10",
   },
   {
-    id: "tsk_2",
-    title: "Check UGE portal for Mina Kamal Digital Nomad resolution",
-    description: "Check if 20 business days administrative silence is reached or if resolution is uploaded.",
-    fileId: "CW-2026-081",
-    clientName: "Mina Kamal Aziz",
-    assignedToId: "tm_2",
-    priority: "high",
-    dueDate: "2026-11-17",
+    id: "tsk_stand_2",
+    title: "Call Sworn Translator Association for bulk rates",
+    description: "General office task: Negotiate Arabic to Spanish translation package prices.",
+    clientId: null,
+    clientName: null,
+    assignedToId: "tm_4", // Karim
+    priority: "normal",
+    dueDate: "2026-11-20",
     status: "todo",
-    checklist: [
-      { id: "c4", text: "Log into UGE Mercurio portal", completed: false },
-      { id: "c5", text: "Download resolution or verify positive silence", completed: false },
-    ],
+    checklist: [],
     createdAt: "2026-11-12",
   },
   {
-    id: "tsk_3",
-    title: "Review sworn translations for Maria Santos Non-Lucrativa",
-    description: "Verify bank balance conversion and apostille stamps on Brazilian documents.",
-    fileId: "CW-2026-083",
-    clientName: "Maria Clara Dos Santos",
-    assignedToId: "tm_4",
-    priority: "normal",
-    dueDate: "2026-11-19",
+    id: "tsk_stand_3",
+    title: "Review new Arraigo regulations summary",
+    description: "Prepare bullet points on new Spanish immigration reform for team meeting.",
+    clientId: null,
+    clientName: null,
+    assignedToId: "tm_2", // Mina Samir
+    priority: "high",
+    dueDate: "2026-11-21",
     status: "todo",
+    checklist: [],
+    createdAt: "2026-11-14",
+  },
+
+  // Client-linked tasks
+  {
+    id: "tsk_cli_1",
+    title: "Answer Requerimiento for Ahmed Hassan (Vida Laboral)",
+    description: "Submit updated company TC2 and tax clearance to Extranjería.",
+    clientId: "cli_2",
+    clientName: "Ahmed Hassan Ibrahim",
+    assignedToId: "tm_1", // Michel
+    priority: "urgent",
+    dueDate: "2026-11-18",
+    status: "in_progress",
     checklist: [
-      { id: "c6", text: "Check IPREM annual amount (min €28,800)", completed: true },
-      { id: "c7", text: "Verify sworn translator stamp & registry number", completed: false },
+      { id: "c1", text: "Get updated Vida Laboral from hiring company", completed: true },
+      { id: "c2", text: "Submit legal escrito via Mercurio", completed: false },
     ],
-    createdAt: "2026-11-13",
+    createdAt: "2026-11-10",
   },
   {
-    id: "tsk_4",
+    id: "tsk_cli_2",
+    title: "Check UGE portal for Mina Kamal resolution",
+    description: "Verify if positive resolution has been issued on Mercurio.",
+    clientId: "cli_1",
+    clientName: "Mina Kamal Aziz",
+    assignedToId: "tm_2", // Mina Samir
+    priority: "high",
+    dueDate: "2026-11-17",
+    status: "todo",
+    checklist: [],
+    createdAt: "2026-11-12",
+  },
+  {
+    id: "tsk_cli_3",
     title: "Prepare TIE Fingerprint file for Tarek El-Sayed",
-    description: "Prepare EX-17 form, Modelo 790 012 fee payment sheet, and resolution printout for appointment at Aluche.",
-    fileId: "CW-2026-074",
+    description: "Print EX-17 and pay Tasa 790 012 for Police fingerprint appointment.",
+    clientId: "cli_4",
     clientName: "Tarek Mohamed El-Sayed",
-    assignedToId: "tm_3",
+    assignedToId: "tm_3", // Sara
     priority: "normal",
     dueDate: "2026-11-23",
     status: "in_progress",
     checklist: [
-      { id: "c8", text: "Fill EX-17 form with NIE Z1092841X", completed: true },
-      { id: "c9", text: "Generate Tasa 790 012 (16.08€)", completed: true },
-      { id: "c10", text: "Send package to client with instructions", completed: false },
+      { id: "c8", text: "Fill EX-17 form with NIE", completed: true },
+      { id: "c9", text: "Download Tasa 790 012 fee sheet", completed: true },
     ],
     createdAt: "2026-11-10",
   },
 ];
 
 // Storage keys
-const STORAGE_FILES_KEY = "cw_team_files_v1";
-const STORAGE_TASKS_KEY = "cw_team_tasks_v1";
-const STORAGE_USER_KEY = "cw_team_current_user_v1";
+const STORAGE_USERS_KEY = "cw_team_users_v4";
+const STORAGE_CLIENTS_KEY = "cw_team_clients_v4";
+const STORAGE_TASKS_KEY = "cw_team_tasks_v4";
+const STORAGE_AUTH_SESSION = "cw_team_auth_session_v4";
 
-// Simple PubSub event dispatcher so all components stay reactive
 const listeners = new Set();
 const notifyListeners = () => {
-  listeners.forEach((listener) => listener());
+  listeners.forEach((listener) => {
+    try {
+      listener();
+    } catch (e) {
+      console.error("Listener error:", e);
+    }
+  });
 };
 
-// Store APIs
+function getInitials(name) {
+  if (!name) return "CW";
+  const parts = name.trim().split(/\s+/);
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
 export const teamStore = {
-  // Get all files
-  getFiles: () => {
+  // ================= USERS MANAGEMENT (ADMIN) =================
+  getUsers: () => {
     try {
-      const data = localStorage.getItem(STORAGE_FILES_KEY);
-      return data ? JSON.parse(data) : INITIAL_FILES;
+      const data = localStorage.getItem(STORAGE_USERS_KEY);
+      if (data) {
+        const parsed = JSON.parse(data);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return parsed;
+        }
+      }
+      // Initialize with default seed accounts
+      localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(INITIAL_ACCOUNTS));
+      return INITIAL_ACCOUNTS;
     } catch {
-      return INITIAL_FILES;
+      return INITIAL_ACCOUNTS;
     }
   },
 
-  // Save files
-  saveFiles: (files) => {
+  saveUsers: (users) => {
     try {
-      localStorage.setItem(STORAGE_FILES_KEY, JSON.stringify(files));
+      localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users));
       notifyListeners();
     } catch (e) {
-      console.error("Failed to save files:", e);
+      console.error("Failed to save users:", e);
     }
   },
 
-  // Add new file
-  addFile: (fileData) => {
-    const files = teamStore.getFiles();
-    const newId = `CW-2026-${String(files.length + 85).padStart(3, "0")}`;
-    const newFile = {
-      ...fileData,
-      id: newId,
-      documents: fileData.documents || [],
-      notes: fileData.notes || [],
-      createdAt: new Date().toISOString().split("T")[0],
-      updatedAt: new Date().toISOString().split("T")[0],
+  addUser: (userData) => {
+    const users = teamStore.getUsers();
+    const cleanEmail = userData.email.trim().toLowerCase();
+
+    // Check duplicate email
+    if (users.some((u) => u.email.toLowerCase() === cleanEmail)) {
+      return { success: false, error: "An account with this email already exists." };
+    }
+
+    const newUser = {
+      id: `tm_${Date.now()}`,
+      email: cleanEmail,
+      name: userData.name.trim(),
+      role: userData.role?.trim() || "Legal Assistant",
+      isAdmin: Boolean(userData.isAdmin),
+      avatar: userData.avatar || getInitials(userData.name),
+      color: userData.color || "bg-blue-600",
+      password: userData.password || "123",
     };
-    const updated = [newFile, ...files];
-    teamStore.saveFiles(updated);
-    return newFile;
+
+    const updated = [...users, newUser];
+    teamStore.saveUsers(updated);
+    return { success: true, user: newUser };
   },
 
-  // Update file stage or properties
-  updateFile: (id, updates) => {
-    const files = teamStore.getFiles();
-    const updated = files.map((f) => {
-      if (f.id === id) {
+  updateUser: (id, updates) => {
+    const users = teamStore.getUsers();
+    const userIndex = users.findIndex((u) => u.id === id);
+    if (userIndex === -1) {
+      return { success: false, error: "User not found." };
+    }
+
+    // Check email uniqueness if email is changed
+    if (updates.email) {
+      const cleanEmail = updates.email.trim().toLowerCase();
+      const duplicate = users.find((u) => u.id !== id && u.email.toLowerCase() === cleanEmail);
+      if (duplicate) {
+        return { success: false, error: "Another account already uses this email." };
+      }
+      updates.email = cleanEmail;
+    }
+
+    if (updates.name && !updates.avatar) {
+      updates.avatar = getInitials(updates.name);
+    }
+
+    const updatedUser = { ...users[userIndex], ...updates };
+    const updatedUsers = [...users];
+    updatedUsers[userIndex] = updatedUser;
+
+    teamStore.saveUsers(updatedUsers);
+
+    // If the updated user is the currently logged in user, update active session
+    const current = teamStore.getCurrentUser();
+    if (current && current.id === id) {
+      localStorage.setItem(STORAGE_AUTH_SESSION, JSON.stringify(updatedUser));
+      notifyListeners();
+    }
+
+    return { success: true, user: updatedUser };
+  },
+
+  deleteUser: (id) => {
+    const users = teamStore.getUsers();
+    const target = users.find((u) => u.id === id);
+    if (!target) {
+      return { success: false, error: "User not found." };
+    }
+
+    // Safety: ensure at least one administrator remains
+    if (target.isAdmin) {
+      const remainingAdmins = users.filter((u) => u.id !== id && u.isAdmin);
+      if (remainingAdmins.length === 0) {
         return {
-          ...f,
-          ...updates,
-          updatedAt: new Date().toISOString().split("T")[0],
+          success: false,
+          error: "Cannot delete the only remaining administrator account.",
         };
       }
-      return f;
-    });
-    teamStore.saveFiles(updated);
+    }
+
+    const updatedUsers = users.filter((u) => u.id !== id);
+    teamStore.saveUsers(updatedUsers);
+
+    // If the deleted user is the current user, log out
+    const current = teamStore.getCurrentUser();
+    if (current && current.id === id) {
+      teamStore.logout();
+    }
+
+    return { success: true };
   },
 
-  // Add document to file
-  addDocument: (fileId, doc) => {
-    const files = teamStore.getFiles();
-    const updated = files.map((f) => {
-      if (f.id === fileId) {
-        return {
-          ...f,
-          documents: [
-            ...(f.documents || []),
-            {
-              id: `doc_${Date.now()}`,
-              date: new Date().toISOString().split("T")[0],
-              ...doc,
-            },
-          ],
-          updatedAt: new Date().toISOString().split("T")[0],
-        };
+  // ================= AUTHENTICATION =================
+  login: (email, password) => {
+    const cleanEmail = email.toLowerCase().trim();
+    const cleanPassword = password.trim();
+    const users = teamStore.getUsers();
+
+    const account = users.find(
+      (a) => a.email.toLowerCase() === cleanEmail && a.password === cleanPassword
+    );
+
+    if (account) {
+      localStorage.setItem(STORAGE_AUTH_SESSION, JSON.stringify(account));
+      notifyListeners();
+      return { success: true, user: account };
+    }
+
+    return {
+      success: false,
+      error: "Invalid email or password. Please verify your credentials.",
+    };
+  },
+
+  logout: () => {
+    localStorage.removeItem(STORAGE_AUTH_SESSION);
+    notifyListeners();
+  },
+
+  getCurrentUser: () => {
+    try {
+      const data = localStorage.getItem(STORAGE_AUTH_SESSION);
+      return data ? JSON.parse(data) : null;
+    } catch {
+      return null;
+    }
+  },
+
+  // ================= CLIENTS (OPENED FILES - SHARED) =================
+  getClients: () => {
+    try {
+      const data = localStorage.getItem(STORAGE_CLIENTS_KEY);
+      if (data) {
+        const parsed = JSON.parse(data);
+        if (Array.isArray(parsed)) return parsed;
       }
-      return f;
-    });
-    teamStore.saveFiles(updated);
+      localStorage.setItem(STORAGE_CLIENTS_KEY, JSON.stringify(INITIAL_CLIENTS));
+      return INITIAL_CLIENTS;
+    } catch {
+      return INITIAL_CLIENTS;
+    }
   },
 
-  // Add note to file
-  addNote: (fileId, noteText, authorName = "Team Member") => {
-    const files = teamStore.getFiles();
-    const updated = files.map((f) => {
-      if (f.id === fileId) {
-        return {
-          ...f,
-          notes: [
-            {
-              id: `n_${Date.now()}`,
-              author: authorName,
-              text: noteText,
-              date: new Date().toISOString().replace("T", " ").slice(0, 16),
-            },
-            ...(f.notes || []),
-          ],
-          updatedAt: new Date().toISOString().split("T")[0],
-        };
-      }
-      return f;
-    });
-    teamStore.saveFiles(updated);
+  saveClients: (clients) => {
+    try {
+      localStorage.setItem(STORAGE_CLIENTS_KEY, JSON.stringify(clients));
+      notifyListeners();
+    } catch (e) {
+      console.error("Failed to save clients:", e);
+    }
   },
 
-  // Delete file
-  deleteFile: (id) => {
-    const files = teamStore.getFiles();
-    const updated = files.filter((f) => f.id !== id);
-    teamStore.saveFiles(updated);
+  addClient: (clientData) => {
+    const clients = teamStore.getClients();
+    const newClient = {
+      fullName: clientData.fullName.trim(),
+      phone: clientData.phone.trim(),
+      email: clientData.email ? clientData.email.trim() : "",
+      program: clientData.program || "General Immigration",
+      notes: clientData.notes ? clientData.notes.trim() : "",
+      id: `cli_${Date.now()}`,
+      status: clientData.status || "Active",
+      createdAt: new Date().toISOString().split("T")[0],
+    };
+    const updated = [newClient, ...clients];
+    teamStore.saveClients(updated);
+    return newClient;
   },
 
-  // Get all tasks
+  updateClient: (id, updates) => {
+    const clients = teamStore.getClients();
+    const updated = clients.map((c) => (c.id === id ? { ...c, ...updates } : c));
+    teamStore.saveClients(updated);
+  },
+
+  deleteClient: (id) => {
+    const clients = teamStore.getClients();
+    const updated = clients.filter((c) => c.id !== id);
+    teamStore.saveClients(updated);
+  },
+
+  // ================= TASKS (ASSIGNED TO USERS) =================
   getTasks: () => {
     try {
       const data = localStorage.getItem(STORAGE_TASKS_KEY);
-      return data ? JSON.parse(data) : INITIAL_TASKS;
+      if (data) {
+        const parsed = JSON.parse(data);
+        if (Array.isArray(parsed)) return parsed;
+      }
+      localStorage.setItem(STORAGE_TASKS_KEY, JSON.stringify(INITIAL_TASKS));
+      return INITIAL_TASKS;
     } catch {
       return INITIAL_TASKS;
     }
   },
 
-  // Save tasks
   saveTasks: (tasks) => {
     try {
       localStorage.setItem(STORAGE_TASKS_KEY, JSON.stringify(tasks));
@@ -352,12 +441,14 @@ export const teamStore = {
     }
   },
 
-  // Add new task
   addTask: (taskData) => {
     const tasks = teamStore.getTasks();
     const newTask = {
       ...taskData,
       id: `tsk_${Date.now()}`,
+      clientId: taskData.clientId || null,
+      clientName: taskData.clientName || null,
+      assignedToId: taskData.assignedToId,
       status: taskData.status || "todo",
       checklist: taskData.checklist || [],
       createdAt: new Date().toISOString().split("T")[0],
@@ -367,12 +458,11 @@ export const teamStore = {
     return newTask;
   },
 
-  // Toggle task checklist item
   toggleChecklistItem: (taskId, checkId) => {
     const tasks = teamStore.getTasks();
     const updated = tasks.map((t) => {
       if (t.id === taskId) {
-        const newChecklist = t.checklist.map((item) =>
+        const newChecklist = (t.checklist || []).map((item) =>
           item.id === checkId ? { ...item, completed: !item.completed } : item
         );
         const allDone = newChecklist.length > 0 && newChecklist.every((i) => i.completed);
@@ -387,7 +477,6 @@ export const teamStore = {
     teamStore.saveTasks(updated);
   },
 
-  // Toggle task done
   toggleTaskStatus: (taskId) => {
     const tasks = teamStore.getTasks();
     const updated = tasks.map((t) => {
@@ -402,38 +491,16 @@ export const teamStore = {
     teamStore.saveTasks(updated);
   },
 
-  // Delete task
   deleteTask: (taskId) => {
     const tasks = teamStore.getTasks();
     const updated = tasks.filter((t) => t.id !== taskId);
     teamStore.saveTasks(updated);
   },
 
-  // Team members list
-  getTeamMembers: () => INITIAL_TEAM_MEMBERS,
-
-  // Current active user
-  getCurrentUser: () => {
-    try {
-      const data = localStorage.getItem(STORAGE_USER_KEY);
-      return data ? JSON.parse(data) : INITIAL_TEAM_MEMBERS[0];
-    } catch {
-      return INITIAL_TEAM_MEMBERS[0];
-    }
-  },
-
-  // Set active user
-  setCurrentUser: (user) => {
-    try {
-      localStorage.setItem(STORAGE_USER_KEY, JSON.stringify(user));
-      notifyListeners();
-    } catch (e) {
-      console.error("Failed to set user:", e);
-    }
-  },
+  getTeamMembers: () => teamStore.getUsers(),
 };
 
-// React hook to access and subscribe to store updates
+// React hook
 export function useTeamData() {
   const [, setTick] = useState(0);
 
@@ -444,11 +511,10 @@ export function useTeamData() {
   }, []);
 
   return {
-    files: teamStore.getFiles(),
+    currentUser: teamStore.getCurrentUser(),
+    clients: teamStore.getClients(),
     tasks: teamStore.getTasks(),
     teamMembers: teamStore.getTeamMembers(),
-    currentUser: teamStore.getCurrentUser(),
     store: teamStore,
   };
 }
-
