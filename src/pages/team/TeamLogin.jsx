@@ -51,6 +51,10 @@ function TeamLoginContent() {
   return (
     <div
       className="min-h-dvh min-h-screen flex flex-col justify-between items-center px-4 sm:px-6 py-6 sm:py-10 bg-[#F0F4F9] dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] font-gsc admin-scope selection:bg-[#D3E3FD] selection:text-[#041E49] transition-colors duration-200"
+      style={{
+        paddingTop: "calc(1.5rem + env(safe-area-inset-top, 0px))",
+        paddingBottom: "calc(1.5rem + env(safe-area-inset-bottom, 0px))",
+      }}
       dir="ltr"
     >
       <SEO
@@ -78,9 +82,9 @@ function TeamLoginContent() {
           <div className="text-center space-y-2">
             <div className="flex items-center justify-center w-full pb-1">
               <img
-                src={isDark ? "/images/logofooterdark.svg" : "/images/logofooter.svg"}
-                alt="CrossWorld"
-                className="h-8 sm:h-9 w-auto object-contain"
+                src={isDark ? "/images/logo png.png" : "/images/email-official-logo.png"}
+                alt="CrossWorld Spain Services"
+                className="h-9 sm:h-10 w-auto object-contain"
               />
             </div>
             <h1 className="text-xl font-medium tracking-tight text-[#202124] dark:text-[#E8EAED]">

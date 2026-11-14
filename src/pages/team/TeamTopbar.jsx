@@ -220,8 +220,14 @@ export function TeamTopbar({ clients = [], tasks = [], currentUser, onOpenQuickA
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 w-full z-50 h-16 bg-[#F0F4F9] dark:bg-[#202124] border-0 shadow-none px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 transition-colors duration-150 select-none">
-      {/* ── Left: Brand & Official Logo ── */}
+    <header
+      className="fixed top-0 left-0 right-0 w-full z-50 bg-[#F0F4F9] dark:bg-[#202124] border-0 shadow-none px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 transition-colors duration-150 select-none"
+      style={{
+        paddingTop: "env(safe-area-inset-top, 0px)",
+        height: "calc(4rem + env(safe-area-inset-top, 0px))",
+      }}
+    >
+      {/* ── Left: Brand & Official Full Logo ── */}
       <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
         <Link
           to="/team/files"
@@ -229,13 +235,13 @@ export function TeamTopbar({ clients = [], tasks = [], currentUser, onOpenQuickA
           title="CrossWorld Team Portal"
         >
           <img
-            src={isDark ? "/images/logofooterdark.svg" : "/images/logofooter.svg"}
-            alt="CrossWorld"
+            src={isDark ? "/images/logo png.png" : "/images/email-official-logo.png"}
+            alt="CrossWorld Spain Services"
             className="h-7 sm:h-8 w-auto object-contain shrink-0"
           />
 
           <div className="flex items-baseline">
-            <span className="font-gsc font-medium text-[17px] sm:text-[18px] tracking-[-0.02em] text-[#5F6368] dark:text-[#9AA0A6] ml-1.5 hidden xs:inline">
+            <span className="font-gsc font-medium text-[15px] sm:text-[17px] tracking-[-0.02em] text-[#5F6368] dark:text-[#9AA0A6] ml-1 hidden xs:inline">
               Team
             </span>
           </div>
@@ -287,7 +293,13 @@ export function TeamTopbar({ clients = [], tasks = [], currentUser, onOpenQuickA
 
       {/* ── Mobile Search Overlay (< sm) ── */}
       {mobileSearchOpen && (
-        <div className="sm:hidden absolute inset-0 z-50 bg-[#F0F4F9] dark:bg-[#202124] px-2.5 flex items-center gap-2 animate-in fade-in duration-150">
+        <div
+          className="sm:hidden absolute inset-0 z-50 bg-[#F0F4F9] dark:bg-[#202124] px-2.5 flex items-center gap-2 animate-in fade-in duration-150"
+          style={{
+            paddingTop: "env(safe-area-inset-top, 0px)",
+            height: "calc(4rem + env(safe-area-inset-top, 0px))",
+          }}
+        >
           <button
             type="button"
             onClick={() => {

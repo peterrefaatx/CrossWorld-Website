@@ -230,7 +230,13 @@ function TeamLayoutContent() {
       />
 
       {/* ── Main Outlet Content ── */}
-      <main className="max-w-5xl mx-auto px-3.5 sm:px-6 pt-20 pb-24">
+      <main
+        className="max-w-5xl mx-auto px-3.5 sm:px-6"
+        style={{
+          paddingTop: "calc(5rem + env(safe-area-inset-top, 0px))",
+          paddingBottom: "calc(6rem + env(safe-area-inset-bottom, 0px))",
+        }}
+      >
         <Outlet />
       </main>
 
@@ -238,7 +244,7 @@ function TeamLayoutContent() {
       <nav
         aria-label="Team Navigation"
         className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#282A2C]/95 backdrop-blur-md border-t border-[#DADCE0] dark:border-[#3C4043] px-2 py-1.5 transition-colors"
-        style={{ paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))" }}
+        style={{ paddingBottom: "calc(0.5rem + env(safe-area-inset-bottom, 0px))" }}
       >
         <div className="flex items-center justify-around max-w-md mx-auto">
           {/* Tab 1: Opened Files */}
