@@ -47,15 +47,6 @@ export default function TeamFiles() {
   const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
   const [clientToDelete, setClientToDelete] = useState(null);
 
-  // Manage Programs Modal State
-  const [manageProgramsOpen, setManageProgramsOpen] = useState(false);
-  const [newProgramInput, setNewProgramInput] = useState("");
-  const [programError, setProgramError] = useState("");
-  const [editingProgName, setEditingProgName] = useState(null);
-  const [editingProgValue, setEditingProgValue] = useState("");
-  const [deleteProgConfirmOpen, setDeleteProgConfirmOpen] = useState(false);
-  const [progToDelete, setProgToDelete] = useState(null);
-
   // Client Form State (Add / Edit)
   const [form, setForm] = useState({
     fullName: "",
@@ -157,47 +148,6 @@ export default function TeamFiles() {
     setEditingClientId(null);
   };
 
-  // Program Management Handlers
-  const handleAddProgramDirect = (e) => {
-    if (e && e.preventDefault) e.preventDefault();
-    setProgramError("");
-    const res = store.addProgram(newProgramInput);
-    if (!res.success) {
-      setProgramError(res.error || "Failed to add program.");
-      return;
-    }
-    setNewProgramInput("");
-  };
-
-  const handleStartEditProg = (prog) => {
-    setEditingProgName(prog);
-    setEditingProgValue(prog);
-    setProgramError("");
-  };
-
-  const handleSaveEditProg = (oldProg) => {
-    setProgramError("");
-    const res = store.updateProgram(oldProg, editingProgValue);
-    if (!res.success) {
-      setProgramError(res.error || "Failed to rename program.");
-      return;
-    }
-    setEditingProgName(null);
-    setEditingProgValue("");
-  };
-
-  const handlePromptDeleteProg = (prog) => {
-    setProgToDelete(prog);
-    setDeleteProgConfirmOpen(true);
-  };
-
-  const handleConfirmDeleteProg = () => {
-    if (!progToDelete) return;
-    store.deleteProgram(progToDelete);
-    setDeleteProgConfirmOpen(false);
-    setProgToDelete(null);
-  };
-
   const handlePromptDelete = (client) => {
     setClientToDelete(client);
     setDeleteConfirmOpen(true);
@@ -227,7 +177,7 @@ export default function TeamFiles() {
         }
       />
 
-      {/* Search and Filters Bar (Search Input + Program Filter Dropdown Menu + Manage Programs Button) */}
+      {/* Search and Filters Bar (Search Input + Program Filter Dropdown Menu) */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
         <div className="relative flex-1">
           <AdminInput
@@ -250,7 +200,7 @@ export default function TeamFiles() {
         </div>
 
         {/* Program Filter Dropdown Next to Search */}
-        <div className="w-full sm:w-60 shrink-0">
+        <div className="w-full sm:w-64 shrink-0">
           <AdminSelect
             value={programFilter}
             onChange={(e) => setProgramFilter(e.target.value)}
@@ -269,20 +219,6 @@ export default function TeamFiles() {
               );
             })}
           </AdminSelect>
-        </div>
-
-        {/* Manage Programs Button */}
-        <div className="shrink-0">
-          <AdminButton
-            variant="outline"
-            size="sm"
-            icon={Briefcase}
-            onClick={() => setManageProgramsOpen(true)}
-            title="Add, edit, or remove program names"
-            className="w-full sm:w-auto"
-          >
-            Programs
-          </AdminButton>
         </div>
       </div>
 
@@ -620,31 +556,18 @@ export default function TeamFiles() {
             />
           </div>
 
-          <div className="space-y-1.5">
-            <div className="flex items-center justify-between">
-              <label className="block text-xs font-medium text-[#202124] dark:text-[#E8EAED]">
-                Applied Immigration Program <span className="text-[#D93025] ml-0.5">*</span>
-              </label>
-              <button
-                type="button"
-                onClick={() => setManageProgramsOpen(true)}
-                className="text-[11px] font-medium text-[#1A73E8] dark:text-[#8AB4F8] hover:underline cursor-pointer"
-              >
-                + Manage Programs
-              </button>
-            </div>
-            <AdminSelect
-              value={form.program}
-              onChange={(e) => setForm({ ...form, program: e.target.value })}
-              required
-            >
-              {formProgramOptions.map((prog) => (
-                <option key={prog} value={prog}>
-                  {prog}
-                </option>
-              ))}
-            </AdminSelect>
-          </div>
+          <AdminSelect
+            label="Applied Immigration Program"
+            value={form.program}
+            onChange={(e) => setForm({ ...form, program: e.target.value })}
+            required
+          >
+            {formProgramOptions.map((prog) => (
+              <option key={prog} value={prog}>
+                {prog}
+              </option>
+            ))}
+          </AdminSelect>
 
           <AdminTextarea
             label="Internal Notes (Shared with Office)"
@@ -655,154 +578,6 @@ export default function TeamFiles() {
           />
         </form>
       </AdminModal>
-
-      {/* Manage Programs Modal (AdminModal) */}
-      <AdminModal
-        open={manageProgramsOpen}
-        onClose={() => {
-          setManageProgramsOpen(false);
-          setEditingProgName(null);
-          setProgramError("");
-        }}
-        title={`Manage Immigration Programs (${programsList.length})`}
-        description="Add, edit, or remove program names used across all client files."
-        size="md"
-        footer={
-          <div className="flex justify-end w-full">
-            <AdminButton
-              variant="secondary"
-              size="sm"
-              onClick={() => {
-                setManageProgramsOpen(false);
-                setEditingProgName(null);
-                setProgramError("");
-              }}
-            >
-              Done
-            </AdminButton>
-          </div>
-        }
-      >
-        <div className="space-y-4 py-1">
-          {/* Add Program Form */}
-          <form onSubmit={handleAddProgramDirect} className="flex gap-2">
-            <div className="flex-1">
-              <AdminInput
-                placeholder="New program name (e.g. Non-Lucrative Visa)..."
-                value={newProgramInput}
-                onChange={(e) => setNewProgramInput(e.target.value)}
-              />
-            </div>
-            <AdminButton
-              variant="primary"
-              size="sm"
-              icon={Plus}
-              type="submit"
-              disabled={!newProgramInput.trim()}
-            >
-              Add
-            </AdminButton>
-          </form>
-
-          {/* Program Error notification */}
-          {programError && (
-            <div className="p-2.5 rounded-lg bg-[#FCE8E6] dark:bg-[#3C1E1E] text-[#D93025] dark:text-[#F28B82] text-xs">
-              {programError}
-            </div>
-          )}
-
-          {/* Programs List */}
-          <div className="border border-[#DADCE0] dark:border-[#3C4043] rounded-lg divide-y divide-[#F0F4F9] dark:divide-[#3C4043] max-h-80 overflow-y-auto">
-            {programsList.map((prog) => {
-              const count = clients.filter(
-                (c) => (c.program || "").toLowerCase() === prog.toLowerCase()
-              ).length;
-              const isEditing = editingProgName === prog;
-
-              return (
-                <div
-                  key={prog}
-                  className="flex items-center justify-between p-2.5 hover:bg-[#F8FAFD] dark:hover:bg-[#303134] gap-2 transition-colors"
-                >
-                  {isEditing ? (
-                    <div className="flex items-center gap-1.5 flex-1 min-w-0">
-                      <input
-                        type="text"
-                        value={editingProgValue}
-                        onChange={(e) => setEditingProgValue(e.target.value)}
-                        className="flex-1 px-2.5 py-1 text-xs border border-[#1A73E8] rounded bg-white dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] outline-none"
-                        autoFocus
-                      />
-                      <button
-                        type="button"
-                        onClick={() => handleSaveEditProg(prog)}
-                        className="px-2.5 py-1 text-xs bg-[#1A73E8] text-white rounded font-medium hover:bg-[#155724] cursor-pointer"
-                      >
-                        Save
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setEditingProgName(null)}
-                        className="px-2 py-1 text-xs border border-[#DADCE0] dark:border-[#5F6368] rounded text-[#5F6368] hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] cursor-pointer"
-                      >
-                        Cancel
-                      </button>
-                    </div>
-                  ) : (
-                    <>
-                      <div className="flex items-center gap-2 min-w-0 flex-1">
-                        <Briefcase className="w-3.5 h-3.5 text-[#1A73E8] shrink-0" />
-                        <span className="text-xs font-medium text-[#202124] dark:text-[#E8EAED] truncate">
-                          {prog}
-                        </span>
-                      </div>
-
-                      <div className="flex items-center gap-1.5 shrink-0">
-                        <AdminBadge status={count > 0 ? "active" : "read"} size="xs">
-                          {count}
-                        </AdminBadge>
-
-                        <button
-                          type="button"
-                          onClick={() => handleStartEditProg(prog)}
-                          className="w-6 h-6 rounded flex items-center justify-center text-[#5F6368] hover:text-[#1A73E8] hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] cursor-pointer"
-                          title="Rename program"
-                        >
-                          <Pencil className="w-3 h-3" />
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={() => handlePromptDeleteProg(prog)}
-                          className="w-6 h-6 rounded flex items-center justify-center text-[#5F6368] hover:text-[#D93025] hover:bg-[#FCE8E6] dark:hover:bg-[#3C1E1E] cursor-pointer"
-                          title="Delete program"
-                        >
-                          <Trash2 className="w-3 h-3" />
-                        </button>
-                      </div>
-                    </>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </AdminModal>
-
-      {/* Delete Program Confirmation Modal in Files */}
-      <AdminConfirmModal
-        open={deleteProgConfirmOpen}
-        onClose={() => {
-          setDeleteProgConfirmOpen(false);
-          setProgToDelete(null);
-        }}
-        onConfirm={handleConfirmDeleteProg}
-        title={`Delete "${progToDelete}"?`}
-        description={`Are you sure you want to remove "${progToDelete}" from programs? It will no longer appear in filter menus or when opening new files.`}
-        confirmLabel="Delete Program"
-        cancelLabel="Keep Program"
-        variant="danger"
-      />
     </div>
   );
 }

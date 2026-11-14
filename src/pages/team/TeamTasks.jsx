@@ -12,6 +12,8 @@ import {
   Layers,
   Bell,
   User,
+  Search,
+  X,
 } from "lucide-react";
 import { useTeamData } from "./teamStore";
 import {
@@ -26,16 +28,22 @@ import {
   AdminSelect,
   AdminTextarea,
   AdminModal,
+  AdminConfirmModal,
   AdminEmptyState,
 } from "@/components/admin";
 
 export default function TeamTasks() {
   const { tasks, clients, teamMembers, currentUser, store } = useTeamData();
 
-  // Filter: all tasks appear across all members
+  // Search & Filter state
+  const [searchQuery, setSearchQuery] = useState("");
   const [filter, setFilter] = useState("all"); // 'all' | 'my' | 'reminder' | 'standalone' | 'files' | 'urgent' | 'done'
   const [newChecklistText, setNewChecklistText] = useState({});
   const [isAddOpen, setIsAddOpen] = useState(false);
+
+  // Checklist deletion state
+  const [deleteChecklistConfirmOpen, setDeleteChecklistConfirmOpen] = useState(false);
+  const [checkItemToDelete, setCheckItemToDelete] = useState(null); // { taskId, item }
 
   // New task form state
   const [taskForm, setTaskForm] = useState({
@@ -49,6 +57,15 @@ export default function TeamTasks() {
   // Filtered tasks (ALL tasks appear across all members by default)
   const filteredTasks = useMemo(() => {
     return tasks.filter((t) => {
+      const q = searchQuery.toLowerCase().trim();
+      const matchesSearch =
+        !q ||
+        t.title.toLowerCase().includes(q) ||
+        (t.description && t.description.toLowerCase().includes(q)) ||
+        (t.clientName && t.clientName.toLowerCase().includes(q));
+
+      if (!matchesSearch) return false;
+
       const isClientLinked = Boolean(t.clientId || t.fileId);
       const isReminder = t.assignedToId === "reminder";
       const isMine = t.assignedToId === currentUser?.id;
@@ -62,7 +79,7 @@ export default function TeamTasks() {
       // 'all' shows all pending tasks
       return t.status !== "done";
     });
-  }, [tasks, filter, currentUser]);
+  }, [tasks, filter, searchQuery, currentUser]);
 
   const getAssigneeInfo = (assignedId) => {
     if (assignedId === "reminder") {
@@ -119,6 +136,19 @@ export default function TeamTasks() {
     setNewChecklistText({ ...newChecklistText, [taskId]: "" });
   };
 
+  const handlePromptDeleteChecklistItem = (taskId, item, e) => {
+    if (e && e.stopPropagation) e.stopPropagation();
+    setCheckItemToDelete({ taskId, item });
+    setDeleteChecklistConfirmOpen(true);
+  };
+
+  const handleConfirmDeleteChecklistItem = () => {
+    if (!checkItemToDelete) return;
+    store.deleteChecklistItem(checkItemToDelete.taskId, checkItemToDelete.item.id);
+    setDeleteChecklistConfirmOpen(false);
+    setCheckItemToDelete(null);
+  };
+
   const handleCreateTask = (e) => {
     e.preventDefault();
     if (!taskForm.title.trim()) return;
@@ -155,9 +185,16 @@ export default function TeamTasks() {
   const remindersCount = tasks.filter(
     (t) => t.assignedToId === "reminder" && t.status !== "done"
   ).length;
+  const standaloneCount = tasks.filter(
+    (t) => !Boolean(t.clientId || t.fileId) && t.assignedToId !== "reminder" && t.status !== "done"
+  ).length;
+  const filesCount = tasks.filter(
+    (t) => Boolean(t.clientId || t.fileId) && t.status !== "done"
+  ).length;
   const urgentCount = tasks.filter(
     (t) => t.priority === "urgent" && t.status !== "done"
   ).length;
+  const doneCount = tasks.filter((t) => t.status === "done").length;
 
   return (
     <div className="space-y-4 font-gsc" dir="ltr">
@@ -176,107 +213,58 @@ export default function TeamTasks() {
         }
       />
 
-      {/* Filter Tabs (All tasks appear across all members) */}
-      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 text-xs">
-        <button
-          type="button"
-          onClick={() => setFilter("all")}
-          className={`px-3 py-1 rounded-full whitespace-nowrap transition-colors cursor-pointer font-medium text-xs ${
-            filter === "all"
-              ? "bg-[#D3E3FD] text-[#041E49] dark:bg-[#004A77] dark:text-[#C2E7FF] font-semibold"
-              : "bg-white dark:bg-[#282A2C] border border-[#DADCE0] dark:border-[#3C4043] text-[#5F6368] dark:text-[#9AA0A6] hover:bg-[#F8FAFD] dark:hover:bg-[#303134]"
-          }`}
-        >
-          All Tasks ({pendingCount})
-        </button>
+      {/* Search and Filters Bar (Search Input + Filter Dropdown Menu) */}
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+        <div className="relative flex-1">
+          <AdminInput
+            placeholder="Search tasks, descriptions, client names..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            icon={Search}
+            rightElement={
+              searchQuery ? (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  className="text-[#5F6368] hover:text-[#202124] dark:hover:text-[#E8EAED]"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              ) : null
+            }
+          />
+        </div>
 
-        <button
-          type="button"
-          onClick={() => setFilter("my")}
-          className={`px-3 py-1 rounded-full whitespace-nowrap transition-colors cursor-pointer font-medium text-xs flex items-center gap-1 ${
-            filter === "my"
-              ? "bg-[#D3E3FD] text-[#041E49] dark:bg-[#004A77] dark:text-[#C2E7FF] font-semibold"
-              : "bg-white dark:bg-[#282A2C] border border-[#DADCE0] dark:border-[#3C4043] text-[#5F6368] dark:text-[#9AA0A6] hover:bg-[#F8FAFD] dark:hover:bg-[#303134]"
-          }`}
-        >
-          <User className="w-3 h-3" />
-          <span>My Tasks ({myTasksCount})</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setFilter("reminder")}
-          className={`px-3 py-1 rounded-full whitespace-nowrap transition-colors cursor-pointer font-medium text-xs flex items-center gap-1 ${
-            filter === "reminder"
-              ? "bg-[#FEF7E0] text-[#B06000] dark:bg-[#3C2E00] dark:text-[#FEEFC3] font-semibold"
-              : "bg-white dark:bg-[#282A2C] border border-[#DADCE0] dark:border-[#3C4043] text-[#5F6368] dark:text-[#9AA0A6] hover:bg-[#F8FAFD] dark:hover:bg-[#303134]"
-          }`}
-        >
-          <Bell className="w-3 h-3" />
-          <span>Reminders ({remindersCount})</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setFilter("standalone")}
-          className={`px-3 py-1 rounded-full whitespace-nowrap transition-colors cursor-pointer font-medium text-xs flex items-center gap-1 ${
-            filter === "standalone"
-              ? "bg-[#D3E3FD] text-[#041E49] dark:bg-[#004A77] dark:text-[#C2E7FF] font-semibold"
-              : "bg-white dark:bg-[#282A2C] border border-[#DADCE0] dark:border-[#3C4043] text-[#5F6368] dark:text-[#9AA0A6] hover:bg-[#F8FAFD] dark:hover:bg-[#303134]"
-          }`}
-        >
-          <Pin className="w-3 h-3" />
-          <span>General</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setFilter("files")}
-          className={`px-3 py-1 rounded-full whitespace-nowrap transition-colors cursor-pointer font-medium text-xs flex items-center gap-1 ${
-            filter === "files"
-              ? "bg-[#D3E3FD] text-[#041E49] dark:bg-[#004A77] dark:text-[#C2E7FF] font-semibold"
-              : "bg-white dark:bg-[#282A2C] border border-[#DADCE0] dark:border-[#3C4043] text-[#5F6368] dark:text-[#9AA0A6] hover:bg-[#F8FAFD] dark:hover:bg-[#303134]"
-          }`}
-        >
-          <FolderOpen className="w-3 h-3" />
-          <span>Client Cases</span>
-        </button>
-
-        {urgentCount > 0 && (
-          <button
-            type="button"
-            onClick={() => setFilter("urgent")}
-            className={`px-3 py-1 rounded-full whitespace-nowrap transition-colors cursor-pointer font-medium text-xs flex items-center gap-1 ${
-              filter === "urgent"
-                ? "bg-[#FCE8E6] text-[#C5221F] dark:bg-[#3C1E1E] dark:text-[#F28B82] font-semibold"
-                : "bg-white dark:bg-[#282A2C] border border-[#FAD2CF] text-[#D93025] hover:bg-[#FCE8E6]"
-            }`}
+        {/* Filter Dropdown Menu Next to Search */}
+        <div className="w-full sm:w-64 shrink-0">
+          <AdminSelect
+            value={filter}
+            onChange={(e) => setFilter(e.target.value)}
+            aria-label="Filter tasks"
           >
-            <span>Urgent ({urgentCount})</span>
-          </button>
-        )}
-
-        <button
-          type="button"
-          onClick={() => setFilter("done")}
-          className={`px-3 py-1 rounded-full whitespace-nowrap transition-colors cursor-pointer font-medium text-xs ${
-            filter === "done"
-              ? "bg-[#E6F4EA] text-[#137333] dark:bg-[#0F5132]/30 dark:text-[#81C995] font-semibold"
-              : "bg-white dark:bg-[#282A2C] border border-[#DADCE0] dark:border-[#3C4043] text-[#5F6368] dark:text-[#9AA0A6] hover:bg-[#F8FAFD] dark:hover:bg-[#303134]"
-          }`}
-        >
-          Completed
-        </button>
+            <option value="all">All Tasks ({pendingCount})</option>
+            <option value="my">My Tasks ({myTasksCount})</option>
+            <option value="reminder">Reminders ({remindersCount})</option>
+            <option value="standalone">General ({standaloneCount})</option>
+            <option value="files">Client Cases ({filesCount})</option>
+            <option value="urgent">Urgent Priority ({urgentCount})</option>
+            <option value="done">Completed ({doneCount})</option>
+          </AdminSelect>
+        </div>
       </div>
 
       {/* Task List */}
       <div className="space-y-3">
         {filteredTasks.length === 0 ? (
-          <AdminCard>
+          <AdminCard className="border border-[#DADCE0] dark:border-[#3C4043]">
             <AdminEmptyState
               icon={CheckSquare}
               title="No Tasks Found"
-              description="No tasks currently match this filter."
+              description={
+                searchQuery
+                  ? "No tasks match your search filter."
+                  : "No tasks match this filter. Tap 'Add Task' to create one."
+              }
               action={
                 <AdminButton
                   variant="primary"
@@ -284,7 +272,7 @@ export default function TeamTasks() {
                   icon={Plus}
                   onClick={() => setIsAddOpen(true)}
                 >
-                  Create Task
+                  Add Task
                 </AdminButton>
               }
             />
@@ -390,23 +378,36 @@ export default function TeamTasks() {
                       {task.checklist.map((item) => (
                         <div
                           key={item.id}
-                          onClick={() => store.toggleChecklistItem(task.id, item.id)}
-                          className="flex items-center gap-2 text-xs py-1 px-1.5 rounded-lg hover:bg-[#F8FAFD] dark:hover:bg-[#303134] cursor-pointer transition-colors"
+                          className="group flex items-center justify-between gap-2 text-xs py-1 px-1.5 rounded-lg hover:bg-[#F8FAFD] dark:hover:bg-[#303134] transition-colors"
                         >
-                          {item.completed ? (
-                            <CheckCircle2 className="w-3.5 h-3.5 text-[#1E8E3E] shrink-0" />
-                          ) : (
-                            <Square className="w-3.5 h-3.5 text-[#5F6368] shrink-0" />
-                          )}
-                          <span
-                            className={`text-xs ${
-                              item.completed
-                                ? "line-through text-[#5F6368] dark:text-[#9AA0A6]"
-                                : "text-[#202124] dark:text-[#E8EAED]"
-                            }`}
+                          <div
+                            onClick={() => store.toggleChecklistItem(task.id, item.id)}
+                            className="flex items-center gap-2 flex-1 min-w-0 cursor-pointer"
                           >
-                            {item.text}
-                          </span>
+                            {item.completed ? (
+                              <CheckCircle2 className="w-3.5 h-3.5 text-[#1E8E3E] shrink-0" />
+                            ) : (
+                              <Square className="w-3.5 h-3.5 text-[#5F6368] shrink-0" />
+                            )}
+                            <span
+                              className={`text-xs truncate ${
+                                item.completed
+                                  ? "line-through text-[#5F6368] dark:text-[#9AA0A6]"
+                                  : "text-[#202124] dark:text-[#E8EAED]"
+                              }`}
+                            >
+                              {item.text}
+                            </span>
+                          </div>
+
+                          <button
+                            type="button"
+                            onClick={(e) => handlePromptDeleteChecklistItem(task.id, item, e)}
+                            className="opacity-70 sm:opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity p-1 rounded hover:bg-[#FCE8E6] text-[#5F6368] hover:text-[#D93025] dark:hover:bg-[#3C1E1E] dark:hover:text-[#F28B82] cursor-pointer shrink-0"
+                            title="Delete checklist item"
+                          >
+                            <Trash2 className="w-3 h-3" />
+                          </button>
                         </div>
                       ))}
                     </div>
@@ -538,6 +539,21 @@ export default function TeamTasks() {
           </div>
         </form>
       </AdminModal>
+
+      {/* Delete Checklist Item Confirmation Modal */}
+      <AdminConfirmModal
+        open={deleteChecklistConfirmOpen}
+        onClose={() => {
+          setDeleteChecklistConfirmOpen(false);
+          setCheckItemToDelete(null);
+        }}
+        onConfirm={handleConfirmDeleteChecklistItem}
+        title="Delete Checklist Item?"
+        description={`Are you sure you want to remove "${checkItemToDelete?.item?.text}" from this checklist?`}
+        confirmLabel="Delete Item"
+        cancelLabel="Cancel"
+        variant="danger"
+      />
     </div>
   );
 }

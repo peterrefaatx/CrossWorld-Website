@@ -664,6 +664,33 @@ export const teamStore = {
     }
   },
 
+  deleteChecklistItem: (taskId, checkId) => {
+    const tasks = teamStore.getTasks();
+    let updatedTask = null;
+    const updated = tasks.map((t) => {
+      if (t.id === taskId) {
+        const newChecklist = (t.checklist || []).filter((item) => item.id !== checkId);
+        const allDone = newChecklist.length > 0 && newChecklist.every((i) => i.completed);
+        updatedTask = {
+          ...t,
+          checklist: newChecklist,
+          status: allDone ? "done" : t.status === "done" && newChecklist.length > 0 ? "in_progress" : t.status,
+        };
+        return updatedTask;
+      }
+      return t;
+    });
+    teamStore.saveTasks(updated);
+
+    if (API_URL && updatedTask) {
+      fetch(`${API_URL}/v1/team/tasks/${taskId}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(updatedTask),
+      }).catch(() => {});
+    }
+  },
+
   toggleTaskStatus: (taskId) => {
     const tasks = teamStore.getTasks();
     let updatedTask = null;
