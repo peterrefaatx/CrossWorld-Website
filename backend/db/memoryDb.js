@@ -171,6 +171,20 @@ if (!db.teamClients || !Array.isArray(db.teamClients) || db.teamClients.length =
   ];
 }
 
+if (!db.teamPrograms || !Array.isArray(db.teamPrograms) || db.teamPrograms.length === 0) {
+  db.teamPrograms = [
+    "Digital Nomad Visa (3 Years)",
+    "Arraigo Sociolaboral",
+    "Arraigo Socioformativo",
+    "Non-Lucrative Residency",
+    "Student Stay (FP / Master)",
+    "Pareja de Hecho",
+    "Schengen Visa",
+    "Golden Visa (Investor)",
+    "Other Legal Service",
+  ];
+}
+
 if (!db.teamTasks || !Array.isArray(db.teamTasks) || db.teamTasks.length === 0) {
   db.teamTasks = [
     {
@@ -580,6 +594,71 @@ export const memoryDatabase = {
       db.teamTasks.splice(idx, 1);
       save();
       return true;
+    },
+  },
+
+  // Team Programs
+  teamPrograms: {
+    findAll: () => db.teamPrograms || [],
+    saveAll: (programs) => {
+      if (Array.isArray(programs)) {
+        db.teamPrograms = programs;
+        save();
+      }
+      return db.teamPrograms || [];
+    },
+    add: (name) => {
+      if (!db.teamPrograms) db.teamPrograms = [];
+      const trimmed = (name || "").trim();
+      if (!trimmed) return { success: false, error: "Program name is required" };
+      const exists = db.teamPrograms.some(
+        (p) => p.toLowerCase() === trimmed.toLowerCase()
+      );
+      if (exists) return { success: false, error: "Program already exists" };
+      db.teamPrograms.push(trimmed);
+      save();
+      return { success: true, program: trimmed, programs: db.teamPrograms };
+    },
+    update: (oldName, newName) => {
+      if (!db.teamPrograms) db.teamPrograms = [];
+      const trimmedNew = (newName || "").trim();
+      if (!trimmedNew) return { success: false, error: "New program name is required" };
+      const idx = db.teamPrograms.findIndex(
+        (p) => p.toLowerCase() === (oldName || "").trim().toLowerCase()
+      );
+      if (idx === -1) return { success: false, error: "Program not found" };
+
+      const duplicate = db.teamPrograms.some(
+        (p, i) => i !== idx && p.toLowerCase() === trimmedNew.toLowerCase()
+      );
+      if (duplicate) return { success: false, error: "A program with this name already exists" };
+
+      db.teamPrograms[idx] = trimmedNew;
+
+      // Update associated client files
+      if (Array.isArray(db.teamClients)) {
+        db.teamClients.forEach((client) => {
+          if (client.program === oldName) {
+            client.program = trimmedNew;
+          }
+        });
+      }
+
+      save();
+      return { success: true, programs: db.teamPrograms };
+    },
+    delete: (name) => {
+      if (!db.teamPrograms) return false;
+      const target = (name || "").trim().toLowerCase();
+      const initialLen = db.teamPrograms.length;
+      db.teamPrograms = db.teamPrograms.filter(
+        (p) => p.trim().toLowerCase() !== target
+      );
+      if (db.teamPrograms.length !== initialLen) {
+        save();
+        return true;
+      }
+      return false;
     },
   }
 };

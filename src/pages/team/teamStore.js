@@ -207,10 +207,24 @@ export const INITIAL_TASKS = [
   },
 ];
 
+// Initial immigration programs (Open files / services)
+export const INITIAL_PROGRAMS = [
+  "Digital Nomad Visa (3 Years)",
+  "Arraigo Sociolaboral",
+  "Arraigo Socioformativo",
+  "Non-Lucrative Residency",
+  "Student Stay (FP / Master)",
+  "Pareja de Hecho",
+  "Schengen Visa",
+  "Golden Visa (Investor)",
+  "Other Legal Service",
+];
+
 // Persistent storage keys (v6 fresh store)
 const STORAGE_USERS_KEY = "cw_team_users_v6";
 const STORAGE_CLIENTS_KEY = "cw_team_clients_v6";
 const STORAGE_TASKS_KEY = "cw_team_tasks_v6";
+const STORAGE_PROGRAMS_KEY = "cw_team_programs_v6";
 const STORAGE_AUTH_SESSION = "cw_team_auth_session_v6";
 
 const listeners = new Set();
@@ -253,6 +267,9 @@ export const teamStore = {
         }
         if (Array.isArray(data.tasks) && data.tasks.length > 0) {
           localStorage.setItem(STORAGE_TASKS_KEY, JSON.stringify(data.tasks));
+        }
+        if (Array.isArray(data.programs) && data.programs.length > 0) {
+          localStorage.setItem(STORAGE_PROGRAMS_KEY, JSON.stringify(data.programs));
         }
         notifyListeners();
       }
@@ -684,6 +701,131 @@ export const teamStore = {
   },
 
   getTeamMembers: () => teamStore.getUsers(),
+
+  // ================= PROGRAMS MANAGEMENT =================
+  getPrograms: () => {
+    try {
+      const data = localStorage.getItem(STORAGE_PROGRAMS_KEY);
+      if (data) {
+        const parsed = JSON.parse(data);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+      localStorage.setItem(STORAGE_PROGRAMS_KEY, JSON.stringify(INITIAL_PROGRAMS));
+      return INITIAL_PROGRAMS;
+    } catch {
+      return INITIAL_PROGRAMS;
+    }
+  },
+
+  savePrograms: (programs) => {
+    try {
+      localStorage.setItem(STORAGE_PROGRAMS_KEY, JSON.stringify(programs));
+      notifyListeners();
+
+      if (API_URL) {
+        fetch(`${API_URL}/v1/team/programs`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ programs }),
+        }).catch(() => {});
+      }
+    } catch (e) {
+      console.error("Failed to save programs:", e);
+    }
+  },
+
+  addProgram: (name) => {
+    const trimmed = (name || "").trim();
+    if (!trimmed) {
+      return { success: false, error: "Program name cannot be empty." };
+    }
+    const programs = teamStore.getPrograms();
+    const exists = programs.some(
+      (p) => p.toLowerCase() === trimmed.toLowerCase()
+    );
+    if (exists) {
+      return { success: false, error: "A program with this name already exists." };
+    }
+
+    const updated = [...programs, trimmed];
+    teamStore.savePrograms(updated);
+
+    if (API_URL) {
+      fetch(`${API_URL}/v1/team/programs`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: trimmed }),
+      }).catch(() => {});
+    }
+
+    return { success: true, program: trimmed };
+  },
+
+  updateProgram: (oldName, newName) => {
+    const trimmedOld = (oldName || "").trim();
+    const trimmedNew = (newName || "").trim();
+    if (!trimmedNew) {
+      return { success: false, error: "New program name cannot be empty." };
+    }
+    const programs = teamStore.getPrograms();
+    const idx = programs.findIndex(
+      (p) => p.toLowerCase() === trimmedOld.toLowerCase()
+    );
+    if (idx === -1) {
+      return { success: false, error: "Program not found." };
+    }
+
+    const duplicate = programs.some(
+      (p, i) => i !== idx && p.toLowerCase() === trimmedNew.toLowerCase()
+    );
+    if (duplicate) {
+      return { success: false, error: "A program with this name already exists." };
+    }
+
+    const updated = [...programs];
+    updated[idx] = trimmedNew;
+    teamStore.savePrograms(updated);
+
+    // Also update existing client records that were linked to oldName
+    const clients = teamStore.getClients();
+    let clientsModified = false;
+    const updatedClients = clients.map((c) => {
+      if (c.program === trimmedOld) {
+        clientsModified = true;
+        return { ...c, program: trimmedNew };
+      }
+      return c;
+    });
+
+    if (clientsModified) {
+      teamStore.saveClients(updatedClients);
+    }
+
+    if (API_URL) {
+      fetch(`${API_URL}/v1/team/programs`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ oldName: trimmedOld, newName: trimmedNew }),
+      }).catch(() => {});
+    }
+
+    return { success: true };
+  },
+
+  deleteProgram: (name) => {
+    const target = (name || "").trim().toLowerCase();
+    const programs = teamStore.getPrograms();
+    const updated = programs.filter((p) => p.trim().toLowerCase() !== target);
+    teamStore.savePrograms(updated);
+
+    if (API_URL) {
+      fetch(`${API_URL}/v1/team/programs/${encodeURIComponent(name)}`, {
+        method: "DELETE",
+      }).catch(() => {});
+    }
+
+    return { success: true };
+  },
 };
 
 // React hook
@@ -701,6 +843,7 @@ export function useTeamData() {
     clients: teamStore.getClients(),
     tasks: teamStore.getTasks(),
     teamMembers: teamStore.getTeamMembers(),
+    programs: teamStore.getPrograms(),
     store: teamStore,
   };
 }

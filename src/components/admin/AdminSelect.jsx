@@ -7,6 +7,7 @@ export const AdminSelect = forwardRef(
       label,
       helperText,
       error,
+      options,
       children,
       className = "",
       required = false,
@@ -42,6 +43,21 @@ export const AdminSelect = forwardRef(
             {...props}
           >
             {children}
+            {Array.isArray(options) &&
+              options.map((opt) => {
+                if (typeof opt === "string") {
+                  return (
+                    <option key={opt} value={opt}>
+                      {opt}
+                    </option>
+                  );
+                }
+                return (
+                  <option key={opt.value ?? opt.label} value={opt.value}>
+                    {opt.label ?? opt.value}
+                  </option>
+                );
+              })}
           </select>
 
           <div className="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-[#5F6368] dark:text-[#9AA0A6]">

@@ -245,5 +245,11 @@ export const database = {
     getTasks: async () => memoryDatabase.teamTasks.findAll(),
     saveTask: async (task) => memoryDatabase.teamTasks.save(task),
     deleteTask: async (id) => memoryDatabase.teamTasks.delete(id),
+
+    getPrograms: async () => memoryDatabase.teamPrograms.findAll(),
+    savePrograms: async (programs) => memoryDatabase.teamPrograms.saveAll(programs),
+    addProgram: async (name) => memoryDatabase.teamPrograms.add(name),
+    updateProgram: async (oldName, newName) => memoryDatabase.teamPrograms.update(oldName, newName),
+    deleteProgram: async (name) => memoryDatabase.teamPrograms.delete(name),
   }
 };

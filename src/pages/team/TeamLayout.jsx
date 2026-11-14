@@ -16,7 +16,7 @@ import {
   Building2,
   Lock,
 } from "lucide-react";
-import { useTeamData } from "./teamStore";
+import { useTeamData, INITIAL_PROGRAMS } from "./teamStore";
 import { TeamTopbar } from "./TeamTopbar";
 import { AdminThemeProvider, useAdminTheme } from "@/lib/AdminThemeContext";
 import {
@@ -28,20 +28,9 @@ import {
 } from "@/components/admin";
 import SEO from "@/components/SEO";
 
-const POPULAR_PROGRAMS = [
-  "Digital Nomad Visa (3 Years)",
-  "Arraigo Sociolaboral",
-  "Arraigo Socioformativo",
-  "Non-Lucrative Residency",
-  "Student Stay (FP / Master)",
-  "Pareja de Hecho",
-  "Schengen Visa",
-  "Golden Visa (Investor)",
-  "Other Legal Service",
-];
-
 function TeamLayoutContent() {
-  const { clients, tasks, teamMembers, currentUser, store } = useTeamData();
+  const { clients, tasks, teamMembers, currentUser, programs = [], store } = useTeamData();
+  const programsList = programs && programs.length > 0 ? programs : INITIAL_PROGRAMS;
   const navigate = useNavigate();
   const location = useLocation();
   const { adminTheme, setAdminTheme, isDark } = useAdminTheme();
@@ -55,7 +44,7 @@ function TeamLayoutContent() {
     fullName: "",
     phone: "",
     email: "",
-    program: POPULAR_PROGRAMS[0],
+    program: programsList[0] || "Digital Nomad Visa (3 Years)",
     notes: "",
   });
 
@@ -116,7 +105,7 @@ function TeamLayoutContent() {
       fullName: "",
       phone: "",
       email: "",
-      program: POPULAR_PROGRAMS[0],
+      program: programsList[0] || "Digital Nomad Visa (3 Years)",
       notes: "",
     });
     navigate("/team/files");
@@ -433,7 +422,7 @@ function TeamLayoutContent() {
                 value={clientForm.program}
                 onChange={(e) => setClientForm({ ...clientForm, program: e.target.value })}
               >
-                {POPULAR_PROGRAMS.map((prog) => (
+                {programsList.map((prog) => (
                   <option key={prog} value={prog}>
                     {prog}
                   </option>

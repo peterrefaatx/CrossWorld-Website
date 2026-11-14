@@ -14,6 +14,7 @@ import {
   LogOut,
   AlertCircle,
   Building2,
+  Briefcase,
 } from "lucide-react";
 import { useTeamData } from "./teamStore";
 import { useNavigate } from "react-router-dom";
@@ -41,7 +42,7 @@ const COLOR_OPTIONS = [
 ];
 
 export default function TeamSettings() {
-  const { teamMembers, currentUser, store } = useTeamData();
+  const { teamMembers, currentUser, clients, programs = [], store } = useTeamData();
   const navigate = useNavigate();
 
   // Modal State for Add / Edit User
@@ -55,6 +56,15 @@ export default function TeamSettings() {
   const [userToDelete, setUserToDelete] = useState(null);
   const [deleteError, setDeleteError] = useState("");
   const [resetConfirmOpen, setResetConfirmOpen] = useState(false);
+
+  // Programs Management State
+  const [programModalOpen, setProgramModalOpen] = useState(false);
+  const [programModalMode, setProgramModalMode] = useState("add"); // 'add' | 'edit'
+  const [editingProgramName, setEditingProgramName] = useState("");
+  const [programInputName, setProgramInputName] = useState("");
+  const [programFormError, setProgramFormError] = useState("");
+  const [deleteProgramConfirmOpen, setDeleteProgramConfirmOpen] = useState(false);
+  const [programToDelete, setProgramToDelete] = useState(null);
 
   const [userForm, setUserForm] = useState({
     name: "",
@@ -155,6 +165,64 @@ export default function TeamSettings() {
 
     setDeleteConfirmOpen(false);
     setUserToDelete(null);
+  };
+
+  // Program Management Handlers
+  const handleOpenAddProgram = () => {
+    setProgramModalMode("add");
+    setEditingProgramName("");
+    setProgramInputName("");
+    setProgramFormError("");
+    setProgramModalOpen(true);
+  };
+
+  const handleOpenEditProgram = (prog) => {
+    setProgramModalMode("edit");
+    setEditingProgramName(prog);
+    setProgramInputName(prog);
+    setProgramFormError("");
+    setProgramModalOpen(true);
+  };
+
+  const handleSaveProgram = (e) => {
+    if (e && e.preventDefault) e.preventDefault();
+    setProgramFormError("");
+
+    const trimmed = programInputName.trim();
+    if (!trimmed) {
+      setProgramFormError("Program name cannot be empty.");
+      return;
+    }
+
+    if (programModalMode === "add") {
+      const res = store.addProgram(trimmed);
+      if (!res.success) {
+        setProgramFormError(res.error || "Failed to add program.");
+        return;
+      }
+    } else {
+      const res = store.updateProgram(editingProgramName, trimmed);
+      if (!res.success) {
+        setProgramFormError(res.error || "Failed to update program.");
+        return;
+      }
+    }
+
+    setProgramModalOpen(false);
+    setProgramInputName("");
+    setEditingProgramName("");
+  };
+
+  const handlePromptDeleteProgram = (prog) => {
+    setProgramToDelete(prog);
+    setDeleteProgramConfirmOpen(true);
+  };
+
+  const handleConfirmDeleteProgram = () => {
+    if (!programToDelete) return;
+    store.deleteProgram(programToDelete);
+    setDeleteProgramConfirmOpen(false);
+    setProgramToDelete(null);
   };
 
   const handleConfirmReset = () => {
@@ -333,6 +401,80 @@ export default function TeamSettings() {
             <span>Note: Only administrators can create, edit, or delete team accounts.</span>
           </AdminCardSubStrip>
         )}
+      </AdminCard>
+
+      {/* Immigration Programs & Services Section */}
+      <AdminCard className="border border-[#DADCE0] dark:border-[#3C4043]">
+        <AdminCardHeader
+          title={`Immigration Programs & Services (${programs.length})`}
+          icon={Briefcase}
+          className="bg-white dark:bg-[#282A2C]"
+          action={
+            <AdminButton
+              variant="primary"
+              size="sm"
+              icon={Plus}
+              onClick={handleOpenAddProgram}
+            >
+              Add Program
+            </AdminButton>
+          }
+        />
+
+        <AdminCardContent className="bg-white dark:bg-[#282A2C] p-0 divide-y divide-[#F0F4F9] dark:divide-[#3C4043]">
+          {programs.map((prog) => {
+            const count = clients.filter(
+              (c) => (c.program || "").toLowerCase() === prog.toLowerCase()
+            ).length;
+
+            return (
+              <div
+                key={prog}
+                className="flex items-center justify-between p-3.5 hover:bg-[#F8FAFD] dark:hover:bg-[#303134] transition-colors"
+              >
+                <div className="flex items-center gap-3 min-w-0 flex-1">
+                  <div className="w-8 h-8 rounded-full bg-[#E8F0FE] dark:bg-[#004A77] text-[#1A73E8] dark:text-[#C2E7FF] flex items-center justify-center shrink-0">
+                    <Briefcase className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="font-semibold text-xs text-[#202124] dark:text-[#E8EAED] truncate">
+                      {prog}
+                    </div>
+                    <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] mt-0.5">
+                      Available for opened client files
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2 shrink-0 ml-2">
+                  <AdminBadge status={count > 0 ? "active" : "read"}>
+                    {count} {count === 1 ? "file" : "files"}
+                  </AdminBadge>
+
+                  <div className="flex items-center gap-1 pl-1 border-l border-[#DADCE0] dark:border-[#3C4043]">
+                    <AdminButton
+                      variant="ghost"
+                      size="icon-xs"
+                      onClick={() => handleOpenEditProgram(prog)}
+                      title="Edit Program Name"
+                    >
+                      <Pencil className="w-3.5 h-3.5 text-[#5F6368] hover:text-[#1A73E8]" />
+                    </AdminButton>
+
+                    <AdminButton
+                      variant="ghost"
+                      size="icon-xs"
+                      onClick={() => handlePromptDeleteProgram(prog)}
+                      title="Delete Program"
+                    >
+                      <Trash2 className="w-3.5 h-3.5 text-[#5F6368] hover:text-[#D93025]" />
+                    </AdminButton>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </AdminCardContent>
       </AdminCard>
 
       {/* How to Install on iOS Card */}
@@ -533,6 +675,65 @@ export default function TeamSettings() {
         description="This will restore all client files, tasks, and accounts back to the initial defaults. Any new clients, tasks, or users you created will be reset."
         confirmLabel="Reset Everything"
         cancelLabel="Cancel"
+        variant="danger"
+      />
+
+      {/* Add / Edit Program Modal */}
+      <AdminModal
+        open={programModalOpen}
+        onClose={() => setProgramModalOpen(false)}
+        title={programModalMode === "add" ? "Add Immigration Program" : "Edit Program Name"}
+        description={
+          programModalMode === "add"
+            ? "Register a new immigration or legal service for opened files"
+            : `Rename "${editingProgramName}". All associated client files will automatically update.`
+        }
+      >
+        <form onSubmit={handleSaveProgram} className="space-y-3">
+          {programFormError && (
+            <div className="p-2.5 rounded-lg bg-[#FCE8E6] dark:bg-[#3C1E1E] text-[#D93025] dark:text-[#F28B82] text-xs flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 shrink-0" />
+              <span>{programFormError}</span>
+            </div>
+          )}
+
+          <AdminInput
+            label="Program / Service Name"
+            required
+            placeholder="e.g. Digital Nomad Visa (3 Years)"
+            value={programInputName}
+            onChange={(e) => setProgramInputName(e.target.value)}
+          />
+
+          {programModalMode === "edit" && (
+            <p className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] italic">
+              Note: Renaming will automatically update the case type for all existing client files currently set to "{editingProgramName}".
+            </p>
+          )}
+
+          <div className="pt-2 flex justify-end gap-2">
+            <AdminButton variant="secondary" onClick={() => setProgramModalOpen(false)}>
+              Cancel
+            </AdminButton>
+            <AdminButton variant="primary" type="submit">
+              {programModalMode === "add" ? "Add Program" : "Save Changes"}
+            </AdminButton>
+          </div>
+        </form>
+      </AdminModal>
+
+      {/* Delete Program Confirmation Modal */}
+      <AdminConfirmModal
+        open={deleteProgramConfirmOpen}
+        onClose={() => {
+          setDeleteProgramConfirmOpen(false);
+          setProgramToDelete(null);
+        }}
+        onConfirm={handleConfirmDeleteProgram}
+        title={`Delete "${programToDelete}"?`}
+        description={`Are you sure you want to remove "${programToDelete}" from the list of programs? It will no longer appear in filters or file creation menus.`}
+        confirmLabel="Delete Program"
+        cancelLabel="Keep Program"
         variant="danger"
       />
     </div>

@@ -12,7 +12,8 @@ router.get('/sync', async (req, res) => {
     const users = await database.team.getUsers();
     const clients = await database.team.getClients();
     const tasks = await database.team.getTasks();
-    res.json({ users, clients, tasks });
+    const programs = await database.team.getPrograms();
+    res.json({ users, clients, tasks, programs });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -128,6 +129,55 @@ router.put('/tasks/:id', async (req, res) => {
 router.delete('/tasks/:id', async (req, res) => {
   try {
     const success = await database.team.deleteTask(req.params.id);
+    res.json({ success });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// =================== PROGRAMS ===================
+router.get('/programs', async (req, res) => {
+  try {
+    const programs = await database.team.getPrograms();
+    res.json(programs);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+router.post('/programs', async (req, res) => {
+  try {
+    const { name } = req.body;
+    const result = await database.team.addProgram(name);
+    if (!result.success) {
+      return res.status(400).json(result);
+    }
+    res.status(201).json(result);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+router.put('/programs', async (req, res) => {
+  try {
+    const { oldName, newName, programs } = req.body;
+    if (Array.isArray(programs)) {
+      const saved = await database.team.savePrograms(programs);
+      return res.json({ success: true, programs: saved });
+    }
+    const result = await database.team.updateProgram(oldName, newName);
+    if (!result.success) {
+      return res.status(400).json(result);
+    }
+    res.json(result);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+router.delete('/programs/:name', async (req, res) => {
+  try {
+    const success = await database.team.deleteProgram(req.params.name);
     res.json({ success });
   } catch (err) {
     res.status(500).json({ error: err.message });
