@@ -78,7 +78,14 @@ function isInternalNavLink(anchor, e) {
   }
 
   if (href.startsWith("#")) return false;
-  if (href.startsWith("/islamworld") || href.includes("/islamworld")) return false;
+  if (
+    href.startsWith("/islamworld") ||
+    href.includes("/islamworld") ||
+    href.startsWith("/team") ||
+    href.includes("/team")
+  ) {
+    return false;
+  }
   if (anchor.target === "_blank" || anchor.hasAttribute("download")) return false;
   if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return false;
 
@@ -250,7 +257,10 @@ function PageTransitionController() {
 
 export default function PageTransition() {
   const location = useLocation();
-  if (location.pathname.startsWith("/islamworld")) {
+  if (
+    location.pathname.startsWith("/islamworld") ||
+    location.pathname.startsWith("/team")
+  ) {
     return null;
   }
   return <PageTransitionController />;

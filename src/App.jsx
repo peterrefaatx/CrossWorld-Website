@@ -47,6 +47,13 @@ const InvoiceGenerator = lazyWithRetry(() => import('./pages/admin/InvoiceGenera
 const EmailCampaigns = lazyWithRetry(() => import('./pages/admin/EmailCampaigns'));
 const Login = lazyWithRetry(() => import('./pages/admin/Login'));
 
+// Mobile-first iOS Team App (Expedientes & Tasks)
+const TeamLayout = lazyWithRetry(() => import('./pages/team/TeamLayout'));
+const TeamFiles = lazyWithRetry(() => import('./pages/team/TeamFiles'));
+const TeamTasks = lazyWithRetry(() => import('./pages/team/TeamTasks'));
+const TeamCalendar = lazyWithRetry(() => import('./pages/team/TeamCalendar'));
+const TeamSettings = lazyWithRetry(() => import('./pages/team/TeamSettings'));
+
 // Custom Suspense wrapper that doesn't interfere with navbar state
 const NavbarFriendlySuspense = ({ children, fallback }) => {
   return (
@@ -115,6 +122,15 @@ const AuthenticatedApp = () => {
             <Route path="campaigns" element={<EmailCampaigns />} />
             <Route path="invoices" element={<InvoiceGenerator />} />
             <Route path="settings" element={<AdminSettings />} />
+          </Route>
+
+          {/* iOS Mobile-First Team App (Expedientes & Tasks) */}
+          <Route path="/team" element={<TeamLayout />}>
+            <Route index element={<Navigate to="/team/files" replace />} />
+            <Route path="files" element={<TeamFiles />} />
+            <Route path="tasks" element={<TeamTasks />} />
+            <Route path="calendar" element={<TeamCalendar />} />
+            <Route path="settings" element={<TeamSettings />} />
           </Route>
 
           {/* Language-prefixed routes */}
