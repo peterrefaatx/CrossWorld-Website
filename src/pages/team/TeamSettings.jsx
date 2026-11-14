@@ -179,10 +179,6 @@ export default function TeamSettings() {
       {/* Page Header (Admin Style) */}
       <AdminPageHeader
         title="Team & App Settings"
-        breadcrumbs={[
-          { label: "Team Workspace", path: "/team" },
-          { label: "Settings & Users" },
-        ]}
       />
 
       {/* Delete error notification if any */}

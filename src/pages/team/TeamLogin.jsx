@@ -84,11 +84,11 @@ function TeamLoginContent() {
         <div className="bg-white dark:bg-[#282A2C] rounded-2xl border border-[#DADCE0] dark:border-[#3C4043] shadow-[0_1px_3px_rgba(60,64,67,0.15)] p-6 sm:p-8 space-y-6">
           {/* Header */}
           <div className="text-center space-y-2">
-            <div className="w-12 h-12 rounded-xl bg-[#1A73E8] flex items-center justify-center shadow-md shadow-[#1A73E8]/20 mx-auto mb-2">
+            <div className="flex items-center justify-center w-full pb-1">
               <img
-                src="/images/logo-official-brand.png"
+                src={isDark ? "/images/logofooterdark.svg" : "/images/logofooter.svg"}
                 alt="CrossWorld"
-                className="w-7 h-7 object-contain brightness-0 invert"
+                className="h-8 sm:h-9 w-auto object-contain"
               />
             </div>
             <h1 className="text-xl font-medium tracking-tight text-[#202124] dark:text-[#E8EAED]">

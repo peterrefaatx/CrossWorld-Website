@@ -1,0 +1,481 @@
+import React, { useState, useRef, useEffect, useMemo } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import {
+  Search,
+  Sun,
+  Moon,
+  ExternalLink,
+  LogOut,
+  Settings,
+  ArrowLeft,
+  X,
+  Plus,
+  FolderKanban,
+  CheckSquare,
+  Shield,
+  Lock,
+  ArrowRight,
+  User,
+} from "lucide-react";
+import { useAdminTheme } from "@/lib/AdminThemeContext";
+import { AdminButton } from "@/components/admin";
+
+export function TeamTopbar({ clients = [], tasks = [], currentUser, onOpenQuickAdd, onLogout }) {
+  const navigate = useNavigate();
+  const { adminTheme, setAdminTheme, isDark } = useAdminTheme();
+
+  const [searchQuery, setSearchQuery] = useState("");
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+
+  const profileMenuRef = useRef(null);
+  const searchContainerRef = useRef(null);
+  const mobileInputRef = useRef(null);
+  const desktopInputRef = useRef(null);
+
+  // Keyboard shortcut listener ('/' to focus search, 'Escape' to dismiss)
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setSearchOpen(false);
+        setMobileSearchOpen(false);
+        setProfileOpen(false);
+        return;
+      }
+
+      const isInput =
+        e.target &&
+        (e.target.matches?.("input, textarea, select") ||
+          e.target.isContentEditable ||
+          e.target.getAttribute?.("role") === "textbox");
+
+      if (isInput) return;
+      if (e.ctrlKey || e.altKey || e.metaKey) return;
+
+      if (e.key === "/") {
+        e.preventDefault();
+        if (typeof window !== "undefined" && window.innerWidth < 640) {
+          setMobileSearchOpen(true);
+          setTimeout(() => mobileInputRef.current?.focus(), 80);
+        } else {
+          desktopInputRef.current?.focus();
+          setSearchOpen(true);
+        }
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
+  // Close dropdowns on outside click
+  useEffect(() => {
+    const handlePointerDown = (e) => {
+      if (
+        searchContainerRef.current &&
+        !searchContainerRef.current.contains(e.target)
+      ) {
+        setSearchOpen(false);
+      }
+      if (
+        profileMenuRef.current &&
+        !profileMenuRef.current.contains(e.target)
+      ) {
+        setProfileOpen(false);
+      }
+    };
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => document.removeEventListener("pointerdown", handlePointerDown);
+  }, []);
+
+  // Filtered live results
+  const searchResults = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return { clients: [], tasks: [] };
+
+    const matchingClients = (clients || [])
+      .filter((c) => {
+        const name = (c.fullName || "").toLowerCase();
+        const phone = (c.phone || "").toLowerCase();
+        const email = (c.email || "").toLowerCase();
+        const program = (c.program || "").toLowerCase();
+        return (
+          name.includes(q) ||
+          phone.includes(q) ||
+          email.includes(q) ||
+          program.includes(q)
+        );
+      })
+      .slice(0, 5);
+
+    const matchingTasks = (tasks || [])
+      .filter((t) => {
+        const title = (t.title || "").toLowerCase();
+        const desc = (t.description || "").toLowerCase();
+        const cName = (t.clientName || "").toLowerCase();
+        return title.includes(q) || desc.includes(q) || cName.includes(q);
+      })
+      .slice(0, 5);
+
+    return { clients: matchingClients, tasks: matchingTasks };
+  }, [searchQuery, clients, tasks]);
+
+  const handleSelectClient = (client) => {
+    setSearchOpen(false);
+    setMobileSearchOpen(false);
+    setSearchQuery("");
+    navigate("/team/files");
+  };
+
+  const handleSelectTask = (task) => {
+    setSearchOpen(false);
+    setMobileSearchOpen(false);
+    setSearchQuery("");
+    navigate("/team/tasks");
+  };
+
+  const renderResultsList = () => {
+    const totalCount =
+      searchResults.clients.length + searchResults.tasks.length;
+
+    if (totalCount === 0) {
+      return (
+        <div className="p-4 text-center text-xs text-[#5F6368] dark:text-[#9AA0A6]">
+          No matching files or tasks found for{" "}
+          <strong>"{searchQuery}"</strong>
+        </div>
+      );
+    }
+
+    return (
+      <div className="divide-y divide-[#F0F4F9] dark:divide-[#3C4043]">
+        {/* Clients / Opened Files */}
+        {searchResults.clients.length > 0 && (
+          <div className="p-2">
+            <div className="text-[10px] font-semibold uppercase tracking-wider text-[#5F6368] dark:text-[#9AA0A6] px-2.5 py-1">
+              Opened Files ({searchResults.clients.length})
+            </div>
+            {searchResults.clients.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                onClick={() => handleSelectClient(c)}
+                className="w-full text-left px-2.5 py-1.5 rounded-lg flex items-center justify-between hover:bg-[#F0F4F9] dark:hover:bg-[#252729] transition-colors cursor-pointer group"
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <FolderKanban className="w-4 h-4 text-[#1A73E8] dark:text-[#8AB4F8] shrink-0" />
+                  <div className="min-w-0">
+                    <span className="font-medium text-xs text-[#202124] dark:text-[#E8EAED] block truncate">
+                      {c.fullName}
+                    </span>
+                    <span className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] block truncate">
+                      {c.phone} • {c.program}
+                    </span>
+                  </div>
+                </div>
+                <span className="text-[10px] px-1.5 py-0.5 rounded font-medium bg-[#E8F0FE] text-[#1967D2] dark:bg-[#004A77] dark:text-[#C2E7FF] shrink-0 ml-2">
+                  File
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* Tasks */}
+        {searchResults.tasks.length > 0 && (
+          <div className="p-2">
+            <div className="text-[10px] font-semibold uppercase tracking-wider text-[#5F6368] dark:text-[#9AA0A6] px-2.5 py-1">
+              Tasks ({searchResults.tasks.length})
+            </div>
+            {searchResults.tasks.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => handleSelectTask(t)}
+                className="w-full text-left px-2.5 py-1.5 rounded-lg flex items-center justify-between hover:bg-[#F0F4F9] dark:hover:bg-[#252729] transition-colors cursor-pointer group"
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <CheckSquare className="w-4 h-4 text-[#1E8E3E] dark:text-[#81C995] shrink-0" />
+                  <div className="min-w-0">
+                    <span className="font-medium text-xs text-[#202124] dark:text-[#E8EAED] block truncate">
+                      {t.title}
+                    </span>
+                    <span className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] block truncate">
+                      {t.clientName ? `Case: ${t.clientName}` : "General Task"}
+                    </span>
+                  </div>
+                </div>
+                {t.priority === "urgent" && (
+                  <span className="text-[10px] px-1.5 py-0.5 rounded font-semibold bg-[#FCE8E6] text-[#D93025] dark:bg-[#3C1E1E] dark:text-[#F28B82] shrink-0 ml-2">
+                    Urgent
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  return (
+    <header className="fixed top-0 left-0 right-0 w-full z-50 h-16 bg-[#F0F4F9] dark:bg-[#202124] border-0 shadow-none px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 transition-colors duration-150 select-none">
+      {/* ── Left: Brand & Official Logo ── */}
+      <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+        <Link
+          to="/team/files"
+          className="flex items-center gap-2 transition-opacity hover:opacity-90 select-none py-1"
+          title="CrossWorld Team Portal"
+        >
+          <img
+            src={isDark ? "/images/logofooterdark.svg" : "/images/logofooter.svg"}
+            alt="CrossWorld"
+            className="h-7 sm:h-8 w-auto object-contain shrink-0"
+          />
+
+          <div className="flex items-baseline">
+            <span className="font-gsc font-medium text-[17px] sm:text-[18px] tracking-[-0.02em] text-[#5F6368] dark:text-[#9AA0A6] ml-1.5 hidden xs:inline">
+              Team
+            </span>
+          </div>
+        </Link>
+      </div>
+
+      {/* ── Center: Search Pill Bar (Desktop >= sm) ── */}
+      <div
+        ref={searchContainerRef}
+        className="hidden sm:flex flex-1 max-w-xl mx-3 lg:mx-8 relative"
+      >
+        <div className="relative w-full">
+          <div className="flex items-center w-full h-10 px-4 rounded-full bg-[#E9EEF6] dark:bg-[#303134] text-[#202124] dark:text-[#E8EAED] border-0 focus-within:bg-white dark:focus-within:bg-[#202124] focus-within:ring-2 focus-within:ring-[#1A73E8]/30 dark:focus-within:ring-[#8AB4F8]/40 focus-within:shadow-md transition-all duration-150">
+            <Search className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] shrink-0 mr-2.5" />
+            <input
+              ref={desktopInputRef}
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              onFocus={() => setSearchOpen(true)}
+              placeholder="Search clients, phone numbers, tasks... (/)"
+              className="w-full bg-transparent border-none outline-none text-xs sm:text-[13px] text-[#202124] dark:text-[#E8EAED] placeholder-[#5F6368] dark:placeholder-[#9AA0A6] font-normal shadow-none focus:shadow-none focus:ring-0"
+              style={{
+                backgroundColor: "transparent",
+                borderColor: "transparent",
+                boxShadow: "none",
+              }}
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                className="text-xs text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-white px-1.5 py-0.5 rounded cursor-pointer"
+                title="Clear query"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Desktop Live Search Dropdown */}
+        {searchOpen && searchQuery.trim() && (
+          <div className="absolute top-full left-0 right-0 mt-2 z-50 rounded-lg bg-white dark:bg-[#303134] shadow-2xl border-0 overflow-hidden max-h-[75vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-150 font-gsc">
+            {renderResultsList()}
+          </div>
+        )}
+      </div>
+
+      {/* ── Mobile Search Overlay (< sm) ── */}
+      {mobileSearchOpen && (
+        <div className="sm:hidden absolute inset-0 z-50 bg-[#F0F4F9] dark:bg-[#202124] px-2.5 flex items-center gap-2 animate-in fade-in duration-150">
+          <button
+            type="button"
+            onClick={() => {
+              setMobileSearchOpen(false);
+              setSearchQuery("");
+            }}
+            className="w-9 h-9 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 shrink-0 cursor-pointer"
+            aria-label="Back / Close search"
+          >
+            <ArrowLeft className="w-5 h-5" />
+          </button>
+
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center w-full h-10 px-3 rounded-full bg-white dark:bg-[#303134] text-[#202124] dark:text-[#E8EAED] border-0 shadow-sm">
+              <Search className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] shrink-0 mr-2" />
+              <input
+                ref={mobileInputRef}
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search files, tasks..."
+                className="w-full bg-transparent border-none outline-none text-xs text-[#202124] dark:text-[#E8EAED] placeholder-[#5F6368] dark:placeholder-[#9AA0A6] shadow-none focus:shadow-none focus:ring-0"
+                style={{
+                  backgroundColor: "transparent",
+                  borderColor: "transparent",
+                  boxShadow: "none",
+                }}
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  className="p-1 text-[#5F6368] dark:text-[#9AA0A6] shrink-0"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Mobile Search Results Overlay Dropdown */}
+      {mobileSearchOpen && searchQuery.trim() && (
+        <div
+          className="sm:hidden fixed top-16 inset-x-0 bottom-0 z-40 bg-black/40 backdrop-blur-[2px] p-2.5 animate-in fade-in duration-150 font-gsc"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              setMobileSearchOpen(false);
+            }
+          }}
+        >
+          <div className="max-h-[80vh] overflow-y-auto rounded-lg bg-white dark:bg-[#1E1F20] shadow-xl border border-[#DADCE0] dark:border-[#3C4043] overflow-hidden">
+            {renderResultsList()}
+          </div>
+        </div>
+      )}
+
+      {/* ── Right Controls: Mobile Search, Quick Add, Theme, External & Profile ── */}
+      <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+        {/* Mobile Search Button Trigger */}
+        <button
+          type="button"
+          onClick={() => {
+            setMobileSearchOpen(true);
+            setTimeout(() => mobileInputRef.current?.focus(), 80);
+          }}
+          className="sm:hidden w-9 h-9 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
+          title="Search"
+          aria-label="Search"
+        >
+          <Search className="w-5 h-5" />
+        </button>
+
+        {/* Quick Add Button */}
+        <AdminButton
+          variant="primary"
+          size="sm"
+          icon={Plus}
+          onClick={onOpenQuickAdd}
+          className="hidden xs:inline-flex"
+        >
+          <span className="hidden sm:inline">New</span>
+        </AdminButton>
+
+        {/* Google Theme Switcher (Sun / Moon) */}
+        <button
+          type="button"
+          onClick={() => setAdminTheme(isDark ? "zinc" : "dark")}
+          className="w-9 h-9 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
+          title={isDark ? "Switch to Google Light Theme" : "Switch to Google Dark Theme"}
+          aria-label="Toggle theme"
+        >
+          {isDark ? (
+            <Sun className="w-5 h-5 text-amber-400" />
+          ) : (
+            <Moon className="w-5 h-5 text-[#5F6368]" />
+          )}
+        </button>
+
+        {/* View Site link */}
+        <Link
+          to="/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="w-9 h-9 rounded-full hidden sm:flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+          title="Open crossworldspain.com in new tab"
+          aria-label="Open website in new tab"
+        >
+          <ExternalLink className="w-4 h-4" />
+        </Link>
+
+        {/* Google Account Profile Avatar & Dropdown */}
+        <div className="relative" ref={profileMenuRef}>
+          <button
+            type="button"
+            onClick={() => setProfileOpen((prev) => !prev)}
+            className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full ${currentUser?.color || "bg-[#1A73E8]"} hover:opacity-90 text-white flex items-center justify-center font-medium text-xs sm:text-sm tracking-wider uppercase transition-transform active:scale-95 ml-1 cursor-pointer ring-2 ring-white dark:ring-[#202124]`}
+            title={`Account: ${currentUser?.name || "User"}`}
+            aria-label="User account menu"
+          >
+            {currentUser?.avatar || String(currentUser?.name || "U").slice(0, 1)}
+          </button>
+
+          {/* Profile Dropdown Menu */}
+          {profileOpen && (
+            <div className="absolute right-0 mt-2 w-72 rounded-lg bg-white dark:bg-[#303134] border-0 shadow-2xl p-3 z-50 animate-in fade-in zoom-in-95 duration-150 font-gsc">
+              <div className="flex items-center gap-3 p-2.5 rounded-lg bg-[#F8FAFD] dark:bg-[#202124] mb-2 border-0">
+                <div
+                  className={`w-10 h-10 rounded-full ${currentUser?.color || "bg-[#1A73E8]"} text-white flex items-center justify-center font-medium text-sm shrink-0 uppercase`}
+                >
+                  {currentUser?.avatar || String(currentUser?.name || "U").slice(0, 1)}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="font-gsc font-medium text-xs text-[#202124] dark:text-[#E8EAED] truncate">
+                    {currentUser?.name || "Team Member"}
+                  </div>
+                  <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate mt-0.5 font-mono">
+                    {currentUser?.email || "team@crossworldspain.com"}
+                  </div>
+                  <div className="inline-block mt-1 px-1.5 py-0.2 rounded text-[10px] font-semibold bg-[#E8F0FE] dark:bg-[#004A77] text-[#1A73E8] dark:text-[#8AB4F8] uppercase tracking-wider">
+                    {currentUser?.isAdmin ? "Administrator" : currentUser?.role || "Team Member"}
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-0.5 text-xs">
+                <Link
+                  to="/team/settings"
+                  onClick={() => setProfileOpen(false)}
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[#202124] dark:text-[#E8EAED] hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] transition-colors"
+                >
+                  <Settings className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6]" />
+                  <span>
+                    {currentUser?.isAdmin ? "Manage Team Accounts & Settings" : "Account & App Info"}
+                  </span>
+                </Link>
+
+                <Link
+                  to="/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setProfileOpen(false)}
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[#202124] dark:text-[#E8EAED] hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] transition-colors"
+                >
+                  <ExternalLink className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6]" />
+                  <span>Visit crossworldspain.com</span>
+                </Link>
+
+                <div className="my-1 pt-1 border-t border-[#F0F4F9] dark:border-[#3C4043]">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setProfileOpen(false);
+                      onLogout();
+                    }}
+                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-[#D93025] dark:text-[#F28B82] hover:bg-[#FCE8E6] dark:hover:bg-[#3C1E1E] transition-colors text-left cursor-pointer"
+                  >
+                    <LogOut className="w-4 h-4 shrink-0" />
+                    <span>Sign out of Workspace</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </header>
+  );
+}
+

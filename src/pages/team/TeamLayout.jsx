@@ -17,6 +17,7 @@ import {
   Lock,
 } from "lucide-react";
 import { useTeamData } from "./teamStore";
+import { TeamTopbar } from "./TeamTopbar";
 import { AdminThemeProvider, useAdminTheme } from "@/lib/AdminThemeContext";
 import {
   AdminButton,
@@ -168,136 +169,26 @@ function TeamLayoutContent() {
         noindex={true}
       />
 
-      {/* ── Topbar (Fixed Top, Matching Admin Panel Style) ── */}
-      <header className="sticky top-0 z-30 bg-white/95 dark:bg-[#282A2C]/95 backdrop-blur-md border-b border-[#DADCE0] dark:border-[#3C4043] px-4 py-2.5 transition-colors">
-        <div className="max-w-5xl mx-auto flex items-center justify-between">
-          {/* Brand Left */}
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-[#1A73E8] text-white flex items-center justify-center shadow-sm">
-              <Building2 className="w-4 h-4" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-semibold text-sm tracking-tight text-[#202124] dark:text-[#E8EAED]">
-                  CrossWorld
-                </span>
-                <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#E8F0FE] text-[#1967D2] dark:bg-[#004A77] dark:text-[#C2E7FF]">
-                  Team Portal
-                </span>
-              </div>
-              <p className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] hidden sm:block">
-                Madrid Immigration Workspace
-              </p>
-            </div>
-          </div>
-
-          {/* Controls Right */}
-          <div className="flex items-center gap-2">
-            {/* Quick Add Button */}
-            <AdminButton
-              variant="primary"
-              size="sm"
-              icon={Plus}
-              onClick={() => {
-                setTaskForm({
-                  title: "",
-                  description: "",
-                  clientId: "",
-                  assignedToId: currentUser.id,
-                  priority: "high",
-                });
-                setQuickAddOpen(true);
-              }}
-            >
-              <span className="hidden sm:inline">New</span>
-            </AdminButton>
-
-            {/* Dark / Light Theme Toggle */}
-            <AdminButton
-              variant="ghost"
-              size="icon-sm"
-              onClick={toggleTheme}
-              title={isDark ? "Switch to light theme" : "Switch to dark theme"}
-              aria-label="Toggle theme"
-            >
-              {isDark ? <Sun className="w-4 h-4 text-[#FDD663]" /> : <Moon className="w-4 h-4" />}
-            </AdminButton>
-
-            {/* User Profile Pill & Dropdown */}
-            <div className="relative">
-              <button
-                onClick={() => setProfileMenuOpen(!profileMenuOpen)}
-                className="flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-full bg-[#F1F3F4] dark:bg-[#303134] hover:bg-[#E8EAED] dark:hover:bg-[#3C4043] border border-transparent text-xs font-medium text-[#202124] dark:text-[#E8EAED] transition-colors cursor-pointer"
-              >
-                <div
-                  className={`w-6 h-6 rounded-full ${currentUser.color || "bg-blue-600"} text-white text-[10px] font-bold flex items-center justify-center`}
-                >
-                  {currentUser.avatar}
-                </div>
-                <span className="max-w-[80px] truncate text-xs">{currentUser.name.split(" ")[0]}</span>
-                <ChevronDown className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6]" />
-              </button>
-
-              {profileMenuOpen && (
-                <div className="absolute right-0 mt-2 w-64 rounded-xl bg-white dark:bg-[#282A2C] border border-[#DADCE0] dark:border-[#3C4043] shadow-lg p-3 z-50 animate-in fade-in zoom-in-95 duration-150 space-y-2">
-                  <div className="flex items-center gap-2.5 pb-2.5 border-b border-[#F0F4F9] dark:border-[#3C4043]">
-                    <div
-                      className={`w-9 h-9 rounded-full ${currentUser.color || "bg-blue-600"} text-white text-xs font-bold flex items-center justify-center shrink-0`}
-                    >
-                      {currentUser.avatar}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="font-semibold text-xs text-[#202124] dark:text-[#E8EAED] truncate">
-                        {currentUser.name}
-                      </div>
-                      <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate font-mono">
-                        {currentUser.email}
-                      </div>
-                      <div className="text-[10px] font-medium text-[#1A73E8] dark:text-[#8AB4F8] mt-0.5">
-                        {currentUser.role}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] px-1 py-0.5">
-                    {currentUser.isAdmin ? (
-                      <span className="text-[#137333] dark:text-[#81C995] font-medium flex items-center gap-1">
-                        <Shield className="w-3.5 h-3.5" /> Administrator
-                      </span>
-                    ) : (
-                      <span className="text-[#1A73E8] dark:text-[#8AB4F8] font-medium flex items-center gap-1">
-                        <Lock className="w-3.5 h-3.5" /> Team Member
-                      </span>
-                    )}
-                  </div>
-
-                  <button
-                    onClick={() => {
-                      setProfileMenuOpen(false);
-                      navigate("/team/settings");
-                    }}
-                    className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-left text-xs font-medium text-[#202124] dark:text-[#E8EAED] hover:bg-[#F1F3F4] dark:hover:bg-[#303134] transition-colors cursor-pointer"
-                  >
-                    <Users className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6]" />
-                    <span>{currentUser.isAdmin ? "Manage Team Accounts" : "Team & App Info"}</span>
-                  </button>
-
-                  <button
-                    onClick={handleLogout}
-                    className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-left text-xs font-medium text-[#D93025] hover:bg-[#FCE8E6] dark:hover:bg-[#3C1E1E] transition-colors cursor-pointer"
-                  >
-                    <LogOut className="w-4 h-4" />
-                    <span>Sign Out</span>
-                  </button>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      </header>
+      {/* ── Topbar (Fixed Top, Matching Admin Panel Header & Logo) ── */}
+      <TeamTopbar
+        clients={clients}
+        tasks={tasks}
+        currentUser={currentUser}
+        onOpenQuickAdd={() => {
+          setTaskForm({
+            title: "",
+            description: "",
+            clientId: "",
+            assignedToId: currentUser.id,
+            priority: "high",
+          });
+          setQuickAddOpen(true);
+        }}
+        onLogout={handleLogout}
+      />
 
       {/* ── Main Outlet Content ── */}
-      <main className="max-w-5xl mx-auto px-3.5 sm:px-6 py-5 pb-24">
+      <main className="max-w-5xl mx-auto px-3.5 sm:px-6 pt-20 pb-24">
         <Outlet />
       </main>
 

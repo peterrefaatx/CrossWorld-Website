@@ -164,10 +164,6 @@ export default function TeamTasks() {
       {/* Page Header (Admin Style) */}
       <AdminPageHeader
         title={`Team Tasks (${pendingCount})`}
-        breadcrumbs={[
-          { label: "Team Workspace", path: "/team" },
-          { label: "Operations Tasks & Reminders" },
-        ]}
         actions={
           <AdminButton
             variant="primary"
