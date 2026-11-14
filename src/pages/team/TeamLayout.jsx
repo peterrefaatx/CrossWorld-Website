@@ -41,6 +41,33 @@ function TeamLayoutContent() {
   const location = useLocation();
   const { adminTheme, setAdminTheme, isDark } = useAdminTheme();
 
+  // Switch Apple Touch Icon and Web Manifest specifically for /team PWA
+  useEffect(() => {
+    let touchIcon = document.querySelector('link[rel="apple-touch-icon"]');
+    const prevTouchHref = touchIcon ? touchIcon.getAttribute("href") : null;
+    if (touchIcon) {
+      touchIcon.setAttribute("href", "/team-apple-touch-icon.png?v=1");
+    }
+
+    let manifest = document.querySelector('link[rel="manifest"]');
+    const prevManifestHref = manifest ? manifest.getAttribute("href") : null;
+    if (manifest) {
+      manifest.setAttribute("href", "/team.webmanifest");
+    }
+
+    let appTitle = document.querySelector('meta[name="apple-mobile-web-app-title"]');
+    const prevTitle = appTitle ? appTitle.getAttribute("content") : null;
+    if (appTitle) {
+      appTitle.setAttribute("content", "CrossWorld Tasks");
+    }
+
+    return () => {
+      if (touchIcon && prevTouchHref) touchIcon.setAttribute("href", prevTouchHref);
+      if (manifest && prevManifestHref) manifest.setAttribute("href", prevManifestHref);
+      if (appTitle && prevTitle) appTitle.setAttribute("content", prevTitle);
+    };
+  }, []);
+
   const [quickAddOpen, setQuickAddOpen] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [newType, setNewType] = useState("task"); // 'task' | 'client'

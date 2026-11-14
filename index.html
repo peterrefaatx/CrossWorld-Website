@@ -186,6 +186,22 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=17" />
   <link rel="manifest" href="/site.webmanifest?v=17" />
 
+  <!-- Instant Team PWA Meta Evaluator (Only switches icons and manifest for /team, leaving all website favicons 100% unchanged) -->
+  <script>
+    (function () {
+      try {
+        if (window.location.pathname.indexOf('/team') === 0) {
+          var touch = document.querySelector('link[rel="apple-touch-icon"]');
+          if (touch) touch.setAttribute('href', '/team-apple-touch-icon.png?v=1');
+          var manifest = document.querySelector('link[rel="manifest"]');
+          if (manifest) manifest.setAttribute('href', '/team.webmanifest');
+          var title = document.querySelector('meta[name="apple-mobile-web-app-title"]');
+          if (title) title.setAttribute('content', 'CrossWorld Tasks');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
   <!-- Primary Meta Tags -->
   <title>CrossWorld | الرئيسية</title>
   <meta name="title" content="CrossWorld | الرئيسية" />
