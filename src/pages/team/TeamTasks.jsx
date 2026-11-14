@@ -58,13 +58,17 @@ export default function TeamTasks() {
 
   // Filtered tasks (ALL tasks appear across all members by default)
   const filteredTasks = useMemo(() => {
-    return tasks.filter((t) => {
+    return (tasks || []).filter((t) => {
+      if (!t) return false;
       const q = searchQuery.toLowerCase().trim();
+      const title = (t.title || "").toLowerCase();
+      const description = (t.description || "").toLowerCase();
+      const clientName = (t.clientName || "").toLowerCase();
       const matchesSearch =
         !q ||
-        t.title.toLowerCase().includes(q) ||
-        (t.description && t.description.toLowerCase().includes(q)) ||
-        (t.clientName && t.clientName.toLowerCase().includes(q));
+        title.includes(q) ||
+        description.includes(q) ||
+        clientName.includes(q);
 
       if (!matchesSearch) return false;
 
@@ -216,11 +220,13 @@ export default function TeamTasks() {
   const clientFileOptions = useMemo(
     () => [
       { value: "", label: "General Office Task (No file linked)", icon: Pin },
-      ...clients.map((c) => ({
-        value: c.id,
-        label: `${c.fullName} (${c.program})`,
-        icon: FolderOpen,
-      })),
+      ...(clients || [])
+        .filter(Boolean)
+        .map((c) => ({
+          value: c.id,
+          label: `${c.fullName || "Unnamed"} (${c.program || "General"})`,
+          icon: FolderOpen,
+        })),
     ],
     [clients]
   );
@@ -228,11 +234,13 @@ export default function TeamTasks() {
   const assigneeOptions = useMemo(
     () => [
       { value: "reminder", label: "Reminder (Team-Wide)", icon: Bell },
-      ...teamMembers.map((m) => ({
-        value: m.id,
-        label: `${m.name}${m.id === currentUser?.id ? " (You)" : ""}`,
-        icon: User,
-      })),
+      ...(teamMembers || [])
+        .filter(Boolean)
+        .map((m) => ({
+          value: m.id,
+          label: `${m.name || "Member"}${m.id === currentUser?.id ? " (You)" : ""}`,
+          icon: User,
+        })),
     ],
     [teamMembers, currentUser]
   );

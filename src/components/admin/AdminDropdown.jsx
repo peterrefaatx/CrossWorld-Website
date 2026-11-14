@@ -120,6 +120,16 @@ export function AdminDropdown({
     return isDark ? "text-zinc-200 hover:text-zinc-100" : "text-zinc-800 hover:text-zinc-900";
   };
 
+  // Render icon safely whether passed as a Lucide component (function or forwardRef object) or JSX element
+  const renderOptionIcon = (icon, iconClass) => {
+    if (!icon) return null;
+    if (React.isValidElement(icon)) {
+      return icon;
+    }
+    const IconComp = icon;
+    return <IconComp className={iconClass} />;
+  };
+
   return (
     <div
       ref={containerRef}
@@ -168,13 +178,7 @@ export function AdminDropdown({
           aria-expanded={isOpen}
         >
           <span className="flex items-center gap-2 min-w-0 truncate">
-            {selectedOption?.icon && (
-              typeof selectedOption.icon === "function" ? (
-                <selectedOption.icon className={`w-3.5 h-3.5 shrink-0 ${th.textMuted}`} />
-              ) : (
-                selectedOption.icon
-              )
-            )}
+            {selectedOption?.icon && renderOptionIcon(selectedOption.icon, `w-3.5 h-3.5 shrink-0 ${th.textMuted}`)}
             {selectedOption?.dot && (
               <span className={`w-2 h-2 rounded-full shrink-0 ${selectedOption.dot}`} />
             )}
@@ -232,13 +236,7 @@ export function AdminDropdown({
                     {optDot && (
                       <span className={`w-2 h-2 rounded-full shrink-0 ${optDot}`} />
                     )}
-                    {OptIcon && (
-                      typeof OptIcon === "function" ? (
-                        <OptIcon className="w-3.5 h-3.5 shrink-0 opacity-70 group-hover:opacity-100" />
-                      ) : (
-                        OptIcon
-                      )
-                    )}
+                    {OptIcon && renderOptionIcon(OptIcon, "w-3.5 h-3.5 shrink-0 opacity-70 group-hover:opacity-100")}
                     <span className="truncate text-xs font-normal">
                       {optLabel}
                     </span>

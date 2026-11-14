@@ -66,11 +66,13 @@ function TeamLayoutContent() {
   const clientFileOptions = useMemo(
     () => [
       { value: "", label: "General Office Task (No file linked)", icon: Pin },
-      ...clients.map((c) => ({
-        value: c.id,
-        label: `${c.fullName} (${c.program})`,
-        icon: FolderOpen,
-      })),
+      ...(clients || [])
+        .filter(Boolean)
+        .map((c) => ({
+          value: c.id,
+          label: `${c.fullName || "Unnamed"} (${c.program || "General"})`,
+          icon: FolderOpen,
+        })),
     ],
     [clients]
   );
@@ -78,11 +80,13 @@ function TeamLayoutContent() {
   const assigneeOptions = useMemo(
     () => [
       { value: "reminder", label: "Reminder (Team-Wide)", icon: Bell },
-      ...teamMembers.map((m) => ({
-        value: m.id,
-        label: `${m.name}${m.id === currentUser?.id ? " (You)" : ""}`,
-        icon: User,
-      })),
+      ...(teamMembers || [])
+        .filter(Boolean)
+        .map((m) => ({
+          value: m.id,
+          label: `${m.name || "Member"}${m.id === currentUser?.id ? " (You)" : ""}`,
+          icon: User,
+        })),
     ],
     [teamMembers, currentUser]
   );

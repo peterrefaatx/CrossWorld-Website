@@ -59,17 +59,23 @@ export default function TeamFiles() {
 
   // Filter clients
   const filteredClients = useMemo(() => {
-    return clients.filter((c) => {
+    return (clients || []).filter((c) => {
+      if (!c) return false;
       const q = searchQuery.toLowerCase().trim();
+      const fullName = (c.fullName || "").toLowerCase();
+      const phone = c.phone || "";
+      const email = (c.email || "").toLowerCase();
+      const program = (c.program || "").toLowerCase();
+
       const matchesSearch =
         !q ||
-        c.fullName.toLowerCase().includes(q) ||
-        c.phone.includes(q) ||
-        (c.email && c.email.toLowerCase().includes(q)) ||
-        c.program.toLowerCase().includes(q);
+        fullName.includes(q) ||
+        phone.includes(q) ||
+        email.includes(q) ||
+        program.includes(q);
 
       const matchesProgram =
-        programFilter === "all" || c.program.includes(programFilter);
+        programFilter === "all" || (c.program || "").includes(programFilter);
       return matchesSearch && matchesProgram;
     });
   }, [clients, searchQuery, programFilter]);
@@ -85,10 +91,10 @@ export default function TeamFiles() {
 
   // Custom dropdown options for program filter toolbar
   const programFilterOptions = useMemo(() => [
-    { value: "all", label: `All Programs (${clients.length})`, icon: Briefcase },
+    { value: "all", label: `All Programs (${(clients || []).length})`, icon: Briefcase },
     ...programsList.map((prog) => {
-      const count = clients.filter((c) =>
-        (c.program || "").includes(prog)
+      const count = (clients || []).filter((c) =>
+        (c?.program || "").includes(prog)
       ).length;
       return {
         value: prog,
