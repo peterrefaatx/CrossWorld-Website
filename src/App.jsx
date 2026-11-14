@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Route, Routes, Navigate, useParams, useNavigate, useLocation } from 'react-router-dom';
-import { Suspense, lazy, useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
+import { lazyWithRetry } from './utils/lazyWithRetry';
 import { trackPageView } from '@/lib/analytics';
 import { initTrafficTracker } from './utils/trafficTracker';
 import PageNotFound from './lib/PageNotFound';
@@ -12,39 +13,39 @@ import './i18n/config'; // Initialize i18n
 import { useTranslation } from 'react-i18next';
 
 // Lazy load non-critical toaster
-const Toaster = lazy(() => import("@/components/ui/toaster").then(m => ({ default: m.Toaster })));
+const Toaster = lazyWithRetry(() => import("@/components/ui/toaster").then(m => ({ default: m.Toaster })));
 import { Toaster as SonnerToaster } from "sonner";
 
 // Statically import Home for instant initial render without round-trip delay
 import Home from './pages/Home';
-const Contact = lazy(() => import('./pages/Contact'));
-const NomadasDigitales = lazy(() => import('./pages/NomadasDigitales'));
-const NonLucrativa = lazy(() => import('./pages/NonLucrativa'));
-const ArraigoSociolaboral = lazy(() => import('./pages/ArraigoSociolaboral'));
-const ArraigoSocioformativo = lazy(() => import('./pages/ArraigoSocioformativo'));
-const ArraigoSegundaOportunidad = lazy(() => import('./pages/ArraigoSegundaOportunidad'));
-const EstudiosEspana = lazy(() => import('./pages/EstudiosEspana'));
-const FormacionProfesional = lazy(() => import('./pages/FormacionProfesional'));
-const SchengenVisa = lazy(() => import('./pages/SchengenVisa'));
-const TraduccionLegalizacion = lazy(() => import('./pages/TraduccionLegalizacion'));
+const Contact = lazyWithRetry(() => import('./pages/Contact'));
+const NomadasDigitales = lazyWithRetry(() => import('./pages/NomadasDigitales'));
+const NonLucrativa = lazyWithRetry(() => import('./pages/NonLucrativa'));
+const ArraigoSociolaboral = lazyWithRetry(() => import('./pages/ArraigoSociolaboral'));
+const ArraigoSocioformativo = lazyWithRetry(() => import('./pages/ArraigoSocioformativo'));
+const ArraigoSegundaOportunidad = lazyWithRetry(() => import('./pages/ArraigoSegundaOportunidad'));
+const EstudiosEspana = lazyWithRetry(() => import('./pages/EstudiosEspana'));
+const FormacionProfesional = lazyWithRetry(() => import('./pages/FormacionProfesional'));
+const SchengenVisa = lazyWithRetry(() => import('./pages/SchengenVisa'));
+const TraduccionLegalizacion = lazyWithRetry(() => import('./pages/TraduccionLegalizacion'));
 
-const Article = lazy(() => import('./pages/Article'));
-const ArticlesList = lazy(() => import('./pages/ArticlesList'));
-const ShareExperience = lazy(() => import('./pages/ShareExperience'));
-const Linktree = lazy(() => import('./pages/Linktree'));
-const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
-const RefundPolicy = lazy(() => import('./pages/RefundPolicy'));
+const Article = lazyWithRetry(() => import('./pages/Article'));
+const ArticlesList = lazyWithRetry(() => import('./pages/ArticlesList'));
+const ShareExperience = lazyWithRetry(() => import('./pages/ShareExperience'));
+const Linktree = lazyWithRetry(() => import('./pages/Linktree'));
+const PrivacyPolicy = lazyWithRetry(() => import('./pages/PrivacyPolicy'));
+const RefundPolicy = lazyWithRetry(() => import('./pages/RefundPolicy'));
 
 // Admin pages - separate chunk
-const AdminLayout = lazy(() => import('./pages/admin/AdminLayout'));
-const Dashboard = lazy(() => import('./pages/admin/Dashboard'));
-const Articles = lazy(() => import('./pages/admin/Articles'));
-const Testimonials = lazy(() => import('./pages/admin/Testimonials'));
-const Submissions = lazy(() => import('./pages/admin/Submissions'));
-const AdminSettings = lazy(() => import('./pages/admin/AdminSettings'));
-const InvoiceGenerator = lazy(() => import('./pages/admin/InvoiceGenerator'));
-const EmailCampaigns = lazy(() => import('./pages/admin/EmailCampaigns'));
-const Login = lazy(() => import('./pages/admin/Login'));
+const AdminLayout = lazyWithRetry(() => import('./pages/admin/AdminLayout'));
+const Dashboard = lazyWithRetry(() => import('./pages/admin/Dashboard'));
+const Articles = lazyWithRetry(() => import('./pages/admin/Articles'));
+const Testimonials = lazyWithRetry(() => import('./pages/admin/Testimonials'));
+const Submissions = lazyWithRetry(() => import('./pages/admin/Submissions'));
+const AdminSettings = lazyWithRetry(() => import('./pages/admin/AdminSettings'));
+const InvoiceGenerator = lazyWithRetry(() => import('./pages/admin/InvoiceGenerator'));
+const EmailCampaigns = lazyWithRetry(() => import('./pages/admin/EmailCampaigns'));
+const Login = lazyWithRetry(() => import('./pages/admin/Login'));
 
 // Custom Suspense wrapper that doesn't interfere with navbar state
 const NavbarFriendlySuspense = ({ children, fallback }) => {
@@ -103,7 +104,6 @@ const AuthenticatedApp = () => {
           {/* Standalone linktree page (no layout - for QR code scanning) */}
           <Route path="/linktree" element={<Linktree />} />
           <Route path="/services" element={<Navigate to="/ar/#services" replace />} />
-
 
           {/* Admin routes (no language prefix) - must come before :lang to avoid conflicts */}
           <Route path="/islamworld/login" element={<Login />} />

@@ -349,8 +349,8 @@ router.post('/login',
     return res.json({
       status: '2fa_required',
       tempToken,
-      emailHint: 'info@crossworldspain.com',
-      message: '2-Step Verification required for this device. A 6-digit code has been sent to info@crossworldspain.com.',
+      emailHint: 'in•••@crossworldspain.com',
+      message: '2-Step Verification required for this device. A 6-digit code has been sent to your registered administrator email.',
       codesRemaining: codeSendResult.codesRemaining,
     });
   } catch (error) {
@@ -532,7 +532,7 @@ router.post('/resend-2fa',
 
     res.json({
       status: 'success',
-      message: `A new 6-digit verification code has been sent to info@crossworldspain.com (${codeSendResult.codesRemaining} resend${codeSendResult.codesRemaining === 1 ? '' : 's'} remaining).`,
+      message: `A new 6-digit verification code has been sent to your registered administrator email (${codeSendResult.codesRemaining} resend${codeSendResult.codesRemaining === 1 ? '' : 's'} remaining).`,
       codesRemaining: codeSendResult.codesRemaining,
     });
   } catch (error) {

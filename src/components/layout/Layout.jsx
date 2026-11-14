@@ -1,12 +1,13 @@
-import { Suspense, useMemo, lazy } from "react";
+import { Suspense, useMemo } from "react";
+import { lazyWithRetry } from "@/utils/lazyWithRetry";
 import { Outlet, useLocation } from "react-router-dom";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 
 // Lazy-load non-critical components to remove them from the critical request chain
-const NavbarServices = lazy(() => import("./NavbarServices"));
-const WhatsAppButton = lazy(() => import("../WhatsAppButton"));
-const CookieConsent = lazy(() => import("../CookieConsent"));
+const NavbarServices = lazyWithRetry(() => import("./NavbarServices"));
+const WhatsAppButton = lazyWithRetry(() => import("../WhatsAppButton"));
+const CookieConsent = lazyWithRetry(() => import("../CookieConsent"));
 
 // No nested loader under the main page loader
 const PageContentLoader = () => null;

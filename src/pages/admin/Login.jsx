@@ -1,24 +1,20 @@
 import React, { useState, useEffect, useRef } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
 import { api } from "@/api/apiClient";
 import {
   Eye,
   EyeOff,
   AlertCircle,
-  ShieldCheck,
   HelpCircle,
   Sun,
   Moon,
-  Copy,
-  Check,
   X,
   Lock,
   Mail,
   Loader2,
   KeyRound,
   ArrowLeft,
-  Smartphone,
 } from "lucide-react";
 import { toast } from "sonner";
 import SEO from "@/components/SEO";
@@ -50,6 +46,23 @@ const getDeviceName = () => {
   return "Web Browser";
 };
 
+// Helper to safely mask email addresses (e.g. in•••@crossworldspain.com)
+const maskEmail = (emailStr) => {
+  if (!emailStr || typeof emailStr !== "string") return "your registered administrator email";
+  const clean = emailStr.trim();
+  if (clean.toLowerCase() === "info@crossworldspain.com") return "in•••@crossworldspain.com";
+  const [user, domain] = clean.split("@");
+  if (!domain) return clean;
+  const maskedUser = user.length <= 2 ? user[0] + "***" : `${user.slice(0, 2)}•••${user.slice(-1)}`;
+  return `${maskedUser}@${domain}`;
+};
+
+// Helper to sanitize any error or validation message so info@crossworldspain.com is never leaked
+const sanitizeMessage = (msg) => {
+  if (!msg || typeof msg !== "string") return "";
+  return msg.replace(/info@crossworldspain\.com/gi, "your registered administrator email");
+};
+
 function LoginContent() {
   // Navigation & Auth
   const { login, verify2FA } = useAuth();
@@ -67,7 +80,7 @@ function LoginContent() {
 
   // Step 2: 2-Step Verification state
   const [tempToken, setTempToken] = useState("");
-  const [emailHint, setEmailHint] = useState("info@crossworldspain.com");
+  const [emailHint, setEmailHint] = useState("");
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
   const [trustDevice, setTrustDevice] = useState(true);
   const [cooldown, setCooldown] = useState(60);
@@ -78,7 +91,6 @@ function LoginContent() {
   const [loading, setLoading] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
   const [privacyOpen, setPrivacyOpen] = useState(false);
-  const [copiedEmail, setCopiedEmail] = useState(false);
 
   // Refs for 6-digit OTP input boxes
   const otpInputsRef = useRef([]);
@@ -134,16 +146,17 @@ function LoginContent() {
       // Case B: Device is new / untrusted -> 2-Step Verification required
       if (result.status === "2fa_required") {
         setTempToken(result.tempToken);
-        setEmailHint(result.emailHint || "info@crossworldspain.com");
+        setEmailHint(result.emailHint ? maskEmail(result.emailHint) : "in•••@crossworldspain.com");
         setOtp(["", "", "", "", "", ""]);
         setCooldown(60);
         setStep("2fa");
-        toast.info("A 6-digit verification code was sent to " + (result.emailHint || "info@crossworldspain.com"));
+        toast.info("A 6-digit verification code was sent to your registered administrator email.");
       }
     } catch (err) {
-      const msg =
+      const msg = sanitizeMessage(
         err.message ||
-        "Wrong email or password. Try again or contact your systems administrator.";
+        "Wrong email or password. Try again or contact your systems administrator."
+      );
       setError(msg);
     } finally {
       setLoading(false);
@@ -236,7 +249,7 @@ function LoginContent() {
         navigate("/islamworld");
       }
     } catch (err) {
-      const msg = err.message || "Invalid verification code. Please check your inbox and try again.";
+      const msg = sanitizeMessage(err.message || "Invalid verification code. Please check your inbox and try again.");
       setError(msg);
       // Reset inputs slightly to prompt re-entry
       otpInputsRef.current[0]?.focus();
@@ -255,22 +268,15 @@ function LoginContent() {
       await api.auth.resend2FA(tempToken);
       setCooldown(60);
       setOtp(["", "", "", "", "", ""]);
-      toast.success("A fresh 6-digit code has been sent to info@crossworldspain.com");
+      toast.success("A fresh 6-digit code has been sent to your registered administrator email.");
       otpInputsRef.current[0]?.focus();
     } catch (err) {
-      const msg = err.message || "Could not resend code. Please try again shortly.";
+      const msg = sanitizeMessage(err.message || "Could not resend code. Please try again shortly.");
       setError(msg);
       toast.error(msg);
     } finally {
       setResending(false);
     }
-  };
-
-  const handleCopySupportEmail = () => {
-    navigator.clipboard?.writeText("info@crossworldspain.com");
-    setCopiedEmail(true);
-    toast.success("Support email copied to clipboard");
-    setTimeout(() => setCopiedEmail(false), 2000);
   };
 
   const toggleTheme = () => {
@@ -279,7 +285,7 @@ function LoginContent() {
 
   return (
     <div
-      className="min-h-screen flex flex-col justify-between items-center px-4 py-8 sm:py-12 bg-white sm:bg-[#F0F4F9] dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] font-gsc admin-scope selection:bg-[#D3E3FD] selection:text-[#041E49] transition-colors duration-200"
+      className="min-h-dvh min-h-screen flex flex-col justify-between items-center px-4 sm:px-6 py-6 sm:py-10 bg-white dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] font-gsc admin-scope selection:bg-[#D3E3FD] selection:text-[#041E49] transition-colors duration-200"
       dir="ltr"
     >
       <SEO fallbackTitle="Sign in – CrossWorld Admin Console" noindex={true} />
@@ -287,13 +293,13 @@ function LoginContent() {
       {/* Spacer to balance vertical centering */}
       <div className="hidden sm:block h-2" />
 
-      {/* ── Main Google Sign-In Card Container ── */}
-      <div className="w-full max-w-[450px] sm:max-w-[480px]">
-        <div className="bg-white dark:bg-[#282A2C] border-0 sm:border sm:border-[#DADCE0] dark:sm:border-0 rounded-3xl sm:rounded-[28px] p-6 sm:p-10 relative overflow-hidden shadow-none sm:shadow-[0_1px_3px_0_rgba(60,64,67,0.12),0_1px_2px_0_rgba(60,64,67,0.08)] dark:shadow-none transition-all duration-200">
+      {/* ── Main Sign-In Form (No Box Container) ── */}
+      <div className="w-full max-w-[400px] sm:max-w-[440px] my-auto px-1 sm:px-0">
+        <div className="relative p-2 sm:p-4 transition-all duration-200">
           
-          {/* Google Linear Indeterminate Progress Bar */}
+          {/* Linear Indeterminate Progress Bar */}
           <div
-            className={`absolute top-0 left-0 right-0 h-[3.5px] overflow-hidden transition-colors ${
+            className={`absolute -top-2 left-2 right-2 h-[3px] rounded-full overflow-hidden transition-colors ${
               loading ? "bg-[#D3E3FD] dark:bg-[#004A77]" : "bg-transparent"
             }`}
           >
@@ -308,30 +314,21 @@ function LoginContent() {
           {step === "password" && (
             <div>
               {/* Header */}
-              <div className="flex flex-col items-start space-y-3">
-                <div className="flex items-center justify-between w-full">
+              <div className="flex flex-col items-center text-center space-y-2">
+                <div className="flex items-center justify-center w-full pb-1">
                   <img
                     src={isDark ? "/images/logofooterdark.svg" : "/images/logofooter.svg"}
                     alt="CrossWorld"
-                    className="h-7 sm:h-8 w-auto object-contain shrink-0"
+                    className="h-9 sm:h-10 w-auto object-contain"
                   />
-
-                  {/* Google 4-Color Console Indicator Badge */}
-                  <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F1F3F4] dark:bg-[#303134] text-[11px] font-medium text-[#5F6368] dark:text-[#9AA0A6] select-none">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#4285F4]" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#EA4335]" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#FBBC05]" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#34A853]" />
-                    <span className="ml-1 tracking-tight text-[11px]">Admin Console</span>
-                  </div>
                 </div>
 
-                <div className="pt-2">
+                <div className="pt-1">
                   <h1 className="text-2xl sm:text-[28px] font-normal text-[#202124] dark:text-[#E8EAED] tracking-tight leading-tight">
                     Sign in
                   </h1>
-                  <p className="text-[14px] sm:text-[15px] text-[#202124] dark:text-[#9AA0A6] mt-1.5 font-normal">
-                    to continue to CrossWorld Admin
+                  <p className="text-[14px] sm:text-[15px] text-[#5F6368] dark:text-[#9AA0A6] mt-1.5 font-normal">
+                    to continue to the admin panel
                   </p>
                 </div>
               </div>
@@ -348,7 +345,7 @@ function LoginContent() {
                         : "border border-[#747775]/50 dark:border-0 hover:border-[#1F1F1F] focus-within:border-[#1A73E8] focus-within:ring-1 focus-within:ring-[#1A73E8] dark:focus-within:ring-2 dark:focus-within:ring-[#8AB4F8] bg-white dark:bg-[#303134]"
                     }`}
                   >
-                    <div className="px-3.5 pt-2.5 pb-1.5">
+                    <div className="px-3.5 pt-2.5 pb-2">
                       <label
                         htmlFor="admin-email-input"
                         className={`block text-[11px] font-medium tracking-wide transition-colors ${
@@ -362,17 +359,18 @@ function LoginContent() {
                       <input
                         id="admin-email-input"
                         type="email"
-                        autoComplete="email"
+                        autoComplete="username email"
                         autoFocus
                         required
+                        aria-invalid={!!error}
+                        aria-describedby={error ? "admin-login-error" : undefined}
                         value={email}
                         onChange={(e) => {
                           setEmail(e.target.value);
                           if (error) setError("");
                         }}
-                        placeholder="admin@crossworldspain.com"
                         style={{ colorScheme: isDark ? "dark" : "light" }}
-                        className="w-full bg-transparent border-0 outline-none text-[15px] text-[#202124] dark:text-[#E8EAED] placeholder-[#5F6368]/60 dark:placeholder-[#9AA0A6]/60 p-0 focus:ring-0 shadow-none font-normal"
+                        className="w-full bg-transparent border-0 outline-none text-base sm:text-[15px] text-[#202124] dark:text-[#E8EAED] p-0 focus:ring-0 shadow-none font-normal"
                       />
                     </div>
                   </div>
@@ -387,7 +385,7 @@ function LoginContent() {
                         : "border border-[#747775]/50 dark:border-0 hover:border-[#1F1F1F] focus-within:border-[#1A73E8] focus-within:ring-1 focus-within:ring-[#1A73E8] dark:focus-within:ring-2 dark:focus-within:ring-[#8AB4F8] bg-white dark:bg-[#303134]"
                     }`}
                   >
-                    <div className="flex items-center px-3.5 pt-2.5 pb-1.5">
+                    <div className="flex items-center px-3.5 pt-2.5 pb-2">
                       <div className="flex-1 min-w-0">
                         <label
                           htmlFor="admin-password-input"
@@ -404,14 +402,15 @@ function LoginContent() {
                           type={showPassword ? "text" : "password"}
                           autoComplete="current-password"
                           required
+                          aria-invalid={!!error}
+                          aria-describedby={error ? "admin-login-error" : undefined}
                           value={password}
                           onChange={(e) => {
                             setPassword(e.target.value);
                             if (error) setError("");
                           }}
-                          placeholder="••••••••"
                           style={{ colorScheme: isDark ? "dark" : "light" }}
-                          className="w-full bg-transparent border-0 outline-none text-[15px] text-[#202124] dark:text-[#E8EAED] placeholder-[#5F6368]/60 dark:placeholder-[#9AA0A6]/60 p-0 focus:ring-0 shadow-none font-normal"
+                          className="w-full bg-transparent border-0 outline-none text-base sm:text-[15px] text-[#202124] dark:text-[#E8EAED] p-0 focus:ring-0 shadow-none font-normal"
                         />
                       </div>
 
@@ -419,7 +418,7 @@ function LoginContent() {
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
-                        className="w-9 h-9 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED] hover:bg-black/5 dark:hover:bg-white/10 transition-colors shrink-0 ml-1 cursor-pointer"
+                        className="w-10 h-10 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED] hover:bg-black/5 dark:hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-[#1A73E8] focus:outline-none transition-colors shrink-0 ml-1 cursor-pointer"
                         aria-label={showPassword ? "Hide password" : "Show password"}
                         title={showPassword ? "Hide password" : "Show password"}
                       >
@@ -435,8 +434,13 @@ function LoginContent() {
 
                 {/* Google Red Error Alert Banner */}
                 {error && (
-                  <div className="flex items-start gap-2 text-xs text-[#D93025] dark:text-[#F28B82] pt-0.5 leading-snug animate-fadeIn">
-                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                  <div
+                    id="admin-login-error"
+                    role="alert"
+                    aria-live="polite"
+                    className="flex items-start gap-2 text-xs text-[#D93025] dark:text-[#F28B82] pt-0.5 leading-snug animate-fadeIn"
+                  >
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
                     <span>{error}</span>
                   </div>
                 )}
@@ -477,15 +481,15 @@ function LoginContent() {
                   </button>
                 </div>
 
-                {/* Actions: Right Aligned Next Button */}
-                <div className="flex items-center justify-end pt-6 sm:pt-8">
+                {/* Actions: Primary CTA Button (Full width on mobile, right aligned on desktop) */}
+                <div className="pt-6 sm:pt-8 flex flex-col sm:flex-row sm:items-center sm:justify-end">
                   <button
                     type="submit"
                     disabled={loading}
-                    className="inline-flex items-center justify-center px-6 py-2.5 rounded-full text-sm font-medium bg-[#1A73E8] hover:bg-[#1557B0] active:bg-[#174EA6] dark:bg-[#8AB4F8] dark:hover:bg-[#AECBFA] text-white dark:text-[#001D35] shadow-[0_1px_2px_rgba(60,64,67,0.3)] hover:shadow transition-all disabled:opacity-60 cursor-pointer min-w-[96px] select-none"
+                    className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3 sm:py-2.5 rounded-full text-sm font-medium bg-[#1A73E8] hover:bg-[#1557B0] active:bg-[#174EA6] dark:bg-[#8AB4F8] dark:hover:bg-[#AECBFA] text-white dark:text-[#001D35] shadow-[0_1px_2px_rgba(60,64,67,0.3)] hover:shadow transition-all disabled:opacity-60 cursor-pointer min-w-[100px] select-none text-center"
                   >
                     {loading ? (
-                      <span className="flex items-center gap-2">
+                      <span className="flex items-center justify-center gap-2">
                         <Loader2 className="w-3.5 h-3.5 animate-spin" />
                         <span>Signing in...</span>
                       </span>
@@ -504,12 +508,12 @@ function LoginContent() {
           {step === "2fa" && (
             <div className="animate-fadeIn">
               {/* Header */}
-              <div className="flex flex-col items-start space-y-3">
-                <div className="flex items-center justify-between w-full">
+              <div className="flex flex-col items-center text-center space-y-2">
+                <div className="flex flex-col items-center justify-center w-full space-y-2.5 pb-1">
                   <img
                     src={isDark ? "/images/logofooterdark.svg" : "/images/logofooter.svg"}
                     alt="CrossWorld"
-                    className="h-7 sm:h-8 w-auto object-contain shrink-0"
+                    className="h-9 sm:h-10 w-auto object-contain"
                   />
 
                   {/* 2-Step Verification Badge */}
@@ -519,16 +523,16 @@ function LoginContent() {
                   </div>
                 </div>
 
-                <div className="pt-2">
+                <div className="pt-1">
                   <h1 className="text-2xl sm:text-[28px] font-normal text-[#202124] dark:text-[#E8EAED] tracking-tight leading-tight">
                     Check your email
                   </h1>
-                  <p className="text-[13px] sm:text-[14px] text-[#5F6368] dark:text-[#9AA0A6] mt-2 leading-relaxed">
-                    To help protect your account, a 6-digit verification code was sent to:
+                  <p className="text-[13px] sm:text-[14px] text-[#5F6368] dark:text-[#9AA0A6] mt-1.5 leading-relaxed">
+                    A 6-digit verification code was sent to:
                   </p>
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 mt-1.5 rounded-md bg-[#F1F3F4] dark:bg-[#303134] text-xs font-mono font-medium text-[#202124] dark:text-[#E8EAED]">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 mt-2 rounded-md bg-[#F1F3F4] dark:bg-[#303134] text-xs font-mono font-medium text-[#202124] dark:text-[#E8EAED]">
                     <Mail className="w-3.5 h-3.5 text-[#1A73E8] dark:text-[#8AB4F8]" />
-                    <span>{emailHint}</span>
+                    <span>{maskEmail(emailHint)}</span>
                   </div>
                 </div>
               </div>
@@ -538,11 +542,11 @@ function LoginContent() {
                 
                 {/* 6-Digit OTP Boxes Container */}
                 <div>
-                  <label className="block text-[11px] font-medium text-[#5F6368] dark:text-[#9AA0A6] mb-2.5 tracking-wide">
+                  <label className="block text-[11px] font-medium text-[#5F6368] dark:text-[#9AA0A6] mb-2.5 tracking-wide text-center">
                     Enter the 6-digit code
                   </label>
 
-                  <div className="flex items-center justify-between gap-1.5 sm:gap-2.5" onPaste={handleOtpPaste}>
+                  <div className="flex items-center justify-center gap-1.5 sm:gap-2.5" onPaste={handleOtpPaste}>
                     {otp.map((digit, index) => (
                       <input
                         key={index}
@@ -552,14 +556,17 @@ function LoginContent() {
                         pattern="[0-9]*"
                         maxLength={1}
                         value={digit}
+                        aria-label={`Verification code digit ${index + 1} of 6`}
+                        aria-invalid={!!error}
+                        aria-describedby={error ? "admin-2fa-error" : undefined}
                         onChange={(e) => handleOtpChange(index, e.target.value)}
                         onKeyDown={(e) => handleOtpKeyDown(index, e)}
-                        className={`w-11 sm:w-13 h-13 sm:h-14 text-center font-mono text-xl sm:text-2xl font-semibold rounded-xl transition-all ${
+                        className={`w-11 sm:w-13 h-12 sm:h-14 text-center font-mono text-xl sm:text-2xl font-semibold rounded-xl transition-all ${
                           error
                             ? "border border-[#D93025] ring-1 ring-[#D93025] bg-white dark:bg-[#303134] text-[#D93025]"
                             : "border border-[#747775]/50 dark:border-0 hover:border-[#1F1F1F] focus:border-[#1A73E8] focus:ring-2 focus:ring-[#1A73E8]/20 dark:focus:ring-2 dark:focus:ring-[#8AB4F8] bg-white dark:bg-[#303134] text-[#202124] dark:text-[#E8EAED]"
                         } outline-none`}
-                        autoComplete="one-time-code"
+                        autoComplete={index === 0 ? "one-time-code" : "off"}
                       />
                     ))}
                   </div>
@@ -567,8 +574,13 @@ function LoginContent() {
 
                 {/* Error Banner */}
                 {error && (
-                  <div className="flex items-start gap-2 text-xs text-[#D93025] dark:text-[#F28B82] pt-0.5 leading-snug animate-fadeIn">
-                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                  <div
+                    id="admin-2fa-error"
+                    role="alert"
+                    aria-live="polite"
+                    className="flex items-start gap-2 text-xs text-[#D93025] dark:text-[#F28B82] pt-0.5 leading-snug animate-fadeIn"
+                  >
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
                     <span>{error}</span>
                   </div>
                 )}
@@ -619,10 +631,10 @@ function LoginContent() {
                       setStep("password");
                       setError("");
                     }}
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1A73E8] dark:text-[#8AB4F8] hover:bg-[#1A73E8]/10 dark:hover:bg-[#8AB4F8]/10 px-3 py-2 -ml-3 rounded-full transition-colors cursor-pointer select-none"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1A73E8] dark:text-[#8AB4F8] hover:bg-[#1A73E8]/10 dark:hover:bg-[#8AB4F8]/10 px-3 py-2 -ml-2 rounded-full transition-colors cursor-pointer select-none"
                   >
                     <ArrowLeft className="w-4 h-4" />
-                    <span>Try another way</span>
+                    <span>Back</span>
                   </button>
 
                   <button
@@ -645,62 +657,48 @@ function LoginContent() {
           )}
 
         </div>
+      </div>
 
-        {/* ── Signature Google Bottom Bar (Outside Card) ── */}
-        <div className="w-full mt-4 px-4 flex flex-wrap items-center justify-between gap-3 text-xs text-[#5F6368] dark:text-[#9AA0A6] select-none">
-          {/* Left: Language Indicator */}
-          <div className="flex items-center gap-1.5 hover:text-[#202124] dark:hover:text-[#E8EAED] transition-colors cursor-default">
-            <span>English (United States)</span>
-          </div>
+      {/* ── Signature Google Bottom Bar (Cleanly docked at footer) ── */}
+      <footer className="w-full max-w-[400px] sm:max-w-[440px] mt-auto pt-8 pb-2 px-3 flex items-center justify-between text-xs text-[#5F6368] dark:text-[#9AA0A6] select-none">
+        {/* Left: Language Indicator */}
+        <span className="hover:text-[#202124] dark:hover:text-[#E8EAED] transition-colors cursor-default">
+          English (United States)
+        </span>
 
-          {/* Right: Help, Privacy, Terms, Theme Toggle */}
-          <div className="flex items-center gap-5 sm:gap-6">
-            <button
-              type="button"
-              onClick={() => setHelpOpen(true)}
-              className="hover:text-[#202124] dark:hover:text-[#E8EAED] transition-colors cursor-pointer"
-            >
-              Help
-            </button>
-            <button
-              type="button"
-              onClick={() => setPrivacyOpen(true)}
-              className="hover:text-[#202124] dark:hover:text-[#E8EAED] transition-colors cursor-pointer"
-            >
-              Privacy
-            </button>
-            <Link
-              to="/en/terms"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[#202124] dark:hover:text-[#E8EAED] transition-colors"
-            >
-              Terms
-            </Link>
+        {/* Right: Help, Privacy, Theme Toggle */}
+        <div className="flex items-center gap-4 sm:gap-6">
+          <button
+            type="button"
+            onClick={() => setHelpOpen(true)}
+            className="hover:text-[#202124] dark:hover:text-[#E8EAED] transition-colors cursor-pointer py-1"
+          >
+            Help
+          </button>
+          <button
+            type="button"
+            onClick={() => setPrivacyOpen(true)}
+            className="hover:text-[#202124] dark:hover:text-[#E8EAED] transition-colors cursor-pointer py-1"
+          >
+            Privacy
+          </button>
 
-            {/* Google M3 Theme Switcher Icon */}
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="w-7 h-7 rounded-full flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/10 text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED] transition-colors cursor-pointer"
-              title={isDark ? "Switch to light mode" : "Switch to dark mode"}
-              aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-            >
-              {isDark ? (
-                <Sun className="w-3.5 h-3.5 text-[#FDD663]" />
-              ) : (
-                <Moon className="w-3.5 h-3.5" />
-              )}
-            </button>
-          </div>
+          {/* Google M3 Theme Switcher Icon */}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/10 text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED] focus-visible:ring-2 focus-visible:ring-[#1A73E8] focus:outline-none transition-colors cursor-pointer"
+            title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+          >
+            {isDark ? (
+              <Sun className="w-4 h-4 text-[#FDD663]" />
+            ) : (
+              <Moon className="w-4 h-4" />
+            )}
+          </button>
         </div>
-      </div>
-
-      {/* ── Bottom Security Badge ── */}
-      <div className="flex items-center justify-center gap-1.5 text-[11px] text-[#5F6368] dark:text-[#9AA0A6] mt-8 select-none">
-        <ShieldCheck className="w-3.5 h-3.5 text-[#34A853] shrink-0" />
-        <span>Enterprise Administration Console • 256-Bit TLS Secured</span>
-      </div>
+      </footer>
 
       {/* ── Modal: Help & Account Recovery (Google M3 Style) ── */}
       {helpOpen && (
@@ -718,68 +716,35 @@ function LoginContent() {
                   <HelpCircle className="w-5 h-5" />
                 </div>
                 <h3 className="text-lg font-medium text-[#202124] dark:text-[#E8EAED]">
-                  Admin Support & Recovery
+                  Account & Sign-in Help
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setHelpOpen(false)}
                 className="w-8 h-8 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+                aria-label="Close"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] leading-relaxed">
-              Administrative credentials and 2-Step verification are managed centrally. If you have forgotten your password or cannot access the verification inbox, reach out to technical operations:
-            </p>
-
-            <div className="p-3.5 rounded-xl bg-[#F8FAFD] dark:bg-[#303134] space-y-2 text-xs">
-              <div className="flex items-center justify-between">
-                <span className="text-[#5F6368] dark:text-[#9AA0A6]">Verification Inbox:</span>
-                <span className="font-mono font-medium text-[#202124] dark:text-[#E8EAED]">
-                  info@crossworldspain.com
-                </span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-[#5F6368] dark:text-[#9AA0A6]">Technical Operations:</span>
-                <span className="font-mono font-medium text-[#202124] dark:text-[#E8EAED]">
-                  peterscre4m@gmail.com
-                </span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-[#5F6368] dark:text-[#9AA0A6]">Primary Office:</span>
-                <span className="font-medium text-[#202124] dark:text-[#E8EAED]">
-                  Madrid, Spain
-                </span>
-              </div>
+            <div className="space-y-3 text-xs text-[#5F6368] dark:text-[#9AA0A6] leading-relaxed">
+              <p>
+                Access to the CrossWorld Administration Console is restricted to authorized team members and internal staff.
+              </p>
+              <p>
+                Administrative credentials and 2-Step verification access are provisioned directly to team members. If you need a new password, have forgotten your credentials, or need your 2-Step verification access updated, please reach out directly through our internal team communication channels.
+              </p>
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-2">
-              <button
-                type="button"
-                onClick={handleCopySupportEmail}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium text-[#1A73E8] dark:text-[#8AB4F8] hover:bg-[#1A73E8]/10 dark:hover:bg-[#8AB4F8]/10 transition-colors cursor-pointer"
-              >
-                {copiedEmail ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 text-emerald-500" />
-                    <span>Email Copied</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5" />
-                    <span>Copy Support Email</span>
-                  </>
-                )}
-              </button>
-
+            <div className="flex items-center justify-end pt-2">
               <button
                 type="button"
                 onClick={() => setHelpOpen(false)}
                 className="px-5 py-2 rounded-full text-xs font-medium bg-[#1A73E8] hover:bg-[#1557B0] dark:bg-[#8AB4F8] dark:hover:bg-[#AECBFA] text-white dark:text-[#001D35] transition-colors cursor-pointer"
               >
-                Close
+                Got it
               </button>
             </div>
           </div>
