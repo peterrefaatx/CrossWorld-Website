@@ -3,6 +3,7 @@ import {
   CheckSquare,
   Square,
   AlertCircle,
+  AlertTriangle,
   FolderOpen,
   Plus,
   Trash2,
@@ -26,6 +27,7 @@ import {
   AdminBadge,
   AdminInput,
   AdminSelect,
+  AdminDropdown,
   AdminTextarea,
   AdminModal,
   AdminConfirmModal,
@@ -86,7 +88,7 @@ export default function TeamTasks() {
       return {
         id: "reminder",
         name: "Reminder (Team-Wide)",
-        avatar: "🔔",
+        avatar: "R",
         color: "bg-[#FEF7E0] dark:bg-[#3C2E00] text-[#B06000] dark:text-[#FEEFC3]",
         isReminder: true,
       };
@@ -196,6 +198,54 @@ export default function TeamTasks() {
   ).length;
   const doneCount = tasks.filter((t) => t.status === "done").length;
 
+  // Custom dropdown options for task filter
+  const taskFilterOptions = useMemo(
+    () => [
+      { value: "all", label: `All Tasks (${pendingCount})`, icon: CheckSquare },
+      { value: "my", label: `My Tasks (${myTasksCount})`, icon: User },
+      { value: "reminder", label: `Reminders (${remindersCount})`, icon: Bell },
+      { value: "standalone", label: `General (${standaloneCount})`, icon: Pin },
+      { value: "files", label: `Client Cases (${filesCount})`, icon: FolderOpen },
+      { value: "urgent", label: `Urgent (${urgentCount})`, icon: AlertCircle, dot: "bg-red-500" },
+      { value: "done", label: `Completed (${doneCount})`, icon: CheckCircle2 },
+    ],
+    [pendingCount, myTasksCount, remindersCount, standaloneCount, filesCount, urgentCount, doneCount]
+  );
+
+  // Custom dropdown options for Create New Task (no emojis, pure react icons)
+  const clientFileOptions = useMemo(
+    () => [
+      { value: "", label: "General Office Task (No file linked)", icon: Pin },
+      ...clients.map((c) => ({
+        value: c.id,
+        label: `${c.fullName} (${c.program})`,
+        icon: FolderOpen,
+      })),
+    ],
+    [clients]
+  );
+
+  const assigneeOptions = useMemo(
+    () => [
+      { value: "reminder", label: "Reminder (Team-Wide)", icon: Bell },
+      ...teamMembers.map((m) => ({
+        value: m.id,
+        label: `${m.name}${m.id === currentUser?.id ? " (You)" : ""}`,
+        icon: User,
+      })),
+    ],
+    [teamMembers, currentUser]
+  );
+
+  const priorityOptions = useMemo(
+    () => [
+      { value: "urgent", label: "Urgent", icon: AlertCircle, dot: "bg-red-500" },
+      { value: "high", label: "High", icon: AlertTriangle, dot: "bg-amber-500" },
+      { value: "normal", label: "Normal", icon: Shield, dot: "bg-blue-500" },
+    ],
+    []
+  );
+
   return (
     <div className="space-y-4 font-gsc" dir="ltr">
       {/* Page Header (Admin Style) */}
@@ -213,11 +263,11 @@ export default function TeamTasks() {
         }
       />
 
-      {/* Search and Filters Bar (Search Input + Filter Dropdown Menu) */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-        <div className="relative flex-1">
+      {/* Search and Filters Bar (Same line on mobile & desktop) */}
+      <div className="flex items-center gap-2">
+        <div className="relative flex-1 min-w-0">
           <AdminInput
-            placeholder="Search tasks, descriptions, client names..."
+            placeholder="Search tasks..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             icon={Search}
@@ -235,21 +285,15 @@ export default function TeamTasks() {
           />
         </div>
 
-        {/* Filter Dropdown Menu Next to Search */}
-        <div className="w-full sm:w-64 shrink-0">
-          <AdminSelect
+        {/* Custom Filter Dropdown Menu Next to Search (Same line) */}
+        <div className="w-[140px] sm:w-60 md:w-64 shrink-0">
+          <AdminDropdown
             value={filter}
-            onChange={(e) => setFilter(e.target.value)}
-            aria-label="Filter tasks"
-          >
-            <option value="all">All Tasks ({pendingCount})</option>
-            <option value="my">My Tasks ({myTasksCount})</option>
-            <option value="reminder">Reminders ({remindersCount})</option>
-            <option value="standalone">General ({standaloneCount})</option>
-            <option value="files">Client Cases ({filesCount})</option>
-            <option value="urgent">Urgent Priority ({urgentCount})</option>
-            <option value="done">Completed ({doneCount})</option>
-          </AdminSelect>
+            onChange={setFilter}
+            options={taskFilterOptions}
+            className="w-full"
+            align="right"
+          />
         </div>
       </div>
 
@@ -482,43 +526,31 @@ export default function TeamTasks() {
             onChange={(e) => setTaskForm({ ...taskForm, title: e.target.value })}
           />
 
-          <AdminSelect
+          <AdminDropdown
             label="Link to Client File (Optional)"
             value={taskForm.clientId}
-            onChange={(e) => setTaskForm({ ...taskForm, clientId: e.target.value })}
-          >
-            <option value="">📌 General Office Task (No file linked)</option>
-            {clients.map((c) => (
-              <option key={c.id} value={c.id}>
-                📁 {c.fullName} ({c.program})
-              </option>
-            ))}
-          </AdminSelect>
+            onChange={(val) => setTaskForm({ ...taskForm, clientId: val })}
+            options={clientFileOptions}
+            className="w-full"
+          />
 
           <div className="grid grid-cols-2 gap-3">
             {/* Assign To with Reminder option */}
-            <AdminSelect
+            <AdminDropdown
               label="Assign To"
               value={taskForm.assignedToId}
-              onChange={(e) => setTaskForm({ ...taskForm, assignedToId: e.target.value })}
-            >
-              <option value="reminder">🔔 Reminder (Team-Wide)</option>
-              {teamMembers.map((m) => (
-                <option key={m.id} value={m.id}>
-                  👤 {m.name} {m.id === currentUser.id ? "(You)" : ""}
-                </option>
-              ))}
-            </AdminSelect>
+              onChange={(val) => setTaskForm({ ...taskForm, assignedToId: val })}
+              options={assigneeOptions}
+              className="w-full"
+            />
 
-            <AdminSelect
+            <AdminDropdown
               label="Priority"
               value={taskForm.priority}
-              onChange={(e) => setTaskForm({ ...taskForm, priority: e.target.value })}
-            >
-              <option value="urgent">🔴 Urgent</option>
-              <option value="high">🟡 High</option>
-              <option value="normal">🔵 Normal</option>
-            </AdminSelect>
+              onChange={(val) => setTaskForm({ ...taskForm, priority: val })}
+              options={priorityOptions}
+              className="w-full"
+            />
           </div>
 
           <AdminTextarea

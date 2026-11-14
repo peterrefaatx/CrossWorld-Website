@@ -14,6 +14,7 @@ export function AdminDropdown({
   variant = "default", // "default" | "pill" | "filter"
   size = "sm", // "xs" | "sm" | "md"
   disabled = false,
+  required = false,
   className = "",
   align = "left", // "left" | "right"
   label,
@@ -128,6 +129,7 @@ export function AdminDropdown({
       {label && (
         <label className={`block text-xs font-medium mb-1.5 ${th.textSecondary}`}>
           {label}
+          {required && <span className="text-[#D93025] ml-0.5">*</span>}
         </label>
       )}
 
@@ -167,7 +169,11 @@ export function AdminDropdown({
         >
           <span className="flex items-center gap-2 min-w-0 truncate">
             {selectedOption?.icon && (
-              <selectedOption.icon className={`w-3.5 h-3.5 shrink-0 ${th.textMuted}`} />
+              typeof selectedOption.icon === "function" ? (
+                <selectedOption.icon className={`w-3.5 h-3.5 shrink-0 ${th.textMuted}`} />
+              ) : (
+                selectedOption.icon
+              )
             )}
             {selectedOption?.dot && (
               <span className={`w-2 h-2 rounded-full shrink-0 ${selectedOption.dot}`} />
@@ -195,7 +201,7 @@ export function AdminDropdown({
       {isOpen && (
         <div
           role="listbox"
-          className={`absolute z-50 mt-1.5 min-w-[190px] max-w-[calc(100vw-2rem)] sm:max-w-sm rounded-xl border p-1 overflow-hidden animate-in fade-in zoom-in-95 duration-100 ${
+          className={`absolute z-50 mt-1.5 min-w-full sm:min-w-[190px] max-w-[calc(100vw-2rem)] sm:max-w-md rounded-xl border p-1 overflow-hidden animate-in fade-in zoom-in-95 duration-100 ${
             align === "right" ? "right-0" : "left-0"
           } ${th.popoverBg} ${th.popoverBorder} ${th.popoverShadow}`}
         >
@@ -227,7 +233,11 @@ export function AdminDropdown({
                       <span className={`w-2 h-2 rounded-full shrink-0 ${optDot}`} />
                     )}
                     {OptIcon && (
-                      <OptIcon className="w-3.5 h-3.5 shrink-0 opacity-70 group-hover:opacity-100" />
+                      typeof OptIcon === "function" ? (
+                        <OptIcon className="w-3.5 h-3.5 shrink-0 opacity-70 group-hover:opacity-100" />
+                      ) : (
+                        OptIcon
+                      )
                     )}
                     <span className="truncate text-xs font-normal">
                       {optLabel}

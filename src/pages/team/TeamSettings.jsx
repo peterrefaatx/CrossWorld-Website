@@ -28,6 +28,7 @@ import {
   AdminBadge,
   AdminInput,
   AdminSelect,
+  AdminDropdown,
   AdminModal,
   AdminConfirmModal,
 } from "@/components/admin";
@@ -602,14 +603,16 @@ export default function TeamSettings() {
             onChange={(e) => setUserForm({ ...userForm, role: e.target.value })}
           />
 
-          <AdminSelect
+          <AdminDropdown
             label="System Access Level"
             value={userForm.isAdmin ? "admin" : "member"}
-            onChange={(e) => setUserForm({ ...userForm, isAdmin: e.target.value === "admin" })}
-          >
-            <option value="member">👤 Team Member (Standard access)</option>
-            <option value="admin">🛡️ Administrator (Full system management)</option>
-          </AdminSelect>
+            onChange={(val) => setUserForm({ ...userForm, isAdmin: val === "admin" })}
+            options={[
+              { value: "member", label: "Team Member (Standard access)", icon: User },
+              { value: "admin", label: "Administrator (Full system management)", icon: Shield },
+            ]}
+            className="w-full"
+          />
 
           {/* Color theme */}
           <div className="space-y-1.5">

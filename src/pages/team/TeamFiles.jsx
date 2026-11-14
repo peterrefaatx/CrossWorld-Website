@@ -26,6 +26,7 @@ import {
   AdminBadge,
   AdminInput,
   AdminSelect,
+  AdminDropdown,
   AdminTextarea,
   AdminModal,
   AdminConfirmModal,
@@ -81,6 +82,31 @@ export default function TeamFiles() {
     }
     return list;
   }, [programsList, form.program]);
+
+  // Custom dropdown options for program filter toolbar
+  const programFilterOptions = useMemo(() => [
+    { value: "all", label: `All Programs (${clients.length})`, icon: Briefcase },
+    ...programsList.map((prog) => {
+      const count = clients.filter((c) =>
+        (c.program || "").includes(prog)
+      ).length;
+      return {
+        value: prog,
+        label: prog,
+        count: count > 0 ? count : undefined,
+        icon: Briefcase,
+      };
+    }),
+  ], [programsList, clients]);
+
+  // Custom dropdown options for Add/Edit Client modal
+  const formProgramDropdownOptions = useMemo(() => {
+    return formProgramOptions.map((prog) => ({
+      value: prog,
+      label: prog,
+      icon: Briefcase,
+    }));
+  }, [formProgramOptions]);
 
   const copyToClipboard = (text, id) => {
     navigator.clipboard?.writeText(text);
@@ -177,11 +203,11 @@ export default function TeamFiles() {
         }
       />
 
-      {/* Search and Filters Bar (Search Input + Program Filter Dropdown Menu) */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-        <div className="relative flex-1">
+      {/* Search and Filters Bar (Same line on mobile & desktop) */}
+      <div className="flex items-center gap-2">
+        <div className="relative flex-1 min-w-0">
           <AdminInput
-            placeholder="Search client name, phone, email, program..."
+            placeholder="Search clients..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             icon={Search}
@@ -199,26 +225,15 @@ export default function TeamFiles() {
           />
         </div>
 
-        {/* Program Filter Dropdown Next to Search */}
-        <div className="w-full sm:w-64 shrink-0">
-          <AdminSelect
+        {/* Custom Program Filter Dropdown Next to Search (Same line) */}
+        <div className="w-[140px] sm:w-60 md:w-64 shrink-0">
+          <AdminDropdown
             value={programFilter}
-            onChange={(e) => setProgramFilter(e.target.value)}
-            aria-label="Filter by program"
-          >
-            <option value="all">All Programs ({clients.length})</option>
-            {programsList.map((prog) => {
-              const count = clients.filter((c) =>
-                (c.program || "").includes(prog)
-              ).length;
-              return (
-                <option key={prog} value={prog}>
-                  {prog}
-                  {count > 0 ? ` (${count})` : ""}
-                </option>
-              );
-            })}
-          </AdminSelect>
+            onChange={setProgramFilter}
+            options={programFilterOptions}
+            className="w-full"
+            align="right"
+          />
         </div>
       </div>
 
@@ -556,18 +571,14 @@ export default function TeamFiles() {
             />
           </div>
 
-          <AdminSelect
+          <AdminDropdown
             label="Applied Immigration Program"
-            value={form.program}
-            onChange={(e) => setForm({ ...form, program: e.target.value })}
             required
-          >
-            {formProgramOptions.map((prog) => (
-              <option key={prog} value={prog}>
-                {prog}
-              </option>
-            ))}
-          </AdminSelect>
+            value={form.program}
+            onChange={(val) => setForm({ ...form, program: val })}
+            options={formProgramDropdownOptions}
+            className="w-full"
+          />
 
           <AdminTextarea
             label="Internal Notes (Shared with Office)"

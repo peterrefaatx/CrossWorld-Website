@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { Outlet, NavLink, useNavigate, Navigate, useLocation } from "react-router-dom";
 import {
   FolderKanban,
@@ -11,6 +11,11 @@ import {
   Shield,
   Briefcase,
   Pin,
+  FolderOpen,
+  Bell,
+  User,
+  AlertCircle,
+  AlertTriangle,
   Sun,
   Moon,
   Building2,
@@ -24,6 +29,7 @@ import {
   AdminModal,
   AdminInput,
   AdminSelect,
+  AdminDropdown,
   AdminTextarea,
 } from "@/components/admin";
 import SEO from "@/components/SEO";
@@ -53,9 +59,52 @@ function TeamLayoutContent() {
     title: "",
     description: "",
     clientId: "",
-    assignedToId: "",
-    priority: "high",
+    assignedToId: "reminder",
+    priority: "normal",
   });
+
+  const clientFileOptions = useMemo(
+    () => [
+      { value: "", label: "General Office Task (No file linked)", icon: Pin },
+      ...clients.map((c) => ({
+        value: c.id,
+        label: `${c.fullName} (${c.program})`,
+        icon: FolderOpen,
+      })),
+    ],
+    [clients]
+  );
+
+  const assigneeOptions = useMemo(
+    () => [
+      { value: "reminder", label: "Reminder (Team-Wide)", icon: Bell },
+      ...teamMembers.map((m) => ({
+        value: m.id,
+        label: `${m.name}${m.id === currentUser?.id ? " (You)" : ""}`,
+        icon: User,
+      })),
+    ],
+    [teamMembers, currentUser]
+  );
+
+  const priorityOptions = useMemo(
+    () => [
+      { value: "urgent", label: "Urgent", icon: AlertCircle, dot: "bg-red-500" },
+      { value: "high", label: "High", icon: AlertTriangle, dot: "bg-amber-500" },
+      { value: "normal", label: "Normal", icon: Shield, dot: "bg-blue-500" },
+    ],
+    []
+  );
+
+  const programDropdownOptions = useMemo(
+    () =>
+      programsList.map((p) => ({
+        value: p,
+        label: p,
+        icon: Briefcase,
+      })),
+    [programsList]
+  );
 
   // Enforce LTR and English language on document
   useEffect(() => {
@@ -333,42 +382,30 @@ function TeamLayoutContent() {
                 onChange={(e) => setTaskForm({ ...taskForm, title: e.target.value })}
               />
 
-              <AdminSelect
+              <AdminDropdown
                 label="Link to Client File (Optional)"
                 value={taskForm.clientId}
-                onChange={(e) => setTaskForm({ ...taskForm, clientId: e.target.value })}
-              >
-                <option value="">📌 General Office Task (No file linked)</option>
-                {clients.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    📁 {c.fullName} ({c.program})
-                  </option>
-                ))}
-              </AdminSelect>
+                onChange={(val) => setTaskForm({ ...taskForm, clientId: val })}
+                options={clientFileOptions}
+                className="w-full"
+              />
 
               <div className="grid grid-cols-2 gap-3">
-                <AdminSelect
+                <AdminDropdown
                   label="Assign To"
                   value={taskForm.assignedToId || "reminder"}
-                  onChange={(e) => setTaskForm({ ...taskForm, assignedToId: e.target.value })}
-                >
-                  <option value="reminder">🔔 Reminder (Team-Wide)</option>
-                  {teamMembers.map((m) => (
-                    <option key={m.id} value={m.id}>
-                      👤 {m.name} {m.id === currentUser.id ? "(You)" : ""}
-                    </option>
-                  ))}
-                </AdminSelect>
+                  onChange={(val) => setTaskForm({ ...taskForm, assignedToId: val })}
+                  options={assigneeOptions}
+                  className="w-full"
+                />
 
-                <AdminSelect
+                <AdminDropdown
                   label="Priority"
                   value={taskForm.priority}
-                  onChange={(e) => setTaskForm({ ...taskForm, priority: e.target.value })}
-                >
-                  <option value="urgent">🔴 Urgent</option>
-                  <option value="high">🟡 High</option>
-                  <option value="normal">🔵 Normal</option>
-                </AdminSelect>
+                  onChange={(val) => setTaskForm({ ...taskForm, priority: val })}
+                  options={priorityOptions}
+                  className="w-full"
+                />
               </div>
 
               <AdminTextarea
@@ -417,17 +454,13 @@ function TeamLayoutContent() {
                 />
               </div>
 
-              <AdminSelect
+              <AdminDropdown
                 label="Program Applying For"
                 value={clientForm.program}
-                onChange={(e) => setClientForm({ ...clientForm, program: e.target.value })}
-              >
-                {programsList.map((prog) => (
-                  <option key={prog} value={prog}>
-                    {prog}
-                  </option>
-                ))}
-              </AdminSelect>
+                onChange={(val) => setClientForm({ ...clientForm, program: val })}
+                options={programDropdownOptions}
+                className="w-full"
+              />
 
               <AdminTextarea
                 label="Client Notes"
