@@ -228,5 +228,22 @@ export const database = {
     findByNumber: async (num) => memoryDatabase.invoices.findByNumber(num),
     save: async (data) => memoryDatabase.invoices.save(data),
     delete: async (id) => memoryDatabase.invoices.delete(id),
+  },
+
+  // Team Portal operations (synced across devices & incognito)
+  team: {
+    getUsers: async () => memoryDatabase.teamUsers.findAll(),
+    getUserById: async (id) => memoryDatabase.teamUsers.findById(id),
+    getUserByEmail: async (email) => memoryDatabase.teamUsers.findByEmail(email),
+    saveUser: async (user) => memoryDatabase.teamUsers.save(user),
+    deleteUser: async (id) => memoryDatabase.teamUsers.delete(id),
+
+    getClients: async () => memoryDatabase.teamClients.findAll(),
+    saveClient: async (client) => memoryDatabase.teamClients.save(client),
+    deleteClient: async (id) => memoryDatabase.teamClients.delete(id),
+
+    getTasks: async () => memoryDatabase.teamTasks.findAll(),
+    saveTask: async (task) => memoryDatabase.teamTasks.save(task),
+    deleteTask: async (id) => memoryDatabase.teamTasks.delete(id),
   }
 };

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Lock, Mail, ArrowRight, ShieldCheck, Eye, EyeOff, Sun, Moon } from "lucide-react";
-import { teamStore } from "./teamStore";
+import { teamStore, useTeamData } from "./teamStore";
 import { AdminThemeProvider, useAdminTheme } from "@/lib/AdminThemeContext";
 import { AdminButton, AdminInput } from "@/components/admin";
 import SEO from "@/components/SEO";
@@ -9,21 +9,20 @@ import SEO from "@/components/SEO";
 function TeamLoginContent() {
   const navigate = useNavigate();
   const { adminTheme, setAdminTheme, isDark } = useAdminTheme();
+  const { teamMembers, store } = useTeamData();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [accounts, setAccounts] = useState(() => teamStore.getUsers());
+
+  const accounts = teamMembers || [];
 
   useEffect(() => {
     document.documentElement.dir = "ltr";
     document.documentElement.lang = "en";
-    const refresh = () => setAccounts(teamStore.getUsers());
-    refresh();
-    window.addEventListener("storage", refresh);
-    return () => window.removeEventListener("storage", refresh);
-  }, []);
+    store.syncWithBackend();
+  }, [store]);
 
   const handleLogin = (e) => {
     e?.preventDefault();

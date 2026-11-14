@@ -158,6 +158,10 @@ export default function TeamSettings() {
   };
 
   const handleConfirmReset = () => {
+    localStorage.removeItem("cw_team_clients_v6");
+    localStorage.removeItem("cw_team_tasks_v6");
+    localStorage.removeItem("cw_team_users_v6");
+    localStorage.removeItem("cw_team_auth_session_v6");
     localStorage.removeItem("cw_team_clients_v5");
     localStorage.removeItem("cw_team_tasks_v5");
     localStorage.removeItem("cw_team_users_v5");

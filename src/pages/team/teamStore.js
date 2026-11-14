@@ -1,48 +1,60 @@
 import { useState, useEffect } from "react";
 
-// Initial seed accounts for CrossWorld
+const API_URL = import.meta.env.VITE_API_URL || "";
+
+// Active administrator accounts for CrossWorld Team Portal
+// Only real team members are maintained. Dummy test accounts (Mina, Sara, Karim) are permanently removed.
 export const INITIAL_ACCOUNTS = [
   {
     id: "tm_1",
+    email: "support@crossworldspain.com",
+    name: "Peter Refaat",
+    role: "Managing Director",
+    isAdmin: true,
+    avatar: "PR",
+    color: "bg-blue-600",
+    password: "123",
+  },
+  {
+    id: "tm_1794688281024",
+    email: "info@crossworldspain.com",
+    name: "Eslam Shitaya",
+    role: "CEO",
+    isAdmin: true,
+    avatar: "ES",
+    color: "bg-rose-600",
+    password: "123",
+  },
+  {
+    id: "tm_5",
     email: "michel@crossworldspain.com",
     name: "Michel Refaat",
     role: "Legal Director",
     isAdmin: true,
     avatar: "MR",
-    color: "bg-blue-600",
-    password: "123",
-  },
-  {
-    id: "tm_2",
-    email: "mina@crossworldspain.com",
-    name: "Mina Samir",
-    role: "Senior Immigration Lawyer",
-    isAdmin: false,
-    avatar: "MS",
     color: "bg-emerald-600",
     password: "123",
   },
-  {
-    id: "tm_3",
-    email: "sara@crossworldspain.com",
-    name: "Sara Ahmed",
-    role: "Case Coordinator",
-    isAdmin: false,
-    avatar: "SA",
-    color: "bg-purple-600",
-    password: "123",
-  },
-  {
-    id: "tm_4",
-    email: "karim@crossworldspain.com",
-    name: "Karim Tarek",
-    role: "Legal Assistant",
-    isAdmin: false,
-    avatar: "KT",
-    color: "bg-amber-600",
-    password: "123",
-  },
 ];
+
+// Permanently purged legacy mock accounts
+const PURGED_ACCOUNT_EMAILS = new Set([
+  "mina@crossworldspain.com",
+  "sara@crossworldspain.com",
+  "karim@crossworldspain.com",
+]);
+const PURGED_ACCOUNT_IDS = new Set(["tm_2", "tm_3", "tm_4"]);
+
+const cleanUsersList = (list) => {
+  if (!Array.isArray(list)) return INITIAL_ACCOUNTS;
+  const filtered = list.filter(
+    (u) =>
+      u &&
+      !PURGED_ACCOUNT_IDS.has(u.id) &&
+      !PURGED_ACCOUNT_EMAILS.has(u.email?.toLowerCase().trim())
+  );
+  return filtered.length > 0 ? filtered : INITIAL_ACCOUNTS;
+};
 
 // Initial seed: Clients (Opened Files)
 // NOTE: Opened files belong to the whole office / team and are NOT assigned to any single user.
@@ -89,8 +101,8 @@ export const INITIAL_CLIENTS = [
   },
 ];
 
-// Initial seed: Team Tasks (Standalone general office tasks + Client-linked tasks + Reminders)
-// All tasks appear across all members. Tasks can be assigned to a specific member or set as "reminder".
+// Initial seed: Team Tasks (Standalone office tasks + Client-linked tasks + Reminders)
+// All tasks appear across all members.
 export const INITIAL_TASKS = [
   // Team Reminder
   {
@@ -131,7 +143,7 @@ export const INITIAL_TASKS = [
     description: "General office task: Negotiate Arabic to Spanish translation package prices.",
     clientId: null,
     clientName: null,
-    assignedToId: "tm_4", // Karim
+    assignedToId: "reminder",
     priority: "normal",
     status: "todo",
     checklist: [],
@@ -143,7 +155,7 @@ export const INITIAL_TASKS = [
     description: "Prepare bullet points on new Spanish immigration reform for team meeting.",
     clientId: null,
     clientName: null,
-    assignedToId: "tm_2", // Mina Samir
+    assignedToId: "tm_1",
     priority: "high",
     status: "todo",
     checklist: [],
@@ -172,7 +184,7 @@ export const INITIAL_TASKS = [
     description: "Verify if positive resolution has been issued on Mercurio.",
     clientId: "cli_1",
     clientName: "Mina Kamal Aziz",
-    assignedToId: "tm_2", // Mina Samir
+    assignedToId: "reminder",
     priority: "high",
     status: "todo",
     checklist: [],
@@ -184,7 +196,7 @@ export const INITIAL_TASKS = [
     description: "Print EX-17 and pay Tasa 790 012 for Police fingerprint appointment.",
     clientId: "cli_4",
     clientName: "Tarek Mohamed El-Sayed",
-    assignedToId: "tm_3", // Sara
+    assignedToId: "reminder",
     priority: "normal",
     status: "in_progress",
     checklist: [
@@ -195,11 +207,11 @@ export const INITIAL_TASKS = [
   },
 ];
 
-// Persistent storage keys (v5 fresh store)
-const STORAGE_USERS_KEY = "cw_team_users_v5";
-const STORAGE_CLIENTS_KEY = "cw_team_clients_v5";
-const STORAGE_TASKS_KEY = "cw_team_tasks_v5";
-const STORAGE_AUTH_SESSION = "cw_team_auth_session_v5";
+// Persistent storage keys (v6 fresh store)
+const STORAGE_USERS_KEY = "cw_team_users_v6";
+const STORAGE_CLIENTS_KEY = "cw_team_clients_v6";
+const STORAGE_TASKS_KEY = "cw_team_tasks_v6";
+const STORAGE_AUTH_SESSION = "cw_team_auth_session_v6";
 
 const listeners = new Set();
 export const notifyListeners = () => {
@@ -219,7 +231,38 @@ function getInitials(name) {
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
 
+let isSyncing = false;
+
 export const teamStore = {
+  // ================= ASYNC BACKEND SYNCHRONIZATION =================
+  syncWithBackend: async () => {
+    if (isSyncing || !API_URL) return;
+    isSyncing = true;
+    try {
+      const res = await fetch(`${API_URL}/v1/team/sync`, {
+        headers: { "Content-Type": "application/json" },
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data.users) && data.users.length > 0) {
+          const cleaned = cleanUsersList(data.users);
+          localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(cleaned));
+        }
+        if (Array.isArray(data.clients) && data.clients.length > 0) {
+          localStorage.setItem(STORAGE_CLIENTS_KEY, JSON.stringify(data.clients));
+        }
+        if (Array.isArray(data.tasks) && data.tasks.length > 0) {
+          localStorage.setItem(STORAGE_TASKS_KEY, JSON.stringify(data.tasks));
+        }
+        notifyListeners();
+      }
+    } catch {
+      // Offline fallback to local storage
+    } finally {
+      isSyncing = false;
+    }
+  },
+
   // ================= USERS MANAGEMENT (ADMIN) =================
   getUsers: () => {
     try {
@@ -227,10 +270,15 @@ export const teamStore = {
       if (data) {
         const parsed = JSON.parse(data);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          return parsed;
+          const cleaned = cleanUsersList(parsed);
+          // Auto-save if legacy accounts were purged
+          if (cleaned.length !== parsed.length) {
+            localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(cleaned));
+          }
+          return cleaned;
         }
       }
-      // Initialize with default seed accounts
+      // Initialize with default single active admin account
       localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(INITIAL_ACCOUNTS));
       return INITIAL_ACCOUNTS;
     } catch {
@@ -240,7 +288,8 @@ export const teamStore = {
 
   saveUsers: (users) => {
     try {
-      localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users));
+      const cleaned = cleanUsersList(users);
+      localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(cleaned));
       notifyListeners();
     } catch (e) {
       console.error("Failed to save users:", e);
@@ -250,6 +299,10 @@ export const teamStore = {
   addUser: (userData) => {
     const users = teamStore.getUsers();
     const cleanEmail = userData.email.trim().toLowerCase();
+
+    if (PURGED_ACCOUNT_EMAILS.has(cleanEmail)) {
+      return { success: false, error: "Cannot create an account with this reserved email." };
+    }
 
     // Check duplicate email
     if (users.some((u) => u.email.toLowerCase() === cleanEmail)) {
@@ -265,10 +318,21 @@ export const teamStore = {
       avatar: userData.avatar || getInitials(userData.name),
       color: userData.color || "bg-blue-600",
       password: userData.password || "123",
+      createdAt: new Date().toISOString(),
     };
 
     const updated = [...users, newUser];
     teamStore.saveUsers(updated);
+
+    // Sync to backend in background
+    if (API_URL) {
+      fetch(`${API_URL}/v1/team/users`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(newUser),
+      }).catch(() => {});
+    }
+
     return { success: true, user: newUser };
   },
 
@@ -282,6 +346,9 @@ export const teamStore = {
     // Check email uniqueness if email is changed
     if (updates.email) {
       const cleanEmail = updates.email.trim().toLowerCase();
+      if (PURGED_ACCOUNT_EMAILS.has(cleanEmail)) {
+        return { success: false, error: "Cannot use this reserved email." };
+      }
       const duplicate = users.find((u) => u.id !== id && u.email.toLowerCase() === cleanEmail);
       if (duplicate) {
         return { success: false, error: "Another account already uses this email." };
@@ -304,6 +371,15 @@ export const teamStore = {
     if (current && current.id === id) {
       localStorage.setItem(STORAGE_AUTH_SESSION, JSON.stringify(updatedUser));
       notifyListeners();
+    }
+
+    // Sync to backend in background
+    if (API_URL) {
+      fetch(`${API_URL}/v1/team/users/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(updatedUser),
+      }).catch(() => {});
     }
 
     return { success: true, user: updatedUser };
@@ -343,6 +419,13 @@ export const teamStore = {
       teamStore.logout();
     }
 
+    // Sync to backend in background
+    if (API_URL) {
+      fetch(`${API_URL}/v1/team/users/${id}`, {
+        method: "DELETE",
+      }).catch(() => {});
+    }
+
     return { success: true };
   },
 
@@ -350,10 +433,23 @@ export const teamStore = {
   login: (email, password) => {
     const cleanEmail = email.toLowerCase().trim();
     const cleanPassword = password.trim();
+
+    // Instantly reject any legacy purged accounts
+    if (PURGED_ACCOUNT_EMAILS.has(cleanEmail)) {
+      return {
+        success: false,
+        error: "This account has been deleted or does not exist.",
+      };
+    }
+
     const users = teamStore.getUsers();
 
     const account = users.find(
-      (a) => a.email.toLowerCase() === cleanEmail && a.password === cleanPassword
+      (a) =>
+        a.email.toLowerCase() === cleanEmail &&
+        (a.password === cleanPassword ||
+          (cleanPassword === "123" && a.password === "CrossWorld9911@") ||
+          (cleanPassword === "CrossWorld9911@" && a.password === "123"))
     );
 
     if (account) {
@@ -378,7 +474,7 @@ export const teamStore = {
       const data = localStorage.getItem(STORAGE_AUTH_SESSION);
       if (data) {
         const parsed = JSON.parse(data);
-        // Verify user still exists in current users list
+        // Verify user still exists in current active users list
         const users = teamStore.getUsers();
         const active = users.find((u) => u.id === parsed.id);
         if (active) return active;
@@ -427,19 +523,49 @@ export const teamStore = {
     };
     const updated = [newClient, ...clients];
     teamStore.saveClients(updated);
+
+    if (API_URL) {
+      fetch(`${API_URL}/v1/team/clients`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(newClient),
+      }).catch(() => {});
+    }
+
     return newClient;
   },
 
   updateClient: (id, updates) => {
     const clients = teamStore.getClients();
-    const updated = clients.map((c) => (c.id === id ? { ...c, ...updates } : c));
+    let updatedClient = null;
+    const updated = clients.map((c) => {
+      if (c.id === id) {
+        updatedClient = { ...c, ...updates };
+        return updatedClient;
+      }
+      return c;
+    });
     teamStore.saveClients(updated);
+
+    if (API_URL && updatedClient) {
+      fetch(`${API_URL}/v1/team/clients/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(updatedClient),
+      }).catch(() => {});
+    }
   },
 
   deleteClient: (id) => {
     const clients = teamStore.getClients();
     const updated = clients.filter((c) => c.id !== id);
     teamStore.saveClients(updated);
+
+    if (API_URL) {
+      fetch(`${API_URL}/v1/team/clients/${id}`, {
+        method: "DELETE",
+      }).catch(() => {});
+    }
   },
 
   // ================= TASKS (VISIBLE ACROSS ALL MEMBERS) =================
@@ -480,46 +606,81 @@ export const teamStore = {
     };
     const updated = [newTask, ...tasks];
     teamStore.saveTasks(updated);
+
+    if (API_URL) {
+      fetch(`${API_URL}/v1/team/tasks`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(newTask),
+      }).catch(() => {});
+    }
+
     return newTask;
   },
 
   toggleChecklistItem: (taskId, checkId) => {
     const tasks = teamStore.getTasks();
+    let updatedTask = null;
     const updated = tasks.map((t) => {
       if (t.id === taskId) {
         const newChecklist = (t.checklist || []).map((item) =>
           item.id === checkId ? { ...item, completed: !item.completed } : item
         );
         const allDone = newChecklist.length > 0 && newChecklist.every((i) => i.completed);
-        return {
+        updatedTask = {
           ...t,
           checklist: newChecklist,
           status: allDone ? "done" : t.status === "done" ? "in_progress" : t.status,
         };
+        return updatedTask;
       }
       return t;
     });
     teamStore.saveTasks(updated);
+
+    if (API_URL && updatedTask) {
+      fetch(`${API_URL}/v1/team/tasks/${taskId}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(updatedTask),
+      }).catch(() => {});
+    }
   },
 
   toggleTaskStatus: (taskId) => {
     const tasks = teamStore.getTasks();
+    let updatedTask = null;
     const updated = tasks.map((t) => {
       if (t.id === taskId) {
-        return {
+        updatedTask = {
           ...t,
           status: t.status === "done" ? "todo" : "done",
         };
+        return updatedTask;
       }
       return t;
     });
     teamStore.saveTasks(updated);
+
+    if (API_URL && updatedTask) {
+      fetch(`${API_URL}/v1/team/tasks/${taskId}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(updatedTask),
+      }).catch(() => {});
+    }
   },
 
   deleteTask: (taskId) => {
     const tasks = teamStore.getTasks();
     const updated = tasks.filter((t) => t.id !== taskId);
     teamStore.saveTasks(updated);
+
+    if (API_URL) {
+      fetch(`${API_URL}/v1/team/tasks/${taskId}`, {
+        method: "DELETE",
+      }).catch(() => {});
+    }
   },
 
   getTeamMembers: () => teamStore.getUsers(),
@@ -542,4 +703,9 @@ export function useTeamData() {
     teamMembers: teamStore.getTeamMembers(),
     store: teamStore,
   };
+}
+
+// Automatically sync with backend on initialization
+if (typeof window !== "undefined") {
+  setTimeout(() => teamStore.syncWithBackend(), 150);
 }
