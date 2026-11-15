@@ -57,6 +57,13 @@ const STORAGE_AUTH_SESSION = "cw_team_auth_session_v6";
 const STORAGE_DELETED_IDS_KEY = "cw_team_deleted_ids_v1";
 const STORAGE_INITIALIZED_KEY = "cw_team_store_initialized_v3";
 
+// In-memory module cache for referential stability (prevents React re-render cascades and JSON.parse churn)
+let cachedUsers = null;
+let cachedClients = null;
+let cachedTasks = null;
+let cachedPrograms = null;
+let cachedCurrentUser = null;
+
 export const getDeletedIds = () => {
   try {
     const raw = localStorage.getItem(STORAGE_DELETED_IDS_KEY);
@@ -153,18 +160,18 @@ export const teamStore = {
         const data = await res.json();
 
         // 1. Incorporate server-side tombstones (synchronizes deletions across all accounts/devices)
+        let tombstonesChanged = false;
         if (Array.isArray(data.deletedIds)) {
           const currentDeleted = getDeletedIds();
-          let added = false;
           data.deletedIds.forEach((id) => {
             const str = String(id).trim();
             if (str && !currentDeleted.has(str)) {
               currentDeleted.add(str);
               currentDeleted.add(str.toLowerCase());
-              added = true;
+              tombstonesChanged = true;
             }
           });
-          if (added) {
+          if (tombstonesChanged) {
             localStorage.setItem(STORAGE_DELETED_IDS_KEY, JSON.stringify(Array.from(currentDeleted)));
           }
         }
@@ -181,7 +188,9 @@ export const teamStore = {
         const serverTasks = Array.isArray(data.tasks)
           ? data.tasks.filter((t) => !deleted.has(String(t.id)) && !LEGACY_MOCK_TASK_IDS.has(String(t.id)))
           : [];
-        const serverPrograms = Array.isArray(data.programs) ? data.programs : [];
+        const serverPrograms = Array.isArray(data.programs) && data.programs.length > 0
+          ? data.programs
+          : null;
 
         // 3. Instruct backend of any local deletions it might still hold
         if (Array.isArray(data.clients)) {
@@ -206,18 +215,43 @@ export const teamStore = {
           });
         }
 
-        // 4. Update local storage with authoritative cloud database state (MongoDB Atlas)
-        // No resurrecting deleted items! Deletions are final and synced across all accounts.
-        localStorage.setItem(STORAGE_CLIENTS_KEY, JSON.stringify(serverClients));
-        localStorage.setItem(STORAGE_TASKS_KEY, JSON.stringify(serverTasks));
-        localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(serverUsers));
+        // 4. Change detection: compare server payload with current in-memory cache
+        const currentTasks = teamStore.getTasks();
+        const currentClients = teamStore.getClients();
+        const currentUsers = teamStore.getUsers();
+        const currentPrograms = teamStore.getPrograms();
 
-        if (serverPrograms.length > 0) {
-          localStorage.setItem(STORAGE_PROGRAMS_KEY, JSON.stringify(serverPrograms));
+        const tasksChanged = JSON.stringify(serverTasks) !== JSON.stringify(currentTasks);
+        const clientsChanged = JSON.stringify(serverClients) !== JSON.stringify(currentClients);
+        const usersChanged = JSON.stringify(serverUsers) !== JSON.stringify(currentUsers);
+        const programsChanged = serverPrograms && JSON.stringify(serverPrograms) !== JSON.stringify(currentPrograms);
+
+        const hasAnyChange = tasksChanged || clientsChanged || usersChanged || programsChanged;
+
+        if (hasAnyChange) {
+          if (tasksChanged) {
+            cachedTasks = serverTasks;
+            localStorage.setItem(STORAGE_TASKS_KEY, JSON.stringify(serverTasks));
+          }
+          if (clientsChanged) {
+            cachedClients = serverClients;
+            localStorage.setItem(STORAGE_CLIENTS_KEY, JSON.stringify(serverClients));
+          }
+          if (usersChanged) {
+            cachedUsers = serverUsers;
+            localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(serverUsers));
+          }
+          if (programsChanged && serverPrograms) {
+            cachedPrograms = serverPrograms;
+            localStorage.setItem(STORAGE_PROGRAMS_KEY, JSON.stringify(serverPrograms));
+          }
+
+          localStorage.setItem(STORAGE_INITIALIZED_KEY, "true");
+          // Re-render ONLY when state actually changed on the server
+          notifyListeners();
+        } else if (localStorage.getItem(STORAGE_INITIALIZED_KEY) !== "true") {
+          localStorage.setItem(STORAGE_INITIALIZED_KEY, "true");
         }
-
-        localStorage.setItem(STORAGE_INITIALIZED_KEY, "true");
-        notifyListeners();
       }
     } catch {
       // Offline fallback to local storage
@@ -228,6 +262,9 @@ export const teamStore = {
 
   // ================= USERS MANAGEMENT (ADMIN) =================
   getUsers: () => {
+    if (cachedUsers !== null) {
+      return cachedUsers;
+    }
     try {
       const isInit = localStorage.getItem(STORAGE_INITIALIZED_KEY) === "true";
       const data = localStorage.getItem(STORAGE_USERS_KEY);
@@ -238,27 +275,34 @@ export const teamStore = {
           if (cleaned.length !== parsed.length) {
             localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(cleaned));
           }
+          cachedUsers = cleaned;
           return cleaned;
         }
       }
       if (isInit) {
+        cachedUsers = [];
         return [];
       }
       // Initialize on very first launch only
       const initial = cleanUsersList(INITIAL_ACCOUNTS);
+      cachedUsers = initial;
       localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(initial));
       localStorage.setItem(STORAGE_INITIALIZED_KEY, "true");
       return initial;
     } catch {
-      return cleanUsersList(INITIAL_ACCOUNTS);
+      const fallback = cleanUsersList(INITIAL_ACCOUNTS);
+      cachedUsers = fallback;
+      return fallback;
     }
   },
 
   saveUsers: (users) => {
     try {
       const cleaned = cleanUsersList(users);
+      cachedUsers = cleaned;
       localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(cleaned));
       notifyListeners();
+      broadcastChange();
     } catch (e) {
       console.error("Failed to save users:", e);
     }
@@ -292,16 +336,14 @@ export const teamStore = {
     const updated = [...users, newUser];
     teamStore.saveUsers(updated);
 
-    // Sync to backend in background
+    // Sync to backend in background (no race condition sync)
     const apiUrl = getApiUrl();
     if (apiUrl) {
       fetch(`${apiUrl}/v1/team/users`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(newUser),
-      })
-        .then(() => teamStore.syncWithBackend())
-        .catch(() => {});
+      }).catch(() => {});
     }
 
     return { success: true, user: newUser };
@@ -337,20 +379,19 @@ export const teamStore = {
     // If the updated user is the currently logged in user, update active session
     const current = teamStore.getCurrentUser();
     if (current && current.id === id) {
+      cachedCurrentUser = updatedUser;
       localStorage.setItem(STORAGE_AUTH_SESSION, JSON.stringify(updatedUser));
       notifyListeners();
     }
 
-    // Sync to backend in background
+    // Sync to backend in background (no race condition sync)
     const apiUrl = getApiUrl();
     if (apiUrl) {
       fetch(`${apiUrl}/v1/team/users/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(updatedUser),
-      })
-        .then(() => teamStore.syncWithBackend())
-        .catch(() => {});
+      }).catch(() => {});
     }
 
     return { success: true, user: updatedUser };
@@ -394,14 +435,12 @@ export const teamStore = {
       teamStore.logout();
     }
 
-    // Sync to backend in background
+    // Sync to backend in background (no race condition sync)
     const apiUrl = getApiUrl();
     if (apiUrl) {
       fetch(`${apiUrl}/v1/team/users/${id}`, {
         method: "DELETE",
-      })
-        .then(() => teamStore.syncWithBackend())
-        .catch(() => {});
+      }).catch(() => {});
     }
 
     return { success: true };
@@ -430,6 +469,7 @@ export const teamStore = {
         });
         const data = await resp.json();
         if (resp.ok && data.success && data.user) {
+          cachedCurrentUser = data.user;
           localStorage.setItem(STORAGE_AUTH_SESSION, JSON.stringify(data.user));
           teamStore.syncWithBackend();
           notifyListeners();
@@ -458,6 +498,7 @@ export const teamStore = {
 
     if (account) {
       const { password: _, ...safeUser } = account;
+      cachedCurrentUser = safeUser;
       localStorage.setItem(STORAGE_AUTH_SESSION, JSON.stringify(safeUser));
       notifyListeners();
       return { success: true, user: safeUser };
@@ -470,11 +511,13 @@ export const teamStore = {
   },
 
   logout: () => {
+    cachedCurrentUser = null;
     localStorage.removeItem(STORAGE_AUTH_SESSION);
     notifyListeners();
   },
 
   getCurrentUser: () => {
+    if (cachedCurrentUser) return cachedCurrentUser;
     try {
       const data = localStorage.getItem(STORAGE_AUTH_SESSION);
       if (data) {
@@ -482,7 +525,10 @@ export const teamStore = {
         // Verify user still exists in current active users list
         const users = teamStore.getUsers();
         const active = users.find((u) => u.id === parsed.id);
-        if (active) return active;
+        if (active) {
+          cachedCurrentUser = active;
+          return active;
+        }
       }
       return null;
     } catch {
@@ -492,19 +538,26 @@ export const teamStore = {
 
   // ================= CLIENTS (OPENED FILES - SHARED) =================
   getClients: () => {
+    if (cachedClients !== null) {
+      return cachedClients;
+    }
     try {
       const deleted = getDeletedIds();
       const data = localStorage.getItem(STORAGE_CLIENTS_KEY);
       if (data) {
         const parsed = JSON.parse(data);
         if (Array.isArray(parsed)) {
-          return parsed.filter(
+          const filtered = parsed.filter(
             (c) => c && !deleted.has(String(c.id)) && !LEGACY_MOCK_CLIENT_IDS.has(String(c.id))
           );
+          cachedClients = filtered;
+          return filtered;
         }
       }
+      cachedClients = [];
       return [];
     } catch {
+      cachedClients = [];
       return [];
     }
   },
@@ -515,6 +568,7 @@ export const teamStore = {
       const clean = (clients || []).filter(
         (c) => c && !deleted.has(String(c.id)) && !LEGACY_MOCK_CLIENT_IDS.has(String(c.id))
       );
+      cachedClients = clean;
       localStorage.setItem(STORAGE_CLIENTS_KEY, JSON.stringify(clean));
       notifyListeners();
       broadcastChange();
@@ -544,9 +598,7 @@ export const teamStore = {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(newClient),
-      })
-        .then(() => teamStore.syncWithBackend())
-        .catch(() => {});
+      }).catch(() => {});
     }
 
     return newClient;
@@ -570,9 +622,7 @@ export const teamStore = {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(updatedClient),
-      })
-        .then(() => teamStore.syncWithBackend())
-        .catch(() => {});
+      }).catch(() => {});
     }
   },
 
@@ -586,27 +636,32 @@ export const teamStore = {
     if (apiUrl) {
       fetch(`${apiUrl}/v1/team/clients/${id}`, {
         method: "DELETE",
-      })
-        .then(() => teamStore.syncWithBackend())
-        .catch(() => {});
+      }).catch(() => {});
     }
   },
 
   // ================= TASKS (VISIBLE ACROSS ALL MEMBERS) =================
   getTasks: () => {
+    if (cachedTasks !== null) {
+      return cachedTasks;
+    }
     try {
       const deleted = getDeletedIds();
       const data = localStorage.getItem(STORAGE_TASKS_KEY);
       if (data) {
         const parsed = JSON.parse(data);
         if (Array.isArray(parsed)) {
-          return parsed.filter(
+          const filtered = parsed.filter(
             (t) => t && !deleted.has(String(t.id)) && !LEGACY_MOCK_TASK_IDS.has(String(t.id))
           );
+          cachedTasks = filtered;
+          return filtered;
         }
       }
+      cachedTasks = [];
       return [];
     } catch {
+      cachedTasks = [];
       return [];
     }
   },
@@ -617,6 +672,7 @@ export const teamStore = {
       const clean = (tasks || []).filter(
         (t) => t && !deleted.has(String(t.id)) && !LEGACY_MOCK_TASK_IDS.has(String(t.id))
       );
+      cachedTasks = clean;
       localStorage.setItem(STORAGE_TASKS_KEY, JSON.stringify(clean));
       notifyListeners();
       broadcastChange();
@@ -654,12 +710,46 @@ export const teamStore = {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(newTask),
-      })
-        .then(() => teamStore.syncWithBackend())
-        .catch(() => {});
+      }).catch(() => {});
     }
 
     return newTask;
+  },
+
+  // Add subtask step directly with instant local optimistic update & persistent cloud backend write
+  addChecklistItem: (taskId, text) => {
+    const trimmed = (text || "").trim();
+    if (!trimmed) return null;
+
+    const tasks = teamStore.getTasks();
+    let updatedTask = null;
+    const newItem = { id: `c_${Date.now()}`, text: trimmed, completed: false };
+
+    const updated = tasks.map((t) => {
+      if (t.id === taskId) {
+        const checklist = [...(t.checklist || []), newItem];
+        updatedTask = {
+          ...t,
+          checklist,
+          status: t.status === "done" ? "in_progress" : t.status,
+        };
+        return updatedTask;
+      }
+      return t;
+    });
+
+    teamStore.saveTasks(updated);
+
+    const apiUrl = getApiUrl();
+    if (apiUrl && updatedTask) {
+      fetch(`${apiUrl}/v1/team/tasks/${taskId}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(updatedTask),
+      }).catch(() => {});
+    }
+
+    return newItem;
   },
 
   toggleChecklistItem: (taskId, checkId) => {
@@ -688,9 +778,7 @@ export const teamStore = {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(updatedTask),
-      })
-        .then(() => teamStore.syncWithBackend())
-        .catch(() => {});
+      }).catch(() => {});
     }
   },
 
@@ -718,9 +806,7 @@ export const teamStore = {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(updatedTask),
-      })
-        .then(() => teamStore.syncWithBackend())
-        .catch(() => {});
+      }).catch(() => {});
     }
   },
 
@@ -750,9 +836,7 @@ export const teamStore = {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(updatedTask),
-      })
-        .then(() => teamStore.syncWithBackend())
-        .catch(() => {});
+      }).catch(() => {});
     }
   },
 
@@ -778,9 +862,7 @@ export const teamStore = {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(updatedTask),
-      })
-        .then(() => teamStore.syncWithBackend())
-        .catch(() => {});
+      }).catch(() => {});
     }
 
     return updatedTask;
@@ -796,9 +878,7 @@ export const teamStore = {
     if (apiUrl) {
       fetch(`${apiUrl}/v1/team/tasks/${taskId}`, {
         method: "DELETE",
-      })
-        .then(() => teamStore.syncWithBackend())
-        .catch(() => {});
+      }).catch(() => {});
     }
   },
 
@@ -806,21 +886,30 @@ export const teamStore = {
 
   // ================= PROGRAMS MANAGEMENT =================
   getPrograms: () => {
+    if (cachedPrograms !== null) {
+      return cachedPrograms;
+    }
     try {
       const data = localStorage.getItem(STORAGE_PROGRAMS_KEY);
       if (data) {
         const parsed = JSON.parse(data);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          cachedPrograms = parsed;
+          return parsed;
+        }
       }
+      cachedPrograms = INITIAL_PROGRAMS;
       localStorage.setItem(STORAGE_PROGRAMS_KEY, JSON.stringify(INITIAL_PROGRAMS));
       return INITIAL_PROGRAMS;
     } catch {
+      cachedPrograms = INITIAL_PROGRAMS;
       return INITIAL_PROGRAMS;
     }
   },
 
   savePrograms: (programs) => {
     try {
+      cachedPrograms = programs;
       localStorage.setItem(STORAGE_PROGRAMS_KEY, JSON.stringify(programs));
       notifyListeners();
       broadcastChange();
@@ -831,9 +920,7 @@ export const teamStore = {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ programs }),
-        })
-          .then(() => teamStore.syncWithBackend())
-          .catch(() => {});
+        }).catch(() => {});
       }
     } catch (e) {
       console.error("Failed to save programs:", e);
@@ -862,9 +949,7 @@ export const teamStore = {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name: trimmed }),
-      })
-        .then(() => teamStore.syncWithBackend())
-        .catch(() => {});
+      }).catch(() => {});
     }
 
     return { success: true, program: trimmed };
@@ -916,9 +1001,7 @@ export const teamStore = {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ oldName: trimmedOld, newName: trimmedNew }),
-      })
-        .then(() => teamStore.syncWithBackend())
-        .catch(() => {});
+      }).catch(() => {});
     }
 
     return { success: true };
@@ -934,9 +1017,7 @@ export const teamStore = {
     if (apiUrl) {
       fetch(`${apiUrl}/v1/team/programs/${encodeURIComponent(name)}`, {
         method: "DELETE",
-      })
-        .then(() => teamStore.syncWithBackend())
-        .catch(() => {});
+      }).catch(() => {});
     }
 
     return { success: true };
@@ -955,12 +1036,12 @@ export const startRealtimeSync = () => {
   // 1. Immediate sync upon initialization
   teamStore.syncWithBackend();
 
-  // 2. High-frequency background sync every 2.5 seconds when tab is visible
+  // 2. High-performance background sync every 8 seconds when tab is visible
   setInterval(() => {
     if (document.visibilityState === "visible") {
       teamStore.syncWithBackend();
     }
-  }, 2500);
+  }, 8000);
 
   // 3. Instant sync on tab focus or visibility change
   window.addEventListener("focus", () => teamStore.syncWithBackend());

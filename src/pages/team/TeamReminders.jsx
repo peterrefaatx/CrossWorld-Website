@@ -370,7 +370,7 @@ export default function TeamReminders() {
             return (
               <AdminCard
                 key={reminder.id}
-                className={`border border-[#DADCE0] dark:border-[#3C4043] transition-all ${
+                className={`border border-[#DADCE0] dark:border-[#3C4043] transition-colors ${
                   reminder.status === "done" ? "opacity-75" : ""
                 }`}
               >

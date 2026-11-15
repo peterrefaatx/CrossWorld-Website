@@ -141,17 +141,8 @@ export default function TeamTasks() {
     const text = newChecklistText[taskId]?.trim();
     if (!text) return;
 
-    const task = tasks.find((t) => t.id === taskId);
-    if (!task) return;
-
-    const newItem = { id: `c_${Date.now()}`, text, completed: false };
-    const updatedChecklist = [...(task.checklist || []), newItem];
-
-    store.saveTasks(
-      tasks.map((t) => (t.id === taskId ? { ...t, checklist: updatedChecklist } : t))
-    );
-
-    setNewChecklistText({ ...newChecklistText, [taskId]: "" });
+    store.addChecklistItem(taskId, text);
+    setNewChecklistText((prev) => ({ ...prev, [taskId]: "" }));
   };
 
   const handlePromptDeleteChecklistItem = (taskId, item, e) => {
@@ -429,7 +420,7 @@ export default function TeamTasks() {
             return (
               <AdminCard
                 key={task.id}
-                className={`border border-[#DADCE0] dark:border-[#3C4043] transition-all ${
+                className={`border border-[#DADCE0] dark:border-[#3C4043] transition-colors ${
                   task.status === "done" ? "opacity-75" : ""
                 }`}
               >
