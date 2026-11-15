@@ -195,7 +195,6 @@ router.post('/tasks', async (req, res) => {
 
     // Trigger Mobile Web Push Notification
     try {
-      const priorityLabel = (saved.priority || 'normal').toUpperCase();
       const clientPrefix = saved.clientName ? `[${saved.clientName}] ` : '';
       const creatorPrefix = saved.createdByName ? `${saved.createdByName}: ` : '';
       const effectiveHours = saved.reminderIntervalHours || 12;
@@ -220,7 +219,7 @@ router.post('/tasks', async (req, res) => {
           sendTeamPushNotification({
             targetUserId: assignedToId,
             title: 'New Task Assigned',
-            body: `${creatorPrefix}${clientPrefix}${saved.title} • Priority: ${priorityLabel}`,
+            body: `${creatorPrefix}${clientPrefix}${saved.title}`,
             url: '/team/tasks',
             tag: `task_${saved.id}`,
             data: { taskId: saved.id, clientId: saved.clientId },
@@ -277,7 +276,6 @@ router.put('/tasks/:id', async (req, res) => {
           }).catch((e) => console.warn('Push error on task completion:', e.message));
         }
       } else {
-        const priorityLabel = (saved.priority || 'normal').toUpperCase();
         const clientPrefix = saved.clientName ? `[${saved.clientName}] ` : '';
         const effectiveHours = saved.reminderIntervalHours || 12;
 
@@ -300,7 +298,7 @@ router.put('/tasks/:id', async (req, res) => {
             sendTeamPushNotification({
               targetUserId: assignedToId,
               title: 'Task Assigned to You',
-              body: `${clientPrefix}${saved.title} • Priority: ${priorityLabel}`,
+              body: `${clientPrefix}${saved.title}`,
               url: '/team/tasks',
               tag: `task_${saved.id}`,
               data: { taskId: saved.id },
