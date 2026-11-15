@@ -4,24 +4,53 @@ import UserModel from '../models/mongoose/User.js';
 import ArticleModel from '../models/Article.js';
 import TestimonialModel from '../models/Testimonial.js';
 import SubmissionModel from '../models/Submission.js';
+import TeamClientModel from '../models/TeamClient.js';
+import TeamTaskModel from '../models/TeamTask.js';
+import TeamUserModel from '../models/TeamUser.js';
+import TeamProgramModel from '../models/TeamProgram.js';
+import TeamTombstoneModel from '../models/TeamTombstone.js';
 
 let useMongoDB = false;
 
-// Check if MongoDB is connected
-export const setMongoDBStatus = (status) => {
+// Check if MongoDB is connected and synchronize models
+export const setMongoDBStatus = async (status) => {
   useMongoDB = status;
-  console.log(`📊 Database mode: ${useMongoDB ? 'MongoDB' : 'JSON file'}`);
+  console.log(`📊 Database mode: ${useMongoDB ? 'MongoDB Atlas' : 'JSON file'}`);
+
+  if (useMongoDB) {
+    try {
+      // Sync/migrate existing data.json team users to MongoDB if empty
+      const userCount = await TeamUserModel.countDocuments();
+      if (userCount === 0) {
+        const jsonUsers = await memoryDatabase.teamUsers.findAll();
+        for (const u of jsonUsers) {
+          await TeamUserModel.findOneAndUpdate({ id: u.id }, { $set: u }, { upsert: true });
+        }
+      }
+
+      // Sync programs if empty
+      const progCount = await TeamProgramModel.countDocuments();
+      if (progCount === 0) {
+        const jsonProgs = await memoryDatabase.teamPrograms.findAll();
+        for (const name of jsonProgs) {
+          await TeamProgramModel.findOneAndUpdate({ name }, { $set: { name } }, { upsert: true });
+        }
+      }
+    } catch (e) {
+      console.warn('⚠️ Team Mongo sync error:', e.message);
+    }
+  }
 };
 
 // Helper to convert Mongoose doc to plain object with id
 const toPlainObject = (doc) => {
   if (!doc) return null;
-  const obj = doc.toObject ? doc.toObject() : doc;
-  if (obj._id) {
+  const obj = doc.toObject ? doc.toObject() : { ...doc };
+  if (!obj.id && obj._id) {
     obj.id = obj._id.toString();
-    delete obj._id;
-    delete obj.__v;
   }
+  if (obj._id) delete obj._id;
+  if (obj.__v !== undefined) delete obj.__v;
   return obj;
 };
 
@@ -230,26 +259,199 @@ export const database = {
     delete: async (id) => memoryDatabase.invoices.delete(id),
   },
 
-  // Team Portal operations (synced across devices & incognito)
+  // Team Portal operations (synced across devices, localhost and domain via MongoDB Atlas)
   team: {
-    getUsers: async () => memoryDatabase.teamUsers.findAll(),
-    getUserById: async (id) => memoryDatabase.teamUsers.findById(id),
-    getUserByEmail: async (email) => memoryDatabase.teamUsers.findByEmail(email),
-    saveUser: async (user) => memoryDatabase.teamUsers.save(user),
-    deleteUser: async (id) => memoryDatabase.teamUsers.delete(id),
+    // ── USERS ──
+    getUsers: async () => {
+      if (useMongoDB) {
+        const tombstones = await TeamTombstoneModel.find().lean();
+        const deletedSet = new Set(tombstones.map((t) => String(t.deletedId)));
+        const users = await TeamUserModel.find().lean();
+        return users
+          .filter(
+            (u) =>
+              !deletedSet.has(String(u.id)) &&
+              !deletedSet.has(String(u.email || '').toLowerCase().trim())
+          )
+          .map(toPlainObject);
+      }
+      return memoryDatabase.teamUsers.findAll();
+    },
+    getUserById: async (id) => {
+      if (useMongoDB) {
+        const user = await TeamUserModel.findOne({ id }).lean();
+        return toPlainObject(user);
+      }
+      return memoryDatabase.teamUsers.findById(id);
+    },
+    getUserByEmail: async (email) => {
+      if (useMongoDB) {
+        const clean = String(email || '').trim().toLowerCase();
+        const user = await TeamUserModel.findOne({ email: clean }).lean();
+        return toPlainObject(user);
+      }
+      return memoryDatabase.teamUsers.findByEmail(email);
+    },
+    saveUser: async (user) => {
+      if (useMongoDB) {
+        const id = user.id || `tm_${Date.now()}`;
+        const cleanEmail = String(user.email || '').trim().toLowerCase();
+        const payload = { ...user, id, email: cleanEmail };
+        const saved = await TeamUserModel.findOneAndUpdate(
+          { id },
+          { $set: payload },
+          { upsert: true, new: true }
+        ).lean();
+        await memoryDatabase.teamUsers.save(payload);
+        return toPlainObject(saved);
+      }
+      return memoryDatabase.teamUsers.save(user);
+    },
+    deleteUser: async (id) => {
+      if (useMongoDB) {
+        await TeamUserModel.deleteOne({ id });
+        await TeamTombstoneModel.findOneAndUpdate(
+          { deletedId: String(id) },
+          { deletedId: String(id), deletedAt: new Date() },
+          { upsert: true }
+        );
+        await memoryDatabase.teamUsers.delete(id);
+        return true;
+      }
+      return memoryDatabase.teamUsers.delete(id);
+    },
 
-    getClients: async () => memoryDatabase.teamClients.findAll(),
-    saveClient: async (client) => memoryDatabase.teamClients.save(client),
-    deleteClient: async (id) => memoryDatabase.teamClients.delete(id),
+    // ── CLIENTS (OPENED FILES) ──
+    getClients: async () => {
+      if (useMongoDB) {
+        const tombstones = await TeamTombstoneModel.find().lean();
+        const deletedSet = new Set(tombstones.map((t) => String(t.deletedId)));
+        const clients = await TeamClientModel.find().sort({ createdAt: -1 }).lean();
+        return clients.filter((c) => !deletedSet.has(String(c.id))).map(toPlainObject);
+      }
+      return memoryDatabase.teamClients.findAll();
+    },
+    saveClient: async (client) => {
+      if (useMongoDB) {
+        const id = client.id || `cli_${Date.now()}`;
+        const payload = { ...client, id };
+        const saved = await TeamClientModel.findOneAndUpdate(
+          { id },
+          { $set: payload },
+          { upsert: true, new: true }
+        ).lean();
+        await memoryDatabase.teamClients.save(payload);
+        return toPlainObject(saved);
+      }
+      return memoryDatabase.teamClients.save(client);
+    },
+    deleteClient: async (id) => {
+      if (useMongoDB) {
+        await TeamClientModel.deleteOne({ id });
+        await TeamTombstoneModel.findOneAndUpdate(
+          { deletedId: String(id) },
+          { deletedId: String(id), deletedAt: new Date() },
+          { upsert: true }
+        );
+        await memoryDatabase.teamClients.delete(id);
+        return true;
+      }
+      return memoryDatabase.teamClients.delete(id);
+    },
 
-    getTasks: async () => memoryDatabase.teamTasks.findAll(),
-    saveTask: async (task) => memoryDatabase.teamTasks.save(task),
-    deleteTask: async (id) => memoryDatabase.teamTasks.delete(id),
+    // ── TASKS ──
+    getTasks: async () => {
+      if (useMongoDB) {
+        const tombstones = await TeamTombstoneModel.find().lean();
+        const deletedSet = new Set(tombstones.map((t) => String(t.deletedId)));
+        const tasks = await TeamTaskModel.find().sort({ createdAt: -1 }).lean();
+        return tasks.filter((t) => !deletedSet.has(String(t.id))).map(toPlainObject);
+      }
+      return memoryDatabase.teamTasks.findAll();
+    },
+    saveTask: async (task) => {
+      if (useMongoDB) {
+        const id = task.id || `tsk_${Date.now()}`;
+        const payload = { ...task, id };
+        const saved = await TeamTaskModel.findOneAndUpdate(
+          { id },
+          { $set: payload },
+          { upsert: true, new: true }
+        ).lean();
+        await memoryDatabase.teamTasks.save(payload);
+        return toPlainObject(saved);
+      }
+      return memoryDatabase.teamTasks.save(task);
+    },
+    deleteTask: async (id) => {
+      if (useMongoDB) {
+        await TeamTaskModel.deleteOne({ id });
+        await TeamTombstoneModel.findOneAndUpdate(
+          { deletedId: String(id) },
+          { deletedId: String(id), deletedAt: new Date() },
+          { upsert: true }
+        );
+        await memoryDatabase.teamTasks.delete(id);
+        return true;
+      }
+      return memoryDatabase.teamTasks.delete(id);
+    },
 
-    getPrograms: async () => memoryDatabase.teamPrograms.findAll(),
-    savePrograms: async (programs) => memoryDatabase.teamPrograms.saveAll(programs),
-    addProgram: async (name) => memoryDatabase.teamPrograms.add(name),
-    updateProgram: async (oldName, newName) => memoryDatabase.teamPrograms.update(oldName, newName),
-    deleteProgram: async (name) => memoryDatabase.teamPrograms.delete(name),
+    // ── PROGRAMS ──
+    getPrograms: async () => {
+      if (useMongoDB) {
+        const programs = await TeamProgramModel.find().lean();
+        if (programs && programs.length > 0) {
+          return programs.map((p) => p.name);
+        }
+        const initial = await memoryDatabase.teamPrograms.findAll();
+        for (const name of initial) {
+          await TeamProgramModel.findOneAndUpdate({ name }, { name }, { upsert: true });
+        }
+        return initial;
+      }
+      return memoryDatabase.teamPrograms.findAll();
+    },
+    savePrograms: async (programs) => {
+      if (useMongoDB) {
+        await TeamProgramModel.deleteMany({});
+        for (const name of programs) {
+          await TeamProgramModel.create({ name });
+        }
+        await memoryDatabase.teamPrograms.saveAll(programs);
+        return programs;
+      }
+      return memoryDatabase.teamPrograms.saveAll(programs);
+    },
+    addProgram: async (name) => {
+      if (useMongoDB) {
+        const clean = String(name || '').trim();
+        if (!clean) return { success: false, error: 'Program name cannot be empty' };
+        await TeamProgramModel.findOneAndUpdate({ name: clean }, { name: clean }, { upsert: true });
+        await memoryDatabase.teamPrograms.add(clean);
+        return { success: true, name: clean };
+      }
+      return memoryDatabase.teamPrograms.add(name);
+    },
+    updateProgram: async (oldName, newName) => {
+      if (useMongoDB) {
+        const cleanOld = String(oldName || '').trim();
+        const cleanNew = String(newName || '').trim();
+        await TeamProgramModel.updateOne({ name: cleanOld }, { name: cleanNew });
+        await TeamClientModel.updateMany({ program: cleanOld }, { program: cleanNew });
+        await memoryDatabase.teamPrograms.update(cleanOld, cleanNew);
+        return { success: true, program: cleanNew };
+      }
+      return memoryDatabase.teamPrograms.update(oldName, newName);
+    },
+    deleteProgram: async (name) => {
+      if (useMongoDB) {
+        const clean = String(name || '').trim();
+        await TeamProgramModel.deleteOne({ name: clean });
+        await memoryDatabase.teamPrograms.delete(clean);
+        return true;
+      }
+      return memoryDatabase.teamPrograms.delete(name);
+    },
   }
 };

@@ -35,7 +35,6 @@ const userSchema = new mongoose.Schema({
 });
 
 // Indexes for performance
-userSchema.index({ email: 1 }, { unique: true });
 userSchema.index({ created_at: -1 });
 userSchema.index({ role: 1 });
 

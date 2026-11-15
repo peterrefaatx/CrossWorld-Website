@@ -54,7 +54,7 @@ if (missingEnvVars.length > 0) {
 
 // Connect to MongoDB
 const mongoConnected = await connectDB();
-setMongoDBStatus(mongoConnected);
+await setMongoDBStatus(mongoConnected);
 
 
 // Generate and upload articles.json & testimonials.json on startup

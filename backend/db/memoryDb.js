@@ -44,6 +44,15 @@ if (!db.teamDeletedIds || !Array.isArray(db.teamDeletedIds)) {
   db.teamDeletedIds = [];
 }
 
+// Save data
+function save() {
+  try {
+    writeFileSync(dbPath, JSON.stringify(db, null, 2));
+  } catch (error) {
+    console.error('Error saving database:', error.message);
+  }
+}
+
 // Ensure team portal collections are initialized once only (never reseeds after deliberate user deletions)
 if (!db.teamInitialized) {
   if (!db.teamUsers || !Array.isArray(db.teamUsers)) {
@@ -77,9 +86,6 @@ if (!db.teamInitialized) {
 
 // Always filter out any deleted accounts or tombstones
 const deletedSet = new Set((db.teamDeletedIds || []).map(String));
-deletedSet.add("mina@crossworldspain.com");
-deletedSet.add("sara@crossworldspain.com");
-deletedSet.add("karim@crossworldspain.com");
 deletedSet.add("tm_2");
 deletedSet.add("tm_3");
 deletedSet.add("tm_4");
@@ -98,44 +104,6 @@ if (Array.isArray(db.teamClients)) {
 if (Array.isArray(db.teamTasks)) {
   db.teamTasks = db.teamTasks.filter((t) => t && !deletedSet.has(String(t.id)));
 }
-    {
-      id: "tsk_stand_2",
-      title: "Call Sworn Translator Association for bulk rates",
-      description: "General office task: Negotiate Arabic to Spanish translation package prices.",
-      clientId: null,
-      clientName: null,
-      assignedToId: "reminder",
-      priority: "normal",
-      status: "todo",
-      checklist: [],
-      createdAt: "2026-11-12",
-    },
-    {
-      id: "tsk_cli_1",
-      title: "Answer Requerimiento for Ahmed Hassan (Vida Laboral)",
-      description: "Submit updated company TC2 and tax clearance to Extranjería.",
-      clientId: "cli_2",
-      clientName: "Ahmed Hassan Ibrahim",
-      assignedToId: "tm_1",
-      priority: "urgent",
-      status: "in_progress",
-      checklist: [
-        { id: "c1", text: "Get updated Vida Laboral from hiring company", completed: true },
-        { id: "c2", text: "Submit legal escrito via Mercurio", completed: false },
-      ],
-      createdAt: "2026-11-10",
-    },
-  ];
-}
-
-// Save data
-const save = () => {
-  try {
-    writeFileSync(dbPath, JSON.stringify(db, null, 2));
-  } catch (error) {
-    console.error('Error saving database:', error.message);
-  }
-};
 
 // Database operations for JSON file
 export const memoryDatabase = {
