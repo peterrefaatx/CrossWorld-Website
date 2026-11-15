@@ -46,9 +46,9 @@ export async function checkAndSendDueReminders() {
         // Send Push Notification
         await sendTeamPushNotification({
           targetUserId: target,
-          title: `⏰ Reminder (Every ${intervalHours}h)`,
+          title: 'Task Reminder',
           body: `${clientPrefix}${task.title} • Pending completion`,
-          url: '/team/tasks',
+          url: '/team/reminders',
           tag: `reminder_${task.id}`,
           data: { taskId: task.id, clientId: task.clientId, isReminder: true },
         }).catch((e) => console.warn('Push error on reminder:', e.message));

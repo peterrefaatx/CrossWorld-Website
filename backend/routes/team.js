@@ -201,25 +201,25 @@ router.post('/tasks', async (req, res) => {
       const effectiveHours = saved.reminderIntervalHours || 12;
 
       if (saved.isReminder) {
-        // ⏰ REMINDER TASK: Send push to the chosen member (or 'all' for whole team)
+        // REMINDER TASK: Send push to the chosen member (or 'all' for whole team)
         const target = saved.remindTarget || 'all';
         sendTeamPushNotification({
           targetUserId: target,
-          title: `⏰ New Reminder (${effectiveHours}h)`,
-          body: `${creatorPrefix}${clientPrefix}${saved.title} (Repeats every ${effectiveHours}h until completed)`,
-          url: '/team/tasks',
+          title: `New Reminder · Every ${effectiveHours}h`,
+          body: `${creatorPrefix}${clientPrefix}${saved.title} • Repeats every ${effectiveHours}h`,
+          url: '/team/reminders',
           tag: `task_reminder_${saved.id}`,
           data: { taskId: saved.id, clientId: saved.clientId, isReminder: true },
         }).catch((e) => console.warn('Push error on reminder create:', e.message));
       } else {
-        // 📋 STANDARD TASK: Notify ONLY the one member the task is assigned to
+        // STANDARD TASK: Notify ONLY the one member the task is assigned to
         const assignedToId = saved.assignedToId;
         const isSelfAssigned = Boolean(saved.createdById && saved.createdById === assignedToId);
 
         if (assignedToId && assignedToId !== 'reminder' && !isSelfAssigned) {
           sendTeamPushNotification({
             targetUserId: assignedToId,
-            title: '📋 New Task Assigned',
+            title: 'New Task Assigned',
             body: `${creatorPrefix}${clientPrefix}${saved.title} • Priority: ${priorityLabel}`,
             url: '/team/tasks',
             tag: `task_${saved.id}`,
@@ -269,7 +269,7 @@ router.put('/tasks/:id', async (req, res) => {
         if (creatorId && creatorId !== completerId) {
           sendTeamPushNotification({
             targetUserId: creatorId,
-            title: '✅ Task Completed',
+            title: 'Task Completed',
             body: `${completerName} completed: ${clientPrefix}${saved.title}`,
             url: saved.isReminder ? '/team/reminders' : '/team/tasks',
             tag: `task_done_${saved.id}`,
@@ -285,8 +285,8 @@ router.put('/tasks/:id', async (req, res) => {
           // If reminder target or interval was updated
           sendTeamPushNotification({
             targetUserId: saved.remindTarget || 'all',
-            title: `⏰ Reminder Updated (${effectiveHours}h)`,
-            body: `${clientPrefix}${saved.title} (Every ${effectiveHours}h until completed)`,
+            title: `Reminder Updated · Every ${effectiveHours}h`,
+            body: `${clientPrefix}${saved.title} • Repeats every ${effectiveHours}h`,
             url: '/team/reminders',
             tag: `task_reminder_${saved.id}`,
             data: { taskId: saved.id, isReminder: true },
@@ -299,7 +299,7 @@ router.put('/tasks/:id', async (req, res) => {
           if (assignedToId && assignedToId !== 'reminder' && !isSelfAssigned) {
             sendTeamPushNotification({
               targetUserId: assignedToId,
-              title: '📌 Task Assigned to You',
+              title: 'Task Assigned to You',
               body: `${clientPrefix}${saved.title} • Priority: ${priorityLabel}`,
               url: '/team/tasks',
               tag: `task_${saved.id}`,
@@ -413,8 +413,8 @@ router.post('/notifications/subscribe', async (req, res) => {
     // Send immediate confirmation push notification to verify the phone receives it
     sendTeamPushNotification({
       targetUserId: cleanUserId,
-      title: '🔔 Notifications Active',
-      body: 'CrossWorld Tasks will notify you when a task is assigned to you.',
+      title: 'Notifications Enabled',
+      body: 'You will now receive task and reminder notifications.',
       url: '/team/tasks',
       tag: 'welcome_notification',
     }).catch(() => {});
@@ -450,8 +450,8 @@ router.post('/notifications/test', async (req, res) => {
     const { userId = 'all' } = req.body || {};
     const result = await sendTeamPushNotification({
       targetUserId: userId,
-      title: '🔔 Test Notification',
-      body: 'Notifications are working! You will receive alerts when tasks are assigned.',
+      title: 'Test Notification',
+      body: 'Your notifications are working correctly.',
       url: '/team/tasks',
       tag: 'test_notification',
       data: { test: true },
