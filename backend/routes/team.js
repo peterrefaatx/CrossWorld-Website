@@ -19,6 +19,30 @@ router.get('/sync', async (req, res) => {
   }
 });
 
+/**
+ * POST /api/v1/team/sync
+ * Receives tombstones / deletions from client to ensure server stays in sync
+ */
+router.post('/sync', async (req, res) => {
+  try {
+    const { deletedIds = [] } = req.body || {};
+    if (Array.isArray(deletedIds) && deletedIds.length > 0) {
+      for (const id of deletedIds) {
+        await database.team.deleteClient(id);
+        await database.team.deleteTask(id);
+        await database.team.deleteUser(id);
+      }
+    }
+    const users = await database.team.getUsers();
+    const clients = await database.team.getClients();
+    const tasks = await database.team.getTasks();
+    const programs = await database.team.getPrograms();
+    res.json({ users, clients, tasks, programs });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 // =================== USERS ===================
 router.get('/users', async (req, res) => {
   try {

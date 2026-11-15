@@ -596,6 +596,12 @@ services:
         source: /en/article/spain-digital-nomad-visa-approved-positive-administrative-silence
         destination: /en/article/spain-digital-nomad-visa-approved-positive-administrative-silence/
       - type: rewrite
+        source: /team
+        destination: /team.html
+      - type: rewrite
+        source: /team/*
+        destination: /team.html
+      - type: rewrite
         source: /*
         destination: /index.html
 

@@ -45,15 +45,46 @@ const PURGED_ACCOUNT_EMAILS = new Set([
 ]);
 const PURGED_ACCOUNT_IDS = new Set(["tm_2", "tm_3", "tm_4"]);
 
+// Persistent storage keys (v6 fresh store)
+const STORAGE_USERS_KEY = "cw_team_users_v6";
+const STORAGE_CLIENTS_KEY = "cw_team_clients_v6";
+const STORAGE_TASKS_KEY = "cw_team_tasks_v6";
+const STORAGE_PROGRAMS_KEY = "cw_team_programs_v6";
+const STORAGE_AUTH_SESSION = "cw_team_auth_session_v6";
+const STORAGE_DELETED_IDS_KEY = "cw_team_deleted_ids_v1";
+const STORAGE_INITIALIZED_KEY = "cw_team_store_initialized_v3";
+
+export const getDeletedIds = () => {
+  try {
+    const raw = localStorage.getItem(STORAGE_DELETED_IDS_KEY);
+    return raw ? new Set(JSON.parse(raw).map(String)) : new Set();
+  } catch {
+    return new Set();
+  }
+};
+
+export const recordDeletedId = (id) => {
+  if (!id) return;
+  try {
+    const set = getDeletedIds();
+    const str = String(id).trim();
+    set.add(str);
+    set.add(str.toLowerCase());
+    localStorage.setItem(STORAGE_DELETED_IDS_KEY, JSON.stringify(Array.from(set)));
+  } catch {}
+};
+
 const cleanUsersList = (list) => {
-  if (!Array.isArray(list)) return INITIAL_ACCOUNTS;
-  const filtered = list.filter(
+  if (!Array.isArray(list)) return [];
+  const deleted = getDeletedIds();
+  return list.filter(
     (u) =>
       u &&
       !PURGED_ACCOUNT_IDS.has(u.id) &&
-      !PURGED_ACCOUNT_EMAILS.has(u.email?.toLowerCase().trim())
+      !PURGED_ACCOUNT_EMAILS.has(u.email?.toLowerCase().trim()) &&
+      !deleted.has(String(u.id)) &&
+      !deleted.has(u.email?.toLowerCase().trim())
   );
-  return filtered.length > 0 ? filtered : INITIAL_ACCOUNTS;
 };
 
 // Initial seed: Clients (Opened Files)
@@ -220,13 +251,6 @@ export const INITIAL_PROGRAMS = [
   "Other Legal Service",
 ];
 
-// Persistent storage keys (v6 fresh store)
-const STORAGE_USERS_KEY = "cw_team_users_v6";
-const STORAGE_CLIENTS_KEY = "cw_team_clients_v6";
-const STORAGE_TASKS_KEY = "cw_team_tasks_v6";
-const STORAGE_PROGRAMS_KEY = "cw_team_programs_v6";
-const STORAGE_AUTH_SESSION = "cw_team_auth_session_v6";
-
 const listeners = new Set();
 export const notifyListeners = () => {
   listeners.forEach((listener) => {
@@ -258,19 +282,82 @@ export const teamStore = {
       });
       if (res.ok) {
         const data = await res.json();
-        if (Array.isArray(data.users) && data.users.length > 0) {
-          const cleaned = cleanUsersList(data.users);
-          localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(cleaned));
+        const deleted = getDeletedIds();
+
+        // 1. Filter out all deleted tombstones from server response
+        const serverUsers = Array.isArray(data.users)
+          ? cleanUsersList(data.users)
+          : [];
+        const serverClients = Array.isArray(data.clients)
+          ? data.clients.filter((c) => !deleted.has(String(c.id)))
+          : [];
+        const serverTasks = Array.isArray(data.tasks)
+          ? data.tasks.filter((t) => !deleted.has(String(t.id)))
+          : [];
+        const serverPrograms = Array.isArray(data.programs) ? data.programs : [];
+
+        // 2. Instruct backend to permanently delete any items that were deleted locally
+        if (Array.isArray(data.clients)) {
+          data.clients.forEach((c) => {
+            if (deleted.has(String(c.id))) {
+              fetch(`${API_URL}/v1/team/clients/${c.id}`, { method: "DELETE" }).catch(() => {});
+            }
+          });
         }
-        if (Array.isArray(data.clients) && data.clients.length > 0) {
-          localStorage.setItem(STORAGE_CLIENTS_KEY, JSON.stringify(data.clients));
+        if (Array.isArray(data.tasks)) {
+          data.tasks.forEach((t) => {
+            if (deleted.has(String(t.id))) {
+              fetch(`${API_URL}/v1/team/tasks/${t.id}`, { method: "DELETE" }).catch(() => {});
+            }
+          });
         }
-        if (Array.isArray(data.tasks) && data.tasks.length > 0) {
-          localStorage.setItem(STORAGE_TASKS_KEY, JSON.stringify(data.tasks));
+        if (Array.isArray(data.users)) {
+          data.users.forEach((u) => {
+            if (deleted.has(String(u.id)) || (u.email && deleted.has(u.email.toLowerCase().trim()))) {
+              fetch(`${API_URL}/v1/team/users/${u.id}`, { method: "DELETE" }).catch(() => {});
+            }
+          });
         }
-        if (Array.isArray(data.programs) && data.programs.length > 0) {
-          localStorage.setItem(STORAGE_PROGRAMS_KEY, JSON.stringify(data.programs));
+
+        // 3. Merging: keep locally active items that the server might have lost due to ephemeral disk
+        const localClients = teamStore.getClients();
+        const mergedClientsMap = new Map();
+        serverClients.forEach((c) => mergedClientsMap.set(c.id, c));
+        localClients.forEach((c) => {
+          if (!deleted.has(String(c.id))) {
+            mergedClientsMap.set(c.id, { ...mergedClientsMap.get(c.id), ...c });
+          }
+        });
+        const finalClients = Array.from(mergedClientsMap.values());
+        localStorage.setItem(STORAGE_CLIENTS_KEY, JSON.stringify(finalClients));
+
+        const localTasks = teamStore.getTasks();
+        const mergedTasksMap = new Map();
+        serverTasks.forEach((t) => mergedTasksMap.set(t.id, t));
+        localTasks.forEach((t) => {
+          if (!deleted.has(String(t.id))) {
+            mergedTasksMap.set(t.id, { ...mergedTasksMap.get(t.id), ...t });
+          }
+        });
+        const finalTasks = Array.from(mergedTasksMap.values());
+        localStorage.setItem(STORAGE_TASKS_KEY, JSON.stringify(finalTasks));
+
+        const localUsers = teamStore.getUsers();
+        const mergedUsersMap = new Map();
+        serverUsers.forEach((u) => mergedUsersMap.set(u.id, u));
+        localUsers.forEach((u) => {
+          if (!deleted.has(String(u.id)) && (!u.email || !deleted.has(u.email.toLowerCase().trim()))) {
+            mergedUsersMap.set(u.id, { ...mergedUsersMap.get(u.id), ...u });
+          }
+        });
+        const finalUsers = cleanUsersList(Array.from(mergedUsersMap.values()));
+        localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(finalUsers));
+
+        if (serverPrograms.length > 0) {
+          localStorage.setItem(STORAGE_PROGRAMS_KEY, JSON.stringify(serverPrograms));
         }
+
+        localStorage.setItem(STORAGE_INITIALIZED_KEY, "true");
         notifyListeners();
       }
     } catch {
@@ -283,23 +370,28 @@ export const teamStore = {
   // ================= USERS MANAGEMENT (ADMIN) =================
   getUsers: () => {
     try {
+      const isInit = localStorage.getItem(STORAGE_INITIALIZED_KEY) === "true";
       const data = localStorage.getItem(STORAGE_USERS_KEY);
       if (data) {
         const parsed = JSON.parse(data);
-        if (Array.isArray(parsed) && parsed.length > 0) {
+        if (Array.isArray(parsed)) {
           const cleaned = cleanUsersList(parsed);
-          // Auto-save if legacy accounts were purged
           if (cleaned.length !== parsed.length) {
             localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(cleaned));
           }
           return cleaned;
         }
       }
-      // Initialize with default single active admin account
-      localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(INITIAL_ACCOUNTS));
-      return INITIAL_ACCOUNTS;
+      if (isInit) {
+        return [];
+      }
+      // Initialize on very first launch only
+      const initial = cleanUsersList(INITIAL_ACCOUNTS);
+      localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(initial));
+      localStorage.setItem(STORAGE_INITIALIZED_KEY, "true");
+      return initial;
     } catch {
-      return INITIAL_ACCOUNTS;
+      return cleanUsersList(INITIAL_ACCOUNTS);
     }
   },
 
@@ -420,6 +512,10 @@ export const teamStore = {
       }
     }
 
+    // Record tombstone permanently
+    recordDeletedId(id);
+    if (target.email) recordDeletedId(target.email);
+
     const updatedUsers = users.filter((u) => u.id !== id);
     teamStore.saveUsers(updatedUsers);
 
@@ -505,21 +601,32 @@ export const teamStore = {
   // ================= CLIENTS (OPENED FILES - SHARED) =================
   getClients: () => {
     try {
+      const isInit = localStorage.getItem(STORAGE_INITIALIZED_KEY) === "true";
+      const deleted = getDeletedIds();
       const data = localStorage.getItem(STORAGE_CLIENTS_KEY);
       if (data) {
         const parsed = JSON.parse(data);
-        if (Array.isArray(parsed)) return parsed;
+        if (Array.isArray(parsed)) {
+          return parsed.filter((c) => !deleted.has(String(c.id)));
+        }
       }
-      localStorage.setItem(STORAGE_CLIENTS_KEY, JSON.stringify(INITIAL_CLIENTS));
-      return INITIAL_CLIENTS;
+      if (isInit) {
+        return [];
+      }
+      const initial = INITIAL_CLIENTS.filter((c) => !deleted.has(String(c.id)));
+      localStorage.setItem(STORAGE_CLIENTS_KEY, JSON.stringify(initial));
+      localStorage.setItem(STORAGE_INITIALIZED_KEY, "true");
+      return initial;
     } catch {
-      return INITIAL_CLIENTS;
+      return [];
     }
   },
 
   saveClients: (clients) => {
     try {
-      localStorage.setItem(STORAGE_CLIENTS_KEY, JSON.stringify(clients));
+      const deleted = getDeletedIds();
+      const clean = (clients || []).filter((c) => !deleted.has(String(c.id)));
+      localStorage.setItem(STORAGE_CLIENTS_KEY, JSON.stringify(clean));
       notifyListeners();
     } catch (e) {
       console.error("Failed to save clients:", e);
@@ -574,8 +681,9 @@ export const teamStore = {
   },
 
   deleteClient: (id) => {
+    recordDeletedId(id);
     const clients = teamStore.getClients();
-    const updated = clients.filter((c) => c.id !== id);
+    const updated = clients.filter((c) => c.id !== id && !getDeletedIds().has(String(c.id)));
     teamStore.saveClients(updated);
 
     if (API_URL) {
@@ -588,21 +696,32 @@ export const teamStore = {
   // ================= TASKS (VISIBLE ACROSS ALL MEMBERS) =================
   getTasks: () => {
     try {
+      const isInit = localStorage.getItem(STORAGE_INITIALIZED_KEY) === "true";
+      const deleted = getDeletedIds();
       const data = localStorage.getItem(STORAGE_TASKS_KEY);
       if (data) {
         const parsed = JSON.parse(data);
-        if (Array.isArray(parsed)) return parsed;
+        if (Array.isArray(parsed)) {
+          return parsed.filter((t) => !deleted.has(String(t.id)));
+        }
       }
-      localStorage.setItem(STORAGE_TASKS_KEY, JSON.stringify(INITIAL_TASKS));
-      return INITIAL_TASKS;
+      if (isInit) {
+        return [];
+      }
+      const initial = INITIAL_TASKS.filter((t) => !deleted.has(String(t.id)));
+      localStorage.setItem(STORAGE_TASKS_KEY, JSON.stringify(initial));
+      localStorage.setItem(STORAGE_INITIALIZED_KEY, "true");
+      return initial;
     } catch {
-      return INITIAL_TASKS;
+      return [];
     }
   },
 
   saveTasks: (tasks) => {
     try {
-      localStorage.setItem(STORAGE_TASKS_KEY, JSON.stringify(tasks));
+      const deleted = getDeletedIds();
+      const clean = (tasks || []).filter((t) => !deleted.has(String(t.id)));
+      localStorage.setItem(STORAGE_TASKS_KEY, JSON.stringify(clean));
       notifyListeners();
     } catch (e) {
       console.error("Failed to save tasks:", e);
@@ -743,8 +862,9 @@ export const teamStore = {
   },
 
   deleteTask: (taskId) => {
+    recordDeletedId(taskId);
     const tasks = teamStore.getTasks();
-    const updated = tasks.filter((t) => t.id !== taskId);
+    const updated = tasks.filter((t) => t.id !== taskId && !getDeletedIds().has(String(t.id)));
     teamStore.saveTasks(updated);
 
     if (API_URL) {

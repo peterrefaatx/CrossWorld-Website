@@ -41,7 +41,7 @@ export const AdminInput = forwardRef(
             id={inputId}
             ref={ref}
             required={required}
-            className={`w-full px-3 py-2 text-xs border rounded-lg transition-colors bg-white dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] placeholder:text-[#5F6368] dark:placeholder:text-[#9AA0A6] focus:outline-none focus:ring-2 disabled:opacity-50 disabled:cursor-not-allowed ${
+            className={`w-full px-3 py-2 text-base sm:text-xs border rounded-lg transition-colors bg-white dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] placeholder:text-[#5F6368] dark:placeholder:text-[#9AA0A6] focus:outline-none focus:ring-2 disabled:opacity-50 disabled:cursor-not-allowed ${
               Icon ? "pl-9" : ""
             } ${rightElement ? "pr-9" : ""} ${
               error

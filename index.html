@@ -3,7 +3,44 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+
+  <!-- Universal Zoom Prevention: Disables pinch-to-zoom, gesture zoom & double-tap zooming on mobile -->
+  <script>
+    (function () {
+      try {
+        // Prevent multi-touch pinch to zoom
+        document.addEventListener('touchmove', function (e) {
+          if (e.touches && e.touches.length > 1) {
+            e.preventDefault();
+          }
+        }, { passive: false });
+
+        // Prevent iOS Safari gesture zoom events
+        document.addEventListener('gesturestart', function (e) {
+          e.preventDefault();
+        }, { passive: false });
+        document.addEventListener('gesturechange', function (e) {
+          e.preventDefault();
+        }, { passive: false });
+        document.addEventListener('gestureend', function (e) {
+          e.preventDefault();
+        }, { passive: false });
+
+        // Prevent double-tap zoom while preserving input focus & clicks
+        var lastTouch = 0;
+        document.addEventListener('touchend', function (e) {
+          var now = Date.now();
+          if (now - lastTouch <= 300) {
+            if (!e.target.closest('input, textarea, select, [contenteditable="true"]')) {
+              e.preventDefault();
+            }
+          }
+          lastTouch = now;
+        }, { passive: false });
+      } catch (err) {}
+    })();
+  </script>
 
   <!-- Instant Mobile & Safari Status Bar / Theme Color (evaluated before first paint) -->
   <meta name="theme-color" id="theme-color-meta" content="#18181c" />
@@ -192,9 +229,9 @@
       try {
         if (window.location.pathname.indexOf('/team') === 0) {
           var touch = document.querySelector('link[rel="apple-touch-icon"]');
-          if (touch) touch.setAttribute('href', '/team-apple-touch-icon.png?v=1');
+          if (touch) touch.setAttribute('href', '/team-apple-touch-icon.png?v=20');
           var manifest = document.querySelector('link[rel="manifest"]');
-          if (manifest) manifest.setAttribute('href', '/team.webmanifest');
+          if (manifest) manifest.setAttribute('href', '/team.webmanifest?v=20');
           var title = document.querySelector('meta[name="apple-mobile-web-app-title"]');
           if (title) title.setAttribute('content', 'CrossWorld Tasks');
         }

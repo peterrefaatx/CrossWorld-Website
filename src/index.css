@@ -257,13 +257,17 @@ body:not(:has(.admin-scope)) {
 }
 
 @layer utilities {
-  /* Compact mobile inputs with zoom prevention via viewport locking & manipulation */
+  /* Universal mobile input focus zoom prevention: iOS Safari requires 16px minimum font-size to prevent automatic zooming */
   @media screen and (max-width: 768px) {
+    input,
+    textarea,
+    select,
+    [contenteditable="true"],
     .admin-scope input,
     .admin-scope textarea,
     .admin-scope select,
     .admin-scope [contenteditable="true"] {
-      font-size: 13px !important;
+      font-size: 16px !important;
       touch-action: manipulation;
     }
   }
@@ -444,12 +448,15 @@ body:not(:has(.admin-scope)) {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    touch-action: manipulation;
   }
 
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     -ms-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    touch-action: manipulation;
   }
 
   * {

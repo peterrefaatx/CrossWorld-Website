@@ -31,36 +31,39 @@ async function generate() {
   .toBuffer();
 
   // Save the 180x180 and 512x512 icons for /team
+  // Use horizontal full brand logo (rectangle logo requested by user)
+  const hIconOpaque = await sharp(hIcon).flatten({ background: '#FFFFFF' }).removeAlpha().png().toBuffer();
   const vIconOpaque = await sharp(vIcon).flatten({ background: '#FFFFFF' }).removeAlpha().png().toBuffer();
-  fs.writeFileSync('public/team-apple-touch-icon.png', vIconOpaque);
-  fs.writeFileSync('public/team-touch-icon-horizontal.png', hIcon);
+  fs.writeFileSync('public/team-apple-touch-icon.png', hIconOpaque);
+  fs.writeFileSync('public/team-touch-icon-horizontal.png', hIconOpaque);
+  fs.writeFileSync('public/team-touch-icon-vertical.png', vIconOpaque);
 
   // 192x192 and 512x512 for team manifest
-  const v192 = await sharp({
+  const h192 = await sharp({
     create: { width: 192, height: 192, channels: 3, background: { r: 255, g: 255, b: 255 } }
   })
   .composite([{
-    input: await sharp('public/images/logo-official-brand.png').trim().resize(150, 150, { fit: 'inside' }).toBuffer(),
+    input: await sharp('public/images/email-official-logo.png').resize(165, null, { fit: 'inside' }).toBuffer(),
     gravity: 'center'
   }])
   .flatten({ background: '#FFFFFF' })
   .removeAlpha()
   .png()
   .toBuffer();
-  fs.writeFileSync('public/team-manifest-192x192.png', v192);
+  fs.writeFileSync('public/team-manifest-192x192.png', h192);
 
-  const v512 = await sharp({
+  const h512 = await sharp({
     create: { width: 512, height: 512, channels: 3, background: { r: 255, g: 255, b: 255 } }
   })
   .composite([{
-    input: await sharp('public/images/logo-official-brand.png').trim().resize(400, 400, { fit: 'inside' }).toBuffer(),
+    input: await sharp('public/images/email-official-logo.png').resize(440, null, { fit: 'inside' }).toBuffer(),
     gravity: 'center'
   }])
   .flatten({ background: '#FFFFFF' })
   .removeAlpha()
   .png()
   .toBuffer();
-  fs.writeFileSync('public/team-manifest-512x512.png', v512);
+  fs.writeFileSync('public/team-manifest-512x512.png', h512);
 
   // iOS Squircle simulator (simulating what the user sees on their iPhone screen)
   const maskSvg = Buffer.from('<svg width="180" height="180"><rect width="180" height="180" rx="40" ry="40" fill="#fff"/></svg>');

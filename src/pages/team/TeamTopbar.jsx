@@ -321,7 +321,7 @@ export function TeamTopbar({ clients = [], tasks = [], currentUser, onOpenQuickA
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search files, tasks..."
-                className="w-full bg-transparent border-none outline-none text-xs text-[#202124] dark:text-[#E8EAED] placeholder-[#5F6368] dark:placeholder-[#9AA0A6] shadow-none focus:shadow-none focus:ring-0"
+                className="w-full bg-transparent border-none outline-none text-base text-[#202124] dark:text-[#E8EAED] placeholder-[#5F6368] dark:placeholder-[#9AA0A6] shadow-none focus:shadow-none focus:ring-0"
                 style={{
                   backgroundColor: "transparent",
                   borderColor: "transparent",

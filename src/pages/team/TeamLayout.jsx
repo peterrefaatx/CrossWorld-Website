@@ -46,13 +46,13 @@ function TeamLayoutContent() {
     let touchIcon = document.querySelector('link[rel="apple-touch-icon"]');
     const prevTouchHref = touchIcon ? touchIcon.getAttribute("href") : null;
     if (touchIcon) {
-      touchIcon.setAttribute("href", "/team-apple-touch-icon.png?v=1");
+      touchIcon.setAttribute("href", "/team-apple-touch-icon.png?v=20");
     }
 
     let manifest = document.querySelector('link[rel="manifest"]');
     const prevManifestHref = manifest ? manifest.getAttribute("href") : null;
     if (manifest) {
-      manifest.setAttribute("href", "/team.webmanifest");
+      manifest.setAttribute("href", "/team.webmanifest?v=20");
     }
 
     let appTitle = document.querySelector('meta[name="apple-mobile-web-app-title"]');

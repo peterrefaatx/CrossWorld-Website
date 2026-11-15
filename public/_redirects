@@ -32,5 +32,9 @@
 /ar/:service            /ar/:service/index.html 200
 /en/:service            /en/:service/index.html 200
 
+# Dedicated Team Portal Shell
+/team                   /team.html                200
+/team/*                 /team.html                200
+
 # SPA Fallback for all other routes
 /*                      /index.html               200

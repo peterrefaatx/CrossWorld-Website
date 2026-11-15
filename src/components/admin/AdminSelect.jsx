@@ -35,7 +35,7 @@ export const AdminSelect = forwardRef(
             id={selectId}
             ref={ref}
             required={required}
-            className={`w-full pl-3 pr-8 py-2 text-xs border rounded-lg appearance-none transition-colors cursor-pointer bg-white dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] focus:outline-none focus:ring-2 truncate disabled:opacity-50 disabled:cursor-not-allowed ${
+            className={`w-full pl-3 pr-8 py-2 text-base sm:text-xs border rounded-lg appearance-none transition-colors cursor-pointer bg-white dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] focus:outline-none focus:ring-2 truncate disabled:opacity-50 disabled:cursor-not-allowed ${
               error
                 ? "border-[#D93025] focus:border-[#D93025] focus:ring-[#D93025]/15"
                 : "border-[#DADCE0] dark:border-[#3C4043] focus:border-[#1A73E8] focus:ring-[#1A73E8]/20 dark:focus:border-[#8AB4F8] dark:focus:ring-[#8AB4F8]/20"

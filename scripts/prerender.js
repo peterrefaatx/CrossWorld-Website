@@ -955,6 +955,31 @@ export function prerender() {
     }
   }
 
+  // 3. Pre-render Dedicated /team PWA Shell with specialized full brand Apple Touch Icon
+  console.log('[Prerender] Generating dedicated static shell for /team PWA...');
+  const teamHtml = template
+    .replace(
+      /<link rel="apple-touch-icon"[^>]*>/i,
+      '<link rel="apple-touch-icon" sizes="180x180" href="/team-apple-touch-icon.png?v=20" />'
+    )
+    .replace(
+      /<link rel="manifest"[^>]*>/i,
+      '<link rel="manifest" href="/team.webmanifest?v=20" />'
+    )
+    .replace(
+      /<meta name="apple-mobile-web-app-title"[^>]*>/i,
+      '<meta name="apple-mobile-web-app-title" content="CrossWorld Tasks" />'
+    )
+    .replace(
+      /<title>.*?<\/title>/i,
+      '<title>CrossWorld Tasks - Team Management</title>'
+    );
+
+  writeHtml('team', teamHtml);
+  writeHtml('team/tasks', teamHtml);
+  writeHtml('team/files', teamHtml);
+  writeHtml('team/login', teamHtml);
+
   console.log(`[Prerender Success] Successfully generated ${renderedCount} fully static, SEO-complete HTML pages!`);
 
   // Synchronize Render static routing blueprint with clean URL rewrites
@@ -1022,7 +1047,11 @@ export function updateRenderYaml(staticServices, articlesList) {
     }
   }
 
-  // 5. Global catch-all SPA rewrite for any client-side routes
+  // 5. Dedicated /team routing to /team.html shell
+  routes.push('      - type: rewrite\n        source: /team\n        destination: /team.html');
+  routes.push('      - type: rewrite\n        source: /team/*\n        destination: /team.html');
+
+  // 6. Global catch-all SPA rewrite for any client-side routes
   routes.push('      - type: rewrite\n        source: /*\n        destination: /index.html');
 
   const newRoutesBlock = `    routes:\n${routes.join('\n')}`;

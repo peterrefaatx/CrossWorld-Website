@@ -547,7 +547,7 @@ export default function TeamTasks() {
                           [task.id]: e.target.value,
                         })
                       }
-                      className="flex-1 px-2.5 py-1 text-xs border border-[#DADCE0] dark:border-[#3C4043] rounded-md bg-white dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] placeholder:text-[#5F6368] focus:outline-none focus:border-[#1A73E8]"
+                      className="flex-1 px-2.5 py-1 text-base sm:text-xs border border-[#DADCE0] dark:border-[#3C4043] rounded-md bg-white dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] placeholder:text-[#5F6368] focus:outline-none focus:border-[#1A73E8]"
                     />
                     <AdminButton variant="secondary" size="xs" type="submit">
                       Add

@@ -39,55 +39,14 @@ if (!db._counters.invoiceSerial || db._counters.invoiceSerial < 190) {
   db._counters.invoiceSerial = 190;
 }
 
-// Ensure team portal collections are present with clean seed (Only Peter Refaat, Eslam Shitaya & Michel Refaat)
-if (!db.teamUsers || !Array.isArray(db.teamUsers) || db.teamUsers.length === 0) {
-  db.teamUsers = [
-    {
-      id: "tm_1",
-      email: "support@crossworldspain.com",
-      name: "Peter Refaat",
-      role: "Managing Director",
-      isAdmin: true,
-      avatar: "PR",
-      color: "bg-blue-600",
-      password: "123",
-      createdAt: "2026-11-14",
-    },
-    {
-      id: "tm_1794688281024",
-      email: "info@crossworldspain.com",
-      name: "Eslam Shitaya",
-      role: "CEO",
-      isAdmin: true,
-      avatar: "ES",
-      color: "bg-rose-600",
-      password: "123",
-      createdAt: "2026-11-14",
-    },
-    {
-      id: "tm_5",
-      email: "michel@crossworldspain.com",
-      name: "Michel Refaat",
-      role: "Legal Director",
-      isAdmin: true,
-      avatar: "MR",
-      color: "bg-emerald-600",
-      password: "123",
-      createdAt: "2026-11-14",
-    },
-  ];
-} else {
-  // Purge any legacy deleted accounts if present in existing database
-  db.teamUsers = db.teamUsers.filter(
-    (u) =>
-      u.email.toLowerCase() !== "mina@crossworldspain.com" &&
-      u.email.toLowerCase() !== "sara@crossworldspain.com" &&
-      u.email.toLowerCase() !== "karim@crossworldspain.com" &&
-      u.id !== "tm_2" &&
-      u.id !== "tm_3" &&
-      u.id !== "tm_4"
-  );
-  if (db.teamUsers.length === 0) {
+// Ensure team deleted IDs tracking is present
+if (!db.teamDeletedIds || !Array.isArray(db.teamDeletedIds)) {
+  db.teamDeletedIds = [];
+}
+
+// Ensure team portal collections are initialized once only (never reseeds after deliberate user deletions)
+if (!db.teamInitialized) {
+  if (!db.teamUsers || !Array.isArray(db.teamUsers) || db.teamUsers.length === 0) {
     db.teamUsers = [
       {
         id: "tm_1",
@@ -124,99 +83,141 @@ if (!db.teamUsers || !Array.isArray(db.teamUsers) || db.teamUsers.length === 0) 
       },
     ];
   }
+
+  if (!db.teamClients || !Array.isArray(db.teamClients) || db.teamClients.length === 0) {
+    db.teamClients = [
+      {
+        id: "cli_1",
+        fullName: "Mina Kamal Aziz",
+        phone: "+34612345678",
+        email: "mina.kamal@example.com",
+        program: "Digital Nomad Visa (3 Years)",
+        notes: "UK software engineer, submitted to UGE Madrid.",
+        status: "Active",
+        createdAt: "2026-10-28",
+      },
+      {
+        id: "cli_2",
+        fullName: "Ahmed Hassan Ibrahim",
+        phone: "+34698765432",
+        email: "ahmed.hassan@example.com",
+        program: "Arraigo Sociolaboral",
+        notes: "Madrid restaurant employment contract, answering requerimiento.",
+        status: "Active",
+        createdAt: "2026-09-14",
+      },
+      {
+        id: "cli_3",
+        fullName: "Maria Clara Dos Santos",
+        phone: "+34654321987",
+        email: "maria.santos@example.com",
+        program: "Non-Lucrative Residency",
+        notes: "São Paulo Consulate application, preparing bank translations.",
+        status: "Active",
+        createdAt: "2026-11-04",
+      },
+      {
+        id: "cli_4",
+        fullName: "Tarek Mohamed El-Sayed",
+        phone: "+34623456789",
+        email: "tarek.elsayed@example.com",
+        program: "Student Stay (FP / Master)",
+        notes: "Favorable resolution granted. Fingerprint appointment booked.",
+        status: "Concedido",
+        createdAt: "2026-08-20",
+      },
+    ];
+  }
+
+  if (!db.teamPrograms || !Array.isArray(db.teamPrograms) || db.teamPrograms.length === 0) {
+    db.teamPrograms = [
+      "Digital Nomad Visa (3 Years)",
+      "Arraigo Sociolaboral",
+      "Arraigo Socioformativo",
+      "Non-Lucrative Residency",
+      "Student Stay (FP / Master)",
+      "Pareja de Hecho",
+      "Schengen Visa",
+      "Golden Visa (Investor)",
+      "Other Legal Service",
+    ];
+  }
+
+  if (!db.teamTasks || !Array.isArray(db.teamTasks) || db.teamTasks.length === 0) {
+    db.teamTasks = [
+      {
+        id: "tsk_rem_1",
+        title: "Official office holiday notice for Spanish Constitution Day",
+        description: "Office closed on Dec 6. Send advance notification emails to active clients.",
+        clientId: null,
+        clientName: null,
+        assignedToId: "reminder",
+        priority: "normal",
+        status: "todo",
+        checklist: [
+          { id: "c_r1", text: "Draft notice in English and Arabic", completed: true },
+          { id: "c_r2", text: "Set automated WhatsApp reply message", completed: false },
+        ],
+        createdAt: "2026-11-14",
+      },
+      {
+        id: "tsk_stand_1",
+        title: "Renew office Digital Certificate on FNMT Portal",
+        description: "General office task: FNMT software certificate expires this month.",
+        clientId: null,
+        clientName: null,
+        assignedToId: "tm_1",
+        priority: "urgent",
+        status: "in_progress",
+        checklist: [
+          { id: "c_s1", text: "Request code on FNMT website", completed: true },
+          { id: "c_s2", text: "Identity verification at Agencia Tributaria", completed: false },
+        ],
+        createdAt: "2026-11-10",
+      },
+      {
+        id: "tsk_stand_2",
+        title: "Call Sworn Translator Association for bulk rates",
+        description: "General office task: Negotiate Arabic to Spanish translation package prices.",
+        clientId: null,
+        clientName: null,
+        assignedToId: "reminder",
+        priority: "low",
+        status: "todo",
+        checklist: [
+          { id: "c_t1", text: "Get updated 2026 fee schedule", completed: false },
+        ],
+        createdAt: "2026-11-12",
+      },
+    ];
+  }
+  db.teamInitialized = true;
+  save();
 }
 
-if (!db.teamClients || !Array.isArray(db.teamClients) || db.teamClients.length === 0) {
-  db.teamClients = [
-    {
-      id: "cli_1",
-      fullName: "Mina Kamal Aziz",
-      phone: "+34612345678",
-      email: "mina.kamal@example.com",
-      program: "Digital Nomad Visa (3 Years)",
-      notes: "UK software engineer, submitted to UGE Madrid.",
-      status: "Active",
-      createdAt: "2026-10-28",
-    },
-    {
-      id: "cli_2",
-      fullName: "Ahmed Hassan Ibrahim",
-      phone: "+34698765432",
-      email: "ahmed.hassan@example.com",
-      program: "Arraigo Sociolaboral",
-      notes: "Madrid restaurant employment contract, answering requerimiento.",
-      status: "Active",
-      createdAt: "2026-09-14",
-    },
-    {
-      id: "cli_3",
-      fullName: "Maria Clara Dos Santos",
-      phone: "+34654321987",
-      email: "maria.santos@example.com",
-      program: "Non-Lucrative Residency",
-      notes: "São Paulo Consulate application, preparing bank translations.",
-      status: "Active",
-      createdAt: "2026-11-04",
-    },
-    {
-      id: "cli_4",
-      fullName: "Tarek Mohamed El-Sayed",
-      phone: "+34623456789",
-      email: "tarek.elsayed@example.com",
-      program: "Student Stay (FP / Master)",
-      notes: "Favorable resolution granted. Fingerprint appointment booked.",
-      status: "Concedido",
-      createdAt: "2026-08-20",
-    },
-  ];
-}
+// Always filter out any deleted accounts or tombstones
+const deletedSet = new Set((db.teamDeletedIds || []).map(String));
+deletedSet.add("mina@crossworldspain.com");
+deletedSet.add("sara@crossworldspain.com");
+deletedSet.add("karim@crossworldspain.com");
+deletedSet.add("tm_2");
+deletedSet.add("tm_3");
+deletedSet.add("tm_4");
 
-if (!db.teamPrograms || !Array.isArray(db.teamPrograms) || db.teamPrograms.length === 0) {
-  db.teamPrograms = [
-    "Digital Nomad Visa (3 Years)",
-    "Arraigo Sociolaboral",
-    "Arraigo Socioformativo",
-    "Non-Lucrative Residency",
-    "Student Stay (FP / Master)",
-    "Pareja de Hecho",
-    "Schengen Visa",
-    "Golden Visa (Investor)",
-    "Other Legal Service",
-  ];
+if (Array.isArray(db.teamUsers)) {
+  db.teamUsers = db.teamUsers.filter(
+    (u) =>
+      u &&
+      !deletedSet.has(String(u.id)) &&
+      (!u.email || !deletedSet.has(u.email.toLowerCase().trim()))
+  );
 }
-
-if (!db.teamTasks || !Array.isArray(db.teamTasks) || db.teamTasks.length === 0) {
-  db.teamTasks = [
-    {
-      id: "tsk_rem_1",
-      title: "Official office holiday notice for Spanish Constitution Day",
-      description: "Office closed on Dec 6. Send advance notification emails to active clients.",
-      clientId: null,
-      clientName: null,
-      assignedToId: "reminder",
-      priority: "normal",
-      status: "todo",
-      checklist: [
-        { id: "c_r1", text: "Draft notice in English and Arabic", completed: true },
-        { id: "c_r2", text: "Set automated WhatsApp reply message", completed: false },
-      ],
-      createdAt: "2026-11-14",
-    },
-    {
-      id: "tsk_stand_1",
-      title: "Renew office Digital Certificate on FNMT Portal",
-      description: "General office task: FNMT software certificate expires this month.",
-      clientId: null,
-      clientName: null,
-      assignedToId: "tm_1",
-      priority: "urgent",
-      status: "in_progress",
-      checklist: [
-        { id: "c_s1", text: "Request code on FNMT website", completed: true },
-        { id: "c_s2", text: "Identity verification at Agencia Tributaria", completed: false },
-      ],
-      createdAt: "2026-11-10",
-    },
+if (Array.isArray(db.teamClients)) {
+  db.teamClients = db.teamClients.filter((c) => c && !deletedSet.has(String(c.id)));
+}
+if (Array.isArray(db.teamTasks)) {
+  db.teamTasks = db.teamTasks.filter((t) => t && !deletedSet.has(String(t.id)));
+}
     {
       id: "tsk_stand_2",
       title: "Call Sworn Translator Association for bulk rates",
@@ -488,7 +489,15 @@ export const memoryDatabase = {
 
   // Team Users
   teamUsers: {
-    findAll: () => db.teamUsers || [],
+    findAll: () => {
+      const deleted = new Set((db.teamDeletedIds || []).map(String));
+      return (db.teamUsers || []).filter(
+        (u) =>
+          u &&
+          !deleted.has(String(u.id)) &&
+          (!u.email || !deleted.has(u.email.toLowerCase().trim()))
+      );
+    },
     findById: (id) => (db.teamUsers || []).find((u) => u.id === id),
     findByEmail: (email) =>
       (db.teamUsers || []).find(
@@ -521,9 +530,18 @@ export const memoryDatabase = {
       return newUser;
     },
     delete: (id) => {
+      if (!db.teamDeletedIds) db.teamDeletedIds = [];
+      if (!db.teamDeletedIds.includes(String(id))) {
+        db.teamDeletedIds.push(String(id));
+      }
       const idx = (db.teamUsers || []).findIndex((u) => u.id === id);
-      if (idx === -1) return false;
-      db.teamUsers.splice(idx, 1);
+      if (idx !== -1) {
+        const u = db.teamUsers[idx];
+        if (u && u.email && !db.teamDeletedIds.includes(u.email.toLowerCase())) {
+          db.teamDeletedIds.push(u.email.toLowerCase());
+        }
+        db.teamUsers.splice(idx, 1);
+      }
       save();
       return true;
     },
@@ -531,7 +549,10 @@ export const memoryDatabase = {
 
   // Team Clients (Opened Files)
   teamClients: {
-    findAll: () => db.teamClients || [],
+    findAll: () => {
+      const deleted = new Set((db.teamDeletedIds || []).map(String));
+      return (db.teamClients || []).filter((c) => c && !deleted.has(String(c.id)));
+    },
     findById: (id) => (db.teamClients || []).find((c) => c.id === id),
     save: (client) => {
       if (!db.teamClients) db.teamClients = [];
@@ -555,9 +576,14 @@ export const memoryDatabase = {
       return newClient;
     },
     delete: (id) => {
+      if (!db.teamDeletedIds) db.teamDeletedIds = [];
+      if (!db.teamDeletedIds.includes(String(id))) {
+        db.teamDeletedIds.push(String(id));
+      }
       const idx = (db.teamClients || []).findIndex((c) => c.id === id);
-      if (idx === -1) return false;
-      db.teamClients.splice(idx, 1);
+      if (idx !== -1) {
+        db.teamClients.splice(idx, 1);
+      }
       save();
       return true;
     },
@@ -565,7 +591,10 @@ export const memoryDatabase = {
 
   // Team Tasks
   teamTasks: {
-    findAll: () => db.teamTasks || [],
+    findAll: () => {
+      const deleted = new Set((db.teamDeletedIds || []).map(String));
+      return (db.teamTasks || []).filter((t) => t && !deleted.has(String(t.id)));
+    },
     findById: (id) => (db.teamTasks || []).find((t) => t.id === id),
     save: (task) => {
       if (!db.teamTasks) db.teamTasks = [];
@@ -589,9 +618,14 @@ export const memoryDatabase = {
       return newTask;
     },
     delete: (id) => {
+      if (!db.teamDeletedIds) db.teamDeletedIds = [];
+      if (!db.teamDeletedIds.includes(String(id))) {
+        db.teamDeletedIds.push(String(id));
+      }
       const idx = (db.teamTasks || []).findIndex((t) => t.id === id);
-      if (idx === -1) return false;
-      db.teamTasks.splice(idx, 1);
+      if (idx !== -1) {
+        db.teamTasks.splice(idx, 1);
+      }
       save();
       return true;
     },
