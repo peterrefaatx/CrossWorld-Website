@@ -50,49 +50,8 @@ if (!db.teamInitialized) {
     db.teamUsers = [];
   }
 
-  if (!db.teamClients || !Array.isArray(db.teamClients) || db.teamClients.length === 0) {
-    db.teamClients = [
-      {
-        id: "cli_1",
-        fullName: "Mina Kamal Aziz",
-        phone: "+34612345678",
-        email: "mina.kamal@example.com",
-        program: "Digital Nomad Visa (3 Years)",
-        notes: "UK software engineer, submitted to UGE Madrid.",
-        status: "Active",
-        createdAt: "2026-10-28",
-      },
-      {
-        id: "cli_2",
-        fullName: "Ahmed Hassan Ibrahim",
-        phone: "+34698765432",
-        email: "ahmed.hassan@example.com",
-        program: "Arraigo Sociolaboral",
-        notes: "Madrid restaurant employment contract, answering requerimiento.",
-        status: "Active",
-        createdAt: "2026-09-14",
-      },
-      {
-        id: "cli_3",
-        fullName: "Maria Clara Dos Santos",
-        phone: "+34654321987",
-        email: "maria.santos@example.com",
-        program: "Non-Lucrative Residency",
-        notes: "São Paulo Consulate application, preparing bank translations.",
-        status: "Active",
-        createdAt: "2026-11-04",
-      },
-      {
-        id: "cli_4",
-        fullName: "Tarek Mohamed El-Sayed",
-        phone: "+34623456789",
-        email: "tarek.elsayed@example.com",
-        program: "Student Stay (FP / Master)",
-        notes: "Favorable resolution granted. Fingerprint appointment booked.",
-        status: "Concedido",
-        createdAt: "2026-08-20",
-      },
-    ];
+  if (!db.teamClients || !Array.isArray(db.teamClients)) {
+    db.teamClients = [];
   }
 
   if (!db.teamPrograms || !Array.isArray(db.teamPrograms) || db.teamPrograms.length === 0) {
@@ -109,53 +68,8 @@ if (!db.teamInitialized) {
     ];
   }
 
-  if (!db.teamTasks || !Array.isArray(db.teamTasks) || db.teamTasks.length === 0) {
-    db.teamTasks = [
-      {
-        id: "tsk_rem_1",
-        title: "Official office holiday notice for Spanish Constitution Day",
-        description: "Office closed on Dec 6. Send advance notification emails to active clients.",
-        clientId: null,
-        clientName: null,
-        assignedToId: "reminder",
-        priority: "normal",
-        status: "todo",
-        checklist: [
-          { id: "c_r1", text: "Draft notice in English and Arabic", completed: true },
-          { id: "c_r2", text: "Set automated WhatsApp reply message", completed: false },
-        ],
-        createdAt: "2026-11-14",
-      },
-      {
-        id: "tsk_stand_1",
-        title: "Renew office Digital Certificate on FNMT Portal",
-        description: "General office task: FNMT software certificate expires this month.",
-        clientId: null,
-        clientName: null,
-        assignedToId: "tm_1",
-        priority: "urgent",
-        status: "in_progress",
-        checklist: [
-          { id: "c_s1", text: "Request code on FNMT website", completed: true },
-          { id: "c_s2", text: "Identity verification at Agencia Tributaria", completed: false },
-        ],
-        createdAt: "2026-11-10",
-      },
-      {
-        id: "tsk_stand_2",
-        title: "Call Sworn Translator Association for bulk rates",
-        description: "General office task: Negotiate Arabic to Spanish translation package prices.",
-        clientId: null,
-        clientName: null,
-        assignedToId: "reminder",
-        priority: "low",
-        status: "todo",
-        checklist: [
-          { id: "c_t1", text: "Get updated 2026 fee schedule", completed: false },
-        ],
-        createdAt: "2026-11-12",
-      },
-    ];
+  if (!db.teamTasks || !Array.isArray(db.teamTasks)) {
+    db.teamTasks = [];
   }
   db.teamInitialized = true;
   save();

@@ -49,156 +49,21 @@ const cleanUsersList = (list) => {
   );
 };
 
-// Initial seed: Clients (Opened Files)
-// NOTE: Opened files belong to the whole office / team and are NOT assigned to any single user.
-export const INITIAL_CLIENTS = [
-  {
-    id: "cli_1",
-    fullName: "Mina Kamal Aziz",
-    phone: "+34612345678",
-    email: "mina.kamal@example.com",
-    program: "Digital Nomad Visa (3 Years)",
-    notes: "UK software engineer, submitted to UGE Madrid.",
-    status: "Active",
-    createdAt: "2026-10-28",
-  },
-  {
-    id: "cli_2",
-    fullName: "Ahmed Hassan Ibrahim",
-    phone: "+34698765432",
-    email: "ahmed.hassan@example.com",
-    program: "Arraigo Sociolaboral",
-    notes: "Madrid restaurant employment contract, answering requerimiento.",
-    status: "Active",
-    createdAt: "2026-09-14",
-  },
-  {
-    id: "cli_3",
-    fullName: "Maria Clara Dos Santos",
-    phone: "+34654321987",
-    email: "maria.santos@example.com",
-    program: "Non-Lucrative Residency",
-    notes: "São Paulo Consulate application, preparing bank translations.",
-    status: "Active",
-    createdAt: "2026-11-04",
-  },
-  {
-    id: "cli_4",
-    fullName: "Tarek Mohamed El-Sayed",
-    phone: "+34623456789",
-    email: "tarek.elsayed@example.com",
-    program: "Student Stay (FP / Master)",
-    notes: "Favorable resolution granted. Fingerprint appointment booked.",
-    status: "Concedido",
-    createdAt: "2026-08-20",
-  },
-];
+// Hardcoded sample tasks and client files are removed; collections start clean and grow dynamically
+export const INITIAL_CLIENTS = [];
+export const INITIAL_TASKS = [];
 
-// Initial seed: Team Tasks (Standalone office tasks + Client-linked tasks + Reminders)
-// All tasks appear across all members.
-export const INITIAL_TASKS = [
-  // Team Reminder
-  {
-    id: "tsk_rem_1",
-    title: "Official office holiday notice for Spanish Constitution Day",
-    description: "Office closed on Dec 6. Send advance notification emails to active clients.",
-    clientId: null,
-    clientName: null,
-    assignedToId: "reminder", // Reminder for everyone
-    priority: "normal",
-    status: "todo",
-    checklist: [
-      { id: "c_r1", text: "Draft notice in English and Arabic", completed: true },
-      { id: "c_r2", text: "Set automated WhatsApp reply message", completed: false },
-    ],
-    createdAt: "2026-11-14",
-  },
-
-  // Standalone general tasks
-  {
-    id: "tsk_stand_1",
-    title: "Renew office Digital Certificate on FNMT Portal",
-    description: "General office task: FNMT software certificate expires this month.",
-    clientId: null,
-    clientName: null,
-    assignedToId: "tm_1", // Michel
-    priority: "urgent",
-    status: "in_progress",
-    checklist: [
-      { id: "c_s1", text: "Request code on FNMT website", completed: true },
-      { id: "c_s2", text: "Identity verification at Agencia Tributaria", completed: false },
-    ],
-    createdAt: "2026-11-10",
-  },
-  {
-    id: "tsk_stand_2",
-    title: "Call Sworn Translator Association for bulk rates",
-    description: "General office task: Negotiate Arabic to Spanish translation package prices.",
-    clientId: null,
-    clientName: null,
-    assignedToId: "reminder",
-    priority: "normal",
-    status: "todo",
-    checklist: [],
-    createdAt: "2026-11-12",
-  },
-  {
-    id: "tsk_stand_3",
-    title: "Review new Arraigo regulations summary",
-    description: "Prepare bullet points on new Spanish immigration reform for team meeting.",
-    clientId: null,
-    clientName: null,
-    assignedToId: "tm_1",
-    priority: "high",
-    status: "todo",
-    checklist: [],
-    createdAt: "2026-11-14",
-  },
-
-  // Client-linked tasks
-  {
-    id: "tsk_cli_1",
-    title: "Answer Requerimiento for Ahmed Hassan (Vida Laboral)",
-    description: "Submit updated company TC2 and tax clearance to Extranjería.",
-    clientId: "cli_2",
-    clientName: "Ahmed Hassan Ibrahim",
-    assignedToId: "tm_1", // Michel
-    priority: "urgent",
-    status: "in_progress",
-    checklist: [
-      { id: "c1", text: "Get updated Vida Laboral from hiring company", completed: true },
-      { id: "c2", text: "Submit legal escrito via Mercurio", completed: false },
-    ],
-    createdAt: "2026-11-10",
-  },
-  {
-    id: "tsk_cli_2",
-    title: "Check UGE portal for Mina Kamal resolution",
-    description: "Verify if positive resolution has been issued on Mercurio.",
-    clientId: "cli_1",
-    clientName: "Mina Kamal Aziz",
-    assignedToId: "reminder",
-    priority: "high",
-    status: "todo",
-    checklist: [],
-    createdAt: "2026-11-12",
-  },
-  {
-    id: "tsk_cli_3",
-    title: "Prepare TIE Fingerprint file for Tarek El-Sayed",
-    description: "Print EX-17 and pay Tasa 790 012 for Police fingerprint appointment.",
-    clientId: "cli_4",
-    clientName: "Tarek Mohamed El-Sayed",
-    assignedToId: "reminder",
-    priority: "normal",
-    status: "in_progress",
-    checklist: [
-      { id: "c8", text: "Fill EX-17 form with NIE", completed: true },
-      { id: "c9", text: "Download Tasa 790 012 fee sheet", completed: true },
-    ],
-    createdAt: "2026-11-10",
-  },
-];
+// Legacy mock sample IDs purged so old browser cache does not restore them
+const LEGACY_MOCK_CLIENT_IDS = new Set(["cli_1", "cli_2", "cli_3", "cli_4"]);
+const LEGACY_MOCK_TASK_IDS = new Set([
+  "tsk_rem_1",
+  "tsk_stand_1",
+  "tsk_stand_2",
+  "tsk_stand_3",
+  "tsk_cli_1",
+  "tsk_cli_2",
+  "tsk_cli_3",
+]);
 
 // Initial immigration programs (Open files / services)
 export const INITIAL_PROGRAMS = [
@@ -251,10 +116,10 @@ export const teamStore = {
           ? cleanUsersList(data.users)
           : [];
         const serverClients = Array.isArray(data.clients)
-          ? data.clients.filter((c) => !deleted.has(String(c.id)))
+          ? data.clients.filter((c) => !deleted.has(String(c.id)) && !LEGACY_MOCK_CLIENT_IDS.has(String(c.id)))
           : [];
         const serverTasks = Array.isArray(data.tasks)
-          ? data.tasks.filter((t) => !deleted.has(String(t.id)))
+          ? data.tasks.filter((t) => !deleted.has(String(t.id)) && !LEGACY_MOCK_TASK_IDS.has(String(t.id)))
           : [];
         const serverPrograms = Array.isArray(data.programs) ? data.programs : [];
 
@@ -584,22 +449,17 @@ export const teamStore = {
   // ================= CLIENTS (OPENED FILES - SHARED) =================
   getClients: () => {
     try {
-      const isInit = localStorage.getItem(STORAGE_INITIALIZED_KEY) === "true";
       const deleted = getDeletedIds();
       const data = localStorage.getItem(STORAGE_CLIENTS_KEY);
       if (data) {
         const parsed = JSON.parse(data);
         if (Array.isArray(parsed)) {
-          return parsed.filter((c) => !deleted.has(String(c.id)));
+          return parsed.filter(
+            (c) => c && !deleted.has(String(c.id)) && !LEGACY_MOCK_CLIENT_IDS.has(String(c.id))
+          );
         }
       }
-      if (isInit) {
-        return [];
-      }
-      const initial = INITIAL_CLIENTS.filter((c) => !deleted.has(String(c.id)));
-      localStorage.setItem(STORAGE_CLIENTS_KEY, JSON.stringify(initial));
-      localStorage.setItem(STORAGE_INITIALIZED_KEY, "true");
-      return initial;
+      return [];
     } catch {
       return [];
     }
@@ -608,7 +468,9 @@ export const teamStore = {
   saveClients: (clients) => {
     try {
       const deleted = getDeletedIds();
-      const clean = (clients || []).filter((c) => !deleted.has(String(c.id)));
+      const clean = (clients || []).filter(
+        (c) => c && !deleted.has(String(c.id)) && !LEGACY_MOCK_CLIENT_IDS.has(String(c.id))
+      );
       localStorage.setItem(STORAGE_CLIENTS_KEY, JSON.stringify(clean));
       notifyListeners();
     } catch (e) {
@@ -679,22 +541,17 @@ export const teamStore = {
   // ================= TASKS (VISIBLE ACROSS ALL MEMBERS) =================
   getTasks: () => {
     try {
-      const isInit = localStorage.getItem(STORAGE_INITIALIZED_KEY) === "true";
       const deleted = getDeletedIds();
       const data = localStorage.getItem(STORAGE_TASKS_KEY);
       if (data) {
         const parsed = JSON.parse(data);
         if (Array.isArray(parsed)) {
-          return parsed.filter((t) => !deleted.has(String(t.id)));
+          return parsed.filter(
+            (t) => t && !deleted.has(String(t.id)) && !LEGACY_MOCK_TASK_IDS.has(String(t.id))
+          );
         }
       }
-      if (isInit) {
-        return [];
-      }
-      const initial = INITIAL_TASKS.filter((t) => !deleted.has(String(t.id)));
-      localStorage.setItem(STORAGE_TASKS_KEY, JSON.stringify(initial));
-      localStorage.setItem(STORAGE_INITIALIZED_KEY, "true");
-      return initial;
+      return [];
     } catch {
       return [];
     }
@@ -703,7 +560,9 @@ export const teamStore = {
   saveTasks: (tasks) => {
     try {
       const deleted = getDeletedIds();
-      const clean = (tasks || []).filter((t) => !deleted.has(String(t.id)));
+      const clean = (tasks || []).filter(
+        (t) => t && !deleted.has(String(t.id)) && !LEGACY_MOCK_TASK_IDS.has(String(t.id))
+      );
       localStorage.setItem(STORAGE_TASKS_KEY, JSON.stringify(clean));
       notifyListeners();
     } catch (e) {

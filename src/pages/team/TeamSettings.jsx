@@ -1,10 +1,7 @@
 import React, { useState } from "react";
 import {
-  Share2,
-  Smartphone,
   Users,
   Shield,
-  RotateCcw,
   Plus,
   Pencil,
   Trash2,
@@ -56,7 +53,6 @@ export default function TeamSettings() {
   const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
   const [userToDelete, setUserToDelete] = useState(null);
   const [deleteError, setDeleteError] = useState("");
-  const [resetConfirmOpen, setResetConfirmOpen] = useState(false);
 
   // Programs Management State
   const [programModalOpen, setProgramModalOpen] = useState(false);
@@ -232,18 +228,6 @@ export default function TeamSettings() {
     store.deleteProgram(programToDelete);
     setDeleteProgramConfirmOpen(false);
     setProgramToDelete(null);
-  };
-
-  const handleConfirmReset = () => {
-    localStorage.removeItem("cw_team_clients_v6");
-    localStorage.removeItem("cw_team_tasks_v6");
-    localStorage.removeItem("cw_team_users_v6");
-    localStorage.removeItem("cw_team_auth_session_v6");
-    localStorage.removeItem("cw_team_clients_v5");
-    localStorage.removeItem("cw_team_tasks_v5");
-    localStorage.removeItem("cw_team_users_v5");
-    localStorage.removeItem("cw_team_auth_session_v5");
-    window.location.reload();
   };
 
   const handleLogout = () => {
@@ -486,79 +470,6 @@ export default function TeamSettings() {
         </AdminCardContent>
       </AdminCard>
 
-      {/* How to Install on iOS Card */}
-      <AdminCard className="border border-[#DADCE0] dark:border-[#3C4043]">
-        <AdminCardHeader
-          title="How to Install on iPhone / iPad"
-          icon={Smartphone}
-          className="bg-white dark:bg-[#282A2C]"
-        />
-        <AdminCardContent className="bg-white dark:bg-[#282A2C] space-y-2.5 text-xs text-[#5F6368] dark:text-[#9AA0A6] py-4">
-          <div className="flex items-start gap-2.5">
-            <span className="w-5 h-5 rounded-full bg-[#E8F0FE] text-[#1A73E8] dark:bg-[#004A77] dark:text-[#C2E7FF] text-[11px] font-bold flex items-center justify-center shrink-0">
-              1
-            </span>
-            <p className="pt-0.5">
-              Open this page in <strong>Safari</strong> on your iPhone or iPad.
-            </p>
-          </div>
-
-          <div className="flex items-start gap-2.5">
-            <span className="w-5 h-5 rounded-full bg-[#E8F0FE] text-[#1A73E8] dark:bg-[#004A77] dark:text-[#C2E7FF] text-[11px] font-bold flex items-center justify-center shrink-0">
-              2
-            </span>
-            <p className="pt-0.5">
-              Tap the <strong>Share</strong> button at the bottom of Safari (
-              <Share2 className="w-3.5 h-3.5 inline text-[#1A73E8]" />).
-            </p>
-          </div>
-
-          <div className="flex items-start gap-2.5">
-            <span className="w-5 h-5 rounded-full bg-[#E8F0FE] text-[#1A73E8] dark:bg-[#004A77] dark:text-[#C2E7FF] text-[11px] font-bold flex items-center justify-center shrink-0">
-              3
-            </span>
-            <p className="pt-0.5">
-              Scroll down and tap <strong>"Add to Home Screen"</strong> (إضافة إلى الشاشة الرئيسية).
-            </p>
-          </div>
-
-          <div className="flex items-start gap-2.5">
-            <span className="w-5 h-5 rounded-full bg-[#E8F0FE] text-[#1A73E8] dark:bg-[#004A77] dark:text-[#C2E7FF] text-[11px] font-bold flex items-center justify-center shrink-0">
-              4
-            </span>
-            <p className="pt-0.5">
-              The <strong>CrossWorld</strong> app icon will appear directly on your home screen and
-              open full-screen like a native mobile app!
-            </p>
-          </div>
-        </AdminCardContent>
-      </AdminCard>
-
-      {/* Storage & Reset Card */}
-      <AdminCard className="border border-[#DADCE0] dark:border-[#3C4043]">
-        <AdminCardHeader
-          title="Offline Storage & Data"
-          icon={Shield}
-          className="bg-white dark:bg-[#282A2C]"
-        />
-        <AdminCardContent className="bg-white dark:bg-[#282A2C] space-y-3 py-4">
-          <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] leading-relaxed">
-            All files, tasks, and team users are securely saved to local persistent storage for
-            instant offline availability and speed.
-          </p>
-
-          <AdminButton
-            variant="outline"
-            size="sm"
-            icon={RotateCcw}
-            onClick={() => setResetConfirmOpen(true)}
-            className="w-full"
-          >
-            Reset Sample Files, Tasks & Accounts
-          </AdminButton>
-        </AdminCardContent>
-      </AdminCard>
-
       {/* Add / Edit User Modal (AdminModal) */}
       <AdminModal
         open={modalOpen}
@@ -674,18 +585,6 @@ export default function TeamSettings() {
         }
         confirmLabel="Delete Account"
         cancelLabel="Keep Account"
-        variant="danger"
-      />
-
-      {/* Reset Data Confirmation Modal (AdminConfirmModal) */}
-      <AdminConfirmModal
-        open={resetConfirmOpen}
-        onClose={() => setResetConfirmOpen(false)}
-        onConfirm={handleConfirmReset}
-        title="Reset All Local Data?"
-        description="This will restore all client files, tasks, and accounts back to the initial defaults. Any new clients, tasks, or users you created will be reset."
-        confirmLabel="Reset Everything"
-        cancelLabel="Cancel"
         variant="danger"
       />
 
