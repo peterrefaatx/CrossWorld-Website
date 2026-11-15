@@ -63,6 +63,10 @@ const teamTaskSchema = new mongoose.Schema(
       type: String,
       default: 'Whole Team',
     },
+    reminderIntervalHours: {
+      type: Number,
+      default: 12,
+    },
     lastRemindedAt: {
       type: String,
       default: null,

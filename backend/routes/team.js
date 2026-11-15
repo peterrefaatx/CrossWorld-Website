@@ -181,9 +181,11 @@ router.post('/tasks', async (req, res) => {
       req.body.assignedToId === 'reminder'
     );
 
+    const intervalHours = Math.max(1, Number(req.body.reminderIntervalHours) || 12);
     const taskPayload = {
       ...req.body,
       isReminder,
+      reminderIntervalHours: isReminder ? intervalHours : 12,
       lastRemindedAt: isReminder ? (req.body.lastRemindedAt || new Date().toISOString()) : null,
       remindTarget: isReminder ? (req.body.remindTarget || req.body.assignedToId || 'all') : null,
       remindTargetName: isReminder ? (req.body.remindTargetName || 'Whole Team') : null,
@@ -196,14 +198,15 @@ router.post('/tasks', async (req, res) => {
       const priorityLabel = (saved.priority || 'normal').toUpperCase();
       const clientPrefix = saved.clientName ? `[${saved.clientName}] ` : '';
       const creatorPrefix = saved.createdByName ? `${saved.createdByName}: ` : '';
+      const effectiveHours = saved.reminderIntervalHours || 12;
 
       if (saved.isReminder) {
         // ⏰ REMINDER TASK: Send push to the chosen member (or 'all' for whole team)
         const target = saved.remindTarget || 'all';
         sendTeamPushNotification({
           targetUserId: target,
-          title: '⏰ New Reminder',
-          body: `${creatorPrefix}${clientPrefix}${saved.title} (Every 12h until completed)`,
+          title: `⏰ New Reminder (${effectiveHours}h)`,
+          body: `${creatorPrefix}${clientPrefix}${saved.title} (Repeats every ${effectiveHours}h until completed)`,
           url: '/team/tasks',
           tag: `task_reminder_${saved.id}`,
           data: { taskId: saved.id, clientId: saved.clientId, isReminder: true },
@@ -240,10 +243,15 @@ router.put('/tasks/:id', async (req, res) => {
         : req.body.type === 'reminder' || req.body.assignedToId === 'reminder'
     );
 
+    const intervalHours = req.body.reminderIntervalHours
+      ? Math.max(1, Number(req.body.reminderIntervalHours))
+      : undefined;
+
     const taskPayload = {
       ...req.body,
       id: req.params.id,
       isReminder,
+      ...(intervalHours ? { reminderIntervalHours: intervalHours } : {}),
     };
 
     const saved = await database.team.saveTask(taskPayload);
@@ -253,13 +261,14 @@ router.put('/tasks/:id', async (req, res) => {
       if (saved.status !== 'done') {
         const priorityLabel = (saved.priority || 'normal').toUpperCase();
         const clientPrefix = saved.clientName ? `[${saved.clientName}] ` : '';
+        const effectiveHours = saved.reminderIntervalHours || 12;
 
-        if (saved.isReminder && req.body.remindTarget) {
-          // If reminder target was updated
+        if (saved.isReminder && (req.body.remindTarget || req.body.reminderIntervalHours)) {
+          // If reminder target or interval was updated
           sendTeamPushNotification({
             targetUserId: saved.remindTarget || 'all',
-            title: '⏰ Reminder Updated',
-            body: `${clientPrefix}${saved.title} (Every 12h until completed)`,
+            title: `⏰ Reminder Updated (${effectiveHours}h)`,
+            body: `${clientPrefix}${saved.title} (Every ${effectiveHours}h until completed)`,
             url: '/team/tasks',
             tag: `task_reminder_${saved.id}`,
             data: { taskId: saved.id, isReminder: true },

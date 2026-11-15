@@ -637,6 +637,7 @@ export const teamStore = {
       isReminder,
       remindTarget: isReminder ? (taskData.remindTarget || taskData.assignedToId || "all") : null,
       remindTargetName: isReminder ? (taskData.remindTargetName || "Whole Team") : null,
+      reminderIntervalHours: isReminder ? (Number(taskData.reminderIntervalHours) || 12) : null,
       lastRemindedAt: isReminder ? (taskData.lastRemindedAt || new Date().toISOString()) : null,
       createdById: taskData.createdById || null,
       createdByName: taskData.createdByName || null,

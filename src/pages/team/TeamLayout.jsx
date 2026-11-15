@@ -108,6 +108,7 @@ function TeamLayoutContent() {
     clientId: "",
     assignedToId: "",
     remindTarget: "all",
+    reminderIntervalHours: 12,
     priority: "normal",
   });
 
@@ -239,6 +240,10 @@ function TeamLayoutContent() {
         ? teamMembers.find((m) => m.id === taskForm.remindTarget)
         : null;
 
+    const customHours = isReminder
+      ? Math.max(1, parseInt(taskForm.reminderIntervalHours, 10) || 12)
+      : null;
+
     store.addTask({
       title: taskForm.title.trim(),
       description: taskForm.description.trim(),
@@ -254,6 +259,7 @@ function TeamLayoutContent() {
           ? "Whole Team"
           : selectedTargetMember?.name || "Member"
         : null,
+      reminderIntervalHours: customHours,
       priority: taskForm.priority,
       status: "todo",
       checklist: [],
@@ -270,6 +276,7 @@ function TeamLayoutContent() {
       clientId: "",
       assignedToId: currentUser.id,
       remindTarget: "all",
+      reminderIntervalHours: 12,
       priority: "normal",
     });
     navigate("/team/tasks");
@@ -540,11 +547,57 @@ function TeamLayoutContent() {
               </div>
 
               {taskForm.taskKind === "reminder" && (
-                <div className="p-2.5 rounded-lg bg-[#FEF7E0] dark:bg-[#3C2E00] border border-[#FEEFC3]/30 text-[11px] text-[#B06000] dark:text-[#FEEFC3] flex items-center gap-2">
-                  <Bell className="w-4 h-4 shrink-0 text-[#E37400]" />
-                  <span>
-                    <strong>12-Hour Recurring Alert:</strong> Sends mobile notifications every 12 hours to {taskForm.remindTarget === 'all' ? 'all team members' : 'the selected member'} until marked completed.
-                  </span>
+                <div className="space-y-2 p-3 rounded-lg bg-[#FEF7E0] dark:bg-[#3C2E00] border border-[#FEEFC3]/40">
+                  <div className="flex items-center justify-between">
+                    <label className="text-xs font-semibold text-[#202124] dark:text-[#E8EAED] flex items-center gap-1.5">
+                      <Bell className="w-3.5 h-3.5 text-[#E37400]" />
+                      <span>Remind Every (Hours)</span>
+                    </label>
+                    <span className="text-xs font-mono font-bold text-[#B06000] dark:text-[#FEEFC3]">
+                      Every {taskForm.reminderIntervalHours || 12} hr{(taskForm.reminderIntervalHours || 12) === 1 ? "" : "s"}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="number"
+                      min="1"
+                      max="720"
+                      required
+                      value={taskForm.reminderIntervalHours || 12}
+                      onChange={(e) =>
+                        setTaskForm({
+                          ...taskForm,
+                          reminderIntervalHours: Math.max(1, parseInt(e.target.value, 10) || 1),
+                        })
+                      }
+                      className="w-20 px-2.5 py-1.5 text-xs border border-[#DADCE0] dark:border-[#5F6368] rounded-md bg-white dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] font-mono focus:outline-none focus:border-[#1A73E8]"
+                      placeholder="12"
+                    />
+                    <span className="text-xs text-[#5F6368] dark:text-[#9AA0A6]">hours</span>
+
+                    {/* Preset quick buttons */}
+                    <div className="flex items-center gap-1 ml-auto flex-wrap">
+                      {[1, 2, 4, 8, 12, 24].map((hrs) => (
+                        <button
+                          key={hrs}
+                          type="button"
+                          onClick={() => setTaskForm({ ...taskForm, reminderIntervalHours: hrs })}
+                          className={`px-2 py-1 rounded text-[11px] font-medium transition-all cursor-pointer ${
+                            (taskForm.reminderIntervalHours || 12) === hrs
+                              ? "bg-[#B06000] text-white font-bold shadow-xs"
+                              : "bg-white dark:bg-[#282A2C] text-[#5F6368] dark:text-[#9AA0A6] border border-[#DADCE0] dark:border-[#3C4043] hover:text-[#202124]"
+                          }`}
+                        >
+                          {hrs}h
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <p className="text-[11px] text-[#B06000] dark:text-[#FEEFC3] leading-relaxed">
+                    Sends a phone notification and updates the app icon badge every <strong>{taskForm.reminderIntervalHours || 12} hours</strong> to <strong>{taskForm.remindTarget === "all" ? "the entire team" : "the selected member"}</strong> until completed.
+                  </p>
                 </div>
               )}
 
