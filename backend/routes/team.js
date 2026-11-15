@@ -175,22 +175,55 @@ router.get('/tasks', async (req, res) => {
 
 router.post('/tasks', async (req, res) => {
   try {
-    const saved = await database.team.saveTask(req.body);
+    const isReminder = Boolean(
+      req.body.isReminder ||
+      req.body.type === 'reminder' ||
+      req.body.assignedToId === 'reminder'
+    );
 
-    // Trigger Mobile Web Push Notification for assigned member or whole team
+    const taskPayload = {
+      ...req.body,
+      isReminder,
+      lastRemindedAt: isReminder ? (req.body.lastRemindedAt || new Date().toISOString()) : null,
+      remindTarget: isReminder ? (req.body.remindTarget || req.body.assignedToId || 'all') : null,
+      remindTargetName: isReminder ? (req.body.remindTargetName || 'Whole Team') : null,
+    };
+
+    const saved = await database.team.saveTask(taskPayload);
+
+    // Trigger Mobile Web Push Notification
     try {
-      const assignedToId = saved.assignedToId || 'reminder';
       const priorityLabel = (saved.priority || 'normal').toUpperCase();
       const clientPrefix = saved.clientName ? `[${saved.clientName}] ` : '';
+      const creatorPrefix = saved.createdByName ? `${saved.createdByName}: ` : '';
 
-      sendTeamPushNotification({
-        targetUserId: assignedToId,
-        title: '📋 New Task Assigned',
-        body: `${clientPrefix}${saved.title} • Priority: ${priorityLabel}`,
-        url: '/team/tasks',
-        tag: `task_${saved.id}`,
-        data: { taskId: saved.id, clientId: saved.clientId },
-      }).catch((e) => console.warn('Push error on task create:', e.message));
+      if (saved.isReminder) {
+        // ⏰ REMINDER TASK: Send push to the chosen member (or 'all' for whole team)
+        const target = saved.remindTarget || 'all';
+        sendTeamPushNotification({
+          targetUserId: target,
+          title: '⏰ New Reminder',
+          body: `${creatorPrefix}${clientPrefix}${saved.title} (Every 12h until completed)`,
+          url: '/team/tasks',
+          tag: `task_reminder_${saved.id}`,
+          data: { taskId: saved.id, clientId: saved.clientId, isReminder: true },
+        }).catch((e) => console.warn('Push error on reminder create:', e.message));
+      } else {
+        // 📋 STANDARD TASK: Notify ONLY the one member the task is assigned to
+        const assignedToId = saved.assignedToId;
+        const isSelfAssigned = Boolean(saved.createdById && saved.createdById === assignedToId);
+
+        if (assignedToId && assignedToId !== 'reminder' && !isSelfAssigned) {
+          sendTeamPushNotification({
+            targetUserId: assignedToId,
+            title: '📋 New Task Assigned',
+            body: `${creatorPrefix}${clientPrefix}${saved.title} • Priority: ${priorityLabel}`,
+            url: '/team/tasks',
+            tag: `task_${saved.id}`,
+            data: { taskId: saved.id, clientId: saved.clientId },
+          }).catch((e) => console.warn('Push error on task create:', e.message));
+        }
+      }
     } catch {}
 
     res.status(201).json(saved);
@@ -201,22 +234,52 @@ router.post('/tasks', async (req, res) => {
 
 router.put('/tasks/:id', async (req, res) => {
   try {
-    const saved = await database.team.saveTask({ ...req.body, id: req.params.id });
+    const isReminder = Boolean(
+      req.body.isReminder !== undefined
+        ? req.body.isReminder
+        : req.body.type === 'reminder' || req.body.assignedToId === 'reminder'
+    );
 
-    // Trigger Mobile Web Push Notification on task update or assignment change
+    const taskPayload = {
+      ...req.body,
+      id: req.params.id,
+      isReminder,
+    };
+
+    const saved = await database.team.saveTask(taskPayload);
+
+    // Trigger Mobile Web Push Notification on reassignment or urgent update
     try {
-      if (req.body.assignedToId || req.body.priority === 'urgent') {
+      if (saved.status !== 'done') {
         const priorityLabel = (saved.priority || 'normal').toUpperCase();
         const clientPrefix = saved.clientName ? `[${saved.clientName}] ` : '';
 
-        sendTeamPushNotification({
-          targetUserId: saved.assignedToId || 'reminder',
-          title: '📌 Task Updated / Assigned',
-          body: `${clientPrefix}${saved.title} • Priority: ${priorityLabel}`,
-          url: '/team/tasks',
-          tag: `task_${saved.id}`,
-          data: { taskId: saved.id },
-        }).catch((e) => console.warn('Push error on task update:', e.message));
+        if (saved.isReminder && req.body.remindTarget) {
+          // If reminder target was updated
+          sendTeamPushNotification({
+            targetUserId: saved.remindTarget || 'all',
+            title: '⏰ Reminder Updated',
+            body: `${clientPrefix}${saved.title} (Every 12h until completed)`,
+            url: '/team/tasks',
+            tag: `task_reminder_${saved.id}`,
+            data: { taskId: saved.id, isReminder: true },
+          }).catch(() => {});
+        } else if (!saved.isReminder && (req.body.assignedToId || req.body.priority === 'urgent')) {
+          // If assigned to a new member, notify that member
+          const assignedToId = saved.assignedToId;
+          const isSelfAssigned = Boolean(saved.createdById && saved.createdById === assignedToId);
+
+          if (assignedToId && assignedToId !== 'reminder' && !isSelfAssigned) {
+            sendTeamPushNotification({
+              targetUserId: assignedToId,
+              title: '📌 Task Assigned to You',
+              body: `${clientPrefix}${saved.title} • Priority: ${priorityLabel}`,
+              url: '/team/tasks',
+              tag: `task_${saved.id}`,
+              data: { taskId: saved.id },
+            }).catch(() => {});
+          }
+        }
       }
     } catch {}
 

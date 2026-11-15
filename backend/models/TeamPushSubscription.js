@@ -34,3 +34,4 @@ const TeamPushSubscription =
   mongoose.model('TeamPushSubscription', teamPushSubscriptionSchema);
 
 export default TeamPushSubscription;
+

@@ -23,6 +23,7 @@ import rssRoutes from './routes/rss.js';
 import testUploadRoutes from './routes/test-upload.js';
 import invoiceRoutes from './routes/invoices.js';
 import teamRoutes from './routes/team.js';
+import { startReminderScheduler } from './services/reminderScheduler.js';
 
 dotenv.config();
 
@@ -55,6 +56,9 @@ if (missingEnvVars.length > 0) {
 // Connect to MongoDB
 const mongoConnected = await connectDB();
 await setMongoDBStatus(mongoConnected);
+
+// Start 12-Hour Team Task Reminder background scheduler
+startReminderScheduler();
 
 
 // Generate and upload articles.json & testimonials.json on startup

@@ -80,7 +80,9 @@ function TeamLayoutContent() {
     const myTasksCount = tasks.filter(
       (t) =>
         t.status !== "done" &&
-        (t.assignedToId === currentUser?.id || t.assignedToId === "reminder")
+        (t.assignedToId === currentUser?.id ||
+          ((t.isReminder || t.assignedToId === "reminder") &&
+            (t.remindTarget === currentUser?.id || t.remindTarget === "all" || !t.remindTarget)))
     ).length;
     syncAppBadge(myTasksCount);
   }, [tasks, currentUser]);
@@ -100,10 +102,12 @@ function TeamLayoutContent() {
 
   // New Task Form State
   const [taskForm, setTaskForm] = useState({
+    taskKind: "task", // 'task' | 'reminder'
     title: "",
     description: "",
     clientId: "",
-    assignedToId: "reminder",
+    assignedToId: "",
+    remindTarget: "all",
     priority: "normal",
   });
 
@@ -121,9 +125,22 @@ function TeamLayoutContent() {
     [clients]
   );
 
-  const assigneeOptions = useMemo(
+  const memberAssigneeOptions = useMemo(
     () => [
-      { value: "reminder", label: "Reminder (Team-Wide)", icon: Bell },
+      ...(teamMembers || [])
+        .filter(Boolean)
+        .map((m) => ({
+          value: m.id,
+          label: `${m.name || "Member"}${m.id === currentUser?.id ? " (You)" : ""}`,
+          icon: User,
+        })),
+    ],
+    [teamMembers, currentUser]
+  );
+
+  const reminderTargetOptions = useMemo(
+    () => [
+      { value: "all", label: "Whole Team (Everyone)", icon: Users },
       ...(teamMembers || [])
         .filter(Boolean)
         .map((m) => ({
@@ -216,24 +233,44 @@ function TeamLayoutContent() {
       ? clients.find((c) => c.id === taskForm.clientId)
       : null;
 
+    const isReminder = taskForm.taskKind === "reminder";
+    const selectedTargetMember =
+      isReminder && taskForm.remindTarget !== "all"
+        ? teamMembers.find((m) => m.id === taskForm.remindTarget)
+        : null;
+
     store.addTask({
       title: taskForm.title.trim(),
       description: taskForm.description.trim(),
       clientId: linkedClient ? linkedClient.id : null,
       clientName: linkedClient ? linkedClient.fullName : null,
-      assignedToId: taskForm.assignedToId || currentUser.id,
+      isReminder,
+      assignedToId: isReminder
+        ? "reminder"
+        : taskForm.assignedToId || currentUser.id,
+      remindTarget: isReminder ? taskForm.remindTarget || "all" : null,
+      remindTargetName: isReminder
+        ? taskForm.remindTarget === "all"
+          ? "Whole Team"
+          : selectedTargetMember?.name || "Member"
+        : null,
       priority: taskForm.priority,
       status: "todo",
       checklist: [],
+      createdById: currentUser?.id || null,
+      createdByName: currentUser?.name || null,
+      lastRemindedAt: isReminder ? new Date().toISOString() : null,
     });
 
     setQuickAddOpen(false);
     setTaskForm({
+      taskKind: "task",
       title: "",
       description: "",
       clientId: "",
       assignedToId: currentUser.id,
-      priority: "high",
+      remindTarget: "all",
+      priority: "normal",
     });
     navigate("/team/tasks");
   };
@@ -430,6 +467,34 @@ function TeamLayoutContent() {
 
           {newType === "task" ? (
             <form onSubmit={handleCreateTask} className="space-y-3">
+              {/* Task Type Switcher: Standard Task vs 12h Reminder */}
+              <div className="grid grid-cols-2 p-1 rounded-lg bg-[#F1F3F4] dark:bg-[#303134] border border-[#DADCE0] dark:border-[#3C4043] gap-1">
+                <button
+                  type="button"
+                  onClick={() => setTaskForm({ ...taskForm, taskKind: "task" })}
+                  className={`py-1.5 px-3 rounded-md text-xs font-semibold flex items-center justify-center gap-1.5 transition-all ${
+                    taskForm.taskKind === "task"
+                      ? "bg-white dark:bg-[#202124] text-[#1A73E8] dark:text-[#8AB4F8] shadow-sm"
+                      : "text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED]"
+                  }`}
+                >
+                  <CheckSquare className="w-3.5 h-3.5" />
+                  <span>Standard Task</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTaskForm({ ...taskForm, taskKind: "reminder" })}
+                  className={`py-1.5 px-3 rounded-md text-xs font-semibold flex items-center justify-center gap-1.5 transition-all ${
+                    taskForm.taskKind === "reminder"
+                      ? "bg-white dark:bg-[#202124] text-[#B06000] dark:text-[#FEEFC3] shadow-sm"
+                      : "text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#B06000]"
+                  }`}
+                >
+                  <Bell className="w-3.5 h-3.5 text-[#E37400]" />
+                  <span>12h Reminder</span>
+                </button>
+              </div>
+
               <AdminInput
                 label="Task Title"
                 required
@@ -447,13 +512,23 @@ function TeamLayoutContent() {
               />
 
               <div className="grid grid-cols-2 gap-3">
-                <AdminDropdown
-                  label="Assign To"
-                  value={taskForm.assignedToId || "reminder"}
-                  onChange={(val) => setTaskForm({ ...taskForm, assignedToId: val })}
-                  options={assigneeOptions}
-                  className="w-full"
-                />
+                {taskForm.taskKind === "task" ? (
+                  <AdminDropdown
+                    label="Assign To"
+                    value={taskForm.assignedToId}
+                    onChange={(val) => setTaskForm({ ...taskForm, assignedToId: val })}
+                    options={memberAssigneeOptions}
+                    className="w-full"
+                  />
+                ) : (
+                  <AdminDropdown
+                    label="Who to Remind"
+                    value={taskForm.remindTarget}
+                    onChange={(val) => setTaskForm({ ...taskForm, remindTarget: val })}
+                    options={reminderTargetOptions}
+                    className="w-full"
+                  />
+                )}
 
                 <AdminDropdown
                   label="Priority"
@@ -463,6 +538,15 @@ function TeamLayoutContent() {
                   className="w-full"
                 />
               </div>
+
+              {taskForm.taskKind === "reminder" && (
+                <div className="p-2.5 rounded-lg bg-[#FEF7E0] dark:bg-[#3C2E00] border border-[#FEEFC3]/30 text-[11px] text-[#B06000] dark:text-[#FEEFC3] flex items-center gap-2">
+                  <Bell className="w-4 h-4 shrink-0 text-[#E37400]" />
+                  <span>
+                    <strong>12-Hour Recurring Alert:</strong> Sends mobile notifications every 12 hours to {taskForm.remindTarget === 'all' ? 'all team members' : 'the selected member'} until marked completed.
+                  </span>
+                </div>
+              )}
 
               <AdminTextarea
                 label="Description / Instructions"

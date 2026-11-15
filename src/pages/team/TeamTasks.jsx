@@ -14,6 +14,7 @@ import {
   Layers,
   Bell,
   User,
+  Users,
   Search,
   ChevronDown,
   X,
@@ -60,10 +61,12 @@ export default function TeamTasks() {
 
   // New task form state
   const [taskForm, setTaskForm] = useState({
+    taskKind: "task", // 'task' | 'reminder'
     title: "",
     description: "",
     clientId: "",
-    assignedToId: "reminder", // Default or select member
+    assignedToId: "", // Chosen member for task
+    remindTarget: "all", // 'all' or chosen memberId for reminder
     priority: "normal",
   });
 
@@ -84,8 +87,10 @@ export default function TeamTasks() {
       if (!matchesSearch) return false;
 
       const isClientLinked = Boolean(t.clientId || t.fileId);
-      const isReminder = t.assignedToId === "reminder";
-      const isMine = t.assignedToId === currentUser?.id;
+      const isReminder = Boolean(t.isReminder || t.assignedToId === "reminder");
+      const isMine =
+        t.assignedToId === currentUser?.id ||
+        (isReminder && (t.remindTarget === currentUser?.id || t.remindTarget === "all"));
 
       if (filter === "my") return isMine && t.status !== "done";
       if (filter === "reminder") return isReminder && t.status !== "done";
@@ -98,29 +103,36 @@ export default function TeamTasks() {
     });
   }, [tasks, filter, searchQuery, currentUser]);
 
-  const getAssigneeInfo = (assignedId) => {
-    if (assignedId === "reminder") {
+  const getAssigneeInfo = (task) => {
+    const isReminder = Boolean(task?.isReminder || task?.assignedToId === "reminder");
+    if (isReminder) {
+      const target = task?.remindTarget || (task?.assignedToId !== "reminder" ? task?.assignedToId : "all");
+      const member = target && target !== "all" ? teamMembers.find((m) => m.id === target) : null;
       return {
         id: "reminder",
-        name: "Reminder (Team-Wide)",
-        avatar: "R",
+        name: member ? `Reminder: ${member.name}` : "Team Reminder (All)",
+        avatar: "⏰",
         color: "bg-[#FEF7E0] dark:bg-[#3C2E00] text-[#B06000] dark:text-[#FEEFC3]",
         isReminder: true,
+        targetName: member ? member.name : "Whole Team",
       };
     }
+    const assignedId = typeof task === "string" ? task : task?.assignedToId;
     const member = teamMembers.find((m) => m.id === assignedId);
     if (member) {
       return {
         ...member,
         isReminder: false,
+        targetName: member.name,
       };
     }
     return {
       id: "unknown",
-      name: "Team",
+      name: "Unassigned",
       avatar: "CW",
       color: "bg-blue-600 text-white",
       isReminder: false,
+      targetName: "Unassigned",
     };
   };
 
@@ -170,10 +182,12 @@ export default function TeamTasks() {
     setTaskModalMode("add");
     setEditingTaskId(null);
     setTaskForm({
+      taskKind: "task",
       title: "",
       description: "",
       clientId: "",
-      assignedToId: "reminder",
+      assignedToId: currentUser?.id || (teamMembers[0]?.id || ""),
+      remindTarget: "all",
       priority: "normal",
     });
     setIsAddOpen(true);
@@ -182,11 +196,14 @@ export default function TeamTasks() {
   const handleOpenEditTask = (task) => {
     setTaskModalMode("edit");
     setEditingTaskId(task.id);
+    const isReminder = Boolean(task.isReminder || task.assignedToId === "reminder");
     setTaskForm({
+      taskKind: isReminder ? "reminder" : "task",
       title: task.title || "",
       description: task.description || "",
       clientId: task.clientId || "",
-      assignedToId: task.assignedToId || "reminder",
+      assignedToId: !isReminder ? (task.assignedToId || currentUser?.id || "") : "",
+      remindTarget: isReminder ? (task.remindTarget || "all") : "all",
       priority: task.priority || "normal",
     });
     setIsAddOpen(true);
@@ -212,33 +229,50 @@ export default function TeamTasks() {
       ? clients.find((c) => c.id === taskForm.clientId)
       : null;
 
+    const isReminder = taskForm.taskKind === "reminder";
+    const selectedTargetMember =
+      isReminder && taskForm.remindTarget !== "all"
+        ? teamMembers.find((m) => m.id === taskForm.remindTarget)
+        : null;
+
+    const taskPayload = {
+      title: taskForm.title.trim(),
+      description: taskForm.description.trim(),
+      clientId: linkedClient ? linkedClient.id : null,
+      clientName: linkedClient ? linkedClient.fullName : null,
+      isReminder,
+      assignedToId: isReminder
+        ? "reminder"
+        : taskForm.assignedToId || currentUser?.id || "",
+      remindTarget: isReminder ? taskForm.remindTarget || "all" : null,
+      remindTargetName: isReminder
+        ? taskForm.remindTarget === "all"
+          ? "Whole Team"
+          : selectedTargetMember?.name || "Member"
+        : null,
+      priority: taskForm.priority,
+      createdById: currentUser?.id || null,
+      createdByName: currentUser?.name || null,
+    };
+
     if (taskModalMode === "edit" && editingTaskId) {
-      store.updateTask(editingTaskId, {
-        title: taskForm.title.trim(),
-        description: taskForm.description.trim(),
-        clientId: linkedClient ? linkedClient.id : null,
-        clientName: linkedClient ? linkedClient.fullName : null,
-        assignedToId: taskForm.assignedToId || "reminder",
-        priority: taskForm.priority,
-      });
+      store.updateTask(editingTaskId, taskPayload);
     } else {
       store.addTask({
-        title: taskForm.title.trim(),
-        description: taskForm.description.trim(),
-        clientId: linkedClient ? linkedClient.id : null,
-        clientName: linkedClient ? linkedClient.fullName : null,
-        assignedToId: taskForm.assignedToId || "reminder",
-        priority: taskForm.priority,
+        ...taskPayload,
         status: "todo",
         checklist: [],
+        lastRemindedAt: isReminder ? new Date().toISOString() : null,
       });
     }
 
     setTaskForm({
+      taskKind: "task",
       title: "",
       description: "",
       clientId: "",
-      assignedToId: "reminder",
+      assignedToId: currentUser?.id || "",
+      remindTarget: "all",
       priority: "normal",
     });
     setIsAddOpen(false);
@@ -247,13 +281,21 @@ export default function TeamTasks() {
 
   const pendingCount = tasks.filter((t) => t.status !== "done").length;
   const myTasksCount = tasks.filter(
-    (t) => t.assignedToId === currentUser?.id && t.status !== "done"
+    (t) =>
+      t.status !== "done" &&
+      (t.assignedToId === currentUser?.id ||
+        ((t.isReminder || t.assignedToId === "reminder") &&
+          (t.remindTarget === currentUser?.id || t.remindTarget === "all" || !t.remindTarget)))
   ).length;
   const remindersCount = tasks.filter(
-    (t) => t.assignedToId === "reminder" && t.status !== "done"
+    (t) => (t.isReminder || t.assignedToId === "reminder") && t.status !== "done"
   ).length;
   const standaloneCount = tasks.filter(
-    (t) => !Boolean(t.clientId || t.fileId) && t.assignedToId !== "reminder" && t.status !== "done"
+    (t) =>
+      !Boolean(t.clientId || t.fileId) &&
+      !t.isReminder &&
+      t.assignedToId !== "reminder" &&
+      t.status !== "done"
   ).length;
   const filesCount = tasks.filter(
     (t) => Boolean(t.clientId || t.fileId) && t.status !== "done"
@@ -292,9 +334,22 @@ export default function TeamTasks() {
     [clients]
   );
 
-  const assigneeOptions = useMemo(
+  const memberAssigneeOptions = useMemo(
     () => [
-      { value: "reminder", label: "Reminder (Team-Wide)", icon: Bell },
+      ...(teamMembers || [])
+        .filter(Boolean)
+        .map((m) => ({
+          value: m.id,
+          label: `${m.name || "Member"}${m.id === currentUser?.id ? " (You)" : ""}`,
+          icon: User,
+        })),
+    ],
+    [teamMembers, currentUser]
+  );
+
+  const reminderTargetOptions = useMemo(
+    () => [
+      { value: "all", label: "Whole Team (Everyone)", icon: Users },
       ...(teamMembers || [])
         .filter(Boolean)
         .map((m) => ({
@@ -476,10 +531,10 @@ export default function TeamTasks() {
                         <FolderOpen className="w-3.5 h-3.5" />
                         <span>Case: {task.clientName || "Client File"}</span>
                       </span>
-                    ) : task.assignedToId === "reminder" ? (
+                    ) : task.isReminder || task.assignedToId === "reminder" ? (
                       <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#FEF7E0] dark:bg-[#3C2E00] text-[#B06000] dark:text-[#FEEFC3] text-[11px] font-medium">
                         <Bell className="w-3.5 h-3.5" />
-                        <span>General Team Reminder</span>
+                        <span>⏰ 12h Reminder • {assignee.targetName}</span>
                       </span>
                     ) : (
                       <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#F1F3F4] dark:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6] text-[11px] font-medium">
@@ -570,7 +625,7 @@ export default function TeamTasks() {
                   {assignee.isReminder ? (
                     <div className="flex items-center gap-1.5 text-xs text-[#B06000] dark:text-[#FEEFC3] font-medium">
                       <Bell className="w-3.5 h-3.5 text-[#B06000]" />
-                      <span>Reminder (Team-Wide)</span>
+                      <span>12h Reminder • Reminding: {assignee.targetName}</span>
                     </div>
                   ) : (
                     <div className="flex items-center gap-2 text-xs">
@@ -610,6 +665,39 @@ export default function TeamTasks() {
         }
       >
         <form onSubmit={handleSaveTask} className="space-y-3">
+          {/* Segmented Type Switcher: Standard Task vs 12-Hour Reminder */}
+          <div>
+            <label className="block text-xs font-medium text-[#5F6368] dark:text-[#9AA0A6] mb-1.5">
+              Task Type
+            </label>
+            <div className="grid grid-cols-2 p-1 rounded-lg bg-[#F1F3F4] dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] gap-1">
+              <button
+                type="button"
+                onClick={() => setTaskForm({ ...taskForm, taskKind: "task" })}
+                className={`py-1.5 px-3 rounded-md text-xs font-semibold flex items-center justify-center gap-1.5 transition-all ${
+                  taskForm.taskKind === "task"
+                    ? "bg-white dark:bg-[#303134] text-[#1A73E8] dark:text-[#8AB4F8] shadow-sm"
+                    : "text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED]"
+                }`}
+              >
+                <CheckSquare className="w-3.5 h-3.5" />
+                <span>Standard Task</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setTaskForm({ ...taskForm, taskKind: "reminder" })}
+                className={`py-1.5 px-3 rounded-md text-xs font-semibold flex items-center justify-center gap-1.5 transition-all ${
+                  taskForm.taskKind === "reminder"
+                    ? "bg-white dark:bg-[#303134] text-[#B06000] dark:text-[#FEEFC3] shadow-sm"
+                    : "text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#B06000]"
+                }`}
+              >
+                <Bell className="w-3.5 h-3.5 text-[#E37400]" />
+                <span>12h Reminder</span>
+              </button>
+            </div>
+          </div>
+
           <AdminInput
             label="Task Title"
             required
@@ -627,14 +715,23 @@ export default function TeamTasks() {
           />
 
           <div className="grid grid-cols-2 gap-3">
-            {/* Assign To with Reminder option */}
-            <AdminDropdown
-              label="Assign To"
-              value={taskForm.assignedToId}
-              onChange={(val) => setTaskForm({ ...taskForm, assignedToId: val })}
-              options={assigneeOptions}
-              className="w-full"
-            />
+            {taskForm.taskKind === "task" ? (
+              <AdminDropdown
+                label="Assign To"
+                value={taskForm.assignedToId}
+                onChange={(val) => setTaskForm({ ...taskForm, assignedToId: val })}
+                options={memberAssigneeOptions}
+                className="w-full"
+              />
+            ) : (
+              <AdminDropdown
+                label="Who to Remind"
+                value={taskForm.remindTarget}
+                onChange={(val) => setTaskForm({ ...taskForm, remindTarget: val })}
+                options={reminderTargetOptions}
+                className="w-full"
+              />
+            )}
 
             <AdminDropdown
               label="Priority"
@@ -644,6 +741,15 @@ export default function TeamTasks() {
               className="w-full"
             />
           </div>
+
+          {taskForm.taskKind === "reminder" && (
+            <div className="p-2.5 rounded-lg bg-[#FEF7E0] dark:bg-[#3C2E00] border border-[#FEEFC3]/30 text-[11px] text-[#B06000] dark:text-[#FEEFC3] flex items-center gap-2">
+              <Bell className="w-4 h-4 shrink-0 text-[#E37400]" />
+              <span>
+                <strong>12-Hour Recurring Alert:</strong> Sends mobile notifications every 12 hours to {taskForm.remindTarget === 'all' ? 'all team members' : 'the selected member'} until marked completed.
+              </span>
+            </div>
+          )}
 
           <AdminTextarea
             label="Description / Instructions"

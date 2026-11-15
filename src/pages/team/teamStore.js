@@ -627,15 +627,22 @@ export const teamStore = {
 
   addTask: (taskData) => {
     const tasks = teamStore.getTasks();
+    const isReminder = Boolean(taskData.isReminder || taskData.assignedToId === "reminder");
     const newTask = {
       ...taskData,
-      id: `tsk_${Date.now()}`,
+      id: taskData.id || `tsk_${Date.now()}`,
       clientId: taskData.clientId || null,
       clientName: taskData.clientName || null,
-      assignedToId: taskData.assignedToId || "reminder",
+      assignedToId: taskData.assignedToId || (isReminder ? "reminder" : ""),
+      isReminder,
+      remindTarget: isReminder ? (taskData.remindTarget || taskData.assignedToId || "all") : null,
+      remindTargetName: isReminder ? (taskData.remindTargetName || "Whole Team") : null,
+      lastRemindedAt: isReminder ? (taskData.lastRemindedAt || new Date().toISOString()) : null,
+      createdById: taskData.createdById || null,
+      createdByName: taskData.createdByName || null,
       status: taskData.status || "todo",
       checklist: taskData.checklist || [],
-      createdAt: new Date().toISOString().split("T")[0],
+      createdAt: taskData.createdAt || new Date().toISOString().split("T")[0],
     };
     const updated = [newTask, ...tasks];
     teamStore.saveTasks(updated);

@@ -51,6 +51,30 @@ const teamTaskSchema = new mongoose.Schema(
       type: [checklistItemSchema],
       default: [],
     },
+    isReminder: {
+      type: Boolean,
+      default: false,
+    },
+    remindTarget: {
+      type: String,
+      default: 'all',
+    },
+    remindTargetName: {
+      type: String,
+      default: 'Whole Team',
+    },
+    lastRemindedAt: {
+      type: String,
+      default: null,
+    },
+    createdById: {
+      type: String,
+      default: null,
+    },
+    createdByName: {
+      type: String,
+      default: null,
+    },
     createdAt: {
       type: String,
       default: () => new Date().toISOString().split('T')[0],
