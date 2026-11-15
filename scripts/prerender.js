@@ -987,6 +987,7 @@ export function prerender() {
   writeHtml('team/tasks', teamHtml);
   writeHtml('team/reminders', teamHtml);
   writeHtml('team/files', teamHtml);
+  writeHtml('team/settings', teamHtml);
   writeHtml('team/login', teamHtml);
 
   console.log(`[Prerender Success] Successfully generated ${renderedCount} fully static, SEO-complete HTML pages!`);
