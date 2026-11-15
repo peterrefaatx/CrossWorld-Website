@@ -1,10 +1,12 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, useCallback } from "react";
+import { createPortal } from "react-dom";
 import { ChevronDown, Check } from "lucide-react";
 import { useAdminTheme } from "@/lib/AdminThemeContext";
 
 /**
- * High-end Custom Dropdown for Admin Panel
- * Matches the Email Lists & Campaigns modal aesthetic (Nordic Slate, Linear Zinc, Warm Ceramic)
+ * High-end Custom Dropdown / Select for Admin Panel
+ * Uses React Portal to document.body with fixed positioning so options are
+ * NEVER clipped by any parent containers (modals, cards, tables, overflow-hidden/auto).
  */
 export function AdminDropdown({
   value,
@@ -21,33 +23,111 @@ export function AdminDropdown({
   id,
 }) {
   const [isOpen, setIsOpen] = useState(false);
-  const containerRef = useRef(null);
-  const { adminTheme } = useAdminTheme();
+  const triggerRef = useRef(null);
+  const popoverRef = useRef(null);
+  const [coords, setCoords] = useState({
+    top: 0,
+    bottom: undefined,
+    left: 0,
+    width: 200,
+    minWidth: 180,
+    maxWidth: 360,
+    openUp: false,
+  });
+
+  const { adminTheme, isDark } = useAdminTheme();
+
+  // Calculate dynamic viewport coordinates for Portal rendering
+  const updatePosition = useCallback(() => {
+    if (!triggerRef.current) return;
+    const rect = triggerRef.current.getBoundingClientRect();
+    const viewportHeight = window.innerHeight;
+    const viewportWidth = window.innerWidth;
+
+    // Check vertical space (estimated max popover height is ~240px)
+    const spaceBelow = viewportHeight - rect.bottom;
+    const spaceAbove = rect.top;
+    const openUp = spaceBelow < 220 && spaceAbove > spaceBelow;
+
+    // Width matching trigger button with safe min/max bounds
+    const minWidth = Math.max(rect.width, 180);
+    const maxWidth = Math.min(viewportWidth - 16, Math.max(rect.width, 360));
+
+    // Horizontal alignment
+    let left = rect.left;
+    if (align === "right") {
+      left = rect.right - minWidth;
+    }
+
+    // Keep popover inside the viewport horizontally
+    if (left + minWidth > viewportWidth - 8) {
+      left = viewportWidth - minWidth - 8;
+    }
+    if (left < 8) {
+      left = 8;
+    }
+
+    setCoords({
+      top: openUp ? undefined : Math.round(rect.bottom + 4),
+      bottom: openUp ? Math.round(viewportHeight - rect.top + 4) : undefined,
+      left: Math.round(left),
+      width: Math.round(rect.width),
+      minWidth: Math.round(minWidth),
+      maxWidth: Math.round(maxWidth),
+      openUp,
+    });
+  }, [align]);
+
+  // Recalculate on open, window resize, and scroll (capturing scroll inside modals/cards)
+  useEffect(() => {
+    if (!isOpen) return;
+
+    updatePosition();
+
+    const handleScrollOrResize = () => {
+      updatePosition();
+    };
+
+    window.addEventListener("resize", handleScrollOrResize);
+    window.addEventListener("scroll", handleScrollOrResize, true);
+
+    return () => {
+      window.removeEventListener("resize", handleScrollOrResize);
+      window.removeEventListener("scroll", handleScrollOrResize, true);
+    };
+  }, [isOpen, updatePosition]);
 
   // Close on click outside
   useEffect(() => {
+    if (!isOpen) return;
+
     function handleClickOutside(event) {
-      if (containerRef.current && !containerRef.current.contains(event.target)) {
+      if (
+        triggerRef.current &&
+        !triggerRef.current.contains(event.target) &&
+        popoverRef.current &&
+        !popoverRef.current.contains(event.target)
+      ) {
         setIsOpen(false);
       }
     }
-    if (isOpen) {
-      document.addEventListener("mousedown", handleClickOutside);
-      return () => document.removeEventListener("mousedown", handleClickOutside);
-    }
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [isOpen]);
 
   // Close on Escape key
   useEffect(() => {
+    if (!isOpen) return;
+
     function handleKeyDown(e) {
       if (e.key === "Escape") {
         setIsOpen(false);
       }
     }
-    if (isOpen) {
-      window.addEventListener("keydown", handleKeyDown);
-      return () => window.removeEventListener("keydown", handleKeyDown);
-    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen]);
 
   // Find currently selected option
@@ -106,21 +186,21 @@ export function AdminDropdown({
     md: "text-xs py-2 px-3.5 gap-2.5",
   };
 
-  // Status text color for variant="pill" (no container box, just the word and arrow)
+  // Status text color for variant="pill"
   const getStatusTextColor = (val) => {
     const v = String(val || "").toLowerCase();
-    const isDark = adminTheme === "dark";
-    if (v === "new") return isDark ? "text-rose-400 hover:text-rose-300" : "text-rose-600 hover:text-rose-700";
-    if (v === "pending") return isDark ? "text-amber-400 hover:text-amber-300" : "text-amber-600 hover:text-amber-700";
-    if (v === "read") return isDark ? "text-zinc-400 hover:text-zinc-300" : "text-zinc-500 hover:text-zinc-700";
-    if (v === "replied") return isDark ? "text-zinc-200 hover:text-zinc-100" : "text-zinc-800 hover:text-zinc-900";
+    const isDarkTheme = adminTheme === "dark";
+    if (v === "new") return isDarkTheme ? "text-rose-400 hover:text-rose-300" : "text-rose-600 hover:text-rose-700";
+    if (v === "pending") return isDarkTheme ? "text-amber-400 hover:text-amber-300" : "text-amber-600 hover:text-amber-700";
+    if (v === "read") return isDarkTheme ? "text-zinc-400 hover:text-zinc-300" : "text-zinc-500 hover:text-zinc-700";
+    if (v === "replied") return isDarkTheme ? "text-zinc-200 hover:text-zinc-100" : "text-zinc-800 hover:text-zinc-900";
     if (v === "done" || v === "paid" || v.includes("paid") || v.includes("one-time")) {
-      return isDark ? "text-emerald-400 hover:text-emerald-300" : "text-emerald-600 hover:text-emerald-700";
+      return isDarkTheme ? "text-emerald-400 hover:text-emerald-300" : "text-emerald-600 hover:text-emerald-700";
     }
-    return isDark ? "text-zinc-200 hover:text-zinc-100" : "text-zinc-800 hover:text-zinc-900";
+    return isDarkTheme ? "text-zinc-200 hover:text-zinc-100" : "text-zinc-800 hover:text-zinc-900";
   };
 
-  // Render icon safely whether passed as a Lucide component (function or forwardRef object) or JSX element
+  // Render icon safely whether passed as a Lucide component or JSX element
   const renderOptionIcon = (icon, iconClass) => {
     if (!icon) return null;
     if (React.isValidElement(icon)) {
@@ -132,8 +212,8 @@ export function AdminDropdown({
 
   return (
     <div
-      ref={containerRef}
-      className={`relative inline-block text-left ${isOpen ? "z-30" : ""} ${className}`}
+      ref={triggerRef}
+      className={`relative inline-block text-left ${className}`}
       id={id}
     >
       {label && (
@@ -201,13 +281,25 @@ export function AdminDropdown({
         </button>
       )}
 
-      {/* Floating Animated Popover Menu */}
-      {isOpen && (
+      {/* Floating Animated Popover Menu Rendered Via Portal (Immune to all container clipping) */}
+      {isOpen && typeof document !== "undefined" && createPortal(
         <div
+          ref={popoverRef}
           role="listbox"
-          className={`absolute z-50 mt-1.5 min-w-full sm:min-w-[190px] max-w-[calc(100vw-2rem)] sm:max-w-md rounded-xl border p-1 overflow-hidden animate-in fade-in zoom-in-95 duration-100 ${
-            align === "right" ? "right-0" : "left-0"
-          } ${th.popoverBg} ${th.popoverBorder} ${th.popoverShadow}`}
+          style={{
+            position: "fixed",
+            top: coords.top !== undefined ? `${coords.top}px` : "auto",
+            bottom: coords.bottom !== undefined ? `${coords.bottom}px` : "auto",
+            left: `${coords.left}px`,
+            minWidth: `${coords.minWidth}px`,
+            maxWidth: `${coords.maxWidth}px`,
+            zIndex: 999999,
+          }}
+          className={`rounded-xl border p-1 overflow-hidden shadow-2xl animate-in fade-in zoom-in-95 duration-100 ${
+            th.popoverBg
+          } ${th.popoverBorder} ${th.popoverShadow} admin-scope font-gsc select-none ${
+            isDark ? "dark text-[#E8EAED]" : "text-[#202124]"
+          }`}
         >
           <div className="max-h-60 overflow-y-auto space-y-0.5 text-xs py-0.5 no-scrollbar">
             {options.map((opt) => {
@@ -258,7 +350,8 @@ export function AdminDropdown({
               );
             })}
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

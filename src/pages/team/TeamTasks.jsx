@@ -30,6 +30,7 @@ import {
   AdminInput,
   AdminSelect,
   AdminDropdown,
+  AdminActionMenu,
   AdminTextarea,
   AdminModal,
   AdminConfirmModal,
@@ -44,9 +45,6 @@ export default function TeamTasks() {
   const [filter, setFilter] = useState("all"); // 'all' | 'my' | 'reminder' | 'standalone' | 'files' | 'urgent' | 'done'
   const [newChecklistText, setNewChecklistText] = useState({});
   const [isAddOpen, setIsAddOpen] = useState(false);
-
-  // Task options menu state
-  const [menuOpenTaskId, setMenuOpenTaskId] = useState(null);
 
   // Task modal state (Add vs Edit)
   const [taskModalMode, setTaskModalMode] = useState("add"); // 'add' | 'edit'
@@ -68,21 +66,6 @@ export default function TeamTasks() {
     assignedToId: "reminder", // Default or select member
     priority: "normal",
   });
-
-  // Close task action dropdown on click outside or Escape
-  useEffect(() => {
-    if (!menuOpenTaskId) return;
-    const handleOutside = () => setMenuOpenTaskId(null);
-    const handleKeyDown = (e) => {
-      if (e.key === "Escape") setMenuOpenTaskId(null);
-    };
-    window.addEventListener("click", handleOutside);
-    window.addEventListener("keydown", handleKeyDown);
-    return () => {
-      window.removeEventListener("click", handleOutside);
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [menuOpenTaskId]);
 
   // Filtered tasks (ALL tasks appear across all members by default)
   const filteredTasks = useMemo(() => {
@@ -430,58 +413,22 @@ export default function TeamTasks() {
                       {getPriorityBadge(task.priority)}
 
                       {/* Arrow Icon Dropdown with Edit and Delete */}
-                      <div className="relative">
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setMenuOpenTaskId(menuOpenTaskId === task.id ? null : task.id);
-                          }}
-                          className={`p-1 rounded-md text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED] hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] transition-colors cursor-pointer ${
-                            menuOpenTaskId === task.id ? "bg-[#F1F3F4] dark:bg-[#3C4043] text-[#202124] dark:text-[#E8EAED]" : ""
-                          }`}
-                          title="Task actions"
-                          aria-label="Task actions"
-                        >
-                          <ChevronDown
-                            className={`w-3.5 h-3.5 transition-transform duration-150 ${
-                              menuOpenTaskId === task.id ? "rotate-180" : ""
-                            }`}
-                          />
-                        </button>
-
-                        {menuOpenTaskId === task.id && (
-                          <div
-                            role="menu"
-                            className="absolute right-0 mt-1 z-30 w-32 rounded-xl border border-[#DADCE0] dark:border-[#3C4043] bg-white dark:bg-[#202124] shadow-[0_4px_24px_rgba(60,64,67,0.2)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.6)] p-1 overflow-hidden animate-in fade-in zoom-in-95 duration-100"
-                          >
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setMenuOpenTaskId(null);
-                                handleOpenEditTask(task);
-                              }}
-                              className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#202124] dark:text-[#E8EAED] hover:bg-[#F1F3F4] dark:hover:bg-[#282A2C] transition-colors text-left cursor-pointer"
-                            >
-                              <Pencil className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6]" />
-                              <span>Edit</span>
-                            </button>
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setMenuOpenTaskId(null);
-                                handleOpenDeleteTask(task);
-                              }}
-                              className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#D93025] dark:text-[#F28B82] hover:bg-[#FCE8E6] dark:hover:bg-[#3C1E1E] transition-colors text-left cursor-pointer"
-                            >
-                              <Trash2 className="w-3.5 h-3.5" />
-                              <span>Delete</span>
-                            </button>
-                          </div>
-                        )}
-                      </div>
+                      <AdminActionMenu
+                        title="Task actions"
+                        items={[
+                          {
+                            label: "Edit",
+                            icon: Pencil,
+                            onClick: () => handleOpenEditTask(task),
+                          },
+                          {
+                            label: "Delete",
+                            icon: Trash2,
+                            danger: true,
+                            onClick: () => handleOpenDeleteTask(task),
+                          },
+                        ]}
+                      />
                     </div>
                   }
                 >

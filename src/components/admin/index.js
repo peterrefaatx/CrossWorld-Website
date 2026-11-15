@@ -11,6 +11,7 @@ export * from "./AdminConfirmModal";
 export * from "./AdminSkeleton";
 export * from "./AdminEmptyState";
 export * from "./AdminDropdown";
+export * from "./AdminActionMenu";
 export * from "./AdminShortcutsModal";
 export * from "./AdminMobileNav";
 export * from "./AdminLeadsChart";
