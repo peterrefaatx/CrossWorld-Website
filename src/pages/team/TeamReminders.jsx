@@ -50,6 +50,10 @@ export default function TeamReminders() {
   const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
   const [reminderToDelete, setReminderToDelete] = useState(null);
 
+  // Completion confirmation state
+  const [completeConfirmOpen, setCompleteConfirmOpen] = useState(false);
+  const [reminderToComplete, setReminderToComplete] = useState(null);
+
   // Form state
   const [form, setForm] = useState({
     title: "",
@@ -203,6 +207,24 @@ export default function TeamReminders() {
     store.deleteTask(reminderToDelete.id);
     setDeleteConfirmOpen(false);
     setReminderToDelete(null);
+  };
+
+  const handleToggleReminderStatus = (reminder) => {
+    if (reminder.status === "done") {
+      // Reopening an already completed reminder can be toggled directly
+      store.toggleTaskStatus(reminder.id, currentUser);
+    } else {
+      // Completing reminder -> ask for confirmation!
+      setReminderToComplete(reminder);
+      setCompleteConfirmOpen(true);
+    }
+  };
+
+  const handleConfirmCompleteReminder = () => {
+    if (!reminderToComplete) return;
+    store.toggleTaskStatus(reminderToComplete.id, currentUser);
+    setCompleteConfirmOpen(false);
+    setReminderToComplete(null);
   };
 
   const handleSaveReminder = (e) => {
@@ -359,10 +381,18 @@ export default function TeamReminders() {
                     <div className="flex items-center gap-1.5 shrink-0">
                       {getPriorityBadge(reminder.priority)}
 
-                      {/* Arrow Icon Dropdown with Edit and Delete */}
+                      {/* Arrow Icon Dropdown with Complete, Edit and Delete */}
                       <AdminActionMenu
                         title="Reminder actions"
                         items={[
+                          {
+                            label:
+                              reminder.status === "done"
+                                ? "Mark Incomplete"
+                                : "Mark as Complete",
+                            icon: reminder.status === "done" ? Square : CheckSquare,
+                            onClick: () => handleToggleReminderStatus(reminder),
+                          },
                           {
                             label: "Edit",
                             icon: Pencil,
@@ -387,9 +417,7 @@ export default function TeamReminders() {
                       aria-label={`Mark reminder "${reminder.title}" as ${
                         reminder.status === "done" ? "incomplete" : "complete"
                       }`}
-                      onClick={() =>
-                        store.toggleTaskStatus(reminder.id, currentUser)
-                      }
+                      onClick={() => handleToggleReminderStatus(reminder)}
                       className="mt-0.5 p-1 -m-1 rounded-md text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#1A73E8] dark:hover:text-[#8AB4F8] hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8]"
                     >
                       {reminder.status === "done" ? (
@@ -422,12 +450,12 @@ export default function TeamReminders() {
                 <AdminCardContent className="space-y-3 py-3 bg-white dark:bg-[#282A2C]">
                   <div>
                     {reminder.clientId || reminder.fileId ? (
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#E8F0FE] dark:bg-[#004A77] text-[#1967D2] dark:text-[#C2E7FF] text-[11px] font-medium">
+                      <span className="inline-flex items-center gap-1.5 text-[#1967D2] dark:text-[#8AB4F8] text-[11px] font-medium">
                         <FolderOpen className="w-3.5 h-3.5" />
                         <span>Case: {reminder.clientName || "Client File"}</span>
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#F1F3F4] dark:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6] text-[11px] font-medium">
+                      <span className="inline-flex items-center gap-1.5 text-[#5F6368] dark:text-[#9AA0A6] text-[11px] font-medium">
                         <Pin className="w-3.5 h-3.5" />
                         <span>Office Duty (No file linked)</span>
                       </span>
@@ -575,6 +603,21 @@ export default function TeamReminders() {
           </div>
         </form>
       </AdminModal>
+
+      {/* Complete Reminder Confirmation Modal */}
+      <AdminConfirmModal
+        open={completeConfirmOpen}
+        onClose={() => {
+          setCompleteConfirmOpen(false);
+          setReminderToComplete(null);
+        }}
+        onConfirm={handleConfirmCompleteReminder}
+        title="Complete Reminder?"
+        description={`Are you sure you want to mark "${reminderToComplete?.title || ""}" as completed? Recurring reminder notifications will stop.`}
+        confirmLabel="Complete Reminder"
+        cancelLabel="Cancel"
+        variant="success"
+      />
 
       {/* Delete Confirmation Modal */}
       <AdminConfirmModal

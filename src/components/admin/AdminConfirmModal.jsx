@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import { AlertTriangle, Trash2, X, AlertCircle } from "lucide-react";
+import { AlertTriangle, Trash2, X, AlertCircle, CheckCircle2 } from "lucide-react";
 import { useAdminTheme } from "@/lib/AdminThemeContext";
 
 /**
@@ -13,7 +13,7 @@ import { useAdminTheme } from "@/lib/AdminThemeContext";
  * @param {string}   description   – Body text describing the action
  * @param {string}   confirmLabel  – Label for the confirm button
  * @param {string}   cancelLabel   – Label for the cancel button
- * @param {"danger"|"warning"|"primary"} variant – Visual style
+ * @param {"danger"|"warning"|"primary"|"success"} variant – Visual style
  * @param {boolean}  loading       – Show spinner on confirm button
  * @param {React.ReactNode} icon   – Custom icon
  */
@@ -24,11 +24,13 @@ export function AdminConfirmModal({
   title = "Are you sure?",
   description = "",
   confirmLabel = "Confirm",
+  confirmText,
   cancelLabel = "Cancel",
   variant = "danger",
   loading = false,
   icon: CustomIcon,
 }) {
+  const effectiveConfirmLabel = confirmText || confirmLabel || "Confirm";
   const { isDark } = useAdminTheme();
   const confirmRef = useRef(null);
 
@@ -60,6 +62,8 @@ export function AdminConfirmModal({
       ? Trash2
       : variant === "warning"
       ? AlertTriangle
+      : variant === "success"
+      ? CheckCircle2
       : AlertCircle;
   const Icon = CustomIcon || DefaultIcon;
 
@@ -73,6 +77,9 @@ export function AdminConfirmModal({
     primary: isDark
       ? "bg-[#17345E] text-[#8AB4F8]"
       : "bg-[#E8F0FE] text-[#1A73E8]",
+    success: isDark
+      ? "bg-[#0F381E] text-[#81C995]"
+      : "bg-[#E6F4EA] text-[#137333]",
   };
 
   const confirmBtnStyles = {
@@ -85,6 +92,9 @@ export function AdminConfirmModal({
     primary: isDark
       ? "bg-[#8AB4F8] hover:bg-[#72A5F6] text-[#041E49] active:scale-[0.98]"
       : "bg-[#1A73E8] hover:bg-[#155724] text-white active:scale-[0.98]",
+    success: isDark
+      ? "bg-[#81C995] hover:bg-[#A8DAB5] text-[#0A3818] active:scale-[0.98]"
+      : "bg-[#1E8E3E] hover:bg-[#188038] text-white active:scale-[0.98]",
   };
 
   return createPortal(
@@ -177,7 +187,7 @@ export function AdminConfirmModal({
             {loading && (
               <span className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin" />
             )}
-            <span>{confirmLabel}</span>
+            <span>{effectiveConfirmLabel}</span>
           </button>
         </div>
       </div>

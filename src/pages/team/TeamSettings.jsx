@@ -14,14 +14,13 @@ import {
   Briefcase,
   Bell,
   Smartphone,
-  Send,
+  ChevronDown,
 } from "lucide-react";
 import { useTeamData } from "./teamStore";
 import { useNavigate } from "react-router-dom";
 import {
   enablePushNotifications,
   disablePushNotifications,
-  sendTestNotification,
   getNotificationPermissionState,
   isPushNotificationSupported,
 } from "./teamNotifications";
@@ -65,6 +64,7 @@ export default function TeamSettings() {
   const [deleteError, setDeleteError] = useState("");
 
   // Programs Management State
+  const [programsCollapsed, setProgramsCollapsed] = useState(true);
   const [programModalOpen, setProgramModalOpen] = useState(false);
   const [programModalMode, setProgramModalMode] = useState("add"); // 'add' | 'edit'
   const [editingProgramName, setEditingProgramName] = useState("");
@@ -84,39 +84,24 @@ export default function TeamSettings() {
 
   const [notificationState, setNotificationState] = useState(() => getNotificationPermissionState());
   const [notificationLoading, setNotificationLoading] = useState(false);
-  const [testNotificationStatus, setTestNotificationStatus] = useState("");
+  const [notificationFeedback, setNotificationFeedback] = useState("");
 
   const handleToggleNotifications = async () => {
     setNotificationLoading(true);
-    setTestNotificationStatus("");
+    setNotificationFeedback("");
     try {
       if (notificationState === "granted") {
         await disablePushNotifications();
         setNotificationState("default");
-        setTestNotificationStatus("Notifications turned off on this device.");
+        setNotificationFeedback("Notifications turned off on this device.");
       } else {
         const res = await enablePushNotifications(currentUser?.id);
         if (res.success) {
           setNotificationState("granted");
-          setTestNotificationStatus("✅ Notifications enabled! Check your screen for the welcome alert.");
+          setNotificationFeedback("✅ Notifications enabled!");
         } else {
-          setTestNotificationStatus(`⚠️ ${res.error}`);
+          setNotificationFeedback(`⚠️ ${res.error}`);
         }
-      }
-    } finally {
-      setNotificationLoading(false);
-    }
-  };
-
-  const handleSendTest = async () => {
-    setNotificationLoading(true);
-    setTestNotificationStatus("");
-    try {
-      const res = await sendTestNotification(currentUser?.id);
-      if (res.success) {
-        setTestNotificationStatus("✅ Test notification sent! Check your phone's lock screen.");
-      } else {
-        setTestNotificationStatus(`⚠️ Error sending test: ${res.error}`);
       }
     } finally {
       setNotificationLoading(false);
@@ -290,7 +275,7 @@ export default function TeamSettings() {
     <div className="space-y-4 font-gsc" dir="ltr">
       {/* Page Header (Admin Style) */}
       <AdminPageHeader
-        title="Team & App Settings"
+        title="Settings"
       />
 
       {/* Delete error notification if any */}
@@ -388,35 +373,14 @@ export default function TeamSettings() {
                 ? "Turn Off on this Device"
                 : "Enable Mobile Notifications"}
             </AdminButton>
-
-            {notificationState === "granted" && (
-              <AdminButton
-                variant="outline"
-                size="sm"
-                icon={Send}
-                loading={notificationLoading}
-                onClick={handleSendTest}
-              >
-                Send Test Alert to Phone
-              </AdminButton>
-            )}
           </div>
 
           {/* Feedback status message */}
-          {testNotificationStatus && (
+          {notificationFeedback && (
             <div className="p-2.5 rounded-lg bg-[#F8FAFD] dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] text-xs text-[#202124] dark:text-[#E8EAED]">
-              {testNotificationStatus}
+              {notificationFeedback}
             </div>
           )}
-
-          <div className="p-3 rounded-lg bg-[#F8FAFD] dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] text-[11px] text-[#5F6368] dark:text-[#9AA0A6] space-y-1">
-            <div className="font-semibold text-[#202124] dark:text-[#E8EAED] flex items-center gap-1.5">
-              <span>📱 iPhone / iPad Notice</span>
-            </div>
-            <p>
-              On iOS devices, make sure you have added this portal to your Home Screen (tap <strong>Share</strong> → <strong>Add to Home Screen</strong>). Apple enables Web Push notifications exclusively for installed home screen web apps.
-            </p>
-          </div>
         </AdminCardContent>
       </AdminCard>
 
@@ -459,8 +423,8 @@ export default function TeamSettings() {
                     <div className="flex items-center gap-1.5 font-semibold text-xs text-[#202124] dark:text-[#E8EAED]">
                       <span className="truncate">{member.name}</span>
                       {isMe && (
-                        <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-[#E8F0FE] text-[#1967D2] dark:bg-[#004A77] dark:text-[#C2E7FF] font-medium shrink-0">
-                          You
+                        <span className="text-[11px] text-[#1967D2] dark:text-[#8AB4F8] font-medium shrink-0">
+                          (You)
                         </span>
                       )}
                     </div>
@@ -518,73 +482,93 @@ export default function TeamSettings() {
         <AdminCardHeader
           title={`Immigration Programs & Services (${programs.length})`}
           icon={Briefcase}
-          className="bg-white dark:bg-[#282A2C]"
+          className="bg-white dark:bg-[#282A2C] cursor-pointer select-none"
+          onClick={() => setProgramsCollapsed((prev) => !prev)}
           action={
-            <AdminButton
-              variant="primary"
-              size="sm"
-              icon={Plus}
-              onClick={handleOpenAddProgram}
-            >
-              Add Program
-            </AdminButton>
+            <div className="flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
+              {currentUser?.isAdmin && (
+                <AdminButton
+                  variant="primary"
+                  size="sm"
+                  icon={Plus}
+                  onClick={handleOpenAddProgram}
+                >
+                  Add Program
+                </AdminButton>
+              )}
+              <button
+                type="button"
+                onClick={() => setProgramsCollapsed((prev) => !prev)}
+                className="p-1.5 rounded-lg text-[#5F6368] hover:text-[#202124] dark:text-[#9AA0A6] dark:hover:text-[#E8EAED] hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer shrink-0"
+                aria-label={programsCollapsed ? "Expand programs list" : "Collapse programs list"}
+                title={programsCollapsed ? "Expand" : "Collapse"}
+              >
+                <ChevronDown
+                  className={`w-4 h-4 transition-transform duration-200 ${
+                    programsCollapsed ? "" : "rotate-180"
+                  }`}
+                />
+              </button>
+            </div>
           }
         />
 
-        <AdminCardContent className="bg-white dark:bg-[#282A2C] p-0 divide-y divide-[#F0F4F9] dark:divide-[#3C4043]">
-          {programs.map((prog) => {
-            const count = clients.filter(
-              (c) => (c.program || "").toLowerCase() === prog.toLowerCase()
-            ).length;
+        {!programsCollapsed && (
+          <AdminCardContent className="bg-white dark:bg-[#282A2C] p-0 divide-y divide-[#F0F4F9] dark:divide-[#3C4043]">
+            {programs.map((prog) => {
+              const count = clients.filter(
+                (c) => (c.program || "").toLowerCase() === prog.toLowerCase()
+              ).length;
 
-            return (
-              <div
-                key={prog}
-                className="flex items-center justify-between p-3.5 hover:bg-[#F8FAFD] dark:hover:bg-[#303134] transition-colors"
-              >
-                <div className="flex items-center gap-3 min-w-0 flex-1">
-                  <div className="w-8 h-8 rounded-full bg-[#E8F0FE] dark:bg-[#004A77] text-[#1A73E8] dark:text-[#C2E7FF] flex items-center justify-center shrink-0">
-                    <Briefcase className="w-4 h-4" />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="font-semibold text-xs text-[#202124] dark:text-[#E8EAED] truncate">
-                      {prog}
+              return (
+                <div
+                  key={prog}
+                  className="flex items-center justify-between p-3.5 hover:bg-[#F8FAFD] dark:hover:bg-[#303134] transition-colors"
+                >
+                  <div className="flex items-center gap-3 min-w-0 flex-1">
+                    <div className="w-8 h-8 rounded-full bg-[#E8F0FE] dark:bg-[#004A77] text-[#1A73E8] dark:text-[#C2E7FF] flex items-center justify-center shrink-0">
+                      <Briefcase className="w-4 h-4" />
                     </div>
-                    <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] mt-0.5">
-                      Available for opened client files
+                    <div className="min-w-0 flex-1">
+                      <div className="font-semibold text-xs text-[#202124] dark:text-[#E8EAED] truncate">
+                        {prog}
+                      </div>
+                      <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] mt-0.5">
+                        Available for opened client files
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2 shrink-0 ml-2">
+                    <AdminBadge status={count > 0 ? "active" : "read"}>
+                      {count} {count === 1 ? "file" : "files"}
+                    </AdminBadge>
+
+                    <div className="flex items-center gap-1 pl-1 border-l border-[#DADCE0] dark:border-[#3C4043]">
+                      <AdminButton
+                        variant="ghost"
+                        size="icon-xs"
+                        onClick={() => handleOpenEditProgram(prog)}
+                        title="Edit Program Name"
+                      >
+                        <Pencil className="w-3.5 h-3.5 text-[#5F6368] hover:text-[#1A73E8]" />
+                      </AdminButton>
+
+                      <AdminButton
+                        variant="ghost"
+                        size="icon-xs"
+                        onClick={() => handlePromptDeleteProgram(prog)}
+                        title="Delete Program"
+                      >
+                        <Trash2 className="w-3.5 h-3.5 text-[#5F6368] hover:text-[#D93025]" />
+                      </AdminButton>
                     </div>
                   </div>
                 </div>
-
-                <div className="flex items-center gap-2 shrink-0 ml-2">
-                  <AdminBadge status={count > 0 ? "active" : "read"}>
-                    {count} {count === 1 ? "file" : "files"}
-                  </AdminBadge>
-
-                  <div className="flex items-center gap-1 pl-1 border-l border-[#DADCE0] dark:border-[#3C4043]">
-                    <AdminButton
-                      variant="ghost"
-                      size="icon-xs"
-                      onClick={() => handleOpenEditProgram(prog)}
-                      title="Edit Program Name"
-                    >
-                      <Pencil className="w-3.5 h-3.5 text-[#5F6368] hover:text-[#1A73E8]" />
-                    </AdminButton>
-
-                    <AdminButton
-                      variant="ghost"
-                      size="icon-xs"
-                      onClick={() => handlePromptDeleteProgram(prog)}
-                      title="Delete Program"
-                    >
-                      <Trash2 className="w-3.5 h-3.5 text-[#5F6368] hover:text-[#D93025]" />
-                    </AdminButton>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </AdminCardContent>
+              );
+            })}
+          </AdminCardContent>
+        )}
       </AdminCard>
 
       {/* Add / Edit User Modal (AdminModal) */}

@@ -20,6 +20,7 @@ import {
   Moon,
   Building2,
   Lock,
+  Settings,
 } from "lucide-react";
 import { useTeamData, INITIAL_PROGRAMS } from "./teamStore";
 import { TeamTopbar } from "./TeamTopbar";
@@ -446,7 +447,7 @@ function TeamLayoutContent() {
             )}
           </NavLink>
 
-          {/* Tab 4: Team & Users */}
+          {/* Tab 4: Settings */}
           <NavLink
             to="/team/settings"
             className={({ isActive }) =>
@@ -464,10 +465,10 @@ function TeamLayoutContent() {
                     isActive ? "bg-[#D3E3FD] dark:bg-[#004A77]" : ""
                   }`}
                 >
-                  <Users className="w-4 h-4" strokeWidth={isActive ? 2.3 : 2} />
+                  <Settings className="w-4 h-4" strokeWidth={isActive ? 2.3 : 2} />
                 </div>
                 <span className="text-[10px] tracking-tight mt-0.5 font-gsc leading-none">
-                  Team & Users
+                  Settings
                 </span>
               </>
             )}

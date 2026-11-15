@@ -55,6 +55,10 @@ export default function TeamTasks() {
   const [deleteTaskConfirmOpen, setDeleteTaskConfirmOpen] = useState(false);
   const [taskToDelete, setTaskToDelete] = useState(null);
 
+  // Task completion confirmation state
+  const [completeTaskConfirmOpen, setCompleteTaskConfirmOpen] = useState(false);
+  const [taskToComplete, setTaskToComplete] = useState(null);
+
   // Checklist deletion state
   const [deleteChecklistConfirmOpen, setDeleteChecklistConfirmOpen] = useState(false);
   const [checkItemToDelete, setCheckItemToDelete] = useState(null); // { taskId, item }
@@ -199,6 +203,24 @@ export default function TeamTasks() {
     store.deleteTask(taskToDelete.id);
     setDeleteTaskConfirmOpen(false);
     setTaskToDelete(null);
+  };
+
+  const handleToggleTaskStatus = (task) => {
+    if (task.status === "done") {
+      // Reopening an already completed task can be toggled directly
+      store.toggleTaskStatus(task.id, currentUser);
+    } else {
+      // Completing task -> ask for confirmation!
+      setTaskToComplete(task);
+      setCompleteTaskConfirmOpen(true);
+    }
+  };
+
+  const handleConfirmCompleteTask = () => {
+    if (!taskToComplete) return;
+    store.toggleTaskStatus(taskToComplete.id, currentUser);
+    setCompleteTaskConfirmOpen(false);
+    setTaskToComplete(null);
   };
 
   const handleSaveTask = (e) => {
@@ -423,6 +445,11 @@ export default function TeamTasks() {
                         title="Task actions"
                         items={[
                           {
+                            label: task.status === "done" ? "Mark Incomplete" : "Mark as Complete",
+                            icon: task.status === "done" ? Square : CheckSquare,
+                            onClick: () => handleToggleTaskStatus(task),
+                          },
+                          {
                             label: "Edit",
                             icon: Pencil,
                             onClick: () => handleOpenEditTask(task),
@@ -446,7 +473,7 @@ export default function TeamTasks() {
                       aria-label={`Mark task "${task.title}" as ${
                         task.status === "done" ? "incomplete" : "complete"
                       }`}
-                      onClick={() => store.toggleTaskStatus(task.id, currentUser)}
+                      onClick={() => handleToggleTaskStatus(task)}
                       className="mt-0.5 p-1 -m-1 rounded-md text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#1A73E8] dark:hover:text-[#8AB4F8] hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8]"
                     >
                       {task.status === "done" ? (
@@ -478,12 +505,12 @@ export default function TeamTasks() {
                   {/* Scope Tag: Client File vs General Office Task */}
                   <div>
                     {task.clientId || task.fileId ? (
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#E8F0FE] dark:bg-[#004A77] text-[#1967D2] dark:text-[#C2E7FF] text-[11px] font-medium">
+                      <span className="inline-flex items-center gap-1.5 text-[#1967D2] dark:text-[#8AB4F8] text-[11px] font-medium">
                         <FolderOpen className="w-3.5 h-3.5" />
                         <span>Case: {task.clientName || "Client File"}</span>
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#F1F3F4] dark:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6] text-[11px] font-medium">
+                      <span className="inline-flex items-center gap-1.5 text-[#5F6368] dark:text-[#9AA0A6] text-[11px] font-medium">
                         <Pin className="w-3.5 h-3.5" />
                         <span>Office Duty (No file linked)</span>
                       </span>
@@ -662,6 +689,25 @@ export default function TeamTasks() {
           </div>
         </form>
       </AdminModal>
+
+      {/* Complete Task Confirmation Modal */}
+      <AdminConfirmModal
+        open={completeTaskConfirmOpen}
+        onClose={() => {
+          setCompleteTaskConfirmOpen(false);
+          setTaskToComplete(null);
+        }}
+        onConfirm={handleConfirmCompleteTask}
+        title="Complete Task?"
+        description={
+          taskToComplete?.createdByName && taskToComplete.createdById !== currentUser?.id
+            ? `Are you sure you want to mark "${taskToComplete?.title || ""}" as completed? ${taskToComplete.createdByName} will be notified.`
+            : `Are you sure you want to mark "${taskToComplete?.title || ""}" as completed?`
+        }
+        confirmLabel="Complete Task"
+        cancelLabel="Cancel"
+        variant="success"
+      />
 
       {/* Delete Task Confirmation Modal */}
       <AdminConfirmModal
