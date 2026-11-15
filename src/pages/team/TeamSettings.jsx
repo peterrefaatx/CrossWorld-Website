@@ -70,7 +70,7 @@ export default function TeamSettings() {
   const [userForm, setUserForm] = useState({
     name: "",
     email: "",
-    password: "123",
+    password: "",
     role: "Immigration Specialist",
     isAdmin: false,
     color: "bg-blue-600",
@@ -83,7 +83,7 @@ export default function TeamSettings() {
     setUserForm({
       name: "",
       email: "",
-      password: "123",
+      password: "",
       role: "Immigration Specialist",
       isAdmin: false,
       color: COLOR_OPTIONS[Math.floor(Math.random() * COLOR_OPTIONS.length)].value,
@@ -98,7 +98,7 @@ export default function TeamSettings() {
     setUserForm({
       name: user.name,
       email: user.email,
-      password: user.password || "123",
+      password: "",
       role: user.role || "Team Member",
       isAdmin: Boolean(user.isAdmin),
       color: user.color || "bg-blue-600",
@@ -110,12 +110,16 @@ export default function TeamSettings() {
     e.preventDefault();
     setFormError("");
 
-    if (!userForm.name.trim() || !userForm.email.trim() || !userForm.password.trim()) {
-      setFormError("Name, email, and password are required.");
+    if (!userForm.name.trim() || !userForm.email.trim()) {
+      setFormError("Name and email are required.");
       return;
     }
 
     if (modalMode === "add") {
+      if (!userForm.password.trim()) {
+        setFormError("Password is required for new accounts.");
+        return;
+      }
       const res = store.addUser({
         name: userForm.name.trim(),
         email: userForm.email.trim(),
@@ -130,14 +134,18 @@ export default function TeamSettings() {
         return;
       }
     } else {
-      const res = store.updateUser(editingUserId, {
+      const updatePayload = {
         name: userForm.name.trim(),
         email: userForm.email.trim(),
-        password: userForm.password.trim(),
         role: userForm.role.trim() || "Legal Assistant",
         isAdmin: userForm.isAdmin,
         color: userForm.color,
-      });
+      };
+      if (userForm.password.trim()) {
+        updatePayload.password = userForm.password.trim();
+      }
+
+      const res = store.updateUser(editingUserId, updatePayload);
 
       if (!res.success) {
         setFormError(res.error || "Failed to update user.");
@@ -582,16 +590,16 @@ export default function TeamSettings() {
             label="Email Address"
             required
             type="email"
-            placeholder="nour@crossworldspain.com"
+            placeholder="name@company.com"
             value={userForm.email}
             onChange={(e) => setUserForm({ ...userForm, email: e.target.value })}
           />
 
           <AdminInput
-            label="Password"
-            required
-            type="text"
-            placeholder="Account password"
+            label={modalMode === "add" ? "Password" : "New Password (Optional)"}
+            required={modalMode === "add"}
+            type="password"
+            placeholder={modalMode === "add" ? "Enter secure password" : "Leave blank to keep existing password"}
             value={userForm.password}
             onChange={(e) => setUserForm({ ...userForm, password: e.target.value })}
           />

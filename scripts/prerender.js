@@ -955,9 +955,14 @@ export function prerender() {
     }
   }
 
-  // 3. Pre-render Dedicated /team PWA Shell with specialized full brand Apple Touch Icon
+  // 3. Pre-render Dedicated /team PWA Shell with specialized full brand Apple Touch Icon & Strict Noindex
   console.log('[Prerender] Generating dedicated static shell for /team PWA...');
   const teamHtml = template
+    .replace(
+      /<meta name="robots"[^>]*>/i,
+      '<meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />\n  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet" />'
+    )
+    .replace(/<link rel="canonical"[^>]*>/i, '')
     .replace(
       /<link rel="apple-touch-icon"[^>]*>/i,
       '<link rel="apple-touch-icon" sizes="180x180" href="/team-apple-touch-icon.png?v=20" />'

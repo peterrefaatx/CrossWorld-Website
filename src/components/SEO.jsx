@@ -245,8 +245,9 @@ export default function SEO({
     const finalDesc = optimizeMetaDescription(resolvedDesc, 155, 120, currentLang);
 
     // 3. Robots meta tag
-    const robotsDirective = noindex ? 'noindex, nofollow' : 'index, follow';
+    const robotsDirective = noindex ? 'noindex, nofollow, noarchive, nosnippet' : 'index, follow';
     setMetaTag('name', 'robots', robotsDirective);
+    setMetaTag('name', 'googlebot', robotsDirective);
 
     // 4. Canonical URL & Hreflang with strict trailing slash
     const rawPath = canonicalPath || location.pathname;
@@ -406,6 +407,7 @@ export default function SEO({
       }
       if (noindex) {
         setMetaTag('name', 'robots', 'index, follow');
+        setMetaTag('name', 'googlebot', 'index, follow');
       }
       // Clean up article-specific OG tags when navigating away
       ['article:published_time', 'article:modified_time', 'article:author', 'article:section'].forEach(prop => {

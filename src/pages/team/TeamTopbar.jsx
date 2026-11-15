@@ -449,9 +449,11 @@ export function TeamTopbar({ clients = [], tasks = [], currentUser, onOpenQuickA
                   <div className="font-gsc font-medium text-xs text-[#202124] dark:text-[#E8EAED] truncate">
                     {currentUser?.name || "Team Member"}
                   </div>
-                  <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate mt-0.5 font-mono">
-                    {currentUser?.email || "team@crossworldspain.com"}
-                  </div>
+                  {currentUser?.email && (
+                    <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate mt-0.5 font-mono">
+                      {currentUser.email}
+                    </div>
+                  )}
                   <div className="inline-block mt-1 px-1.5 py-0.2 rounded text-[10px] font-semibold bg-[#E8F0FE] dark:bg-[#004A77] text-[#1A73E8] dark:text-[#8AB4F8] uppercase tracking-wider">
                     {currentUser?.isAdmin ? "Administrator" : currentUser?.role || "Team Member"}
                   </div>

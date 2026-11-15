@@ -81,7 +81,7 @@ function TeamLoginContent() {
     };
   }, [store, navigate]);
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e?.preventDefault();
     if (!email.trim() || !password.trim()) {
       setError("Please enter both your email address and password.");
@@ -91,8 +91,8 @@ function TeamLoginContent() {
     setError("");
     setLoading(true);
 
-    setTimeout(() => {
-      const res = teamStore.login(email, password);
+    try {
+      const res = await teamStore.login(email, password);
       setLoading(false);
 
       if (res.success) {
@@ -108,12 +108,15 @@ function TeamLoginContent() {
           // ignore storage errors
         }
 
-        toast.success(`Welcome back, ${res.user?.fullName || "Team Member"}!`);
+        toast.success(`Welcome back, ${res.user?.fullName || res.user?.name || "Team Member"}!`);
         navigate("/team/files", { replace: true });
       } else {
         setError(res.error || "Wrong email or password. Try again or contact your systems administrator.");
       }
-    }, 250);
+    } catch {
+      setLoading(false);
+      setError("An unexpected error occurred. Please try again.");
+    }
   };
 
   const toggleTheme = () => {
@@ -150,27 +153,20 @@ function TeamLoginContent() {
           </div>
 
           {/* Header */}
-          <div className="flex flex-col items-center text-center space-y-2">
-            <div className="flex items-center justify-center w-full pb-1">
+          <div className="flex flex-col items-center text-center">
+            <div className="flex items-center justify-center w-full">
               <img
                 src={isDark ? "/images/logofooterdark.svg" : "/images/logofooter.svg"}
                 alt="CrossWorld"
                 className="h-9 sm:h-10 w-auto object-contain"
               />
             </div>
-
-            <div className="pt-1">
-              <h1 className="text-2xl sm:text-[28px] font-normal text-[#202124] dark:text-[#E8EAED] tracking-tight leading-tight">
-                Sign in
-              </h1>
-              <p className="text-[14px] sm:text-[15px] text-[#5F6368] dark:text-[#9AA0A6] mt-1.5 font-normal">
-                to continue to the team portal
-              </p>
-            </div>
+            {/* Visually hidden heading for accessibility */}
+            <h1 className="sr-only">Sign in to CrossWorld Team Portal</h1>
           </div>
 
           {/* Form */}
-          <form onSubmit={handleLogin} className="mt-8 space-y-5" noValidate>
+          <form onSubmit={handleLogin} className="mt-20 sm:mt-24 space-y-5" noValidate>
             
             {/* Email Field - Google Material 3 Outlined Style */}
             <div className="space-y-1.5">

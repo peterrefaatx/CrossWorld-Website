@@ -67,7 +67,23 @@
   X-Robots-Tag: googlebot: noindex, bingbot: noindex
   Cache-Control: public, max-age=86400, stale-while-revalidate=3600
 
-# 5. Prevent Search Indexing for Internal Uploads & Utility Pages
+# 5. Prevent Search Indexing & Caching for Internal Admin, Team Portal & Uploads
+/team
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+  Cache-Control: private, no-cache, no-store, must-revalidate
+
+/team/*
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+  Cache-Control: private, no-cache, no-store, must-revalidate
+
+/team.html
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+  Cache-Control: private, no-cache, no-store, must-revalidate
+
+/islamworld/*
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+  Cache-Control: private, no-cache, no-store, must-revalidate
+
 /uploads/*
   X-Robots-Tag: noindex, nofollow
 

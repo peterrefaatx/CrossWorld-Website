@@ -114,6 +114,24 @@ services:
       - path: /.well-known/*
         name: Access-Control-Allow-Origin
         value: "*"
+      - path: /team
+        name: X-Robots-Tag
+        value: noindex, nofollow, noarchive, nosnippet
+      - path: /team
+        name: Cache-Control
+        value: private, no-cache, no-store, must-revalidate
+      - path: /team/*
+        name: X-Robots-Tag
+        value: noindex, nofollow, noarchive, nosnippet
+      - path: /team/*
+        name: Cache-Control
+        value: private, no-cache, no-store, must-revalidate
+      - path: /team.html
+        name: X-Robots-Tag
+        value: noindex, nofollow, noarchive, nosnippet
+      - path: /team.html
+        name: Cache-Control
+        value: private, no-cache, no-store, must-revalidate
       - path: /uploads/*
         name: X-Robots-Tag
         value: noindex, nofollow

@@ -4,6 +4,44 @@ import { database } from '../db/database.js';
 const router = express.Router();
 
 /**
+ * Strips password and sensitive auth fields before returning user data to client
+ */
+const sanitizeUser = (u) => {
+  if (!u) return u;
+  const { password, ...safe } = u;
+  return safe;
+};
+
+/**
+ * POST /api/v1/team/login
+ * Verifies credentials server-side without leaking passwords in API responses
+ */
+router.post('/login', async (req, res) => {
+  try {
+    const { email = '', password = '' } = req.body || {};
+    const cleanEmail = String(email).trim().toLowerCase();
+    const cleanPassword = String(password).trim();
+
+    if (!cleanEmail || !cleanPassword) {
+      return res.status(400).json({ success: false, error: 'Email and password are required' });
+    }
+
+    const users = await database.team.getUsers();
+    const user = users.find(
+      (u) => u.email && u.email.trim().toLowerCase() === cleanEmail && u.password === cleanPassword
+    );
+
+    if (!user) {
+      return res.status(401).json({ success: false, error: 'Wrong email or password. Please try again.' });
+    }
+
+    res.json({ success: true, user: sanitizeUser(user) });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+/**
  * GET /api/v1/team/sync
  * Returns full synchronized dataset for team portal: users, clients, tasks
  */
@@ -13,7 +51,7 @@ router.get('/sync', async (req, res) => {
     const clients = await database.team.getClients();
     const tasks = await database.team.getTasks();
     const programs = await database.team.getPrograms();
-    res.json({ users, clients, tasks, programs });
+    res.json({ users: users.map(sanitizeUser), clients, tasks, programs });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -37,7 +75,7 @@ router.post('/sync', async (req, res) => {
     const clients = await database.team.getClients();
     const tasks = await database.team.getTasks();
     const programs = await database.team.getPrograms();
-    res.json({ users, clients, tasks, programs });
+    res.json({ users: users.map(sanitizeUser), clients, tasks, programs });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -47,7 +85,7 @@ router.post('/sync', async (req, res) => {
 router.get('/users', async (req, res) => {
   try {
     const users = await database.team.getUsers();
-    res.json(users);
+    res.json(users.map(sanitizeUser));
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -60,7 +98,7 @@ router.post('/users', async (req, res) => {
       return res.status(400).json({ error: 'User email is required' });
     }
     const saved = await database.team.saveUser(user);
-    res.status(201).json(saved);
+    res.status(201).json(sanitizeUser(saved));
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -70,7 +108,7 @@ router.put('/users/:id', async (req, res) => {
   try {
     const user = { ...req.body, id: req.params.id };
     const saved = await database.team.saveUser(user);
-    res.json(saved);
+    res.json(sanitizeUser(saved));
   } catch (err) {
     res.status(500).json({ error: err.message });
   }

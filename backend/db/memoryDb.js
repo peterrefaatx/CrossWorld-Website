@@ -46,42 +46,8 @@ if (!db.teamDeletedIds || !Array.isArray(db.teamDeletedIds)) {
 
 // Ensure team portal collections are initialized once only (never reseeds after deliberate user deletions)
 if (!db.teamInitialized) {
-  if (!db.teamUsers || !Array.isArray(db.teamUsers) || db.teamUsers.length === 0) {
-    db.teamUsers = [
-      {
-        id: "tm_1",
-        email: "support@crossworldspain.com",
-        name: "Peter Refaat",
-        role: "Managing Director",
-        isAdmin: true,
-        avatar: "PR",
-        color: "bg-blue-600",
-        password: "123",
-        createdAt: "2026-11-14",
-      },
-      {
-        id: "tm_1794688281024",
-        email: "info@crossworldspain.com",
-        name: "Eslam Shitaya",
-        role: "CEO",
-        isAdmin: true,
-        avatar: "ES",
-        color: "bg-rose-600",
-        password: "123",
-        createdAt: "2026-11-14",
-      },
-      {
-        id: "tm_5",
-        email: "michel@crossworldspain.com",
-        name: "Michel Refaat",
-        role: "Legal Director",
-        isAdmin: true,
-        avatar: "MR",
-        color: "bg-emerald-600",
-        password: "123",
-        createdAt: "2026-11-14",
-      },
-    ];
+  if (!db.teamUsers || !Array.isArray(db.teamUsers)) {
+    db.teamUsers = [];
   }
 
   if (!db.teamClients || !Array.isArray(db.teamClients) || db.teamClients.length === 0) {

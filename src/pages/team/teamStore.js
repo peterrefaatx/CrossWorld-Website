@@ -2,47 +2,10 @@ import { useState, useEffect } from "react";
 
 const API_URL = import.meta.env.VITE_API_URL || "";
 
-// Active administrator accounts for CrossWorld Team Portal
-// Only real team members are maintained. Dummy test accounts (Mina, Sara, Karim) are permanently removed.
-export const INITIAL_ACCOUNTS = [
-  {
-    id: "tm_1",
-    email: "support@crossworldspain.com",
-    name: "Peter Refaat",
-    role: "Managing Director",
-    isAdmin: true,
-    avatar: "PR",
-    color: "bg-blue-600",
-    password: "123",
-  },
-  {
-    id: "tm_1794688281024",
-    email: "info@crossworldspain.com",
-    name: "Eslam Shitaya",
-    role: "CEO",
-    isAdmin: true,
-    avatar: "ES",
-    color: "bg-rose-600",
-    password: "123",
-  },
-  {
-    id: "tm_5",
-    email: "michel@crossworldspain.com",
-    name: "Michel Refaat",
-    role: "Legal Director",
-    isAdmin: true,
-    avatar: "MR",
-    color: "bg-emerald-600",
-    password: "123",
-  },
-];
+// Active administrator accounts for CrossWorld Team Portal (loaded dynamically from server/local store)
+export const INITIAL_ACCOUNTS = [];
 
 // Permanently purged legacy mock accounts
-const PURGED_ACCOUNT_EMAILS = new Set([
-  "mina@crossworldspain.com",
-  "sara@crossworldspain.com",
-  "karim@crossworldspain.com",
-]);
 const PURGED_ACCOUNT_IDS = new Set(["tm_2", "tm_3", "tm_4"]);
 
 // Persistent storage keys (v6 fresh store)
@@ -81,9 +44,8 @@ const cleanUsersList = (list) => {
     (u) =>
       u &&
       !PURGED_ACCOUNT_IDS.has(u.id) &&
-      !PURGED_ACCOUNT_EMAILS.has(u.email?.toLowerCase().trim()) &&
       !deleted.has(String(u.id)) &&
-      !deleted.has(u.email?.toLowerCase().trim())
+      !deleted.has(String(u.email || "").toLowerCase().trim())
   );
 };
 
@@ -407,14 +369,14 @@ export const teamStore = {
 
   addUser: (userData) => {
     const users = teamStore.getUsers();
-    const cleanEmail = userData.email.trim().toLowerCase();
+    const cleanEmail = (userData.email || "").trim().toLowerCase();
 
-    if (PURGED_ACCOUNT_EMAILS.has(cleanEmail)) {
-      return { success: false, error: "Cannot create an account with this reserved email." };
+    if (!cleanEmail) {
+      return { success: false, error: "Email is required." };
     }
 
     // Check duplicate email
-    if (users.some((u) => u.email.toLowerCase() === cleanEmail)) {
+    if (users.some((u) => (u.email || "").toLowerCase() === cleanEmail)) {
       return { success: false, error: "An account with this email already exists." };
     }
 
@@ -426,7 +388,7 @@ export const teamStore = {
       isAdmin: Boolean(userData.isAdmin),
       avatar: userData.avatar || getInitials(userData.name),
       color: userData.color || "bg-blue-600",
-      password: userData.password || "123",
+      password: userData.password ? userData.password.trim() : "",
       createdAt: new Date().toISOString(),
     };
 
@@ -455,10 +417,7 @@ export const teamStore = {
     // Check email uniqueness if email is changed
     if (updates.email) {
       const cleanEmail = updates.email.trim().toLowerCase();
-      if (PURGED_ACCOUNT_EMAILS.has(cleanEmail)) {
-        return { success: false, error: "Cannot use this reserved email." };
-      }
-      const duplicate = users.find((u) => u.id !== id && u.email.toLowerCase() === cleanEmail);
+      const duplicate = users.find((u) => u.id !== id && (u.email || "").toLowerCase() === cleanEmail);
       if (duplicate) {
         return { success: false, error: "Another account already uses this email." };
       }
@@ -543,37 +502,61 @@ export const teamStore = {
   },
 
   // ================= AUTHENTICATION =================
-  login: (email, password) => {
-    const cleanEmail = email.toLowerCase().trim();
-    const cleanPassword = password.trim();
+  login: async (email, password) => {
+    const cleanEmail = (email || "").toLowerCase().trim();
+    const cleanPassword = (password || "").trim();
 
-    // Instantly reject any legacy purged accounts
-    if (PURGED_ACCOUNT_EMAILS.has(cleanEmail)) {
+    if (!cleanEmail || !cleanPassword) {
       return {
         success: false,
-        error: "This account has been deleted or does not exist.",
+        error: "Please enter both your email address and password.",
       };
     }
 
-    const users = teamStore.getUsers();
+    // 1. Authenticate with backend API if available
+    if (API_URL) {
+      try {
+        const resp = await fetch(`${API_URL}/v1/team/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: cleanEmail, password: cleanPassword }),
+        });
+        const data = await resp.json();
+        if (resp.ok && data.success && data.user) {
+          localStorage.setItem(STORAGE_AUTH_SESSION, JSON.stringify(data.user));
+          notifyListeners();
+          return { success: true, user: data.user };
+        } else if (resp.status === 401 || (data && data.error)) {
+          return {
+            success: false,
+            error: data.error || "Wrong email or password. Please verify your credentials.",
+          };
+        }
+      } catch {
+        // Fallback to local user verification if backend unavailable
+      }
+    }
 
+    // 2. Local fallback verification
+    const users = teamStore.getUsers();
     const account = users.find(
       (a) =>
-        a.email.toLowerCase() === cleanEmail &&
-        (a.password === cleanPassword ||
-          (cleanPassword === "123" && a.password === "CrossWorld9911@") ||
-          (cleanPassword === "CrossWorld9911@" && a.password === "123"))
+        a.email &&
+        a.email.toLowerCase().trim() === cleanEmail &&
+        a.password &&
+        a.password === cleanPassword
     );
 
     if (account) {
-      localStorage.setItem(STORAGE_AUTH_SESSION, JSON.stringify(account));
+      const { password: _, ...safeUser } = account;
+      localStorage.setItem(STORAGE_AUTH_SESSION, JSON.stringify(safeUser));
       notifyListeners();
-      return { success: true, user: account };
+      return { success: true, user: safeUser };
     }
 
     return {
       success: false,
-      error: "Invalid email or password. Please verify your credentials.",
+      error: "Wrong email or password. Please verify your credentials.",
     };
   },
 
