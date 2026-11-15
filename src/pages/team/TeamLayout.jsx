@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { useTeamData, INITIAL_PROGRAMS } from "./teamStore";
 import { TeamTopbar } from "./TeamTopbar";
+import { getTeamServiceWorkerRegistration, syncAppBadge } from "./teamNotifications";
 import { AdminThemeProvider, useAdminTheme } from "@/lib/AdminThemeContext";
 import {
   AdminButton,
@@ -67,6 +68,22 @@ function TeamLayoutContent() {
       if (appTitle && prevTitle) appTitle.setAttribute("content", prevTitle);
     };
   }, []);
+
+  // Initialize Service Worker for PWA Push Notifications & Mobile Badging
+  useEffect(() => {
+    getTeamServiceWorkerRegistration();
+  }, []);
+
+  // Synchronize App Icon Badge whenever tasks change
+  useEffect(() => {
+    if (!tasks || !Array.isArray(tasks)) return;
+    const myTasksCount = tasks.filter(
+      (t) =>
+        t.status !== "done" &&
+        (t.assignedToId === currentUser?.id || t.assignedToId === "reminder")
+    ).length;
+    syncAppBadge(myTasksCount);
+  }, [tasks, currentUser]);
 
   const [quickAddOpen, setQuickAddOpen] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);

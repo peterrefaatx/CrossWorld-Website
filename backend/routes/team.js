@@ -1,5 +1,7 @@
 import express from 'express';
 import { database } from '../db/database.js';
+import { sendTeamPushNotification, getVapidPublicKey } from '../config/webPush.js';
+import TeamPushSubscription from '../models/TeamPushSubscription.js';
 
 const router = express.Router();
 
@@ -174,6 +176,23 @@ router.get('/tasks', async (req, res) => {
 router.post('/tasks', async (req, res) => {
   try {
     const saved = await database.team.saveTask(req.body);
+
+    // Trigger Mobile Web Push Notification for assigned member or whole team
+    try {
+      const assignedToId = saved.assignedToId || 'reminder';
+      const priorityLabel = (saved.priority || 'normal').toUpperCase();
+      const clientPrefix = saved.clientName ? `[${saved.clientName}] ` : '';
+
+      sendTeamPushNotification({
+        targetUserId: assignedToId,
+        title: '📋 New Task Assigned',
+        body: `${clientPrefix}${saved.title} • Priority: ${priorityLabel}`,
+        url: '/team/tasks',
+        tag: `task_${saved.id}`,
+        data: { taskId: saved.id, clientId: saved.clientId },
+      }).catch((e) => console.warn('Push error on task create:', e.message));
+    } catch {}
+
     res.status(201).json(saved);
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -183,6 +202,24 @@ router.post('/tasks', async (req, res) => {
 router.put('/tasks/:id', async (req, res) => {
   try {
     const saved = await database.team.saveTask({ ...req.body, id: req.params.id });
+
+    // Trigger Mobile Web Push Notification on task update or assignment change
+    try {
+      if (req.body.assignedToId || req.body.priority === 'urgent') {
+        const priorityLabel = (saved.priority || 'normal').toUpperCase();
+        const clientPrefix = saved.clientName ? `[${saved.clientName}] ` : '';
+
+        sendTeamPushNotification({
+          targetUserId: saved.assignedToId || 'reminder',
+          title: '📌 Task Updated / Assigned',
+          body: `${clientPrefix}${saved.title} • Priority: ${priorityLabel}`,
+          url: '/team/tasks',
+          tag: `task_${saved.id}`,
+          data: { taskId: saved.id },
+        }).catch((e) => console.warn('Push error on task update:', e.message));
+      }
+    } catch {}
+
     res.json(saved);
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -244,6 +281,94 @@ router.delete('/programs/:name', async (req, res) => {
     res.json({ success });
   } catch (err) {
     res.status(500).json({ error: err.message });
+  }
+});
+
+// =================== PUSH NOTIFICATIONS ===================
+
+/**
+ * GET /api/v1/team/notifications/vapid-public-key
+ * Returns the public VAPID key needed by the browser to create a PushSubscription
+ */
+router.get('/notifications/vapid-public-key', (req, res) => {
+  res.json({ success: true, publicKey: getVapidPublicKey() });
+});
+
+/**
+ * POST /api/v1/team/notifications/subscribe
+ * Registers or updates a device's Web Push subscription linked to a team member
+ */
+router.post('/notifications/subscribe', async (req, res) => {
+  try {
+    const { subscription, userId } = req.body || {};
+    if (!subscription || !subscription.endpoint || !subscription.keys) {
+      return res.status(400).json({ success: false, error: 'Invalid push subscription payload' });
+    }
+
+    const cleanUserId = String(userId || 'anonymous').trim();
+    const userAgent = req.headers['user-agent'] || '';
+    const ip = req.ip || '';
+
+    await TeamPushSubscription.findOneAndUpdate(
+      { endpoint: subscription.endpoint },
+      {
+        endpoint: subscription.endpoint,
+        userId: cleanUserId,
+        keys: subscription.keys,
+        device: { userAgent, ip },
+      },
+      { upsert: true, new: true }
+    );
+
+    // Send immediate confirmation push notification to verify the phone receives it
+    sendTeamPushNotification({
+      targetUserId: cleanUserId,
+      title: '🔔 Notifications Active',
+      body: 'CrossWorld Tasks will notify you when a task is assigned to you.',
+      url: '/team/tasks',
+      tag: 'welcome_notification',
+    }).catch(() => {});
+
+    res.json({ success: true, message: 'Push subscription registered successfully' });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+/**
+ * POST /api/v1/team/notifications/unsubscribe
+ * Removes a device subscription
+ */
+router.post('/notifications/unsubscribe', async (req, res) => {
+  try {
+    const { endpoint } = req.body || {};
+    if (endpoint) {
+      await TeamPushSubscription.deleteOne({ endpoint });
+    }
+    res.json({ success: true, message: 'Unsubscribed successfully' });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+/**
+ * POST /api/v1/team/notifications/test
+ * Sends a test push notification to the user's registered mobile device(s)
+ */
+router.post('/notifications/test', async (req, res) => {
+  try {
+    const { userId = 'all' } = req.body || {};
+    const result = await sendTeamPushNotification({
+      targetUserId: userId,
+      title: '🔔 Test Notification',
+      body: 'Notifications are working! You will receive alerts when tasks are assigned.',
+      url: '/team/tasks',
+      tag: 'test_notification',
+      data: { test: true },
+    });
+    res.json({ success: true, result });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
   }
 });
 

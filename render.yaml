@@ -54,6 +54,9 @@ services:
       - path: /site.webmanifest
         name: Cache-Control
         value: public, max-age=86400, must-revalidate
+      - path: /team-sw.js
+        name: Cache-Control
+        value: no-cache, no-store, must-revalidate
       - path: /llms.txt
         name: Cache-Control
         value: public, max-age=86400
@@ -650,6 +653,10 @@ services:
         sync: false
       - key: CLOUDINARY_API_SECRET
         sync: false
+      - key: VAPID_PUBLIC_KEY
+        value: BD2ZrI9p3ghohZMIY05d1BW630xh5fY_CoyYCEuy7AQvvx3myzjpZXVbtQR9ibvAtyG4PuqrGR6l85wezktuK4E
+      - key: VAPID_SUBJECT
+        value: mailto:info@crossworldspain.com
       - key: NOTIFICATION_EMAILS
         value: info.crossworldspain@gmail.com, peterscre4m@gmail.com
       - key: SMTP_HOST

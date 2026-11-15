@@ -12,9 +12,19 @@ import {
   AlertCircle,
   Building2,
   Briefcase,
+  Bell,
+  Smartphone,
+  Send,
 } from "lucide-react";
 import { useTeamData } from "./teamStore";
 import { useNavigate } from "react-router-dom";
+import {
+  enablePushNotifications,
+  disablePushNotifications,
+  sendTestNotification,
+  getNotificationPermissionState,
+  isPushNotificationSupported,
+} from "./teamNotifications";
 import {
   AdminPageHeader,
   AdminCard,
@@ -71,6 +81,47 @@ export default function TeamSettings() {
     isAdmin: false,
     color: "bg-blue-600",
   });
+
+  const [notificationState, setNotificationState] = useState(() => getNotificationPermissionState());
+  const [notificationLoading, setNotificationLoading] = useState(false);
+  const [testNotificationStatus, setTestNotificationStatus] = useState("");
+
+  const handleToggleNotifications = async () => {
+    setNotificationLoading(true);
+    setTestNotificationStatus("");
+    try {
+      if (notificationState === "granted") {
+        await disablePushNotifications();
+        setNotificationState("default");
+        setTestNotificationStatus("Notifications turned off on this device.");
+      } else {
+        const res = await enablePushNotifications(currentUser?.id);
+        if (res.success) {
+          setNotificationState("granted");
+          setTestNotificationStatus("✅ Notifications enabled! Check your screen for the welcome alert.");
+        } else {
+          setTestNotificationStatus(`⚠️ ${res.error}`);
+        }
+      }
+    } finally {
+      setNotificationLoading(false);
+    }
+  };
+
+  const handleSendTest = async () => {
+    setNotificationLoading(true);
+    setTestNotificationStatus("");
+    try {
+      const res = await sendTestNotification(currentUser?.id);
+      if (res.success) {
+        setTestNotificationStatus("✅ Test notification sent! Check your phone's lock screen.");
+      } else {
+        setTestNotificationStatus(`⚠️ Error sending test: ${res.error}`);
+      }
+    } finally {
+      setNotificationLoading(false);
+    }
+  };
 
   const handleOpenAdd = () => {
     setModalMode("add");
@@ -299,6 +350,72 @@ export default function TeamSettings() {
                 {currentUser?.email}
               </p>
             </div>
+          </div>
+        </AdminCardContent>
+      </AdminCard>
+
+      {/* Mobile Push Notifications & App Badge Card */}
+      <AdminCard className="border border-[#DADCE0] dark:border-[#3C4043]">
+        <AdminCardHeader
+          title="Mobile Notifications & App Badge"
+          icon={Bell}
+          className="bg-white dark:bg-[#282A2C]"
+          action={
+            notificationState === "granted" ? (
+              <AdminBadge status="approved">Active on this device</AdminBadge>
+            ) : notificationState === "denied" ? (
+              <AdminBadge status="rejected">Blocked</AdminBadge>
+            ) : (
+              <AdminBadge status="pending">Disabled</AdminBadge>
+            )
+          }
+        />
+        <AdminCardContent className="bg-white dark:bg-[#282A2C] py-4 space-y-3.5">
+          <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] leading-relaxed">
+            Receive native lock-screen notification banners and an app icon badge dot on your mobile phone whenever a task is assigned to you or updated.
+          </p>
+
+          {/* Action Buttons */}
+          <div className="flex flex-wrap items-center gap-2.5 pt-1">
+            <AdminButton
+              variant={notificationState === "granted" ? "secondary" : "primary"}
+              size="sm"
+              icon={Smartphone}
+              loading={notificationLoading}
+              onClick={handleToggleNotifications}
+            >
+              {notificationState === "granted"
+                ? "Turn Off on this Device"
+                : "Enable Mobile Notifications"}
+            </AdminButton>
+
+            {notificationState === "granted" && (
+              <AdminButton
+                variant="outline"
+                size="sm"
+                icon={Send}
+                loading={notificationLoading}
+                onClick={handleSendTest}
+              >
+                Send Test Alert to Phone
+              </AdminButton>
+            )}
+          </div>
+
+          {/* Feedback status message */}
+          {testNotificationStatus && (
+            <div className="p-2.5 rounded-lg bg-[#F8FAFD] dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] text-xs text-[#202124] dark:text-[#E8EAED]">
+              {testNotificationStatus}
+            </div>
+          )}
+
+          <div className="p-3 rounded-lg bg-[#F8FAFD] dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] text-[11px] text-[#5F6368] dark:text-[#9AA0A6] space-y-1">
+            <div className="font-semibold text-[#202124] dark:text-[#E8EAED] flex items-center gap-1.5">
+              <span>📱 iPhone / iPad Notice</span>
+            </div>
+            <p>
+              On iOS devices, make sure you have added this portal to your Home Screen (tap <strong>Share</strong> → <strong>Add to Home Screen</strong>). Apple enables Web Push notifications exclusively for installed home screen web apps.
+            </p>
           </div>
         </AdminCardContent>
       </AdminCard>
