@@ -362,7 +362,8 @@ export default function TeamFiles() {
                       </div>
 
                       {/* Col 4: Quick Action Buttons */}
-                      <div className="col-span-2 flex items-center justify-end gap-1 shrink-0">
+                      {/* Col 4: Quick Action Buttons */}
+                      <div className="col-span-2 flex items-center justify-end gap-1.5 shrink-0">
                         {/* WhatsApp (Icon only) */}
                         <a
                           href={`https://wa.me/${cleanPhone}?text=${encodeURIComponent(
@@ -370,19 +371,21 @@ export default function TeamFiles() {
                           )}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="w-7 h-7 rounded-full flex items-center justify-center bg-[#E6F4EA] dark:bg-[#0F5132]/30 text-[#137333] dark:text-[#81C995] hover:bg-[#CEEAD6] transition-colors"
-                          title="Open WhatsApp chat"
+                          className="w-8 h-8 rounded-full flex items-center justify-center bg-[#E6F4EA] dark:bg-[#0F5132]/30 text-[#137333] dark:text-[#81C995] hover:bg-[#CEEAD6] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#137333]"
+                          title={`WhatsApp ${client.fullName}`}
+                          aria-label={`Open WhatsApp chat with ${client.fullName}`}
                         >
-                          <MessageCircle className="w-3.5 h-3.5" />
+                          <MessageCircle className="w-4 h-4" />
                         </a>
 
                         {/* Call */}
                         <a
                           href={`tel:${client.phone}`}
-                          className="w-7 h-7 rounded-full flex items-center justify-center bg-[#F1F3F4] dark:bg-[#303134] text-[#202124] dark:text-[#E8EAED] hover:bg-[#E8EAED] dark:hover:bg-[#3C4043] transition-colors"
-                          title="Call phone"
+                          className="w-8 h-8 rounded-full flex items-center justify-center bg-[#F1F3F4] dark:bg-[#303134] text-[#202124] dark:text-[#E8EAED] hover:bg-[#E8EAED] dark:hover:bg-[#3C4043] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8]"
+                          title={`Call ${client.fullName}`}
+                          aria-label={`Call ${client.fullName} at ${client.phone}`}
                         >
-                          <Phone className="w-3.5 h-3.5" />
+                          <Phone className="w-4 h-4" />
                         </a>
 
                         {/* Email */}
@@ -391,16 +394,17 @@ export default function TeamFiles() {
                             href={`mailto:${client.email}?subject=${encodeURIComponent(
                               `CrossWorld - Trámite de ${client.program}`
                             )}`}
-                            className="w-7 h-7 rounded-full flex items-center justify-center bg-[#F1F3F4] dark:bg-[#303134] text-[#202124] dark:text-[#E8EAED] hover:bg-[#E8EAED] dark:hover:bg-[#3C4043] transition-colors"
-                            title="Send email"
+                            className="w-8 h-8 rounded-full flex items-center justify-center bg-[#F1F3F4] dark:bg-[#303134] text-[#202124] dark:text-[#E8EAED] hover:bg-[#E8EAED] dark:hover:bg-[#3C4043] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8]"
+                            title={`Email ${client.fullName}`}
+                            aria-label={`Send email to ${client.fullName}`}
                           >
-                            <Mail className="w-3.5 h-3.5" />
+                            <Mail className="w-4 h-4" />
                           </a>
                         )}
 
                         {/* Arrow Options Dropdown with Edit and Delete */}
                         <AdminActionMenu
-                          title="File actions"
+                          title={`File actions for ${client.fullName}`}
                           items={[
                             {
                               label: "Edit",
@@ -436,7 +440,7 @@ export default function TeamFiles() {
                         </div>
 
                         {/* Quick WhatsApp & Call & Edit & Delete */}
-                        <div className="flex items-center gap-1 shrink-0">
+                        <div className="flex items-center gap-1.5 shrink-0">
                           {/* WhatsApp (Icon only) */}
                           <a
                             href={`https://wa.me/${cleanPhone}?text=${encodeURIComponent(
@@ -444,23 +448,25 @@ export default function TeamFiles() {
                             )}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="w-7 h-7 rounded-full flex items-center justify-center bg-[#E6F4EA] dark:bg-[#0F5132]/30 text-[#137333] dark:text-[#81C995] hover:bg-[#CEEAD6] transition-colors"
-                            title="Open WhatsApp chat"
+                            className="w-9 h-9 rounded-full flex items-center justify-center bg-[#E6F4EA] dark:bg-[#0F5132]/30 text-[#137333] dark:text-[#81C995] hover:bg-[#CEEAD6] transition-colors active:scale-95"
+                            title={`WhatsApp ${client.fullName}`}
+                            aria-label={`Open WhatsApp chat with ${client.fullName}`}
                           >
-                            <MessageCircle className="w-3.5 h-3.5" />
+                            <MessageCircle className="w-4 h-4" />
                           </a>
 
                           <a
                             href={`tel:${client.phone}`}
-                            className="w-7 h-7 rounded-full flex items-center justify-center bg-[#F1F3F4] dark:bg-[#303134] text-[#202124] dark:text-[#E8EAED]"
-                            title="Call client"
+                            className="w-9 h-9 rounded-full flex items-center justify-center bg-[#F1F3F4] dark:bg-[#303134] text-[#202124] dark:text-[#E8EAED] active:scale-95"
+                            title={`Call ${client.fullName}`}
+                            aria-label={`Call ${client.fullName} at ${client.phone}`}
                           >
-                            <Phone className="w-3.5 h-3.5" />
+                            <Phone className="w-4 h-4" />
                           </a>
 
                           {/* Options Arrow Dropdown with Edit and Delete */}
                           <AdminActionMenu
-                            title="File actions"
+                            title={`File actions for ${client.fullName}`}
                             items={[
                               {
                                 label: "Edit",

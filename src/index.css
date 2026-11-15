@@ -519,16 +519,29 @@ body:not(:has(.admin-scope)) {
     scroll-margin-top: 100px;
   }
 
-  /* ─── Reduced motion ─────────────────────────────────────────── */
+  /* ─── Reduced motion (intentional alternative preserving state feedback) ─── */
   @media (prefers-reduced-motion: reduce) {
-
     *,
     *::before,
     *::after {
-      animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
+    }
+
+    .animate-spin,
+    .animate-pulse,
+    .animate-bounce,
+    .animate-marquee,
+    .animate-marquee-vertical {
+      animation: none !important;
+    }
+
+    /* Disable large scale/translate entrances while preserving color feedback */
+    .zoom-in-95,
+    .zoom-in-90,
+    .slide-in-from-top-2,
+    .slide-in-from-bottom-2 {
+      transform: none !important;
     }
   }
 

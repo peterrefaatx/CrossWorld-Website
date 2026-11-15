@@ -435,11 +435,16 @@ export default function TeamTasks() {
                   <div className="flex items-start gap-2.5 min-w-0 flex-1">
                     <button
                       type="button"
+                      role="checkbox"
+                      aria-checked={task.status === "done"}
+                      aria-label={`Mark task "${task.title}" as ${
+                        task.status === "done" ? "incomplete" : "complete"
+                      }`}
                       onClick={() => store.toggleTaskStatus(task.id)}
-                      className="mt-0.5 text-[#5F6368] hover:text-[#1A73E8] cursor-pointer shrink-0"
+                      className="mt-0.5 p-1 -m-1 rounded-md text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#1A73E8] dark:hover:text-[#8AB4F8] hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8]"
                     >
                       {task.status === "done" ? (
-                        <CheckSquare className="w-4 h-4 text-[#1E8E3E]" />
+                        <CheckSquare className="w-4 h-4 text-[#1E8E3E] dark:text-[#81C995]" />
                       ) : (
                         <Square className="w-4 h-4" />
                       )}
@@ -499,14 +504,18 @@ export default function TeamTasks() {
                           key={item.id}
                           className="group flex items-center justify-between gap-2 text-xs py-1 px-1.5 rounded-lg hover:bg-[#F8FAFD] dark:hover:bg-[#303134] transition-colors"
                         >
-                          <div
+                          <button
+                            type="button"
+                            role="checkbox"
+                            aria-checked={item.completed}
+                            aria-label={`Mark "${item.text}" as ${item.completed ? "incomplete" : "complete"}`}
                             onClick={() => store.toggleChecklistItem(task.id, item.id)}
-                            className="flex items-center gap-2 flex-1 min-w-0 cursor-pointer"
+                            className="flex items-center gap-2 flex-1 min-w-0 text-left cursor-pointer bg-transparent border-0 p-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1A73E8] rounded"
                           >
                             {item.completed ? (
-                              <CheckCircle2 className="w-3.5 h-3.5 text-[#1E8E3E] shrink-0" />
+                              <CheckCircle2 className="w-3.5 h-3.5 text-[#1E8E3E] dark:text-[#81C995] shrink-0" />
                             ) : (
-                              <Square className="w-3.5 h-3.5 text-[#5F6368] shrink-0" />
+                              <Square className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
                             )}
                             <span
                               className={`text-xs truncate ${
@@ -517,13 +526,14 @@ export default function TeamTasks() {
                             >
                               {item.text}
                             </span>
-                          </div>
+                          </button>
 
                           <button
                             type="button"
                             onClick={(e) => handlePromptDeleteChecklistItem(task.id, item, e)}
                             className="opacity-70 sm:opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity p-1 rounded hover:bg-[#FCE8E6] text-[#5F6368] hover:text-[#D93025] dark:hover:bg-[#3C1E1E] dark:hover:text-[#F28B82] cursor-pointer shrink-0"
                             title="Delete checklist item"
+                            aria-label={`Delete checklist item "${item.text}"`}
                           >
                             <Trash2 className="w-3 h-3" />
                           </button>
