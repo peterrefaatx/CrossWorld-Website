@@ -69,7 +69,7 @@ export function TeamTopbar({ clients = [], tasks = [], currentUser, onOpenQuickA
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  // Close dropdowns on outside click
+  // Close dropdowns on outside click or scroll
   useEffect(() => {
     const handlePointerDown = (e) => {
       if (
@@ -85,8 +85,20 @@ export function TeamTopbar({ clients = [], tasks = [], currentUser, onOpenQuickA
         setProfileOpen(false);
       }
     };
+
+    const handleScroll = (e) => {
+      if (searchContainerRef.current && searchContainerRef.current.contains(e.target)) return;
+      if (profileMenuRef.current && profileMenuRef.current.contains(e.target)) return;
+      setSearchOpen(false);
+      setProfileOpen(false);
+    };
+
     document.addEventListener("pointerdown", handlePointerDown);
-    return () => document.removeEventListener("pointerdown", handlePointerDown);
+    window.addEventListener("scroll", handleScroll, true);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      window.removeEventListener("scroll", handleScroll, true);
+    };
   }, []);
 
   // Filtered live results

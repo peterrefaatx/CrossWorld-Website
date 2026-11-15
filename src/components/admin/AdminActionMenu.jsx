@@ -49,24 +49,27 @@ export function AdminActionMenu({
     };
   }, [align, items.length]);
 
-  useLayoutEffect(() => {
+  // Close menu immediately when scrolling page or parent container
+  useEffect(() => {
     if (!isOpen) return;
 
-    const handleSync = () => {
-      const pos = calculatePosition();
-      if (pos) setCoords(pos);
+    const handleScrollOrResize = (e) => {
+      // Allow scrolling inside the menu itself if items exceed max height
+      if (popoverRef.current && popoverRef.current.contains(e.target)) {
+        return;
+      }
+      setIsOpen(false);
+      setCoords(null);
     };
 
-    handleSync();
-
-    window.addEventListener("resize", handleSync);
-    window.addEventListener("scroll", handleSync, true);
+    window.addEventListener("scroll", handleScrollOrResize, true);
+    window.addEventListener("resize", handleScrollOrResize);
 
     return () => {
-      window.removeEventListener("resize", handleSync);
-      window.removeEventListener("scroll", handleSync, true);
+      window.removeEventListener("scroll", handleScrollOrResize, true);
+      window.removeEventListener("resize", handleScrollOrResize);
     };
-  }, [isOpen, calculatePosition]);
+  }, [isOpen]);
 
   const handleToggle = (e) => {
     e.stopPropagation();
