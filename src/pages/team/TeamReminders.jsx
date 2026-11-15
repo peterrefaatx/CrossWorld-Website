@@ -12,10 +12,11 @@ import {
   CheckCircle2,
   Pin,
   Clock,
+  Shield,
   User,
   Users,
   Search,
-  ChevronDown,
+  X,
 } from "lucide-react";
 import { useTeamData } from "./teamStore";
 import {
@@ -148,10 +149,21 @@ export default function TeamReminders() {
     () => [
       { value: "urgent", label: "Urgent", icon: AlertCircle, dot: "bg-red-500" },
       { value: "high", label: "High", icon: AlertTriangle, dot: "bg-amber-500" },
-      { value: "normal", label: "Normal", icon: Clock, dot: "bg-blue-500" },
+      { value: "normal", label: "Normal", icon: Shield, dot: "bg-blue-500" },
     ],
     []
   );
+
+  const getPriorityBadge = (priority) => {
+    switch (priority) {
+      case "urgent":
+        return <AdminBadge status="new">Urgent</AdminBadge>;
+      case "high":
+        return <AdminBadge status="pending">High</AdminBadge>;
+      default:
+        return <AdminBadge status="read">Normal</AdminBadge>;
+    }
+  };
 
   const handleOpenAdd = () => {
     setModalMode("add");
@@ -244,88 +256,90 @@ export default function TeamReminders() {
   const getTargetInfo = (reminder) => {
     const target = reminder.remindTarget || "all";
     if (target === "all") {
-      return { label: "Whole Team", icon: Users, color: "text-[#B06000]" };
+      return { label: "Whole Team", icon: Users };
     }
     const member = teamMembers.find((m) => m.id === target);
     return {
       label: member ? member.name : "Member",
       icon: User,
-      color: "text-[#1A73E8]",
     };
   };
 
   return (
     <div className="space-y-4 font-gsc" dir="ltr">
-      {/* Page Header */}
+      {/* Page Header (Matching TeamTasks & TeamFiles exactly) */}
       <AdminPageHeader
-        title="Office Reminders"
-        description="Recurring alerts delivered directly to mobile phones at your custom hours until completed."
-        icon={Bell}
-        action={
+        title={`Office Reminders (${activeCount})`}
+        actions={
           <AdminButton
             variant="primary"
             size="sm"
             icon={Plus}
             onClick={handleOpenAdd}
           >
-            New Reminder
+            Add Reminder
           </AdminButton>
         }
       />
 
-      {/* Search & Filter Toolbar */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white dark:bg-[#282A2C] p-3 rounded-xl border border-[#DADCE0] dark:border-[#3C4043]">
-        {/* Search Input */}
-        <div className="relative flex-1">
-          <Search className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-          <input
-            type="text"
-            placeholder="Search reminders by title, client, or details..."
+      {/* Search and Filters Bar (Matching TeamTasks & TeamFiles exactly) */}
+      <div className="flex items-center gap-2">
+        <div className="relative flex-1 min-w-0">
+          <AdminInput
+            placeholder="Search reminders..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-3 py-2 text-xs border border-[#DADCE0] dark:border-[#3C4043] rounded-lg bg-[#F8FAFD] dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] placeholder:text-[#5F6368] focus:outline-none focus:border-[#1A73E8]"
+            icon={Search}
+            rightElement={
+              searchQuery ? (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  className="text-[#5F6368] hover:text-[#202124] dark:hover:text-[#E8EAED]"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              ) : null
+            }
           />
         </div>
 
-        {/* Filter Dropdown */}
-        <div className="shrink-0 w-full sm:w-56">
+        {/* Custom Filter Dropdown Menu Next to Search (Same line) */}
+        <div className="w-[140px] sm:w-60 md:w-64 shrink-0">
           <AdminDropdown
             value={filter}
-            onChange={(val) => setFilter(val)}
+            onChange={setFilter}
             options={filterOptions}
             className="w-full"
+            align="right"
           />
         </div>
       </div>
 
-      {/* Reminders List */}
+      {/* Reminders List (Matching TeamTasks card structure exactly) */}
       <div className="space-y-3">
         {filteredReminders.length === 0 ? (
-          <AdminEmptyState
-            icon={Bell}
-            title={
-              filter === "done"
-                ? "No completed reminders"
-                : "No active reminders"
-            }
-            description={
-              filter === "done"
-                ? "Completed reminders will appear here for reference."
-                : "Create a recurring reminder to alert your team every few hours."
-            }
-            action={
-              filter !== "done" && (
+          <AdminCard className="border border-[#DADCE0] dark:border-[#3C4043]">
+            <AdminEmptyState
+              icon={Bell}
+              title="No Reminders Found"
+              description={
+                searchQuery
+                  ? "No reminders match your search filter."
+                  : "No reminders match this filter. Tap 'Add Reminder' to set one."
+              }
+              action={
                 <AdminButton
                   variant="primary"
                   size="sm"
                   icon={Plus}
                   onClick={handleOpenAdd}
                 >
-                  Create First Reminder
+                  Add Reminder
                 </AdminButton>
-              )
-            }
-          />
+              }
+            />
+          </AdminCard>
         ) : (
           filteredReminders.map((reminder) => {
             const targetInfo = getTargetInfo(reminder);
@@ -334,27 +348,30 @@ export default function TeamReminders() {
             return (
               <AdminCard
                 key={reminder.id}
-                className="border border-[#DADCE0] dark:border-[#3C4043] overflow-hidden"
+                className={`border border-[#DADCE0] dark:border-[#3C4043] transition-all ${
+                  reminder.status === "done" ? "opacity-75" : ""
+                }`}
               >
+                {/* Header: Checkbox, Title, Priority, Action Menu */}
                 <AdminCardHeader
-                  className="bg-white dark:bg-[#282A2C] py-3.5"
+                  className="bg-white dark:bg-[#282A2C]"
                   action={
-                    <div className="flex items-center gap-2">
-                      <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-[#FEF7E0] dark:bg-[#3C2E00] text-[#B06000] dark:text-[#FEEFC3] font-bold">
-                        Every {interval}h
-                      </span>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      {getPriorityBadge(reminder.priority)}
 
+                      {/* Arrow Icon Dropdown with Edit and Delete */}
                       <AdminActionMenu
+                        title="Reminder actions"
                         items={[
                           {
-                            label: "Edit Reminder",
+                            label: "Edit",
                             icon: Pencil,
                             onClick: () => handleOpenEdit(reminder),
                           },
                           {
-                            label: "Delete Reminder",
+                            label: "Delete",
                             icon: Trash2,
-                            variant: "danger",
+                            danger: true,
                             onClick: () => handlePromptDelete(reminder),
                           },
                         ]}
@@ -367,10 +384,13 @@ export default function TeamReminders() {
                       type="button"
                       role="checkbox"
                       aria-checked={reminder.status === "done"}
+                      aria-label={`Mark reminder "${reminder.title}" as ${
+                        reminder.status === "done" ? "incomplete" : "complete"
+                      }`}
                       onClick={() =>
                         store.toggleTaskStatus(reminder.id, currentUser)
                       }
-                      className="mt-0.5 p-1 -m-1 rounded-md text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#1A73E8] dark:hover:text-[#8AB4F8] hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer shrink-0"
+                      className="mt-0.5 p-1 -m-1 rounded-md text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#1A73E8] dark:hover:text-[#8AB4F8] hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8]"
                     >
                       {reminder.status === "done" ? (
                         <CheckSquare className="w-4 h-4 text-[#1E8E3E] dark:text-[#81C995]" />
@@ -398,41 +418,29 @@ export default function TeamReminders() {
                   </div>
                 </AdminCardHeader>
 
-                <AdminCardContent className="bg-white dark:bg-[#282A2C] py-2.5 space-y-2">
-                  <div className="flex items-center gap-2 flex-wrap text-[11px]">
-                    {reminder.clientName && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#E8F0FE] dark:bg-[#004A77] text-[#1967D2] dark:text-[#C2E7FF] font-medium">
-                        <FolderOpen className="w-3 h-3" />
-                        <span>Case: {reminder.clientName}</span>
+                {/* Content: Scope Tag */}
+                <AdminCardContent className="space-y-3 py-3 bg-white dark:bg-[#282A2C]">
+                  <div>
+                    {reminder.clientId || reminder.fileId ? (
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#E8F0FE] dark:bg-[#004A77] text-[#1967D2] dark:text-[#C2E7FF] text-[11px] font-medium">
+                        <FolderOpen className="w-3.5 h-3.5" />
+                        <span>Case: {reminder.clientName || "Client File"}</span>
                       </span>
-                    )}
-
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#FEF7E0] dark:bg-[#3C2E00] text-[#B06000] dark:text-[#FEEFC3] font-medium">
-                      <Bell className="w-3 h-3 text-[#E37400]" />
-                      <span>Reminding: {targetInfo.label}</span>
-                    </span>
-
-                    {reminder.createdByName && (
-                      <span className="text-[#5F6368] dark:text-[#9AA0A6]">
-                        Created by <strong>{reminder.createdByName}</strong>
+                    ) : (
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#F1F3F4] dark:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6] text-[11px] font-medium">
+                        <Pin className="w-3.5 h-3.5" />
+                        <span>Office Duty (No file linked)</span>
                       </span>
                     )}
                   </div>
                 </AdminCardContent>
 
-                <AdminCardSubStrip className="bg-[#F8FAFD] dark:bg-[#202124] text-xs justify-between">
-                  <div className="flex items-center gap-1.5 text-[#5F6368] dark:text-[#9AA0A6]">
-                    <Clock className="w-3.5 h-3.5 text-[#B06000]" />
-                    <span>
-                      Alerts repeat every <strong>{interval} hours</strong> until completed
-                    </span>
+                {/* SubStrip: Matches TeamTasks SubStrip styling */}
+                <AdminCardSubStrip className="bg-[#F8FAFD] dark:bg-[#202124]">
+                  <div className="flex items-center gap-1.5 text-xs text-[#B06000] dark:text-[#FEEFC3] font-medium">
+                    <Bell className="w-3.5 h-3.5 text-[#B06000]" />
+                    <span>Every {interval}h Reminder • Reminding: {targetInfo.label}</span>
                   </div>
-
-                  {reminder.status === "done" ? (
-                    <AdminBadge status="approved">Completed</AdminBadge>
-                  ) : (
-                    <AdminBadge status="pending">Active Repeating</AdminBadge>
-                  )}
                 </AdminCardSubStrip>
               </AdminCard>
             );
@@ -448,9 +456,13 @@ export default function TeamReminders() {
           setEditingReminderId(null);
         }}
         title={modalMode === "edit" ? "Edit Reminder" : "Create New Reminder"}
-        description="Set a recurring mobile notification that alerts your team until marked completed."
+        description={
+          modalMode === "edit"
+            ? "Update reminder targets, interval, or instructions"
+            : "Set a recurring mobile notification that alerts your team until marked completed"
+        }
       >
-        <form onSubmit={handleSaveReminder} className="space-y-3.5">
+        <form onSubmit={handleSaveReminder} className="space-y-3">
           <AdminInput
             label="Reminder Title"
             required
