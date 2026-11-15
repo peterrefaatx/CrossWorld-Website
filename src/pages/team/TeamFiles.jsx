@@ -169,6 +169,12 @@ export default function TeamFiles() {
         notes: form.notes.trim(),
         status: "Active",
       });
+      if (filterProgram !== "all") {
+        setFilterProgram("all");
+      }
+      if (searchQuery) {
+        setSearchQuery("");
+      }
     }
 
     setForm({

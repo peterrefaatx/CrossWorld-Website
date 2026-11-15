@@ -269,6 +269,12 @@ export default function TeamReminders() {
         checklist: [],
         lastRemindedAt: new Date().toISOString(),
       });
+      if (filter !== "all") {
+        setFilter("all");
+      }
+      if (searchQuery) {
+        setSearchQuery("");
+      }
     }
 
     setIsAddOpen(false);

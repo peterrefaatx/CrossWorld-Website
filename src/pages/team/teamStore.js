@@ -55,6 +55,7 @@ const STORAGE_TASKS_KEY = "cw_team_tasks_v6";
 const STORAGE_PROGRAMS_KEY = "cw_team_programs_v6";
 const STORAGE_AUTH_SESSION = "cw_team_auth_session_v6";
 const STORAGE_DELETED_IDS_KEY = "cw_team_deleted_ids_v1";
+const STORAGE_DELETED_CHECKLIST_KEY = "cw_team_deleted_checklist_ids_v1";
 const STORAGE_INITIALIZED_KEY = "cw_team_store_initialized_v3";
 
 // In-memory module cache for referential stability (prevents React re-render cascades and JSON.parse churn)
@@ -63,6 +64,12 @@ let cachedClients = null;
 let cachedTasks = null;
 let cachedPrograms = null;
 let cachedCurrentUser = null;
+
+// Local mutation tracking to prevent stale server sync responses from overwriting fresh local actions
+const pendingTaskMutations = new Map(); // taskId -> { timestamp: number, task: object }
+const pendingClientMutations = new Map(); // clientId -> { timestamp: number, client: object }
+const taskSaveTimers = new Map(); // taskId -> timerId (debounced backend PUT dispatch)
+const MUTATION_GRACE_PERIOD_MS = 25000; // 25 seconds grace period for server write propagation
 
 export const getDeletedIds = () => {
   try {
@@ -81,6 +88,24 @@ export const recordDeletedId = (id) => {
     set.add(str);
     set.add(str.toLowerCase());
     localStorage.setItem(STORAGE_DELETED_IDS_KEY, JSON.stringify(Array.from(set)));
+  } catch {}
+};
+
+export const getDeletedChecklistIds = () => {
+  try {
+    const raw = localStorage.getItem(STORAGE_DELETED_CHECKLIST_KEY);
+    return raw ? new Set(JSON.parse(raw).map(String)) : new Set();
+  } catch {
+    return new Set();
+  }
+};
+
+export const recordDeletedChecklistItem = (id) => {
+  if (!id) return;
+  try {
+    const set = getDeletedChecklistIds();
+    set.add(String(id));
+    localStorage.setItem(STORAGE_DELETED_CHECKLIST_KEY, JSON.stringify(Array.from(set)));
   } catch {}
 };
 
@@ -143,6 +168,165 @@ function getInitials(name) {
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
 
+/**
+ * Intelligent task reconciliation algorithm:
+ * Merges server response with active local mutations so newly created tasks and subtasks
+ * NEVER disappear due to in-flight network propagation latency.
+ */
+function reconcileTasks(serverTasks, localTasks) {
+  const deleted = getDeletedIds();
+  const deletedChecklist = getDeletedChecklistIds();
+  const now = Date.now();
+
+  const serverTaskMap = new Map();
+  serverTasks.forEach((t) => {
+    if (t && t.id && !deleted.has(String(t.id)) && !LEGACY_MOCK_TASK_IDS.has(String(t.id))) {
+      serverTaskMap.set(t.id, t);
+    }
+  });
+
+  const localTaskMap = new Map();
+  localTasks.forEach((t) => {
+    if (t && t.id && !deleted.has(String(t.id)) && !LEGACY_MOCK_TASK_IDS.has(String(t.id))) {
+      localTaskMap.set(t.id, t);
+    }
+  });
+
+  const result = [];
+  const processedIds = new Set();
+
+  // 1. Process server tasks
+  serverTaskMap.forEach((sTask, id) => {
+    processedIds.add(id);
+    const lTask = localTaskMap.get(id);
+    const pendingMutation = pendingTaskMutations.get(id);
+    const isRecentlyMutated = pendingMutation && now - pendingMutation.timestamp < MUTATION_GRACE_PERIOD_MS;
+
+    if (!lTask || !isRecentlyMutated) {
+      const cleanChecklist = (sTask.checklist || []).filter(
+        (item) => item && item.id && !deletedChecklist.has(String(item.id))
+      );
+      result.push({ ...sTask, checklist: cleanChecklist });
+      return;
+    }
+
+    // Task was recently mutated locally: merge checklist items so rapid entries are preserved!
+    const checklistMap = new Map();
+
+    (sTask.checklist || []).forEach((item) => {
+      if (item && item.id && !deletedChecklist.has(String(item.id))) {
+        checklistMap.set(item.id, item);
+      }
+    });
+
+    (lTask.checklist || []).forEach((item) => {
+      if (item && item.id && !deletedChecklist.has(String(item.id))) {
+        checklistMap.set(item.id, item);
+      }
+    });
+
+    result.push({
+      ...sTask,
+      ...lTask,
+      checklist: Array.from(checklistMap.values()),
+    });
+  });
+
+  // 2. CRITICAL: Preserve any locally created tasks not yet received from server
+  localTaskMap.forEach((lTask, id) => {
+    if (!processedIds.has(id)) {
+      const pendingMutation = pendingTaskMutations.get(id);
+      const isRecentlyCreated = pendingMutation && now - pendingMutation.timestamp < MUTATION_GRACE_PERIOD_MS;
+      if (isRecentlyCreated || lTask._isLocalOptimistic) {
+        result.unshift(lTask);
+      }
+    }
+  });
+
+  return result;
+}
+
+/**
+ * Intelligent client reconciliation algorithm
+ */
+function reconcileClients(serverClients, localClients) {
+  const deleted = getDeletedIds();
+  const now = Date.now();
+
+  const serverClientMap = new Map();
+  serverClients.forEach((c) => {
+    if (c && c.id && !deleted.has(String(c.id)) && !LEGACY_MOCK_CLIENT_IDS.has(String(c.id))) {
+      serverClientMap.set(c.id, c);
+    }
+  });
+
+  const localClientMap = new Map();
+  localClients.forEach((c) => {
+    if (c && c.id && !deleted.has(String(c.id)) && !LEGACY_MOCK_CLIENT_IDS.has(String(c.id))) {
+      localClientMap.set(c.id, c);
+    }
+  });
+
+  const result = [];
+  const processedIds = new Set();
+
+  serverClientMap.forEach((sClient, id) => {
+    processedIds.add(id);
+    const lClient = localClientMap.get(id);
+    const pendingMutation = pendingClientMutations.get(id);
+    const isRecentlyMutated = pendingMutation && now - pendingMutation.timestamp < MUTATION_GRACE_PERIOD_MS;
+
+    if (lClient && isRecentlyMutated) {
+      result.push({ ...sClient, ...lClient });
+    } else {
+      result.push(sClient);
+    }
+  });
+
+  localClientMap.forEach((lClient, id) => {
+    if (!processedIds.has(id)) {
+      const pendingMutation = pendingClientMutations.get(id);
+      const isRecentlyCreated = pendingMutation && now - pendingMutation.timestamp < MUTATION_GRACE_PERIOD_MS;
+      if (isRecentlyCreated || lClient._isLocalOptimistic) {
+        result.unshift(lClient);
+      }
+    }
+  });
+
+  return result;
+}
+
+/**
+ * Debounces and serializes task PUT updates to prevent race conditions during rapid typing/toggling
+ */
+function scheduleTaskBackendSave(taskId, taskPayload) {
+  if (taskSaveTimers.has(taskId)) {
+    clearTimeout(taskSaveTimers.get(taskId));
+  }
+
+  const timer = setTimeout(async () => {
+    taskSaveTimers.delete(taskId);
+    const apiUrl = getApiUrl();
+    if (!apiUrl) return;
+    try {
+      await fetch(`${apiUrl}/v1/team/tasks/${taskId}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(taskPayload),
+      });
+      setTimeout(() => {
+        if (!taskSaveTimers.has(taskId)) {
+          pendingTaskMutations.delete(taskId);
+        }
+      }, 5000);
+    } catch (e) {
+      console.warn("Failed to persist task to backend:", e);
+    }
+  }, 150);
+
+  taskSaveTimers.set(taskId, timer);
+}
+
 let isSyncing = false;
 
 export const teamStore = {
@@ -178,19 +362,25 @@ export const teamStore = {
 
         const deleted = getDeletedIds();
 
-        // 2. Canonical server state from MongoDB Atlas
-        const serverUsers = Array.isArray(data.users)
-          ? cleanUsersList(data.users)
-          : [];
-        const serverClients = Array.isArray(data.clients)
+        // 2. Canonical server state reconciled with pending local mutations
+        const rawServerClients = Array.isArray(data.clients)
           ? data.clients.filter((c) => !deleted.has(String(c.id)) && !LEGACY_MOCK_CLIENT_IDS.has(String(c.id)))
           : [];
-        const serverTasks = Array.isArray(data.tasks)
+        const rawServerTasks = Array.isArray(data.tasks)
           ? data.tasks.filter((t) => !deleted.has(String(t.id)) && !LEGACY_MOCK_TASK_IDS.has(String(t.id)))
+          : [];
+        const serverUsers = Array.isArray(data.users)
+          ? cleanUsersList(data.users)
           : [];
         const serverPrograms = Array.isArray(data.programs) && data.programs.length > 0
           ? data.programs
           : null;
+
+        const currentTasks = teamStore.getTasks();
+        const currentClients = teamStore.getClients();
+
+        const serverClients = reconcileClients(rawServerClients, currentClients);
+        const serverTasks = reconcileTasks(rawServerTasks, currentTasks);
 
         // 3. Instruct backend of any local deletions it might still hold
         if (Array.isArray(data.clients)) {
@@ -215,9 +405,7 @@ export const teamStore = {
           });
         }
 
-        // 4. Change detection: compare server payload with current in-memory cache
-        const currentTasks = teamStore.getTasks();
-        const currentClients = teamStore.getClients();
+        // 4. Change detection: compare reconciled payload with current in-memory cache
         const currentUsers = teamStore.getUsers();
         const currentPrograms = teamStore.getPrograms();
 
@@ -247,7 +435,6 @@ export const teamStore = {
           }
 
           localStorage.setItem(STORAGE_INITIALIZED_KEY, "true");
-          // Re-render ONLY when state actually changed on the server
           notifyListeners();
         } else if (localStorage.getItem(STORAGE_INITIALIZED_KEY) !== "true") {
           localStorage.setItem(STORAGE_INITIALIZED_KEY, "true");
@@ -283,7 +470,6 @@ export const teamStore = {
         cachedUsers = [];
         return [];
       }
-      // Initialize on very first launch only
       const initial = cleanUsersList(INITIAL_ACCOUNTS);
       cachedUsers = initial;
       localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(initial));
@@ -316,7 +502,6 @@ export const teamStore = {
       return { success: false, error: "Email is required." };
     }
 
-    // Check duplicate email
     if (users.some((u) => (u.email || "").toLowerCase() === cleanEmail)) {
       return { success: false, error: "An account with this email already exists." };
     }
@@ -336,7 +521,6 @@ export const teamStore = {
     const updated = [...users, newUser];
     teamStore.saveUsers(updated);
 
-    // Sync to backend in background (no race condition sync)
     const apiUrl = getApiUrl();
     if (apiUrl) {
       fetch(`${apiUrl}/v1/team/users`, {
@@ -356,7 +540,6 @@ export const teamStore = {
       return { success: false, error: "User not found." };
     }
 
-    // Check email uniqueness if email is changed
     if (updates.email) {
       const cleanEmail = updates.email.trim().toLowerCase();
       const duplicate = users.find((u) => u.id !== id && (u.email || "").toLowerCase() === cleanEmail);
@@ -376,7 +559,6 @@ export const teamStore = {
 
     teamStore.saveUsers(updatedUsers);
 
-    // If the updated user is the currently logged in user, update active session
     const current = teamStore.getCurrentUser();
     if (current && current.id === id) {
       cachedCurrentUser = updatedUser;
@@ -384,7 +566,6 @@ export const teamStore = {
       notifyListeners();
     }
 
-    // Sync to backend in background (no race condition sync)
     const apiUrl = getApiUrl();
     if (apiUrl) {
       fetch(`${apiUrl}/v1/team/users/${id}`, {
@@ -404,7 +585,6 @@ export const teamStore = {
       return { success: false, error: "User not found." };
     }
 
-    // Safety: ensure at least one administrator remains
     if (target.isAdmin) {
       const remainingAdmins = users.filter((u) => u.id !== id && u.isAdmin);
       if (remainingAdmins.length === 0) {
@@ -415,27 +595,23 @@ export const teamStore = {
       }
     }
 
-    // Record tombstone permanently
     recordDeletedId(id);
     if (target.email) recordDeletedId(target.email);
 
     const updatedUsers = users.filter((u) => u.id !== id);
     teamStore.saveUsers(updatedUsers);
 
-    // Reassign tasks that were assigned to the deleted user to "reminder" so they don't break
     const tasks = teamStore.getTasks();
     const remappedTasks = tasks.map((t) =>
       t.assignedToId === id ? { ...t, assignedToId: "reminder" } : t
     );
     teamStore.saveTasks(remappedTasks);
 
-    // If the deleted user is the current user, log out
     const current = teamStore.getCurrentUser();
     if (current && current.id === id) {
       teamStore.logout();
     }
 
-    // Sync to backend in background (no race condition sync)
     const apiUrl = getApiUrl();
     if (apiUrl) {
       fetch(`${apiUrl}/v1/team/users/${id}`, {
@@ -458,7 +634,6 @@ export const teamStore = {
       };
     }
 
-    // 1. Authenticate with backend API if available
     const apiUrl = getApiUrl();
     if (apiUrl) {
       try {
@@ -486,7 +661,6 @@ export const teamStore = {
       }
     }
 
-    // 2. Local fallback verification
     const users = teamStore.getUsers();
     const account = users.find(
       (a) =>
@@ -522,7 +696,6 @@ export const teamStore = {
       const data = localStorage.getItem(STORAGE_AUTH_SESSION);
       if (data) {
         const parsed = JSON.parse(data);
-        // Verify user still exists in current active users list
         const users = teamStore.getUsers();
         const active = users.find((u) => u.id === parsed.id);
         if (active) {
@@ -579,16 +752,21 @@ export const teamStore = {
 
   addClient: (clientData) => {
     const clients = teamStore.getClients();
+    const clientId = `cli_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
     const newClient = {
       fullName: clientData.fullName.trim(),
       phone: clientData.phone.trim(),
       email: clientData.email ? clientData.email.trim() : "",
       program: clientData.program || "General Immigration",
       notes: clientData.notes ? clientData.notes.trim() : "",
-      id: `cli_${Date.now()}`,
+      id: clientId,
+      _isLocalOptimistic: true,
       status: clientData.status || "Active",
       createdAt: new Date().toISOString().split("T")[0],
     };
+
+    pendingClientMutations.set(clientId, { timestamp: Date.now(), client: newClient });
+
     const updated = [newClient, ...clients];
     teamStore.saveClients(updated);
 
@@ -598,7 +776,13 @@ export const teamStore = {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(newClient),
-      }).catch(() => {});
+      })
+        .then(() => {
+          setTimeout(() => {
+            pendingClientMutations.delete(clientId);
+          }, 5000);
+        })
+        .catch(() => {});
     }
 
     return newClient;
@@ -614,6 +798,11 @@ export const teamStore = {
       }
       return c;
     });
+
+    if (updatedClient) {
+      pendingClientMutations.set(id, { timestamp: Date.now(), client: updatedClient });
+    }
+
     teamStore.saveClients(updated);
 
     const apiUrl = getApiUrl();
@@ -622,12 +811,19 @@ export const teamStore = {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(updatedClient),
-      }).catch(() => {});
+      })
+        .then(() => {
+          setTimeout(() => {
+            pendingClientMutations.delete(id);
+          }, 5000);
+        })
+        .catch(() => {});
     }
   },
 
   deleteClient: (id) => {
     recordDeletedId(id);
+    pendingClientMutations.delete(id);
     const clients = teamStore.getClients();
     const updated = clients.filter((c) => c.id !== id && !getDeletedIds().has(String(c.id)));
     teamStore.saveClients(updated);
@@ -684,9 +880,11 @@ export const teamStore = {
   addTask: (taskData) => {
     const tasks = teamStore.getTasks();
     const isReminder = Boolean(taskData.isReminder || taskData.assignedToId === "reminder");
+    const taskId = taskData.id || `tsk_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
     const newTask = {
       ...taskData,
-      id: taskData.id || `tsk_${Date.now()}`,
+      id: taskId,
+      _isLocalOptimistic: true,
       clientId: taskData.clientId || null,
       clientName: taskData.clientName || null,
       assignedToId: taskData.assignedToId || (isReminder ? "reminder" : ""),
@@ -701,6 +899,10 @@ export const teamStore = {
       checklist: taskData.checklist || [],
       createdAt: taskData.createdAt || new Date().toISOString().split("T")[0],
     };
+
+    // Stamped into active pending mutations: protects task from being overwritten by stale sync responses
+    pendingTaskMutations.set(taskId, { timestamp: Date.now(), task: newTask });
+
     const updated = [newTask, ...tasks];
     teamStore.saveTasks(updated);
 
@@ -710,7 +912,13 @@ export const teamStore = {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(newTask),
-      }).catch(() => {});
+      })
+        .then(() => {
+          setTimeout(() => {
+            pendingTaskMutations.delete(taskId);
+          }, 5000);
+        })
+        .catch(() => {});
     }
 
     return newTask;
@@ -723,7 +931,11 @@ export const teamStore = {
 
     const tasks = teamStore.getTasks();
     let updatedTask = null;
-    const newItem = { id: `c_${Date.now()}`, text: trimmed, completed: false };
+    const newItem = {
+      id: `c_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+      text: trimmed,
+      completed: false,
+    };
 
     const updated = tasks.map((t) => {
       if (t.id === taskId) {
@@ -738,15 +950,14 @@ export const teamStore = {
       return t;
     });
 
+    if (updatedTask) {
+      pendingTaskMutations.set(taskId, { timestamp: Date.now(), task: updatedTask });
+    }
+
     teamStore.saveTasks(updated);
 
-    const apiUrl = getApiUrl();
-    if (apiUrl && updatedTask) {
-      fetch(`${apiUrl}/v1/team/tasks/${taskId}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(updatedTask),
-      }).catch(() => {});
+    if (updatedTask) {
+      scheduleTaskBackendSave(taskId, updatedTask);
     }
 
     return newItem;
@@ -770,19 +981,20 @@ export const teamStore = {
       }
       return t;
     });
+
+    if (updatedTask) {
+      pendingTaskMutations.set(taskId, { timestamp: Date.now(), task: updatedTask });
+    }
+
     teamStore.saveTasks(updated);
 
-    const apiUrl = getApiUrl();
-    if (apiUrl && updatedTask) {
-      fetch(`${apiUrl}/v1/team/tasks/${taskId}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(updatedTask),
-      }).catch(() => {});
+    if (updatedTask) {
+      scheduleTaskBackendSave(taskId, updatedTask);
     }
   },
 
   deleteChecklistItem: (taskId, checkId) => {
+    recordDeletedChecklistItem(checkId);
     const tasks = teamStore.getTasks();
     let updatedTask = null;
     const updated = tasks.map((t) => {
@@ -798,15 +1010,15 @@ export const teamStore = {
       }
       return t;
     });
+
+    if (updatedTask) {
+      pendingTaskMutations.set(taskId, { timestamp: Date.now(), task: updatedTask });
+    }
+
     teamStore.saveTasks(updated);
 
-    const apiUrl = getApiUrl();
-    if (apiUrl && updatedTask) {
-      fetch(`${apiUrl}/v1/team/tasks/${taskId}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(updatedTask),
-      }).catch(() => {});
+    if (updatedTask) {
+      scheduleTaskBackendSave(taskId, updatedTask);
     }
   },
 
@@ -828,15 +1040,15 @@ export const teamStore = {
       }
       return t;
     });
+
+    if (updatedTask) {
+      pendingTaskMutations.set(taskId, { timestamp: Date.now(), task: updatedTask });
+    }
+
     teamStore.saveTasks(updated);
 
-    const apiUrl = getApiUrl();
-    if (apiUrl && updatedTask) {
-      fetch(`${apiUrl}/v1/team/tasks/${taskId}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(updatedTask),
-      }).catch(() => {});
+    if (updatedTask) {
+      scheduleTaskBackendSave(taskId, updatedTask);
     }
   },
 
@@ -854,15 +1066,15 @@ export const teamStore = {
       }
       return t;
     });
+
+    if (updatedTask) {
+      pendingTaskMutations.set(taskId, { timestamp: Date.now(), task: updatedTask });
+    }
+
     teamStore.saveTasks(updated);
 
-    const apiUrl = getApiUrl();
-    if (apiUrl && updatedTask) {
-      fetch(`${apiUrl}/v1/team/tasks/${taskId}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(updatedTask),
-      }).catch(() => {});
+    if (updatedTask) {
+      scheduleTaskBackendSave(taskId, updatedTask);
     }
 
     return updatedTask;
@@ -870,6 +1082,11 @@ export const teamStore = {
 
   deleteTask: (taskId) => {
     recordDeletedId(taskId);
+    pendingTaskMutations.delete(taskId);
+    if (taskSaveTimers.has(taskId)) {
+      clearTimeout(taskSaveTimers.get(taskId));
+      taskSaveTimers.delete(taskId);
+    }
     const tasks = teamStore.getTasks();
     const updated = tasks.filter((t) => t.id !== taskId && !getDeletedIds().has(String(t.id)));
     teamStore.saveTasks(updated);
@@ -980,7 +1197,6 @@ export const teamStore = {
     updated[idx] = trimmedNew;
     teamStore.savePrograms(updated);
 
-    // Also update existing client records that were linked to oldName
     const clients = teamStore.getClients();
     let clientsModified = false;
     const updatedClients = clients.map((c) => {
@@ -1076,7 +1292,26 @@ export function useTeamData() {
   };
 }
 
-// Automatically start real-time sync on launch
+// Flush pending saves cleanly when user closes the window or navigates away
 if (typeof window !== "undefined") {
+  window.addEventListener("beforeunload", () => {
+    taskSaveTimers.forEach((timer, taskId) => {
+      clearTimeout(timer);
+      const current = teamStore.getTasks().find((t) => t.id === taskId);
+      if (current) {
+        const apiUrl = getApiUrl();
+        if (apiUrl) {
+          fetch(`${apiUrl}/v1/team/tasks/${taskId}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(current),
+            keepalive: true,
+          }).catch(() => {});
+        }
+      }
+    });
+    taskSaveTimers.clear();
+  });
+
   startRealtimeSync();
 }

@@ -242,6 +242,13 @@ export default function TeamTasks() {
         status: "todo",
         checklist: [],
       });
+      // Ensure the newly added task is immediately visible regardless of previous filter
+      if (filter !== "all") {
+        setFilter("all");
+      }
+      if (searchQuery) {
+        setSearchQuery("");
+      }
     }
 
     setTaskForm({
