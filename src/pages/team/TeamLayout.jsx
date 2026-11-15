@@ -329,7 +329,7 @@ function TeamLayoutContent() {
 
       {/* ── Main Outlet Content ── */}
       <main
-        className="max-w-5xl mx-auto px-3.5 sm:px-6"
+        className="w-[95%] sm:w-full max-w-5xl mx-auto px-0 sm:px-6"
         style={{
           paddingTop: "calc(5rem + env(safe-area-inset-top, 0px))",
           paddingBottom: "calc(6rem + env(safe-area-inset-bottom, 0px))",

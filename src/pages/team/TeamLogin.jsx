@@ -138,7 +138,7 @@ function TeamLoginContent() {
       <div className="hidden sm:block h-2" />
 
       {/* ── Main Sign-In Form (Exact Same Google Material 3 Design as Admin Login) ── */}
-      <div className="w-full max-w-[400px] sm:max-w-[440px] my-auto px-1 sm:px-0">
+      <div className="w-[95%] sm:w-full max-w-[400px] sm:max-w-[440px] my-auto px-0 sm:px-0 mx-auto">
         <div className="relative p-2 sm:p-4 transition-all duration-200">
           
           {/* Linear Indeterminate Progress Bar */}
