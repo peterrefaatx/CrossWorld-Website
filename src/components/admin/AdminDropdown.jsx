@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useCallback } from "react";
+import React, { useState, useRef, useEffect, useLayoutEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { ChevronDown, Check } from "lucide-react";
 import { useAdminTheme } from "@/lib/AdminThemeContext";
@@ -25,21 +25,13 @@ export function AdminDropdown({
   const [isOpen, setIsOpen] = useState(false);
   const triggerRef = useRef(null);
   const popoverRef = useRef(null);
-  const [coords, setCoords] = useState({
-    top: 0,
-    bottom: undefined,
-    left: 0,
-    width: 200,
-    minWidth: 180,
-    maxWidth: 360,
-    openUp: false,
-  });
+  const [coords, setCoords] = useState(null);
 
   const { adminTheme, isDark } = useAdminTheme();
 
-  // Calculate dynamic viewport coordinates for Portal rendering
-  const updatePosition = useCallback(() => {
-    if (!triggerRef.current) return;
+  // Calculate dynamic viewport coordinates synchronously before first paint
+  const calculatePosition = useCallback(() => {
+    if (!triggerRef.current) return null;
     const rect = triggerRef.current.getBoundingClientRect();
     const viewportHeight = window.innerHeight;
     const viewportWidth = window.innerWidth;
@@ -67,7 +59,7 @@ export function AdminDropdown({
       left = 8;
     }
 
-    setCoords({
+    return {
       top: openUp ? undefined : Math.round(rect.bottom + 4),
       bottom: openUp ? Math.round(viewportHeight - rect.top + 4) : undefined,
       left: Math.round(left),
@@ -75,27 +67,39 @@ export function AdminDropdown({
       minWidth: Math.round(minWidth),
       maxWidth: Math.round(maxWidth),
       openUp,
-    });
+    };
   }, [align]);
 
-  // Recalculate on open, window resize, and scroll (capturing scroll inside modals/cards)
-  useEffect(() => {
+  // Synchronous position update on scroll or window resize
+  useLayoutEffect(() => {
     if (!isOpen) return;
 
-    updatePosition();
-
-    const handleScrollOrResize = () => {
-      updatePosition();
+    const handleSync = () => {
+      const pos = calculatePosition();
+      if (pos) setCoords(pos);
     };
 
-    window.addEventListener("resize", handleScrollOrResize);
-    window.addEventListener("scroll", handleScrollOrResize, true);
+    handleSync();
+
+    window.addEventListener("resize", handleSync);
+    window.addEventListener("scroll", handleSync, true);
 
     return () => {
-      window.removeEventListener("resize", handleScrollOrResize);
-      window.removeEventListener("scroll", handleScrollOrResize, true);
+      window.removeEventListener("resize", handleSync);
+      window.removeEventListener("scroll", handleSync, true);
     };
-  }, [isOpen, updatePosition]);
+  }, [isOpen, calculatePosition]);
+
+  const handleToggle = () => {
+    if (disabled) return;
+    if (!isOpen) {
+      const pos = calculatePosition();
+      if (pos) setCoords(pos);
+      setIsOpen(true);
+    } else {
+      setIsOpen(false);
+    }
+  };
 
   // Close on click outside
   useEffect(() => {
@@ -228,7 +232,7 @@ export function AdminDropdown({
         <button
           type="button"
           disabled={disabled}
-          onClick={() => !disabled && setIsOpen(!isOpen)}
+          onClick={handleToggle}
           className={`inline-flex items-center gap-1.5 text-xs font-semibold transition-colors cursor-pointer select-none bg-transparent border-0 p-0 ${getStatusTextColor(
             value
           )} ${disabled ? "opacity-50 cursor-not-allowed" : ""}`}
@@ -248,7 +252,7 @@ export function AdminDropdown({
         <button
           type="button"
           disabled={disabled}
-          onClick={() => !disabled && setIsOpen(!isOpen)}
+          onClick={handleToggle}
           className={`w-full inline-flex items-center justify-between font-medium rounded-lg border transition-all cursor-pointer select-none shadow-[0_1px_2px_rgba(0,0,0,0.03)] ${
             sizeClasses[size] || sizeClasses.sm
           } ${th.bgTrigger} ${th.border} ${th.borderHover} ${
@@ -282,7 +286,7 @@ export function AdminDropdown({
       )}
 
       {/* Floating Animated Popover Menu Rendered Via Portal (Immune to all container clipping) */}
-      {isOpen && typeof document !== "undefined" && createPortal(
+      {isOpen && coords && typeof document !== "undefined" && createPortal(
         <div
           ref={popoverRef}
           role="listbox"
@@ -294,6 +298,7 @@ export function AdminDropdown({
             minWidth: `${coords.minWidth}px`,
             maxWidth: `${coords.maxWidth}px`,
             zIndex: 999999,
+            transition: "none",
           }}
           className={`rounded-xl border p-1 overflow-hidden shadow-2xl animate-in fade-in zoom-in-95 duration-100 ${
             th.popoverBg

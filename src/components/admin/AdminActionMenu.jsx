@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useCallback } from "react";
+import React, { useState, useRef, useEffect, useLayoutEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { ChevronDown } from "lucide-react";
 import { useAdminTheme } from "@/lib/AdminThemeContext";
@@ -16,12 +16,12 @@ export function AdminActionMenu({
   const [isOpen, setIsOpen] = useState(false);
   const triggerRef = useRef(null);
   const popoverRef = useRef(null);
-  const [coords, setCoords] = useState({ top: 0, bottom: undefined, left: 0, openUp: false });
+  const [coords, setCoords] = useState(null);
 
   const { isDark } = useAdminTheme();
 
-  const updatePosition = useCallback(() => {
-    if (!triggerRef.current) return;
+  const calculatePosition = useCallback(() => {
+    if (!triggerRef.current) return null;
     const rect = triggerRef.current.getBoundingClientRect();
     const viewportHeight = window.innerHeight;
     const viewportWidth = window.innerWidth;
@@ -41,31 +41,43 @@ export function AdminActionMenu({
     }
     if (left < 8) left = 8;
 
-    setCoords({
+    return {
       top: openUp ? undefined : Math.round(rect.bottom + 4),
       bottom: openUp ? Math.round(viewportHeight - rect.top + 4) : undefined,
       left: Math.round(left),
       openUp,
-    });
+    };
   }, [align, items.length]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!isOpen) return;
 
-    updatePosition();
-
-    const handleScrollOrResize = () => {
-      updatePosition();
+    const handleSync = () => {
+      const pos = calculatePosition();
+      if (pos) setCoords(pos);
     };
 
-    window.addEventListener("resize", handleScrollOrResize);
-    window.addEventListener("scroll", handleScrollOrResize, true);
+    handleSync();
+
+    window.addEventListener("resize", handleSync);
+    window.addEventListener("scroll", handleSync, true);
 
     return () => {
-      window.removeEventListener("resize", handleScrollOrResize);
-      window.removeEventListener("scroll", handleScrollOrResize, true);
+      window.removeEventListener("resize", handleSync);
+      window.removeEventListener("scroll", handleSync, true);
     };
-  }, [isOpen, updatePosition]);
+  }, [isOpen, calculatePosition]);
+
+  const handleToggle = (e) => {
+    e.stopPropagation();
+    if (!isOpen) {
+      const pos = calculatePosition();
+      if (pos) setCoords(pos);
+      setIsOpen(true);
+    } else {
+      setIsOpen(false);
+    }
+  };
 
   // Click outside to close
   useEffect(() => {
@@ -105,10 +117,7 @@ export function AdminActionMenu({
       <button
         ref={triggerRef}
         type="button"
-        onClick={(e) => {
-          e.stopPropagation();
-          setIsOpen((prev) => !prev);
-        }}
+        onClick={handleToggle}
         className={`p-1 rounded-md text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED] hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] transition-colors cursor-pointer select-none ${
           isOpen ? "bg-[#F1F3F4] dark:bg-[#3C4043] text-[#202124] dark:text-[#E8EAED]" : ""
         }`}
@@ -124,7 +133,7 @@ export function AdminActionMenu({
         />
       </button>
 
-      {isOpen && typeof document !== "undefined" && createPortal(
+      {isOpen && coords && typeof document !== "undefined" && createPortal(
         <div
           ref={popoverRef}
           role="menu"
@@ -135,6 +144,7 @@ export function AdminActionMenu({
             left: `${coords.left}px`,
             width: "140px",
             zIndex: 999999,
+            transition: "none",
           }}
           className={`rounded-xl border p-1 overflow-hidden shadow-2xl animate-in fade-in zoom-in-95 duration-100 admin-scope font-gsc select-none ${
             isDark
