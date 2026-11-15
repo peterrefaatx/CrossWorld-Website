@@ -181,7 +181,7 @@ function AdminLayoutContent() {
 
   return (
     <div
-      className={`min-h-screen admin-scope font-gsc transition-colors duration-150 antialiased ${
+      className={`min-h-screen admin-scope font-gsc antialiased ${
         themeBgMap[adminTheme] || themeBgMap.zinc
       } ${isDark ? "dark" : ""}`}
       dir="ltr"

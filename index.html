@@ -1,9 +1,137 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="dark">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+
+  <!-- Instant Mobile & Safari Status Bar / Theme Color (evaluated before first paint) -->
+  <meta name="theme-color" id="theme-color-meta" content="#01111d" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CrossWorld" />
+
+  <!-- Instant Theme & Canvas Initialization (Zero-FOUC, executed synchronously before first layout) -->
+  <script>
+    (function () {
+      try {
+        var p = window.location.pathname;
+        var isContact = p.indexOf('/contact') !== -1;
+        var isTeam = p.indexOf('/team') !== -1;
+        var isAdmin = p.indexOf('/islamworld') !== -1;
+        var isApp = isTeam || isAdmin;
+
+        var savedAdminTheme = localStorage.getItem('cw_admin_theme');
+        var savedTheme = localStorage.getItem('theme');
+
+        var isDark = isApp
+          ? (savedAdminTheme !== 'zinc')
+          : (!isContact && savedTheme !== 'light');
+
+        var root = document.documentElement;
+        if (isTeam) {
+          root.setAttribute('data-app', 'team');
+        } else if (isAdmin) {
+          root.setAttribute('data-app', 'admin');
+        } else {
+          root.removeAttribute('data-app');
+        }
+
+        var themeColor, bgColor;
+
+        if (isContact) {
+          root.classList.add('contact-active');
+          root.classList.remove('dark');
+          root.style.colorScheme = 'light';
+          themeColor = '#ffffff';
+          bgColor = '#F8FAFB';
+        } else if (isApp) {
+          root.classList.remove('contact-active');
+          if (isDark) {
+            root.classList.add('dark');
+            root.style.colorScheme = 'dark';
+            themeColor = isTeam ? '#202124' : '#18181c';
+            bgColor = isTeam ? '#202124' : '#151518';
+          } else {
+            root.classList.remove('dark');
+            root.style.colorScheme = 'light';
+            themeColor = '#ffffff';
+            bgColor = isTeam ? '#F0F4F9' : '#F4F4F5';
+          }
+        } else {
+          root.classList.remove('contact-active');
+          if (isDark) {
+            root.classList.add('dark');
+            root.style.colorScheme = 'dark';
+            themeColor = '#01111d';
+            bgColor = '#01111d';
+          } else {
+            root.classList.remove('dark');
+            root.style.colorScheme = 'light';
+            themeColor = '#ffffff';
+            bgColor = '#F9F9FA';
+          }
+        }
+
+        root.style.backgroundColor = bgColor;
+        if (document.body) {
+          document.body.style.backgroundColor = bgColor;
+        }
+
+        var meta = document.getElementById('theme-color-meta');
+        if (meta) meta.content = themeColor;
+      } catch (e) {}
+    })();
+  </script>
+
+  <script>
+    document.documentElement.classList.add('js');
+  </script>
+
+  <style>
+    /* Critical Zero-FOUC Canvas Styling */
+    html {
+      color-scheme: dark;
+      background-color: #01111d;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+    }
+    html.dark, html.dark body {
+      background-color: #01111d !important;
+      color-scheme: dark !important;
+    }
+    html[data-app="team"].dark, html[data-app="team"].dark body {
+      background-color: #202124 !important;
+      color-scheme: dark !important;
+    }
+    html[data-app="admin"].dark, html[data-app="admin"].dark body {
+      background-color: #151518 !important;
+      color-scheme: dark !important;
+    }
+    html:not(.dark), html:not(.dark) body {
+      background-color: #F9F9FA !important;
+      color-scheme: light !important;
+    }
+    html[data-app="team"]:not(.dark), html[data-app="team"]:not(.dark) body {
+      background-color: #F0F4F9 !important;
+      color-scheme: light !important;
+    }
+    html[data-app="admin"]:not(.dark), html[data-app="admin"]:not(.dark) body {
+      background-color: #F4F4F5 !important;
+      color-scheme: light !important;
+    }
+    html.contact-active, html.contact-active body {
+      background-color: #F8FAFB !important;
+      color-scheme: light !important;
+    }
+    /* Hide static pre-rendered fallback content when JavaScript is enabled */
+    html.js #prerender-seo-content {
+      display: none !important;
+    }
+  </style>
 
   <!-- Universal Zoom Prevention: Disables pinch-to-zoom, gesture zoom & double-tap zooming on mobile -->
   <script>
@@ -42,12 +170,6 @@
     })();
   </script>
 
-  <!-- Instant Mobile & Safari Status Bar / Theme Color (evaluated before first paint) -->
-  <meta name="theme-color" id="theme-color-meta" content="#18181c" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="CrossWorld" />
   <!-- Disable all browser console output and error logging immediately on page load -->
   <script>
     (function () {
@@ -91,57 +213,6 @@
       } catch (e) {}
     })();
   </script>
-
-  <script>
-    (function () {
-      try {
-        var pathname = window.location.pathname;
-        var isAdmin = pathname.indexOf('/islamworld') !== -1;
-        var isContact = pathname.indexOf('/contact') !== -1;
-        var savedAdminTheme = localStorage.getItem('cw_admin_theme');
-        var savedTheme = localStorage.getItem('theme');
-        var isDark = isAdmin ? (savedAdminTheme !== 'zinc') : (!isContact && savedTheme !== 'light');
-
-        var root = document.documentElement;
-        if (isContact) {
-          root.classList.add('contact-active');
-        }
-        var themeColor = isDark ? (isAdmin ? '#18181c' : '#01111d') : '#ffffff';
-        var bgColor = isDark ? (isAdmin ? '#151518' : '#01111d') : '#F9F9FA';
-
-        if (isDark) {
-          root.classList.add('dark');
-          root.style.colorScheme = 'dark';
-        } else {
-          root.classList.remove('dark');
-          root.style.colorScheme = 'light';
-        }
-        root.style.backgroundColor = bgColor;
-
-        var meta = document.getElementById('theme-color-meta');
-        if (meta) meta.content = themeColor;
-      } catch (e) {}
-    })();
-  </script>
-
-  <script>
-    document.documentElement.classList.add('js');
-  </script>
-
-  <style>
-    html.dark:not(.contact-active), html.dark:not(.contact-active) body {
-      background-color: #151518 !important;
-      color-scheme: dark !important;
-    }
-    html.contact-active, html.contact-active body {
-      background-color: #F8FAFB !important;
-      color-scheme: light !important;
-    }
-    /* Hide static pre-rendered fallback content when JavaScript is enabled */
-    html.js #prerender-seo-content {
-      display: none !important;
-    }
-  </style>
 
   <!-- Google Consent Mode v2 (EEA compliance) & Deferred Google Tag Manager -->
   <script>

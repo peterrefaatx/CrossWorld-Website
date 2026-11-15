@@ -453,5 +453,14 @@ export const database = {
       }
       return memoryDatabase.teamPrograms.delete(name);
     },
+
+    // ── TOMBSTONES ──
+    getTombstones: async () => {
+      if (useMongoDB) {
+        const tombstones = await TeamTombstoneModel.find().lean();
+        return tombstones.map((t) => String(t.deletedId));
+      }
+      return (memoryDatabase.teamDeletedIds || []).map(String);
+    },
   }
 };

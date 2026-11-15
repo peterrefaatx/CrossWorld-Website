@@ -51,7 +51,8 @@ router.get('/sync', async (req, res) => {
     const clients = await database.team.getClients();
     const tasks = await database.team.getTasks();
     const programs = await database.team.getPrograms();
-    res.json({ users: users.map(sanitizeUser), clients, tasks, programs });
+    const deletedIds = await database.team.getTombstones();
+    res.json({ users: users.map(sanitizeUser), clients, tasks, programs, deletedIds });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }

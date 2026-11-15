@@ -163,7 +163,7 @@ app.use(express.urlencoded({ limit: '1mb', extended: true }));
 const isDev = process.env.NODE_ENV === 'development';
 const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: isDev ? 10000 : 100,
+  max: isDev ? 20000 : 6000, // 6,000 requests per 15 min allows continuous real-time team polling
   message: 'Too many requests from this IP, please try again later',
   standardHeaders: true,
   legacyHeaders: false,

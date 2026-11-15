@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, Suspense } from "react";
 import { Outlet, NavLink, useNavigate, Navigate, useLocation } from "react-router-dom";
 import {
   FolderKanban,
@@ -227,7 +227,7 @@ function TeamLayoutContent() {
 
   return (
     <div
-      className={`min-h-screen admin-scope font-gsc transition-colors duration-150 antialiased ${
+      className={`min-h-screen admin-scope font-gsc antialiased ${
         isDark ? "bg-[#202124] text-[#E8EAED] dark" : "bg-[#F0F4F9] text-[#202124]"
       }`}
       dir="ltr"
@@ -264,7 +264,9 @@ function TeamLayoutContent() {
           paddingBottom: "calc(6rem + env(safe-area-inset-bottom, 0px))",
         }}
       >
-        <Outlet />
+        <Suspense fallback={null}>
+          <Outlet />
+        </Suspense>
       </main>
 
       {/* ── Bottom Navigation Bar (Matching AdminMobileNav 3-Tab Style) ── */}

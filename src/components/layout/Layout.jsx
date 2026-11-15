@@ -50,7 +50,7 @@ export default function Layout() {
         )
       )}
       <main id="main-content" className="flex-1 min-h-screen" role="main">
-        <Suspense fallback={<div data-page-loading="true" className="min-h-screen bg-[#F8FAFB]" />}>
+        <Suspense fallback={<div data-page-loading="true" className="min-h-screen bg-transparent" />}>
           <Outlet />
         </Suspense>
       </main>

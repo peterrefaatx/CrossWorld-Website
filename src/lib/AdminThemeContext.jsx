@@ -6,10 +6,10 @@ export function AdminThemeProvider({ children }) {
   const [adminTheme, setAdminTheme] = useState(() => {
     try {
       const saved = localStorage.getItem("cw_admin_theme");
-      if (saved === "dark" || saved === "black") return "dark";
-      return "zinc";
+      if (saved === "zinc") return "zinc";
+      return "dark";
     } catch {
-      return "zinc";
+      return "dark";
     }
   });
 
@@ -42,25 +42,32 @@ export function AdminThemeProvider({ children }) {
       }
     };
 
+    const isTeam = window.location.pathname.startsWith('/team');
+    const darkBg = isTeam ? '#202124' : '#151518';
+    const lightBg = isTeam ? '#F0F4F9' : '#F4F4F5';
+
     if (isDark) {
-      root.classList.add("dark");
+      if (!root.classList.contains("dark")) root.classList.add("dark");
       root.style.colorScheme = "dark";
-      root.style.backgroundColor = "#202124";
-      body.style.backgroundColor = "#202124";
-      setMetaThemeColor("#202124");
+      if (root.style.backgroundColor !== darkBg) root.style.backgroundColor = darkBg;
+      if (body.style.backgroundColor !== darkBg) body.style.backgroundColor = darkBg;
+      setMetaThemeColor(darkBg);
     } else {
       root.classList.remove("dark");
       root.style.colorScheme = "light";
-      root.style.backgroundColor = "#F0F4F9";
-      body.style.backgroundColor = "#F0F4F9";
+      if (root.style.backgroundColor !== lightBg) root.style.backgroundColor = lightBg;
+      if (body.style.backgroundColor !== lightBg) body.style.backgroundColor = lightBg;
       setMetaThemeColor("#FFFFFF");
     }
 
     return () => {
-      // Clean up styles when navigating away from the admin panel
-      root.style.colorScheme = "";
-      root.style.backgroundColor = "";
-      body.style.backgroundColor = "";
+      // Clean up styles ONLY when truly navigating away from admin / team routes
+      const nextPath = window.location.pathname;
+      if (!nextPath.startsWith('/islamworld') && !nextPath.startsWith('/team')) {
+        root.style.colorScheme = "";
+        root.style.backgroundColor = "";
+        body.style.backgroundColor = "";
+      }
     };
   }, [isDark]);
 

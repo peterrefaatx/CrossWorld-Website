@@ -7,28 +7,37 @@ export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState('dark');
 
   useEffect(() => {
-    // When on admin routes or contact page, don't force dark mode
-    if (window.location.pathname.startsWith('/islamworld') || window.location.pathname.includes('/contact')) {
+    // When on admin routes, team routes or contact page, don't force dark mode or override app styling
+    const p = window.location.pathname;
+    if (p.startsWith('/islamworld') || p.startsWith('/team') || p.includes('/contact')) {
       return;
     }
 
     const root = window.document.documentElement;
     const body = window.document.body;
     
-    // Remove both classes first
-    root.classList.remove('light', 'dark');
+    // Ensure dark class is active on root without triggering remove/add class jitter
+    if (!root.classList.contains('dark')) {
+      root.classList.add('dark');
+    }
+    root.classList.remove('light');
     
     // Always add dark theme for public site
-    root.classList.add('dark');
     root.style.colorScheme = 'dark';
-    root.style.backgroundColor = '#01111d';
-    body.style.backgroundColor = '#01111d';
+    if (root.style.backgroundColor !== '#01111d') {
+      root.style.backgroundColor = '#01111d';
+    }
+    if (body.style.backgroundColor !== '#01111d') {
+      body.style.backgroundColor = '#01111d';
+    }
 
     const metas = document.querySelectorAll('meta[name="theme-color"]');
     metas.forEach((m) => m.setAttribute('content', '#01111d'));
     
     // Save to localStorage
-    localStorage.setItem('theme', 'dark');
+    try {
+      localStorage.setItem('theme', 'dark');
+    } catch (e) {}
   }, [theme]);
 
   const toggleTheme = () => {

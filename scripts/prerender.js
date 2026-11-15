@@ -618,8 +618,10 @@ function renderHtmlFile({
       .replace(/<link\s+rel="preload"[^>]*\/Herosecvideos\/hero-poster[^>]*>\s*/gi, '');
   }
 
-  // 1. html lang & dir
-  html = html.replace(/<html[^>]*>/i, `<html lang="${lang}" dir="${dir}">`);
+  // 1. html lang & dir & dark mode class
+  const isContact = Boolean(canonicalUrl && canonicalUrl.includes('/contact'));
+  const htmlClass = isContact ? 'contact-active' : 'dark';
+  html = html.replace(/<html[^>]*>/i, `<html lang="${lang}" dir="${dir}" class="${htmlClass}">`);
 
   // 2. title
   html = html.replace(/<title>.*?<\/title>/i, `<title>${cleanTitle}</title>`);
@@ -958,6 +960,7 @@ export function prerender() {
   // 3. Pre-render Dedicated /team PWA Shell with specialized full brand Apple Touch Icon & Strict Noindex
   console.log('[Prerender] Generating dedicated static shell for /team PWA...');
   const teamHtml = template
+    .replace(/<html[^>]*>/i, '<html lang="en" dir="ltr" class="dark" data-app="team">')
     .replace(
       /<meta name="robots"[^>]*>/i,
       '<meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />\n  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet" />'
