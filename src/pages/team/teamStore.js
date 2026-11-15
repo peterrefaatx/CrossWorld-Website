@@ -724,14 +724,19 @@ export const teamStore = {
     }
   },
 
-  toggleTaskStatus: (taskId) => {
+  toggleTaskStatus: (taskId, completerUser) => {
     const tasks = teamStore.getTasks();
+    const user = completerUser || teamStore.getCurrentUser();
     let updatedTask = null;
     const updated = tasks.map((t) => {
       if (t.id === taskId) {
+        const isNowDone = t.status !== "done";
         updatedTask = {
           ...t,
-          status: t.status === "done" ? "todo" : "done",
+          status: isNowDone ? "done" : "todo",
+          completedById: isNowDone ? user?.id : null,
+          completedByName: isNowDone ? user?.name : null,
+          completedAt: isNowDone ? new Date().toISOString() : null,
         };
         return updatedTask;
       }

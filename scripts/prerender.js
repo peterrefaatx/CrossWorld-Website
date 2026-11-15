@@ -985,6 +985,7 @@ export function prerender() {
 
   writeHtml('team', teamHtml);
   writeHtml('team/tasks', teamHtml);
+  writeHtml('team/reminders', teamHtml);
   writeHtml('team/files', teamHtml);
   writeHtml('team/login', teamHtml);
 

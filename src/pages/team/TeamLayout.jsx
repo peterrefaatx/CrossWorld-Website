@@ -188,13 +188,22 @@ function TeamLayoutContent() {
     return <Navigate to="/team/login" replace />;
   }
 
-  // Filter tasks belonging to current user
-  const userTasks = tasks.filter(
+  // Filter standard tasks belonging to current user (reminders separated)
+  const standardTasks = tasks.filter(
+    (t) => !Boolean(t && (t.isReminder || t.assignedToId === "reminder"))
+  );
+  const userTasks = standardTasks.filter(
     (t) => currentUser.isAdmin || t.assignedToId === currentUser.id
   );
   const pendingTasksCount = userTasks.filter((t) => t.status !== "done").length;
   const urgentTasksCount = userTasks.filter(
     (t) => t.status !== "done" && t.priority === "urgent"
+  ).length;
+
+  const remindersCount = tasks.filter(
+    (t) =>
+      Boolean(t && (t.isReminder || t.assignedToId === "reminder")) &&
+      t.status !== "done"
   ).length;
 
   const handleLogout = () => {
@@ -405,7 +414,39 @@ function TeamLayoutContent() {
             )}
           </NavLink>
 
-          {/* Tab 3: Team & Users */}
+          {/* Tab 3: Reminders (Separated dedicated tab) */}
+          <NavLink
+            to="/team/reminders"
+            className={({ isActive }) =>
+              `flex flex-col items-center justify-center flex-1 py-1 px-1 rounded-xl transition-all min-h-[46px] select-none ${
+                isActive
+                  ? "text-[#041E49] dark:text-[#C2E7FF] font-semibold"
+                  : "text-[#5F6368] dark:text-[#9AA0A6] font-medium hover:text-[#202124] dark:hover:text-[#E8EAED]"
+              }`
+            }
+          >
+            {({ isActive }) => (
+              <>
+                <div
+                  className={`flex items-center justify-center w-12 h-7 rounded-full transition-colors relative ${
+                    isActive ? "bg-[#D3E3FD] dark:bg-[#004A77]" : ""
+                  }`}
+                >
+                  <Bell className="w-4 h-4 text-[#E37400]" strokeWidth={isActive ? 2.3 : 2} />
+                  {remindersCount > 0 && (
+                    <span className="absolute -top-1 -right-1 px-1 min-w-[14px] h-[14px] rounded-full bg-[#E37400] text-white text-[9px] font-bold flex items-center justify-center">
+                      {remindersCount}
+                    </span>
+                  )}
+                </div>
+                <span className="text-[10px] tracking-tight mt-0.5 font-gsc leading-none">
+                  Reminders
+                </span>
+              </>
+            )}
+          </NavLink>
+
+          {/* Tab 4: Team & Users */}
           <NavLink
             to="/team/settings"
             className={({ isActive }) =>

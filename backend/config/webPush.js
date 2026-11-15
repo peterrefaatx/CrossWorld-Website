@@ -37,7 +37,7 @@ export async function sendTeamPushNotification({
 }) {
   try {
     let query = {};
-    if (targetUserId && targetUserId !== 'all' && targetUserId !== 'reminder') {
+    if (targetUserId && targetUserId !== 'all') {
       query = { userId: targetUserId };
     }
 

@@ -256,9 +256,27 @@ router.put('/tasks/:id', async (req, res) => {
 
     const saved = await database.team.saveTask(taskPayload);
 
-    // Trigger Mobile Web Push Notification on reassignment or urgent update
+    // Trigger Mobile Web Push Notification on completion, reassignment or urgent update
     try {
-      if (saved.status !== 'done') {
+      if (saved.status === 'done') {
+        // When task is completed, notify the person who assigned it
+        const creatorId = saved.createdById;
+        const completerId = req.body.completedById || req.body.updatedById;
+        const completerName = req.body.completedByName || req.body.updatedByName || 'Team Member';
+        const clientPrefix = saved.clientName ? `[${saved.clientName}] ` : '';
+
+        // Only notify the assigner if someone else completed it
+        if (creatorId && creatorId !== completerId) {
+          sendTeamPushNotification({
+            targetUserId: creatorId,
+            title: '✅ Task Completed',
+            body: `${completerName} completed: ${clientPrefix}${saved.title}`,
+            url: saved.isReminder ? '/team/reminders' : '/team/tasks',
+            tag: `task_done_${saved.id}`,
+            data: { taskId: saved.id, status: 'done' },
+          }).catch((e) => console.warn('Push error on task completion:', e.message));
+        }
+      } else {
         const priorityLabel = (saved.priority || 'normal').toUpperCase();
         const clientPrefix = saved.clientName ? `[${saved.clientName}] ` : '';
         const effectiveHours = saved.reminderIntervalHours || 12;
@@ -269,7 +287,7 @@ router.put('/tasks/:id', async (req, res) => {
             targetUserId: saved.remindTarget || 'all',
             title: `⏰ Reminder Updated (${effectiveHours}h)`,
             body: `${clientPrefix}${saved.title} (Every ${effectiveHours}h until completed)`,
-            url: '/team/tasks',
+            url: '/team/reminders',
             tag: `task_reminder_${saved.id}`,
             data: { taskId: saved.id, isReminder: true },
           }).catch(() => {});

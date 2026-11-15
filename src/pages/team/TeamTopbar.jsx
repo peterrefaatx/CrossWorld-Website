@@ -144,7 +144,11 @@ export function TeamTopbar({ clients = [], tasks = [], currentUser, onOpenQuickA
     setSearchOpen(false);
     setMobileSearchOpen(false);
     setSearchQuery("");
-    navigate("/team/tasks");
+    if (task && (task.isReminder || task.assignedToId === "reminder")) {
+      navigate("/team/reminders");
+    } else {
+      navigate("/team/tasks");
+    }
   };
 
   const renderResultsList = () => {
