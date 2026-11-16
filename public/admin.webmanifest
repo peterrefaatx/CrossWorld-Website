@@ -2,7 +2,7 @@
   "name": "CrossWorld Admin",
   "short_name": "CW Admin",
   "start_url": "/islamworld",
-  "scope": "/islamworld/",
+  "scope": "/islamworld",
   "display": "standalone",
   "background_color": "#FFFFFF",
   "theme_color": "#202124",

@@ -65,18 +65,37 @@ const sanitizeMessage = (msg) => {
 
 function LoginContent() {
   // Navigation & Auth
-  const { login, verify2FA } = useAuth();
+  const { login, verify2FA, isAuthenticated } = useAuth();
   const navigate = useNavigate();
   const { adminTheme, setAdminTheme, isDark } = useAdminTheme();
+
+  // If already authenticated, redirect straight to admin panel immediately
+  useEffect(() => {
+    if (isAuthenticated) {
+      navigate('/islamworld', { replace: true });
+    }
+  }, [isAuthenticated, navigate]);
 
   // Step state: 'password' | '2fa'
   const [step, setStep] = useState("password");
 
-  // Step 1: Password inputs
-  const [email, setEmail] = useState("");
+  // Step 1: Password inputs with Remember Me prefill
+  const [email, setEmail] = useState(() => {
+    try {
+      return localStorage.getItem("cw_admin_remember_email") || "";
+    } catch {
+      return "";
+    }
+  });
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [rememberMe, setRememberMe] = useState(false);
+  const [rememberMe, setRememberMe] = useState(() => {
+    try {
+      return localStorage.getItem("cw_admin_remember_me") === "true";
+    } catch {
+      return false;
+    }
+  });
 
   // Step 2: 2-Step Verification state
   const [tempToken, setTempToken] = useState("");
@@ -174,6 +193,15 @@ function LoginContent() {
 
       // Case A: Device was already trusted -> Logged in directly!
       if (result.status === "success") {
+        try {
+          if (rememberMe) {
+            localStorage.setItem("cw_admin_remember_email", email.trim());
+            localStorage.setItem("cw_admin_remember_me", "true");
+          } else {
+            localStorage.removeItem("cw_admin_remember_email");
+            localStorage.removeItem("cw_admin_remember_me");
+          }
+        } catch {}
         toast.success("Welcome back! Signed in to Admin Console.");
         navigate("/islamworld");
         return;
@@ -277,6 +305,15 @@ function LoginContent() {
       });
 
       if (result.status === "success") {
+        try {
+          if (rememberMe) {
+            localStorage.setItem("cw_admin_remember_email", email.trim());
+            localStorage.setItem("cw_admin_remember_me", "true");
+          } else {
+            localStorage.removeItem("cw_admin_remember_email");
+            localStorage.removeItem("cw_admin_remember_me");
+          }
+        } catch {}
         toast.success(
           trustDevice
             ? "Device verified & trusted! Welcome back."

@@ -113,13 +113,20 @@ export const prefetchAdminData = async () => {
   }
 };
 
+const DEFAULT_TOKEN_LIFETIME = 90 * 24 * 60 * 60 * 1000; // 90 days persistent session for PWA
+
 // Get token from localStorage and check expiry
 const getToken = () => {
+  if (typeof window === 'undefined') return null;
   const token = localStorage.getItem('auth_token');
-  const expiry = localStorage.getItem('token_expiry');
+  if (!token) return null;
 
-  if (!token || !expiry) {
-    return null;
+  const expiry = localStorage.getItem('token_expiry');
+  // If token exists but expiry was omitted or corrupt, replenish with a valid 90-day window
+  if (!expiry || isNaN(parseInt(expiry))) {
+    const freshExpiry = Date.now() + DEFAULT_TOKEN_LIFETIME;
+    localStorage.setItem('token_expiry', freshExpiry.toString());
+    return token;
   }
 
   // Check if token is expired
@@ -131,17 +138,20 @@ const getToken = () => {
   return token;
 };
 
-// Set token in localStorage with expiry
+// Set token in localStorage with 90-day expiry for persistent PWA login
 const setToken = (token) => {
-  const expiry = Date.now() + (7 * 24 * 60 * 60 * 1000); // 7 days
+  if (typeof window === 'undefined' || !token) return;
+  const expiry = Date.now() + DEFAULT_TOKEN_LIFETIME;
   localStorage.setItem('auth_token', token);
   localStorage.setItem('token_expiry', expiry.toString());
 };
 
-// Remove token from localStorage
+// Remove token from localStorage and clean user session
 const removeToken = () => {
+  if (typeof window === 'undefined') return;
   localStorage.removeItem('auth_token');
   localStorage.removeItem('token_expiry');
+  localStorage.removeItem('cw_admin_user_session');
 };
 
 // API request helper with Multi-Tier Cache (L1 Memory + L2 SessionStorage)
