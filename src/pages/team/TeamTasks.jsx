@@ -515,57 +515,65 @@ export default function TeamTasks() {
                     )}
                   </div>
 
-                  {/* Checklist Subtasks */}
+                  {/* Checklist Subtasks (Uiverse Aether Checkset) */}
                   {task.checklist && task.checklist.length > 0 && (
-                    <div className="space-y-1 pt-1 border-t-0">
-                      <div className="flex items-center justify-between text-[11px] text-[#5F6368] dark:text-[#9AA0A6] mb-1">
-                        <span>Checklist</span>
-                        <span>
-                          {completedCount} of {totalCount} completed
-                        </span>
-                      </div>
+                    <fieldset className="aether-checkset">
+                      <legend className="aether-checkset__legend">
+                        Subtasks • {completedCount} / {totalCount}
+                      </legend>
 
-                      {task.checklist.map((item) => (
-                        <div
-                          key={item.id}
-                          className="group flex items-center justify-between gap-2 text-xs py-1 px-1.5 rounded-lg hover:bg-[#F8FAFD] dark:hover:bg-[#303134] transition-colors"
-                        >
-                          <button
-                            type="button"
-                            role="checkbox"
-                            aria-checked={item.completed}
-                            aria-label={`Mark "${item.text}" as ${item.completed ? "incomplete" : "complete"}`}
-                            onClick={() => store.toggleChecklistItem(task.id, item.id)}
-                            className="flex items-center gap-2 flex-1 min-w-0 text-left cursor-pointer bg-transparent border-0 p-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1A73E8] rounded"
-                          >
-                            {item.completed ? (
-                              <CheckCircle2 className="w-3.5 h-3.5 text-[#1E8E3E] dark:text-[#81C995] shrink-0" />
-                            ) : (
-                              <Square className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
-                            )}
-                            <span
-                              className={`text-xs truncate ${
-                                item.completed
-                                  ? "line-through text-[#5F6368] dark:text-[#9AA0A6]"
-                                  : "text-[#202124] dark:text-[#E8EAED]"
-                              }`}
+                      {task.checklist.map((item, idx) => (
+                        <label key={item.id} className="aether-check group">
+                          <input
+                            type="checkbox"
+                            className="aether-check__input"
+                            checked={!!item.completed}
+                            onChange={() => store.toggleChecklistItem(task.id, item.id)}
+                          />
+                          <span className="aether-check__box" aria-hidden="true">
+                            <svg
+                              className="aether-check__mark"
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="10"
+                              height="10"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="3"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
                             >
-                              {item.text}
-                            </span>
-                          </button>
-
-                          <button
-                            type="button"
-                            onClick={(e) => handlePromptDeleteChecklistItem(task.id, item, e)}
-                            className="opacity-70 sm:opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity p-1 rounded hover:bg-[#FCE8E6] text-[#5F6368] hover:text-[#D93025] dark:hover:bg-[#3C1E1E] dark:hover:text-[#F28B82] cursor-pointer shrink-0"
-                            title="Delete checklist item"
-                            aria-label={`Delete checklist item "${item.text}"`}
+                              <path d="M5 12l5 5l10 -10"></path>
+                            </svg>
+                          </span>
+                          <span
+                            className={`aether-check__label ${
+                              item.completed ? "line-through opacity-50" : ""
+                            }`}
                           >
-                            <Trash2 className="w-3 h-3" />
-                          </button>
-                        </div>
+                            {item.text}
+                          </span>
+                          <div className="flex items-center gap-2 ml-auto">
+                            <span className="aether-check__meta font-mono">
+                              {String(idx + 1).padStart(3, "0")}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                handlePromptDeleteChecklistItem(task.id, item, e);
+                              }}
+                              className="opacity-70 sm:opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity p-1 rounded hover:bg-[#FCE8E6] text-[#6B7280] hover:text-[#D93025] dark:hover:bg-[#3C1E1E] dark:hover:text-[#F28B82] cursor-pointer shrink-0"
+                              title="Delete checklist item"
+                              aria-label={`Delete checklist item "${item.text}"`}
+                            >
+                              <Trash2 className="w-3 h-3" />
+                            </button>
+                          </div>
+                        </label>
                       ))}
-                    </div>
+                    </fieldset>
                   )}
 
                   {/* Quick add checklist item */}
@@ -583,9 +591,9 @@ export default function TeamTasks() {
                           [task.id]: e.target.value,
                         })
                       }
-                      className="flex-1 h-10 px-3.5 text-[13px] border-0 rounded-xl bg-[#F1F3F4] dark:bg-[#303134] text-[#202124] dark:text-[#E8EAED] placeholder:text-[#5F6368] dark:placeholder:text-[#9AA0A6] focus:outline-none focus:ring-2 focus:ring-[#1A73E8]/40 dark:focus:ring-[#8AB4F8]/40"
+                      className="flex-1 h-10 px-3.5 text-[13px] border-0 rounded-xl bg-[#EEF0F4] dark:bg-[#303134] text-[#111827] dark:text-[#E8EAED] placeholder:text-[#9CA3AF] dark:placeholder:text-[#9AA0A6] focus:outline-none focus:ring-2 focus:ring-[#111827]/20 dark:focus:ring-white/30"
                     />
-                    <AdminButton variant="secondary" size="sm" type="submit" className="h-10 px-4 border-0">
+                    <AdminButton variant="secondary" size="sm" type="submit">
                       Add
                     </AdminButton>
                   </form>
