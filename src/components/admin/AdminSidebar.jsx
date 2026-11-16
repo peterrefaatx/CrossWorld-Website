@@ -237,21 +237,23 @@ export function AdminSidebar({
       {/* Mobile Drawer Overlay Backdrop (< lg screens, clipped under header) */}
       {mobileOpen && (
         <div
-          className="fixed top-16 inset-x-0 bottom-0 z-40 bg-black/40 backdrop-blur-[2px] lg:hidden animate-in fade-in duration-200"
+          className="fixed inset-x-0 bottom-0 z-40 bg-black/40 backdrop-blur-[2px] lg:hidden animate-in fade-in duration-200"
+          style={{ top: "calc(4rem + env(safe-area-inset-top, 0px))" }}
           onClick={onCloseMobile}
           aria-hidden="true"
         />
       )}
 
-      {/* ── Admin Left Sidebar (Starts strictly under header at top-16, matching layout background) ── */}
+      {/* ── Admin Left Sidebar (Starts strictly under header, matching layout background) ── */}
       <aside
-        className={`fixed top-16 bottom-0 left-0 z-40 flex flex-col bg-[#F0F4F9] dark:bg-[#202124] border-0 shadow-none transition-all duration-200 ease-out select-none overflow-x-hidden ${
+        className={`fixed bottom-0 left-0 z-40 flex flex-col bg-[#F0F4F9] dark:bg-[#202124] border-0 shadow-none transition-all duration-200 ease-out select-none overflow-x-hidden ${
           isCollapsed ? "lg:w-16" : "lg:w-64"
         } w-72 max-w-[85vw] lg:max-w-none ${
           mobileOpen
             ? "translate-x-0"
             : "-translate-x-full lg:translate-x-0"
         }`}
+        style={{ top: "calc(4rem + env(safe-area-inset-top, 0px))" }}
       >
         {/* ── Top Live Site Button (Direct external link to live site, no dropdown arrow) ── */}
         <div className="p-2 pb-2 shrink-0">

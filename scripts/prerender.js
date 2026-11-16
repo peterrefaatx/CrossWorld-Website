@@ -990,6 +990,41 @@ export function prerender() {
   writeHtml('team/settings', teamHtml);
   writeHtml('team/login', teamHtml);
 
+  // 4. Pre-render Dedicated /islamworld Admin PWA Shell with specialized brand Apple Touch Icon & Strict Noindex
+  console.log('[Prerender] Generating dedicated static shell for /islamworld Admin PWA...');
+  const adminHtml = template
+    .replace(/<html[^>]*>/i, '<html lang="en" dir="ltr" class="dark" data-app="admin">')
+    .replace(
+      /<meta name="robots"[^>]*>/i,
+      '<meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />\n  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet" />'
+    )
+    .replace(/<link rel="canonical"[^>]*>/i, '')
+    .replace(
+      /<link rel="apple-touch-icon"[^>]*>/i,
+      '<link rel="apple-touch-icon" sizes="180x180" href="/admin-apple-touch-icon.png?v=20" />'
+    )
+    .replace(
+      /<link rel="manifest"[^>]*>/i,
+      '<link rel="manifest" href="/admin.webmanifest?v=20" />'
+    )
+    .replace(
+      /<meta name="apple-mobile-web-app-title"[^>]*>/i,
+      '<meta name="apple-mobile-web-app-title" content="CrossWorld Admin" />'
+    )
+    .replace(
+      /<title>.*?<\/title>/i,
+      '<title>CrossWorld Admin Console</title>'
+    );
+
+  writeHtml('islamworld', adminHtml);
+  writeHtml('islamworld/login', adminHtml);
+  writeHtml('islamworld/articles', adminHtml);
+  writeHtml('islamworld/testimonials', adminHtml);
+  writeHtml('islamworld/submissions', adminHtml);
+  writeHtml('islamworld/campaigns', adminHtml);
+  writeHtml('islamworld/invoices', adminHtml);
+  writeHtml('islamworld/settings', adminHtml);
+
   console.log(`[Prerender Success] Successfully generated ${renderedCount} fully static, SEO-complete HTML pages!`);
 
   // Synchronize Render static routing blueprint with clean URL rewrites
@@ -1061,7 +1096,11 @@ export function updateRenderYaml(staticServices, articlesList) {
   routes.push('      - type: rewrite\n        source: /team\n        destination: /team.html');
   routes.push('      - type: rewrite\n        source: /team/*\n        destination: /team.html');
 
-  // 6. Global catch-all SPA rewrite for any client-side routes
+  // 6. Dedicated /islamworld routing to /islamworld.html shell
+  routes.push('      - type: rewrite\n        source: /islamworld\n        destination: /islamworld.html');
+  routes.push('      - type: rewrite\n        source: /islamworld/*\n        destination: /islamworld.html');
+
+  // 7. Global catch-all SPA rewrite for any client-side routes
   routes.push('      - type: rewrite\n        source: /*\n        destination: /index.html');
 
   const newRoutesBlock = `    routes:\n${routes.join('\n')}`;

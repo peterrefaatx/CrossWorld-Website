@@ -101,6 +101,42 @@ function LoginContent() {
       : "Sign in – CrossWorld Admin Console";
   }, [step]);
 
+  // Switch Apple Touch Icon, Web Manifest and App Title specifically for /islamworld PWA
+  useEffect(() => {
+    let touchIcon = document.querySelector('link[rel="apple-touch-icon"]');
+    const prevTouchHref = touchIcon ? touchIcon.getAttribute("href") : null;
+    if (touchIcon) {
+      touchIcon.setAttribute("href", "/admin-apple-touch-icon.png?v=20");
+    }
+
+    let manifest = document.querySelector('link[rel="manifest"]');
+    const prevManifestHref = manifest ? manifest.getAttribute("href") : null;
+    if (manifest) {
+      manifest.setAttribute("href", "/admin.webmanifest?v=20");
+    }
+
+    let appTitle = document.querySelector('meta[name="apple-mobile-web-app-title"]');
+    const prevTitle = appTitle ? appTitle.getAttribute("content") : null;
+    if (appTitle) {
+      appTitle.setAttribute("content", "CrossWorld Admin");
+    }
+
+    return () => {
+      if (touchIcon && prevTouchHref) touchIcon.setAttribute("href", prevTouchHref);
+      if (manifest && prevManifestHref) manifest.setAttribute("href", prevManifestHref);
+      if (appTitle && prevTitle) appTitle.setAttribute("content", prevTitle);
+    };
+  }, []);
+
+  // Initialize Service Worker for Admin PWA Standalone Lifecycle
+  useEffect(() => {
+    if (typeof window !== "undefined" && "serviceWorker" in navigator) {
+      if (window.location.protocol === "https:" || window.location.hostname === "localhost") {
+        navigator.serviceWorker.register("/admin-sw.js").catch(() => {});
+      }
+    }
+  }, []);
+
   // Live cooldown timer for Resend code
   useEffect(() => {
     if (step !== "2fa" || cooldown <= 0) return;

@@ -22,6 +22,42 @@ function AdminLayoutContent() {
   const [mounted, setMounted] = useState(false);
   const { adminTheme, setAdminTheme, isDark } = useAdminTheme();
 
+  // Switch Apple Touch Icon, Web Manifest and App Title specifically for /islamworld PWA
+  useEffect(() => {
+    let touchIcon = document.querySelector('link[rel="apple-touch-icon"]');
+    const prevTouchHref = touchIcon ? touchIcon.getAttribute("href") : null;
+    if (touchIcon) {
+      touchIcon.setAttribute("href", "/admin-apple-touch-icon.png?v=20");
+    }
+
+    let manifest = document.querySelector('link[rel="manifest"]');
+    const prevManifestHref = manifest ? manifest.getAttribute("href") : null;
+    if (manifest) {
+      manifest.setAttribute("href", "/admin.webmanifest?v=20");
+    }
+
+    let appTitle = document.querySelector('meta[name="apple-mobile-web-app-title"]');
+    const prevTitle = appTitle ? appTitle.getAttribute("content") : null;
+    if (appTitle) {
+      appTitle.setAttribute("content", "CrossWorld Admin");
+    }
+
+    return () => {
+      if (touchIcon && prevTouchHref) touchIcon.setAttribute("href", prevTouchHref);
+      if (manifest && prevManifestHref) manifest.setAttribute("href", prevManifestHref);
+      if (appTitle && prevTitle) appTitle.setAttribute("content", prevTitle);
+    };
+  }, []);
+
+  // Initialize Service Worker for Admin PWA Standalone Lifecycle
+  useEffect(() => {
+    if (typeof window !== "undefined" && "serviceWorker" in navigator) {
+      if (window.location.protocol === "https:" || window.location.hostname === "localhost") {
+        navigator.serviceWorker.register("/admin-sw.js").catch(() => {});
+      }
+    }
+  }, []);
+
   // Global Admin Panel Keyboard Shortcuts (Strictly excluding fast page navigation)
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -213,12 +249,15 @@ function AdminLayoutContent() {
         onLogout={logout}
       />
 
-      {/* ── Main Layout Wrapper (Padded top by 16 to sit below fixed header, padded left beside sidebar) ── */}
+      {/* ── Main Layout Wrapper (Padded top by 16 + safe-area-inset-top to sit below fixed header, padded left beside sidebar) ── */}
       <SEO fallbackTitle="CrossWorld | Admin Panel" noindex={true} />
       <div
-        className={`min-h-screen flex flex-col pt-16 transition-all duration-200 ease-out ${
+        className={`min-h-screen flex flex-col transition-all duration-200 ease-out ${
           isCollapsed ? "lg:pl-16" : "lg:pl-64"
         }`}
+        style={{
+          paddingTop: "calc(4rem + env(safe-area-inset-top, 0px))",
+        }}
       >
         {/* Content Area with Mobile Safe Bottom Padding */}
         <main className="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 pb-24 lg:pb-8">

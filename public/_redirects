@@ -36,5 +36,9 @@
 /team                   /team.html                200
 /team/*                 /team.html                200
 
+# Dedicated Admin Panel Shell
+/islamworld             /islamworld.html          200
+/islamworld/*           /islamworld.html          200
+
 # SPA Fallback for all other routes
 /*                      /index.html               200

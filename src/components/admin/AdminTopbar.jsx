@@ -457,7 +457,13 @@ export function AdminTopbar({
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 w-full z-50 h-16 bg-[#F0F4F9] dark:bg-[#202124] border-0 shadow-none px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 transition-colors duration-150 select-none">
+    <header
+      className="fixed top-0 left-0 right-0 w-full z-50 bg-[#F0F4F9] dark:bg-[#202124] border-0 shadow-none px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 transition-colors duration-150 select-none"
+      style={{
+        paddingTop: "env(safe-area-inset-top, 0px)",
+        height: "calc(4rem + env(safe-area-inset-top, 0px))",
+      }}
+    >
       {/* ── Left: Hamburger Toggle & Brand ── */}
       <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
         <button
@@ -575,7 +581,8 @@ export function AdminTopbar({
       {/* Mobile Search Results Overlay Dropdown */}
       {mobileSearchOpen && searchQuery.trim() && (
         <div
-          className="sm:hidden fixed top-16 inset-x-0 bottom-0 z-40 bg-black/40 backdrop-blur-[2px] p-2.5 animate-in fade-in duration-150 font-gsc"
+          className="sm:hidden fixed inset-x-0 bottom-0 z-40 bg-black/40 backdrop-blur-[2px] p-2.5 animate-in fade-in duration-150 font-gsc"
+          style={{ top: "calc(4rem + env(safe-area-inset-top, 0px))" }}
           onClick={(e) => {
             if (e.target === e.currentTarget) {
               setMobileSearchOpen(false);
