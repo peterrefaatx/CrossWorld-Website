@@ -6,7 +6,6 @@ import {
   Bell,
   Settings,
   ChevronDown,
-  LayoutDashboard,
   ExternalLink,
   LogOut,
   Users,
@@ -110,13 +109,6 @@ export function TeamSidebar({
       label: "Workspace Settings",
       path: "/team/settings",
       icon: Settings,
-    },
-    {
-      key: "admin_panel",
-      label: "Admin Panel",
-      path: "/islamworld",
-      icon: LayoutDashboard,
-      external: false,
     },
   ];
 
