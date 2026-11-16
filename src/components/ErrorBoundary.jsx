@@ -113,11 +113,14 @@ class ErrorBoundary extends React.Component {
   }
 
   static getDerivedStateFromError(error) {
+    if (typeof window !== 'undefined') {
+      window.__CAUGHT_ERR__ = { message: error?.message, stack: error?.stack };
+    }
     return { hasError: true, error };
   }
 
   componentDidCatch(error, errorInfo) {
-    // Keep internal error tracking silent
+    console.error("ErrorBoundary caught:", error, errorInfo);
   }
 
   componentDidMount() {

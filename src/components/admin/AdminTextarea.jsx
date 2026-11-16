@@ -1,4 +1,5 @@
 import React, { forwardRef } from "react";
+import { useAdminModal } from "./AdminModalContext";
 
 export const AdminTextarea = forwardRef(
   (
@@ -10,11 +11,18 @@ export const AdminTextarea = forwardRef(
       required = false,
       rows = 4,
       id,
+      inModal: inModalProp,
       ...props
     },
     ref
   ) => {
+    const { inModal } = useAdminModal();
+    const isInModal = inModalProp !== undefined ? inModalProp : inModal;
     const textareaId = id || (label ? label.toLowerCase().replace(/\s+/g, "-") : undefined);
+
+    const borderClass = isInModal
+      ? "border border-[#DADCE0] dark:border-[#3C4043]"
+      : "border-0";
 
     return (
       <div className="w-full space-y-1.5 font-gsc">
@@ -33,9 +41,9 @@ export const AdminTextarea = forwardRef(
           ref={ref}
           rows={rows}
           required={required}
-          className={`w-full px-3.5 py-3 text-[13px] border-0 rounded-xl transition-all bg-[#EEF0F4] dark:bg-[#303134] text-[#111827] dark:text-[#E8EAED] placeholder:text-[#9CA3AF] dark:placeholder:text-[#9AA0A6] focus:outline-none focus:ring-2 focus:bg-white dark:focus:bg-[#282A2C] disabled:opacity-50 disabled:cursor-not-allowed ${error
+          className={`w-full px-3.5 py-3 text-[13px] rounded-xl transition-all bg-white dark:bg-[#303134] ${borderClass} text-[#202124] dark:text-[#E8EAED] placeholder:text-[#5F6368] dark:placeholder:text-[#9AA0A6] shadow-xs focus:outline-none focus:ring-2 focus:ring-[#1A73E8]/30 dark:focus:ring-[#8AB4F8]/40 disabled:opacity-50 disabled:cursor-not-allowed ${error
             ? "ring-2 ring-[#D93025] focus:ring-[#D93025]"
-            : "focus:ring-[#111827]/20 dark:focus:ring-white/30"
+            : ""
             } ${className}`}
           {...props}
         />

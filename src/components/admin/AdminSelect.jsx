@@ -1,5 +1,6 @@
 import React, { forwardRef } from "react";
-import { ChevronDown } from "lucide-react";
+import { AdminDropdown } from "./AdminDropdown";
+import { useAdminModal } from "./AdminModalContext";
 
 export const AdminSelect = forwardRef(
   (
@@ -12,11 +13,68 @@ export const AdminSelect = forwardRef(
       className = "",
       required = false,
       id,
+      value,
+      onChange,
+      placeholder = "Select...",
+      inModal: inModalProp,
       ...props
     },
     ref
   ) => {
+    const { inModal } = useAdminModal();
+    const isInModal = inModalProp !== undefined ? inModalProp : inModal;
     const selectId = id || (label ? label.toLowerCase().replace(/\s+/g, "-") : undefined);
+
+    let derivedOptions = [];
+    if (Array.isArray(options)) {
+      derivedOptions = options.map((opt) =>
+        typeof opt === "string" ? { label: opt, value: opt } : opt
+      );
+    } else if (children) {
+      React.Children.forEach(children, (child) => {
+        if (child && child.props) {
+          derivedOptions.push({
+            value: child.props.value !== undefined ? child.props.value : child.props.children,
+            label: child.props.children || child.props.value,
+          });
+        }
+      });
+    }
+
+    if (derivedOptions.length > 0) {
+      return (
+        <div className="w-full space-y-1.5 font-gsc">
+          <AdminDropdown
+            id={selectId}
+            label={label}
+            required={required}
+            value={value}
+            inModal={isInModal}
+            onChange={(val) => {
+              if (onChange) {
+                // Support synthetic event interface expected by forms
+                onChange({
+                  target: { value: val, name: props.name, id: selectId },
+                });
+              }
+            }}
+            options={derivedOptions}
+            placeholder={placeholder}
+            className={`w-full ${className}`}
+          />
+          {helperText && !error && (
+            <p className="text-[11px] text-[#6B7280] dark:text-[#9AA0A6]">{helperText}</p>
+          )}
+          {error && (
+            <p className="text-[11px] text-[#D93025] font-medium">{error}</p>
+          )}
+        </div>
+      );
+    }
+
+    const borderClass = isInModal
+      ? "border border-[#DADCE0] dark:border-[#3C4043]"
+      : "border-0";
 
     return (
       <div className="w-full space-y-1.5 font-gsc">
@@ -34,40 +92,23 @@ export const AdminSelect = forwardRef(
           <select
             id={selectId}
             ref={ref}
+            value={value}
+            onChange={onChange}
             required={required}
-            className={`w-full h-10 pl-3.5 pr-9 text-[13px] border-0 rounded-xl appearance-none transition-all cursor-pointer bg-[#EEF0F4] dark:bg-[#303134] text-[#111827] dark:text-[#E8EAED] focus:outline-none focus:ring-2 focus:bg-white dark:focus:bg-[#282A2C] truncate disabled:opacity-50 disabled:cursor-not-allowed ${error
-              ? "ring-2 ring-[#D93025] focus:ring-[#D93025]"
-              : "focus:ring-[#111827]/20 dark:focus:ring-white/30"
-              } ${className}`}
+            className={`w-full h-10 pl-3.5 pr-9 text-[13px] rounded-xl appearance-none transition-all cursor-pointer bg-white dark:bg-[#303134] ${borderClass} text-[#202124] dark:text-[#E8EAED] shadow-xs focus:outline-none focus:ring-2 focus:ring-[#1A73E8]/30 dark:focus:ring-[#8AB4F8]/40 truncate disabled:opacity-50 disabled:cursor-not-allowed ${
+              error
+                ? "ring-2 ring-[#D93025] focus:ring-[#D93025]"
+                : ""
+            } ${className}`}
             {...props}
           >
             {children}
-            {Array.isArray(options) &&
-              options.map((opt) => {
-                if (typeof opt === "string") {
-                  return (
-                    <option key={opt} value={opt}>
-                      {opt}
-                    </option>
-                  );
-                }
-                return (
-                  <option key={opt.value ?? opt.label} value={opt.value}>
-                    {opt.label ?? opt.value}
-                  </option>
-                );
-              })}
           </select>
-
-          <div className="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-[#5F6368] dark:text-[#9AA0A6]">
-            <ChevronDown className="w-4 h-4" />
-          </div>
         </div>
 
         {helperText && !error && (
-          <p className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">{helperText}</p>
+          <p className="text-[11px] text-[#6B7280] dark:text-[#9AA0A6]">{helperText}</p>
         )}
-
         {error && (
           <p className="text-[11px] text-[#D93025] font-medium">{error}</p>
         )}

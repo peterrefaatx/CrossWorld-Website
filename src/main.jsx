@@ -38,20 +38,5 @@ ReactDOM.createRoot(document.getElementById('root')).render(
   <ErrorBoundary>
     <App />
   </ErrorBoundary>
-)
-
-// Smoothly dismiss the native app start intro once React mounts and paints
-if (typeof window !== 'undefined') {
-  requestAnimationFrame(() => {
-    setTimeout(() => {
-      const splash = document.getElementById('app-intro-splash');
-      if (splash) {
-        splash.classList.add('fade-out');
-        setTimeout(() => {
-          try { splash.remove(); } catch (e) {}
-        }, 400);
-      }
-    }, 120);
-  });
-}
+);
 

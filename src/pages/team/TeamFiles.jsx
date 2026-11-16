@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useEffect } from "react";
+import { toast } from "sonner";
 import {
   Search,
-  Phone,
   MessageCircle,
   Mail,
   Plus,
@@ -9,13 +9,21 @@ import {
   Trash2,
   ChevronDown,
   X,
-  Briefcase,
   Users,
   Copy,
   Check,
   Building2,
   Calendar,
   ExternalLink,
+  FileText,
+  BadgeAlert,
+  ShieldCheck,
+  FolderOpen,
+  Clock,
+  AlertCircle,
+  CheckCircle2,
+  FileCheck,
+  Archive,
 } from "lucide-react";
 import { useTeamData, INITIAL_PROGRAMS } from "./teamStore";
 import {
@@ -33,7 +41,16 @@ import {
   AdminModal,
   AdminConfirmModal,
   AdminEmptyState,
+  AdminFiltersPopover,
 } from "@/components/admin";
+
+export const STAGE_OPTIONS = [
+  { value: "En trámite", label: "En trámite (Processing)", dot: "bg-blue-500" },
+  { value: "Requerido", label: "Requerido (Subsanación Needed)", dot: "bg-amber-500" },
+  { value: "Favorable", label: "Favorable (Approved / Concedido)", dot: "bg-emerald-500" },
+  { value: "Toma de Huellas", label: "Toma de Huellas (TIE Scheduled)", dot: "bg-purple-500" },
+  { value: "Archivado", label: "Archivado (Closed / Completed)", dot: "bg-zinc-400" },
+];
 
 export default function TeamFiles() {
   const { clients, programs = [], store } = useTeamData();
@@ -41,6 +58,7 @@ export default function TeamFiles() {
 
   const [searchQuery, setSearchQuery] = useState("");
   const [programFilter, setProgramFilter] = useState("all");
+  const [stageFilter, setStageFilter] = useState("all");
   const [modalOpen, setModalOpen] = useState(false);
   const [modalMode, setModalMode] = useState("add"); // "add" | "edit"
   const [editingClientId, setEditingClientId] = useState(null);
@@ -50,16 +68,102 @@ export default function TeamFiles() {
   const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
   const [clientToDelete, setClientToDelete] = useState(null);
 
-  // Client Form State (Add / Edit)
+  // Keyboard Shortcut: 'n' opens Add Client modal
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      const isInput =
+        e.target &&
+        (e.target.matches?.("input, textarea, select") ||
+          e.target.isContentEditable ||
+          e.target.getAttribute?.("role") === "textbox");
+
+      if (isInput) return;
+      if (e.ctrlKey || e.altKey || e.metaKey) return;
+
+      if (e.key === "n" || e.key === "N") {
+        if (!modalOpen && !deleteConfirmOpen) {
+          e.preventDefault();
+          handleOpenAdd();
+        }
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [modalOpen, deleteConfirmOpen]);
+
+  // Stage counts for filter options
+  const stageCounts = useMemo(() => {
+    const counts = {
+      all: (clients || []).length,
+      "En trámite": 0,
+      Requerido: 0,
+      Favorable: 0,
+      "Toma de Huellas": 0,
+      Archivado: 0,
+    };
+    (clients || []).forEach((c) => {
+      const s = c.stage || "En trámite";
+      counts[s] = (counts[s] || 0) + 1;
+    });
+    return counts;
+  }, [clients]);
+
+  // Custom dropdown options for Stage filter
+  const stageFilterOptions = useMemo(
+    () => [
+      {
+        value: "all",
+        label: `All Files (${(clients || []).length})`,
+        icon: FolderOpen,
+      },
+      {
+        value: "En trámite",
+        label: `En trámite (${stageCounts["En trámite"] || 0})`,
+        dot: "bg-blue-500",
+        icon: Clock,
+      },
+      {
+        value: "Requerido",
+        label: `Requerido (${stageCounts["Requerido"] || 0})`,
+        dot: "bg-amber-500",
+        icon: AlertCircle,
+      },
+      {
+        value: "Favorable",
+        label: `Favorable (${stageCounts["Favorable"] || 0})`,
+        dot: "bg-emerald-500",
+        icon: CheckCircle2,
+      },
+      {
+        value: "Toma de Huellas",
+        label: `Huellas (${stageCounts["Toma de Huellas"] || 0})`,
+        dot: "bg-purple-500",
+        icon: FileCheck,
+      },
+      {
+        value: "Archivado",
+        label: `Archivado (${stageCounts["Archivado"] || 0})`,
+        dot: "bg-zinc-400",
+        icon: Archive,
+      },
+    ],
+    [clients, stageCounts]
+  );
+
+  // Client Form State (Add / Edit) with Madrid legal immigration metadata
   const [form, setForm] = useState({
     fullName: "",
     phone: "",
     email: "",
     program: programsList[0] || "Digital Nomad Visa (3 Years)",
+    nieOrPassport: "",
+    expedienteNumber: "",
+    stage: "En trámite",
     notes: "",
   });
 
-  // Filter clients
+  // Filter clients (searches by name, phone, email, program, NIE/Passport, Expediente #, and Stage)
   const filteredClients = useMemo(() => {
     return (clients || []).filter((c) => {
       if (!c) return false;
@@ -68,19 +172,29 @@ export default function TeamFiles() {
       const phone = c.phone || "";
       const email = (c.email || "").toLowerCase();
       const program = (c.program || "").toLowerCase();
+      const nie = (c.nieOrPassport || "").toLowerCase();
+      const exp = (c.expedienteNumber || "").toLowerCase();
+      const stage = (c.stage || "").toLowerCase();
 
       const matchesSearch =
         !q ||
         fullName.includes(q) ||
         phone.includes(q) ||
         email.includes(q) ||
-        program.includes(q);
+        program.includes(q) ||
+        nie.includes(q) ||
+        exp.includes(q) ||
+        stage.includes(q);
 
       const matchesProgram =
         programFilter === "all" || (c.program || "").includes(programFilter);
-      return matchesSearch && matchesProgram;
+
+      const matchesStage =
+        stageFilter === "all" || (c.stage || "En trámite") === stageFilter;
+
+      return matchesSearch && matchesProgram && matchesStage;
     });
-  }, [clients, searchQuery, programFilter]);
+  }, [clients, searchQuery, programFilter, stageFilter]);
 
   // Options for Add/Edit Client form (ensures client's existing program is preserved & preselected)
   const formProgramOptions = useMemo(() => {
@@ -93,7 +207,7 @@ export default function TeamFiles() {
 
   // Custom dropdown options for program filter toolbar
   const programFilterOptions = useMemo(() => [
-    { value: "all", label: `All Programs (${(clients || []).length})`, icon: Briefcase },
+    { value: "all", label: `All Programs (${(clients || []).length})` },
     ...programsList.map((prog) => {
       const count = (clients || []).filter((c) =>
         (c?.program || "").includes(prog)
@@ -102,7 +216,6 @@ export default function TeamFiles() {
         value: prog,
         label: prog,
         count: count > 0 ? count : undefined,
-        icon: Briefcase,
       };
     }),
   ], [programsList, clients]);
@@ -112,13 +225,13 @@ export default function TeamFiles() {
     return formProgramOptions.map((prog) => ({
       value: prog,
       label: prog,
-      icon: Briefcase,
     }));
   }, [formProgramOptions]);
 
-  const copyToClipboard = (text, id) => {
+  const copyToClipboard = (text, id, label = "Item") => {
     navigator.clipboard?.writeText(text);
     setCopiedId(id);
+    toast.success(`${label} copied to clipboard`);
     setTimeout(() => setCopiedId(null), 1500);
   };
 
@@ -130,6 +243,9 @@ export default function TeamFiles() {
       phone: "",
       email: "",
       program: programsList[0] || "Digital Nomad Visa (3 Years)",
+      nieOrPassport: "",
+      expedienteNumber: "",
+      stage: "En trámite",
       notes: "",
     });
     setModalOpen(true);
@@ -143,6 +259,9 @@ export default function TeamFiles() {
       phone: client.phone || "",
       email: client.email || "",
       program: client.program || programsList[0] || "Digital Nomad Visa (3 Years)",
+      nieOrPassport: client.nieOrPassport || "",
+      expedienteNumber: client.expedienteNumber || "",
+      stage: client.stage || "En trámite",
       notes: client.notes || "",
     });
     setModalOpen(true);
@@ -150,27 +269,38 @@ export default function TeamFiles() {
 
   const handleSaveClient = (e) => {
     if (e && e.preventDefault) e.preventDefault();
-    if (!form.fullName.trim()) return;
+    if (!form.fullName.trim()) {
+      toast.error("Client full name is required");
+      return;
+    }
 
     if (modalMode === "edit" && editingClientId) {
       store.updateClient(editingClientId, {
         fullName: form.fullName.trim(),
-        phone: form.phone.trim() || "+34600000000",
+        phone: form.phone.trim(),
         email: form.email.trim(),
         program: form.program,
+        nieOrPassport: form.nieOrPassport.trim(),
+        expedienteNumber: form.expedienteNumber.trim(),
+        stage: form.stage,
         notes: form.notes.trim(),
       });
+      toast.success(`Updated client file for "${form.fullName.trim()}"`);
     } else {
       store.addClient({
         fullName: form.fullName.trim(),
-        phone: form.phone.trim() || "+34600000000",
+        phone: form.phone.trim(),
         email: form.email.trim(),
         program: form.program,
+        nieOrPassport: form.nieOrPassport.trim(),
+        expedienteNumber: form.expedienteNumber.trim(),
+        stage: form.stage,
         notes: form.notes.trim(),
         status: "Active",
       });
-      if (filterProgram !== "all") {
-        setFilterProgram("all");
+      toast.success(`Registered client file for "${form.fullName.trim()}"`);
+      if (programFilter !== "all") {
+        setProgramFilter("all");
       }
       if (searchQuery) {
         setSearchQuery("");
@@ -182,6 +312,9 @@ export default function TeamFiles() {
       phone: "",
       email: "",
       program: programsList[0] || "Digital Nomad Visa (3 Years)",
+      nieOrPassport: "",
+      expedienteNumber: "",
+      stage: "En trámite",
       notes: "",
     });
     setModalOpen(false);
@@ -202,9 +335,8 @@ export default function TeamFiles() {
 
   return (
     <div className="space-y-4 font-gsc" dir="ltr">
-      {/* Page Header (Admin Style) */}
+      {/* Page Actions */}
       <AdminPageHeader
-        title={`Opened Files (${clients.length})`}
         actions={
           <AdminButton
             variant="primary"
@@ -217,20 +349,22 @@ export default function TeamFiles() {
         }
       />
 
-      {/* Search and Filters Bar (Same line on mobile & desktop) */}
-      <div className="flex items-center gap-2">
+      {/* ── Filter & Search Toolbar (Single Row with Unified Filter Icon) ── */}
+      <div className="flex items-center gap-2.5 font-gsc w-full">
+        {/* Search Input */}
         <div className="relative flex-1 min-w-0">
           <AdminInput
-            placeholder="Search clients..."
+            icon={Search}
+            data-shortcut="search"
+            placeholder="Search files... (/)"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            icon={Search}
             rightElement={
               searchQuery ? (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="text-[#5F6368] hover:text-[#202124] dark:hover:text-[#E8EAED]"
+                  className="text-[#5F6368] hover:text-[#202124] dark:hover:text-[#E8EAED] cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -239,20 +373,45 @@ export default function TeamFiles() {
           />
         </div>
 
-        {/* Custom Program Filter Dropdown Next to Search (Same line) */}
-        <div className="w-[140px] sm:w-60 md:w-64 shrink-0">
-          <AdminDropdown
-            value={programFilter}
-            onChange={setProgramFilter}
-            options={programFilterOptions}
-            className="w-full"
-            align="right"
-          />
-        </div>
+        {/* Unified Filter Icon Dropdown Popover */}
+        <AdminFiltersPopover
+          filters={[
+            {
+              id: "stage",
+              label: "Extranjería Stage",
+              value: stageFilter,
+              onChange: setStageFilter,
+              options: stageFilterOptions,
+              defaultValue: "all",
+            },
+            {
+              id: "program",
+              label: "Program Applying For",
+              value: programFilter,
+              onChange: setProgramFilter,
+              options: programFilterOptions,
+              defaultValue: "all",
+            },
+          ]}
+        />
       </div>
 
       {/* ================= LIST VIEW CONTAINER ================= */}
-      <AdminCard className="border-0 shadow-none">
+      <AdminCard className="border border-[#DADCE0]/40 dark:border-[#3C4043]/40 shadow-xs overflow-visible bg-white dark:bg-[#282A2C] rounded-xl">
+        {/* Card Header */}
+        <div className="px-4 sm:px-5 py-3 bg-[#F8FAFD] dark:bg-[#202124] border-b border-[#F0F4F9] dark:border-[#282A2C] flex items-center justify-between text-xs font-gsc">
+          <span className="font-semibold text-[#202124] dark:text-[#E8EAED]">
+            {stageFilter === "all" ? "All Files" : `${stageFilter}`}
+          </span>
+          {programFilter !== "all" && (
+            <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] hidden sm:flex items-center">
+              <span>
+                Program: <strong className="text-[#202124] dark:text-[#E8EAED]">{programFilter}</strong>
+              </span>
+            </div>
+          )}
+        </div>
+
         {filteredClients.length === 0 ? (
           <AdminEmptyState
             icon={Users}
@@ -276,7 +435,7 @@ export default function TeamFiles() {
         ) : (
           <div>
             {/* Desktop Table Column Header */}
-            <div className="hidden md:grid md:grid-cols-12 gap-3 px-4 py-2.5 bg-[#F8FAFD] dark:bg-[#202124] border-b-0 text-[11px] font-semibold uppercase tracking-wider text-[#5F6368] dark:text-[#9AA0A6]">
+            <div className="hidden md:grid md:grid-cols-12 gap-3 px-5 py-2.5 bg-[#F8FAFD] dark:bg-[#202124] border-b border-[#F0F4F9] dark:border-[#282A2C] text-[12px] font-medium text-[#5F6368] dark:text-[#9AA0A6]">
               <div className="col-span-4">Client Name & Details</div>
               <div className="col-span-3">Program / Case Type</div>
               <div className="col-span-3">Contact (Phone & Email)</div>
@@ -284,7 +443,7 @@ export default function TeamFiles() {
             </div>
 
             {/* List Rows */}
-            <div className="divide-y divide-[#F3F4F6] dark:divide-[#202124]">
+            <div className="divide-y divide-[#F0F4F9] dark:divide-[#282A2C]">
               {filteredClients.map((client) => {
                 const cleanPhone = client.phone.replace(/[^0-9]/g, "");
 
@@ -297,12 +456,17 @@ export default function TeamFiles() {
                     <div className="hidden md:grid md:grid-cols-12 gap-3 items-center px-4 py-3">
                       {/* Col 1: Avatar + Name + Notes */}
                       <div className="col-span-4 flex items-center gap-2.5 min-w-0">
-                        <div className="w-8 h-8 rounded-full bg-[#EEF0F4] dark:bg-[#303134] text-[#111827] dark:text-[#E8EAED] flex items-center justify-center font-bold text-xs shrink-0">
+                        <div className="w-8 h-8 rounded-full bg-[#E8F0FE] dark:bg-[#004A77] text-[#1A73E8] dark:text-[#C2E7FF] flex items-center justify-center font-bold text-xs shrink-0">
                           {client.fullName.slice(0, 1).toUpperCase()}
                         </div>
                         <div className="min-w-0 flex-1">
-                          <div className="font-semibold text-xs text-[#111827] dark:text-[#E8EAED] truncate">
-                            {client.fullName}
+                          <div className="font-semibold text-xs text-[#202124] dark:text-[#E8EAED] flex items-center gap-1.5 truncate">
+                            <span className="truncate">{client.fullName}</span>
+                            {client.nieOrPassport && (
+                              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-[#F1F3F4] dark:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6] shrink-0 font-normal">
+                                {client.nieOrPassport}
+                              </span>
+                            )}
                           </div>
                           {client.notes ? (
                             <div className="text-[11px] text-[#6B7280] dark:text-[#9AA0A6] truncate italic mt-0.5">
@@ -316,11 +480,10 @@ export default function TeamFiles() {
                         </div>
                       </div>
 
-                      {/* Col 2: Program Tag */}
-                      <div className="col-span-3 min-w-0">
-                        <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#4B5563] dark:text-[#9AA0A6] truncate max-w-full">
-                          <Briefcase className="w-3.5 h-3.5 shrink-0" />
-                          <span className="truncate">{client.program}</span>
+                      {/* Col 2: Program Name */}
+                      <div className="col-span-3 min-w-0 flex items-center">
+                        <span className="text-xs font-medium text-[#202124] dark:text-[#E8EAED] truncate max-w-full">
+                          {client.program}
                         </span>
                       </div>
 
@@ -371,9 +534,7 @@ export default function TeamFiles() {
                       <div className="col-span-2 flex items-center justify-end gap-1.5 shrink-0">
                         {/* WhatsApp (Icon only) */}
                         <a
-                          href={`https://wa.me/${cleanPhone}?text=${encodeURIComponent(
-                            `Hola ${client.fullName}, te contactamos desde CrossWorld Abogados respecto a tu trámite de ${client.program}.`
-                          )}`}
+                          href={`https://wa.me/${cleanPhone}`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="w-8 h-8 rounded-full flex items-center justify-center bg-[#E6F4EA] dark:bg-[#0F5132]/30 text-[#137333] dark:text-[#81C995] hover:bg-[#CEEAD6] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#137333]"
@@ -383,23 +544,13 @@ export default function TeamFiles() {
                           <MessageCircle className="w-4 h-4" />
                         </a>
 
-                        {/* Call */}
-                        <a
-                          href={`tel:${client.phone}`}
-                          className="w-8 h-8 rounded-full flex items-center justify-center bg-[#EEF0F4] dark:bg-[#303134] text-[#111827] dark:text-[#E8EAED] hover:bg-[#E5E7EB] dark:hover:bg-[#3C4043] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
-                          title={`Call ${client.fullName}`}
-                          aria-label={`Call ${client.fullName} at ${client.phone}`}
-                        >
-                          <Phone className="w-4 h-4" />
-                        </a>
-
                         {/* Email */}
                         {client.email && (
                           <a
                             href={`mailto:${client.email}?subject=${encodeURIComponent(
                               `CrossWorld - Trámite de ${client.program}`
                             )}`}
-                            className="w-8 h-8 rounded-full flex items-center justify-center bg-[#EEF0F4] dark:bg-[#303134] text-[#111827] dark:text-[#E8EAED] hover:bg-[#E5E7EB] dark:hover:bg-[#3C4043] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
+                            className="w-8 h-8 rounded-full flex items-center justify-center bg-[#F1F3F4] dark:bg-[#303134] text-[#202124] dark:text-[#E8EAED] hover:bg-[#E8EAED] dark:hover:bg-[#3C4043] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8]"
                             title={`Email ${client.fullName}`}
                             aria-label={`Send email to ${client.fullName}`}
                           >
@@ -431,26 +582,29 @@ export default function TeamFiles() {
                     <div className="md:hidden p-3.5 space-y-2">
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                          <div className="w-8 h-8 rounded-full bg-[#EEF0F4] dark:bg-[#303134] text-[#111827] dark:text-[#E8EAED] flex items-center justify-center font-bold text-xs shrink-0">
+                          <div className="w-8 h-8 rounded-full bg-[#E8F0FE] dark:bg-[#004A77] text-[#1A73E8] dark:text-[#C2E7FF] flex items-center justify-center font-bold text-xs shrink-0">
                             {client.fullName.slice(0, 1).toUpperCase()}
                           </div>
                           <div className="min-w-0 flex-1">
-                            <div className="font-semibold text-xs text-[#111827] dark:text-[#E8EAED] truncate">
-                              {client.fullName}
+                            <div className="font-semibold text-xs text-[#202124] dark:text-[#E8EAED] flex items-center gap-1.5 truncate">
+                              <span className="truncate">{client.fullName}</span>
+                              {client.nieOrPassport && (
+                                <span className="text-[10px] font-mono px-1 py-0.2 rounded bg-[#F1F3F4] dark:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6] shrink-0 font-normal">
+                                  {client.nieOrPassport}
+                                </span>
+                              )}
                             </div>
-                            <div className="text-[11px] text-[#4B5563] dark:text-[#9AA0A6] font-medium truncate mt-0.5">
-                              {client.program}
+                            <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] font-medium truncate mt-0.5">
+                              <span className="truncate">{client.program}</span>
                             </div>
                           </div>
                         </div>
 
-                        {/* Quick WhatsApp & Call & Edit & Delete */}
+                        {/* Quick WhatsApp & Edit & Delete */}
                         <div className="flex items-center gap-1.5 shrink-0">
                           {/* WhatsApp (Icon only) */}
                           <a
-                            href={`https://wa.me/${cleanPhone}?text=${encodeURIComponent(
-                              `Hola ${client.fullName}, te contactamos desde CrossWorld Abogados respecto a tu trámite de ${client.program}.`
-                            )}`}
+                            href={`https://wa.me/${cleanPhone}`}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="w-9 h-9 rounded-full flex items-center justify-center bg-[#E6F4EA] dark:bg-[#0F5132]/30 text-[#137333] dark:text-[#81C995] hover:bg-[#CEEAD6] transition-colors active:scale-95"
@@ -460,18 +614,10 @@ export default function TeamFiles() {
                             <MessageCircle className="w-4 h-4" />
                           </a>
 
-                          <a
-                            href={`tel:${client.phone}`}
-                            className="w-9 h-9 rounded-full flex items-center justify-center bg-[#EEF0F4] dark:bg-[#303134] text-[#111827] dark:text-[#E8EAED] active:scale-95"
-                            title={`Call ${client.fullName}`}
-                            aria-label={`Call ${client.fullName} at ${client.phone}`}
-                          >
-                            <Phone className="w-4 h-4" />
-                          </a>
-
                           {/* Options Arrow Dropdown with Edit and Delete */}
                           <AdminActionMenu
                             title={`File actions for ${client.fullName}`}
+                            triggerClassName="w-9 h-9 md:w-8 md:h-8"
                             items={[
                               {
                                 label: "Edit",
@@ -524,7 +670,7 @@ export default function TeamFiles() {
         }}
         onConfirm={handleConfirmDelete}
         title="Delete Client File"
-        message={`Are you sure you want to delete the file for "${clientToDelete?.fullName}"? This will remove their record from the shared directory across all team members.`}
+        description={`Are you sure you want to delete the file for "${clientToDelete?.fullName}"? This will remove their record from the shared directory across all team members.`}
         confirmText="Delete File"
         cancelText="Cancel"
         variant="danger"
@@ -572,18 +718,26 @@ export default function TeamFiles() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <AdminInput
               label="Phone Number (WhatsApp)"
-              required
               value={form.phone}
+              placeholder="+34 600 000 000"
               onChange={(e) => setForm({ ...form, phone: e.target.value })}
             />
 
             <AdminInput
               label="Email Address (Optional)"
               type="email"
+              placeholder="client@example.com"
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
             />
           </div>
+
+          <AdminInput
+            label="NIE / Passport Number (Optional)"
+            placeholder="Enter NIE or passport number"
+            value={form.nieOrPassport}
+            onChange={(e) => setForm({ ...form, nieOrPassport: e.target.value })}
+          />
 
           <AdminDropdown
             label="Applied Immigration Program"

@@ -16,11 +16,22 @@ import {
   Lock,
   ArrowRight,
   User,
+  HelpCircle,
+  Command,
+  Menu,
 } from "lucide-react";
 import { useAdminTheme } from "@/lib/AdminThemeContext";
-import { AdminButton } from "@/components/admin";
+import { AdminButton, AdminModal } from "@/components/admin";
 
-export function TeamTopbar({ clients = [], tasks = [], currentUser, onOpenQuickAdd, onLogout }) {
+export function TeamTopbar({
+  clients = [],
+  tasks = [],
+  currentUser,
+  onOpenQuickAdd,
+  onToggleSidebar,
+  onOpenShortcuts,
+  onLogout,
+}) {
   const navigate = useNavigate();
   const { adminTheme, setAdminTheme, isDark } = useAdminTheme();
 
@@ -28,6 +39,7 @@ export function TeamTopbar({ clients = [], tasks = [], currentUser, onOpenQuickA
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [helpModalOpen, setHelpModalOpen] = useState(false);
 
   const profileMenuRef = useRef(null);
   const searchContainerRef = useRef(null);
@@ -236,28 +248,32 @@ export function TeamTopbar({ clients = [], tasks = [], currentUser, onOpenQuickA
   };
 
   return (
-    <header
-      className="fixed top-0 left-0 right-0 w-full z-50 bg-[#F5F6F8]/90 dark:bg-[#202124]/95 backdrop-blur-md border-0 shadow-none px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 transition-colors duration-150 select-none"
-      style={{
-        paddingTop: "env(safe-area-inset-top, 0px)",
-        height: "calc(4rem + env(safe-area-inset-top, 0px))",
-      }}
-    >
-      {/* ── Left: Brand & Official Full Logo ── */}
+    <header className="fixed top-0 left-0 right-0 w-full z-50 h-16 bg-[#F0F4F9] dark:bg-[#202124] border-0 shadow-none px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 transition-colors duration-150 select-none">
+      {/* ── Left: Hamburger Toggle & Brand ── */}
       <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+        <button
+          type="button"
+          onClick={onToggleSidebar}
+          className="w-10 h-10 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer active:scale-95"
+          title="Main menu"
+          aria-label="Toggle navigation menu"
+        >
+          <Menu className="w-5 h-5" />
+        </button>
+
         <Link
           to="/team/files"
           className="flex items-center gap-2 transition-opacity hover:opacity-90 select-none py-1"
-          title="CrossWorld Team Portal"
+          title="CrossWorld Team"
         >
           <img
-            src={isDark ? "/images/logo png.png" : "/images/email-official-logo.png"}
-            alt="CrossWorld Spain Services"
+            src={isDark ? "/images/logofooterdark.svg" : "/images/logofooter.svg"}
+            alt="CrossWorld"
             className="h-7 sm:h-8 w-auto object-contain shrink-0"
           />
 
           <div className="flex items-baseline">
-            <span className="font-gsc font-medium text-[15px] sm:text-[17px] tracking-[-0.02em] text-[#6B7280] dark:text-[#9AA0A6] ml-1 hidden xs:inline">
+            <span className="font-gsc font-medium text-[17px] sm:text-[18px] tracking-[-0.02em] text-[#5F6368] dark:text-[#9AA0A6] ml-1.5 hidden xs:inline">
               Team
             </span>
           </div>
@@ -270,8 +286,8 @@ export function TeamTopbar({ clients = [], tasks = [], currentUser, onOpenQuickA
         className="hidden sm:flex flex-1 max-w-xl mx-3 lg:mx-8 relative"
       >
         <div className="relative w-full">
-          <div className="flex items-center w-full h-10 px-4 rounded-full bg-[#EEF0F4] dark:bg-[#303134] text-[#111827] dark:text-[#E8EAED] border-0 focus-within:bg-white dark:focus-within:bg-[#202124] focus-within:ring-2 focus-within:ring-[#111827]/20 dark:focus-within:ring-white/30 focus-within:shadow-md transition-all duration-150">
-            <Search className="w-4 h-4 text-[#6B7280] dark:text-[#9AA0A6] shrink-0 mr-2.5" />
+          <div className="flex items-center w-full h-10 px-4 rounded-full bg-[#E9EEF6] dark:bg-[#303134] text-[#202124] dark:text-[#E8EAED] border-0 focus-within:bg-white dark:focus-within:bg-[#202124] focus-within:ring-2 focus-within:ring-[#1A73E8]/30 dark:focus-within:ring-[#8AB4F8]/40 focus-within:shadow-md transition-all duration-150">
+            <Search className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] shrink-0 mr-2.5" />
             <input
               ref={desktopInputRef}
               type="text"
@@ -279,7 +295,7 @@ export function TeamTopbar({ clients = [], tasks = [], currentUser, onOpenQuickA
               onChange={(e) => setSearchQuery(e.target.value)}
               onFocus={() => setSearchOpen(true)}
               placeholder="Search clients, phone numbers, tasks... (/)"
-              className="w-full bg-transparent border-none outline-none text-xs sm:text-[13px] text-[#111827] dark:text-[#E8EAED] placeholder-[#9CA3AF] dark:placeholder-[#9AA0A6] font-normal shadow-none focus:shadow-none focus:ring-0"
+              className="w-full bg-transparent border-none outline-none text-xs sm:text-[13px] text-[#202124] dark:text-[#E8EAED] placeholder-[#5F6368] dark:placeholder-[#9AA0A6] font-normal shadow-none focus:shadow-none focus:ring-0"
               style={{
                 backgroundColor: "transparent",
                 borderColor: "transparent",
@@ -390,16 +406,27 @@ export function TeamTopbar({ clients = [], tasks = [], currentUser, onOpenQuickA
           <Search className="w-5 h-5" />
         </button>
 
-        {/* Quick Add Button */}
-        <AdminButton
-          variant="primary"
-          size="sm"
-          icon={Plus}
-          onClick={onOpenQuickAdd}
-          className="hidden xs:inline-flex"
+        {/* Help & Documentation (Heuristic 10) */}
+        <button
+          type="button"
+          onClick={() => (onOpenShortcuts ? onOpenShortcuts() : setHelpModalOpen(true))}
+          className="w-9 h-9 rounded-full hidden sm:flex items-center justify-center text-[#6B7280] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
+          title="Help & Keyboard Shortcuts (?)"
+          aria-label="Open workspace help and keyboard shortcuts"
         >
-          <span className="hidden sm:inline">New</span>
-        </AdminButton>
+          <HelpCircle className="w-4 h-4" />
+        </button>
+
+        {/* Quick Add Clickable Icon (No Container) */}
+        <button
+          type="button"
+          onClick={onOpenQuickAdd}
+          className="w-9 h-9 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer border-0 bg-transparent shadow-none"
+          title="Quick Add"
+          aria-label="Quick Add"
+        >
+          <Plus className="w-5 h-5" />
+        </button>
 
         {/* Theme Switcher (Sun / Moon) */}
         <button
@@ -505,6 +532,73 @@ export function TeamTopbar({ clients = [], tasks = [], currentUser, onOpenQuickA
           )}
         </div>
       </div>
+
+      {/* Help & Keyboard Shortcuts Modal (AdminModal) */}
+      <AdminModal
+        open={helpModalOpen}
+        onClose={() => setHelpModalOpen(false)}
+        title="Workspace Guide & Shortcuts"
+        description="Quick reference for CrossWorld Legal Operations Portal"
+      >
+        <div className="space-y-4 font-gsc text-xs text-[#374151] dark:text-[#BDC1C6]">
+          {/* Keyboard Shortcuts */}
+          <div>
+            <h4 className="font-semibold text-xs text-[#111827] dark:text-white uppercase tracking-wider mb-2 flex items-center gap-1.5">
+              <Command className="w-3.5 h-3.5" />
+              <span>Keyboard Shortcuts</span>
+            </h4>
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between p-2 rounded-lg bg-[#F8FAFD] dark:bg-[#202124]">
+                <span>Focus Global Search</span>
+                <kbd className="px-2 py-0.5 rounded bg-white dark:bg-[#303134] border border-[#E5E7EB] dark:border-[#3C4043] font-mono text-[11px] font-semibold text-[#111827] dark:text-white shadow-xs">
+                  /
+                </kbd>
+              </div>
+              <div className="flex items-center justify-between p-2 rounded-lg bg-[#F8FAFD] dark:bg-[#202124]">
+                <span>Close Modals / Dismiss Search</span>
+                <kbd className="px-2 py-0.5 rounded bg-white dark:bg-[#303134] border border-[#E5E7EB] dark:border-[#3C4043] font-mono text-[11px] font-semibold text-[#111827] dark:text-white shadow-xs">
+                  Esc
+                </kbd>
+              </div>
+            </div>
+          </div>
+
+          {/* Legal Procedural Stages */}
+          <div>
+            <h4 className="font-semibold text-xs text-[#111827] dark:text-white uppercase tracking-wider mb-2">
+              Extranjería Procedural Stages
+            </h4>
+            <div className="grid grid-cols-2 gap-1.5 text-[11px]">
+              <div className="p-2 rounded-lg bg-[#F8FAFD] dark:bg-[#202124] flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-blue-500 shrink-0" />
+                <span><strong className="text-[#111827] dark:text-white">En trámite</strong> (Under review)</span>
+              </div>
+              <div className="p-2 rounded-lg bg-[#F8FAFD] dark:bg-[#202124] flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-amber-500 shrink-0" />
+                <span><strong className="text-[#111827] dark:text-white">Requerido</strong> (Subsanación)</span>
+              </div>
+              <div className="p-2 rounded-lg bg-[#F8FAFD] dark:bg-[#202124] flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
+                <span><strong className="text-[#111827] dark:text-white">Favorable</strong> (Approved)</span>
+              </div>
+              <div className="p-2 rounded-lg bg-[#F8FAFD] dark:bg-[#202124] flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-purple-500 shrink-0" />
+                <span><strong className="text-[#111827] dark:text-white">Toma de Huellas</strong> (TIE card)</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Plazos & Instant Undo */}
+          <div className="p-3 rounded-xl bg-[#F8FAFD] dark:bg-[#202124] border border-[#DADCE0]/40 dark:border-[#3C4043]/40 text-[11px] space-y-1">
+            <p className="font-semibold text-[#111827] dark:text-white">
+              Instant Task Toggle & Undo
+            </p>
+            <p className="text-[#6B7280] dark:text-[#9AA0A6] leading-relaxed">
+              Checking off a task or reminder marks it completed immediately. A 5-second popup allows you to undo the action instantly with one tap.
+            </p>
+          </div>
+        </div>
+      </AdminModal>
     </header>
   );
 }

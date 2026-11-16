@@ -55,6 +55,31 @@
     font-size: 13px !important;
   }
 
+  /* ─── Modals: Form controls and modal dialogs retain clean, explicit borders ─── */
+  .admin-modal-dialog input:not([type="checkbox"]):not([type="radio"]),
+  .admin-modal-dialog textarea,
+  .admin-modal-dialog select,
+  .admin-modal-dialog button[aria-haspopup="listbox"] {
+    border-width: 1px !important;
+    border-style: solid !important;
+  }
+  .light .admin-modal-dialog input:not([type="checkbox"]):not([type="radio"]),
+  .light .admin-modal-dialog textarea,
+  .light .admin-modal-dialog select,
+  .light .admin-modal-dialog button[aria-haspopup="listbox"],
+  :root:not(.dark) .admin-modal-dialog input:not([type="checkbox"]):not([type="radio"]),
+  :root:not(.dark) .admin-modal-dialog textarea,
+  :root:not(.dark) .admin-modal-dialog select,
+  :root:not(.dark) .admin-modal-dialog button[aria-haspopup="listbox"] {
+    border-color: #DADCE0 !important;
+  }
+  .dark .admin-modal-dialog input:not([type="checkbox"]):not([type="radio"]),
+  .dark .admin-modal-dialog textarea,
+  .dark .admin-modal-dialog select,
+  .dark .admin-modal-dialog button[aria-haspopup="listbox"] {
+    border-color: #3C4043 !important;
+  }
+
   body:not(:has(.admin-scope)),
   .font-opensans,
   .font-baloo,
@@ -84,101 +109,6 @@
   .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
-  }
-
-  /* ─── Uiverse.io alexmaracinaru CTA Button System ─── */
-  .cta {
-    border: none !important;
-    background: none !important;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    user-select: none;
-    text-decoration: none;
-    padding: 6px 4px;
-  }
-
-  .cta span.hover-underline-animation {
-    padding-bottom: 4px;
-    letter-spacing: 2px;
-    font-size: 13px;
-    text-transform: uppercase;
-    font-weight: 600;
-    position: relative;
-    transition: color 0.25s ease;
-  }
-
-  .cta svg {
-    transform: translateX(-6px);
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .cta:hover svg {
-    transform: translateX(0);
-  }
-
-  .cta:active svg {
-    transform: scale(0.92);
-  }
-
-  .hover-underline-animation {
-    position: relative;
-    display: inline-block;
-  }
-
-  .hover-underline-animation:after {
-    content: "";
-    position: absolute;
-    width: 100%;
-    transform: scaleX(0);
-    height: 2px;
-    bottom: 0;
-    left: 0;
-    background-color: currentColor;
-    transform-origin: bottom right;
-    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .cta:hover .hover-underline-animation:after {
-    transform: scaleX(1);
-    transform-origin: bottom left;
-  }
-
-  .cta-primary {
-    color: #111827;
-  }
-
-  .dark .cta-primary {
-    color: #FFFFFF;
-  }
-
-  .cta-secondary {
-    color: #6B7280;
-  }
-
-  .cta-secondary:hover {
-    color: #111827;
-  }
-
-  .dark .cta-secondary {
-    color: #9AA0A6;
-  }
-
-  .dark .cta-secondary:hover {
-    color: #FFFFFF;
-  }
-
-  .cta-danger {
-    color: #D93025;
-  }
-
-  .cta-danger:hover {
-    color: #B3261E;
-  }
-
-  .dark .cta-danger {
-    color: #F28B82;
   }
 
   /* ─── Uiverse.io Aether Checkset (Subtasks Checklist) ─── */

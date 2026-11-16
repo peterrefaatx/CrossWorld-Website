@@ -1,12 +1,15 @@
-import React, { useState, useRef, useEffect, useLayoutEffect, useCallback } from "react";
+import React, { useState, useRef, useEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
-import { ChevronDown, Check } from "lucide-react";
+import { ChevronDown, Check, Filter } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import { useAdminTheme } from "@/lib/AdminThemeContext";
+import { useAdminModal } from "./AdminModalContext";
 
 /**
- * High-end Custom Dropdown / Select for Admin Panel
- * Uses React Portal to document.body with fixed positioning so options are
- * NEVER clipped by any parent containers (modals, cards, tables, overflow-hidden/auto).
+ * Animated Dropdown for Admin & Team Panel
+ * Emerald-UI architecture with Framer Motion, smooth rotating chevrons,
+ * staggered option reveals, portal to document.body (immune to modal overflow clipping),
+ * and bulletproof click-outside handling.
  */
 export function AdminDropdown({
   value,
@@ -21,96 +24,97 @@ export function AdminDropdown({
   align = "left", // "left" | "right"
   label,
   id,
+  inModal: inModalProp,
 }) {
   const [isOpen, setIsOpen] = useState(false);
-  const triggerRef = useRef(null);
-  const popoverRef = useRef(null);
   const [coords, setCoords] = useState(null);
+  const wrapperRef = useRef(null);
+  const popoverRef = useRef(null);
+  const openedAtRef = useRef(0);
 
   const { adminTheme, isDark } = useAdminTheme();
+  const { inModal } = useAdminModal();
+  const isInModal = inModalProp !== undefined ? inModalProp : inModal;
 
-  // Calculate dynamic viewport coordinates synchronously before first paint
+  // Smart upward/downward flip detection & coordinate calculation for Portal
   const calculatePosition = useCallback(() => {
-    if (!triggerRef.current) return null;
-    const rect = triggerRef.current.getBoundingClientRect();
-    const viewportHeight = window.innerHeight;
-    const viewportWidth = window.innerWidth;
+    if (!wrapperRef.current) return null;
+    const rect = wrapperRef.current.getBoundingClientRect();
+    const viewportHeight = window.innerHeight || 800;
+    const viewportWidth = window.innerWidth || 1200;
+    const menuHeight = Math.min(options.length * 40 + 16, 260);
 
-    // Check vertical space (estimated max popover height is ~240px)
     const spaceBelow = viewportHeight - rect.bottom;
     const spaceAbove = rect.top;
-    const openUp = spaceBelow < 220 && spaceAbove > spaceBelow;
+    const openUp = spaceBelow < menuHeight && spaceAbove > spaceBelow;
 
-    // Width matching trigger button with safe min/max bounds
-    const minWidth = Math.max(rect.width, 180);
-    const maxWidth = Math.min(viewportWidth - 16, Math.max(rect.width, 360));
+    const calculatedWidth = Math.min(
+      viewportWidth - 16,
+      Math.max(Math.round(rect.width), variant === "pill" || variant === "filter" ? 180 : 200)
+    );
 
-    // Horizontal alignment
-    let left = rect.left;
+    let left;
+    let right;
     if (align === "right") {
-      left = rect.right - minWidth;
-    }
-
-    // Keep popover inside the viewport horizontally
-    if (left + minWidth > viewportWidth - 8) {
-      left = viewportWidth - minWidth - 8;
-    }
-    if (left < 8) {
-      left = 8;
+      right = Math.max(8, Math.round(viewportWidth - rect.right));
+      left = undefined;
+    } else {
+      left = Math.max(8, Math.round(rect.left));
+      if (left + calculatedWidth > viewportWidth - 8) {
+        left = Math.max(8, viewportWidth - calculatedWidth - 8);
+      }
+      right = undefined;
     }
 
     return {
-      top: openUp ? undefined : Math.round(rect.bottom + 4),
-      bottom: openUp ? Math.round(viewportHeight - rect.top + 4) : undefined,
-      left: Math.round(left),
-      width: Math.round(rect.width),
-      minWidth: Math.round(minWidth),
-      maxWidth: Math.round(maxWidth),
+      top: openUp ? undefined : Math.round(rect.bottom + 6),
+      bottom: openUp ? Math.round(viewportHeight - rect.top + 6) : undefined,
+      left,
+      right,
+      width: calculatedWidth,
       openUp,
     };
-  }, [align]);
+  }, [align, options.length, variant]);
 
-  // Close select immediately when scrolling page or parent container (native select behavior)
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const handleScrollOrResize = (e) => {
-      // Allow scrolling inside the dropdown's own options list
-      if (popoverRef.current && popoverRef.current.contains(e.target)) {
-        return;
-      }
-      setIsOpen(false);
-      setCoords(null);
-    };
-
-    window.addEventListener("scroll", handleScrollOrResize, true);
-    window.addEventListener("resize", handleScrollOrResize);
-
-    return () => {
-      window.removeEventListener("scroll", handleScrollOrResize, true);
-      window.removeEventListener("resize", handleScrollOrResize);
-    };
-  }, [isOpen]);
-
-  const handleToggle = () => {
+  const handleToggle = (e) => {
+    e?.stopPropagation();
     if (disabled) return;
     if (!isOpen) {
       const pos = calculatePosition();
-      if (pos) setCoords(pos);
+      setCoords(pos);
+      openedAtRef.current = Date.now();
       setIsOpen(true);
     } else {
       setIsOpen(false);
     }
   };
 
-  // Close on click outside
+  // Keep dropdown locked to trigger during resize and scroll
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleUpdate = () => {
+      const pos = calculatePosition();
+      if (pos) setCoords(pos);
+    };
+
+    window.addEventListener("resize", handleUpdate);
+    window.addEventListener("scroll", handleUpdate, true);
+    return () => {
+      window.removeEventListener("resize", handleUpdate);
+      window.removeEventListener("scroll", handleUpdate, true);
+    };
+  }, [isOpen, calculatePosition]);
+
+  // Close on click outside (works seamlessly with portal)
   useEffect(() => {
     if (!isOpen) return;
 
     function handleClickOutside(event) {
+      if (Date.now() - openedAtRef.current < 150) return;
       if (
-        triggerRef.current &&
-        !triggerRef.current.contains(event.target) &&
+        wrapperRef.current &&
+        !wrapperRef.current.contains(event.target) &&
         popoverRef.current &&
         !popoverRef.current.contains(event.target)
       ) {
@@ -119,7 +123,11 @@ export function AdminDropdown({
     }
 
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("touchstart", handleClickOutside, { passive: true });
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("touchstart", handleClickOutside);
+    };
   }, [isOpen]);
 
   // Close on Escape key
@@ -149,37 +157,37 @@ export function AdminDropdown({
     return selectedOption;
   };
 
-  // Theme palettes
+  // Theme palettes (Strictly Zero Orange, Clean Apple/Linear Minimal)
   const themeStyles = {
     zinc: {
-      border: "border-0",
-      borderHover: "",
-      focusRing: "focus:ring-2 focus:ring-[#111827]/20",
-      bgTrigger: "bg-[#EEF0F4] text-[#111827] hover:bg-[#E5E7EB]",
-      textPrimary: "text-[#111827]",
-      textSecondary: "text-[#6B7280]",
-      textMuted: "text-[#9CA3AF]",
+      border: isInModal ? "border border-[#DADCE0]" : "border-0",
+      borderHover: isInModal ? "hover:border-[#BDC1C6]" : "",
+      focusRing: "focus:ring-2 focus:ring-[#1A73E8]/30",
+      bgTrigger: "bg-white text-[#202124] hover:bg-[#F8FAFD] shadow-xs",
+      textPrimary: "text-[#202124]",
+      textSecondary: "text-[#5F6368]",
+      textMuted: "text-[#5F6368]",
       popoverBg: "bg-white",
-      popoverBorder: "border-0",
-      popoverShadow: "shadow-[0_10px_35px_rgba(0,0,0,0.08)]",
-      itemHover: "hover:bg-[#F3F4F6] text-[#111827]",
-      itemActive: "bg-[#EEF0F4] text-[#111827] font-semibold",
-      badgeBg: "bg-[#EEF0F4] text-[#374151] border-0",
+      popoverBorder: isInModal ? "border border-[#DADCE0]" : "border-0",
+      popoverShadow: "shadow-xl shadow-black/8",
+      itemHover: "hover:bg-[#F1F3F4] text-[#202124]",
+      itemActive: "bg-[#E8F0FE] text-[#1A73E8] font-semibold dark:bg-[#004A77] dark:text-[#C2E7FF]",
+      badgeBg: "bg-[#F0F4F9] text-[#3C4043] border-0",
     },
     dark: {
-      border: "border-0",
-      borderHover: "",
-      focusRing: "focus:ring-2 focus:ring-white/30",
-      bgTrigger: "bg-[#303134] text-[#E8EAED] hover:bg-[#3C4043]",
+      border: isInModal ? "border border-[#3C4043]" : "border-0",
+      borderHover: isInModal ? "hover:border-[#5F6368]" : "",
+      focusRing: "focus:ring-2 focus:ring-[#8AB4F8]/40",
+      bgTrigger: "bg-[#303134] text-[#E8EAED] hover:bg-[#3C4043] shadow-xs",
       textPrimary: "text-[#E8EAED]",
       textSecondary: "text-[#9AA0A6]",
       textMuted: "text-[#9AA0A6]",
       popoverBg: "bg-[#282A2C]",
-      popoverBorder: "border-0",
-      popoverShadow: "shadow-[0_8px_30px_rgba(0,0,0,0.6)]",
-      itemHover: "hover:bg-[#303134] text-[#E8EAED]",
-      itemActive: "bg-[#3C4043] text-white font-medium",
-      badgeBg: "bg-[#282A2C] text-[#BDC1C6] border-0",
+      popoverBorder: isInModal ? "border border-[#3C4043]" : "border-0",
+      popoverShadow: "shadow-2xl",
+      itemHover: "hover:bg-[#35373A] text-[#E8EAED]",
+      itemActive: "bg-[#004A77] text-[#C2E7FF] font-medium",
+      badgeBg: "bg-[#202124] text-[#BDC1C6] border-0",
     },
   };
 
@@ -218,19 +226,37 @@ export function AdminDropdown({
 
   return (
     <div
-      ref={triggerRef}
+      ref={wrapperRef}
       className={`relative inline-block text-left ${className}`}
       id={id}
     >
       {label && (
-        <label className={`block text-xs font-medium mb-1.5 ${th.textSecondary}`}>
+        <label className={`block text-xs font-semibold mb-1.5 ${th.textSecondary}`}>
           {label}
           {required && <span className="text-[#D93025] ml-0.5">*</span>}
         </label>
       )}
 
       {/* Trigger Button */}
-      {variant === "pill" ? (
+      {variant === "filter" ? (
+        <button
+          type="button"
+          disabled={disabled}
+          onClick={handleToggle}
+          className={`h-10 w-10 inline-flex items-center justify-center font-medium rounded-xl transition-all cursor-pointer select-none relative ${th.border} ${th.borderHover} ${th.bgTrigger} ${
+            isOpen ? `${th.focusRing} ring-2 ring-[#1A73E8]/30 dark:ring-[#8AB4F8]/40 bg-white dark:bg-[#282A2C]` : ""
+          } ${disabled ? "opacity-50 cursor-not-allowed bg-zinc-50 dark:bg-zinc-900" : ""}`}
+          aria-haspopup="listbox"
+          aria-expanded={isOpen}
+          title="Filters"
+          aria-label="Filters"
+        >
+          <Filter className={`w-4 h-4 ${th.textSecondary}`} />
+          {value && value !== "all" && value !== "all-programs" && (
+            <span className="absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-[#111827] dark:bg-white" />
+          )}
+        </button>
+      ) : variant === "pill" ? (
         <button
           type="button"
           disabled={disabled}
@@ -244,21 +270,23 @@ export function AdminDropdown({
           <span className="truncate">
             {getDisplayLabel()}
           </span>
-          <ChevronDown
-            className={`w-3.5 h-3.5 transition-transform duration-150 shrink-0 opacity-70 ${
-              isOpen ? "rotate-180" : ""
-            }`}
-          />
+          <motion.div
+            animate={{ rotate: isOpen ? 180 : 0 }}
+            transition={{ duration: 0.2, ease: "easeInOut" }}
+            className="shrink-0 opacity-70"
+          >
+            <ChevronDown className="w-3.5 h-3.5" />
+          </motion.div>
         </button>
       ) : (
         <button
           type="button"
           disabled={disabled}
           onClick={handleToggle}
-          className={`w-full inline-flex items-center justify-between font-medium rounded-xl border-0 transition-all cursor-pointer select-none shadow-none ${
+          className={`w-full inline-flex items-center justify-between font-medium rounded-xl transition-all cursor-pointer select-none ${th.border} ${th.borderHover} ${
             sizeClasses[size] || sizeClasses.sm
           } ${th.bgTrigger} ${
-            isOpen ? `${th.focusRing} ring-2 ring-[#1A73E8]/40 dark:ring-[#8AB4F8]/40 bg-white dark:bg-[#282A2C]` : ""
+            isOpen ? `${th.focusRing} ring-2 ring-[#1A73E8]/30 dark:ring-[#8AB4F8]/40 bg-white dark:bg-[#282A2C]` : ""
           } ${disabled ? "opacity-50 cursor-not-allowed bg-zinc-50 dark:bg-zinc-900" : ""}`}
           aria-haspopup="listbox"
           aria-expanded={isOpen}
@@ -279,87 +307,102 @@ export function AdminDropdown({
               </span>
             )}
           </span>
-          <ChevronDown
-            className={`w-3.5 h-3.5 ${th.textMuted} transition-transform duration-150 shrink-0 ml-2 ${
-              isOpen ? "rotate-180 text-zinc-900 dark:text-zinc-100" : ""
-            }`}
-          />
+          <motion.div
+            animate={{ rotate: isOpen ? 180 : 0 }}
+            transition={{ duration: 0.2, ease: "easeInOut" }}
+            className="shrink-0 ml-2"
+          >
+            <ChevronDown
+              className={`w-3.5 h-3.5 ${th.textMuted} transition-colors ${
+                isOpen ? "text-zinc-900 dark:text-zinc-100" : ""
+              }`}
+            />
+          </motion.div>
         </button>
       )}
 
-      {/* Floating Animated Popover Menu Rendered Via Portal (Immune to all container clipping) */}
-      {isOpen && coords && typeof document !== "undefined" && createPortal(
-        <div
-          ref={popoverRef}
-          role="listbox"
-          style={{
-            position: "fixed",
-            top: coords.top !== undefined ? `${coords.top}px` : "auto",
-            bottom: coords.bottom !== undefined ? `${coords.bottom}px` : "auto",
-            left: `${coords.left}px`,
-            minWidth: `${coords.minWidth}px`,
-            maxWidth: `${coords.maxWidth}px`,
-            zIndex: 999999,
-            transition: "none",
-          }}
-          className={`rounded-xl border p-1 overflow-hidden shadow-2xl animate-in fade-in zoom-in-95 duration-100 ${
-            th.popoverBg
-          } ${th.popoverBorder} ${th.popoverShadow} admin-scope font-gsc select-none ${
-            isDark ? "dark text-[#E8EAED]" : "text-[#202124]"
-          }`}
-        >
-          <div className="max-h-60 overflow-y-auto space-y-0.5 text-xs py-0.5 no-scrollbar">
-            {options.map((opt) => {
-              const optValue = typeof opt === "object" ? opt.value : opt;
-              const optLabel = typeof opt === "object" ? opt.label : opt;
-              const isSelected = optValue === value;
-              const optCount = typeof opt === "object" ? opt.count : undefined;
-              const optDot = typeof opt === "object" ? opt.dot : undefined;
-              const OptIcon = typeof opt === "object" ? opt.icon : undefined;
+      {/* Floating Animated Popover Menu via Portal to document.body (Never Clipped by modals/tables) */}
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {isOpen && coords && (
+              <motion.div
+                ref={popoverRef}
+                role="listbox"
+                initial={{ opacity: 0, y: coords.openUp ? 8 : -8, scale: 0.97 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: coords.openUp ? 8 : -8, scale: 0.97 }}
+                transition={{ duration: 0.15, ease: "easeOut" }}
+                style={{
+                  position: "fixed",
+                  top: coords.top !== undefined ? `${coords.top}px` : undefined,
+                  bottom: coords.bottom !== undefined ? `${coords.bottom}px` : undefined,
+                  left: coords.left !== undefined ? `${coords.left}px` : undefined,
+                  right: coords.right !== undefined ? `${coords.right}px` : undefined,
+                  width: `${coords.width}px`,
+                  zIndex: 999999,
+                }}
+                className={`rounded-xl border overflow-hidden shadow-2xl ${
+                  th.popoverBg
+                } ${th.popoverBorder} ${th.popoverShadow} admin-scope font-gsc select-none ${
+                  isDark ? "dark text-[#E8EAED]" : "text-[#111827]"
+                }`}
+              >
+                <div className="max-h-60 overflow-y-auto text-xs no-scrollbar">
+                  {options.map((opt) => {
+                    const optValue = typeof opt === "object" ? opt.value : opt;
+                    const optLabel = typeof opt === "object" ? opt.label : opt;
+                    const isSelected = optValue === value;
+                    const optCount = typeof opt === "object" ? opt.count : undefined;
+                    const optDot = typeof opt === "object" ? opt.dot : undefined;
+                    const OptIcon = typeof opt === "object" ? opt.icon : undefined;
 
-              return (
-                <button
-                  key={String(optValue)}
-                  type="button"
-                  onClick={() => {
-                    onChange(optValue);
-                    setIsOpen(false);
-                  }}
-                  className={`w-full flex items-center justify-between px-3 py-2 sm:py-1.5 rounded-lg text-left transition-colors cursor-pointer select-none group min-h-[36px] ${
-                    isSelected ? th.itemActive : th.itemHover
-                  }`}
-                  role="option"
-                  aria-selected={isSelected}
-                >
-                  <span className="flex items-center gap-2 min-w-0">
-                    {optDot && (
-                      <span className={`w-2 h-2 rounded-full shrink-0 ${optDot}`} />
-                    )}
-                    {OptIcon && renderOptionIcon(OptIcon, "w-3.5 h-3.5 shrink-0 opacity-70 group-hover:opacity-100")}
-                    <span className="truncate text-xs font-normal">
-                      {optLabel}
-                    </span>
-                  </span>
-
-                  <span className="flex items-center gap-1.5 shrink-0 ml-2">
-                    {optCount !== undefined && (
-                      <span
-                        className={`text-[10px] px-1.5 py-0.2 rounded font-mono font-medium border ${th.badgeBg}`}
+                    return (
+                      <button
+                        key={String(optValue)}
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          if (onChange) onChange(optValue);
+                          setIsOpen(false);
+                        }}
+                        className={`w-full flex items-center justify-between px-3.5 py-2.5 text-left border-b border-[#F3F4F6] dark:border-[#35373A] last:border-b-0 transition-colors duration-150 cursor-pointer select-none group min-h-[38px] ${
+                          isSelected ? th.itemActive : th.itemHover
+                        }`}
+                        role="option"
+                        aria-selected={isSelected}
                       >
-                        {optCount}
-                      </span>
-                    )}
-                    {isSelected && (
-                      <Check className={`w-3.5 h-3.5 shrink-0 ${th.textPrimary}`} />
-                    )}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>,
-        document.body
-      )}
+                        <span className="flex items-center gap-2 min-w-0">
+                          {optDot && (
+                            <span className={`w-2 h-2 rounded-full shrink-0 ${optDot}`} />
+                          )}
+                          {OptIcon && renderOptionIcon(OptIcon, "w-3.5 h-3.5 shrink-0 opacity-70 group-hover:opacity-100")}
+                          <span className="truncate text-xs font-normal">
+                            {optLabel}
+                          </span>
+                        </span>
+
+                        <span className="flex items-center gap-1.5 shrink-0 ml-2">
+                          {optCount !== undefined && (
+                            <span
+                              className={`text-[10px] px-1.5 py-0.2 rounded font-mono font-medium border ${th.badgeBg}`}
+                            >
+                              {optCount}
+                            </span>
+                          )}
+                          {isSelected && (
+                            <Check className={`w-3.5 h-3.5 shrink-0 ${th.textPrimary}`} />
+                          )}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
+        )}
     </div>
   );
 }

@@ -1,4 +1,5 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
+import { toast } from "sonner";
 import {
   Bell,
   CheckSquare,
@@ -34,6 +35,7 @@ import {
   AdminModal,
   AdminConfirmModal,
   AdminEmptyState,
+  AdminFiltersPopover,
 } from "@/components/admin";
 
 export default function TeamReminders() {
@@ -42,6 +44,7 @@ export default function TeamReminders() {
   // Search & Filter state
   const [searchQuery, setSearchQuery] = useState("");
   const [filter, setFilter] = useState("all"); // 'all' | 'my' | 'team' | 'done'
+  const [priorityFilter, setPriorityFilter] = useState("all"); // 'all' | 'urgent' | 'high' | 'normal'
   const [isAddOpen, setIsAddOpen] = useState(false);
   const [modalMode, setModalMode] = useState("add"); // 'add' | 'edit'
   const [editingReminderId, setEditingReminderId] = useState(null);
@@ -49,10 +52,6 @@ export default function TeamReminders() {
   // Deletion confirmation state
   const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
   const [reminderToDelete, setReminderToDelete] = useState(null);
-
-  // Completion confirmation state
-  const [completeConfirmOpen, setCompleteConfirmOpen] = useState(false);
-  const [reminderToComplete, setReminderToComplete] = useState(null);
 
   // Form state
   const [form, setForm] = useState({
@@ -91,13 +90,21 @@ export default function TeamReminders() {
         (t.remindTarget === "all" && t.createdById === currentUser?.id);
       const isTeamWide = t.remindTarget === "all" || !t.remindTarget;
 
-      if (filter === "my") return isMine && t.status !== "done";
-      if (filter === "team") return isTeamWide && t.status !== "done";
-      if (filter === "done") return t.status === "done";
-      // 'all' shows active reminders
-      return t.status !== "done";
+      let matchesFilter = true;
+      if (filter === "my") matchesFilter = isMine && t.status !== "done";
+      else if (filter === "team") matchesFilter = isTeamWide && t.status !== "done";
+      else if (filter === "done") matchesFilter = t.status === "done";
+      else matchesFilter = t.status !== "done"; // 'all' shows active reminders
+
+      if (!matchesFilter) return false;
+
+      if (priorityFilter !== "all" && t.priority !== priorityFilter) {
+        return false;
+      }
+
+      return true;
     });
-  }, [allReminders, filter, searchQuery, currentUser]);
+  }, [allReminders, filter, priorityFilter, searchQuery, currentUser]);
 
   const activeCount = allReminders.filter((t) => t.status !== "done").length;
   const myCount = allReminders.filter(
@@ -183,6 +190,30 @@ export default function TeamReminders() {
     setIsAddOpen(true);
   };
 
+  // Keyboard Shortcut: 'n' opens Add Reminder modal
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      const isInput =
+        e.target &&
+        (e.target.matches?.("input, textarea, select") ||
+          e.target.isContentEditable ||
+          e.target.getAttribute?.("role") === "textbox");
+
+      if (isInput) return;
+      if (e.ctrlKey || e.altKey || e.metaKey) return;
+
+      if (e.key === "n" || e.key === "N") {
+        if (!isAddOpen && !deleteConfirmOpen) {
+          e.preventDefault();
+          handleOpenAdd();
+        }
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isAddOpen, deleteConfirmOpen]);
+
   const handleOpenEdit = (reminder) => {
     setModalMode("edit");
     setEditingReminderId(reminder.id);
@@ -206,25 +237,24 @@ export default function TeamReminders() {
     if (!reminderToDelete) return;
     store.deleteTask(reminderToDelete.id);
     setDeleteConfirmOpen(false);
+    toast.success(`Deleted reminder "${reminderToDelete.title}"`);
     setReminderToDelete(null);
   };
 
   const handleToggleReminderStatus = (reminder) => {
-    if (reminder.status === "done") {
-      // Reopening an already completed reminder can be toggled directly
-      store.toggleTaskStatus(reminder.id, currentUser);
+    const isCompleting = reminder.status !== "done";
+    store.toggleTaskStatus(reminder.id, currentUser);
+    if (isCompleting) {
+      toast.success(`Completed reminder "${reminder.title}"`, {
+        action: {
+          label: "Undo",
+          onClick: () => store.toggleTaskStatus(reminder.id, currentUser),
+        },
+        duration: 5000,
+      });
     } else {
-      // Completing reminder -> ask for confirmation!
-      setReminderToComplete(reminder);
-      setCompleteConfirmOpen(true);
+      toast.info(`Reopened reminder "${reminder.title}"`);
     }
-  };
-
-  const handleConfirmCompleteReminder = () => {
-    if (!reminderToComplete) return;
-    store.toggleTaskStatus(reminderToComplete.id, currentUser);
-    setCompleteConfirmOpen(false);
-    setReminderToComplete(null);
   };
 
   const handleSaveReminder = (e) => {
@@ -295,9 +325,8 @@ export default function TeamReminders() {
 
   return (
     <div className="space-y-4 font-gsc" dir="ltr">
-      {/* Page Header (Matching TeamTasks & TeamFiles exactly) */}
+      {/* Page Actions */}
       <AdminPageHeader
-        title={`Office Reminders (${activeCount})`}
         actions={
           <AdminButton
             variant="primary"
@@ -310,20 +339,22 @@ export default function TeamReminders() {
         }
       />
 
-      {/* Search and Filters Bar (Matching TeamTasks & TeamFiles exactly) */}
-      <div className="flex items-center gap-2">
+      {/* ── Filter & Search Toolbar (Single Row with Unified Filter Icon) ── */}
+      <div className="flex items-center gap-2.5 font-gsc w-full">
+        {/* Search Input */}
         <div className="relative flex-1 min-w-0">
           <AdminInput
-            placeholder="Search reminders..."
+            icon={Search}
+            data-shortcut="search"
+            placeholder="Search reminders... (/)"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            icon={Search}
             rightElement={
               searchQuery ? (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="text-[#5F6368] hover:text-[#202124] dark:hover:text-[#E8EAED]"
+                  className="text-[#5F6368] hover:text-[#202124] dark:hover:text-[#E8EAED] cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -332,22 +363,51 @@ export default function TeamReminders() {
           />
         </div>
 
-        {/* Custom Filter Dropdown Menu Next to Search (Same line) */}
-        <div className="w-[140px] sm:w-60 md:w-64 shrink-0">
-          <AdminDropdown
-            value={filter}
-            onChange={setFilter}
-            options={filterOptions}
-            className="w-full"
-            align="right"
-          />
-        </div>
+        {/* Unified Filter Icon Dropdown Popover */}
+        <AdminFiltersPopover
+          filters={[
+            {
+              id: "filter",
+              label: "Reminder Status",
+              value: filter,
+              onChange: setFilter,
+              options: filterOptions,
+              defaultValue: "all",
+            },
+            {
+              id: "priority",
+              label: "Priority",
+              value: priorityFilter,
+              onChange: setPriorityFilter,
+              options: [
+                { value: "all", label: "All Priorities" },
+                { value: "urgent", label: "Urgent", dot: "bg-red-500" },
+                { value: "high", label: "High", dot: "bg-amber-500" },
+                { value: "normal", label: "Normal", dot: "bg-blue-500" },
+              ],
+              defaultValue: "all",
+            },
+          ]}
+        />
       </div>
 
-      {/* Reminders List (Matching TeamTasks card structure exactly) */}
+      {/* Sub-header strip */}
+      <div className="px-4 sm:px-5 py-3 bg-[#F8FAFD] dark:bg-[#202124] border border-[#DADCE0]/40 dark:border-[#3C4043]/40 rounded-xl flex items-center justify-between text-xs font-gsc">
+        <span className="font-semibold text-[#202124] dark:text-[#E8EAED]">
+          {filter === "all"
+            ? "Active Reminders"
+            : filter === "my"
+              ? "My Reminders"
+              : filter === "team"
+                ? "Team-Wide Reminders"
+                : "Completed Reminders"}
+        </span>
+      </div>
+
+      {/* Reminders List */}
       <div className="space-y-3">
         {filteredReminders.length === 0 ? (
-          <AdminCard className="border-0 shadow-none">
+          <AdminCard className="border border-[#DADCE0]/40 dark:border-[#3C4043]/40 shadow-xs bg-white dark:bg-[#282A2C] rounded-xl">
             <AdminEmptyState
               icon={Bell}
               title="No Reminders Found"
@@ -376,7 +436,7 @@ export default function TeamReminders() {
             return (
               <AdminCard
                 key={reminder.id}
-                className={`border-0 shadow-none transition-colors ${reminder.status === "done" ? "opacity-75" : ""
+                className={`border border-[#DADCE0]/40 dark:border-[#3C4043]/40 shadow-xs rounded-xl overflow-hidden bg-white dark:bg-[#282A2C] transition-colors ${reminder.status === "done" ? "opacity-75" : ""
                   }`}
               >
                 {/* Header: Checkbox, Title, Priority, Action Menu */}
@@ -414,38 +474,39 @@ export default function TeamReminders() {
                     </div>
                   }
                 >
-                  <div className="flex items-start gap-2.5 min-w-0 flex-1">
-                    <button
-                      type="button"
-                      role="checkbox"
-                      aria-checked={reminder.status === "done"}
-                      aria-label={`Mark reminder "${reminder.title}" as ${reminder.status === "done" ? "incomplete" : "complete"
-                        }`}
-                      onClick={() => handleToggleReminderStatus(reminder)}
-                      className="mt-0.5 p-1 -m-1 rounded-md text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#1A73E8] dark:hover:text-[#8AB4F8] hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8]"
-                    >
-                      {reminder.status === "done" ? (
-                        <CheckSquare className="w-4 h-4 text-[#1E8E3E] dark:text-[#81C995]" />
-                      ) : (
-                        <Square className="w-4 h-4" />
-                      )}
-                    </button>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <button
+                        type="button"
+                        role="checkbox"
+                        aria-checked={reminder.status === "done"}
+                        aria-label={`Mark reminder "${reminder.title}" as ${reminder.status === "done" ? "incomplete" : "complete"
+                          }`}
+                        onClick={() => handleToggleReminderStatus(reminder)}
+                        className="w-5 h-5 flex items-center justify-center rounded text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#111827] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]/20 dark:focus-visible:ring-white/30"
+                      >
+                        {reminder.status === "done" ? (
+                          <CheckSquare className="w-4 h-4 text-[#1E8E3E] dark:text-[#81C995]" />
+                        ) : (
+                          <Square className="w-4 h-4" />
+                        )}
+                      </button>
 
-                    <div className="min-w-0 flex-1">
                       <h3
-                        className={`text-sm font-semibold tracking-tight text-[#202124] dark:text-[#E8EAED] leading-snug ${reminder.status === "done"
+                        className={`text-sm font-semibold tracking-tight text-[#202124] dark:text-[#E8EAED] leading-snug truncate ${reminder.status === "done"
                           ? "line-through text-[#5F6368] dark:text-[#9AA0A6]"
                           : ""
                           }`}
                       >
                         {reminder.title}
                       </h3>
-                      {reminder.description && (
-                        <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-0.5 leading-relaxed">
-                          {reminder.description}
-                        </p>
-                      )}
                     </div>
+
+                    {reminder.description && (
+                      <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-1 pl-[30px] leading-relaxed">
+                        {reminder.description}
+                      </p>
+                    )}
                   </div>
                 </AdminCardHeader>
 
@@ -563,11 +624,10 @@ export default function TeamReminders() {
                     key={hrs}
                     type="button"
                     onClick={() => setForm({ ...form, reminderIntervalHours: hrs })}
-                    className={`h-8 px-2.5 rounded-lg text-[11px] font-medium border-0 transition-all cursor-pointer ${
-                      (form.reminderIntervalHours || 12) === hrs
-                        ? "bg-[#111827] text-white dark:bg-white dark:text-[#111827] font-bold"
-                        : "bg-white/80 dark:bg-[#282A2C] text-[#6B7280] dark:text-[#9AA0A6] hover:text-[#111827] dark:hover:text-white"
-                    }`}
+                    className={`h-8 px-2.5 rounded-lg text-[11px] font-medium border-0 transition-all cursor-pointer ${(form.reminderIntervalHours || 12) === hrs
+                      ? "bg-[#111827] text-white dark:bg-white dark:text-[#111827] font-bold"
+                      : "bg-white/80 dark:bg-[#282A2C] text-[#6B7280] dark:text-[#9AA0A6] hover:text-[#111827] dark:hover:text-white"
+                      }`}
                   >
                     {hrs}h
                   </button>
@@ -604,21 +664,6 @@ export default function TeamReminders() {
         </form>
       </AdminModal>
 
-      {/* Complete Reminder Confirmation Modal */}
-      <AdminConfirmModal
-        open={completeConfirmOpen}
-        onClose={() => {
-          setCompleteConfirmOpen(false);
-          setReminderToComplete(null);
-        }}
-        onConfirm={handleConfirmCompleteReminder}
-        title="Complete Reminder?"
-        description={`Are you sure you want to mark "${reminderToComplete?.title || ""}" as completed? Recurring reminder notifications will stop.`}
-        confirmLabel="Complete Reminder"
-        cancelLabel="Cancel"
-        variant="success"
-      />
-
       {/* Delete Confirmation Modal */}
       <AdminConfirmModal
         open={deleteConfirmOpen}
@@ -626,7 +671,8 @@ export default function TeamReminders() {
         onConfirm={handleConfirmDelete}
         title="Delete Reminder"
         description={`Are you sure you want to permanently delete the reminder "${reminderToDelete?.title}"? Mobile alerts will stop.`}
-        confirmText="Delete Reminder"
+        confirmLabel="Delete Reminder"
+        cancelLabel="Cancel"
         variant="danger"
       />
     </div>

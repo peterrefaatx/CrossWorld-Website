@@ -23,6 +23,7 @@ export function AdminConfirmModal({
   onConfirm,
   title = "Are you sure?",
   description = "",
+  message = "",
   confirmLabel = "Confirm",
   confirmText,
   cancelLabel = "Cancel",
@@ -30,6 +31,7 @@ export function AdminConfirmModal({
   loading = false,
   icon: CustomIcon,
 }) {
+  const modalDescription = description || message || "";
   const effectiveConfirmLabel = confirmText || confirmLabel || "Confirm";
   const { isDark } = useAdminTheme();
   const confirmRef = useRef(null);
@@ -110,13 +112,13 @@ export function AdminConfirmModal({
         aria-hidden="true"
       />
 
-      {/* Google Material Dialog Card - reduced rounded corners (rounded-lg) */}
+      {/* Google Material Dialog Card */}
       <div
         role="alertdialog"
         aria-modal="true"
         aria-labelledby="confirm-modal-title"
         aria-describedby="confirm-modal-desc"
-        className={`relative z-10 w-full max-w-[420px] rounded-lg p-5 sm:p-6 transition-all animate-google-dialog border-0 shadow-none ${
+        className={`relative z-10 w-full max-w-[420px] rounded-xl p-5 sm:p-6 transition-all animate-google-dialog border border-[#DADCE0] dark:border-[#3C4043] shadow-2xl admin-modal-dialog ${
           isDark ? "bg-[#1E1F20]" : "bg-white"
         }`}
       >
@@ -153,14 +155,14 @@ export function AdminConfirmModal({
         </h3>
 
         {/* Description */}
-        {description && (
+        {modalDescription && (
           <p
             id="confirm-modal-desc"
             className={`text-[13px] leading-relaxed mt-1.5 ${
               isDark ? "text-[#9AA0A6]" : "text-[#5F6368]"
             }`}
           >
-            {description}
+            {modalDescription}
           </p>
         )}
 

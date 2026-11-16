@@ -754,11 +754,15 @@ export const teamStore = {
     const clients = teamStore.getClients();
     const clientId = `cli_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
     const newClient = {
+      ...clientData,
       fullName: clientData.fullName.trim(),
       phone: clientData.phone.trim(),
       email: clientData.email ? clientData.email.trim() : "",
       program: clientData.program || "General Immigration",
       notes: clientData.notes ? clientData.notes.trim() : "",
+      nieOrPassport: clientData.nieOrPassport ? clientData.nieOrPassport.trim() : "",
+      expedienteNumber: clientData.expedienteNumber ? clientData.expedienteNumber.trim() : "",
+      stage: clientData.stage || "En trámite",
       id: clientId,
       _isLocalOptimistic: true,
       status: clientData.status || "Active",
@@ -957,7 +961,7 @@ export const teamStore = {
     teamStore.saveTasks(updated);
 
     if (updatedTask) {
-      scheduleTaskBackendSave(taskId, updatedTask);
+      scheduleTaskBackendSave(taskId, { ...updatedTask, suppressNotification: true });
     }
 
     return newItem;
@@ -989,7 +993,7 @@ export const teamStore = {
     teamStore.saveTasks(updated);
 
     if (updatedTask) {
-      scheduleTaskBackendSave(taskId, updatedTask);
+      scheduleTaskBackendSave(taskId, { ...updatedTask, suppressNotification: true });
     }
   },
 
@@ -1018,7 +1022,7 @@ export const teamStore = {
     teamStore.saveTasks(updated);
 
     if (updatedTask) {
-      scheduleTaskBackendSave(taskId, updatedTask);
+      scheduleTaskBackendSave(taskId, { ...updatedTask, suppressNotification: true });
     }
   },
 

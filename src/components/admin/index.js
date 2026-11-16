@@ -15,4 +15,7 @@ export * from "./AdminActionMenu";
 export * from "./AdminShortcutsModal";
 export * from "./AdminMobileNav";
 export * from "./AdminLeadsChart";
+export * from "./AdminFiltersPopover";
+export * from "./AdminModalContext";
+export { default as AnimatedDropdown } from "../ui/animated-dropdown";
 

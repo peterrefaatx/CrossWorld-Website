@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, Suspense } from "react";
-import { Outlet, NavLink, useNavigate, Navigate, useLocation } from "react-router-dom";
+import { Outlet, useNavigate, Navigate, useLocation } from "react-router-dom";
 import {
   FolderKanban,
   CheckSquare,
@@ -24,6 +24,8 @@ import {
 } from "lucide-react";
 import { useTeamData, INITIAL_PROGRAMS } from "./teamStore";
 import { TeamTopbar } from "./TeamTopbar";
+import { TeamSidebar } from "./TeamSidebar";
+import { TeamMobileNav } from "./TeamMobileNav";
 import { getTeamServiceWorkerRegistration, syncAppBadge } from "./teamNotifications";
 import { AdminThemeProvider, useAdminTheme } from "@/lib/AdminThemeContext";
 import {
@@ -33,6 +35,7 @@ import {
   AdminSelect,
   AdminDropdown,
   AdminTextarea,
+  AdminShortcutsModal,
 } from "@/components/admin";
 import SEO from "@/components/SEO";
 
@@ -42,6 +45,12 @@ function TeamLayoutContent() {
   const navigate = useNavigate();
   const location = useLocation();
   const { adminTheme, setAdminTheme, isDark } = useAdminTheme();
+
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
+  const [isCollapsed, setIsCollapsed] = useState(() =>
+    typeof window !== "undefined" && window.innerWidth >= 1024 ? false : true
+  );
 
   // Switch Apple Touch Icon and Web Manifest specifically for /team PWA
   useEffect(() => {
@@ -82,6 +91,7 @@ function TeamLayoutContent() {
       (t) =>
         t.status !== "done" &&
         (t.assignedToId === currentUser?.id ||
+          t.assignedToId === "all" ||
           ((t.isReminder || t.assignedToId === "reminder") &&
             (t.remindTarget === currentUser?.id || t.remindTarget === "all" || !t.remindTarget)))
     ).length;
@@ -97,6 +107,9 @@ function TeamLayoutContent() {
     fullName: "",
     phone: "",
     email: "",
+    nieOrPassport: "",
+    expedienteNumber: "",
+    stage: "En trámite",
     program: programsList[0] || "Digital Nomad Visa (3 Years)",
     notes: "",
   });
@@ -108,6 +121,7 @@ function TeamLayoutContent() {
     description: "",
     clientId: "",
     assignedToId: "",
+    dueDate: "",
     remindTarget: "all",
     reminderIntervalHours: 12,
     priority: "normal",
@@ -129,6 +143,7 @@ function TeamLayoutContent() {
 
   const memberAssigneeOptions = useMemo(
     () => [
+      { value: "all", label: "Whole Team (Everyone)", icon: Users },
       ...(teamMembers || [])
         .filter(Boolean)
         .map((m) => ({
@@ -194,7 +209,7 @@ function TeamLayoutContent() {
     (t) => !Boolean(t && (t.isReminder || t.assignedToId === "reminder"))
   );
   const userTasks = standardTasks.filter(
-    (t) => currentUser.isAdmin || t.assignedToId === currentUser.id
+    (t) => currentUser.isAdmin || t.assignedToId === currentUser.id || t.assignedToId === "all"
   );
   const pendingTasksCount = userTasks.filter((t) => t.status !== "done").length;
   const urgentTasksCount = userTasks.filter(
@@ -220,6 +235,9 @@ function TeamLayoutContent() {
       fullName: clientForm.fullName.trim(),
       phone: clientForm.phone.trim() || "+34600000000",
       email: clientForm.email.trim(),
+      nieOrPassport: clientForm.nieOrPassport.trim(),
+      expedienteNumber: clientForm.expedienteNumber.trim(),
+      stage: clientForm.stage || "En trámite",
       program: clientForm.program,
       notes: clientForm.notes.trim(),
       status: "Active",
@@ -230,6 +248,9 @@ function TeamLayoutContent() {
       fullName: "",
       phone: "",
       email: "",
+      nieOrPassport: "",
+      expedienteNumber: "",
+      stage: "En trámite",
       program: programsList[0] || "Digital Nomad Visa (3 Years)",
       notes: "",
     });
@@ -271,6 +292,7 @@ function TeamLayoutContent() {
         : null,
       reminderIntervalHours: customHours,
       priority: taskForm.priority,
+      dueDate: isReminder ? null : taskForm.dueDate || null,
       status: "todo",
       checklist: [],
       createdById: currentUser?.id || null,
@@ -285,6 +307,7 @@ function TeamLayoutContent() {
       description: "",
       clientId: "",
       assignedToId: currentUser.id,
+      dueDate: "",
       remindTarget: "all",
       reminderIntervalHours: 12,
       priority: "normal",
@@ -292,15 +315,112 @@ function TeamLayoutContent() {
     navigate("/team/tasks");
   };
 
+  // Close mobile drawer on route change
+  useEffect(() => {
+    setMobileOpen(false);
+    if (typeof window !== "undefined" && window.innerWidth < 1024) {
+      setIsCollapsed(true);
+    }
+  }, [location.pathname]);
+
+  // Maintain browser tab title
+  useEffect(() => {
+    document.title = "CrossWorld | Team Space";
+  }, [location.pathname]);
+
+  // Lock background scroll when mobile sidebar drawer is open
+  useEffect(() => {
+    if (mobileOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
+
+  // Global Keyboard Shortcuts
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      const isInput =
+        e.target &&
+        (e.target.matches?.("input, textarea, select") ||
+          e.target.isContentEditable ||
+          e.target.getAttribute?.("role") === "textbox");
+
+      if (e.key === "Escape") {
+        if (shortcutsOpen) {
+          e.preventDefault();
+          setShortcutsOpen(false);
+          return;
+        }
+        if (mobileOpen) {
+          e.preventDefault();
+          setMobileOpen(false);
+          return;
+        }
+        if (quickAddOpen) {
+          e.preventDefault();
+          setQuickAddOpen(false);
+          return;
+        }
+      }
+
+      if (isInput) return;
+      if (e.ctrlKey || e.altKey || e.metaKey) return;
+
+      // '?' or Shift + '/': Open Keyboard Shortcuts Modal
+      if (e.key === "?" || (e.shiftKey && e.key === "/")) {
+        e.preventDefault();
+        setShortcutsOpen((prev) => !prev);
+        return;
+      }
+
+      // '/': Focus active page search bar
+      if (e.key === "/" && !e.shiftKey) {
+        e.preventDefault();
+        const searchInput = document.querySelector(
+          'input[data-shortcut="search"], input[type="search"], input[placeholder*="search" i], input[placeholder*="Search" i]'
+        );
+        if (searchInput) {
+          searchInput.focus();
+          searchInput.select?.();
+        }
+        return;
+      }
+
+      if (e.key === "[") {
+        e.preventDefault();
+        setIsCollapsed((prev) => !prev);
+        return;
+      }
+
+      if (e.key === "t" || e.key === "T") {
+        e.preventDefault();
+        setAdminTheme(isDark ? "zinc" : "dark");
+        return;
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [shortcutsOpen, mobileOpen, quickAddOpen, isDark, setAdminTheme]);
+
   const toggleTheme = () => {
     setAdminTheme(isDark ? "zinc" : "dark");
+  };
+
+  const themeBgMap = {
+    zinc: "bg-[#F0F4F9] text-[#202124]",
+    dark: "bg-[#202124] text-[#E8EAED] dark",
   };
 
   return (
     <div
       className={`min-h-screen admin-scope font-gsc antialiased ${
-        isDark ? "bg-[#202124] text-[#E8EAED] dark" : "bg-[#F5F6F8] text-[#111827]"
-      }`}
+        themeBgMap[adminTheme] || themeBgMap.zinc
+      } ${isDark ? "dark" : ""}`}
       dir="ltr"
     >
       <SEO
@@ -309,176 +429,70 @@ function TeamLayoutContent() {
         noindex={true}
       />
 
-      {/* ── Topbar (Fixed Top, Matching Admin Panel Header & Logo) ── */}
+      {/* ── Topbar (Stationary, Fixed Top-0, 100% Admin Panel Layout & Logo) ── */}
       <TeamTopbar
         clients={clients}
         tasks={tasks}
         currentUser={currentUser}
         onOpenQuickAdd={() => {
           setTaskForm({
+            taskKind: "task",
             title: "",
             description: "",
             clientId: "",
             assignedToId: currentUser.id,
+            dueDate: "",
+            remindTarget: "all",
+            reminderIntervalHours: 12,
             priority: "high",
           });
           setQuickAddOpen(true);
         }}
+        onToggleSidebar={() => {
+          if (typeof window !== "undefined" && window.innerWidth < 1024) {
+            setMobileOpen((prev) => !prev);
+          } else {
+            setIsCollapsed((prev) => !prev);
+          }
+        }}
+        onOpenShortcuts={() => setShortcutsOpen(true)}
         onLogout={handleLogout}
       />
 
-      {/* ── Main Outlet Content ── */}
-      <main
-        className="w-[90%] sm:w-full max-w-5xl mx-auto px-0 sm:px-6"
-        style={{
-          paddingTop: "calc(5rem + env(safe-area-inset-top, 0px))",
-          paddingBottom: "calc(6rem + env(safe-area-inset-bottom, 0px))",
-        }}
+      {/* ── Sidebar (Collapsible Desktop & Mobile Slide Drawer, Matching Admin Panel) ── */}
+      <TeamSidebar
+        isCollapsed={isCollapsed}
+        onToggleCollapse={() => setIsCollapsed((prev) => !prev)}
+        onOpen={() => setIsCollapsed(false)}
+        onClose={() => setIsCollapsed(true)}
+        mobileOpen={mobileOpen}
+        onCloseMobile={() => setMobileOpen(false)}
+        clients={clients}
+        tasks={tasks}
+        currentUser={currentUser}
+        onLogout={handleLogout}
+      />
+
+      {/* ── Main Layout Wrapper (Padded top by 16 to sit below fixed header, padded left beside sidebar) ── */}
+      <div
+        className={`min-h-screen flex flex-col pt-16 transition-all duration-200 ease-out ${
+          isCollapsed ? "lg:pl-16" : "lg:pl-64"
+        }`}
       >
-        <Suspense fallback={null}>
-          <Outlet />
-        </Suspense>
-      </main>
+        {/* Content Area with Mobile Safe Bottom Padding */}
+        <main className="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 pb-24 lg:pb-8">
+          <Suspense fallback={<div className="w-full min-h-[10vh]" />}>
+            <Outlet />
+          </Suspense>
+        </main>
+      </div>
 
-      {/* ── Bottom Navigation Bar (Monochromatic Minimal Underline, No Orange, No Blue) ── */}
-      <nav
-        aria-label="Team Navigation"
-        className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#282A2C]/95 backdrop-blur-md border-t-0 shadow-[0_-4px_20px_rgba(0,0,0,0.04)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.25)] px-2 py-1.5 transition-colors"
-        style={{ paddingBottom: "calc(0.5rem + env(safe-area-inset-bottom, 0px))" }}
-      >
-        <div className="flex items-center justify-around max-w-md mx-auto">
-          {/* Tab 1: Opened Files */}
-          <NavLink
-            to="/team/files"
-            className={({ isActive }) =>
-              `flex flex-col items-center justify-center flex-1 py-1 px-1 rounded-xl transition-all min-h-[48px] select-none ${
-                isActive
-                  ? "text-[#111827] dark:text-white font-semibold"
-                  : "text-[#6B7280] dark:text-[#9AA0A6] font-medium hover:text-[#111827] dark:hover:text-[#E8EAED]"
-              }`
-            }
-          >
-            {({ isActive }) => (
-              <>
-                <div className="flex items-center justify-center w-10 h-6 transition-colors relative">
-                  <FolderKanban className="w-4 h-4" strokeWidth={isActive ? 2.4 : 2} />
-                  {clients.length > 0 && (
-                    <span className="absolute -top-1 -right-1 px-1 min-w-[14px] h-[14px] rounded-full bg-[#6B7280] text-white text-[9px] font-bold flex items-center justify-center">
-                      {clients.length}
-                    </span>
-                  )}
-                </div>
-                <span className="text-[10px] tracking-tight mt-1 font-gsc leading-none">
-                  Opened Files
-                </span>
-                <div
-                  className={`h-[2.5px] rounded-full transition-all mt-1 ${
-                    isActive ? "w-6 bg-[#111827] dark:bg-white" : "w-6 bg-transparent"
-                  }`}
-                />
-              </>
-            )}
-          </NavLink>
-
-          {/* Tab 2: Tasks */}
-          <NavLink
-            to="/team/tasks"
-            className={({ isActive }) =>
-              `flex flex-col items-center justify-center flex-1 py-1 px-1 rounded-xl transition-all min-h-[48px] select-none ${
-                isActive
-                  ? "text-[#111827] dark:text-white font-semibold"
-                  : "text-[#6B7280] dark:text-[#9AA0A6] font-medium hover:text-[#111827] dark:hover:text-[#E8EAED]"
-              }`
-            }
-          >
-            {({ isActive }) => (
-              <>
-                <div className="flex items-center justify-center w-10 h-6 transition-colors relative">
-                  <CheckSquare className="w-4 h-4" strokeWidth={isActive ? 2.4 : 2} />
-                  {pendingTasksCount > 0 && (
-                    <span
-                      className={`absolute -top-1 -right-1 px-1 min-w-[14px] h-[14px] rounded-full text-white text-[9px] font-bold flex items-center justify-center ${
-                        urgentTasksCount > 0 ? "bg-[#D93025]" : "bg-[#111827] dark:bg-white dark:text-[#111827]"
-                      }`}
-                    >
-                      {pendingTasksCount}
-                    </span>
-                  )}
-                </div>
-                <span className="text-[10px] tracking-tight mt-1 font-gsc leading-none">
-                  Tasks
-                </span>
-                <div
-                  className={`h-[2.5px] rounded-full transition-all mt-1 ${
-                    isActive ? "w-6 bg-[#111827] dark:bg-white" : "w-6 bg-transparent"
-                  }`}
-                />
-              </>
-            )}
-          </NavLink>
-
-          {/* Tab 3: Reminders (Separated dedicated tab) */}
-          <NavLink
-            to="/team/reminders"
-            className={({ isActive }) =>
-              `flex flex-col items-center justify-center flex-1 py-1 px-1 rounded-xl transition-all min-h-[48px] select-none ${
-                isActive
-                  ? "text-[#111827] dark:text-white font-semibold"
-                  : "text-[#6B7280] dark:text-[#9AA0A6] font-medium hover:text-[#111827] dark:hover:text-[#E8EAED]"
-              }`
-            }
-          >
-            {({ isActive }) => (
-              <>
-                <div className="flex items-center justify-center w-10 h-6 transition-colors relative">
-                  <Bell className="w-4 h-4" strokeWidth={isActive ? 2.4 : 2} />
-                  {remindersCount > 0 && (
-                    <span className="absolute -top-1 -right-1 px-1 min-w-[14px] h-[14px] rounded-full bg-[#111827] text-white dark:bg-white dark:text-[#111827] text-[9px] font-bold flex items-center justify-center">
-                      {remindersCount}
-                    </span>
-                  )}
-                </div>
-                <span className="text-[10px] tracking-tight mt-1 font-gsc leading-none">
-                  Reminders
-                </span>
-                <div
-                  className={`h-[2.5px] rounded-full transition-all mt-1 ${
-                    isActive ? "w-6 bg-[#111827] dark:bg-white" : "w-6 bg-transparent"
-                  }`}
-                />
-              </>
-            )}
-          </NavLink>
-
-          {/* Tab 4: Settings */}
-          <NavLink
-            to="/team/settings"
-            className={({ isActive }) =>
-              `flex flex-col items-center justify-center flex-1 py-1 px-1 rounded-xl transition-all min-h-[48px] select-none ${
-                isActive
-                  ? "text-[#111827] dark:text-white font-semibold"
-                  : "text-[#6B7280] dark:text-[#9AA0A6] font-medium hover:text-[#111827] dark:hover:text-[#E8EAED]"
-              }`
-            }
-          >
-            {({ isActive }) => (
-              <>
-                <div className="flex items-center justify-center w-10 h-6 transition-colors">
-                  <Settings className="w-4 h-4" strokeWidth={isActive ? 2.4 : 2} />
-                </div>
-                <span className="text-[10px] tracking-tight mt-1 font-gsc leading-none">
-                  Settings
-                </span>
-                <div
-                  className={`h-[2.5px] rounded-full transition-all mt-1 ${
-                    isActive ? "w-6 bg-[#111827] dark:bg-white" : "w-6 bg-transparent"
-                  }`}
-                />
-              </>
-            )}
-          </NavLink>
-        </div>
-      </nav>
+      {/* ── Native Feel Mobile Bottom Navigation Bar (< lg screens, Matching Admin Panel) ── */}
+      <TeamMobileNav
+        onOpenDrawer={() => setMobileOpen(true)}
+        clients={clients}
+        tasks={tasks}
+      />
 
       {/* ── Quick Add Modal (AdminModal) ── */}
       <AdminModal
@@ -498,8 +512,8 @@ function TeamLayoutContent() {
               type="button"
               onClick={() => setNewType("task")}
               className={`flex-1 py-1.5 px-3 rounded-md text-xs font-medium transition-colors cursor-pointer ${newType === "task"
-                  ? "bg-white dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] shadow-sm font-semibold"
-                  : "text-[#5F6368] dark:text-[#9AA0A6]"
+                ? "bg-white dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] shadow-sm font-semibold"
+                : "text-[#5F6368] dark:text-[#9AA0A6]"
                 }`}
             >
               Task
@@ -508,8 +522,8 @@ function TeamLayoutContent() {
               type="button"
               onClick={() => setNewType("client")}
               className={`flex-1 py-1.5 px-3 rounded-md text-xs font-medium transition-colors cursor-pointer ${newType === "client"
-                  ? "bg-white dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] shadow-sm font-semibold"
-                  : "text-[#5F6368] dark:text-[#9AA0A6]"
+                ? "bg-white dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] shadow-sm font-semibold"
+                : "text-[#5F6368] dark:text-[#9AA0A6]"
                 }`}
             >
               Client (Opened File)
@@ -518,16 +532,15 @@ function TeamLayoutContent() {
 
           {newType === "task" ? (
             <form onSubmit={handleCreateTask} className="space-y-3">
-              {/* Task Type Switcher: Standard Task vs 12h Reminder */}
-              <div className="grid grid-cols-2 p-1 rounded-xl bg-[#EEF0F4] dark:bg-[#303134] border-0 gap-1">
+              {/* Task Type Switcher: Standard Task vs Reminder */}
+              <div className="grid grid-cols-2 p-1 rounded-xl bg-[#E1E8F5] dark:bg-[#252729] border-0 gap-1">
                 <button
                   type="button"
                   onClick={() => setTaskForm({ ...taskForm, taskKind: "task" })}
-                  className={`py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-all border-0 ${
-                    taskForm.taskKind === "task"
-                      ? "bg-white dark:bg-[#202124] text-[#111827] dark:text-white shadow-sm"
-                      : "text-[#6B7280] dark:text-[#9AA0A6] hover:text-[#111827] dark:hover:text-[#E8EAED]"
-                  }`}
+                  className={`py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-all border-0 ${taskForm.taskKind === "task"
+                    ? "bg-white dark:bg-[#202124] text-[#111827] dark:text-white shadow-sm"
+                    : "text-[#6B7280] dark:text-[#9AA0A6] hover:text-[#111827] dark:hover:text-[#E8EAED]"
+                    }`}
                 >
                   <CheckSquare className="w-3.5 h-3.5" />
                   <span>Standard Task</span>
@@ -535,14 +548,13 @@ function TeamLayoutContent() {
                 <button
                   type="button"
                   onClick={() => setTaskForm({ ...taskForm, taskKind: "reminder" })}
-                  className={`py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-all border-0 ${
-                    taskForm.taskKind === "reminder"
-                      ? "bg-white dark:bg-[#202124] text-[#111827] dark:text-white shadow-sm"
-                      : "text-[#6B7280] dark:text-[#9AA0A6] hover:text-[#111827]"
-                  }`}
+                  className={`py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-all border-0 ${taskForm.taskKind === "reminder"
+                    ? "bg-white dark:bg-[#202124] text-[#111827] dark:text-white shadow-sm"
+                    : "text-[#6B7280] dark:text-[#9AA0A6] hover:text-[#111827]"
+                    }`}
                 >
                   <Bell className="w-3.5 h-3.5 text-[#111827] dark:text-white" />
-                  <span>12h Reminder</span>
+                  <span>Reminder</span>
                 </button>
               </div>
 
@@ -625,11 +637,10 @@ function TeamLayoutContent() {
                           key={hrs}
                           type="button"
                           onClick={() => setTaskForm({ ...taskForm, reminderIntervalHours: hrs })}
-                          className={`h-8 px-2.5 rounded-lg text-[11px] font-medium border-0 transition-all cursor-pointer ${
-                            (taskForm.reminderIntervalHours || 12) === hrs
-                              ? "bg-[#111827] text-white dark:bg-white dark:text-[#111827] font-bold"
-                              : "bg-white/80 dark:bg-[#282A2C] text-[#6B7280] dark:text-[#9AA0A6] hover:text-[#111827] dark:hover:text-white"
-                          }`}
+                          className={`h-8 px-2.5 rounded-lg text-[11px] font-medium border-0 transition-all cursor-pointer ${(taskForm.reminderIntervalHours || 12) === hrs
+                            ? "bg-[#111827] text-white dark:bg-white dark:text-[#111827] font-bold"
+                            : "bg-white/80 dark:bg-[#282A2C] text-[#6B7280] dark:text-[#9AA0A6] hover:text-[#111827] dark:hover:text-white"
+                            }`}
                         >
                           {hrs}h
                         </button>
@@ -685,6 +696,22 @@ function TeamLayoutContent() {
                 />
               </div>
 
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <AdminInput
+                  label="NIE / DNI / Passport"
+                  placeholder="Enter NIE or passport number"
+                  value={clientForm.nieOrPassport}
+                  onChange={(e) => setClientForm({ ...clientForm, nieOrPassport: e.target.value })}
+                />
+
+                <AdminInput
+                  label="Expediente / Case Number"
+                  placeholder="e.g. 280020240001234"
+                  value={clientForm.expedienteNumber}
+                  onChange={(e) => setClientForm({ ...clientForm, expedienteNumber: e.target.value })}
+                />
+              </div>
+
               <AdminDropdown
                 label="Program Applying For"
                 value={clientForm.program}
@@ -712,6 +739,12 @@ function TeamLayoutContent() {
           )}
         </div>
       </AdminModal>
+
+      {/* ── Keyboard Shortcuts Modal (Matching Admin Panel) ── */}
+      <AdminShortcutsModal
+        open={shortcutsOpen}
+        onClose={() => setShortcutsOpen(false)}
+      />
     </div>
   );
 }

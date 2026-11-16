@@ -211,11 +211,20 @@ router.post('/tasks', async (req, res) => {
           data: { taskId: saved.id, clientId: saved.clientId, isReminder: true },
         }).catch((e) => console.warn('Push error on reminder create:', e.message));
       } else {
-        // STANDARD TASK: Notify ONLY the one member the task is assigned to
+        // STANDARD TASK: Notify whole team if assignedToId === 'all', or individual assigned member
         const assignedToId = saved.assignedToId;
         const isSelfAssigned = Boolean(saved.createdById && saved.createdById === assignedToId);
 
-        if (assignedToId && assignedToId !== 'reminder' && !isSelfAssigned) {
+        if (assignedToId === 'all') {
+          sendTeamPushNotification({
+            targetUserId: 'all',
+            title: 'New Team Task Assigned',
+            body: `${creatorPrefix}${clientPrefix}${saved.title}`,
+            url: '/team/tasks',
+            tag: `task_${saved.id}`,
+            data: { taskId: saved.id, clientId: saved.clientId },
+          }).catch((e) => console.warn('Push error on team task create:', e.message));
+        } else if (assignedToId && assignedToId !== 'reminder' && !isSelfAssigned) {
           sendTeamPushNotification({
             targetUserId: assignedToId,
             title: 'New Task Assigned',
@@ -255,17 +264,26 @@ router.put('/tasks/:id', async (req, res) => {
 
     const saved = await database.team.saveTask(taskPayload);
 
-    // Trigger Mobile Web Push Notification on completion, reassignment or urgent update
+    // Trigger Mobile Web Push Notification on completion, reassignment or urgent update (unless suppressed, e.g. subtask update)
     try {
-      if (saved.status === 'done') {
-        // When task is completed, notify the person who assigned it
+      if (!req.body.suppressNotification && saved.status === 'done') {
         const creatorId = saved.createdById;
         const completerId = req.body.completedById || req.body.updatedById;
         const completerName = req.body.completedByName || req.body.updatedByName || 'Team Member';
         const clientPrefix = saved.clientName ? `[${saved.clientName}] ` : '';
 
-        // Only notify the assigner if someone else completed it
-        if (creatorId && creatorId !== completerId) {
+        if (saved.assignedToId === 'all') {
+          // If assigned to all team members, notify everyone when completed
+          sendTeamPushNotification({
+            targetUserId: 'all',
+            title: 'Team Task Completed',
+            body: `${completerName} completed: ${clientPrefix}${saved.title}`,
+            url: saved.isReminder ? '/team/reminders' : '/team/tasks',
+            tag: `task_done_${saved.id}`,
+            data: { taskId: saved.id, status: 'done' },
+          }).catch((e) => console.warn('Push error on team task completion:', e.message));
+        } else if (creatorId && creatorId !== completerId) {
+          // Only notify the assigner if someone else completed it
           sendTeamPushNotification({
             targetUserId: creatorId,
             title: 'Task Completed',
@@ -290,11 +308,20 @@ router.put('/tasks/:id', async (req, res) => {
             data: { taskId: saved.id, isReminder: true },
           }).catch(() => {});
         } else if (!saved.isReminder && (req.body.assignedToId || req.body.priority === 'urgent')) {
-          // If assigned to a new member, notify that member
+          // If assigned to whole team or a new member
           const assignedToId = saved.assignedToId;
           const isSelfAssigned = Boolean(saved.createdById && saved.createdById === assignedToId);
 
-          if (assignedToId && assignedToId !== 'reminder' && !isSelfAssigned) {
+          if (assignedToId === 'all') {
+            sendTeamPushNotification({
+              targetUserId: 'all',
+              title: 'Task Assigned to Whole Team',
+              body: `${clientPrefix}${saved.title}`,
+              url: '/team/tasks',
+              tag: `task_${saved.id}`,
+              data: { taskId: saved.id },
+            }).catch(() => {});
+          } else if (assignedToId && assignedToId !== 'reminder' && !isSelfAssigned) {
             sendTeamPushNotification({
               targetUserId: assignedToId,
               title: 'Task Assigned to You',

@@ -273,11 +273,6 @@ export default function TeamSettings() {
 
   return (
     <div className="space-y-4 font-gsc" dir="ltr">
-      {/* Page Header (Admin Style) */}
-      <AdminPageHeader
-        title="Settings"
-      />
-
       {/* Delete error notification if any */}
       {deleteError && (
         <div className="p-3 rounded-lg bg-[#FCE8E6] dark:bg-[#3C1E1E] text-[#D93025] dark:text-[#F28B82] text-xs flex items-center justify-between">
@@ -447,9 +442,10 @@ export default function TeamSettings() {
                     <div className="flex items-center gap-1 pl-1 border-0">
                       <AdminButton
                         variant="ghost"
-                        size="icon-xs"
+                        size="icon"
                         onClick={() => handleOpenEdit(member)}
                         title="Edit User"
+                        aria-label={`Edit user ${member.name}`}
                       >
                         <Pencil className="w-3.5 h-3.5 text-[#5F6368] hover:text-[#1A73E8]" />
                       </AdminButton>
@@ -546,18 +542,20 @@ export default function TeamSettings() {
                     <div className="flex items-center gap-1 pl-1 border-0">
                       <AdminButton
                         variant="ghost"
-                        size="icon-xs"
+                        size="icon"
                         onClick={() => handleOpenEditProgram(prog)}
                         title="Edit Program Name"
+                        aria-label={`Edit program ${prog}`}
                       >
                         <Pencil className="w-3.5 h-3.5 text-[#5F6368] hover:text-[#1A73E8]" />
                       </AdminButton>
 
                       <AdminButton
                         variant="ghost"
-                        size="icon-xs"
+                        size="icon"
                         onClick={() => handlePromptDeleteProgram(prog)}
                         title="Delete Program"
+                        aria-label={`Delete program ${prog}`}
                       >
                         <Trash2 className="w-3.5 h-3.5 text-[#5F6368] hover:text-[#D93025]" />
                       </AdminButton>
