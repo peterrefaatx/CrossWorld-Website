@@ -9,7 +9,7 @@ export function AdminEmptyState({
 }) {
   return (
     <div
-      className={`flex flex-col items-center justify-center py-12 px-4 text-center font-gsc ${className}`}
+      className={`flex flex-col items-center justify-center py-12 px-4 text-center font-gsc shadow-none border-0 ${className}`}
     >
       {Icon && (
         <div className="w-12 h-12 rounded-full bg-[#F1F3F4] dark:bg-[#303134] border border-[#DADCE0] dark:border-[#3C4043] flex items-center justify-center mb-3 text-[#5F6368] dark:text-[#9AA0A6]">

@@ -407,7 +407,7 @@ export default function TeamReminders() {
       {/* Reminders List */}
       <div className="space-y-3">
         {filteredReminders.length === 0 ? (
-          <AdminCard className="border border-[#DADCE0]/40 dark:border-[#3C4043]/40 shadow-xs bg-white dark:bg-[#282A2C] rounded-xl">
+          <AdminCard className="border border-[#DADCE0]/40 dark:border-[#3C4043]/40 shadow-none bg-white dark:bg-[#282A2C] rounded-xl">
             <AdminEmptyState
               icon={Bell}
               title="No Reminders Found"
@@ -436,7 +436,7 @@ export default function TeamReminders() {
             return (
               <AdminCard
                 key={reminder.id}
-                className={`border border-[#DADCE0]/40 dark:border-[#3C4043]/40 shadow-xs rounded-xl overflow-hidden bg-white dark:bg-[#282A2C] transition-colors ${reminder.status === "done" ? "opacity-75" : ""
+                className={`border border-[#DADCE0]/40 dark:border-[#3C4043]/40 shadow-none rounded-xl overflow-hidden bg-white dark:bg-[#282A2C] transition-colors ${reminder.status === "done" ? "opacity-75" : ""
                   }`}
               >
                 {/* Header: Checkbox, Title, Priority, Action Menu */}

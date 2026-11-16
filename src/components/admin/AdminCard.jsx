@@ -4,7 +4,7 @@ import { useAdminTheme } from "@/lib/AdminThemeContext";
 export function AdminCard({ children, className = "", ...props }) {
   return (
     <div
-      className={`rounded-2xl overflow-hidden transition-all duration-150 bg-white dark:bg-[#282A2C] border-0 shadow-[0_1px_3px_rgba(0,0,0,0.03),0_6px_16px_rgba(0,0,0,0.025)] dark:shadow-none ${className}`}
+      className={`rounded-2xl overflow-hidden transition-all duration-150 bg-white dark:bg-[#282A2C] border-0 shadow-none ${className}`}
       {...props}
     >
       {children}

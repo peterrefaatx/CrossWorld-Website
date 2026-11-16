@@ -473,11 +473,14 @@ function TeamLayoutContent() {
         onLogout={handleLogout}
       />
 
-      {/* ── Main Layout Wrapper (Padded top by 16 to sit below fixed header, padded left beside sidebar) ── */}
+      {/* ── Main Layout Wrapper (Padded top by 16 + safe-area-inset-top to sit below fixed header, padded left beside sidebar) ── */}
       <div
-        className={`min-h-screen flex flex-col pt-16 transition-all duration-200 ease-out ${
+        className={`min-h-screen flex flex-col transition-all duration-200 ease-out ${
           isCollapsed ? "lg:pl-16" : "lg:pl-64"
         }`}
+        style={{
+          paddingTop: "calc(4rem + env(safe-area-inset-top, 0px))",
+        }}
       >
         {/* Content Area with Mobile Safe Bottom Padding */}
         <main className="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 pb-24 lg:pb-8">

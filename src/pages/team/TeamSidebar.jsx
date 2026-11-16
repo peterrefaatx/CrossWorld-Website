@@ -229,18 +229,20 @@ export function TeamSidebar({
       {/* Mobile Drawer Overlay Backdrop (< lg screens) */}
       {mobileOpen && (
         <div
-          className="fixed top-16 inset-x-0 bottom-0 z-40 bg-black/40 backdrop-blur-[2px] lg:hidden animate-in fade-in duration-200"
+          className="fixed inset-x-0 bottom-0 z-40 bg-black/40 backdrop-blur-[2px] lg:hidden animate-in fade-in duration-200"
+          style={{ top: "calc(4rem + env(safe-area-inset-top, 0px))" }}
           onClick={onCloseMobile}
         />
       )}
 
-      {/* Main Sidebar Shell (Fixed left, sits under fixed topbar at top-16) */}
+      {/* Main Sidebar Shell (Fixed left, sits under fixed topbar) */}
       <aside
-        className={`fixed top-16 left-0 bottom-0 z-40 bg-[#F0F4F9] dark:bg-[#202124] border-0 shadow-none transition-all duration-200 ease-out flex flex-col justify-between overflow-x-hidden ${
+        className={`fixed left-0 bottom-0 z-40 bg-[#F0F4F9] dark:bg-[#202124] border-0 shadow-none transition-all duration-200 ease-out flex flex-col justify-between overflow-x-hidden ${
           mobileOpen
             ? "translate-x-0 w-64 shadow-2xl"
             : "-translate-x-full lg:translate-x-0"
         } ${isCollapsed ? "lg:w-16" : "lg:w-64"}`}
+        style={{ top: "calc(4rem + env(safe-area-inset-top, 0px))" }}
         aria-label="Workspace Navigation"
       >
         {/* Navigation Items Scroll Area */}

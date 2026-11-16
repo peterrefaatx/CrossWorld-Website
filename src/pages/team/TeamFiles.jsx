@@ -397,7 +397,7 @@ export default function TeamFiles() {
       </div>
 
       {/* ================= LIST VIEW CONTAINER ================= */}
-      <AdminCard className="border border-[#DADCE0]/40 dark:border-[#3C4043]/40 shadow-xs overflow-visible bg-white dark:bg-[#282A2C] rounded-xl">
+      <AdminCard className="border border-[#DADCE0]/40 dark:border-[#3C4043]/40 shadow-none overflow-visible bg-white dark:bg-[#282A2C] rounded-xl">
         {/* Card Header */}
         <div className="px-4 sm:px-5 py-3 bg-[#F8FAFD] dark:bg-[#202124] border-b border-[#F0F4F9] dark:border-[#282A2C] flex items-center justify-between text-xs font-gsc">
           <span className="font-semibold text-[#202124] dark:text-[#E8EAED]">

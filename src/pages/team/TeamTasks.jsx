@@ -544,7 +544,7 @@ export default function TeamTasks() {
       {/* Task List */}
       <div className="space-y-3">
         {filteredTasks.length === 0 ? (
-          <AdminCard className="border border-[#DADCE0]/40 dark:border-[#3C4043]/40 shadow-xs bg-white dark:bg-[#282A2C] rounded-xl">
+          <AdminCard className="border border-[#DADCE0]/40 dark:border-[#3C4043]/40 shadow-none bg-white dark:bg-[#282A2C] rounded-xl">
             <AdminEmptyState
               icon={CheckSquare}
               title="No Tasks Found"
@@ -577,7 +577,7 @@ export default function TeamTasks() {
             return (
               <AdminCard
                 key={task.id}
-                className={`border border-[#DADCE0]/40 dark:border-[#3C4043]/40 shadow-xs rounded-xl overflow-hidden bg-white dark:bg-[#282A2C] transition-colors ${task.status === "done" ? "opacity-75" : ""
+                className={`border border-[#DADCE0]/40 dark:border-[#3C4043]/40 shadow-none rounded-xl overflow-hidden bg-white dark:bg-[#282A2C] transition-colors ${task.status === "done" ? "opacity-75" : ""
                   }`}
               >
                 {/* Header: Checkbox, Title, Subtasks Badge, Priority, Actions & Expand Chevron */}
