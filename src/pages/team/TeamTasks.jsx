@@ -395,7 +395,7 @@ export default function TeamTasks() {
       {/* Task List */}
       <div className="space-y-3">
         {filteredTasks.length === 0 ? (
-          <AdminCard className="border border-[#DADCE0] dark:border-[#3C4043]">
+          <AdminCard className="border-0 shadow-none">
             <AdminEmptyState
               icon={CheckSquare}
               title="No Tasks Found"
@@ -427,7 +427,7 @@ export default function TeamTasks() {
             return (
               <AdminCard
                 key={task.id}
-                className={`border border-[#DADCE0] dark:border-[#3C4043] transition-colors ${
+                className={`border-0 shadow-none transition-colors ${
                   task.status === "done" ? "opacity-75" : ""
                 }`}
               >
@@ -517,7 +517,7 @@ export default function TeamTasks() {
 
                   {/* Checklist Subtasks */}
                   {task.checklist && task.checklist.length > 0 && (
-                    <div className="space-y-1 pt-1 border-t border-[#F0F4F9] dark:border-[#3C4043]">
+                    <div className="space-y-1 pt-1 border-t-0">
                       <div className="flex items-center justify-between text-[11px] text-[#5F6368] dark:text-[#9AA0A6] mb-1">
                         <span>Checklist</span>
                         <span>
@@ -571,7 +571,7 @@ export default function TeamTasks() {
                   {/* Quick add checklist item */}
                   <form
                     onSubmit={(e) => handleAddChecklist(task.id, e)}
-                    className="flex items-center gap-1.5 pt-1"
+                    className="flex items-center gap-2 pt-1"
                   >
                     <input
                       type="text"
@@ -583,9 +583,9 @@ export default function TeamTasks() {
                           [task.id]: e.target.value,
                         })
                       }
-                      className="flex-1 px-2.5 py-1 text-base sm:text-xs border border-[#DADCE0] dark:border-[#3C4043] rounded-md bg-white dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] placeholder:text-[#5F6368] focus:outline-none focus:border-[#1A73E8]"
+                      className="flex-1 h-10 px-3.5 text-[13px] border-0 rounded-xl bg-[#F1F3F4] dark:bg-[#303134] text-[#202124] dark:text-[#E8EAED] placeholder:text-[#5F6368] dark:placeholder:text-[#9AA0A6] focus:outline-none focus:ring-2 focus:ring-[#1A73E8]/40 dark:focus:ring-[#8AB4F8]/40"
                     />
-                    <AdminButton variant="secondary" size="xs" type="submit">
+                    <AdminButton variant="secondary" size="sm" type="submit" className="h-10 px-4 border-0">
                       Add
                     </AdminButton>
                   </form>
@@ -632,7 +632,6 @@ export default function TeamTasks() {
           <AdminInput
             label="Task Title"
             required
-            placeholder="e.g. Prepare written appeal for Extranjería"
             value={taskForm.title}
             onChange={(e) => setTaskForm({ ...taskForm, title: e.target.value })}
           />
@@ -666,7 +665,6 @@ export default function TeamTasks() {
           <AdminTextarea
             label="Description / Instructions"
             rows={2}
-            placeholder="Details, requirements, or links..."
             value={taskForm.description}
             onChange={(e) => setTaskForm({ ...taskForm, description: e.target.value })}
           />

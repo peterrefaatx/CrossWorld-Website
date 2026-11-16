@@ -296,7 +296,7 @@ export default function TeamSettings() {
       )}
 
       {/* Current User Card */}
-      <AdminCard className="border border-[#DADCE0] dark:border-[#3C4043]">
+      <AdminCard className="border-0 shadow-none">
         <AdminCardHeader
           title="Active Session"
           icon={User}
@@ -340,7 +340,7 @@ export default function TeamSettings() {
       </AdminCard>
 
       {/* Mobile Push Notifications & App Badge Card */}
-      <AdminCard className="border border-[#DADCE0] dark:border-[#3C4043]">
+      <AdminCard className="border-0 shadow-none">
         <AdminCardHeader
           title="Mobile Notifications & App Badge"
           icon={Bell}
@@ -377,7 +377,7 @@ export default function TeamSettings() {
 
           {/* Feedback status message */}
           {notificationFeedback && (
-            <div className="p-2.5 rounded-lg bg-[#F8FAFD] dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] text-xs text-[#202124] dark:text-[#E8EAED]">
+            <div className="p-2.5 rounded-lg bg-[#F8FAFD] dark:bg-[#202124] border-0 text-xs text-[#202124] dark:text-[#E8EAED]">
               {notificationFeedback}
             </div>
           )}
@@ -385,7 +385,7 @@ export default function TeamSettings() {
       </AdminCard>
 
       {/* Team Accounts & Permissions Section */}
-      <AdminCard className="border border-[#DADCE0] dark:border-[#3C4043]">
+      <AdminCard className="border-0 shadow-none">
         <AdminCardHeader
           title={`Team Accounts (${teamMembers.length})`}
           icon={Users}
@@ -444,7 +444,7 @@ export default function TeamSettings() {
                   )}
 
                   {currentUser?.isAdmin && (
-                    <div className="flex items-center gap-1 pl-1 border-l border-[#DADCE0] dark:border-[#3C4043]">
+                    <div className="flex items-center gap-1 pl-1 border-0">
                       <AdminButton
                         variant="ghost"
                         size="icon-xs"
@@ -478,7 +478,7 @@ export default function TeamSettings() {
       </AdminCard>
 
       {/* Immigration Programs & Services Section */}
-      <AdminCard className="border border-[#DADCE0] dark:border-[#3C4043]">
+      <AdminCard className="border-0 shadow-none">
         <AdminCardHeader
           title={`Immigration Programs & Services (${programs.length})`}
           icon={Briefcase}
@@ -504,9 +504,8 @@ export default function TeamSettings() {
                 title={programsCollapsed ? "Expand" : "Collapse"}
               >
                 <ChevronDown
-                  className={`w-4 h-4 transition-transform duration-200 ${
-                    programsCollapsed ? "" : "rotate-180"
-                  }`}
+                  className={`w-4 h-4 transition-transform duration-200 ${programsCollapsed ? "" : "rotate-180"
+                    }`}
                 />
               </button>
             </div>
@@ -514,7 +513,7 @@ export default function TeamSettings() {
         />
 
         {!programsCollapsed && (
-          <AdminCardContent className="bg-white dark:bg-[#282A2C] p-0 divide-y divide-[#F0F4F9] dark:divide-[#3C4043]">
+          <AdminCardContent className="bg-white dark:bg-[#282A2C] p-0 divide-y divide-[#F0F4F9]/60 dark:divide-[#202124]">
             {programs.map((prog) => {
               const count = clients.filter(
                 (c) => (c.program || "").toLowerCase() === prog.toLowerCase()
@@ -544,7 +543,7 @@ export default function TeamSettings() {
                       {count} {count === 1 ? "file" : "files"}
                     </AdminBadge>
 
-                    <div className="flex items-center gap-1 pl-1 border-l border-[#DADCE0] dark:border-[#3C4043]">
+                    <div className="flex items-center gap-1 pl-1 border-0">
                       <AdminButton
                         variant="ghost"
                         size="icon-xs"
@@ -593,7 +592,6 @@ export default function TeamSettings() {
           <AdminInput
             label="Full Name"
             required
-            placeholder="e.g. Nour El-Din"
             value={userForm.name}
             onChange={(e) => setUserForm({ ...userForm, name: e.target.value })}
           />
@@ -602,7 +600,6 @@ export default function TeamSettings() {
             label="Email Address"
             required
             type="email"
-            placeholder="name@company.com"
             value={userForm.email}
             onChange={(e) => setUserForm({ ...userForm, email: e.target.value })}
           />
@@ -611,14 +608,12 @@ export default function TeamSettings() {
             label={modalMode === "add" ? "Password" : "New Password (Optional)"}
             required={modalMode === "add"}
             type="password"
-            placeholder={modalMode === "add" ? "Enter secure password" : "Leave blank to keep existing password"}
             value={userForm.password}
             onChange={(e) => setUserForm({ ...userForm, password: e.target.value })}
           />
 
           <AdminInput
             label="Position / Job Title"
-            placeholder="e.g. Senior Immigration Lawyer"
             value={userForm.role}
             onChange={(e) => setUserForm({ ...userForm, role: e.target.value })}
           />
@@ -645,9 +640,8 @@ export default function TeamSettings() {
                   key={c.value}
                   type="button"
                   onClick={() => setUserForm({ ...userForm, color: c.value })}
-                  className={`w-7 h-7 rounded-full flex items-center justify-center transition-transform cursor-pointer ${
-                    c.value
-                  } ${userForm.color === c.value ? "ring-2 ring-offset-2 ring-[#1A73E8] scale-110" : "opacity-80 hover:opacity-100"}`}
+                  className={`w-7 h-7 rounded-full flex items-center justify-center transition-transform cursor-pointer ${c.value
+                    } ${userForm.color === c.value ? "ring-2 ring-offset-2 ring-[#1A73E8] scale-110" : "opacity-80 hover:opacity-100"}`}
                 >
                   {userForm.color === c.value && <Check className="w-3.5 h-3.5 text-white" />}
                 </button>
@@ -711,7 +705,6 @@ export default function TeamSettings() {
           <AdminInput
             label="Program / Service Name"
             required
-            placeholder="e.g. Digital Nomad Visa (3 Years)"
             value={programInputName}
             onChange={(e) => setProgramInputName(e.target.value)}
           />

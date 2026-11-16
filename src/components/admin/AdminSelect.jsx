@@ -23,23 +23,22 @@ export const AdminSelect = forwardRef(
         {label && (
           <label
             htmlFor={selectId}
-            className="block text-xs font-medium text-[#202124] dark:text-[#E8EAED]"
+            className="block text-xs font-semibold text-[#111827] dark:text-[#E8EAED]"
           >
             {label}
             {required && <span className="text-[#D93025] ml-0.5">*</span>}
           </label>
         )}
 
-        <div className="relative">
+        <div className="relative flex items-center">
           <select
             id={selectId}
             ref={ref}
             required={required}
-            className={`w-full pl-3 pr-8 py-2 text-base sm:text-xs border rounded-lg appearance-none transition-colors cursor-pointer bg-white dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] focus:outline-none focus:ring-2 truncate disabled:opacity-50 disabled:cursor-not-allowed ${
-              error
-                ? "border-[#D93025] focus:border-[#D93025] focus:ring-[#D93025]/15"
-                : "border-[#DADCE0] dark:border-[#3C4043] focus:border-[#1A73E8] focus:ring-[#1A73E8]/20 dark:focus:border-[#8AB4F8] dark:focus:ring-[#8AB4F8]/20"
-            } ${className}`}
+            className={`w-full h-10 pl-3.5 pr-9 text-[13px] border-0 rounded-xl appearance-none transition-all cursor-pointer bg-[#EEF0F4] dark:bg-[#303134] text-[#111827] dark:text-[#E8EAED] focus:outline-none focus:ring-2 focus:bg-white dark:focus:bg-[#282A2C] truncate disabled:opacity-50 disabled:cursor-not-allowed ${error
+              ? "ring-2 ring-[#D93025] focus:ring-[#D93025]"
+              : "focus:ring-[#111827]/20 dark:focus:ring-white/30"
+              } ${className}`}
             {...props}
           >
             {children}

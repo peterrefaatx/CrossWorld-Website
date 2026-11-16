@@ -152,34 +152,34 @@ export function AdminDropdown({
   // Theme palettes
   const themeStyles = {
     zinc: {
-      border: "border-[#DADCE0]",
-      borderHover: "hover:border-[#1A73E8]",
-      focusRing: "focus:ring-2 focus:ring-[#1A73E8]/20 focus:border-[#1A73E8]",
-      bgTrigger: "bg-white text-[#202124]",
-      textPrimary: "text-[#202124]",
-      textSecondary: "text-[#5F6368]",
-      textMuted: "text-[#5F6368]",
+      border: "border-0",
+      borderHover: "",
+      focusRing: "focus:ring-2 focus:ring-[#111827]/20",
+      bgTrigger: "bg-[#EEF0F4] text-[#111827] hover:bg-[#E5E7EB]",
+      textPrimary: "text-[#111827]",
+      textSecondary: "text-[#6B7280]",
+      textMuted: "text-[#9CA3AF]",
       popoverBg: "bg-white",
-      popoverBorder: "border-[#DADCE0]",
-      popoverShadow: "shadow-[0_4px_24px_rgba(60,64,67,0.2)]",
-      itemHover: "hover:bg-[#F1F3F4] text-[#202124]",
-      itemActive: "bg-[#E8F0FE] text-[#1A73E8] font-medium",
-      badgeBg: "bg-[#F1F3F4] text-[#3C4043] border-[#DADCE0]",
+      popoverBorder: "border-0",
+      popoverShadow: "shadow-[0_10px_35px_rgba(0,0,0,0.08)]",
+      itemHover: "hover:bg-[#F3F4F6] text-[#111827]",
+      itemActive: "bg-[#EEF0F4] text-[#111827] font-semibold",
+      badgeBg: "bg-[#EEF0F4] text-[#374151] border-0",
     },
     dark: {
-      border: "border-[#3C4043]",
-      borderHover: "hover:border-[#8AB4F8]",
-      focusRing: "focus:ring-2 focus:ring-[#8AB4F8]/20 focus:border-[#8AB4F8]",
-      bgTrigger: "bg-[#202124] text-[#E8EAED]",
+      border: "border-0",
+      borderHover: "",
+      focusRing: "focus:ring-2 focus:ring-white/30",
+      bgTrigger: "bg-[#303134] text-[#E8EAED] hover:bg-[#3C4043]",
       textPrimary: "text-[#E8EAED]",
       textSecondary: "text-[#9AA0A6]",
       textMuted: "text-[#9AA0A6]",
-      popoverBg: "bg-[#202124]",
-      popoverBorder: "border-[#3C4043]",
+      popoverBg: "bg-[#282A2C]",
+      popoverBorder: "border-0",
       popoverShadow: "shadow-[0_8px_30px_rgba(0,0,0,0.6)]",
-      itemHover: "hover:bg-[#282A2C] text-[#E8EAED]",
-      itemActive: "bg-[#004A77] text-[#C2E7FF] font-medium",
-      badgeBg: "bg-[#282A2C] text-[#BDC1C6] border-[#3C4043]",
+      itemHover: "hover:bg-[#303134] text-[#E8EAED]",
+      itemActive: "bg-[#3C4043] text-white font-medium",
+      badgeBg: "bg-[#282A2C] text-[#BDC1C6] border-0",
     },
   };
 
@@ -187,9 +187,9 @@ export function AdminDropdown({
 
   // Size configurations
   const sizeClasses = {
-    xs: "text-[11px] py-1 px-2.5 gap-1.5",
-    sm: "text-xs py-1.5 px-3 gap-2",
-    md: "text-xs py-2 px-3.5 gap-2.5",
+    xs: "text-[11px] h-8 px-2.5 gap-1.5",
+    sm: "text-[13px] h-10 px-3.5 gap-2",
+    md: "text-[13px] h-10 px-3.5 gap-2.5",
   };
 
   // Status text color for variant="pill"
@@ -255,10 +255,10 @@ export function AdminDropdown({
           type="button"
           disabled={disabled}
           onClick={handleToggle}
-          className={`w-full inline-flex items-center justify-between font-medium rounded-lg border transition-all cursor-pointer select-none shadow-[0_1px_2px_rgba(0,0,0,0.03)] ${
+          className={`w-full inline-flex items-center justify-between font-medium rounded-xl border-0 transition-all cursor-pointer select-none shadow-none ${
             sizeClasses[size] || sizeClasses.sm
-          } ${th.bgTrigger} ${th.border} ${th.borderHover} ${
-            isOpen ? `${th.focusRing} ring-2 ring-zinc-900/10 dark:ring-zinc-600/20` : ""
+          } ${th.bgTrigger} ${
+            isOpen ? `${th.focusRing} ring-2 ring-[#1A73E8]/40 dark:ring-[#8AB4F8]/40 bg-white dark:bg-[#282A2C]` : ""
           } ${disabled ? "opacity-50 cursor-not-allowed bg-zinc-50 dark:bg-zinc-900" : ""}`}
           aria-haspopup="listbox"
           aria-expanded={isOpen}

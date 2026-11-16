@@ -252,7 +252,7 @@ export default function TeamFiles() {
       </div>
 
       {/* ================= LIST VIEW CONTAINER ================= */}
-      <AdminCard className="border border-[#DADCE0] dark:border-[#3C4043]">
+      <AdminCard className="border-0 shadow-none">
         {filteredClients.length === 0 ? (
           <AdminEmptyState
             icon={Users}
@@ -276,7 +276,7 @@ export default function TeamFiles() {
         ) : (
           <div>
             {/* Desktop Table Column Header */}
-            <div className="hidden md:grid md:grid-cols-12 gap-3 px-4 py-2.5 bg-[#F8FAFD] dark:bg-[#202124] border-b border-[#F0F4F9] dark:border-[#3C4043] text-[11px] font-semibold uppercase tracking-wider text-[#5F6368] dark:text-[#9AA0A6]">
+            <div className="hidden md:grid md:grid-cols-12 gap-3 px-4 py-2.5 bg-[#F8FAFD] dark:bg-[#202124] border-b-0 text-[11px] font-semibold uppercase tracking-wider text-[#5F6368] dark:text-[#9AA0A6]">
               <div className="col-span-4">Client Name & Details</div>
               <div className="col-span-3">Program / Case Type</div>
               <div className="col-span-3">Contact (Phone & Email)</div>
@@ -284,32 +284,32 @@ export default function TeamFiles() {
             </div>
 
             {/* List Rows */}
-            <div className="divide-y divide-[#F0F4F9] dark:divide-[#3C4043]">
+            <div className="divide-y divide-[#F3F4F6] dark:divide-[#202124]">
               {filteredClients.map((client) => {
                 const cleanPhone = client.phone.replace(/[^0-9]/g, "");
 
                 return (
                   <div
                     key={client.id}
-                    className="hover:bg-[#F8FAFD] dark:hover:bg-[#303134] transition-colors"
+                    className="hover:bg-[#F9FAFB] dark:hover:bg-[#303134] transition-colors"
                   >
                     {/* ── Desktop Row (>= md) ── */}
                     <div className="hidden md:grid md:grid-cols-12 gap-3 items-center px-4 py-3">
                       {/* Col 1: Avatar + Name + Notes */}
                       <div className="col-span-4 flex items-center gap-2.5 min-w-0">
-                        <div className="w-8 h-8 rounded-full bg-[#E8F0FE] dark:bg-[#004A77] text-[#1A73E8] dark:text-[#C2E7FF] flex items-center justify-center font-bold text-xs shrink-0">
+                        <div className="w-8 h-8 rounded-full bg-[#EEF0F4] dark:bg-[#303134] text-[#111827] dark:text-[#E8EAED] flex items-center justify-center font-bold text-xs shrink-0">
                           {client.fullName.slice(0, 1).toUpperCase()}
                         </div>
                         <div className="min-w-0 flex-1">
-                          <div className="font-semibold text-xs text-[#202124] dark:text-[#E8EAED] truncate">
+                          <div className="font-semibold text-xs text-[#111827] dark:text-[#E8EAED] truncate">
                             {client.fullName}
                           </div>
                           {client.notes ? (
-                            <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate italic mt-0.5">
+                            <div className="text-[11px] text-[#6B7280] dark:text-[#9AA0A6] truncate italic mt-0.5">
                               "{client.notes}"
                             </div>
                           ) : (
-                            <div className="text-[10px] text-[#80868B] dark:text-[#5F6368] mt-0.5">
+                            <div className="text-[10px] text-[#9CA3AF] dark:text-[#5F6368] mt-0.5">
                               Shared firm file
                             </div>
                           )}
@@ -318,7 +318,7 @@ export default function TeamFiles() {
 
                       {/* Col 2: Program Tag */}
                       <div className="col-span-3 min-w-0">
-                        <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#1A73E8] dark:text-[#8AB4F8] truncate max-w-full">
+                        <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#4B5563] dark:text-[#9AA0A6] truncate max-w-full">
                           <Briefcase className="w-3.5 h-3.5 shrink-0" />
                           <span className="truncate">{client.program}</span>
                         </span>
@@ -327,14 +327,14 @@ export default function TeamFiles() {
                       {/* Col 3: Phone & Email */}
                       <div className="col-span-3 space-y-0.5 min-w-0">
                         {/* Phone with copy */}
-                        <div className="flex items-center gap-1.5 text-xs font-mono text-[#202124] dark:text-[#E8EAED]">
+                        <div className="flex items-center gap-1.5 text-xs font-mono text-[#111827] dark:text-[#E8EAED]">
                           <span className="truncate">{client.phone}</span>
                           <button
                             type="button"
                             onClick={() =>
                               copyToClipboard(client.phone, `ph_${client.id}`)
                             }
-                            className="text-[#5F6368] hover:text-[#1A73E8] p-0.5 shrink-0 cursor-pointer"
+                            className="text-[#6B7280] hover:text-[#111827] p-0.5 shrink-0 cursor-pointer"
                             title="Copy phone"
                           >
                             {copiedId === `ph_${client.id}` ? (
@@ -347,14 +347,14 @@ export default function TeamFiles() {
 
                         {/* Email with copy */}
                         {client.email && (
-                          <div className="flex items-center gap-1.5 text-[11px] font-mono text-[#5F6368] dark:text-[#9AA0A6] truncate">
+                          <div className="flex items-center gap-1.5 text-[11px] font-mono text-[#6B7280] dark:text-[#9AA0A6] truncate">
                             <span className="truncate">{client.email}</span>
                             <button
                               type="button"
                               onClick={() =>
                                 copyToClipboard(client.email, `em_${client.id}`)
                               }
-                              className="text-[#5F6368] hover:text-[#1A73E8] p-0.5 shrink-0 cursor-pointer"
+                              className="text-[#6B7280] hover:text-[#111827] p-0.5 shrink-0 cursor-pointer"
                               title="Copy email"
                             >
                               {copiedId === `em_${client.id}` ? (
@@ -367,7 +367,6 @@ export default function TeamFiles() {
                         )}
                       </div>
 
-                      {/* Col 4: Quick Action Buttons */}
                       {/* Col 4: Quick Action Buttons */}
                       <div className="col-span-2 flex items-center justify-end gap-1.5 shrink-0">
                         {/* WhatsApp (Icon only) */}
@@ -387,7 +386,7 @@ export default function TeamFiles() {
                         {/* Call */}
                         <a
                           href={`tel:${client.phone}`}
-                          className="w-8 h-8 rounded-full flex items-center justify-center bg-[#F1F3F4] dark:bg-[#303134] text-[#202124] dark:text-[#E8EAED] hover:bg-[#E8EAED] dark:hover:bg-[#3C4043] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8]"
+                          className="w-8 h-8 rounded-full flex items-center justify-center bg-[#EEF0F4] dark:bg-[#303134] text-[#111827] dark:text-[#E8EAED] hover:bg-[#E5E7EB] dark:hover:bg-[#3C4043] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
                           title={`Call ${client.fullName}`}
                           aria-label={`Call ${client.fullName} at ${client.phone}`}
                         >
@@ -400,7 +399,7 @@ export default function TeamFiles() {
                             href={`mailto:${client.email}?subject=${encodeURIComponent(
                               `CrossWorld - Trámite de ${client.program}`
                             )}`}
-                            className="w-8 h-8 rounded-full flex items-center justify-center bg-[#F1F3F4] dark:bg-[#303134] text-[#202124] dark:text-[#E8EAED] hover:bg-[#E8EAED] dark:hover:bg-[#3C4043] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8]"
+                            className="w-8 h-8 rounded-full flex items-center justify-center bg-[#EEF0F4] dark:bg-[#303134] text-[#111827] dark:text-[#E8EAED] hover:bg-[#E5E7EB] dark:hover:bg-[#3C4043] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
                             title={`Email ${client.fullName}`}
                             aria-label={`Send email to ${client.fullName}`}
                           >
@@ -432,14 +431,14 @@ export default function TeamFiles() {
                     <div className="md:hidden p-3.5 space-y-2">
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                          <div className="w-8 h-8 rounded-full bg-[#E8F0FE] dark:bg-[#004A77] text-[#1A73E8] dark:text-[#C2E7FF] flex items-center justify-center font-bold text-xs shrink-0">
+                          <div className="w-8 h-8 rounded-full bg-[#EEF0F4] dark:bg-[#303134] text-[#111827] dark:text-[#E8EAED] flex items-center justify-center font-bold text-xs shrink-0">
                             {client.fullName.slice(0, 1).toUpperCase()}
                           </div>
                           <div className="min-w-0 flex-1">
-                            <div className="font-semibold text-xs text-[#202124] dark:text-[#E8EAED] truncate">
+                            <div className="font-semibold text-xs text-[#111827] dark:text-[#E8EAED] truncate">
                               {client.fullName}
                             </div>
-                            <div className="text-[11px] text-[#1A73E8] dark:text-[#8AB4F8] font-medium truncate mt-0.5">
+                            <div className="text-[11px] text-[#4B5563] dark:text-[#9AA0A6] font-medium truncate mt-0.5">
                               {client.program}
                             </div>
                           </div>
@@ -463,7 +462,7 @@ export default function TeamFiles() {
 
                           <a
                             href={`tel:${client.phone}`}
-                            className="w-9 h-9 rounded-full flex items-center justify-center bg-[#F1F3F4] dark:bg-[#303134] text-[#202124] dark:text-[#E8EAED] active:scale-95"
+                            className="w-9 h-9 rounded-full flex items-center justify-center bg-[#EEF0F4] dark:bg-[#303134] text-[#111827] dark:text-[#E8EAED] active:scale-95"
                             title={`Call ${client.fullName}`}
                             aria-label={`Call ${client.fullName} at ${client.phone}`}
                           >
@@ -566,7 +565,6 @@ export default function TeamFiles() {
           <AdminInput
             label="Client Full Name"
             required
-            placeholder="e.g. Johnathan Smith"
             value={form.fullName}
             onChange={(e) => setForm({ ...form, fullName: e.target.value })}
           />
@@ -575,7 +573,6 @@ export default function TeamFiles() {
             <AdminInput
               label="Phone Number (WhatsApp)"
               required
-              placeholder="+34612345678"
               value={form.phone}
               onChange={(e) => setForm({ ...form, phone: e.target.value })}
             />
@@ -583,7 +580,6 @@ export default function TeamFiles() {
             <AdminInput
               label="Email Address (Optional)"
               type="email"
-              placeholder="client@example.com"
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
             />
@@ -600,7 +596,6 @@ export default function TeamFiles() {
 
           <AdminTextarea
             label="Internal Notes (Shared with Office)"
-            placeholder="e.g. Preparing criminal record translation, submitted on Mercurio platform..."
             rows={2}
             value={form.notes}
             onChange={(e) => setForm({ ...form, notes: e.target.value })}

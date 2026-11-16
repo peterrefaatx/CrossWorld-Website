@@ -1,6 +1,5 @@
 import React from "react";
 import { Loader2 } from "lucide-react";
-import { useAdminTheme } from "@/lib/AdminThemeContext";
 
 export const AdminButton = React.forwardRef(function AdminButton(
   {
@@ -17,50 +16,85 @@ export const AdminButton = React.forwardRef(function AdminButton(
   },
   ref
 ) {
-  const { isDark } = useAdminTheme();
+  const isIconOnly = size === "icon" || size === "icon-sm" || size === "icon-xs" || !children;
 
-  const variantClasses = {
-    primary:
-      "bg-[#1A73E8] hover:bg-[#1557B0] active:bg-[#174EA6] text-white shadow-[0_1px_2px_rgba(60,64,67,0.3)] font-medium",
-    accent:
-      "bg-[#1A73E8] hover:bg-[#1557B0] active:bg-[#174EA6] text-white shadow-[0_1px_2px_rgba(60,64,67,0.3)] font-medium",
-    outline:
-      "border border-[#DADCE0] dark:border-[#5F6368] bg-white dark:bg-[#202124] text-[#1A73E8] dark:text-[#8AB4F8] hover:bg-[#F8FAFD] dark:hover:bg-[#282A2C] shadow-[0_1px_2px_rgba(60,64,67,0.06)] font-medium",
-    secondary:
-      "bg-[#F1F3F4] dark:bg-[#303134] text-[#202124] dark:text-[#E8EAED] hover:bg-[#E8EAED] dark:hover:bg-[#3C4043] border border-transparent font-medium",
-    ghost:
-      "bg-transparent hover:bg-[#F1F3F4] dark:hover:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED]",
-    danger:
-      "bg-[#FCE8E6] dark:bg-[#3C1E1E] text-[#D93025] dark:text-[#F28B82] border border-[#FAD2CF] dark:border-[#5C2B29] hover:bg-[#FAD2CF] dark:hover:bg-[#4C2424]",
+  if (isIconOnly) {
+    const iconSizeClasses = {
+      icon: "h-10 w-10 p-0 rounded-xl",
+      "icon-sm": "h-8 w-8 p-0 rounded-lg",
+      "icon-xs": "h-6 w-6 p-0 rounded-md",
+    };
+
+    return (
+      <button
+        ref={ref}
+        type={type}
+        disabled={disabled || loading}
+        className={`inline-flex items-center justify-center transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]/30 dark:focus-visible:ring-white/40 disabled:opacity-50 disabled:pointer-events-none select-none shrink-0 cursor-pointer bg-transparent hover:bg-black/5 dark:hover:bg-white/10 ${
+          iconSizeClasses[size] || "h-10 w-10 p-0 rounded-xl"
+        } ${className}`}
+        {...props}
+      >
+        {loading ? (
+          <Loader2 className={`w-3.5 h-3.5 animate-spin ${iconClassName}`} />
+        ) : Icon ? (
+          <Icon className={`w-3.5 h-3.5 shrink-0 ${iconClassName}`} />
+        ) : null}
+      </button>
+    );
+  }
+
+  // Uiverse.io alexmaracinaru CTA Button System
+  const variantClass =
+    variant === "danger"
+      ? "cta-danger"
+      : variant === "secondary" || variant === "ghost"
+      ? "cta-secondary"
+      : "cta-primary";
+
+  const sizeTextClasses = {
+    xs: "text-[11px]",
+    sm: "text-xs",
+    md: "text-[13px]",
+    lg: "text-sm",
   };
-
-  const sizeClasses = {
-    xs: "text-[11px] h-7 px-2.5 gap-1 rounded-full",
-    sm: "text-xs h-8 px-3.5 gap-1.5 rounded-full",
-    md: "text-[13px] h-9 px-4 gap-2 rounded-full",
-    lg: "text-sm h-10 px-5 gap-2 rounded-full",
-    icon: "h-8 w-8 p-0 gap-0 rounded-full",
-    "icon-sm": "h-7 w-7 p-0 gap-0 rounded-full",
-    "icon-xs": "h-6 w-6 p-0 gap-0 rounded-full",
-  };
-
-  const currentVariant = variantClasses[variant] || variantClasses.secondary;
-  const currentSize = sizeClasses[size] || sizeClasses.sm;
 
   return (
     <button
       ref={ref}
       type={type}
       disabled={disabled || loading}
-      className={`inline-flex items-center justify-center font-gsc transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8]/40 disabled:opacity-50 disabled:pointer-events-none select-none shrink-0 cursor-pointer ${currentVariant} ${currentSize} ${className}`}
+      className={`cta font-gsc group disabled:opacity-50 disabled:cursor-not-allowed ${variantClass} ${className}`}
       {...props}
     >
       {loading ? (
-        <Loader2 className={`w-3.5 h-3.5 animate-spin ${iconClassName}`} />
-      ) : Icon ? (
-        <Icon className={`w-3.5 h-3.5 shrink-0 ${iconClassName}`} />
+        <Loader2 className="w-3.5 h-3.5 animate-spin mr-2 shrink-0" />
       ) : null}
-      {children}
+
+      <span className={`hover-underline-animation ${sizeTextClasses[size] || "text-xs"}`}>
+        {children}
+      </span>
+
+      {Icon ? (
+        <Icon className={`w-3.5 h-3.5 ml-2 shrink-0 ${iconClassName}`} />
+      ) : (
+        <svg
+          className="w-4 h-2.5 ml-2 shrink-0"
+          viewBox="0 0 16 10"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M1 5h14M11 1l4 4-4 4"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      )}
     </button>
   );
 });
+
+AdminButton.displayName = "AdminButton";

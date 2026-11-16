@@ -19,6 +19,9 @@ module.exports = {
         baloo: ["'Baloo Bhaijaan 2'", "'Mada'", 'sans-serif'],
         kufi: ["'Cairo'", 'sans-serif'],
         cairo: ["'Cairo'", 'sans-serif'],
+        'roboto-grotesk': ["'Roboto'", "'Space Grotesk'", "'Cairo'", 'sans-serif'],
+        grotesk: ["'Space Grotesk'", "'Roboto'", "'Cairo'", 'sans-serif'],
+        gsc: ["'Roboto'", "'Space Grotesk'", "'Cairo'", 'sans-serif'],
       },
       borderRadius: {
         lg: 'var(--radius)',

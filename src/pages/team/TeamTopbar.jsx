@@ -237,7 +237,7 @@ export function TeamTopbar({ clients = [], tasks = [], currentUser, onOpenQuickA
 
   return (
     <header
-      className="fixed top-0 left-0 right-0 w-full z-50 bg-[#F0F4F9] dark:bg-[#202124] border-0 shadow-none px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 transition-colors duration-150 select-none"
+      className="fixed top-0 left-0 right-0 w-full z-50 bg-[#F5F6F8]/90 dark:bg-[#202124]/95 backdrop-blur-md border-0 shadow-none px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 transition-colors duration-150 select-none"
       style={{
         paddingTop: "env(safe-area-inset-top, 0px)",
         height: "calc(4rem + env(safe-area-inset-top, 0px))",
@@ -257,7 +257,7 @@ export function TeamTopbar({ clients = [], tasks = [], currentUser, onOpenQuickA
           />
 
           <div className="flex items-baseline">
-            <span className="font-gsc font-medium text-[15px] sm:text-[17px] tracking-[-0.02em] text-[#5F6368] dark:text-[#9AA0A6] ml-1 hidden xs:inline">
+            <span className="font-gsc font-medium text-[15px] sm:text-[17px] tracking-[-0.02em] text-[#6B7280] dark:text-[#9AA0A6] ml-1 hidden xs:inline">
               Team
             </span>
           </div>
@@ -270,8 +270,8 @@ export function TeamTopbar({ clients = [], tasks = [], currentUser, onOpenQuickA
         className="hidden sm:flex flex-1 max-w-xl mx-3 lg:mx-8 relative"
       >
         <div className="relative w-full">
-          <div className="flex items-center w-full h-10 px-4 rounded-full bg-[#E9EEF6] dark:bg-[#303134] text-[#202124] dark:text-[#E8EAED] border-0 focus-within:bg-white dark:focus-within:bg-[#202124] focus-within:ring-2 focus-within:ring-[#1A73E8]/30 dark:focus-within:ring-[#8AB4F8]/40 focus-within:shadow-md transition-all duration-150">
-            <Search className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] shrink-0 mr-2.5" />
+          <div className="flex items-center w-full h-10 px-4 rounded-full bg-[#EEF0F4] dark:bg-[#303134] text-[#111827] dark:text-[#E8EAED] border-0 focus-within:bg-white dark:focus-within:bg-[#202124] focus-within:ring-2 focus-within:ring-[#111827]/20 dark:focus-within:ring-white/30 focus-within:shadow-md transition-all duration-150">
+            <Search className="w-4 h-4 text-[#6B7280] dark:text-[#9AA0A6] shrink-0 mr-2.5" />
             <input
               ref={desktopInputRef}
               type="text"
@@ -279,7 +279,7 @@ export function TeamTopbar({ clients = [], tasks = [], currentUser, onOpenQuickA
               onChange={(e) => setSearchQuery(e.target.value)}
               onFocus={() => setSearchOpen(true)}
               placeholder="Search clients, phone numbers, tasks... (/)"
-              className="w-full bg-transparent border-none outline-none text-xs sm:text-[13px] text-[#202124] dark:text-[#E8EAED] placeholder-[#5F6368] dark:placeholder-[#9AA0A6] font-normal shadow-none focus:shadow-none focus:ring-0"
+              className="w-full bg-transparent border-none outline-none text-xs sm:text-[13px] text-[#111827] dark:text-[#E8EAED] placeholder-[#9CA3AF] dark:placeholder-[#9AA0A6] font-normal shadow-none focus:shadow-none focus:ring-0"
               style={{
                 backgroundColor: "transparent",
                 borderColor: "transparent",
@@ -310,7 +310,7 @@ export function TeamTopbar({ clients = [], tasks = [], currentUser, onOpenQuickA
       {/* ── Mobile Search Overlay (< sm) ── */}
       {mobileSearchOpen && (
         <div
-          className="sm:hidden absolute inset-0 z-50 bg-[#F0F4F9] dark:bg-[#202124] px-2.5 flex items-center gap-2 animate-in fade-in duration-150"
+          className="sm:hidden absolute inset-0 z-50 bg-[#F5F6F8] dark:bg-[#202124] px-2.5 flex items-center gap-2 animate-in fade-in duration-150"
           style={{
             paddingTop: "env(safe-area-inset-top, 0px)",
             height: "calc(4rem + env(safe-area-inset-top, 0px))",
@@ -322,22 +322,22 @@ export function TeamTopbar({ clients = [], tasks = [], currentUser, onOpenQuickA
               setMobileSearchOpen(false);
               setSearchQuery("");
             }}
-            className="w-9 h-9 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 shrink-0 cursor-pointer"
+            className="w-9 h-9 rounded-full flex items-center justify-center text-[#6B7280] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 shrink-0 cursor-pointer"
             aria-label="Back / Close search"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
 
           <div className="flex-1 min-w-0">
-            <div className="flex items-center w-full h-10 px-3 rounded-full bg-white dark:bg-[#303134] text-[#202124] dark:text-[#E8EAED] border-0 shadow-sm">
-              <Search className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] shrink-0 mr-2" />
+            <div className="flex items-center w-full h-10 px-3 rounded-full bg-white dark:bg-[#303134] text-[#111827] dark:text-[#E8EAED] border-0 shadow-sm">
+              <Search className="w-4 h-4 text-[#6B7280] dark:text-[#9AA0A6] shrink-0 mr-2" />
               <input
                 ref={mobileInputRef}
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search files, tasks..."
-                className="w-full bg-transparent border-none outline-none text-base text-[#202124] dark:text-[#E8EAED] placeholder-[#5F6368] dark:placeholder-[#9AA0A6] shadow-none focus:shadow-none focus:ring-0"
+                className="w-full bg-transparent border-none outline-none text-[13px] text-[#111827] dark:text-[#E8EAED] placeholder-[#9CA3AF] dark:placeholder-[#9AA0A6] shadow-none focus:shadow-none focus:ring-0"
                 style={{
                   backgroundColor: "transparent",
                   borderColor: "transparent",
@@ -368,7 +368,7 @@ export function TeamTopbar({ clients = [], tasks = [], currentUser, onOpenQuickA
             }
           }}
         >
-          <div className="max-h-[80vh] overflow-y-auto rounded-lg bg-white dark:bg-[#1E1F20] shadow-xl border border-[#DADCE0] dark:border-[#3C4043] overflow-hidden">
+          <div className="max-h-[80vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#1E1F20] shadow-2xl border-0 overflow-hidden">
             {renderResultsList()}
           </div>
         </div>
@@ -401,18 +401,18 @@ export function TeamTopbar({ clients = [], tasks = [], currentUser, onOpenQuickA
           <span className="hidden sm:inline">New</span>
         </AdminButton>
 
-        {/* Google Theme Switcher (Sun / Moon) */}
+        {/* Theme Switcher (Sun / Moon) */}
         <button
           type="button"
           onClick={() => setAdminTheme(isDark ? "zinc" : "dark")}
-          className="w-9 h-9 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
-          title={isDark ? "Switch to Google Light Theme" : "Switch to Google Dark Theme"}
+          className="w-9 h-9 rounded-full flex items-center justify-center text-[#6B7280] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
+          title={isDark ? "Switch to Light Theme" : "Switch to Dark Theme"}
           aria-label="Toggle theme"
         >
           {isDark ? (
             <Sun className="w-5 h-5 text-amber-400" />
           ) : (
-            <Moon className="w-5 h-5 text-[#5F6368]" />
+            <Moon className="w-5 h-5 text-[#6B7280]" />
           )}
         </button>
 
@@ -487,7 +487,7 @@ export function TeamTopbar({ clients = [], tasks = [], currentUser, onOpenQuickA
                   <span>Visit crossworldspain.com</span>
                 </Link>
 
-                <div className="my-1 pt-1 border-t border-[#F0F4F9] dark:border-[#3C4043]">
+                <div className="my-1 pt-1 border-t-0">
                   <button
                     type="button"
                     onClick={() => {

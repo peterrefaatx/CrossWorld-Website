@@ -299,7 +299,7 @@ function TeamLayoutContent() {
   return (
     <div
       className={`min-h-screen admin-scope font-gsc antialiased ${
-        isDark ? "bg-[#202124] text-[#E8EAED] dark" : "bg-[#F0F4F9] text-[#202124]"
+        isDark ? "bg-[#202124] text-[#E8EAED] dark" : "bg-[#F5F6F8] text-[#111827]"
       }`}
       dir="ltr"
     >
@@ -340,10 +340,10 @@ function TeamLayoutContent() {
         </Suspense>
       </main>
 
-      {/* ── Bottom Navigation Bar (Matching AdminMobileNav 3-Tab Style) ── */}
+      {/* ── Bottom Navigation Bar (Monochromatic Minimal Underline, No Orange, No Blue) ── */}
       <nav
         aria-label="Team Navigation"
-        className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#282A2C]/95 backdrop-blur-md border-t border-[#DADCE0] dark:border-[#3C4043] px-2 py-1.5 transition-colors"
+        className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#282A2C]/95 backdrop-blur-md border-t-0 shadow-[0_-4px_20px_rgba(0,0,0,0.04)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.25)] px-2 py-1.5 transition-colors"
         style={{ paddingBottom: "calc(0.5rem + env(safe-area-inset-bottom, 0px))" }}
       >
         <div className="flex items-center justify-around max-w-md mx-auto">
@@ -351,30 +351,31 @@ function TeamLayoutContent() {
           <NavLink
             to="/team/files"
             className={({ isActive }) =>
-              `flex flex-col items-center justify-center flex-1 py-1 px-1 rounded-xl transition-all min-h-[46px] select-none ${
+              `flex flex-col items-center justify-center flex-1 py-1 px-1 rounded-xl transition-all min-h-[48px] select-none ${
                 isActive
-                  ? "text-[#041E49] dark:text-[#C2E7FF] font-semibold"
-                  : "text-[#5F6368] dark:text-[#9AA0A6] font-medium hover:text-[#202124] dark:hover:text-[#E8EAED]"
+                  ? "text-[#111827] dark:text-white font-semibold"
+                  : "text-[#6B7280] dark:text-[#9AA0A6] font-medium hover:text-[#111827] dark:hover:text-[#E8EAED]"
               }`
             }
           >
             {({ isActive }) => (
               <>
-                <div
-                  className={`flex items-center justify-center w-12 h-7 rounded-full transition-colors relative ${
-                    isActive ? "bg-[#D3E3FD] dark:bg-[#004A77]" : ""
-                  }`}
-                >
-                  <FolderKanban className="w-4 h-4" strokeWidth={isActive ? 2.3 : 2} />
+                <div className="flex items-center justify-center w-10 h-6 transition-colors relative">
+                  <FolderKanban className="w-4 h-4" strokeWidth={isActive ? 2.4 : 2} />
                   {clients.length > 0 && (
-                    <span className="absolute -top-1 -right-1 px-1 min-w-[14px] h-[14px] rounded-full bg-[#5F6368] text-white text-[9px] font-bold flex items-center justify-center">
+                    <span className="absolute -top-1 -right-1 px-1 min-w-[14px] h-[14px] rounded-full bg-[#6B7280] text-white text-[9px] font-bold flex items-center justify-center">
                       {clients.length}
                     </span>
                   )}
                 </div>
-                <span className="text-[10px] tracking-tight mt-0.5 font-gsc leading-none">
+                <span className="text-[10px] tracking-tight mt-1 font-gsc leading-none">
                   Opened Files
                 </span>
+                <div
+                  className={`h-[2.5px] rounded-full transition-all mt-1 ${
+                    isActive ? "w-6 bg-[#111827] dark:bg-white" : "w-6 bg-transparent"
+                  }`}
+                />
               </>
             )}
           </NavLink>
@@ -383,34 +384,35 @@ function TeamLayoutContent() {
           <NavLink
             to="/team/tasks"
             className={({ isActive }) =>
-              `flex flex-col items-center justify-center flex-1 py-1 px-1 rounded-xl transition-all min-h-[46px] select-none ${
+              `flex flex-col items-center justify-center flex-1 py-1 px-1 rounded-xl transition-all min-h-[48px] select-none ${
                 isActive
-                  ? "text-[#041E49] dark:text-[#C2E7FF] font-semibold"
-                  : "text-[#5F6368] dark:text-[#9AA0A6] font-medium hover:text-[#202124] dark:hover:text-[#E8EAED]"
+                  ? "text-[#111827] dark:text-white font-semibold"
+                  : "text-[#6B7280] dark:text-[#9AA0A6] font-medium hover:text-[#111827] dark:hover:text-[#E8EAED]"
               }`
             }
           >
             {({ isActive }) => (
               <>
-                <div
-                  className={`flex items-center justify-center w-12 h-7 rounded-full transition-colors relative ${
-                    isActive ? "bg-[#D3E3FD] dark:bg-[#004A77]" : ""
-                  }`}
-                >
-                  <CheckSquare className="w-4 h-4" strokeWidth={isActive ? 2.3 : 2} />
+                <div className="flex items-center justify-center w-10 h-6 transition-colors relative">
+                  <CheckSquare className="w-4 h-4" strokeWidth={isActive ? 2.4 : 2} />
                   {pendingTasksCount > 0 && (
                     <span
                       className={`absolute -top-1 -right-1 px-1 min-w-[14px] h-[14px] rounded-full text-white text-[9px] font-bold flex items-center justify-center ${
-                        urgentTasksCount > 0 ? "bg-[#D93025]" : "bg-[#1A73E8]"
+                        urgentTasksCount > 0 ? "bg-[#D93025]" : "bg-[#111827] dark:bg-white dark:text-[#111827]"
                       }`}
                     >
                       {pendingTasksCount}
                     </span>
                   )}
                 </div>
-                <span className="text-[10px] tracking-tight mt-0.5 font-gsc leading-none">
+                <span className="text-[10px] tracking-tight mt-1 font-gsc leading-none">
                   Tasks
                 </span>
+                <div
+                  className={`h-[2.5px] rounded-full transition-all mt-1 ${
+                    isActive ? "w-6 bg-[#111827] dark:bg-white" : "w-6 bg-transparent"
+                  }`}
+                />
               </>
             )}
           </NavLink>
@@ -419,30 +421,31 @@ function TeamLayoutContent() {
           <NavLink
             to="/team/reminders"
             className={({ isActive }) =>
-              `flex flex-col items-center justify-center flex-1 py-1 px-1 rounded-xl transition-all min-h-[46px] select-none ${
+              `flex flex-col items-center justify-center flex-1 py-1 px-1 rounded-xl transition-all min-h-[48px] select-none ${
                 isActive
-                  ? "text-[#041E49] dark:text-[#C2E7FF] font-semibold"
-                  : "text-[#5F6368] dark:text-[#9AA0A6] font-medium hover:text-[#202124] dark:hover:text-[#E8EAED]"
+                  ? "text-[#111827] dark:text-white font-semibold"
+                  : "text-[#6B7280] dark:text-[#9AA0A6] font-medium hover:text-[#111827] dark:hover:text-[#E8EAED]"
               }`
             }
           >
             {({ isActive }) => (
               <>
-                <div
-                  className={`flex items-center justify-center w-12 h-7 rounded-full transition-colors relative ${
-                    isActive ? "bg-[#D3E3FD] dark:bg-[#004A77]" : ""
-                  }`}
-                >
-                  <Bell className="w-4 h-4 text-[#E37400]" strokeWidth={isActive ? 2.3 : 2} />
+                <div className="flex items-center justify-center w-10 h-6 transition-colors relative">
+                  <Bell className="w-4 h-4" strokeWidth={isActive ? 2.4 : 2} />
                   {remindersCount > 0 && (
-                    <span className="absolute -top-1 -right-1 px-1 min-w-[14px] h-[14px] rounded-full bg-[#E37400] text-white text-[9px] font-bold flex items-center justify-center">
+                    <span className="absolute -top-1 -right-1 px-1 min-w-[14px] h-[14px] rounded-full bg-[#111827] text-white dark:bg-white dark:text-[#111827] text-[9px] font-bold flex items-center justify-center">
                       {remindersCount}
                     </span>
                   )}
                 </div>
-                <span className="text-[10px] tracking-tight mt-0.5 font-gsc leading-none">
+                <span className="text-[10px] tracking-tight mt-1 font-gsc leading-none">
                   Reminders
                 </span>
+                <div
+                  className={`h-[2.5px] rounded-full transition-all mt-1 ${
+                    isActive ? "w-6 bg-[#111827] dark:bg-white" : "w-6 bg-transparent"
+                  }`}
+                />
               </>
             )}
           </NavLink>
@@ -451,25 +454,26 @@ function TeamLayoutContent() {
           <NavLink
             to="/team/settings"
             className={({ isActive }) =>
-              `flex flex-col items-center justify-center flex-1 py-1 px-1 rounded-xl transition-all min-h-[46px] select-none ${
+              `flex flex-col items-center justify-center flex-1 py-1 px-1 rounded-xl transition-all min-h-[48px] select-none ${
                 isActive
-                  ? "text-[#041E49] dark:text-[#C2E7FF] font-semibold"
-                  : "text-[#5F6368] dark:text-[#9AA0A6] font-medium hover:text-[#202124] dark:hover:text-[#E8EAED]"
+                  ? "text-[#111827] dark:text-white font-semibold"
+                  : "text-[#6B7280] dark:text-[#9AA0A6] font-medium hover:text-[#111827] dark:hover:text-[#E8EAED]"
               }`
             }
           >
             {({ isActive }) => (
               <>
-                <div
-                  className={`flex items-center justify-center w-12 h-7 rounded-full transition-colors ${
-                    isActive ? "bg-[#D3E3FD] dark:bg-[#004A77]" : ""
-                  }`}
-                >
-                  <Settings className="w-4 h-4" strokeWidth={isActive ? 2.3 : 2} />
+                <div className="flex items-center justify-center w-10 h-6 transition-colors">
+                  <Settings className="w-4 h-4" strokeWidth={isActive ? 2.4 : 2} />
                 </div>
-                <span className="text-[10px] tracking-tight mt-0.5 font-gsc leading-none">
+                <span className="text-[10px] tracking-tight mt-1 font-gsc leading-none">
                   Settings
                 </span>
+                <div
+                  className={`h-[2.5px] rounded-full transition-all mt-1 ${
+                    isActive ? "w-6 bg-[#111827] dark:bg-white" : "w-6 bg-transparent"
+                  }`}
+                />
               </>
             )}
           </NavLink>
@@ -493,22 +497,20 @@ function TeamLayoutContent() {
             <button
               type="button"
               onClick={() => setNewType("task")}
-              className={`flex-1 py-1.5 px-3 rounded-md text-xs font-medium transition-colors cursor-pointer ${
-                newType === "task"
+              className={`flex-1 py-1.5 px-3 rounded-md text-xs font-medium transition-colors cursor-pointer ${newType === "task"
                   ? "bg-white dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] shadow-sm font-semibold"
                   : "text-[#5F6368] dark:text-[#9AA0A6]"
-              }`}
+                }`}
             >
               Task
             </button>
             <button
               type="button"
               onClick={() => setNewType("client")}
-              className={`flex-1 py-1.5 px-3 rounded-md text-xs font-medium transition-colors cursor-pointer ${
-                newType === "client"
+              className={`flex-1 py-1.5 px-3 rounded-md text-xs font-medium transition-colors cursor-pointer ${newType === "client"
                   ? "bg-white dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] shadow-sm font-semibold"
                   : "text-[#5F6368] dark:text-[#9AA0A6]"
-              }`}
+                }`}
             >
               Client (Opened File)
             </button>
@@ -517,14 +519,14 @@ function TeamLayoutContent() {
           {newType === "task" ? (
             <form onSubmit={handleCreateTask} className="space-y-3">
               {/* Task Type Switcher: Standard Task vs 12h Reminder */}
-              <div className="grid grid-cols-2 p-1 rounded-lg bg-[#F1F3F4] dark:bg-[#303134] border border-[#DADCE0] dark:border-[#3C4043] gap-1">
+              <div className="grid grid-cols-2 p-1 rounded-xl bg-[#EEF0F4] dark:bg-[#303134] border-0 gap-1">
                 <button
                   type="button"
                   onClick={() => setTaskForm({ ...taskForm, taskKind: "task" })}
-                  className={`py-1.5 px-3 rounded-md text-xs font-semibold flex items-center justify-center gap-1.5 transition-all ${
+                  className={`py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-all border-0 ${
                     taskForm.taskKind === "task"
-                      ? "bg-white dark:bg-[#202124] text-[#1A73E8] dark:text-[#8AB4F8] shadow-sm"
-                      : "text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED]"
+                      ? "bg-white dark:bg-[#202124] text-[#111827] dark:text-white shadow-sm"
+                      : "text-[#6B7280] dark:text-[#9AA0A6] hover:text-[#111827] dark:hover:text-[#E8EAED]"
                   }`}
                 >
                   <CheckSquare className="w-3.5 h-3.5" />
@@ -533,13 +535,13 @@ function TeamLayoutContent() {
                 <button
                   type="button"
                   onClick={() => setTaskForm({ ...taskForm, taskKind: "reminder" })}
-                  className={`py-1.5 px-3 rounded-md text-xs font-semibold flex items-center justify-center gap-1.5 transition-all ${
+                  className={`py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-all border-0 ${
                     taskForm.taskKind === "reminder"
-                      ? "bg-white dark:bg-[#202124] text-[#B06000] dark:text-[#FEEFC3] shadow-sm"
-                      : "text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#B06000]"
+                      ? "bg-white dark:bg-[#202124] text-[#111827] dark:text-white shadow-sm"
+                      : "text-[#6B7280] dark:text-[#9AA0A6] hover:text-[#111827]"
                   }`}
                 >
-                  <Bell className="w-3.5 h-3.5 text-[#E37400]" />
+                  <Bell className="w-3.5 h-3.5 text-[#111827] dark:text-white" />
                   <span>12h Reminder</span>
                 </button>
               </div>
@@ -547,7 +549,6 @@ function TeamLayoutContent() {
               <AdminInput
                 label="Task Title"
                 required
-                placeholder="e.g. Submit digital certificate renewal"
                 value={taskForm.title}
                 onChange={(e) => setTaskForm({ ...taskForm, title: e.target.value })}
               />
@@ -589,13 +590,13 @@ function TeamLayoutContent() {
               </div>
 
               {taskForm.taskKind === "reminder" && (
-                <div className="space-y-2 p-3 rounded-lg bg-[#FEF7E0] dark:bg-[#3C2E00] border border-[#FEEFC3]/40">
+                <div className="space-y-2 p-3.5 rounded-xl bg-[#F3F4F6] dark:bg-[#282A2C] border-0">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-semibold text-[#202124] dark:text-[#E8EAED] flex items-center gap-1.5">
-                      <Bell className="w-3.5 h-3.5 text-[#E37400]" />
+                    <label className="text-xs font-semibold text-[#111827] dark:text-[#E8EAED] flex items-center gap-1.5">
+                      <Bell className="w-3.5 h-3.5 text-[#111827] dark:text-white" />
                       <span>Remind Every (Hours)</span>
                     </label>
-                    <span className="text-xs font-mono font-bold text-[#B06000] dark:text-[#FEEFC3]">
+                    <span className="text-xs font-mono font-bold text-[#111827] dark:text-white">
                       Every {taskForm.reminderIntervalHours || 12} hr{(taskForm.reminderIntervalHours || 12) === 1 ? "" : "s"}
                     </span>
                   </div>
@@ -613,10 +614,9 @@ function TeamLayoutContent() {
                           reminderIntervalHours: Math.max(1, parseInt(e.target.value, 10) || 1),
                         })
                       }
-                      className="w-20 px-2.5 py-1.5 text-xs border border-[#DADCE0] dark:border-[#5F6368] rounded-md bg-white dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] font-mono focus:outline-none focus:border-[#1A73E8]"
-                      placeholder="12"
+                      className="w-20 h-10 px-3 text-xs border-0 rounded-xl bg-white dark:bg-[#202124] text-[#111827] dark:text-[#E8EAED] font-mono focus:outline-none focus:ring-2 focus:ring-[#111827]/20"
                     />
-                    <span className="text-xs text-[#5F6368] dark:text-[#9AA0A6]">hours</span>
+                    <span className="text-xs text-[#6B7280] dark:text-[#9AA0A6]">hours</span>
 
                     {/* Preset quick buttons */}
                     <div className="flex items-center gap-1 ml-auto flex-wrap">
@@ -625,10 +625,10 @@ function TeamLayoutContent() {
                           key={hrs}
                           type="button"
                           onClick={() => setTaskForm({ ...taskForm, reminderIntervalHours: hrs })}
-                          className={`px-2 py-1 rounded text-[11px] font-medium transition-all cursor-pointer ${
+                          className={`h-8 px-2.5 rounded-lg text-[11px] font-medium border-0 transition-all cursor-pointer ${
                             (taskForm.reminderIntervalHours || 12) === hrs
-                              ? "bg-[#B06000] text-white font-bold shadow-xs"
-                              : "bg-white dark:bg-[#282A2C] text-[#5F6368] dark:text-[#9AA0A6] border border-[#DADCE0] dark:border-[#3C4043] hover:text-[#202124]"
+                              ? "bg-[#111827] text-white dark:bg-white dark:text-[#111827] font-bold"
+                              : "bg-white/80 dark:bg-[#282A2C] text-[#6B7280] dark:text-[#9AA0A6] hover:text-[#111827] dark:hover:text-white"
                           }`}
                         >
                           {hrs}h
@@ -637,7 +637,7 @@ function TeamLayoutContent() {
                     </div>
                   </div>
 
-                  <p className="text-[11px] text-[#B06000] dark:text-[#FEEFC3] leading-relaxed">
+                  <p className="text-[11px] text-[#6B7280] dark:text-[#9AA0A6] leading-relaxed">
                     Sends a phone notification and updates the app icon badge every <strong>{taskForm.reminderIntervalHours || 12} hours</strong> to <strong>{taskForm.remindTarget === "all" ? "the entire team" : "the selected member"}</strong> until completed.
                   </p>
                 </div>
@@ -646,7 +646,6 @@ function TeamLayoutContent() {
               <AdminTextarea
                 label="Description / Instructions"
                 rows={2}
-                placeholder="Instructions, document references, or notes..."
                 value={taskForm.description}
                 onChange={(e) => setTaskForm({ ...taskForm, description: e.target.value })}
               />
@@ -665,7 +664,6 @@ function TeamLayoutContent() {
               <AdminInput
                 label="Client Full Name"
                 required
-                placeholder="e.g. Mina Kamal Aziz"
                 value={clientForm.fullName}
                 onChange={(e) => setClientForm({ ...clientForm, fullName: e.target.value })}
               />
@@ -675,7 +673,6 @@ function TeamLayoutContent() {
                   label="Phone / WhatsApp"
                   required
                   type="tel"
-                  placeholder="+346XXXXXXXX"
                   value={clientForm.phone}
                   onChange={(e) => setClientForm({ ...clientForm, phone: e.target.value })}
                 />
@@ -683,7 +680,6 @@ function TeamLayoutContent() {
                 <AdminInput
                   label="Email Address"
                   type="email"
-                  placeholder="client@email.com"
                   value={clientForm.email}
                   onChange={(e) => setClientForm({ ...clientForm, email: e.target.value })}
                 />
@@ -700,7 +696,6 @@ function TeamLayoutContent() {
               <AdminTextarea
                 label="Client Notes"
                 rows={2}
-                placeholder="Contract details, nationality, appointment schedule..."
                 value={clientForm.notes}
                 onChange={(e) => setClientForm({ ...clientForm, notes: e.target.value })}
               />

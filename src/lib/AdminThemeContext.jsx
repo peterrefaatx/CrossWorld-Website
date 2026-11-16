@@ -44,7 +44,7 @@ export function AdminThemeProvider({ children }) {
 
     const isTeam = window.location.pathname.startsWith('/team');
     const darkBg = isTeam ? '#202124' : '#151518';
-    const lightBg = isTeam ? '#F0F4F9' : '#F4F4F5';
+    const lightBg = isTeam ? '#F5F6F8' : '#F4F4F5';
 
     if (isDark) {
       if (!root.classList.contains("dark")) root.classList.add("dark");
@@ -57,7 +57,7 @@ export function AdminThemeProvider({ children }) {
       root.style.colorScheme = "light";
       if (root.style.backgroundColor !== lightBg) root.style.backgroundColor = lightBg;
       if (body.style.backgroundColor !== lightBg) body.style.backgroundColor = lightBg;
-      setMetaThemeColor("#FFFFFF");
+      setMetaThemeColor(isTeam ? "#F5F6F8" : "#FFFFFF");
     }
 
     return () => {
@@ -81,7 +81,7 @@ export function AdminThemeProvider({ children }) {
 export function useAdminTheme() {
   const context = useContext(AdminThemeContext);
   if (!context) {
-    return { adminTheme: "zinc", setAdminTheme: () => {}, isDark: false };
+    return { adminTheme: "zinc", setAdminTheme: () => { }, isDark: false };
   }
   return context;
 }

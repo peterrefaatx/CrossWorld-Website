@@ -347,7 +347,7 @@ export default function TeamReminders() {
       {/* Reminders List (Matching TeamTasks card structure exactly) */}
       <div className="space-y-3">
         {filteredReminders.length === 0 ? (
-          <AdminCard className="border border-[#DADCE0] dark:border-[#3C4043]">
+          <AdminCard className="border-0 shadow-none">
             <AdminEmptyState
               icon={Bell}
               title="No Reminders Found"
@@ -376,9 +376,8 @@ export default function TeamReminders() {
             return (
               <AdminCard
                 key={reminder.id}
-                className={`border border-[#DADCE0] dark:border-[#3C4043] transition-colors ${
-                  reminder.status === "done" ? "opacity-75" : ""
-                }`}
+                className={`border-0 shadow-none transition-colors ${reminder.status === "done" ? "opacity-75" : ""
+                  }`}
               >
                 {/* Header: Checkbox, Title, Priority, Action Menu */}
                 <AdminCardHeader
@@ -420,9 +419,8 @@ export default function TeamReminders() {
                       type="button"
                       role="checkbox"
                       aria-checked={reminder.status === "done"}
-                      aria-label={`Mark reminder "${reminder.title}" as ${
-                        reminder.status === "done" ? "incomplete" : "complete"
-                      }`}
+                      aria-label={`Mark reminder "${reminder.title}" as ${reminder.status === "done" ? "incomplete" : "complete"
+                        }`}
                       onClick={() => handleToggleReminderStatus(reminder)}
                       className="mt-0.5 p-1 -m-1 rounded-md text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#1A73E8] dark:hover:text-[#8AB4F8] hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8]"
                     >
@@ -435,11 +433,10 @@ export default function TeamReminders() {
 
                     <div className="min-w-0 flex-1">
                       <h3
-                        className={`text-sm font-semibold tracking-tight text-[#202124] dark:text-[#E8EAED] leading-snug ${
-                          reminder.status === "done"
-                            ? "line-through text-[#5F6368] dark:text-[#9AA0A6]"
-                            : ""
-                        }`}
+                        className={`text-sm font-semibold tracking-tight text-[#202124] dark:text-[#E8EAED] leading-snug ${reminder.status === "done"
+                          ? "line-through text-[#5F6368] dark:text-[#9AA0A6]"
+                          : ""
+                          }`}
                       >
                         {reminder.title}
                       </h3>
@@ -470,9 +467,9 @@ export default function TeamReminders() {
                 </AdminCardContent>
 
                 {/* SubStrip: Matches TeamTasks SubStrip styling */}
-                <AdminCardSubStrip className="bg-[#F8FAFD] dark:bg-[#202124]">
-                  <div className="flex items-center gap-1.5 text-xs text-[#B06000] dark:text-[#FEEFC3] font-medium">
-                    <Bell className="w-3.5 h-3.5 text-[#B06000]" />
+                <AdminCardSubStrip className="bg-[#F8F9FA] dark:bg-[#202124]">
+                  <div className="flex items-center gap-1.5 text-xs text-[#6B7280] dark:text-[#9AA0A6] font-medium">
+                    <Bell className="w-3.5 h-3.5 text-[#111827] dark:text-white" />
                     <span>Every {interval}h Reminder • Reminding: {targetInfo.label}</span>
                   </div>
                 </AdminCardSubStrip>
@@ -500,7 +497,6 @@ export default function TeamReminders() {
           <AdminInput
             label="Reminder Title"
             required
-            placeholder="e.g. Check appointment slots on Extranjería"
             value={form.title}
             onChange={(e) => setForm({ ...form, title: e.target.value })}
           />
@@ -532,13 +528,13 @@ export default function TeamReminders() {
           </div>
 
           {/* Custom Hours Selector */}
-          <div className="space-y-2 p-3 rounded-lg bg-[#FEF7E0] dark:bg-[#3C2E00] border border-[#FEEFC3]/40">
+          <div className="space-y-2 p-3.5 rounded-xl bg-[#F3F4F6] dark:bg-[#282A2C] border-0">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-semibold text-[#202124] dark:text-[#E8EAED] flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5 text-[#E37400]" />
+              <label className="text-xs font-semibold text-[#111827] dark:text-[#E8EAED] flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5 text-[#111827] dark:text-white" />
                 <span>Repeat Interval (Hours)</span>
               </label>
-              <span className="text-xs font-mono font-bold text-[#B06000] dark:text-[#FEEFC3]">
+              <span className="text-xs font-mono font-bold text-[#111827] dark:text-white">
                 Every {form.reminderIntervalHours || 12} hr{(form.reminderIntervalHours || 12) === 1 ? "" : "s"}
               </span>
             </div>
@@ -556,10 +552,9 @@ export default function TeamReminders() {
                     reminderIntervalHours: Math.max(1, parseInt(e.target.value, 10) || 1),
                   })
                 }
-                className="w-20 px-2.5 py-1.5 text-xs border border-[#DADCE0] dark:border-[#5F6368] rounded-md bg-white dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] font-mono focus:outline-none focus:border-[#1A73E8]"
-                placeholder="12"
+                className="w-20 h-10 px-3 text-xs border-0 rounded-xl bg-white dark:bg-[#202124] text-[#111827] dark:text-[#E8EAED] font-mono focus:outline-none focus:ring-2 focus:ring-[#111827]/20"
               />
-              <span className="text-xs text-[#5F6368] dark:text-[#9AA0A6]">hours</span>
+              <span className="text-xs text-[#6B7280] dark:text-[#9AA0A6]">hours</span>
 
               {/* Quick preset buttons */}
               <div className="flex items-center gap-1 ml-auto flex-wrap">
@@ -568,10 +563,10 @@ export default function TeamReminders() {
                     key={hrs}
                     type="button"
                     onClick={() => setForm({ ...form, reminderIntervalHours: hrs })}
-                    className={`px-2 py-1 rounded text-[11px] font-medium transition-all cursor-pointer ${
+                    className={`h-8 px-2.5 rounded-lg text-[11px] font-medium border-0 transition-all cursor-pointer ${
                       (form.reminderIntervalHours || 12) === hrs
-                        ? "bg-[#B06000] text-white font-bold shadow-xs"
-                        : "bg-white dark:bg-[#282A2C] text-[#5F6368] dark:text-[#9AA0A6] border border-[#DADCE0] dark:border-[#3C4043] hover:text-[#202124]"
+                        ? "bg-[#111827] text-white dark:bg-white dark:text-[#111827] font-bold"
+                        : "bg-white/80 dark:bg-[#282A2C] text-[#6B7280] dark:text-[#9AA0A6] hover:text-[#111827] dark:hover:text-white"
                     }`}
                   >
                     {hrs}h
@@ -580,7 +575,7 @@ export default function TeamReminders() {
               </div>
             </div>
 
-            <p className="text-[11px] text-[#B06000] dark:text-[#FEEFC3] leading-relaxed">
+            <p className="text-[11px] text-[#6B7280] dark:text-[#9AA0A6] leading-relaxed">
               Sends a mobile push notification and updates the app icon badge every <strong>{form.reminderIntervalHours || 12} hours</strong> to <strong>{form.remindTarget === "all" ? "the entire team" : "the selected member"}</strong> until completed.
             </p>
           </div>
@@ -588,7 +583,6 @@ export default function TeamReminders() {
           <AdminTextarea
             label="Description / Notes"
             rows={2}
-            placeholder="Details, links, or instructions..."
             value={form.description}
             onChange={(e) => setForm({ ...form, description: e.target.value })}
           />

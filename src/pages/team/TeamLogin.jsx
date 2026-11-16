@@ -140,12 +140,11 @@ function TeamLoginContent() {
       {/* ── Main Sign-In Form (Exact Same Google Material 3 Design as Admin Login) ── */}
       <div className="w-[90%] sm:w-full max-w-[400px] sm:max-w-[440px] my-auto px-0 sm:px-0 mx-auto">
         <div className="relative p-2 sm:p-4 transition-all duration-200">
-          
+
           {/* Linear Indeterminate Progress Bar */}
           <div
-            className={`absolute -top-2 left-2 right-2 h-[3px] rounded-full overflow-hidden transition-colors ${
-              loading ? "bg-[#D3E3FD] dark:bg-[#004A77]" : "bg-transparent"
-            }`}
+            className={`absolute -top-2 left-2 right-2 h-[3px] rounded-full overflow-hidden transition-colors ${loading ? "bg-[#D3E3FD] dark:bg-[#004A77]" : "bg-transparent"
+              }`}
           >
             {loading && (
               <div className="h-full bg-[#1A73E8] dark:bg-[#8AB4F8] rounded-full animate-google-progress" />
@@ -167,24 +166,22 @@ function TeamLoginContent() {
 
           {/* Form */}
           <form onSubmit={handleLogin} className="mt-20 sm:mt-24 space-y-5" noValidate>
-            
+
             {/* Email Field - Google Material 3 Outlined Style */}
             <div className="space-y-1.5">
               <div
-                className={`relative rounded-lg transition-all ${
-                  error
-                    ? "border border-[#D93025] ring-1 ring-[#D93025] bg-white dark:bg-[#303134]"
-                    : "border border-[#747775]/50 dark:border-0 hover:border-[#1F1F1F] focus-within:border-[#1A73E8] focus-within:ring-1 focus-within:ring-[#1A73E8] dark:focus-within:ring-2 dark:focus-within:ring-[#8AB4F8] bg-white dark:bg-[#303134]"
-                }`}
+                className={`relative rounded-xl border-0 transition-all ${error
+                  ? "ring-2 ring-[#D93025] bg-[#F1F3F4] dark:bg-[#303134]"
+                  : "focus-within:ring-2 focus-within:ring-[#1A73E8]/40 dark:focus-within:ring-[#8AB4F8]/40 bg-[#F1F3F4] dark:bg-[#303134]"
+                  }`}
               >
                 <div className="px-3.5 pt-2.5 pb-2">
                   <label
                     htmlFor="team-email-input"
-                    className={`block text-[11px] font-medium tracking-wide transition-colors ${
-                      error
-                        ? "text-[#D93025] dark:text-[#F28B82]"
-                        : "text-[#5F6368] dark:text-[#9AA0A6]"
-                    }`}
+                    className={`block text-[11px] font-medium tracking-wide transition-colors ${error
+                      ? "text-[#D93025] dark:text-[#F28B82]"
+                      : "text-[#5F6368] dark:text-[#9AA0A6]"
+                      }`}
                   >
                     Email or username
                   </label>
@@ -202,7 +199,7 @@ function TeamLoginContent() {
                       if (error) setError("");
                     }}
                     style={{ colorScheme: isDark ? "dark" : "light" }}
-                    className="w-full bg-transparent border-0 outline-none text-base sm:text-[15px] text-[#202124] dark:text-[#E8EAED] p-0 focus:ring-0 shadow-none font-normal"
+                    className="w-full bg-transparent border-0 outline-none text-[13px] text-[#202124] dark:text-[#E8EAED] p-0 focus:ring-0 shadow-none font-normal"
                   />
                 </div>
               </div>
@@ -211,21 +208,19 @@ function TeamLoginContent() {
             {/* Password Field - Google Material 3 Outlined Style */}
             <div className="space-y-1.5">
               <div
-                className={`relative rounded-lg transition-all ${
-                  error
-                    ? "border border-[#D93025] ring-1 ring-[#D93025] bg-white dark:bg-[#303134]"
-                    : "border border-[#747775]/50 dark:border-0 hover:border-[#1F1F1F] focus-within:border-[#1A73E8] focus-within:ring-1 focus-within:ring-[#1A73E8] dark:focus-within:ring-2 dark:focus-within:ring-[#8AB4F8] bg-white dark:bg-[#303134]"
-                }`}
+                className={`relative rounded-xl border-0 transition-all ${error
+                  ? "ring-2 ring-[#D93025] bg-[#F1F3F4] dark:bg-[#303134]"
+                  : "focus-within:ring-2 focus-within:ring-[#1A73E8]/40 dark:focus-within:ring-[#8AB4F8]/40 bg-[#F1F3F4] dark:bg-[#303134]"
+                  }`}
               >
                 <div className="flex items-center px-3.5 pt-2.5 pb-2">
                   <div className="flex-1 min-w-0">
                     <label
                       htmlFor="team-password-input"
-                      className={`block text-[11px] font-medium tracking-wide transition-colors ${
-                        error
-                          ? "text-[#D93025] dark:text-[#F28B82]"
-                          : "text-[#5F6368] dark:text-[#9AA0A6]"
-                      }`}
+                      className={`block text-[11px] font-medium tracking-wide transition-colors ${error
+                        ? "text-[#D93025] dark:text-[#F28B82]"
+                        : "text-[#5F6368] dark:text-[#9AA0A6]"
+                        }`}
                     >
                       Enter your password
                     </label>
@@ -242,7 +237,7 @@ function TeamLoginContent() {
                         if (error) setError("");
                       }}
                       style={{ colorScheme: isDark ? "dark" : "light" }}
-                      className="w-full bg-transparent border-0 outline-none text-base sm:text-[15px] text-[#202124] dark:text-[#E8EAED] p-0 focus:ring-0 shadow-none font-normal"
+                      className="w-full bg-transparent border-0 outline-none text-[13px] text-[#202124] dark:text-[#E8EAED] p-0 focus:ring-0 shadow-none font-normal"
                     />
                   </div>
 
@@ -382,7 +377,7 @@ function TeamLoginContent() {
           onClick={() => setHelpOpen(false)}
         >
           <div
-            className="w-full max-w-md bg-white dark:bg-[#282A2C] border-0 sm:border sm:border-[#DADCE0] dark:sm:border-0 rounded-[28px] p-6 sm:p-7 shadow-xl dark:shadow-none space-y-4 text-left font-gsc"
+            className="w-full max-w-md bg-white dark:bg-[#282A2C] border-0 rounded-[28px] p-6 sm:p-7 shadow-xl dark:shadow-none space-y-4 text-left font-gsc"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-1">
@@ -433,7 +428,7 @@ function TeamLoginContent() {
           onClick={() => setPrivacyOpen(false)}
         >
           <div
-            className="w-full max-w-md bg-white dark:bg-[#282A2C] border-0 sm:border sm:border-[#DADCE0] dark:sm:border-0 rounded-[28px] p-6 sm:p-7 shadow-xl dark:shadow-none space-y-4 text-left font-gsc"
+            className="w-full max-w-md bg-white dark:bg-[#282A2C] border-0 rounded-[28px] p-6 sm:p-7 shadow-xl dark:shadow-none space-y-4 text-left font-gsc"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-1">
