@@ -7,12 +7,12 @@
     font-family: 'Space Grotesk', sans-serif !important;
   }
 
-  /* ─── Typography: Combination of Roboto & Space Grotesk (English) & Cairo (Arabic) ─── */
+  /* ─── Typography: Roboto (English) & Cairo (Arabic) ─── */
   .font-roboto-admin,
   .font-gsc,
   .admin-scope,
   .admin-scope *:not(.font-mono):not(code):not(kbd) {
-    font-family: 'Roboto', 'Space Grotesk', 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    font-family: 'Roboto', 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif !important;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -23,9 +23,9 @@
   .admin-scope h4,
   .admin-scope h5,
   .admin-scope h6 {
-    font-family: 'Space Grotesk', 'Roboto', 'Cairo', sans-serif !important;
+    font-family: 'Roboto', 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif !important;
     font-weight: 600 !important;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
   }
 
   /* Explicit Arabic Typography for Admin Panel */
@@ -36,14 +36,14 @@
   .admin-scope[dir="rtl"] *:not(.font-mono):not(code):not(kbd),
   .admin-scope [dir="rtl"] *:not(.font-mono):not(code):not(kbd),
   .admin-scope :lang(ar) *:not(.font-mono):not(code):not(kbd) {
-    font-family: 'Cairo', 'Space Grotesk', 'Roboto', sans-serif !important;
+    font-family: 'Cairo', 'Roboto', sans-serif !important;
   }
 
   [dir="rtl"] .font-gsc,
   :lang(ar) .font-gsc,
   [dir="rtl"] .font-roboto-admin,
   :lang(ar) .font-roboto-admin {
-    font-family: 'Cairo', 'Space Grotesk', 'Roboto', sans-serif !important;
+    font-family: 'Cairo', 'Roboto', sans-serif !important;
   }
 
   /* Perfect, crisp font size for all inputs, textareas, and selects */
@@ -80,6 +80,7 @@
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
+
   .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
@@ -147,6 +148,7 @@
   .cta-primary {
     color: #111827;
   }
+
   .dark .cta-primary {
     color: #FFFFFF;
   }
@@ -154,12 +156,15 @@
   .cta-secondary {
     color: #6B7280;
   }
+
   .cta-secondary:hover {
     color: #111827;
   }
+
   .dark .cta-secondary {
     color: #9AA0A6;
   }
+
   .dark .cta-secondary:hover {
     color: #FFFFFF;
   }
@@ -167,9 +172,11 @@
   .cta-danger {
     color: #D93025;
   }
+
   .cta-danger:hover {
     color: #B3261E;
   }
+
   .dark .cta-danger {
     color: #F28B82;
   }
@@ -195,7 +202,7 @@
     background: var(--aether-stratum);
     border: 1px solid var(--aether-hairline);
     border-radius: 12px;
-    font-family: "Space Grotesk", system-ui, sans-serif;
+    font-family: 'Roboto', 'Cairo', system-ui, sans-serif !important;
     color: var(--aether-ink);
   }
 
@@ -213,7 +220,7 @@
   .aether-checkset__legend {
     padding: 0 6px;
     margin-left: -6px;
-    font-family: "Space Grotesk", ui-monospace, monospace;
+    font-family: 'Roboto', 'Cairo', system-ui, sans-serif !important;
     font-weight: 600;
     font-size: 11px;
     letter-spacing: 0.16em;
@@ -282,21 +289,21 @@
     stroke-width: 3;
   }
 
-  .aether-check__input:checked + .aether-check__box {
+  .aether-check__input:checked+.aether-check__box {
     border-color: transparent;
   }
 
-  .aether-check__input:checked + .aether-check__box::before {
+  .aether-check__input:checked+.aether-check__box::before {
     opacity: 1;
     transform: scale(1);
   }
 
-  .aether-check__input:checked + .aether-check__box .aether-check__mark {
+  .aether-check__input:checked+.aether-check__box .aether-check__mark {
     opacity: 1;
     transform: scale(1);
   }
 
-  .aether-check__input:focus-visible + .aether-check__box {
+  .aether-check__input:focus-visible+.aether-check__box {
     box-shadow:
       0 0 0 2px var(--aether-void),
       0 0 0 3px var(--aether-magenta);
@@ -307,6 +314,7 @@
   }
 
   .aether-check__label {
+    font-family: 'Roboto', 'Cairo', system-ui, sans-serif !important;
     font-size: 13px;
     color: var(--aether-ink);
     line-height: 1.4;
@@ -314,9 +322,10 @@
   }
 
   .aether-check__meta {
-    font-family: "Space Grotesk", ui-monospace, monospace;
-    font-size: 10px;
-    letter-spacing: 0.12em;
+    font-family: 'Roboto', 'Cairo', system-ui, sans-serif !important;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
     color: var(--aether-vapor);
     font-variant-numeric: tabular-nums;
   }
@@ -501,8 +510,10 @@ body:not(:has(.admin-scope)) {
 }
 
 @layer utilities {
+
   /* Universal mobile input focus zoom prevention: iOS Safari requires 16px minimum font-size to prevent automatic zooming */
   @media screen and (max-width: 768px) {
+
     input,
     textarea,
     select,
@@ -765,6 +776,7 @@ body:not(:has(.admin-scope)) {
 
   /* ─── Reduced motion (intentional alternative preserving state feedback) ─── */
   @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
@@ -994,6 +1006,7 @@ html.contact-active body,
   0% {
     transform: translate3d(0, 0, 0);
   }
+
   100% {
     transform: translate3d(0, -50%, 0);
   }
@@ -1036,7 +1049,8 @@ html.contact-active body,
 
 @media (max-width: 768px) {
   [data-sonner-toaster][data-y-position="bottom"] {
-    bottom: 80px !important; /* Clearance above mobile navigation bars */
+    bottom: 80px !important;
+    /* Clearance above mobile navigation bars */
     right: 16px !important;
     left: 16px !important;
   }
@@ -1105,6 +1119,7 @@ html.contact-active body,
 [data-sonner-toast][data-type='success'] [data-icon] {
   color: #1e8e3e !important;
 }
+
 .dark [data-sonner-toast][data-type='success'] [data-icon] {
   color: #34a853 !important;
 }
@@ -1113,6 +1128,7 @@ html.contact-active body,
 [data-sonner-toast][data-type='error'] [data-icon] {
   color: #d93025 !important;
 }
+
 .dark [data-sonner-toast][data-type='error'] [data-icon] {
   color: #ea4335 !important;
 }
@@ -1121,6 +1137,7 @@ html.contact-active body,
 [data-sonner-toast][data-type='info'] [data-icon] {
   color: #1a73e8 !important;
 }
+
 .dark [data-sonner-toast][data-type='info'] [data-icon] {
   color: #4285f4 !important;
 }
@@ -1129,6 +1146,7 @@ html.contact-active body,
 [data-sonner-toast][data-type='warning'] [data-icon] {
   color: #f29900 !important;
 }
+
 .dark [data-sonner-toast][data-type='warning'] [data-icon] {
   color: #fbbc04 !important;
 }
@@ -1136,7 +1154,8 @@ html.contact-active body,
 /* Google Minimal Close Button - Positioned Centered Inside the Card */
 [data-sonner-toast] {
   position: relative !important;
-  padding: 12px 42px 12px 16px !important; /* Dedicated clearance on the right for the close button */
+  padding: 12px 42px 12px 16px !important;
+  /* Dedicated clearance on the right for the close button */
 }
 
 [data-sonner-toast] [data-close-button] {
@@ -1145,7 +1164,8 @@ html.contact-active body,
   right: 12px !important;
   left: auto !important;
   bottom: auto !important;
-  transform: translateY(-50%) !important; /* Perfectly centered vertically inside the card */
+  transform: translateY(-50%) !important;
+  /* Perfectly centered vertically inside the card */
   margin: 0 !important;
   width: 24px !important;
   height: 24px !important;
@@ -1194,6 +1214,7 @@ html[dir="rtl"] [data-sonner-toast] [data-close-button] {
   0% {
     opacity: 0;
   }
+
   100% {
     opacity: 1;
   }
@@ -1204,6 +1225,7 @@ html[dir="rtl"] [data-sonner-toast] [data-close-button] {
     opacity: 0;
     transform: scale(0.92) translateY(12px);
   }
+
   100% {
     opacity: 1;
     transform: scale(1) translateY(0);
@@ -1252,7 +1274,7 @@ html[dir="rtl"] [data-sonner-toast] [data-close-button] {
 }
 
 .font-gsc {
-  font-family: 'Roboto', 'Space Grotesk', 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-family: 'Roboto', 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif !important;
 }
 
 .gsc-nav-pill-active {
@@ -1286,10 +1308,12 @@ html[dir="rtl"] [data-sonner-toast] [data-close-button] {
     transform: translateX(-100%);
     width: 30%;
   }
+
   50% {
     transform: translateX(120%);
     width: 65%;
   }
+
   100% {
     transform: translateX(350%);
     width: 30%;
@@ -1305,6 +1329,7 @@ html[dir="rtl"] [data-sonner-toast] [data-close-button] {
     opacity: 0;
     transform: translate3d(0, 100%, 0);
   }
+
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
@@ -1320,6 +1345,7 @@ html[dir="rtl"] [data-sonner-toast] [data-close-button] {
     opacity: 0;
     transform: scale(0.95);
   }
+
   to {
     opacity: 1;
     transform: scale(1);
@@ -1381,7 +1407,3 @@ select:-webkit-autofill {
   background-color: #FFFFFF !important;
   transition: background-color 5000000s ease-in-out 0s !important;
 }
-
-
-
-

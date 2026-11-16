@@ -427,9 +427,8 @@ export default function TeamTasks() {
             return (
               <AdminCard
                 key={task.id}
-                className={`border-0 shadow-none transition-colors ${
-                  task.status === "done" ? "opacity-75" : ""
-                }`}
+                className={`border-0 shadow-none transition-colors ${task.status === "done" ? "opacity-75" : ""
+                  }`}
               >
                 {/* Header: Checkbox, Title, Priority, Arrow Options Dropdown */}
                 <AdminCardHeader
@@ -468,9 +467,8 @@ export default function TeamTasks() {
                       type="button"
                       role="checkbox"
                       aria-checked={task.status === "done"}
-                      aria-label={`Mark task "${task.title}" as ${
-                        task.status === "done" ? "incomplete" : "complete"
-                      }`}
+                      aria-label={`Mark task "${task.title}" as ${task.status === "done" ? "incomplete" : "complete"
+                        }`}
                       onClick={() => handleToggleTaskStatus(task)}
                       className="mt-0.5 p-1 -m-1 rounded-md text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#1A73E8] dark:hover:text-[#8AB4F8] hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8]"
                     >
@@ -483,9 +481,8 @@ export default function TeamTasks() {
 
                     <div className="min-w-0 flex-1">
                       <h3
-                        className={`text-sm font-semibold tracking-tight text-[#202124] dark:text-[#E8EAED] leading-snug ${
-                          task.status === "done" ? "line-through text-[#5F6368] dark:text-[#9AA0A6]" : ""
-                        }`}
+                        className={`text-sm font-semibold tracking-tight text-[#202124] dark:text-[#E8EAED] leading-snug ${task.status === "done" ? "line-through text-[#5F6368] dark:text-[#9AA0A6]" : ""
+                          }`}
                       >
                         {task.title}
                       </h3>
@@ -547,14 +544,13 @@ export default function TeamTasks() {
                             </svg>
                           </span>
                           <span
-                            className={`aether-check__label ${
-                              item.completed ? "line-through opacity-50" : ""
-                            }`}
+                            className={`aether-check__label ${item.completed ? "line-through opacity-50" : ""
+                              }`}
                           >
                             {item.text}
                           </span>
                           <div className="flex items-center gap-2 ml-auto">
-                            <span className="aether-check__meta font-mono">
+                            <span className="aether-check__meta">
                               {String(idx + 1).padStart(3, "0")}
                             </span>
                             <button
