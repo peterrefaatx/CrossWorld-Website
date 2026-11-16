@@ -696,21 +696,12 @@ function TeamLayoutContent() {
                 />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <AdminInput
-                  label="NIE / DNI / Passport"
-                  placeholder="Enter NIE or passport number"
-                  value={clientForm.nieOrPassport}
-                  onChange={(e) => setClientForm({ ...clientForm, nieOrPassport: e.target.value })}
-                />
-
-                <AdminInput
-                  label="Expediente / Case Number"
-                  placeholder="e.g. 280020240001234"
-                  value={clientForm.expedienteNumber}
-                  onChange={(e) => setClientForm({ ...clientForm, expedienteNumber: e.target.value })}
-                />
-              </div>
+              <AdminInput
+                label="NIE / DNI / Passport"
+                placeholder="Enter NIE or passport number"
+                value={clientForm.nieOrPassport}
+                onChange={(e) => setClientForm({ ...clientForm, nieOrPassport: e.target.value })}
+              />
 
               <AdminDropdown
                 label="Program Applying For"
