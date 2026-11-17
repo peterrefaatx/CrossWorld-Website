@@ -6,26 +6,86 @@ const AuthContext = createContext();
 const STORAGE_USER_KEY = 'cw_admin_user_session';
 const STORAGE_TOKEN_KEY = 'auth_token';
 
+// Safe client-side JWT payload decoder for synchronous instant session recovery
+const parseJwtPayload = (token) => {
+  try {
+    if (!token || typeof token !== 'string') return null;
+    const parts = token.split('.');
+    if (parts.length !== 3) return null;
+    const base64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+    const json = decodeURIComponent(
+      window
+        .atob(base64)
+        .split('')
+        .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
+        .join('')
+    );
+    const payload = JSON.parse(json);
+    // exp is in seconds: check if expired
+    if (payload.exp && Date.now() >= payload.exp * 1000) {
+      return null;
+    }
+    return payload;
+  } catch {
+    return null;
+  }
+};
+
 // Synchronous initial auth state for zero-FOUC and instant PWA standalone restore
 const getInitialAuthState = () => {
   try {
-    const token = typeof window !== 'undefined' ? localStorage.getItem(STORAGE_TOKEN_KEY) : null;
-    const rawUser = typeof window !== 'undefined' ? localStorage.getItem(STORAGE_USER_KEY) : null;
-    if (token && rawUser) {
-      const parsedUser = JSON.parse(rawUser);
-      if (parsedUser && parsedUser.id) {
-        return {
-          user: parsedUser,
-          isAuthenticated: true,
-          isLoadingAuth: false,
-        };
-      }
+    if (typeof window === 'undefined') {
+      return { user: null, isAuthenticated: false, isLoadingAuth: false };
     }
+
+    const token = localStorage.getItem(STORAGE_TOKEN_KEY);
+    if (!token) {
+      return { user: null, isAuthenticated: false, isLoadingAuth: false };
+    }
+
+    const payload = parseJwtPayload(token);
+    // If token is malformed or expired, flush it
+    if (!payload) {
+      localStorage.removeItem(STORAGE_TOKEN_KEY);
+      localStorage.removeItem(STORAGE_USER_KEY);
+      localStorage.removeItem('token_expiry');
+      return { user: null, isAuthenticated: false, isLoadingAuth: false };
+    }
+
+    // Try reading cached full user object from localStorage
+    const rawUser = localStorage.getItem(STORAGE_USER_KEY);
+    let parsedUser = null;
+    if (rawUser) {
+      try {
+        parsedUser = JSON.parse(rawUser);
+      } catch {}
+    }
+
+    // Fall back to decoded JWT payload if full user object is not yet saved
+    const activeUser = (parsedUser && parsedUser.id)
+      ? parsedUser
+      : {
+          id: payload.id,
+          email: payload.email,
+          role: payload.role || 'admin',
+          full_name: payload.full_name || payload.email || 'Administrator',
+        };
+
+    // Ensure session is stored for future boots
+    try {
+      localStorage.setItem(STORAGE_USER_KEY, JSON.stringify(activeUser));
+    } catch {}
+
+    return {
+      user: activeUser,
+      isAuthenticated: true,
+      isLoadingAuth: false,
+    };
   } catch {}
   return {
     user: null,
     isAuthenticated: false,
-    isLoadingAuth: typeof window !== 'undefined' && Boolean(localStorage.getItem(STORAGE_TOKEN_KEY)),
+    isLoadingAuth: false,
   };
 };
 

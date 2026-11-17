@@ -6,8 +6,8 @@ export default function ProtectedRoute({ children }) {
 
   if (isLoadingAuth) {
     return (
-      <div className="fixed inset-0 flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin"></div>
+      <div className="fixed inset-0 flex items-center justify-center bg-[#F0F4F9] dark:bg-[#202124] z-50">
+        <div className="w-8 h-8 rounded-full border-2 border-[#1A73E8] border-t-transparent animate-spin"></div>
       </div>
     );
   }

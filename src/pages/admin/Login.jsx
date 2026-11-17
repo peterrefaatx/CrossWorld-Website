@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Navigate } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
 import { api } from "@/api/apiClient";
 import {
@@ -65,16 +65,23 @@ const sanitizeMessage = (msg) => {
 
 function LoginContent() {
   // Navigation & Auth
-  const { login, verify2FA, isAuthenticated } = useAuth();
+  const { login, verify2FA, isAuthenticated, isLoadingAuth } = useAuth();
   const navigate = useNavigate();
   const { adminTheme, setAdminTheme, isDark } = useAdminTheme();
 
-  // If already authenticated, redirect straight to admin panel immediately
-  useEffect(() => {
-    if (isAuthenticated) {
-      navigate('/islamworld', { replace: true });
-    }
-  }, [isAuthenticated, navigate]);
+  // ── Synchronous Instant Redirect during Render Phase (ZERO visual flash of login screen) ──
+  if (isAuthenticated) {
+    return <Navigate to="/islamworld" replace />;
+  }
+
+  // If initial auth is validating, show neutral loading shell (never flash login form)
+  if (isLoadingAuth) {
+    return (
+      <div className="min-h-screen bg-[#F0F4F9] dark:bg-[#202124] flex items-center justify-center">
+        <div className="w-8 h-8 rounded-full border-2 border-[#1A73E8] border-t-transparent animate-spin" />
+      </div>
+    );
+  }
 
   // Step state: 'password' | '2fa'
   const [step, setStep] = useState("password");
