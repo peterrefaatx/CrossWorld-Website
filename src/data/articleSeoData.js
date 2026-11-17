@@ -246,6 +246,12 @@ export const articleSeoMeta = {
     descAr: "قصة نجاح معتمدة من CrossWorld: صدور قرار منح إقامة الرحل الرقميين بإسبانيا 3 سنوات لمستقل مصري بالصمت الإداري الإيجابي وفق القانون 14/2013 والمادة 24.",
     descEn: "Verified approval from CrossWorld Madrid: 3-year Spain Digital Nomad residency granted to an Egyptian freelancer via positive administrative silence.",
   },
+  45: {
+    titleAr: "موافقة إقامة عائلة الرحالة الرقمي حتى 2029 | CrossWorld",
+    titleEn: "Digital Nomad Family Approval in Spain Until 2029 | CrossWorld",
+    descAr: "إنجاز رسمي من CrossWorld: صدور قرارات موافقة إقامة أفراد عائلة الرحالة الرقمي (الزوجة والأبناء) في إسبانيا لمدة 3 سنوات حتى 2029 مع حق العمل الكامل بموجب القانون 14/2013.",
+    descEn: "Official CrossWorld success: Residency approvals granted for family members of an Egyptian digital nomad in Spain until 2029 with full work authorization under Law 14/2013.",
+  },
 };
 
 export default articleSeoMeta;

@@ -634,6 +634,12 @@ services:
       - type: redirect
         source: /en/article/spain-digital-nomad-visa-approved-positive-administrative-silence
         destination: /en/article/spain-digital-nomad-visa-approved-positive-administrative-silence/
+      - type: redirect
+        source: /ar/article/aprobacion-residencia-familiares-teletrabajador-nomada-digital-espana
+        destination: /ar/article/aprobacion-residencia-familiares-teletrabajador-nomada-digital-espana/
+      - type: redirect
+        source: /en/article/spain-digital-nomad-family-residency-approved-law-14-2013
+        destination: /en/article/spain-digital-nomad-family-residency-approved-law-14-2013/
       - type: rewrite
         source: /team
         destination: /team.html
