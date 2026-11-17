@@ -523,8 +523,8 @@ function getSubmittedDetails(s) {
     });
   }
 
-  // Vocational Training (FP) Details
-  const fp = s.vocationalTrainingDetails || {};
+  // Vocational Training (FP) & Study in Spain Details
+  const fp = s.vocationalTrainingDetails || s.studyDetails || {};
 
   const education =
     s.fpEducation !== undefined && s.fpEducation !== null
@@ -536,6 +536,19 @@ function getSubmittedDetails(s) {
       label: "Qualification",
       value: String(education),
       icon: GraduationCap,
+    });
+  }
+
+  const educationCountry =
+    s.fpEducationCountry !== undefined && s.fpEducationCountry !== null
+      ? s.fpEducationCountry
+      : fp.educationCountry;
+  if (hasField(educationCountry)) {
+    details.push({
+      key: "fpEducationCountry",
+      label: "Degree Country",
+      value: String(educationCountry),
+      icon: Globe,
     });
   }
 
@@ -570,13 +583,16 @@ function getSubmittedDetails(s) {
   }
 
   const fpField =
-    s.fpField !== undefined && s.fpField !== null
+    s.studyField !== undefined && s.studyField !== null
+      ? s.studyField
+      : s.fpField !== undefined && s.fpField !== null
       ? s.fpField
       : fp.fieldLabel || fp.field;
   if (hasField(fpField)) {
+    const isStudy = s.serviceKey === "study" || !!s.studyDetails;
     details.push({
       key: "fpField",
-      label: "FP Specialty",
+      label: isStudy ? "Study Field / Major" : "FP Specialty",
       value: String(fpField),
       icon: Briefcase,
     });

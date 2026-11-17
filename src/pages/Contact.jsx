@@ -48,12 +48,15 @@ function Contact() {
     incomeSource: "",
     savings30000: "",
     familyMembers: "",
-    // Vocational Training (FP)
+    // Vocational Training (FP) & Study in Spain
     fpEducation: "",
+    fpEducationCountry: "",
     fpAge: "",
     fpSpanishLevel: "",
     fpField: "",
     fpFieldCustom: "",
+    studyField: "",
+    studyFieldCustom: "",
     fpLocation: "",
     fpFinancial: "",
     name: "",
@@ -72,6 +75,8 @@ function Contact() {
           ? "non-lucrativa"
           : s === "fp"
           ? "formacion-profesional"
+          : s === "estudios" || s === "student" || s === "study-spain"
+          ? "study"
           : s;
       setForm((prev) => ({ ...prev, service: normalized }));
     }
@@ -249,11 +254,16 @@ function Contact() {
           ? "يرجى تحديد أفراد الأسرة المرافقين"
           : "Please select an answer";
       }
-    } else if (form.service === "formacion-profesional") {
+    } else if (form.service === "formacion-profesional" || form.service === "study") {
       if (!form.fpEducation) {
         newErrors.fpEducation = isRTL
           ? "يرجى تحديد آخر مؤهل دراسي حصلت عليه"
           : "Please select your highest academic qualification";
+      }
+      if (!form.fpEducationCountry || !String(form.fpEducationCountry).trim()) {
+        newErrors.fpEducationCountry = isRTL
+          ? "يرجى تحديد أو كتابة الدولة التي حصلت منها على المؤهل"
+          : "Please specify or select the country where you obtained the qualification";
       }
       if (!form.fpAge || String(form.fpAge).trim() === "") {
         newErrors.fpAge = isRTL
@@ -272,10 +282,18 @@ function Contact() {
           ? "يرجى تحديد مستواك في اللغة الإسبانية حالياً"
           : "Please select your current Spanish language level";
       }
-      if (!form.fpField) {
-        newErrors.fpField = isRTL
-          ? "يرجى تحديد المجال أو التخصص الذي ترغب في دراسته"
-          : "Please select your desired field of study";
+      if (form.service === "formacion-profesional") {
+        if (!form.fpField) {
+          newErrors.fpField = isRTL
+            ? "يرجى تحديد المجال أو التخصص الذي ترغب في دراسته"
+            : "Please select your desired field of study";
+        }
+      } else if (form.service === "study") {
+        if (!form.studyField) {
+          newErrors.studyField = isRTL
+            ? "يرجى تحديد المجال أو التخصص الجامعي المرغوب"
+            : "Please select your desired field of study";
+        }
       }
       if (!form.fpLocation) {
         newErrors.fpLocation = isRTL
@@ -427,6 +445,7 @@ function Contact() {
           };
 
           const eduText = educationMap[form.fpEducation] || form.fpEducation;
+          const countryText = form.fpEducationCountry || "";
           const ageText = form.fpAge
             ? (isRTL ? `${form.fpAge} سنة` : `${form.fpAge} years old`)
             : "";
@@ -437,9 +456,68 @@ function Contact() {
 
           const parts = [
             `• المؤهل الدراسي الحالي: ${eduText}`,
+            `• دولة صدور المؤهل: ${countryText}`,
             `• العمر: ${ageText}`,
             `• مستوى اللغة الإسبانية: ${spanishText}`,
-            `• المجال أو التخصص المرغوب: ${fieldText}`,
+            `• المجال أو التخصص المرغوب (FP): ${fieldText}`,
+            `• مكان التواجد الحالي: ${locText}`,
+            `• كشف الحساب البنكي والملاءة المالية: ${finText}`,
+          ];
+          if (form.message && form.message.trim()) {
+            parts.push(`• ملاحظات إضافية: ${form.message.trim()}`);
+          }
+          compiledMessage = parts.join("\n");
+        } else if (form.service === "study") {
+          const educationMap = {
+            high_school: isRTL ? "ثانوية عامة / بكالوريا" : "High School Diploma / Baccalaureate",
+            middle_school: isRTL ? "شهادة إعدادية / تعليم أساسي" : "Middle School / Basic Education",
+            university: isRTL ? "خريج جامعة / معهد عالي" : "University Degree / Higher Institute",
+            current_student: isRTL ? "طالب حالياً (سأتخرج هذا العام)" : "Currently a student (graduating this year)",
+          };
+          const spanishMap = {
+            beginner: isRTL ? "مبتدئ / لا أتحدث الإسبانية" : "Beginner / Do not speak Spanish",
+            intermediate: isRTL ? "متوسط (A2 - B1)" : "Intermediate (A2 - B1)",
+            advanced: isRTL ? "متقدم / أتقن اللغة (B2 فأعلى)" : "Advanced / Fluent (B2 or above)",
+          };
+          const studyFieldMap = {
+            engineering_tech: isRTL ? "الهندسة وتكنولوجيا المعلومات والذكاء الاصطناعي" : "Engineering, Computer Science & AI",
+            business_economics: isRTL ? "إدارة الأعمال والاقتصاد والتسويق الدولي (ADE)" : "Business Administration, Economics & Marketing",
+            health_medicine: isRTL ? "الطب والعلوم الصحية والتمريض والصيدلة" : "Medicine, Health Sciences, Nursing & Pharmacy",
+            spanish_pathway: isRTL ? "كورس لغة إسبانية مكثف / سنة تحضيرية (Pathway)" : "Intensive Spanish Language Course / University Pathway",
+            masters_postgrad: isRTL ? "الماجستير والدراسات العليا (بمختلف التخصصات)" : "Master's Degree & Postgraduate Studies",
+            law_humanities: isRTL ? "الحقوق والعلوم السياسية والعلاقات الدولية" : "Law, Political Science & International Relations",
+            arts_architecture: isRTL ? "الفنون والتصميم والهندسة المعمارية" : "Architecture, Arts & Design",
+            other: isRTL ? (form.studyFieldCustom ? `تخصص آخر (${form.studyFieldCustom})` : "تخصص آخر (Other)") : (form.studyFieldCustom ? `Other (${form.studyFieldCustom})` : "Other"),
+            undecided: isRTL ? "لست متأكداً بعد / أحتاج استشارة لاختيار التخصص والجامعة" : "Not sure yet / Need university & academic guidance",
+          };
+          const locationMap = {
+            outside_spain: isRTL ? "خارج إسبانيا" : "Outside Spain",
+            inside_spain_tourist: isRTL ? "داخل إسبانيا بتأشيرة شنغن سياحية" : "Inside Spain on Schengen tourist visa",
+            inside_spain_arraigo: isRTL ? "داخل إسبانيا (وضع غير نظامي / تسوية)" : "Inside Spain (Irregular / Regularization)",
+            inside_spain_student: isRTL ? "داخل إسبانيا بإقامة طالب سارية (أرغب بالتجديد أو التحويل)" : "Inside Spain with valid student residence",
+          };
+          const financialMap = {
+            yes: isRTL ? "نعم، متوفر" : "Yes, available",
+            soon: isRTL ? "لا، ولكن يمكنني توفيره قبل موعد التقديم" : "No, but can provide it before filing",
+            inquire: isRTL ? "غير متوفر / أستفسر عن التكاليف والشروط أولاً" : "Not available / Inquiring about costs first",
+          };
+
+          const eduText = educationMap[form.fpEducation] || form.fpEducation;
+          const countryText = form.fpEducationCountry || "";
+          const ageText = form.fpAge
+            ? (isRTL ? `${form.fpAge} سنة` : `${form.fpAge} years old`)
+            : "";
+          const spanishText = spanishMap[form.fpSpanishLevel] || form.fpSpanishLevel;
+          const fieldText = studyFieldMap[form.studyField] || form.studyField;
+          const locText = locationMap[form.fpLocation] || form.fpLocation;
+          const finText = financialMap[form.fpFinancial] || form.fpFinancial;
+
+          const parts = [
+            `• المؤهل الدراسي الحالي: ${eduText}`,
+            `• دولة صدور المؤهل: ${countryText}`,
+            `• العمر: ${ageText}`,
+            `• مستوى اللغة الإسبانية: ${spanishText}`,
+            `• التخصص الجامعي المرغوب: ${fieldText}`,
             `• مكان التواجد الحالي: ${locText}`,
             `• كشف الحساب البنكي والملاءة المالية: ${finText}`,
           ];
@@ -484,6 +562,7 @@ function Contact() {
               : form.fpEducation === "university" ? (isRTL ? "خريج جامعة / معهد عالي" : "University Degree / Higher Institute")
               : form.fpEducation === "current_student" ? (isRTL ? "طالب حالياً (سأتخرج هذا العام)" : "Currently a student (graduating this year)")
               : form.fpEducation,
+            educationCountry: form.fpEducationCountry || "",
             age: form.fpAge,
             ageLabel: form.fpAge
               ? (isRTL ? `${form.fpAge} سنة` : `${form.fpAge} years old`)
@@ -516,6 +595,48 @@ function Contact() {
               : form.fpFinancial,
             notes: form.message?.trim() || ""
           } : null,
+          studyDetails: form.service === "study" ? {
+            education: form.fpEducation,
+            educationLabel: form.fpEducation === "high_school" ? (isRTL ? "ثانوية عامة / بكالوريا" : "High School Diploma / Baccalaureate")
+              : form.fpEducation === "middle_school" ? (isRTL ? "شهادة إعدادية / تعليم أساسي" : "Middle School / Basic Education")
+              : form.fpEducation === "university" ? (isRTL ? "خريج جامعة / معهد عالي" : "University Degree / Higher Institute")
+              : form.fpEducation === "current_student" ? (isRTL ? "طالب حالياً (سأتخرج هذا العام)" : "Currently a student (graduating this year)")
+              : form.fpEducation,
+            educationCountry: form.fpEducationCountry || "",
+            age: form.fpAge,
+            ageLabel: form.fpAge
+              ? (isRTL ? `${form.fpAge} سنة` : `${form.fpAge} years old`)
+              : "",
+            spanishLevel: form.fpSpanishLevel,
+            spanishLevelLabel: form.fpSpanishLevel === "beginner" ? (isRTL ? "مبتدئ / لا أتحدث الإسبانية" : "Beginner / Do not speak Spanish")
+              : form.fpSpanishLevel === "intermediate" ? (isRTL ? "متوسط (A2 - B1)" : "Intermediate (A2 - B1)")
+              : form.fpSpanishLevel === "advanced" ? (isRTL ? "متقدم / أتقن اللغة (B2 فأعلى)" : "Advanced / Fluent (B2 or above)")
+              : form.fpSpanishLevel,
+            field: form.studyField,
+            fieldLabel: form.studyField === "engineering_tech" ? (isRTL ? "الهندسة وتكنولوجيا المعلومات والذكاء الاصطناعي" : "Engineering, Computer Science & AI")
+              : form.studyField === "business_economics" ? (isRTL ? "إدارة الأعمال والاقتصاد والتسويق الدولي (ADE)" : "Business Administration, Economics & Marketing")
+              : form.studyField === "health_medicine" ? (isRTL ? "الطب والعلوم الصحية والتمريض والصيدلة" : "Medicine, Health Sciences, Nursing & Pharmacy")
+              : form.studyField === "spanish_pathway" ? (isRTL ? "كورس لغة إسبانية مكثف / سنة تحضيرية (Pathway)" : "Intensive Spanish Language Course / University Pathway")
+              : form.studyField === "masters_postgrad" ? (isRTL ? "الماجستير والدراسات العليا (بمختلف التخصصات)" : "Master's Degree & Postgraduate Studies")
+              : form.studyField === "law_humanities" ? (isRTL ? "الحقوق والعلوم السياسية والعلاقات الدولية" : "Law, Political Science & International Relations")
+              : form.studyField === "arts_architecture" ? (isRTL ? "الفنون والتصميم والهندسة المعمارية" : "Architecture, Arts & Design")
+              : form.studyField === "other" ? (isRTL ? (form.studyFieldCustom ? `تخصص آخر (${form.studyFieldCustom})` : "تخصص آخر") : (form.studyFieldCustom ? `Other (${form.studyFieldCustom})` : "Other"))
+              : form.studyField === "undecided" ? (isRTL ? "لست متأكداً بعد / أحتاج استشارة لاختيار التخصص والجامعة" : "Not sure yet / Need university & academic guidance")
+              : form.studyField,
+            fieldCustom: form.studyFieldCustom || "",
+            location: form.fpLocation,
+            locationLabel: form.fpLocation === "outside_spain" ? (isRTL ? "خارج إسبانيا" : "Outside Spain")
+              : form.fpLocation === "inside_spain_tourist" ? (isRTL ? "داخل إسبانيا بتأشيرة شنغن سياحية" : "Inside Spain on Schengen tourist visa")
+              : form.fpLocation === "inside_spain_arraigo" ? (isRTL ? "داخل إسبانيا (وضع غير نظامي / تسوية)" : "Inside Spain (Irregular / Regularization)")
+              : form.fpLocation === "inside_spain_student" ? (isRTL ? "داخل إسبانيا بإقامة طالب سارية (أرغب بالتجديد أو التحويل)" : "Inside Spain with valid student residence")
+              : form.fpLocation,
+            financial: form.fpFinancial,
+            financialLabel: form.fpFinancial === "yes" ? (isRTL ? "نعم، متوفر" : "Yes, available")
+              : form.fpFinancial === "soon" ? (isRTL ? "لا، ولكن يمكنني توفيره قبل موعد التقديم" : "No, but can provide it before filing")
+              : form.fpFinancial === "inquire" ? (isRTL ? "غير متوفر / أستفسر عن التكاليف والشروط أولاً" : "Not available / Inquiring about costs first")
+              : form.fpFinancial,
+            notes: form.message?.trim() || ""
+          } : null,
           created_at: new Date().toISOString(),
           created_date: new Date().toISOString(),
           marketingConsent: form.marketingConsent !== false,
@@ -537,10 +658,13 @@ function Contact() {
           savings30000: "",
           familyMembers: "",
           fpEducation: "",
+          fpEducationCountry: "",
           fpAge: "",
           fpSpanishLevel: "",
           fpField: "",
           fpFieldCustom: "",
+          studyField: "",
+          studyFieldCustom: "",
           fpLocation: "",
           fpFinancial: "",
           name: "",
@@ -1276,9 +1400,9 @@ function Contact() {
                         />
                       </div>
                     </motion.div>
-                  ) : form.service === "formacion-profesional" ? (
+                  ) : form.service === "formacion-profesional" || form.service === "study" ? (
                     <motion.div
-                      key="formacion-profesional-fields"
+                      key={form.service === "study" ? "study-fields" : "formacion-profesional-fields"}
                       initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.2 }}
@@ -1286,7 +1410,11 @@ function Contact() {
                     >
                       <div className="pb-3 border-b border-[#032C48]/10">
                         <h3 className="text-xs sm:text-sm font-bold text-[#032C48]">
-                          {isRTL
+                          {form.service === "study"
+                            ? isRTL
+                              ? "أسئلة تقييم الدراسة وتأشيرة الطالب والقبول الجامعي في إسبانيا"
+                              : "Spain University Admission & Student Visa Eligibility Questions"
+                            : isRTL
                             ? "أسئلة تقييم دراسة التكوين المهني في إسبانيا (Formación Profesional - FP)"
                             : "Vocational Training (FP) Eligibility Questions"}
                         </h3>
@@ -1352,7 +1480,79 @@ function Contact() {
                         )}
                       </div>
 
-                      {/* Question 2: كم يبلغ عمرك حالياً؟ (Specific Age Input & Quick Selector) */}
+                      {/* Question 2: في أي دولة حصلت على مؤهلك الدراسي؟ (Country of Qualification) */}
+                      <div>
+                        <label
+                          htmlFor="fpEducationCountry"
+                          className="block text-xs sm:text-sm font-bold text-[#032C48] mb-2"
+                        >
+                          {isRTL
+                            ? "في أي دولة حصلت على هذا المؤهل؟"
+                            : "In which country did you obtain this qualification?"}{" "}
+                          <span className="text-[#F15F22]">*</span>
+                        </label>
+                        <div className="space-y-2.5">
+                          <div className="relative">
+                            <input
+                              id="fpEducationCountry"
+                              name="fpEducationCountry"
+                              type="text"
+                              value={form.fpEducationCountry || ""}
+                              onChange={(e) => handleFieldChange("fpEducationCountry", e.target.value)}
+                              placeholder={
+                                isRTL
+                                  ? "اكتب اسم الدولة (مثال: مصر، المغرب، السعودية، إسبانيا...)"
+                                  : "Enter country name (e.g. Egypt, Morocco, Saudi Arabia, Spain...)"
+                              }
+                              dir={isRTL ? "rtl" : "ltr"}
+                              style={{ backgroundColor: "#ffffff", color: "#032C48" }}
+                              className={`w-full h-11 px-4 text-xs sm:text-sm rounded-xl !bg-white !text-[#032C48] border transition-colors shadow-2xs outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 ${
+                                errors.fpEducationCountry
+                                  ? "!border-red-500 !bg-red-50/20"
+                                  : "!border-slate-200 hover:!border-slate-400"
+                              }`}
+                            />
+                          </div>
+
+                          {/* Quick-Pick Country Chips */}
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="text-[11px] text-[#032C48]/60 font-medium me-1">
+                              {isRTL ? "اختيار سريع:" : "Quick select:"}
+                            </span>
+                            {[
+                              { ar: "مصر 🇪🇬", en: "Egypt 🇪🇬", val: isRTL ? "مصر" : "Egypt" },
+                              { ar: "المغرب 🇲🇦", en: "Morocco 🇲🇦", val: isRTL ? "المغرب" : "Morocco" },
+                              { ar: "الجزائر 🇩🇿", en: "Algeria 🇩🇿", val: isRTL ? "الجزائر" : "Algeria" },
+                              { ar: "السعودية 🇸🇦", en: "Saudi Arabia 🇸🇦", val: isRTL ? "السعودية" : "Saudi Arabia" },
+                              { ar: "الإمارات 🇦🇪", en: "UAE 🇦🇪", val: isRTL ? "الإمارات" : "UAE" },
+                              { ar: "إسبانيا 🇪🇸", en: "Spain 🇪🇸", val: isRTL ? "إسبانيا" : "Spain" },
+                              { ar: "تونس 🇹🇳", en: "Tunisia 🇹🇳", val: isRTL ? "تونس" : "Tunisia" },
+                              { ar: "سوريا 🇸🇾", en: "Syria 🇸🇾", val: isRTL ? "سوريا" : "Syria" },
+                            ].map((chip) => {
+                              const isSelected = form.fpEducationCountry === chip.val;
+                              return (
+                                <button
+                                  key={chip.en}
+                                  type="button"
+                                  onClick={() => handleFieldChange("fpEducationCountry", chip.val)}
+                                  className={`px-2.5 py-1 text-xs rounded-lg border transition-all cursor-pointer select-none ${
+                                    isSelected
+                                      ? "!bg-[#032C48] text-white !border-[#032C48] font-bold shadow-xs"
+                                      : "!bg-white text-[#032C48]/80 !border-slate-200 hover:!border-[#032C48]/50 hover:text-[#032C48]"
+                                  }`}
+                                >
+                                  {isRTL ? chip.ar : chip.en}
+                                </button>
+                              );
+                            })}
+                          </div>
+                          {errors.fpEducationCountry && (
+                            <p className="text-xs text-red-600 mt-1 font-medium">{errors.fpEducationCountry}</p>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Question 3: كم يبلغ عمرك حالياً؟ (Specific Age Input & Quick Selector) */}
                       <div>
                         <label
                           htmlFor="fpAge"
@@ -1421,7 +1621,7 @@ function Contact() {
                         )}
                       </div>
 
-                      {/* Question 3: مستوى اللغة الإسبانية الحالي */}
+                      {/* Question 4: مستوى اللغة الإسبانية الحالي */}
                       <div>
                         <label className="block text-xs sm:text-sm font-bold text-[#032C48] mb-2.5">
                           {isRTL
@@ -1477,110 +1677,226 @@ function Contact() {
                         )}
                       </div>
 
-                      {/* Question 4: المجال أو التخصص المرغوب */}
-                      <div>
-                        <label className="block text-xs sm:text-sm font-bold text-[#032C48] mb-2.5">
-                          {isRTL
-                            ? "ما هو المجال أو التخصص الذي ترغب في دراسته؟"
-                            : "What field or specialty would you like to study?"}{" "}
-                          <span className="text-[#F15F22]">*</span>
-                        </label>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                          {[
-                            {
-                              value: "tech",
-                              label: isRTL
-                                ? "البرمجة وتكنولوجيا المعلومات والشبكات (DAW / DAM / ASIR)"
-                                : "Software, IT & Networking (DAW / DAM / ASIR)",
-                            },
-                            {
-                              value: "health",
-                              label: isRTL
-                                ? "التمريض والرعاية الصحية والمختبرات (Sanidad)"
-                                : "Nursing, Healthcare & Labs (Sanidad)",
-                            },
-                            {
-                              value: "business",
-                              label: isRTL
-                                ? "إدارة الأعمال والمالية والتسويق (Administración y Finanzas)"
-                                : "Business Admin, Finance & Marketing",
-                            },
-                            {
-                              value: "mechanics_energy",
-                              label: isRTL
-                                ? "الكهرباء والميكانيكا والطاقة المتجددة"
-                                : "Electricity, Mechanics & Renewable Energy",
-                            },
-                            {
-                              value: "tourism_hospitality",
-                              label: isRTL
-                                ? "السياحة وفنون الطهي والضيافة"
-                                : "Tourism, Culinary Arts & Hospitality",
-                            },
-                            {
-                              value: "other",
-                              label: isRTL
-                                ? "تخصص آخر (Other)"
-                                : "Other",
-                            },
-                            {
-                              value: "undecided",
-                              label: isRTL
-                                ? "لست متأكداً بعد / أحتاج استشارة لاختيار التخصص"
-                                : "Not sure yet / Need academic counseling",
-                            },
-                          ].map((opt) => {
-                            const isSelected = form.fpField === opt.value;
-                            return (
-                              <button
-                                key={opt.value}
-                                type="button"
-                                onClick={() => handleFieldChange("fpField", opt.value)}
-                                className="inline-flex items-center gap-2.5 cursor-pointer py-1 select-none group text-left rtl:text-right"
-                              >
-                                <span
-                                  className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-all ${
-                                    isSelected
-                                      ? "!bg-[#032C48] !border-[#032C48] text-white shadow-xs"
-                                      : "!bg-white !border-[#032C48]/30 group-hover:!border-[#032C48]"
-                                  }`}
+                      {/* Question 5: المجال أو التخصص المرغوب (يتكيف حسب FP أو الدراسة وتأشيرة الطالب) */}
+                      {form.service === "formacion-profesional" ? (
+                        <div>
+                          <label className="block text-xs sm:text-sm font-bold text-[#032C48] mb-2.5">
+                            {isRTL
+                              ? "ما هو المجال أو التخصص الذي ترغب في دراسته (FP)؟"
+                              : "What vocational training field would you like to study?"}{" "}
+                            <span className="text-[#F15F22]">*</span>
+                          </label>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                            {[
+                              {
+                                value: "tech",
+                                label: isRTL
+                                  ? "البرمجة وتكنولوجيا المعلومات والشبكات (DAW / DAM / ASIR)"
+                                  : "Software, IT & Networking (DAW / DAM / ASIR)",
+                              },
+                              {
+                                value: "health",
+                                label: isRTL
+                                  ? "التمريض والرعاية الصحية والمختبرات (Sanidad)"
+                                  : "Nursing, Healthcare & Labs (Sanidad)",
+                              },
+                              {
+                                value: "business",
+                                label: isRTL
+                                  ? "إدارة الأعمال والمالية والتسويق (Administración y Finanzas)"
+                                  : "Business Admin, Finance & Marketing",
+                              },
+                              {
+                                value: "mechanics_energy",
+                                label: isRTL
+                                  ? "الكهرباء والميكانيكا والطاقة المتجددة"
+                                  : "Electricity, Mechanics & Renewable Energy",
+                              },
+                              {
+                                value: "tourism_hospitality",
+                                label: isRTL
+                                  ? "السياحة وفنون الطهي والضيافة"
+                                  : "Tourism, Culinary Arts & Hospitality",
+                              },
+                              {
+                                value: "other",
+                                label: isRTL
+                                  ? "تخصص آخر (Other)"
+                                  : "Other",
+                              },
+                              {
+                                value: "undecided",
+                                label: isRTL
+                                  ? "لست متأكداً بعد / أحتاج استشارة لاختيار التخصص"
+                                  : "Not sure yet / Need academic counseling",
+                              },
+                            ].map((opt) => {
+                              const isSelected = form.fpField === opt.value;
+                              return (
+                                <button
+                                  key={opt.value}
+                                  type="button"
+                                  onClick={() => handleFieldChange("fpField", opt.value)}
+                                  className="inline-flex items-center gap-2.5 cursor-pointer py-1 select-none group text-left rtl:text-right"
                                 >
-                                  {isSelected && <Check className="w-3.5 h-3.5 stroke-[3] text-white" />}
-                                </span>
-                                <span
-                                  className={`text-xs sm:text-sm leading-snug transition-colors ${
-                                    isSelected ? "font-bold text-[#032C48]" : "font-normal text-[#032C48]/85 group-hover:text-[#032C48]"
-                                  }`}
-                                >
-                                  {opt.label}
-                                </span>
-                              </button>
-                            );
-                          })}
-                        </div>
-                        {form.fpField === "other" && (
-                          <div className="pt-2">
-                            <input
-                              type="text"
-                              value={form.fpFieldCustom || ""}
-                              onChange={(e) => handleFieldChange("fpFieldCustom", e.target.value)}
-                              placeholder={
-                                isRTL
-                                  ? "يرجى كتابة التخصص أو المجال الذي ترغب بدراسته (اختياري)..."
-                                  : "Please specify your desired field or specialty (optional)..."
-                              }
-                              dir={isRTL ? "rtl" : "ltr"}
-                              style={{ backgroundColor: "#ffffff", color: "#032C48" }}
-                              className="w-full h-11 px-4 text-xs sm:text-sm rounded-xl !bg-white !text-[#032C48] border !border-slate-200 hover:!border-slate-400 transition-colors shadow-2xs outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40"
-                            />
+                                  <span
+                                    className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-all ${
+                                      isSelected
+                                        ? "!bg-[#032C48] !border-[#032C48] text-white shadow-xs"
+                                        : "!bg-white !border-[#032C48]/30 group-hover:!border-[#032C48]"
+                                    }`}
+                                  >
+                                    {isSelected && <Check className="w-3.5 h-3.5 stroke-[3] text-white" />}
+                                  </span>
+                                  <span
+                                    className={`text-xs sm:text-sm leading-snug transition-colors ${
+                                      isSelected ? "font-bold text-[#032C48]" : "font-normal text-[#032C48]/85 group-hover:text-[#032C48]"
+                                    }`}
+                                  >
+                                    {opt.label}
+                                  </span>
+                                </button>
+                              );
+                            })}
                           </div>
-                        )}
-                        {errors.fpField && (
-                          <p className="text-xs text-red-600 mt-1.5 font-medium">{errors.fpField}</p>
-                        )}
-                      </div>
+                          {form.fpField === "other" && (
+                            <div className="pt-2">
+                              <input
+                                type="text"
+                                value={form.fpFieldCustom || ""}
+                                onChange={(e) => handleFieldChange("fpFieldCustom", e.target.value)}
+                                placeholder={
+                                  isRTL
+                                    ? "يرجى كتابة التخصص أو المجال الذي ترغب بدراسته (اختياري)..."
+                                    : "Please specify your desired field or specialty (optional)..."
+                                }
+                                dir={isRTL ? "rtl" : "ltr"}
+                                style={{ backgroundColor: "#ffffff", color: "#032C48" }}
+                                className="w-full h-11 px-4 text-xs sm:text-sm rounded-xl !bg-white !text-[#032C48] border !border-slate-200 hover:!border-slate-400 transition-colors shadow-2xs outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40"
+                              />
+                            </div>
+                          )}
+                          {errors.fpField && (
+                            <p className="text-xs text-red-600 mt-1.5 font-medium">{errors.fpField}</p>
+                          )}
+                        </div>
+                      ) : (
+                        <div>
+                          <label className="block text-xs sm:text-sm font-bold text-[#032C48] mb-2.5">
+                            {isRTL
+                              ? "ما هو المجال أو التخصص الأكاديمي الذي ترغب في دراسته؟"
+                              : "What academic field or degree program would you like to study?"}{" "}
+                            <span className="text-[#F15F22]">*</span>
+                          </label>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                            {[
+                              {
+                                value: "engineering_tech",
+                                label: isRTL
+                                  ? "الهندسة وتكنولوجيا المعلومات والذكاء الاصطناعي"
+                                  : "Engineering, Computer Science & AI",
+                              },
+                              {
+                                value: "business_economics",
+                                label: isRTL
+                                  ? "إدارة الأعمال والاقتصاد والتسويق الدولي (ADE)"
+                                  : "Business Administration, Economics & Marketing",
+                              },
+                              {
+                                value: "health_medicine",
+                                label: isRTL
+                                  ? "الطب والعلوم الصحية والتمريض والصيدلة"
+                                  : "Medicine, Health Sciences, Nursing & Pharmacy",
+                              },
+                              {
+                                value: "spanish_pathway",
+                                label: isRTL
+                                  ? "كورس لغة إسبانية مكثف / سنة تحضيرية للجامعة (Pathway)"
+                                  : "Intensive Spanish Course / University Pathway",
+                              },
+                              {
+                                value: "masters_postgrad",
+                                label: isRTL
+                                  ? "الماجستير والدراسات العليا (بمختلف التخصصات)"
+                                  : "Master's Degree & Postgraduate Studies",
+                              },
+                              {
+                                value: "law_humanities",
+                                label: isRTL
+                                  ? "الحقوق والعلوم السياسية والعلاقات الدولية"
+                                  : "Law, Political Science & International Relations",
+                              },
+                              {
+                                value: "arts_architecture",
+                                label: isRTL
+                                  ? "الفنون والتصميم والهندسة المعمارية"
+                                  : "Architecture, Arts & Design",
+                              },
+                              {
+                                value: "other",
+                                label: isRTL
+                                  ? "تخصص آخر (Other)"
+                                  : "Other",
+                              },
+                              {
+                                value: "undecided",
+                                label: isRTL
+                                  ? "لست متأكداً بعد / أحتاج استشارة لاختيار التخصص والجامعة"
+                                  : "Not sure yet / Need university & academic guidance",
+                              },
+                            ].map((opt) => {
+                              const isSelected = form.studyField === opt.value;
+                              return (
+                                <button
+                                  key={opt.value}
+                                  type="button"
+                                  onClick={() => handleFieldChange("studyField", opt.value)}
+                                  className="inline-flex items-center gap-2.5 cursor-pointer py-1 select-none group text-left rtl:text-right"
+                                >
+                                  <span
+                                    className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-all ${
+                                      isSelected
+                                        ? "!bg-[#032C48] !border-[#032C48] text-white shadow-xs"
+                                        : "!bg-white !border-[#032C48]/30 group-hover:!border-[#032C48]"
+                                    }`}
+                                  >
+                                    {isSelected && <Check className="w-3.5 h-3.5 stroke-[3] text-white" />}
+                                  </span>
+                                  <span
+                                    className={`text-xs sm:text-sm leading-snug transition-colors ${
+                                      isSelected ? "font-bold text-[#032C48]" : "font-normal text-[#032C48]/85 group-hover:text-[#032C48]"
+                                    }`}
+                                  >
+                                    {opt.label}
+                                  </span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                          {form.studyField === "other" && (
+                            <div className="pt-2">
+                              <input
+                                type="text"
+                                value={form.studyFieldCustom || ""}
+                                onChange={(e) => handleFieldChange("studyFieldCustom", e.target.value)}
+                                placeholder={
+                                  isRTL
+                                    ? "يرجى كتابة التخصص أو البرنامج الأكاديمي المرغوب..."
+                                    : "Please specify your desired academic field or program..."
+                                }
+                                dir={isRTL ? "rtl" : "ltr"}
+                                style={{ backgroundColor: "#ffffff", color: "#032C48" }}
+                                className="w-full h-11 px-4 text-xs sm:text-sm rounded-xl !bg-white !text-[#032C48] border !border-slate-200 hover:!border-slate-400 transition-colors shadow-2xs outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40"
+                              />
+                            </div>
+                          )}
+                          {errors.studyField && (
+                            <p className="text-xs text-red-600 mt-1.5 font-medium">{errors.studyField}</p>
+                          )}
+                        </div>
+                      )}
 
-                      {/* Question 5: مكان تواجدك الحالي وحالتك القانونية */}
+                      {/* Question 6: مكان تواجدك الحالي وحالتك القانونية */}
                       <div>
                         <label className="block text-xs sm:text-sm font-bold text-[#032C48] mb-2.5">
                           {isRTL
@@ -1601,8 +1917,8 @@ function Contact() {
                             {
                               value: "inside_spain_arraigo",
                               label: isRTL
-                                ? "داخل إسبانيا (وضع غير نظامي / تسوية Arraigo Socioformativo)"
-                                : "Inside Spain (Irregular / Arraigo Socioformativo)",
+                                ? "داخل إسبانيا (وضع غير نظامي / تسوية)"
+                                : "Inside Spain (Irregular / Regularization)",
                             },
                             {
                               value: "inside_spain_student",
@@ -1644,7 +1960,7 @@ function Contact() {
                         )}
                       </div>
 
-                      {/* Question 6: القدرة المالية / كشف الحساب البنكي */}
+                      {/* Question 7: القدرة المالية / كشف الحساب البنكي */}
                       <div>
                         <label className="block text-xs sm:text-sm font-bold text-[#032C48] mb-2.5">
                           {isRTL
@@ -1700,7 +2016,7 @@ function Contact() {
                         )}
                       </div>
 
-                      {/* Optional Notes for FP */}
+                      {/* Optional Notes for FP & Study */}
                       <div>
                         <label
                           htmlFor="message"
@@ -1715,7 +2031,11 @@ function Contact() {
                           value={form.message}
                           onChange={(e) => handleFieldChange("message", e.target.value)}
                           placeholder={
-                            isRTL
+                            form.service === "study"
+                              ? isRTL
+                                ? "أي تفاصيل إضافية تود مشاركتها حول دراستك، الجامعة المفضلة، أو خطتك الأكاديمية..."
+                                : "Any other details you wish to add regarding your studies, preferred university, or academic plan..."
+                              : isRTL
                               ? "أي تفاصيل إضافية تود مشاركتها حول مؤهلك، المدينة المفضلة، أو خطتك..."
                               : "Any other details you wish to add regarding your studies, preferred city, or plan..."
                           }
