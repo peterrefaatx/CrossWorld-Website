@@ -59,6 +59,10 @@ function Contact() {
     studyFieldCustom: "",
     fpLocation: "",
     fpFinancial: "",
+    // Schengen Visa
+    schengenPurpose: "",
+    schengenCompanions: "",
+    schengenEmployment: "",
     name: "",
     phone: "",
     email: "",
@@ -77,6 +81,8 @@ function Contact() {
           ? "formacion-profesional"
           : s === "estudios" || s === "student" || s === "study-spain"
           ? "study"
+          : s === "schengen" || s === "visa-schengen"
+          ? "schengen-visa"
           : s;
       setForm((prev) => ({ ...prev, service: normalized }));
     }
@@ -305,6 +311,22 @@ function Contact() {
           ? "يرجى تحديد موقف كشف الحساب البنكي والملاءة المالية"
           : "Please select your financial solvency status";
       }
+    } else if (form.service === "schengen-visa") {
+      if (!form.schengenPurpose) {
+        newErrors.schengenPurpose = isRTL
+          ? "يرجى تحديد الغرض الرئيسي من السفر"
+          : "Please select your primary purpose of travel";
+      }
+      if (!form.schengenCompanions) {
+        newErrors.schengenCompanions = isRTL
+          ? "يرجى تحديد المرافقين في السفر"
+          : "Please specify who is traveling with you";
+      }
+      if (!form.schengenEmployment) {
+        newErrors.schengenEmployment = isRTL
+          ? "يرجى تحديد وضعك المهني أو الوظيفي الحالي"
+          : "Please select your current employment status";
+      }
     } else {
       if (!form.message || form.message.trim().length < VALIDATION.message.minLength) {
         newErrors.message = t("contact.form.errors.messageShort", "التفاصيل قصيرة جداً، نرجو التوضيح أكثر");
@@ -525,6 +547,41 @@ function Contact() {
             parts.push(`• ملاحظات إضافية: ${form.message.trim()}`);
           }
           compiledMessage = parts.join("\n");
+        } else if (form.service === "schengen-visa") {
+          const purposeMap = {
+            tourism: isRTL ? "سياحة وقضاء عطلة" : "Tourism & Vacation",
+            family_visit: isRTL ? "زيارة عائلية أو زيارة أصدقاء" : "Visiting Family or Friends",
+            business: isRTL ? "رحلة عمل أو مؤتمر / معرض تجاري" : "Business, Conference or Trade Fair",
+            treatment_event: isRTL ? "علاج أو حضور فعالية / تدريب قصير" : "Medical Treatment, Event or Short Training",
+            other: isRTL ? "غرض آخر" : "Other",
+          };
+          const companionsMap = {
+            alone: isRTL ? "سأسافر بمفردي" : "Traveling Alone",
+            with_spouse: isRTL ? "مع الزوج / الزوجة" : "With Spouse",
+            with_family: isRTL ? "مع العائلة (الزوج والأبناء)" : "With Family (Spouse & Children)",
+            with_friends: isRTL ? "مع أصدقاء أو وفد عمل" : "With Friends or Colleagues",
+          };
+          const employmentMap = {
+            employee: isRTL ? "موظف بشركة (HR Letter متوفر)" : "Employed (HR Letter available)",
+            business_owner: isRTL ? "صاحب عمل أو شريك (سجل تجاري وبطاقة ضريبية)" : "Business Owner / Partner",
+            freelancer: isRTL ? "عمل حر / فريلانسر (Freelancer)" : "Self-employed / Freelancer",
+            student: isRTL ? "طالب (مدرسة أو جامعة)" : "Student (School or University)",
+            unemployed_sponsored: isRTL ? "بدون عمل حالياً / ربة منزل (بوجود ضامن/كفيل)" : "Unemployed / Homemaker (with sponsor)",
+          };
+
+          const purposeText = purposeMap[form.schengenPurpose] || form.schengenPurpose;
+          const companionsText = companionsMap[form.schengenCompanions] || form.schengenCompanions;
+          const empText = employmentMap[form.schengenEmployment] || form.schengenEmployment;
+
+          const parts = [
+            `• الغرض الرئيسي من السفر: ${purposeText}`,
+            `• المرافقون في السفر: ${companionsText}`,
+            `• الوضع المهني والوظيفي: ${empText}`,
+          ];
+          if (form.message && form.message.trim()) {
+            parts.push(`• تفاصيل أو ملاحظات إضافية: ${form.message.trim()}`);
+          }
+          compiledMessage = parts.join("\n");
         }
 
         const submissionData = {
@@ -637,6 +694,29 @@ function Contact() {
               : form.fpFinancial,
             notes: form.message?.trim() || ""
           } : null,
+          schengenVisaDetails: form.service === "schengen-visa" ? {
+            purpose: form.schengenPurpose,
+            purposeLabel: form.schengenPurpose === "tourism" ? (isRTL ? "سياحة وقضاء عطلة" : "Tourism & Vacation")
+              : form.schengenPurpose === "family_visit" ? (isRTL ? "زيارة عائلية أو زيارة أصدقاء" : "Visiting Family or Friends")
+              : form.schengenPurpose === "business" ? (isRTL ? "رحلة عمل أو مؤتمر / معرض تجاري" : "Business, Conference or Trade Fair")
+              : form.schengenPurpose === "treatment_event" ? (isRTL ? "علاج أو حضور فعالية / تدريب قصير" : "Medical Treatment, Event or Short Training")
+              : form.schengenPurpose === "other" ? (isRTL ? "غرض آخر" : "Other")
+              : form.schengenPurpose,
+            companions: form.schengenCompanions,
+            companionsLabel: form.schengenCompanions === "alone" ? (isRTL ? "سأسافر بمفردي" : "Traveling Alone")
+              : form.schengenCompanions === "with_spouse" ? (isRTL ? "مع الزوج / الزوجة" : "With Spouse")
+              : form.schengenCompanions === "with_family" ? (isRTL ? "مع العائلة (الزوج والأبناء)" : "With Family (Spouse & Children)")
+              : form.schengenCompanions === "with_friends" ? (isRTL ? "مع أصدقاء أو وفد عمل" : "With Friends or Colleagues")
+              : form.schengenCompanions,
+            employment: form.schengenEmployment,
+            employmentLabel: form.schengenEmployment === "employee" ? (isRTL ? "موظف بشركة (HR Letter متوفر)" : "Employed (HR Letter available)")
+              : form.schengenEmployment === "business_owner" ? (isRTL ? "صاحب عمل أو شريك (سجل تجاري وبطاقة ضريبية)" : "Business Owner / Partner")
+              : form.schengenEmployment === "freelancer" ? (isRTL ? "عمل حر / فريلانسر (Freelancer)" : "Self-employed / Freelancer")
+              : form.schengenEmployment === "student" ? (isRTL ? "طالب (مدرسة أو جامعة)" : "Student (School or University)")
+              : form.schengenEmployment === "unemployed_sponsored" ? (isRTL ? "بدون عمل حالياً / ربة منزل (بوجود ضامن/كفيل)" : "Unemployed / Homemaker (with sponsor)")
+              : form.schengenEmployment,
+            notes: form.message?.trim() || ""
+          } : null,
           created_at: new Date().toISOString(),
           created_date: new Date().toISOString(),
           marketingConsent: form.marketingConsent !== false,
@@ -667,6 +747,9 @@ function Contact() {
           studyFieldCustom: "",
           fpLocation: "",
           fpFinancial: "",
+          schengenPurpose: "",
+          schengenCompanions: "",
+          schengenEmployment: "",
           name: "",
           phone: "",
           email: "",
@@ -2038,6 +2121,245 @@ function Contact() {
                               : isRTL
                               ? "أي تفاصيل إضافية تود مشاركتها حول مؤهلك، المدينة المفضلة، أو خطتك..."
                               : "Any other details you wish to add regarding your studies, preferred city, or plan..."
+                          }
+                          dir={isRTL ? "rtl" : "ltr"}
+                          style={{ colorScheme: "light", backgroundColor: "#ffffff", color: "#032C48" }}
+                          className="w-full p-3 text-xs sm:text-sm rounded-xl !bg-white !text-[#032C48] border !border-slate-200 hover:!border-slate-400 transition-colors shadow-2xs outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 resize-none"
+                        />
+                      </div>
+                    </motion.div>
+                  ) : form.service === "schengen-visa" ? (
+                    <motion.div
+                      key="schengen-visa-fields"
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.2 }}
+                      className="p-6 sm:p-8 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 space-y-6 sm:space-y-7"
+                    >
+                      <div className="pb-3 border-b border-[#032C48]/10">
+                        <h3 className="text-xs sm:text-sm font-bold text-[#032C48]">
+                          {isRTL
+                            ? "أسئلة تقييم ملف تأشيرة شنغن (مصر 🇪🇬)"
+                            : "Schengen Visa Assessment Questions"}
+                        </h3>
+                      </div>
+
+                      {/* Question 1: الغرض من السفر */}
+                      <div>
+                        <label className="block text-xs sm:text-sm font-bold text-[#032C48] mb-2.5">
+                          {isRTL
+                            ? "ما هو الغرض الرئيسي من السفر؟"
+                            : "What is your main purpose of travel?"}{" "}
+                          <span className="text-[#F15F22]">*</span>
+                        </label>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                          {[
+                            {
+                              value: "tourism",
+                              label: isRTL ? "سياحة وقضاء عطلة" : "Tourism & Vacation",
+                            },
+                            {
+                              value: "family_visit",
+                              label: isRTL ? "زيارة عائلية أو زيارة أصدقاء" : "Visiting Family or Friends",
+                            },
+                            {
+                              value: "business",
+                              label: isRTL ? "رحلة عمل أو حضور مؤتمر / معرض تجاري" : "Business, Conference or Trade Fair",
+                            },
+                            {
+                              value: "treatment_event",
+                              label: isRTL ? "علاج أو حضور فعالية / تدريب قصير" : "Medical Treatment, Event or Short Training",
+                            },
+                            {
+                              value: "other",
+                              label: isRTL ? "غرض آخر" : "Other Purpose",
+                            },
+                          ].map((opt) => {
+                            const isSelected = form.schengenPurpose === opt.value;
+                            return (
+                              <button
+                                key={opt.value}
+                                type="button"
+                                onClick={() => handleFieldChange("schengenPurpose", opt.value)}
+                                className="inline-flex items-center gap-2.5 cursor-pointer py-1 select-none group text-left rtl:text-right"
+                              >
+                                <span
+                                  className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-all ${
+                                    isSelected
+                                      ? "!bg-[#032C48] !border-[#032C48] text-white shadow-xs"
+                                      : "!bg-white !border-[#032C48]/30 group-hover:!border-[#032C48]"
+                                  }`}
+                                >
+                                  {isSelected && <Check className="w-3.5 h-3.5 stroke-[3] text-white" />}
+                                </span>
+                                <span
+                                  className={`text-xs sm:text-sm leading-snug transition-colors ${
+                                    isSelected ? "font-bold text-[#032C48]" : "font-normal text-[#032C48]/85 group-hover:text-[#032C48]"
+                                  }`}
+                                >
+                                  {opt.label}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                        {errors.schengenPurpose && (
+                          <p className="text-xs text-red-600 mt-1.5 font-medium">{errors.schengenPurpose}</p>
+                        )}
+                      </div>
+
+                      {/* Question 2: المرافقون في السفر */}
+                      <div>
+                        <label className="block text-xs sm:text-sm font-bold text-[#032C48] mb-2.5">
+                          {isRTL
+                            ? "هل تسافر بمفردك أم بصحبة مرافقين؟"
+                            : "Are you traveling alone or with companions?"}{" "}
+                          <span className="text-[#F15F22]">*</span>
+                        </label>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                          {[
+                            {
+                              value: "alone",
+                              label: isRTL ? "سأسافر بمفردي" : "Traveling Alone",
+                            },
+                            {
+                              value: "with_spouse",
+                              label: isRTL ? "مع الزوج / الزوجة" : "With Spouse",
+                            },
+                            {
+                              value: "with_family",
+                              label: isRTL ? "مع العائلة (الزوج والأبناء)" : "With Family (Spouse & Children)",
+                            },
+                            {
+                              value: "with_friends",
+                              label: isRTL ? "مع أصدقاء أو وفد عمل" : "With Friends or Colleagues",
+                            },
+                          ].map((opt) => {
+                            const isSelected = form.schengenCompanions === opt.value;
+                            return (
+                              <button
+                                key={opt.value}
+                                type="button"
+                                onClick={() => handleFieldChange("schengenCompanions", opt.value)}
+                                className="inline-flex items-center gap-2.5 cursor-pointer py-1 select-none group text-left rtl:text-right"
+                              >
+                                <span
+                                  className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-all ${
+                                    isSelected
+                                      ? "!bg-[#032C48] !border-[#032C48] text-white shadow-xs"
+                                      : "!bg-white !border-[#032C48]/30 group-hover:!border-[#032C48]"
+                                  }`}
+                                >
+                                  {isSelected && <Check className="w-3.5 h-3.5 stroke-[3] text-white" />}
+                                </span>
+                                <span
+                                  className={`text-xs sm:text-sm leading-snug transition-colors ${
+                                    isSelected ? "font-bold text-[#032C48]" : "font-normal text-[#032C48]/85 group-hover:text-[#032C48]"
+                                  }`}
+                                >
+                                  {opt.label}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                        {errors.schengenCompanions && (
+                          <p className="text-xs text-red-600 mt-1.5 font-medium">{errors.schengenCompanions}</p>
+                        )}
+                      </div>
+
+                      {/* Question 3: الوضع المهني والوظيفي */}
+                      <div>
+                        <label className="block text-xs sm:text-sm font-bold text-[#032C48] mb-2.5">
+                          {isRTL
+                            ? "ما هو وضعك الوظيفي أو المهني الحالي؟"
+                            : "What is your current employment or professional status?"}{" "}
+                          <span className="text-[#F15F22]">*</span>
+                        </label>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                          {[
+                            {
+                              value: "employee",
+                              label: isRTL
+                                ? "موظف بشركة (خاصة أو حكومية) وتتوفر ورقة عمل (HR Letter)"
+                                : "Employed with HR Letter available",
+                            },
+                            {
+                              value: "business_owner",
+                              label: isRTL
+                                ? "صاحب عمل أو شريك بشركة (يتوفر سجل تجاري وبطاقة ضريبية)"
+                                : "Business Owner / Partner (Commercial register & tax card)",
+                            },
+                            {
+                              value: "freelancer",
+                              label: isRTL
+                                ? "عمل حر / فريلانسر (Freelancer)"
+                                : "Self-employed / Freelancer",
+                            },
+                            {
+                              value: "student",
+                              label: isRTL
+                                ? "طالب (مدرسة أو جامعة)"
+                                : "Student (School or University)",
+                            },
+                            {
+                              value: "unemployed_sponsored",
+                              label: isRTL
+                                ? "بدون عمل حالياً / ربة منزل (بوجود ضامن أو كفيل)"
+                                : "Unemployed / Homemaker (with sponsor)",
+                            },
+                          ].map((opt) => {
+                            const isSelected = form.schengenEmployment === opt.value;
+                            return (
+                              <button
+                                key={opt.value}
+                                type="button"
+                                onClick={() => handleFieldChange("schengenEmployment", opt.value)}
+                                className="inline-flex items-center gap-2.5 cursor-pointer py-1 select-none group text-left rtl:text-right"
+                              >
+                                <span
+                                  className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-all ${
+                                    isSelected
+                                      ? "!bg-[#032C48] !border-[#032C48] text-white shadow-xs"
+                                      : "!bg-white !border-[#032C48]/30 group-hover:!border-[#032C48]"
+                                  }`}
+                                >
+                                  {isSelected && <Check className="w-3.5 h-3.5 stroke-[3] text-white" />}
+                                </span>
+                                <span
+                                  className={`text-xs sm:text-sm leading-snug transition-colors ${
+                                    isSelected ? "font-bold text-[#032C48]" : "font-normal text-[#032C48]/85 group-hover:text-[#032C48]"
+                                  }`}
+                                >
+                                  {opt.label}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                        {errors.schengenEmployment && (
+                          <p className="text-xs text-red-600 mt-1.5 font-medium">{errors.schengenEmployment}</p>
+                        )}
+                      </div>
+
+                      {/* Optional Notes for Schengen */}
+                      <div>
+                        <label
+                          htmlFor="message"
+                          className="block text-xs font-bold text-[#032C48] mb-1.5"
+                        >
+                          {isRTL ? "ملاحظات أو تفاصيل إضافية (اختياري)" : "Additional Notes or Details (Optional)"}
+                        </label>
+                        <textarea
+                          id="message"
+                          name="message"
+                          rows={2}
+                          value={form.message}
+                          onChange={(e) => handleFieldChange("message", e.target.value)}
+                          placeholder={
+                            isRTL
+                              ? "الدولة المستهدفة، تاريخ السفر التقريبي، أو أي تفاصيل ترغب بإضافتها..."
+                              : "Target country, approximate travel dates, or any other details..."
                           }
                           dir={isRTL ? "rtl" : "ltr"}
                           style={{ colorScheme: "light", backgroundColor: "#ffffff", color: "#032C48" }}

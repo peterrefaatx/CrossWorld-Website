@@ -33,6 +33,7 @@ import {
   AlertCircle,
   Palette,
   Globe,
+  Plane,
   Compass,
   Tag,
 } from "lucide-react";
@@ -626,6 +627,47 @@ function getSubmittedDetails(s) {
       value: String(fpFinancial),
       isPositive,
       icon: Euro,
+    });
+  }
+
+  // Schengen Visa Details
+  const sc = s.schengenVisaDetails || {};
+  const scPurpose =
+    s.schengenPurpose !== undefined && s.schengenPurpose !== null
+      ? s.schengenPurpose
+      : sc.purposeLabel || sc.purpose;
+  if (hasField(scPurpose)) {
+    details.push({
+      key: "schengenPurpose",
+      label: "Travel Purpose",
+      value: String(scPurpose),
+      icon: Plane,
+    });
+  }
+
+  const scCompanions =
+    s.schengenCompanions !== undefined && s.schengenCompanions !== null
+      ? s.schengenCompanions
+      : sc.companionsLabel || sc.companions;
+  if (hasField(scCompanions)) {
+    details.push({
+      key: "schengenCompanions",
+      label: "Travel Companions",
+      value: String(scCompanions),
+      icon: Users,
+    });
+  }
+
+  const scEmployment =
+    s.schengenEmployment !== undefined && s.schengenEmployment !== null
+      ? s.schengenEmployment
+      : sc.employmentLabel || sc.employment;
+  if (hasField(scEmployment)) {
+    details.push({
+      key: "schengenEmployment",
+      label: "Employment Status",
+      value: String(scEmployment),
+      icon: Briefcase,
     });
   }
 
