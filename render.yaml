@@ -640,6 +640,36 @@ services:
       - type: redirect
         source: /en/article/spain-digital-nomad-family-residency-approved-law-14-2013
         destination: /en/article/spain-digital-nomad-family-residency-approved-law-14-2013/
+      - type: redirect
+        source: /ar/article/master-degree-spain-guide-2026
+        destination: /ar/article/master-degree-spain-guide-2026/
+      - type: redirect
+        source: /en/article/master-degree-spain-guide-2026
+        destination: /en/article/master-degree-spain-guide-2026/
+      - type: redirect
+        source: /ar/article/undergraduate-admission-pce-unedasiss-spain-2026
+        destination: /ar/article/undergraduate-admission-pce-unedasiss-spain-2026/
+      - type: redirect
+        source: /en/article/undergraduate-admission-pce-unedasiss-spain-2026
+        destination: /en/article/undergraduate-admission-pce-unedasiss-spain-2026/
+      - type: redirect
+        source: /ar/article/english-taught-degrees-spain-universities-2026
+        destination: /ar/article/english-taught-degrees-spain-universities-2026/
+      - type: redirect
+        source: /en/article/english-taught-degrees-spain-universities-2026
+        destination: /en/article/english-taught-degrees-spain-universities-2026/
+      - type: redirect
+        source: /ar/article/university-study-costs-living-expenses-spain-2026
+        destination: /ar/article/university-study-costs-living-expenses-spain-2026/
+      - type: redirect
+        source: /en/article/university-study-costs-living-expenses-spain-2026
+        destination: /en/article/university-study-costs-living-expenses-spain-2026/
+      - type: redirect
+        source: /ar/article/post-study-job-search-residence-permit-spain-2026
+        destination: /ar/article/post-study-job-search-residence-permit-spain-2026/
+      - type: redirect
+        source: /en/article/post-study-job-search-residence-permit-spain-2026
+        destination: /en/article/post-study-job-search-residence-permit-spain-2026/
       - type: rewrite
         source: /team
         destination: /team.html

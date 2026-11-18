@@ -252,6 +252,37 @@ export const articleSeoMeta = {
     descAr: "إنجاز رسمي من CrossWorld: صدور قرارات موافقة إقامة أفراد عائلة الرحالة الرقمي (الزوجة والأبناء) في إسبانيا لمدة 3 سنوات حتى 2029 مع حق العمل الكامل بموجب القانون 14/2013.",
     descEn: "Official CrossWorld success: Residency approvals granted for family members of an Egyptian digital nomad in Spain until 2029 with full work authorization under Law 14/2013.",
   },
+  46: {
+    titleAr: "دراسة الماجستير في إسبانيا 2026: الرسمي والخاص وشروط القبول | CrossWorld",
+    titleEn: "Master's Degree in Spain 2026: Official vs Private Guide | CrossWorld",
+    descAr: "دليل دراسة الماجستير في إسبانيا 2026: الفرق بين الماجستير الرسمي والخاص، الرسوم الدراسية، متطلبات اللغة، وشروط القبول للطلاب الدوليين.",
+    descEn: "Comprehensive guide to master's degrees in Spain 2026: Official vs. private degrees, tuition fees, language requirements, and international admissions.",
+  },
+  47: {
+    titleAr: "القبول الجامعي للبكالوريوس واختبارات PCE في إسبانيا 2026 | CrossWorld",
+    titleEn: "Undergraduate Admission in Spain: PCE Tests & UNEDasiss 2026 | CrossWorld",
+    descAr: "دليل القبول الجامعي للبكالوريوس في إسبانيا للثانوية العامة 2026: مركز UNEDasiss، اختيار اختبارات PCE، وحساب درجة القبول من 14 نقطة.",
+    descEn: "Guide to undergraduate admission in Spain: High school recognition with UNEDasiss, PCE entrance exams, and calculating admission scores out of 14.",
+  },
+  48: {
+    titleAr: "الدراسة باللغة الإنجليزية في إسبانيا 2026: الجامعات والتخصصات | CrossWorld",
+    titleEn: "English-Taught Degrees in Spain 2026: Top Universities | CrossWorld",
+    descAr: "دليل دراسة البكالوريوس والماجستير باللغة الإنجليزية في إسبانيا 2026: أفضل الجامعات الحكومية والخاصة، شروط IELTS و TOEFL، وحقوق عمل الطلاب.",
+    descEn: "Complete guide to English-taught bachelor's and master's in Spain 2026: Leading universities, IELTS/TOEFL requirements, and student work rights.",
+  },
+  49: {
+    titleAr: "تكاليف الدراسة والمعيشة في إسبانيا 2026 وميزانية الطالب | CrossWorld",
+    titleEn: "University Tuition & Living Costs in Spain 2026 | CrossWorld",
+    descAr: "دليل تكاليف الدراسة والمعيشة في إسبانيا 2026: رسوم الجامعات، أسعار السكن الطلابي، وحساب كشف الحساب البنكي لمؤشر IPREM لتأشيرة الطالب.",
+    descEn: "Detailed student budget for Spain 2026: University tuition, accommodation prices, and calculating IPREM bank solvency for student visa approval.",
+  },
+  50: {
+    titleAr: "تأشيرة البحث عن عمل بعد التخرج في إسبانيا 2026 | CrossWorld",
+    titleEn: "Post-Study Job Search Residence Permit in Spain 2026 | CrossWorld",
+    descAr: "دليل تصريح إقامة البحث عن عمل لخريجي الجامعات الإسبانية 2026: الشروط، مهلة التقديم، والتحويل المباشر لإقامة وعمل بموجب القانون 14/2013.",
+    descEn: "Complete legal guide to Spain's Post-Study Job Search Residence Permit 2026: Eligibility, strict deadlines, and switching directly to a work permit.",
+  },
+
 };
 
 export default articleSeoMeta;
