@@ -3563,14 +3563,14 @@ Spain's Entrepreneurs Act provides an expansive definition of eligible dependent
 
 ---
 
-## 4. Financial & Documentary Criteria for Family Members (IPREM 2026)
+## 4. Financial & Documentary Criteria for Family Members (SMI 2026)
 
 To secure guaranteed approval before UGE-CE, the principal applicant must satisfy established economic and documentary standards:
 
-### A) Economic Solvency Benchmarks (IPREM)
-* **Principal Nomad Applicant:** 200% of Spain's IPREM index (approx. €2,646/month).
-* **First Family Dependent (Spouse):** An additional **75%** of IPREM (approx. €992/month).
-* **Each Subsequent Dependent (Children):** An additional **25%** of IPREM (approx. €331/month per child).
+### A) Economic Solvency Benchmarks (Minimum Wage SMI)
+* **Principal Nomad Applicant:** 200% of Spain's statutory SMI (minimum **€2,849/month** or €34,188/year).
+* **First Family Dependent (Spouse):** An additional **75%** of SMI (approx. **€1,068/month**).
+* **Each Subsequent Dependent (Children):** An additional **25%** of SMI (approx. **€356/month** per child).
 * *These thresholds are proven through sustained remote employment/freelance income and verifiable bank liquidity.*
 
 ### B) Mandatory Documentation per Family Member
@@ -3622,8 +3622,8 @@ A: Family authorizations mirror the validity of the principal nomad's permit. In
 ### Q: Can the family apply at the same time as the digital nomad?
 A: Yes. Spanish law allows simultaneous electronic filing (*Presentación conjunta*) inside Spain directly with UGE-CE, granting 3-year initial residence permits for the entire family unit at once.
 
-### Q: What are the financial solvency (IPREM) thresholds for family members?
-A: The principal applicant must demonstrate 200% of IPREM, plus 75% for the first dependent (spouse) and 25% for each dependent child, supported by contracts and bank statements.
+### Q: What are the financial solvency (SMI) thresholds for family members?
+A: The principal applicant must demonstrate 200% of Spain's statutory SMI (€2,849/month in 2026), plus 75% of SMI for the first dependent (spouse, approx. €1,068/month) and 25% of SMI for each dependent child (approx. €356/month), supported by contracts and regular bank statements.
 
 ### Q: What is the required next step after receiving the CONCEDER resolution?
 A: Beneficiaries must book a fingerprint appointment (*Toma de huellas*) at the National Police within 30 days of notification to obtain their physical Foreigner Identity Card (TIE).
@@ -3649,8 +3649,8 @@ A: Beneficiaries must book a fingerprint appointment (*Toma de huellas*) at the 
         answer: "Yes. Spanish law allows simultaneous joint filing (Presentación conjunta) inside Spain for all family members, as well as subsequent filing after the principal permit is approved."
       },
       {
-        question: "What are the financial solvency (IPREM) thresholds for family members?",
-        answer: "The principal applicant must show 200% of IPREM, plus 75% for the first dependent (spouse) and 25% for each dependent child."
+        question: "What are the financial solvency (SMI) thresholds for family members?",
+        answer: "The principal applicant must demonstrate 200% of statutory SMI (€2,849/month in 2026), plus 75% of SMI for the first dependent (spouse, approx. €1,068/month) and 25% of SMI for each dependent child (approx. €356/month)."
       },
       {
         question: "What is the required next step after receiving the CONCEDER resolution?",
