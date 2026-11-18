@@ -199,6 +199,22 @@ function NomadasDigitales() {
           : "spain-digital-nomad-visa-approved-positive-administrative-silence",
       },
       {
+        id: "nomad-family-approval",
+        tag: isRTL ? "إقامة عائلة الرحالة · UGE مدريد" : "Nomad Family · UGE Madrid",
+        title: isRTL
+          ? "موافقة إقامة أفراد عائلة الرحالة الرقمي حتى ٢٠٢٩ (Ley 14/2013)"
+          : "Family Residence Approval: Digital Nomad (Until 2029)",
+        image: "/images/articles/approval-nomada-digital-familiares-espana.jpg",
+        alt: isRTL
+          ? "قرار موافقة إقامة أفراد عائلة الرحالة الرقمي في إسبانيا حتى 2029"
+          : "Official Spain Digital Nomad Family Member Residence Approval Until 2029",
+        authority: "UGE-CE (Madrid)",
+        validity: isRTL ? "٣ سنوات حتى ٢٠٢٩" : "3+ Years (March 2029)",
+        articleSlug: isRTL
+          ? "aprobacion-residencia-familiares-teletrabajador-nomada-digital-espana"
+          : "spain-digital-nomad-family-residency-approved-law-14-2013",
+      },
+      {
         id: "nomad-egypt",
         tag: isRTL ? "إقامة العمل عن بعد · UGE-CE" : "Digital Nomad · UGE Madrid",
         title: isRTL
