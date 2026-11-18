@@ -60,7 +60,7 @@ function ServicesSection() {
       id: "study",
       title: t("services.studySpain.title", {
         lng: currentLang,
-        defaultValue: isRTL ? "الدراسة وتأشيرة الطالب" : "Study in Spain",
+        defaultValue: isRTL ? "الدراسة الجامعية" : "University Study",
       }),
       description: t(
         "services.studySpain.description",

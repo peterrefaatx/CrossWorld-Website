@@ -86,7 +86,7 @@ function Footer() {
       path: `/${currentLang}/schengen-visa-egypt/`,
     },
     {
-      title: t("services.studySpain.title", isRTL ? "الدراسة وتأشيرة الطالب" : "Study in Spain"),
+      title: t("services.studySpain.title", isRTL ? "الدراسة الجامعية" : "University Study"),
       path: `/${currentLang}/estudiar-en-espana/`,
     },
     {

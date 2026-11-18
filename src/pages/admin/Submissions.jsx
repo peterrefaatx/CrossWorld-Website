@@ -55,10 +55,11 @@ export const SERVICE_CATEGORIES = [
   { key: "all", label: "All Services (جميع الخدمات)", shortLabel: "All Services" },
   { key: "digital-nomad", label: "Digital Nomad Visa (إقامة الرحل الرقميين)", shortLabel: "Digital Nomad" },
   { key: "non-lucrativa", label: "Non-Lucrative Residency (الإقامة غير الربحية)", shortLabel: "Non-Lucrative" },
-  { key: "study", label: "Student Visa (إقامة وتأشيرة الدراسة)", shortLabel: "Student Visa" },
+  { key: "study", label: "University Study (الدراسة الجامعية)", shortLabel: "University Study" },
   { key: "formacion-profesional", label: "Vocational Training FP (التكوين المهني)", shortLabel: "FP Training" },
-  { key: "arraigo", label: "Arraigo & Regularization (تسوية الأوضاع / أرايجو)", shortLabel: "Arraigo / تسوية" },
   { key: "schengen-visa", label: "Schengen Visa (تأشيرة شنغن)", shortLabel: "Schengen" },
+  { key: "translation", label: "Sworn Translation (الترجمة المحلفة المعتمدة)", shortLabel: "Translation" },
+  { key: "arraigo", label: "Arraigo & Regularization (تسوية الأوضاع / أرايجو)", shortLabel: "Arraigo / تسوية" },
   { key: "general", label: "General Legal Consultation (استشارة قانونية عامة)", shortLabel: "General" },
 ];
 
@@ -181,6 +182,24 @@ Best regards,
 CrossWorld Team
 info@crossworldspain.com | www.crossworldspain.com`,
   },
+  "translation": {
+    subject: "Certified Sworn Translation Services in Spain (Traducción Jurada) | CrossWorld",
+    message: `Dear Client,
+
+Thank you for contacting CrossWorld regarding official sworn translations in Spain (Traducción Jurada).
+
+Our certified sworn translators (MAEC-accredited) provide:
+• Legal sworn translations of official certificates (birth, marriage, diplomas, police records, bank statements)
+• Validated electronic delivery with certified digital signatures accepted 100% online across all Spanish authorities
+• Hague Apostille and legalization guidance
+
+Please reply to this email with your document(s) attached so we can review them and provide a formal price quote and completion timeline within 24 hours.
+
+Best regards,
+CrossWorld Legal & Sworn Translation Team
+Madrid, Spain | info@crossworldspain.com
+WhatsApp: +34 614 74 13 47`,
+  },
   "general": {
     subject: "Legal Consultation & Residency Updates in Spain | CrossWorld",
     message: `Dear Client,
@@ -220,6 +239,9 @@ export function matchesService(sub, serviceKey) {
   }
   if (serviceKey === "schengen-visa") {
     return rawKey === "schengen-visa" || rawService.includes("شنغن") || rawService.includes("schengen");
+  }
+  if (serviceKey === "translation") {
+    return rawKey === "translation" || rawService.includes("ترجم") || rawService.includes("translat") || rawService.includes("jurada");
   }
   if (serviceKey === "general") {
     return rawKey === "general" || rawService.includes("عام") || rawService.includes("general");

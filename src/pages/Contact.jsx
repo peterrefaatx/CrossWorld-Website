@@ -31,12 +31,17 @@ function Contact() {
 
   const [searchParams] = useSearchParams();
   const rawService = searchParams.get("service") || "";
-  const initialService =
-    rawService === "non-lucrative"
-      ? "non-lucrativa"
-      : rawService === "fp"
-      ? "formacion-profesional"
-      : rawService;
+  const normalizeServiceKey = (s) => {
+    if (!s) return "";
+    if (s === "non-lucrative") return "non-lucrativa";
+    if (s === "fp" || s === "vocational" || s === "vocational-training") return "formacion-profesional";
+    if (s === "estudios" || s === "student" || s === "study-spain" || s === "university-study" || s === "university") return "study";
+    if (s === "schengen" || s === "visa-schengen") return "schengen-visa";
+    if (s === "translation" || s === "traduccion" || s === "sworn-translation" || s === "traduccion-jurada") return "translation";
+    if (s === "regularizacion") return "general";
+    return s;
+  };
+  const initialService = normalizeServiceKey(rawService);
 
   const [form, setForm] = useState({
     service: initialService,
@@ -74,17 +79,7 @@ function Contact() {
   useEffect(() => {
     const s = searchParams.get("service");
     if (s) {
-      const normalized =
-        s === "non-lucrative"
-          ? "non-lucrativa"
-          : s === "fp"
-          ? "formacion-profesional"
-          : s === "estudios" || s === "student" || s === "study-spain"
-          ? "study"
-          : s === "schengen" || s === "visa-schengen"
-          ? "schengen-visa"
-          : s;
-      setForm((prev) => ({ ...prev, service: normalized }));
+      setForm((prev) => ({ ...prev, service: normalizeServiceKey(s) }));
     }
   }, [searchParams]);
 
@@ -134,6 +129,38 @@ function Contact() {
         ),
       },
       {
+        value: "study",
+        label: t("services.studySpain.title", "الدراسة الجامعية"),
+        desc: t(
+          "services.studySpain.description",
+          "للدراسة في الجامعات والمعاهد الإسبانية مع تصريح عمل حتى ٣٠ ساعة."
+        ),
+      },
+      {
+        value: "formacion-profesional",
+        label: t("services.formacionProfesional.title", "التكوين المهني (FP)"),
+        desc: t(
+          "services.formacionProfesional.description",
+          "دراسة التكوين المهني، معادلة الشهادة، القبول وتأشيرة الطالب."
+        ),
+      },
+      {
+        value: "schengen-visa",
+        label: t("services.schengenVisa.title", "تجهيز ملف شنغن (مصر 🇪🇬)"),
+        desc: t(
+          "services.schengenVisa.description",
+          "تجهيز ملف تأشيرة شنغن احترافي ومتكامل من مصر لجميع دول الشنغن."
+        ),
+      },
+      {
+        value: "translation",
+        label: t("services.translation.title", "الترجمة المحلفة المعتمدة (Traducción Jurada)"),
+        desc: t(
+          "services.translation.description",
+          "ترجمة رسمية معتمدة من مترجمين محلفين ومعترف بها أمام كافة الهيئات والوزارات الإسبانية والسفارات."
+        ),
+      },
+      {
         value: "arraigo-sociolaboral",
         label: t("services.arraigoSociolaboral.title", "Arraigo Sociolaboral"),
         desc: t(
@@ -150,43 +177,11 @@ function Contact() {
         ),
       },
       {
-        value: "study",
-        label: t("services.studySpain.title", "الدراسة وتأشيرة الطالب"),
-        desc: t(
-          "services.studySpain.description",
-          "للدراسة في الجامعات والمعاهد الإسبانية مع تصريح عمل حتى ٣٠ ساعة."
-        ),
-      },
-      {
-        value: "formacion-profesional",
-        label: t("services.formacionProfesional.title", "التكوين المهني (FP)"),
-        desc: t(
-          "services.formacionProfesional.description",
-          "دراسة التكوين المهني، معادلة الشهادة، القبول وتأشيرة الطالب."
-        ),
-      },
-      {
         value: "arraigo-segunda",
         label: t("services.arraigoSegunda.title", "Arraigo Segunda Oportunidad"),
         desc: t(
           "services.arraigoSegunda.description",
           "استعادة تصريح الإقامة والعمل لمن فقدوا وضعهم النظامي."
-        ),
-      },
-      {
-        value: "schengen-visa",
-        label: t("services.schengenVisa.title", "تجهيز ملف شنغن (مصر 🇪🇬)"),
-        desc: t(
-          "services.schengenVisa.description",
-          "تجهيز ملف تأشيرة شنغن احترافي ومتكامل من مصر لجميع دول الشنغن."
-        ),
-      },
-      {
-        value: "regularizacion",
-        label: t("services.regularizacion.title", "التسوية الاستثنائية"),
-        desc: t(
-          "services.regularizacion.description",
-          "برنامج معالجة وتسوية الأوضاع القانونية للمقيمين."
         ),
       },
       {

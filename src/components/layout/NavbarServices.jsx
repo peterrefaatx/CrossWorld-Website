@@ -39,7 +39,7 @@ const getNavLinks = (t, lang) => [
     label: t("nav.services", "خدمات"),
     megaMenu: [
       {
-        label: t("services.studySpain.title", "الدراسة وتأشيرة الطالب"),
+        label: t("services.studySpain.title", "الدراسة الجامعية"),
         path: `/${lang}/estudiar-en-espana/`,
       },
       {

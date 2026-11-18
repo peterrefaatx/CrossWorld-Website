@@ -54,8 +54,12 @@
       "description": "Limited opportunity to regularize status with simplified conditions and fast processing (if applicable)."
     },
     "studySpain": {
-      "title": "Study in Spain",
+      "title": "University Study",
       "description": "Accredited admission to top Spanish universities, diploma homologation, and a student visa granting up to 30 hours weekly work and post-grad work transition."
+    },
+    "translation": {
+      "title": "Official Sworn Translation (Traducción Jurada)",
+      "description": "Certified sworn translations officially recognized by Spanish ministries, universities, government bodies, courts, and embassies."
     },
     "formacionProfesional": {
       "title": "Vocational Training (FP)",
