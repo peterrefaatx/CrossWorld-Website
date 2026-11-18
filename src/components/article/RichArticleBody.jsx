@@ -58,12 +58,12 @@ export default function RichArticleBody({
     );
   }, [category, content]);
 
-  // Helper to parse markdown links, bare URLs, bold text, and isolate parenthesized Latin phrases
+  // Helper to parse markdown links, bare URLs, bold text, and isolate parenthesized Latin phrases & Latin initials
   const renderFormattedText = (text) => {
     if (!text) return null;
 
-    // Pattern matches: [linkText](url), https://..., **boldText**, and parenthesized Latin phrases like (IPREM) or (RD 557/2011)
-    const tokenRegex = /(\[[^\]]+\]\([^\)]+\)|https?:\/\/[^\s]+|\*\*[^*]+\*\*|\([A-Za-z0-9\s\-_+%/€.,&]+\))/g;
+    // Pattern matches: [linkText](url), https://..., **boldText**, parenthesized Latin phrases like (IPREM) or (RD 557/2011), and standalone Latin initials like W. or M.
+    const tokenRegex = /(\[[^\]]+\]\([^\)]+\)|https?:\/\/[^\s]+|\*\*[^*]+\*\*|\([A-Za-z0-9\s\-_+%/€.,&\u200E]+\)|\b[A-Z]\.(?:\u200E)?)/g;
     const parts = text.split(tokenRegex);
 
     return parts.map((part, index) => {
@@ -79,8 +79,17 @@ export default function RichArticleBody({
         );
       }
 
-      // Parenthesized Latin / mixed phrases in RTL context e.g. (NLV), (RD 557/2011)
-      if (isRTL && /^\([A-Za-z0-9\s\-_+%/€.,&]+\)$/.test(part)) {
+      // Parenthesized Latin / mixed phrases in RTL context e.g. (NLV), (RD 557/2011), (D.)
+      if (isRTL && /^\([A-Za-z0-9\s\-_+%/€.,&\u200E]+\)$/.test(part)) {
+        return (
+          <bdi key={index} dir="ltr" className="inline-block mx-0.5">
+            {part}
+          </bdi>
+        );
+      }
+
+      // Standalone Latin initials with period e.g. W. or M. or D. in RTL context
+      if (isRTL && /^[A-Z]\.(?:\u200E)?$/.test(part)) {
         return (
           <bdi key={index} dir="ltr" className="inline-block mx-0.5">
             {part}
@@ -429,11 +438,11 @@ export default function RichArticleBody({
                   <span className="w-1.5 h-5 bg-[#F15F22] rounded-full shrink-0" />
                   {isH2 ? (
                     <h2 className="text-lg sm:text-xl lg:text-[22px] font-bold text-[#032C48] leading-normal sm:leading-relaxed tracking-tight">
-                      {el.text}
+                      {renderFormattedText(el.text)}
                     </h2>
                   ) : (
                     <h3 className="text-base sm:text-lg font-bold text-[#032C48] leading-normal sm:leading-relaxed">
-                      {el.text}
+                      {renderFormattedText(el.text)}
                     </h3>
                   )}
                 </div>
