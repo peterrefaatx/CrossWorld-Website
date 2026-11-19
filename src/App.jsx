@@ -179,10 +179,22 @@ const AnalyticsRouteTracker = () => {
   const location = useLocation();
 
   useEffect(() => {
+    const p = (location.pathname || '').toLowerCase();
+    if (p.startsWith('/team') || p.startsWith('/islamworld')) {
+      window['ga-disable-G-4J9QP61N4W'] = true;
+      return;
+    }
+    window['ga-disable-G-4J9QP61N4W'] = false;
     initTrafficTracker();
   }, []);
 
   useEffect(() => {
+    const p = (location.pathname || '').toLowerCase();
+    if (p.startsWith('/team') || p.startsWith('/islamworld')) {
+      window['ga-disable-G-4J9QP61N4W'] = true;
+      return;
+    }
+    window['ga-disable-G-4J9QP61N4W'] = false;
     trackPageView(location.pathname + location.search, document.title);
   }, [location]);
 

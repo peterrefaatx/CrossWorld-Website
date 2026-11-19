@@ -2,12 +2,36 @@
 // Configured with Google Analytics ID: G-4J9QP61N4W
 
 /**
+ * Checks if a given path or current window path is an excluded internal route
+ * (/team and /islamworld should never be tracked in GA4)
+ */
+export const isExcludedRoute = (path) => {
+  try {
+    const p = (path || (typeof window !== 'undefined' ? window.location.pathname : '')).toLowerCase();
+    return p.startsWith('/team') || p.startsWith('/islamworld');
+  } catch {
+    return false;
+  }
+};
+
+/**
  * Track page view
  * @param {string} path - Page path
  * @param {string} title - Page title
  */
 export const trackPageView = (path, title) => {
-  if (typeof window !== 'undefined' && window.gtag) {
+  if (typeof window === 'undefined') return;
+
+  if (isExcludedRoute(path)) {
+    // Explicitly disable GA4 tracking for internal routes
+    window['ga-disable-G-4J9QP61N4W'] = true;
+    return;
+  }
+
+  // Re-enable GA4 when returning to public pages
+  window['ga-disable-G-4J9QP61N4W'] = false;
+
+  if (window.gtag) {
     window.gtag('event', 'page_view', {
       page_path: path,
       page_title: title,
@@ -21,7 +45,13 @@ export const trackPageView = (path, title) => {
  * @param {object} params - Event parameters
  */
 export const trackEvent = (eventName, params = {}) => {
-  if (typeof window !== 'undefined' && window.gtag) {
+  if (typeof window === 'undefined') return;
+
+  if (isExcludedRoute(params?.page_path) || window['ga-disable-G-4J9QP61N4W']) {
+    return;
+  }
+
+  if (window.gtag) {
     window.gtag('event', eventName, params);
   }
 };

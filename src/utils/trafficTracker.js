@@ -79,6 +79,11 @@ function getDeviceType() {
 export function initTrafficTracker() {
   if (typeof window === 'undefined') return;
 
+  const currentPath = (window.location.pathname || '').toLowerCase();
+  if (currentPath.startsWith('/team') || currentPath.startsWith('/islamworld')) {
+    return;
+  }
+
   try {
     // If session attribution is already recorded for this browser session, keep it
     const existingSession = sessionStorage.getItem(STORAGE_SESSION_KEY);

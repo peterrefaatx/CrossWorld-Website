@@ -217,6 +217,14 @@
   <!-- Google Consent Mode v2 (EEA compliance) & Deferred Google Tag Manager -->
   <script>
     window.GA_MEASUREMENT_ID = 'G-4J9QP61N4W';
+
+    // Exclude internal apps (/team and /islamworld) from GA4 & GTM tracking
+    var initialPath = (window.location.pathname || '').toLowerCase();
+    var isExcludedInternalRoute = initialPath.startsWith('/team') || initialPath.startsWith('/islamworld');
+    if (isExcludedInternalRoute) {
+      window['ga-disable-G-4J9QP61N4W'] = true;
+    }
+
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
 
@@ -238,47 +246,53 @@
       });
     }
 
-    gtag('js', new Date());
-    gtag('config', 'G-4J9QP61N4W', {
-      page_path: window.location.pathname,
-      cookie_flags: 'SameSite=None;Secure'
-    });
-
-    // Load GTM once after initial paint/idle or first user interaction (GTM manages GA4 G-4J9QP61N4W)
-    (function() {
-      var loaded = false;
-      function loadGTM() {
-        if (loaded) return;
-        loaded = true;
-        ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function(evt) {
-          window.removeEventListener(evt, loadGTM, { passive: true });
-        });
-        window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
-        var f = document.getElementsByTagName('script')[0];
-        var j = document.createElement('script');
-        j.async = true;
-        j.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MKRXKBGV';
-        f.parentNode.insertBefore(j, f);
-      }
-
-      ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function(evt) {
-        window.addEventListener(evt, loadGTM, { once: true, passive: true });
+    if (!isExcludedInternalRoute) {
+      gtag('js', new Date());
+      gtag('config', 'G-4J9QP61N4W', {
+        page_path: window.location.pathname,
+        cookie_flags: 'SameSite=None;Secure'
       });
 
-      var scheduleLoad = function() {
-        if ('requestIdleCallback' in window) {
-          requestIdleCallback(function() { setTimeout(loadGTM, 1200); }, { timeout: 3000 });
-        } else {
-          setTimeout(loadGTM, 1800);
+      // Load GTM once after initial paint/idle or first user interaction (GTM manages GA4 G-4J9QP61N4W)
+      (function() {
+        var loaded = false;
+        function loadGTM() {
+          if (loaded) return;
+          var currentP = (window.location.pathname || '').toLowerCase();
+          if (currentP.startsWith('/team') || currentP.startsWith('/islamworld') || window['ga-disable-G-4J9QP61N4W']) {
+            return;
+          }
+          loaded = true;
+          ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function(evt) {
+            window.removeEventListener(evt, loadGTM, { passive: true });
+          });
+          window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+          var f = document.getElementsByTagName('script')[0];
+          var j = document.createElement('script');
+          j.async = true;
+          j.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MKRXKBGV';
+          f.parentNode.insertBefore(j, f);
         }
-      };
 
-      if (document.readyState === 'complete') {
-        scheduleLoad();
-      } else {
-        window.addEventListener('load', scheduleLoad, { once: true });
-      }
-    })();
+        ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function(evt) {
+          window.addEventListener(evt, loadGTM, { once: true, passive: true });
+        });
+
+        var scheduleLoad = function() {
+          if ('requestIdleCallback' in window) {
+            requestIdleCallback(function() { setTimeout(loadGTM, 1200); }, { timeout: 3000 });
+          } else {
+            setTimeout(loadGTM, 1800);
+          }
+        };
+
+        if (document.readyState === 'complete') {
+          scheduleLoad();
+        } else {
+          window.addEventListener('load', scheduleLoad, { once: true });
+        }
+      })();
+    }
   </script>
 
   <script>

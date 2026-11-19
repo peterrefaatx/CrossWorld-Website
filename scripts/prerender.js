@@ -961,6 +961,7 @@ export function prerender() {
   console.log('[Prerender] Generating dedicated static shell for /team PWA...');
   const teamHtml = template
     .replace(/<html[^>]*>/i, '<html lang="en" dir="ltr" class="dark" data-app="team">')
+    .replace(/<head>/i, '<head>\n  <script>window["ga-disable-G-4J9QP61N4W"] = true;</script>')
     .replace(
       /<meta name="robots"[^>]*>/i,
       '<meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />\n  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet" />'
@@ -994,6 +995,7 @@ export function prerender() {
   console.log('[Prerender] Generating dedicated static shell for /islamworld Admin PWA...');
   const adminHtml = template
     .replace(/<html[^>]*>/i, '<html lang="en" dir="ltr" class="dark" data-app="admin">')
+    .replace(/<head>/i, '<head>\n  <script>window["ga-disable-G-4J9QP61N4W"] = true;</script>')
     .replace(
       /<meta name="robots"[^>]*>/i,
       '<meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />\n  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet" />'
