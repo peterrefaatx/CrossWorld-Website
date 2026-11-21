@@ -859,11 +859,27 @@ function Contact() {
       <section className="relative pt-20 sm:pt-22 lg:pt-24 pb-5 sm:pb-6 lg:pb-7 min-h-[220px] sm:min-h-[250px] lg:min-h-[270px] flex items-end overflow-hidden">
         {/* Asymmetric Photograph (Office on one side, open negative space on the other) */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-          <img
-            src="/images/contact-hero-asymmetric.jpg"
-            alt=""
-            className="w-full h-full object-cover object-[center_50%] rtl:scale-x-100 ltr:-scale-x-100 transition-transform duration-200"
-          />
+          <picture>
+            <source
+              media="(max-width: 640px)"
+              srcSet="/images/contact-hero-asymmetric-mobile.webp"
+              type="image/webp"
+            />
+            <source
+              srcSet="/images/contact-hero-asymmetric.webp"
+              type="image/webp"
+            />
+            <img
+              src="/images/contact-hero-asymmetric.jpg"
+              alt=""
+              width="1200"
+              height="670"
+              fetchPriority="high"
+              loading="eager"
+              decoding="async"
+              className="w-full h-full object-cover object-[center_50%] rtl:scale-x-100 ltr:-scale-x-100 transition-transform duration-200"
+            />
+          </picture>
           {/* Directional contrast gradient: darker on text side, clear on photo side */}
           <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/25" />
           <div className="absolute inset-0 rtl:bg-gradient-to-l rtl:from-black/80 rtl:via-black/45 rtl:to-transparent ltr:bg-gradient-to-r ltr:from-black/80 ltr:via-black/45 ltr:to-transparent" />
@@ -954,7 +970,7 @@ function Contact() {
                           : "!border-slate-200 hover:!border-slate-400"
                       }`}
                     >
-                      <span className={form.service ? "font-bold text-[#032C48]" : "text-[#032C48]/45"}>
+                      <span className={form.service ? "font-bold text-[#032C48]" : "text-[#032C48]/75 font-medium"}>
                         {form.service
                           ? serviceOptions.find((opt) => opt.value === form.service)?.label
                           : (isRTL ? "اختر نوع الخدمة التي تطلبها..." : "Select the service you need...")}
@@ -2577,7 +2593,7 @@ function Contact() {
                           href={CONTACT.googleMapsUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-[#F15F22] hover:underline font-bold text-xs"
+                          className="inline-flex items-center gap-1 text-[#c2410c] hover:text-[#9a3412] hover:underline font-bold text-xs"
                         >
                           <span>{isRTL ? "عرض الموقع على خرائط Google" : "View on Google Maps"}</span>
                           <ArrowUpRight className="w-3.5 h-3.5" />

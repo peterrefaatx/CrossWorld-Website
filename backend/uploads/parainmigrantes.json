@@ -7,6 +7,23 @@
   },
   "articles": [
     {
+      "id": "https://www.parainmigrantes.info/?p=330801",
+      "titleOriginal": "ESTO ES LO QUE QUIERE FRENTE AMPLIO – ANALIZAMOS SUS PROPUESTAS",
+      "descriptionOriginal": "Hacemos un repaso por las propuestas electorales de los principales partidos políticos en materia de extranjería y nacionalidad para las próximas elecciones generales del 29N.",
+      "content": "Hacemos un repaso por las propuestas electorales de los principales partidos políticos en materia de extranjería y nacionalidad para las próximas elecciones generales del 29N.",
+      "link": "https://www.parainmigrantes.info/debate-elecciones-generales-en-espana/",
+      "pubDate": "Thu, 19 Nov 2026 11:03:00 +0000",
+      "image": "https://www.parainmigrantes.info/wp-content/uploads/2026/11/gshlo7xswvi.jpg",
+      "source": "parainmigrantes.info",
+      "author": "Estefanía Parainmigrantes",
+      "title": "هذا ما تريده FRONT AMBIO - نحن نحلل مقترحاتك",
+      "titleEs": "ESTO ES LO QUE QUIERE FRENTE AMPLIO – ANALIZAMOS SUS PROPUESTAS",
+      "titleEn": "THIS IS WHAT FRONT AMBIO WANTS – WE ANALYZE YOUR PROPOSALS",
+      "description": "نقوم بمراجعة المقترحات الانتخابية للأحزاب السياسية الرئيسية فيما يتعلق بالهجرة والجنسية للانتخابات العامة المقبلة في 29N.",
+      "descriptionEs": "Hacemos un repaso por las propuestas electorales de los principales partidos políticos en materia de extranjería y nacionalidad para las próximas elecciones generales del 29N.",
+      "descriptionEn": "We review the electoral proposals of the main political parties regarding immigration and nationality for the next general elections on 29N."
+    },
+    {
       "id": "https://www.parainmigrantes.info/?p=53578",
       "titleOriginal": "Ascendiente de Familiar de español que vive a cargo en España – Últimos cambios",
       "descriptionOriginal": "Te cuento los cambios sobre los ASCENDIENTES A CARGO tras la última sentencia del Tribunal Supremo y un caso de éxito en nuestro despacho.",
@@ -56,23 +73,6 @@
       "description": "تمت الموافقة على زيادة SMI. لن تتمكن من تحصيل ولو يورو واحد أقل من هذا المبلغ.",
       "descriptionEs": "Aprobada la SUBIDA DEL SMI. No podrás cobrar ni un euro menos de esta cantidad.",
       "descriptionEn": "Approved the INCREASE OF THE SMI. You will not be able to charge even one euro less than this amount."
-    },
-    {
-      "id": "https://www.parainmigrantes.info/?p=330801",
-      "titleOriginal": "ESTO ES LO QUE QUIERE VOX- ANALIZAMOS TODAS LAS PROPUESTAS",
-      "descriptionOriginal": "Hemos creado una serie donde analizamos todas propuestas de todos los partidos en materia de Inmigración y empezamos con VOX....",
-      "content": "Hemos creado una serie donde analizamos todas propuestas de todos los partidos en materia de Inmigración y empezamos con VOX....",
-      "link": "https://www.parainmigrantes.info/debate-elecciones-generales-en-espana/",
-      "pubDate": "Mon, 16 Nov 2026 11:03:00 +0000",
-      "image": "https://www.parainmigrantes.info/wp-content/uploads/2026/11/npavphkubvg.jpg",
-      "source": "parainmigrantes.info",
-      "author": "Estefanía Parainmigrantes",
-      "title": "هذا ما تريده VOX - نحن نحلل جميع المقترحات",
-      "titleEs": "ESTO ES LO QUE QUIERE VOX- ANALIZAMOS TODAS LAS PROPUESTAS",
-      "titleEn": "THIS IS WHAT VOX WANTS - WE ANALYZE ALL THE PROPOSALS",
-      "description": "لقد أنشأنا سلسلة حيث نقوم بتحليل جميع المقترحات المقدمة من جميع الأطراف فيما يتعلق بالهجرة ونبدأ مع VOX....",
-      "descriptionEs": "Hemos creado una serie donde analizamos todas propuestas de todos los partidos en materia de Inmigración y empezamos con VOX....",
-      "descriptionEn": "We have created a series where we analyze all proposals from all parties regarding Immigration and we start with VOX...."
     },
     {
       "id": "https://www.parainmigrantes.info/?p=46149",
@@ -347,5 +347,5 @@
       "descriptionEn": "Are you doing a procedure at the Valencia Immigration Office?\nCheck here the dates by which the Office is resolving requests and appeals."
     }
   ],
-  "cachedAt": "2026-11-18T23:53:03.729Z"
+  "cachedAt": "2026-11-21T12:34:05.333Z"
 }

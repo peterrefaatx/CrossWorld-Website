@@ -157,6 +157,8 @@ export default function NavbarServices() {
                 <img
                   src="/images/logofooter.svg"
                   alt="CrossWorld"
+                  width="140"
+                  height="32"
                   className="h-7 sm:h-8 w-auto object-contain hover:opacity-90 transition-opacity"
                 />
               </Link>
@@ -320,6 +322,8 @@ export default function NavbarServices() {
                   <img
                     src="/images/logofooter.svg"
                     alt="CrossWorld"
+                    width="140"
+                    height="28"
                     className="h-7 w-auto object-contain"
                   />
                 </Link>

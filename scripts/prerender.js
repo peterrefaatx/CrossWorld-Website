@@ -686,6 +686,12 @@ function renderHtmlFile({
     html = html.replace('</head>', `${schemaScript}</head>`);
   }
 
+  // 6b. Contact Page Hero Preload for Instant LCP
+  if (isContact) {
+    const contactPreload = `\n  <link rel="preload" as="image" href="/images/contact-hero-asymmetric-mobile.webp" type="image/webp" media="(max-width: 640px)" fetchpriority="high" />\n  <link rel="preload" as="image" href="/images/contact-hero-asymmetric.webp" type="image/webp" media="(min-width: 641px)" fetchpriority="high" />\n`;
+    html = html.replace('</head>', `${contactPreload}</head>`);
+  }
+
   // 7. Inject Body inside <div id="root"> wrapped in #prerender-seo-content
   html = html.replace(
     /<div id="root"><\/div>/i,
