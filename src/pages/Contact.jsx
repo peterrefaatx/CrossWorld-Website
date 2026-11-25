@@ -16,6 +16,7 @@ import {
   Building2,
   MessageCircle,
   HelpCircle,
+  Phone,
 } from "lucide-react";
 import { toast } from "sonner";
 import { CONTACT, VALIDATION } from "@/config/constants";
@@ -814,8 +815,8 @@ function Contact() {
         "openingHoursSpecification": {
           "@type": "OpeningHoursSpecification",
           "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-          "opens": "09:00",
-          "closes": "18:00"
+          "opens": "10:00",
+          "closes": "19:00"
         },
         "priceRange": "€€",
         "sameAs": [
@@ -2613,6 +2614,22 @@ function Contact() {
                   </div>
 
                   <div className="flex items-center gap-2.5 pt-2 border-t border-[#032C48]/5">
+                    <Phone className="w-4 h-4 text-[#F15F22] shrink-0" />
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <span className="font-semibold text-[#032C48]">
+                        {isRTL ? "رقم الهاتف:" : "Phone:"}
+                      </span>
+                      <a
+                        href={`tel:${CONTACT.whatsapp.replace(/\s/g, "")}`}
+                        dir="ltr"
+                        className="text-[#032C48] hover:text-[#F15F22] transition-colors font-medium"
+                      >
+                        {CONTACT.whatsapp.replace(/^(\+\d{2})(\d{3})(\d{3})(\d{3})$/, "$1 $2 $3 $4")}
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2.5 pt-2 border-t border-[#032C48]/5">
                     <Mail className="w-4 h-4 text-[#F15F22] shrink-0" />
                     <div>
                       <span className="font-semibold text-[#032C48]">
@@ -2623,6 +2640,59 @@ function Contact() {
                         className="text-[#032C48] hover:text-[#F15F22] transition-colors font-medium"
                       >
                         {CONTACT.email}
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Temporary Static Card: Egypt Office (easy to remove later) */}
+              <div className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
+                <div className="flex items-center pb-3 border-b border-slate-100">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-9 h-9 rounded-xl bg-slate-100 flex items-center justify-center text-[#F15F22]">
+                      <Building2 className="w-4 h-4" />
+                    </div>
+                    <h3 className="font-bold text-sm sm:text-base text-[#032C48]">
+                      {isRTL ? "مكتب مصر" : "Egypt Office"}
+                    </h3>
+                  </div>
+                </div>
+
+                <div className="space-y-3.5 text-xs sm:text-[13px] text-[#032C48]/80 leading-relaxed">
+                  <div className="flex items-start gap-2.5">
+                    <MapPin className="w-4 h-4 text-[#F15F22] shrink-0 mt-0.5" />
+                    <p className="font-semibold text-[#032C48]">
+                      {isRTL ? "مدينة السادات، المنوفية" : "Sadat City, Menoufia"}
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-2.5 pt-2 border-t border-[#032C48]/5">
+                    <Clock className="w-4 h-4 text-[#F15F22] shrink-0" />
+                    <div>
+                      <span className="font-semibold text-[#032C48]">
+                        {isRTL ? "ساعات العمل: " : "Office Hours: "}
+                      </span>
+                      <span>
+                        {isRTL
+                          ? "من 10 صباحاً حتى 7 مساءً (توقيت القاهرة)"
+                          : "Sun - Thu: 10:00 AM - 7:00 PM (Cairo Time)"}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2.5 pt-2 border-t border-[#032C48]/5">
+                    <Phone className="w-4 h-4 text-[#F15F22] shrink-0" />
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <span className="font-semibold text-[#032C48]">
+                        {isRTL ? "رقم الهاتف:" : "Phone:"}
+                      </span>
+                      <a
+                        href="tel:+201016139761"
+                        dir="ltr"
+                        className="text-[#032C48] hover:text-[#F15F22] transition-colors font-medium"
+                      >
+                        01016139761
                       </a>
                     </div>
                   </div>

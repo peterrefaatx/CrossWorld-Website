@@ -257,14 +257,14 @@
       "phone": "Phone",
       "email": "Email",
       "address": "Address",
-      "phoneNote": "Available 9 AM - 6 PM",
+      "phoneNote": "Available 10 AM - 7 PM",
       "emailNote": "We reply within 24 hours",
       "addressNote": "Meetings by prior arrangement"
     },
     "hours": {
       "title": "Working Hours",
       "weekdays": "Sunday - Thursday",
-      "weekdaysTime": "9:00 - 18:00",
+      "weekdaysTime": "10:00 - 19:00",
       "weekend": "Friday - Saturday",
       "weekendTime": "Closed"
     },

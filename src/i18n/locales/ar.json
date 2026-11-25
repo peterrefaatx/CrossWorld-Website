@@ -257,14 +257,14 @@
       "phone": "هاتف",
       "email": "بريد إلكتروني",
       "address": "العنوان",
-      "phoneNote": "متاح من ٩ صباحاً - ٦ مساءً",
+      "phoneNote": "متاح من ١٠ صباحاً - ٧ مساءً",
       "emailNote": "نرد خلال ٢٤ ساعة",
       "addressNote": "الاجتماعات بالتنسيق المسبق"
     },
     "hours": {
       "title": "ساعات العمل",
       "weekdays": "الأحد - الخميس",
-      "weekdaysTime": "٩:٠٠ - ١٨:٠٠",
+      "weekdaysTime": "١٠:٠٠ - ١٩:٠٠",
       "weekend": "الجمعة - السبت",
       "weekendTime": "مغلق"
     },
