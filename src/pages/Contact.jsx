@@ -2663,7 +2663,7 @@ function Contact() {
                   <div className="flex items-start gap-2.5">
                     <MapPin className="w-4 h-4 text-[#F15F22] shrink-0 mt-0.5" />
                     <p className="font-semibold text-[#032C48]">
-                      Sadat City, Al Buhayrah, Egypt
+                      Sadat City, Monufia Governorate, Egypt
                     </p>
                   </div>
 
