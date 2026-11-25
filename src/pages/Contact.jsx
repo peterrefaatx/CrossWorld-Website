@@ -2663,7 +2663,7 @@ function Contact() {
                   <div className="flex items-start gap-2.5">
                     <MapPin className="w-4 h-4 text-[#F15F22] shrink-0 mt-0.5" />
                     <p className="font-semibold text-[#032C48]">
-                      {isRTL ? "مدينة السادات، المنوفية" : "Sadat City, Menoufia"}
+                      {isRTL ? "مدينة السادات، البحيرة، مصر" : "Sadat City, Al Buhayrah, Egypt"}
                     </p>
                   </div>
 
