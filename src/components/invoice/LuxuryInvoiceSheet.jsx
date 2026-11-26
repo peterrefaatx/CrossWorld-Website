@@ -66,7 +66,7 @@ export default function LuxuryInvoiceSheet({ invoice, printRef }) {
       ref={printRef}
       id="luxury-invoice-document"
       dir="ltr"
-      className="luxury-invoice-sheet bg-white text-slate-800 font-sans mx-auto relative select-text flex flex-col justify-between text-left"
+      className="luxury-invoice-sheet bg-white text-slate-800 font-sans mx-auto relative select-text flex flex-col text-left"
       style={{
         width: "794px",
         minHeight: "1123px",
@@ -97,14 +97,14 @@ export default function LuxuryInvoiceSheet({ invoice, printRef }) {
             />
             <div>
               <p className="text-xs font-semibold text-slate-700 leading-tight">
-                CrossWorld Travel Solutions
+                CrossWorld LLC.
               </p>
               <div className="text-[10px] text-slate-500 mt-1 space-y-0.5 leading-snug">
                 <p>
                   <span className="font-semibold text-slate-700">C.R. NO. {commercialRegistry}</span>
                 </p>
                 <p>+34 624 783 598</p>
-                <p>info@crossworld.com</p>
+                <p>info@crossworldspain.com</p>
               </div>
             </div>
           </div>
@@ -306,18 +306,6 @@ export default function LuxuryInvoiceSheet({ invoice, printRef }) {
           </div>
         </div>
       </section>
-
-      {/* ── MINIMAL FOOTER ── */}
-      <footer className="relative z-10 pt-6 border-t border-slate-100 mt-auto w-full text-center">
-        <div className="flex flex-col items-center justify-center text-xs space-y-1 w-full text-center mx-auto">
-          <p className="font-semibold text-slate-700 text-center w-full">
-            CrossWorld Travel Solutions
-          </p>
-          <p className="text-[10px] text-slate-400 text-center w-full">
-            Limited Liability Company • C.R. NO. {commercialRegistry}
-          </p>
-        </div>
-      </footer>
     </div>
   );
 }
