@@ -118,9 +118,15 @@ export default function LuxuryInvoiceSheet({ invoice, printRef }) {
               {invoiceNumber}
             </h1>
             <div
-              className={`mt-1 text-xs font-bold tracking-wider uppercase flex items-center justify-end gap-1.5 ${statusInfo.color}`}
+              className={`mt-1 text-xs font-bold tracking-wider uppercase text-right ${statusInfo.color}`}
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block" />
+              <span
+                aria-hidden="true"
+                className="text-emerald-500 mr-1.5"
+                style={{ fontSize: "10px", lineHeight: 1, verticalAlign: "0.5px" }}
+              >
+                ●
+              </span>
               <span>{statusInfo.text}</span>
             </div>
           </div>
@@ -178,9 +184,15 @@ export default function LuxuryInvoiceSheet({ invoice, printRef }) {
             <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block">
               Payment Type
             </span>
-            <span className="font-semibold text-emerald-700 inline-flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 inline-block" />
-              One-Time Payment
+            <span className="font-semibold text-emerald-700 inline-block">
+              <span
+                aria-hidden="true"
+                className="text-emerald-600 mr-1.5"
+                style={{ fontSize: "10px", lineHeight: 1, verticalAlign: "0.5px" }}
+              >
+                ●
+              </span>
+              <span>One-Time Payment</span>
             </span>
           </div>
 
