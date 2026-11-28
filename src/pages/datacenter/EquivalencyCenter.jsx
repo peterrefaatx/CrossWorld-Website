@@ -12,6 +12,9 @@ import {
   ExternalLink,
   GraduationCap,
   X,
+  ChevronDown,
+  ChevronUp,
+  ClipboardList,
 } from "lucide-react";
 import { toast } from "sonner";
 import {
@@ -48,6 +51,7 @@ export default function EquivalencyCenter() {
     () => searchParams.get("country") || "egipto"
   );
   const [usTableOpen, setUsTableOpen] = useState(false);
+  const [equivTableOpen, setEquivTableOpen] = useState(false);
 
   useEffect(() => {
     const c = searchParams.get("country");
@@ -304,32 +308,78 @@ export default function EquivalencyCenter() {
                   </div>
                 </div>
 
-                {/* Equivalence Table */}
+                {/* Required Documents Checklist */}
                 <div className="space-y-2">
-                  <div className="text-xs font-bold text-[#202124] dark:text-[#E8EAED]">
-                    جدول معادلة الصفوف والشهادات بالنظام الإسباني (LOE):
+                  <div className="text-xs font-bold text-[#202124] dark:text-[#E8EAED] flex items-center gap-1.5">
+                    <ClipboardList className="w-4 h-4 text-[#1A73E8]" />
+                    <span>الأوراق المطلوبة للمعادلة (ثانوي / ما قبل الجامعي):</span>
                   </div>
-                  <div className="overflow-x-auto rounded-xl border border-[#DADCE0] dark:border-[#3C4043]">
-                    <table className="w-full text-xs text-right">
-                      <thead className="bg-[#F8F9FA] dark:bg-[#202124] text-[#5F6368] dark:text-[#9AA0A6]">
-                        <tr>
-                          <th className="py-2.5 px-3 font-semibold">الشهادة / الصف في {selectedCountry.nameAr}</th>
-                          <th className="py-2.5 px-3 font-semibold">المكافئ الرسمي في إسبانيا</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-[#DADCE0] dark:divide-[#3C4043]">
-                        {selectedCountry.secondaryTable.map((row, idx) => (
-                          <tr key={idx} className="bg-white dark:bg-[#282A2C]">
-                            <td className="py-2.5 px-3 font-medium"><bdi dir="auto">{row.foreign}</bdi></td>
-                            <td className="py-2.5 px-3 font-semibold text-[#1A73E8] dark:text-[#8AB4F8]">
-                              <bdi dir="ltr">{row.spanish}</bdi>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
+                  <div className="rounded-xl border border-[#DADCE0] dark:border-[#3C4043] divide-y divide-[#DADCE0] dark:divide-[#3C4043] overflow-hidden">
+                    {[
+                      { icon: "🛂", label: "جواز السفر أو بطاقة الهوية سارية المفعول" },
+                      {
+                        icon: "🔏",
+                        label: `الشهادة الأصلية مصدقة بـ ${selectedCountry.legalizationType === "apostille" ? "أبوستيل لاهاي" : selectedCountry.legalizationType === "eu_exempt" ? "معفاة (دولة EU)" : "تصديق دبلوماسي"} — ${selectedCountry.legalizationLabel}`,
+                      },
+                      { icon: "📋", label: "كشوف الدرجات الأصلية لآخر 3 سنوات (مصدقة بنفس مسار الشهادة)" },
+                      {
+                        icon: "🌐",
+                        label: selectedCountry.translationRequired
+                          ? `ترجمة رسمية محلفة للإسبانية — ${selectedCountry.translationNote}`
+                          : "الوثائق بالإسبانية / لغة مقبولة — الترجمة غير مطلوبة عادةً",
+                      },
+                      { icon: "🎓", label: "إثبات أن الشهادة تؤهل لدخول التعليم العالي في بلدها (للمعادلة الجامعية)" },
+                    ].map((item, i) => (
+                      <div
+                        key={i}
+                        className="flex items-start gap-3 px-3.5 py-2.5 bg-white dark:bg-[#282A2C] text-xs"
+                      >
+                        <span className="text-base leading-none mt-0.5 shrink-0">{item.icon}</span>
+                        <span className="text-[#3C4043] dark:text-[#BDC1C6]">{item.label}</span>
+                      </div>
+                    ))}
                   </div>
                 </div>
+
+                {/* Equivalency Table — Collapsible */}
+                {selectedCountry.secondaryTable?.length > 0 && (
+                  <div className="space-y-1">
+                    <button
+                      type="button"
+                      onClick={() => setEquivTableOpen((v) => !v)}
+                      className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] text-xs font-semibold text-[#5F6368] dark:text-[#9AA0A6] hover:bg-[#F1F3F4] dark:hover:bg-[#303134] transition-colors cursor-pointer"
+                    >
+                      <span>جدول معادلة الصفوف بالنظام الإسباني (LOE) — {selectedCountry.nameAr}</span>
+                      {equivTableOpen ? (
+                        <ChevronUp className="w-4 h-4 shrink-0" />
+                      ) : (
+                        <ChevronDown className="w-4 h-4 shrink-0" />
+                      )}
+                    </button>
+                    {equivTableOpen && (
+                      <div className="overflow-x-auto rounded-xl border border-[#DADCE0] dark:border-[#3C4043]">
+                        <table className="w-full text-xs text-right">
+                          <thead className="bg-[#F8F9FA] dark:bg-[#202124] text-[#5F6368] dark:text-[#9AA0A6]">
+                            <tr>
+                              <th className="py-2.5 px-3 font-semibold">الشهادة / الصف في {selectedCountry.nameAr}</th>
+                              <th className="py-2.5 px-3 font-semibold">المكافئ الرسمي في إسبانيا</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-[#DADCE0] dark:divide-[#3C4043]">
+                            {selectedCountry.secondaryTable.map((row, idx) => (
+                              <tr key={idx} className="bg-white dark:bg-[#282A2C]">
+                                <td className="py-2.5 px-3 font-medium"><bdi dir="auto">{row.foreign}</bdi></td>
+                                <td className="py-2.5 px-3 font-semibold text-[#1A73E8] dark:text-[#8AB4F8]">
+                                  <bdi dir="ltr">{row.spanish}</bdi>
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    )}
+                  </div>
+                )}
 
                 {/* Special Country Notes */}
                 {selectedCountry.specialNotes?.length > 0 && (
