@@ -82,7 +82,9 @@ function isInternalNavLink(anchor, e) {
     href.startsWith("/islamworld") ||
     href.includes("/islamworld") ||
     href.startsWith("/team") ||
-    href.includes("/team")
+    href.includes("/team") ||
+    href.startsWith("/datacenter") ||
+    href.includes("/datacenter")
   ) {
     return false;
   }
@@ -259,7 +261,8 @@ export default function PageTransition() {
   const location = useLocation();
   if (
     location.pathname.startsWith("/islamworld") ||
-    location.pathname.startsWith("/team")
+    location.pathname.startsWith("/team") ||
+    location.pathname.startsWith("/datacenter")
   ) {
     return null;
   }
