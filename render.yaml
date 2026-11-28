@@ -63,6 +63,18 @@ services:
       - path: /team.webmanifest
         name: Cache-Control
         value: public, max-age=86400, must-revalidate
+      - path: /datacenter.webmanifest
+        name: Cache-Control
+        value: public, max-age=86400, must-revalidate
+      - path: /datacenter-sw.js
+        name: Cache-Control
+        value: no-cache, no-store, must-revalidate
+      - path: /datacenter
+        name: X-Robots-Tag
+        value: noindex, nofollow, noarchive, nosnippet
+      - path: /datacenter/*
+        name: X-Robots-Tag
+        value: noindex, nofollow, noarchive, nosnippet
       - path: /team-sw.js
         name: Cache-Control
         value: no-cache, no-store, must-revalidate

@@ -19,6 +19,10 @@
   Cache-Control: public, max-age=86400, stale-while-revalidate=3600
 /team.webmanifest
   Cache-Control: public, max-age=86400, stale-while-revalidate=3600
+/datacenter.webmanifest
+  Cache-Control: public, max-age=86400, stale-while-revalidate=3600
+/datacenter-sw.js
+  Cache-Control: no-cache, no-store, must-revalidate
 
 # 3. HTML & Sitemaps: Always revalidate or daily refresh
 /index.html
@@ -77,6 +81,14 @@
   Cache-Control: private, no-cache, no-store, must-revalidate
 
 /team/*
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+  Cache-Control: private, no-cache, no-store, must-revalidate
+
+/datacenter
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+  Cache-Control: private, no-cache, no-store, must-revalidate
+
+/datacenter/*
   X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
   Cache-Control: private, no-cache, no-store, must-revalidate
 

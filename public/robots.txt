@@ -107,6 +107,9 @@ Disallow: /islamworld/*
 Disallow: /team/
 Disallow: /team/*
 Disallow: /team
+Disallow: /datacenter/
+Disallow: /datacenter/*
+Disallow: /datacenter
 
 # Internal data & raw dumps
 Disallow: /uploads/

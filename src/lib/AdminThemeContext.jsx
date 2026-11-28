@@ -42,7 +42,7 @@ export function AdminThemeProvider({ children }) {
       }
     };
 
-    const isTeam = window.location.pathname.startsWith('/team');
+    const isTeam = window.location.pathname.startsWith('/team') || window.location.pathname.startsWith('/datacenter');
     const darkBg = isTeam ? '#202124' : '#151518';
     const lightBg = isTeam ? '#F5F6F8' : '#F4F4F5';
 
@@ -61,9 +61,9 @@ export function AdminThemeProvider({ children }) {
     }
 
     return () => {
-      // Clean up styles ONLY when truly navigating away from admin / team routes
+      // Clean up styles ONLY when truly navigating away from admin / team / datacenter routes
       const nextPath = window.location.pathname;
-      if (!nextPath.startsWith('/islamworld') && !nextPath.startsWith('/team')) {
+      if (!nextPath.startsWith('/islamworld') && !nextPath.startsWith('/team') && !nextPath.startsWith('/datacenter')) {
         root.style.colorScheme = "";
         root.style.backgroundColor = "";
         body.style.backgroundColor = "";

@@ -55,6 +55,12 @@ const TeamTasks = lazyWithRetry(() => import('./pages/team/TeamTasks'));
 const TeamReminders = lazyWithRetry(() => import('./pages/team/TeamReminders'));
 const TeamSettings = lazyWithRetry(() => import('./pages/team/TeamSettings'));
 
+// Study & Equivalency Data Center PWA (Open internal consultant tool, noindex, no GA4)
+const DataCenterLayout = lazyWithRetry(() => import('./pages/datacenter/DataCenterLayout'));
+const UniversityExplorer = lazyWithRetry(() => import('./pages/datacenter/UniversityExplorer'));
+const FpExplorer = lazyWithRetry(() => import('./pages/datacenter/FpExplorer'));
+const EquivalencyCenter = lazyWithRetry(() => import('./pages/datacenter/EquivalencyCenter'));
+
 // Custom Suspense wrapper that doesn't interfere with navbar state
 const NavbarFriendlySuspense = ({ children, fallback }) => {
   return (
@@ -136,6 +142,16 @@ const AuthenticatedApp = () => {
             <Route path="settings" element={<TeamSettings />} />
           </Route>
 
+          {/* Study & Equivalency Data Center PWA (No login, noindex, no GA4) */}
+          <Route path="/datacenter" element={<DataCenterLayout />}>
+            <Route index element={<Navigate to="/datacenter/public-universities" replace />} />
+            <Route path="public-universities" element={<UniversityExplorer sector="public" />} />
+            <Route path="private-universities" element={<UniversityExplorer sector="private" />} />
+            <Route path="public-fp" element={<FpExplorer sector="public" />} />
+            <Route path="private-fp" element={<FpExplorer sector="private" />} />
+            <Route path="equivalency" element={<EquivalencyCenter />} />
+          </Route>
+
           {/* Language-prefixed routes */}
           <Route path="/:lang" element={<LanguageWrapper><Layout /></LanguageWrapper>}>
             <Route index element={<Home />} />
@@ -180,7 +196,7 @@ const AnalyticsRouteTracker = () => {
 
   useEffect(() => {
     const p = (location.pathname || '').toLowerCase();
-    if (p.startsWith('/team') || p.startsWith('/islamworld')) {
+    if (p.startsWith('/team') || p.startsWith('/islamworld') || p.startsWith('/datacenter')) {
       window['ga-disable-G-4J9QP61N4W'] = true;
       return;
     }
@@ -190,7 +206,7 @@ const AnalyticsRouteTracker = () => {
 
   useEffect(() => {
     const p = (location.pathname || '').toLowerCase();
-    if (p.startsWith('/team') || p.startsWith('/islamworld')) {
+    if (p.startsWith('/team') || p.startsWith('/islamworld') || p.startsWith('/datacenter')) {
       window['ga-disable-G-4J9QP61N4W'] = true;
       return;
     }

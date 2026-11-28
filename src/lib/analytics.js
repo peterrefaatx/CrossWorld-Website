@@ -8,7 +8,7 @@
 export const isExcludedRoute = (path) => {
   try {
     const p = (path || (typeof window !== 'undefined' ? window.location.pathname : '')).toLowerCase();
-    return p.startsWith('/team') || p.startsWith('/islamworld');
+    return p.startsWith('/team') || p.startsWith('/islamworld') || p.startsWith('/datacenter');
   } catch {
     return false;
   }

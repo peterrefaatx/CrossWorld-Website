@@ -1,0 +1,25 @@
+{
+  "name": "CrossWorld Study Data Center",
+  "short_name": "CW Data Center",
+  "description": "مركز بيانات الدراسة والمعادلات في إسبانيا (2026)",
+  "start_url": "/datacenter",
+  "scope": "/datacenter",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#202124",
+  "theme_color": "#202124",
+  "icons": [
+    {
+      "src": "/team-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/team-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

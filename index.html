@@ -19,7 +19,7 @@
       try {
         var p = window.location.pathname;
         var isContact = p.indexOf('/contact') !== -1;
-        var isTeam = p.indexOf('/team') !== -1;
+        var isTeam = p.indexOf('/team') !== -1 || p.indexOf('/datacenter') !== -1;
         var isAdmin = p.indexOf('/islamworld') !== -1;
         var isApp = isTeam || isAdmin;
 
@@ -219,9 +219,9 @@
   <script>
     window.GA_MEASUREMENT_ID = 'G-4J9QP61N4W';
 
-    // Exclude internal apps (/team and /islamworld) from GA4 & GTM tracking
+    // Exclude internal apps (/team, /islamworld, /datacenter) from GA4 & GTM tracking
     var initialPath = (window.location.pathname || '').toLowerCase();
-    var isExcludedInternalRoute = initialPath.startsWith('/team') || initialPath.startsWith('/islamworld');
+    var isExcludedInternalRoute = initialPath.startsWith('/team') || initialPath.startsWith('/islamworld') || initialPath.startsWith('/datacenter');
     if (isExcludedInternalRoute) {
       window['ga-disable-G-4J9QP61N4W'] = true;
     }
@@ -260,7 +260,7 @@
         function loadGTM() {
           if (loaded) return;
           var currentP = (window.location.pathname || '').toLowerCase();
-          if (currentP.startsWith('/team') || currentP.startsWith('/islamworld') || window['ga-disable-G-4J9QP61N4W']) {
+          if (currentP.startsWith('/team') || currentP.startsWith('/islamworld') || currentP.startsWith('/datacenter') || window['ga-disable-G-4J9QP61N4W']) {
             return;
           }
           loaded = true;
