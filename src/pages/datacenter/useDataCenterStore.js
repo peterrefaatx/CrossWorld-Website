@@ -61,7 +61,7 @@ export function formatRtlClipboardMessage({ title, subtitle, sections = [] }) {
  * Build a clean emoji-free Arabic + Spanish structured payload for copying or PDF export
  * from any universal search record. Pass includeSources: false for client copy messages.
  */
-export function buildRecordBrief(record, { includeSources = true } = {}) {
+export function buildRecordBrief(record, { includeSources = true, includeInstitutions = includeSources } = {}) {
   if (!record) return { title: "", subtitle: "", sections: [], officialUrl: "" };
   const m = record.meta || {};
 
@@ -137,13 +137,17 @@ export function buildRecordBrief(record, { includeSources = true } = {}) {
         },
         { heading: "مسارات التقديم", lines: d.tracks },
         { heading: "الأوراق المطلوبة", lines: d.requiredDocs },
-        {
-          heading: "الجامعات المتاحة",
-          lines: [
-            `الحكومية (${m.pubUnis?.length || 0}): ${(m.pubUnis || []).slice(0, 12).map((u) => u.acronym).join("، ")}`,
-            `الخاصة (${m.privUnis?.length || 0}): ${(m.privUnis || []).slice(0, 12).map((u) => u.acronym).join("، ")}`,
-          ],
-        },
+        ...(includeInstitutions
+          ? [
+              {
+                heading: "الجامعات المتاحة",
+                lines: [
+                  `الحكومية (${m.pubUnis?.length || 0}): ${(m.pubUnis || []).slice(0, 12).map((u) => u.acronym).join("، ")}`,
+                  `الخاصة (${m.privUnis?.length || 0}): ${(m.privUnis || []).slice(0, 12).map((u) => u.acronym).join("، ")}`,
+                ],
+              },
+            ]
+          : []),
         ...(includeSources ? [{ heading: "المصدر الرسمي", lines: [d.sourceUrl] }] : []),
       ],
     };
@@ -382,7 +386,7 @@ export function buildRecordBrief(record, { includeSources = true } = {}) {
 }
 
 export function formatRecordSummaryText(record) {
-  const brief = buildRecordBrief(record, { includeSources: false });
+  const brief = buildRecordBrief(record, { includeSources: false, includeInstitutions: false });
   return formatRtlClipboardMessage(brief);
 }
 
