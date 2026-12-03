@@ -28,11 +28,40 @@ function safeWriteJson(key, value) {
   }
 }
 
+const RLM = "\u200F";
+
+/**
+ * Formats sections into a clean, zero-emoji, right-aligned (RLM) message for WhatsApp / clipboard.
+ */
+export function formatRtlClipboardMessage({ title, subtitle, sections = [] }) {
+  const rtlLine = (text) => {
+    const clean = String(text ?? "")
+      .replace(/[\p{Extended_Pictographic}]/gu, "")
+      .trim();
+    if (!clean) return "";
+    return `${RLM}${clean}`;
+  };
+
+  const blocks = [];
+  if (title) blocks.push(rtlLine(`*${title}*`));
+  if (subtitle) blocks.push(rtlLine(subtitle));
+
+  for (const sec of sections) {
+    const validLines = (sec.lines || []).map((l) => String(l ?? "").trim()).filter(Boolean);
+    if (!validLines.length) continue;
+    const heading = rtlLine(`*${sec.heading}:*`);
+    const body = validLines.map((l) => rtlLine(`• ${l}`)).join("\n");
+    blocks.push(`${heading}\n${body}`);
+  }
+
+  return blocks.join("\n\n");
+}
+
 /**
  * Build a clean emoji-free Arabic + Spanish structured payload for copying or PDF export
- * from any universal search record.
+ * from any universal search record. Pass includeSources: false for client copy messages.
  */
-export function buildRecordBrief(record) {
+export function buildRecordBrief(record, { includeSources = true } = {}) {
   if (!record) return { title: "", subtitle: "", sections: [], officialUrl: "" };
   const m = record.meta || {};
 
@@ -40,22 +69,53 @@ export function buildRecordBrief(record) {
     const c = m.country;
     return {
       title: `${c.nameAr} (${c.nameEs})`,
-      subtitle: `${c.regionGroup} | ${c.decreeRef}`,
+      subtitle: `الإقليم: ${c.regionGroup}`,
       officialUrl: record.officialUrl,
       sections: [
         {
           heading: "مسار التصديق المطلوب",
-          lines: [c.legalizationLabel, ...c.legalizationSteps, "التصديق دائماً في بلد الإصدار وعلى الوثيقة الأصلية."],
+          lines: [
+            c.legalizationLabel,
+            ...c.legalizationSteps,
+            "التصديق دائماً في بلد الإصدار وعلى الوثيقة الأصلية.",
+          ],
         },
         {
           heading: "الترجمة الرسمية",
-          lines: [c.translationRequired ? c.translationNote : "غير مطلوبة (الشهادة بالإسبانية أو لغة مقبولة)"],
+          lines: [
+            c.translationRequired
+              ? c.translationNote
+              : "غير مطلوبة (الشهادة بالإسبانية أو لغة مقبولة).",
+          ],
+        },
+        {
+          heading: "الأوراق الأساسية للمعادلة",
+          lines: [
+            "جواز السفر أو بطاقة الهوية سارية المفعول",
+            "الشهادة الأصلية مصدقة حسب مسار الدولة",
+            "كشوف الدرجات الأصلية لآخر 3 سنوات مصدقة بنفس المسار",
+            c.translationRequired
+              ? "ترجمة رسمية محلفة إلى اللغة الإسبانية"
+              : "لا تلزم ترجمة إضافية للشهادة",
+          ],
         },
         ...(c.secondaryTable?.length
-          ? [{ heading: "المكافئ بالنظام الإسباني (LOE)", lines: c.secondaryTable.map((r) => `${r.foreign} -> ${r.spanish}`) }]
+          ? [
+              {
+                heading: "المكافئ بالنظام الإسباني (LOE)",
+                lines: c.secondaryTable.map((r) => `${r.foreign} — يعادل: ${r.spanish}`),
+              },
+            ]
           : []),
-        ...(c.specialNotes?.length ? [{ heading: "ملاحظات خاصة", lines: c.specialNotes }] : []),
-        { heading: "المصدر الرسمي", lines: c.sources?.map((s) => `${s.title}: ${s.url}`) || [record.officialUrl] },
+        ...(c.specialNotes?.length ? [{ heading: "تنبيهات خاصة بالدولة", lines: c.specialNotes }] : []),
+        ...(includeSources
+          ? [
+              {
+                heading: "المصدر الرسمي",
+                lines: c.sources?.map((s) => `${s.title}: ${s.url}`) || [record.officialUrl],
+              },
+            ]
+          : []),
       ],
     };
   }
@@ -64,7 +124,7 @@ export function buildRecordBrief(record) {
     const d = m.degree;
     return {
       title: `${d.titleAr} (${d.titleEs})`,
-      subtitle: `${d.level} | ${d.branch}`,
+      subtitle: `المستوى: ${d.level} | التخصص: ${d.branch}`,
       officialUrl: d.sourceUrl,
       sections: [
         {
@@ -72,7 +132,7 @@ export function buildRecordBrief(record) {
           lines: [
             d.isRegulated ? `تخصص منظم: ${d.regulatedProfession}` : "تخصص غير منظم حكومياً",
             d.anecaNote,
-            `اللغة: ${d.languageReq}`,
+            `اللغة المطلوبة: ${d.languageReq}`,
           ],
         },
         { heading: "مسارات التقديم", lines: d.tracks },
@@ -84,7 +144,7 @@ export function buildRecordBrief(record) {
             `الخاصة (${m.privUnis?.length || 0}): ${(m.privUnis || []).slice(0, 12).map((u) => u.acronym).join("، ")}`,
           ],
         },
-        { heading: "المصدر الرسمي", lines: [d.sourceUrl] },
+        ...(includeSources ? [{ heading: "المصدر الرسمي", lines: [d.sourceUrl] }] : []),
       ],
     };
   }
@@ -94,16 +154,18 @@ export function buildRecordBrief(record) {
     const cal = m.calendar || (u.regionId ? REGIONAL_ADMISSION_CALENDARS_2026[u.regionId] : null);
     return {
       title: `${u.nameAr} (${u.acronym})`,
-      subtitle: `${u.nameEs} | ${u.city} (${u.regionEs})`,
+      subtitle: `الاسم الإسباني: ${u.nameEs} | المدينة: ${u.city} (${u.regionEs})`,
       officialUrl: u.url,
       sections: [
         {
           heading: "المعلومات الأساسية واللغة",
           lines: [
-            m.isPublic ? "جامعة حكومية إسبانية مسجلة في RUCT" : `جامعة خاصة (${u.modality})`,
+            m.isPublic ? "جامعة حكومية إسبانية معتمدة" : `جامعة خاصة (${u.modality})`,
             `سياسة اللغة: ${u.languagePolicy}`,
             ...(u.admissionReq ? [`متطلبات القبول: ${u.admissionReq}`] : []),
-            ...(u.tuitionRange ? [`الرسوم التقديرية: ${u.tuitionRange} (${u.tuitionVerifiedNote || ""})`] : []),
+            ...(u.tuitionRange
+              ? [`الرسوم التقديرية: ${u.tuitionRange}${u.tuitionVerifiedNote ? ` (${u.tuitionVerifiedNote})` : ""}`]
+              : []),
           ],
         },
         ...(cal
@@ -113,17 +175,19 @@ export function buildRecordBrief(record) {
                 lines: [
                   cal.nextCycleNote,
                   `دورة 2026-2027 (مرجع تاريخي): العادية ${cal.ordinaria} | الاستثنائية ${cal.extraordinaria}`,
-                  `الرسوم الحكومية 2026: ${cal.gradoTuitionNote}`,
+                  `الرسوم الحكومية التقديرية: ${cal.gradoTuitionNote}`,
                 ],
               },
             ]
           : [
               {
                 heading: "مواعيد القبول",
-                lines: [u.admissionCycle || "التحقق من بوابة الجامعة"],
+                lines: [u.admissionCycle || "حسب إعلان بوابة القبول الخاصة بالجامعة"],
               },
             ]),
-        { heading: "الروابط الرسمية", lines: [u.url, "https://www.educacion.gob.es/ruct/home"] },
+        ...(includeSources
+          ? [{ heading: "الروابط الرسمية", lines: [u.url, "https://www.educacion.gob.es/ruct/home"] }]
+          : []),
       ],
     };
   }
@@ -135,7 +199,7 @@ export function buildRecordBrief(record) {
       .filter(Boolean);
     return {
       title: `${c.titleAr} (${c.titleEs})`,
-      subtitle: `${c.level} | ${c.familiaEs}`,
+      subtitle: `الدرجة: ${c.level} | المجال: ${c.familiaEs}`,
       officialUrl: c.sourceUrl,
       sections: [
         {
@@ -152,11 +216,13 @@ export function buildRecordBrief(record) {
         {
           heading: "أماكن التوفر",
           lines: [
-            `الأقاليم الحكومية (${c.publicRegions.length}): ${c.publicRegions.join("، ")}`,
-            `شبكات التكوين الخاص (${providers.length}): ${providers.join("، ")}`,
+            `الأقاليم الحكومية (${c.publicRegions.length}): ${c.publicRegions
+              .map((r) => FP_REGIONAL_CALENDARS_2026[r]?.regionAr || r)
+              .join("، ")}`,
+            `الشبكات الخاصة (${providers.length}): ${providers.join("، ")}`,
           ],
         },
-        { heading: "المصدر الرسمي", lines: [c.sourceUrl] },
+        ...(includeSources ? [{ heading: "المصدر الرسمي", lines: [c.sourceUrl] }] : []),
       ],
     };
   }
@@ -166,13 +232,13 @@ export function buildRecordBrief(record) {
     const cal = m.calendar || FP_REGIONAL_CALENDARS_2026[p.regionId];
     return {
       title: p.nameAr,
-      subtitle: `${p.nameEs} | المدن: ${p.cities}`,
+      subtitle: `الإقليم: ${p.nameEs} | المدن: ${p.cities}`,
       officialUrl: p.url,
       sections: [
         {
-          heading: "تفاصيل القبول الحكومي (بوابة إقليمية)",
+          heading: "تفاصيل القبول الحكومي",
           lines: [
-            `نموذج القبول: ${p.admissionModel}`,
+            `نظام القبول: ${p.admissionModel}`,
             `اللغة: ${p.languageReq}`,
             `الرسوم: ${p.tuition}`,
           ],
@@ -188,7 +254,7 @@ export function buildRecordBrief(record) {
               },
             ]
           : []),
-        { heading: "الروابط الرسمية", lines: [p.url] },
+        ...(includeSources ? [{ heading: "الروابط الرسمية", lines: [p.url] }] : []),
       ],
     };
   }
@@ -197,21 +263,23 @@ export function buildRecordBrief(record) {
     const p = m.provider;
     return {
       title: p.nameAr,
-      subtitle: `${p.nameEs} | ${p.modality}`,
+      subtitle: `المؤسسة: ${p.nameEs} | النمط: ${p.modality}`,
       officialUrl: p.url,
       sections: [
         {
           heading: "الاعتماد وشروط التأشيرة (RD 1155/2024)",
           lines: [
             p.officialStatus,
-            `الأهلية للإقامة/التأشيرة: ${p.visaCompatible}`,
+            `الأهلية للإقامة والتأشيرة: ${p.visaCompatible}`,
             `دورة القبول: ${p.admissionCycle}`,
             `اللغة: ${p.languageReq}`,
             `الرسوم التقديرية: ${p.tuitionRange}`,
             `المدن: ${p.cities}`,
           ],
         },
-        { heading: "المصادر الرسمية", lines: [p.url, "https://www.educacion.gob.es/centros/"] },
+        ...(includeSources
+          ? [{ heading: "المصادر الرسمية", lines: [p.url, "https://www.educacion.gob.es/centros/"] }]
+          : []),
       ],
     };
   }
@@ -221,12 +289,12 @@ export function buildRecordBrief(record) {
       const d = m.data;
       return {
         title: d.title,
-        subtitle: `BOE: ${d.boeId} | منشور ${d.boePublished} | يدخل حيز التنفيذ: ${d.inForceFrom}`,
+        subtitle: `المرجع: ${d.boeId} | يدخل حيز التنفيذ: ${d.inForceFrom}`,
         officialUrl: d.sourceUrl,
         sections: [
           { heading: "النقاط الجوهرية والنظام الانتقالي", lines: [d.onrNaric, d.transitionalNote, ...d.keyChanges] },
           { heading: "الأوراق المطلوبة", lines: d.requiredDocuments },
-          { heading: "المصدر الرسمي BOE", lines: [d.sourceUrl] },
+          ...(includeSources ? [{ heading: "المصدر الرسمي BOE", lines: [d.sourceUrl] }] : []),
         ],
       };
     }
@@ -234,12 +302,15 @@ export function buildRecordBrief(record) {
       const d = GENERAL_EQUIVALENCY_RULES.universityRD889_2022;
       return {
         title: record.titleAr,
-        subtitle: `${record.titleEs} | ${d.boeId}`,
+        subtitle: `الإطار القانوني: ${record.titleEs}`,
         officialUrl: d.sourceUrl,
         sections: [
-          { heading: "الحالة القانونية والإجراءات", lines: [d.note, ...d.procedures.map((p) => `${p.type}: ${p.when} -> ${p.result}`)] },
+          {
+            heading: "الحالة القانونية والإجراءات",
+            lines: [d.note, ...d.procedures.map((p) => `${p.type}: ${p.when} — ${p.result}`)],
+          },
           { heading: "الأوراق المطلوبة", lines: d.requiredDocuments },
-          { heading: "المصدر الرسمي BOE", lines: [d.sourceUrl] },
+          ...(includeSources ? [{ heading: "المصدر الرسمي BOE", lines: [d.sourceUrl] }] : []),
         ],
       };
     }
@@ -247,7 +318,7 @@ export function buildRecordBrief(record) {
       const f = m.data;
       return {
         title: record.titleAr,
-        subtitle: f.lawRef,
+        subtitle: `المرجع: ${f.lawRef}`,
         officialUrl: record.officialUrl,
         sections: [
           { heading: "درجات التكوين المهني A–E", lines: f.grades.map((g) => `${g.grade} (${g.titleEs}): ${g.titleAr} — ${g.scaleNote}`) },
@@ -262,30 +333,57 @@ export function buildRecordBrief(record) {
       sections: [
         { heading: "القواعد المعتمدة", lines: GENERAL_EQUIVALENCY_RULES.pdfGeneralNotes },
         { heading: "أنواع الوثائق والمسارات", lines: GENERAL_EQUIVALENCY_RULES.legalizationDocumentTypes.map((d) => `${d.docType}: ${d.rule}`) },
-        { heading: "المصادر الرسمية", lines: [record.officialUrl] },
+        ...(includeSources && record.officialUrl ? [{ heading: "المصادر الرسمية", lines: [record.officialUrl] }] : []),
+      ],
+    };
+  }
+
+  if (record.type === "admission_calendar" && m.calendar) {
+    const cal = m.calendar;
+    const isUniv = m.kind === "university";
+    return {
+      title: record.titleAr,
+      subtitle: `الإقليم: ${isUniv ? cal.nameEs : cal.regionEs}`,
+      officialUrl: cal.portalUrl,
+      sections: [
+        {
+          heading: "حالة القبول لدورة 2027–2028",
+          lines: [cal.nextCycleNote],
+        },
+        {
+          heading: "مرجع الدورة السابقة (2026–2027)",
+          lines: isUniv
+            ? [
+                `العادية: ${cal.ordinaria}`,
+                `الاستثنائية: ${cal.extraordinaria}`,
+                `الرسوم التقديرية: ${cal.gradoTuitionNote}`,
+              ]
+            : [
+                `Grado Medio: ${cal.medio}`,
+                `Grado Superior: ${cal.superior}`,
+                `التعليم عن بُعد (A Distancia): ${cal.distancia}`,
+                cal.publicFeeNote,
+              ],
+        },
+        ...(includeSources && cal.portalUrl ? [{ heading: "البوابة الرسمية", lines: [cal.portalUrl] }] : []),
       ],
     };
   }
 
   return {
     title: record.titleAr,
-    subtitle: `${record.titleEs || ""} ${record.location ? `| ${record.location}` : ""}`,
+    subtitle: `${record.titleEs ? `التسمية: ${record.titleEs}` : ""}${record.location ? ` | ${record.location}` : ""}`.trim(),
     officialUrl: record.officialUrl,
     sections: [
       { heading: "الملخص", lines: [record.description] },
-      ...(record.officialUrl ? [{ heading: "المصدر الرسمي", lines: [record.officialUrl] }] : []),
+      ...(includeSources && record.officialUrl ? [{ heading: "المصدر الرسمي", lines: [record.officialUrl] }] : []),
     ],
   };
 }
 
 export function formatRecordSummaryText(record) {
-  const brief = buildRecordBrief(record);
-  const parts = [
-    `*${brief.title}*`,
-    brief.subtitle,
-    ...brief.sections.map((s) => `*${s.heading}:*\n${s.lines.map((l) => `- ${l}`).join("\n")}`),
-  ].filter(Boolean);
-  return parts.join("\n\n");
+  const brief = buildRecordBrief(record, { includeSources: false });
+  return formatRtlClipboardMessage(brief);
 }
 
 // ─── Context Store ─────────────────────────────────────────────────────────────
@@ -356,8 +454,10 @@ export function DataCenterStoreProvider({ children }) {
       toast.error("ملف الاستشارة فارغ");
       return;
     }
-    const header = "ملخص استشارة الدراسة ومعادلة الشهادات في إسبانيا — CrossWorld Spain";
-    const body = consultationRecords.map((r, i) => `${i + 1}) ${formatRecordSummaryText(r)}`).join("\n\n---\n\n");
+    const header = `${RLM}*ملخص استشارة الدراسة ومعادلة الشهادات في إسبانيا*`;
+    const body = consultationRecords
+      .map((r, i) => `${RLM}*[${i + 1}]* ${formatRecordSummaryText(r).replace(/^\u200F/, "")}`)
+      .join(`\n\n${RLM}────────────────────\n\n`);
     navigator.clipboard?.writeText(`${header}\n\n${body}`);
     toast.success(`تم نسخ ملخص الاستشارة (${consultationRecords.length} عناصر) للعميل`);
   }, [consultationRecords]);

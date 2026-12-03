@@ -30,7 +30,7 @@ import {
 } from "@/data/datacenter/equivalencyCountries";
 import { normalizeText, findRecordById } from "./searchIndex";
 import { exportConsultationPdf } from "./exportConsultationPdf";
-import { useDataCenterStore } from "./useDataCenterStore";
+import { useDataCenterStore, formatRtlClipboardMessage } from "./useDataCenterStore";
 import { RecordDetailPanel } from "./RecordDetailPanel";
 
 const QUICK_COUNTRIES = [
@@ -90,20 +90,48 @@ export default function EquivalencyCenter() {
 
   const copyCountryChecklist = () => {
     const c = selectedCountry;
-    const lines = [
-      `*متطلبات معادلة الشهادة وتصديق الأوراق — ${c.nameAr} (${c.nameEs})*`,
-      `القاعدة العامة: يجب تقديم *الوثائق الأصلية* الرسمية الصادرة عن الجهات المختصة، ويتم التصديق دائماً في *بلد الإصدار وعلى الأصل*.`,
-      `*مسار التصديق المطلوب:* ${c.legalizationLabel}\n${c.legalizationSteps.join("\n")}`,
-      `*الترجمة الرسمية:* ${c.translationRequired ? c.translationNote : "غير مطلوبة (الشهادة بالإسبانية)"}`,
-      `*جدول المعادلة الإسباني:*\n${c.secondaryTable
-        .map((row) => `• ${row.foreign} - ${row.spanish}`)
-        .join("\n")}`,
-      c.specialNotes?.length
-        ? `*ملاحظات خاصة:*\n${c.specialNotes.map((n) => `• ${n}`).join("\n")}`
-        : "",
-    ].filter(Boolean);
+    const text = formatRtlClipboardMessage({
+      title: `متطلبات المعادلة والتصديق — ${c.nameAr} (${c.nameEs})`,
+      subtitle: `الإقليم: ${c.regionGroup}`,
+      sections: [
+        {
+          heading: "مسار التصديق المطلوب",
+          lines: [
+            c.legalizationLabel,
+            ...c.legalizationSteps,
+            "التصديق دائماً في بلد الإصدار وعلى الوثيقة الأصلية.",
+          ],
+        },
+        {
+          heading: "الترجمة الرسمية",
+          lines: [
+            c.translationRequired
+              ? c.translationNote
+              : "غير مطلوبة (الشهادة بالإسبانية أو لغة مقبولة).",
+          ],
+        },
+        {
+          heading: "الأوراق الأساسية للمعادلة",
+          lines: [
+            "جواز السفر أو بطاقة الهوية سارية المفعول",
+            "الشهادة الأصلية مصدقة حسب مسار الدولة",
+            "كشوف الدرجات الأصلية لآخر 3 سنوات مصدقة بنفس المسار",
+            c.translationRequired ? "ترجمة رسمية محلفة إلى اللغة الإسبانية" : "لا تلزم ترجمة إضافية للشهادة",
+          ],
+        },
+        ...(c.secondaryTable?.length
+          ? [
+              {
+                heading: "المكافئ بالنظام الإسباني (LOE)",
+                lines: c.secondaryTable.map((row) => `${row.foreign} — يعادل: ${row.spanish}`),
+              },
+            ]
+          : []),
+        ...(c.specialNotes?.length ? [{ heading: "ملاحظات خاصة بالدولة", lines: c.specialNotes }] : []),
+      ],
+    });
 
-    navigator.clipboard?.writeText(lines.join("\n\n"));
+    navigator.clipboard?.writeText(text);
     toast.success(`تم نسخ متطلبات ${c.nameAr} جاهزة للعميل`);
   };
 

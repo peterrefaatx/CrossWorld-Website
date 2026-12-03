@@ -5,6 +5,7 @@ import { AdminCard, AdminButton } from "@/components/admin";
 import { REGIONAL_ADMISSION_CALENDARS_2026 } from "@/data/datacenter/universitiesData";
 import { FP_REGIONAL_CALENDARS_2026 } from "@/data/datacenter/fpData";
 import { ADMISSION_STATUS_LABELS_AR } from "@/data/datacenter/schema";
+import { formatRtlClipboardMessage } from "./useDataCenterStore";
 
 export default function AdmissionsHub() {
   const [tab, setTab] = useState("universities");
@@ -26,15 +27,32 @@ export default function AdmissionsHub() {
   const copyRegionCalendar = (cal, isUniv) => {
     const titleAr = isUniv ? cal.nameAr : cal.regionAr;
     const titleEs = isUniv ? cal.nameEs : cal.regionEs;
-    const lines = [
-      `*مواعيد القبول — ${titleAr}* (${titleEs})`,
-      `البوابة: ${cal.portalName || titleEs} — ${cal.portalUrl}`,
-      `حالة دورة 2027–2028: ${cal.nextCycleNote}`,
-      isUniv
-        ? `مرجع 2026 (مغلق): العادية ${cal.ordinaria} | الاستثنائية: ${cal.extraordinaria}\nالرسوم: ${cal.gradoTuitionNote}`
-        : `مرجع 2026 (مغلق): Grado Medio ${cal.medio} | Grado Superior ${cal.superior}\n${cal.publicFeeNote}`,
-    ];
-    navigator.clipboard?.writeText(lines.join("\n"));
+    const text = formatRtlClipboardMessage({
+      title: `مواعيد القبول — ${titleAr} (${titleEs})`,
+      subtitle: cal.portalName ? `البوابة: ${cal.portalName}` : undefined,
+      sections: [
+        {
+          heading: "حالة دورة 2027–2028",
+          lines: [cal.nextCycleNote],
+        },
+        {
+          heading: "مرجع الدورة السابقة (2026–2027)",
+          lines: isUniv
+            ? [
+                `العادية: ${cal.ordinaria}`,
+                `الاستثنائية: ${cal.extraordinaria}`,
+                `الرسوم الحكومية التقديرية: ${cal.gradoTuitionNote}`,
+              ]
+            : [
+                `Grado Medio: ${cal.medio}`,
+                `Grado Superior: ${cal.superior}`,
+                `التعليم عن بُعد (A Distancia): ${cal.distancia}`,
+                cal.publicFeeNote,
+              ],
+        },
+      ],
+    });
+    navigator.clipboard?.writeText(text);
     toast.success(`تم نسخ تقويم ${titleAr} للعميل`);
   };
 
