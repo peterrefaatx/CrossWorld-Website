@@ -162,6 +162,18 @@ services:
       - path: /team.html
         name: Cache-Control
         value: private, no-cache, no-store, must-revalidate
+      - path: /islamworld
+        name: X-Robots-Tag
+        value: noindex, nofollow, noarchive, nosnippet
+      - path: /islamworld
+        name: Cache-Control
+        value: private, no-cache, no-store, must-revalidate
+      - path: /islamworld/*
+        name: X-Robots-Tag
+        value: noindex, nofollow, noarchive, nosnippet
+      - path: /islamworld/*
+        name: Cache-Control
+        value: private, no-cache, no-store, must-revalidate
       - path: /islamworld.html
         name: X-Robots-Tag
         value: noindex, nofollow, noarchive, nosnippet

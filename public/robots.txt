@@ -3,121 +3,43 @@
 # AI Search & LLM Crawlers Permissions
 User-agent: GPTBot
 Allow: /
-Disallow: /islamworld/
-Disallow: /islamworld/*
-Disallow: /team/
-Disallow: /team/*
-Disallow: /team
 
 User-agent: OAI-SearchBot
 Allow: /
-Disallow: /islamworld/
-Disallow: /islamworld/*
-Disallow: /team/
-Disallow: /team/*
-Disallow: /team
 
 User-agent: ChatGPT-User
 Allow: /
-Disallow: /islamworld/
-Disallow: /islamworld/*
-Disallow: /team/
-Disallow: /team/*
-Disallow: /team
 
 User-agent: Bingbot
 Allow: /
-Disallow: /islamworld/
-Disallow: /islamworld/*
-Disallow: /team/
-Disallow: /team/*
-Disallow: /team
 
 User-agent: ClaudeBot
 Allow: /
-Disallow: /islamworld/
-Disallow: /islamworld/*
-Disallow: /team/
-Disallow: /team/*
-Disallow: /team
 
 User-agent: Claude-Web
 Allow: /
-Disallow: /islamworld/
-Disallow: /islamworld/*
-Disallow: /team/
-Disallow: /team/*
-Disallow: /team
 
 User-agent: Google-Extended
 Allow: /
-Disallow: /islamworld/
-Disallow: /islamworld/*
-Disallow: /team/
-Disallow: /team/*
-Disallow: /team
 
 User-agent: PerplexityBot
 Allow: /
-Disallow: /islamworld/
-Disallow: /islamworld/*
-Disallow: /team/
-Disallow: /team/*
-Disallow: /team
 
 User-agent: Bytespider
 Allow: /
-Disallow: /islamworld/
-Disallow: /islamworld/*
-Disallow: /team/
-Disallow: /team/*
-Disallow: /team
 
 User-agent: Applebot-Extended
 Allow: /
-Disallow: /islamworld/
-Disallow: /islamworld/*
-Disallow: /team/
-Disallow: /team/*
-Disallow: /team
 
 User-agent: anthropic-ai
 Allow: /
-Disallow: /islamworld/
-Disallow: /islamworld/*
-Disallow: /team/
-Disallow: /team/*
-Disallow: /team
 
 User-agent: Cohere-ai
 Allow: /
-Disallow: /islamworld/
-Disallow: /islamworld/*
-Disallow: /team/
-Disallow: /team/*
-Disallow: /team
 
 # General web crawlers (Google, Bing, Yahoo, DuckDuckGo, etc.)
 User-agent: *
 Allow: /
-
-# Private admin & internal team portal routes
-Disallow: /islamworld/
-Disallow: /islamworld/*
-Disallow: /team/
-Disallow: /team/*
-Disallow: /team
-Disallow: /datacenter/
-Disallow: /datacenter/*
-Disallow: /datacenter
-
-# Internal data & raw dumps
-Disallow: /uploads/
-Disallow: /uploads/*
-
-# Standalone utility & social bio page (QR codes only, not for SEO)
-Disallow: /linktree
-Disallow: /linktree/*
 
 # Explicitly allow AI Agent protocols & discovery
 Allow: /.well-known/

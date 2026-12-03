@@ -96,6 +96,10 @@
   X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
   Cache-Control: private, no-cache, no-store, must-revalidate
 
+/islamworld
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+  Cache-Control: private, no-cache, no-store, must-revalidate
+
 /islamworld/*
   X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
   Cache-Control: private, no-cache, no-store, must-revalidate
@@ -104,6 +108,9 @@
   X-Robots-Tag: noindex, nofollow
 
 /linktree
+  X-Robots-Tag: noindex, nofollow
+
+/linktree/
   X-Robots-Tag: noindex, nofollow
 
 # 6. Prevent Search & AI Indexing for Legal Policy Pages
