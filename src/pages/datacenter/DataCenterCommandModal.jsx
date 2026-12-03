@@ -87,7 +87,8 @@ export function DataCenterCommandModal({ open, onClose, onNavigate }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-[8vh] px-3 bg-black/60 backdrop-blur-xs"
+      className="fixed inset-0 z-[120] flex items-start justify-center px-3 bg-black/60 backdrop-blur-xs"
+      style={{ paddingTop: "max(3.5rem, calc(1rem + env(safe-area-inset-top, 0px)))" }}
       onClick={onClose}
     >
       <div

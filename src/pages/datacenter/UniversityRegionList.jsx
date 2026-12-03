@@ -90,7 +90,7 @@ export function UniversityRegionList({
               type="text"
               value={filterText}
               onChange={(e) => setFilterText(e.target.value)}
-              placeholder="تصفية حسب الجامعة، الرمز (UCM)، المدينة، أو الإقليم..."
+              placeholder="ابحث بالجامعة أو الرمز أو المدينة..."
               className="w-full h-9 pr-8 pl-3 rounded-full bg-[#F1F3F4] dark:bg-[#303134] text-xs text-[#202124] dark:text-[#E8EAED] placeholder:text-[#5F6368] dark:placeholder:text-[#9AA0A6] focus:outline-none focus:bg-white dark:focus:bg-[#202124] focus:ring-2 focus:ring-[#1A73E8]/30"
             />
           </div>

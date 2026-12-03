@@ -15,12 +15,15 @@ export function ConsultationDrawer({ open, onClose, onInspectRecord }) {
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-xs" onClick={onClose}>
+    <div className="fixed inset-0 z-[120] flex justify-end bg-black/50 backdrop-blur-xs" onClick={onClose}>
       <div
-        className="w-full max-w-md h-full bg-white dark:bg-[#282A2C] border-0 flex flex-col shadow-2xl"
+        className="w-full max-w-md h-[100dvh] bg-white dark:bg-[#282A2C] border-0 flex flex-col shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="p-4 border-b border-[#E8EAED] dark:border-[#3C4043] flex items-center justify-between bg-[#F0F4F9] dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED]">
+        <div
+          className="px-4 pb-3.5 border-b border-[#E8EAED] dark:border-[#3C4043] flex items-center justify-between bg-[#F0F4F9] dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED]"
+          style={{ paddingTop: "calc(1rem + env(safe-area-inset-top, 0px))" }}
+        >
           <div className="flex items-center gap-2">
             <ClipboardList className="w-4 h-4 text-[#1A73E8] dark:text-[#8AB4F8]" />
             <div>
@@ -98,7 +101,10 @@ export function ConsultationDrawer({ open, onClose, onInspectRecord }) {
           )}
         </div>
 
-        <div className="p-4 border-t border-[#E8EAED] dark:border-[#3C4043] space-y-2 bg-[#F8F9FA] dark:bg-[#202124]">
+        <div
+          className="px-4 pt-3 border-t border-[#E8EAED] dark:border-[#3C4043] space-y-2 bg-[#F8F9FA] dark:bg-[#202124]"
+          style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom, 0px))" }}
+        >
           <div className="grid grid-cols-2 gap-2">
             <AdminButton
               variant="primary"

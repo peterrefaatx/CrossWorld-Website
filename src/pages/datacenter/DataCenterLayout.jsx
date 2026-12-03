@@ -418,7 +418,7 @@ function DataCenterShell() {
   return (
     <div
       dir="rtl"
-      className={`min-h-screen admin-scope font-gsc antialiased ${
+      className={`min-h-screen overflow-x-hidden admin-scope font-gsc antialiased ${
         themeBgMap[adminTheme] || themeBgMap.zinc
       } ${isDark ? "dark" : ""}`}
     >
@@ -567,7 +567,9 @@ function DataCenterShell() {
         className={`fixed bottom-0 right-0 z-40 flex flex-col bg-[#F0F4F9] dark:bg-[#202124] border-0 shadow-none transition-all duration-200 ease-out select-none overflow-x-hidden ${
           isCollapsed ? "lg:w-16" : "lg:w-64"
         } w-72 max-w-[85vw] lg:max-w-none ${
-          mobileOpen ? "translate-x-0" : "translate-x-full lg:translate-x-0"
+          mobileOpen
+            ? "translate-x-0 pointer-events-auto"
+            : "translate-x-full lg:translate-x-0 pointer-events-none lg:pointer-events-auto"
         }`}
         style={{ top: "calc(4rem + env(safe-area-inset-top, 0px))" }}
       >
@@ -781,7 +783,11 @@ function DataCenterShell() {
 
       {regulatedModalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/55 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center px-3 sm:p-6 bg-black/55 backdrop-blur-xs"
+          style={{
+            paddingTop: "max(0.75rem, env(safe-area-inset-top, 0px))",
+            paddingBottom: "max(0.75rem, env(safe-area-inset-bottom, 0px))",
+          }}
           onClick={() => setRegulatedModalOpen(false)}
         >
           <div

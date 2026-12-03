@@ -135,9 +135,15 @@ export default function GlobalResearchWorkspace() {
       setQuery(qUrl);
       setDebouncedQuery(qUrl);
     }
-    if (recUrl && recUrl !== selectedId) {
-      setSelectedId(recUrl);
-      trackView(recUrl);
+    if (recUrl) {
+      if (recUrl !== selectedId) {
+        setSelectedId(recUrl);
+        trackView(recUrl);
+      }
+      if (window.innerWidth < 1024) {
+        setMobileHistory([]);
+        setMobileDetailOpen(true);
+      }
     }
   }, [searchParams]);
 

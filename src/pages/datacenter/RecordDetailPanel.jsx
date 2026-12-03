@@ -140,7 +140,7 @@ export function RecordDetailPanel({
   };
 
   const containerClass = isMobileOverlay
-    ? "fixed inset-0 z-[110] bg-[#F0F4F9] dark:bg-[#202124] flex flex-col overflow-hidden"
+    ? "fixed inset-0 h-[100dvh] z-[110] bg-[#F0F4F9] dark:bg-[#202124] flex flex-col overflow-hidden"
     : "bg-white dark:bg-[#282A2C] rounded-2xl border-0 shadow-none flex flex-col max-h-[calc(100vh-6rem)] overflow-hidden";
 
   return (
@@ -148,8 +148,15 @@ export function RecordDetailPanel({
       className={containerClass}
       aria-label={isMobileOverlay ? "تفاصيل السجل على الموبايل" : "تفاصيل السجل"}
     >
-      {/* Clean Header Strip (Matches AdminCardSubStrip) */}
-      <div className="p-4 sm:p-5 bg-[#F8F9FA] dark:bg-[#282A2C] border-b border-[#E8EAED] dark:border-[#3C4043] shrink-0 space-y-3">
+      {/* Clean Header Strip (Matches AdminCardSubStrip with iOS safe-area-inset-top clearance) */}
+      <div
+        className="px-4 pb-3.5 sm:p-5 bg-[#F8F9FA] dark:bg-[#282A2C] border-b border-[#E8EAED] dark:border-[#3C4043] shrink-0 space-y-2.5"
+        style={
+          isMobileOverlay
+            ? { paddingTop: "calc(0.85rem + env(safe-area-inset-top, 0px))" }
+            : { paddingTop: "1rem" }
+        }
+      >
         <div className="flex items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5 min-w-0">
             {isMobileOverlay && (
