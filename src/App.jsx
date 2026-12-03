@@ -57,9 +57,11 @@ const TeamSettings = lazyWithRetry(() => import('./pages/team/TeamSettings'));
 
 // Study & Equivalency Data Center PWA (Open internal consultant tool, noindex, no GA4)
 const DataCenterLayout = lazyWithRetry(() => import('./pages/datacenter/DataCenterLayout'));
+const GlobalResearchWorkspace = lazyWithRetry(() => import('./pages/datacenter/GlobalResearchWorkspace'));
 const UniversityExplorer = lazyWithRetry(() => import('./pages/datacenter/UniversityExplorer'));
 const FpExplorer = lazyWithRetry(() => import('./pages/datacenter/FpExplorer'));
 const EquivalencyCenter = lazyWithRetry(() => import('./pages/datacenter/EquivalencyCenter'));
+const AdmissionsHub = lazyWithRetry(() => import('./pages/datacenter/AdmissionsHub'));
 
 // Custom Suspense wrapper that doesn't interfere with navbar state
 const NavbarFriendlySuspense = ({ children, fallback }) => {
@@ -144,12 +146,13 @@ const AuthenticatedApp = () => {
 
           {/* Study & Equivalency Data Center PWA (No login, noindex, no GA4) */}
           <Route path="/datacenter" element={<DataCenterLayout />}>
-            <Route index element={<Navigate to="/datacenter/public-universities" replace />} />
+            <Route index element={<GlobalResearchWorkspace />} />
             <Route path="public-universities" element={<UniversityExplorer sector="public" />} />
             <Route path="private-universities" element={<UniversityExplorer sector="private" />} />
             <Route path="public-fp" element={<FpExplorer sector="public" />} />
             <Route path="private-fp" element={<FpExplorer sector="private" />} />
             <Route path="equivalency" element={<EquivalencyCenter />} />
+            <Route path="admissions" element={<AdmissionsHub />} />
           </Route>
 
           {/* Language-prefixed routes */}
