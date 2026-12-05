@@ -1,22 +1,21 @@
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo, useEffect, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
 import {
   Search,
-  Wrench,
-  Briefcase,
   ShieldAlert,
-  ShieldCheck,
+  SlidersHorizontal,
   X,
-  CheckCircle2,
   ChevronLeft,
   ChevronRight,
   ChevronDown,
   ChevronUp,
-  Layers,
+  GraduationCap,
+  Building2,
 } from "lucide-react";
-import { AdminCard, AdminSelect } from "@/components/admin";
+import { AdminCard, AdminButton, AdminSelect } from "@/components/admin";
 import {
   FP_FAMILIAS_26,
+  FP_REGIONAL_CALENDARS_2026,
   FP_PUBLIC_CENTERS,
   FP_PRIVATE_CENTERS,
   FP_CYCLES_CATALOG,
@@ -53,20 +52,26 @@ function renderFpCycleLevelAr(level) {
   return <bdi dir="rtl">{level}</bdi>;
 }
 
-export default function FpExplorer({ sector = "public" }) {
-  const isPublic = sector === "public";
+export default function FpExplorer({ sector = "all" }) {
+  const [activeSector, setActiveSector] = useState(sector);
   const { lang, isEn } = useDataCenterStore();
   const [searchParams] = useSearchParams();
 
-  const [viewMode, setViewMode] = useState("by-cycle");
   const [query, setQuery] = useState(() => searchParams.get("q") || "");
   const [familiaFilter, setFamiliaFilter] = useState("all");
   const [levelFilter, setLevelFilter] = useState("all");
-  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [locationFilter, setLocationFilter] = useState("all");
+  const [modalityFilter, setModalityFilter] = useState("all");
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [systemGuideOpen, setSystemGuideOpen] = useState(false);
   const [selectedRecordId, setSelectedRecordId] = useState(null);
   const [mobileDetailOpen, setMobileDetailOpen] = useState(false);
   const [mobileHistory, setMobileHistory] = useState([]);
+  const detailColRef = useRef(null);
+
+  useEffect(() => {
+    setActiveSector(sector);
+  }, [sector]);
 
   useEffect(() => {
     const qParam = searchParams.get("q");
@@ -77,65 +82,189 @@ export default function FpExplorer({ sector = "public" }) {
     setSelectedRecordId(null);
     setMobileDetailOpen(false);
     setMobileHistory([]);
-  }, [sector]);
+  }, [activeSector]);
 
+  // Unique region/location options extracted reliably from portals and campuses
+  const regionOptions = useMemo(() => {
+    const map = new Map();
+    Object.values(FP_REGIONAL_CALENDARS_2026).forEach((cal) => {
+      map.set(cal.regionEs, isEn ? cal.regionEs : `${cal.regionAr} (${cal.regionEs})`);
+    });
+    FP_CAMPUS_REGISTRY.forEach((c) => {
+      if (c.regionEs && !c.regionEs.toLowerCase().includes("online") && !map.has(c.regionEs)) {
+        map.set(c.regionEs, c.regionEs);
+      }
+    });
+    return Array.from(map.entries()).map(([value, label]) => ({ value, label }));
+  }, [isEn]);
+
+  // Unified search across Programmes
   const filteredCycles = useMemo(() => {
+    // Modality only applies reliably to centres/campuses, not curriculum definitions; allow query + sector/family/level/location
     const q = normalizeText(query);
     return FP_CYCLES_CATALOG.filter((c) => {
+      if (activeSector === "public" && c.publicRegions.length === 0) return false;
+      if (activeSector === "private" && c.privateProviderIds.length === 0) return false;
       if (familiaFilter !== "all" && c.familiaId !== familiaFilter) return false;
       if (levelFilter === "medio" && !c.level.toLowerCase().includes("medio")) return false;
       if (levelFilter === "superior" && !c.level.toLowerCase().includes("superior")) return false;
+      if (locationFilter !== "all") {
+        const regMatches = c.publicRegions.some(
+          (regId) => FP_REGIONAL_CALENDARS_2026[regId]?.regionEs === locationFilter
+        );
+        const privMatches =
+          activeSector !== "public" &&
+          c.privateProviderIds.some((pid) =>
+            FP_CAMPUS_REGISTRY.some(
+              (camp) => camp.providerId === pid && camp.regionEs === locationFilter
+            )
+          );
+        if (!regMatches && !privMatches) return false;
+      }
       if (!q) return true;
+      const titleEn = FP_CYCLE_EN_MAP[c.id] || "";
+      const familyAr = FP_FAMILIAS_26.find((f) => f.id === c.familiaId)?.nameAr || "";
+      const familyEn = FP_FAMILIA_EN_MAP[c.familiaId] || "";
+      const regionTexts = c.publicRegions
+        .map((id) => {
+          const cal = FP_REGIONAL_CALENDARS_2026[id];
+          return cal ? `${cal.regionEs} ${cal.regionAr}` : id;
+        })
+        .join(" ");
       return (
         normalizeText(c.titleAr).includes(q) ||
         normalizeText(c.titleEs).includes(q) ||
+        normalizeText(titleEn).includes(q) ||
         normalizeText(c.familiaEs).includes(q) ||
+        normalizeText(familyAr).includes(q) ||
+        normalizeText(familyEn).includes(q) ||
+        normalizeText(c.level).includes(q) ||
+        normalizeText(regionTexts).includes(q) ||
         (c.aliases || []).some((a) => normalizeText(a).includes(q))
       );
     });
-  }, [query, familiaFilter, levelFilter]);
+  }, [query, activeSector, familiaFilter, levelFilter, locationFilter]);
 
-  const filteredCenters = useMemo(() => {
+  // Unified search across Centres (Public Portals, Private Networks, Physical RCD Campuses)
+  const filteredCentres = useMemo(() => {
     const q = normalizeText(query);
-    const list = isPublic ? FP_PUBLIC_CENTERS : FP_PRIVATE_CENTERS;
-    if (!q) return list;
-    return list.filter(
-      (item) =>
-        normalizeText(item.nameAr).includes(q) ||
-        normalizeText(item.nameEs).includes(q) ||
-        normalizeText(item.cities || "").includes(q)
-    );
-  }, [isPublic, query]);
+    const results = [];
 
-  const filteredCampuses = useMemo(() => {
+    // Skip centres when filtered strictly to a cycle-level / family that doesn't restrict centres unless query matches
+    if (activeSector !== "private" && modalityFilter === "all") {
+      FP_PUBLIC_CENTERS.forEach((p) => {
+        const cal = FP_REGIONAL_CALENDARS_2026[p.regionId];
+        if (locationFilter !== "all" && cal?.regionEs !== locationFilter) return;
+        const matchQuery =
+          !q ||
+          normalizeText(p.nameAr).includes(q) ||
+          normalizeText(p.nameEs).includes(q) ||
+          normalizeText(p.cities || "").includes(q) ||
+          normalizeText(cal?.regionEs || "").includes(q) ||
+          normalizeText(cal?.regionAr || "").includes(q);
+        if (!matchQuery) return;
+        results.push({
+          recId: `fp_pub_${p.id}`,
+          kind: "public_portal",
+          title: isEn ? p.nameEs : p.nameAr,
+          metaLine: `${trEn(p.cities, isEn)} · ${isEn ? "Public Portal" : "بوابة حكومية"}`,
+          status: null,
+        });
+      });
+    }
+
+    if (activeSector !== "public") {
+      FP_PRIVATE_CENTERS.forEach((p) => {
+        const mod = (p.modality || "").toLowerCase();
+        if (modalityFilter === "presencial" && !mod.includes("presencial") && !mod.includes("حضوري"))
+          return;
+        if (modalityFilter === "hybrid" && !mod.includes("semi") && !mod.includes("hybrid"))
+          return;
+        if (modalityFilter === "online" && !mod.includes("online") && !mod.includes("distancia"))
+          return;
+        if (
+          locationFilter !== "all" &&
+          !FP_CAMPUS_REGISTRY.some(
+            (camp) => camp.providerId === p.id && camp.regionEs === locationFilter
+          )
+        ) {
+          return;
+        }
+        const matchQuery =
+          !q ||
+          normalizeText(p.nameAr).includes(q) ||
+          normalizeText(p.nameEs).includes(q) ||
+          normalizeText(p.cities || "").includes(q) ||
+          normalizeText(p.modality || "").includes(q);
+        if (!matchQuery) return;
+        results.push({
+          recId: `fp_priv_${p.id}`,
+          kind: "private_network",
+          title: isEn ? p.nameEs || p.nameAr : p.nameAr,
+          metaLine: `${trEn(p.cities, isEn)} · ${isEn ? "Private Network" : "شبكة خاصة"} · ${p.modality}`,
+          status: null,
+        });
+      });
+
+      FP_CAMPUS_REGISTRY.forEach((c) => {
+        const mod = (c.modality || "").toLowerCase();
+        if (modalityFilter === "online" && !mod.includes("online")) return;
+        if (modalityFilter === "presencial" && mod.includes("online") && !mod.includes("presencial"))
+          return;
+        if (modalityFilter === "hybrid" && !mod.includes("semi") && !mod.includes("híbr")) return;
+        if (locationFilter !== "all" && c.regionEs !== locationFilter) return;
+
+        const matchQuery =
+          !q ||
+          normalizeText(c.campusNameAr).includes(q) ||
+          normalizeText(c.campusNameEs).includes(q) ||
+          normalizeText(c.officialCentreName || "").includes(q) ||
+          normalizeText(c.providerNameEs).includes(q) ||
+          normalizeText(c.city).includes(q) ||
+          normalizeText(c.regionEs).includes(q) ||
+          normalizeText(c.modality).includes(q) ||
+          (c.programmesSample || []).some((pr) => normalizeText(pr).includes(q));
+        if (!matchQuery) return;
+        results.push({
+          recId: `fp_camp_${c.id}`,
+          kind: "campus",
+          title: isEn ? c.campusNameEs || c.officialCentreName : c.campusNameAr,
+          metaLine: `${c.city}${c.regionEs ? `, ${trEn(c.regionEs, isEn)}` : ""} · ${c.modality}`,
+          status: c.verificationStatus,
+        });
+      });
+    }
+
+    return results;
+  }, [query, activeSector, modalityFilter, locationFilter, isEn]);
+
+  const matchingFamilias = useMemo(() => {
     const q = normalizeText(query);
-    if (!q) return FP_CAMPUS_REGISTRY;
-    return FP_CAMPUS_REGISTRY.filter(
-      (c) =>
-        normalizeText(c.campusNameAr).includes(q) ||
-        normalizeText(c.campusNameEs).includes(q) ||
-        normalizeText(c.providerNameEs).includes(q) ||
-        normalizeText(c.city).includes(q) ||
-        normalizeText(c.modality).includes(q)
-    );
-  }, [query]);
+    if (!q && familiaFilter === "all") return [];
+    return FP_FAMILIAS_26.filter((f) => {
+      if (familiaFilter !== "all" && f.id !== familiaFilter) return false;
+      if (!q) return true;
+      return (
+        normalizeText(f.nameAr).includes(q) ||
+        normalizeText(f.nameEs).includes(q) ||
+        normalizeText(FP_FAMILIA_EN_MAP[f.id] || "").includes(q) ||
+        normalizeText(f.code).includes(q)
+      );
+    });
+  }, [query, familiaFilter]);
+
+  const activeFilterCount =
+    (familiaFilter !== "all" ? 1 : 0) +
+    (levelFilter !== "all" ? 1 : 0) +
+    (locationFilter !== "all" ? 1 : 0) +
+    (modalityFilter !== "all" ? 1 : 0);
 
   const fallbackRecordId = useMemo(() => {
-    if (viewMode === "by-cycle" && filteredCycles.length > 0) {
-      return `fp_cyc_${filteredCycles[0].id}`;
-    }
-    if (viewMode === "by-center" && filteredCenters.length > 0) {
-      const c = filteredCenters[0];
-      return isPublic ? `fp_pub_${c.id}` : `fp_priv_${c.id}`;
-    }
-    if (viewMode === "by-campus" && filteredCampuses.length > 0) {
-      return `fp_camp_${filteredCampuses[0].id}`;
-    }
-    if (viewMode === "familias" && FP_FAMILIAS_26.length > 0) {
-      return `fp_fam_${FP_FAMILIAS_26[0].id}`;
-    }
+    if (filteredCycles.length > 0) return `fp_cyc_${filteredCycles[0].id}`;
+    if (filteredCentres.length > 0) return filteredCentres[0].recId;
+    if (matchingFamilias.length > 0) return `fp_fam_${matchingFamilias[0].id}`;
     return FP_CYCLES_CATALOG.length > 0 ? `fp_cyc_${FP_CYCLES_CATALOG[0].id}` : null;
-  }, [viewMode, filteredCycles, filteredCenters, filteredCampuses, isPublic]);
+  }, [filteredCycles, filteredCentres, matchingFamilias]);
 
   const activeRecord = useMemo(() => {
     const id = selectedRecordId || fallbackRecordId;
@@ -152,6 +281,8 @@ export default function FpExplorer({ sector = "public" }) {
     setSelectedRecordId(id);
     if (window.innerWidth < 1024) {
       setMobileDetailOpen(true);
+    } else if (detailColRef.current && detailColRef.current.getBoundingClientRect().top < 72) {
+      detailColRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
 
@@ -165,117 +296,51 @@ export default function FpExplorer({ sector = "public" }) {
     setMobileDetailOpen(false);
   };
 
+  const resetAllFilters = () => {
+    setFamiliaFilter("all");
+    setLevelFilter("all");
+    setLocationFilter("all");
+    setModalityFilter("all");
+  };
+
+  const quickChips = useMemo(
+    () => [
+      { id: "ifc", type: "familia", label: isEn ? "IT & Web (IFC)" : "البرمجة والشبكات (IFC)" },
+      { id: "san", type: "familia", label: isEn ? "Healthcare (SAN)" : "الصحة (SAN)" },
+      { id: "adg", type: "familia", label: isEn ? "Admin & Finance" : "الإدارة والمالية" },
+      { id: "superior", type: "level", label: "Grado Superior" },
+      { id: "medio", type: "level", label: "Grado Medio" },
+    ],
+    [isEn]
+  );
+
+  const totalMatches = filteredCycles.length + filteredCentres.length + matchingFamilias.length;
+
   return (
-    <div className="space-y-4">
-      <AdminCard className="p-4 sm:p-5 space-y-3">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#E8F0FE] dark:bg-[#004A77] text-[#1A73E8] dark:text-[#C2E7FF] flex items-center justify-center shrink-0">
-              {isPublic ? <Wrench className="w-5 h-5" /> : <Briefcase className="w-5 h-5" />}
-            </div>
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-base font-bold text-[#202124] dark:text-[#E8EAED]">
-                  {isEn
-                    ? isPublic
-                      ? "Spanish Public Vocational Training (FP Pública)"
-                      : "Accredited Private Vocational Training (FP Privada Oficial)"
-                    : isPublic
-                    ? "التكوين المهني الحكومي في إسبانيا (FP Pública)"
-                    : "التكوين المهني الخاص المعتمد (FP Privada Oficial)"}
-                </h2>
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#E6F4EA] dark:bg-[#1E8E3E]/20 text-[#137333] dark:text-[#81C995]">
-                  <CheckCircle2 className="w-3 h-3" /> TodoFP <bdi dir="ltr">2026</bdi>
-                </span>
-              </div>
+    <div className="space-y-3.5">
+      {/* Compact Header & Unified Search Bar */}
+      <AdminCard className="p-3.5 sm:p-4 space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="hidden lg:block text-sm font-bold text-[#202124] dark:text-[#E8EAED]">
+            {isEn ? "Vocational Training (FP)" : "التكوين المهني (FP)"}
+          </h2>
 
-              <button
-                type="button"
-                onClick={() => setSystemGuideOpen((v) => !v)}
-                className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-[#1A73E8] dark:text-[#8AB4F8] hover:underline cursor-pointer"
-              >
-                <span>
-                  {isEn
-                    ? "Grades A–E Framework (LO 3/2022) & Study Residency (RD 1155/2024)"
-                    : "دليل هيكل الدرجات A–E (LO 3/2022) وإقامة الدراسة (RD 1155/2024)"}
-                </span>
-                {systemGuideOpen ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-              </button>
-            </div>
-          </div>
-
-          <div className={`grid ${isPublic ? "grid-cols-3" : "grid-cols-4"} sm:inline-flex rounded-full bg-[#F1F3F4] dark:bg-[#202124] p-1 w-full sm:w-auto shrink-0`}>
-            <button
-              type="button"
-              onClick={() => {
-                setViewMode("by-cycle");
-                setSelectedRecordId(null);
-              }}
-              className={`px-2 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold cursor-pointer truncate ${
-                viewMode === "by-cycle"
-                  ? "bg-[#1A73E8] text-white"
-                  : "text-[#5F6368] dark:text-[#9AA0A6]"
-              }`}
-            >
-              {isEn ? `Programmes (${filteredCycles.length})` : `التخصصات (${filteredCycles.length})`}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setViewMode("by-center");
-                setSelectedRecordId(null);
-              }}
-              className={`px-2 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold cursor-pointer truncate ${
-                viewMode === "by-center"
-                  ? "bg-[#1A73E8] text-white"
-                  : "text-[#5F6368] dark:text-[#9AA0A6]"
-              }`}
-            >
+          <button
+            type="button"
+            onClick={() => setSystemGuideOpen((v) => !v)}
+            className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#1A73E8] dark:text-[#8AB4F8] hover:underline cursor-pointer"
+          >
+            <span>
               {isEn
-                ? isPublic
-                  ? `Portals (${filteredCenters.length})`
-                  : `Networks (${filteredCenters.length})`
-                : `${isPublic ? "الأماكن" : "الشبكات"} (${filteredCenters.length})`}
-            </button>
-            {!isPublic && (
-              <button
-                type="button"
-                onClick={() => {
-                  setViewMode("by-campus");
-                  setSelectedRecordId(null);
-                }}
-                className={`px-2 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold cursor-pointer truncate ${
-                  viewMode === "by-campus"
-                    ? "bg-[#1A73E8] text-white"
-                    : "text-[#5F6368] dark:text-[#9AA0A6]"
-                }`}
-              >
-                {isEn ? `Campuses (${filteredCampuses.length})` : `الفروع (${filteredCampuses.length})`}
-              </button>
-            )}
-            <button
-              type="button"
-              onClick={() => {
-                setViewMode("familias");
-                setSelectedRecordId(null);
-              }}
-              className={`px-2 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold cursor-pointer truncate ${
-                viewMode === "familias"
-                  ? "bg-[#1A73E8] text-white"
-                  : "text-[#5F6368] dark:text-[#9AA0A6]"
-              }`}
-            >
-              {isEn ? "Families (26)" : "المجالات (26)"}
-            </button>
-          </div>
+                ? "Grades A–E (LO 3/2022) & Visa Rules (RD 1155/2024)"
+                : "هيكل الدرجات A–E وإقامة الدراسة (RD 1155/2024)"}
+            </span>
+            {systemGuideOpen ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+          </button>
         </div>
 
         {systemGuideOpen && (
-          <div className="pt-3 border-t border-[#E8EAED] dark:border-[#3C4043] space-y-2.5 text-xs">
-            <div className="font-bold text-[#202124] dark:text-white">
-              {isEn ? "Official Vocational Structure" : "الهيكل الرسمي للتكوين المهني"} (
-              <bdi dir="ltr">{FP_SYSTEM_OVERVIEW.lawRef}</bdi>)
-            </div>
+          <div className="pt-2.5 border-t border-[#E8EAED] dark:border-[#3C4043] space-y-2.5 text-xs">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
               {FP_SYSTEM_OVERVIEW.grades.map((g) => (
                 <div
@@ -290,194 +355,309 @@ export default function FpExplorer({ sector = "public" }) {
                 </div>
               ))}
             </div>
-            <div className="p-3 rounded-xl bg-[#FEF7E0] dark:bg-[#3F2E12] text-[#B06000] dark:text-[#FDD663] space-y-1">
+            <div className="p-3 rounded-xl bg-[#E8F0FE] dark:bg-[#004A77]/45 text-[#1967D2] dark:text-[#C2E7FF] space-y-1">
               <div className="font-bold">
                 {isEn
                   ? "Student Visa & Stay Rules (RD 1155/2024)"
                   : FP_SYSTEM_OVERVIEW.immigrationNoteRD1155_2024.title}
               </div>
-              {(isEn
-                ? [
-                    "Must be enrolled at an officially RCD-registered educational centre in Spain (brand network alone is insufficient).",
-                    "In-person or hybrid attendance >=50% is mandatory for initial student visa and residence renewals.",
-                    "Fully 100% online FP programmes do not qualify for a Spanish student visa.",
-                  ]
-                : FP_SYSTEM_OVERVIEW.immigrationNoteRD1155_2024.rules
-              ).map((r) => (
-                <div key={r}>• {r}</div>
-              ))}
+              <div className="text-[#3C4043] dark:text-[#E8EAED] space-y-0.5">
+                {(isEn
+                  ? [
+                      "Must be enrolled at an officially RCD-registered educational centre in Spain (brand network alone is insufficient).",
+                      "In-person or hybrid attendance >=50% is mandatory for initial student visa and residence renewals.",
+                      "Fully 100% online FP programmes do not qualify for a Spanish student visa.",
+                    ]
+                  : FP_SYSTEM_OVERVIEW.immigrationNoteRD1155_2024.rules
+                ).map((r) => (
+                  <div key={r}>• {r}</div>
+                ))}
+              </div>
             </div>
           </div>
         )}
 
-        {viewMode !== "familias" && (
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5">
-            <div className="md:col-span-6 flex items-center gap-2">
-              <div className="relative flex-1">
-                <Search
-                  className={`w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] absolute ${
-                    isEn ? "left-3.5" : "right-3.5"
-                  } top-1/2 -translate-y-1/2 pointer-events-none`}
-                />
-                <input
-                  type="text"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder={
-                    isEn
-                      ? "Search FP cycle (DAW, Nursing, Dental) or city..."
-                      : "ابحث بالتخصص المهني (DAW، تمريض، أسنان) أو المدينة..."
-                  }
-                  className={`w-full h-10 ${
-                    isEn ? "pl-10 pr-9" : "pr-10 pl-9"
-                  } rounded-full bg-[#E9EEF6] dark:bg-[#303134] text-xs text-[#202124] dark:text-[#E8EAED] placeholder:text-[#5F6368] dark:placeholder:text-[#9AA0A6] focus:outline-none focus:bg-white dark:focus:bg-[#202124] focus:ring-2 focus:ring-[#1A73E8]/30`}
-                />
-                {query && (
-                  <button
-                    type="button"
-                    onClick={() => setQuery("")}
-                    className={`absolute ${
-                      isEn ? "right-3" : "left-3"
-                    } top-1/2 -translate-y-1/2 p-1 text-[#5F6368] cursor-pointer`}
-                  >
-                    <X className="w-3.5 h-3.5" />
-                  </button>
-                )}
-              </div>
-              {viewMode === "by-cycle" && (
+        {/* Unified Discovery Search + Filter Button */}
+        <div className="flex items-center gap-2">
+          <div className="relative flex-1">
+            <Search
+              className={`w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] absolute ${
+                isEn ? "left-3.5" : "right-3.5"
+              } top-1/2 -translate-y-1/2 pointer-events-none`}
+            />
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={
+                isEn
+                  ? "Search FP programme (DAW, Nursing), centre (iLERNA), family, or city..."
+                  : "ابحث عن تخصص مهني (DAW، تمريض)، مركز، مجال مهني، أو مدينة..."
+              }
+              className={`w-full h-11 sm:h-10 ${
+                isEn ? "pl-10 pr-9" : "pr-10 pl-9"
+              } rounded-full bg-[#E9EEF6] dark:bg-[#303134] text-xs text-[#202124] dark:text-[#E8EAED] placeholder:text-[#5F6368] dark:placeholder:text-[#9AA0A6] focus:outline-none focus:bg-white dark:focus:bg-[#202124] focus:ring-2 focus:ring-[#1A73E8]/30`}
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setQuery("")}
+                aria-label={isEn ? "Clear search" : "مسح البحث"}
+                className={`absolute ${
+                  isEn ? "right-3" : "left-3"
+                } top-1/2 -translate-y-1/2 p-1 text-[#5F6368] hover:text-[#202124] dark:hover:text-white cursor-pointer`}
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+
+          <AdminButton
+            variant={filtersOpen || activeFilterCount > 0 ? "primary" : "secondary"}
+            size="md"
+            icon={SlidersHorizontal}
+            onClick={() => setFiltersOpen((v) => !v)}
+          >
+            <span className="hidden sm:inline">{isEn ? "Filter" : "تصفية"}</span>
+            {activeFilterCount > 0 && (
+              <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-white/25 tabular-nums">
+                {activeFilterCount}
+              </span>
+            )}
+          </AdminButton>
+        </div>
+
+        {/* Sector Tabs + Compact Quick Filters */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="inline-flex rounded-full bg-[#F1F3F4] dark:bg-[#202124] p-1 self-start">
+            {[
+              { id: "all", label: isEn ? "All" : "الكل" },
+              { id: "public", label: isEn ? "Public" : "حكومي" },
+              { id: "private", label: isEn ? "Private" : "خاص" },
+            ].map((tab) => {
+              const active = activeSector === tab.id;
+              return (
                 <button
+                  key={tab.id}
                   type="button"
-                  onClick={() => setMobileFiltersOpen((v) => !v)}
-                  className={`md:hidden h-10 px-3 rounded-full text-xs font-semibold shrink-0 cursor-pointer ${
-                    mobileFiltersOpen || familiaFilter !== "all" || levelFilter !== "all"
+                  onClick={() => {
+                    setActiveSector(tab.id);
+                    if (tab.id === "public") setModalityFilter("all");
+                  }}
+                  className={`px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-colors ${
+                    active
                       ? "bg-[#1A73E8] text-white"
-                      : "bg-[#F1F3F4] dark:bg-[#303134] text-[#202124] dark:text-[#E8EAED]"
+                      : "text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED]"
                   }`}
                 >
-                  {isEn ? "Filter" : "تصفية"}
+                  {tab.label}
                 </button>
-              )}
-            </div>
+              );
+            })}
+          </div>
 
-            {viewMode === "by-cycle" && (
-              <>
-                <div className={`md:col-span-3 ${mobileFiltersOpen ? "block" : "hidden md:block"}`}>
-                  <AdminSelect
-                    inModal
-                    value={familiaFilter}
-                    onChange={(e) => setFamiliaFilter(e.target.value)}
-                    options={[
-                      {
-                        value: "all",
-                        label: isEn ? "All Professional Families (26)" : "كل المجالات المهنية (26)",
-                      },
-                      ...FP_FAMILIAS_26.map((f) => ({
-                        value: f.id,
-                        label: isEn ? FP_FAMILIA_EN_MAP[f.id] || f.nameEs : f.nameAr,
-                      })),
-                    ]}
-                  />
-                </div>
-                <div className={`md:col-span-3 ${mobileFiltersOpen ? "block" : "hidden md:block"}`}>
-                  <AdminSelect
-                    inModal
-                    value={levelFilter}
-                    onChange={(e) => setLevelFilter(e.target.value)}
-                    options={[
-                      {
-                        value: "all",
-                        label: isEn ? "All Levels (Medio + Superior)" : "كل المستويات (Medio + Superior)",
-                      },
-                      {
-                        value: "medio",
-                        label: isEn ? "Grado Medio (Intermediate)" : "Grado Medio (بعد الإعدادية)",
-                      },
-                      {
-                        value: "superior",
-                        label: isEn ? "Grado Superior (Higher Technician)" : "Grado Superior (بعد الثانوية)",
-                      },
-                    ]}
-                  />
-                </div>
-              </>
+          <div className="flex items-center gap-1.5 overflow-x-auto flex-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {quickChips.map((chip) => {
+              const active =
+                chip.type === "familia"
+                  ? familiaFilter === chip.id
+                  : levelFilter === chip.id;
+              return (
+                <button
+                  key={chip.id}
+                  type="button"
+                  onClick={() => {
+                    if (chip.type === "familia") {
+                      setFamiliaFilter((prev) => (prev === chip.id ? "all" : chip.id));
+                    } else {
+                      setLevelFilter((prev) => (prev === chip.id ? "all" : chip.id));
+                    }
+                  }}
+                  className={`px-2.5 py-1 rounded-full text-[11px] font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                    active
+                      ? "bg-[#D3E3FD] dark:bg-[#004A77] text-[#1A73E8] dark:text-[#C2E7FF] font-semibold"
+                      : "bg-[#F1F3F4] dark:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED]"
+                  }`}
+                >
+                  {chip.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Desktop Inline Contextual Filters */}
+        {filtersOpen && (
+          <div className="hidden md:grid md:grid-cols-4 gap-2.5 pt-2.5 border-t border-[#E8EAED] dark:border-[#3C4043] items-center">
+            <AdminSelect
+              inModal
+              value={familiaFilter}
+              onChange={(e) => setFamiliaFilter(e.target.value)}
+              options={[
+                { value: "all", label: isEn ? "Family: All" : "المجال: الكل" },
+                ...FP_FAMILIAS_26.map((f) => ({
+                  value: f.id,
+                  label: isEn ? FP_FAMILIA_EN_MAP[f.id] || f.nameEs : f.nameAr,
+                })),
+              ]}
+            />
+            <AdminSelect
+              inModal
+              value={levelFilter}
+              onChange={(e) => setLevelFilter(e.target.value)}
+              options={[
+                { value: "all", label: isEn ? "Level: All" : "المستوى: الكل" },
+                { value: "medio", label: isEn ? "Grado Medio (Intermediate)" : "Grado Medio (متوسط)" },
+                { value: "superior", label: isEn ? "Grado Superior (Higher)" : "Grado Superior (عالي)" },
+              ]}
+            />
+            <AdminSelect
+              inModal
+              value={locationFilter}
+              onChange={(e) => setLocationFilter(e.target.value)}
+              options={[
+                { value: "all", label: isEn ? "Region: All" : "الإقليم: الكل" },
+                ...regionOptions,
+              ]}
+            />
+            {activeSector !== "public" ? (
+              <AdminSelect
+                inModal
+                value={modalityFilter}
+                onChange={(e) => setModalityFilter(e.target.value)}
+                options={[
+                  { value: "all", label: isEn ? "Modality: All" : "النمط: الكل" },
+                  { value: "presencial", label: isEn ? "On-campus (Presencial)" : "حضوري (Presencial)" },
+                  { value: "hybrid", label: isEn ? "Hybrid (Semipresencial)" : "هجين (Semipresencial)" },
+                  { value: "online", label: isEn ? "Online (Visa Ineligible)" : "أونلاين (غير مؤهل للفيزا)" },
+                ]}
+              />
+            ) : (
+              <div className="flex justify-end">
+                {activeFilterCount > 0 && (
+                  <AdminButton variant="ghost" size="sm" onClick={resetAllFilters}>
+                    {isEn ? "Reset Filters" : "إعادة الضبط"}
+                  </AdminButton>
+                )}
+              </div>
             )}
           </div>
         )}
       </AdminCard>
 
-      {/* Master-Detail Split */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        <div className="lg:col-span-5">
-          {viewMode === "by-cycle" && (
-            <AdminCard className="divide-y divide-[#F1F3F4] dark:divide-[#3C4043]">
-              {filteredCycles.length === 0 ? (
-                <div className="p-8 text-center text-xs text-[#5F6368] dark:text-[#9AA0A6]">
-                  {isEn ? "No matching programmes found." : "لا توجد دورات مطابقة للبحث."}
-                </div>
-              ) : (
-                filteredCycles.map((cycle) => {
-                  const recId = `fp_cyc_${cycle.id}`;
-                  const isActive = activeRecord?.id === recId;
-                  return (
-                    <button
-                      key={cycle.id}
-                      type="button"
-                      onClick={() => handleSelectRecord(recId)}
-                      className={`w-full px-4 py-3 flex items-start justify-between gap-2 ${
-                        isEn ? "text-left" : "text-right"
-                      } transition-colors cursor-pointer ${
-                        isActive
-                          ? "bg-[#D3E3FD]/55 dark:bg-[#004A77]/70"
-                          : "hover:bg-[#F8F9FA] dark:hover:bg-[#303134]/60"
-                      }`}
-                    >
-                      <div className="min-w-0 flex-1 space-y-1">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="text-xs font-bold text-[#202124] dark:text-[#E8EAED]">
-                            {isEn ? FP_CYCLE_EN_MAP[cycle.id] || cycle.titleEs : cycle.titleAr}
-                          </span>
-                          <span className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
-                            <bdi dir="ltr">{cycle.titleEs}</bdi>
-                          </span>
-                        </div>
-                        <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                          {cycle.isRegulated ? (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FEF7E0] dark:bg-[#3F2E12] text-[#B06000] dark:text-[#FDD663] font-semibold">
-                              <ShieldAlert className="w-3 h-3" /> {isEn ? "Regulated" : "منظم"}
-                            </span>
-                          ) : (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#E6F4EA] dark:bg-[#1E8E3E]/20 text-[#137333] dark:text-[#81C995] font-semibold">
-                              <ShieldCheck className="w-3 h-3" /> {isEn ? "Non-Regulated" : "غير منظم"}
-                            </span>
-                          )}
-                          <span dir={isEn ? "ltr" : "rtl"} className="text-[#5F6368] dark:text-[#9AA0A6]">
-                            {isEn ? trEn(cycle.level, true) : renderFpCycleLevelAr(cycle.level)}
-                          </span>
-                        </div>
-                      </div>
-                      {isEn ? (
-                        <ChevronRight className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] shrink-0 mt-1" />
-                      ) : (
-                        <ChevronLeft className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] shrink-0 mt-1" />
-                      )}
-                    </button>
-                  );
-                })
-              )}
-            </AdminCard>
-          )}
+      {/* Mobile Filter Bottom Sheet */}
+      {filtersOpen && (
+        <div
+          className="md:hidden fixed inset-0 z-[115] bg-black/40 flex items-end"
+          onClick={() => setFiltersOpen(false)}
+        >
+          <div
+            className="w-full rounded-t-2xl bg-white dark:bg-[#282A2C] p-4 space-y-3 shadow-2xl"
+            style={{ paddingBottom: "calc(1rem + env(safe-area-inset-bottom, 0px))" }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-[#E8EAED] dark:border-[#3C4043] pb-2.5">
+              <span className="text-sm font-bold text-[#202124] dark:text-[#E8EAED]">
+                {isEn ? "Filter Vocational Training" : "تصفية التكوين المهني"}
+              </span>
+              <button
+                type="button"
+                onClick={() => setFiltersOpen(false)}
+                className="p-1.5 rounded-full text-[#5F6368] hover:bg-black/5 dark:hover:bg-white/10"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
 
-          {viewMode === "by-center" && (
-            <AdminCard className="divide-y divide-[#F1F3F4] dark:divide-[#3C4043]">
-              {filteredCenters.map((c) => {
-                const recId = isPublic ? `fp_pub_${c.id}` : `fp_priv_${c.id}`;
+            <div className="space-y-3">
+              <AdminSelect
+                inModal
+                label={isEn ? "Professional Family" : "المجال المهني"}
+                value={familiaFilter}
+                onChange={(e) => setFamiliaFilter(e.target.value)}
+                options={[
+                  { value: "all", label: isEn ? "All Professional Families" : "كل المجالات" },
+                  ...FP_FAMILIAS_26.map((f) => ({
+                    value: f.id,
+                    label: isEn ? FP_FAMILIA_EN_MAP[f.id] || f.nameEs : f.nameAr,
+                  })),
+                ]}
+              />
+              <AdminSelect
+                inModal
+                label={isEn ? "Programme Level" : "مستوى البرنامج"}
+                value={levelFilter}
+                onChange={(e) => setLevelFilter(e.target.value)}
+                options={[
+                  { value: "all", label: isEn ? "All Levels" : "كل المستويات" },
+                  { value: "medio", label: isEn ? "Grado Medio (Intermediate)" : "Grado Medio (متوسط)" },
+                  { value: "superior", label: isEn ? "Grado Superior (Higher)" : "Grado Superior (عالي)" },
+                ]}
+              />
+              <AdminSelect
+                inModal
+                label={isEn ? "Region" : "الإقليم"}
+                value={locationFilter}
+                onChange={(e) => setLocationFilter(e.target.value)}
+                options={[
+                  { value: "all", label: isEn ? "All Regions" : "كل الأقاليم" },
+                  ...regionOptions,
+                ]}
+              />
+              {activeSector !== "public" && (
+                <AdminSelect
+                  inModal
+                  label={isEn ? "Study Modality" : "نمط الحضور"}
+                  value={modalityFilter}
+                  onChange={(e) => setModalityFilter(e.target.value)}
+                  options={[
+                    { value: "all", label: isEn ? "All Modalities" : "كل الأنماط" },
+                    { value: "presencial", label: isEn ? "On-campus (Presencial)" : "حضوري (Presencial)" },
+                    { value: "hybrid", label: isEn ? "Hybrid (Semipresencial)" : "هجين (Semipresencial)" },
+                    { value: "online", label: isEn ? "Online (Visa Ineligible)" : "أونلاين (غير مؤهل للفيزا)" },
+                  ]}
+                />
+              )}
+            </div>
+
+            <div className="grid grid-cols-2 gap-2 pt-2">
+              <AdminButton
+                variant="secondary"
+                size="md"
+                onClick={() => {
+                  resetAllFilters();
+                  setFiltersOpen(false);
+                }}
+              >
+                {isEn ? "Reset" : "إعادة ضبط"}
+              </AdminButton>
+              <AdminButton variant="primary" size="md" onClick={() => setFiltersOpen(false)}>
+                {isEn ? `Show (${totalMatches})` : `عرض (${totalMatches})`}
+              </AdminButton>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Desktop Master-Detail Split / Mobile Full-Width List */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div className="lg:col-span-5 space-y-3">
+          {/* Matched FP Programmes */}
+          {filteredCycles.length > 0 && (
+            <AdminCard className="divide-y divide-[#F1F3F4] dark:divide-[#3C4043] overflow-hidden">
+              <div className="px-4 py-2 bg-[#F8F9FA] dark:bg-[#202124] flex items-center gap-1.5 text-[11px] font-semibold text-[#5F6368] dark:text-[#9AA0A6]">
+                <GraduationCap className="w-3.5 h-3.5 text-[#1A73E8] dark:text-[#8AB4F8]" />
+                <span>{isEn ? `FP Programmes · ${filteredCycles.length}` : `التخصصات المهنية · ${filteredCycles.length}`}</span>
+              </div>
+              {filteredCycles.map((cycle) => {
+                const recId = `fp_cyc_${cycle.id}`;
                 const isActive = activeRecord?.id === recId;
                 return (
                   <button
-                    key={c.id}
+                    key={cycle.id}
                     type="button"
                     onClick={() => handleSelectRecord(recId)}
-                    className={`w-full px-4 py-3 flex items-center justify-between gap-2 ${
+                    className={`w-full px-4 py-3 min-h-[56px] flex items-center justify-between gap-2.5 ${
                       isEn ? "text-left" : "text-right"
                     } transition-colors cursor-pointer ${
                       isActive
@@ -486,11 +666,18 @@ export default function FpExplorer({ sector = "public" }) {
                     }`}
                   >
                     <div className="min-w-0 flex-1 space-y-0.5">
-                      <div className="text-xs font-bold text-[#202124] dark:text-[#E8EAED] truncate">
-                        {isEn ? c.nameEs || c.nameAr : c.nameAr}
+                      <div className="text-xs font-semibold text-[#202124] dark:text-[#E8EAED] truncate">
+                        {isEn ? FP_CYCLE_EN_MAP[cycle.id] || cycle.titleEs : cycle.titleAr}
                       </div>
-                      <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate">
-                        <bdi dir="ltr">{c.nameEs}</bdi> · {trEn(c.cities, isEn)}
+                      <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
+                        {cycle.isRegulated && (
+                          <span className="inline-flex items-center gap-1 text-[#1967D2] dark:text-[#8AB4F8] font-semibold">
+                            <ShieldAlert className="w-3 h-3" /> {isEn ? "Regulated" : "منظم"} ·
+                          </span>
+                        )}
+                        <span dir={isEn ? "ltr" : "rtl"}>
+                          {isEn ? trEn(cycle.level, true) : renderFpCycleLevelAr(cycle.level)}
+                        </span>
                       </div>
                     </div>
                     {isEn ? (
@@ -504,17 +691,21 @@ export default function FpExplorer({ sector = "public" }) {
             </AdminCard>
           )}
 
-          {viewMode === "by-campus" && (
-            <AdminCard className="divide-y divide-[#F1F3F4] dark:divide-[#3C4043]">
-              {filteredCampuses.map((c) => {
-                const recId = `fp_camp_${c.id}`;
-                const isActive = activeRecord?.id === recId;
+          {/* Matched Centres, Portals & RCD Campuses */}
+          {filteredCentres.length > 0 && (
+            <AdminCard className="divide-y divide-[#F1F3F4] dark:divide-[#3C4043] overflow-hidden">
+              <div className="px-4 py-2 bg-[#F8F9FA] dark:bg-[#202124] flex items-center gap-1.5 text-[11px] font-semibold text-[#5F6368] dark:text-[#9AA0A6]">
+                <Building2 className="w-3.5 h-3.5 text-[#1A73E8] dark:text-[#8AB4F8]" />
+                <span>{isEn ? `Centres & Portals · ${filteredCentres.length}` : `المراكز والبوابات · ${filteredCentres.length}`}</span>
+              </div>
+              {filteredCentres.map((item) => {
+                const isActive = activeRecord?.id === item.recId;
                 return (
                   <button
-                    key={c.id}
+                    key={item.recId}
                     type="button"
-                    onClick={() => handleSelectRecord(recId)}
-                    className={`w-full px-4 py-3 flex items-center justify-between gap-2 ${
+                    onClick={() => handleSelectRecord(item.recId)}
+                    className={`w-full px-4 py-3 min-h-[56px] flex items-center justify-between gap-2.5 ${
                       isEn ? "text-left" : "text-right"
                     } transition-colors cursor-pointer ${
                       isActive
@@ -522,13 +713,13 @@ export default function FpExplorer({ sector = "public" }) {
                         : "hover:bg-[#F8F9FA] dark:hover:bg-[#303134]/60"
                     }`}
                   >
-                    <div className="min-w-0 flex-1 space-y-1">
-                      <div className="text-xs font-bold text-[#202124] dark:text-[#E8EAED] truncate">
-                        {isEn ? c.officialCentreName || c.campusNameAr : c.campusNameAr}
+                    <div className="min-w-0 flex-1 space-y-0.5">
+                      <div className="text-xs font-semibold text-[#202124] dark:text-[#E8EAED] truncate">
+                        {item.title}
                       </div>
                       <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
-                        <VerificationBadge status={c.verificationStatus} lang={lang} />
-                        <span><bdi dir="ltr">{c.modality}</bdi></span>
+                        {item.status && <VerificationBadge status={item.status} lang={lang} />}
+                        <span className="truncate">{item.metaLine}</span>
                       </div>
                     </div>
                     {isEn ? (
@@ -542,15 +733,13 @@ export default function FpExplorer({ sector = "public" }) {
             </AdminCard>
           )}
 
-          {viewMode === "familias" && (
-            <AdminCard className="divide-y divide-[#F1F3F4] dark:divide-[#3C4043]">
-              <div className="px-4 py-2.5 bg-[#F8F9FA] dark:bg-[#202124] text-xs font-bold text-[#202124] dark:text-[#E8EAED] flex items-center gap-1.5">
-                <Layers className="w-3.5 h-3.5 text-[#1A73E8] dark:text-[#8AB4F8]" />
-                <span>
-                  {isEn ? "26 Official Professional Families" : "المجالات المهنية الرسمية الـ 26"}
-                </span>
+          {/* Contextual Matching Professional Families (shown when searching/filtering by family) */}
+          {matchingFamilias.length > 0 && (
+            <AdminCard className="divide-y divide-[#F1F3F4] dark:divide-[#3C4043] overflow-hidden">
+              <div className="px-4 py-2 bg-[#F8F9FA] dark:bg-[#202124] text-[11px] font-semibold text-[#5F6368] dark:text-[#9AA0A6]">
+                {isEn ? `Professional Families · ${matchingFamilias.length}` : `المجالات المهنية · ${matchingFamilias.length}`}
               </div>
-              {FP_FAMILIAS_26.map((f) => {
+              {matchingFamilias.map((f) => {
                 const recId = `fp_fam_${f.id}`;
                 const isActive = activeRecord?.id === recId;
                 return (
@@ -574,7 +763,7 @@ export default function FpExplorer({ sector = "public" }) {
                         <bdi dir="ltr">{f.nameEs}</bdi>
                       </div>
                     </div>
-                    <span className="font-mono text-[11px] px-2 py-0.5 rounded-full bg-[#F1F3F4] dark:bg-[#303134] shrink-0">
+                    <span className="font-mono text-[11px] font-medium text-[#5F6368] dark:text-[#9AA0A6] shrink-0">
                       {f.code}
                     </span>
                   </button>
@@ -582,20 +771,35 @@ export default function FpExplorer({ sector = "public" }) {
               })}
             </AdminCard>
           )}
+
+          {totalMatches === 0 && (
+            <AdminCard className="p-6 text-center text-xs text-[#5F6368] dark:text-[#9AA0A6] space-y-2">
+              <div>{isEn ? "No matching vocational programmes or centres." : "لا توجد برامج أو مراكز مطابقة."}</div>
+              {activeFilterCount > 0 && (
+                <AdminButton variant="secondary" size="sm" onClick={resetAllFilters}>
+                  {isEn ? "Reset Filters" : "إعادة الضبط"}
+                </AdminButton>
+              )}
+            </AdminCard>
+          )}
         </div>
 
-        {/* Sticky Desktop Inspector */}
-        <div className="hidden lg:block lg:col-span-7 sticky top-20">
-          {activeRecord && (
+        {/* Desktop Inspector (Full natural height, non-scrollable on desktop) */}
+        <div ref={detailColRef} className="hidden lg:block lg:col-span-7 scroll-mt-20">
+          {activeRecord ? (
             <RecordDetailPanel
               record={activeRecord}
               onSelectRecordId={(id) => handleSelectRecord(id)}
             />
+          ) : (
+            <AdminCard className="p-8 text-center text-xs text-[#5F6368] dark:text-[#9AA0A6]">
+              {isEn ? "Select a vocational programme or centre." : "اختر تخصصاً مهنياً أو مركزاً."}
+            </AdminCard>
           )}
         </div>
       </div>
 
-      {/* Mobile Fullscreen Detail Overlay */}
+      {/* Dedicated Mobile Fullscreen Detail Overlay */}
       {mobileDetailOpen && activeRecord && (
         <div className="lg:hidden">
           <RecordDetailPanel
@@ -604,11 +808,11 @@ export default function FpExplorer({ sector = "public" }) {
             backLabel={
               mobileHistory.length > 0
                 ? isEn
-                  ? "Back to previous"
-                  : "رجوع للسابق"
+                  ? "Back"
+                  : "السابق"
                 : isEn
-                ? "Back"
-                : "رجوع"
+                ? "Vocational Training"
+                : "التكوين المهني"
             }
             onClose={handleMobileBack}
             onSelectRecordId={(id) => handleSelectRecord(id, true)}

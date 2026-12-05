@@ -61,17 +61,8 @@ export function ConsultationDrawer({ open, onClose, onInspectRecord }) {
 
         <div className="flex-1 overflow-y-auto p-4 space-y-2.5">
           {consultationRecords.length === 0 ? (
-            <div className="py-12 text-center text-xs text-[#64748B] dark:text-[#94A3B8] space-y-2">
-              <p>
-                {isEn
-                  ? "No records added to the consultation yet."
-                  : "لم تضف أي سجلات إلى الاستشارة بعد."}
-              </p>
-              <p>
-                {isEn
-                  ? 'Use the "Add to Consultation" button on any university, degree, or country to build one unified summary.'
-                  : 'استخدم زر "أضف للاستشارة" بجانب أي جامعة أو تخصص أو دولة لتجهيز ملخص واحد متكامل.'}
-              </p>
+            <div className="py-12 text-center text-xs text-[#64748B] dark:text-[#94A3B8]">
+              {isEn ? "No records in consultation." : "لا توجد سجلات في الاستشارة."}
             </div>
           ) : (
             consultationRecords.map((rec, idx) => {

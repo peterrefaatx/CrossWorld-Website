@@ -37,7 +37,6 @@ import {
   VERIFICATION_LABELS_EN,
   ADMISSION_STATUS_LABELS_AR,
   ADMISSION_STATUS_LABELS_EN,
-  SOURCE_HIERARCHY,
 } from "@/data/datacenter/schema";
 import {
   CATEGORY_LABELS_EN,
@@ -58,7 +57,6 @@ import {
   GENERAL_EQUIVALENCY_RULES,
   USA_SUBJECT_EQUIVALENCIES,
 } from "@/data/datacenter/equivalencyCountries";
-import { findRelatedRecords } from "./searchIndex";
 import { exportConsultationPdf } from "./exportConsultationPdf";
 import { UniversityRegionList } from "./UniversityRegionList";
 import {
@@ -93,12 +91,21 @@ export function VerificationBadge({ status, lang: langProp }) {
 
 const CLAIM_KEY_EN_LABELS = {
   institution_existence: "Official Institution Existence",
+  existence: "Official Registry Status (RUCT)",
   country_route: "Legalization Route",
   translation_requirement: "Official Spanish Translation",
   official_regulation: "Regulated Profession Status",
+  regulation: "Profession Regulatory Classification",
+  availability: "Listed Universities",
   admission_tracks: "Admission Tracks & Language",
   language_policy: "Language & Admission Policy",
+  language: "Language Policy",
   admission_cycle_2027: "2027-2028 Admission Dates",
+  dates_2027: "2027-2028 Admission Dates",
+  admission_2027: "Admission Requirements & Cycle",
+  reference_2026: "2026-2027 Historical Reference",
+  tuition_public: "Indicative Public Tuition",
+  tuition: "Indicative Tuition",
   visa_eligibility: "Student Visa Eligibility (RD 1155/2024)",
   rcd_registration: "Official Registry Verification (RCD)",
   study_modality: "Study Modality & Attendance",
@@ -125,6 +132,7 @@ export function RecordDetailPanel({
   } = useDataCenterStore();
   const [equivTableOpen, setEquivTableOpen] = useState(false);
   const [usTableOpen, setUsTableOpen] = useState(false);
+  const [auditOpen, setAuditOpen] = useState(!isMobileOverlay);
   const [menuOpen, setMenuOpen] = useState(false);
   const [noteDraft, setNoteDraft] = useState("");
   const menuRef = useRef(null);
@@ -133,8 +141,9 @@ export function RecordDetailPanel({
     setMenuOpen(false);
     setEquivTableOpen(false);
     setUsTableOpen(false);
+    setAuditOpen(!isMobileOverlay);
     setNoteDraft(record?.id ? getRecordNote(record.id) : "");
-  }, [record?.id, getRecordNote]);
+  }, [record?.id, getRecordNote, isMobileOverlay]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -158,7 +167,6 @@ export function RecordDetailPanel({
 
   const saved = isSaved(record.id);
   const inConsultation = isInConsultation(record.id);
-  const relatedRecords = findRelatedRecords(record);
   const m = record.meta || {};
 
   const displayTitle = getRecordDisplayTitle(record, lang);
@@ -196,7 +204,7 @@ export function RecordDetailPanel({
 
   const containerClass = isMobileOverlay
     ? "fixed inset-0 h-[100dvh] z-[110] bg-[#F0F4F9] dark:bg-[#202124] flex flex-col overflow-hidden"
-    : "bg-white dark:bg-[#282A2C] rounded-2xl border-0 shadow-none flex flex-col max-h-[calc(100vh-6rem)] overflow-hidden";
+    : "bg-white dark:bg-[#282A2C] rounded-2xl border-0 shadow-none flex flex-col overflow-hidden";
 
   return (
     <aside
@@ -234,13 +242,13 @@ export function RecordDetailPanel({
                 {resolvedBackLabel}
               </AdminButton>
             )}
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#D3E3FD] dark:bg-[#004A77] text-[#202124] dark:text-[#C2E7FF]">
+            <span className="text-[11px] font-semibold text-[#5F6368] dark:text-[#9AA0A6]">
               {categoryLabel}
             </span>
             <VerificationBadge status={record.verificationStatus} lang={lang} />
             {record.lastVerifiedAt && (
               <span className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] tabular-nums">
-                <bdi dir="ltr">{record.lastVerifiedAt}</bdi>
+                · <bdi dir="ltr">{record.lastVerifiedAt}</bdi>
               </span>
             )}
           </div>
@@ -387,8 +395,12 @@ export function RecordDetailPanel({
         )}
       </div>
 
-      {/* Scrollable Body */}
-      <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 text-xs bg-white dark:bg-[#282A2C]">
+      {/* Body (Scrollable only inside mobile fullscreen overlay; full natural height on desktop) */}
+      <div
+        className={`p-4 sm:p-5 space-y-4 text-xs bg-white dark:bg-[#282A2C] ${
+          isMobileOverlay ? "flex-1 overflow-y-auto" : ""
+        }`}
+      >
         {record.type === "country" && m.country && (
           <CountryDetailBody
             country={m.country}
@@ -422,25 +434,48 @@ export function RecordDetailPanel({
         )}
 
         {record.type === "fp_program" && m.cycle && (
-          <FpCycleDetailBody cycle={m.cycle} onSelectRecordId={onSelectRecordId} isEn={isEn} />
+          <FpCycleDetailBody
+            cycle={m.cycle}
+            record={record}
+            onSelectRecordId={onSelectRecordId}
+            isEn={isEn}
+            lang={lang}
+            isMobileOverlay={isMobileOverlay}
+          />
         )}
 
         {record.type === "public_fp_portal" && m.portal && (
-          <FpPortalDetailBody portal={m.portal} calendar={m.calendar} isEn={isEn} />
+          <FpPortalDetailBody
+            portal={m.portal}
+            calendar={m.calendar}
+            record={record}
+            isEn={isEn}
+            lang={lang}
+            isMobileOverlay={isMobileOverlay}
+          />
         )}
 
         {record.type === "private_fp" && m.provider && (
           <FpPrivateDetailBody
             provider={m.provider}
             campuses={m.campuses}
+            record={record}
             onSelectRecordId={onSelectRecordId}
             isEn={isEn}
             lang={lang}
+            isMobileOverlay={isMobileOverlay}
           />
         )}
 
         {record.type === "fp_campus" && m.campus && (
-          <FpCampusDetailBody campus={m.campus} onSelectRecordId={onSelectRecordId} isEn={isEn} />
+          <FpCampusDetailBody
+            campus={m.campus}
+            record={record}
+            onSelectRecordId={onSelectRecordId}
+            isEn={isEn}
+            lang={lang}
+            isMobileOverlay={isMobileOverlay}
+          />
         )}
 
         {record.type === "fp_familia" && m.familia && (
@@ -464,14 +499,14 @@ export function RecordDetailPanel({
         )}
 
         {record.type === "profession" && (
-          <div className="p-3.5 rounded-xl bg-[#FEF7E0] dark:bg-[#3F2E12] text-[#B06000] dark:text-[#FDD663] space-y-2">
+          <div className="p-3.5 rounded-xl bg-[#E8F0FE] dark:bg-[#004A77]/45 text-[#1967D2] dark:text-[#C2E7FF] space-y-2">
             <div className="font-bold flex items-center gap-1.5">
               <ShieldAlert className="w-4 h-4 shrink-0" />
               <span>
                 {isEn ? "Statutorily Regulated Profession in Spain" : "مهنة منظمة قانوناً في إسبانيا"}
               </span>
             </div>
-            <p>
+            <p className="text-[#3C4043] dark:text-[#E8EAED]">
               {m.isFutureUpdate
                 ? m.detail?.note
                 : isEn
@@ -487,71 +522,6 @@ export function RecordDetailPanel({
           </div>
         )}
 
-        {/* Claim-Level Verification Matrix */}
-        {Array.isArray(record.claims) && record.claims.length > 0 && (
-          <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-2">
-            <div className="flex items-center justify-between gap-2">
-              <div className="font-bold text-[#202124] dark:text-[#E8EAED]">
-                {isEn
-                  ? "Claim-Level Verification Matrix"
-                  : "حالة التحقق على مستوى كل بند (Claim Verification)"}
-              </div>
-              <span className="text-[10px] text-[#5F6368] dark:text-[#9AA0A6] tabular-nums">
-                {isEn ? "Next review:" : "مراجعة مقبلة:"}{" "}
-                <bdi dir="ltr">{record.nextReviewAt || "2027-03-01"}</bdi>
-              </span>
-            </div>
-            <div className="space-y-1.5">
-              {record.claims.map((cl) => (
-                <div
-                  key={cl.key}
-                  className="p-2.5 rounded-lg bg-white dark:bg-[#282A2C] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5"
-                >
-                  <div className="min-w-0 space-y-0.5">
-                    <div className="font-semibold text-[11px] text-[#202124] dark:text-[#E8EAED]">
-                      {isEn
-                        ? CLAIM_KEY_EN_LABELS[cl.key] || trEn(cl.labelAr, true) || cl.labelEn || cl.key
-                        : cl.labelAr}
-                    </div>
-                    <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] break-words">
-                      <bdi dir="auto">{trEn(cl.value, isEn)}</bdi>
-                    </div>
-                    {cl.notes && (
-                      <div className="text-[10px] text-[#B06000] dark:text-[#FDD663]">
-                        <bdi dir="auto">{trEn(cl.notes, isEn)}</bdi>
-                      </div>
-                    )}
-                  </div>
-                  <div className="shrink-0 self-start sm:self-center">
-                    <VerificationBadge status={cl.status} lang={lang} />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Related Records Navigation */}
-        {relatedRecords.length > 0 && onSelectRecordId && (
-          <div className="space-y-1.5">
-            <div className="font-bold text-[#202124] dark:text-[#E8EAED] text-[11px]">
-              {isEn ? "Related Records & Procedures" : "سجلات وإجراءات مرتبطة"}
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {relatedRecords.map((rel) => (
-                <button
-                  key={rel.id}
-                  type="button"
-                  onClick={() => onSelectRecordId(rel.id)}
-                  className="px-2.5 py-1 rounded-full bg-[#F1F3F4] dark:bg-[#303134] hover:bg-[#D3E3FD] dark:hover:bg-[#004A77] text-[11px] font-medium text-[#202124] dark:text-[#E8EAED] cursor-pointer transition-colors"
-                >
-                  {getRecordDisplayTitle(rel, lang)}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-
         {/* Confidential Team Internal Notes (Never Included in Client Reports) */}
         <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-2">
           <div className="flex items-center justify-between gap-2">
@@ -559,8 +529,8 @@ export function RecordDetailPanel({
               <StickyNote className="w-3.5 h-3.5 text-[#1A73E8] dark:text-[#8AB4F8]" />
               <span>{isEn ? "Internal Team Notes" : "ملاحظات الفريق الداخلية"}</span>
             </div>
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#FEF7E0] dark:bg-[#3F2E12] text-[#B06000] dark:text-[#FDD663]">
-              {isEn ? "Confidential — Excluded from Client Reports" : "سري — لا يظهر في تقرير العميل"}
+            <span className="text-[10px] font-medium text-[#B06000] dark:text-[#FDD663]">
+              {isEn ? "Confidential · Internal only" : "سري · للفريق فقط"}
             </span>
           </div>
           {record.internalNotes && (
@@ -590,61 +560,66 @@ export function RecordDetailPanel({
           </div>
         </div>
 
-        {/* Tiered Authoritative Sources Footer */}
-        <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] text-[11px] text-[#5F6368] dark:text-[#9AA0A6] space-y-2">
-          <div className="flex items-center justify-between gap-2">
-            <span className="font-semibold text-[#202124] dark:text-[#E8EAED]">
-              {isEn ? "Official Sources & Audit" : "المصادر الرسمية والتدقيق"} (
-              {Array.isArray(record.sources) ? record.sources.length : record.officialUrl ? 1 : 0})
-            </span>
-            <span className="tabular-nums">
-              {isEn ? "Last verified:" : "آخر تحقق:"}{" "}
-              <bdi dir="ltr">{record.lastVerifiedAt || "2026-11-30"}</bdi>
-            </span>
-          </div>
-          {Array.isArray(record.sources) && record.sources.length > 0 ? (
-            <div className="space-y-1.5">
-              {record.sources.map((src, idx) => (
-                <div
-                  key={`${src.url}_${idx}`}
-                  className="p-2 rounded-lg bg-white dark:bg-[#282A2C] flex flex-col gap-0.5"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-semibold text-[#202124] dark:text-[#E8EAED] truncate">
-                      {src.title || src.publisher}
-                    </span>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] bg-[#E8F0FE] dark:bg-[#004A77] text-[#1967D2] dark:text-[#C2E7FF] shrink-0">
-                      {isEn
-                        ? SOURCE_HIERARCHY[src.sourceCategory]?.labelEn || "Official Source"
-                        : SOURCE_HIERARCHY[src.sourceCategory]?.labelAr || src.reliabilityLabelAr || "مصدر رسمي"}
-                    </span>
-                  </div>
-                  <a
-                    href={src.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center gap-1 text-[#1A73E8] dark:text-[#8AB4F8] hover:underline break-all"
-                  >
-                    <ExternalLink className="w-3 h-3 shrink-0" />
-                    <bdi dir="ltr">{src.url}</bdi>
-                  </a>
-                </div>
-              ))}
-            </div>
-          ) : (
-            record.officialUrl && (
-              <a
-                href={record.officialUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-1 text-[#1A73E8] dark:text-[#8AB4F8] hover:underline break-all"
+        {/* Claim-Level Verification Matrix (Collapsible on Mobile Overlay for cleaner hierarchy) */}
+        {Array.isArray(record.claims) && record.claims.length > 0 && (
+          <div className="space-y-3">
+            {isMobileOverlay && (
+              <button
+                type="button"
+                onClick={() => setAuditOpen((v) => !v)}
+                className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] text-xs font-semibold text-[#202124] dark:text-[#E8EAED] cursor-pointer"
               >
-                <ExternalLink className="w-3 h-3 shrink-0" />
-                <bdi dir="ltr">{record.officialUrl}</bdi>
-              </a>
-            )
-          )}
-        </div>
+                <span>
+                  {isEn ? "Verification Audit" : "تدقيق التحقق"}
+                </span>
+                {auditOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+              </button>
+            )}
+
+            {auditOpen && (
+              <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="font-bold text-[#202124] dark:text-[#E8EAED]">
+                    {isEn
+                      ? "Claim-Level Verification Matrix"
+                      : "حالة التحقق على مستوى كل بند (Claim Verification)"}
+                  </div>
+                  <span className="text-[10px] text-[#5F6368] dark:text-[#9AA0A6] tabular-nums">
+                    {isEn ? "Next review:" : "مراجعة مقبلة:"}{" "}
+                    <bdi dir="ltr">{record.nextReviewAt || "2027-03-01"}</bdi>
+                  </span>
+                </div>
+                <div className="rounded-lg bg-white dark:bg-[#282A2C] divide-y divide-[#F1F3F4] dark:divide-[#3C4043]">
+                  {record.claims.map((cl) => (
+                    <div
+                      key={cl.key}
+                      className="px-3 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5"
+                    >
+                      <div className="min-w-0 space-y-0.5">
+                        <div className="font-semibold text-[11px] text-[#202124] dark:text-[#E8EAED]">
+                          {isEn
+                            ? CLAIM_KEY_EN_LABELS[cl.key] || trEn(cl.labelAr, true) || cl.labelEn || cl.key
+                            : cl.labelAr}
+                        </div>
+                        <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] break-words">
+                          <bdi dir="auto">{trEn(cl.value, isEn)}</bdi>
+                        </div>
+                        {cl.notes && (
+                          <div className="text-[10px] text-[#B06000] dark:text-[#FDD663]">
+                            <bdi dir="auto">{trEn(cl.notes, isEn)}</bdi>
+                          </div>
+                        )}
+                      </div>
+                      <div className="shrink-0 self-start sm:self-center">
+                        <VerificationBadge status={cl.status} lang={lang} />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Mobile Sticky Bottom Thumb Dock */}
@@ -962,12 +937,12 @@ function DegreeDetailBody({ degree, pubUnis, privUnis, onSelectRecordId, isEn, l
       <div
         className={`p-3.5 rounded-xl space-y-1 ${
           degree.isRegulated
-            ? "bg-[#FEF7E0] dark:bg-[#3F2E12] text-[#B06000] dark:text-[#FDD663]"
+            ? "bg-[#E8F0FE] dark:bg-[#004A77]/45 text-[#1967D2] dark:text-[#C2E7FF]"
             : "bg-[#E6F4EA] dark:bg-[#1E8E3E]/20 text-[#137333] dark:text-[#81C995]"
         }`}
       >
         <div className="font-bold flex items-center gap-1.5">
-          {degree.isRegulated ? <ShieldAlert className="w-4 h-4" /> : <ShieldCheck className="w-4 h-4" />}
+          {degree.isRegulated ? <ShieldAlert className="w-4 h-4 shrink-0" /> : <ShieldCheck className="w-4 h-4 shrink-0" />}
           <span>
             {isEn
               ? DEGREE_EN_MAP[degree.id]?.regulatedEn ||
@@ -979,7 +954,7 @@ function DegreeDetailBody({ degree, pubUnis, privUnis, onSelectRecordId, isEn, l
               : "تخصص غير منظم"}
           </span>
         </div>
-        <p>
+        <p className={degree.isRegulated ? "text-[#3C4043] dark:text-[#E8EAED]" : ""}>
           <bdi dir="auto">{trEn(degree.anecaNote, isEn)}</bdi>
         </p>
         {degree.requiresMasterHabilitante && degree.masterName && (
@@ -1077,37 +1052,66 @@ function UniversityDetailBody({ uni, isPublic, calendar, onSelectRecordId, isEn 
 
   return (
     <div className="space-y-3">
-      <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-1.5">
-        <div className="font-bold text-[#202124] dark:text-white">
-          {isEn ? "Language & Admission Policy" : "سياسة اللغة والقبول"}
+      {/* 1. Key Operational Facts Strip */}
+      <div className="rounded-xl bg-[#F8F9FA] dark:bg-[#202124] p-3.5 space-y-2.5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-[11px]">
+          <div>
+            <div className="text-[#5F6368] dark:text-[#9AA0A6]">{isEn ? "Sector" : "القطاع"}</div>
+            <div className="font-semibold text-[#202124] dark:text-[#E8EAED]">
+              {isPublic ? (isEn ? "Public (RUCT)" : "حكومية (RUCT)") : isEn ? "Private (RUCT)" : "خاصة (RUCT)"}
+            </div>
+          </div>
+          <div>
+            <div className="text-[#5F6368] dark:text-[#9AA0A6]">{isEn ? "City & Region" : "المدينة والإقليم"}</div>
+            <div className="font-semibold text-[#202124] dark:text-[#E8EAED] truncate">
+              {trEn(uni.city, isEn)} · {uni.regionEs}
+            </div>
+          </div>
+          {!isPublic && (
+            <div>
+              <div className="text-[#5F6368] dark:text-[#9AA0A6]">{isEn ? "Modality" : "النمط"}</div>
+              <div className="font-semibold text-[#202124] dark:text-[#E8EAED]">
+                <bdi dir="ltr">{uni.modality}</bdi>
+              </div>
+            </div>
+          )}
+          {!isPublic && (
+            <div>
+              <div className="text-[#5F6368] dark:text-[#9AA0A6]">{isEn ? "Tuition (Est.)" : "الرسوم (تقديري)"}</div>
+              <div className="font-semibold text-[#202124] dark:text-[#E8EAED]">
+                <bdi dir="auto">{trEn(uni.tuitionRange, isEn)}</bdi>
+              </div>
+            </div>
+          )}
+          {!isPublic && (
+            <div className="col-span-2 sm:col-span-2">
+              <div className="text-[#5F6368] dark:text-[#9AA0A6]">{isEn ? "Admission Cycle" : "دورة القبول"}</div>
+              <div className="font-semibold text-[#202124] dark:text-[#E8EAED]">
+                <bdi dir="auto">{trEn(uni.admissionCycle, isEn)}</bdi>
+              </div>
+            </div>
+          )}
         </div>
-        <p>
-          <bdi dir="auto">{trEn(uni.languagePolicy, isEn)}</bdi>
-        </p>
-        {!isPublic && (
-          <>
-            <p>
-              <strong>{isEn ? "Modality:" : "النمط:"}</strong> <bdi dir="ltr">{uni.modality}</bdi>
-            </p>
-            <p>
+
+        <div className="pt-2 border-t border-[#E8EAED] dark:border-[#3C4043] space-y-1 text-xs">
+          <div className="font-bold text-[#202124] dark:text-white">
+            {isEn ? "Language & Admission Policy" : "سياسة اللغة والقبول"}
+          </div>
+          <p>
+            <bdi dir="auto">{trEn(uni.languagePolicy, isEn)}</bdi>
+          </p>
+          {!isPublic && uni.admissionReq && (
+            <p className="text-[#5F6368] dark:text-[#9AA0A6]">
               <strong>{isEn ? "Requirements:" : "شروط التقديم:"}</strong>{" "}
               <bdi dir="auto">{trEn(uni.admissionReq, isEn)}</bdi>
             </p>
-            <p>
-              <strong>{isEn ? "Admission Cycle:" : "دورة القبول:"}</strong>{" "}
-              <bdi dir="auto">{trEn(uni.admissionCycle, isEn)}</bdi>
+          )}
+          {!isPublic && uni.tuitionVerifiedNote && (
+            <p className="text-[11px] text-[#B06000] dark:text-[#FDD663]">
+              <bdi dir="auto">{trEn(uni.tuitionVerifiedNote, isEn)}</bdi>
             </p>
-            <p>
-              <strong>{isEn ? "Tuition (Indicative):" : "الرسوم (استرشادية):"}</strong>{" "}
-              <bdi dir="auto">{trEn(uni.tuitionRange, isEn)}</bdi>
-            </p>
-            {uni.tuitionVerifiedNote && (
-              <p className="text-[11px] text-[#B06000] dark:text-[#FDD663]">
-                <bdi dir="auto">{trEn(uni.tuitionVerifiedNote, isEn)}</bdi>
-              </p>
-            )}
-          </>
-        )}
+          )}
+        </div>
       </div>
 
       {calendar && (
@@ -1179,118 +1183,251 @@ function UniversityDetailBody({ uni, isPublic, calendar, onSelectRecordId, isEn 
   );
 }
 
-function FpCycleDetailBody({ cycle, onSelectRecordId, isEn }) {
+function FpCollapsibleSection({ title, defaultOpenDesktop = true, defaultOpenMobile = false, isMobileOverlay, children }) {
+  const [open, setOpen] = useState(isMobileOverlay ? defaultOpenMobile : defaultOpenDesktop);
+  if (!isMobileOverlay) {
+    return <div className="space-y-1.5">{children}</div>;
+  }
+  return (
+    <div className="rounded-xl bg-[#F8F9FA] dark:bg-[#202124] overflow-hidden">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        className="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs font-bold text-[#202124] dark:text-[#E8EAED] cursor-pointer"
+      >
+        <span>{title}</span>
+        {open ? <ChevronUp className="w-4 h-4 shrink-0" /> : <ChevronDown className="w-4 h-4 shrink-0" />}
+      </button>
+      {open && <div className="px-3.5 pb-3.5 pt-0.5 space-y-2">{children}</div>}
+    </div>
+  );
+}
+
+function FpOfficialSourcesCard({ record, isEn, lang }) {
+  if (!record) return null;
+  const sources = Array.isArray(record.sources) && record.sources.length > 0
+    ? record.sources
+    : record.officialUrl
+    ? [{ title: isEn ? "Official Reference" : "المرجع الرسمي", url: record.officialUrl, publisher: "Official" }]
+    : [];
+  if (sources.length === 0) return null;
+  return (
+    <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] text-[11px] text-[#5F6368] dark:text-[#9AA0A6] space-y-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <span className="font-bold text-[#202124] dark:text-[#E8EAED]">
+            {isEn ? "Official Sources" : "المصادر الرسمية"}
+          </span>
+          <VerificationBadge status={record.verificationStatus} lang={lang} />
+        </div>
+        <span className="tabular-nums">
+          {isEn ? "Last verified:" : "آخر تحقق:"}{" "}
+          <bdi dir="ltr">{record.lastVerifiedAt || "2026-11-30"}</bdi>
+        </span>
+      </div>
+      <div className="rounded-lg bg-white dark:bg-[#282A2C] divide-y divide-[#F1F3F4] dark:divide-[#3C4043]">
+        {sources.map((src, idx) => (
+          <div key={`${src.url}_${idx}`} className="px-3 py-2 flex flex-col gap-0.5">
+            <span className="font-semibold text-[#202124] dark:text-[#E8EAED] truncate">
+              {src.title || src.publisher}
+            </span>
+            <a
+              href={src.url}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-1 text-[#1A73E8] dark:text-[#8AB4F8] hover:underline break-all"
+            >
+              <ExternalLink className="w-3 h-3 shrink-0" />
+              <bdi dir="ltr">{src.url}</bdi>
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function FpCycleDetailBody({ cycle, record, onSelectRecordId, isEn, lang, isMobileOverlay }) {
   const [placeTab, setPlaceTab] = useState("public");
   const providers = cycle.privateProviderIds
     .map((id) => FP_PRIVATE_CENTERS.find((p) => p.id === id))
     .filter(Boolean);
   return (
     <div className="space-y-3">
-      <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-1">
-        <div className="font-bold">
-          {isEn
-            ? cycle.isRegulated
-              ? "Regulated Profession"
-              : "Non-Regulated Qualification"
-            : cycle.isRegulated
-            ? "مهنة منظمة"
-            : "تخصص غير منظم"}
+      {/* Overview & Legal Status */}
+      <div
+        className={`p-3.5 rounded-xl space-y-1.5 ${
+          cycle.isRegulated
+            ? "bg-[#E8F0FE] dark:bg-[#004A77]/45 text-[#1967D2] dark:text-[#C2E7FF]"
+            : "bg-[#E6F4EA] dark:bg-[#1E8E3E]/20 text-[#137333] dark:text-[#81C995]"
+        }`}
+      >
+        <div className="font-bold flex items-center gap-1.5">
+          {cycle.isRegulated ? <ShieldAlert className="w-4 h-4 shrink-0" /> : <ShieldCheck className="w-4 h-4 shrink-0" />}
+          <span>
+            {isEn
+              ? cycle.isRegulated
+                ? "Regulated Qualification"
+                : "Non-Regulated Qualification"
+              : cycle.isRegulated
+              ? "مهنة منظمة"
+              : "تخصص غير منظم"}
+          </span>
         </div>
-        <p>
+        <p className="text-[#3C4043] dark:text-[#E8EAED]">
           <bdi dir="auto">{trEn(cycle.regulatedNote, isEn)}</bdi>
         </p>
-        <p className="pt-1 font-medium text-[#1A73E8] dark:text-[#8AB4F8]">
+        <p className="font-medium text-[#1967D2] dark:text-[#8AB4F8]">
           <bdi dir="auto">{trEn(cycle.arraigoCompatible, isEn)}</bdi>
         </p>
-        <p className="text-[11px] text-[#B06000] dark:text-[#FDD663]">
+        <p className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
           {isEn
-            ? "Immigration Alert (RD 1155/2024): Student visa/stay requires an officially RCD-registered centre and in-person or >=50% hybrid attendance."
-            : "تنبيه الهجرة (RD 1155/2024): فيزا/إقامة الدراسة تتطلب مركزاً مرخصاً في RCD ونظاماً حضورياً أو هجيناً بحضور لا يقل عن 50%."}
+            ? "Visa rule (RD 1155/2024): Requires an RCD-registered campus and >=50% on-campus attendance."
+            : "قاعدة التأشيرة (RD 1155/2024): تتطلب مركزاً مرخصاً في RCD وحضوراً فعلياً لا يقل عن 50%."}
         </p>
       </div>
 
-      <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-1">
-        <div className="font-bold">{isEn ? "Admission Tracks & Entry" : "شروط ومسارات الدخول"}</div>
-        {cycle.tracks.map((t) => (
-          <div key={t}>
-            • <bdi dir="auto">{trEn(t, isEn)}</bdi>
+      {/* Study & Admission Information */}
+      <FpCollapsibleSection
+        title={isEn ? "Study & Admission Information" : "بيانات الدراسة ومسارات القبول"}
+        defaultOpenMobile={true}
+        isMobileOverlay={isMobileOverlay}
+      >
+        <div className="p-3.5 rounded-xl bg-white dark:bg-[#282A2C] sm:bg-[#F8F9FA] sm:dark:bg-[#202124] space-y-1.5">
+          {!isMobileOverlay && (
+            <div className="font-bold text-[#202124] dark:text-[#E8EAED]">
+              {isEn ? "Study Information & Admission Tracks" : "بيانات الدراسة ومسارات القبول"}
+            </div>
+          )}
+          <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
+            <span>
+              <strong>{isEn ? "Level & Duration:" : "المستوى والمدة:"}</strong>{" "}
+              <bdi dir="auto">{trEn(cycle.level, isEn)}</bdi>
+            </span>
+            <span>
+              <strong>{isEn ? "Family:" : "المجال:"}</strong> <bdi dir="ltr">{cycle.familiaEs}</bdi>
+            </span>
           </div>
-        ))}
-        <div className="pt-1">
-          <strong>{isEn ? "Language:" : "اللغة:"}</strong>{" "}
-          <bdi dir="auto">{trEn(cycle.languageReq, isEn)}</bdi>
-        </div>
-      </div>
-
-      <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-1">
-        <div className="font-bold">{isEn ? "Required Documents" : "الأوراق المطلوبة"}</div>
-        {cycle.requiredDocs.map((d) => (
-          <div key={d} className="flex items-start gap-1.5">
-            <CheckCircle2 className="w-3.5 h-3.5 text-[#137333] dark:text-[#81C995] shrink-0 mt-0.5" />
-            <bdi dir="auto">{trEn(d, isEn)}</bdi>
-          </div>
-        ))}
-      </div>
-
-      {/* Interactive Clickable FP Places Directory */}
-      <div className="space-y-2 pt-1">
-        <div className="flex items-center justify-between gap-2">
-          <div className="font-bold text-[#202124] dark:text-white">
-            {isEn ? "Study Locations & Providers:" : "أماكن ومراكز دراسة هذا التخصص:"}
-          </div>
-          <div className="inline-flex rounded-full bg-[#F1F3F4] dark:bg-[#303134] p-1">
-            <button
-              type="button"
-              onClick={() => setPlaceTab("public")}
-              className={`px-3 py-1 rounded-full text-[11px] font-semibold cursor-pointer transition-colors ${
-                placeTab === "public"
-                  ? "bg-[#1A73E8] text-white"
-                  : "text-[#5F6368] dark:text-[#9AA0A6]"
-              }`}
-            >
-              {isEn ? `Public (${cycle.publicRegions.length})` : `حكومي (${cycle.publicRegions.length})`}
-            </button>
-            <button
-              type="button"
-              onClick={() => setPlaceTab("private")}
-              className={`px-3 py-1 rounded-full text-[11px] font-semibold cursor-pointer transition-colors ${
-                placeTab === "private"
-                  ? "bg-[#1A73E8] text-white"
-                  : "text-[#5F6368] dark:text-[#9AA0A6]"
-              }`}
-            >
-              {isEn ? `Accredited Private (${providers.length})` : `خاص معتمد (${providers.length})`}
-            </button>
+          {cycle.tracks.map((t) => (
+            <div key={t}>
+              • <bdi dir="auto">{trEn(t, isEn)}</bdi>
+            </div>
+          ))}
+          <div className="pt-1">
+            <strong>{isEn ? "Language:" : "اللغة:"}</strong>{" "}
+            <bdi dir="auto">{trEn(cycle.languageReq, isEn)}</bdi>
           </div>
         </div>
 
-        <div className="rounded-xl bg-[#F8F9FA] dark:bg-[#202124] divide-y divide-[#E8EAED] dark:divide-[#3C4043] overflow-hidden">
-          {placeTab === "public" ? (
-            cycle.publicRegions.map((regId) => {
-              const portal = FP_PUBLIC_CENTERS.find((p) => p.regionId === regId);
-              const cal = FP_REGIONAL_CALENDARS_2026[regId];
-              const targetId = portal ? `fp_pub_${portal.id}` : `cal_fp_${regId}`;
-              return (
+        <div className="p-3.5 rounded-xl bg-white dark:bg-[#282A2C] sm:bg-[#F8F9FA] sm:dark:bg-[#202124] space-y-1">
+          <div className="font-bold">{isEn ? "Required Documents" : "الأوراق المطلوبة"}</div>
+          {cycle.requiredDocs.map((d) => (
+            <div key={d} className="flex items-start gap-1.5">
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#137333] dark:text-[#81C995] shrink-0 mt-0.5" />
+              <bdi dir="auto">{trEn(d, isEn)}</bdi>
+            </div>
+          ))}
+        </div>
+      </FpCollapsibleSection>
+
+      {/* Centres & Regional Portals */}
+      <FpCollapsibleSection
+        title={isEn ? "Centres & Regional Admissions" : "المراكز وبوابات القبول"}
+        defaultOpenMobile={false}
+        isMobileOverlay={isMobileOverlay}
+      >
+        <div className="space-y-2 pt-0.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            {!isMobileOverlay && (
+              <div className="font-bold text-[#202124] dark:text-white">
+                {isEn ? "Centres & Regional Admissions" : "أماكن وبوابات دراسة التخصص"}
+              </div>
+            )}
+            <div className="inline-flex rounded-full bg-[#F1F3F4] dark:bg-[#303134] p-1">
+              <button
+                type="button"
+                onClick={() => setPlaceTab("public")}
+                className={`px-3 py-1 rounded-full text-[11px] font-semibold cursor-pointer transition-colors ${
+                  placeTab === "public"
+                    ? "bg-[#1A73E8] text-white"
+                    : "text-[#5F6368] dark:text-[#9AA0A6]"
+                }`}
+              >
+                {isEn ? `Public (${cycle.publicRegions.length})` : `حكومي (${cycle.publicRegions.length})`}
+              </button>
+              <button
+                type="button"
+                onClick={() => setPlaceTab("private")}
+                className={`px-3 py-1 rounded-full text-[11px] font-semibold cursor-pointer transition-colors ${
+                  placeTab === "private"
+                    ? "bg-[#1A73E8] text-white"
+                    : "text-[#5F6368] dark:text-[#9AA0A6]"
+                }`}
+              >
+                {isEn ? `Private (${providers.length})` : `خاص (${providers.length})`}
+              </button>
+            </div>
+          </div>
+
+          <p className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
+            {isEn
+              ? "Seat availability and annual course opening must be confirmed directly for each academic year."
+              : "إدراج المركز يوضح المسار المتاح ويلزم تأكيد فتح الشعبة وتوفر المقاعد لكل عام دراسي."}
+          </p>
+
+          <div className="rounded-xl bg-white dark:bg-[#282A2C] sm:bg-[#F8F9FA] sm:dark:bg-[#202124] divide-y divide-[#E8EAED] dark:divide-[#3C4043] overflow-hidden">
+            {placeTab === "public" ? (
+              cycle.publicRegions.map((regId) => {
+                const portal = FP_PUBLIC_CENTERS.find((p) => p.regionId === regId);
+                const cal = FP_REGIONAL_CALENDARS_2026[regId];
+                const targetId = portal ? `fp_pub_${portal.id}` : `cal_fp_${regId}`;
+                return (
+                  <button
+                    key={regId}
+                    type="button"
+                    onClick={() => onSelectRecordId?.(targetId)}
+                    className={`w-full px-3.5 py-2.5 flex items-center justify-between gap-2 ${
+                      isEn ? "text-left" : "text-right"
+                    } hover:bg-[#E1E8F5]/60 dark:hover:bg-[#303134] transition-colors cursor-pointer`}
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="text-xs font-semibold text-[#202124] dark:text-[#E8EAED] truncate">
+                        {isEn
+                          ? portal
+                            ? portal.nameEs
+                            : `Public FP Admissions Portal — ${cal?.regionEs || regId}`
+                          : portal
+                          ? portal.nameAr
+                          : `بوابة القبول الحكومية — ${cal?.regionAr || regId}`}
+                      </div>
+                      <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate">
+                        {trEn(portal?.cities || cal?.regionEs, isEn)}
+                      </div>
+                    </div>
+                    {isEn ? (
+                      <ChevronRight className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                    ) : (
+                      <ChevronLeft className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                    )}
+                  </button>
+                );
+              })
+            ) : (
+              providers.map((p) => (
                 <button
-                  key={regId}
+                  key={p.id}
                   type="button"
-                  onClick={() => onSelectRecordId?.(targetId)}
+                  onClick={() => onSelectRecordId?.(`fp_priv_${p.id}`)}
                   className={`w-full px-3.5 py-2.5 flex items-center justify-between gap-2 ${
                     isEn ? "text-left" : "text-right"
                   } hover:bg-[#E1E8F5]/60 dark:hover:bg-[#303134] transition-colors cursor-pointer`}
                 >
                   <div className="min-w-0 flex-1">
                     <div className="text-xs font-semibold text-[#202124] dark:text-[#E8EAED] truncate">
-                      {isEn
-                        ? portal
-                          ? portal.nameEs
-                          : `Public FP Admissions Portal — ${cal?.regionEs || regId}`
-                        : portal
-                        ? portal.nameAr
-                        : `بوابة القبول الحكومية — ${cal?.regionAr || regId}`}
+                      {isEn ? p.nameEs || p.nameAr : p.nameAr}
                     </div>
                     <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate">
-                      {trEn(portal?.cities || cal?.regionEs, isEn)}
+                      <bdi dir="ltr">{p.modality}</bdi> · {trEn(p.cities, isEn)}
                     </div>
                   </div>
                   {isEn ? (
@@ -1299,45 +1436,29 @@ function FpCycleDetailBody({ cycle, onSelectRecordId, isEn }) {
                     <ChevronLeft className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
                   )}
                 </button>
-              );
-            })
-          ) : (
-            providers.map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => onSelectRecordId?.(`fp_priv_${p.id}`)}
-                className={`w-full px-3.5 py-2.5 flex items-center justify-between gap-2 ${
-                  isEn ? "text-left" : "text-right"
-                } hover:bg-[#E1E8F5]/60 dark:hover:bg-[#303134] transition-colors cursor-pointer`}
-              >
-                <div className="min-w-0 flex-1">
-                  <div className="text-xs font-semibold text-[#202124] dark:text-[#E8EAED] truncate">
-                    {isEn ? p.nameEs || p.nameAr : p.nameAr}
-                  </div>
-                  <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate">
-                    <bdi dir="ltr">{p.modality}</bdi> · {trEn(p.cities, isEn)}
-                  </div>
-                </div>
-                {isEn ? (
-                  <ChevronRight className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
-                ) : (
-                  <ChevronLeft className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
-                )}
-              </button>
-            ))
-          )}
+              ))
+            )}
+          </div>
         </div>
-      </div>
+      </FpCollapsibleSection>
+
+      {/* Official Sources */}
+      <FpCollapsibleSection
+        title={isEn ? "Official Sources" : "المصادر الرسمية"}
+        defaultOpenMobile={false}
+        isMobileOverlay={isMobileOverlay}
+      >
+        <FpOfficialSourcesCard record={record} isEn={isEn} lang={lang} />
+      </FpCollapsibleSection>
     </div>
   );
 }
 
-function FpPortalDetailBody({ portal, calendar, isEn }) {
+function FpPortalDetailBody({ portal, calendar, record, isEn, lang, isMobileOverlay }) {
   return (
     <div className="space-y-3">
-      <div className="p-3.5 rounded-xl bg-[#E8F0FE] dark:bg-[#004A77]/30 space-y-1">
-        <div className="font-bold">
+      <div className="p-3.5 rounded-xl bg-[#E8F0FE] dark:bg-[#004A77]/35 space-y-1.5">
+        <div className="font-bold text-[#1967D2] dark:text-[#C2E7FF]">
           {isEn ? "Regional Public FP Admissions Portal" : "بوابة قبول إقليمية للمعاهد الحكومية"}
         </div>
         <p>
@@ -1356,12 +1477,27 @@ function FpPortalDetailBody({ portal, calendar, isEn }) {
           <bdi dir="auto">{trEn(portal.tuition, isEn)}</bdi>
         </p>
       </div>
-      {calendar && <CalendarDetailBody kind="fp" calendar={calendar} isEn={isEn} />}
+      {calendar && (
+        <FpCollapsibleSection
+          title={isEn ? "Admissions Timeline" : "مواعيد القبول"}
+          defaultOpenMobile={true}
+          isMobileOverlay={isMobileOverlay}
+        >
+          <CalendarDetailBody kind="fp" calendar={calendar} isEn={isEn} />
+        </FpCollapsibleSection>
+      )}
+      <FpCollapsibleSection
+        title={isEn ? "Official Sources" : "المصادر الرسمية"}
+        defaultOpenMobile={false}
+        isMobileOverlay={isMobileOverlay}
+      >
+        <FpOfficialSourcesCard record={record} isEn={isEn} lang={lang} />
+      </FpCollapsibleSection>
     </div>
   );
 }
 
-function FpPrivateDetailBody({ provider, campuses = [], onSelectRecordId, isEn, lang }) {
+function FpPrivateDetailBody({ provider, campuses = [], record, onSelectRecordId, isEn, lang, isMobileOverlay }) {
   const providerCampuses = campuses.length > 0 ? campuses : FP_CAMPUS_REGISTRY.filter((c) => c.providerId === provider.id);
   return (
     <div className="space-y-3">
@@ -1374,7 +1510,7 @@ function FpPrivateDetailBody({ provider, campuses = [], onSelectRecordId, isEn, 
         <p>
           <bdi dir="auto">{trEn(provider.officialStatus, isEn)}</bdi>
         </p>
-        <p className="text-[#B06000] dark:text-[#FDD663] font-medium">
+        <p className="text-[#1967D2] dark:text-[#8AB4F8] font-medium">
           <bdi dir="auto">{trEn(provider.visaCompatible, isEn)}</bdi>
         </p>
         <p>
@@ -1395,60 +1531,80 @@ function FpPrivateDetailBody({ provider, campuses = [], onSelectRecordId, isEn, 
       </div>
 
       {providerCampuses.length > 0 && (
-        <div className="space-y-1.5">
-          <div className="font-bold text-[#202124] dark:text-white">
-            {isEn
-              ? `Campus & RCD Verification Status (${providerCampuses.length})`
-              : `حالة الفروع ومقار الدراسة التابعة (${providerCampuses.length})`}
-          </div>
-          <div className="rounded-xl bg-[#F8F9FA] dark:bg-[#202124] divide-y divide-[#E8EAED] dark:divide-[#3C4043] overflow-hidden">
-            {providerCampuses.map((camp) => (
-              <button
-                key={camp.id}
-                type="button"
-                onClick={() => onSelectRecordId?.(`fp_camp_${camp.id}`)}
-                className={`w-full px-3.5 py-2.5 flex items-center justify-between gap-2 ${
-                  isEn ? "text-left" : "text-right"
-                } hover:bg-[#E1E8F5]/60 dark:hover:bg-[#303134] transition-colors cursor-pointer`}
-              >
-                <div className="min-w-0 flex-1 space-y-0.5">
-                  <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="text-xs font-semibold text-[#202124] dark:text-[#E8EAED]">
-                      {isEn ? camp.officialCentreName || camp.campusNameAr : camp.campusNameAr}
-                    </span>
-                    <VerificationBadge status={camp.verificationStatus} lang={lang} />
+        <FpCollapsibleSection
+          title={
+            isEn
+              ? `Campuses & RCD Verification (${providerCampuses.length})`
+              : `الفروع والتحقق في RCD (${providerCampuses.length})`
+          }
+          defaultOpenMobile={true}
+          isMobileOverlay={isMobileOverlay}
+        >
+          <div className="space-y-1.5">
+            {!isMobileOverlay && (
+              <div className="font-bold text-[#202124] dark:text-white">
+                {isEn
+                  ? `Campus & RCD Verification Status (${providerCampuses.length})`
+                  : `حالة الفروع ومقار الدراسة التابعة (${providerCampuses.length})`}
+              </div>
+            )}
+            <div className="rounded-xl bg-white dark:bg-[#282A2C] sm:bg-[#F8F9FA] sm:dark:bg-[#202124] divide-y divide-[#E8EAED] dark:divide-[#3C4043] overflow-hidden">
+              {providerCampuses.map((camp) => (
+                <button
+                  key={camp.id}
+                  type="button"
+                  onClick={() => onSelectRecordId?.(`fp_camp_${camp.id}`)}
+                  className={`w-full px-3.5 py-2.5 flex items-center justify-between gap-2 ${
+                    isEn ? "text-left" : "text-right"
+                  } hover:bg-[#E1E8F5]/60 dark:hover:bg-[#303134] transition-colors cursor-pointer`}
+                >
+                  <div className="min-w-0 flex-1 space-y-0.5">
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <span className="text-xs font-semibold text-[#202124] dark:text-[#E8EAED]">
+                        {isEn ? trEn(camp.officialCentreName || camp.campusNameAr, true) : camp.campusNameAr}
+                      </span>
+                      <VerificationBadge status={camp.verificationStatus} lang={lang} />
+                    </div>
+                    <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate">
+                      <bdi dir="ltr">{camp.modality}</bdi> ·{" "}
+                      {camp.rcdCode
+                        ? `RCD ${camp.rcdCode}`
+                        : isEn
+                        ? "Pending RCD check"
+                        : "بانتظار فحص RCD"}
+                    </div>
                   </div>
-                  <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate">
-                    <bdi dir="ltr">{camp.modality}</bdi> ·{" "}
-                    {camp.rcdCode
-                      ? `RCD ${camp.rcdCode}`
-                      : isEn
-                      ? "Pending RCD check"
-                      : "بانتظار فحص RCD"}
-                  </div>
-                </div>
-                {isEn ? (
-                  <ChevronRight className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
-                ) : (
-                  <ChevronLeft className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
-                )}
-              </button>
-            ))}
+                  {isEn ? (
+                    <ChevronRight className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                  ) : (
+                    <ChevronLeft className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                  )}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
+        </FpCollapsibleSection>
       )}
+
+      <FpCollapsibleSection
+        title={isEn ? "Official Sources" : "المصادر الرسمية"}
+        defaultOpenMobile={false}
+        isMobileOverlay={isMobileOverlay}
+      >
+        <FpOfficialSourcesCard record={record} isEn={isEn} lang={lang} />
+      </FpCollapsibleSection>
     </div>
   );
 }
 
-function FpCampusDetailBody({ campus, onSelectRecordId, isEn }) {
+function FpCampusDetailBody({ campus, record, onSelectRecordId, isEn, lang, isMobileOverlay }) {
   return (
     <div className="space-y-3">
       <div
         className={`p-3.5 rounded-xl space-y-1.5 ${
           campus.visaEligibility === "ineligible"
             ? "bg-[#FCE8E6] dark:bg-[#3C1E1E] text-[#C5221F] dark:text-[#F28B82]"
-            : "bg-[#FEF7E0] dark:bg-[#3F2E12] text-[#B06000] dark:text-[#FDD663]"
+            : "bg-[#E8F0FE] dark:bg-[#004A77]/45 text-[#1967D2] dark:text-[#C2E7FF]"
         }`}
       >
         <div className="font-bold">
@@ -1456,54 +1612,70 @@ function FpCampusDetailBody({ campus, onSelectRecordId, isEn }) {
             ? "Campus Student Visa Eligibility Assessment (RD 1155/2024)"
             : "تقييم أهلية الفرع لإقامة الدراسة (RD 1155/2024)"}
         </div>
-        <p>
+        <p className={campus.visaEligibility === "ineligible" ? "" : "text-[#3C4043] dark:text-[#E8EAED]"}>
           <bdi dir="auto">{trEn(campus.visaNote, isEn)}</bdi>
         </p>
       </div>
 
-      <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-1.5">
-        <div className="font-bold">
-          {isEn ? "Centre & National RCD Registry Details" : "تفاصيل المركز والسجل الوطني RCD"}
-        </div>
-        <p>
-          <strong>{isEn ? "Network Provider:" : "المزود (الشبكة):"}</strong>{" "}
-          <button
-            type="button"
-            onClick={() => onSelectRecordId?.(`fp_priv_${campus.providerId}`)}
-            className="text-[#1A73E8] dark:text-[#8AB4F8] hover:underline cursor-pointer"
-          >
-            {campus.providerNameEs}
-          </button>
-        </p>
-        <p>
-          <strong>{isEn ? "Official Centre:" : "المركز التعليمي:"}</strong>{" "}
-          <bdi dir="ltr">{campus.officialCentreName}</bdi>
-        </p>
-        <p>
-          <strong>{isEn ? "RCD Registry Code:" : "الرمز في RCD:"}</strong>{" "}
-          {campus.rcdCode ? (
-            <bdi dir="ltr">{campus.rcdCode}</bdi>
-          ) : (
-            <span className="text-[#B06000] dark:text-[#FDD663] font-semibold">
-              {isEn
-                ? "Not yet confirmed — manual verification in official RCD required before enrolment"
-                : "غير مثبت بعد — يلزم التحقق اليدوي من سجل RCD قبل التعاقد"}
-            </span>
+      <FpCollapsibleSection
+        title={isEn ? "Centre & RCD Registry Details" : "تفاصيل المركز والسجل الوطني RCD"}
+        defaultOpenMobile={true}
+        isMobileOverlay={isMobileOverlay}
+      >
+        <div className="p-3.5 rounded-xl bg-white dark:bg-[#282A2C] sm:bg-[#F8F9FA] sm:dark:bg-[#202124] space-y-1.5">
+          {!isMobileOverlay && (
+            <div className="font-bold">
+              {isEn ? "Centre & National RCD Registry Details" : "تفاصيل المركز والسجل الوطني RCD"}
+            </div>
           )}
-        </p>
-        <p>
-          <strong>{isEn ? "City & Region:" : "المدينة والإقليم:"}</strong> {campus.city} —{" "}
-          {campus.regionEs}
-        </p>
-        <p>
-          <strong>{isEn ? "Modality & Attendance:" : "النمط ونسبة الحضور:"}</strong>{" "}
-          <bdi dir="ltr">{campus.modality}</bdi> ({trEn(campus.attendanceRatio, isEn)})
-        </p>
-        <p>
-          <strong>{isEn ? "Sample Programmes:" : "أبرز البرامج المتداولة:"}</strong>{" "}
-          {(campus.programmesSample || []).join(" · ")}
-        </p>
-      </div>
+          <p>
+            <strong>{isEn ? "Network Provider:" : "المزود (الشبكة):"}</strong>{" "}
+            <button
+              type="button"
+              onClick={() => onSelectRecordId?.(`fp_priv_${campus.providerId}`)}
+              className="text-[#1A73E8] dark:text-[#8AB4F8] hover:underline cursor-pointer"
+            >
+              {campus.providerNameEs}
+            </button>
+          </p>
+          <p>
+            <strong>{isEn ? "Official Centre:" : "المركز التعليمي:"}</strong>{" "}
+            <bdi dir="ltr">{trEn(campus.officialCentreName, isEn)}</bdi>
+          </p>
+          <p>
+            <strong>{isEn ? "RCD Registry Code:" : "الرمز في RCD:"}</strong>{" "}
+            {campus.rcdCode ? (
+              <bdi dir="ltr">{campus.rcdCode}</bdi>
+            ) : (
+              <span className="text-[#1967D2] dark:text-[#8AB4F8] font-semibold">
+                {isEn
+                  ? "Not yet confirmed — manual verification in official RCD required before enrolment"
+                  : "غير مثبت بعد — يلزم التحقق اليدوي من سجل RCD قبل التعاقد"}
+              </span>
+            )}
+          </p>
+          <p>
+            <strong>{isEn ? "City & Region:" : "المدينة والإقليم:"}</strong> {campus.city} —{" "}
+            {trEn(campus.regionEs, isEn)}
+          </p>
+          <p>
+            <strong>{isEn ? "Modality & Attendance:" : "النمط ونسبة الحضور:"}</strong>{" "}
+            <bdi dir="ltr">{campus.modality}</bdi> ({trEn(campus.attendanceRatio, isEn)})
+          </p>
+          <p>
+            <strong>{isEn ? "Sample Programmes:" : "أبرز البرامج المتداولة:"}</strong>{" "}
+            {(campus.programmesSample || []).join(" · ")}
+          </p>
+        </div>
+      </FpCollapsibleSection>
+
+      <FpCollapsibleSection
+        title={isEn ? "Official Sources" : "المصادر الرسمية"}
+        defaultOpenMobile={false}
+        isMobileOverlay={isMobileOverlay}
+      >
+        <FpOfficialSourcesCard record={record} isEn={isEn} lang={lang} />
+      </FpCollapsibleSection>
     </div>
   );
 }
@@ -1521,7 +1693,7 @@ function CalendarDetailBody({ kind, calendar, isEn }) {
             (isEn ? "Awaiting Publication" : "بانتظار النشر")}
         </span>
       </div>
-      <p className="font-medium text-[#B06000] dark:text-[#FDD663]">
+      <p className="font-medium text-[#1967D2] dark:text-[#8AB4F8]">
         <bdi dir="auto">{trEn(calendar.nextCycleNote, isEn)}</bdi>
       </p>
       <div className="p-2.5 rounded-lg bg-white dark:bg-[#282A2C] space-y-1 text-[11px]">
@@ -1558,12 +1730,12 @@ function ProcedureDetailBody({ meta, isEn }) {
     const d = meta.data;
     return (
       <div className="space-y-3">
-        <div className="p-3.5 rounded-xl bg-[#FEF7E0] dark:bg-[#3F2E12] text-[#B06000] dark:text-[#FDD663] space-y-1">
+        <div className="p-3.5 rounded-xl bg-[#E8F0FE] dark:bg-[#004A77]/45 text-[#1967D2] dark:text-[#C2E7FF] space-y-1">
           <div className="font-bold">
             {isEn ? "Published Legislation — Effective on" : "تشريع منشور — يدخل حيز التنفيذ يوم"}{" "}
             <bdi dir="ltr">{d.inForceFrom}</bdi>
           </div>
-          <p>
+          <p className="text-[#3C4043] dark:text-[#E8EAED]">
             <bdi dir="auto">{d.transitionalNote}</bdi>
           </p>
         </div>
@@ -1634,15 +1806,17 @@ function ProcedureDetailBody({ meta, isEn }) {
             </div>
           ))}
         </div>
-        <div className="p-3.5 rounded-xl bg-[#FEF7E0] dark:bg-[#3F2E12] text-[#B06000] dark:text-[#FDD663] space-y-1">
+        <div className="p-3.5 rounded-xl bg-[#E8F0FE] dark:bg-[#004A77]/45 text-[#1967D2] dark:text-[#C2E7FF] space-y-1">
           <div className="font-bold">
             <bdi dir="auto">{f.immigrationNoteRD1155_2024.title}</bdi>
           </div>
-          {f.immigrationNoteRD1155_2024.rules.map((r) => (
-            <div key={r}>
-              • <bdi dir="auto">{r}</bdi>
-            </div>
-          ))}
+          <div className="text-[#3C4043] dark:text-[#E8EAED] space-y-1">
+            {f.immigrationNoteRD1155_2024.rules.map((r) => (
+              <div key={r}>
+                • <bdi dir="auto">{r}</bdi>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     );

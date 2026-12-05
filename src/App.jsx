@@ -149,8 +149,10 @@ const AuthenticatedApp = () => {
           {/* Study & Equivalency Data Center PWA (Protected by unified SSO auth) */}
           <Route path="/datacenter" element={<ProtectedRoute allowedRoles={['admin', 'editor', 'staff']} loginPath="/islamworld/login"><DataCenterLayout /></ProtectedRoute>}>
             <Route index element={<GlobalResearchWorkspace />} />
+            <Route path="universities" element={<UniversityExplorer sector="all" />} />
             <Route path="public-universities" element={<UniversityExplorer sector="public" />} />
             <Route path="private-universities" element={<UniversityExplorer sector="private" />} />
+            <Route path="fp" element={<FpExplorer sector="all" />} />
             <Route path="public-fp" element={<FpExplorer sector="public" />} />
             <Route path="private-fp" element={<FpExplorer sector="private" />} />
             <Route path="equivalency" element={<EquivalencyCenter />} />

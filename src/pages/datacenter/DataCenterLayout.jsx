@@ -2,11 +2,11 @@ import React, { useState, useEffect, useMemo } from "react";
 import { Outlet, Link, useLocation, useNavigate } from "react-router-dom";
 import {
   Landmark,
-  Building2,
   Wrench,
-  Briefcase,
   FileCheck2,
   Search,
+  Bookmark,
+  Clock,
   Sun,
   Moon,
   Menu,
@@ -14,7 +14,6 @@ import {
   WifiOff,
   Calendar,
   ClipboardList,
-  ChevronDown,
   ChevronLeft,
   ChevronRight,
   CheckCircle2,
@@ -30,110 +29,87 @@ import { trEn } from "./dcDataTranslations";
 import {
   REGULATED_PROFESSIONS_36,
   REGULATED_PROFESSIONS_UPDATES_2027,
-  DATA_METADATA,
-  SPANISH_PUBLIC_UNIVERSITIES,
-  SPANISH_PRIVATE_UNIVERSITIES,
 } from "@/data/datacenter/universitiesData";
-import { FP_FAMILIAS_26, FP_PRIVATE_CENTERS } from "@/data/datacenter/fpData";
-import { EQUIVALENCY_COUNTRIES } from "@/data/datacenter/equivalencyCountries";
 
-const getNavGroups = (isEn) => [
+const getPrimaryNav = (isEn) => [
   {
-    key: "search",
-    groupLabel: isEn ? "Research Center" : "مركز البحث",
-    items: [
-      {
-        key: "workspace",
-        label: isEn ? "Search" : "البحث الشامل والملفات",
-        shortLabel: isEn ? "Search" : "بحث شامل",
-        path: "/datacenter",
-        exact: true,
-        icon: Search,
-        badge: isEn ? "All" : "الكل",
-      },
-    ],
+    key: "workspace",
+    label: isEn ? "Search" : "البحث",
+    shortLabel: isEn ? "Search" : "البحث",
+    path: "/datacenter",
+    matchPaths: ["/datacenter", "/datacenter/"],
+    exact: true,
+    icon: Search,
   },
   {
     key: "universities",
-    groupLabel: isEn ? "Higher Education" : "الدراسة الجامعية",
-    items: [
-      {
-        key: "public-universities",
-        label: isEn ? "Public Universities" : "جامعات حكومية",
-        shortLabel: isEn ? "Public" : "حكومي",
-        path: "/datacenter/public-universities",
-        icon: Landmark,
-        badge: String(SPANISH_PUBLIC_UNIVERSITIES.length),
-      },
-      {
-        key: "private-universities",
-        label: isEn ? "Private Universities" : "جامعات خاصة",
-        shortLabel: isEn ? "Private" : "خاص",
-        path: "/datacenter/private-universities",
-        icon: Building2,
-        badge: String(SPANISH_PRIVATE_UNIVERSITIES.length),
-      },
-    ],
+    label: isEn ? "Universities" : "الجامعات",
+    shortLabel: isEn ? "Universities" : "الجامعات",
+    path: "/datacenter/universities",
+    matchPaths: ["/datacenter/universities", "/datacenter/public-universities", "/datacenter/private-universities"],
+    icon: Landmark,
   },
   {
     key: "fp",
-    groupLabel: isEn ? "Vocational Training (FP)" : "التكوين المهني",
-    items: [
-      {
-        key: "public-fp",
-        label: isEn ? "Public FP" : "تكوين مهني حكومي",
-        shortLabel: isEn ? "Public FP" : "مهني حكومي",
-        path: "/datacenter/public-fp",
-        icon: Wrench,
-        badge: String(FP_FAMILIAS_26.length),
-      },
-      {
-        key: "private-fp",
-        label: isEn ? "Private FP" : "تكوين مهني خاص",
-        shortLabel: isEn ? "Private FP" : "مهني خاص",
-        path: "/datacenter/private-fp",
-        icon: Briefcase,
-        badge: String(FP_PRIVATE_CENTERS.length),
-      },
-    ],
+    label: isEn ? "Vocational Training" : "التكوين المهني",
+    shortLabel: isEn ? "Vocational" : "المهني",
+    path: "/datacenter/fp",
+    matchPaths: ["/datacenter/fp", "/datacenter/public-fp", "/datacenter/private-fp"],
+    icon: Wrench,
   },
   {
-    key: "recognition",
-    groupLabel: isEn ? "Equivalency & Admissions" : "المعادلة والمواعيد",
-    items: [
-      {
-        key: "equivalency",
-        label: isEn ? "Equivalency & Countries" : "معادلة الشهادات والدول",
-        shortLabel: isEn ? "Equivalency" : "المعادلات",
-        path: "/datacenter/equivalency",
-        icon: FileCheck2,
-        badge: String(EQUIVALENCY_COUNTRIES.length),
-      },
-      {
-        key: "admissions",
-        label: isEn ? "Admission Calendars" : "مواعيد القبول",
-        shortLabel: isEn ? "Deadlines" : "المواعيد",
-        path: "/datacenter/admissions",
-        icon: Calendar,
-        badge: "2027",
-      },
-      {
-        key: "eligibility",
-        label: isEn ? "Eligibility Assistant" : "مساعد الأهلية",
-        shortLabel: isEn ? "Eligibility" : "الأهلية",
-        path: "/datacenter/eligibility",
-        icon: CheckCircle2,
-        badge: "",
-      },
-    ],
+    key: "equivalency",
+    label: isEn ? "Equivalency" : "المعادلات",
+    shortLabel: isEn ? "Equivalency" : "المعادلات",
+    path: "/datacenter/equivalency",
+    matchPaths: ["/datacenter/equivalency"],
+    icon: FileCheck2,
+  },
+  {
+    key: "admissions",
+    label: isEn ? "Admissions" : "مواعيد القبول",
+    shortLabel: isEn ? "Admissions" : "المواعيد",
+    path: "/datacenter/admissions",
+    matchPaths: ["/datacenter/admissions"],
+    icon: Calendar,
+  },
+  {
+    key: "eligibility",
+    label: isEn ? "Eligibility" : "الأهلية",
+    shortLabel: isEn ? "Eligibility" : "الأهلية",
+    path: "/datacenter/eligibility",
+    matchPaths: ["/datacenter/eligibility"],
+    icon: CheckCircle2,
   },
 ];
 
-function isNavItemActive(item, pathname) {
-  if (item.exact) {
-    return pathname === "/datacenter" || pathname === "/datacenter/";
+const getSecondaryNav = (isEn) => [
+  {
+    key: "saved",
+    label: isEn ? "Saved Records" : "السجلات المحفوظة",
+    path: "/datacenter?view=saved",
+    viewParam: "saved",
+    icon: Bookmark,
+  },
+  {
+    key: "recent",
+    label: isEn ? "Recent Searches" : "عمليات البحث الأخيرة",
+    path: "/datacenter?view=recent",
+    viewParam: "recent",
+    icon: Clock,
+  },
+];
+
+function isNavItemActive(item, pathname, search = "") {
+  const params = new URLSearchParams(search);
+  const view = params.get("view");
+  if (item.viewParam) {
+    return (pathname === "/datacenter" || pathname === "/datacenter/") && view === item.viewParam;
   }
-  return pathname.startsWith(item.path);
+  if (item.exact) {
+    return (pathname === "/datacenter" || pathname === "/datacenter/") && !view;
+  }
+  return (item.matchPaths || [item.path]).some((p) => pathname.startsWith(p));
 }
 
 function DataCenterShell() {
@@ -143,11 +119,12 @@ function DataCenterShell() {
   const navigate = useNavigate();
   const { consultationRecords, isEn, toggleLang } = useDataCenterStore();
 
-  const navGroups = useMemo(() => getNavGroups(isEn), [isEn]);
-  const flatNav = useMemo(() => navGroups.flatMap((g) => g.items), [navGroups]);
+  const primaryNav = useMemo(() => getPrimaryNav(isEn), [isEn]);
+  const secondaryNav = useMemo(() => getSecondaryNav(isEn), [isEn]);
+  const allNav = useMemo(() => [...primaryNav, ...secondaryNav], [primaryNav, secondaryNav]);
   const mobileBottomTabs = useMemo(
-    () => [flatNav[0], flatNav[1], flatNav[3], flatNav[5]],
-    [flatNav]
+    () => [primaryNav[0], primaryNav[1], primaryNav[2], primaryNav[3]],
+    [primaryNav]
   );
 
   const [isCollapsed, setIsCollapsed] = useState(() => {
@@ -160,11 +137,6 @@ function DataCenterShell() {
     return true;
   });
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [openSections, setOpenSections] = useState({
-    universities: true,
-    fp: true,
-    recognition: true,
-  });
   const [commandOpen, setCommandOpen] = useState(false);
   const [consultationOpen, setConsultationOpen] = useState(false);
   const [regulatedModalOpen, setRegulatedModalOpen] = useState(false);
@@ -185,10 +157,6 @@ function DataCenterShell() {
       }
       return next;
     });
-  };
-
-  const toggleSection = (key) => {
-    setOpenSections((prev) => ({ ...prev, [key]: !prev[key] }));
   };
 
   // Enforce noindex, no-GA4, RTL Arabic, and Data Center PWA Manifest
@@ -333,8 +301,10 @@ function DataCenterShell() {
   }, [isWorkspaceHome, mobileOpen, regulatedModalOpen, isDark, setAdminTheme]);
 
   const activeNav = useMemo(
-    () => flatNav.find((item) => isNavItemActive(item, location.pathname)) || flatNav[0],
-    [flatNav, location.pathname]
+    () =>
+      allNav.find((item) => isNavItemActive(item, location.pathname, location.search)) ||
+      primaryNav[0],
+    [allNav, primaryNav, location.pathname, location.search]
   );
 
   const isRtl = !isEn;
@@ -361,14 +331,14 @@ function DataCenterShell() {
   );
 
   const renderSidebarItem = (item) => {
-    const active = isNavItemActive(item, location.pathname);
+    const active = isNavItemActive(item, location.pathname, location.search);
     const Icon = item.icon;
     return (
       <Link
         key={item.key}
         to={item.path}
         onClick={() => mobileOpen && setMobileOpen(false)}
-        title={isCollapsedVisual ? `${item.label} (${item.badge})` : undefined}
+        title={isCollapsedVisual ? item.label : undefined}
         className={`group flex items-center h-10 mx-3 px-0 rounded-lg transition-colors select-none ${
           active
             ? "bg-[#D3E3FD] dark:bg-[#004A77] text-[#202124] dark:text-[#C2E7FF] font-semibold"
@@ -392,23 +362,11 @@ function DataCenterShell() {
           } ${
             isCollapsedVisual
               ? "max-w-0 opacity-0 pointer-events-none ms-0"
-              : "max-w-[165px] opacity-100 ms-1.5"
+              : "max-w-[180px] opacity-100 ms-1.5"
           }`}
         >
           {item.label}
         </span>
-
-        {!isCollapsedVisual && item.badge && (
-          <span
-            className={`text-[10px] px-1.5 py-0.5 rounded font-semibold tabular-nums me-1.5 ${
-              active
-                ? "bg-white/60 dark:bg-black/25 text-[#202124] dark:text-[#C2E7FF]"
-                : "bg-[#E9EEF6] dark:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6]"
-            }`}
-          >
-            <bdi dir="ltr">{item.badge}</bdi>
-          </span>
-        )}
       </Link>
     );
   };
@@ -580,48 +538,11 @@ function DataCenterShell() {
         }`}
         style={{ top: "calc(4rem + env(safe-area-inset-top, 0px))" }}
       >
-        {/* Navigation Groups */}
-        <nav className="flex-1 pt-2 pb-1 overflow-y-auto overflow-x-hidden space-y-1">
-          {/* Primary Global Search Item */}
-          <div className="space-y-0.5">{navGroups[0].items.map(renderSidebarItem)}</div>
-
-          {navGroups.slice(1).map((group) => {
-            const isOpen = openSections[group.key] !== false;
-            return (
-              <div key={group.key} className="space-y-0.5">
-                <div
-                  className={`overflow-hidden transition-all duration-200 ease-out ${
-                    isCollapsedVisual
-                      ? "max-h-0 opacity-0 py-0 pointer-events-none"
-                      : "max-h-9 opacity-100"
-                  }`}
-                >
-                  <button
-                    type="button"
-                    onClick={() => toggleSection(group.key)}
-                    className="w-full flex items-center justify-between px-3.5 pt-3 pb-1 text-[11px] font-semibold text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED] transition-colors cursor-pointer select-none"
-                  >
-                    <span className="whitespace-nowrap truncate font-semibold">
-                      {group.groupLabel}
-                    </span>
-                    <ChevronDown
-                      className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${
-                        isOpen ? "rotate-0" : isRtl ? "rotate-90" : "-rotate-90"
-                      }`}
-                    />
-                  </button>
-                </div>
-
-                <div
-                  className={`overflow-hidden transition-all duration-200 ease-out space-y-0.5 ${
-                    isOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0 pointer-events-none"
-                  }`}
-                >
-                  {group.items.map(renderSidebarItem)}
-                </div>
-              </div>
-            );
-          })}
+        {/* Compact Primary + Secondary Navigation */}
+        <nav className="flex-1 pt-2 pb-1 overflow-y-auto overflow-x-hidden space-y-2">
+          <div className="space-y-0.5">{primaryNav.map(renderSidebarItem)}</div>
+          <div className="mx-3 border-t border-[#E0E4E9] dark:border-[#303134]" />
+          <div className="space-y-0.5">{secondaryNav.map(renderSidebarItem)}</div>
         </nav>
 
         {/* Footer Collapse Button + Regulated Trigger */}
@@ -697,13 +618,10 @@ function DataCenterShell() {
         }}
       >
         <main dir={isEn ? "ltr" : "rtl"} className="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-5 pb-24 lg:pb-8">
-          <div className="mb-3 flex items-center justify-between lg:hidden">
-            <h1 className="text-sm font-bold text-[#202124] dark:text-[#E8EAED]">
+          <div className="mb-2.5 lg:hidden">
+            <h1 className="text-xs font-semibold text-[#5F6368] dark:text-[#9AA0A6]">
               {activeNav.label}
             </h1>
-            <span className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
-              <bdi dir="ltr">{DATA_METADATA.lastVerifiedAt}</bdi>
-            </span>
           </div>
           <Outlet />
         </main>
@@ -719,7 +637,7 @@ function DataCenterShell() {
         <div className="flex items-center justify-around max-w-lg mx-auto">
           {mobileBottomTabs.map((item) => {
             const Icon = item.icon;
-            const active = isNavItemActive(item, location.pathname);
+            const active = isNavItemActive(item, location.pathname, location.search);
             return (
               <Link
                 key={item.key}

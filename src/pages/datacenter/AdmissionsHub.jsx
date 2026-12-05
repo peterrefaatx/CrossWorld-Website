@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from "react";
-import { Calendar, ExternalLink, Search, Info, X, Copy } from "lucide-react";
+import { ExternalLink, Search, X, Copy } from "lucide-react";
 import { toast } from "sonner";
 import { AdminCard, AdminButton, AdminSelect } from "@/components/admin";
 import { REGIONAL_ADMISSION_CALENDARS_2026 } from "@/data/datacenter/universitiesData";
@@ -77,19 +77,6 @@ export default function AdmissionsHub() {
     <div className="space-y-4">
       <AdminCard className="p-4 sm:p-5 space-y-3">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#E8F0FE] dark:bg-[#004A77] text-[#1A73E8] dark:text-[#C2E7FF] flex items-center justify-center shrink-0">
-              <Calendar className="w-5 h-5" />
-            </div>
-            <div>
-              <h2 className="text-base font-bold text-[#202124] dark:text-[#E8EAED]">
-                {isEn
-                  ? "Regional Admission Calendars (Universities & FP)"
-                  : "مواعيد القبول الإقليمية للجامعات والتكوين المهني"}
-              </h2>
-            </div>
-          </div>
-
           <div className="grid grid-cols-2 sm:inline-flex rounded-full bg-[#F1F3F4] dark:bg-[#202124] p-1 w-full sm:w-auto shrink-0">
             <button
               type="button"
@@ -114,6 +101,12 @@ export default function AdmissionsHub() {
               {isEn ? "Vocational FP (15)" : "التكوين المهني (15)"}
             </button>
           </div>
+
+          <span className="text-[11px] font-medium text-[#1967D2] dark:text-[#C2E7FF]">
+            {isEn
+              ? "2026 cycles are closed reference; 2027 dates publish in Spring 2027."
+              : "دورات 2026 مغلقة (للمرجع فقط) — مواعيد 2027 تُنشر في ربيع 2027."}
+          </span>
         </div>
 
         <div className="flex flex-col sm:flex-row gap-2.5">
@@ -164,18 +157,116 @@ export default function AdmissionsHub() {
               ]}
             />
           </div>
-          <div className="px-3.5 py-2 rounded-xl bg-[#E8F0FE] dark:bg-[#004A77]/40 text-[11px] flex items-center gap-2 text-[#1967D2] dark:text-[#C2E7FF]">
-            <Info className="w-3.5 h-3.5 shrink-0" />
-            <span>
-              {isEn
-                ? "Sept 2026 cycles are closed — do not quote as confirmed 2027 dates (Spring 2027)."
-                : "دورات سبتمبر 2026 مغلقة — لا تُنقل كمواعيد مؤكدة لعام 2027 (ربيع 2027)"}
-            </span>
-          </div>
         </div>
       </AdminCard>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+      {/* Desktop Compact Scannable Table */}
+      <AdminCard className="hidden md:block overflow-hidden">
+        <div className="overflow-x-auto">
+          <table className={`w-full text-xs ${isEn ? "text-left" : "text-right"}`}>
+            <thead className="bg-[#F8F9FA] dark:bg-[#202124] border-b border-[#E8EAED] dark:border-[#3C4043] text-[11px] font-semibold text-[#5F6368] dark:text-[#9AA0A6]">
+              <tr>
+                <th className="py-3 px-4">{isEn ? "Region / Portal" : "الإقليم / البوابة"}</th>
+                <th className="py-3 px-4">{isEn ? "2027–2028 Status & Notes" : "حالة دورة 2027–2028"}</th>
+                <th className="py-3 px-4">{isEn ? "2026 Historical Reference" : "مرجع دورة 2026 (مغلق)"}</th>
+                <th className="py-3 px-4 text-end">{isEn ? "Actions" : "إجراءات"}</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#F1F3F4] dark:divide-[#3C4043]">
+              {items.map((cal) => {
+                const isUniv = tab === "universities";
+                const titleAr = isUniv ? cal.nameAr : cal.regionAr;
+                const titleEs = isUniv ? cal.nameEs : cal.regionEs;
+                const badgeCls =
+                  cal.nextCycle2027Status === "upcoming"
+                    ? "bg-[#E6F4EA] dark:bg-[#1E8E3E]/20 text-[#137333] dark:text-[#81C995]"
+                    : "bg-[#E8F0FE] dark:bg-[#004A77] text-[#1967D2] dark:text-[#C2E7FF]";
+                const statusMap = isEn ? ADMISSION_STATUS_LABELS_EN : ADMISSION_STATUS_LABELS_AR;
+
+                return (
+                  <tr
+                    key={cal.id}
+                    className="hover:bg-[#F8F9FA] dark:hover:bg-[#303134]/50 transition-colors align-top"
+                  >
+                    <td className="py-3 px-4 min-w-[200px]">
+                      <div className="font-bold text-[#202124] dark:text-[#E8EAED]">
+                        {isEn ? titleEs : titleAr}
+                      </div>
+                      <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
+                        <bdi dir="auto">{isEn ? trEn(cal.portalName || titleAr, isEn) : titleEs}</bdi>
+                        {!isEn && cal.portalName ? ` · ${cal.portalName}` : ""}
+                      </div>
+                    </td>
+
+                    <td className="py-3 px-4 min-w-[220px] space-y-1">
+                      <span className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold ${badgeCls}`}>
+                        {statusMap[cal.nextCycle2027Status]}
+                      </span>
+                      <div className="text-[11px] text-[#B06000] dark:text-[#FDD663]">
+                        <bdi dir="auto">{trEn(cal.nextCycleNote, isEn)}</bdi>
+                      </div>
+                    </td>
+
+                    <td className="py-3 px-4 text-[11px] text-[#5F6368] dark:text-[#9AA0A6] space-y-0.5 min-w-[240px]">
+                      {isUniv ? (
+                        <>
+                          <div>
+                            <strong>{isEn ? "Ordinaria:" : "العادية:"}</strong>{" "}
+                            <bdi dir="auto">{trEn(cal.ordinaria, isEn)}</bdi>
+                          </div>
+                          <div>
+                            <strong>{isEn ? "Extraordinaria:" : "الاستثنائية:"}</strong>{" "}
+                            <bdi dir="auto">{trEn(cal.extraordinaria, isEn)}</bdi>
+                          </div>
+                          <div>
+                            <bdi dir="auto">{trEn(cal.gradoTuitionNote, isEn)}</bdi>
+                          </div>
+                        </>
+                      ) : (
+                        <>
+                          <div>
+                            <strong>Medio:</strong> <bdi dir="auto">{trEn(cal.medio, isEn)}</bdi>
+                          </div>
+                          <div>
+                            <strong>Superior:</strong> <bdi dir="auto">{trEn(cal.superior, isEn)}</bdi>
+                          </div>
+                          <div>
+                            <strong>A Distancia:</strong> <bdi dir="auto">{trEn(cal.distancia, isEn)}</bdi>
+                          </div>
+                        </>
+                      )}
+                    </td>
+
+                    <td className="py-3 px-4 text-end whitespace-nowrap">
+                      <div className="inline-flex items-center gap-1.5">
+                        <AdminButton
+                          variant="secondary"
+                          size="icon-sm"
+                          icon={Copy}
+                          onClick={() => copyRegionCalendar(cal, isUniv)}
+                          title={isEn ? "Copy summary" : "نسخ الملخص"}
+                        />
+                        <a
+                          href={cal.portalUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1 px-2.5 h-7 rounded-full bg-[#F1F3F4] dark:bg-[#303134] text-[11px] font-semibold text-[#1A73E8] dark:text-[#8AB4F8] hover:underline"
+                        >
+                          <span>{isEn ? "Portal" : "البوابة"}</span>
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </AdminCard>
+
+      {/* Mobile Compact Cards */}
+      <div className="grid md:hidden grid-cols-1 gap-3">
         {items.map((cal) => {
           const isUniv = tab === "universities";
           const titleAr = isUniv ? cal.nameAr : cal.regionAr;
@@ -187,7 +278,7 @@ export default function AdmissionsHub() {
           const statusMap = isEn ? ADMISSION_STATUS_LABELS_EN : ADMISSION_STATUS_LABELS_AR;
 
           return (
-            <AdminCard key={cal.id} className="p-4 sm:p-5 space-y-2.5 text-xs">
+            <AdminCard key={cal.id} className="p-4 space-y-2.5 text-xs">
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <h3 className="text-sm font-bold text-[#202124] dark:text-[#E8EAED]">
@@ -221,9 +312,6 @@ export default function AdmissionsHub() {
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${badgeCls}`}>
                   2027–2028: {statusMap[cal.nextCycle2027Status]}
-                </span>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#F1F3F4] dark:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6]">
-                  2026–2027: {statusMap[cal.cycle2026Status]}
                 </span>
               </div>
 
