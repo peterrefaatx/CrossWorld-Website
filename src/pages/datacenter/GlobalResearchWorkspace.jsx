@@ -18,8 +18,9 @@ import {
   BookOpen,
   ChevronDown,
   ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
-import { AdminCard, AdminButton } from "@/components/admin";
+import { AdminCard, AdminButton, AdminSelect } from "@/components/admin";
 import {
   searchAndFilterRecords,
   groupSearchResults,
@@ -28,19 +29,22 @@ import {
 } from "./searchIndex";
 import { RecordDetailPanel, VerificationBadge } from "./RecordDetailPanel";
 import { useDataCenterStore } from "./useDataCenterStore";
+import {
+  CATEGORY_LABELS_EN,
+  getRecordDisplayTitle,
+  getRecordLocationLabel,
+  getRecordDescriptionLabel,
+} from "./dcI18n";
 
-const CATEGORY_TABS = [
-  { id: "all", label: "الكل" },
-  { id: "universities", label: "الجامعات والتخصصات" },
-  { id: "fp", label: "التكوين المهني" },
-  { id: "equivalency", label: "المعادلات والتصديق" },
-  { id: "admissions", label: "مواعيد القبول" },
+const getCategoryTabs = (isEn) => [
+  { id: "all", label: isEn ? "All" : "الكل" },
+  { id: "universities", label: isEn ? "Universities & Degrees" : "الجامعات والتخصصات" },
+  { id: "fp", label: isEn ? "Vocational (FP)" : "التكوين المهني" },
+  { id: "equivalency", label: isEn ? "Equivalency & Legalization" : "المعادلات والتصديق" },
+  { id: "admissions", label: isEn ? "Admission Dates" : "مواعيد القبول" },
 ];
 
 const STARTER_RECORD_IDS = [
-  "proc_rd1074_2026",
-  "proc_rd889_2022",
-  "proc_fp_lo_3_2022_visa",
   "deg_medicina",
   "deg_enfermeria",
   "fp_cyc_daw",
@@ -51,12 +55,11 @@ const STARTER_RECORD_IDS = [
 ];
 
 const QUICK_SEARCH_EXAMPLES = [
-  { label: "Medicina / طب", q: "Medicina" },
-  { label: "Nursing / تمريض", q: "Nursing" },
-  { label: "DAW", q: "DAW" },
-  { label: "مصر / Egypt", q: "Egypt" },
-  { label: "الجزائر (أبوستيل)", q: "الجزائر" },
-  { label: "RD 1074/2026", q: "1074/2026" },
+  { label: "Medicina / Medicine", labelAr: "Medicina / طب", q: "Medicina" },
+  { label: "Nursing / Enfermería", labelAr: "Nursing / تمريض", q: "Nursing" },
+  { label: "DAW", labelAr: "DAW", q: "DAW" },
+  { label: "Egypt", labelAr: "مصر / Egypt", q: "Egypt" },
+  { label: "Algeria (Apostille)", labelAr: "الجزائر (أبوستيل)", q: "الجزائر" },
 ];
 
 const INITIAL_FILTERS = {
@@ -108,6 +111,8 @@ export default function GlobalResearchWorkspace() {
   const inputRef = useRef(null);
 
   const {
+    lang,
+    isEn,
     savedRecords,
     recentRecords,
     recentQueries,
@@ -118,6 +123,7 @@ export default function GlobalResearchWorkspace() {
     toggleSave,
     isSaved,
   } = useDataCenterStore();
+  const categoryTabs = useMemo(() => getCategoryTabs(isEn), [isEn]);
 
   useEffect(() => {
     const onFocusSearch = () => {
@@ -253,7 +259,11 @@ export default function GlobalResearchWorkspace() {
       <AdminCard className="p-4 sm:p-5 space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search
+              className={`w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] absolute ${
+                isEn ? "left-4" : "right-4"
+              } top-1/2 -translate-y-1/2 pointer-events-none`}
+            />
             <input
               ref={inputRef}
               type="text"
@@ -264,8 +274,14 @@ export default function GlobalResearchWorkspace() {
                 setActiveIndex(-1);
               }}
               onKeyDown={handleInputKeyDown}
-              placeholder="ابحث مباشرة (عربي / إسباني / إنجليزي): تمريض، Medicina، DAW، مصر، الجزائر، RD 1074/2026..."
-              className="w-full h-11 pr-11 pl-14 rounded-full bg-[#E9EEF6] dark:bg-[#303134] text-sm text-[#202124] dark:text-[#E8EAED] placeholder:text-[#5F6368] dark:placeholder:text-[#9AA0A6] border-0 focus:outline-none focus:bg-white dark:focus:bg-[#202124] focus:ring-2 focus:ring-[#1A73E8]/30 dark:focus:ring-[#8AB4F8]/40 transition-all"
+              placeholder={
+                isEn
+                  ? "Search directly (AR / ES / EN): Medicina, Nursing, DAW, Egypt, Algeria..."
+                  : "ابحث مباشرة (عربي / إسباني / إنجليزي): تمريض، Medicina، DAW، مصر، الجزائر..."
+              }
+              className={`w-full h-11 ${
+                isEn ? "pl-11 pr-14" : "pr-11 pl-14"
+              } rounded-full bg-[#E9EEF6] dark:bg-[#303134] text-sm text-[#202124] dark:text-[#E8EAED] placeholder:text-[#5F6368] dark:placeholder:text-[#9AA0A6] border-0 focus:outline-none focus:bg-white dark:focus:bg-[#202124] focus:ring-2 focus:ring-[#1A73E8]/30 dark:focus:ring-[#8AB4F8]/40 transition-all`}
             />
             {query ? (
               <button
@@ -275,13 +291,19 @@ export default function GlobalResearchWorkspace() {
                   setSearchParams({});
                   inputRef.current?.focus();
                 }}
-                aria-label="مسح البحث"
-                className="absolute left-3.5 top-1/2 -translate-y-1/2 p-1 rounded-full hover:bg-black/5 dark:hover:bg-white/10 text-[#5F6368] dark:text-[#9AA0A6] cursor-pointer"
+                aria-label={isEn ? "Clear search" : "مسح البحث"}
+                className={`absolute ${
+                  isEn ? "right-3.5" : "left-3.5"
+                } top-1/2 -translate-y-1/2 p-1 rounded-full hover:bg-black/5 dark:hover:bg-white/10 text-[#5F6368] dark:text-[#9AA0A6] cursor-pointer`}
               >
                 <X className="w-4 h-4" />
               </button>
             ) : (
-              <kbd className="hidden sm:inline-flex absolute left-4 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full bg-white/75 dark:bg-[#202124] text-[10px] font-mono text-[#5F6368] dark:text-[#9AA0A6]">
+              <kbd
+                className={`hidden sm:inline-flex absolute ${
+                  isEn ? "right-4" : "left-4"
+                } top-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full bg-white/75 dark:bg-[#202124] text-[10px] font-mono text-[#5F6368] dark:text-[#9AA0A6]`}
+              >
                 /
               </kbd>
             )}
@@ -293,7 +315,7 @@ export default function GlobalResearchWorkspace() {
             icon={SlidersHorizontal}
             onClick={() => setFiltersOpen((v) => !v)}
           >
-            <span>تصفية</span>
+            <span>{isEn ? "Filter" : "تصفية"}</span>
             {activeFilterCount > 0 && (
               <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-white/25 tabular-nums">
                 {activeFilterCount}
@@ -305,7 +327,7 @@ export default function GlobalResearchWorkspace() {
         {/* Clean Scope Pills — Single-Row Swipeable on Mobile */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div className="flex items-center gap-1 bg-[#F1F3F4] dark:bg-[#202124] p-1 rounded-full overflow-x-auto flex-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {CATEGORY_TABS.map((tab) => {
+            {categoryTabs.map((tab) => {
               const active = listViewMode === "search" && categoryGroup === tab.id;
               return (
                 <button
@@ -335,7 +357,7 @@ export default function GlobalResearchWorkspace() {
               }`}
             >
               <Bookmark className="w-3.5 h-3.5" />
-              <span>المحفوظات ({savedRecords.length})</span>
+              <span>{isEn ? `Saved (${savedRecords.length})` : `المحفوظات (${savedRecords.length})`}</span>
             </button>
 
             <button
@@ -348,7 +370,7 @@ export default function GlobalResearchWorkspace() {
               }`}
             >
               <Clock className="w-3.5 h-3.5" />
-              <span>الأخيرة ({recentRecords.length})</span>
+              <span>{isEn ? `Recent (${recentRecords.length})` : `الأخيرة (${recentRecords.length})`}</span>
             </button>
           </div>
         </div>
@@ -359,86 +381,123 @@ export default function GlobalResearchWorkspace() {
             {(categoryGroup === "all" ||
               categoryGroup === "universities" ||
               categoryGroup === "fp") && (
-              <select
+              <AdminSelect
+                inModal
                 value={filters.sector}
                 onChange={(e) => setFilters((f) => ({ ...f, sector: e.target.value }))}
-                className="h-9 px-3 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] text-[#202124] dark:text-[#E8EAED]"
-              >
-                <option value="all">القطاع: الكل (حكومي + خاص)</option>
-                <option value="public">حكومي فقط</option>
-                <option value="private">خاص فقط</option>
-              </select>
+                options={[
+                  { value: "all", label: isEn ? "Sector: All (Public + Private)" : "القطاع: الكل (حكومي + خاص)" },
+                  { value: "public", label: isEn ? "Public only" : "حكومي فقط" },
+                  { value: "private", label: isEn ? "Private only" : "خاص فقط" },
+                ]}
+              />
             )}
 
-            <select
+            <AdminSelect
+              inModal
               value={filters.region}
               onChange={(e) => setFilters((f) => ({ ...f, region: e.target.value }))}
-              className="h-9 px-3 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] text-[#202124] dark:text-[#E8EAED]"
-            >
-              <option value="all">المنطقة / الإقليم: الكل</option>
-              {uniqueRegions.map((reg) => (
-                <option key={reg} value={reg}>
-                  {reg}
-                </option>
-              ))}
-            </select>
+              options={[
+                { value: "all", label: isEn ? "Region: All" : "المنطقة / الإقليم: الكل" },
+                ...uniqueRegions.map((reg) => ({ value: reg, label: reg })),
+              ]}
+            />
 
             {(categoryGroup === "all" ||
               categoryGroup === "universities" ||
               categoryGroup === "fp") && (
-              <select
+              <AdminSelect
+                inModal
                 value={filters.regulated}
                 onChange={(e) => setFilters((f) => ({ ...f, regulated: e.target.value }))}
-                className="h-9 px-3 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] text-[#202124] dark:text-[#E8EAED]"
-              >
-                <option value="all">التنظيم المهني: الكل</option>
-                <option value="regulated">تخصصات منظمة فقط</option>
-                <option value="unregulated">غير منظمة فقط</option>
-              </select>
+                options={[
+                  { value: "all", label: isEn ? "Profession Regulation: All" : "التنظيم المهني: الكل" },
+                  { value: "regulated", label: isEn ? "Regulated only" : "تخصصات منظمة فقط" },
+                  { value: "unregulated", label: isEn ? "Unregulated only" : "غير منظمة فقط" },
+                ]}
+              />
             )}
 
             {(categoryGroup === "equivalency" || categoryGroup === "all") && (
-              <select
+              <AdminSelect
+                inModal
                 value={filters.legalizationType}
                 onChange={(e) =>
                   setFilters((f) => ({ ...f, legalizationType: e.target.value }))
                 }
-                className="h-9 px-3 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] text-[#202124] dark:text-[#E8EAED]"
-              >
-                <option value="all">مسار التصديق: الكل</option>
-                <option value="apostille">أبوستيل لاهاي</option>
-                <option value="diplomatic">تصديق دبلوماسي</option>
-                <option value="eu_exempt">إعفاء الاتحاد الأوروبي</option>
-              </select>
+                options={[
+                  { value: "all", label: isEn ? "Legalization Route: All" : "مسار التصديق: الكل" },
+                  { value: "apostille", label: isEn ? "Hague Apostille" : "أبوستيل لاهاي" },
+                  { value: "diplomatic", label: isEn ? "Diplomatic Legalization" : "تصديق دبلوماسي" },
+                  { value: "eu_exempt", label: isEn ? "EU Exempt" : "إعفاء الاتحاد الأوروبي" },
+                ]}
+              />
             )}
 
-            {categoryGroup === "fp" && (
-              <select
+            {(categoryGroup === "fp" || categoryGroup === "universities" || categoryGroup === "all") && (
+              <AdminSelect
+                inModal
                 value={filters.level}
                 onChange={(e) => setFilters((f) => ({ ...f, level: e.target.value }))}
-                className="h-9 px-3 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] text-[#202124] dark:text-[#E8EAED]"
-              >
-                <option value="all">المستوى: Medio + Superior</option>
-                <option value="medio">Grado Medio</option>
-                <option value="superior">Grado Superior</option>
-              </select>
+                options={[
+                  { value: "all", label: isEn ? "Academic Level: All" : "المستوى الدراسي: الكل" },
+                  { value: "grado", label: isEn ? "Bachelor's (Grado)" : "Grado (بكالوريوس)" },
+                  { value: "master", label: isEn ? "Master's (Máster)" : "Máster (ماجستير)" },
+                  { value: "medio", label: "FP Grado Medio" },
+                  { value: "superior", label: "FP Grado Superior" },
+                ]}
+              />
             )}
 
-            <select
+            {(categoryGroup === "fp" || categoryGroup === "universities" || categoryGroup === "all") && (
+              <AdminSelect
+                inModal
+                value={filters.modality}
+                onChange={(e) => setFilters((f) => ({ ...f, modality: e.target.value }))}
+                options={[
+                  { value: "all", label: isEn ? "Study Modality: All" : "نظام الدراسة: الكل" },
+                  { value: "presencial", label: isEn ? "On-campus (Presencial)" : "حضوري (Presencial)" },
+                  { value: "online", label: isEn ? "Online / Distance" : "عن بُعد / أونلاين (Online)" },
+                  { value: "dual", label: isEn ? "Dual Vocational (Dual)" : "مزدوج (Dual)" },
+                ]}
+              />
+            )}
+
+            {(categoryGroup === "admissions" || categoryGroup === "universities" || categoryGroup === "fp" || categoryGroup === "all") && (
+              <AdminSelect
+                inModal
+                value={filters.admissionStatus}
+                onChange={(e) => setFilters((f) => ({ ...f, admissionStatus: e.target.value }))}
+                options={[
+                  { value: "all", label: isEn ? "Admission Status: All" : "حالة القبول: الكل" },
+                  { value: "awaiting_publication", label: isEn ? "Awaiting Official Publication" : "بانتظار النشر الرسمي" },
+                  { value: "upcoming", label: isEn ? "Upcoming / Opening" : "قادم / قيد الفتح" },
+                  { value: "open", label: isEn ? "Rolling Admission (Private)" : "قبول مستمر (مؤسسات خاصة)" },
+                ]}
+              />
+            )}
+
+            <AdminSelect
+              inModal
               value={filters.verificationStatus}
               onChange={(e) =>
                 setFilters((f) => ({ ...f, verificationStatus: e.target.value }))
               }
-              className="h-9 px-3 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] text-[#202124] dark:text-[#E8EAED]"
-            >
-              <option value="all">حالة التحقق: الكل</option>
-              <option value="verified">موثق رسمياً فقط</option>
-              <option value="partially_verified">موثق جزئياً</option>
-            </select>
+              options={[
+                { value: "all", label: isEn ? "Verification Status: All" : "حالة التحقق: الكل" },
+                { value: "verified", label: isEn ? "Verified" : "موثق رسمياً" },
+                { value: "partially_verified", label: isEn ? "Partially Verified" : "موثق جزئياً" },
+                { value: "awaiting_publication", label: isEn ? "Awaiting Official Publication" : "بانتظار النشر الرسمي" },
+                { value: "unverified", label: isEn ? "Unverified" : "غير موثق" },
+                { value: "outdated", label: isEn ? "Outdated / Expired" : "مرجع قديم / منتهٍ" },
+                { value: "conflicting", label: isEn ? "Conflicting Info" : "تضارب معلومات" },
+                { value: "archived", label: isEn ? "Archived" : "مؤرشف" },
+              ]}
+            />
 
             {activeFilterCount > 0 && (
               <AdminButton variant="danger" size="sm" onClick={resetFilters}>
-                مسح الفلاتر ({activeFilterCount})
+                {isEn ? `Clear Filters (${activeFilterCount})` : `مسح الفلاتر (${activeFilterCount})`}
               </AdminButton>
             )}
           </div>
@@ -448,22 +507,6 @@ export default function GlobalResearchWorkspace() {
       {/* Mobile Quick Starter Strip (< lg only, surfaced cleanly above starter list) */}
       {showStarterList && (
         <div className="lg:hidden space-y-2.5">
-          <button
-            type="button"
-            onClick={() => handleOpenRecord("proc_rd1074_2026")}
-            className="w-full text-right p-3 rounded-2xl bg-[#FEF7E0] dark:bg-[#3F2E12] flex items-center justify-between gap-2.5 cursor-pointer"
-          >
-            <div className="text-xs space-y-0.5 min-w-0">
-              <div className="font-bold text-[#B06000] dark:text-[#FDD663] truncate">
-                تحديث حاسم: Real Decreto 1074/2026 (يناير 2027)
-              </div>
-              <div className="text-[11px] text-[#5F6368] dark:text-[#E8EAED] truncate">
-                يستبدل RD 889/2022 وينشئ ONR-NARIC ويضيف Actuario/a
-              </div>
-            </div>
-            <ChevronLeft className="w-4 h-4 shrink-0 text-[#B06000] dark:text-[#FDD663]" />
-          </button>
-
           <div className="flex items-center gap-1.5 overflow-x-auto flex-nowrap pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {QUICK_SEARCH_EXAMPLES.map((p) => (
               <button
@@ -472,7 +515,7 @@ export default function GlobalResearchWorkspace() {
                 onClick={() => setQuery(p.q)}
                 className="px-3 py-1.5 rounded-full bg-white dark:bg-[#282A2C] text-xs font-medium text-[#202124] dark:text-[#E8EAED] whitespace-nowrap shrink-0 cursor-pointer active:scale-95"
               >
-                {p.label}
+                {isEn ? p.label : p.labelAr}
               </button>
             ))}
           </div>
@@ -487,21 +530,27 @@ export default function GlobalResearchWorkspace() {
             <AdminCard>
               <div className="px-4 py-3 bg-[#F8F9FA] dark:bg-[#202124] flex items-center justify-between">
                 <span className="text-xs font-bold text-[#202124] dark:text-[#E8EAED]">
-                  السجلات المرجعية السريعة
+                  {isEn ? "Quick Reference Records" : "السجلات المرجعية السريعة"}
                 </span>
                 <span className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] tabular-nums">
-                  {SEARCH_INDEX.length} سجل مفهرس
+                  {isEn ? `${SEARCH_INDEX.length} indexed records` : `${SEARCH_INDEX.length} سجل مفهرس`}
                 </span>
               </div>
               <div className="divide-y divide-[#F1F3F4] dark:divide-[#3C4043]">
                 {starterRecords.map((item) => {
                   const isSelected = selectedId === item.id;
+                  const displayTitle = getRecordDisplayTitle(item, lang);
+                  const categoryLabel = isEn
+                    ? CATEGORY_LABELS_EN[item.type] || item.categoryLabel
+                    : item.categoryLabel;
                   return (
                     <button
                       key={item.id}
                       type="button"
                       onClick={() => handleOpenRecord(item.id)}
-                      className={`w-full flex items-center justify-between gap-2.5 px-4 py-3 text-right transition-colors cursor-pointer ${
+                      className={`w-full flex items-center justify-between gap-2.5 px-4 py-3 ${
+                        isEn ? "text-left" : "text-right"
+                      } transition-colors cursor-pointer ${
                         isSelected
                           ? "bg-[#D3E3FD]/55 dark:bg-[#004A77]/70"
                           : "hover:bg-[#F8F9FA] dark:hover:bg-[#303134]/60"
@@ -514,20 +563,24 @@ export default function GlobalResearchWorkspace() {
                         <div className="min-w-0 flex-1 space-y-0.5">
                           <div className="flex flex-wrap items-center gap-1.5">
                             <span className="text-xs font-semibold text-[#202124] dark:text-[#E8EAED] truncate">
-                              {item.titleAr}
+                              {displayTitle}
                             </span>
-                            {item.titleEs && item.titleEs !== item.titleAr && (
+                            {item.titleEs && item.titleEs !== displayTitle && (
                               <span className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate">
                                 <bdi dir="ltr">{item.titleEs}</bdi>
                               </span>
                             )}
                           </div>
                           <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate">
-                            {item.categoryLabel}
+                            {categoryLabel}
                           </div>
                         </div>
                       </div>
-                      <ChevronLeft className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                      {isEn ? (
+                        <ChevronRight className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                      ) : (
+                        <ChevronLeft className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                      )}
                     </button>
                   );
                 })}
@@ -537,20 +590,30 @@ export default function GlobalResearchWorkspace() {
             <AdminCard className="p-8 text-center space-y-2">
               <div className="text-sm font-bold text-[#202124] dark:text-[#E8EAED]">
                 {listViewMode === "saved"
-                  ? "لا توجد سجلات محفوظة بعد"
+                  ? isEn
+                    ? "No saved records yet"
+                    : "لا توجد سجلات محفوظة بعد"
                   : listViewMode === "recent"
-                  ? "لم تفتح أي سجلات في هذه الجلسة بعد"
+                  ? isEn
+                    ? "No records opened in this session yet"
+                    : "لم تفتح أي سجلات في هذه الجلسة بعد"
+                  : isEn
+                  ? "No matching records found"
                   : "لم يتم العثور على نتائج مطابقة"}
               </div>
               <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6]">
                 {listViewMode === "search"
-                  ? "جرّب البحث باسم التخصص أو الدولة بالإنجليزية أو الإسبانية أو العربية."
+                  ? isEn
+                    ? "Try searching by degree, vocational track, or country in English, Spanish, or Arabic."
+                    : "جرّب البحث باسم التخصص أو الدولة بالإنجليزية أو الإسبانية أو العربية."
+                  : isEn
+                  ? "Open any record and select Save from the Actions menu to list it here."
                   : "افتح أي سجل واختر حفظ من قائمة الإجراءات ليظهر هنا."}
               </p>
               {activeFilterCount > 0 && (
                 <div className="pt-2">
                   <AdminButton variant="primary" size="sm" onClick={resetFilters}>
-                    إعادة ضبط الفلاتر
+                    {isEn ? "Reset Filters" : "إعادة ضبط الفلاتر"}
                   </AdminButton>
                 </div>
               )}
@@ -559,20 +622,29 @@ export default function GlobalResearchWorkspace() {
             <div className="space-y-3">
               <div className="px-1 text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
                 {listViewMode === "saved"
-                  ? `السجلات المحفوظة (${rawResults.length})`
+                  ? isEn
+                    ? `Saved Records (${rawResults.length})`
+                    : `السجلات المحفوظة (${rawResults.length})`
                   : listViewMode === "recent"
-                  ? `السجلات المفتوحة مؤخراً (${rawResults.length})`
+                  ? isEn
+                    ? `Recently Viewed (${rawResults.length})`
+                    : `السجلات المفتوحة مؤخراً (${rawResults.length})`
+                  : isEn
+                  ? `Matching Results: ${rawResults.length}`
                   : `النتائج المطابقة: ${rawResults.length} سجل`}
               </div>
 
               {groupedResults.map((group) => {
                 const isExpanded = Boolean(expandedGroups[group.type]);
                 const itemsToShow = isExpanded ? group.items : group.items.slice(0, 10);
+                const groupTitle = isEn
+                  ? CATEGORY_LABELS_EN[group.type] || group.label
+                  : group.label;
                 return (
                   <AdminCard key={group.type}>
                     <div className="px-4 py-2.5 bg-[#F8F9FA] dark:bg-[#202124] flex items-center justify-between">
                       <span className="text-xs font-bold text-[#202124] dark:text-[#E8EAED]">
-                        {group.label} ({group.items.length})
+                        {groupTitle} ({group.items.length})
                       </span>
                     </div>
 
@@ -581,6 +653,9 @@ export default function GlobalResearchWorkspace() {
                         const isSelected = selectedId === item.id;
                         const flatPos = flatVisible.findIndex((x) => x.id === item.id);
                         const isKeyboardFocused = flatPos === activeIndex;
+                        const displayTitle = getRecordDisplayTitle(item, lang);
+                        const locLabel = getRecordLocationLabel(item, lang);
+                        const descLabel = getRecordDescriptionLabel(item, lang);
                         return (
                           <div
                             key={item.id}
@@ -595,7 +670,9 @@ export default function GlobalResearchWorkspace() {
                             <button
                               type="button"
                               onClick={() => handleOpenRecord(item.id)}
-                              className="flex-1 min-w-0 flex items-start gap-2.5 text-right cursor-pointer"
+                              className={`flex-1 min-w-0 flex items-start gap-2.5 ${
+                                isEn ? "text-left" : "text-right"
+                              } cursor-pointer`}
                             >
                               <div className="mt-0.5">
                                 <RecordTypeIcon type={item.type} />
@@ -603,18 +680,18 @@ export default function GlobalResearchWorkspace() {
                               <div className="min-w-0 flex-1 space-y-0.5">
                                 <div className="flex flex-wrap items-center gap-1.5">
                                   <span className="text-xs font-semibold text-[#202124] dark:text-[#E8EAED]">
-                                    {item.titleAr}
+                                    {displayTitle}
                                   </span>
-                                  {item.titleEs && item.titleEs !== item.titleAr && (
+                                  {item.titleEs && item.titleEs !== displayTitle && (
                                     <span className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
                                       <bdi dir="ltr">{item.titleEs}</bdi>
                                     </span>
                                   )}
                                 </div>
                                 <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
-                                  {item.location && <span>{item.location}</span>}
-                                  <span>· {item.description}</span>
-                                  <VerificationBadge status={item.verificationStatus} />
+                                  {locLabel && <span>{locLabel}</span>}
+                                  {descLabel && <span>· {descLabel}</span>}
+                                  <VerificationBadge status={item.verificationStatus} lang={lang} />
                                 </div>
                               </div>
                             </button>
@@ -623,7 +700,15 @@ export default function GlobalResearchWorkspace() {
                               <button
                                 type="button"
                                 onClick={() => toggleSave(item.id)}
-                                title={isSaved(item.id) ? "إزالة من المحفوظات" : "حفظ السجل"}
+                                title={
+                                  isSaved(item.id)
+                                    ? isEn
+                                      ? "Remove from saved"
+                                      : "إزالة من المحفوظات"
+                                    : isEn
+                                    ? "Save record"
+                                    : "حفظ السجل"
+                                }
                                 className={`p-1.5 rounded-full cursor-pointer ${
                                   isSaved(item.id)
                                     ? "text-[#1A73E8] dark:text-[#8AB4F8]"
@@ -635,7 +720,7 @@ export default function GlobalResearchWorkspace() {
                               <button
                                 type="button"
                                 onClick={() => addToConsultation(item.id)}
-                                title="أضف للاستشارة"
+                                title={isEn ? "Add to consultation" : "أضف للاستشارة"}
                                 className={`p-1.5 rounded-full cursor-pointer ${
                                   isInConsultation(item.id)
                                     ? "text-[#137333] dark:text-[#81C995]"
@@ -662,7 +747,11 @@ export default function GlobalResearchWorkspace() {
                         }
                         className="w-full py-2.5 text-xs font-semibold text-[#1A73E8] dark:text-[#8AB4F8] bg-[#F8F9FA] dark:bg-[#202124] hover:bg-[#E1E8F5]/50 dark:hover:bg-[#303134] cursor-pointer flex items-center justify-center gap-1"
                       >
-                        <span>عرض جميع النتائج ({group.items.length})</span>
+                        <span>
+                          {isEn
+                            ? `Show all results (${group.items.length})`
+                            : `عرض جميع النتائج (${group.items.length})`}
+                        </span>
                         <ChevronDown className="w-3.5 h-3.5" />
                       </button>
                     )}
@@ -683,27 +772,12 @@ export default function GlobalResearchWorkspace() {
             />
           ) : (
             <AdminCard className="p-5 space-y-5">
-              {/* Calm Legal Update Strip */}
-              <button
-                type="button"
-                onClick={() => handleOpenRecord("proc_rd1074_2026")}
-                className="w-full text-right p-3.5 rounded-xl bg-[#FEF7E0] dark:bg-[#3F2E12] flex items-center justify-between gap-3 cursor-pointer hover:opacity-95"
-              >
-                <div className="text-xs space-y-0.5">
-                  <div className="font-bold text-[#B06000] dark:text-[#FDD663]">
-                    تحديث تشريعي حاسم: Real Decreto 1074/2026 (نُشر 28 نوفمبر 2026)
-                  </div>
-                  <div className="text-[#5F6368] dark:text-[#E8EAED]">
-                    يدخل حيز التنفيذ 17 يناير 2027 (يستبدل RD 889/2022 وينشئ ONR-NARIC ويضيف Actuario/a).
-                  </div>
-                </div>
-                <ChevronLeft className="w-4 h-4 shrink-0 text-[#B06000] dark:text-[#FDD663]" />
-              </button>
-
               {/* Quick Examples */}
               <div className="space-y-2">
                 <div className="text-xs font-bold text-[#202124] dark:text-[#E8EAED]">
-                  جرّب البحث بأي لغة (عربي / إسباني / إنجليزي):
+                  {isEn
+                    ? "Try searching in any language (AR / ES / EN):"
+                    : "جرّب البحث بأي لغة (عربي / إسباني / إنجليزي):"}
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {QUICK_SEARCH_EXAMPLES.map((p) => (
@@ -713,7 +787,7 @@ export default function GlobalResearchWorkspace() {
                       onClick={() => setQuery(p.q)}
                       className="px-3 py-1.5 rounded-full bg-[#F1F3F4] dark:bg-[#303134] hover:bg-[#D3E3FD] dark:hover:bg-[#004A77] text-xs font-medium text-[#202124] dark:text-[#E8EAED] cursor-pointer transition-colors"
                     >
-                      {p.label}
+                      {isEn ? p.label : p.labelAr}
                     </button>
                   ))}
                 </div>
@@ -722,7 +796,7 @@ export default function GlobalResearchWorkspace() {
               {recentQueries.length > 0 && (
                 <div className="space-y-2">
                   <div className="text-xs font-bold text-[#5F6368] dark:text-[#9AA0A6]">
-                    آخر عمليات البحث:
+                    {isEn ? "Recent searches:" : "آخر عمليات البحث:"}
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {recentQueries.map((rq) => (
@@ -742,7 +816,7 @@ export default function GlobalResearchWorkspace() {
               {recentRecords.length > 0 ? (
                 <div className="space-y-2">
                   <div className="text-xs font-bold text-[#5F6368] dark:text-[#9AA0A6]">
-                    السجلات التي راجعتها مؤخراً:
+                    {isEn ? "Recently inspected records:" : "السجلات التي راجعتها مؤخراً:"}
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {recentRecords.slice(0, 6).map((r) => (
@@ -750,15 +824,17 @@ export default function GlobalResearchWorkspace() {
                         key={r.id}
                         type="button"
                         onClick={() => handleOpenRecord(r.id)}
-                        className="flex items-center gap-2.5 p-3 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] hover:bg-[#E1E8F5]/60 dark:hover:bg-[#303134] text-right cursor-pointer transition-colors"
+                        className={`flex items-center gap-2.5 p-3 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] hover:bg-[#E1E8F5]/60 dark:hover:bg-[#303134] ${
+                          isEn ? "text-left" : "text-right"
+                        } cursor-pointer transition-colors`}
                       >
                         <RecordTypeIcon type={r.type} />
                         <div className="min-w-0">
                           <div className="text-xs font-semibold truncate text-[#202124] dark:text-[#E8EAED]">
-                            {r.titleAr}
+                            {getRecordDisplayTitle(r, lang)}
                           </div>
                           <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate">
-                            {r.categoryLabel}
+                            {isEn ? CATEGORY_LABELS_EN[r.type] || r.categoryLabel : r.categoryLabel}
                           </div>
                         </div>
                       </button>
@@ -767,7 +843,9 @@ export default function GlobalResearchWorkspace() {
                 </div>
               ) : (
                 <div className="pt-2 border-t border-[#E8EAED] dark:border-[#3C4043] text-xs text-[#5F6368] dark:text-[#9AA0A6]">
-                  اختر أي سجل من القائمة اليمنى لمعاينة التفاصيل الكاملة، روابط التحقق الرسمية، ونسخ الملخص أو تصدير PDF للعميل مباشرة.
+                  {isEn
+                    ? "Select any record from the list to inspect full details, official verification sources, copy a client summary, or export PDF directly."
+                    : "اختر أي سجل من القائمة اليمنى لمعاينة التفاصيل الكاملة، روابط التحقق الرسمية، ونسخ الملخص أو تصدير PDF للعميل مباشرة."}
                 </div>
               )}
             </AdminCard>
@@ -781,7 +859,15 @@ export default function GlobalResearchWorkspace() {
           <RecordDetailPanel
             record={selectedRecord}
             isMobileOverlay
-            backLabel={mobileHistory.length > 0 ? "رجوع للسابق" : "رجوع"}
+            backLabel={
+              mobileHistory.length > 0
+                ? isEn
+                  ? "Back to previous"
+                  : "رجوع للسابق"
+                : isEn
+                ? "Back"
+                : "رجوع"
+            }
             onClose={handleMobileBack}
             onSelectRecordId={(id) => handleOpenRecord(id, true)}
           />

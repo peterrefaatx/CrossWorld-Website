@@ -1,5 +1,8 @@
 import express from 'express';
+import jwt from 'jsonwebtoken';
+import bcrypt from 'bcryptjs';
 import { database } from '../db/database.js';
+import { authenticateToken, requireAdmin } from '../middleware/auth.js';
 import { sendTeamPushNotification, getVapidPublicKey } from '../config/webPush.js';
 import TeamPushSubscription from '../models/TeamPushSubscription.js';
 
@@ -10,13 +13,51 @@ const router = express.Router();
  */
 const sanitizeUser = (u) => {
   if (!u) return u;
-  const { password, ...safe } = u;
+  const { password, trusted_devices, ...safe } = u;
   return safe;
 };
 
 /**
+ * Unifies main CrossWorld user directory (database.users) into Team Roster format
+ * so assignees in /team/tasks always reflect /islamworld/settings accounts.
+ */
+async function getUnifiedTeamUsers() {
+  const [coreUsers, legacyTeamUsers] = await Promise.all([
+    database.users.findAll(),
+    database.team.getUsers(),
+  ]);
+
+  const byEmail = new Map();
+  (coreUsers || []).forEach((u) => {
+    if (!u?.email) return;
+    const key = u.email.trim().toLowerCase();
+    byEmail.set(key, {
+      id: String(u.id),
+      email: u.email,
+      name: u.full_name || u.email,
+      fullName: u.full_name || u.email,
+      role: u.role === 'admin' ? 'Administrator' : u.role === 'editor' ? 'Editor' : 'Staff Member',
+      accessRole: u.role || 'staff',
+      isAdmin: u.role === 'admin',
+      color: u.role === 'admin' ? 'bg-blue-600' : 'bg-emerald-600',
+    });
+  });
+
+  (legacyTeamUsers || []).forEach((u) => {
+    if (!u?.email) return;
+    const key = u.email.trim().toLowerCase();
+    if (!byEmail.has(key)) {
+      byEmail.set(key, { ...sanitizeUser(u), accessRole: u.isAdmin ? 'admin' : 'staff' });
+    }
+  });
+
+  return Array.from(byEmail.values());
+}
+
+/**
  * POST /api/v1/team/login
- * Verifies credentials server-side without leaking passwords in API responses
+ * Unified authentication: validates against database.users ONLY (single source of truth).
+ * Enforces 2FA redirect for admin/editor accounts so 2FA can never be bypassed.
  */
 router.post('/login', async (req, res) => {
   try {
@@ -28,20 +69,41 @@ router.post('/login', async (req, res) => {
       return res.status(400).json({ success: false, error: 'Email and password are required' });
     }
 
-    const users = await database.team.getUsers();
-    const user = users.find(
-      (u) => u.email && u.email.trim().toLowerCase() === cleanEmail && u.password === cleanPassword
-    );
-
+    const user = await database.users.findByEmail(cleanEmail);
     if (!user) {
       return res.status(401).json({ success: false, error: 'Wrong email or password. Please try again.' });
     }
 
-    res.json({ success: true, user: sanitizeUser(user) });
+    const isValid = await bcrypt.compare(cleanPassword, user.password);
+    if (!isValid) {
+      return res.status(401).json({ success: false, error: 'Wrong email or password. Please try again.' });
+    }
+
+    if (user.role !== 'staff') {
+      return res.status(403).json({
+        success: false,
+        status: '2fa_required',
+        error: 'Administrator accounts require unified 2-Step Verification login.',
+      });
+    }
+
+    const safeUser = sanitizeUser(user);
+    const token = process.env.JWT_SECRET
+      ? jwt.sign(
+          { id: safeUser.id, email: safeUser.email, name: safeUser.full_name, role: safeUser.role },
+          process.env.JWT_SECRET,
+          { expiresIn: '90d' }
+        )
+      : null;
+
+    res.json({ success: true, user: safeUser, ...(token ? { token } : {}) });
   } catch (err) {
     res.status(500).json({ success: false, error: err.message });
   }
 });
+
+// Protect all operational /api/v1/team/* routes with server-side JWT verification
+router.use(authenticateToken);
 
 /**
  * GET /api/v1/team/sync
@@ -49,12 +111,12 @@ router.post('/login', async (req, res) => {
  */
 router.get('/sync', async (req, res) => {
   try {
-    const users = await database.team.getUsers();
+    const users = await getUnifiedTeamUsers();
     const clients = await database.team.getClients();
     const tasks = await database.team.getTasks();
     const programs = await database.team.getPrograms();
     const deletedIds = await database.team.getTombstones();
-    res.json({ users: users.map(sanitizeUser), clients, tasks, programs, deletedIds });
+    res.json({ users, clients, tasks, programs, deletedIds });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -71,14 +133,16 @@ router.post('/sync', async (req, res) => {
       for (const id of deletedIds) {
         await database.team.deleteClient(id);
         await database.team.deleteTask(id);
-        await database.team.deleteUser(id);
+        if (req.user?.role === 'admin') {
+          await database.team.deleteUser(id);
+        }
       }
     }
-    const users = await database.team.getUsers();
+    const users = await getUnifiedTeamUsers();
     const clients = await database.team.getClients();
     const tasks = await database.team.getTasks();
     const programs = await database.team.getPrograms();
-    res.json({ users: users.map(sanitizeUser), clients, tasks, programs });
+    res.json({ users, clients, tasks, programs });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -87,14 +151,14 @@ router.post('/sync', async (req, res) => {
 // =================== USERS ===================
 router.get('/users', async (req, res) => {
   try {
-    const users = await database.team.getUsers();
-    res.json(users.map(sanitizeUser));
+    const users = await getUnifiedTeamUsers();
+    res.json(users);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 });
 
-router.post('/users', async (req, res) => {
+router.post('/users', requireAdmin, async (req, res) => {
   try {
     const user = req.body;
     if (!user || !user.email) {
@@ -107,7 +171,7 @@ router.post('/users', async (req, res) => {
   }
 });
 
-router.put('/users/:id', async (req, res) => {
+router.put('/users/:id', requireAdmin, async (req, res) => {
   try {
     const user = { ...req.body, id: req.params.id };
     const saved = await database.team.saveUser(user);
@@ -117,7 +181,7 @@ router.put('/users/:id', async (req, res) => {
   }
 });
 
-router.delete('/users/:id', async (req, res) => {
+router.delete('/users/:id', requireAdmin, async (req, res) => {
   try {
     const success = await database.team.deleteUser(req.params.id);
     res.json({ success });

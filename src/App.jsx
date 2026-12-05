@@ -48,7 +48,6 @@ const EmailCampaigns = lazyWithRetry(() => import('./pages/admin/EmailCampaigns'
 const Login = lazyWithRetry(() => import('./pages/admin/Login'));
 
 // Mobile-first iOS Team App (Expedientes & Tasks)
-const TeamLogin = lazyWithRetry(() => import('./pages/team/TeamLogin'));
 const TeamLayout = lazyWithRetry(() => import('./pages/team/TeamLayout'));
 const TeamFiles = lazyWithRetry(() => import('./pages/team/TeamFiles'));
 const TeamTasks = lazyWithRetry(() => import('./pages/team/TeamTasks'));
@@ -62,6 +61,7 @@ const UniversityExplorer = lazyWithRetry(() => import('./pages/datacenter/Univer
 const FpExplorer = lazyWithRetry(() => import('./pages/datacenter/FpExplorer'));
 const EquivalencyCenter = lazyWithRetry(() => import('./pages/datacenter/EquivalencyCenter'));
 const AdmissionsHub = lazyWithRetry(() => import('./pages/datacenter/AdmissionsHub'));
+const EligibilityAssistant = lazyWithRetry(() => import('./pages/datacenter/EligibilityAssistant'));
 
 // Custom Suspense wrapper that doesn't interfere with navbar state
 const NavbarFriendlySuspense = ({ children, fallback }) => {
@@ -121,9 +121,9 @@ const AuthenticatedApp = () => {
           <Route path="/linktree" element={<Linktree />} />
           <Route path="/services" element={<Navigate to="/ar/#services" replace />} />
 
-          {/* Admin routes (no language prefix) - must come before :lang to avoid conflicts */}
+          {/* Admin routes (Admins & Editors only) */}
           <Route path="/islamworld/login" element={<Login />} />
-          <Route path="/islamworld" element={<ProtectedRoute><AdminLayout /></ProtectedRoute>}>
+          <Route path="/islamworld" element={<ProtectedRoute allowedRoles={['admin', 'editor']}><AdminLayout /></ProtectedRoute>}>
             <Route index element={<Dashboard />} />
             <Route path="articles" element={<Articles />} />
             <Route path="testimonials" element={<Testimonials />} />
@@ -133,9 +133,11 @@ const AuthenticatedApp = () => {
             <Route path="settings" element={<AdminSettings />} />
           </Route>
 
-          {/* iOS Mobile-First Team App (Expedientes & Tasks) */}
-          <Route path="/team/login" element={<TeamLogin />} />
-          <Route path="/team" element={<TeamLayout />}>
+          {/* Unified SSO Team Portal (/team & /tasks shorthand -> Admin, Editor, Staff) */}
+          <Route path="/team/login" element={<Login defaultPortal="team" />} />
+          <Route path="/tasks" element={<Navigate to="/team/tasks" replace />} />
+          <Route path="/tasks/*" element={<Navigate to="/team/tasks" replace />} />
+          <Route path="/team" element={<ProtectedRoute allowedRoles={['admin', 'editor', 'staff']} loginPath="/team/login"><TeamLayout /></ProtectedRoute>}>
             <Route index element={<Navigate to="/team/files" replace />} />
             <Route path="files" element={<TeamFiles />} />
             <Route path="tasks" element={<TeamTasks />} />
@@ -144,8 +146,8 @@ const AuthenticatedApp = () => {
             <Route path="settings" element={<TeamSettings />} />
           </Route>
 
-          {/* Study & Equivalency Data Center PWA (No login, noindex, no GA4) */}
-          <Route path="/datacenter" element={<DataCenterLayout />}>
+          {/* Study & Equivalency Data Center PWA (Protected by unified SSO auth) */}
+          <Route path="/datacenter" element={<ProtectedRoute allowedRoles={['admin', 'editor', 'staff']} loginPath="/islamworld/login"><DataCenterLayout /></ProtectedRoute>}>
             <Route index element={<GlobalResearchWorkspace />} />
             <Route path="public-universities" element={<UniversityExplorer sector="public" />} />
             <Route path="private-universities" element={<UniversityExplorer sector="private" />} />
@@ -153,6 +155,7 @@ const AuthenticatedApp = () => {
             <Route path="private-fp" element={<FpExplorer sector="private" />} />
             <Route path="equivalency" element={<EquivalencyCenter />} />
             <Route path="admissions" element={<AdmissionsHub />} />
+            <Route path="eligibility" element={<EligibilityAssistant />} />
           </Route>
 
           {/* Language-prefixed routes */}

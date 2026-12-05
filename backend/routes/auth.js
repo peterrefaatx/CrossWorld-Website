@@ -273,7 +273,27 @@ router.post('/login',
 
     const userAgent = req.headers['user-agent'] || 'Unknown Browser';
 
-    // ── Check if this device is already trusted ──
+    // ── Staff accounts sign in immediately with hashed password + JWT (no Email 2FA required) ──
+    if (user.role === 'staff') {
+      const token = jwt.sign(
+        { id: user.id, email: user.email, role: user.role },
+        process.env.JWT_SECRET,
+        { expiresIn: '90d' }
+      );
+
+      return res.json({
+        status: 'success',
+        token,
+        user: {
+          id: user.id,
+          email: user.email,
+          full_name: user.full_name,
+          role: user.role,
+        },
+      });
+    }
+
+    // ── Admins & Editors: Check if this device is already trusted ──
     if (isDeviceTrusted(user, deviceId)) {
       // Update last_used timestamp for this device asynchronously
       try {
@@ -586,8 +606,8 @@ router.post('/users', authenticateToken,
       .withMessage('Full name must be 2-100 characters'),
     body('role')
       .optional()
-      .isIn(['admin', 'editor'])
-      .withMessage('Role must be admin or editor'),
+      .isIn(['admin', 'editor', 'staff'])
+      .withMessage('Role must be admin, editor, or staff'),
     validate
   ],
   async (req, res) => {
@@ -655,7 +675,15 @@ router.put('/change-password', authenticateToken, async (req, res) => {
 });
 
 // Update user (admin only)
-router.put('/users/:id', authenticateToken, async (req, res) => {
+router.put('/users/:id',
+  authenticateToken,
+  [
+    body('email').optional().isEmail().normalizeEmail().withMessage('Valid email is required'),
+    body('full_name').optional().trim().isLength({ min: 2, max: 100 }).withMessage('Full name must be 2-100 characters'),
+    body('role').optional().isIn(['admin', 'editor', 'staff']).withMessage('Role must be admin, editor, or staff'),
+    validate,
+  ],
+  async (req, res) => {
   try {
     if (req.user.role !== 'admin') {
       return res.status(403).json({ message: 'Access denied' });

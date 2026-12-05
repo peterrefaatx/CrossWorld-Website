@@ -9,24 +9,24 @@ import {
   Search,
   Sun,
   Moon,
-  Download,
-  ShieldCheck,
   Menu,
   X,
   WifiOff,
   Calendar,
   ClipboardList,
-  ChevronRight,
   ChevronDown,
-  Globe,
-  ExternalLink,
+  ChevronLeft,
+  ChevronRight,
   CheckCircle2,
+  LogOut,
 } from "lucide-react";
 import { AdminThemeProvider, useAdminTheme } from "@/lib/AdminThemeContext";
+import { useAuth } from "@/lib/AuthContext";
 import { AdminButton } from "@/components/admin";
 import { DataCenterCommandModal } from "./DataCenterCommandModal";
 import { ConsultationDrawer } from "./ConsultationDrawer";
 import { DataCenterStoreProvider, useDataCenterStore } from "./useDataCenterStore";
+import { trEn } from "./dcDataTranslations";
 import {
   REGULATED_PROFESSIONS_36,
   REGULATED_PROFESSIONS_UPDATES_2027,
@@ -37,38 +37,38 @@ import {
 import { FP_FAMILIAS_26, FP_PRIVATE_CENTERS } from "@/data/datacenter/fpData";
 import { EQUIVALENCY_COUNTRIES } from "@/data/datacenter/equivalencyCountries";
 
-const NAV_GROUPS = [
+const getNavGroups = (isEn) => [
   {
     key: "search",
-    groupLabel: "مركز البحث",
+    groupLabel: isEn ? "Research Center" : "مركز البحث",
     items: [
       {
         key: "workspace",
-        label: "البحث الشامل والملفات",
-        shortLabel: "بحث شامل",
+        label: isEn ? "Search" : "البحث الشامل والملفات",
+        shortLabel: isEn ? "Search" : "بحث شامل",
         path: "/datacenter",
         exact: true,
         icon: Search,
-        badge: "الكل",
+        badge: isEn ? "All" : "الكل",
       },
     ],
   },
   {
     key: "universities",
-    groupLabel: "الدراسة الجامعية",
+    groupLabel: isEn ? "Higher Education" : "الدراسة الجامعية",
     items: [
       {
         key: "public-universities",
-        label: "جامعات حكومية",
-        shortLabel: "حكومي",
+        label: isEn ? "Public Universities" : "جامعات حكومية",
+        shortLabel: isEn ? "Public" : "حكومي",
         path: "/datacenter/public-universities",
         icon: Landmark,
         badge: String(SPANISH_PUBLIC_UNIVERSITIES.length),
       },
       {
         key: "private-universities",
-        label: "جامعات خاصة",
-        shortLabel: "خاص",
+        label: isEn ? "Private Universities" : "جامعات خاصة",
+        shortLabel: isEn ? "Private" : "خاص",
         path: "/datacenter/private-universities",
         icon: Building2,
         badge: String(SPANISH_PRIVATE_UNIVERSITIES.length),
@@ -77,20 +77,20 @@ const NAV_GROUPS = [
   },
   {
     key: "fp",
-    groupLabel: "التكوين المهني",
+    groupLabel: isEn ? "Vocational Training (FP)" : "التكوين المهني",
     items: [
       {
         key: "public-fp",
-        label: "تكوين مهني حكومي",
-        shortLabel: "مهني حكومي",
+        label: isEn ? "Public FP" : "تكوين مهني حكومي",
+        shortLabel: isEn ? "Public FP" : "مهني حكومي",
         path: "/datacenter/public-fp",
         icon: Wrench,
         badge: String(FP_FAMILIAS_26.length),
       },
       {
         key: "private-fp",
-        label: "تكوين مهني خاص",
-        shortLabel: "مهني خاص",
+        label: isEn ? "Private FP" : "تكوين مهني خاص",
+        shortLabel: isEn ? "Private FP" : "مهني خاص",
         path: "/datacenter/private-fp",
         icon: Briefcase,
         badge: String(FP_PRIVATE_CENTERS.length),
@@ -99,35 +99,34 @@ const NAV_GROUPS = [
   },
   {
     key: "recognition",
-    groupLabel: "المعادلة والمواعيد",
+    groupLabel: isEn ? "Equivalency & Admissions" : "المعادلة والمواعيد",
     items: [
       {
         key: "equivalency",
-        label: "معادلة الشهادات والدول",
-        shortLabel: "المعادلات",
+        label: isEn ? "Equivalency & Countries" : "معادلة الشهادات والدول",
+        shortLabel: isEn ? "Equivalency" : "المعادلات",
         path: "/datacenter/equivalency",
         icon: FileCheck2,
         badge: String(EQUIVALENCY_COUNTRIES.length),
       },
       {
         key: "admissions",
-        label: "مواعيد القبول",
-        shortLabel: "المواعيد",
+        label: isEn ? "Admission Calendars" : "مواعيد القبول",
+        shortLabel: isEn ? "Deadlines" : "المواعيد",
         path: "/datacenter/admissions",
         icon: Calendar,
         badge: "2027",
       },
+      {
+        key: "eligibility",
+        label: isEn ? "Eligibility Assistant" : "مساعد الأهلية",
+        shortLabel: isEn ? "Eligibility" : "الأهلية",
+        path: "/datacenter/eligibility",
+        icon: CheckCircle2,
+        badge: "",
+      },
     ],
   },
-];
-
-const FLAT_NAV = NAV_GROUPS.flatMap((g) => g.items);
-
-const MOBILE_BOTTOM_TABS = [
-  FLAT_NAV[0], // بحث شامل
-  FLAT_NAV[1], // الجامعات
-  FLAT_NAV[3], // التكوين
-  FLAT_NAV[5], // المعادلات
 ];
 
 function isNavItemActive(item, pathname) {
@@ -139,9 +138,17 @@ function isNavItemActive(item, pathname) {
 
 function DataCenterShell() {
   const { adminTheme, setAdminTheme, isDark } = useAdminTheme();
+  const { user, logout } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
-  const { consultationRecords } = useDataCenterStore();
+  const { consultationRecords, isEn, toggleLang } = useDataCenterStore();
+
+  const navGroups = useMemo(() => getNavGroups(isEn), [isEn]);
+  const flatNav = useMemo(() => navGroups.flatMap((g) => g.items), [navGroups]);
+  const mobileBottomTabs = useMemo(
+    () => [flatNav[0], flatNav[1], flatNav[3], flatNav[5]],
+    [flatNav]
+  );
 
   const [isCollapsed, setIsCollapsed] = useState(() => {
     try {
@@ -164,8 +171,6 @@ function DataCenterShell() {
   const [isOnline, setIsOnline] = useState(
     typeof navigator !== "undefined" ? navigator.onLine : true
   );
-  const [installPrompt, setInstallPrompt] = useState(null);
-  const [isStandalone, setIsStandalone] = useState(false);
 
   const isWorkspaceHome =
     location.pathname === "/datacenter" || location.pathname === "/datacenter/";
@@ -189,7 +194,7 @@ function DataCenterShell() {
   // Enforce noindex, no-GA4, RTL Arabic, and Data Center PWA Manifest
   useEffect(() => {
     window["ga-disable-G-4J9QP61N4W"] = true;
-    document.documentElement.dir = "rtl";
+    document.documentElement.dir = "ltr";
     document.documentElement.lang = "ar";
     document.documentElement.setAttribute("data-app", "team");
     document.title = "CrossWorld | Data Center";
@@ -221,24 +226,13 @@ function DataCenterShell() {
         .catch(() => {});
     }
 
-    const standaloneCheck =
-      window.matchMedia?.("(display-mode: standalone)")?.matches ||
-      window.navigator?.standalone === true;
-    setIsStandalone(Boolean(standaloneCheck));
-
-    const handleBeforeInstall = (e) => {
-      e.preventDefault();
-      setInstallPrompt(e);
-    };
     const handleOnline = () => setIsOnline(true);
     const handleOffline = () => setIsOnline(false);
 
-    window.addEventListener("beforeinstallprompt", handleBeforeInstall);
     window.addEventListener("online", handleOnline);
     window.addEventListener("offline", handleOffline);
 
     return () => {
-      window.removeEventListener("beforeinstallprompt", handleBeforeInstall);
       window.removeEventListener("online", handleOnline);
       window.removeEventListener("offline", handleOffline);
       if (robotsMeta && prevRobots) robotsMeta.setAttribute("content", prevRobots);
@@ -338,22 +332,12 @@ function DataCenterShell() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isWorkspaceHome, mobileOpen, regulatedModalOpen, isDark, setAdminTheme]);
 
-  const handleInstallClick = async () => {
-    if (!installPrompt) return;
-    try {
-      await installPrompt.prompt();
-      await installPrompt.userChoice;
-      setInstallPrompt(null);
-    } catch {
-      // ignore install cancellation
-    }
-  };
-
   const activeNav = useMemo(
-    () => FLAT_NAV.find((item) => isNavItemActive(item, location.pathname)) || FLAT_NAV[0],
-    [location.pathname]
+    () => flatNav.find((item) => isNavItemActive(item, location.pathname)) || flatNav[0],
+    [flatNav, location.pathname]
   );
 
+  const isRtl = !isEn;
   const isExpandedVisual = !isCollapsed || mobileOpen;
   const isCollapsedVisual = isCollapsed && !mobileOpen;
 
@@ -361,6 +345,20 @@ function DataCenterShell() {
     zinc: "bg-[#F0F4F9] text-[#202124]",
     dark: "bg-[#202124] text-[#E8EAED] dark",
   };
+
+  const logoElement = (
+    <Link
+      to="/datacenter"
+      className="flex items-center gap-2 transition-opacity hover:opacity-90 select-none py-1 shrink-0"
+      title="CrossWorld"
+    >
+      <img
+        src={isDark ? "/images/logofooterdark.svg" : "/images/logofooter.svg"}
+        alt="CrossWorld"
+        className="h-6 sm:h-8 w-auto object-contain shrink-0"
+      />
+    </Link>
+  );
 
   const renderSidebarItem = (item) => {
     const active = isNavItemActive(item, location.pathname);
@@ -371,7 +369,7 @@ function DataCenterShell() {
         to={item.path}
         onClick={() => mobileOpen && setMobileOpen(false)}
         title={isCollapsedVisual ? `${item.label} (${item.badge})` : undefined}
-        className={`group flex items-center h-10 px-1 mx-2 rounded-lg transition-colors select-none ${
+        className={`group flex items-center h-10 mx-3 px-0 rounded-lg transition-colors select-none ${
           active
             ? "bg-[#D3E3FD] dark:bg-[#004A77] text-[#202124] dark:text-[#C2E7FF] font-semibold"
             : "text-[#5F6368] dark:text-[#9AA0A6] font-medium hover:bg-[#E1E8F5] dark:hover:bg-[#303134] hover:text-[#202124] dark:hover:text-[#E8EAED]"
@@ -389,12 +387,12 @@ function DataCenterShell() {
         </div>
 
         <span
-          className={`text-[13px] font-gsc truncate whitespace-nowrap overflow-hidden transition-all duration-200 ease-out flex-1 ${
+          className={`text-[13px] font-gsc truncate whitespace-nowrap overflow-hidden transition-all duration-200 ease-out flex-1 text-start ${
             active ? "font-semibold text-[#202124] dark:text-[#C2E7FF]" : "font-medium"
           } ${
             isCollapsedVisual
-              ? "max-w-0 opacity-0 pointer-events-none mr-0"
-              : "max-w-[165px] opacity-100 mr-1.5"
+              ? "max-w-0 opacity-0 pointer-events-none ms-0"
+              : "max-w-[165px] opacity-100 ms-1.5"
           }`}
         >
           {item.label}
@@ -402,7 +400,7 @@ function DataCenterShell() {
 
         {!isCollapsedVisual && item.badge && (
           <span
-            className={`text-[10px] px-1.5 py-0.5 rounded font-semibold tabular-nums ml-1.5 ${
+            className={`text-[10px] px-1.5 py-0.5 rounded font-semibold tabular-nums me-1.5 ${
               active
                 ? "bg-white/60 dark:bg-black/25 text-[#202124] dark:text-[#C2E7FF]"
                 : "bg-[#E9EEF6] dark:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6]"
@@ -417,20 +415,23 @@ function DataCenterShell() {
 
   return (
     <div
-      dir="rtl"
+      dir={isRtl ? "rtl" : "ltr"}
       className={`min-h-screen overflow-x-hidden admin-scope font-gsc antialiased ${
         themeBgMap[adminTheme] || themeBgMap.zinc
       } ${isDark ? "dark" : ""}`}
     >
-      {/* Full-Width Stationary Topbar (Exact /islamworld & /tasks Layout + Official CrossWorld Logo) */}
+      {/* Full-Width Stationary Topbar (RTL in Arabic with logo kept on left; LTR in English) */}
       <header
-        className="fixed top-0 left-0 right-0 w-full z-50 bg-[#F0F4F9] dark:bg-[#202124] border-0 shadow-none px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 transition-colors duration-150 select-none"
+        dir={isRtl ? "rtl" : "ltr"}
+        className={`fixed top-0 left-0 right-0 w-full z-50 bg-[#F0F4F9] dark:bg-[#202124] border-0 shadow-none ${
+          isRtl ? "px-3 sm:pl-6" : "px-3 sm:pr-6"
+        } flex items-center justify-between gap-2 sm:gap-4 transition-colors duration-150 select-none`}
         style={{
           paddingTop: "env(safe-area-inset-top, 0px)",
           height: "calc(4rem + env(safe-area-inset-top, 0px))",
         }}
       >
-        {/* Start Side: Hamburger Toggle + Official CrossWorld Logo + Subtitle */}
+        {/* Start Side: Hamburger Toggle + Official CrossWorld Logo */}
         <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
           <button
             type="button"
@@ -442,31 +443,18 @@ function DataCenterShell() {
               }
             }}
             className="w-10 h-10 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer active:scale-95"
-            title="القائمة"
-            aria-label="تبديل القائمة الجانبية"
+            title={isEn ? "Menu" : "القائمة"}
+            aria-label={isEn ? "Toggle navigation menu" : "تبديل القائمة الجانبية"}
           >
             <Menu className="w-5 h-5" />
           </button>
 
-          <Link
-            to="/datacenter"
-            className="flex items-center gap-2 transition-opacity hover:opacity-90 select-none py-1"
-            title="CrossWorld Data Center"
-          >
-            <img
-              src={isDark ? "/images/logofooterdark.svg" : "/images/logofooter.svg"}
-              alt="CrossWorld"
-              className="h-6 sm:h-8 w-auto object-contain shrink-0"
-            />
-            <span className="font-gsc font-medium text-[15px] sm:text-[17px] tracking-[-0.02em] text-[#5F6368] dark:text-[#9AA0A6] mr-1 hidden sm:inline">
-              Data Center
-            </span>
-          </Link>
+          {logoElement}
         </div>
 
-        {/* Center: Compact Context / Quick Search Pill ONLY on sub-pages (avoids dual search on /datacenter home) */}
+        {/* Center: Quick Search Pill ONLY on sub-pages */}
         <div className="hidden sm:flex flex-1 max-w-xl mx-3 lg:mx-8 items-center justify-center">
-          {!isWorkspaceHome ? (
+          {!isWorkspaceHome && (
             <button
               type="button"
               onClick={() => setCommandOpen(true)}
@@ -474,17 +462,14 @@ function DataCenterShell() {
             >
               <span className="flex items-center gap-2.5 truncate">
                 <Search className="w-4 h-4 shrink-0" />
-                <span className="truncate">بحث شامل في كل الجامعات، التخصصات والدول... (/)</span>
+                <span className="truncate">
+                  {isEn ? "Search all universities, degrees & countries... (/)" : "بحث شامل في كل الجامعات، التخصصات والدول... (/)"}
+                </span>
               </span>
               <kbd className="px-2 py-0.5 rounded-full bg-white/70 dark:bg-[#202124] text-[10px] font-mono shrink-0">
                 Ctrl+K
               </kbd>
             </button>
-          ) : (
-            <div className="hidden md:flex items-center gap-2 text-xs text-[#5F6368] dark:text-[#9AA0A6]">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#137333] dark:text-[#81C995]" />
-              <span>محطة الأبحاث الرسمية · آخر مراجعة <bdi dir="ltr">{DATA_METADATA.lastVerifiedAt}</bdi></span>
-            </div>
           )}
         </div>
 
@@ -493,7 +478,7 @@ function DataCenterShell() {
           {!isOnline && (
             <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FEF7E0] dark:bg-[#3F2E12] text-[#B06000] dark:text-[#FDD663] text-[11px] font-semibold">
               <WifiOff className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">أوفلاين</span>
+              <span className="hidden sm:inline">{isEn ? "Offline" : "أوفلاين"}</span>
             </span>
           )}
 
@@ -502,7 +487,7 @@ function DataCenterShell() {
               type="button"
               onClick={() => setCommandOpen(true)}
               className="sm:hidden w-9 h-9 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer"
-              aria-label="بحث شامل"
+              aria-label={isEn ? "Global Search" : "بحث شامل"}
             >
               <Search className="w-4 h-4" />
             </button>
@@ -511,10 +496,9 @@ function DataCenterShell() {
           <button
             type="button"
             onClick={() => setRegulatedModalOpen(true)}
-            className="hidden md:inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-white dark:bg-[#282A2C] text-[#202124] dark:text-[#E8EAED] hover:bg-[#E1E8F5] dark:hover:bg-[#303134] text-xs font-medium transition-colors cursor-pointer"
+            className="hidden md:inline-flex items-center h-8 px-3 rounded-full bg-white dark:bg-[#282A2C] text-[#202124] dark:text-[#E8EAED] hover:bg-[#E1E8F5] dark:hover:bg-[#303134] text-xs font-medium transition-colors cursor-pointer"
           >
-            <ShieldCheck className="w-3.5 h-3.5 text-[#1A73E8] dark:text-[#8AB4F8]" />
-            <span>المهن المنظمة (36+1)</span>
+            <span>{isEn ? "Regulated Professions" : "المهن المنظمة"}</span>
           </button>
 
           <AdminButton
@@ -523,31 +507,51 @@ function DataCenterShell() {
             icon={ClipboardList}
             onClick={() => setConsultationOpen(true)}
           >
-            <span className="hidden sm:inline">الاستشارة</span>
+            <span className="hidden sm:inline">{isEn ? "Consultation" : "الاستشارة"}</span>
             <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-white/20 tabular-nums">
               {consultationRecords.length}
             </span>
           </AdminButton>
 
-          {installPrompt && !isStandalone && (
-            <AdminButton
-              variant="outline"
-              size="sm"
-              icon={Download}
-              onClick={handleInstallClick}
-            >
-              <span className="hidden sm:inline">تثبيت</span>
-            </AdminButton>
-          )}
+          <button
+            type="button"
+            onClick={toggleLang}
+            title={isEn ? "التحويل للعربية" : "Switch to English"}
+            aria-label={isEn ? "Switch to Arabic" : "التبديل للإنجليزية"}
+            className="h-8 px-2.5 rounded-full bg-white dark:bg-[#282A2C] text-[#202124] dark:text-[#E8EAED] hover:bg-[#E1E8F5] dark:hover:bg-[#303134] text-[11px] font-semibold transition-colors cursor-pointer"
+          >
+            {isEn ? "عربي" : "EN"}
+          </button>
 
           <button
             type="button"
             onClick={() => setAdminTheme(isDark ? "zinc" : "dark")}
-            title={isDark ? "التبديل للوضع الفاتح (T)" : "التبديل للوضع الداكن (T)"}
-            aria-label="تبديل المظهر"
+            title={
+              isEn
+                ? isDark
+                  ? "Switch to Light Mode (T)"
+                  : "Switch to Dark Mode (T)"
+                : isDark
+                ? "التبديل للوضع الفاتح (T)"
+                : "التبديل للوضع الداكن (T)"
+            }
+            aria-label={isEn ? "Toggle theme" : "تبديل المظهر"}
             className="w-9 h-9 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
           >
             {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              logout();
+              navigate("/islamworld/login?redirect=%2Fdatacenter", { replace: true });
+            }}
+            title={isEn ? `Sign out (${user?.email || ""})` : `تسجيل الخروج (${user?.email || ""})`}
+            aria-label={isEn ? "Sign out" : "تسجيل الخروج"}
+            className="w-9 h-9 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-[#FCE8E6] hover:text-[#C5221F] dark:hover:bg-[#3C1E1E] dark:hover:text-[#F28B82] transition-colors cursor-pointer"
+          >
+            <LogOut className="w-4 h-4" />
           </button>
         </div>
       </header>
@@ -562,53 +566,26 @@ function DataCenterShell() {
         />
       )}
 
-      {/* Collapsible Sidebar (Matches AdminSidebar & TeamSidebar strictly under header) */}
+      {/* Collapsible Sidebar (RTL right-anchored in Arabic; LTR left-anchored in English) */}
       <aside
-        className={`fixed bottom-0 right-0 z-40 flex flex-col bg-[#F0F4F9] dark:bg-[#202124] border-0 shadow-none transition-all duration-200 ease-out select-none overflow-x-hidden ${
+        dir={isRtl ? "rtl" : "ltr"}
+        className={`fixed bottom-0 ${isRtl ? "right-0" : "left-0"} z-40 flex flex-col bg-[#F0F4F9] dark:bg-[#202124] border-0 shadow-none transition-all duration-200 ease-out select-none overflow-x-hidden ${
           isCollapsed ? "lg:w-16" : "lg:w-64"
         } w-72 max-w-[85vw] lg:max-w-none ${
           mobileOpen
             ? "translate-x-0 pointer-events-auto"
-            : "translate-x-full lg:translate-x-0 pointer-events-none lg:pointer-events-auto"
+            : isRtl
+            ? "translate-x-full lg:translate-x-0 pointer-events-none lg:pointer-events-auto"
+            : "-translate-x-full lg:translate-x-0 pointer-events-none lg:pointer-events-auto"
         }`}
         style={{ top: "calc(4rem + env(safe-area-inset-top, 0px))" }}
       >
-        {/* Top Live Site Pill (Exact match to AdminSidebar) */}
-        <div className="p-2 pb-2 shrink-0">
-          <a
-            href="https://crossworldspain.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex items-center h-10 px-1 mx-auto rounded-lg bg-white dark:bg-[#282A2C] text-[#202124] dark:text-[#E8EAED] hover:bg-white/90 dark:hover:bg-[#303134] transition-colors border-0 shadow-none overflow-hidden select-none"
-            title="crossworldspain.com"
-          >
-            <div className="w-10 h-10 flex items-center justify-center shrink-0">
-              <div className="w-6 h-6 rounded-full bg-[#1A73E8] flex items-center justify-center shrink-0 shadow-sm">
-                <Globe className="w-3.5 h-3.5 text-white" />
-              </div>
-            </div>
-
-            <div
-              className={`flex-1 flex items-center justify-between min-w-0 pl-2 transition-all duration-200 ease-out overflow-hidden ${
-                isCollapsedVisual
-                  ? "max-w-0 opacity-0 pointer-events-none mr-0"
-                  : "max-w-[180px] opacity-100 mr-1.5"
-              }`}
-            >
-              <span className="text-xs font-semibold truncate font-gsc whitespace-nowrap">
-                crossworldspain.com
-              </span>
-              <ExternalLink className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0 mr-1.5 opacity-60 group-hover:opacity-100" />
-            </div>
-          </a>
-        </div>
-
         {/* Navigation Groups */}
-        <nav className="flex-1 py-1 overflow-y-auto overflow-x-hidden space-y-1">
+        <nav className="flex-1 pt-2 pb-1 overflow-y-auto overflow-x-hidden space-y-1">
           {/* Primary Global Search Item */}
-          <div className="space-y-0.5">{NAV_GROUPS[0].items.map(renderSidebarItem)}</div>
+          <div className="space-y-0.5">{navGroups[0].items.map(renderSidebarItem)}</div>
 
-          {NAV_GROUPS.slice(1).map((group) => {
+          {navGroups.slice(1).map((group) => {
             const isOpen = openSections[group.key] !== false;
             return (
               <div key={group.key} className="space-y-0.5">
@@ -629,7 +606,7 @@ function DataCenterShell() {
                     </span>
                     <ChevronDown
                       className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${
-                        isOpen ? "rotate-0" : "rotate-90"
+                        isOpen ? "rotate-0" : isRtl ? "rotate-90" : "-rotate-90"
                       }`}
                     />
                   </button>
@@ -648,7 +625,7 @@ function DataCenterShell() {
         </nav>
 
         {/* Footer Collapse Button + Regulated Trigger */}
-        <div className="p-2 shrink-0 border-0 shadow-none space-y-1">
+        <div className="px-3 py-2 shrink-0 border-0 shadow-none space-y-1">
           {isExpandedVisual && (
             <button
               type="button"
@@ -658,49 +635,68 @@ function DataCenterShell() {
               }}
               className="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-white dark:bg-[#282A2C] text-xs font-medium text-[#202124] dark:text-[#E8EAED] hover:bg-[#E1E8F5] dark:hover:bg-[#303134] transition-colors cursor-pointer lg:hidden"
             >
-              <span className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#1A73E8] dark:text-[#8AB4F8]" />
-                <span>المهن المنظمة (36+1)</span>
-              </span>
+              <span>{isEn ? "Regulated Professions" : "المهن المنظمة"}</span>
             </button>
           )}
 
           <button
             type="button"
             onClick={toggleCollapse}
-            className="w-full hidden lg:flex items-center h-10 px-1 mx-auto rounded-lg text-[#5F6368] dark:text-[#9AA0A6] hover:bg-[#E1E8F5] dark:hover:bg-[#303134] hover:text-[#202124] dark:hover:text-[#E8EAED] transition-colors cursor-pointer text-xs select-none overflow-hidden"
-            title={isCollapsed ? "توسيع القائمة ([)" : "طي القائمة ([)"}
+            className="w-full hidden lg:flex items-center h-10 px-0 rounded-lg text-[#5F6368] dark:text-[#9AA0A6] hover:bg-[#E1E8F5] dark:hover:bg-[#303134] hover:text-[#202124] dark:hover:text-[#E8EAED] transition-colors cursor-pointer text-xs select-none overflow-hidden"
+            title={
+              isCollapsed
+                ? isEn
+                  ? "Expand menu ([)"
+                  : "توسيع القائمة ([)"
+                : isEn
+                ? "Collapse menu ([)"
+                : "طي القائمة ([)"
+            }
           >
             <div className="w-10 h-10 flex items-center justify-center shrink-0">
-              <ChevronRight
-                className={`w-4 h-4 transition-transform duration-200 ${
-                  isCollapsed ? "rotate-180" : ""
-                }`}
-              />
+              {isRtl ? (
+                <ChevronRight
+                  className={`w-4 h-4 transition-transform duration-200 ${
+                    isCollapsed ? "rotate-180" : ""
+                  }`}
+                />
+              ) : (
+                <ChevronLeft
+                  className={`w-4 h-4 transition-transform duration-200 ${
+                    isCollapsed ? "rotate-180" : ""
+                  }`}
+                />
+              )}
             </div>
             <span
               className={`font-gsc font-medium whitespace-nowrap overflow-hidden transition-all duration-200 ease-out ${
                 isCollapsedVisual
-                  ? "max-w-0 opacity-0 pointer-events-none mr-0"
-                  : "max-w-[140px] opacity-100 mr-1.5"
+                  ? "max-w-0 opacity-0 pointer-events-none ms-0"
+                  : "max-w-[140px] opacity-100 ms-1.5"
               }`}
             >
-              طي القائمة
+              {isEn ? "Collapse" : "طي"}
             </span>
           </button>
         </div>
       </aside>
 
-      {/* Main Content Wrapper (Exact padding below header & beside sidebar) */}
+      {/* Main Content Wrapper */}
       <div
         className={`min-h-screen flex flex-col transition-all duration-200 ease-out ${
-          isCollapsed ? "lg:pr-16" : "lg:pr-64"
+          isRtl
+            ? isCollapsed
+              ? "lg:pr-16"
+              : "lg:pr-64"
+            : isCollapsed
+            ? "lg:pl-16"
+            : "lg:pl-64"
         }`}
         style={{
           paddingTop: "calc(4rem + env(safe-area-inset-top, 0px))",
         }}
       >
-        <main className="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-5 pb-24 lg:pb-8">
+        <main dir={isEn ? "ltr" : "rtl"} className="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-5 pb-24 lg:pb-8">
           <div className="mb-3 flex items-center justify-between lg:hidden">
             <h1 className="text-sm font-bold text-[#202124] dark:text-[#E8EAED]">
               {activeNav.label}
@@ -715,12 +711,13 @@ function DataCenterShell() {
 
       {/* Native Feel Mobile Bottom Nav (Matching AdminMobileNav / TeamMobileNav) */}
       <nav
+        dir={isRtl ? "rtl" : "ltr"}
         aria-label="Data Center Mobile Navigation"
         className="fixed bottom-0 left-0 right-0 z-30 lg:hidden border-0 shadow-none bg-[#F0F4F9]/95 dark:bg-[#131314]/95 backdrop-blur-md px-2 py-1.5 transition-colors"
         style={{ paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))" }}
       >
         <div className="flex items-center justify-around max-w-lg mx-auto">
-          {MOBILE_BOTTOM_TABS.map((item) => {
+          {mobileBottomTabs.map((item) => {
             const Icon = item.icon;
             const active = isNavItemActive(item, location.pathname);
             return (
@@ -751,13 +748,13 @@ function DataCenterShell() {
             type="button"
             onClick={() => setMobileOpen(true)}
             className="flex flex-col items-center justify-center flex-1 py-1 px-1 rounded-xl transition-all min-h-[46px] select-none cursor-pointer text-[#5F6368] dark:text-[#9AA0A6] font-medium hover:text-[#202124] dark:hover:text-[#E8EAED]"
-            aria-label="المزيد من الأقسام"
+            aria-label={isEn ? "More sections" : "المزيد من الأقسام"}
           >
             <div className="flex items-center justify-center w-10 h-7 rounded-full">
               <Menu className="w-4 h-4" strokeWidth={2} />
             </div>
             <span className="text-[10px] tracking-tight mt-0.5 font-gsc leading-none truncate">
-              المزيد
+              {isEn ? "More" : "المزيد"}
             </span>
           </button>
         </div>
@@ -783,6 +780,7 @@ function DataCenterShell() {
 
       {regulatedModalOpen && (
         <div
+          dir={isEn ? "ltr" : "rtl"}
           className="fixed inset-0 z-50 flex items-center justify-center px-3 sm:p-6 bg-black/55 backdrop-blur-xs"
           style={{
             paddingTop: "max(0.75rem, env(safe-area-inset-top, 0px))",
@@ -797,11 +795,10 @@ function DataCenterShell() {
             <div className="flex items-center justify-between gap-3 border-b border-[#E8EAED] dark:border-[#3C4043] pb-3">
               <div>
                 <h2 className="text-base font-bold text-[#202124] dark:text-[#E8EAED]">
-                  المهن المنظمة في إسبانيا (36 حالياً + إضافة Actuario/a في 2027)
+                  {isEn
+                    ? "Regulated Professions in Spain (36 Currently + Actuario/a in 2027)"
+                    : "المهن المنظمة في إسبانيا (36 حالياً + إضافة Actuario/a في 2027)"}
                 </h2>
-                <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6]">
-                  المرجع: RD 889/2022 (حتى 16/01/2027) و RD 1074/2026 (من 17/01/2027)
-                </p>
               </div>
               <button
                 type="button"
@@ -819,7 +816,7 @@ function DataCenterShell() {
                   className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-2"
                 >
                   <div className="text-xs font-bold text-[#1A73E8] dark:text-[#8AB4F8]">
-                    {grp.group}
+                    {trEn(grp.group, isEn)}
                   </div>
                   <ul className="space-y-1 text-xs text-[#3C4043] dark:text-[#BDC1C6]">
                     {grp.items.map((prof) => (
@@ -838,8 +835,12 @@ function DataCenterShell() {
                 key={u.professionEs}
                 className="p-3 rounded-xl bg-[#FEF7E0] dark:bg-[#3F2E12] text-xs text-[#B06000] dark:text-[#FDD663] space-y-1"
               >
-                <div className="font-bold">تحديث RD 1074/2026 (ساري من {u.effectiveFrom}): {u.professionAr}</div>
-                <div>{u.note}</div>
+                <div className="font-bold">
+                  {isEn
+                    ? `RD 1074/2026 Update (Effective ${u.effectiveFrom}): ${trEn(u.professionAr, true)}`
+                    : `تحديث RD 1074/2026 (ساري من ${u.effectiveFrom}): ${u.professionAr}`}
+                </div>
+                <div>{trEn(u.note, isEn)}</div>
               </div>
             ))}
           </div>

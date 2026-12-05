@@ -1,15 +1,18 @@
 import React, { useState, useMemo } from "react";
 import { Calendar, ExternalLink, Search, Info, X, Copy } from "lucide-react";
 import { toast } from "sonner";
-import { AdminCard, AdminButton } from "@/components/admin";
+import { AdminCard, AdminButton, AdminSelect } from "@/components/admin";
 import { REGIONAL_ADMISSION_CALENDARS_2026 } from "@/data/datacenter/universitiesData";
 import { FP_REGIONAL_CALENDARS_2026 } from "@/data/datacenter/fpData";
-import { ADMISSION_STATUS_LABELS_AR } from "@/data/datacenter/schema";
-import { formatRtlClipboardMessage } from "./useDataCenterStore";
+import { ADMISSION_STATUS_LABELS_AR, ADMISSION_STATUS_LABELS_EN } from "@/data/datacenter/schema";
+import { useDataCenterStore, formatClipboardMessage } from "./useDataCenterStore";
+import { trEn } from "./dcDataTranslations";
 
 export default function AdmissionsHub() {
+  const { lang, isEn } = useDataCenterStore();
   const [tab, setTab] = useState("universities");
   const [query, setQuery] = useState("");
+  const [lifecycleFilter, setLifecycleFilter] = useState("all");
 
   const items = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -17,43 +20,57 @@ export default function AdmissionsHub() {
       tab === "universities"
         ? Object.values(REGIONAL_ADMISSION_CALENDARS_2026)
         : Object.values(FP_REGIONAL_CALENDARS_2026);
-    if (!q) return source;
     return source.filter((c) => {
+      if (lifecycleFilter !== "all" && c.nextCycle2027Status !== lifecycleFilter) return false;
+      if (!q) return true;
       const name = `${c.nameAr || ""} ${c.regionAr || ""} ${c.nameEs || ""} ${c.regionEs || ""} ${c.portalName || ""}`.toLowerCase();
       return name.includes(q);
     });
-  }, [tab, query]);
+  }, [tab, query, lifecycleFilter]);
 
   const copyRegionCalendar = (cal, isUniv) => {
     const titleAr = isUniv ? cal.nameAr : cal.regionAr;
     const titleEs = isUniv ? cal.nameEs : cal.regionEs;
-    const text = formatRtlClipboardMessage({
-      title: `مواعيد القبول — ${titleAr} (${titleEs})`,
-      subtitle: cal.portalName ? `البوابة: ${cal.portalName}` : undefined,
+    const text = formatClipboardMessage({
+      lang,
+      title: isEn
+        ? `Admission Dates — ${titleEs}`
+        : `مواعيد القبول — ${titleAr} (${titleEs})`,
+      subtitle: cal.portalName
+        ? isEn
+          ? `Portal: ${cal.portalName}`
+          : `البوابة: ${cal.portalName}`
+        : undefined,
       sections: [
         {
-          heading: "حالة دورة 2027–2028",
-          lines: [cal.nextCycleNote],
+          heading: isEn ? "2027–2028 Cycle Status" : "حالة دورة 2027–2028",
+          lines: [trEn(cal.nextCycleNote, isEn)],
         },
         {
-          heading: "مرجع الدورة السابقة (2026–2027)",
+          heading: isEn ? "Past Cycle Reference (2026–2027)" : "مرجع الدورة السابقة (2026–2027)",
           lines: isUniv
             ? [
-                `العادية: ${cal.ordinaria}`,
-                `الاستثنائية: ${cal.extraordinaria}`,
-                `الرسوم الحكومية التقديرية: ${cal.gradoTuitionNote}`,
+                isEn ? `Ordinaria: ${trEn(cal.ordinaria, true)}` : `العادية: ${cal.ordinaria}`,
+                isEn ? `Extraordinaria: ${trEn(cal.extraordinaria, true)}` : `الاستثنائية: ${cal.extraordinaria}`,
+                isEn
+                  ? `Estimated Public Tuition: ${trEn(cal.gradoTuitionNote, true)}`
+                  : `الرسوم الحكومية التقديرية: ${cal.gradoTuitionNote}`,
               ]
             : [
-                `Grado Medio: ${cal.medio}`,
-                `Grado Superior: ${cal.superior}`,
-                `التعليم عن بُعد (A Distancia): ${cal.distancia}`,
-                cal.publicFeeNote,
+                `Grado Medio: ${trEn(cal.medio, isEn)}`,
+                `Grado Superior: ${trEn(cal.superior, isEn)}`,
+                isEn
+                  ? `Distance / Online (A Distancia): ${trEn(cal.distancia, true)}`
+                  : `التعليم عن بُعد (A Distancia): ${cal.distancia}`,
+                trEn(cal.publicFeeNote, isEn),
               ],
         },
       ],
     });
     navigator.clipboard?.writeText(text);
-    toast.success(`تم نسخ تقويم ${titleAr} للعميل`);
+    toast.success(
+      isEn ? `${titleEs} calendar copied for client` : `تم نسخ تقويم ${titleAr} للعميل`
+    );
   };
 
   return (
@@ -66,11 +83,10 @@ export default function AdmissionsHub() {
             </div>
             <div>
               <h2 className="text-base font-bold text-[#202124] dark:text-[#E8EAED]">
-                مواعيد القبول الإقليمية للجامعات والتكوين المهني
+                {isEn
+                  ? "Regional Admission Calendars (Universities & FP)"
+                  : "مواعيد القبول الإقليمية للجامعات والتكوين المهني"}
               </h2>
-              <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-0.5">
-                تمييز زمني صريح بين دورات 2026–2027 المغلقة ودورة 2027–2028 المنتظر نشرها في ربيع 2027.
-              </p>
             </div>
           </div>
 
@@ -84,7 +100,7 @@ export default function AdmissionsHub() {
                   : "text-[#5F6368] dark:text-[#9AA0A6]"
               }`}
             >
-              الجامعات الحكومية (18)
+              {isEn ? "Public Universities (18)" : "الجامعات الحكومية (18)"}
             </button>
             <button
               type="button"
@@ -95,34 +111,66 @@ export default function AdmissionsHub() {
                   : "text-[#5F6368] dark:text-[#9AA0A6]"
               }`}
             >
-              التكوين المهني (15)
+              {isEn ? "Vocational FP (15)" : "التكوين المهني (15)"}
             </button>
           </div>
         </div>
 
         <div className="flex flex-col sm:flex-row gap-2.5">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search
+              className={`w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] absolute ${
+                isEn ? "left-3.5" : "right-3.5"
+              } top-1/2 -translate-y-1/2 pointer-events-none`}
+            />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="تصفية حسب الإقليم أو اسم البوابة..."
-              className="w-full h-10 pr-10 pl-9 rounded-full bg-[#E9EEF6] dark:bg-[#303134] text-xs text-[#202124] dark:text-[#E8EAED] placeholder:text-[#5F6368] dark:placeholder:text-[#9AA0A6] focus:outline-none focus:bg-white dark:focus:bg-[#202124] focus:ring-2 focus:ring-[#1A73E8]/30"
+              placeholder={
+                isEn ? "Filter by region or portal name..." : "تصفية حسب الإقليم أو اسم البوابة..."
+              }
+              className={`w-full h-10 ${
+                isEn ? "pl-10 pr-9" : "pr-10 pl-9"
+              } rounded-full bg-[#E9EEF6] dark:bg-[#303134] text-xs text-[#202124] dark:text-[#E8EAED] placeholder:text-[#5F6368] dark:placeholder:text-[#9AA0A6] focus:outline-none focus:bg-white dark:focus:bg-[#202124] focus:ring-2 focus:ring-[#1A73E8]/30`}
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery("")}
-                className="absolute left-3 top-1/2 -translate-y-1/2 p-1 text-[#5F6368] cursor-pointer"
+                className={`absolute ${
+                  isEn ? "right-3" : "left-3"
+                } top-1/2 -translate-y-1/2 p-1 text-[#5F6368] cursor-pointer`}
               >
                 <X className="w-3.5 h-3.5" />
               </button>
             )}
           </div>
+          <div className="sm:w-56 shrink-0">
+            <AdminSelect
+              inModal
+              value={lifecycleFilter}
+              onChange={(e) => setLifecycleFilter(e.target.value)}
+              options={[
+                { value: "all", label: isEn ? "2027–2028 Status: All" : "حالة 2027–2028: الكل" },
+                {
+                  value: "awaiting_publication",
+                  label: isEn ? "Awaiting Official Publication" : "بانتظار النشر الرسمي",
+                },
+                {
+                  value: "upcoming",
+                  label: isEn ? "Upcoming / Opening (UNED)" : "قادم / قيد الفتح (UNED)",
+                },
+              ]}
+            />
+          </div>
           <div className="px-3.5 py-2 rounded-xl bg-[#E8F0FE] dark:bg-[#004A77]/40 text-[11px] flex items-center gap-2 text-[#1967D2] dark:text-[#C2E7FF]">
             <Info className="w-3.5 h-3.5 shrink-0" />
-            <span>دورات سبتمبر 2026 مغلقة — تُنشر مواعيد 2027 بين مارس ومايو 2027</span>
+            <span>
+              {isEn
+                ? "Sept 2026 cycles are closed — do not quote as confirmed 2027 dates (Spring 2027)."
+                : "دورات سبتمبر 2026 مغلقة — لا تُنقل كمواعيد مؤكدة لعام 2027 (ربيع 2027)"}
+            </span>
           </div>
         </div>
       </AdminCard>
@@ -136,15 +184,18 @@ export default function AdmissionsHub() {
             cal.nextCycle2027Status === "upcoming"
               ? "bg-[#E6F4EA] dark:bg-[#1E8E3E]/20 text-[#137333] dark:text-[#81C995]"
               : "bg-[#E8F0FE] dark:bg-[#004A77] text-[#1967D2] dark:text-[#C2E7FF]";
+          const statusMap = isEn ? ADMISSION_STATUS_LABELS_EN : ADMISSION_STATUS_LABELS_AR;
 
           return (
             <AdminCard key={cal.id} className="p-4 sm:p-5 space-y-2.5 text-xs">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <h3 className="text-sm font-bold text-[#202124] dark:text-[#E8EAED]">{titleAr}</h3>
+                  <h3 className="text-sm font-bold text-[#202124] dark:text-[#E8EAED]">
+                    {isEn ? titleEs : titleAr}
+                  </h3>
                   <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
-                    <bdi dir="ltr">{titleEs}</bdi>
-                    {cal.portalName ? ` · ${cal.portalName}` : ""}
+                    <bdi dir="auto">{isEn ? trEn(cal.portalName || titleAr, isEn) : titleEs}</bdi>
+                    {!isEn && cal.portalName ? ` · ${cal.portalName}` : ""}
                   </div>
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
@@ -153,7 +204,7 @@ export default function AdmissionsHub() {
                     size="icon-sm"
                     icon={Copy}
                     onClick={() => copyRegionCalendar(cal, isUniv)}
-                    title="نسخ ملخص الإقليم"
+                    title={isEn ? "Copy regional summary" : "نسخ ملخص الإقليم"}
                   />
                   <a
                     href={cal.portalUrl}
@@ -161,7 +212,7 @@ export default function AdmissionsHub() {
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 px-2.5 h-7 rounded-full bg-[#F1F3F4] dark:bg-[#303134] text-[11px] font-semibold text-[#1A73E8] dark:text-[#8AB4F8] hover:underline"
                   >
-                    <span>البوابة</span>
+                    <span>{isEn ? "Portal" : "البوابة"}</span>
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>
@@ -169,40 +220,49 @@ export default function AdmissionsHub() {
 
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${badgeCls}`}>
-                  2027–2028: {ADMISSION_STATUS_LABELS_AR[cal.nextCycle2027Status]}
+                  2027–2028: {statusMap[cal.nextCycle2027Status]}
                 </span>
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#F1F3F4] dark:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6]">
-                  2026–2027: {ADMISSION_STATUS_LABELS_AR[cal.cycle2026Status]}
+                  2026–2027: {statusMap[cal.cycle2026Status]}
                 </span>
               </div>
 
-              <p className="text-[#B06000] dark:text-[#FDD663] font-medium">{cal.nextCycleNote}</p>
+              <p className="text-[#B06000] dark:text-[#FDD663] font-medium">
+                <bdi dir="auto">{trEn(cal.nextCycleNote, isEn)}</bdi>
+              </p>
 
               <div className="p-3 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-1 text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
                 {isUniv ? (
                   <>
                     <div>
-                      <strong>العادية (2026 مرجع):</strong> {cal.ordinaria}
+                      <strong>{isEn ? "Ordinaria (2026 Ref):" : "العادية (2026 مرجع):"}</strong>{" "}
+                      <bdi dir="auto">{trEn(cal.ordinaria, isEn)}</bdi>
                     </div>
                     <div>
-                      <strong>الاستثنائية / القادمة:</strong> {cal.extraordinaria}
+                      <strong>{isEn ? "Extraordinaria / Upcoming:" : "الاستثنائية / القادمة:"}</strong>{" "}
+                      <bdi dir="auto">{trEn(cal.extraordinaria, isEn)}</bdi>
                     </div>
                     <div>
-                      <strong>الرسوم الحكومية:</strong> {cal.gradoTuitionNote}
+                      <strong>{isEn ? "Public Tuition:" : "الرسوم الحكومية:"}</strong>{" "}
+                      <bdi dir="auto">{trEn(cal.gradoTuitionNote, isEn)}</bdi>
                     </div>
                   </>
                 ) : (
                   <>
                     <div>
-                      <strong>Grado Medio (2026 مرجع):</strong> {cal.medio}
+                      <strong>{isEn ? "Grado Medio (2026 Ref):" : "Grado Medio (2026 مرجع):"}</strong>{" "}
+                      <bdi dir="auto">{trEn(cal.medio, isEn)}</bdi>
                     </div>
                     <div>
-                      <strong>Grado Superior (2026 مرجع):</strong> {cal.superior}
+                      <strong>{isEn ? "Grado Superior (2026 Ref):" : "Grado Superior (2026 مرجع):"}</strong>{" "}
+                      <bdi dir="auto">{trEn(cal.superior, isEn)}</bdi>
                     </div>
                     <div>
-                      <strong>A Distancia:</strong> {cal.distancia}
+                      <strong>A Distancia:</strong> <bdi dir="auto">{trEn(cal.distancia, isEn)}</bdi>
                     </div>
-                    <div>{cal.publicFeeNote}</div>
+                    <div>
+                      <bdi dir="auto">{trEn(cal.publicFeeNote, isEn)}</bdi>
+                    </div>
                   </>
                 )}
               </div>

@@ -249,7 +249,7 @@ export function TeamTopbar({
 
   return (
     <header
-      className="fixed top-0 left-0 right-0 w-full z-50 bg-[#F0F4F9] dark:bg-[#202124] border-0 shadow-none px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 transition-colors duration-150 select-none"
+      className="fixed top-0 left-0 right-0 w-full z-50 bg-[#F0F4F9] dark:bg-[#202124] border-0 shadow-none px-3 sm:pr-6 flex items-center justify-between gap-2 sm:gap-4 transition-colors duration-150 select-none"
       style={{
         paddingTop: "env(safe-area-inset-top, 0px)",
         height: "calc(4rem + env(safe-area-inset-top, 0px))",

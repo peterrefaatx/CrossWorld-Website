@@ -1,8 +1,8 @@
 /**
  * CrossWorld Data Center — Centralized Multilingual Research Search Engine
- * Covers: Universities (50 Public, 43 Private), 20 Degree Programmes,
- * FP (26 Families, 13 Cycles, 9 Public Portals, 8 Private Providers, 15 Calendars, LO 3/2022),
- * Equivalency (96 Countries, LOE, RD 889/2022, RD 1074/2026), Admissions & 37 Regulated Professions.
+ * Supports: Arabic / Spanish / English query expansion, token-level synonyms,
+ * acronym normalization, bounded typo tolerance (Damerau-Levenshtein),
+ * tiered relevance ranking, claim-level verification metadata, and explicit missing-field filter semantics.
  */
 
 import {
@@ -19,12 +19,13 @@ import {
   FP_PUBLIC_CENTERS,
   FP_PRIVATE_CENTERS,
   FP_REGIONAL_CALENDARS_2026,
-  FP_SYSTEM_OVERVIEW,
 } from "@/data/datacenter/fpData";
+import { FP_CAMPUS_REGISTRY } from "@/data/datacenter/fpCampusesData";
 import {
   EQUIVALENCY_COUNTRIES,
   GENERAL_EQUIVALENCY_RULES,
 } from "@/data/datacenter/equivalencyCountries";
+import { VERIFICATION_STATUS, makeClaim, makeSource } from "@/data/datacenter/schema";
 
 // ─── Text Normalization & Multilingual Synonyms ────────────────────────────────
 
@@ -34,16 +35,18 @@ export function normalizeText(str) {
     .toLowerCase()
     .normalize("NFD")
     .replace(/\p{M}/gu, "") // strip Latin diacritics (á -> a, ñ -> n)
-    .replace(/[\u064B-\u065F\u0670]/g, "") // strip Arabic harakat only (preserve actual letters)
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, "") // strip Arabic harakat & tatweel
     .replace(/[أإآ]/g, "ا")
     .replace(/ة/g, "ه")
     .replace(/ى/g, "ي")
-    .replace(/[-_/.,()]/g, " ")
+    .replace(/ؤ/g, "و")
+    .replace(/ئ/g, "ي")
+    .replace(/[-_/.,()·•:;|]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 }
 
-// Cross-language concept expansions so Arabic/English/Spanish queries discover all matching records
+// Cross-language concept clusters so Arabic/English/Spanish queries discover all matching records
 const SYNONYM_CLUSTERS = [
   ["nursing", "enfermeria", "enfermero", "تمريض", "ممرض", "tcae"],
   ["medicine", "medicina", "medico", "doctor", "طب", "طبيب", "طب بشري"],
@@ -56,36 +59,100 @@ const SYNONYM_CLUSTERS = [
   ["law", "derecho", "abogado", "محاماة", "قانون", "حقوق"],
   ["business", "ade", "bba", "management", "ادارة اعمال", "بيزنس", "اقتصاد"],
   ["high school equivalency", "homologacion de bachillerato", "bachillerato", "معادلة الثانوية", "معادلة الشهادة", "ثانوية عامة", "loe"],
-  ["vocational education", "formacion profesional", "fp", "تكوين مهني", "التكوين المهني", "مهني"],
+  ["vocational education", "formacion profesional", "fp", "تكوين مهني", "التكوين المهني", "مهني", "todofp"],
   ["apostille", "apostilla", "legalization", "legalizacion", "تصديق", "ابوستيل", "لاهاي", "توثيق"],
-  ["diplomatic legalization", "legalizacion diplomatica", "مسار دبلوماسي", "سفارة"],
-  ["homologation", "homologacion", "equivalencia", "convalidacion", "معادلة", "889/2022", "1074/2026", "onr naric", "المعادلات"],
-  ["egypt", "egipto", "مصر"],
-  ["algeria", "argelia", "الجزائر"],
-  ["morocco", "marruecos", "المغرب"],
-  ["saudi arabia", "arabia saudita", "السعودية"],
+  ["diplomatic legalization", "legalizacion diplomatica", "مسار دبلوماسي", "سفارة", "قنصلية"],
+  ["homologation", "homologacion", "equivalencia", "convalidacion", "معادلة", "معادله", "889/2022", "1074/2026", "onr naric", "المعادلات"],
+  ["egypt", "egipto", "مصر", "مصري", "ثانوية ازهرية"],
+  ["algeria", "argelia", "الجزائر", "جزائري"],
+  ["morocco", "marruecos", "المغرب", "مغربي", "بكالوريا"],
+  ["saudi arabia", "arabia saudita", "السعودية", "توجيهي"],
   ["uae", "united arab emirates", "emiratos", "الامارات"],
   ["bangladesh", "banglades", "بنغلاديش", "بنجلاديش"],
-  ["pakistan", "pakistan", "باكستان"],
+  ["pakistan", "باكستان"],
   ["uk", "united kingdom", "reino unido", "بريطانيا", "بريطاني", "igcse", "a level"],
   ["usa", "united states", "estados unidos", "امريكا", "امريكي", "high school"],
   ["spain", "espana", "اسبانيا"],
   ["visa", "estancia por estudios", "student residence", "اقامة دراسة", "فيزا", "تاشيرة", "1155/2024"],
   ["actuary", "actuario", "اكتواري", "خبير اكتواري"],
+  ["madrid", "مدريد", "ucm", "uam", "upm", "uc3m", "uah", "urjc"],
+  ["barcelona", "cataluna", "برشلونة", "كتالونيا", "ub", "uab", "upc", "upf"],
+  ["granada", "andalucia", "غرناطة", "الاندلس", "ugr", "us", "uma"],
+  ["valencia", "فالنسيا", "uv", "upv", "ua"],
+  ["public university", "universidad publica", "جامعة حكومية", "جامعات حكومية", "حكومي"],
+  ["private university", "universidad privada", "جامعة خاصة", "جامعات خاصة", "خاص"],
+  ["admission", "admissions", "preinscripcion", "deadlines", "مواعيد القبول", "تواريخ", "تقويم"],
 ];
 
-function expandQueryTokens(rawQuery) {
+const NORMALIZED_CLUSTERS = SYNONYM_CLUSTERS.map((c) => c.map(normalizeText));
+
+export function expandQueryTokens(rawQuery) {
   const normQ = normalizeText(rawQuery);
-  if (!normQ) return { normQ: "", variants: [] };
+  if (!normQ) return { normQ: "", tokens: [], variants: [], tokenExpansions: [] };
+
   const variants = new Set([normQ]);
-  SYNONYM_CLUSTERS.forEach((cluster) => {
-    const normCluster = cluster.map(normalizeText);
-    const hit = normCluster.some((term) => term === normQ || (normQ.length >= 3 && (term.includes(normQ) || normQ.includes(term))));
+  const tokens = normQ.split(" ").filter((t) => t.length >= 2);
+  const tokenExpansions = [];
+
+  // Phrase-level cluster matching
+  NORMALIZED_CLUSTERS.forEach((normCluster) => {
+    const hit = normCluster.some(
+      (term) => term === normQ || (normQ.length >= 3 && (term.includes(normQ) || normQ.includes(term)))
+    );
     if (hit) {
       normCluster.forEach((t) => variants.add(t));
     }
   });
-  return { normQ, variants: Array.from(variants) };
+
+  // Token-level cluster matching for mixed-language and multiword queries (e.g., "medicina madrid", "معادلة مصر")
+  tokens.forEach((tok) => {
+    const expandedForTok = new Set([tok]);
+    NORMALIZED_CLUSTERS.forEach((normCluster) => {
+      const hit = normCluster.some(
+        (term) =>
+          term === tok ||
+          (tok.length >= 3 && (term.split(" ").includes(tok) || (tok.length >= 4 && term.includes(tok))))
+      );
+      if (hit) {
+        normCluster.forEach((t) => {
+          variants.add(t);
+          expandedForTok.add(t);
+        });
+      }
+    });
+    tokenExpansions.push(Array.from(expandedForTok));
+  });
+
+  return { normQ, tokens, variants: Array.from(variants), tokenExpansions };
+}
+
+/**
+ * Bounded Damerau-Levenshtein edit distance with early cutoff for fast typo tolerance.
+ */
+function boundedEditDistance(a, b, maxDist = 2) {
+  const lenA = a.length;
+  const lenB = b.length;
+  if (Math.abs(lenA - lenB) > maxDist) return maxDist + 1;
+  if (a === b) return 0;
+
+  const dp = Array.from({ length: lenA + 1 }, () => new Array(lenB + 1).fill(0));
+  for (let i = 0; i <= lenA; i += 1) dp[i][0] = i;
+  for (let j = 0; j <= lenB; j += 1) dp[0][j] = j;
+
+  for (let i = 1; i <= lenA; i += 1) {
+    let rowMin = Infinity;
+    for (let j = 1; j <= lenB; j += 1) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      let val = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+        val = Math.min(val, dp[i - 2][j - 2] + 1);
+      }
+      dp[i][j] = val;
+      if (val < rowMin) rowMin = val;
+    }
+    if (rowMin > maxDist) return maxDist + 1;
+  }
+  return dp[lenA][lenB];
 }
 
 // Lookup maps for enriched search descriptions
@@ -101,7 +168,8 @@ export const RECORD_CATEGORIES = {
   fp_program: { labelAr: "برامج التكوين المهني (FP)", group: "fp" },
   fp_familia: { labelAr: "المجالات المهنية (26 Familia)", group: "fp" },
   public_fp_portal: { labelAr: "بوابات FP الحكومية", group: "fp" },
-  private_fp: { labelAr: "مراكز وشبكات FP الخاصة", group: "fp" },
+  private_fp: { labelAr: "شبكات FP الخاصة", group: "fp" },
+  fp_campus: { labelAr: "فروع ومقار FP (تحقق RCD)", group: "fp" },
   country: { labelAr: "معادلة الشهادات حسب الدولة", group: "equivalency" },
   procedure: { labelAr: "الإجراءات القانونية والاعتراف", group: "equivalency" },
   admission_calendar: { labelAr: "تقويم القبول والمواعيد", group: "admissions" },
@@ -113,47 +181,29 @@ function buildProcedureRecords() {
   const rd1074 = GENERAL_EQUIVALENCY_RULES.universityRD1074_2026;
   return [
     {
-      id: "proc_rd889_2022",
-      type: "procedure",
-      categoryGroup: "equivalency",
-      categoryLabel: "إجراء قانوني",
-      titleAr: "معادلة الشهادات الجامعية — المرسوم الملكي 889/2022 (ساري حالياً)",
-      titleEs: "Homologación y Equivalencia — Real Decreto 889/2022",
-      location: "إسبانيا (ساري حتى 16 يناير 2027)",
-      description: "الإطار القانوني المعمول به الآن للملفات المقدمة قبل 17 يناير 2027 (Homologación و Equivalencia).",
-      officialUrl: rd889.sourceUrl,
-      verificationStatus: "verified",
-      lastVerifiedAt: rd889.lastVerifiedAt,
-      keywords: ["homologacion", "equivalencia", "889/2022", "معادلة جامعية", "معادلة", "boe", "unedasiss"],
-      meta: { kind: "rd889", data: rd889 },
-    },
-    {
-      id: "proc_rd1074_2026",
-      type: "procedure",
-      categoryGroup: "equivalency",
-      categoryLabel: "تشريع جديد (يناير 2027)",
-      titleAr: "المرسوم الجديد 1074/2026 و ONR-NARIC (يسري 17 يناير 2027)",
-      titleEs: "Real Decreto 1074/2026 — Nuevo régimen (en vigor 17/01/2027)",
-      location: "نُشر بالـ BOE في 28/11/2026",
-      description: "يستبدل RD 889/2022 اعتباراً من 17/01/2027؛ ينشئ ONR-NARIC، المعالجة التفضيلية والأولوية، وخيار تحول الملفات خلال 30 يوماً.",
-      officialUrl: rd1074.sourceUrl,
-      verificationStatus: "verified",
-      lastVerifiedAt: rd1074.lastVerifiedAt,
-      keywords: ["1074/2026", "onr-naric", "naric", "homologacion", "equivalencia", "convalidacion", "actuario", "معادلة", "تشريع جديد", "preferente", "prioritaria"],
-      meta: { kind: "rd1074", data: rd1074 },
-    },
-    {
       id: "proc_convalidacion_parcial",
       type: "procedure",
       categoryGroup: "equivalency",
       categoryLabel: "إجراء جامعي",
       titleAr: "معادلة الدراسات الجامعية الجزئية (نقل ساعات/مواد)",
       titleEs: "Convalidación de estudios universitarios extranjeros parciales",
+      alternativeNames: ["Convalidación", "نقل ساعات جامعية", "استكمال دراسة في إسبانيا"],
+      country: "España",
       location: "مباشرة لدى الجامعة الإسبانية",
       description: "لا تُقدَّم للوزارة؛ تتولى الجامعة الإسبانية التي يطلب الطالب الالتحاق بها دراسة المواد المنجزة ومعادلتها.",
       officialUrl: rd1074.sourceUrl,
-      verificationStatus: "verified",
+      verificationStatus: VERIFICATION_STATUS.VERIFIED,
+      createdAt: "2026-06-01",
+      updatedAt: "2026-11-30",
       lastVerifiedAt: "2026-11-30",
+      nextReviewAt: "2027-05-30",
+      relatedIds: ["proc_bachillerato_loe"],
+      sources: [
+        makeSource({ title: "RD 889/2022 & RD 1074/2026 — Convalidación universitaria", url: rd1074.sourceUrl, publisher: "BOE", sourceCategory: "boe" }),
+      ],
+      claims: [
+        makeClaim({ key: "authority", labelAr: "الجهة المختصة", value: "الجامعة الإسبانية المستقبِلة مباشرةً (لا الوزارة)", status: VERIFICATION_STATUS.VERIFIED, sourceTitle: "BOE", sourceUrl: rd1074.sourceUrl }),
+      ],
       keywords: ["convalidacion", "estudios parciales", "transfer", "نقل ساعات", "معادلة جزئية", "معادلة مواد"],
       meta: { kind: "convalidacion", data: rd889 },
     },
@@ -164,11 +214,23 @@ function buildProcedureRecords() {
       categoryLabel: "معادلة الثانوي",
       titleAr: "معادلة الثانوية العامة والإعدادية الأجنبية (LOE / Orden 1996)",
       titleEs: "Homologación y convalidación de títulos no universitarios (Bachillerato / ESO)",
+      alternativeNames: ["معادلة الثانوية العامة", "LOE", "Orden 30 de abril de 1996", "ESO", "Bachiller"],
+      country: "España",
       location: "وزارة التعليم (MEFPD) / السفارات / الأقاليم المفوضة",
       description: "معادلة الصفوف والشهادات غير الجامعية للالتحاق بالجامعة أو التكوين المهني، وتختلف شروط التصديق حسب الدولة.",
       officialUrl: "https://www.educacionfpydeportes.gob.es/servicios-al-ciudadano/catalogo/gestion-titulos/estudios-no-universitarios/titulos-extranjeros/homologacion-convalidacion-no-universitarios.html",
-      verificationStatus: "verified",
+      verificationStatus: VERIFICATION_STATUS.VERIFIED,
+      createdAt: "2026-06-01",
+      updatedAt: "2026-11-30",
       lastVerifiedAt: "2026-11-30",
+      nextReviewAt: "2027-05-30",
+      relatedIds: ["country_egipto", "country_arabia_saudita", "proc_legalization_apostille"],
+      sources: [
+        makeSource({ title: "Homologación de títulos no universitarios — MEFPD", url: "https://www.educacionfpydeportes.gob.es/servicios-al-ciudadano/catalogo/gestion-titulos/estudios-no-universitarios/titulos-extranjeros/homologacion-convalidacion-no-universitarios.html", publisher: "MEFPD", sourceCategory: "ministry" }),
+      ],
+      claims: [
+        makeClaim({ key: "basis", labelAr: "الأساس القانوني", value: "LOE & Orden 30/04/1996 — شرط النجاح الكامل في الصفوف", status: VERIFICATION_STATUS.VERIFIED, sourceTitle: "MEFPD", sourceUrl: "https://www.educacionfpydeportes.gob.es/servicios-al-ciudadano/catalogo/gestion-titulos/estudios-no-universitarios/titulos-extranjeros/homologacion-convalidacion-no-universitarios.html" }),
+      ],
       keywords: ["معادلة الثانوية", "homologacion de bachillerato", "bachillerato", "eso", "geso", "high school equivalency", "unedasiss"],
       meta: { kind: "non_univ", data: GENERAL_EQUIVALENCY_RULES },
     },
@@ -179,28 +241,24 @@ function buildProcedureRecords() {
       categoryLabel: "تصديق وترجمة",
       titleAr: "دليل التصديق (أبوستيل لاهاي مقابل المسار الدبلوماسي) والترجمة المحلفة",
       titleEs: "Legalización, Apostilla de la Haya y Traducción Jurada (MAEC)",
+      alternativeNames: ["أبوستيل لاهاي", "Apostilla", "Traducción Jurada", "التصديق الدبلوماسي"],
+      country: "Internacional / España",
       location: "بلد الإصدار وعلى الوثائق الأصلية دائماً",
       description: "قواعد تصديق الوثائق الأكاديمية مقابل المدنية مقابل الخاصة + متى يُقبل الأبوستيل ومتى يلزم التصديق القنصلي.",
       officialUrl: "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41",
-      verificationStatus: "verified",
+      verificationStatus: VERIFICATION_STATUS.VERIFIED,
+      createdAt: "2026-06-01",
+      updatedAt: "2026-11-30",
       lastVerifiedAt: "2026-11-30",
+      nextReviewAt: "2027-05-30",
+      sources: [
+        makeSource({ title: "HCCH 1961 Apostille Convention Status Table", url: "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41", publisher: "HCCH", sourceCategory: "ministry" }),
+      ],
+      claims: [
+        makeClaim({ key: "origin_rule", labelAr: "قاعدة بلد الإصدار", value: "التصديق دائماً في بلد الإصدار وعلى الوثيقة الأصلية", status: VERIFICATION_STATUS.VERIFIED, sourceTitle: "HCCH / MAEC", sourceUrl: "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41" }),
+      ],
       keywords: ["apostilla", "apostille", "legalizacion", "legalization", "traductor jurado", "تصديق", "ابوستيل", "ترجمة محلفة", "دبلوماسي"],
       meta: { kind: "legalization", data: GENERAL_EQUIVALENCY_RULES },
-    },
-    {
-      id: "proc_fp_lo_3_2022_visa",
-      type: "procedure",
-      categoryGroup: "fp",
-      categoryLabel: "تنظيم FP والإقامة",
-      titleAr: "نظام التكوين المهني (Grado A–E) وشروط إقامة الدراسة (RD 1155/2024)",
-      titleEs: "Sistema FP LO 3/2022 (Grados A–E) y Estancia por Estudios (RD 1155/2024)",
-      location: "كامل إسبانيا — شروط الهجرة",
-      description: "الهيكل الموحد للدرجات A–E + شرط الحضور (>=50% في الهجين أو حضوري كامل) والمركز المعتمد في RCD للحصول على إقامة دراسة.",
-      officialUrl: FP_SYSTEM_OVERVIEW.immigrationNoteRD1155_2024.sourceUrl,
-      verificationStatus: "verified",
-      lastVerifiedAt: FP_SYSTEM_OVERVIEW.lastVerifiedAt,
-      keywords: ["grado a", "grado b", "grado c", "grado d", "grado e", "rd 1155/2024", "estancia por estudios", "visa", "اقامة دراسة", "تكوين مهني", "50%"],
-      meta: { kind: "fp_system", data: FP_SYSTEM_OVERVIEW },
     },
   ];
 }
@@ -219,16 +277,26 @@ function buildSearchIndex() {
       categoryLabel: RECORD_CATEGORIES.degree.labelAr,
       titleAr: d.titleAr,
       titleEs: d.titleEs,
+      alternativeNames: d.aliases || [],
+      country: "España",
       location: `${pubUnis.length} حكومية · ${privUnis.length} خاصة`,
       description: `${d.isRegulated ? "مهنة منظمة" : "تخصص غير منظم"} · ${d.level}`,
       sector: pubUnis.length && privUnis.length ? "both" : pubUnis.length ? "public" : "private",
       isRegulated: d.isRegulated,
       levelTag: d.level,
       languageReq: d.languageReq,
+      academicYear: "2027-2028",
       verificationStatus: d.verificationStatus,
+      createdAt: d.createdAt,
+      updatedAt: d.updatedAt,
       lastVerifiedAt: d.lastVerifiedAt,
+      nextReviewAt: d.nextReviewAt,
+      sources: d.sources,
+      claims: d.claims,
+      internalNotes: d.internalNotes || "",
+      relatedIds: [...d.publicUniversityIds.slice(0, 6).map((id) => `pub_uni_${id}`), ...d.privateUniversityIds.slice(0, 4).map((id) => `priv_uni_${id}`)],
       officialUrl: d.sourceUrl,
-      keywords: [d.titleAr, d.titleEs, d.branch, d.regulatedProfession, d.level, ...(d.aliases || []), "degree", "grado", "master", "تخصص"],
+      keywords: [d.branch, d.regulatedProfession, d.level, "degree", "grado", "master", "تخصص"],
       meta: { degree: d, pubUnis, privUnis },
     });
   });
@@ -243,17 +311,28 @@ function buildSearchIndex() {
       categoryLabel: RECORD_CATEGORIES.public_university.labelAr,
       titleAr: u.nameAr,
       titleEs: `${u.nameEs} (${u.acronym})`,
+      alternativeNames: [u.acronym, u.nameEs],
+      country: "España",
       location: `${u.city} — ${u.regionEs}`,
       description: `جامعة حكومية رسمية · ${u.languagePolicy}`,
       sector: "public",
       region: u.regionEs,
       city: u.city,
+      levelTag: "Grado / Máster / Doctorado",
       modality: u.id === "uned" ? "Online / Semipresencial" : "Presencial",
       admissionStatus: cal?.nextCycle2027Status || "awaiting_publication",
+      academicYear: "2027-2028",
       verificationStatus: u.verificationStatus,
+      createdAt: u.createdAt,
+      updatedAt: u.updatedAt,
       lastVerifiedAt: u.lastVerifiedAt,
+      nextReviewAt: u.nextReviewAt,
+      sources: u.sources,
+      claims: u.claims,
+      internalNotes: u.internalNotes || "",
+      relatedIds: cal ? [`cal_uni_${cal.id}`] : [],
       officialUrl: u.url,
-      keywords: [u.nameAr, u.nameEs, u.acronym, u.city, u.regionEs, ...(u.areas || []), "حكومي", "public", "universidad", "جامعة"],
+      keywords: [u.acronym, u.city, u.regionEs, ...(u.areas || []), "حكومي", "public", "universidad", "جامعة"],
       meta: { university: u, isPublic: true, calendar: cal },
     });
   });
@@ -267,28 +346,39 @@ function buildSearchIndex() {
       categoryLabel: RECORD_CATEGORIES.private_university.labelAr,
       titleAr: u.nameAr,
       titleEs: `${u.nameEs} (${u.acronym})`,
+      alternativeNames: [u.acronym, u.nameEs],
+      country: "España",
       location: `${u.city} — ${u.regionEs}`,
       description: `جامعة خاصة (${u.modality}) · ${u.tuitionRange}`,
       sector: "private",
       region: u.regionEs,
       city: u.city,
+      levelTag: "Grado / Máster",
       modality: u.modality,
       admissionStatus: "open",
+      academicYear: "2027-2028",
       verificationStatus: u.verificationStatus,
+      createdAt: u.createdAt,
+      updatedAt: u.updatedAt,
       lastVerifiedAt: u.lastVerifiedAt,
+      nextReviewAt: u.nextReviewAt,
+      sources: u.sources,
+      claims: u.claims,
+      internalNotes: u.internalNotes || "",
       officialUrl: u.url,
-      keywords: [u.nameAr, u.nameEs, u.acronym, u.city, u.regionEs, u.modality, ...(u.areas || []), "خاص", "private", "universidad", "جامعة"],
+      keywords: [u.acronym, u.city, u.regionEs, u.modality, ...(u.areas || []), "خاص", "private", "universidad", "جامعة"],
       meta: { university: u, isPublic: false, calendar: null },
     });
   });
 
   // 4. FP Programmes / Cycles
   FP_CYCLES_CATALOG.forEach((c) => {
-    const levelTag = c.level.toLowerCase().includes("medio") && c.level.toLowerCase().includes("superior")
-      ? "medio_superior"
-      : c.level.toLowerCase().includes("medio")
-      ? "medio"
-      : "superior";
+    const levelTag =
+      c.level.toLowerCase().includes("medio") && c.level.toLowerCase().includes("superior")
+        ? "medio_superior"
+        : c.level.toLowerCase().includes("medio")
+        ? "medio"
+        : "superior";
     records.push({
       id: `fp_cyc_${c.id}`,
       type: "fp_program",
@@ -296,16 +386,27 @@ function buildSearchIndex() {
       categoryLabel: RECORD_CATEGORIES.fp_program.labelAr,
       titleAr: c.titleAr,
       titleEs: c.titleEs,
+      alternativeNames: c.aliases || [],
+      country: "España",
       location: `${c.publicRegions.length} أقاليم حكومية · ${c.privateProviderIds.length} شبكات خاصة`,
       description: `${c.level} · ${c.familiaEs} · ${c.isRegulated ? "منظم" : "غير منظم"}`,
       sector: "both",
       isRegulated: c.isRegulated,
       levelTag,
       familiaId: c.familiaId,
+      modality: "Presencial / Dual",
+      academicYear: "2026-2027 / 2027-2028",
       verificationStatus: c.verificationStatus,
+      createdAt: c.createdAt,
+      updatedAt: c.updatedAt,
       lastVerifiedAt: c.lastVerifiedAt,
+      nextReviewAt: c.nextReviewAt,
+      sources: c.sources,
+      claims: c.claims,
+      internalNotes: "",
+      relatedIds: [`fp_fam_${c.familiaId}`, ...c.privateProviderIds.map((p) => `fp_priv_${p}`)],
       officialUrl: c.sourceUrl,
-      keywords: [c.titleAr, c.titleEs, c.familiaEs, c.level, ...(c.aliases || []), "fp", "formacion profesional", "تكوين مهني", "vocational education"],
+      keywords: [c.familiaEs, c.level, ...(c.aliases || []), "fp", "formacion profesional", "تكوين مهني", "vocational education"],
       meta: { cycle: c },
     });
   });
@@ -319,12 +420,23 @@ function buildSearchIndex() {
       categoryLabel: RECORD_CATEGORIES.fp_familia.labelAr,
       titleAr: f.nameAr,
       titleEs: `${f.nameEs} (${f.code})`,
+      alternativeNames: [f.code, f.nameEs],
+      country: "España",
       location: "تصنيف TodoFP الوطني",
       description: `عائلة مهنية رسمية — الرمز ${f.code}`,
-      verificationStatus: "verified",
+      verificationStatus: VERIFICATION_STATUS.VERIFIED,
+      createdAt: "2026-06-01",
+      updatedAt: "2026-11-30",
       lastVerifiedAt: "2026-11-30",
+      nextReviewAt: "2027-05-30",
+      sources: [
+        makeSource({ title: `TodoFP — Familia ${f.code}`, url: "https://www.todofp.es/que-estudiar/familias-profesionales.html", publisher: "MEFPD", sourceCategory: "todofp" }),
+      ],
+      claims: [
+        makeClaim({ key: "classification", labelAr: "التصنيف الوطني الرسمي", value: `TodoFP Familia ${f.code}`, status: VERIFICATION_STATUS.VERIFIED, sourceTitle: "TodoFP", sourceUrl: "https://www.todofp.es/que-estudiar/familias-profesionales.html" }),
+      ],
       officialUrl: "https://www.todofp.es/que-estudiar/familias-profesionales.html",
-      keywords: [f.nameAr, f.nameEs, f.code, "familia profesional", "عائلة مهنية", "fp"],
+      keywords: [f.code, "familia profesional", "عائلة مهنية", "fp"],
       meta: { familia: f },
     });
   });
@@ -339,23 +451,35 @@ function buildSearchIndex() {
       categoryLabel: RECORD_CATEGORIES.public_fp_portal.labelAr,
       titleAr: p.nameAr,
       titleEs: p.nameEs,
+      alternativeNames: [p.regionId],
+      country: "España",
       location: p.cities,
       description: `بوابة قبول حكومية · ${p.tuition}`,
       sector: "public",
       region: cal?.regionEs || p.regionId,
       city: p.cities,
+      levelTag: "medio_superior",
       modality: "Presencial",
       admissionStatus: cal?.nextCycle2027Status || "awaiting_publication",
+      academicYear: "2027-2028",
       verificationStatus: p.verificationStatus,
+      createdAt: p.createdAt,
+      updatedAt: p.updatedAt,
       lastVerifiedAt: p.lastVerifiedAt,
+      nextReviewAt: p.nextReviewAt,
+      sources: p.sources,
+      claims: p.claims,
+      internalNotes: p.internalNotes || "",
+      relatedIds: cal ? [`cal_fp_${cal.id}`] : [],
       officialUrl: p.url,
-      keywords: [p.nameAr, p.nameEs, p.cities, p.regionId, "تكوين مهني حكومي", "fp publica"],
+      keywords: [p.cities, p.regionId, "تكوين مهني حكومي", "fp publica"],
       meta: { portal: p, calendar: cal },
     });
   });
 
-  // 7. Private FP Providers
+  // 7. Private FP Provider Networks
   FP_PRIVATE_CENTERS.forEach((p) => {
+    const campuses = FP_CAMPUS_REGISTRY.filter((c) => c.providerId === p.id);
     records.push({
       id: `fp_priv_${p.id}`,
       type: "private_fp",
@@ -363,18 +487,80 @@ function buildSearchIndex() {
       categoryLabel: RECORD_CATEGORIES.private_fp.labelAr,
       titleAr: p.nameAr,
       titleEs: p.nameEs,
+      alternativeNames: [p.id, p.nameEs],
+      country: "España",
       location: p.cities,
       description: `${p.modality} · ${p.tuitionRange}`,
       sector: "private",
       region: (p.regions || []).join(" / "),
       city: p.cities,
+      levelTag: "medio_superior",
       modality: p.modality,
       admissionStatus: "open",
+      academicYear: "2026-2027 / 2027-2028",
       verificationStatus: p.verificationStatus,
+      createdAt: p.createdAt,
+      updatedAt: p.updatedAt,
       lastVerifiedAt: p.lastVerifiedAt,
+      nextReviewAt: p.nextReviewAt,
+      sources: p.sources,
+      claims: p.claims,
+      internalNotes: p.internalNotes || "",
+      relatedIds: campuses.map((c) => `fp_camp_${c.id}`),
       officialUrl: p.url,
-      keywords: [p.nameAr, p.nameEs, p.cities, p.modality, ...(p.regions || []), "تكوين مهني خاص", "fp privada"],
-      meta: { provider: p },
+      keywords: [p.cities, p.modality, ...(p.regions || []), "تكوين مهني خاص", "fp privada"],
+      meta: { provider: p, campuses },
+    });
+  });
+
+  // 7B. FP Registered / Tracked Campuses (Phase 9)
+  FP_CAMPUS_REGISTRY.forEach((c) => {
+    records.push({
+      id: `fp_camp_${c.id}`,
+      type: "fp_campus",
+      categoryGroup: "fp",
+      categoryLabel: RECORD_CATEGORIES.fp_campus.labelAr,
+      titleAr: c.campusNameAr,
+      titleEs: c.campusNameEs,
+      alternativeNames: [c.providerNameEs, c.officialCentreName, ...(c.programmesSample || [])],
+      country: "España",
+      location: `${c.city} — ${c.regionEs}`,
+      description: `${c.modality} · ${c.visaEligibility === "ineligible" ? "غير مؤهل للتأشيرة (أونلاين)" : c.rcdCode ? `RCD ${c.rcdCode}` : "بانتظار فحص RCD الفردي"}`,
+      sector: "private",
+      region: c.regionEs,
+      city: c.city,
+      levelTag: "medio_superior",
+      modality: c.modality,
+      academicYear: c.academicYear,
+      verificationStatus: c.verificationStatus,
+      createdAt: "2026-11-30",
+      updatedAt: "2026-11-30",
+      lastVerifiedAt: c.lastVerifiedAt,
+      nextReviewAt: "2027-02-28",
+      sources: c.sources,
+      claims: [
+        makeClaim({
+          key: "rcd_code",
+          labelAr: "الرمز الرسمي في RCD",
+          value: c.rcdCode ? c.rcdCode : "غير مسجل محلياً — يلزم التحقق اليدوي من سجل RCD عند التعاقد",
+          status: c.rcdCode ? VERIFICATION_STATUS.VERIFIED : VERIFICATION_STATUS.UNVERIFIED,
+          sourceTitle: "RCD / MEFPD",
+          sourceUrl: c.rcdLookupUrl,
+        }),
+        makeClaim({
+          key: "visa_eligibility",
+          labelAr: "أهلية إقامة الدراسة (RD 1155/2024)",
+          value: c.visaNote,
+          status: c.visaEligibility === "ineligible" ? VERIFICATION_STATUS.VERIFIED : VERIFICATION_STATUS.PARTIALLY_VERIFIED,
+          sourceTitle: "BOE RD 1155/2024",
+          sourceUrl: "https://www.boe.es/eli/es/rd/2024/11/19/1155",
+        }),
+      ],
+      internalNotes: c.visaNote,
+      relatedIds: [`fp_priv_${c.providerId}`],
+      officialUrl: c.sources?.[0]?.url || c.rcdLookupUrl,
+      keywords: [c.providerNameEs, c.city, c.regionEs, c.modality, ...(c.programmesSample || []), "rcd", "فرع", "مركز"],
+      meta: { campus: c },
     });
   });
 
@@ -387,6 +573,8 @@ function buildSearchIndex() {
       categoryLabel: RECORD_CATEGORIES.country.labelAr,
       titleAr: c.nameAr,
       titleEs: c.nameEs,
+      alternativeNames: [c.nameEs, c.decreeRef],
+      country: c.nameEs,
       location: c.regionGroup,
       description: `${c.legalizationLabel}${c.inPdf ? ` · مرسوم PDF ص ${c.pdfPage}` : ""}`,
       region: c.regionGroup,
@@ -394,14 +582,23 @@ function buildSearchIndex() {
       inPdf: c.inPdf,
       translationRequired: c.translationRequired,
       verificationStatus: c.verificationStatus,
+      createdAt: c.createdAt,
+      updatedAt: c.updatedAt,
       lastVerifiedAt: c.lastVerifiedAt,
+      nextReviewAt: c.nextReviewAt,
+      sources: c.sources,
+      claims: c.claims,
+      internalNotes: c.internalNotes || "",
+      relatedIds: ["proc_bachillerato_loe", "proc_legalization_apostille"],
       officialUrl: c.legalizationSource || c.sources?.[0]?.url || "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41",
       keywords: [
-        c.nameAr,
-        c.nameEs,
         c.regionGroup,
         c.legalizationLabel,
-        c.legalizationType === "apostille" ? "apostille apostilla أبوستيل لاهاي" : c.legalizationType === "eu_exempt" ? "eu exempt اتحاد اوروبي معفى" : "diplomatic دبلوماسي قنصلي سفارة",
+        c.legalizationType === "apostille"
+          ? "apostille apostilla أبوستيل لاهاي"
+          : c.legalizationType === "eu_exempt"
+          ? "eu exempt اتحاد اوروبي معفى"
+          : "diplomatic دبلوماسي قنصلي سفارة",
         "معادلة",
         "equivalencia",
         "homologacion",
@@ -423,14 +620,25 @@ function buildSearchIndex() {
       categoryLabel: "تقويم جامعي إقليمي",
       titleAr: `مواعيد الجامعات الحكومية — ${cal.nameAr}`,
       titleEs: `${cal.nameEs} (${cal.portalName})`,
+      alternativeNames: [cal.portalName, cal.nameEs],
+      country: "España",
       location: cal.portalName,
       description: cal.nextCycleNote,
+      sector: "public",
       region: cal.nameEs,
+      levelTag: "Grado / Máster",
       admissionStatus: cal.nextCycle2027Status,
+      academicYear: cal.academicYearCurrent || "2027-2028",
       verificationStatus: cal.verificationStatus,
+      createdAt: cal.createdAt,
+      updatedAt: cal.updatedAt,
       lastVerifiedAt: cal.lastVerifiedAt,
+      nextReviewAt: cal.nextReviewAt,
+      sources: cal.sources,
+      claims: cal.claims,
+      internalNotes: "دورة 2026-2027 للرجوع التاريخي فقط؛ لا يجوز تقديمها للعملاء كمواعيد مؤكدة لعام 2027.",
       officialUrl: cal.portalUrl,
-      keywords: [cal.nameAr, cal.nameEs, cal.portalName, "preinscripcion", "مواعيد الجامعات", "قبول جامعي", "calendar"],
+      keywords: [cal.portalName, "preinscripcion", "مواعيد الجامعات", "قبول جامعي", "calendar"],
       meta: { kind: "university", calendar: cal },
     });
   });
@@ -443,14 +651,25 @@ function buildSearchIndex() {
       categoryLabel: "تقويم تكوين مهني إقليمي",
       titleAr: `مواعيد FP الحكومي — ${cal.regionAr}`,
       titleEs: `${cal.regionEs} (FP Pública)`,
+      alternativeNames: [cal.regionEs],
+      country: "España",
       location: cal.regionEs,
       description: cal.nextCycleNote,
+      sector: "public",
       region: cal.regionEs,
+      levelTag: "medio_superior",
       admissionStatus: cal.nextCycle2027Status,
+      academicYear: cal.academicYearCurrent || "2027-2028",
       verificationStatus: cal.verificationStatus,
+      createdAt: cal.createdAt,
+      updatedAt: cal.updatedAt,
       lastVerifiedAt: cal.lastVerifiedAt,
+      nextReviewAt: cal.nextReviewAt,
+      sources: cal.sources,
+      claims: cal.claims,
+      internalNotes: "تواريخ 2026-2027 تاريخية ومغلقة.",
       officialUrl: cal.portalUrl,
-      keywords: [cal.regionAr, cal.regionEs, "fp calendar", "مواعيد التكوين المهني", "تكوين مهني"],
+      keywords: ["fp calendar", "مواعيد التكوين المهني", "تكوين مهني"],
       meta: { kind: "fp", calendar: cal },
     });
   });
@@ -465,11 +684,23 @@ function buildSearchIndex() {
         categoryLabel: RECORD_CATEGORIES.profession.labelAr,
         titleAr: itemName,
         titleEs: itemName.split("(")[0].trim(),
+        alternativeNames: [group.group],
+        country: "España",
         location: group.group,
         description: "مهنة منظمة في إسبانيا (RD 889/2022) — تتطلب Homologación أو لقب مؤهِّل",
         isRegulated: true,
-        verificationStatus: "verified",
+        verificationStatus: VERIFICATION_STATUS.VERIFIED,
+        createdAt: "2026-06-01",
+        updatedAt: "2026-11-30",
         lastVerifiedAt: "2026-11-30",
+        nextReviewAt: "2027-01-17",
+        sources: [
+          makeSource({ title: "RD 889/2022 — Anexo I Profesiones Reguladas", url: "https://www.boe.es/eli/es/rd/2022/10/18/889", publisher: "BOE", sourceCategory: "boe" }),
+        ],
+        claims: [
+          makeClaim({ key: "regulated", labelAr: "الحاجة للمعادلة المهنية", value: "Homologación إلزامية لمزاولة المهنة", status: VERIFICATION_STATUS.VERIFIED, sourceTitle: "BOE RD 889/2022", sourceUrl: "https://www.boe.es/eli/es/rd/2022/10/18/889" }),
+        ],
+        relatedIds: ["proc_convalidacion_parcial"],
         officialUrl: "https://www.boe.es/eli/es/rd/2022/10/18/889",
         keywords: [itemName, group.group, "منظمة", "regulated profession", "homologacion", "مهنة منظمة"],
         meta: { profession: itemName, group: group.group, isFutureUpdate: false },
@@ -485,23 +716,41 @@ function buildSearchIndex() {
       categoryLabel: "مهنة منظمة (إضافة RD 1074/2026)",
       titleAr: upd.professionAr,
       titleEs: upd.professionEs,
+      alternativeNames: [upd.degreeEs],
+      country: "España",
       location: "ملحق RD 1074/2026 (يسري 17 يناير 2027)",
       description: upd.note,
       isRegulated: true,
-      verificationStatus: "verified",
+      verificationStatus: VERIFICATION_STATUS.AWAITING_PUBLICATION,
+      createdAt: "2026-11-28",
+      updatedAt: "2026-11-30",
       lastVerifiedAt: "2026-11-30",
+      nextReviewAt: "2027-01-17",
+      academicYear: "2027-2028",
+      sources: [
+        makeSource({ title: "BOE-A-2026-25029 Anexo", url: upd.sourceUrl, publisher: "BOE", sourceCategory: "boe", publishedAt: "2026-11-28" }),
+      ],
+      claims: [
+        makeClaim({ key: "status_2027", labelAr: "حالة التفعيل القانوني", value: "أُدرجت في الملحق بانتظار الأمر الوزاري التفصيلي", status: VERIFICATION_STATUS.AWAITING_PUBLICATION, sourceTitle: "BOE 1074/2026", sourceUrl: upd.sourceUrl }),
+      ],
+      relatedIds: [],
       officialUrl: upd.sourceUrl,
       keywords: [upd.professionAr, upd.professionEs, upd.degreeEs, "actuario", "اكتواري", "1074/2026", "مهنة منظمة"],
       meta: { profession: upd.professionAr, group: "إضافات RD 1074/2026", isFutureUpdate: true, detail: upd },
     });
   });
 
-  // Precompute normalized search blob for zero-lag search (<2ms across ~300 records)
+  // Precompute normalized structured fields for deterministic precision ranking (<3ms)
   records.forEach((r) => {
-    r._normTitle = normalizeText(`${r.titleAr} ${r.titleEs}`);
-    r._normBlob = normalizeText(
-      [r.titleAr, r.titleEs, r.location, r.description, ...(r.keywords || [])].filter(Boolean).join(" ")
-    );
+    r._normId = normalizeText(r.id);
+    r._normTitleAr = normalizeText(r.titleAr);
+    r._normTitleEs = normalizeText(r.titleEs);
+    r._normTitle = `${r._normTitleAr} ${r._normTitleEs}`.trim();
+    r._normAlt = normalizeText((r.alternativeNames || []).join(" "));
+    r._normMeta = normalizeText([r.location, r.region, r.city, r.country, r.sector, r.levelTag, ...(r.keywords || [])].filter(Boolean).join(" "));
+    r._normDesc = normalizeText([r.description, r.internalNotes].filter(Boolean).join(" "));
+    r._titleWords = Array.from(new Set(`${r._normTitle} ${r._normAlt}`.split(" ").filter((w) => w.length >= 3)));
+    r._normBlob = `${r._normTitle} ${r._normAlt} ${r._normMeta} ${r._normDesc}`.trim();
   });
 
   return records;
@@ -515,44 +764,62 @@ export function findRecordById(id) {
   return RECORD_BY_ID[id] || null;
 }
 
-// ─── Dynamic Filter Facets & Matching ──────────────────────────────────────────
+export function findRelatedRecords(record) {
+  if (!record || !Array.isArray(record.relatedIds)) return [];
+  return record.relatedIds.map((id) => RECORD_BY_ID[id]).filter(Boolean);
+}
+
+// ─── Explicit Filter Matching & Tiered Multilingual Ranking ───────────────────
 
 export function searchAndFilterRecords({
   query = "",
-  categoryGroup = "all", // 'all' | 'universities' | 'fp' | 'equivalency' | 'admissions' | 'professions'
+  categoryGroup = "all",
   filters = {},
 }) {
-  const { normQ, variants } = expandQueryTokens(query);
+  const { normQ, tokens, variants, tokenExpansions } = expandQueryTokens(query);
 
   const filtered = SEARCH_INDEX.filter((r) => {
     if (categoryGroup !== "all" && r.categoryGroup !== categoryGroup) return false;
 
-    // Contextual filters
+    // Explicit missing-field semantics: filtering by an attribute EXCLUDES records missing that attribute
     if (filters.sector && filters.sector !== "all") {
-      if (r.sector && r.sector !== "both" && r.sector !== filters.sector) return false;
-      if (!r.sector && categoryGroup === "universities") return false;
+      if (!r.sector) return false;
+      if (r.sector !== "both" && r.sector !== filters.sector) return false;
     }
     if (filters.region && filters.region !== "all") {
       if (!r.region || !normalizeText(r.region).includes(normalizeText(filters.region))) return false;
     }
+    if (filters.city && filters.city !== "all") {
+      const hay = normalizeText(`${r.city || ""} ${r.location || ""}`);
+      if (!hay || !hay.includes(normalizeText(filters.city))) return false;
+    }
     if (filters.regulated && filters.regulated !== "all") {
+      if (typeof r.isRegulated !== "boolean") return false;
       if (filters.regulated === "regulated" && !r.isRegulated) return false;
-      if (filters.regulated === "unregulated" && r.isRegulated !== false) return false;
+      if (filters.regulated === "unregulated" && r.isRegulated) return false;
     }
     if (filters.legalizationType && filters.legalizationType !== "all") {
-      if (r.legalizationType !== filters.legalizationType) return false;
+      if (!r.legalizationType || r.legalizationType !== filters.legalizationType) return false;
     }
     if (filters.level && filters.level !== "all") {
-      if (r.levelTag && !r.levelTag.includes(filters.level)) return false;
+      if (!r.levelTag || !normalizeText(r.levelTag).includes(normalizeText(filters.level))) return false;
     }
     if (filters.modality && filters.modality !== "all") {
       if (!r.modality || !normalizeText(r.modality).includes(normalizeText(filters.modality))) return false;
     }
     if (filters.verificationStatus && filters.verificationStatus !== "all") {
-      if (r.verificationStatus !== filters.verificationStatus) return false;
+      if (!r.verificationStatus || r.verificationStatus !== filters.verificationStatus) return false;
     }
     if (filters.admissionStatus && filters.admissionStatus !== "all") {
-      if (r.admissionStatus !== filters.admissionStatus) return false;
+      if (!r.admissionStatus || r.admissionStatus !== filters.admissionStatus) return false;
+    }
+    if (filters.academicYear && filters.academicYear !== "all") {
+      if (!r.academicYear || !r.academicYear.includes(filters.academicYear)) return false;
+    }
+    if (filters.translationRequired && filters.translationRequired !== "all") {
+      if (typeof r.translationRequired !== "boolean") return false;
+      if (filters.translationRequired === "yes" && !r.translationRequired) return false;
+      if (filters.translationRequired === "no" && r.translationRequired) return false;
     }
 
     return true;
@@ -565,22 +832,58 @@ export function searchAndFilterRecords({
   return filtered
     .map((r) => {
       let score = 0;
-      if (r._normTitle.startsWith(normQ)) score += 30;
-      else if (r._normTitle.includes(normQ)) score += 20;
-      else if (r._normBlob.includes(normQ)) score += 10;
 
-      // Cross-language synonym boost
+      // 1. Exact ID match
+      if (r._normId === normQ) score += 1000;
+      else if (r._normId.includes(normQ)) score += 450;
+
+      // 2. Exact official name match (AR or ES)
+      if (r._normTitleAr === normQ || r._normTitleEs === normQ) score += 800;
+      // 3. Official name starts with query
+      else if (r._normTitleAr.startsWith(normQ) || r._normTitleEs.startsWith(normQ)) score += 600;
+      // 4. Partial official name match
+      else if (r._normTitle.includes(normQ)) score += 400;
+
+      // 5. Alternative names / acronyms exact or partial
+      if (r._normAlt && (r._normAlt === normQ || r._normAlt.split(" ").includes(normQ))) score += 260;
+      else if (r._normAlt.includes(normQ)) score += 200;
+
+      // 6. Cross-language synonym cluster hits (strictly weighted by field)
       variants.forEach((v) => {
         if (v !== normQ && v.length >= 2) {
-          if (r._normTitle.includes(v)) score += 14;
-          else if (r._normBlob.includes(v)) score += 6;
+          if (r._normTitle.includes(v)) score += 220;
+          else if (r._normAlt.includes(v)) score += 180;
+          else if (r._normMeta.includes(v)) score += 80;
         }
       });
 
-      // Partial multi-word token match
-      const words = normQ.split(" ").filter((w) => w.length >= 2);
-      if (words.length > 1 && words.every((w) => r._normBlob.includes(w))) {
-        score += 8;
+      // 7. Structured metadata vs description hits
+      if (r._normMeta.includes(normQ)) score += 95;
+      if (r._normDesc.includes(normQ)) score += 35;
+
+      // 8. Multi-word query coverage across all tokens (using each token's translations)
+      if (tokenExpansions.length > 1) {
+        const allMatched = tokenExpansions.every((expList) =>
+          expList.some((term) => r._normBlob.includes(term))
+        );
+        if (allMatched) score += 180;
+      }
+
+      // 9. Bounded Typo Tolerance (if nothing matched directly on a token >= 4 chars)
+      if (score === 0 && r._titleWords.length > 0) {
+        for (const tok of tokens) {
+          if (tok.length < 4) continue;
+          const maxD = tok.length >= 7 ? 2 : 1;
+          let bestDist = maxD + 1;
+          for (const tw of r._titleWords) {
+            const d = boundedEditDistance(tok, tw, maxD);
+            if (d < bestDist) bestDist = d;
+            if (bestDist === 1) break;
+          }
+          if (bestDist <= maxD) {
+            score += bestDist === 1 ? 140 : 85;
+          }
+        }
       }
 
       return { ...r, _score: score };
@@ -599,9 +902,10 @@ const TYPE_DISPLAY_ORDER = [
   "public_university",
   "private_university",
   "fp_program",
-  "fp_familia",
-  "public_fp_portal",
+  "fp_campus",
   "private_fp",
+  "public_fp_portal",
+  "fp_familia",
   "admission_calendar",
   "profession",
 ];

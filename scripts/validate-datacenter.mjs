@@ -28,6 +28,7 @@ import {
   FP_PRIVATE_CENTERS,
   FP_CYCLES_CATALOG,
 } from "../src/data/datacenter/fpData.js";
+import { FP_CAMPUS_REGISTRY } from "../src/data/datacenter/fpCampusesData.js";
 
 import {
   EQUIVALENCY_METADATA,
@@ -83,6 +84,7 @@ checkUniqueIds(FP_FAMILIAS_26, "FP Familias");
 checkUniqueIds(FP_PUBLIC_CENTERS, "FP Public Portals");
 checkUniqueIds(FP_PRIVATE_CENTERS, "FP Private Providers");
 checkUniqueIds(FP_CYCLES_CATALOG, "FP Cycles");
+checkUniqueIds(FP_CAMPUS_REGISTRY, "FP Campuses");
 checkUniqueIds(EQUIVALENCY_COUNTRIES, "Equivalency Countries");
 
 // 2. Check duplicate institution names
@@ -125,6 +127,7 @@ checkRecordsMetadata(DEGREE_PROGRAMS_CATALOG, "Degree");
 checkRecordsMetadata(FP_PUBLIC_CENTERS, "FP Public Portal");
 checkRecordsMetadata(FP_PRIVATE_CENTERS, "FP Private Provider");
 checkRecordsMetadata(FP_CYCLES_CATALOG, "FP Cycle");
+checkRecordsMetadata(FP_CAMPUS_REGISTRY, "FP Campus");
 checkRecordsMetadata(EQUIVALENCY_COUNTRIES, "Country");
 
 // 5. Check calendars are not marking expired 2026 dates as 'open'
@@ -189,6 +192,7 @@ console.log({
   fpCycles: FP_CYCLES_CATALOG.length,
   fpPublicPortals: FP_PUBLIC_CENTERS.length,
   fpPrivateProviders: FP_PRIVATE_CENTERS.length,
+  fpCampuses: FP_CAMPUS_REGISTRY.length,
   fpCalendars: Object.keys(FP_REGIONAL_CALENDARS_2026).length,
   equivalencyCountries: EQUIVALENCY_COUNTRIES.length,
   regulatedProfessionsRD889: profCount,

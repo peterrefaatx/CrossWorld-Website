@@ -28,6 +28,7 @@ import { TeamSidebar } from "./TeamSidebar";
 import { TeamMobileNav } from "./TeamMobileNav";
 import { getTeamServiceWorkerRegistration, syncAppBadge } from "./teamNotifications";
 import { AdminThemeProvider, useAdminTheme } from "@/lib/AdminThemeContext";
+import { useAuth } from "@/lib/AuthContext";
 import {
   AdminButton,
   AdminModal,
@@ -40,6 +41,7 @@ import {
 import SEO from "@/components/SEO";
 
 function TeamLayoutContent() {
+  const { logout: authLogout } = useAuth();
   const { clients, tasks, teamMembers, currentUser, programs = [], store } = useTeamData();
   const programsList = programs && programs.length > 0 ? programs : INITIAL_PROGRAMS;
   const navigate = useNavigate();
@@ -199,18 +201,15 @@ function TeamLayoutContent() {
     setProfileMenuOpen(false);
   }, [location.pathname]);
 
-  // Guard: If not logged in, redirect to /team/login
-  if (!currentUser) {
-    return <Navigate to="/team/login" replace />;
-  }
-
   // Filter standard tasks belonging to current user (reminders separated)
   const standardTasks = tasks.filter(
     (t) => !Boolean(t && (t.isReminder || t.assignedToId === "reminder"))
   );
-  const userTasks = standardTasks.filter(
-    (t) => currentUser.isAdmin || t.assignedToId === currentUser.id || t.assignedToId === "all"
-  );
+  const userTasks = currentUser
+    ? standardTasks.filter(
+        (t) => currentUser.isAdmin || t.assignedToId === currentUser.id || t.assignedToId === "all"
+      )
+    : [];
   const pendingTasksCount = userTasks.filter((t) => t.status !== "done").length;
   const urgentTasksCount = userTasks.filter(
     (t) => t.status !== "done" && t.priority === "urgent"
@@ -223,6 +222,7 @@ function TeamLayoutContent() {
   ).length;
 
   const handleLogout = () => {
+    authLogout();
     store.logout();
     navigate("/team/login", { replace: true });
   };
@@ -406,6 +406,12 @@ function TeamLayoutContent() {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [shortcutsOpen, mobileOpen, quickAddOpen, isDark, setAdminTheme]);
+
+  // Guard: If not logged in, redirect to unified SSO login preserving destination (after all hooks)
+  if (!currentUser) {
+    const back = encodeURIComponent(`${location.pathname}${location.search || ""}`);
+    return <Navigate to={`/team/login?redirect=${back}`} replace />;
+  }
 
   const toggleTheme = () => {
     setAdminTheme(isDark ? "zinc" : "dark");

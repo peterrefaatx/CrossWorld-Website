@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import {
   X,
   ArrowRight,
+  ArrowLeft,
   Copy,
   ExternalLink,
   Bookmark,
@@ -26,20 +27,38 @@ import {
   GraduationCap,
   MoreHorizontal,
   ChevronLeft,
+  ChevronRight,
+  StickyNote,
 } from "lucide-react";
 import { toast } from "sonner";
 import { AdminButton } from "@/components/admin";
-import { VERIFICATION_LABELS_AR, ADMISSION_STATUS_LABELS_AR } from "@/data/datacenter/schema";
+import {
+  VERIFICATION_LABELS_AR,
+  VERIFICATION_LABELS_EN,
+  ADMISSION_STATUS_LABELS_AR,
+  ADMISSION_STATUS_LABELS_EN,
+  SOURCE_HIERARCHY,
+} from "@/data/datacenter/schema";
+import {
+  CATEGORY_LABELS_EN,
+  DEGREE_EN_MAP,
+  getRecordDisplayTitle,
+  getRecordDisplaySubtitle,
+  getRecordLocationLabel,
+} from "./dcI18n";
+import { trEn } from "./dcDataTranslations";
 import { DEGREE_PROGRAMS_CATALOG } from "@/data/datacenter/universitiesData";
 import {
   FP_REGIONAL_CALENDARS_2026,
   FP_PUBLIC_CENTERS,
   FP_PRIVATE_CENTERS,
 } from "@/data/datacenter/fpData";
+import { FP_CAMPUS_REGISTRY } from "@/data/datacenter/fpCampusesData";
 import {
   GENERAL_EQUIVALENCY_RULES,
   USA_SUBJECT_EQUIVALENCIES,
 } from "@/data/datacenter/equivalencyCountries";
+import { findRelatedRecords } from "./searchIndex";
 import { exportConsultationPdf } from "./exportConsultationPdf";
 import { UniversityRegionList } from "./UniversityRegionList";
 import {
@@ -48,48 +67,74 @@ import {
   formatRecordSummaryText,
 } from "./useDataCenterStore";
 
-export function VerificationBadge({ status }) {
+export function VerificationBadge({ status, lang: langProp }) {
+  const { lang: storeLang } = useDataCenterStore();
+  const activeLang = langProp || storeLang || "ar";
   const styles = {
     verified: "bg-[#E6F4EA] dark:bg-[#1E8E3E]/20 text-[#137333] dark:text-[#81C995]",
     partially_verified: "bg-[#FEF7E0] dark:bg-[#3F2E12] text-[#B06000] dark:text-[#FDD663]",
     awaiting_publication: "bg-[#E8F0FE] dark:bg-[#004A77] text-[#1967D2] dark:text-[#C2E7FF]",
     outdated: "bg-[#FCE8E6] dark:bg-[#3C1E1E] text-[#C5221F] dark:text-[#F28B82]",
+    conflicting: "bg-[#FCE8E6] dark:bg-[#3C1E1E] text-[#C5221F] dark:text-[#F28B82]",
+    archived: "bg-[#F1F3F4] dark:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6]",
     unverified: "bg-[#F1F3F4] dark:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6]",
   };
+  const labels = activeLang === "en" ? VERIFICATION_LABELS_EN : VERIFICATION_LABELS_AR;
   return (
     <span
       className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold ${
         styles[status] || styles.unverified
       }`}
     >
-      {VERIFICATION_LABELS_AR[status] || status}
+      {labels[status] || status}
     </span>
   );
 }
 
+const CLAIM_KEY_EN_LABELS = {
+  institution_existence: "Official Institution Existence",
+  country_route: "Legalization Route",
+  translation_requirement: "Official Spanish Translation",
+  official_regulation: "Regulated Profession Status",
+  admission_tracks: "Admission Tracks & Language",
+  language_policy: "Language & Admission Policy",
+  admission_cycle_2027: "2027-2028 Admission Dates",
+  visa_eligibility: "Student Visa Eligibility (RD 1155/2024)",
+  rcd_registration: "Official Registry Verification (RCD)",
+  study_modality: "Study Modality & Attendance",
+  program_availability: "Programme Availability",
+  tuition_fees: "Indicative Tuition Range",
+};
+
 export function RecordDetailPanel({
   record,
   onClose,
-  backLabel = "رجوع",
+  backLabel,
   onSelectRecordId,
   isMobileOverlay = false,
 }) {
   const {
+    lang,
+    isEn,
     isSaved,
     toggleSave,
     addToConsultation,
     isInConsultation,
+    getRecordNote,
+    saveRecordNote,
   } = useDataCenterStore();
   const [equivTableOpen, setEquivTableOpen] = useState(false);
   const [usTableOpen, setUsTableOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [noteDraft, setNoteDraft] = useState("");
   const menuRef = useRef(null);
 
   useEffect(() => {
     setMenuOpen(false);
     setEquivTableOpen(false);
     setUsTableOpen(false);
-  }, [record?.id]);
+    setNoteDraft(record?.id ? getRecordNote(record.id) : "");
+  }, [record?.id, getRecordNote]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -113,29 +158,39 @@ export function RecordDetailPanel({
 
   const saved = isSaved(record.id);
   const inConsultation = isInConsultation(record.id);
+  const relatedRecords = findRelatedRecords(record);
   const m = record.meta || {};
 
+  const displayTitle = getRecordDisplayTitle(record, lang);
+  const displaySubtitle = getRecordDisplaySubtitle(record, lang);
+  const displayLocation = getRecordLocationLabel(record, lang);
+  const categoryLabel = isEn
+    ? CATEGORY_LABELS_EN[record.type] || record.categoryLabel
+    : record.categoryLabel;
+  const resolvedBackLabel = backLabel || (isEn ? "Back" : "رجوع");
+
   const handleCopySummary = () => {
-    const text = formatRecordSummaryText(record);
+    const text = formatRecordSummaryText(record, lang);
     navigator.clipboard?.writeText(text);
-    toast.success("تم نسخ ملخص السجل للعميل");
+    toast.success(isEn ? "Summary copied for client" : "تم نسخ ملخص السجل للعميل");
   };
 
   const handleCopyUrl = () => {
     if (!record.officialUrl) return;
     navigator.clipboard?.writeText(record.officialUrl);
     setMenuOpen(false);
-    toast.success("تم نسخ الرابط الرسمي");
+    toast.success(isEn ? "Official URL copied" : "تم نسخ الرابط الرسمي");
   };
 
   const handleExportPdf = () => {
     setMenuOpen(false);
-    const brief = buildRecordBrief(record);
+    const brief = buildRecordBrief(record, { lang });
     exportConsultationPdf({
       title: brief.title,
       subtitle: brief.subtitle,
       sections: brief.sections,
       fileNamePrefix: record.id,
+      lang,
     });
   };
 
@@ -145,8 +200,17 @@ export function RecordDetailPanel({
 
   return (
     <aside
+      dir={isEn ? "ltr" : "rtl"}
       className={containerClass}
-      aria-label={isMobileOverlay ? "تفاصيل السجل على الموبايل" : "تفاصيل السجل"}
+      aria-label={
+        isMobileOverlay
+          ? isEn
+            ? "Mobile Record Details"
+            : "تفاصيل السجل على الموبايل"
+          : isEn
+          ? "Record Details"
+          : "تفاصيل السجل"
+      }
     >
       {/* Clean Header Strip (Matches AdminCardSubStrip with iOS safe-area-inset-top clearance) */}
       <div
@@ -163,17 +227,17 @@ export function RecordDetailPanel({
               <AdminButton
                 variant="outline"
                 size="xs"
-                icon={ArrowRight}
+                icon={isEn ? ArrowLeft : ArrowRight}
                 onClick={onClose}
-                className="ml-1"
+                className={isEn ? "mr-1" : "ml-1"}
               >
-                {backLabel}
+                {resolvedBackLabel}
               </AdminButton>
             )}
             <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#D3E3FD] dark:bg-[#004A77] text-[#202124] dark:text-[#C2E7FF]">
-              {record.categoryLabel}
+              {categoryLabel}
             </span>
-            <VerificationBadge status={record.verificationStatus} />
+            <VerificationBadge status={record.verificationStatus} lang={lang} />
             {record.lastVerifiedAt && (
               <span className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] tabular-nums">
                 <bdi dir="ltr">{record.lastVerifiedAt}</bdi>
@@ -186,7 +250,7 @@ export function RecordDetailPanel({
               type="button"
               onClick={onClose}
               className="p-1.5 rounded-full hover:bg-[#E8EAED] dark:hover:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6] cursor-pointer shrink-0"
-              aria-label="إغلاق اللوحة"
+              aria-label={isEn ? "Close panel" : "إغلاق اللوحة"}
             >
               <X className="w-4 h-4" />
             </button>
@@ -196,17 +260,17 @@ export function RecordDetailPanel({
         {/* Title */}
         <div>
           <h2 className="text-base sm:text-lg font-bold text-[#202124] dark:text-[#E8EAED] leading-snug">
-            {record.titleAr}
+            {displayTitle}
           </h2>
-          {record.titleEs && record.titleEs !== record.titleAr && (
+          {displaySubtitle && (
             <div className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-0.5">
-              <bdi dir="ltr">{record.titleEs}</bdi>
+              <bdi dir="ltr">{displaySubtitle}</bdi>
             </div>
           )}
-          {record.location && (
+          {displayLocation && (
             <div className="flex items-center gap-1 text-[11px] text-[#5F6368] dark:text-[#9AA0A6] mt-1">
               <MapPin className="w-3 h-3 shrink-0" />
-              <span>{record.location}</span>
+              <span>{displayLocation}</span>
             </div>
           )}
         </div>
@@ -220,7 +284,7 @@ export function RecordDetailPanel({
               icon={Copy}
               onClick={handleCopySummary}
             >
-              نسخ ملخص للعميل
+              {isEn ? "Copy Client Summary" : "نسخ ملخص للعميل"}
             </AdminButton>
 
             <AdminButton
@@ -229,29 +293,41 @@ export function RecordDetailPanel({
               icon={inConsultation ? CheckCircle2 : PlusCircle}
               onClick={() => addToConsultation(record.id)}
             >
-              {inConsultation ? "في الاستشارة" : "أضف للاستشارة"}
+              {inConsultation
+                ? isEn
+                  ? "In Consultation"
+                  : "في الاستشارة"
+                : isEn
+                ? "Add to Consultation"
+                : "أضف للاستشارة"}
             </AdminButton>
 
-            <div className="relative mr-auto" ref={menuRef}>
+            <div className={`relative ${isEn ? "ml-auto" : "mr-auto"}`} ref={menuRef}>
               <AdminButton
                 variant="secondary"
                 size="sm"
                 icon={MoreHorizontal}
                 onClick={() => setMenuOpen((v) => !v)}
-                aria-label="المزيد من الإجراءات"
+                aria-label={isEn ? "More actions" : "المزيد من الإجراءات"}
               >
-                <span className="hidden sm:inline">إجراءات</span>
+                <span className="hidden sm:inline">{isEn ? "Actions" : "إجراءات"}</span>
               </AdminButton>
 
               {menuOpen && (
-                <div className="absolute left-0 mt-1.5 w-48 rounded-xl bg-white dark:bg-[#303134] shadow-xl p-1.5 z-30 text-xs space-y-0.5">
+                <div
+                  className={`absolute ${
+                    isEn ? "right-0" : "left-0"
+                  } mt-1.5 w-48 rounded-xl bg-white dark:bg-[#303134] shadow-xl p-1.5 z-30 text-xs space-y-0.5`}
+                >
                   <button
                     type="button"
                     onClick={handleExportPdf}
-                    className="w-full px-3 py-2 rounded-lg text-right flex items-center gap-2 hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] text-[#202124] dark:text-[#E8EAED] cursor-pointer"
+                    className={`w-full px-3 py-2 rounded-lg ${
+                      isEn ? "text-left" : "text-right"
+                    } flex items-center gap-2 hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] text-[#202124] dark:text-[#E8EAED] cursor-pointer`}
                   >
                     <FileDown className="w-3.5 h-3.5 text-[#1A73E8] dark:text-[#8AB4F8]" />
-                    <span>تصدير PDF للاستشارة</span>
+                    <span>{isEn ? "Export PDF Brief" : "تصدير PDF للاستشارة"}</span>
                   </button>
                   <button
                     type="button"
@@ -259,34 +335,48 @@ export function RecordDetailPanel({
                       toggleSave(record.id);
                       setMenuOpen(false);
                     }}
-                    className="w-full px-3 py-2 rounded-lg text-right flex items-center gap-2 hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] text-[#202124] dark:text-[#E8EAED] cursor-pointer"
+                    className={`w-full px-3 py-2 rounded-lg ${
+                      isEn ? "text-left" : "text-right"
+                    } flex items-center gap-2 hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] text-[#202124] dark:text-[#E8EAED] cursor-pointer`}
                   >
                     {saved ? (
                       <BookmarkCheck className="w-3.5 h-3.5 text-[#1A73E8] dark:text-[#8AB4F8]" />
                     ) : (
                       <Bookmark className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6]" />
                     )}
-                    <span>{saved ? "إزالة من المحفوظات" : "حفظ السجل"}</span>
+                    <span>
+                      {saved
+                        ? isEn
+                          ? "Remove from Saved"
+                          : "إزالة من المحفوظات"
+                        : isEn
+                        ? "Save Record"
+                        : "حفظ السجل"}
+                    </span>
                   </button>
                   {record.officialUrl && (
                     <>
                       <button
                         type="button"
                         onClick={handleCopyUrl}
-                        className="w-full px-3 py-2 rounded-lg text-right flex items-center gap-2 hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] text-[#202124] dark:text-[#E8EAED] cursor-pointer"
+                        className={`w-full px-3 py-2 rounded-lg ${
+                          isEn ? "text-left" : "text-right"
+                        } flex items-center gap-2 hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] text-[#202124] dark:text-[#E8EAED] cursor-pointer`}
                       >
                         <Link2 className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6]" />
-                        <span>نسخ الرابط الرسمي</span>
+                        <span>{isEn ? "Copy Official URL" : "نسخ الرابط الرسمي"}</span>
                       </button>
                       <a
                         href={record.officialUrl}
                         target="_blank"
                         rel="noreferrer"
                         onClick={() => setMenuOpen(false)}
-                        className="w-full px-3 py-2 rounded-lg text-right flex items-center gap-2 hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] text-[#1A73E8] dark:text-[#8AB4F8] font-semibold"
+                        className={`w-full px-3 py-2 rounded-lg ${
+                          isEn ? "text-left" : "text-right"
+                        } flex items-center gap-2 hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] text-[#1A73E8] dark:text-[#8AB4F8] font-semibold`}
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
-                        <span>فتح المصدر الرسمي</span>
+                        <span>{isEn ? "Open Official Source" : "فتح المصدر الرسمي"}</span>
                       </a>
                     </>
                   )}
@@ -306,6 +396,7 @@ export function RecordDetailPanel({
             setEquivTableOpen={setEquivTableOpen}
             usTableOpen={usTableOpen}
             setUsTableOpen={setUsTableOpen}
+            isEn={isEn}
           />
         )}
 
@@ -315,6 +406,8 @@ export function RecordDetailPanel({
             pubUnis={m.pubUnis}
             privUnis={m.privUnis}
             onSelectRecordId={onSelectRecordId}
+            isEn={isEn}
+            lang={lang}
           />
         )}
 
@@ -324,74 +417,233 @@ export function RecordDetailPanel({
             isPublic={m.isPublic}
             calendar={m.calendar}
             onSelectRecordId={onSelectRecordId}
+            isEn={isEn}
           />
         )}
 
         {record.type === "fp_program" && m.cycle && (
-          <FpCycleDetailBody cycle={m.cycle} onSelectRecordId={onSelectRecordId} />
+          <FpCycleDetailBody cycle={m.cycle} onSelectRecordId={onSelectRecordId} isEn={isEn} />
         )}
 
         {record.type === "public_fp_portal" && m.portal && (
-          <FpPortalDetailBody portal={m.portal} calendar={m.calendar} />
+          <FpPortalDetailBody portal={m.portal} calendar={m.calendar} isEn={isEn} />
         )}
 
-        {record.type === "private_fp" && m.provider && <FpPrivateDetailBody provider={m.provider} />}
+        {record.type === "private_fp" && m.provider && (
+          <FpPrivateDetailBody
+            provider={m.provider}
+            campuses={m.campuses}
+            onSelectRecordId={onSelectRecordId}
+            isEn={isEn}
+            lang={lang}
+          />
+        )}
+
+        {record.type === "fp_campus" && m.campus && (
+          <FpCampusDetailBody campus={m.campus} onSelectRecordId={onSelectRecordId} isEn={isEn} />
+        )}
 
         {record.type === "fp_familia" && m.familia && (
           <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-2">
             <div className="font-bold text-[#202124] dark:text-white">
-              مجال مهني رسمي — <bdi dir="ltr">{m.familia.code}</bdi>
+              {isEn ? "Official FP Professional Family" : "مجال مهني رسمي"} —{" "}
+              <bdi dir="ltr">{m.familia.code}</bdi>
             </div>
             <p className="text-[#5F6368] dark:text-[#9AA0A6]">
-              أحد المجالات المهنية الـ 26 الرسمية في إسبانيا على بوابة TodoFP. يشمل تخصصات بدرجات A إلى E.
+              {isEn
+                ? "One of the 26 official Spanish vocational families on TodoFP (covering grades A through E)."
+                : "أحد المجالات المهنية الـ 26 الرسمية في إسبانيا على بوابة TodoFP. يشمل تخصصات بدرجات A إلى E."}
             </p>
           </div>
         )}
 
-        {record.type === "procedure" && <ProcedureDetailBody meta={m} />}
+        {record.type === "procedure" && <ProcedureDetailBody meta={m} isEn={isEn} />}
 
         {record.type === "admission_calendar" && m.calendar && (
-          <CalendarDetailBody kind={m.kind} calendar={m.calendar} />
+          <CalendarDetailBody kind={m.kind} calendar={m.calendar} isEn={isEn} />
         )}
 
         {record.type === "profession" && (
           <div className="p-3.5 rounded-xl bg-[#FEF7E0] dark:bg-[#3F2E12] text-[#B06000] dark:text-[#FDD663] space-y-2">
             <div className="font-bold flex items-center gap-1.5">
               <ShieldAlert className="w-4 h-4 shrink-0" />
-              <span>مهنة منظمة قانوناً في إسبانيا</span>
+              <span>
+                {isEn ? "Statutorily Regulated Profession in Spain" : "مهنة منظمة قانوناً في إسبانيا"}
+              </span>
             </div>
             <p>
               {m.isFutureUpdate
                 ? m.detail?.note
+                : isEn
+                ? "Requires official Homologación or a qualifying Spanish degree, mandatory Máster Habilitante, or Professional Association (Colegio) registration before practicing."
                 : "تستلزم معادلة مهنية (Homologación) أو الحصول على الدرجة الإسبانية المؤهِّلة والماجستير الإلزامي أو القيد النقابي قبل مزاولة العمل."}
             </p>
             {m.detail?.effectiveFrom && (
               <div className="font-semibold">
-                تاريخ النفاذ المرتقب: <bdi dir="ltr">{m.detail.effectiveFrom}</bdi>
+                {isEn ? "Expected effective date:" : "تاريخ النفاذ المرتقب:"}{" "}
+                <bdi dir="ltr">{m.detail.effectiveFrom}</bdi>
               </div>
             )}
           </div>
         )}
 
-        {/* Legal / Verification Trace Footer */}
-        <div className="p-3 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] text-[11px] text-[#5F6368] dark:text-[#9AA0A6] space-y-1">
-          <div className="font-semibold text-[#202124] dark:text-[#E8EAED]">
-            المصدر والتحقق الرسمي
+        {/* Claim-Level Verification Matrix */}
+        {Array.isArray(record.claims) && record.claims.length > 0 && (
+          <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <div className="font-bold text-[#202124] dark:text-[#E8EAED]">
+                {isEn
+                  ? "Claim-Level Verification Matrix"
+                  : "حالة التحقق على مستوى كل بند (Claim Verification)"}
+              </div>
+              <span className="text-[10px] text-[#5F6368] dark:text-[#9AA0A6] tabular-nums">
+                {isEn ? "Next review:" : "مراجعة مقبلة:"}{" "}
+                <bdi dir="ltr">{record.nextReviewAt || "2027-03-01"}</bdi>
+              </span>
+            </div>
+            <div className="space-y-1.5">
+              {record.claims.map((cl) => (
+                <div
+                  key={cl.key}
+                  className="p-2.5 rounded-lg bg-white dark:bg-[#282A2C] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5"
+                >
+                  <div className="min-w-0 space-y-0.5">
+                    <div className="font-semibold text-[11px] text-[#202124] dark:text-[#E8EAED]">
+                      {isEn
+                        ? CLAIM_KEY_EN_LABELS[cl.key] || trEn(cl.labelAr, true) || cl.labelEn || cl.key
+                        : cl.labelAr}
+                    </div>
+                    <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] break-words">
+                      <bdi dir="auto">{trEn(cl.value, isEn)}</bdi>
+                    </div>
+                    {cl.notes && (
+                      <div className="text-[10px] text-[#B06000] dark:text-[#FDD663]">
+                        <bdi dir="auto">{trEn(cl.notes, isEn)}</bdi>
+                      </div>
+                    )}
+                  </div>
+                  <div className="shrink-0 self-start sm:self-center">
+                    <VerificationBadge status={cl.status} lang={lang} />
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
-          {record.officialUrl && (
-            <a
-              href={record.officialUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-1 text-[#1A73E8] dark:text-[#8AB4F8] hover:underline break-all"
-            >
-              <ExternalLink className="w-3 h-3 shrink-0" />
-              <bdi dir="ltr">{record.officialUrl}</bdi>
-            </a>
+        )}
+
+        {/* Related Records Navigation */}
+        {relatedRecords.length > 0 && onSelectRecordId && (
+          <div className="space-y-1.5">
+            <div className="font-bold text-[#202124] dark:text-[#E8EAED] text-[11px]">
+              {isEn ? "Related Records & Procedures" : "سجلات وإجراءات مرتبطة"}
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {relatedRecords.map((rel) => (
+                <button
+                  key={rel.id}
+                  type="button"
+                  onClick={() => onSelectRecordId(rel.id)}
+                  className="px-2.5 py-1 rounded-full bg-[#F1F3F4] dark:bg-[#303134] hover:bg-[#D3E3FD] dark:hover:bg-[#004A77] text-[11px] font-medium text-[#202124] dark:text-[#E8EAED] cursor-pointer transition-colors"
+                >
+                  {getRecordDisplayTitle(rel, lang)}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Confidential Team Internal Notes (Never Included in Client Reports) */}
+        <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <div className="font-bold text-[#202124] dark:text-[#E8EAED] flex items-center gap-1.5 text-[11px]">
+              <StickyNote className="w-3.5 h-3.5 text-[#1A73E8] dark:text-[#8AB4F8]" />
+              <span>{isEn ? "Internal Team Notes" : "ملاحظات الفريق الداخلية"}</span>
+            </div>
+            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#FEF7E0] dark:bg-[#3F2E12] text-[#B06000] dark:text-[#FDD663]">
+              {isEn ? "Confidential — Excluded from Client Reports" : "سري — لا يظهر في تقرير العميل"}
+            </span>
+          </div>
+          {record.internalNotes && (
+            <div className="p-2 rounded-lg bg-white dark:bg-[#282A2C] text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
+              <bdi dir="auto">{trEn(record.internalNotes, isEn)}</bdi>
+            </div>
           )}
-          <div>
-            آخر مراجعة مستقلة: <bdi dir="ltr">{record.lastVerifiedAt || "2026-11-30"}</bdi>
+          <div className="flex flex-col sm:flex-row gap-2">
+            <input
+              type="text"
+              value={noteDraft}
+              onChange={(e) => setNoteDraft(e.target.value)}
+              placeholder={
+                isEn
+                  ? "Add a private team research note on this record..."
+                  : "أضف ملاحظة بحثية خاصة بالفريق على هذا السجل..."
+              }
+              className="flex-1 h-9 px-3 rounded-xl bg-white dark:bg-[#282A2C] border border-[#DADCE0] dark:border-[#3C4043] text-xs text-[#202124] dark:text-[#E8EAED]"
+            />
+            <AdminButton
+              variant="secondary"
+              size="sm"
+              onClick={() => saveRecordNote(record.id, noteDraft)}
+            >
+              {isEn ? "Save Note" : "حفظ الملاحظة"}
+            </AdminButton>
           </div>
+        </div>
+
+        {/* Tiered Authoritative Sources Footer */}
+        <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] text-[11px] text-[#5F6368] dark:text-[#9AA0A6] space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-semibold text-[#202124] dark:text-[#E8EAED]">
+              {isEn ? "Official Sources & Audit" : "المصادر الرسمية والتدقيق"} (
+              {Array.isArray(record.sources) ? record.sources.length : record.officialUrl ? 1 : 0})
+            </span>
+            <span className="tabular-nums">
+              {isEn ? "Last verified:" : "آخر تحقق:"}{" "}
+              <bdi dir="ltr">{record.lastVerifiedAt || "2026-11-30"}</bdi>
+            </span>
+          </div>
+          {Array.isArray(record.sources) && record.sources.length > 0 ? (
+            <div className="space-y-1.5">
+              {record.sources.map((src, idx) => (
+                <div
+                  key={`${src.url}_${idx}`}
+                  className="p-2 rounded-lg bg-white dark:bg-[#282A2C] flex flex-col gap-0.5"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-semibold text-[#202124] dark:text-[#E8EAED] truncate">
+                      {src.title || src.publisher}
+                    </span>
+                    <span className="px-2 py-0.5 rounded-full text-[10px] bg-[#E8F0FE] dark:bg-[#004A77] text-[#1967D2] dark:text-[#C2E7FF] shrink-0">
+                      {isEn
+                        ? SOURCE_HIERARCHY[src.sourceCategory]?.labelEn || "Official Source"
+                        : SOURCE_HIERARCHY[src.sourceCategory]?.labelAr || src.reliabilityLabelAr || "مصدر رسمي"}
+                    </span>
+                  </div>
+                  <a
+                    href={src.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-1 text-[#1A73E8] dark:text-[#8AB4F8] hover:underline break-all"
+                  >
+                    <ExternalLink className="w-3 h-3 shrink-0" />
+                    <bdi dir="ltr">{src.url}</bdi>
+                  </a>
+                </div>
+              ))}
+            </div>
+          ) : (
+            record.officialUrl && (
+              <a
+                href={record.officialUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-1 text-[#1A73E8] dark:text-[#8AB4F8] hover:underline break-all"
+              >
+                <ExternalLink className="w-3 h-3 shrink-0" />
+                <bdi dir="ltr">{record.officialUrl}</bdi>
+              </a>
+            )
+          )}
         </div>
       </div>
 
@@ -408,7 +660,7 @@ export function RecordDetailPanel({
             onClick={handleCopySummary}
             className="flex-1"
           >
-            نسخ ملخص للعميل
+            {isEn ? "Copy Client Summary" : "نسخ ملخص للعميل"}
           </AdminButton>
 
           <AdminButton
@@ -417,7 +669,7 @@ export function RecordDetailPanel({
             icon={inConsultation ? CheckCircle2 : PlusCircle}
             onClick={() => addToConsultation(record.id)}
           >
-            {inConsultation ? "مضاف" : "استشارة"}
+            {inConsultation ? (isEn ? "Added" : "مضاف") : isEn ? "Consult" : "استشارة"}
           </AdminButton>
 
           <div className="relative" ref={menuRef}>
@@ -426,19 +678,25 @@ export function RecordDetailPanel({
               size="icon"
               icon={MoreHorizontal}
               onClick={() => setMenuOpen((v) => !v)}
-              aria-label="المزيد من الإجراءات"
+              aria-label={isEn ? "More actions" : "المزيد من الإجراءات"}
               className="h-9 w-9"
             />
 
             {menuOpen && (
-              <div className="absolute bottom-full left-0 mb-2 w-52 rounded-2xl bg-white dark:bg-[#303134] shadow-2xl border border-[#E8EAED] dark:border-[#3C4043] p-1.5 z-40 text-xs space-y-0.5">
+              <div
+                className={`absolute bottom-full ${
+                  isEn ? "right-0" : "left-0"
+                } mb-2 w-52 rounded-2xl bg-white dark:bg-[#303134] shadow-2xl border border-[#E8EAED] dark:border-[#3C4043] p-1.5 z-40 text-xs space-y-0.5`}
+              >
                 <button
                   type="button"
                   onClick={handleExportPdf}
-                  className="w-full px-3 py-2.5 rounded-xl text-right flex items-center gap-2 hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] text-[#202124] dark:text-[#E8EAED] cursor-pointer"
+                  className={`w-full px-3 py-2.5 rounded-xl ${
+                    isEn ? "text-left" : "text-right"
+                  } flex items-center gap-2 hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] text-[#202124] dark:text-[#E8EAED] cursor-pointer`}
                 >
                   <FileDown className="w-4 h-4 text-[#1A73E8] dark:text-[#8AB4F8]" />
-                  <span>تصدير PDF للاستشارة</span>
+                  <span>{isEn ? "Export PDF Brief" : "تصدير PDF للاستشارة"}</span>
                 </button>
                 <button
                   type="button"
@@ -446,34 +704,48 @@ export function RecordDetailPanel({
                     toggleSave(record.id);
                     setMenuOpen(false);
                   }}
-                  className="w-full px-3 py-2.5 rounded-xl text-right flex items-center gap-2 hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] text-[#202124] dark:text-[#E8EAED] cursor-pointer"
+                  className={`w-full px-3 py-2.5 rounded-xl ${
+                    isEn ? "text-left" : "text-right"
+                  } flex items-center gap-2 hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] text-[#202124] dark:text-[#E8EAED] cursor-pointer`}
                 >
                   {saved ? (
                     <BookmarkCheck className="w-4 h-4 text-[#1A73E8] dark:text-[#8AB4F8]" />
                   ) : (
                     <Bookmark className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6]" />
                   )}
-                  <span>{saved ? "إزالة من المحفوظات" : "حفظ السجل"}</span>
+                  <span>
+                    {saved
+                      ? isEn
+                        ? "Remove from Saved"
+                        : "إزالة من المحفوظات"
+                      : isEn
+                      ? "Save Record"
+                      : "حفظ السجل"}
+                  </span>
                 </button>
                 {record.officialUrl && (
                   <>
                     <button
                       type="button"
                       onClick={handleCopyUrl}
-                      className="w-full px-3 py-2.5 rounded-xl text-right flex items-center gap-2 hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] text-[#202124] dark:text-[#E8EAED] cursor-pointer"
+                      className={`w-full px-3 py-2.5 rounded-xl ${
+                        isEn ? "text-left" : "text-right"
+                      } flex items-center gap-2 hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] text-[#202124] dark:text-[#E8EAED] cursor-pointer`}
                     >
                       <Link2 className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6]" />
-                      <span>نسخ الرابط الرسمي</span>
+                      <span>{isEn ? "Copy Official URL" : "نسخ الرابط الرسمي"}</span>
                     </button>
                     <a
                       href={record.officialUrl}
                       target="_blank"
                       rel="noreferrer"
                       onClick={() => setMenuOpen(false)}
-                      className="w-full px-3 py-2.5 rounded-xl text-right flex items-center gap-2 hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] text-[#1A73E8] dark:text-[#8AB4F8] font-semibold"
+                      className={`w-full px-3 py-2.5 rounded-xl ${
+                        isEn ? "text-left" : "text-right"
+                      } flex items-center gap-2 hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] text-[#1A73E8] dark:text-[#8AB4F8] font-semibold`}
                     >
                       <ExternalLink className="w-4 h-4" />
-                      <span>فتح المصدر الرسمي</span>
+                      <span>{isEn ? "Open Official Source" : "فتح المصدر الرسمي"}</span>
                     </a>
                   </>
                 )}
@@ -492,6 +764,7 @@ function CountryDetailBody({
   setEquivTableOpen,
   usTableOpen,
   setUsTableOpen,
+  isEn,
 }) {
   const isDiplomatic = country.legalizationType === "diplomatic";
   const isEu = country.legalizationType === "eu_exempt";
@@ -507,13 +780,13 @@ function CountryDetailBody({
       >
         <div className="font-bold flex items-center gap-1.5">
           <Stamp className="w-4 h-4 shrink-0" />
-          <span>{country.legalizationLabel}</span>
+          <span>{trEn(country.legalizationLabel, isEn)}</span>
         </div>
         <ul className="space-y-1">
           {country.legalizationSteps.map((step) => (
             <li key={step} className="flex items-start gap-1.5">
               <CheckCircle2 className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-              <span>{step}</span>
+              <bdi dir="auto">{trEn(step, isEn)}</bdi>
             </li>
           ))}
         </ul>
@@ -523,35 +796,61 @@ function CountryDetailBody({
         <div className="font-bold flex items-center gap-1.5">
           <Languages className="w-4 h-4 text-[#1A73E8] dark:text-[#8AB4F8]" />
           <span>
-            الترجمة الرسمية للإسبانية: {country.translationRequired ? "إلزامية" : "غير مطلوبة"}
+            {isEn
+              ? `Official Spanish Translation: ${country.translationRequired ? "Mandatory" : "Not Required"}`
+              : `الترجمة الرسمية للإسبانية: ${country.translationRequired ? "إلزامية" : "غير مطلوبة"}`}
           </span>
         </div>
-        <p className="text-[#5F6368] dark:text-[#9AA0A6]">{country.translationNote}</p>
+        <p className="text-[#5F6368] dark:text-[#9AA0A6]">
+          <bdi dir="auto">{trEn(country.translationNote, isEn)}</bdi>
+        </p>
       </div>
 
       <div className="space-y-1.5">
         <div className="font-bold text-[#202124] dark:text-[#E8EAED]">
-          الأوراق المطلوبة للمعادلة (ثانوي / ما قبل الجامعي):
+          {isEn
+            ? "Required Documents for Equivalency (Secondary / Pre-University):"
+            : "الأوراق المطلوبة للمعادلة (ثانوي / ما قبل الجامعي):"}
         </div>
         <div className="rounded-xl bg-[#F8F9FA] dark:bg-[#202124] divide-y divide-[#E8EAED] dark:divide-[#3C4043]">
           {[
-            { Icon: User, text: "جواز السفر أو بطاقة الهوية سارية المفعول" },
+            {
+              Icon: User,
+              text: isEn
+                ? "Valid Passport or National ID"
+                : "جواز السفر أو بطاقة الهوية سارية المفعول",
+            },
             {
               Icon: Lock,
-              text: `الشهادة الأصلية مصدقة (${
-                isEu ? "معفاة EU" : isDiplomatic ? "مسار دبلوماسي" : "أبوستيل لاهاي"
-              }) — في بلد الإصدار وعلى الأصل`,
+              text: isEn
+                ? `Legalized Original Diploma (${
+                    isEu ? "EU Exempt" : isDiplomatic ? "Diplomatic Track" : "Hague Apostille"
+                  }) — issued & legalized in country of origin`
+                : `الشهادة الأصلية مصدقة (${
+                    isEu ? "معفاة EU" : isDiplomatic ? "مسار دبلوماسي" : "أبوستيل لاهاي"
+                  }) — في بلد الإصدار وعلى الأصل`,
             },
-            { Icon: FileText, text: "كشوف الدرجات الأصلية لآخر 3 سنوات مصدقة بنفس المسار" },
+            {
+              Icon: FileText,
+              text: isEn
+                ? "Original transcripts for last 3 years legalized via the same route"
+                : "كشوف الدرجات الأصلية لآخر 3 سنوات مصدقة بنفس المسار",
+            },
             {
               Icon: Globe,
-              text: country.translationRequired
+              text: isEn
+                ? country.translationRequired
+                  ? "Official Sworn Translation into Spanish (Traductor Jurado)"
+                  : "Document in an accepted / Spanish language — translation usually not required"
+                : country.translationRequired
                 ? `ترجمة رسمية محلفة للإسبانية (${country.translationNote})`
                 : "الشهادة بلغة مقبولة/إسبانية — عادةً لا تلزم ترجمة",
             },
             {
               Icon: GraduationCap,
-              text: "إثبات تأهيل الشهادة لدخول الجامعات في بلدها (للتحقق الجامعي)",
+              text: isEn
+                ? "Proof of university admission eligibility in home country (where required)"
+                : "إثبات تأهيل الشهادة لدخول الجامعات في بلدها (للتحقق الجامعي)",
             },
           ].map((row, idx) => (
             <div key={idx} className="flex items-start gap-2.5 p-2.5">
@@ -570,8 +869,13 @@ function CountryDetailBody({
             className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] font-semibold text-[#202124] dark:text-[#E8EAED] cursor-pointer"
           >
             <span>
-              جدول مكافئات النظام الإسباني (LOE) —{" "}
-              {country.inPdf ? `مرسوم ص ${country.pdfPage}` : "معايير عامة"}
+              {isEn
+                ? `Spanish System Equivalency Table (LOE) — ${
+                    country.inPdf ? `Decree p. ${country.pdfPage}` : "General Rules"
+                  }`
+                : `جدول مكافئات النظام الإسباني (LOE) — ${
+                    country.inPdf ? `مرسوم ص ${country.pdfPage}` : "معايير عامة"
+                  }`}
             </span>
             {equivTableOpen ? (
               <ChevronUp className="w-4 h-4" />
@@ -581,18 +885,18 @@ function CountryDetailBody({
           </button>
           {equivTableOpen && (
             <div className="overflow-x-auto rounded-xl bg-[#F8F9FA] dark:bg-[#202124]">
-              <table className="w-full text-xs text-right">
+              <table className={`w-full text-xs ${isEn ? "text-left" : "text-right"}`}>
                 <thead className="bg-[#E9EEF6] dark:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6]">
                   <tr>
-                    <th className="p-2.5">الشهادة الأجنبية</th>
-                    <th className="p-2.5">المكافئ الإسباني</th>
+                    <th className="p-2.5">{isEn ? "Foreign Qualification" : "الشهادة الأجنبية"}</th>
+                    <th className="p-2.5">{isEn ? "Spanish Equivalent" : "المكافئ الإسباني"}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#E8EAED] dark:divide-[#3C4043]">
                   {country.secondaryTable.map((r, i) => (
                     <tr key={i}>
                       <td className="p-2.5">
-                        <bdi dir="auto">{r.foreign}</bdi>
+                        <bdi dir="auto">{trEn(r.foreign, isEn)}</bdi>
                       </td>
                       <td className="p-2.5 font-semibold text-[#1A73E8] dark:text-[#8AB4F8]">
                         <bdi dir="ltr">{r.spanish}</bdi>
@@ -610,10 +914,12 @@ function CountryDetailBody({
         <div className="p-3.5 rounded-xl bg-[#FCE8E6] dark:bg-[#3C1E1E] text-[#D93025] dark:text-[#F28B82] space-y-1">
           <div className="font-bold flex items-center gap-1.5">
             <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-            <span>تنبيهات خاصة بالدولة:</span>
+            <span>{isEn ? "Country-Specific Notes:" : "تنبيهات خاصة بالدولة:"}</span>
           </div>
           {country.specialNotes.map((n) => (
-            <div key={n}>• {n}</div>
+            <div key={n}>
+              • <bdi dir="auto">{trEn(n, isEn)}</bdi>
+            </div>
           ))}
           {country.hasUsSubjectTable && (
             <button
@@ -621,7 +927,13 @@ function CountryDetailBody({
               onClick={() => setUsTableOpen((v) => !v)}
               className="mt-1 underline font-semibold cursor-pointer"
             >
-              {usTableOpen ? "إخفاء جدول المواد الأمريكية" : "عرض جدول المواد الأمريكية (ص 26–28)"}
+              {usTableOpen
+                ? isEn
+                  ? "Hide US Subject Equivalency Table"
+                  : "إخفاء جدول المواد الأمريكية"
+                : isEn
+                ? "Show US Subject Equivalency Table (pp. 26–28)"
+                : "عرض جدول المواد الأمريكية (ص 26–28)"}
             </button>
           )}
           {usTableOpen && (
@@ -642,7 +954,7 @@ function CountryDetailBody({
   );
 }
 
-function DegreeDetailBody({ degree, pubUnis, privUnis, onSelectRecordId }) {
+function DegreeDetailBody({ degree, pubUnis, privUnis, onSelectRecordId, isEn, lang }) {
   const [sectorTab, setSectorTab] = useState(pubUnis.length > 0 ? "public" : "private");
 
   return (
@@ -656,12 +968,24 @@ function DegreeDetailBody({ degree, pubUnis, privUnis, onSelectRecordId }) {
       >
         <div className="font-bold flex items-center gap-1.5">
           {degree.isRegulated ? <ShieldAlert className="w-4 h-4" /> : <ShieldCheck className="w-4 h-4" />}
-          <span>{degree.isRegulated ? `تخصص منظم: ${degree.regulatedProfession}` : "تخصص غير منظم"}</span>
+          <span>
+            {isEn
+              ? DEGREE_EN_MAP[degree.id]?.regulatedEn ||
+                (degree.isRegulated
+                  ? `Regulated Profession: ${degree.regulatedProfession}`
+                  : "Non-Regulated Degree")
+              : degree.isRegulated
+              ? `تخصص منظم: ${degree.regulatedProfession}`
+              : "تخصص غير منظم"}
+          </span>
         </div>
-        <p>{degree.anecaNote}</p>
+        <p>
+          <bdi dir="auto">{trEn(degree.anecaNote, isEn)}</bdi>
+        </p>
         {degree.requiresMasterHabilitante && degree.masterName && (
           <div className="font-semibold">
-            الماجستير المؤهِّل: <bdi dir="ltr">{degree.masterName}</bdi>
+            {isEn ? "Qualifying Master:" : "الماجستير المؤهِّل:"}{" "}
+            <bdi dir="ltr">{degree.masterName}</bdi>
           </div>
         )}
       </div>
@@ -669,24 +993,32 @@ function DegreeDetailBody({ degree, pubUnis, privUnis, onSelectRecordId }) {
       <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-1">
         <div className="font-bold flex items-center gap-1.5">
           <Languages className="w-3.5 h-3.5 text-[#1A73E8] dark:text-[#8AB4F8]" />
-          <span>متطلبات اللغة</span>
+          <span>{isEn ? "Language Requirements" : "متطلبات اللغة"}</span>
         </div>
-        <p className="text-[#5F6368] dark:text-[#9AA0A6]">{degree.languageReq}</p>
+        <p className="text-[#5F6368] dark:text-[#9AA0A6]">
+          <bdi dir="auto">{trEn(degree.languageReq, isEn)}</bdi>
+        </p>
       </div>
 
       <div className="grid grid-cols-1 gap-2.5">
         <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-1">
-          <div className="font-bold text-[#202124] dark:text-white">مسارات القبول</div>
+          <div className="font-bold text-[#202124] dark:text-white">
+            {isEn ? "Admission Tracks" : "مسارات القبول"}
+          </div>
           {degree.tracks.map((t) => (
-            <div key={t}>• {t}</div>
+            <div key={t}>
+              • <bdi dir="auto">{trEn(t, isEn)}</bdi>
+            </div>
           ))}
         </div>
         <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-1">
-          <div className="font-bold text-[#202124] dark:text-white">الأوراق المطلوبة</div>
+          <div className="font-bold text-[#202124] dark:text-white">
+            {isEn ? "Required Documents" : "الأوراق المطلوبة"}
+          </div>
           {degree.requiredDocs.map((d) => (
             <div key={d} className="flex items-start gap-1.5">
               <CheckCircle2 className="w-3.5 h-3.5 text-[#137333] dark:text-[#81C995] shrink-0 mt-0.5" />
-              <span>{d}</span>
+              <bdi dir="auto">{trEn(d, isEn)}</bdi>
             </div>
           ))}
         </div>
@@ -696,7 +1028,7 @@ function DegreeDetailBody({ degree, pubUnis, privUnis, onSelectRecordId }) {
       <div className="space-y-2 pt-1">
         <div className="flex items-center justify-between gap-2">
           <div className="font-bold text-[#202124] dark:text-white">
-            الجامعات التي توفر هذا التخصص:
+            {isEn ? "Universities Offering This Degree:" : "الجامعات التي توفر هذا التخصص:"}
           </div>
           <div className="inline-flex rounded-full bg-[#F1F3F4] dark:bg-[#303134] p-1">
             <button
@@ -708,7 +1040,7 @@ function DegreeDetailBody({ degree, pubUnis, privUnis, onSelectRecordId }) {
                   : "text-[#5F6368] dark:text-[#9AA0A6]"
               }`}
             >
-              حكومي ({pubUnis.length})
+              {isEn ? `Public (${pubUnis.length})` : `حكومي (${pubUnis.length})`}
             </button>
             <button
               type="button"
@@ -719,7 +1051,7 @@ function DegreeDetailBody({ degree, pubUnis, privUnis, onSelectRecordId }) {
                   : "text-[#5F6368] dark:text-[#9AA0A6]"
               }`}
             >
-              خاص ({privUnis.length})
+              {isEn ? `Private (${privUnis.length})` : `خاص (${privUnis.length})`}
             </button>
           </div>
         </div>
@@ -727,6 +1059,7 @@ function DegreeDetailBody({ degree, pubUnis, privUnis, onSelectRecordId }) {
         <UniversityRegionList
           universities={sectorTab === "public" ? pubUnis : privUnis}
           sector={sectorTab}
+          lang={lang}
           onSelect={(u) =>
             onSelectRecordId?.(`${sectorTab === "public" ? "pub_uni" : "priv_uni"}_${u.id}`)
           }
@@ -736,33 +1069,41 @@ function DegreeDetailBody({ degree, pubUnis, privUnis, onSelectRecordId }) {
   );
 }
 
-function UniversityDetailBody({ uni, isPublic, calendar, onSelectRecordId }) {
+function UniversityDetailBody({ uni, isPublic, calendar, onSelectRecordId, isEn }) {
   const offeredDegrees = DEGREE_PROGRAMS_CATALOG.filter((d) =>
     (isPublic ? d.publicUniversityIds : d.privateUniversityIds).includes(uni.id)
   );
+  const statusLabels = isEn ? ADMISSION_STATUS_LABELS_EN : ADMISSION_STATUS_LABELS_AR;
 
   return (
     <div className="space-y-3">
       <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-1.5">
-        <div className="font-bold text-[#202124] dark:text-white">سياسة اللغة والقبول</div>
-        <p>{uni.languagePolicy}</p>
+        <div className="font-bold text-[#202124] dark:text-white">
+          {isEn ? "Language & Admission Policy" : "سياسة اللغة والقبول"}
+        </div>
+        <p>
+          <bdi dir="auto">{trEn(uni.languagePolicy, isEn)}</bdi>
+        </p>
         {!isPublic && (
           <>
             <p>
-              <strong>النمط:</strong> <bdi dir="ltr">{uni.modality}</bdi>
+              <strong>{isEn ? "Modality:" : "النمط:"}</strong> <bdi dir="ltr">{uni.modality}</bdi>
             </p>
             <p>
-              <strong>شروط التقديم:</strong> {uni.admissionReq}
+              <strong>{isEn ? "Requirements:" : "شروط التقديم:"}</strong>{" "}
+              <bdi dir="auto">{trEn(uni.admissionReq, isEn)}</bdi>
             </p>
             <p>
-              <strong>دورة القبول:</strong> {uni.admissionCycle}
+              <strong>{isEn ? "Admission Cycle:" : "دورة القبول:"}</strong>{" "}
+              <bdi dir="auto">{trEn(uni.admissionCycle, isEn)}</bdi>
             </p>
             <p>
-              <strong>الرسوم (استرشادية):</strong> {uni.tuitionRange}
+              <strong>{isEn ? "Tuition (Indicative):" : "الرسوم (استرشادية):"}</strong>{" "}
+              <bdi dir="auto">{trEn(uni.tuitionRange, isEn)}</bdi>
             </p>
             {uni.tuitionVerifiedNote && (
               <p className="text-[11px] text-[#B06000] dark:text-[#FDD663]">
-                {uni.tuitionVerifiedNote}
+                <bdi dir="auto">{trEn(uni.tuitionVerifiedNote, isEn)}</bdi>
               </p>
             )}
           </>
@@ -775,21 +1116,28 @@ function UniversityDetailBody({ uni, isPublic, calendar, onSelectRecordId }) {
             <span className="font-bold flex items-center gap-1.5">
               <Calendar className="w-3.5 h-3.5 text-[#1A73E8] dark:text-[#8AB4F8]" />
               <span>
-                تقويم <bdi dir="ltr">{calendar.portalName}</bdi>
+                {isEn ? "Calendar:" : "تقويم"} <bdi dir="ltr">{trEn(calendar.portalName, isEn)}</bdi>
               </span>
             </span>
             <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#D3E3FD] dark:bg-[#004A77] text-[#202124] dark:text-[#C2E7FF]">
-              {ADMISSION_STATUS_LABELS_AR[calendar.nextCycle2027Status] ||
-                calendar.nextCycle2027Status}
+              {statusLabels[calendar.nextCycle2027Status] || calendar.nextCycle2027Status}
             </span>
           </div>
           <p className="text-[#B06000] dark:text-[#FDD663] font-medium">
-            {calendar.nextCycleNote}
+            <bdi dir="auto">{trEn(calendar.nextCycleNote, isEn)}</bdi>
           </p>
           <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] space-y-0.5 pt-1">
-            <div>مرجع 2026-2027 (مغلق): العادية {calendar.ordinaria}</div>
-            <div>الاستثنائية 2026: {calendar.extraordinaria}</div>
-            <div>{calendar.gradoTuitionNote}</div>
+            <div>
+              {isEn ? "2026-2027 Ref (Closed): Ordinaria" : "مرجع 2026-2027 (مغلق): العادية"}{" "}
+              <bdi dir="auto">{trEn(calendar.ordinaria, isEn)}</bdi>
+            </div>
+            <div>
+              {isEn ? "Extraordinaria 2026:" : "الاستثنائية 2026:"}{" "}
+              <bdi dir="auto">{trEn(calendar.extraordinaria, isEn)}</bdi>
+            </div>
+            <div>
+              <bdi dir="auto">{trEn(calendar.gradoTuitionNote, isEn)}</bdi>
+            </div>
           </div>
         </div>
       )}
@@ -797,7 +1145,9 @@ function UniversityDetailBody({ uni, isPublic, calendar, onSelectRecordId }) {
       {offeredDegrees.length > 0 && (
         <div className="space-y-1.5">
           <div className="font-bold text-[#202124] dark:text-white">
-            التخصصات المفهرسة بهذه الجامعة ({offeredDegrees.length}):
+            {isEn
+              ? `Indexed Degrees at This University (${offeredDegrees.length}):`
+              : `التخصصات المفهرسة بهذه الجامعة (${offeredDegrees.length}):`}
           </div>
           <div className="rounded-xl bg-[#F8F9FA] dark:bg-[#202124] divide-y divide-[#E8EAED] dark:divide-[#3C4043] overflow-hidden">
             {offeredDegrees.map((d) => (
@@ -805,15 +1155,21 @@ function UniversityDetailBody({ uni, isPublic, calendar, onSelectRecordId }) {
                 key={d.id}
                 type="button"
                 onClick={() => onSelectRecordId?.(`deg_${d.id}`)}
-                className="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-right hover:bg-[#E1E8F5]/60 dark:hover:bg-[#303134] transition-colors cursor-pointer"
+                className={`w-full px-3.5 py-2.5 flex items-center justify-between gap-2 ${
+                  isEn ? "text-left" : "text-right"
+                } hover:bg-[#E1E8F5]/60 dark:hover:bg-[#303134] transition-colors cursor-pointer`}
               >
                 <span className="font-semibold text-[#202124] dark:text-[#E8EAED]">
-                  {d.titleAr}{" "}
+                  {isEn ? DEGREE_EN_MAP[d.id]?.titleEn || d.titleEs : d.titleAr}{" "}
                   <span className="text-[11px] font-normal text-[#5F6368] dark:text-[#9AA0A6]">
                     (<bdi dir="ltr">{d.titleEs}</bdi>)
                   </span>
                 </span>
-                <ChevronLeft className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                {isEn ? (
+                  <ChevronRight className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                ) : (
+                  <ChevronLeft className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                )}
               </button>
             ))}
           </div>
@@ -823,7 +1179,7 @@ function UniversityDetailBody({ uni, isPublic, calendar, onSelectRecordId }) {
   );
 }
 
-function FpCycleDetailBody({ cycle, onSelectRecordId }) {
+function FpCycleDetailBody({ cycle, onSelectRecordId, isEn }) {
   const [placeTab, setPlaceTab] = useState("public");
   const providers = cycle.privateProviderIds
     .map((id) => FP_PRIVATE_CENTERS.find((p) => p.id === id))
@@ -831,32 +1187,47 @@ function FpCycleDetailBody({ cycle, onSelectRecordId }) {
   return (
     <div className="space-y-3">
       <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-1">
-        <div className="font-bold">{cycle.isRegulated ? "مهنة منظمة" : "تخصص غير منظم"}</div>
-        <p>{cycle.regulatedNote}</p>
+        <div className="font-bold">
+          {isEn
+            ? cycle.isRegulated
+              ? "Regulated Profession"
+              : "Non-Regulated Qualification"
+            : cycle.isRegulated
+            ? "مهنة منظمة"
+            : "تخصص غير منظم"}
+        </div>
+        <p>
+          <bdi dir="auto">{trEn(cycle.regulatedNote, isEn)}</bdi>
+        </p>
         <p className="pt-1 font-medium text-[#1A73E8] dark:text-[#8AB4F8]">
-          {cycle.arraigoCompatible}
+          <bdi dir="auto">{trEn(cycle.arraigoCompatible, isEn)}</bdi>
         </p>
         <p className="text-[11px] text-[#B06000] dark:text-[#FDD663]">
-          تنبيه الهجرة (RD 1155/2024): فيزا/إقامة الدراسة تتطلب مركزاً مرخصاً في RCD ونظاماً حضورياً أو هجيناً بحضور لا يقل عن 50%.
+          {isEn
+            ? "Immigration Alert (RD 1155/2024): Student visa/stay requires an officially RCD-registered centre and in-person or >=50% hybrid attendance."
+            : "تنبيه الهجرة (RD 1155/2024): فيزا/إقامة الدراسة تتطلب مركزاً مرخصاً في RCD ونظاماً حضورياً أو هجيناً بحضور لا يقل عن 50%."}
         </p>
       </div>
 
       <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-1">
-        <div className="font-bold">شروط ومسارات الدخول</div>
+        <div className="font-bold">{isEn ? "Admission Tracks & Entry" : "شروط ومسارات الدخول"}</div>
         {cycle.tracks.map((t) => (
-          <div key={t}>• {t}</div>
+          <div key={t}>
+            • <bdi dir="auto">{trEn(t, isEn)}</bdi>
+          </div>
         ))}
         <div className="pt-1">
-          <strong>اللغة:</strong> {cycle.languageReq}
+          <strong>{isEn ? "Language:" : "اللغة:"}</strong>{" "}
+          <bdi dir="auto">{trEn(cycle.languageReq, isEn)}</bdi>
         </div>
       </div>
 
       <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-1">
-        <div className="font-bold">الأوراق المطلوبة</div>
+        <div className="font-bold">{isEn ? "Required Documents" : "الأوراق المطلوبة"}</div>
         {cycle.requiredDocs.map((d) => (
           <div key={d} className="flex items-start gap-1.5">
             <CheckCircle2 className="w-3.5 h-3.5 text-[#137333] dark:text-[#81C995] shrink-0 mt-0.5" />
-            <span>{d}</span>
+            <bdi dir="auto">{trEn(d, isEn)}</bdi>
           </div>
         ))}
       </div>
@@ -865,7 +1236,7 @@ function FpCycleDetailBody({ cycle, onSelectRecordId }) {
       <div className="space-y-2 pt-1">
         <div className="flex items-center justify-between gap-2">
           <div className="font-bold text-[#202124] dark:text-white">
-            أماكن ومراكز دراسة هذا التخصص:
+            {isEn ? "Study Locations & Providers:" : "أماكن ومراكز دراسة هذا التخصص:"}
           </div>
           <div className="inline-flex rounded-full bg-[#F1F3F4] dark:bg-[#303134] p-1">
             <button
@@ -877,7 +1248,7 @@ function FpCycleDetailBody({ cycle, onSelectRecordId }) {
                   : "text-[#5F6368] dark:text-[#9AA0A6]"
               }`}
             >
-              حكومي ({cycle.publicRegions.length})
+              {isEn ? `Public (${cycle.publicRegions.length})` : `حكومي (${cycle.publicRegions.length})`}
             </button>
             <button
               type="button"
@@ -888,7 +1259,7 @@ function FpCycleDetailBody({ cycle, onSelectRecordId }) {
                   : "text-[#5F6368] dark:text-[#9AA0A6]"
               }`}
             >
-              خاص معتمد ({providers.length})
+              {isEn ? `Accredited Private (${providers.length})` : `خاص معتمد (${providers.length})`}
             </button>
           </div>
         </div>
@@ -904,17 +1275,29 @@ function FpCycleDetailBody({ cycle, onSelectRecordId }) {
                   key={regId}
                   type="button"
                   onClick={() => onSelectRecordId?.(targetId)}
-                  className="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-right hover:bg-[#E1E8F5]/60 dark:hover:bg-[#303134] transition-colors cursor-pointer"
+                  className={`w-full px-3.5 py-2.5 flex items-center justify-between gap-2 ${
+                    isEn ? "text-left" : "text-right"
+                  } hover:bg-[#E1E8F5]/60 dark:hover:bg-[#303134] transition-colors cursor-pointer`}
                 >
                   <div className="min-w-0 flex-1">
                     <div className="text-xs font-semibold text-[#202124] dark:text-[#E8EAED] truncate">
-                      {portal ? portal.nameAr : `بوابة القبول الحكومية — ${cal?.regionAr || regId}`}
+                      {isEn
+                        ? portal
+                          ? portal.nameEs
+                          : `Public FP Admissions Portal — ${cal?.regionEs || regId}`
+                        : portal
+                        ? portal.nameAr
+                        : `بوابة القبول الحكومية — ${cal?.regionAr || regId}`}
                     </div>
                     <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate">
-                      {portal?.cities || cal?.regionEs}
+                      {trEn(portal?.cities || cal?.regionEs, isEn)}
                     </div>
                   </div>
-                  <ChevronLeft className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                  {isEn ? (
+                    <ChevronRight className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                  ) : (
+                    <ChevronLeft className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                  )}
                 </button>
               );
             })
@@ -924,17 +1307,23 @@ function FpCycleDetailBody({ cycle, onSelectRecordId }) {
                 key={p.id}
                 type="button"
                 onClick={() => onSelectRecordId?.(`fp_priv_${p.id}`)}
-                className="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-right hover:bg-[#E1E8F5]/60 dark:hover:bg-[#303134] transition-colors cursor-pointer"
+                className={`w-full px-3.5 py-2.5 flex items-center justify-between gap-2 ${
+                  isEn ? "text-left" : "text-right"
+                } hover:bg-[#E1E8F5]/60 dark:hover:bg-[#303134] transition-colors cursor-pointer`}
               >
                 <div className="min-w-0 flex-1">
                   <div className="text-xs font-semibold text-[#202124] dark:text-[#E8EAED] truncate">
-                    {p.nameAr}
+                    {isEn ? p.nameEs || p.nameAr : p.nameAr}
                   </div>
                   <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate">
-                    <bdi dir="ltr">{p.modality}</bdi> · {p.cities}
+                    <bdi dir="ltr">{p.modality}</bdi> · {trEn(p.cities, isEn)}
                   </div>
                 </div>
-                <ChevronLeft className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                {isEn ? (
+                  <ChevronRight className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                ) : (
+                  <ChevronLeft className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                )}
               </button>
             ))
           )}
@@ -944,75 +1333,219 @@ function FpCycleDetailBody({ cycle, onSelectRecordId }) {
   );
 }
 
-function FpPortalDetailBody({ portal, calendar }) {
+function FpPortalDetailBody({ portal, calendar, isEn }) {
   return (
     <div className="space-y-3">
       <div className="p-3.5 rounded-xl bg-[#E8F0FE] dark:bg-[#004A77]/30 space-y-1">
-        <div className="font-bold">بوابة قبول إقليمية للمعاهد الحكومية</div>
-        <p>المدن الرئيسية: {portal.cities}</p>
+        <div className="font-bold">
+          {isEn ? "Regional Public FP Admissions Portal" : "بوابة قبول إقليمية للمعاهد الحكومية"}
+        </div>
         <p>
-          <strong>نظام القبول:</strong> {portal.admissionModel}
+          <strong>{isEn ? "Main Cities:" : "المدن الرئيسية:"}</strong> {trEn(portal.cities, isEn)}
         </p>
         <p>
-          <strong>اللغة:</strong> {portal.languageReq}
+          <strong>{isEn ? "Admission System:" : "نظام القبول:"}</strong>{" "}
+          <bdi dir="auto">{trEn(portal.admissionModel, isEn)}</bdi>
         </p>
         <p>
-          <strong>الرسوم:</strong> {portal.tuition}
+          <strong>{isEn ? "Language:" : "اللغة:"}</strong>{" "}
+          <bdi dir="auto">{trEn(portal.languageReq, isEn)}</bdi>
+        </p>
+        <p>
+          <strong>{isEn ? "Tuition:" : "الرسوم:"}</strong>{" "}
+          <bdi dir="auto">{trEn(portal.tuition, isEn)}</bdi>
         </p>
       </div>
-      {calendar && <CalendarDetailBody kind="fp" calendar={calendar} />}
+      {calendar && <CalendarDetailBody kind="fp" calendar={calendar} isEn={isEn} />}
     </div>
   );
 }
 
-function FpPrivateDetailBody({ provider }) {
+function FpPrivateDetailBody({ provider, campuses = [], onSelectRecordId, isEn, lang }) {
+  const providerCampuses = campuses.length > 0 ? campuses : FP_CAMPUS_REGISTRY.filter((c) => c.providerId === provider.id);
   return (
     <div className="space-y-3">
       <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-1.5">
-        <div className="font-bold">حالة الاعتماد والإقامة (RD 1155/2024)</div>
-        <p>{provider.officialStatus}</p>
-        <p className="text-[#B06000] dark:text-[#FDD663] font-medium">{provider.visaCompatible}</p>
+        <div className="font-bold">
+          {isEn
+            ? "Network Brand vs Official RCD Campus Distinction (RD 1155/2024)"
+            : "تمييز الشبكة التعليمية عن الفروع الرسمية (RD 1155/2024)"}
+        </div>
         <p>
-          <strong>النمط:</strong> <bdi dir="ltr">{provider.modality}</bdi>
+          <bdi dir="auto">{trEn(provider.officialStatus, isEn)}</bdi>
+        </p>
+        <p className="text-[#B06000] dark:text-[#FDD663] font-medium">
+          <bdi dir="auto">{trEn(provider.visaCompatible, isEn)}</bdi>
         </p>
         <p>
-          <strong>القبول:</strong> {provider.admissionCycle}
+          <strong>{isEn ? "Modality:" : "النمط:"}</strong> <bdi dir="ltr">{provider.modality}</bdi>
         </p>
         <p>
-          <strong>اللغة:</strong> {provider.languageReq}
+          <strong>{isEn ? "Admission:" : "القبول:"}</strong>{" "}
+          <bdi dir="auto">{trEn(provider.admissionCycle, isEn)}</bdi>
         </p>
         <p>
-          <strong>الرسوم الاسترشادية:</strong> {provider.tuitionRange}
+          <strong>{isEn ? "Language:" : "اللغة:"}</strong>{" "}
+          <bdi dir="auto">{trEn(provider.languageReq, isEn)}</bdi>
+        </p>
+        <p>
+          <strong>{isEn ? "Indicative Tuition (Estimate):" : "الرسوم الاسترشادية (تقديرية):"}</strong>{" "}
+          <bdi dir="auto">{trEn(provider.tuitionRange, isEn)}</bdi>
+        </p>
+      </div>
+
+      {providerCampuses.length > 0 && (
+        <div className="space-y-1.5">
+          <div className="font-bold text-[#202124] dark:text-white">
+            {isEn
+              ? `Campus & RCD Verification Status (${providerCampuses.length})`
+              : `حالة الفروع ومقار الدراسة التابعة (${providerCampuses.length})`}
+          </div>
+          <div className="rounded-xl bg-[#F8F9FA] dark:bg-[#202124] divide-y divide-[#E8EAED] dark:divide-[#3C4043] overflow-hidden">
+            {providerCampuses.map((camp) => (
+              <button
+                key={camp.id}
+                type="button"
+                onClick={() => onSelectRecordId?.(`fp_camp_${camp.id}`)}
+                className={`w-full px-3.5 py-2.5 flex items-center justify-between gap-2 ${
+                  isEn ? "text-left" : "text-right"
+                } hover:bg-[#E1E8F5]/60 dark:hover:bg-[#303134] transition-colors cursor-pointer`}
+              >
+                <div className="min-w-0 flex-1 space-y-0.5">
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <span className="text-xs font-semibold text-[#202124] dark:text-[#E8EAED]">
+                      {isEn ? camp.officialCentreName || camp.campusNameAr : camp.campusNameAr}
+                    </span>
+                    <VerificationBadge status={camp.verificationStatus} lang={lang} />
+                  </div>
+                  <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate">
+                    <bdi dir="ltr">{camp.modality}</bdi> ·{" "}
+                    {camp.rcdCode
+                      ? `RCD ${camp.rcdCode}`
+                      : isEn
+                      ? "Pending RCD check"
+                      : "بانتظار فحص RCD"}
+                  </div>
+                </div>
+                {isEn ? (
+                  <ChevronRight className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                ) : (
+                  <ChevronLeft className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                )}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function FpCampusDetailBody({ campus, onSelectRecordId, isEn }) {
+  return (
+    <div className="space-y-3">
+      <div
+        className={`p-3.5 rounded-xl space-y-1.5 ${
+          campus.visaEligibility === "ineligible"
+            ? "bg-[#FCE8E6] dark:bg-[#3C1E1E] text-[#C5221F] dark:text-[#F28B82]"
+            : "bg-[#FEF7E0] dark:bg-[#3F2E12] text-[#B06000] dark:text-[#FDD663]"
+        }`}
+      >
+        <div className="font-bold">
+          {isEn
+            ? "Campus Student Visa Eligibility Assessment (RD 1155/2024)"
+            : "تقييم أهلية الفرع لإقامة الدراسة (RD 1155/2024)"}
+        </div>
+        <p>
+          <bdi dir="auto">{trEn(campus.visaNote, isEn)}</bdi>
+        </p>
+      </div>
+
+      <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-1.5">
+        <div className="font-bold">
+          {isEn ? "Centre & National RCD Registry Details" : "تفاصيل المركز والسجل الوطني RCD"}
+        </div>
+        <p>
+          <strong>{isEn ? "Network Provider:" : "المزود (الشبكة):"}</strong>{" "}
+          <button
+            type="button"
+            onClick={() => onSelectRecordId?.(`fp_priv_${campus.providerId}`)}
+            className="text-[#1A73E8] dark:text-[#8AB4F8] hover:underline cursor-pointer"
+          >
+            {campus.providerNameEs}
+          </button>
+        </p>
+        <p>
+          <strong>{isEn ? "Official Centre:" : "المركز التعليمي:"}</strong>{" "}
+          <bdi dir="ltr">{campus.officialCentreName}</bdi>
+        </p>
+        <p>
+          <strong>{isEn ? "RCD Registry Code:" : "الرمز في RCD:"}</strong>{" "}
+          {campus.rcdCode ? (
+            <bdi dir="ltr">{campus.rcdCode}</bdi>
+          ) : (
+            <span className="text-[#B06000] dark:text-[#FDD663] font-semibold">
+              {isEn
+                ? "Not yet confirmed — manual verification in official RCD required before enrolment"
+                : "غير مثبت بعد — يلزم التحقق اليدوي من سجل RCD قبل التعاقد"}
+            </span>
+          )}
+        </p>
+        <p>
+          <strong>{isEn ? "City & Region:" : "المدينة والإقليم:"}</strong> {campus.city} —{" "}
+          {campus.regionEs}
+        </p>
+        <p>
+          <strong>{isEn ? "Modality & Attendance:" : "النمط ونسبة الحضور:"}</strong>{" "}
+          <bdi dir="ltr">{campus.modality}</bdi> ({trEn(campus.attendanceRatio, isEn)})
+        </p>
+        <p>
+          <strong>{isEn ? "Sample Programmes:" : "أبرز البرامج المتداولة:"}</strong>{" "}
+          {(campus.programmesSample || []).join(" · ")}
         </p>
       </div>
     </div>
   );
 }
 
-function CalendarDetailBody({ kind, calendar }) {
+function CalendarDetailBody({ kind, calendar, isEn }) {
+  const statusLabels = isEn ? ADMISSION_STATUS_LABELS_EN : ADMISSION_STATUS_LABELS_AR;
   return (
     <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-2">
       <div className="flex items-center justify-between gap-2">
-        <span className="font-bold">حالة الدورة الحالية (2027–2028)</span>
+        <span className="font-bold">
+          {isEn ? "Current Cycle Status (2027–2028)" : "حالة الدورة الحالية (2027–2028)"}
+        </span>
         <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#D3E3FD] dark:bg-[#004A77] text-[#202124] dark:text-[#C2E7FF]">
-          {ADMISSION_STATUS_LABELS_AR[calendar.nextCycle2027Status] || "بانتظار النشر"}
+          {statusLabels[calendar.nextCycle2027Status] ||
+            (isEn ? "Awaiting Publication" : "بانتظار النشر")}
         </span>
       </div>
-      <p className="font-medium text-[#B06000] dark:text-[#FDD663]">{calendar.nextCycleNote}</p>
+      <p className="font-medium text-[#B06000] dark:text-[#FDD663]">
+        <bdi dir="auto">{trEn(calendar.nextCycleNote, isEn)}</bdi>
+      </p>
       <div className="p-2.5 rounded-lg bg-white dark:bg-[#282A2C] space-y-1 text-[11px]">
-        <div className="font-bold text-[#5F6368] dark:text-[#9AA0A6]">مرجع الدورة السابقة (2026-2027 — مغلقة):</div>
+        <div className="font-bold text-[#5F6368] dark:text-[#9AA0A6]">
+          {isEn ? "Past Cycle Reference (2026-2027 — Closed):" : "مرجع الدورة السابقة (2026-2027 — مغلقة):"}
+        </div>
         {kind === "university" ? (
           <>
-            <div>العادية: {calendar.ordinaria}</div>
-            <div>الاستثنائية: {calendar.extraordinaria}</div>
-            <div>الرسوم: {calendar.gradoTuitionNote}</div>
+            <div>
+              {isEn ? "Ordinaria:" : "العادية:"} <bdi dir="auto">{trEn(calendar.ordinaria, isEn)}</bdi>
+            </div>
+            <div>
+              {isEn ? "Extraordinaria:" : "الاستثنائية:"} <bdi dir="auto">{trEn(calendar.extraordinaria, isEn)}</bdi>
+            </div>
+            <div>
+              {isEn ? "Tuition:" : "الرسوم:"} <bdi dir="auto">{trEn(calendar.gradoTuitionNote, isEn)}</bdi>
+            </div>
           </>
         ) : (
           <>
-            <div>Básico: {calendar.basico}</div>
-            <div>Medio: {calendar.medio}</div>
-            <div>Superior: {calendar.superior}</div>
-            <div>A Distancia: {calendar.distancia}</div>
+            <div>Básico: {trEn(calendar.basico, isEn)}</div>
+            <div>Medio: {trEn(calendar.medio, isEn)}</div>
+            <div>Superior: {trEn(calendar.superior, isEn)}</div>
+            <div>A Distancia: {trEn(calendar.distancia, isEn)}</div>
           </>
         )}
       </div>
@@ -1020,22 +1553,29 @@ function CalendarDetailBody({ kind, calendar }) {
   );
 }
 
-function ProcedureDetailBody({ meta }) {
+function ProcedureDetailBody({ meta, isEn }) {
   if (meta.kind === "rd1074") {
     const d = meta.data;
     return (
       <div className="space-y-3">
         <div className="p-3.5 rounded-xl bg-[#FEF7E0] dark:bg-[#3F2E12] text-[#B06000] dark:text-[#FDD663] space-y-1">
           <div className="font-bold">
-            تشريع منشور — يدخل حيز التنفيذ يوم <bdi dir="ltr">{d.inForceFrom}</bdi>
+            {isEn ? "Published Legislation — Effective on" : "تشريع منشور — يدخل حيز التنفيذ يوم"}{" "}
+            <bdi dir="ltr">{d.inForceFrom}</bdi>
           </div>
-          <p>{d.transitionalNote}</p>
+          <p>
+            <bdi dir="auto">{d.transitionalNote}</bdi>
+          </p>
         </div>
         <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-1">
-          <div className="font-bold">الجهة المركزية وأبرز التعديلات ({d.boeId})</div>
+          <div className="font-bold">
+            {isEn ? `Central Authority & Key Changes (${d.boeId})` : `الجهة المركزية وأبرز التعديلات (${d.boeId})`}
+          </div>
           <p className="font-medium">{d.onrNaric}</p>
           {d.keyChanges.map((item) => (
-            <div key={item}>• {item}</div>
+            <div key={item}>
+              • <bdi dir="auto">{item}</bdi>
+            </div>
           ))}
         </div>
       </div>
@@ -1046,8 +1586,14 @@ function ProcedureDetailBody({ meta }) {
     return (
       <div className="space-y-3">
         <div className="p-3.5 rounded-xl bg-[#E6F4EA] dark:bg-[#1E8E3E]/20 text-[#137333] dark:text-[#81C995]">
-          <div className="font-bold">الإطار الساري حالياً حتى 16 يناير 2027</div>
-          <p className="mt-1">{d.note}</p>
+          <div className="font-bold">
+            {isEn
+              ? "Active Legal Framework (Until 16 January 2027)"
+              : "الإطار الساري حالياً حتى 16 يناير 2027"}
+          </div>
+          <p className="mt-1">
+            <bdi dir="auto">{d.note}</bdi>
+          </p>
         </div>
         {d.procedures.map((p) => (
           <div
@@ -1055,8 +1601,12 @@ function ProcedureDetailBody({ meta }) {
             className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-1"
           >
             <div className="font-bold text-[#1A73E8] dark:text-[#8AB4F8]">{p.type}</div>
-            <div>{p.when}</div>
-            <div className="text-[#5F6368] dark:text-[#9AA0A6]">{p.result}</div>
+            <div>
+              <bdi dir="auto">{p.when}</bdi>
+            </div>
+            <div className="text-[#5F6368] dark:text-[#9AA0A6]">
+              <bdi dir="auto">{p.result}</bdi>
+            </div>
           </div>
         ))}
       </div>
@@ -1067,23 +1617,31 @@ function ProcedureDetailBody({ meta }) {
     return (
       <div className="space-y-3">
         <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-2">
-          <div className="font-bold">هيكل الدرجات A–E ({f.lawRef})</div>
+          <div className="font-bold">
+            {isEn ? `Grades Structure A–E (${f.lawRef})` : `هيكل الدرجات A–E (${f.lawRef})`}
+          </div>
           {f.grades.map((g) => (
             <div
               key={g.grade}
               className="p-2.5 rounded-lg bg-white dark:bg-[#282A2C]"
             >
               <div className="font-bold">
-                {g.grade}: {g.titleAr} (<bdi dir="ltr">{g.titleEs}</bdi>)
+                {g.grade}: {isEn ? g.titleEs : g.titleAr} (<bdi dir="ltr">{g.titleEs}</bdi>)
               </div>
-              <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">{g.scaleNote}</div>
+              <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
+                <bdi dir="auto">{g.scaleNote}</bdi>
+              </div>
             </div>
           ))}
         </div>
         <div className="p-3.5 rounded-xl bg-[#FEF7E0] dark:bg-[#3F2E12] text-[#B06000] dark:text-[#FDD663] space-y-1">
-          <div className="font-bold">{f.immigrationNoteRD1155_2024.title}</div>
+          <div className="font-bold">
+            <bdi dir="auto">{f.immigrationNoteRD1155_2024.title}</bdi>
+          </div>
           {f.immigrationNoteRD1155_2024.rules.map((r) => (
-            <div key={r}>• {r}</div>
+            <div key={r}>
+              • <bdi dir="auto">{r}</bdi>
+            </div>
           ))}
         </div>
       </div>
@@ -1092,17 +1650,22 @@ function ProcedureDetailBody({ meta }) {
   return (
     <div className="space-y-3">
       <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-1.5">
-        <div className="font-bold">التمييز حسب نوع الوثيقة</div>
+        <div className="font-bold">
+          {isEn ? "Distinction by Document Type" : "التمييز حسب نوع الوثيقة"}
+        </div>
         {GENERAL_EQUIVALENCY_RULES.legalizationDocumentTypes.map((dt) => (
           <div key={dt.docType}>
-            <strong>{dt.docType}:</strong> {dt.rule}
+            <strong><bdi dir="auto">{trEn(dt.docType, isEn)}</bdi>:</strong>{" "}
+            <bdi dir="auto">{trEn(dt.rule, isEn)}</bdi>
           </div>
         ))}
       </div>
       <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-1">
-        <div className="font-bold">الترجمة المعتمدة</div>
+        <div className="font-bold">{isEn ? "Accepted Sworn Translations" : "الترجمة المعتمدة"}</div>
         {GENERAL_EQUIVALENCY_RULES.acceptedTranslations.map((t) => (
-          <div key={t}>• {t}</div>
+          <div key={t}>
+            • <bdi dir="auto">{trEn(t, isEn)}</bdi>
+          </div>
         ))}
       </div>
     </div>

@@ -23,6 +23,7 @@ import rssRoutes from './routes/rss.js';
 import testUploadRoutes from './routes/test-upload.js';
 import invoiceRoutes from './routes/invoices.js';
 import teamRoutes from './routes/team.js';
+import datacenterRoutes from './routes/datacenter.js';
 import { startReminderScheduler } from './services/reminderScheduler.js';
 
 dotenv.config();
@@ -265,6 +266,7 @@ app.use('/api/v1/rss', rssRoutes);
 app.use('/api/v1/test', testUploadRoutes);
 app.use('/api/v1/invoices', invoiceRoutes);
 app.use('/api/v1/team', teamRoutes);
+app.use('/api/v1/datacenter', datacenterRoutes);
 
 // Health check (v1)
 app.get('/api/v1/health', async (req, res) => {

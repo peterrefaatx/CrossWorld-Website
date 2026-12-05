@@ -177,6 +177,8 @@ export const AuthProvider = ({ children }) => {
     setUser(null);
     setIsAuthenticated(false);
     localStorage.removeItem(STORAGE_USER_KEY);
+    localStorage.removeItem("cw_team_auth_session_v6");
+    localStorage.removeItem("cw_team_jwt");
     api.auth.logout();
   };
 

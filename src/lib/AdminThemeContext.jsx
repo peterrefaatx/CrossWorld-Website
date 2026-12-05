@@ -44,7 +44,7 @@ export function AdminThemeProvider({ children }) {
 
     const isTeam = window.location.pathname.startsWith('/team') || window.location.pathname.startsWith('/datacenter');
     const darkBg = isTeam ? '#202124' : '#151518';
-    const lightBg = isTeam ? '#F5F6F8' : '#F4F4F5';
+    const lightBg = isTeam ? '#F0F4F9' : '#F4F4F5';
 
     if (isDark) {
       if (!root.classList.contains("dark")) root.classList.add("dark");

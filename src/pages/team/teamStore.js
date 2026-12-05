@@ -20,6 +20,23 @@ export const getApiUrl = () => {
   return (import.meta.env.VITE_API_URL || "http://localhost:5000/api").replace(/\/$/, "");
 };
 
+const getSsoToken = () => {
+  try {
+    return localStorage.getItem("auth_token") || localStorage.getItem("cw_team_jwt") || null;
+  } catch {
+    return null;
+  }
+};
+
+const teamFetch = (url, options = {}) => {
+  const token = getSsoToken();
+  const headers = {
+    ...(options.headers || {}),
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+  };
+  return window.fetch(url, { ...options, headers });
+};
+
 // Cross-tab real-time event broadcaster (0ms synchronization between open tabs)
 const syncChannel =
   typeof window !== "undefined" && typeof BroadcastChannel !== "undefined"
@@ -309,7 +326,7 @@ function scheduleTaskBackendSave(taskId, taskPayload) {
     const apiUrl = getApiUrl();
     if (!apiUrl) return;
     try {
-      await fetch(`${apiUrl}/v1/team/tasks/${taskId}`, {
+      await teamFetch(`${apiUrl}/v1/team/tasks/${taskId}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(taskPayload),
@@ -337,7 +354,7 @@ export const teamStore = {
     if (!apiUrl) return;
     isSyncing = true;
     try {
-      const res = await fetch(`${apiUrl}/v1/team/sync`, {
+      const res = await teamFetch(`${apiUrl}/v1/team/sync`, {
         headers: { "Content-Type": "application/json" },
       });
       if (res.ok) {
@@ -386,21 +403,21 @@ export const teamStore = {
         if (Array.isArray(data.clients)) {
           data.clients.forEach((c) => {
             if (deleted.has(String(c.id))) {
-              fetch(`${apiUrl}/v1/team/clients/${c.id}`, { method: "DELETE" }).catch(() => {});
+              teamFetch(`${apiUrl}/v1/team/clients/${c.id}`, { method: "DELETE" }).catch(() => {});
             }
           });
         }
         if (Array.isArray(data.tasks)) {
           data.tasks.forEach((t) => {
             if (deleted.has(String(t.id))) {
-              fetch(`${apiUrl}/v1/team/tasks/${t.id}`, { method: "DELETE" }).catch(() => {});
+              teamFetch(`${apiUrl}/v1/team/tasks/${t.id}`, { method: "DELETE" }).catch(() => {});
             }
           });
         }
         if (Array.isArray(data.users)) {
           data.users.forEach((u) => {
             if (deleted.has(String(u.id)) || (u.email && deleted.has(u.email.toLowerCase().trim()))) {
-              fetch(`${apiUrl}/v1/team/users/${u.id}`, { method: "DELETE" }).catch(() => {});
+              teamFetch(`${apiUrl}/v1/team/users/${u.id}`, { method: "DELETE" }).catch(() => {});
             }
           });
         }
@@ -523,7 +540,7 @@ export const teamStore = {
 
     const apiUrl = getApiUrl();
     if (apiUrl) {
-      fetch(`${apiUrl}/v1/team/users`, {
+      teamFetch(`${apiUrl}/v1/team/users`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(newUser),
@@ -568,7 +585,7 @@ export const teamStore = {
 
     const apiUrl = getApiUrl();
     if (apiUrl) {
-      fetch(`${apiUrl}/v1/team/users/${id}`, {
+      teamFetch(`${apiUrl}/v1/team/users/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(updatedUser),
@@ -614,7 +631,7 @@ export const teamStore = {
 
     const apiUrl = getApiUrl();
     if (apiUrl) {
-      fetch(`${apiUrl}/v1/team/users/${id}`, {
+      teamFetch(`${apiUrl}/v1/team/users/${id}`, {
         method: "DELETE",
       }).catch(() => {});
     }
@@ -637,7 +654,7 @@ export const teamStore = {
     const apiUrl = getApiUrl();
     if (apiUrl) {
       try {
-        const resp = await fetch(`${apiUrl}/v1/team/login`, {
+        const resp = await teamFetch(`${apiUrl}/v1/team/login`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ email: cleanEmail, password: cleanPassword }),
@@ -646,6 +663,9 @@ export const teamStore = {
         if (resp.ok && data.success && data.user) {
           cachedCurrentUser = data.user;
           localStorage.setItem(STORAGE_AUTH_SESSION, JSON.stringify(data.user));
+          if (data.token) {
+            localStorage.setItem("cw_team_jwt", data.token);
+          }
           teamStore.syncWithBackend();
           notifyListeners();
           broadcastChange();
@@ -687,12 +707,35 @@ export const teamStore = {
   logout: () => {
     cachedCurrentUser = null;
     localStorage.removeItem(STORAGE_AUTH_SESSION);
+    localStorage.removeItem("auth_token");
+    localStorage.removeItem("token_expiry");
+    localStorage.removeItem("cw_admin_user_session");
+    localStorage.removeItem("cw_team_jwt");
     notifyListeners();
   },
 
   getCurrentUser: () => {
-    if (cachedCurrentUser) return cachedCurrentUser;
     try {
+      const token = localStorage.getItem("auth_token");
+      const ssoRaw = localStorage.getItem("cw_admin_user_session");
+      if (token && ssoRaw) {
+        const u = JSON.parse(ssoRaw);
+        if (u && u.id) {
+          const display = u.full_name || u.name || u.email || "Member";
+          return {
+            id: String(u.id),
+            email: u.email,
+            name: display,
+            fullName: display,
+            role: u.role === "admin" ? "Administrator" : u.role === "editor" ? "Editor" : "Staff Member",
+            accessRole: u.role || "staff",
+            isAdmin: u.role === "admin",
+            avatar: getInitials(display),
+            color: u.role === "admin" ? "bg-blue-600" : "bg-emerald-600",
+          };
+        }
+      }
+      if (!token) return null;
       const data = localStorage.getItem(STORAGE_AUTH_SESSION);
       if (data) {
         const parsed = JSON.parse(data);
@@ -702,6 +745,7 @@ export const teamStore = {
           cachedCurrentUser = active;
           return active;
         }
+        return parsed;
       }
       return null;
     } catch {
@@ -776,7 +820,7 @@ export const teamStore = {
 
     const apiUrl = getApiUrl();
     if (apiUrl) {
-      fetch(`${apiUrl}/v1/team/clients`, {
+      teamFetch(`${apiUrl}/v1/team/clients`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(newClient),
@@ -811,7 +855,7 @@ export const teamStore = {
 
     const apiUrl = getApiUrl();
     if (apiUrl && updatedClient) {
-      fetch(`${apiUrl}/v1/team/clients/${id}`, {
+      teamFetch(`${apiUrl}/v1/team/clients/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(updatedClient),
@@ -834,7 +878,7 @@ export const teamStore = {
 
     const apiUrl = getApiUrl();
     if (apiUrl) {
-      fetch(`${apiUrl}/v1/team/clients/${id}`, {
+      teamFetch(`${apiUrl}/v1/team/clients/${id}`, {
         method: "DELETE",
       }).catch(() => {});
     }
@@ -912,7 +956,7 @@ export const teamStore = {
 
     const apiUrl = getApiUrl();
     if (apiUrl) {
-      fetch(`${apiUrl}/v1/team/tasks`, {
+      teamFetch(`${apiUrl}/v1/team/tasks`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(newTask),
@@ -1097,7 +1141,7 @@ export const teamStore = {
 
     const apiUrl = getApiUrl();
     if (apiUrl) {
-      fetch(`${apiUrl}/v1/team/tasks/${taskId}`, {
+      teamFetch(`${apiUrl}/v1/team/tasks/${taskId}`, {
         method: "DELETE",
       }).catch(() => {});
     }
@@ -1137,7 +1181,7 @@ export const teamStore = {
 
       const apiUrl = getApiUrl();
       if (apiUrl) {
-        fetch(`${apiUrl}/v1/team/programs`, {
+        teamFetch(`${apiUrl}/v1/team/programs`, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ programs }),
@@ -1166,7 +1210,7 @@ export const teamStore = {
 
     const apiUrl = getApiUrl();
     if (apiUrl) {
-      fetch(`${apiUrl}/v1/team/programs`, {
+      teamFetch(`${apiUrl}/v1/team/programs`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name: trimmed }),
@@ -1217,7 +1261,7 @@ export const teamStore = {
 
     const apiUrl = getApiUrl();
     if (apiUrl) {
-      fetch(`${apiUrl}/v1/team/programs`, {
+      teamFetch(`${apiUrl}/v1/team/programs`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ oldName: trimmedOld, newName: trimmedNew }),
@@ -1235,7 +1279,7 @@ export const teamStore = {
 
     const apiUrl = getApiUrl();
     if (apiUrl) {
-      fetch(`${apiUrl}/v1/team/programs/${encodeURIComponent(name)}`, {
+      teamFetch(`${apiUrl}/v1/team/programs/${encodeURIComponent(name)}`, {
         method: "DELETE",
       }).catch(() => {});
     }
@@ -1305,7 +1349,7 @@ if (typeof window !== "undefined") {
       if (current) {
         const apiUrl = getApiUrl();
         if (apiUrl) {
-          fetch(`${apiUrl}/v1/team/tasks/${taskId}`, {
+          teamFetch(`${apiUrl}/v1/team/tasks/${taskId}`, {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(current),

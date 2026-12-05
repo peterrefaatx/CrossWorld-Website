@@ -30,8 +30,10 @@ import {
 } from "@/data/datacenter/equivalencyCountries";
 import { normalizeText, findRecordById } from "./searchIndex";
 import { exportConsultationPdf } from "./exportConsultationPdf";
-import { useDataCenterStore, formatRtlClipboardMessage } from "./useDataCenterStore";
+import { useDataCenterStore, formatClipboardMessage } from "./useDataCenterStore";
 import { RecordDetailPanel } from "./RecordDetailPanel";
+import { REGION_GROUP_EN_MAP, getCountryNameEn } from "./dcI18n";
+import { trEn } from "./dcDataTranslations";
 
 const QUICK_COUNTRIES = [
   "egipto",
@@ -46,7 +48,7 @@ const QUICK_COUNTRIES = [
 
 export default function EquivalencyCenter() {
   const [searchParams] = useSearchParams();
-  const { addToConsultation, isInConsultation } = useDataCenterStore();
+  const { lang, isEn, addToConsultation, isInConsultation } = useDataCenterStore();
   const [mode, setMode] = useState("secondary");
   const [countryQuery, setCountryQuery] = useState("");
   const [selectedCountryId, setSelectedCountryId] = useState(
@@ -90,49 +92,82 @@ export default function EquivalencyCenter() {
 
   const copyCountryChecklist = () => {
     const c = selectedCountry;
-    const text = formatRtlClipboardMessage({
-      title: `متطلبات المعادلة والتصديق — ${c.nameAr} (${c.nameEs})`,
-      subtitle: `الإقليم: ${c.regionGroup}`,
+    const countryName = isEn ? getCountryNameEn(c) : c.nameAr;
+    const regName = isEn ? REGION_GROUP_EN_MAP[c.regionGroup] || c.regionGroup : c.regionGroup;
+    const text = formatClipboardMessage({
+      lang,
+      title: isEn
+        ? `Equivalency & Legalization Requirements — ${countryName} (${c.nameEs})`
+        : `متطلبات المعادلة والتصديق — ${c.nameAr} (${c.nameEs})`,
+      subtitle: isEn ? `Region: ${regName}` : `الإقليم: ${c.regionGroup}`,
       sections: [
         {
-          heading: "مسار التصديق المطلوب",
+          heading: isEn ? "Required Legalization Track" : "مسار التصديق المطلوب",
           lines: [
-            c.legalizationLabel,
-            ...c.legalizationSteps,
-            "التصديق دائماً في بلد الإصدار وعلى الوثيقة الأصلية.",
+            isEn ? trEn(c.legalizationLabel, true) : c.legalizationLabel,
+            ...c.legalizationSteps.map((s) => trEn(s, isEn)),
+            isEn
+              ? "Legalization is always completed in the issuing country on the original document."
+              : "التصديق دائماً في بلد الإصدار وعلى الوثيقة الأصلية.",
           ],
         },
         {
-          heading: "الترجمة الرسمية",
+          heading: isEn ? "Official Translation" : "الترجمة الرسمية",
           lines: [
             c.translationRequired
-              ? c.translationNote
+              ? trEn(c.translationNote, isEn)
+              : isEn
+              ? "Not required (Document issued in Spanish or accepted language)."
               : "غير مطلوبة (الشهادة بالإسبانية أو لغة مقبولة).",
           ],
         },
         {
-          heading: "الأوراق الأساسية للمعادلة",
-          lines: [
-            "جواز السفر أو بطاقة الهوية سارية المفعول",
-            "الشهادة الأصلية مصدقة حسب مسار الدولة",
-            "كشوف الدرجات الأصلية لآخر 3 سنوات مصدقة بنفس المسار",
-            c.translationRequired ? "ترجمة رسمية محلفة إلى اللغة الإسبانية" : "لا تلزم ترجمة إضافية للشهادة",
-          ],
+          heading: isEn ? "Core Documents for Equivalency" : "الأوراق الأساسية للمعادلة",
+          lines: isEn
+            ? [
+                "Valid Passport or National ID",
+                "Original diploma legalized according to the country route",
+                "Original academic transcripts for the last 3 years legalized via the same route",
+                c.translationRequired
+                  ? "Sworn translation into Spanish (Traductor Jurado)"
+                  : "No additional translation needed for the diploma",
+              ]
+            : [
+                "جواز السفر أو بطاقة الهوية سارية المفعول",
+                "الشهادة الأصلية مصدقة حسب مسار الدولة",
+                "كشوف الدرجات الأصلية لآخر 3 سنوات مصدقة بنفس المسار",
+                c.translationRequired ? "ترجمة رسمية محلفة إلى اللغة الإسبانية" : "لا تلزم ترجمة إضافية للشهادة",
+              ],
         },
         ...(c.secondaryTable?.length
           ? [
               {
-                heading: "المكافئ بالنظام الإسباني (LOE)",
-                lines: c.secondaryTable.map((row) => `${row.foreign} — يعادل: ${row.spanish}`),
+                heading: isEn ? "Spanish System Equivalents (LOE)" : "المكافئ بالنظام الإسباني (LOE)",
+                lines: c.secondaryTable.map((row) =>
+                  isEn
+                    ? `${trEn(row.foreign, true)} — Equivalent: ${row.spanish}`
+                    : `${row.foreign} — يعادل: ${row.spanish}`
+                ),
               },
             ]
           : []),
-        ...(c.specialNotes?.length ? [{ heading: "ملاحظات خاصة بالدولة", lines: c.specialNotes }] : []),
+        ...(c.specialNotes?.length
+          ? [
+              {
+                heading: isEn ? "Country-Specific Notes" : "ملاحظات خاصة بالدولة",
+                lines: c.specialNotes.map((n) => trEn(n, isEn)),
+              },
+            ]
+          : []),
       ],
     });
 
     navigator.clipboard?.writeText(text);
-    toast.success(`تم نسخ متطلبات ${c.nameAr} جاهزة للعميل`);
+    toast.success(
+      isEn
+        ? `${countryName} requirements copied for client`
+        : `تم نسخ متطلبات ${c.nameAr} جاهزة للعميل`
+    );
   };
 
   return (
@@ -145,15 +180,15 @@ export default function EquivalencyCenter() {
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="text-base font-bold text-[#202124] dark:text-[#E8EAED]">
-                مركز معادلة الشهادات والتصديقات لجميع الدول
+                {isEn
+                  ? "Global Degree Equivalency & Legalization Center"
+                  : "مركز معادلة الشهادات والتصديقات لجميع الدول"}
               </h2>
               <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#E8F0FE] dark:bg-[#004A77] text-[#1967D2] dark:text-[#C2E7FF] tabular-nums">
-                <bdi dir="ltr">{EQUIVALENCY_COUNTRIES.length}</bdi> دولة (<bdi dir="ltr">{EQUIVALENCY_METADATA.lastVerifiedAt}</bdi>)
+                <bdi dir="ltr">{EQUIVALENCY_COUNTRIES.length}</bdi> {isEn ? "countries" : "دولة"} (
+                <bdi dir="ltr">{EQUIVALENCY_METADATA.lastVerifiedAt}</bdi>)
               </span>
             </div>
-            <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-0.5">
-              متطلبات الثانوي (LOE) + التصديق الدبلوماسي وأبوستيل لاهاي + الترجمة المحلفة + الجامعي (RD 889/2022 &amp; RD 1074/2026).
-            </p>
           </div>
         </div>
 
@@ -167,7 +202,7 @@ export default function EquivalencyCenter() {
                 : "text-[#5F6368] dark:text-[#9AA0A6]"
             }`}
           >
-            ثانوي وإعدادي (الدول)
+            {isEn ? "Secondary & Countries" : "ثانوي وإعدادي (الدول)"}
           </button>
           <button
             type="button"
@@ -178,7 +213,7 @@ export default function EquivalencyCenter() {
                 : "text-[#5F6368] dark:text-[#9AA0A6]"
             }`}
           >
-            الجامعي (RD 889 / 1074)
+            {isEn ? "University (RD 889 / 1074)" : "الجامعي (RD 889 / 1074)"}
           </button>
         </div>
       </AdminCard>
@@ -188,13 +223,21 @@ export default function EquivalencyCenter() {
           {/* Country Picker */}
           <AdminCard className="lg:col-span-4 p-4 space-y-3">
             <div className="relative">
-              <Search className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search
+                className={`w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] absolute ${
+                  isEn ? "left-3.5" : "right-3.5"
+                } top-1/2 -translate-y-1/2 pointer-events-none`}
+              />
               <input
                 type="text"
                 value={countryQuery}
                 onChange={(e) => setCountryQuery(e.target.value)}
-                placeholder="ابحث باسم الدولة بالعربي أو الإسباني..."
-                className="w-full h-10 pr-10 pl-3 rounded-full bg-[#E9EEF6] dark:bg-[#303134] text-xs text-[#202124] dark:text-[#E8EAED] placeholder:text-[#5F6368] dark:placeholder:text-[#9AA0A6] focus:outline-none focus:bg-white dark:focus:bg-[#202124] focus:ring-2 focus:ring-[#1A73E8]/30"
+                placeholder={
+                  isEn ? "Search country name in English, Spanish, or Arabic..." : "ابحث باسم الدولة بالعربي أو الإسباني..."
+                }
+                className={`w-full h-10 ${
+                  isEn ? "pl-10 pr-3" : "pr-10 pl-3"
+                } rounded-full bg-[#E9EEF6] dark:bg-[#303134] text-xs text-[#202124] dark:text-[#E8EAED] placeholder:text-[#5F6368] dark:placeholder:text-[#9AA0A6] focus:outline-none focus:bg-white dark:focus:bg-[#202124] focus:ring-2 focus:ring-[#1A73E8]/30`}
               />
             </div>
 
@@ -216,7 +259,7 @@ export default function EquivalencyCenter() {
                         : "bg-[#F1F3F4] dark:bg-[#303134] text-[#202124] dark:text-[#E8EAED]"
                     }`}
                   >
-                    {c.nameAr}
+                    {isEn ? getCountryNameEn(c) : c.nameAr}
                   </button>
                 );
               })}
@@ -233,14 +276,16 @@ export default function EquivalencyCenter() {
                       setSelectedCountryId(c.id);
                       if (window.innerWidth < 1024) setMobileCountryOpen(true);
                     }}
-                    className={`w-full flex items-center justify-between px-3.5 py-3 lg:py-2.5 text-right text-xs transition-colors cursor-pointer ${
+                    className={`w-full flex items-center justify-between px-3.5 py-3 lg:py-2.5 ${
+                      isEn ? "text-left" : "text-right"
+                    } text-xs transition-colors cursor-pointer ${
                       active
                         ? "bg-[#D3E3FD]/65 dark:bg-[#004A77]/70 font-semibold text-[#202124] dark:text-[#C2E7FF]"
                         : "hover:bg-[#E1E8F5]/50 dark:hover:bg-[#303134]"
                     }`}
                   >
                     <span className="truncate">
-                      {c.nameAr}{" "}
+                      {isEn ? getCountryNameEn(c) : c.nameAr}{" "}
                       <span className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
                         (<bdi dir="ltr">{c.nameEs}</bdi>)
                       </span>
@@ -255,9 +300,15 @@ export default function EquivalencyCenter() {
                       }`}
                     >
                       {c.legalizationType === "apostille"
-                        ? "أبوستيل"
+                        ? isEn
+                          ? "Apostille"
+                          : "أبوستيل"
                         : c.legalizationType === "diplomatic"
-                        ? "دبلوماسي"
+                        ? isEn
+                          ? "Diplomatic"
+                          : "دبلوماسي"
+                        : isEn
+                        ? "EU Exempt"
                         : "معفى EU"}
                     </span>
                   </button>
@@ -272,26 +323,29 @@ export default function EquivalencyCenter() {
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <h3 className="text-base sm:text-lg font-bold text-[#202124] dark:text-[#E8EAED]">
-                    {selectedCountry.nameAr} — <bdi dir="ltr">{selectedCountry.nameEs}</bdi>
+                    {isEn ? getCountryNameEn(selectedCountry) : selectedCountry.nameAr} —{" "}
+                    <bdi dir="ltr">{selectedCountry.nameEs}</bdi>
                   </h3>
                   {selectedCountry.inPdf ? (
                     <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-[#E6F4EA] dark:bg-[#1E8E3E]/20 text-[#137333] dark:text-[#81C995] font-semibold">
-                      مرسوم رسمي (ص <bdi dir="ltr">{selectedCountry.pdfPage}</bdi>)
+                      {isEn ? "Official Decree (p." : "مرسوم رسمي (ص"}{" "}
+                      <bdi dir="ltr">{selectedCountry.pdfPage}</bdi>)
                     </span>
                   ) : (
                     <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-[#F1F3F4] dark:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6]">
-                      خارج جدول PDF (معايير عامة 2026)
+                      {isEn ? "Outside Decree Annex (2026 General Rules)" : "خارج جدول PDF (معايير عامة 2026)"}
                     </span>
                   )}
                 </div>
                 <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-0.5">
-                  المرجع القانوني: <bdi dir="ltr">{selectedCountry.decreeRef}</bdi>
+                  {isEn ? "Legal Reference:" : "المرجع القانوني:"}{" "}
+                  <bdi dir="ltr">{selectedCountry.decreeRef}</bdi>
                 </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-2 shrink-0">
                 <AdminButton variant="primary" size="sm" icon={Copy} onClick={copyCountryChecklist}>
-                  نسخ للعميل
+                  {isEn ? "Copy for Client" : "نسخ للعميل"}
                 </AdminButton>
                 <AdminButton
                   variant={inConsultation ? "secondary" : "outline"}
@@ -299,7 +353,13 @@ export default function EquivalencyCenter() {
                   icon={inConsultation ? CheckCircle2 : PlusCircle}
                   onClick={() => addToConsultation(`country_${selectedCountry.id}`)}
                 >
-                  {inConsultation ? "في الاستشارة" : "أضف للاستشارة"}
+                  {inConsultation
+                    ? isEn
+                      ? "In Consultation"
+                      : "في الاستشارة"
+                    : isEn
+                    ? "Add to Consultation"
+                    : "أضف للاستشارة"}
                 </AdminButton>
                 <AdminButton
                   variant="outline"
@@ -307,27 +367,46 @@ export default function EquivalencyCenter() {
                   icon={FileDown}
                   onClick={() =>
                     exportConsultationPdf({
-                      title: `متطلبات المعادلة والتصديق — ${selectedCountry.nameAr} (${selectedCountry.nameEs})`,
-                      subtitle: `${selectedCountry.regionGroup} | ${selectedCountry.decreeRef}`,
+                      lang,
+                      title: isEn
+                        ? `Equivalency & Legalization — ${getCountryNameEn(selectedCountry)} (${selectedCountry.nameEs})`
+                        : `متطلبات المعادلة والتصديق — ${selectedCountry.nameAr} (${selectedCountry.nameEs})`,
+                      subtitle: `${
+                        isEn
+                          ? REGION_GROUP_EN_MAP[selectedCountry.regionGroup] || selectedCountry.regionGroup
+                          : selectedCountry.regionGroup
+                      } | ${selectedCountry.decreeRef}`,
                       sections: [
                         {
-                          heading: "مسار التصديق المطلوب",
-                          lines: [selectedCountry.legalizationLabel, ...selectedCountry.legalizationSteps],
+                          heading: isEn ? "Required Legalization Track" : "مسار التصديق المطلوب",
+                          lines: [
+                            trEn(selectedCountry.legalizationLabel, isEn),
+                            ...selectedCountry.legalizationSteps.map((s) => trEn(s, isEn)),
+                          ],
                         },
                         {
-                          heading: "الترجمة الرسمية",
+                          heading: isEn ? "Official Translation" : "الترجمة الرسمية",
                           lines: [
                             selectedCountry.translationRequired
-                              ? selectedCountry.translationNote
+                              ? trEn(selectedCountry.translationNote, isEn)
+                              : isEn
+                              ? "Not required (Issued in Spanish)"
                               : "غير مطلوبة (الشهادة بالإسبانية)",
                           ],
                         },
                         {
-                          heading: "جدول المكافئات (LOE)",
-                          lines: selectedCountry.secondaryTable.map((r) => `${r.foreign} -> ${r.spanish}`),
+                          heading: isEn ? "Equivalency Table (LOE)" : "جدول المكافئات (LOE)",
+                          lines: selectedCountry.secondaryTable.map(
+                            (r) => `${trEn(r.foreign, isEn)} -> ${r.spanish}`
+                          ),
                         },
                         ...(selectedCountry.specialNotes?.length
-                          ? [{ heading: "ملاحظات خاصة", lines: selectedCountry.specialNotes }]
+                          ? [
+                              {
+                                heading: isEn ? "Special Notes" : "ملاحظات خاصة",
+                                lines: selectedCountry.specialNotes.map((n) => trEn(n, isEn)),
+                              },
+                            ]
                           : []),
                       ],
                     })
@@ -348,13 +427,13 @@ export default function EquivalencyCenter() {
               >
                 <div className="font-bold flex items-center gap-1.5">
                   <Stamp className="w-4 h-4 shrink-0" />
-                  <span>{selectedCountry.legalizationLabel}</span>
+                  <span>{trEn(selectedCountry.legalizationLabel, isEn)}</span>
                 </div>
                 <ul className="space-y-1">
                   {selectedCountry.legalizationSteps.map((step) => (
                     <li key={step} className="flex items-start gap-1.5">
                       <CheckCircle2 className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-                      <span>{step}</span>
+                      <bdi dir="auto">{trEn(step, isEn)}</bdi>
                     </li>
                   ))}
                 </ul>
@@ -364,14 +443,18 @@ export default function EquivalencyCenter() {
                 <div className="font-bold flex items-center gap-1.5">
                   <Languages className="w-4 h-4 text-[#1A73E8] dark:text-[#8AB4F8]" />
                   <span>
-                    الترجمة الرسمية للإسبانية:{" "}
-                    {selectedCountry.translationRequired ? "إلزامية" : "غير مطلوبة"}
+                    {isEn
+                      ? `Official Spanish Translation: ${selectedCountry.translationRequired ? "Mandatory" : "Not Required"}`
+                      : `الترجمة الرسمية للإسبانية: ${selectedCountry.translationRequired ? "إلزامية" : "غير مطلوبة"}`}
                   </span>
                 </div>
-                <p className="text-[#5F6368] dark:text-[#9AA0A6]">{selectedCountry.translationNote}</p>
+                <p className="text-[#5F6368] dark:text-[#9AA0A6]">
+                  <bdi dir="auto">{trEn(selectedCountry.translationNote, isEn)}</bdi>
+                </p>
                 {selectedCountry.translationRequired && (
                   <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
-                    • يوصى بمترجم محلف في إسبانيا (<bdi dir="ltr">MAEC Traductor Jurado</bdi>).
+                    {isEn ? "• Sworn translator in Spain recommended (" : "• يوصى بمترجم محلف في إسبانيا ("}
+                    <bdi dir="ltr">MAEC Traductor Jurado</bdi>).
                   </div>
                 )}
               </div>
@@ -379,29 +462,58 @@ export default function EquivalencyCenter() {
 
             <div className="space-y-1.5 text-xs">
               <div className="font-bold text-[#202124] dark:text-white">
-                الأوراق المطلوبة (ثانوي / ما قبل الجامعي):
+                {isEn
+                  ? "Required Documents (Secondary / Pre-University):"
+                  : "الأوراق المطلوبة (ثانوي / ما قبل الجامعي):"}
               </div>
               <div className="rounded-xl bg-[#F8F9FA] dark:bg-[#202124] divide-y divide-[#E8EAED] dark:divide-[#3C4043]">
                 {[
-                  { Icon: User, text: "جواز السفر أو بطاقة الهوية سارية المفعول" },
+                  {
+                    Icon: User,
+                    text: isEn
+                      ? "Valid Passport or National ID"
+                      : "جواز السفر أو بطاقة الهوية سارية المفعول",
+                  },
                   {
                     Icon: Lock,
-                    text: `الشهادة الأصلية مصدقة (${
-                      selectedCountry.legalizationType === "eu_exempt"
-                        ? "معفاة EU"
-                        : selectedCountry.legalizationType === "diplomatic"
-                        ? "مسار دبلوماسي"
-                        : "أبوستيل لاهاي"
-                    }) — في بلد الإصدار وعلى الأصل`,
+                    text: isEn
+                      ? `Legalized Original Diploma (${
+                          selectedCountry.legalizationType === "eu_exempt"
+                            ? "EU Exempt"
+                            : selectedCountry.legalizationType === "diplomatic"
+                            ? "Diplomatic Route"
+                            : "Hague Apostille"
+                        }) — completed in country of origin`
+                      : `الشهادة الأصلية مصدقة (${
+                          selectedCountry.legalizationType === "eu_exempt"
+                            ? "معفاة EU"
+                            : selectedCountry.legalizationType === "diplomatic"
+                            ? "مسار دبلوماسي"
+                            : "أبوستيل لاهاي"
+                        }) — في بلد الإصدار وعلى الأصل`,
                   },
-                  { Icon: FileText, text: "كشوف الدرجات الأصلية لآخر 3 سنوات مصدقة بنفس المسار" },
+                  {
+                    Icon: FileText,
+                    text: isEn
+                      ? "Original transcripts for the last 3 years legalized via the same route"
+                      : "كشوف الدرجات الأصلية لآخر 3 سنوات مصدقة بنفس المسار",
+                  },
                   {
                     Icon: Globe,
-                    text: selectedCountry.translationRequired
+                    text: isEn
+                      ? selectedCountry.translationRequired
+                        ? "Official Sworn Translation into Spanish (Traductor Jurado)"
+                        : "Issued in an accepted / Spanish language — translation usually not needed"
+                      : selectedCountry.translationRequired
                       ? `ترجمة رسمية محلفة للإسبانية (${selectedCountry.translationNote})`
                       : "الشهادة بلغة مقبولة/إسبانية — لا تلزم ترجمة",
                   },
-                  { Icon: GraduationCap, text: "إثبات تأهيل الشهادة لدخول الجامعات في بلدها (للتحقق الجامعي)" },
+                  {
+                    Icon: GraduationCap,
+                    text: isEn
+                      ? "Proof of university entry eligibility in home country (if required)"
+                      : "إثبات تأهيل الشهادة لدخول الجامعات في بلدها (للتحقق الجامعي)",
+                  },
                 ].map((row, idx) => (
                   <div key={idx} className="flex items-start gap-2.5 p-2.5">
                     <row.Icon className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#1A73E8] dark:text-[#8AB4F8]" />
@@ -419,25 +531,30 @@ export default function EquivalencyCenter() {
                   className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] font-semibold text-[#202124] dark:text-[#E8EAED] cursor-pointer"
                 >
                   <span>
-                    جدول مكافئات النظام الإسباني (LOE) —{" "}
-                    {selectedCountry.inPdf ? `مرسوم ص ${selectedCountry.pdfPage}` : "معايير عامة"}
+                    {isEn
+                      ? `Spanish System Equivalency Table (LOE) — ${
+                          selectedCountry.inPdf ? `Decree p. ${selectedCountry.pdfPage}` : "General Criteria"
+                        }`
+                      : `جدول مكافئات النظام الإسباني (LOE) — ${
+                          selectedCountry.inPdf ? `مرسوم ص ${selectedCountry.pdfPage}` : "معايير عامة"
+                        }`}
                   </span>
                   {equivTableOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                 </button>
                 {equivTableOpen && (
                   <div className="overflow-x-auto rounded-xl bg-[#F8F9FA] dark:bg-[#202124]">
-                    <table className="w-full text-xs text-right">
+                    <table className={`w-full text-xs ${isEn ? "text-left" : "text-right"}`}>
                       <thead className="bg-[#E9EEF6] dark:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6]">
                         <tr>
-                          <th className="p-2.5">الشهادة الأجنبية</th>
-                          <th className="p-2.5">المكافئ الإسباني</th>
+                          <th className="p-2.5">{isEn ? "Foreign Qualification" : "الشهادة الأجنبية"}</th>
+                          <th className="p-2.5">{isEn ? "Spanish Equivalent" : "المكافئ الإسباني"}</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[#E8EAED] dark:divide-[#3C4043]">
                         {selectedCountry.secondaryTable.map((row, idx) => (
                           <tr key={idx}>
                             <td className="p-2.5">
-                              <bdi dir="auto">{row.foreign}</bdi>
+                              <bdi dir="auto">{trEn(row.foreign, isEn)}</bdi>
                             </td>
                             <td className="p-2.5 font-semibold text-[#1A73E8] dark:text-[#8AB4F8]">
                               <bdi dir="ltr">{row.spanish}</bdi>
@@ -455,11 +572,13 @@ export default function EquivalencyCenter() {
               <div className="p-3.5 rounded-xl bg-[#FCE8E6] dark:bg-[#3C1E1E] text-[#D93025] dark:text-[#F28B82] text-xs space-y-1.5">
                 <div className="font-bold flex items-center gap-1.5">
                   <AlertTriangle className="w-4 h-4 shrink-0" />
-                  <span>تنبيهات خاصة بالدولة:</span>
+                  <span>{isEn ? "Country-Specific Notes:" : "تنبيهات خاصة بالدولة:"}</span>
                 </div>
                 <ul className="space-y-1">
                   {selectedCountry.specialNotes.map((n) => (
-                    <li key={n}>• {n}</li>
+                    <li key={n}>
+                      • <bdi dir="auto">{trEn(n, isEn)}</bdi>
+                    </li>
                   ))}
                 </ul>
                 {selectedCountry.hasUsSubjectTable && (
@@ -468,7 +587,13 @@ export default function EquivalencyCenter() {
                     onClick={() => setUsTableOpen((v) => !v)}
                     className="underline font-semibold cursor-pointer pt-1"
                   >
-                    {usTableOpen ? "إخفاء جدول المواد الأمريكية" : "عرض جدول المواد الأمريكية (ص 26–28)"}
+                    {usTableOpen
+                      ? isEn
+                        ? "Hide US Subject Equivalency Table"
+                        : "إخفاء جدول المواد الأمريكية"
+                      : isEn
+                      ? "Show US Subject Equivalency Table (pp. 26–28)"
+                      : "عرض جدول المواد الأمريكية (ص 26–28)"}
                   </button>
                 )}
                 {usTableOpen && (
@@ -495,18 +620,22 @@ export default function EquivalencyCenter() {
               <div className="font-bold flex items-center gap-1.5 text-[#202124] dark:text-white">
                 <BookOpen className="w-4 h-4 text-[#1A73E8] dark:text-[#8AB4F8]" />
                 <span>
-                  قواعد إلزامية ونوع الوثيقة (<bdi dir="ltr">{EQUIVALENCY_METADATA.lastVerifiedAt}</bdi>):
+                  {isEn ? "Mandatory Rules & Document Types" : "قواعد إلزامية ونوع الوثيقة"} (
+                  <bdi dir="ltr">{EQUIVALENCY_METADATA.lastVerifiedAt}</bdi>):
                 </span>
               </div>
               <ul className="space-y-1 text-[#5F6368] dark:text-[#9AA0A6]">
                 {GENERAL_EQUIVALENCY_RULES.pdfGeneralNotes.map((rule) => (
-                  <li key={rule}>• {rule}</li>
+                  <li key={rule}>
+                    • <bdi dir="auto">{trEn(rule, isEn)}</bdi>
+                  </li>
                 ))}
               </ul>
               <div className="pt-2 border-t border-[#E8EAED] dark:border-[#3C4043] space-y-1 text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
                 {GENERAL_EQUIVALENCY_RULES.legalizationDocumentTypes.map((dt) => (
                   <div key={dt.docType}>
-                    <strong>{dt.docType}:</strong> {dt.rule}
+                    <strong><bdi dir="auto">{trEn(dt.docType, isEn)}</bdi>:</strong>{" "}
+                    <bdi dir="auto">{trEn(dt.rule, isEn)}</bdi>
                   </div>
                 ))}
               </div>
@@ -521,15 +650,19 @@ export default function EquivalencyCenter() {
                 <div className="flex flex-wrap items-center gap-2">
                   <h3 className="text-base font-bold text-[#202124] dark:text-white flex items-center gap-2">
                     <GraduationCap className="w-5 h-5 text-[#1A73E8] dark:text-[#8AB4F8]" />
-                    <span>{GENERAL_EQUIVALENCY_RULES.universityRD889_2022.title}</span>
+                    <span>
+                      {isEn
+                        ? "University Degree Equivalency & Homologación (Royal Decree 889/2022)"
+                        : GENERAL_EQUIVALENCY_RULES.universityRD889_2022.title}
+                    </span>
                   </h3>
                   <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#E6F4EA] dark:bg-[#1E8E3E]/20 text-[#137333] dark:text-[#81C995]">
-                    ساري المفعول الآن (حتى 16 يناير 2027)
+                    {isEn ? "In Force Now (Until 16 Jan 2027)" : "ساري المفعول الآن (حتى 16 يناير 2027)"}
                   </span>
                 </div>
                 <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-0.5">
-                  {GENERAL_EQUIVALENCY_RULES.universityRD889_2022.note} ·{" "}
-                  {GENERAL_EQUIVALENCY_RULES.universityRD889_2022.statutoryTimeline}
+                  <bdi dir="auto">{trEn(GENERAL_EQUIVALENCY_RULES.universityRD889_2022.note, isEn)}</bdi> ·{" "}
+                  <bdi dir="auto">{trEn(GENERAL_EQUIVALENCY_RULES.universityRD889_2022.statutoryTimeline, isEn)}</bdi>
                 </p>
               </div>
               <a
@@ -538,7 +671,7 @@ export default function EquivalencyCenter() {
                 rel="noreferrer"
                 className="inline-flex items-center gap-1 text-xs font-semibold text-[#1A73E8] dark:text-[#8AB4F8] hover:underline"
               >
-                <span>النص الرسمي في BOE</span>
+                <span>{isEn ? "Official BOE Text" : "النص الرسمي في BOE"}</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
             </div>
@@ -550,13 +683,15 @@ export default function EquivalencyCenter() {
                   className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-2 text-xs"
                 >
                   <div className="font-bold text-sm text-[#1A73E8] dark:text-[#8AB4F8]">
-                    {proc.type}
+                    {trEn(proc.type, isEn)}
                   </div>
                   <div>
-                    <strong>متى نختاره؟</strong> {proc.when}
+                    <strong>{isEn ? "When used:" : "متى نختاره؟"}</strong>{" "}
+                    <bdi dir="auto">{trEn(proc.when, isEn)}</bdi>
                   </div>
                   <div className="text-[#5F6368] dark:text-[#9AA0A6]">
-                    <strong>النتيجة:</strong> {proc.result}
+                    <strong>{isEn ? "Outcome:" : "النتيجة:"}</strong>{" "}
+                    <bdi dir="auto">{trEn(proc.result, isEn)}</bdi>
                   </div>
                 </div>
               ))}
@@ -564,13 +699,15 @@ export default function EquivalencyCenter() {
 
             <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-2 text-xs">
               <div className="font-bold text-[#202124] dark:text-white">
-                الأوراق المطلوبة لمعادلة الشهادات الجامعية (التقديم إلكتروني بالكامل):
+                {isEn
+                  ? "Required Documents for University Equivalency (Fully Online Submission):"
+                  : "الأوراق المطلوبة لمعادلة الشهادات الجامعية (التقديم إلكتروني بالكامل):"}
               </div>
               <ul className="space-y-1.5">
                 {GENERAL_EQUIVALENCY_RULES.universityRD889_2022.requiredDocuments.map((doc) => (
                   <li key={doc} className="flex items-start gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#137333] dark:text-[#81C995] shrink-0 mt-0.5" />
-                    <span>{doc}</span>
+                    <bdi dir="auto">{trEn(doc, isEn)}</bdi>
                   </li>
                 ))}
               </ul>
@@ -582,14 +719,18 @@ export default function EquivalencyCenter() {
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <h3 className="text-base font-bold text-[#202124] dark:text-[#E8EAED]">
-                    {GENERAL_EQUIVALENCY_RULES.universityRD1074_2026.title}
+                    {isEn
+                      ? "New Decree RD 1074/2026 & Central ONR-NARIC Authority"
+                      : GENERAL_EQUIVALENCY_RULES.universityRD1074_2026.title}
                   </h3>
                   <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FEF7E0] dark:bg-[#3F2E12] text-[#B06000] dark:text-[#FDD663]">
-                    منشور بالـ BOE ({GENERAL_EQUIVALENCY_RULES.universityRD1074_2026.boeId}) — يبدأ النفاذ 17/01/2027
+                    {isEn
+                      ? `Published in BOE (${GENERAL_EQUIVALENCY_RULES.universityRD1074_2026.boeId}) — Effective 17/01/2027`
+                      : `منشور بالـ BOE (${GENERAL_EQUIVALENCY_RULES.universityRD1074_2026.boeId}) — يبدأ النفاذ 17/01/2027`}
                   </span>
                 </div>
                 <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-0.5">
-                  {GENERAL_EQUIVALENCY_RULES.universityRD1074_2026.onrNaric}
+                  <bdi dir="auto">{trEn(GENERAL_EQUIVALENCY_RULES.universityRD1074_2026.onrNaric, isEn)}</bdi>
                 </p>
               </div>
               <a
@@ -598,21 +739,21 @@ export default function EquivalencyCenter() {
                 rel="noreferrer"
                 className="inline-flex items-center gap-1 text-xs font-semibold text-[#1A73E8] dark:text-[#8AB4F8] hover:underline"
               >
-                <span>BOE-A-2026-25029 الرسمي</span>
+                <span>{isEn ? "Official BOE-A-2026-25029" : "BOE-A-2026-25029 الرسمي"}</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
             </div>
 
             <div className="p-3.5 rounded-xl bg-[#FEF7E0] dark:bg-[#3F2E12] text-xs text-[#B06000] dark:text-[#FDD663]">
-              <strong>القاعدة الانتقالية:</strong>{" "}
-              {GENERAL_EQUIVALENCY_RULES.universityRD1074_2026.transitionalNote}
+              <strong>{isEn ? "Transitional Rule:" : "القاعدة الانتقالية:"}</strong>{" "}
+              <bdi dir="auto">{trEn(GENERAL_EQUIVALENCY_RULES.universityRD1074_2026.transitionalNote, isEn)}</bdi>
             </div>
 
             <ul className="space-y-1.5 text-xs text-[#3C4043] dark:text-[#BDC1C6]">
               {GENERAL_EQUIVALENCY_RULES.universityRD1074_2026.keyChanges.map((chg) => (
                 <li key={chg} className="flex items-start gap-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#1A73E8] dark:text-[#8AB4F8] shrink-0 mt-0.5" />
-                  <span>{chg}</span>
+                  <bdi dir="auto">{trEn(chg, isEn)}</bdi>
                 </li>
               ))}
             </ul>
@@ -626,7 +767,7 @@ export default function EquivalencyCenter() {
           <RecordDetailPanel
             record={findRecordById(`country_${selectedCountry.id}`)}
             isMobileOverlay
-            backLabel="رجوع للدول"
+            backLabel={isEn ? "Back to Countries" : "رجوع للدول"}
             onClose={() => setMobileCountryOpen(false)}
           />
         </div>

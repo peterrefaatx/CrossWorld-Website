@@ -9,8 +9,9 @@ import {
   X,
   CheckCircle2,
   ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
-import { AdminCard } from "@/components/admin";
+import { AdminCard, AdminSelect } from "@/components/admin";
 import {
   SPANISH_PUBLIC_UNIVERSITIES,
   SPANISH_PRIVATE_UNIVERSITIES,
@@ -20,9 +21,12 @@ import {
 import { findRecordById, normalizeText } from "./searchIndex";
 import { RecordDetailPanel } from "./RecordDetailPanel";
 import { UniversityRegionList } from "./UniversityRegionList";
+import { useDataCenterStore } from "./useDataCenterStore";
+import { DEGREE_EN_MAP } from "./dcI18n";
 
 export default function UniversityExplorer({ sector = "public" }) {
   const isPublic = sector === "public";
+  const { lang, isEn } = useDataCenterStore();
   const [searchParams] = useSearchParams();
 
   const [viewMode, setViewMode] = useState("by-degree");
@@ -160,7 +164,11 @@ export default function UniversityExplorer({ sector = "public" }) {
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <h2 className="text-base font-bold text-[#202124] dark:text-[#E8EAED]">
-                  {isPublic
+                  {isEn
+                    ? isPublic
+                      ? `Spanish Public Universities (${SPANISH_PUBLIC_UNIVERSITIES.length})`
+                      : `Spanish Private Universities (${SPANISH_PRIVATE_UNIVERSITIES.length})`
+                    : isPublic
                     ? `الجامعات الحكومية الإسبانية (${SPANISH_PUBLIC_UNIVERSITIES.length})`
                     : `الجامعات الخاصة الإسبانية (${SPANISH_PRIVATE_UNIVERSITIES.length})`}
                 </h2>
@@ -168,11 +176,6 @@ export default function UniversityExplorer({ sector = "public" }) {
                   <CheckCircle2 className="w-3 h-3" /> RUCT <bdi dir="ltr">{DATA_METADATA.lastVerifiedAt}</bdi>
                 </span>
               </div>
-              <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-0.5">
-                {isPublic
-                  ? "التقديم عبر UNEDasiss وDistrito Único — مواعيد 2026-2027 مغلقة وتواريخ 2027-2028 بانتظار النشر."
-                  : DATA_METADATA.coverageNote}
-              </p>
             </div>
           </div>
 
@@ -189,7 +192,7 @@ export default function UniversityExplorer({ sector = "public" }) {
                   : "text-[#5F6368] dark:text-[#9AA0A6]"
               }`}
             >
-              حسب التخصص ({filteredDegrees.length})
+              {isEn ? `By Degree (${filteredDegrees.length})` : `حسب التخصص (${filteredDegrees.length})`}
             </button>
             <button
               type="button"
@@ -203,7 +206,9 @@ export default function UniversityExplorer({ sector = "public" }) {
                   : "text-[#5F6368] dark:text-[#9AA0A6]"
               }`}
             >
-              الإقليم والجامعة ({filteredUniversities.length})
+              {isEn
+                ? `By Region & University (${filteredUniversities.length})`
+                : `الإقليم والجامعة (${filteredUniversities.length})`}
             </button>
           </div>
         </div>
@@ -211,24 +216,36 @@ export default function UniversityExplorer({ sector = "public" }) {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5">
           <div className="md:col-span-6 flex items-center gap-2">
             <div className="relative flex-1">
-              <Search className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search
+                className={`w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] absolute ${
+                  isEn ? "left-3.5" : "right-3.5"
+                } top-1/2 -translate-y-1/2 pointer-events-none`}
+              />
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={
-                  viewMode === "by-degree"
+                  isEn
+                    ? viewMode === "by-degree"
+                      ? "Search by degree or university..."
+                      : "Search by university, acronym (UCM), or city..."
+                    : viewMode === "by-degree"
                     ? "ابحث بالتخصص أو الجامعة..."
                     : "ابحث بالجامعة، الرمز (UCM)، أو المدينة..."
                 }
-                className="w-full h-10 pr-10 pl-9 rounded-full bg-[#E9EEF6] dark:bg-[#303134] text-xs text-[#202124] dark:text-[#E8EAED] placeholder:text-[#5F6368] dark:placeholder:text-[#9AA0A6] focus:outline-none focus:bg-white dark:focus:bg-[#202124] focus:ring-2 focus:ring-[#1A73E8]/30"
+                className={`w-full h-10 ${
+                  isEn ? "pl-10 pr-9" : "pr-10 pl-9"
+                } rounded-full bg-[#E9EEF6] dark:bg-[#303134] text-xs text-[#202124] dark:text-[#E8EAED] placeholder:text-[#5F6368] dark:placeholder:text-[#9AA0A6] focus:outline-none focus:bg-white dark:focus:bg-[#202124] focus:ring-2 focus:ring-[#1A73E8]/30`}
               />
               {query && (
                 <button
                   type="button"
                   onClick={() => setQuery("")}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 p-1 text-[#5F6368] cursor-pointer"
-                  aria-label="مسح"
+                  className={`absolute ${
+                    isEn ? "right-3" : "left-3"
+                  } top-1/2 -translate-y-1/2 p-1 text-[#5F6368] cursor-pointer`}
+                  aria-label={isEn ? "Clear" : "مسح"}
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -244,36 +261,42 @@ export default function UniversityExplorer({ sector = "public" }) {
                   : "bg-[#F1F3F4] dark:bg-[#303134] text-[#202124] dark:text-[#E8EAED]"
               }`}
             >
-              تصفية
+              {isEn ? "Filter" : "تصفية"}
             </button>
           </div>
 
           <div className={`md:col-span-3 ${mobileFiltersOpen ? "block" : "hidden md:block"}`}>
-            <select
+            <AdminSelect
+              inModal
               value={regionFilter}
               onChange={(e) => setRegionFilter(e.target.value)}
-              className="w-full h-10 px-3 text-xs rounded-xl bg-[#F8F9FA] dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] border border-[#DADCE0] dark:border-[#3C4043]"
-            >
-              <option value="all">كل الأقاليم ({uniqueRegions.length})</option>
-              {uniqueRegions.map((reg) => (
-                <option key={reg} value={reg}>
-                  {reg}
-                </option>
-              ))}
-            </select>
+              options={[
+                {
+                  value: "all",
+                  label: isEn ? `All Regions (${uniqueRegions.length})` : `كل الأقاليم (${uniqueRegions.length})`,
+                },
+                ...uniqueRegions.map((reg) => ({ value: reg, label: reg })),
+              ]}
+            />
           </div>
 
           {viewMode === "by-degree" && (
             <div className={`md:col-span-3 ${mobileFiltersOpen ? "block" : "hidden md:block"}`}>
-              <select
+              <AdminSelect
+                inModal
                 value={regulatedFilter}
                 onChange={(e) => setRegulatedFilter(e.target.value)}
-                className="w-full h-10 px-3 text-xs rounded-xl bg-[#F8F9FA] dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] border border-[#DADCE0] dark:border-[#3C4043]"
-              >
-                <option value="all">التنظيم: الكل (منظم + غير منظم)</option>
-                <option value="regulated">تخصصات منظمة فقط</option>
-                <option value="unregulated">غير منظمة فقط</option>
-              </select>
+                options={[
+                  {
+                    value: "all",
+                    label: isEn
+                      ? "Regulation: All (Regulated + Non-Regulated)"
+                      : "التنظيم: الكل (منظم + غير منظم)",
+                  },
+                  { value: "regulated", label: isEn ? "Regulated degrees only" : "تخصصات منظمة فقط" },
+                  { value: "unregulated", label: isEn ? "Non-regulated only" : "غير منظمة فقط" },
+                ]}
+              />
             </div>
           )}
         </div>
@@ -285,7 +308,9 @@ export default function UniversityExplorer({ sector = "public" }) {
           {viewMode === "by-degree" ? (
             filteredDegrees.length === 0 ? (
               <AdminCard className="p-8 text-center text-xs text-[#5F6368] dark:text-[#9AA0A6]">
-                لا توجد تخصصات مطابقة للبحث في هذا القطاع.
+                {isEn
+                  ? "No matching degrees found in this sector."
+                  : "لا توجد تخصصات مطابقة للبحث في هذا القطاع."}
               </AdminCard>
             ) : (
               <AdminCard className="divide-y divide-[#F1F3F4] dark:divide-[#3C4043]">
@@ -297,7 +322,9 @@ export default function UniversityExplorer({ sector = "public" }) {
                       key={deg.id}
                       type="button"
                       onClick={() => handleSelectRecord(recId)}
-                      className={`w-full px-4 py-3 flex items-start justify-between gap-2.5 text-right transition-colors cursor-pointer ${
+                      className={`w-full px-4 py-3 flex items-start justify-between gap-2.5 ${
+                        isEn ? "text-left" : "text-right"
+                      } transition-colors cursor-pointer ${
                         isActive
                           ? "bg-[#D3E3FD]/55 dark:bg-[#004A77]/70"
                           : "hover:bg-[#F8F9FA] dark:hover:bg-[#303134]/60"
@@ -306,7 +333,7 @@ export default function UniversityExplorer({ sector = "public" }) {
                       <div className="min-w-0 flex-1 space-y-1">
                         <div className="flex flex-wrap items-center gap-1.5">
                           <span className="text-xs font-bold text-[#202124] dark:text-[#E8EAED]">
-                            {deg.titleAr}
+                            {isEn ? DEGREE_EN_MAP[deg.id]?.titleEn || deg.titleEs : deg.titleAr}
                           </span>
                           <span className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
                             <bdi dir="ltr">{deg.titleEs}</bdi>
@@ -315,19 +342,30 @@ export default function UniversityExplorer({ sector = "public" }) {
                         <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
                           {deg.isRegulated ? (
                             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FEF7E0] dark:bg-[#3F2E12] text-[#B06000] dark:text-[#FDD663] font-semibold">
-                              <ShieldAlert className="w-3 h-3" /> منظم
+                              <ShieldAlert className="w-3 h-3" /> {isEn ? "Regulated" : "منظم"}
                             </span>
                           ) : (
                             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#E6F4EA] dark:bg-[#1E8E3E]/20 text-[#137333] dark:text-[#81C995] font-semibold">
-                              <ShieldCheck className="w-3 h-3" /> غير منظم
+                              <ShieldCheck className="w-3 h-3" /> {isEn ? "Non-Regulated" : "غير منظم"}
                             </span>
                           )}
                           <span className="text-[#5F6368] dark:text-[#9AA0A6]">
-                            · {deg.matchedUnis.length} {isPublic ? "جامعة حكومية" : "جامعة خاصة"}
+                            · {deg.matchedUnis.length}{" "}
+                            {isEn
+                              ? isPublic
+                                ? "public universities"
+                                : "private universities"
+                              : isPublic
+                              ? "جامعة حكومية"
+                              : "جامعة خاصة"}
                           </span>
                         </div>
                       </div>
-                      <ChevronLeft className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] shrink-0 mt-1" />
+                      {isEn ? (
+                        <ChevronRight className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] shrink-0 mt-1" />
+                      ) : (
+                        <ChevronLeft className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] shrink-0 mt-1" />
+                      )}
                     </button>
                   );
                 })}
@@ -337,6 +375,7 @@ export default function UniversityExplorer({ sector = "public" }) {
             <UniversityRegionList
               universities={filteredUniversities}
               sector={sector}
+              lang={lang}
               activeId={activeRecord?.meta?.university?.id}
               onSelect={(u) =>
                 handleSelectRecord(`${isPublic ? "pub_uni" : "priv_uni"}_${u.id}`)
@@ -355,7 +394,7 @@ export default function UniversityExplorer({ sector = "public" }) {
             />
           ) : (
             <AdminCard className="p-8 text-center text-xs text-[#5F6368] dark:text-[#9AA0A6]">
-              اختر تخصصاً أو جامعة من القائمة للمعاينة.
+              {isEn ? "Select a degree or university from the list to inspect." : "اختر تخصصاً أو جامعة من القائمة للمعاينة."}
             </AdminCard>
           )}
         </div>
@@ -367,7 +406,15 @@ export default function UniversityExplorer({ sector = "public" }) {
           <RecordDetailPanel
             record={activeRecord}
             isMobileOverlay
-            backLabel={mobileHistory.length > 0 ? "رجوع للسابق" : "رجوع"}
+            backLabel={
+              mobileHistory.length > 0
+                ? isEn
+                  ? "Back to previous"
+                  : "رجوع للسابق"
+                : isEn
+                ? "Back"
+                : "رجوع"
+            }
             onClose={handleMobileBack}
             onSelectRecordId={(id) => handleSelectRecord(id, true)}
           />

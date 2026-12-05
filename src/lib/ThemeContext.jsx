@@ -9,7 +9,7 @@ export function ThemeProvider({ children }) {
   useEffect(() => {
     // When on admin routes, team routes or contact page, don't force dark mode or override app styling
     const p = window.location.pathname;
-    if (p.startsWith('/islamworld') || p.startsWith('/team') || p.includes('/contact')) {
+    if (p.startsWith('/islamworld') || p.startsWith('/team') || p.startsWith('/datacenter') || p.includes('/contact')) {
       return;
     }
 

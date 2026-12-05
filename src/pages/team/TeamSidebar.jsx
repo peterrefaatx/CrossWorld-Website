@@ -124,7 +124,7 @@ export function TeamSidebar({
         to={item.path}
         onClick={handleNavClick}
         title={isCollapsedVisual ? item.label : undefined}
-        className={`group flex items-center h-10 px-1 mx-2 rounded-lg transition-colors select-none ${
+        className={`group flex items-center h-10 mx-3 px-0 rounded-lg transition-colors select-none ${
           active
             ? "bg-[#D3E3FD] dark:bg-[#004A77] text-[#202124] dark:text-[#C2E7FF] font-semibold"
             : "text-[#5F6368] dark:text-[#9AA0A6] font-medium hover:bg-[#E1E8F5] dark:hover:bg-[#303134] hover:text-[#202124] dark:hover:text-[#E8EAED]"

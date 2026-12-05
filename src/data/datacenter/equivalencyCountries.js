@@ -1,5 +1,6 @@
 // Official Spain Equivalency, Legalization & Translation Data Center
 // Primary Sources (Independently Audited 2026-11-30):
+import { VERIFICATION_STATUS, makeClaim, makeSource, computeNextReviewDate } from "./schema.js";
 // 1. Ministerio de Educación Official PDF (58 pages): "RELACION DE PAISES CON TABLAS DE EQUIVALENCIA — REQUISITOS DE LA DOCUMENTACION: LEGALIZACION Y TRADUCCION" (Ley Orgánica 2/2006 LOE & Orden de 30 de abril de 1996)
 // 2. Real Decreto 889/2022 (BOE-A-2022-17045) — Currently in force until 16 January 2027
 // 3. Real Decreto 1074/2026, de 26 de noviembre (BOE-A-2026-25029, published 28/11/2026) — Enters into force 17 January 2027 (50 days after publication), repealing RD 889/2022
@@ -2042,26 +2043,39 @@ export const EQUIVALENCY_COUNTRIES = [
 
 // Normalize consistent audit & source traceability metadata across all country records
 EQUIVALENCY_COUNTRIES.forEach((c) => {
-  c.verificationStatus = "verified";
+  c.createdAt = "2026-06-01";
+  c.updatedAt = "2026-11-30";
+  c.verificationStatus = VERIFICATION_STATUS.VERIFIED;
   c.lastVerifiedAt = "2026-11-30";
+  c.nextReviewAt = computeNextReviewDate("2026-11-30", 180);
+  c.internalNotes = c.inPdf
+    ? `مدرجة في جدول المعادلات الرسمي لوزارة التعليم (ص ${c.pdfPage}) — النتيجة النهائية تتوقف على أصل الوثائق ومسار الشعبة.`
+    : "خارج جداول المرسوم الرسمية المرفقة؛ تُدرس وفق القواعد العامة لوزارة التعليم والمستندات الأصلية.";
+  const officialSrcUrl = "https://www.educacionfpydeportes.gob.es/servicios-al-ciudadano/catalogo/gestion-titulos/estudios-no-universitarios/titulos-extranjeros/homologacion-convalidacion-no-universitarios.html";
+  const hcchUrl = c.legalizationSource || "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41";
   c.sources = [
     ...(c.inPdf
       ? [
-          {
+          makeSource({
             title: `Ministerio de Educación — Tabla de Equivalencias (${c.nameEs}, pág. ${c.pdfPage})`,
-            url: "https://www.educacionfpydeportes.gob.es/servicios-al-ciudadano/catalogo/gestion-titulos/estudios-no-universitarios/titulos-extranjeros/homologacion-convalidacion-no-universitarios.html",
+            url: officialSrcUrl,
             publisher: "Ministerio de Educación, FP y Deportes",
             sourceType: "government",
-            accessedAt: "2026-11-30",
-          },
+            sourceCategory: "ministry",
+          }),
         ]
       : []),
-    {
+    makeSource({
       title: `HCCH 1961 Apostille Status — ${c.nameEs}`,
-      url: c.legalizationSource || "https://www.hcch.net/en/instruments/conventions/status-table/?cid=41",
+      url: hcchUrl,
       publisher: "Hague Conference on Private International Law (HCCH)",
       sourceType: "official_institution",
-      accessedAt: "2026-11-30",
-    },
+      sourceCategory: "ministry",
+    }),
+  ];
+  c.claims = [
+    makeClaim({ key: "legalization", labelAr: "مسار التصديق القانوني", value: c.legalizationLabel, status: VERIFICATION_STATUS.VERIFIED, sourceTitle: "HCCH / MAEC", sourceUrl: hcchUrl }),
+    makeClaim({ key: "translation", labelAr: "متطلب الترجمة الرسمية", value: c.translationRequired ? c.translationNote : "معفى (لغة مقبولة / إسبانية)", status: VERIFICATION_STATUS.VERIFIED, sourceTitle: "MEFPD / MAEC", sourceUrl: officialSrcUrl }),
+    makeClaim({ key: "equivalency", labelAr: "الإطار المقابل بالنظام الإسباني", value: c.inPdf ? `جدول رسمي (ص ${c.pdfPage})` : "المعايير العامة للوزارة", status: c.inPdf ? VERIFICATION_STATUS.VERIFIED : VERIFICATION_STATUS.PARTIALLY_VERIFIED, sourceTitle: c.decreeRef, sourceUrl: officialSrcUrl }),
   ];
 });

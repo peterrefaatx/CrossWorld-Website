@@ -1,5 +1,6 @@
 // Official Spanish Higher Education Dataset (Audited 2026-11-30)
 // Grounded in Ministerio de Ciencia, Innovación y Universidades (RUCT), CRUE, UNEDasiss, ANECA, and Regional Distrito Único Portals.
+import { VERIFICATION_STATUS, makeClaim, makeSource, computeNextReviewDate } from "./schema.js";
 
 export const DATA_METADATA = {
   academicCycle: "2027-2028 (مقارنة بدورة 2026-2027 المغلقة)",
@@ -257,20 +258,53 @@ export const REGIONAL_ADMISSION_CALENDARS_2026 = {
 Object.values(REGIONAL_ADMISSION_CALENDARS_2026).forEach((cal) => {
   const isUned = cal.id === "estatal_uned";
   cal.cycle2026Status = "closed";
+  cal.academicYearCurrent = "2027-2028";
+  cal.academicYearReference = "2026-2027";
   cal.nextCycle2027Status = isUned ? "upcoming" : "awaiting_publication";
+  cal.createdAt = "2026-06-01";
+  cal.updatedAt = "2026-11-30";
+  cal.nextReviewAt = "2027-03-01";
+  cal.claims = [
+    makeClaim({
+      key: "reference_2026",
+      labelAr: "تواريخ الدورة المرجعية 2026-2027",
+      value: `${cal.ordinaria} (${cal.extraordinaria})`,
+      status: VERIFICATION_STATUS.OUTDATED,
+      sourceTitle: cal.portalName,
+      sourceUrl: cal.portalUrl,
+      notes: "دورة مغلقة مرجعية فقط — لا تُستخدم كموعد مؤكد للعام القادم.",
+    }),
+    makeClaim({
+      key: "dates_2027",
+      labelAr: "مواعيد القبول الرسمية 2027-2028",
+      value: isUned ? "مؤقت: التقديم الصيفي منتظر إعلانه في 2027" : "بانتظار النشر الرسمي في الجريدة الإقليمية (ربيع 2027)",
+      status: VERIFICATION_STATUS.AWAITING_PUBLICATION,
+      sourceTitle: cal.portalName,
+      sourceUrl: cal.portalUrl,
+    }),
+    makeClaim({
+      key: "tuition_public",
+      labelAr: "الرسوم الحكومية التقديرية",
+      value: cal.gradoTuitionNote,
+      status: VERIFICATION_STATUS.PARTIALLY_VERIFIED,
+      sourceTitle: cal.portalName,
+      sourceUrl: cal.portalUrl,
+      notes: "تخضع لمرسوم الأسعار العامة السنوي وقد تختلف لغير المقيمين بالاتحاد الأوروبي.",
+    }),
+  ];
   cal.nextCycleNote = isUned
     ? "دورة سبتمبر 2026 مغلقة؛ فترة التقديم الثانية (فبراير 2027) مقبلة: 20 يناير – 10 مارس 2027."
     : "تواريخ يونيو/يوليو 2026 مغلقة (مرجع تاريخي). مواعيد 2027-2028 الرسمية بانتظار النشر بين مارس ومايو 2027.";
-  cal.verificationStatus = "verified";
+  cal.verificationStatus = VERIFICATION_STATUS.VERIFIED;
   cal.lastVerifiedAt = "2026-11-30";
   cal.sources = [
-    {
+    makeSource({
       title: cal.portalName,
       url: cal.sourceUrl || cal.portalUrl,
       publisher: cal.nameEs,
       sourceType: "government",
-      accessedAt: "2026-11-30",
-    },
+      sourceCategory: "regional_gov",
+    }),
   ];
 });
 
@@ -826,28 +860,70 @@ export const REGULATED_PROFESSIONS_UPDATES_2027 = [
 
 // Normalize consistent verification & official source metadata across university and degree records
 SPANISH_PUBLIC_UNIVERSITIES.forEach((u) => {
-  u.verificationStatus = "verified";
+  const cal = REGIONAL_ADMISSION_CALENDARS_2026[u.regionId];
+  u.country = "España";
+  u.sector = "public";
+  u.createdAt = "2026-06-01";
+  u.updatedAt = "2026-11-30";
+  u.verificationStatus = VERIFICATION_STATUS.VERIFIED;
   u.lastVerifiedAt = "2026-11-30";
+  u.nextReviewAt = computeNextReviewDate("2026-11-30", 120);
+  u.internalNotes = cal?.id === "valencia"
+    ? "انتبه: جامعات فالنسيا قد تطبق مضاعفة رسوم غير المقيمين بالاتحاد الأوروبي على الماجستير."
+    : "";
   u.sources = [
-    { title: `${u.nameEs} — Sitio Oficial`, url: u.url, publisher: u.acronym, sourceType: "official_institution", accessedAt: "2026-11-30" },
-    { title: "RUCT — Registro Oficial", url: "https://www.educacion.gob.es/ruct/home", publisher: "Ministerio de Universidades", sourceType: "government", accessedAt: "2026-11-30" },
+    makeSource({ title: `${u.nameEs} — Sitio Oficial`, url: u.url, publisher: u.acronym, sourceType: "official_institution", sourceCategory: "university" }),
+    makeSource({ title: "RUCT — Registro Oficial", url: "https://www.educacion.gob.es/ruct/home", publisher: "Ministerio de Universidades", sourceType: "government", sourceCategory: "ruct" }),
+  ];
+  u.claims = [
+    makeClaim({ key: "existence", labelAr: "اعتماد الجامعة الرسمي (RUCT)", value: "مؤسسة حكومية معترف بها رسمياً", status: VERIFICATION_STATUS.VERIFIED, sourceTitle: "RUCT", sourceUrl: "https://www.educacion.gob.es/ruct/home" }),
+    makeClaim({ key: "language", labelAr: "سياسة اللغة", value: u.languagePolicy, status: VERIFICATION_STATUS.VERIFIED, sourceTitle: u.acronym, sourceUrl: u.url }),
+    makeClaim({ key: "dates_2027", labelAr: "مواعيد القبول 2027-2028", value: cal ? cal.nextCycleNote : "بانتظار النشر الرسمي", status: VERIFICATION_STATUS.AWAITING_PUBLICATION, sourceTitle: cal?.portalName || "Distrito Único", sourceUrl: cal?.portalUrl || u.url }),
+    makeClaim({ key: "tuition", labelAr: "الرسوم الحكومية الإرشادية", value: cal?.gradoTuitionNote || "وفق المرسوم الإقليمي", status: VERIFICATION_STATUS.PARTIALLY_VERIFIED, sourceTitle: cal?.portalName || u.acronym, sourceUrl: cal?.portalUrl || u.url, notes: "تؤكد بمرسوم الأسعار العامة للعام 2027-2028." }),
   ];
 });
 
 SPANISH_PRIVATE_UNIVERSITIES.forEach((u) => {
-  u.verificationStatus = "partially_verified";
+  u.country = "España";
+  u.sector = "private";
+  u.createdAt = "2026-06-01";
+  u.updatedAt = "2026-11-30";
+  u.verificationStatus = VERIFICATION_STATUS.PARTIALLY_VERIFIED;
   u.lastVerifiedAt = "2026-11-30";
+  u.nextReviewAt = computeNextReviewDate("2026-11-30", 90);
   u.tuitionVerifiedNote = "نطاقات الرسوم تقديرية إرشادية للعام السابق وتخضع لتحديث الجامعة السنوي.";
+  u.internalNotes = "في الجامعات الخاصة يجب التأكد في سجل RUCT أن البرنامج المختار Grado/Máster Oficial وليس Título Propio قبل تقديم تأشيرة الدراسة.";
   u.sources = [
-    { title: `${u.nameEs} — Admisiones`, url: u.url, publisher: u.acronym, sourceType: "official_institution", accessedAt: "2026-11-30" },
-    { title: "RUCT — Registro Oficial", url: "https://www.educacion.gob.es/ruct/home", publisher: "Ministerio de Universidades", sourceType: "government", accessedAt: "2026-11-30" },
+    makeSource({ title: `${u.nameEs} — Admisiones`, url: u.url, publisher: u.acronym, sourceType: "official_institution", sourceCategory: "university" }),
+    makeSource({ title: "RUCT — Registro Oficial", url: "https://www.educacion.gob.es/ruct/home", publisher: "Ministerio de Universidades", sourceType: "government", sourceCategory: "ruct" }),
+  ];
+  u.claims = [
+    makeClaim({ key: "existence", labelAr: "الاعتماد الجامعي في إسبانيا (RUCT)", value: `جامعة خاصة معترف بها (${u.modality})`, status: VERIFICATION_STATUS.VERIFIED, sourceTitle: "RUCT", sourceUrl: "https://www.educacion.gob.es/ruct/home" }),
+    makeClaim({ key: "tuition", labelAr: "الرسوم السنوية التقديرية", value: u.tuitionRange, status: VERIFICATION_STATUS.OUTDATED, sourceTitle: u.acronym, sourceUrl: u.url, notes: "نطاق إرشادي للعام السابق — راجع الرسوم الرسمية المحدثة لكل تخصص." }),
+    makeClaim({ key: "admission_2027", labelAr: "شروط وفتح القبول", value: u.admissionCycle || u.admissionReq, status: VERIFICATION_STATUS.PARTIALLY_VERIFIED, sourceTitle: u.acronym, sourceUrl: u.url }),
+    makeClaim({ key: "language", labelAr: "متطلبات اللغة", value: u.languagePolicy, status: VERIFICATION_STATUS.VERIFIED, sourceTitle: u.acronym, sourceUrl: u.url }),
   ];
 });
 
 DEGREE_PROGRAMS_CATALOG.forEach((d) => {
-  d.verificationStatus = "verified";
+  d.createdAt = "2026-06-01";
+  d.updatedAt = "2026-11-30";
+  d.verificationStatus = VERIFICATION_STATUS.VERIFIED;
   d.lastVerifiedAt = "2026-11-30";
+  d.nextReviewAt = computeNextReviewDate("2026-11-30", 120);
+  d.internalNotes = d.isRegulated ? "تخصص منظم: المعادلة عبر Homologación / إثبات مسار التأهيل الكامل." : "";
   d.sources = [
-    { title: d.isRegulated ? "ANECA / BOE Profesiones Reguladas" : "RUCT Titulaciones Oficiales", url: d.sourceUrl, publisher: d.isRegulated ? "ANECA" : "RUCT", sourceType: "government", accessedAt: "2026-11-30" },
+    makeSource({
+      title: d.isRegulated ? "ANECA / BOE Profesiones Reguladas" : "RUCT Titulaciones Oficiales",
+      url: d.sourceUrl,
+      publisher: d.isRegulated ? "ANECA" : "RUCT",
+      sourceType: "government",
+      sourceCategory: d.isRegulated ? "ministry" : "ruct",
+    }),
+  ];
+  d.claims = [
+    makeClaim({ key: "regulation", labelAr: "التصنيف التنظيمي للمهنة", value: d.regulatedProfession, status: VERIFICATION_STATUS.VERIFIED, sourceTitle: "BOE / ANECA", sourceUrl: d.sourceUrl }),
+    makeClaim({ key: "availability", labelAr: "الجامعات المدرجة", value: `${d.publicUniversityIds.length} حكومية · ${d.privateUniversityIds.length} خاصة`, status: VERIFICATION_STATUS.PARTIALLY_VERIFIED, sourceTitle: "RUCT / الجامعات", sourceUrl: "https://www.educacion.gob.es/ruct/home", notes: "يجب تأكيد فتح التخصص وتعداده السنوي لدى الجامعة وقت التقديم." }),
+    makeClaim({ key: "language", labelAr: "اللغة المعتادة", value: d.languageReq, status: VERIFICATION_STATUS.VERIFIED, sourceTitle: "دليل الجامعات", sourceUrl: d.sourceUrl }),
   ];
 });

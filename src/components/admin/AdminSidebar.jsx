@@ -148,7 +148,7 @@ export function AdminSidebar({
         to={item.path}
         onClick={handleNavClick}
         title={isCollapsedVisual ? item.label : undefined}
-        className={`group flex items-center h-10 px-1 mx-2 rounded-lg transition-colors select-none ${
+        className={`group flex items-center h-10 mx-3 px-0 rounded-lg transition-colors select-none ${
           active
             ? "bg-[#D3E3FD] dark:bg-[#004A77] text-[#202124] dark:text-[#C2E7FF] font-semibold"
             : "text-[#5F6368] dark:text-[#9AA0A6] font-medium hover:bg-[#E1E8F5] dark:hover:bg-[#303134] hover:text-[#202124] dark:hover:text-[#E8EAED]"
@@ -247,12 +247,12 @@ export function AdminSidebar({
         style={{ top: "calc(4rem + env(safe-area-inset-top, 0px))" }}
       >
         {/* ── Top Live Site Button (Direct external link to live site, no dropdown arrow) ── */}
-        <div className="p-2 pb-2 shrink-0">
+        <div className="px-3 py-2 shrink-0">
           <a
             href="https://crossworldspain.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center h-10 px-1 mx-auto rounded-lg bg-white dark:bg-[#282A2C] text-[#202124] dark:text-[#E8EAED] hover:bg-white/90 dark:hover:bg-[#303134] transition-colors border-0 shadow-none overflow-hidden select-none"
+            className="group flex items-center h-10 px-0 rounded-lg bg-white dark:bg-[#282A2C] text-[#202124] dark:text-[#E8EAED] hover:bg-white/90 dark:hover:bg-[#303134] transition-colors border-0 shadow-none overflow-hidden select-none"
             title="Open crossworldspain.com in new tab"
           >
             <div className="w-10 h-10 flex items-center justify-center shrink-0">
@@ -296,12 +296,12 @@ export function AdminSidebar({
         </nav>
 
         {/* ── Footer: Collapse Button & Account Status ── */}
-        <div className="p-2 shrink-0 border-0 shadow-none">
+        <div className="px-3 py-2 shrink-0 border-0 shadow-none">
           {/* Desktop Collapse Toggle */}
           <button
             type="button"
             onClick={onToggleCollapse}
-            className="w-full hidden lg:flex items-center h-10 px-1 mx-auto rounded-lg text-[#5F6368] dark:text-[#9AA0A6] hover:bg-[#E1E8F5] dark:hover:bg-[#303134] hover:text-[#202124] dark:hover:text-[#E8EAED] transition-colors cursor-pointer text-xs select-none overflow-hidden"
+            className="w-full hidden lg:flex items-center h-10 px-0 rounded-lg text-[#5F6368] dark:text-[#9AA0A6] hover:bg-[#E1E8F5] dark:hover:bg-[#303134] hover:text-[#202124] dark:hover:text-[#E8EAED] transition-colors cursor-pointer text-xs select-none overflow-hidden"
             title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
             <div className="w-10 h-10 flex items-center justify-center shrink-0">

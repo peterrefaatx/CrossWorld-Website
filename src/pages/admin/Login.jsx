@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { useNavigate, Navigate } from "react-router-dom";
+import { useNavigate, Navigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
 import { api } from "@/api/apiClient";
 import {
@@ -63,25 +63,33 @@ const sanitizeMessage = (msg) => {
   return msg.replace(/info@crossworldspain\.com/gi, "your registered administrator email");
 };
 
-function LoginContent() {
+function resolveSafeRedirect(redirectParam, role, defaultPortal = "admin") {
+  const defaultDest =
+    defaultPortal === "team"
+      ? "/team/files"
+      : role === "staff"
+      ? "/datacenter"
+      : "/islamworld";
+
+  if (!redirectParam || !redirectParam.startsWith("/") || redirectParam.startsWith("//")) {
+    return defaultDest;
+  }
+  if (redirectParam.startsWith("/islamworld/login") || redirectParam.startsWith("/team/login")) {
+    return defaultDest;
+  }
+  if (role === "staff" && redirectParam.startsWith("/islamworld")) {
+    return "/datacenter";
+  }
+  return redirectParam;
+}
+
+function LoginContent({ defaultPortal = "admin" }) {
   // Navigation & Auth
-  const { login, verify2FA, isAuthenticated, isLoadingAuth } = useAuth();
+  const { user, login, verify2FA, isAuthenticated, isLoadingAuth } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const { adminTheme, setAdminTheme, isDark } = useAdminTheme();
-
-  // ── Synchronous Instant Redirect during Render Phase (ZERO visual flash of login screen) ──
-  if (isAuthenticated) {
-    return <Navigate to="/islamworld" replace />;
-  }
-
-  // If initial auth is validating, show neutral loading shell (never flash login form)
-  if (isLoadingAuth) {
-    return (
-      <div className="min-h-screen bg-[#F0F4F9] dark:bg-[#202124] flex items-center justify-center">
-        <div className="w-8 h-8 rounded-full border-2 border-[#1A73E8] border-t-transparent animate-spin" />
-      </div>
-    );
-  }
+  const redirectParam = searchParams.get("redirect");
 
   // Step state: 'password' | '2fa'
   const [step, setStep] = useState("password");
@@ -181,6 +189,19 @@ function LoginContent() {
     }
   }, [step]);
 
+  // ── Synchronous Instant Redirect during Render Phase (after all hooks) ──
+  if (isAuthenticated) {
+    return <Navigate to={resolveSafeRedirect(redirectParam, user?.role, defaultPortal)} replace />;
+  }
+
+  if (isLoadingAuth) {
+    return (
+      <div className="min-h-screen bg-[#F0F4F9] dark:bg-[#202124] flex items-center justify-center">
+        <div className="w-8 h-8 rounded-full border-2 border-[#1A73E8] border-t-transparent animate-spin" />
+      </div>
+    );
+  }
+
   // ── Step 1: Submit Password ──
   const handlePasswordSubmit = async (e) => {
     e.preventDefault();
@@ -209,8 +230,8 @@ function LoginContent() {
             localStorage.removeItem("cw_admin_remember_me");
           }
         } catch {}
-        toast.success("Welcome back! Signed in to Admin Console.");
-        navigate("/islamworld");
+        toast.success("Welcome back! Signed in to CrossWorld.");
+        navigate(resolveSafeRedirect(redirectParam, result.user?.role, defaultPortal), { replace: true });
         return;
       }
 
@@ -326,7 +347,7 @@ function LoginContent() {
             ? "Device verified & trusted! Welcome back."
             : "Verification successful! Welcome back."
         );
-        navigate("/islamworld");
+        navigate(resolveSafeRedirect(redirectParam, result.user?.role, defaultPortal), { replace: true });
       }
     } catch (err) {
       const msg = sanitizeMessage(err.message || "Invalid verification code. Please check your inbox and try again.");
@@ -892,10 +913,10 @@ function LoginContent() {
   );
 }
 
-export default function Login() {
+export default function Login({ defaultPortal = "admin" }) {
   return (
     <AdminThemeProvider>
-      <LoginContent />
+      <LoginContent defaultPortal={defaultPortal} />
     </AdminThemeProvider>
   );
 }

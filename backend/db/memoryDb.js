@@ -542,7 +542,46 @@ export const memoryDatabase = {
       }
       return false;
     },
-  }
+  },
+
+  // Data Center Research Workspace (Shared collections, internal notes, audit logs)
+  datacenter: {
+    getWorkspace: () => {
+      if (!db.datacenterWorkspace) {
+        db.datacenterWorkspace = {
+          savedIds: [],
+          collections: [],
+          recordNotes: {},
+          auditLogs: [],
+          updatedAt: null,
+          updatedBy: '',
+        };
+      }
+      return db.datacenterWorkspace;
+    },
+    saveWorkspace: ({ savedIds = [], collections = [], recordNotes = {}, actor = 'team' }) => {
+      const prev = db.datacenterWorkspace || { auditLogs: [] };
+      const logEntry = {
+        timestamp: new Date().toISOString(),
+        actor,
+        collectionsCount: Array.isArray(collections) ? collections.length : 0,
+        notesCount: recordNotes ? Object.keys(recordNotes).length : 0,
+      };
+      db.datacenterWorkspace = {
+        savedIds,
+        collections,
+        recordNotes,
+        updatedBy: actor,
+        updatedAt: new Date().toISOString(),
+        auditLogs: [logEntry, ...(prev.auditLogs || [])].slice(0, 100),
+      };
+      save();
+      return db.datacenterWorkspace;
+    },
+    getAuditLogs: () => {
+      return (db.datacenterWorkspace?.auditLogs || []).slice(0, 100);
+    },
+  },
 };
 
 console.log('✅ JSON database initialized');

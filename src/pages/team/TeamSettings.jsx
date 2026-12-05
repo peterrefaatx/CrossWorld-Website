@@ -382,7 +382,7 @@ export default function TeamSettings() {
       {/* Team Accounts & Permissions Section */}
       <AdminCard className="border-0 shadow-none">
         <AdminCardHeader
-          title={`Team Accounts (${teamMembers.length})`}
+          title={`Unified CrossWorld Accounts (${teamMembers.length})`}
           icon={Users}
           className="bg-white dark:bg-[#282A2C]"
           action={
@@ -390,14 +390,18 @@ export default function TeamSettings() {
               <AdminButton
                 variant="primary"
                 size="sm"
-                icon={Plus}
-                onClick={handleOpenAdd}
+                icon={Shield}
+                onClick={() => navigate("/islamworld/settings")}
               >
-                Add User
+                Manage Accounts
               </AdminButton>
             )
           }
         />
+
+        <div className="px-4 py-2.5 bg-[#F8FAFD] dark:bg-[#202124] border-y border-[#F0F4F9] dark:border-[#3C4043] text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
+          All user accounts, passwords, and roles (Admin, Editor, Staff) across /islamworld, /datacenter, and /team are managed centrally in /islamworld/settings.
+        </div>
 
         <AdminCardContent className="bg-white dark:bg-[#282A2C] p-0 divide-y divide-[#F0F4F9] dark:divide-[#3C4043]">
           {teamMembers.map((member) => {

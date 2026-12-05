@@ -230,14 +230,18 @@ export default function AdminSettings() {
               </div>
 
               <div className="flex items-center justify-between text-xs pt-1">
-                <span className="text-[#5F6368] dark:text-[#9AA0A6]">Admin Role</span>
-                <AdminBadge status={user?.role === "admin" ? "admin" : "editor"} />
+                <span className="text-[#5F6368] dark:text-[#9AA0A6]">Account Role</span>
+                <AdminBadge status={user?.role || "staff"} />
               </div>
 
               <div className="flex items-center justify-between text-xs pt-1">
                 <span className={isDark ? "text-zinc-400" : "text-zinc-500"}>Access Level</span>
                 <span className={`font-medium ${isDark ? "text-zinc-200" : "text-zinc-700"}`}>
-                  {user?.role === "admin" ? "Full Access" : "Content Editor"}
+                  {user?.role === "admin"
+                    ? "Full Access (All 3 Portals)"
+                    : user?.role === "editor"
+                    ? "Editor (CMS, Data Center, Tasks)"
+                    : "Staff (Data Center & Tasks)"}
                 </span>
               </div>
             </AdminCardContent>
@@ -367,7 +371,7 @@ export default function AdminSettings() {
 
                           <td className="py-3 px-4 text-center">
                             <AdminBadge
-                              status={u.role === "admin" ? "admin" : "editor"}
+                              status={u.role || "staff"}
                             />
                           </td>
 
@@ -495,8 +499,9 @@ export default function AdminSettings() {
           <AdminDropdown
             label="Account Role & Permissions"
             options={[
-              { value: "editor", label: "Editor — Can manage articles, submissions & invoices" },
-              { value: "admin", label: "Admin — Full system access including team & testimonials" },
+              { value: "staff", label: "Staff — Data Center & Team Tasks only (Hashed Password + JWT)" },
+              { value: "editor", label: "Editor — CMS, Invoices, Data Center & Team Tasks (2FA protected)" },
+              { value: "admin", label: "Admin — Full system access & User Management (2FA protected)" },
             ]}
             value={userForm.role}
             onChange={(val) =>

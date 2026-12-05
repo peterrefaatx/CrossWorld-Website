@@ -11,9 +11,16 @@ import {
   BookOpen,
   X,
   ArrowLeft,
+  ArrowRight,
 } from "lucide-react";
 import { searchAndFilterRecords, groupSearchResults } from "./searchIndex";
 import { useDataCenterStore } from "./useDataCenterStore";
+import {
+  CATEGORY_LABELS_EN,
+  getRecordDisplayTitle,
+  getRecordLocationLabel,
+  getRecordDescriptionLabel,
+} from "./dcI18n";
 
 function TypeIcon({ type }) {
   const cls = "w-4 h-4 shrink-0";
@@ -31,7 +38,7 @@ export function DataCenterCommandModal({ open, onClose, onNavigate }) {
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef(null);
-  const { recentRecords, trackView, trackQuery } = useDataCenterStore();
+  const { lang, isEn, recentRecords, trackView, trackQuery } = useDataCenterStore();
 
   useEffect(() => {
     if (open) {
@@ -87,6 +94,7 @@ export function DataCenterCommandModal({ open, onClose, onNavigate }) {
 
   return (
     <div
+      dir={isEn ? "ltr" : "rtl"}
       className="fixed inset-0 z-[120] flex items-start justify-center px-3 bg-black/60 backdrop-blur-xs"
       style={{ paddingTop: "max(3.5rem, calc(1rem + env(safe-area-inset-top, 0px)))" }}
       onClick={onClose}
@@ -105,7 +113,11 @@ export function DataCenterCommandModal({ open, onClose, onNavigate }) {
               setQuery(e.target.value);
               setActiveIndex(0);
             }}
-            placeholder="بحث فوري (عربي / إسباني / إنجليزي): Medicina، تمريض، DAW، مصر، 1074/2026..."
+            placeholder={
+              isEn
+                ? "Instant search (AR / ES / EN): Medicina, Nursing, DAW, Egypt..."
+                : "بحث فوري (عربي / إسباني / إنجليزي): Medicina، تمريض، DAW، مصر..."
+            }
             className="flex-1 bg-transparent text-sm text-[#202124] dark:text-[#E8EAED] placeholder:text-[#5F6368] dark:placeholder:text-[#9AA0A6] focus:outline-none"
           />
           {query && (
@@ -113,7 +125,7 @@ export function DataCenterCommandModal({ open, onClose, onNavigate }) {
               type="button"
               onClick={() => setQuery("")}
               className="p-1 rounded-full hover:bg-[#F1F3F4] dark:hover:bg-[#303134] text-[#5F6368] cursor-pointer"
-              aria-label="مسح البحث"
+              aria-label={isEn ? "Clear search" : "مسح البحث"}
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -131,16 +143,23 @@ export function DataCenterCommandModal({ open, onClose, onNavigate }) {
           {!query.trim() && recentRecords.length > 0 && (
             <div className="space-y-1">
               <div className="px-2 text-[11px] font-bold text-[#5F6368] dark:text-[#9AA0A6]">
-                المعاينة مؤخراً
+                {isEn ? "Recently Viewed" : "المعاينة مؤخراً"}
               </div>
               {recentRecords.slice(0, 5).map((item) => {
                 const idx = flatItems.findIndex((f) => f.id === item.id);
+                const displayTitle = getRecordDisplayTitle(item, lang);
+                const locLabel = getRecordLocationLabel(item, lang);
+                const catLabel = isEn
+                  ? CATEGORY_LABELS_EN[item.type] || item.categoryLabel
+                  : item.categoryLabel;
                 return (
                   <button
                     key={`recent-${item.id}`}
                     type="button"
                     onClick={() => handleSelect(item)}
-                    className={`w-full flex items-center justify-between gap-3 px-3 py-2 rounded-xl text-right cursor-pointer ${
+                    className={`w-full flex items-center justify-between gap-3 px-3 py-2 rounded-xl ${
+                      isEn ? "text-left" : "text-right"
+                    } cursor-pointer ${
                       idx === activeIndex
                         ? "bg-[#D3E3FD]/60 dark:bg-[#004A77]/70"
                         : "hover:bg-[#F8F9FA] dark:hover:bg-[#303134]/60"
@@ -149,13 +168,19 @@ export function DataCenterCommandModal({ open, onClose, onNavigate }) {
                     <div className="flex items-center gap-2.5 min-w-0">
                       <TypeIcon type={item.type} />
                       <div className="min-w-0">
-                        <div className="text-xs font-semibold truncate text-[#202124] dark:text-[#E8EAED]">{item.titleAr}</div>
+                        <div className="text-xs font-semibold truncate text-[#202124] dark:text-[#E8EAED]">
+                          {displayTitle}
+                        </div>
                         <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate">
-                          {item.categoryLabel} {item.location ? `· ${item.location}` : ""}
+                          {catLabel} {locLabel ? `· ${locLabel}` : ""}
                         </div>
                       </div>
                     </div>
-                    <ArrowLeft className="w-3.5 h-3.5 text-[#5F6368] shrink-0" />
+                    {isEn ? (
+                      <ArrowRight className="w-3.5 h-3.5 text-[#5F6368] shrink-0" />
+                    ) : (
+                      <ArrowLeft className="w-3.5 h-3.5 text-[#5F6368] shrink-0" />
+                    )}
                   </button>
                 );
               })}
@@ -164,22 +189,29 @@ export function DataCenterCommandModal({ open, onClose, onNavigate }) {
 
           {grouped.length === 0 ? (
             <div className="py-8 text-center text-xs text-[#5F6368] dark:text-[#9AA0A6]">
-              لا توجد نتائج مطابقة لـ &quot;{query}&quot;
+              {isEn
+                ? `No matching results for "${query}"`
+                : `لا توجد نتائج مطابقة لـ "${query}"`}
             </div>
           ) : (
             grouped.map((grp) => (
               <div key={grp.type} className="space-y-1">
                 <div className="px-2 text-[11px] font-bold text-[#5F6368] dark:text-[#9AA0A6]">
-                  {grp.label} ({grp.items.length})
+                  {isEn ? CATEGORY_LABELS_EN[grp.type] || grp.label : grp.label} ({grp.items.length})
                 </div>
                 {grp.items.slice(0, query.trim() ? 8 : 5).map((item) => {
                   const idx = flatItems.findIndex((f) => f.id === item.id);
+                  const displayTitle = getRecordDisplayTitle(item, lang);
+                  const locLabel = getRecordLocationLabel(item, lang);
+                  const descLabel = getRecordDescriptionLabel(item, lang);
                   return (
                     <button
                       key={item.id}
                       type="button"
                       onClick={() => handleSelect(item)}
-                      className={`w-full flex items-center justify-between gap-3 px-3 py-2 rounded-xl text-right transition-colors cursor-pointer ${
+                      className={`w-full flex items-center justify-between gap-3 px-3 py-2 rounded-xl ${
+                        isEn ? "text-left" : "text-right"
+                      } transition-colors cursor-pointer ${
                         idx === activeIndex
                           ? "bg-[#D3E3FD]/60 dark:bg-[#004A77]/70"
                           : "hover:bg-[#F8F9FA] dark:hover:bg-[#303134]/60"
@@ -189,20 +221,24 @@ export function DataCenterCommandModal({ open, onClose, onNavigate }) {
                         <TypeIcon type={item.type} />
                         <div className="min-w-0">
                           <div className="text-xs font-semibold text-[#202124] dark:text-[#E8EAED] truncate">
-                            {item.titleAr}{" "}
-                            {item.titleEs && item.titleEs !== item.titleAr && (
+                            {displayTitle}{" "}
+                            {item.titleEs && item.titleEs !== displayTitle && (
                               <span className="opacity-70">
                                 — <bdi dir="ltr">{item.titleEs}</bdi>
                               </span>
                             )}
                           </div>
                           <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate">
-                            {item.location ? `${item.location} · ` : ""}
-                            {item.description}
+                            {locLabel ? `${locLabel} · ` : ""}
+                            {descLabel}
                           </div>
                         </div>
                       </div>
-                      <ArrowLeft className="w-3.5 h-3.5 text-[#5F6368] shrink-0" />
+                      {isEn ? (
+                        <ArrowRight className="w-3.5 h-3.5 text-[#5F6368] shrink-0" />
+                      ) : (
+                        <ArrowLeft className="w-3.5 h-3.5 text-[#5F6368] shrink-0" />
+                      )}
                     </button>
                   );
                 })}

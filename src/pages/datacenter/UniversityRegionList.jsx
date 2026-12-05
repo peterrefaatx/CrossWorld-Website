@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from "react";
-import { ChevronDown, ChevronLeft, MapPin, Search } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, MapPin, Search } from "lucide-react";
+import { useDataCenterStore } from "./useDataCenterStore";
 
 /**
  * Normalizes verbose Spanish campus/city labels for compact scanning.
@@ -23,7 +24,10 @@ export function UniversityRegionList({
   activeId = null,
   onSelect,
   compactThreshold = 10,
+  lang: langProp,
 }) {
+  const { lang: storeLang } = useDataCenterStore();
+  const isEn = (langProp || storeLang) === "en";
   const [filterText, setFilterText] = useState("");
   const [expandedRegions, setExpandedRegions] = useState({});
 
@@ -41,19 +45,21 @@ export function UniversityRegionList({
   const groups = useMemo(() => {
     const map = new Map();
     for (const u of filtered) {
-      const key = u.regionEs || "أخرى";
+      const key = u.regionEs || (isEn ? "Other" : "أخرى");
       if (!map.has(key)) map.set(key, []);
       map.get(key).push(u);
     }
     return Array.from(map.entries())
       .map(([region, items]) => ({ region, items }))
       .sort((a, b) => b.items.length - a.items.length || a.region.localeCompare(b.region));
-  }, [filtered]);
+  }, [filtered, isEn]);
 
   if (!universities.length) {
     return (
       <div className="px-3 py-4 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] text-xs text-[#5F6368] dark:text-[#9AA0A6] text-center">
-        لا توجد جامعات مدرجة لهذا المسار في هذا القطاع.
+        {isEn
+          ? "No universities listed for this track in this sector."
+          : "لا توجد جامعات مدرجة لهذا المسار في هذا القطاع."}
       </div>
     );
   }
@@ -85,13 +91,23 @@ export function UniversityRegionList({
       {universities.length > compactThreshold && (
         <div className="flex items-center gap-2">
           <div className="relative flex-1">
-            <Search className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search
+              className={`w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] absolute ${
+                isEn ? "left-3" : "right-3"
+              } top-1/2 -translate-y-1/2 pointer-events-none`}
+            />
             <input
               type="text"
               value={filterText}
               onChange={(e) => setFilterText(e.target.value)}
-              placeholder="ابحث بالجامعة أو الرمز أو المدينة..."
-              className="w-full h-9 pr-8 pl-3 rounded-full bg-[#F1F3F4] dark:bg-[#303134] text-xs text-[#202124] dark:text-[#E8EAED] placeholder:text-[#5F6368] dark:placeholder:text-[#9AA0A6] focus:outline-none focus:bg-white dark:focus:bg-[#202124] focus:ring-2 focus:ring-[#1A73E8]/30"
+              placeholder={
+                isEn
+                  ? "Filter by university, acronym (UCM), city, or region..."
+                  : "ابحث بالجامعة أو الرمز أو المدينة..."
+              }
+              className={`w-full h-9 ${
+                isEn ? "pl-8 pr-3" : "pr-8 pl-3"
+              } rounded-full bg-[#F1F3F4] dark:bg-[#303134] text-xs text-[#202124] dark:text-[#E8EAED] placeholder:text-[#5F6368] dark:placeholder:text-[#9AA0A6] focus:outline-none focus:bg-white dark:focus:bg-[#202124] focus:ring-2 focus:ring-[#1A73E8]/30`}
             />
           </div>
           {groups.length > 2 && !filterText.trim() && (
@@ -100,7 +116,13 @@ export function UniversityRegionList({
               onClick={toggleAll}
               className="h-9 px-3 rounded-full bg-[#F1F3F4] dark:bg-[#303134] text-[11px] font-medium text-[#202124] dark:text-[#E8EAED] hover:bg-[#E8EAED] dark:hover:bg-[#3C4043] shrink-0 cursor-pointer"
             >
-              {groups.some((g, i) => !isRegionOpen(g.region, i)) ? "فتح الكل" : "طي الكل"}
+              {groups.some((g, i) => !isRegionOpen(g.region, i))
+                ? isEn
+                  ? "Expand All"
+                  : "فتح الكل"
+                : isEn
+                ? "Collapse All"
+                : "طي الكل"}
             </button>
           )}
         </div>
@@ -110,7 +132,7 @@ export function UniversityRegionList({
       <div className="rounded-2xl overflow-hidden bg-white dark:bg-[#282A2C] divide-y divide-[#F1F3F4] dark:divide-[#3C4043]">
         {groups.length === 0 ? (
           <div className="p-4 text-center text-xs text-[#5F6368] dark:text-[#9AA0A6]">
-            لا توجد جامعة مطابقة لعبارة البحث.
+            {isEn ? "No matching universities found." : "لا توجد جامعة مطابقة لعبارة البحث."}
           </div>
         ) : (
           groups.map((grp, idx) => {
@@ -120,12 +142,14 @@ export function UniversityRegionList({
                 <button
                   type="button"
                   onClick={() => toggleRegion(grp.region, idx)}
-                  className="w-full px-3.5 py-2.5 bg-[#F8F9FA] dark:bg-[#202124] hover:bg-[#E1E8F5]/60 dark:hover:bg-[#303134] flex items-center justify-between gap-2 text-right transition-colors cursor-pointer"
+                  className={`w-full px-3.5 py-2.5 bg-[#F8F9FA] dark:bg-[#202124] hover:bg-[#E1E8F5]/60 dark:hover:bg-[#303134] flex items-center justify-between gap-2 ${
+                    isEn ? "text-left" : "text-right"
+                  } transition-colors cursor-pointer`}
                 >
                   <div className="flex items-center gap-2 min-w-0">
                     <ChevronDown
                       className={`w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0 transition-transform duration-150 ${
-                        open ? "" : "rotate-90"
+                        open ? "" : isEn ? "-rotate-90" : "rotate-90"
                       }`}
                     />
                     <span className="text-xs font-semibold text-[#202124] dark:text-[#E8EAED] truncate">
@@ -147,7 +171,9 @@ export function UniversityRegionList({
                           key={u.id}
                           type="button"
                           onClick={() => onSelect?.(u)}
-                          className={`w-full px-3.5 py-2.5 flex items-center justify-between gap-3 text-right transition-colors cursor-pointer ${
+                          className={`w-full px-3.5 py-2.5 flex items-center justify-between gap-3 ${
+                            isEn ? "text-left" : "text-right"
+                          } transition-colors cursor-pointer ${
                             isActive
                               ? "bg-[#D3E3FD]/60 dark:bg-[#004A77]/70"
                               : "hover:bg-[#F8F9FA] dark:hover:bg-[#303134]/60"
@@ -155,10 +181,10 @@ export function UniversityRegionList({
                         >
                           <div className="min-w-0 flex-1">
                             <div className="text-xs font-semibold text-[#202124] dark:text-[#E8EAED] truncate">
-                              {u.nameAr}
+                              {isEn ? u.nameEs : u.nameAr}
                             </div>
                             <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate">
-                              <bdi dir="ltr">{u.nameEs}</bdi>
+                              <bdi dir="auto">{isEn ? u.city : u.nameEs}</bdi>
                             </div>
                           </div>
 
@@ -180,7 +206,11 @@ export function UniversityRegionList({
                             >
                               <bdi dir="ltr">{u.acronym}</bdi>
                             </span>
-                            <ChevronLeft className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                            {isEn ? (
+                              <ChevronRight className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                            ) : (
+                              <ChevronLeft className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                            )}
                           </div>
                         </button>
                       );

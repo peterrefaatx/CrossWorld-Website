@@ -9,6 +9,7 @@ import TeamTaskModel from '../models/TeamTask.js';
 import TeamUserModel from '../models/TeamUser.js';
 import TeamProgramModel from '../models/TeamProgram.js';
 import TeamTombstoneModel from '../models/TeamTombstone.js';
+import DataCenterWorkspaceModel from '../models/DataCenterWorkspace.js';
 
 let useMongoDB = false;
 
@@ -462,5 +463,57 @@ export const database = {
       }
       return (memoryDatabase.teamDeletedIds || []).map(String);
     },
-  }
+  },
+
+  // ── DATA CENTER WORKSPACE ──
+  datacenter: {
+    getWorkspace: async () => {
+      if (useMongoDB) {
+        const doc = await DataCenterWorkspaceModel.findOne({ key: 'shared_team_workspace' }).lean();
+        if (doc) return toPlainObject(doc);
+      }
+      return memoryDatabase.datacenter.getWorkspace();
+    },
+    saveWorkspace: async ({ savedIds = [], collections = [], recordNotes = {}, actor = 'team' }) => {
+      const memSaved = memoryDatabase.datacenter.saveWorkspace({ savedIds, collections, recordNotes, actor });
+      if (useMongoDB) {
+        const doc = await DataCenterWorkspaceModel.findOneAndUpdate(
+          { key: 'shared_team_workspace' },
+          {
+            $set: {
+              savedIds,
+              collections,
+              recordNotes,
+              updatedBy: actor,
+              updatedAt: new Date(),
+            },
+            $push: {
+              auditLogs: {
+                $each: [
+                  {
+                    timestamp: new Date().toISOString(),
+                    actor,
+                    collectionsCount: Array.isArray(collections) ? collections.length : 0,
+                    notesCount: recordNotes ? Object.keys(recordNotes).length : 0,
+                  },
+                ],
+                $position: 0,
+                $slice: 100,
+              },
+            },
+          },
+          { upsert: true, new: true }
+        );
+        return toPlainObject(doc);
+      }
+      return memSaved;
+    },
+    getAuditLogs: async () => {
+      if (useMongoDB) {
+        const doc = await DataCenterWorkspaceModel.findOne({ key: 'shared_team_workspace' }).lean();
+        return doc?.auditLogs || [];
+      }
+      return memoryDatabase.datacenter.getAuditLogs();
+    },
+  },
 };

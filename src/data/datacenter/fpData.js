@@ -1,5 +1,6 @@
 // Official Formación Profesional (FP) Dataset in Spain (Audited 2026-11-30)
 // Grounded in TodoFP (Ministerio de Educación, Formación Profesional y Deportes), Ley Orgánica 3/2022, RD 659/2023, RCD, RD 1155/2024, and Regional Consejerías Portals.
+import { VERIFICATION_STATUS, makeClaim, makeSource, computeNextReviewDate } from "./schema.js";
 
 export const FP_METADATA = {
   academicCycle: "2027-2028 (مقارنة بدورة 2026-2027 المغلقة)",
@@ -293,18 +294,27 @@ export const FP_REGIONAL_CALENDARS_2026 = {
 // Annotate every regional FP calendar with temporal status as of 2026-11-30
 Object.values(FP_REGIONAL_CALENDARS_2026).forEach((cal) => {
   cal.cycle2026Status = "closed";
+  cal.academicYearCurrent = "2027-2028";
+  cal.academicYearReference = "2026-2027";
   cal.nextCycle2027Status = "awaiting_publication";
   cal.nextCycleNote = "تواريخ 2026-2027 المذكورة مغلقة (مرجع تاريخي). مواعيد 2027-2028 بانتظار النشر الرسمي في ربيع 2027.";
-  cal.verificationStatus = "verified";
+  cal.createdAt = "2026-06-01";
+  cal.updatedAt = "2026-11-30";
+  cal.verificationStatus = VERIFICATION_STATUS.VERIFIED;
   cal.lastVerifiedAt = "2026-11-30";
+  cal.nextReviewAt = "2027-03-01";
   cal.sources = [
-    {
+    makeSource({
       title: `Portal FP — ${cal.regionEs}`,
       url: cal.portalUrl,
       publisher: cal.regionEs,
       sourceType: "government",
-      accessedAt: "2026-11-30",
-    },
+      sourceCategory: "regional_gov",
+    }),
+  ];
+  cal.claims = [
+    makeClaim({ key: "reference_2026", labelAr: "تواريخ 2026-2027 المغلقة", value: `Medio: ${cal.medio} | Superior: ${cal.superior}`, status: VERIFICATION_STATUS.OUTDATED, sourceTitle: cal.regionEs, sourceUrl: cal.portalUrl }),
+    makeClaim({ key: "dates_2027", labelAr: "مواعيد 2027-2028", value: "بانتظار النشر الرسمي في الإقليم", status: VERIFICATION_STATUS.AWAITING_PUBLICATION, sourceTitle: cal.regionEs, sourceUrl: cal.portalUrl }),
   ];
 });
 
@@ -581,27 +591,52 @@ export const FP_CYCLES_CATALOG = [
 
 // Attach consistent audit metadata across all FP entities
 FP_PUBLIC_CENTERS.forEach((p) => {
-  p.verificationStatus = "verified";
+  p.createdAt = "2026-06-01";
+  p.updatedAt = "2026-11-30";
+  p.verificationStatus = VERIFICATION_STATUS.VERIFIED;
   p.lastVerifiedAt = "2026-11-30";
+  p.nextReviewAt = computeNextReviewDate("2026-11-30", 120);
+  p.internalNotes = "تمثل قناة التقديم الإقليمية؛ يلزم مراجعة كود المعهد الحكومي IES/CIFP الفعلي في RCD وتوفر المقاعد لكل مدينة.";
   p.sources = [
-    { title: p.nameEs, url: p.url, publisher: p.regionId, sourceType: "government", accessedAt: "2026-11-30" },
-    { title: "Registro Estatal de Centros Docentes (RCD)", url: "https://www.educacion.gob.es/centros/", publisher: "MEFPD", sourceType: "government", accessedAt: "2026-11-30" },
+    makeSource({ title: p.nameEs, url: p.url, publisher: p.regionId, sourceType: "government", sourceCategory: "regional_gov" }),
+    makeSource({ title: "Registro Estatal de Centros Docentes (RCD)", url: "https://www.educacion.gob.es/centros/", publisher: "MEFPD", sourceType: "government", sourceCategory: "rcd" }),
+  ];
+  p.claims = [
+    makeClaim({ key: "portal", labelAr: "بوابة القبول الرسمية", value: p.admissionModel, status: VERIFICATION_STATUS.VERIFIED, sourceTitle: p.regionId, sourceUrl: p.url }),
+    makeClaim({ key: "tuition", labelAr: "الرسوم الحكومية", value: p.tuition, status: VERIFICATION_STATUS.PARTIALLY_VERIFIED, sourceTitle: p.regionId, sourceUrl: p.url }),
   ];
 });
 
 FP_PRIVATE_CENTERS.forEach((p) => {
-  p.verificationStatus = "partially_verified";
+  p.createdAt = "2026-06-01";
+  p.updatedAt = "2026-11-30";
+  p.verificationStatus = VERIFICATION_STATUS.PARTIALLY_VERIFIED;
   p.lastVerifiedAt = "2026-11-30";
+  p.nextReviewAt = computeNextReviewDate("2026-11-30", 90);
+  p.internalNotes = "شبكة خاصة — لا يجوز الجزم بصلاحية كل فرع أو تخصص لإقامة الدراسة دون فحص الرمز الرسمي للفرع في RCD ونسبة الحضور (>= 50%).";
   p.sources = [
-    { title: p.nameEs, url: p.url, publisher: p.nameEs, sourceType: "official_institution", accessedAt: "2026-11-30" },
-    { title: "Registro Estatal de Centros Docentes (RCD)", url: "https://www.educacion.gob.es/centros/", publisher: "MEFPD", sourceType: "government", accessedAt: "2026-11-30" },
+    makeSource({ title: p.nameEs, url: p.url, publisher: p.nameEs, sourceType: "official_institution", sourceCategory: "provider" }),
+    makeSource({ title: "Registro Estatal de Centros Docentes (RCD)", url: "https://www.educacion.gob.es/centros/", publisher: "MEFPD", sourceType: "government", sourceCategory: "rcd" }),
+  ];
+  p.claims = [
+    makeClaim({ key: "brand", labelAr: "وجود الشبكة التعليمية", value: p.officialStatus, status: VERIFICATION_STATUS.PARTIALLY_VERIFIED, sourceTitle: p.nameEs, sourceUrl: p.url }),
+    makeClaim({ key: "campus_rcd", labelAr: "اعتماد الفرع الفردي في RCD", value: "يتطلب فحص كود المركز المختار في RCD", status: VERIFICATION_STATUS.UNVERIFIED, sourceTitle: "RCD", sourceUrl: "https://www.educacion.gob.es/centros/", notes: "اعتماد العلامة الأم لا يثبت آلياً أهلية كل فرع." }),
+    makeClaim({ key: "tuition", labelAr: "نطاق الرسوم التقديرية", value: p.tuitionRange, status: VERIFICATION_STATUS.OUTDATED, sourceTitle: p.nameEs, sourceUrl: p.url }),
+    makeClaim({ key: "visa", labelAr: "توافق تأشيرة الدراسة (RD 1155/2024)", value: p.visaCompatible, status: VERIFICATION_STATUS.PARTIALLY_VERIFIED, sourceTitle: "BOE RD 1155/2024", sourceUrl: "https://www.boe.es/eli/es/rd/2024/11/19/1155" }),
   ];
 });
 
 FP_CYCLES_CATALOG.forEach((c) => {
-  c.verificationStatus = "verified";
+  c.createdAt = "2026-06-01";
+  c.updatedAt = "2026-11-30";
+  c.verificationStatus = VERIFICATION_STATUS.VERIFIED;
   c.lastVerifiedAt = "2026-11-30";
+  c.nextReviewAt = computeNextReviewDate("2026-11-30", 150);
   c.sources = [
-    { title: `${c.titleEs} — TodoFP`, url: c.sourceUrl, publisher: "MEFPD — TodoFP", sourceType: "government", accessedAt: "2026-11-30" },
+    makeSource({ title: `${c.titleEs} — TodoFP`, url: c.sourceUrl, publisher: "MEFPD — TodoFP", sourceType: "government", sourceCategory: "todofp" }),
+  ];
+  c.claims = [
+    makeClaim({ key: "curriculum", labelAr: "المسمى والمنهج الرسمي (TodoFP)", value: `${c.titleEs} · ${c.level}`, status: VERIFICATION_STATUS.VERIFIED, sourceTitle: "TodoFP", sourceUrl: c.sourceUrl }),
+    makeClaim({ key: "visa", labelAr: "أهلية إقامة الدراسة", value: c.arraigoCompatible, status: VERIFICATION_STATUS.PARTIALLY_VERIFIED, sourceTitle: "BOE RD 1155/2024", sourceUrl: "https://www.boe.es/eli/es/rd/2024/11/19/1155", notes: "مشروطة بحضور >= 50% وبإدراج المركز في RCD." }),
   ];
 });

@@ -68,6 +68,11 @@ export function AdminBadge({
       textClass: "text-[#5F6368]",
       dotClass: "bg-[#5F6368]",
     },
+    staff: {
+      label: "Staff",
+      textClass: "text-[#137333]",
+      dotClass: "bg-[#1E8E3E]",
+    },
     active: {
       label: "Active",
       textClass: "text-[#137333]",
@@ -130,6 +135,11 @@ export function AdminBadge({
       label: "Editor",
       textClass: "text-[#BDC1C6]",
       dotClass: "bg-[#9AA0A6]",
+    },
+    staff: {
+      label: "Staff",
+      textClass: "text-[#81C995]",
+      dotClass: "bg-[#34A853]",
     },
     active: {
       label: "Active",
