@@ -161,6 +161,60 @@ test("Eligibility engine produces all 3 distinct evidence-backed outcomes withou
   });
   assert.equal(assessment.outcome, ELIGIBILITY_OUTCOMES.REQUIRES_ASSESSMENT);
   assert.ok(assessment.obstacles.some((o) => o.includes("1155/2024")));
+
+  // Age-specific obstacle rules (RD 1155/2024 Art. 52 minor rule, LO 3/2022 <19 exam bar, practical consular scrutiny)
+  const minor = evaluateApplicantEligibility({
+    countryId: "francia",
+    age: 16,
+    qualification: "eso",
+    targetPath: "fp_superior",
+    languageLevel: "b2",
+    modality: "presencial",
+    needsStudentVisa: true,
+    lang: "en",
+  });
+  assert.equal(minor.outcome, ELIGIBILITY_OUTCOMES.REQUIRES_ASSESSMENT);
+  assert.ok(minor.obstacles.some((o) => o.includes("RD 1155/2024 Art. 52")));
+  assert.ok(minor.obstacles.some((o) => o.includes("under 19")));
+
+  const adultVisaRisk = evaluateApplicantEligibility({
+    countryId: "francia",
+    age: 38,
+    qualification: "bachillerato",
+    targetPath: "fp_superior",
+    languageLevel: "b2",
+    modality: "presencial",
+    needsStudentVisa: true,
+    lang: "en",
+  });
+  assert.equal(adultVisaRisk.outcome, ELIGIBILITY_OUTCOMES.CONDITIONAL);
+  assert.ok(adultVisaRisk.verifiedFacts.some((f) => f.includes("No statutory upper age limit")));
+  assert.ok(adultVisaRisk.obstacles.some((o) => o.includes("Practical consular risk")));
+
+  // Study-gap check relative to high-school completion (~18 yrs): age 22 shows practical gap risk, age 18 does not
+  const hsGap22 = evaluateApplicantEligibility({
+    countryId: "francia",
+    age: 22,
+    qualification: "bachillerato",
+    targetPath: "grado",
+    languageLevel: "b2",
+    modality: "presencial",
+    needsStudentVisa: true,
+    lang: "en",
+  });
+  assert.ok(hsGap22.obstacles.some((o) => o.includes("study gap & coherence check (age 22")));
+
+  const hsDirect18 = evaluateApplicantEligibility({
+    countryId: "francia",
+    age: 18,
+    qualification: "bachillerato",
+    targetPath: "grado",
+    languageLevel: "b2",
+    modality: "presencial",
+    needsStudentVisa: true,
+    lang: "en",
+  });
+  assert.ok(!hsDirect18.obstacles.some((o) => o.includes("study gap")));
 });
 
 // 7. Security Redaction in Client-Facing Consultation Reports

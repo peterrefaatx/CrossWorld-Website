@@ -12,6 +12,7 @@ export default function EligibilityAssistant() {
   const { lang, isEn } = useDataCenterStore();
   const [form, setForm] = useState({
     countryId: "egipto",
+    age: "22",
     qualification: "bachillerato",
     targetPath: "grado",
     regionId: "madrid",
@@ -43,8 +44,8 @@ export default function EligibilityAssistant() {
         ? `Preliminary Eligibility Assessment — ${assessment.countrySummary}`
         : `تقييم الأهلية الأولي — ${assessment.countrySummary}`,
       subtitle: isEn
-        ? `Preliminary Outcome: ${assessment.outcomeLabel}`
-        : `النتيجة الأولية: ${assessment.outcomeLabel}`,
+        ? `Preliminary Outcome: ${assessment.outcomeLabel}${form.age ? ` | Age: ${form.age}` : ""}`
+        : `النتيجة الأولية: ${assessment.outcomeLabel}${form.age ? ` | العمر: ${form.age} سنة` : ""}`,
       sections: [
         {
           heading: isEn ? "Verified Facts & Reasons" : "الأسباب والحقائق الموثقة",
@@ -101,6 +102,28 @@ export default function EligibilityAssistant() {
               label: isEn ? `${getCountryNameEn(c)} (${c.nameEs})` : `${c.nameAr} (${c.nameEs})`,
             }))}
           />
+
+          <div className="w-full space-y-1.5 font-gsc">
+            <label
+              htmlFor="eligibility-applicant-age"
+              className="block text-xs font-semibold text-[#111827] dark:text-[#E8EAED]"
+            >
+              {isEn ? "Applicant Age (Years)" : "عمر المتقدم (بالسنوات)"}
+            </label>
+            <div className="flex items-center h-10 rounded-xl bg-white dark:bg-[#303134] border border-[#DADCE0] dark:border-[#3C4043] shadow-xs focus-within:ring-2 focus-within:ring-[#1A73E8]/30 dark:focus-within:ring-[#8AB4F8]/40 transition-all">
+              <input
+                id="eligibility-applicant-age"
+                type="number"
+                min={14}
+                max={85}
+                step={1}
+                placeholder={isEn ? "e.g. 22" : "مثال: 22"}
+                value={form.age}
+                onChange={(e) => setForm((f) => ({ ...f, age: e.target.value }))}
+                className="w-full h-full px-3.5 text-[13px] bg-transparent border-0 text-[#202124] dark:text-[#E8EAED] placeholder:text-[#5F6368] dark:placeholder:text-[#9AA0A6] focus:outline-none"
+              />
+            </div>
+          </div>
 
           <AdminSelect
             inModal
@@ -192,27 +215,27 @@ export default function EligibilityAssistant() {
               })),
             ]}
           />
+        </div>
 
-          <div className="flex flex-col justify-end gap-1.5">
-            <label className="inline-flex items-center gap-2 cursor-pointer text-[#202124] dark:text-[#E8EAED]">
-              <input
-                type="checkbox"
-                checked={form.needsStudentVisa}
-                onChange={(e) => setForm((f) => ({ ...f, needsStudentVisa: e.target.checked }))}
-                className="rounded border-[#DADCE0]"
-              />
-              <span>{isEn ? "Requires Student Visa / Residence" : "يحتاج تأشيرة / إقامة دراسة"}</span>
-            </label>
-            <label className="inline-flex items-center gap-2 cursor-pointer text-[#202124] dark:text-[#E8EAED]">
-              <input
-                type="checkbox"
-                checked={form.isRegulatedTarget}
-                onChange={(e) => setForm((f) => ({ ...f, isRegulatedTarget: e.target.checked }))}
-                className="rounded border-[#DADCE0]"
-              />
-              <span>{isEn ? "Statutorily Regulated Profession" : "تخصص / مهنة منظمة قانوناً"}</span>
-            </label>
-          </div>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs pt-0.5">
+          <label className="inline-flex items-center gap-2 cursor-pointer text-[#202124] dark:text-[#E8EAED]">
+            <input
+              type="checkbox"
+              checked={form.needsStudentVisa}
+              onChange={(e) => setForm((f) => ({ ...f, needsStudentVisa: e.target.checked }))}
+              className="rounded border-[#DADCE0]"
+            />
+            <span>{isEn ? "Requires Student Visa / Residence" : "يحتاج تأشيرة / إقامة دراسة"}</span>
+          </label>
+          <label className="inline-flex items-center gap-2 cursor-pointer text-[#202124] dark:text-[#E8EAED]">
+            <input
+              type="checkbox"
+              checked={form.isRegulatedTarget}
+              onChange={(e) => setForm((f) => ({ ...f, isRegulatedTarget: e.target.checked }))}
+              className="rounded border-[#DADCE0]"
+            />
+            <span>{isEn ? "Statutorily Regulated Profession" : "تخصص / مهنة منظمة قانوناً"}</span>
+          </label>
         </div>
       </AdminCard>
 

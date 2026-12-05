@@ -29,6 +29,7 @@ export const OUTCOME_LABELS_EN = {
 
 export function evaluateApplicantEligibility({
   countryId = "egipto",
+  age = 22,
   qualification = "bachillerato", // 'eso' | 'bachillerato' | 'fp_medio' | 'bachelor' | 'master'
   targetPath = "grado", // 'grado' | 'master' | 'fp_medio' | 'fp_superior' | 'homologacion'
   regionId = "madrid",
@@ -40,6 +41,11 @@ export function evaluateApplicantEligibility({
   lang = "ar",
 } = {}) {
   const isEn = lang === "en";
+  const numericAge = age === "" || age === null || age === undefined ? NaN : Number(age);
+  const parsedAge =
+    Number.isFinite(numericAge) && numericAge >= 10 && numericAge <= 100
+      ? Math.round(numericAge)
+      : null;
   const country = EQUIVALENCY_COUNTRIES.find((c) => c.id === countryId) || EQUIVALENCY_COUNTRIES[0];
   const degree = DEGREE_PROGRAMS_CATALOG.find((d) => d.id === targetDegreeId) || null;
   const uniCal = REGIONAL_ADMISSION_CALENDARS_2026[regionId] || null;
@@ -260,6 +266,158 @@ export function evaluateApplicantEligibility({
         ? "Declared language level preliminarily meets standard programme thresholds (subject to DELE/SIELE or institution-recognized proof)."
         : "مستوى اللغة المصرّح به يغطي مبدئياً متطلب البرامج المعتادة (رهن تقديم الشهادة الرسمية DELE/SIELE أو ما يعتمدته الجامعة)."
     );
+  }
+
+  // 4b. Age statutory rules (RD 1155/2024 Art. 52 & LO 3/2022) + practical consular scrutiny risks
+  if (parsedAge !== null) {
+    if (parsedAge < 18) {
+      if (needsStudentVisa) {
+        if (parsedAge < 17 || targetPath === "fp_medio") {
+          outcome = ELIGIBILITY_OUTCOMES.REQUIRES_ASSESSMENT;
+          obstacles.push(
+            isEn
+              ? `Statutory RD 1155/2024 Art. 52 minor restriction (age ${parsedAge}): Standard student stay/visa focuses on adults (18+); minors under 17 or applying for non-higher/FP Medio studies generally require an official student mobility programme (movilidad de alumnos) rather than a regular individual student visa.`
+              : `قيد قانوني للقُصّر (RD 1155/2024 المادة 52 — العمر ${parsedAge} سنة): إقامة الدراسة العادية موجّهة للبالغين (18+)؛ من هم دون 17 سنة أو المتقدمون لمسارات غير التعليم العالي (مثل FP Medio) يشترط لهم غالباً برنامج تبادل/حراك طلابي رسمي (Movilidad de alumnos) وليس تأشيرة دراسة فردية معتادة.`
+          );
+        } else {
+          if (outcome === ELIGIBILITY_OUTCOMES.POTENTIALLY_ELIGIBLE) {
+            outcome = ELIGIBILITY_OUTCOMES.CONDITIONAL;
+          }
+          obstacles.push(
+            isEn
+              ? `Minor higher-study exception (age 17 — RD 1155/2024 Art. 52): Permitted ONLY for higher education filed directly at the Spanish Consulate in the home country (not from inside Spain), with notarized consent from both parents/legal guardians and proof of legal tutor/custody in Spain.`
+              : `استثناء سن 17 للتعليم العالي (RD 1155/2024 المادة 52): يُسمح فقط للدراسة العليا وبشرط التقديم حصراً من القنصلية في بلد الأصل (وليس من داخل إسبانيا)، مع تفويض موثق من الوالدين وإثبات وصي/كفيل قانوني في إسبانيا.`
+          );
+        }
+        missingDocs.push(
+          isEn
+            ? "Notarized parental authorization from both parents/guardians + Legal guardian/custody & housing documentation in Spain"
+            : "موافقة وتفويض موثق من الوالدين/الأوصياء + مستندات الكفيل/الوصي القانوني والسكن في إسبانيا"
+        );
+      } else {
+        verifiedFacts.push(
+          isEn
+            ? `Minor applicant (age ${parsedAge}) already in Spain: Enrolment requires legal guardian signature and age-appropriate academic track.`
+            : `متقدم قاصر (العمر ${parsedAge} سنة) داخل إسبانيا: يتطلب التسجيل توقيع الولي القانوني وتوافق المسار مع الفئة العمرية.`
+        );
+      }
+
+      if (targetPath === "fp_medio" && qualification === "eso" && parsedAge < 16) {
+        obstacles.push(
+          isEn
+            ? `Age vs FP Grado Medio (${parsedAge} yrs): Standard entry requires completed 4º ESO equivalency (GESO, typically age 16+) or passing the regional entrance exam at age 17+ (LO 3/2022).`
+            : `العمر ومسار FP Grado Medio (${parsedAge} سنة): الدخول النظامي يتطلب إتمام معادلة 4º ESO (GESO عادةً من 16+ سنة) أو اجتياز امتحان الدخول لعمر 17+ (LO 3/2022).`
+        );
+      }
+    }
+
+    const minSuperiorExamAge = qualification === "fp_medio" ? 18 : 19;
+    if (
+      targetPath === "fp_superior" &&
+      qualification === "eso" &&
+      parsedAge < minSuperiorExamAge
+    ) {
+      outcome = ELIGIBILITY_OUTCOMES.REQUIRES_ASSESSMENT;
+      obstacles.push(
+        isEn
+          ? `Minimum exam age obstacle (${parsedAge} yrs — LO 3/2022): Applicant is under ${minSuperiorExamAge} and cannot sit the FP Grado Superior entrance exam (Prueba de Acceso >=19 yrs, or >=18 with a Grado Medio diploma) without first completing Bachillerato or FP Grado Medio.`
+          : `عائق السن القانوني للامتحان (${parsedAge} سنة — LO 3/2022): المتقدم أقل من ${minSuperiorExamAge} سنة ولا يحق له التقدم لامتحان دخول FP Grado Superior (يشترط 19+ سنة، أو 18+ لحاملي Grado Medio) قبل إتمام الثانوية أو FP Medio.`
+      );
+    }
+
+    if (targetPath === "grado" && qualification === "eso" && parsedAge >= 25) {
+      verifiedFacts.push(
+        isEn
+          ? `Adult university access option (age ${parsedAge}): Spanish public universities offer the PAU +25 entrance exam (or +45 where eligible) as an alternative to completing Bachillerato.`
+          : `خيار دخول جامعي للبالغين (العمر ${parsedAge} سنة): تتيح الجامعات الحكومية الإسبانية امتحان الدخول للكبار PAU +25 (أو +45 وفق الشروط) كمسار بديل عن الثانوية.`
+      );
+    }
+
+    if (
+      (qualification === "master" && parsedAge < 20) ||
+      (qualification === "bachelor" && parsedAge < 18)
+    ) {
+      if (outcome === ELIGIBILITY_OUTCOMES.POTENTIALLY_ELIGIBLE) {
+        outcome = ELIGIBILITY_OUTCOMES.CONDITIONAL;
+      }
+      obstacles.push(
+        isEn
+          ? `Age vs qualification check (${parsedAge} yrs with ${qualification}): Verify official graduation completion date and university accreditation before submission.`
+          : `مراجعة تناسق العمر والمؤهل (${parsedAge} سنة مع مؤهل ${qualification}): تأكد من اكتمال التخرج الرسمي واعتماد الشهادة قبل التقديم.`
+      );
+    }
+
+    const typicalCompletionAge =
+      {
+        eso: 16,
+        bachillerato: 18,
+        fp_medio: 18,
+        bachelor: 22,
+        master: 24,
+      }[qualification] ?? 18;
+    const estimatedGapYears = parsedAge - typicalCompletionAge;
+
+    if (needsStudentVisa && targetPath !== "homologacion") {
+      if (parsedAge >= 25) {
+        verifiedFacts.push(
+          isEn
+            ? `No statutory upper age limit: Spanish law (RD 1155/2024) sets NO maximum age for student visas; however, consulates review study coherence and ties strictly.`
+            : `لا يوجد حد أقصى قانوني للعمر: قانون الأجانب الإسباني (RD 1155/2024) لا يفرض سناً أقصى لتأشيرة الدراسة؛ غير أن التقييم القنصلي عملياً يدقق في منطقية المسار وروابط العودة.`
+        );
+      }
+
+      if (parsedAge >= 35) {
+        if (outcome === ELIGIBILITY_OUTCOMES.POTENTIALLY_ELIGIBLE) {
+          outcome = ELIGIBILITY_OUTCOMES.CONDITIONAL;
+        }
+        obstacles.push(
+          isEn
+            ? `Practical consular risk — high profile scrutiny (age ${parsedAge}): While RD 1155/2024 sets no legal maximum age, Spanish consulates (e.g. Cairo, Rabat) closely scrutinize genuine study intent and ties to origin country for 35+ applicants, especially for ${
+                targetPath === "master"
+                  ? "Master's tracks without clear career continuity"
+                  : "introductory, undergraduate, or vocational programmes unrelated to prior experience"
+              }.`
+            : `مخاطرة قنصلية عملية — تدقيق ملاءمة الملف (العمر ${parsedAge} سنة): رغم عدم وجود حد عمري قانوني في RD 1155/2024، تشدد القنصليات (مثل القاهرة والرباط) الفحص على جدية غرض الدراسة وروابط العودة لسن 35+، خصوصاً في ${
+                targetPath === "master"
+                  ? "برامج الماجستير غير المرتبطة بوضوح بالخبرة المهنية"
+                  : "البرامج التمهيدية أو البكالوريوس أو FP غير المتسقة مع المسار المهني السابق"
+              }.`
+        );
+        missingDocs.push(
+          isEn
+            ? "Detailed CV + Career continuity justification + Strong Motivation Letter (Carta de motivación) + Proof of economic/family ties"
+            : "سيرة ذاتية مفصلة + إثبات ارتباط الدراسة بالمسار الوظيفي + خطاب دافع قوي (Carta de motivación) + ما يثبت الروابط الاقتصادية ببلد الإقامة"
+        );
+      } else if (parsedAge >= 30 || estimatedGapYears >= 3) {
+        if (outcome === ELIGIBILITY_OUTCOMES.POTENTIALLY_ELIGIBLE) {
+          outcome = ELIGIBILITY_OUTCOMES.CONDITIONAL;
+        }
+        obstacles.push(
+          isEn
+            ? `Practical consular risk — study gap & coherence check (age ${parsedAge}${
+                estimatedGapYears >= 3
+                  ? `, ~${estimatedGapYears} yrs after typical completion at ~${typicalCompletionAge}`
+                  : ""
+              }): Not a statutory bar, but consulates scrutinize gaps and non-linear programme choices; substantiate prior work/study activity and include a tailored Motivation Letter.`
+            : `مخاطرة قنصلية عملية — فحص الفجوة الزمنية واتساق المسار (العمر ${parsedAge} سنة${
+                estimatedGapYears >= 3
+                  ? `، فجوة ~${estimatedGapYears} سنوات بعد إتمام المؤهل عادةً عند ~${typicalCompletionAge}`
+                  : ""
+              }): ليس مانعاً قانونياً لكنه محل تدقيق قنصلي؛ يجب توثيق النشاط العملي/الدراسي خلالها وإرفاق خطاب دافع (Carta de motivación) يربط البرنامج بأهدافك المهنية.`
+        );
+        missingDocs.push(
+          isEn
+            ? "Motivation Letter (Carta de motivación) + Proof of work/study activity during post-graduation gap"
+            : "خطاب دافع (Carta de motivación) + ما يثبت العمل أو الدراسة خلال الفجوة بعد آخر شهادة"
+        );
+      }
+    } else if (!needsStudentVisa && parsedAge >= 25) {
+      verifiedFacts.push(
+        isEn
+          ? `Applicant age (${parsedAge} yrs) without external visa filing: Spanish universities and FP centres impose no upper age cap for residents (TIE / Arraigo Socioformativo).`
+          : `عمر المتقدم (${parsedAge} سنة) دون حاجة لتأشيرة خارجية: الجامعات ومراكز FP الإسبانية لا تفرض سقفاً عمرياً للقبول للمقيمين داخل إسبانيا (TIE / Arraigo Socioformativo).`
+      );
+    }
   }
 
   // 5. Admission deadline reality check
