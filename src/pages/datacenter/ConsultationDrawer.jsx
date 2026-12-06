@@ -54,7 +54,7 @@ export function ConsultationDrawer({ open, onClose, onInspectRecord }) {
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer"
+            className="relative after:content-[''] after:absolute after:-inset-2 p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer touch-manipulation"
             aria-label={isEn ? "Close" : "إغلاق"}
           >
             <X className="w-4 h-4" />
@@ -100,14 +100,15 @@ export function ConsultationDrawer({ open, onClose, onInspectRecord }) {
                       </div>
                     )}
                   </button>
-                  <div className="flex items-center gap-1 shrink-0">
+                  <div className="flex items-center gap-2 shrink-0">
                     {rec.officialUrl && (
                       <a
                         href={rec.officialUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="p-1.5 rounded-lg text-[#032C48] dark:text-[#93C5FD] hover:bg-[#E2E8F0] dark:hover:bg-[#062840]"
+                        className="relative after:content-[''] after:absolute after:-inset-1.5 p-1.5 rounded-lg text-[#032C48] dark:text-[#93C5FD] hover:bg-[#E2E8F0] dark:hover:bg-[#062840] touch-manipulation"
                         title={isEn ? "Official Source" : "المصدر الرسمي"}
+                        aria-label={isEn ? "Official Source" : "المصدر الرسمي"}
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
                       </a>
@@ -115,8 +116,9 @@ export function ConsultationDrawer({ open, onClose, onInspectRecord }) {
                     <button
                       type="button"
                       onClick={() => removeFromConsultation(rec.id)}
-                      className="p-1.5 rounded-lg text-[#C5221F] hover:bg-[#FCE8E6] dark:hover:bg-[#3C1E1E] cursor-pointer"
+                      className="relative after:content-[''] after:absolute after:-inset-1.5 p-1.5 rounded-lg text-[#C5221F] hover:bg-[#FCE8E6] dark:hover:bg-[#3C1E1E] cursor-pointer touch-manipulation"
                       title={isEn ? "Remove" : "حذف"}
+                      aria-label={isEn ? "Remove" : "حذف"}
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>

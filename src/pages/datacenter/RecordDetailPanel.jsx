@@ -239,7 +239,7 @@ export function RecordDetailPanel({
                 size="xs"
                 icon={isEn ? ArrowLeft : ArrowRight}
                 onClick={onClose}
-                className={isEn ? "mr-1" : "ml-1"}
+                className={`${isEn ? "mr-1" : "ml-1"} relative after:content-[''] after:absolute after:-inset-y-2 after:-inset-x-1 touch-manipulation`}
               >
                 {resolvedBackLabel}
               </AdminButton>
@@ -259,7 +259,7 @@ export function RecordDetailPanel({
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 rounded-full hover:bg-[#E8EAED] dark:hover:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6] cursor-pointer shrink-0"
+              className="relative after:content-[''] after:absolute after:-inset-2 p-1.5 rounded-full hover:bg-[#E8EAED] dark:hover:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6] cursor-pointer shrink-0 touch-manipulation"
               aria-label={isEn ? "Close panel" : "إغلاق اللوحة"}
             >
               <X className="w-4 h-4" />
@@ -657,7 +657,7 @@ export function RecordDetailPanel({
               icon={MoreHorizontal}
               onClick={() => setMenuOpen((v) => !v)}
               aria-label={isEn ? "More actions" : "المزيد من الإجراءات"}
-              className="h-9 w-9"
+              className="relative after:content-[''] after:absolute after:-inset-1 h-9 w-9 touch-manipulation"
             />
 
             {menuOpen && (

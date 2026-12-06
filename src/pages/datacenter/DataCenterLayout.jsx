@@ -18,7 +18,9 @@ import {
   ChevronRight,
   CheckCircle2,
   LogOut,
+  AlertTriangle,
 } from "lucide-react";
+import { toast } from "sonner";
 import { AdminThemeProvider, useAdminTheme } from "@/lib/AdminThemeContext";
 import { useAuth } from "@/lib/AuthContext";
 import { useBodyScrollLock } from "@/lib/useBodyScrollLock";
@@ -118,7 +120,7 @@ function DataCenterShell() {
   const { user, logout } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
-  const { consultationRecords, isEn, toggleLang } = useDataCenterStore();
+  const { consultationRecords, isEn, toggleLang, syncState } = useDataCenterStore();
 
   const primaryNav = useMemo(() => getPrimaryNav(isEn), [isEn]);
   const secondaryNav = useMemo(() => getSecondaryNav(isEn), [isEn]);
@@ -189,9 +191,53 @@ function DataCenterShell() {
     const prevAppTitle = appTitle ? appTitle.getAttribute("content") : null;
     if (appTitle) appTitle.setAttribute("content", "CW Data Center");
 
+    let swControllerUnsub = null;
     if ("serviceWorker" in navigator) {
+      let userRequestedReload = false;
+      const activateAndReload = (waitingWorker) => {
+        if (!waitingWorker) return;
+        userRequestedReload = true;
+        waitingWorker.postMessage({ type: "SKIP_WAITING" });
+      };
+      const notifyUpdate = (waitingWorker) => {
+        toast.info(
+          isEn ? "Data Center update ready" : "يتوفر تحديث لمركز البيانات",
+          {
+            id: "dc-sw-update",
+            duration: 12000,
+            action: {
+              label: isEn ? "Reload" : "تحديث",
+              onClick: () => activateAndReload(waitingWorker),
+            },
+          }
+        );
+      };
+      const onControllerChange = () => {
+        if (userRequestedReload) {
+          window.location.reload();
+        }
+      };
+      navigator.serviceWorker.addEventListener("controllerchange", onControllerChange);
+      swControllerUnsub = () =>
+        navigator.serviceWorker.removeEventListener("controllerchange", onControllerChange);
+
       navigator.serviceWorker
         .register("/datacenter-sw.js", { scope: "/datacenter" })
+        .then((reg) => {
+          reg.update().catch(() => {});
+          if (reg.waiting && navigator.serviceWorker.controller) {
+            notifyUpdate(reg.waiting);
+          }
+          reg.addEventListener("updatefound", () => {
+            const installing = reg.installing;
+            if (!installing) return;
+            installing.addEventListener("statechange", () => {
+              if (installing.state === "installed" && navigator.serviceWorker.controller) {
+                notifyUpdate(installing);
+              }
+            });
+          });
+        })
         .catch(() => {});
     }
 
@@ -202,6 +248,7 @@ function DataCenterShell() {
     window.addEventListener("offline", handleOffline);
 
     return () => {
+      if (swControllerUnsub) swControllerUnsub();
       window.removeEventListener("online", handleOnline);
       window.removeEventListener("offline", handleOffline);
       if (robotsMeta && prevRobots) robotsMeta.setAttribute("content", prevRobots);
@@ -380,7 +427,7 @@ function DataCenterShell() {
                 toggleCollapse();
               }
             }}
-            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer active:scale-95 shrink-0"
+            className="relative after:content-[''] after:absolute after:-inset-1 w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer active:scale-95 shrink-0 touch-manipulation"
             title={isEn ? "Menu" : "القائمة"}
             aria-label={isEn ? "Toggle navigation menu" : "تبديل القائمة الجانبية"}
           >
@@ -420,11 +467,33 @@ function DataCenterShell() {
             </span>
           )}
 
+          {isOnline && syncState?.status === "auth_expired" && (
+            <button
+              type="button"
+              onClick={() => navigate("/islamworld/login?redirect=%2Fdatacenter", { replace: true })}
+              className="relative after:content-[''] after:absolute after:-inset-y-1.5 after:inset-x-0 inline-flex items-center gap-1 px-2 py-1 rounded-full bg-[#FCE8E6] dark:bg-[#3C1E1E] text-[#C5221F] dark:text-[#F28B82] text-[11px] font-semibold cursor-pointer touch-manipulation"
+              title={isEn ? "Session expired — sign in again to sync" : "انتهت الجلسة — أعد تسجيل الدخول للمزامنة"}
+            >
+              <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+              <span className="hidden md:inline">{isEn ? "Sign in" : "تسجيل"}</span>
+            </button>
+          )}
+
+          {syncState?.storageOk === false && (
+            <span
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-[#FEF7E0] dark:bg-[#3B3014] text-[#B06000] dark:text-[#FDD663] text-[11px] font-semibold"
+              title={isEn ? "Browser storage issue — changes kept in session only" : "مشكلة في تخزين المتصفح"}
+            >
+              <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+              <span className="hidden md:inline">{isEn ? "Storage" : "التخزين"}</span>
+            </span>
+          )}
+
           {!isWorkspaceHome && (
             <button
               type="button"
               onClick={() => setCommandOpen(true)}
-              className="sm:hidden w-8 h-8 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer shrink-0"
+              className="relative after:content-[''] after:absolute after:-inset-y-1.5 after:-inset-x-0.5 sm:hidden w-8 h-8 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer shrink-0 touch-manipulation"
               aria-label={isEn ? "Global Search" : "بحث شامل"}
             >
               <Search className="w-4 h-4" />
@@ -456,7 +525,7 @@ function DataCenterShell() {
             onClick={toggleLang}
             title={isEn ? "التحويل للعربية" : "Switch to English"}
             aria-label={isEn ? "Switch to Arabic" : "التبديل للإنجليزية"}
-            className="h-8 px-2 sm:px-2.5 rounded-full bg-white dark:bg-[#282A2C] text-[#202124] dark:text-[#E8EAED] hover:bg-[#E1E8F5] dark:hover:bg-[#303134] text-[11px] font-semibold transition-colors cursor-pointer shrink-0"
+            className="relative after:content-[''] after:absolute after:-inset-y-1.5 after:-inset-x-0.5 h-8 px-2 sm:px-2.5 rounded-full bg-white dark:bg-[#282A2C] text-[#202124] dark:text-[#E8EAED] hover:bg-[#E1E8F5] dark:hover:bg-[#303134] text-[11px] font-semibold transition-colors cursor-pointer shrink-0 touch-manipulation"
           >
             {isEn ? "عربي" : "EN"}
           </button>
@@ -474,7 +543,7 @@ function DataCenterShell() {
                 : "التبديل للوضع الداكن (T)"
             }
             aria-label={isEn ? "Toggle theme" : "تبديل المظهر"}
-            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer shrink-0"
+            className="relative after:content-[''] after:absolute after:-inset-y-1.5 after:-inset-x-0.5 w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer shrink-0 touch-manipulation"
           >
             {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
@@ -487,7 +556,7 @@ function DataCenterShell() {
             }}
             title={isEn ? `Sign out (${user?.email || ""})` : `تسجيل الخروج (${user?.email || ""})`}
             aria-label={isEn ? "Sign out" : "تسجيل الخروج"}
-            className="hidden min-[400px]:flex w-8 h-8 sm:w-9 sm:h-9 rounded-full items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-[#FCE8E6] hover:text-[#C5221F] dark:hover:bg-[#3C1E1E] dark:hover:text-[#F28B82] transition-colors cursor-pointer shrink-0"
+            className="hidden min-[400px]:flex relative after:content-[''] after:absolute after:-inset-y-1.5 after:-inset-x-0.5 w-8 h-8 sm:w-9 sm:h-9 rounded-full items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-[#FCE8E6] hover:text-[#C5221F] dark:hover:bg-[#3C1E1E] dark:hover:text-[#F28B82] transition-colors cursor-pointer shrink-0 touch-manipulation"
           >
             <LogOut className="w-4 h-4" />
           </button>

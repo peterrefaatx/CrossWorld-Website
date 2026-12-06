@@ -126,7 +126,7 @@ export function DataCenterCommandModal({ open, onClose, onNavigate }) {
             <button
               type="button"
               onClick={() => setQuery("")}
-              className="p-1 rounded-full hover:bg-[#F1F3F4] dark:hover:bg-[#303134] text-[#5F6368] cursor-pointer"
+              className="relative after:content-[''] after:absolute after:-inset-2.5 p-1 rounded-full hover:bg-[#F1F3F4] dark:hover:bg-[#303134] text-[#5F6368] cursor-pointer touch-manipulation"
               aria-label={isEn ? "Clear search" : "مسح البحث"}
             >
               <X className="w-3.5 h-3.5" />
@@ -135,7 +135,7 @@ export function DataCenterCommandModal({ open, onClose, onNavigate }) {
           <button
             type="button"
             onClick={onClose}
-            className="px-2.5 py-1 rounded-full text-[11px] bg-[#F1F3F4] dark:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6] cursor-pointer"
+            className="relative after:content-[''] after:absolute after:-inset-2 px-2.5 py-1 rounded-full text-[11px] bg-[#F1F3F4] dark:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6] cursor-pointer touch-manipulation"
           >
             Esc
           </button>

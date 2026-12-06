@@ -24,6 +24,7 @@ const KEY_NOTES = "cw_dc_notes_v1";
 const KEY_COMPARE = "cw_dc_compare_v1";
 const KEY_REPORT_META = "cw_dc_report_meta_v1";
 const KEY_LANG = "cw_dc_lang_v1";
+const KEY_PENDING_SYNC = "cw_dc_pending_sync_v1";
 
 function getBackendBaseUrl() {
   if (typeof window !== "undefined") {
@@ -87,20 +88,85 @@ const DEFAULT_COLLECTIONS = [
   },
 ];
 
-function safeReadJson(key, fallback) {
+function safeReadJsonWithStatus(key, fallback) {
   try {
     const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : fallback;
-  } catch {
-    return fallback;
+    if (raw === null) {
+      return { value: fallback, ok: true, empty: true, corrupted: false };
+    }
+    return { value: JSON.parse(raw), ok: true, empty: false, corrupted: false };
+  } catch (err) {
+    const corrupted = err instanceof SyntaxError;
+    return {
+      value: fallback,
+      ok: false,
+      empty: false,
+      corrupted,
+      reason: corrupted ? "corrupted_json" : "storage_unavailable",
+    };
   }
 }
 
 function safeWriteJson(key, value) {
+  let serialized;
   try {
-    localStorage.setItem(key, JSON.stringify(value));
+    serialized = JSON.stringify(value);
+  } catch (err) {
+    return { ok: false, reason: "serialization_error", message: err?.message };
+  }
+  try {
+    localStorage.setItem(key, serialized);
+    return { ok: true };
+  } catch (err) {
+    const isQuota =
+      err?.name === "QuotaExceededError" ||
+      err?.name === "NS_ERROR_DOM_QUOTA_REACHED" ||
+      err?.code === 22 ||
+      err?.code === 1014;
+    return {
+      ok: false,
+      reason: isQuota ? "quota_exceeded" : "storage_disabled",
+      message: err?.message,
+    };
+  }
+}
+
+function mergeCollections(localCols = [], remoteCols = []) {
+  const map = new Map();
+  for (const col of Array.isArray(remoteCols) ? remoteCols : []) {
+    if (col?.id) map.set(col.id, col);
+  }
+  for (const col of Array.isArray(localCols) ? localCols : []) {
+    if (!col?.id) continue;
+    const existing = map.get(col.id);
+    if (!existing) {
+      map.set(col.id, col);
+    } else {
+      const localDate = String(col.updatedAt || "");
+      const remoteDate = String(existing.updatedAt || "");
+      map.set(col.id, localDate >= remoteDate ? col : existing);
+    }
+  }
+  return Array.from(map.values()).slice(0, 100);
+}
+
+function mergeSavedIds(localIds = [], remoteIds = []) {
+  const seen = new Set();
+  const merged = [];
+  for (const id of [...(Array.isArray(localIds) ? localIds : []), ...(Array.isArray(remoteIds) ? remoteIds : [])]) {
+    if (id && !seen.has(id)) {
+      seen.add(id);
+      merged.push(id);
+    }
+  }
+  return merged.slice(0, 200);
+}
+
+function computeWorkspaceDigest({ savedIds, collections, recordNotes }) {
+  try {
+    return JSON.stringify({ savedIds, collections, recordNotes });
   } catch {
-    // ignore quota errors
+    return "";
   }
 }
 
@@ -836,95 +902,582 @@ export function DataCenterStoreProvider({ children }) {
       return "ar";
     }
   });
-  const [savedIds, setSavedIds] = useState(() => safeReadJson(KEY_SAVED, []));
-  const [recentIds, setRecentIds] = useState(() => safeReadJson(KEY_RECENT, []));
-  const [recentQueries, setRecentQueries] = useState(() => safeReadJson(KEY_QUERIES, []));
-  const [consultationIds, setConsultationIds] = useState(() => safeReadJson(KEY_CONSULTATION, []));
-  const [collections, setCollections] = useState(() => safeReadJson(KEY_COLLECTIONS, DEFAULT_COLLECTIONS));
-  const [recordNotes, setRecordNotes] = useState(() => safeReadJson(KEY_NOTES, {}));
-  const [compareIds, setCompareIds] = useState(() => safeReadJson(KEY_COMPARE, ["pub_uni_ucm", "pub_uni_ugr"]));
-  const [reportMeta, setReportMeta] = useState(() =>
-    safeReadJson(KEY_REPORT_META, { name: "", country: "", qualification: "", objective: "" })
-  );
+
+  // Load initial storage safely while detecting corruption without silently wiping keys
+  const initialReads = useRef(null);
+  if (!initialReads.current) {
+    initialReads.current = {
+      saved: safeReadJsonWithStatus(KEY_SAVED, []),
+      recent: safeReadJsonWithStatus(KEY_RECENT, []),
+      queries: safeReadJsonWithStatus(KEY_QUERIES, []),
+      consultation: safeReadJsonWithStatus(KEY_CONSULTATION, []),
+      collections: safeReadJsonWithStatus(KEY_COLLECTIONS, DEFAULT_COLLECTIONS),
+      notes: safeReadJsonWithStatus(KEY_NOTES, {}),
+      compare: safeReadJsonWithStatus(KEY_COMPARE, ["pub_uni_ucm", "pub_uni_ugr"]),
+      reportMeta: safeReadJsonWithStatus(KEY_REPORT_META, {
+        name: "",
+        country: "",
+        qualification: "",
+        objective: "",
+      }),
+      pendingSync: safeReadJsonWithStatus(KEY_PENDING_SYNC, false),
+    };
+  }
+
+  const hasInitialCorruption = Object.values(initialReads.current).some((r) => r.corrupted);
+  const [savedIds, setSavedIds] = useState(() => initialReads.current.saved.value);
+  const [recentIds, setRecentIds] = useState(() => initialReads.current.recent.value);
+  const [recentQueries, setRecentQueries] = useState(() => initialReads.current.queries.value);
+  const [consultationIds, setConsultationIds] = useState(() => initialReads.current.consultation.value);
+  const [collections, setCollections] = useState(() => initialReads.current.collections.value);
+  const [recordNotes, setRecordNotes] = useState(() => initialReads.current.notes.value);
+  const [compareIds, setCompareIds] = useState(() => initialReads.current.compare.value);
+  const [reportMeta, setReportMeta] = useState(() => initialReads.current.reportMeta.value);
   const [syncState, setSyncState] = useState(() => ({
     hasJwt: Boolean(getActiveAuthToken()),
-    status: getActiveAuthToken() ? "idle" : "local_only",
+    status: getActiveAuthToken()
+      ? typeof navigator !== "undefined" && !navigator.onLine
+        ? "offline"
+        : "syncing"
+      : "local_only",
     lastSyncedAt: null,
+    httpStatus: null,
+    pendingChanges: Boolean(initialReads.current.pendingSync.value),
+    storageOk: !hasInitialCorruption,
+    storageError: hasInitialCorruption ? "corrupted_json" : null,
   }));
-  const syncTimerRef = useRef(null);
 
-  useEffect(() => safeWriteJson(KEY_SAVED, savedIds), [savedIds]);
-  useEffect(() => {
-    try {
-      localStorage.setItem(KEY_LANG, lang);
-    } catch {}
+  const hydratedRef = useRef(!getActiveAuthToken());
+  const isApplyingRemoteRef = useRef(false);
+  const remoteAppliedHashRef = useRef("");
+  const dirtyBeforeHydrationRef = useRef(Boolean(initialReads.current.pendingSync.value));
+  const pendingSyncRef = useRef(Boolean(initialReads.current.pendingSync.value));
+  const hasMountedRef = useRef(false);
+  const lastSyncedHashRef = useRef("");
+  const retryCountRef = useRef(0);
+  const syncTimerRef = useRef(null);
+  const retryTimerRef = useRef(null);
+  const putAbortRef = useRef(null);
+  const storageToastShownRef = useRef(false);
+
+  const latestWorkspaceRef = useRef({ savedIds, collections, recordNotes });
+  latestWorkspaceRef.current = { savedIds, collections, recordNotes };
+
+  const persistLocal = useCallback((key, value, skipIfCorrupted = false) => {
+    const res = safeWriteJson(key, value);
+    if (!res.ok) {
+      setSyncState((prev) => ({
+        ...prev,
+        storageOk: false,
+        storageError: res.reason,
+      }));
+      if (!storageToastShownRef.current && !skipIfCorrupted) {
+        storageToastShownRef.current = true;
+        toast.error(
+          lang === "en"
+            ? "Browser local storage is full or disabled. Changes remain in memory only."
+            : "تعذر الحفظ في ذاكرة المتصفح (مساحة ممتلئة أو وضع التصفح الخاص) — التعديلات محفوظة مؤقتاً فقط."
+        );
+      }
+    }
+    return res;
   }, [lang]);
+
+  const markPendingSync = useCallback((pending) => {
+    pendingSyncRef.current = pending;
+    safeWriteJson(KEY_PENDING_SYNC, pending);
+    setSyncState((prev) =>
+      prev.pendingChanges === pending ? prev : { ...prev, pendingChanges: pending }
+    );
+  }, []);
+
+  // Persist local state changes safely (skip initial mount write so corrupted raw values are never blindly clobbered)
+  const mountedEffectsRef = useRef(false);
+  useEffect(() => {
+    if (!mountedEffectsRef.current) return;
+    if (!initialReads.current.saved.corrupted || savedIds.length > 0) {
+      persistLocal(KEY_SAVED, savedIds);
+    }
+  }, [savedIds, persistLocal]);
+  useEffect(() => {
+    if (!mountedEffectsRef.current) return;
+    persistLocal(KEY_LANG, lang);
+  }, [lang, persistLocal]);
+  useEffect(() => {
+    if (!mountedEffectsRef.current) return;
+    persistLocal(KEY_RECENT, recentIds);
+  }, [recentIds, persistLocal]);
+  useEffect(() => {
+    if (!mountedEffectsRef.current) return;
+    persistLocal(KEY_QUERIES, recentQueries);
+  }, [recentQueries, persistLocal]);
+  useEffect(() => {
+    if (!mountedEffectsRef.current) return;
+    persistLocal(KEY_CONSULTATION, consultationIds);
+  }, [consultationIds, persistLocal]);
+  useEffect(() => {
+    if (!mountedEffectsRef.current) return;
+    persistLocal(KEY_COLLECTIONS, collections);
+  }, [collections, persistLocal]);
+  useEffect(() => {
+    if (!mountedEffectsRef.current) return;
+    persistLocal(KEY_NOTES, recordNotes);
+  }, [recordNotes, persistLocal]);
+  useEffect(() => {
+    if (!mountedEffectsRef.current) return;
+    persistLocal(KEY_COMPARE, compareIds);
+  }, [compareIds, persistLocal]);
+  useEffect(() => {
+    if (!mountedEffectsRef.current) return;
+    persistLocal(KEY_REPORT_META, reportMeta);
+  }, [reportMeta, persistLocal]);
+  useEffect(() => {
+    mountedEffectsRef.current = true;
+  }, []);
 
   const toggleLang = useCallback(() => {
     setLang((prev) => (prev === "ar" ? "en" : "ar"));
   }, []);
-  useEffect(() => safeWriteJson(KEY_RECENT, recentIds), [recentIds]);
-  useEffect(() => safeWriteJson(KEY_QUERIES, recentQueries), [recentQueries]);
-  useEffect(() => safeWriteJson(KEY_CONSULTATION, consultationIds), [consultationIds]);
-  useEffect(() => safeWriteJson(KEY_COLLECTIONS, collections), [collections]);
-  useEffect(() => safeWriteJson(KEY_NOTES, recordNotes), [recordNotes]);
-  useEffect(() => safeWriteJson(KEY_COMPARE, compareIds), [compareIds]);
-  useEffect(() => safeWriteJson(KEY_REPORT_META, reportMeta), [reportMeta]);
 
-  // Initial server workspace pull when authenticated with real backend JWT
-  useEffect(() => {
+  const performServerPullRef = useRef(null);
+
+  const flushPutWorkspace = useCallback(async (force = false) => {
     const token = getActiveAuthToken();
-    if (!token) return;
+    if (!token) {
+      hydratedRef.current = true;
+      setSyncState((s) => ({ ...s, hasJwt: false, status: "local_only" }));
+      return;
+    }
+    if (!hydratedRef.current && !force) return;
+
+    const payload = latestWorkspaceRef.current;
+    const digest = computeWorkspaceDigest(payload);
+    if (!force && digest && digest === lastSyncedHashRef.current && !pendingSyncRef.current) {
+      setSyncState((s) => ({
+        ...s,
+        hasJwt: true,
+        status: "synced",
+        pendingChanges: false,
+      }));
+      return;
+    }
+
+    if (typeof navigator !== "undefined" && !navigator.onLine) {
+      markPendingSync(true);
+      setSyncState((s) => ({
+        ...s,
+        hasJwt: true,
+        status: "offline",
+        pendingChanges: true,
+      }));
+      return;
+    }
+
+    if (putAbortRef.current) {
+      putAbortRef.current.abort();
+    }
+    const controller = new AbortController();
+    putAbortRef.current = controller;
+    const timeoutId = setTimeout(() => controller.abort(), 12000);
+
+    try {
+      setSyncState((s) => ({ ...s, hasJwt: true, status: "syncing" }));
+      const res = await fetch(`${getBackendBaseUrl()}/v1/datacenter/workspace`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(payload),
+        signal: controller.signal,
+      });
+      clearTimeout(timeoutId);
+
+      if (res.ok) {
+        const resData = await res.json().catch(() => ({}));
+        lastSyncedHashRef.current = digest;
+        retryCountRef.current = 0;
+        clearTimeout(retryTimerRef.current);
+        markPendingSync(false);
+        setSyncState((s) => ({
+          ...s,
+          hasJwt: true,
+          status: "synced",
+          httpStatus: res.status,
+          pendingChanges: false,
+          lastSyncedAt: resData.updatedAt || new Date().toISOString(),
+        }));
+        return;
+      }
+
+      if (res.status === 401 || res.status === 403) {
+        markPendingSync(true);
+        setSyncState((s) => ({
+          ...s,
+          hasJwt: true,
+          status: "auth_expired",
+          httpStatus: res.status,
+          pendingChanges: true,
+        }));
+        return;
+      }
+
+      if (res.status === 404) {
+        setSyncState((s) => ({
+          ...s,
+          hasJwt: true,
+          status: "local_only",
+          httpStatus: 404,
+          pendingChanges: false,
+        }));
+        return;
+      }
+
+      if (res.status === 409) {
+        markPendingSync(true);
+        setSyncState((s) => ({
+          ...s,
+          hasJwt: true,
+          status: "conflict",
+          httpStatus: 409,
+          pendingChanges: true,
+        }));
+        // Re-pull remote state to merge cleanly
+        if (performServerPullRef.current) {
+          performServerPullRef.current();
+        }
+        return;
+      }
+
+      // 429 or 5xx: preserve pending flag & schedule bounded exponential backoff
+      markPendingSync(true);
+      const nextStatus = res.status === 429 ? "rate_limited" : "error";
+      setSyncState((s) => ({
+        ...s,
+        hasJwt: true,
+        status: nextStatus,
+        httpStatus: res.status,
+        pendingChanges: true,
+      }));
+      if (retryCountRef.current < 4) {
+        const delayMs = Math.min(30000, 1500 * 2 ** retryCountRef.current);
+        retryCountRef.current += 1;
+        clearTimeout(retryTimerRef.current);
+        retryTimerRef.current = setTimeout(() => {
+          flushPutWorkspace(true);
+        }, delayMs);
+      }
+    } catch (err) {
+      clearTimeout(timeoutId);
+      // Ignore intentional aborts caused by a newer local write replacing this request
+      if (err?.name === "AbortError" && putAbortRef.current !== controller) {
+        return;
+      }
+      markPendingSync(true);
+      const isOff = typeof navigator !== "undefined" && !navigator.onLine;
+      setSyncState((s) => ({
+        ...s,
+        hasJwt: true,
+        status: isOff ? "offline" : "error",
+        httpStatus: null,
+        pendingChanges: true,
+      }));
+      if (!isOff && retryCountRef.current < 4) {
+        const delayMs = Math.min(30000, 2000 * 2 ** retryCountRef.current);
+        retryCountRef.current += 1;
+        clearTimeout(retryTimerRef.current);
+        retryTimerRef.current = setTimeout(() => {
+          flushPutWorkspace(true);
+        }, delayMs);
+      }
+    }
+  }, [markPendingSync]);
+
+  // Initial & recoverable server workspace GET hydration (prevents race condition before enabling PUT writes)
+  useEffect(() => {
     let active = true;
-    (async () => {
+    let pullRetries = 0;
+    let pullRetryTimer = null;
+
+    const pullWorkspace = async () => {
+      const token = getActiveAuthToken();
+      if (!token) {
+        hydratedRef.current = true;
+        if (active) setSyncState((s) => ({ ...s, hasJwt: false, status: "local_only" }));
+        return;
+      }
+
+      if (typeof navigator !== "undefined" && !navigator.onLine) {
+        if (active) {
+          setSyncState((s) => ({
+            ...s,
+            hasJwt: true,
+            status: "offline",
+            pendingChanges: pendingSyncRef.current || dirtyBeforeHydrationRef.current,
+          }));
+        }
+        return;
+      }
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 12000);
+
       try {
-        setSyncState((s) => ({ ...s, hasJwt: true, status: "syncing" }));
+        if (active) setSyncState((s) => ({ ...s, hasJwt: true, status: "syncing" }));
         const res = await fetch(`${getBackendBaseUrl()}/v1/datacenter/workspace`, {
           headers: { Authorization: `Bearer ${token}` },
+          signal: controller.signal,
         });
+        clearTimeout(timeoutId);
+        if (!active) return;
+
         if (!res.ok) {
-          if (active) setSyncState({ hasJwt: true, status: res.status === 401 || res.status === 403 ? "auth_expired" : "local_only", lastSyncedAt: null });
+          if (res.status === 401 || res.status === 403) {
+            hydratedRef.current = false;
+            setSyncState((s) => ({
+              ...s,
+              hasJwt: true,
+              status: "auth_expired",
+              httpStatus: res.status,
+            }));
+            return;
+          }
+          if (res.status === 404) {
+            hydratedRef.current = true;
+            setSyncState((s) => ({
+              ...s,
+              hasJwt: true,
+              status: "local_only",
+              httpStatus: 404,
+            }));
+            return;
+          }
+          setSyncState((s) => ({
+            ...s,
+            hasJwt: true,
+            status: res.status === 429 ? "rate_limited" : "error",
+            httpStatus: res.status,
+          }));
+          if (pullRetries < 4) {
+            const delay = Math.min(30000, 1500 * 2 ** pullRetries);
+            pullRetries += 1;
+            pullRetryTimer = setTimeout(pullWorkspace, delay);
+          }
           return;
         }
+
         const data = await res.json();
-        if (!active || !data) return;
-        if (Array.isArray(data.savedIds) && data.savedIds.length) setSavedIds(data.savedIds);
-        if (Array.isArray(data.collections) && data.collections.length) setCollections(data.collections);
-        if (data.recordNotes && Object.keys(data.recordNotes).length) setRecordNotes(data.recordNotes);
-        setSyncState({ hasJwt: true, status: "synced", lastSyncedAt: new Date().toISOString() });
+        if (!active || !data || typeof data !== "object") return;
+
+        const hasSavedProp = Object.prototype.hasOwnProperty.call(data, "savedIds") && Array.isArray(data.savedIds);
+        const hasColsProp = Object.prototype.hasOwnProperty.call(data, "collections") && Array.isArray(data.collections);
+        const hasNotesProp =
+          Object.prototype.hasOwnProperty.call(data, "recordNotes") &&
+          data.recordNotes !== null &&
+          typeof data.recordNotes === "object" &&
+          !Array.isArray(data.recordNotes);
+
+        const local = latestWorkspaceRef.current;
+        const serverIsVirginEmpty =
+          !data.updatedAt &&
+          (!hasSavedProp || data.savedIds.length === 0) &&
+          (!hasColsProp || data.collections.length === 0) &&
+          (!hasNotesProp || Object.keys(data.recordNotes).length === 0);
+
+        const hadLocalPending = pendingSyncRef.current || dirtyBeforeHydrationRef.current;
+        const hadExistingLocalData =
+          local.savedIds.length > 0 ||
+          Object.keys(local.recordNotes || {}).length > 0;
+
+        if (serverIsVirginEmpty && (hadLocalPending || hadExistingLocalData)) {
+          // Server has never been initialized; bootstrap it cleanly with existing local data
+          hydratedRef.current = true;
+          dirtyBeforeHydrationRef.current = false;
+          flushPutWorkspace(true);
+          return;
+        }
+
+        isApplyingRemoteRef.current = true;
+        let nextSaved = hasSavedProp ? data.savedIds : local.savedIds;
+        let nextCollections = hasColsProp ? data.collections : local.collections;
+        let nextNotes = hasNotesProp ? data.recordNotes : local.recordNotes;
+
+        if (hadLocalPending) {
+          // Deterministic conflict-safe merge preserving offline/concurrent edits on both sides
+          nextSaved = mergeSavedIds(local.savedIds, hasSavedProp ? data.savedIds : []);
+          nextCollections = mergeCollections(
+            local.collections,
+            hasColsProp ? data.collections : []
+          );
+          nextNotes = {
+            ...(hasNotesProp ? data.recordNotes : {}),
+            ...(local.recordNotes || {}),
+          };
+        }
+
+        const mergedDigest = computeWorkspaceDigest({
+          savedIds: nextSaved,
+          collections: nextCollections,
+          recordNotes: nextNotes,
+        });
+        remoteAppliedHashRef.current = mergedDigest;
+        latestWorkspaceRef.current = {
+          savedIds: nextSaved,
+          collections: nextCollections,
+          recordNotes: nextNotes,
+        };
+        setSavedIds(nextSaved);
+        setCollections(nextCollections);
+        setRecordNotes(nextNotes);
+        hydratedRef.current = true;
+        dirtyBeforeHydrationRef.current = false;
+
+        if (hadLocalPending) {
+          flushPutWorkspace(true);
+        } else {
+          lastSyncedHashRef.current = mergedDigest;
+          markPendingSync(false);
+          setSyncState((s) => ({
+            ...s,
+            hasJwt: true,
+            status: "synced",
+            httpStatus: 200,
+            pendingChanges: false,
+            lastSyncedAt: data.updatedAt || new Date().toISOString(),
+          }));
+        }
+        queueMicrotask(() => {
+          isApplyingRemoteRef.current = false;
+        });
       } catch {
-        if (active) setSyncState((s) => ({ ...s, status: "offline" }));
+        clearTimeout(timeoutId);
+        if (!active) return;
+        const isOff = typeof navigator !== "undefined" && !navigator.onLine;
+        setSyncState((s) => ({
+          ...s,
+          hasJwt: true,
+          status: isOff ? "offline" : "error",
+          pendingChanges: pendingSyncRef.current || dirtyBeforeHydrationRef.current,
+        }));
+        if (!isOff && pullRetries < 4) {
+          const delay = Math.min(30000, 2000 * 2 ** pullRetries);
+          pullRetries += 1;
+          pullRetryTimer = setTimeout(pullWorkspace, delay);
+        }
       }
-    })();
+    };
+
+    performServerPullRef.current = pullWorkspace;
+    pullWorkspace();
+
+    const handleOnline = () => {
+      retryCountRef.current = 0;
+      if (!hydratedRef.current) {
+        pullWorkspace();
+      } else if (pendingSyncRef.current) {
+        flushPutWorkspace(true);
+      }
+    };
+
+    const handleOffline = () => {
+      setSyncState((s) => ({ ...s, status: "offline" }));
+    };
+
+    window.addEventListener("online", handleOnline);
+    window.addEventListener("offline", handleOffline);
+
     return () => {
       active = false;
+      clearTimeout(pullRetryTimer);
+      clearTimeout(retryTimerRef.current);
+      if (putAbortRef.current) putAbortRef.current.abort();
+      window.removeEventListener("online", handleOnline);
+      window.removeEventListener("offline", handleOffline);
     };
-  }, []);
+  }, [flushPutWorkspace, markPendingSync]);
 
-  // Debounced server sync when team collections, savedIds, or internal notes change
+  // Debounced server PUT ONLY after initial hydration succeeds (never overwrites server with pre-hydration state)
   useEffect(() => {
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
+      return;
+    }
+    if (isApplyingRemoteRef.current) return;
+
     const token = getActiveAuthToken();
     if (!token) return;
+
+    if (!hydratedRef.current) {
+      dirtyBeforeHydrationRef.current = true;
+      markPendingSync(true);
+      return;
+    }
+
+    const currentDigest = computeWorkspaceDigest({ savedIds, collections, recordNotes });
+    if (currentDigest === lastSyncedHashRef.current) return;
+    if (remoteAppliedHashRef.current && currentDigest === remoteAppliedHashRef.current) {
+      remoteAppliedHashRef.current = "";
+      return;
+    }
+    remoteAppliedHashRef.current = "";
+
+    markPendingSync(true);
     clearTimeout(syncTimerRef.current);
-    syncTimerRef.current = setTimeout(async () => {
-      try {
-        const res = await fetch(`${getBackendBaseUrl()}/v1/datacenter/workspace`, {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify({ savedIds, collections, recordNotes }),
-        });
-        if (res.ok) {
-          setSyncState({ hasJwt: true, status: "synced", lastSyncedAt: new Date().toISOString() });
-        }
-      } catch {
-        // stay resilient offline
-      }
+    syncTimerRef.current = setTimeout(() => {
+      flushPutWorkspace(false);
     }, 900);
+
     return () => clearTimeout(syncTimerRef.current);
-  }, [savedIds, collections, recordNotes]);
+  }, [savedIds, collections, recordNotes, flushPutWorkspace, markPendingSync]);
+
+  // Multi-tab synchronization via storage events without overwriting newer remote tab edits
+  useEffect(() => {
+    const onStorage = (e) => {
+      if (!e.key || e.newValue === null) return;
+      try {
+        if (e.key === KEY_LANG) {
+          setLang(e.newValue === "en" ? "en" : "ar");
+          return;
+        }
+        const parsed = JSON.parse(e.newValue);
+        if (
+          e.key === KEY_SAVED ||
+          e.key === KEY_COLLECTIONS ||
+          e.key === KEY_NOTES
+        ) {
+          isApplyingRemoteRef.current = true;
+          const nextState = { ...latestWorkspaceRef.current };
+          if (e.key === KEY_SAVED && Array.isArray(parsed)) {
+            nextState.savedIds = parsed;
+            setSavedIds(parsed);
+          }
+          if (e.key === KEY_COLLECTIONS && Array.isArray(parsed)) {
+            nextState.collections = parsed;
+            setCollections(parsed);
+          }
+          if (e.key === KEY_NOTES && parsed && typeof parsed === "object") {
+            nextState.recordNotes = parsed;
+            setRecordNotes(parsed);
+          }
+          remoteAppliedHashRef.current = computeWorkspaceDigest(nextState);
+          latestWorkspaceRef.current = nextState;
+          queueMicrotask(() => {
+            isApplyingRemoteRef.current = false;
+          });
+          return;
+        }
+        if (e.key === KEY_CONSULTATION && Array.isArray(parsed)) setConsultationIds(parsed);
+        if (e.key === KEY_RECENT && Array.isArray(parsed)) setRecentIds(parsed);
+        if (e.key === KEY_QUERIES && Array.isArray(parsed)) setRecentQueries(parsed);
+        if (e.key === KEY_COMPARE && Array.isArray(parsed)) setCompareIds(parsed);
+        if (e.key === KEY_REPORT_META && parsed && typeof parsed === "object") setReportMeta(parsed);
+      } catch {
+        // Ignore invalid cross-tab JSON
+      }
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
 
   const toggleSave = useCallback((id) => {
     setSavedIds((prev) => {
@@ -1096,7 +1649,7 @@ export function DataCenterStoreProvider({ children }) {
         fileNamePrefix: `consultation-${payload.mode}-${payload.language}`,
       });
     },
-    [consultationRecords, reportMeta, recordNotes]
+    [consultationRecords, reportMeta, recordNotes, lang]
   );
 
   return React.createElement(

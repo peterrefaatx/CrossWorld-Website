@@ -131,9 +131,10 @@ export default function AdmissionsHub() {
               <button
                 type="button"
                 onClick={() => setQuery("")}
+                aria-label={isEn ? "Clear search" : "مسح البحث"}
                 className={`absolute ${
                   isEn ? "right-3" : "left-3"
-                } top-1/2 -translate-y-1/2 p-1 text-[#5F6368] cursor-pointer`}
+                } top-1/2 -translate-y-1/2 after:content-[''] after:absolute after:-inset-2 p-1 text-[#5F6368] cursor-pointer touch-manipulation`}
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -238,19 +239,21 @@ export default function AdmissionsHub() {
                     </td>
 
                     <td className="py-3 px-4 text-end whitespace-nowrap">
-                      <div className="inline-flex items-center gap-1.5">
+                      <div className="inline-flex items-center gap-2">
                         <AdminButton
                           variant="secondary"
                           size="icon-sm"
                           icon={Copy}
                           onClick={() => copyRegionCalendar(cal, isUniv)}
                           title={isEn ? "Copy summary" : "نسخ الملخص"}
+                          aria-label={isEn ? "Copy summary" : "نسخ الملخص"}
+                          className="relative after:content-[''] after:absolute after:-inset-y-2 after:-inset-x-1 touch-manipulation"
                         />
                         <a
                           href={cal.portalUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 px-2.5 h-7 rounded-full bg-[#F1F3F4] dark:bg-[#303134] text-[11px] font-semibold text-[#1A73E8] dark:text-[#8AB4F8] hover:underline"
+                          className="relative after:content-[''] after:absolute after:-inset-y-2 after:inset-x-0 inline-flex items-center gap-1 px-2.5 h-7 rounded-full bg-[#F1F3F4] dark:bg-[#303134] text-[11px] font-semibold text-[#1A73E8] dark:text-[#8AB4F8] hover:underline touch-manipulation"
                         >
                           <span>{isEn ? "Portal" : "البوابة"}</span>
                           <ExternalLink className="w-3 h-3" />
@@ -289,19 +292,21 @@ export default function AdmissionsHub() {
                     {!isEn && cal.portalName ? ` · ${cal.portalName}` : ""}
                   </div>
                 </div>
-                <div className="flex items-center gap-1.5 shrink-0">
+                <div className="flex items-center gap-2 shrink-0">
                   <AdminButton
                     variant="secondary"
                     size="icon-sm"
                     icon={Copy}
                     onClick={() => copyRegionCalendar(cal, isUniv)}
                     title={isEn ? "Copy regional summary" : "نسخ ملخص الإقليم"}
+                    aria-label={isEn ? "Copy regional summary" : "نسخ ملخص الإقليم"}
+                    className="relative after:content-[''] after:absolute after:-inset-y-2 after:-inset-x-1 touch-manipulation"
                   />
                   <a
                     href={cal.portalUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 px-2.5 h-7 rounded-full bg-[#F1F3F4] dark:bg-[#303134] text-[11px] font-semibold text-[#1A73E8] dark:text-[#8AB4F8] hover:underline"
+                    className="relative after:content-[''] after:absolute after:-inset-y-2 after:inset-x-0 inline-flex items-center gap-1 px-2.5 h-7 rounded-full bg-[#F1F3F4] dark:bg-[#303134] text-[11px] font-semibold text-[#1A73E8] dark:text-[#8AB4F8] hover:underline touch-manipulation"
                   >
                     <span>{isEn ? "Portal" : "البوابة"}</span>
                     <ExternalLink className="w-3 h-3" />

@@ -365,7 +365,7 @@ export default function EligibilityAssistant() {
         </div>
 
         {/* Clickable Stage Stepper */}
-        <div className="flex items-center gap-1.5 overflow-x-auto flex-nowrap pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex items-center gap-1.5 overflow-x-auto overscroll-x-contain pe-2 flex-nowrap pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {steps.map((s) => {
             const active = step === s.id;
             const completed = step > s.id;

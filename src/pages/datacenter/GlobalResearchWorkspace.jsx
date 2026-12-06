@@ -304,7 +304,7 @@ export default function GlobalResearchWorkspace() {
                 aria-label={isEn ? "Clear search" : "مسح البحث"}
                 className={`absolute ${
                   isEn ? "right-3.5" : "left-3.5"
-                } top-1/2 -translate-y-1/2 p-1 rounded-full hover:bg-black/5 dark:hover:bg-white/10 text-[#5F6368] dark:text-[#9AA0A6] cursor-pointer`}
+                } top-1/2 -translate-y-1/2 after:content-[''] after:absolute after:-inset-2 p-1 rounded-full hover:bg-black/5 dark:hover:bg-white/10 text-[#5F6368] dark:text-[#9AA0A6] cursor-pointer touch-manipulation`}
               >
                 <X className="w-4 h-4" />
               </button>
@@ -336,7 +336,7 @@ export default function GlobalResearchWorkspace() {
 
         {/* Clean Scope Pills — Single-Row Swipeable on Mobile */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <div className="flex items-center gap-1 bg-[#F1F3F4] dark:bg-[#202124] p-1 rounded-full overflow-x-auto flex-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="flex items-center gap-1 bg-[#F1F3F4] dark:bg-[#202124] p-1 rounded-full overflow-x-auto overscroll-x-contain flex-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {categoryTabs.map((tab) => {
               const active = listViewMode === "search" && categoryGroup === tab.id;
               return (
@@ -356,7 +356,7 @@ export default function GlobalResearchWorkspace() {
             })}
           </div>
 
-          <div className="flex items-center gap-1.5 text-xs overflow-x-auto flex-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden shrink-0">
+          <div className="flex items-center gap-1.5 text-xs overflow-x-auto overscroll-x-contain pe-2 flex-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden shrink-0">
             <button
               type="button"
               onClick={() => setListViewMode((m) => (m === "saved" ? "search" : "saved"))}
@@ -517,7 +517,7 @@ export default function GlobalResearchWorkspace() {
       {/* Mobile Quick Starter Strip (< lg only, surfaced cleanly above starter list) */}
       {showStarterList && (
         <div className="lg:hidden space-y-2.5">
-          <div className="flex items-center gap-1.5 overflow-x-auto flex-nowrap pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="flex items-center gap-1.5 overflow-x-auto overscroll-x-contain pe-2 flex-nowrap pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {QUICK_SEARCH_EXAMPLES.map((p) => (
               <button
                 key={`mob-${p.q}`}
@@ -762,7 +762,7 @@ export default function GlobalResearchWorkspace() {
                               </div>
                             </button>
 
-                            <div className="flex items-center gap-0.5 shrink-0">
+                            <div className="flex items-center gap-2 shrink-0">
                               <button
                                 type="button"
                                 onClick={() => toggleSave(item.id)}
@@ -775,7 +775,8 @@ export default function GlobalResearchWorkspace() {
                                     ? "Save record"
                                     : "حفظ السجل"
                                 }
-                                className={`p-1.5 rounded-full cursor-pointer ${
+                                aria-label={isSaved(item.id) ? (isEn ? "Remove from saved" : "إزالة من المحفوظات") : (isEn ? "Save record" : "حفظ السجل")}
+                                className={`relative after:content-[''] after:absolute after:-inset-y-2 after:-inset-x-1 p-1.5 rounded-full cursor-pointer touch-manipulation ${
                                   isSaved(item.id)
                                     ? "text-[#1A73E8] dark:text-[#8AB4F8]"
                                     : "text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10"
@@ -787,7 +788,8 @@ export default function GlobalResearchWorkspace() {
                                 type="button"
                                 onClick={() => addToConsultation(item.id)}
                                 title={isEn ? "Add to consultation" : "أضف للاستشارة"}
-                                className={`p-1.5 rounded-full cursor-pointer ${
+                                aria-label={isEn ? "Add to consultation" : "أضف للاستشارة"}
+                                className={`relative after:content-[''] after:absolute after:-inset-y-2 after:-inset-x-1 p-1.5 rounded-full cursor-pointer touch-manipulation ${
                                   isInConsultation(item.id)
                                     ? "text-[#137333] dark:text-[#81C995]"
                                     : "text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#1A73E8] hover:bg-black/5 dark:hover:bg-white/10"

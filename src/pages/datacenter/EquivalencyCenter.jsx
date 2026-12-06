@@ -667,14 +667,14 @@ export default function EquivalencyCenter() {
                   aria-label={isEn ? "Clear country search" : "مسح البحث"}
                   className={`absolute ${
                     isEn ? "right-3" : "left-3"
-                  } top-1/2 -translate-y-1/2 p-1 text-[#5F6368] cursor-pointer`}
+                  } top-1/2 -translate-y-1/2 after:content-[''] after:absolute after:-inset-2 p-1 text-[#5F6368] cursor-pointer touch-manipulation`}
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
               )}
             </div>
 
-            <div className="flex items-center gap-1.5 overflow-x-auto flex-nowrap pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="flex items-center gap-1.5 overflow-x-auto overscroll-x-contain pe-2 flex-nowrap pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {QUICK_COUNTRIES.map((id) => {
                 const c = EQUIVALENCY_COUNTRIES.find((x) => x.id === id);
                 if (!c) return null;

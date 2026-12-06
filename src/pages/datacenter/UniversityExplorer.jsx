@@ -223,7 +223,7 @@ export default function UniversityExplorer({ sector = "all" }) {
                 onClick={() => setQuery("")}
                 className={`absolute ${
                   isEn ? "right-3" : "left-3"
-                } top-1/2 -translate-y-1/2 p-1 text-[#5F6368] cursor-pointer`}
+                } top-1/2 -translate-y-1/2 after:content-[''] after:absolute after:-inset-2 p-1 text-[#5F6368] cursor-pointer touch-manipulation`}
                 aria-label={isEn ? "Clear" : "مسح"}
               >
                 <X className="w-3.5 h-3.5" />
@@ -269,7 +269,7 @@ export default function UniversityExplorer({ sector = "all" }) {
             ))}
           </div>
 
-          <div className="flex items-center gap-1.5 overflow-x-auto flex-nowrap pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="flex items-center gap-1.5 overflow-x-auto overscroll-x-contain pe-2 flex-nowrap pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {DEGREE_PROGRAMS_CATALOG.slice(0, 7).map((deg) => {
               const active = selectedDegreeId === deg.id;
               return (
@@ -345,7 +345,7 @@ export default function UniversityExplorer({ sector = "all" }) {
               <button
                 type="button"
                 onClick={() => setFiltersOpen(false)}
-                className="p-1.5 rounded-full text-[#5F6368] hover:bg-black/5 dark:hover:bg-white/10"
+                className="relative after:content-[''] after:absolute after:-inset-2 p-1.5 rounded-full text-[#5F6368] hover:bg-black/5 dark:hover:bg-white/10 touch-manipulation cursor-pointer"
                 aria-label={isEn ? "Close" : "إغلاق"}
               >
                 <X className="w-4 h-4" />
