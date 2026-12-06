@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { X, Copy, FileDown, Trash2, ClipboardList, ExternalLink } from "lucide-react";
 import { AdminButton, AdminSelect } from "@/components/admin";
+import { useBodyScrollLock } from "@/lib/useBodyScrollLock";
 import { useDataCenterStore } from "./useDataCenterStore";
 import { CATEGORY_LABELS_EN, getRecordDisplayTitle } from "./dcI18n";
 
@@ -19,6 +20,7 @@ export function ConsultationDrawer({ open, onClose, onInspectRecord }) {
 
   const [reportMode, setReportMode] = useState("client"); // 'client' | 'internal'
   const [reportLang, setReportLang] = useState(lang); // 'ar' | 'en' | 'es'
+  useBodyScrollLock(open);
 
   useEffect(() => {
     setReportLang(lang);
@@ -27,9 +29,9 @@ export function ConsultationDrawer({ open, onClose, onInspectRecord }) {
   if (!open) return null;
 
   return (
-    <div dir={isEn ? "ltr" : "rtl"} className="fixed inset-0 z-[120] flex justify-end bg-black/50 backdrop-blur-xs" onClick={onClose}>
+    <div dir={isEn ? "ltr" : "rtl"} className="fixed inset-0 z-[120] flex justify-end bg-black/50 backdrop-blur-xs overscroll-contain" onClick={onClose}>
       <div
-        className="w-full max-w-md h-[100dvh] bg-white dark:bg-[#282A2C] border-0 flex flex-col shadow-2xl"
+        className="w-full max-w-md h-[100dvh] bg-white dark:bg-[#282A2C] border-0 flex flex-col overflow-hidden shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div
@@ -59,7 +61,10 @@ export function ConsultationDrawer({ open, onClose, onInspectRecord }) {
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-4 space-y-2.5">
+        <div
+          className="flex-1 min-h-0 overflow-y-auto overscroll-y-contain touch-pan-y p-4 space-y-2.5"
+          style={{ WebkitOverflowScrolling: "touch" }}
+        >
           {consultationRecords.length === 0 ? (
             <div className="py-12 text-center text-xs text-[#64748B] dark:text-[#94A3B8]">
               {isEn ? "No records in consultation." : "لا توجد سجلات في الاستشارة."}

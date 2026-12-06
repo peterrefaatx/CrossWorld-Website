@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { ChevronDown, Check, Filter } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAdminTheme } from "@/lib/AdminThemeContext";
+import { useBodyScrollLock } from "@/lib/useBodyScrollLock";
 import { useAdminModal } from "./AdminModalContext";
 
 /**
@@ -33,6 +34,7 @@ export function AdminDropdown({
   const openedAtRef = useRef(0);
 
   const { adminTheme, isDark } = useAdminTheme();
+  useBodyScrollLock(isOpen, 767);
   const { inModal } = useAdminModal();
   const isInModal = inModalProp !== undefined ? inModalProp : inModal;
 
@@ -89,11 +91,14 @@ export function AdminDropdown({
     }
   };
 
-  // Keep dropdown locked to trigger during resize and scroll
+  // Keep dropdown locked to trigger during resize and external scroll (never re-measure during internal menu scroll)
   useEffect(() => {
     if (!isOpen) return;
 
-    const handleUpdate = () => {
+    const handleUpdate = (e) => {
+      if (e?.type === "scroll" && popoverRef.current && popoverRef.current.contains(e.target)) {
+        return;
+      }
       const pos = calculatePosition();
       if (pos) setCoords(pos);
     };
@@ -326,29 +331,38 @@ export function AdminDropdown({
         createPortal(
           <AnimatePresence>
             {isOpen && coords && (
-              <motion.div
-                ref={popoverRef}
-                role="listbox"
-                initial={{ opacity: 0, y: coords.openUp ? 8 : -8, scale: 0.97 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: coords.openUp ? 8 : -8, scale: 0.97 }}
-                transition={{ duration: 0.15, ease: "easeOut" }}
-                style={{
-                  position: "fixed",
-                  top: coords.top !== undefined ? `${coords.top}px` : undefined,
-                  bottom: coords.bottom !== undefined ? `${coords.bottom}px` : undefined,
-                  left: coords.left !== undefined ? `${coords.left}px` : undefined,
-                  right: coords.right !== undefined ? `${coords.right}px` : undefined,
-                  width: `${coords.width}px`,
-                  zIndex: 999999,
-                }}
-                className={`rounded-xl border overflow-hidden shadow-2xl ${
-                  th.popoverBg
-                } ${th.popoverBorder} ${th.popoverShadow} admin-scope font-gsc select-none ${
-                  isDark ? "dark text-[#E8EAED]" : "text-[#111827]"
-                }`}
-              >
-                <div className="max-h-60 overflow-y-auto text-xs no-scrollbar">
+              <>
+                <div
+                  className="fixed inset-0 z-[999998] md:hidden touch-none"
+                  onClick={() => setIsOpen(false)}
+                  aria-hidden="true"
+                />
+                <motion.div
+                  ref={popoverRef}
+                  role="listbox"
+                  initial={{ opacity: 0, y: coords.openUp ? 8 : -8, scale: 0.97 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: coords.openUp ? 8 : -8, scale: 0.97 }}
+                  transition={{ duration: 0.15, ease: "easeOut" }}
+                  style={{
+                    position: "fixed",
+                    top: coords.top !== undefined ? `${coords.top}px` : undefined,
+                    bottom: coords.bottom !== undefined ? `${coords.bottom}px` : undefined,
+                    left: coords.left !== undefined ? `${coords.left}px` : undefined,
+                    right: coords.right !== undefined ? `${coords.right}px` : undefined,
+                    width: `${coords.width}px`,
+                    zIndex: 999999,
+                  }}
+                  className={`rounded-xl border overflow-hidden shadow-2xl overscroll-contain ${
+                    th.popoverBg
+                  } ${th.popoverBorder} ${th.popoverShadow} admin-scope font-gsc select-none ${
+                    isDark ? "dark text-[#E8EAED]" : "text-[#111827]"
+                  }`}
+                >
+                  <div
+                    className="max-h-60 overflow-y-auto overscroll-y-contain touch-pan-y text-xs no-scrollbar"
+                    style={{ WebkitOverflowScrolling: "touch" }}
+                  >
                   {options.map((opt) => {
                     const optValue = typeof opt === "object" ? opt.value : opt;
                     const optLabel = typeof opt === "object" ? opt.label : opt;
@@ -397,8 +411,9 @@ export function AdminDropdown({
                       </button>
                     );
                   })}
-                </div>
-              </motion.div>
+                  </div>
+                </motion.div>
+              </>
             )}
           </AnimatePresence>,
           document.body

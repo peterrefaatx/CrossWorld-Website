@@ -32,6 +32,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { AdminButton } from "@/components/admin";
+import { useBodyScrollLock } from "@/lib/useBodyScrollLock";
 import {
   VERIFICATION_LABELS_AR,
   VERIFICATION_LABELS_EN,
@@ -136,6 +137,7 @@ export function RecordDetailPanel({
   const [menuOpen, setMenuOpen] = useState(false);
   const [noteDraft, setNoteDraft] = useState("");
   const menuRef = useRef(null);
+  useBodyScrollLock(isMobileOverlay, 1023);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -203,7 +205,7 @@ export function RecordDetailPanel({
   };
 
   const containerClass = isMobileOverlay
-    ? "fixed inset-0 h-[100dvh] z-[110] bg-[#F0F4F9] dark:bg-[#202124] flex flex-col overflow-hidden"
+    ? "fixed inset-0 h-[100dvh] z-[110] bg-[#F0F4F9] dark:bg-[#202124] flex flex-col overflow-hidden overscroll-contain"
     : "bg-white dark:bg-[#282A2C] rounded-2xl border-0 shadow-none flex flex-col overflow-hidden";
 
   return (
@@ -398,8 +400,9 @@ export function RecordDetailPanel({
       {/* Body (Scrollable only inside mobile fullscreen overlay; full natural height on desktop) */}
       <div
         className={`p-4 sm:p-5 space-y-4 text-xs bg-white dark:bg-[#282A2C] ${
-          isMobileOverlay ? "flex-1 overflow-y-auto" : ""
+          isMobileOverlay ? "flex-1 min-h-0 overflow-y-auto overscroll-y-contain touch-pan-y" : ""
         }`}
+        style={isMobileOverlay ? { WebkitOverflowScrolling: "touch" } : undefined}
       >
         {record.type === "country" && m.country && (
           <CountryDetailBody

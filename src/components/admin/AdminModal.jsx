@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { useAdminTheme } from "@/lib/AdminThemeContext";
+import { useBodyScrollLock } from "@/lib/useBodyScrollLock";
 import { AdminModalContext } from "./AdminModalContext";
 
 export function AdminModal({
@@ -14,6 +15,7 @@ export function AdminModal({
   maxWidth = "max-w-lg",
 }) {
   const { adminTheme, isDark } = useAdminTheme();
+  useBodyScrollLock(open);
 
   useEffect(() => {
     if (!open) return;
@@ -21,10 +23,8 @@ export function AdminModal({
       if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", handleKeyDown);
-    document.body.style.overflow = "hidden";
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "";
     };
   }, [open, onClose]);
 
@@ -56,7 +56,7 @@ export function AdminModal({
   const th = themeStyles[adminTheme] || themeStyles.zinc;
 
   return createPortal(
-    <div className={`fixed inset-0 z-[9999] flex items-center justify-center p-4 admin-scope font-roboto-admin overflow-y-auto ${isDark ? "dark text-zinc-100" : "text-zinc-900"}`}>
+    <div className={`fixed inset-0 z-[9999] flex items-center justify-center p-4 admin-scope font-roboto-admin overscroll-contain ${isDark ? "dark text-zinc-100" : "text-zinc-900"}`}>
       {/* Backdrop */}
       <div
         className="fixed inset-0 bg-black/45 backdrop-blur-[3px] animate-google-scrim"
@@ -101,7 +101,10 @@ export function AdminModal({
           )}
 
           {/* Body */}
-          <div className={`p-6 overflow-y-auto space-y-4 text-xs ${th.body}`}>
+          <div
+            className={`p-6 flex-1 min-h-0 overflow-y-auto overscroll-y-contain touch-pan-y space-y-4 text-xs ${th.body}`}
+            style={{ WebkitOverflowScrolling: "touch" }}
+          >
             {children}
           </div>
 

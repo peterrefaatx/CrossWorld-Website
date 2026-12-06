@@ -507,47 +507,6 @@ body:not(:has(.admin-scope)) {
     border-color: #52525b !important;
     box-shadow: 0 0 0 1px rgba(161, 161, 170, 0.25) !important;
   }
-
-  /* ─── Browser Autofill & Saved Password Dark/Light Overrides ─── */
-  input:-webkit-autofill,
-  input:-webkit-autofill:hover,
-  input:-webkit-autofill:focus,
-  input:-webkit-autofill:active,
-  input:autofill,
-  textarea:-webkit-autofill,
-  select:-webkit-autofill {
-    -webkit-text-fill-color: #202124 !important;
-    color: #202124 !important;
-    -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
-    box-shadow: 0 0 0 1000px #ffffff inset !important;
-    caret-color: #1a73e8 !important;
-    transition: background-color 5000000s ease-in-out 0s !important;
-  }
-
-  .dark input:-webkit-autofill,
-  .dark input:-webkit-autofill:hover,
-  .dark input:-webkit-autofill:focus,
-  .dark input:-webkit-autofill:active,
-  .dark input:autofill,
-  .dark textarea:-webkit-autofill,
-  .dark select:-webkit-autofill,
-  .dark .admin-scope input:-webkit-autofill,
-  .dark .admin-scope input:-webkit-autofill:hover,
-  .dark .admin-scope input:-webkit-autofill:focus,
-  .dark .admin-scope input:-webkit-autofill:active,
-  .dark .admin-scope input:autofill,
-  .admin-scope.dark input:-webkit-autofill,
-  .admin-scope.dark input:-webkit-autofill:hover,
-  .admin-scope.dark input:-webkit-autofill:focus,
-  .admin-scope.dark input:-webkit-autofill:active,
-  .admin-scope.dark input:autofill {
-    -webkit-text-fill-color: #E8EAED !important;
-    color: #E8EAED !important;
-    -webkit-box-shadow: 0 0 0 1000px #303134 inset !important;
-    box-shadow: 0 0 0 1000px #303134 inset !important;
-    caret-color: #8AB4F8 !important;
-    transition: background-color 5000000s ease-in-out 0s !important;
-  }
 }
 
 @layer utilities {
@@ -637,22 +596,20 @@ body:not(:has(.admin-scope)) {
   }
 
   html {
-    scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     -ms-text-size-adjust: 100%;
     text-size-adjust: 100%;
     touch-action: manipulation;
   }
 
-  * {
-    box-sizing: border-box;
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
-  *,
-  *::before,
-  *::after {
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
+  * {
+    box-sizing: border-box;
   }
 
   a,
@@ -735,17 +692,6 @@ body:not(:has(.admin-scope)) {
   img {
     image-rendering: -webkit-optimize-contrast;
     image-rendering: optimize-contrast;
-    backface-visibility: hidden;
-    transform: translateZ(0);
-  }
-
-  /* ─── GPU acceleration for animated elements ─────────────────── */
-  .animate-float,
-  .animate-float-delayed,
-  [class*="motion-"],
-  [class*="animate-"] {
-    transform: translateZ(0);
-    will-change: transform;
   }
 }
 

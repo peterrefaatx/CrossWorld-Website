@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { AdminCard, AdminButton } from "@/components/admin";
+import { useBodyScrollLock } from "@/lib/useBodyScrollLock";
 import {
   EQUIVALENCY_COUNTRIES,
   EQUIVALENCY_METADATA,
@@ -115,6 +116,7 @@ export default function EquivalencyCenter() {
   const [equivTableOpen, setEquivTableOpen] = useState(true);
   const [mobileCountryOpen, setMobileCountryOpen] = useState(false);
   const detailColRef = useRef(null);
+  useBodyScrollLock(mobileCountryOpen && mode === "secondary", 1023);
 
   useEffect(() => {
     const c = searchParams.get("country");
@@ -992,7 +994,7 @@ export default function EquivalencyCenter() {
       {mobileCountryOpen && selectedCountry && mode === "secondary" && (
         <div
           dir={isEn ? "ltr" : "rtl"}
-          className="lg:hidden fixed inset-0 h-[100dvh] z-[110] bg-[#F0F4F9] dark:bg-[#202124] flex flex-col overflow-hidden"
+          className="lg:hidden fixed inset-0 h-[100dvh] z-[110] bg-[#F0F4F9] dark:bg-[#202124] flex flex-col overflow-hidden overscroll-contain"
         >
           <div
             className="px-4 pb-3 bg-[#F8F9FA] dark:bg-[#282A2C] border-b border-[#E8EAED] dark:border-[#3C4043] shrink-0 space-y-2"
@@ -1031,7 +1033,10 @@ export default function EquivalencyCenter() {
             </div>
           </div>
 
-          <div className="flex-1 overflow-y-auto p-3.5 space-y-3">
+          <div
+            className="flex-1 min-h-0 overflow-y-auto overscroll-y-contain touch-pan-y p-3.5 space-y-3"
+            style={{ WebkitOverflowScrolling: "touch" }}
+          >
             {renderCountryDetailContent(true)}
           </div>
 

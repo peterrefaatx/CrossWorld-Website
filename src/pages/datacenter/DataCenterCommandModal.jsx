@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { searchAndFilterRecords, groupSearchResults } from "./searchIndex";
 import { useDataCenterStore } from "./useDataCenterStore";
+import { useBodyScrollLock } from "@/lib/useBodyScrollLock";
 import {
   CATEGORY_LABELS_EN,
   getRecordDisplayTitle,
@@ -39,6 +40,7 @@ export function DataCenterCommandModal({ open, onClose, onNavigate }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef(null);
   const { lang, isEn, recentRecords, trackView, trackQuery } = useDataCenterStore();
+  useBodyScrollLock(open);
 
   useEffect(() => {
     if (open) {
@@ -95,7 +97,7 @@ export function DataCenterCommandModal({ open, onClose, onNavigate }) {
   return (
     <div
       dir={isEn ? "ltr" : "rtl"}
-      className="fixed inset-0 z-[120] flex items-start justify-center px-3 bg-black/60 backdrop-blur-xs"
+      className="fixed inset-0 z-[120] flex items-start justify-center px-3 bg-black/60 backdrop-blur-xs overscroll-contain"
       style={{ paddingTop: "max(3.5rem, calc(1rem + env(safe-area-inset-top, 0px)))" }}
       onClick={onClose}
     >
@@ -139,7 +141,10 @@ export function DataCenterCommandModal({ open, onClose, onNavigate }) {
           </button>
         </div>
 
-        <div className="max-h-[65vh] overflow-y-auto p-3 space-y-3">
+        <div
+          className="max-h-[65dvh] min-h-0 overflow-y-auto overscroll-y-contain touch-pan-y p-3 space-y-3"
+          style={{ WebkitOverflowScrolling: "touch" }}
+        >
           {!query.trim() && recentRecords.length > 0 && (
             <div className="space-y-1">
               <div className="px-2 text-[11px] font-bold text-[#5F6368] dark:text-[#9AA0A6]">

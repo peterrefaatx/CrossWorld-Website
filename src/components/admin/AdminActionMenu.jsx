@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { MoreHorizontal } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAdminTheme } from "@/lib/AdminThemeContext";
+import { useBodyScrollLock } from "@/lib/useBodyScrollLock";
 
 /**
  * Animated Action Dropdown Menu (e.g. Edit / Delete / Mark Complete on cards & table rows)
@@ -25,6 +26,7 @@ export function AdminActionMenu({
   const [coords, setCoords] = useState(null);
 
   const { adminTheme, isDark } = useAdminTheme();
+  useBodyScrollLock(isOpen, 767);
 
   // Exact theme styles matching AdminDropdown (Filters select)
   const themeStyles = {
@@ -214,7 +216,8 @@ export function AdminActionMenu({
                       },
                     },
                   }}
-                  className="max-h-60 overflow-y-auto text-xs no-scrollbar"
+                  className="max-h-60 overflow-y-auto overscroll-y-contain touch-pan-y text-xs no-scrollbar"
+                  style={{ WebkitOverflowScrolling: "touch" }}
                 >
                   {items.map((item, idx) => {
                     const IconComp = item.icon;

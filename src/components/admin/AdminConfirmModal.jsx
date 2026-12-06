@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { AlertTriangle, Trash2, X, AlertCircle, CheckCircle2 } from "lucide-react";
 import { useAdminTheme } from "@/lib/AdminThemeContext";
+import { useBodyScrollLock } from "@/lib/useBodyScrollLock";
 
 /**
  * AdminConfirmModal — Google Material inspired minimal and clean confirmation modal.
@@ -35,12 +36,11 @@ export function AdminConfirmModal({
   const effectiveConfirmLabel = confirmText || confirmLabel || "Confirm";
   const { isDark } = useAdminTheme();
   const confirmRef = useRef(null);
+  useBodyScrollLock(open);
 
-  // Lock body scroll & ESC handler
+  // ESC handler
   useEffect(() => {
     if (!open) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     const handleKey = (e) => {
       if (e.key === "Escape") onClose();
     };
@@ -51,7 +51,6 @@ export function AdminConfirmModal({
 
     return () => {
       clearTimeout(t);
-      document.body.style.overflow = prev;
       window.removeEventListener("keydown", handleKey);
     };
   }, [open, onClose]);

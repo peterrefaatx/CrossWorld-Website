@@ -10,6 +10,7 @@ import {
   GraduationCap,
 } from "lucide-react";
 import { AdminCard, AdminButton, AdminSelect } from "@/components/admin";
+import { useBodyScrollLock } from "@/lib/useBodyScrollLock";
 import {
   SPANISH_PUBLIC_UNIVERSITIES,
   SPANISH_PRIVATE_UNIVERSITIES,
@@ -40,6 +41,7 @@ export default function UniversityExplorer({ sector = "all" }) {
   const [mobileDetailOpen, setMobileDetailOpen] = useState(false);
   const [mobileHistory, setMobileHistory] = useState([]);
   const detailColRef = useRef(null);
+  useBodyScrollLock(filtersOpen, 767);
 
   useEffect(() => {
     setSectorFilter(sector);
@@ -329,15 +331,14 @@ export default function UniversityExplorer({ sector = "all" }) {
       {filtersOpen && (
         <div
           dir={isEn ? "ltr" : "rtl"}
-          className="md:hidden fixed inset-0 z-[115] bg-black/50 backdrop-blur-[1px] flex items-end"
+          className="md:hidden fixed inset-0 z-[115] bg-black/50 backdrop-blur-[1px] flex items-end overscroll-contain"
           onClick={() => setFiltersOpen(false)}
         >
           <div
-            className="w-full rounded-t-2xl bg-white dark:bg-[#282A2C] p-4 space-y-3.5 shadow-2xl"
-            style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom))" }}
+            className="w-full max-h-[85dvh] flex flex-col overflow-hidden rounded-t-2xl bg-white dark:bg-[#282A2C] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between">
+            <div className="shrink-0 flex items-center justify-between px-4 pt-4 pb-3 border-b border-[#E8EAED] dark:border-[#3C4043]">
               <span className="text-sm font-bold text-[#202124] dark:text-[#E8EAED]">
                 {isEn ? "Filter Universities & Degrees" : "تصفية الجامعات والتخصصات"}
               </span>
@@ -351,7 +352,10 @@ export default function UniversityExplorer({ sector = "all" }) {
               </button>
             </div>
 
-            <div className="space-y-3 text-xs">
+            <div
+              className="flex-1 min-h-0 overflow-y-auto overscroll-y-contain touch-pan-y p-4 space-y-3 text-xs"
+              style={{ WebkitOverflowScrolling: "touch" }}
+            >
               <AdminSelect
                 inModal
                 label={isEn ? "Region" : "الإقليم"}
@@ -375,7 +379,10 @@ export default function UniversityExplorer({ sector = "all" }) {
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-2 pt-2">
+            <div
+              className="shrink-0 grid grid-cols-2 gap-2 px-4 pt-3 border-t border-[#E8EAED] dark:border-[#3C4043] bg-white dark:bg-[#282A2C]"
+              style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom, 0px))" }}
+            >
               <AdminButton
                 variant="secondary"
                 size="md"
