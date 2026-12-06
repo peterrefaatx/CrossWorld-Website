@@ -338,7 +338,9 @@ export default function EligibilityAssistant() {
               {isEn ? "Eligibility Assessment" : "مساعد تقييم الأهلية"}
             </h2>
             <span
-              className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${
+              role="status"
+              aria-live="polite"
+              className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${
                 step === 6 && evaluatedAt
                   ? "bg-[#E6F4EA] dark:bg-[#1E8E3E]/20 text-[#137333] dark:text-[#81C995]"
                   : "bg-[#F1F3F4] dark:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6]"
@@ -365,7 +367,10 @@ export default function EligibilityAssistant() {
         </div>
 
         {/* Clickable Stage Stepper */}
-        <div className="flex items-center gap-1.5 overflow-x-auto overscroll-x-contain pe-2 flex-nowrap pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <nav
+          aria-label={isEn ? "Eligibility assessment steps" : "خطوات تقييم الأهلية"}
+          className="flex items-center gap-1.5 overflow-x-auto overscroll-x-contain pe-2 flex-nowrap pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
           {steps.map((s) => {
             const active = step === s.id;
             const completed = step > s.id;
@@ -373,6 +378,7 @@ export default function EligibilityAssistant() {
               <button
                 key={s.id}
                 type="button"
+                aria-current={active ? "step" : undefined}
                 onClick={() => handleStepNavigation(s.id)}
                 className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                   active
@@ -387,7 +393,7 @@ export default function EligibilityAssistant() {
               </button>
             );
           })}
-        </div>
+        </nav>
 
         {/* Stage 1: Select Assessment Type */}
         {step === 1 && (
@@ -402,6 +408,7 @@ export default function EligibilityAssistant() {
                   <button
                     key={p.id}
                     type="button"
+                    aria-pressed={selected}
                     onClick={() =>
                       setForm((f) => ({
                         ...f,
@@ -467,6 +474,8 @@ export default function EligibilityAssistant() {
                     min={14}
                     max={85}
                     step={1}
+                    aria-invalid={Boolean(validationError)}
+                    aria-describedby={validationError ? "eligibility-age-error" : undefined}
                     placeholder={isEn ? "e.g. 22" : "مثال: 22"}
                     value={form.age}
                     onChange={(e) => {
@@ -477,7 +486,7 @@ export default function EligibilityAssistant() {
                   />
                 </div>
                 {validationError && (
-                  <p className="text-[11px] font-medium text-[#C5221F] dark:text-[#F28B82]">
+                  <p id="eligibility-age-error" role="alert" className="text-[11px] font-medium text-[#C5221F] dark:text-[#F28B82]">
                     {validationError}
                   </p>
                 )}

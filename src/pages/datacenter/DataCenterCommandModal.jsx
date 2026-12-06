@@ -105,7 +105,7 @@ export function DataCenterCommandModal({ open, onClose, onNavigate }) {
         className="w-full max-w-2xl rounded-2xl bg-white dark:bg-[#282A2C] border-0 shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 px-4 py-3 border-b border-[#E8EAED] dark:border-[#3C4043]">
+        <div className="flex items-center gap-3 px-4 py-3 border-b border-[#E8EAED] dark:border-[#3C4043] focus-within:ring-2 focus-within:ring-inset focus-within:ring-[#1A73E8]/35 dark:focus-within:ring-[#8AB4F8]/40">
           <Search className="w-4 h-4 text-[#1A73E8] dark:text-[#8AB4F8] shrink-0" />
           <input
             ref={inputRef}

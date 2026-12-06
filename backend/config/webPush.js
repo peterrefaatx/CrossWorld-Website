@@ -1,30 +1,27 @@
 import { setVapidDetails, sendNotification } from 'web-push';
 import TeamPushSubscription from '../models/TeamPushSubscription.js';
 
-// Default VAPID details with environment variable fallback
-const VAPID_PUBLIC_KEY =
-  process.env.VAPID_PUBLIC_KEY ||
-  'BD2ZrI9p3ghohZMIY05d1BW630xh5fY_CoyYCEuy7AQvvx3myzjpZXVbtQR9ibvAtyG4PuqrGR6l85wezktuK4E';
+const VAPID_PUBLIC_KEY = process.env.VAPID_PUBLIC_KEY || '';
+const VAPID_PRIVATE_KEY = process.env.VAPID_PRIVATE_KEY || '';
+const VAPID_SUBJECT = process.env.VAPID_SUBJECT || 'mailto:info@crossworldspain.com';
 
-const VAPID_PRIVATE_KEY =
-  process.env.VAPID_PRIVATE_KEY ||
-  'uuGVf_l-8GHLmnTL6aCAlRORAOnNwkFKZjzdnn273oQ';
-
-const VAPID_SUBJECT =
-  process.env.VAPID_SUBJECT ||
-  'mailto:info@crossworldspain.com';
-
-try {
-  setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
-} catch (err) {
-  console.warn('⚠️ Web Push VAPID configuration error:', err.message);
+let vapidConfigured = false;
+if (VAPID_PUBLIC_KEY && VAPID_PRIVATE_KEY) {
+  try {
+    setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
+    vapidConfigured = true;
+  } catch (err) {
+    console.warn('⚠️ Web Push VAPID configuration error:', err.message);
+  }
+} else {
+  console.warn('⚠️ VAPID_PUBLIC_KEY / VAPID_PRIVATE_KEY not configured — Web Push notifications disabled.');
 }
 
-export const getVapidPublicKey = () => VAPID_PUBLIC_KEY;
+export const getVapidPublicKey = () => (vapidConfigured ? VAPID_PUBLIC_KEY : null);
+export const isVapidConfigured = () => vapidConfigured;
 
 /**
  * Sends a Web Push Notification to devices associated with targetUserId(s)
- * If targetUserId is 'reminder', 'all', null, or empty, sends to all subscribed team devices.
  */
 export async function sendTeamPushNotification({
   targetUserId = 'all',
@@ -35,16 +32,25 @@ export async function sendTeamPushNotification({
   badgeCount = 1,
   data = {},
 }) {
+  if (!vapidConfigured) {
+    return { success: false, sent: 0, reason: 'VAPID keys not configured' };
+  }
+
   try {
     let query = {};
     if (targetUserId && targetUserId !== 'all') {
-      query = { userId: targetUserId };
+      query = { userId: String(targetUserId) };
     }
 
     const subscriptions = await TeamPushSubscription.find(query).lean();
     if (!subscriptions || subscriptions.length === 0) {
       return { success: true, sent: 0, reason: 'No subscriptions found' };
     }
+
+    const safeUrl =
+      typeof url === 'string' && url.startsWith('/') && !url.startsWith('//')
+        ? url
+        : '/team/tasks';
 
     const payload = JSON.stringify({
       title,
@@ -54,7 +60,7 @@ export async function sendTeamPushNotification({
       tag: tag || `task_${Date.now()}`,
       badgeCount: typeof badgeCount === 'number' ? badgeCount : 1,
       data: {
-        url: url || '/team/tasks',
+        url: safeUrl,
         timestamp: Date.now(),
         ...data,
       },
@@ -71,22 +77,17 @@ export async function sendTeamPushNotification({
         );
         return { success: true, endpoint: sub.endpoint };
       } catch (err) {
-        // HTTP 404 or 410 means the subscription is no longer valid or unsubscribed
         if (err.statusCode === 404 || err.statusCode === 410) {
           await TeamPushSubscription.deleteOne({ endpoint: sub.endpoint }).catch(() => {});
         }
-        return { success: false, endpoint: sub.endpoint, error: err.message };
+        return { success: false, endpoint: sub.endpoint };
       }
     });
 
     const results = await Promise.allSettled(sendPromises);
-    const sentCount = results.filter(
-      (r) => r.status === 'fulfilled' && r.value.success
-    ).length;
-
+    const sentCount = results.filter((r) => r.status === 'fulfilled' && r.value.success).length;
     return { success: true, sent: sentCount, total: subscriptions.length };
-  } catch (error) {
-    console.error('Error sending team push notification:', error.message);
-    return { success: false, error: error.message };
+  } catch (err) {
+    return { success: false, reason: 'Push dispatch failed' };
   }
 }

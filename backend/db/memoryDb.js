@@ -549,6 +549,7 @@ export const memoryDatabase = {
     getWorkspace: () => {
       if (!db.datacenterWorkspace) {
         db.datacenterWorkspace = {
+          version: 0,
           savedIds: [],
           collections: [],
           recordNotes: {},
@@ -557,17 +558,55 @@ export const memoryDatabase = {
           updatedBy: '',
         };
       }
-      return db.datacenterWorkspace;
+      return {
+        ...db.datacenterWorkspace,
+        version: Number(db.datacenterWorkspace.version || 0),
+      };
     },
-    saveWorkspace: ({ savedIds = [], collections = [], recordNotes = {}, actor = 'team' }) => {
-      const prev = db.datacenterWorkspace || { auditLogs: [] };
+    saveWorkspace: ({
+      savedIds = [],
+      collections = [],
+      recordNotes = {},
+      actor = 'team',
+      expectedVersion = null,
+    }) => {
+      const prev = db.datacenterWorkspace || { version: 0, savedIds: [], auditLogs: [] };
+      const currentVersion = Number(prev.version || 0);
+      if (
+        expectedVersion !== null &&
+        expectedVersion !== undefined &&
+        Number(expectedVersion) !== currentVersion
+      ) {
+        const err = new Error('Workspace version conflict');
+        err.code = 'VERSION_CONFLICT';
+        err.current = {
+          ...prev,
+          version: currentVersion,
+        };
+        throw err;
+      }
+
+      const prevSavedSet = new Set(Array.isArray(prev.savedIds) ? prev.savedIds : []);
+      const nextSavedSet = new Set(Array.isArray(savedIds) ? savedIds : []);
+      const addedSavedCount = [...nextSavedSet].filter((id) => !prevSavedSet.has(id)).length;
+      const removedSavedCount = [...prevSavedSet].filter((id) => !nextSavedSet.has(id)).length;
+      const nextVersion = currentVersion + 1;
+
       const logEntry = {
         timestamp: new Date().toISOString(),
-        actor,
+        actor: String(actor || 'team').slice(0, 160),
+        version: nextVersion,
+        savedCount: nextSavedSet.size,
+        addedSavedCount,
+        removedSavedCount,
         collectionsCount: Array.isArray(collections) ? collections.length : 0,
+        collectionIds: Array.isArray(collections)
+          ? collections.map((c) => String(c?.id || '')).filter(Boolean).slice(0, 50)
+          : [],
         notesCount: recordNotes ? Object.keys(recordNotes).length : 0,
       };
       db.datacenterWorkspace = {
+        version: nextVersion,
         savedIds,
         collections,
         recordNotes,

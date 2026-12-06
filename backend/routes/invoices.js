@@ -8,37 +8,27 @@ const router = express.Router();
 router.use(authenticateToken);
 router.use(requireAdminOrEditor);
 
-/**
- * GET /api/v1/invoices/next-serial
- * Returns the current synchronized global serial counter for all admins
- */
 router.get('/next-serial', async (req, res) => {
   try {
     const year = parseInt(req.query.year, 10) || new Date().getFullYear();
     const result = await database.invoices.getNextSerial(year);
     res.json(result);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error('[Invoices] next-serial error:', err?.message);
+    res.status(500).json({ error: 'Failed to compute next invoice serial' });
   }
 });
 
-/**
- * GET /api/v1/invoices
- * Lists all saved invoices chronologically (latest first)
- */
 router.get('/', async (req, res) => {
   try {
     const list = await database.invoices.findAll();
     res.json(list);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error('[Invoices] GET / error:', err?.message);
+    res.status(500).json({ error: 'Failed to load invoices' });
   }
 });
 
-/**
- * GET /api/v1/invoices/:id
- * Fetches an invoice by ID
- */
 router.get('/:id', async (req, res) => {
   try {
     const invoice = await database.invoices.findById(req.params.id);
@@ -47,31 +37,25 @@ router.get('/:id', async (req, res) => {
     }
     res.json(invoice);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error('[Invoices] GET /:id error:', err?.message);
+    res.status(500).json({ error: 'Failed to fetch invoice' });
   }
 });
 
-/**
- * POST /api/v1/invoices
- * Saves or updates full invoice JSON and advances global serial counter
- */
 router.post('/', async (req, res) => {
   try {
     const invoiceData = req.body;
-    if (!invoiceData) {
+    if (!invoiceData || typeof invoiceData !== 'object' || Array.isArray(invoiceData)) {
       return res.status(400).json({ error: 'Invoice data is required' });
     }
     const result = await database.invoices.save(invoiceData);
     res.status(201).json(result);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error('[Invoices] POST / error:', err?.message);
+    res.status(500).json({ error: 'Failed to save invoice' });
   }
 });
 
-/**
- * DELETE /api/v1/invoices/:id
- * Deletes an invoice record (Admin only)
- */
 router.delete('/:id', requireAdmin, async (req, res) => {
   try {
     const success = await database.invoices.delete(req.params.id);
@@ -80,7 +64,8 @@ router.delete('/:id', requireAdmin, async (req, res) => {
     }
     res.json({ success: true, message: 'Invoice deleted successfully' });
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error('[Invoices] DELETE /:id error:', err?.message);
+    res.status(500).json({ error: 'Failed to delete invoice' });
   }
 });
 

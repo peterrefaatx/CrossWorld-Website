@@ -17,8 +17,12 @@ const userSchema = new mongoose.Schema({
   },
   role: {
     type: String,
-    enum: ['admin', 'editor'],
+    enum: ['admin', 'editor', 'staff'],
     default: 'editor',
+  },
+  token_version: {
+    type: Number,
+    default: 0,
   },
   trusted_devices: [
     {

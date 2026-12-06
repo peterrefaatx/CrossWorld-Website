@@ -2,8 +2,8 @@ import mongoose from 'mongoose';
 
 const checklistItemSchema = new mongoose.Schema(
   {
-    id: { type: String, required: true },
-    text: { type: String, default: '' },
+    id: { type: String, required: true, maxlength: 120 },
+    text: { type: String, default: '', maxlength: 500 },
     completed: { type: Boolean, default: false },
   },
   { _id: false }
@@ -15,27 +15,38 @@ const teamTaskSchema = new mongoose.Schema(
       type: String,
       required: true,
       unique: true,
+      maxlength: 120,
     },
     title: {
       type: String,
       required: true,
       trim: true,
+      maxlength: 300,
     },
     description: {
       type: String,
       default: '',
+      maxlength: 4000,
     },
     clientId: {
       type: String,
       default: null,
+      maxlength: 120,
     },
     clientName: {
       type: String,
       default: null,
+      maxlength: 200,
     },
     assignedToId: {
       type: String,
       default: 'reminder',
+      maxlength: 120,
+    },
+    dueDate: {
+      type: String,
+      default: null,
+      maxlength: 60,
     },
     priority: {
       type: String,
@@ -58,10 +69,12 @@ const teamTaskSchema = new mongoose.Schema(
     remindTarget: {
       type: String,
       default: 'all',
+      maxlength: 120,
     },
     remindTargetName: {
       type: String,
       default: 'Whole Team',
+      maxlength: 200,
     },
     reminderIntervalHours: {
       type: Number,
@@ -74,8 +87,24 @@ const teamTaskSchema = new mongoose.Schema(
     createdById: {
       type: String,
       default: null,
+      maxlength: 120,
     },
     createdByName: {
+      type: String,
+      default: null,
+      maxlength: 200,
+    },
+    completedById: {
+      type: String,
+      default: null,
+      maxlength: 120,
+    },
+    completedByName: {
+      type: String,
+      default: null,
+      maxlength: 200,
+    },
+    completedAt: {
       type: String,
       default: null,
     },
@@ -83,9 +112,13 @@ const teamTaskSchema = new mongoose.Schema(
       type: String,
       default: () => new Date().toISOString().split('T')[0],
     },
+    updatedAt: {
+      type: String,
+      default: '',
+    },
   },
   {
-    strict: false,
+    strict: true,
     timestamps: true,
     collection: 'team_tasks',
   }

@@ -532,7 +532,7 @@ export function RecordDetailPanel({
               <StickyNote className="w-3.5 h-3.5 text-[#1A73E8] dark:text-[#8AB4F8]" />
               <span>{isEn ? "Internal Team Notes" : "ملاحظات الفريق الداخلية"}</span>
             </div>
-            <span className="text-[10px] font-medium text-[#B06000] dark:text-[#FDD663]">
+            <span className="text-[11px] font-medium text-[#B06000] dark:text-[#FDD663]">
               {isEn ? "Confidential · Internal only" : "سري · للفريق فقط"}
             </span>
           </div>
@@ -587,7 +587,7 @@ export function RecordDetailPanel({
                       ? "Claim-Level Verification Matrix"
                       : "حالة التحقق على مستوى كل بند (Claim Verification)"}
                   </div>
-                  <span className="text-[10px] text-[#5F6368] dark:text-[#9AA0A6] tabular-nums">
+                  <span className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] tabular-nums">
                     {isEn ? "Next review:" : "مراجعة مقبلة:"}{" "}
                     <bdi dir="ltr">{record.nextReviewAt || "2027-03-01"}</bdi>
                   </span>
@@ -608,7 +608,7 @@ export function RecordDetailPanel({
                           <bdi dir="auto">{trEn(cl.value, isEn)}</bdi>
                         </div>
                         {cl.notes && (
-                          <div className="text-[10px] text-[#B06000] dark:text-[#FDD663]">
+                          <div className="text-[11px] text-[#B06000] dark:text-[#FDD663]">
                             <bdi dir="auto">{trEn(cl.notes, isEn)}</bdi>
                           </div>
                         )}

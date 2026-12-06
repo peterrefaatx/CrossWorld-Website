@@ -19,13 +19,10 @@ router.post('/image', authenticateToken, requireAdminOrEditor, async (req, res) 
       return res.status(400).json({ message: 'Image and filename required' });
     }
 
-    // Extract base64 data
-    const matches = image.match(/^data:([A-Za-z-+\/]+);base64,(.+)$/);
+    // Extract base64 image data (never pass through arbitrary unchecked URLs)
+    const matches = image.match(/^data:image\/(png|jpe?g|webp|gif|avif);base64,([A-Za-z0-9+/=]+)$/i);
     if (!matches || matches.length !== 3) {
-      if (image.startsWith('http')) {
-        return res.json({ url: image });
-      }
-      return res.status(400).json({ message: 'Invalid base64 image format' });
+      return res.status(400).json({ message: 'Invalid base64 image payload' });
     }
 
     const imageBuffer = Buffer.from(matches[2], 'base64');
@@ -94,8 +91,8 @@ router.post('/image', authenticateToken, requireAdminOrEditor, async (req, res) 
     // Return Cloudinary URL
     res.json({ url: result.secure_url });
   } catch (error) {
-    console.error('Upload error:', error);
-    res.status(500).json({ message: error.message || 'Failed to upload image' });
+    console.error('Upload error:', error?.message);
+    res.status(500).json({ message: 'Failed to upload image' });
   }
 });
 

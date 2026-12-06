@@ -4,6 +4,8 @@ import { authenticateToken, requireAdmin, requireAdminOrEditor } from '../middle
 import { sendSubmissionNotification, sendCampaignEmail } from '../utils/emailNotifier.js';
 
 const router = express.Router();
+const safeErr = (err, fallback = 'Internal server error') =>
+  process.env.NODE_ENV === 'production' ? fallback : (err?.message || fallback);
 
 // Create submission (public - contact form)
 router.post('/', async (req, res) => {
@@ -30,7 +32,7 @@ router.post('/', async (req, res) => {
     res.status(201).json({ message: 'Submission received successfully', id: submission.id });
   } catch (error) {
     console.error('❌ [Submissions] Database error creating submission:', error.message);
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ message: safeErr(error, 'Failed to save submission') });
   }
 });
 
@@ -72,7 +74,7 @@ router.post('/send-campaign', authenticateToken, requireAdmin, async (req, res) 
     });
   } catch (error) {
     console.error('❌ [Submissions:Campaign] Error sending email campaign:', error.message);
-    res.status(400).json({ success: false, message: error.message });
+    res.status(400).json({ success: false, message: safeErr(error, 'Failed to send email campaign') });
   }
 });
 
@@ -82,7 +84,7 @@ router.get('/', authenticateToken, requireAdminOrEditor, async (req, res) => {
     const submissions = await database.submissions.findAll();
     res.json(submissions);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ message: safeErr(error, 'Failed to load submissions') });
   }
 });
 
@@ -95,7 +97,7 @@ router.put('/:id', authenticateToken, requireAdminOrEditor, async (req, res) => 
     }
     res.json(submission);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ message: safeErr(error, 'Failed to update submission') });
   }
 });
 
@@ -108,7 +110,7 @@ router.delete('/:id', authenticateToken, requireAdmin, async (req, res) => {
     }
     res.json({ message: 'Submission deleted' });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ message: safeErr(error, 'Failed to delete submission') });
   }
 });
 

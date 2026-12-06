@@ -46,8 +46,6 @@ export function getActiveAuthToken() {
     return (
       localStorage.getItem("auth_token") ||
       localStorage.getItem("cw_team_jwt") ||
-      localStorage.getItem("token") ||
-      localStorage.getItem("authToken") ||
       null
     );
   } catch {
@@ -954,6 +952,7 @@ export function DataCenterStoreProvider({ children }) {
   const pendingSyncRef = useRef(Boolean(initialReads.current.pendingSync.value));
   const hasMountedRef = useRef(false);
   const lastSyncedHashRef = useRef("");
+  const serverVersionRef = useRef(null);
   const retryCountRef = useRef(0);
   const syncTimerRef = useRef(null);
   const retryTimerRef = useRef(null);
@@ -1088,13 +1087,19 @@ export function DataCenterStoreProvider({ children }) {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({
+          ...payload,
+          ...(serverVersionRef.current !== null ? { expectedVersion: serverVersionRef.current } : {}),
+        }),
         signal: controller.signal,
       });
       clearTimeout(timeoutId);
 
       if (res.ok) {
         const resData = await res.json().catch(() => ({}));
+        if (typeof resData.version === "number") {
+          serverVersionRef.current = resData.version;
+        }
         lastSyncedHashRef.current = digest;
         retryCountRef.current = 0;
         clearTimeout(retryTimerRef.current);
@@ -1268,6 +1273,9 @@ export function DataCenterStoreProvider({ children }) {
 
         const data = await res.json();
         if (!active || !data || typeof data !== "object") return;
+        if (typeof data.version === "number") {
+          serverVersionRef.current = data.version;
+        }
 
         const hasSavedProp = Object.prototype.hasOwnProperty.call(data, "savedIds") && Array.isArray(data.savedIds);
         const hasColsProp = Object.prototype.hasOwnProperty.call(data, "collections") && Array.isArray(data.collections);
@@ -1383,8 +1391,33 @@ export function DataCenterStoreProvider({ children }) {
       setSyncState((s) => ({ ...s, status: "offline" }));
     };
 
+    const handleAuthCleared = () => {
+      serverVersionRef.current = null;
+      lastSyncedHashRef.current = "";
+      hydratedRef.current = false;
+      pendingSyncRef.current = false;
+      dirtyBeforeHydrationRef.current = false;
+      clearTimeout(syncTimerRef.current);
+      clearTimeout(retryTimerRef.current);
+      try {
+        [
+          KEY_SAVED,
+          KEY_RECENT,
+          KEY_QUERIES,
+          KEY_CONSULTATION,
+          KEY_COLLECTIONS,
+          KEY_NOTES,
+          KEY_COMPARE,
+          KEY_REPORT_META,
+          KEY_PENDING_SYNC,
+          "crossworld_dc_eligibility_v1",
+        ].forEach((k) => localStorage.removeItem(k));
+      } catch {}
+    };
+
     window.addEventListener("online", handleOnline);
     window.addEventListener("offline", handleOffline);
+    window.addEventListener("cw:auth-cleared", handleAuthCleared);
 
     return () => {
       active = false;
@@ -1393,6 +1426,7 @@ export function DataCenterStoreProvider({ children }) {
       if (putAbortRef.current) putAbortRef.current.abort();
       window.removeEventListener("online", handleOnline);
       window.removeEventListener("offline", handleOffline);
+      window.removeEventListener("cw:auth-cleared", handleAuthCleared);
     };
   }, [flushPutWorkspace, markPendingSync]);
 

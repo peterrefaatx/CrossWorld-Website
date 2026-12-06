@@ -229,6 +229,32 @@ const setToken = (token) => {
   }
 };
 
+// Remove client PII & private workspace caches cached in localStorage across Team & Data Center portals
+export const clearWorkspaceClientStorage = () => {
+  if (typeof window === 'undefined') return;
+  try {
+    [
+      'cw_team_clients_v6',
+      'cw_team_tasks_v6',
+      'cw_team_users_v6',
+      'cw_team_programs_v6',
+      'cw_team_deleted_ids_v1',
+      'cw_team_deleted_checklist_ids_v1',
+      'cw_team_store_initialized_v3',
+      'cw_dc_saved_v1',
+      'cw_dc_recent_v1',
+      'cw_dc_queries_v1',
+      'cw_dc_consultation_v1',
+      'cw_dc_collections_v1',
+      'cw_dc_notes_v1',
+      'cw_dc_compare_v1',
+      'cw_dc_report_meta_v1',
+      'cw_dc_pending_sync_v1',
+      'crossworld_dc_eligibility_v1',
+    ].forEach((k) => localStorage.removeItem(k));
+  } catch {}
+};
+
 // Remove token from localStorage, purge user sessions, and wipe ALL private caches
 const removeToken = () => {
   if (typeof window === 'undefined') return;
@@ -238,6 +264,7 @@ const removeToken = () => {
   localStorage.removeItem('cw_admin_user_session');
   localStorage.removeItem('cw_team_auth_session_v6');
   localStorage.removeItem('cw_team_jwt');
+  clearWorkspaceClientStorage();
   clearCache();
   window.dispatchEvent(new CustomEvent('cw:auth-cleared'));
 };

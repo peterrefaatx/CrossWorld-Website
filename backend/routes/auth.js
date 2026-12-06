@@ -7,8 +7,19 @@ import { body, validationResult } from 'express-validator';
 import { database } from '../db/database.js';
 import { authenticateToken } from '../middleware/auth.js';
 import { sendLoginVerificationEmail } from '../utils/emailNotifier.js';
+import {
+  DUMMY_BCRYPT_HASH,
+  TRUSTED_DEVICE_MAX_AGE_MS,
+  getClientIp,
+  checkLockout,
+  recordFailure,
+  clearFailures,
+  isStrongPassword,
+  formatRemainingTime,
+} from '../utils/loginSecurity.js';
 
 const router = express.Router();
+const isProd = () => process.env.NODE_ENV === 'production';
 
 // Validation middleware
 const validate = (req, res, next) => {
@@ -23,150 +34,46 @@ const validate = (req, res, next) => {
 };
 
 // In-memory active 2FA pending challenges
-// Key: tempToken, Value: { userId, userEmail, code, attemptsLeft, expiresAt, resendAvailableAt, deviceId, deviceName, ip, userAgent, codesSent }
 const pending2FAChallenges = new Map();
-
-// ═══════════════════════════════════════════════════════════════════
-// 4-HOUR SECURITY RATE LIMITERS (5 Wrong Passwords / 5 Codes Sent)
-// ═══════════════════════════════════════════════════════════════════
-const LOCKOUT_DURATION_MS = 4 * 60 * 60 * 1000; // 4 hours
-const MAX_PASSWORD_ATTEMPTS = 5;
-const MAX_CODE_SEND_COUNT = 5;
-
-// Key: identifier (ip or email), Value: { count: number, lockedUntil: number | null, updatedAt: number }
-const passwordFailures = new Map();
 const codeSendCounter = new Map();
-const verifyFailures = new Map();
+const MAX_CODE_SEND_COUNT = 5;
+const CODE_LOCK_MS = 4 * 60 * 60 * 1000;
 
-// Helper to format human-readable remaining time
-const formatRemainingTime = (ms) => {
-  if (ms <= 0) return 'a few moments';
-  const totalMinutes = Math.ceil(ms / (60 * 1000));
-  const hours = Math.floor(totalMinutes / 60);
-  const minutes = totalMinutes % 60;
-  if (hours > 0 && minutes > 0) {
-    return `${hours} hour${hours > 1 ? 's' : ''} and ${minutes} minute${minutes > 1 ? 's' : ''}`;
-  }
-  if (hours > 0) {
-    return `${hours} hour${hours > 1 ? 's' : ''}`;
-  }
-  return `${minutes} minute${minutes > 1 ? 's' : ''}`;
-};
-
-// Check if password login is currently locked out
-const checkPasswordLockout = (ip, email) => {
-  const now = Date.now();
-  for (const key of [ip, email].filter(Boolean)) {
-    const record = passwordFailures.get(key);
-    if (record && record.lockedUntil && record.lockedUntil > now) {
-      return { isLocked: true, remainingTime: formatRemainingTime(record.lockedUntil - now) };
-    }
-  }
-  return { isLocked: false };
-};
-
-// Record a failed password attempt
-const recordFailedPassword = (ip, email) => {
-  const now = Date.now();
-  let maxCount = 0;
-  let isLocked = false;
-
-  for (const key of [ip, email].filter(Boolean)) {
-    const record = passwordFailures.get(key) || { count: 0, lockedUntil: null, updatedAt: now };
-    if (record.lockedUntil && record.lockedUntil <= now) {
-      record.count = 0;
-      record.lockedUntil = null;
-    }
-    record.count += 1;
-    record.updatedAt = now;
-    if (record.count >= MAX_PASSWORD_ATTEMPTS) {
-      record.lockedUntil = now + LOCKOUT_DURATION_MS;
-      isLocked = true;
-    }
-    passwordFailures.set(key, record);
-    if (record.count > maxCount) maxCount = record.count;
-  }
-
-  const attemptsLeft = Math.max(0, MAX_PASSWORD_ATTEMPTS - maxCount);
-  return { isLocked, attemptsLeft };
-};
-
-// Clear failed password count on successful password entry
-const clearPasswordFailures = (ip, email) => {
-  if (ip) passwordFailures.delete(ip);
-  if (email) passwordFailures.delete(email);
-};
-
-// Check if verification code sending is currently locked out (max 5 codes in 4h)
 const checkCodeSendLockout = (ip, email) => {
   const now = Date.now();
-  for (const key of [ip, email].filter(Boolean)) {
-    const record = codeSendCounter.get(key);
-    if (record && record.lockedUntil && record.lockedUntil > now) {
-      return { isLocked: true, remainingTime: formatRemainingTime(record.lockedUntil - now) };
-    }
+  const key = `codesend:${ip}:${email}`;
+  const record = codeSendCounter.get(key);
+  if (record && record.lockedUntil && record.lockedUntil > now) {
+    return { isLocked: true, remainingTime: formatRemainingTime(record.lockedUntil - now) };
   }
   return { isLocked: false };
 };
 
-// Record code sent
 const recordCodeSent = (ip, email) => {
   const now = Date.now();
-  let maxCount = 0;
-  let isLocked = false;
-
-  for (const key of [ip, email].filter(Boolean)) {
-    const record = codeSendCounter.get(key) || { count: 0, lockedUntil: null, updatedAt: now };
-    if (record.lockedUntil && record.lockedUntil <= now) {
-      record.count = 0;
-      record.lockedUntil = null;
-    }
-    record.count += 1;
-    record.updatedAt = now;
-    if (record.count >= MAX_CODE_SEND_COUNT) {
-      record.lockedUntil = now + LOCKOUT_DURATION_MS;
-      isLocked = true;
-    }
-    codeSendCounter.set(key, record);
-    if (record.count > maxCount) maxCount = record.count;
+  const key = `codesend:${ip}:${email}`;
+  const record = codeSendCounter.get(key) || { count: 0, lockedUntil: null, updatedAt: now };
+  if (record.lockedUntil && record.lockedUntil <= now) {
+    record.count = 0;
+    record.lockedUntil = null;
   }
-
-  const codesRemaining = Math.max(0, MAX_CODE_SEND_COUNT - maxCount);
-  return { isLocked, codesSent: maxCount, codesRemaining };
+  record.count += 1;
+  record.updatedAt = now;
+  if (record.count >= MAX_CODE_SEND_COUNT) {
+    record.lockedUntil = now + CODE_LOCK_MS;
+  }
+  codeSendCounter.set(key, record);
+  return {
+    isLocked: Boolean(record.lockedUntil),
+    codesSent: record.count,
+    codesRemaining: Math.max(0, MAX_CODE_SEND_COUNT - record.count),
+  };
 };
 
-// Clear code send counter on successful 2FA verification
 const clearCodeSendCounter = (ip, email) => {
-  if (ip) codeSendCounter.delete(ip);
-  if (email) codeSendCounter.delete(email);
+  codeSendCounter.delete(`codesend:${ip}:${email}`);
 };
 
-// Check if 2FA verification is locked out (max 5 incorrect code attempts)
-const checkVerifyLockout = (ip, email) => {
-  const now = Date.now();
-  for (const key of [ip, email].filter(Boolean)) {
-    const record = verifyFailures.get(key);
-    if (record && record.lockedUntil && record.lockedUntil > now) {
-      return { isLocked: true, remainingTime: formatRemainingTime(record.lockedUntil - now) };
-    }
-  }
-  return { isLocked: false };
-};
-
-// Lock 2FA verification for 4 hours
-const lockVerify = (ip, email) => {
-  const now = Date.now();
-  for (const key of [ip, email].filter(Boolean)) {
-    verifyFailures.set(key, { count: 5, lockedUntil: now + LOCKOUT_DURATION_MS, updatedAt: now });
-  }
-};
-
-const clearVerifyLockout = (ip, email) => {
-  if (ip) verifyFailures.delete(ip);
-  if (email) verifyFailures.delete(email);
-};
-
-// Cleanup stale challenges & rate limiters periodically
 setInterval(() => {
   const now = Date.now();
   for (const [token, challenge] of pending2FAChallenges.entries()) {
@@ -174,29 +81,24 @@ setInterval(() => {
       pending2FAChallenges.delete(token);
     }
   }
-  for (const [key, record] of passwordFailures.entries()) {
-    if (record.lockedUntil && record.lockedUntil <= now && (now - record.updatedAt > LOCKOUT_DURATION_MS)) {
-      passwordFailures.delete(key);
-    }
-  }
   for (const [key, record] of codeSendCounter.entries()) {
-    if (record.lockedUntil && record.lockedUntil <= now && (now - record.updatedAt > LOCKOUT_DURATION_MS)) {
+    if (record.lockedUntil && record.lockedUntil <= now && now - record.updatedAt > CODE_LOCK_MS) {
       codeSendCounter.delete(key);
     }
   }
-  for (const [key, record] of verifyFailures.entries()) {
-    if (record.lockedUntil && record.lockedUntil <= now && (now - record.updatedAt > LOCKOUT_DURATION_MS)) {
-      verifyFailures.delete(key);
-    }
-  }
-}, 5 * 60 * 1000);
+}, 5 * 60 * 1000).unref?.();
 
-// Helper to test if a device is in the user's trusted devices list
+// Trusted device check enforcing 30-day maximum lifetime
 const isDeviceTrusted = (user, deviceId) => {
   if (!deviceId || !user?.trusted_devices || !Array.isArray(user.trusted_devices)) {
     return false;
   }
-  return user.trusted_devices.some((d) => d.device_id === deviceId);
+  const now = Date.now();
+  return user.trusted_devices.some((d) => {
+    if (d.device_id !== deviceId) return false;
+    const refTime = new Date(d.last_used || d.trusted_at || 0).getTime();
+    return refTime > 0 && now - refTime <= TRUSTED_DEVICE_MAX_AGE_MS;
+  });
 };
 
 // Register (disabled for security: accounts must be created by existing admins)
@@ -204,19 +106,7 @@ router.post('/register', (req, res) => {
   return res.status(403).json({ message: 'Public registration is disabled. Only authorized administrators can create accounts.' });
 });
 
-// Helper to extract clean IP address safely using Express trust proxy sanitization
-const getClientIp = (req) => {
-  let ip = req.ip || req.socket?.remoteAddress || '';
-  if (ip.startsWith('::ffff:')) {
-    ip = ip.replace('::ffff:', '');
-  }
-  if (ip === '::1' || ip === '127.0.0.1') {
-    return '127.0.0.1 (Localhost / Testing)';
-  }
-  return ip || 'Unknown IP';
-};
-
-// Login (Password + Trusted Device Check -> 2FA if untrusted)
+// Login (Password + Timing Guard + Trusted Device Check -> 2FA if untrusted)
 router.post('/login',
   [
     body('email')
@@ -234,8 +124,7 @@ router.post('/login',
     const ip = getClientIp(req);
     const normalizedEmail = (email || '').trim().toLowerCase();
 
-    // 1. Check if IP or email is currently locked out for wrong passwords (4 hours)
-    const passwordLock = checkPasswordLockout(ip, normalizedEmail);
+    const passwordLock = await checkLockout('admin_pwd', ip, normalizedEmail);
     if (passwordLock.isLocked) {
       return res.status(429).json({
         message: `Too many incorrect password attempts. Sign-in is locked for 4 hours. Please try again in ${passwordLock.remainingTime}.`,
@@ -243,40 +132,30 @@ router.post('/login',
     }
 
     const user = await database.users.findByEmail(email);
-    if (!user) {
-      const result = recordFailedPassword(ip, normalizedEmail);
+    const hashToCompare = user?.password || DUMMY_BCRYPT_HASH;
+    const isValidPassword = await bcrypt.compare(password, hashToCompare);
+
+    if (!user || !isValidPassword) {
+      const result = await recordFailure('admin_pwd', ip, normalizedEmail);
       if (result.isLocked) {
         return res.status(429).json({
-          message: 'Too many incorrect password attempts (5/5). Sign-in is locked for 4 hours. Please try again in 4 hours.',
+          message: 'Too many incorrect password attempts. Sign-in is locked for 4 hours.',
         });
       }
       return res.status(401).json({
-        message: `Invalid credentials. ${result.attemptsLeft} attempt${result.attemptsLeft === 1 ? '' : 's'} remaining before a 4-hour lockout.`,
+        message: 'Invalid email or password.',
       });
     }
 
-    const isValidPassword = await bcrypt.compare(password, user.password);
-    if (!isValidPassword) {
-      const result = recordFailedPassword(ip, normalizedEmail);
-      if (result.isLocked) {
-        return res.status(429).json({
-          message: 'Too many incorrect password attempts (5/5). Sign-in is locked for 4 hours. Please try again in 4 hours.',
-        });
-      }
-      return res.status(401).json({
-        message: `Invalid credentials. ${result.attemptsLeft} attempt${result.attemptsLeft === 1 ? '' : 's'} remaining before a 4-hour lockout.`,
-      });
-    }
-
-    // Password verified! Clear failed password count
-    clearPasswordFailures(ip, normalizedEmail);
+    await clearFailures('admin_pwd', ip, normalizedEmail);
 
     const userAgent = req.headers['user-agent'] || 'Unknown Browser';
+    const tokenVersion = Number(user.token_version || 0);
 
-    // ── Staff accounts sign in immediately with hashed password + JWT (no Email 2FA required) ──
+    // Staff accounts sign in with hashed password + JWT (no Email 2FA)
     if (user.role === 'staff') {
       const token = jwt.sign(
-        { id: user.id, email: user.email, role: user.role },
+        { id: user.id, email: user.email, role: user.role, tokenVersion },
         process.env.JWT_SECRET,
         { expiresIn: '90d' }
       );
@@ -293,9 +172,8 @@ router.post('/login',
       });
     }
 
-    // ── Admins & Editors: Check if this device is already trusted ──
+    // Admins & Editors: Check if device is trusted & not expired
     if (isDeviceTrusted(user, deviceId)) {
-      // Update last_used timestamp for this device asynchronously
       try {
         const updatedDevices = user.trusted_devices.map((d) =>
           d.device_id === deviceId ? { ...d, last_used: new Date(), ip } : d
@@ -306,7 +184,7 @@ router.post('/login',
       }
 
       const token = jwt.sign(
-        { id: user.id, email: user.email, role: user.role },
+        { id: user.id, email: user.email, role: user.role, tokenVersion },
         process.env.JWT_SECRET,
         { expiresIn: '90d' }
       );
@@ -374,7 +252,7 @@ router.post('/login',
       codesRemaining: codeSendResult.codesRemaining,
     });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ message: isProd() ? 'Login failed' : error.message });
   }
 });
 
@@ -399,15 +277,13 @@ router.post('/verify-2fa',
     const ip = getClientIp(req);
     const normalizedEmail = (challenge.userEmail || '').trim().toLowerCase();
 
-    // Check if 2FA verification is locked out for 4 hours
-    const verifyLock = checkVerifyLockout(ip, normalizedEmail);
+    const verifyLock = await checkLockout('admin_otp', ip, normalizedEmail);
     if (verifyLock.isLocked) {
       return res.status(429).json({
         message: `Too many failed verification attempts. 2-Step Verification is locked for 4 hours. Please try again in ${verifyLock.remainingTime}.`,
       });
     }
 
-    // Check expiry
     if (Date.now() > challenge.expiresAt) {
       pending2FAChallenges.delete(tempToken);
       return res.status(400).json({
@@ -415,47 +291,47 @@ router.post('/verify-2fa',
       });
     }
 
-    // Check brute-force attempts
     if (challenge.attemptsLeft <= 0) {
       pending2FAChallenges.delete(tempToken);
-      lockVerify(ip, normalizedEmail);
+      await recordFailure('admin_otp', ip, normalizedEmail, 1);
       return res.status(429).json({
-        message: 'Too many incorrect attempts (5/5). 2-Step Verification is locked for 4 hours. Please try again in 4 hours.',
+        message: 'Too many incorrect attempts. 2-Step Verification is locked for 4 hours.',
       });
     }
 
-    // Verify code match
     if (challenge.code !== code.toString().trim()) {
       challenge.attemptsLeft -= 1;
+      await recordFailure('admin_otp', ip, normalizedEmail);
       if (challenge.attemptsLeft <= 0) {
         pending2FAChallenges.delete(tempToken);
-        lockVerify(ip, normalizedEmail);
         return res.status(429).json({
-          message: 'Too many incorrect attempts (5/5). 2-Step Verification is locked for 4 hours. Please try again in 4 hours.',
+          message: 'Too many incorrect attempts. 2-Step Verification is locked for 4 hours.',
         });
       }
       return res.status(400).json({
-        message: `Invalid code. ${challenge.attemptsLeft} attempt${challenge.attemptsLeft === 1 ? '' : 's'} remaining.`,
+        message: 'Invalid verification code.',
       });
     }
 
-    // Code matches! Clear challenges and limiters
     pending2FAChallenges.delete(tempToken);
     clearCodeSendCounter(ip, normalizedEmail);
-    clearVerifyLockout(ip, normalizedEmail);
+    await clearFailures('admin_otp', ip, normalizedEmail);
 
     const user = await database.users.findById(challenge.userId);
     if (!user) {
       return res.status(404).json({ message: 'User not found' });
     }
 
-    // Save device to trusted_devices if user requested
     const targetDeviceId = deviceId || challenge.deviceId;
     if (trustDevice && targetDeviceId) {
       try {
-        const existingDevices = user.trusted_devices || [];
-        const filtered = existingDevices.filter((d) => d.device_id !== targetDeviceId);
-        filtered.push({
+        const nowTs = Date.now();
+        const existingDevices = (user.trusted_devices || []).filter((d) => {
+          if (d.device_id === targetDeviceId) return false;
+          const refTime = new Date(d.last_used || d.trusted_at || 0).getTime();
+          return refTime > 0 && nowTs - refTime <= TRUSTED_DEVICE_MAX_AGE_MS;
+        });
+        existingDevices.push({
           device_id: targetDeviceId,
           device_name: deviceName || challenge.deviceName || 'Web Browser',
           ip: challenge.ip,
@@ -463,14 +339,15 @@ router.post('/verify-2fa',
           trusted_at: new Date(),
           last_used: new Date(),
         });
-        await database.users.update(user.id, { trusted_devices: filtered });
+        await database.users.update(user.id, { trusted_devices: existingDevices });
       } catch (err) {
         console.warn('⚠️ Could not persist trusted device:', err.message);
       }
     }
 
+    const tokenVersion = Number(user.token_version || 0);
     const token = jwt.sign(
-      { id: user.id, email: user.email, role: user.role },
+      { id: user.id, email: user.email, role: user.role, tokenVersion },
       process.env.JWT_SECRET,
       { expiresIn: '90d' }
     );
@@ -486,7 +363,8 @@ router.post('/verify-2fa',
       },
     });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error('[Auth] /verify-2fa error:', error?.message);
+    res.status(500).json({ message: isProd() ? 'Verification failed' : error.message });
   }
 });
 
@@ -556,7 +434,7 @@ router.post('/resend-2fa',
       codesRemaining: codeSendResult.codesRemaining,
     });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ message: isProd() ? 'Failed to resend code' : error.message });
   }
 });
 
@@ -570,7 +448,7 @@ router.get('/me', authenticateToken, async (req, res) => {
     const { password, ...userWithoutPassword } = user;
     res.json(userWithoutPassword);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ message: isProd() ? 'Failed to load user' : error.message });
   }
 });
 
@@ -584,7 +462,7 @@ router.get('/users', authenticateToken, async (req, res) => {
     const usersWithoutPasswords = users.map(({ password, ...user }) => user);
     res.json(usersWithoutPasswords);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ message: isProd() ? 'Failed to load users' : error.message });
   }
 });
 
@@ -634,21 +512,50 @@ router.post('/users', authenticateToken,
     const { password: _, ...userWithoutPassword } = user;
     res.status(201).json(userWithoutPassword);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ message: isProd() ? 'Failed to create user' : error.message });
   }
 });
 
-// Change password for logged in user (admins or editors)
+// Trusted device inspection & revocation endpoints
+router.get('/trusted-devices', authenticateToken, async (req, res) => {
+  try {
+    const user = await database.users.findById(req.user.id);
+    if (!user) return res.status(404).json({ message: 'User not found' });
+    const now = Date.now();
+    const active = (user.trusted_devices || []).filter((d) => {
+      const refTime = new Date(d.last_used || d.trusted_at || 0).getTime();
+      return refTime > 0 && now - refTime <= TRUSTED_DEVICE_MAX_AGE_MS;
+    });
+    res.json(active);
+  } catch {
+    res.status(500).json({ message: 'Failed to load trusted devices' });
+  }
+});
+
+router.delete('/trusted-devices/:deviceId', authenticateToken, async (req, res) => {
+  try {
+    const user = await database.users.findById(req.user.id);
+    if (!user) return res.status(404).json({ message: 'User not found' });
+    const next = (user.trusted_devices || []).filter((d) => d.device_id !== req.params.deviceId);
+    await database.users.update(req.user.id, { trusted_devices: next });
+    res.json({ success: true, trusted_devices: next });
+  } catch {
+    res.status(500).json({ message: 'Failed to revoke trusted device' });
+  }
+});
+
+// Change password for logged in user (enforces complexity & revokes all old JWT sessions)
 router.put('/change-password', authenticateToken, async (req, res) => {
   try {
-
     const { currentPassword, newPassword } = req.body;
     if (!currentPassword || !newPassword) {
       return res.status(400).json({ message: 'Current password and new password are required' });
     }
 
-    if (newPassword.length < 8) {
-      return res.status(400).json({ message: 'New password must be at least 8 characters long' });
+    if (!isStrongPassword(newPassword)) {
+      return res.status(400).json({
+        message: 'New password must be at least 8 characters and include uppercase, lowercase, number, and special character.',
+      });
     }
 
     const user = await database.users.findById(req.user.id);
@@ -662,19 +569,23 @@ router.put('/change-password', authenticateToken, async (req, res) => {
     }
 
     const hashedPassword = await bcrypt.hash(newPassword, 10);
-    const updatedUser = await database.users.update(req.user.id, { password: hashedPassword });
+    const updatedUser = await database.users.update(req.user.id, {
+      password: hashedPassword,
+      token_version: Number(user.token_version || 0) + 1,
+    });
 
     if (!updatedUser) {
       return res.status(404).json({ message: 'Failed to update password' });
     }
 
-    res.json({ success: true, message: 'Password changed successfully' });
+    res.json({ success: true, message: 'Password changed successfully. Please sign in again on other devices.' });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error('[Auth] /change-password error:', error?.message);
+    res.status(500).json({ message: 'Failed to update password' });
   }
 });
 
-// Update user (admin only)
+// Update user (admin only; validates password strength if provided & bumps token_version)
 router.put('/users/:id',
   authenticateToken,
   [
@@ -691,10 +602,30 @@ router.put('/users/:id',
 
     const { id } = req.params;
     const { email, password, full_name, role } = req.body;
+    const existingUser = await database.users.findById(id);
+    if (!existingUser) {
+      return res.status(404).json({ message: 'User not found' });
+    }
 
-    const updateData = { email, full_name, role };
+    const updateData = {};
+    if (email !== undefined) updateData.email = email;
+    if (full_name !== undefined) updateData.full_name = full_name;
+    let shouldBumpVersion = false;
+    if (role !== undefined && role !== existingUser.role) {
+      updateData.role = role;
+      shouldBumpVersion = true;
+    }
     if (password) {
+      if (!isStrongPassword(password)) {
+        return res.status(400).json({
+          message: 'Password must be at least 8 characters and include uppercase, lowercase, number, and special character.',
+        });
+      }
       updateData.password = await bcrypt.hash(password, 10);
+      shouldBumpVersion = true;
+    }
+    if (shouldBumpVersion) {
+      updateData.token_version = Number(existingUser.token_version || 0) + 1;
     }
 
     const user = await database.users.update(id, updateData);
@@ -705,7 +636,8 @@ router.put('/users/:id',
     const { password: _, ...userWithoutPassword } = user;
     res.json(userWithoutPassword);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error('[Auth] PUT /users/:id error:', error?.message);
+    res.status(500).json({ message: 'Failed to update user' });
   }
 });
 
@@ -730,7 +662,7 @@ router.delete('/users/:id', authenticateToken, async (req, res) => {
 
     res.json({ message: 'User deleted successfully' });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ message: isProd() ? 'Failed to delete user' : error.message });
   }
 });
 

@@ -10,6 +10,8 @@ import TeamUserModel from '../models/TeamUser.js';
 import TeamProgramModel from '../models/TeamProgram.js';
 import TeamTombstoneModel from '../models/TeamTombstone.js';
 import DataCenterWorkspaceModel from '../models/DataCenterWorkspace.js';
+import InvoiceModel from '../models/Invoice.js';
+import SiteSettingModel from '../models/SiteSetting.js';
 
 let useMongoDB = false;
 
@@ -35,6 +37,34 @@ export const setMongoDBStatus = async (status) => {
         const jsonProgs = await memoryDatabase.teamPrograms.findAll();
         for (const name of jsonProgs) {
           await TeamProgramModel.findOneAndUpdate({ name }, { $set: { name } }, { upsert: true });
+        }
+      }
+
+      // Migrate existing data.json settings & invoices into MongoDB once if collections are empty
+      const existingSetting = await SiteSettingModel.findOne({ key: 'global_site_settings' });
+      if (!existingSetting) {
+        const memSettings = memoryDatabase.settings.get();
+        const memSerial = memoryDatabase.invoices.getNextSerial()?.serial || 190;
+        const memInvoices = memoryDatabase.invoices.findAll();
+        await SiteSettingModel.create({
+          key: 'global_site_settings',
+          hero: memSettings?.hero || memSettings,
+          invoiceSerial: memSerial,
+          invoiceSeqId: memInvoices.length,
+        });
+      }
+
+      const invCount = await InvoiceModel.countDocuments();
+      if (invCount === 0) {
+        const jsonInvoices = memoryDatabase.invoices.findAll();
+        for (const inv of jsonInvoices) {
+          if (inv?.invoiceNumber) {
+            await InvoiceModel.findOneAndUpdate(
+              { invoiceNumber: inv.invoiceNumber },
+              { $setOnInsert: inv },
+              { upsert: true }
+            ).catch(() => {});
+          }
         }
       }
     } catch (e) {
@@ -244,20 +274,185 @@ export const database = {
     }
   },
 
-  // Settings (JSON only for now)
+  // Settings (MongoDB with JSON fallback)
   settings: {
-    get: () => memoryDatabase.settings.get(),
-    update: (data) => memoryDatabase.settings.update(data)
+    get: async () => {
+      if (useMongoDB) {
+        const doc = await SiteSettingModel.findOne({ key: 'global_site_settings' }).lean();
+        if (doc?.hero) {
+          return { hero: doc.hero };
+        }
+      }
+      return memoryDatabase.settings.get();
+    },
+    update: async (data) => {
+      const heroInput = data?.hero && typeof data.hero === 'object' ? data.hero : data || {};
+      const cleanHero = {
+        ...(typeof heroInput.title_line1 === 'string' ? { title_line1: heroInput.title_line1.slice(0, 200) } : {}),
+        ...(typeof heroInput.title_line2 === 'string' ? { title_line2: heroInput.title_line2.slice(0, 200) } : {}),
+        ...(typeof heroInput.description === 'string' ? { description: heroInput.description.slice(0, 1000) } : {}),
+        ...(typeof heroInput.accent_word === 'string' ? { accent_word: heroInput.accent_word.slice(0, 100) } : {}),
+      };
+      const updatedMem = memoryDatabase.settings.update({ hero: { ...memoryDatabase.settings.get()?.hero, ...cleanHero } });
+      if (useMongoDB) {
+        const currentDoc = await SiteSettingModel.findOne({ key: 'global_site_settings' }).lean();
+        const mergedHero = { ...(currentDoc?.hero || {}), ...cleanHero };
+        await SiteSettingModel.findOneAndUpdate(
+          { key: 'global_site_settings' },
+          { $set: { hero: mergedHero } },
+          { upsert: true, new: true }
+        );
+        return { hero: mergedHero };
+      }
+      return updatedMem;
+    },
   },
 
-  // Invoices (JSON database with synchronized serials)
+  // Invoices (MongoDB with atomic serial counters & JSON fallback)
   invoices: {
-    getNextSerial: async (year) => memoryDatabase.invoices.getNextSerial(year),
-    findAll: async () => memoryDatabase.invoices.findAll(),
-    findById: async (id) => memoryDatabase.invoices.findById(id),
-    findByNumber: async (num) => memoryDatabase.invoices.findByNumber(num),
-    save: async (data) => memoryDatabase.invoices.save(data),
-    delete: async (id) => memoryDatabase.invoices.delete(id),
+    getNextSerial: async (year = new Date().getFullYear()) => {
+      if (useMongoDB) {
+        const doc = await SiteSettingModel.findOne({ key: 'global_site_settings' }).lean();
+        const serial = Math.max(190, Number(doc?.invoiceSerial || 190));
+        return { serial, invoiceNumber: `CW${year}INV${serial}` };
+      }
+      return memoryDatabase.invoices.getNextSerial(year);
+    },
+    findAll: async () => {
+      if (useMongoDB) {
+        const list = await InvoiceModel.find().sort({ created_at: -1, createdAt: -1 }).lean();
+        return list.map(toPlainObject);
+      }
+      return memoryDatabase.invoices.findAll();
+    },
+    findById: async (id) => {
+      if (useMongoDB) {
+        const numId = parseInt(id, 10);
+        const query = !Number.isNaN(numId)
+          ? { $or: [{ id: numId }, { invoiceNumber: String(id) }] }
+          : { invoiceNumber: String(id) };
+        const doc = await InvoiceModel.findOne(query).lean();
+        return toPlainObject(doc);
+      }
+      return memoryDatabase.invoices.findById(id);
+    },
+    findByNumber: async (num) => {
+      if (useMongoDB) {
+        const doc = await InvoiceModel.findOne({ invoiceNumber: String(num) }).lean();
+        return toPlainObject(doc);
+      }
+      return memoryDatabase.invoices.findByNumber(num);
+    },
+    save: async (invoiceData) => {
+      if (useMongoDB) {
+        const settingDoc = await SiteSettingModel.findOneAndUpdate(
+          { key: 'global_site_settings' },
+          { $setOnInsert: { key: 'global_site_settings', invoiceSerial: 190, invoiceSeqId: 0 } },
+          { upsert: true, new: true }
+        );
+        const currentSerial = Math.max(190, Number(settingDoc?.invoiceSerial || 190));
+
+        let issueYear = new Date().getFullYear();
+        if (invoiceData.issueDate) {
+          const yearMatch = String(invoiceData.issueDate).match(/^(\d{4})/);
+          if (yearMatch) issueYear = parseInt(yearMatch[1], 10);
+        }
+
+        let invoiceNumber = String(invoiceData.invoiceNumber || '');
+        const serialMatch = invoiceNumber.match(/\d+$/);
+        const serialNum = serialMatch ? parseInt(serialMatch[0], 10) : currentSerial;
+        if (!invoiceNumber || !invoiceNumber.startsWith(`CW${issueYear}INV`)) {
+          invoiceNumber = `CW${issueYear}INV${serialNum}`;
+        }
+
+        const existing = await InvoiceModel.findOne({
+          $or: [
+            ...(invoiceData.id && !Number.isNaN(parseInt(invoiceData.id, 10))
+              ? [{ id: parseInt(invoiceData.id, 10) }]
+              : []),
+            { invoiceNumber },
+          ],
+        }).lean();
+
+        const cleanPayload = {
+          invoiceNumber,
+          issueDate: String(invoiceData.issueDate || '').slice(0, 40),
+          dueDate: String(invoiceData.dueDate || '').slice(0, 40),
+          currency: String(invoiceData.currency || 'EUR').slice(0, 16),
+          currencySymbol: String(invoiceData.currencySymbol || '€').slice(0, 8),
+          clientName: String(invoiceData.clientName || '').slice(0, 240),
+          passportNumber: String(invoiceData.passportNumber || '').slice(0, 80),
+          clientEmail: String(invoiceData.clientEmail || '').slice(0, 200),
+          clientPhone: String(invoiceData.clientPhone || '').slice(0, 60),
+          clientAddress: String(invoiceData.clientAddress || '').slice(0, 500),
+          destination: String(invoiceData.destination || '').slice(0, 200),
+          referenceCode: String(invoiceData.referenceCode || '').slice(0, 120),
+          items: Array.isArray(invoiceData.items)
+            ? invoiceData.items.slice(0, 50).map((it) => ({
+                id: String(it?.id || '').slice(0, 80),
+                title: String(it?.title || '').slice(0, 300),
+                description: String(it?.description || '').slice(0, 2000),
+                quantity: Number(it?.quantity) || 1,
+                rate: Number(it?.rate) || 0,
+                amount: Number(it?.amount) || 0,
+              }))
+            : [],
+          subtotal: Number(invoiceData.subtotal) || 0,
+          taxRate: Number(invoiceData.taxRate) || 0,
+          taxAmount: Number(invoiceData.taxAmount) || 0,
+          totalAmount: Number(invoiceData.totalAmount) || 0,
+          paymentMethod: String(invoiceData.paymentMethod || 'Bank Wire Transfer').slice(0, 120),
+          paymentStatus: String(invoiceData.paymentStatus || 'PAID').slice(0, 40),
+          commercialRegistry: String(invoiceData.commercialRegistry || '').slice(0, 80),
+          notes: String(invoiceData.notes || '').slice(0, 2000),
+          showStamp: invoiceData.showStamp !== false,
+          updated_at: new Date().toISOString(),
+        };
+
+        let savedRecord;
+        let nextSerial = currentSerial;
+        if (existing) {
+          savedRecord = await InvoiceModel.findOneAndUpdate(
+            { invoiceNumber: existing.invoiceNumber },
+            { $set: cleanPayload },
+            { new: true }
+          ).lean();
+        } else {
+          const seqUpdate = await SiteSettingModel.findOneAndUpdate(
+            { key: 'global_site_settings' },
+            {
+              $inc: { invoiceSeqId: 1 },
+              ...(serialNum >= currentSerial ? { $set: { invoiceSerial: serialNum + 1 } } : {}),
+            },
+            { new: true }
+          ).lean();
+          nextSerial = Number(seqUpdate?.invoiceSerial || currentSerial + 1);
+          savedRecord = await InvoiceModel.create({
+            ...cleanPayload,
+            id: Number(seqUpdate?.invoiceSeqId || Date.now()),
+            created_at: new Date().toISOString(),
+          });
+        }
+
+        return {
+          invoice: toPlainObject(savedRecord),
+          nextSerial,
+          nextInvoiceNumber: `CW${issueYear}INV${nextSerial}`,
+        };
+      }
+      return memoryDatabase.invoices.save(invoiceData);
+    },
+    delete: async (id) => {
+      if (useMongoDB) {
+        const numId = parseInt(id, 10);
+        const query = !Number.isNaN(numId)
+          ? { $or: [{ id: numId }, { invoiceNumber: String(id) }] }
+          : { invoiceNumber: String(id) };
+        const res = await InvoiceModel.findOneAndDelete(query);
+        return Boolean(res);
+      }
+      return memoryDatabase.invoices.delete(id);
+    },
   },
 
   // Team Portal operations (synced across devices, localhost and domain via MongoDB Atlas)
@@ -470,17 +665,74 @@ export const database = {
     getWorkspace: async () => {
       if (useMongoDB) {
         const doc = await DataCenterWorkspaceModel.findOne({ key: 'shared_team_workspace' }).lean();
-        if (doc) return toPlainObject(doc);
+        if (doc) {
+          const plain = toPlainObject(doc);
+          return {
+            ...plain,
+            version: Number(plain.version || 0),
+            recordNotes:
+              plain.recordNotes instanceof Map
+                ? Object.fromEntries(plain.recordNotes)
+                : plain.recordNotes || {},
+          };
+        }
       }
       return memoryDatabase.datacenter.getWorkspace();
     },
-    saveWorkspace: async ({ savedIds = [], collections = [], recordNotes = {}, actor = 'team' }) => {
-      const memSaved = memoryDatabase.datacenter.saveWorkspace({ savedIds, collections, recordNotes, actor });
+    saveWorkspace: async ({
+      savedIds = [],
+      collections = [],
+      recordNotes = {},
+      actor = 'team',
+      expectedVersion = null,
+    }) => {
       if (useMongoDB) {
+        const existing = await DataCenterWorkspaceModel.findOne({ key: 'shared_team_workspace' }).lean();
+        const currentVersion = Number(existing?.version || 0);
+        if (
+          expectedVersion !== null &&
+          expectedVersion !== undefined &&
+          Number(expectedVersion) !== currentVersion
+        ) {
+          const err = new Error('Workspace version conflict');
+          err.code = 'VERSION_CONFLICT';
+          const plainExisting = existing ? toPlainObject(existing) : memoryDatabase.datacenter.getWorkspace();
+          err.current = {
+            ...plainExisting,
+            version: currentVersion,
+          };
+          throw err;
+        }
+
+        const prevSavedSet = new Set(Array.isArray(existing?.savedIds) ? existing.savedIds : []);
+        const nextSavedSet = new Set(Array.isArray(savedIds) ? savedIds : []);
+        const addedSavedCount = [...nextSavedSet].filter((id) => !prevSavedSet.has(id)).length;
+        const removedSavedCount = [...prevSavedSet].filter((id) => !nextSavedSet.has(id)).length;
+        const nextVersion = currentVersion + 1;
+
+        const filter = existing
+          ? { key: 'shared_team_workspace', version: currentVersion }
+          : { key: 'shared_team_workspace' };
+
+        const logEntry = {
+          timestamp: new Date().toISOString(),
+          actor: String(actor || 'team').slice(0, 160),
+          version: nextVersion,
+          savedCount: nextSavedSet.size,
+          addedSavedCount,
+          removedSavedCount,
+          collectionsCount: Array.isArray(collections) ? collections.length : 0,
+          collectionIds: Array.isArray(collections)
+            ? collections.map((c) => String(c?.id || '')).filter(Boolean).slice(0, 50)
+            : [],
+          notesCount: recordNotes ? Object.keys(recordNotes).length : 0,
+        };
+
         const doc = await DataCenterWorkspaceModel.findOneAndUpdate(
-          { key: 'shared_team_workspace' },
+          filter,
           {
             $set: {
+              version: nextVersion,
               savedIds,
               collections,
               recordNotes,
@@ -489,24 +741,42 @@ export const database = {
             },
             $push: {
               auditLogs: {
-                $each: [
-                  {
-                    timestamp: new Date().toISOString(),
-                    actor,
-                    collectionsCount: Array.isArray(collections) ? collections.length : 0,
-                    notesCount: recordNotes ? Object.keys(recordNotes).length : 0,
-                  },
-                ],
+                $each: [logEntry],
                 $position: 0,
                 $slice: 100,
               },
             },
           },
-          { upsert: true, new: true }
+          { upsert: !existing, new: true }
         );
-        return toPlainObject(doc);
+        if (!doc) {
+          const err = new Error('Workspace version conflict');
+          err.code = 'VERSION_CONFLICT';
+          throw err;
+        }
+        const plain = toPlainObject(doc);
+        await memoryDatabase.datacenter.saveWorkspace({
+          savedIds,
+          collections,
+          recordNotes,
+          actor,
+        });
+        return {
+          ...plain,
+          version: nextVersion,
+          recordNotes:
+            plain.recordNotes instanceof Map
+              ? Object.fromEntries(plain.recordNotes)
+              : plain.recordNotes || {},
+        };
       }
-      return memSaved;
+      return memoryDatabase.datacenter.saveWorkspace({
+        savedIds,
+        collections,
+        recordNotes,
+        actor,
+        expectedVersion,
+      });
     },
     getAuditLogs: async () => {
       if (useMongoDB) {

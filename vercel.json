@@ -73,7 +73,7 @@
       ]
     },
     {
-      "source": "/datacenter(.*)",
+      "source": "/datacenter(/.*)?",
       "headers": [
         {
           "key": "X-Robots-Tag",

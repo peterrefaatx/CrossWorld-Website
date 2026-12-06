@@ -49,10 +49,14 @@ self.addEventListener('push', (event) => {
   );
 });
 
-// Handle User Tap on Notification Banner — preserve badge until live task state recalculates it
+// Handle User Tap on Notification Banner — restrict navigation strictly to same-origin relative paths
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const targetUrl = event.notification.data?.url || '/team/tasks';
+  const rawUrl = event.notification.data?.url;
+  const targetUrl =
+    typeof rawUrl === 'string' && rawUrl.startsWith('/') && !rawUrl.startsWith('//')
+      ? rawUrl
+      : '/team/tasks';
 
   event.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((windowClients) => {

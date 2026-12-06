@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
 import { logger } from "@/lib/logger";
+import { clearWorkspaceClientStorage } from "@/api/apiClient";
 
 /**
  * Dynamically resolves backend API base URL across local and production environments
@@ -1129,25 +1130,44 @@ export const teamStore = {
     };
   },
 
-  logout: () => {
-    cachedCurrentUser = null;
-    cachedUsers = null;
-    cachedClients = null;
-    cachedTasks = null;
-    cachedPrograms = null;
-    pendingTaskMutations.clear();
-    pendingClientMutations.clear();
-    taskSaveTimers.forEach((timer) => clearTimeout(timer));
-    taskSaveTimers.clear();
-    clearTimeout(outboxRetryTimer);
-    persistOutbox([]);
-    localStorage.removeItem(STORAGE_AUTH_SESSION);
-    localStorage.removeItem("auth_token");
-    localStorage.removeItem("token_expiry");
-    localStorage.removeItem("cw_admin_user_session");
-    localStorage.removeItem("cw_team_jwt");
-    setSyncStatus({ state: "local_only", lastError: null, httpStatus: null });
-    notifyListeners();
+  logout: ({ silent = false } = {}) => {
+    if (teamStore._isLoggingOut) return;
+    teamStore._isLoggingOut = true;
+    try {
+      cachedCurrentUser = null;
+      cachedUsers = null;
+      cachedClients = null;
+      cachedTasks = null;
+      cachedPrograms = null;
+      pendingTaskMutations.clear();
+      pendingClientMutations.clear();
+      taskSaveTimers.forEach((timer) => clearTimeout(timer));
+      taskSaveTimers.clear();
+      clearTimeout(outboxRetryTimer);
+      persistOutbox([]);
+      localStorage.removeItem(STORAGE_AUTH_SESSION);
+      localStorage.removeItem(STORAGE_CLIENTS_KEY);
+      localStorage.removeItem(STORAGE_TASKS_KEY);
+      localStorage.removeItem(STORAGE_USERS_KEY);
+      localStorage.removeItem(STORAGE_PROGRAMS_KEY);
+      localStorage.removeItem(STORAGE_DELETED_IDS_KEY);
+      localStorage.removeItem(STORAGE_DELETED_CHECKLIST_KEY);
+      localStorage.removeItem(STORAGE_INITIALIZED_KEY);
+      localStorage.removeItem("auth_token");
+      localStorage.removeItem("token_expiry");
+      localStorage.removeItem("cw_admin_user_session");
+      localStorage.removeItem("cw_team_jwt");
+      clearWorkspaceClientStorage();
+      if (!silent) {
+        try {
+          window.dispatchEvent(new CustomEvent("cw:auth-cleared"));
+        } catch {}
+      }
+      setSyncStatus({ state: "local_only", lastError: null, httpStatus: null });
+      notifyListeners();
+    } finally {
+      teamStore._isLoggingOut = false;
+    }
   },
 
   getCurrentUser: () => {
@@ -1867,7 +1887,7 @@ export const startRealtimeSync = () => {
     setSyncStatus({ state: "offline" });
   };
   const onAuthCleared = () => {
-    teamStore.logout();
+    teamStore.logout({ silent: true });
   };
   const onAuthSwitched = () => {
     cachedCurrentUser = null;

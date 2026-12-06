@@ -148,6 +148,23 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  async function trimAssetsCache(cache, maxEntries) {
+    try {
+      const keys = await cache.keys();
+      const assetKeys = keys.filter((req) => {
+        try {
+          return new URL(req.url).pathname.startsWith('/assets/');
+        } catch {
+          return false;
+        }
+      });
+      if (assetKeys.length > maxEntries) {
+        const excess = assetKeys.length - maxEntries;
+        await Promise.all(assetKeys.slice(0, excess).map((req) => cache.delete(req)));
+      }
+    } catch {}
+  }
+
   // 2. Hashed static build bundles (/assets/*): Cache-first (content-addressed filenames)
   if (url.pathname.startsWith('/assets/')) {
     event.respondWith(
@@ -156,7 +173,10 @@ self.addEventListener('fetch', (event) => {
         return fetch(event.request).then((res) => {
           if (isCacheableBasicResponse(res)) {
             const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
+            caches.open(CACHE_NAME).then(async (cache) => {
+              await cache.put(event.request, copy);
+              await trimAssetsCache(cache, 80);
+            }).catch(() => {});
           }
           return res;
         });

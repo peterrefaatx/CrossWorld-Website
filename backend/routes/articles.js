@@ -9,6 +9,8 @@ import {
 import { publishArticlesJson } from '../utils/publishStatic.js';
 
 const router = express.Router();
+const safeErr = (err, fallback = 'Internal server error') =>
+  process.env.NODE_ENV === 'production' ? fallback : (err?.message || fallback);
 
 // Get all articles (public)
 router.get('/', async (req, res) => {
@@ -16,7 +18,7 @@ router.get('/', async (req, res) => {
     const articles = await database.articles.findPublished();
     res.json(articles);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ message: safeErr(error, 'Failed to load articles') });
   }
 });
 
@@ -26,7 +28,7 @@ router.get('/admin', authenticateToken, requireAdminOrEditor, async (req, res) =
     const articles = await database.articles.findAll();
     res.json(articles);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ message: safeErr(error, 'Failed to load admin articles') });
   }
 });
 
@@ -42,7 +44,7 @@ router.get('/:id', optionalAuthenticateToken, async (req, res) => {
     }
     res.json(article);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ message: safeErr(error, 'Failed to load article') });
   }
 });
 
@@ -57,7 +59,7 @@ router.post('/', authenticateToken, requireAdminOrEditor, async (req, res) => {
     await publishArticlesJson();
     res.status(201).json(article);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ message: safeErr(error, 'Failed to create article') });
   }
 });
 
@@ -71,7 +73,7 @@ router.put('/:id', authenticateToken, requireAdminOrEditor, async (req, res) => 
     await publishArticlesJson();
     res.json(article);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ message: safeErr(error, 'Failed to update article') });
   }
 });
 
@@ -85,7 +87,7 @@ router.delete('/:id', authenticateToken, requireAdmin, async (req, res) => {
     await publishArticlesJson();
     res.json({ message: 'Article deleted' });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ message: safeErr(error, 'Failed to delete article') });
   }
 });
 

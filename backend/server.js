@@ -196,10 +196,12 @@ const submissionLimiter = rateLimit({
 // Apply rate limiting
 app.use('/api/', apiLimiter);
 
-// Protect authentication routes (both v1 and legacy paths)
+// Protect authentication routes (both v1 and legacy paths, plus Team login)
 const authProtectedPaths = [
   '/api/v1/auth/login',
   '/api/auth/login',
+  '/api/v1/team/login',
+  '/api/team/login',
   '/api/v1/auth/register',
   '/api/auth/register',
   '/api/v1/auth/verify-2fa',
@@ -261,9 +263,13 @@ app.use('/api/v1/testimonials', testimonialRoutes);
 app.use('/api/v1/submissions', submissionRoutes);
 app.use('/api/v1/upload', uploadRoutes);
 app.use('/api/v1/settings', settingsRoutes);
-app.use('/api/v1/migrate', migrateRoutes);
+if (process.env.NODE_ENV !== 'production' || process.env.ALLOW_PROD_MIGRATION === 'true') {
+  app.use('/api/v1/migrate', migrateRoutes);
+}
 app.use('/api/v1/rss', rssRoutes);
-app.use('/api/v1/test', testUploadRoutes);
+if (process.env.NODE_ENV !== 'production') {
+  app.use('/api/v1/test', testUploadRoutes);
+}
 app.use('/api/v1/invoices', invoiceRoutes);
 app.use('/api/v1/team', teamRoutes);
 app.use('/api/v1/datacenter', datacenterRoutes);
@@ -293,7 +299,6 @@ app.use('/api/testimonials', (req, res) => res.redirect(308, `/api/v1/testimonia
 app.use('/api/submissions', (req, res) => res.redirect(308, `/api/v1/submissions${req.url}`));
 app.use('/api/upload', (req, res) => res.redirect(308, `/api/v1/upload${req.url}`));
 app.use('/api/settings', (req, res) => res.redirect(308, `/api/v1/settings${req.url}`));
-app.use('/api/migrate', (req, res) => res.redirect(308, `/api/v1/migrate${req.url}`));
 app.use('/api/rss', (req, res) => res.redirect(308, `/api/v1/rss${req.url}`));
 app.get('/api/health', (req, res) => res.redirect(308, '/api/v1/health'));
 

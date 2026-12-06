@@ -4,6 +4,8 @@ import { authenticateToken, requireAdmin, requireAdminOrEditor } from '../middle
 import { publishTestimonialsJson } from '../utils/publishStatic.js';
 
 const router = express.Router();
+const safeErr = (err, fallback = 'Internal server error') =>
+  process.env.NODE_ENV === 'production' ? fallback : (err?.message || fallback);
 
 // Get all testimonials (public)
 router.get('/', async (req, res) => {
@@ -11,7 +13,7 @@ router.get('/', async (req, res) => {
     const testimonials = await database.testimonials.findPublished();
     res.json(testimonials);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ message: safeErr(error, 'Failed to load testimonials') });
   }
 });
 
@@ -31,7 +33,7 @@ router.get('/admin', authenticateToken, requireAdminOrEditor, async (req, res) =
     
     res.json(testimonials);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ message: safeErr(error, 'Failed to load admin testimonials') });
   }
 });
 
@@ -41,7 +43,7 @@ router.get('/admin/pending-count', authenticateToken, requireAdminOrEditor, asyn
     const pending = await database.testimonials.findByStatus('pending');
     res.json({ count: pending.length });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ message: safeErr(error, 'Failed to load pending count') });
   }
 });
 
@@ -66,7 +68,7 @@ router.patch('/:id/approve', authenticateToken, requireAdminOrEditor, async (req
       testimonial 
     });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ message: safeErr(error, 'Failed to approve testimonial') });
   }
 });
 
@@ -88,7 +90,7 @@ router.patch('/:id/reject', authenticateToken, requireAdminOrEditor, async (req,
       testimonial 
     });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ message: safeErr(error, 'Failed to reject testimonial') });
   }
 });
 
@@ -99,7 +101,7 @@ router.post('/', authenticateToken, requireAdminOrEditor, async (req, res) => {
     await publishTestimonialsJson();
     res.status(201).json(testimonial);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ message: safeErr(error, 'Failed to create testimonial') });
   }
 });
 
@@ -113,7 +115,7 @@ router.put('/:id', authenticateToken, requireAdminOrEditor, async (req, res) => 
     await publishTestimonialsJson();
     res.json(testimonial);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ message: safeErr(error, 'Failed to update testimonial') });
   }
 });
 
@@ -127,7 +129,7 @@ router.delete('/:id', authenticateToken, requireAdmin, async (req, res) => {
     await publishTestimonialsJson();
     res.json({ message: 'Testimonial deleted' });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ message: safeErr(error, 'Failed to delete testimonial') });
   }
 });
 

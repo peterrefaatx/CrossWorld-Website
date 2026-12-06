@@ -58,6 +58,8 @@ export function UniversityRegionList({
           <button
             key={u.id}
             type="button"
+            aria-current={isActive ? "true" : undefined}
+            aria-label={`${isEn ? u.nameEs : u.nameAr}${cityText ? ` (${cityText})` : ""}`}
             onClick={() => onSelect?.(u)}
             className={`w-full px-3.5 py-2.5 flex items-center justify-between gap-3 ${
               isEn ? "text-left" : "text-right"

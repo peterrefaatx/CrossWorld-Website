@@ -19,6 +19,7 @@ const jwt = require("jsonwebtoken");
 process.env.JWT_SECRET = "cw_sso_test_secret_not_prod";
 
 const { database } = await import("../backend/db/database.js");
+const { default: TeamPushSubscription } = await import("../backend/models/TeamPushSubscription.js");
 const { default: authRoutes } = await import("../backend/routes/auth.js");
 const { default: teamRoutes } = await import("../backend/routes/team.js");
 const { default: datacenterRoutes } = await import("../backend/routes/datacenter.js");
@@ -48,6 +49,18 @@ const origFindByEmail = database.users.findByEmail;
 const origFindById = database.users.findById;
 const origFindAll = database.users.findAll;
 const origUpdate = database.users.update;
+const origPushUpsert = TeamPushSubscription.findOneAndUpdate;
+const origPushDelete = TeamPushSubscription.deleteOne;
+
+const pushSubsStore = new Map();
+TeamPushSubscription.findOneAndUpdate = async (filter, doc) => {
+  pushSubsStore.set(filter.endpoint, doc);
+  return doc;
+};
+TeamPushSubscription.deleteOne = async (filter) => {
+  pushSubsStore.delete(filter.endpoint);
+  return { deletedCount: 1 };
+};
 
 const tempUsers = [testAdmin, testStaff];
 database.users.findByEmail = async (em) =>
@@ -157,17 +170,70 @@ try {
   assert.equal(rStaffBlockedTeamUser.status, 403, "Staff must be 403 blocked from POST /team/users");
 
   // 7. Trusted-device Admin JWT grants access to /auth/users
-  const adminToken = jwt.sign({ id: 90001, email: "sso-admin@crossworld.test", role: "admin" }, process.env.JWT_SECRET);
+  const adminToken = jwt.sign({ id: 90001, email: "sso-admin@crossworld.test", role: "admin", tokenVersion: 0 }, process.env.JWT_SECRET, { algorithm: "HS256" });
   const rAdminUsers = await fetch(`${base}/auth/users`, {
     headers: { Authorization: `Bearer ${adminToken}` },
   });
   assert.equal(rAdminUsers.status, 200);
 
-  console.log("ALL UNIFIED SSO & ROLE AUTH TESTS PASSED (7 assertions).");
+  // 8. Push notification subscription is bound strictly to req.user.id (cannot spoof another user's userId)
+  const rSub = await fetch(`${base}/team/notifications/subscribe`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${staffJson.token}`,
+    },
+    body: JSON.stringify({
+      userId: 90001, // Attacker tries to bind subscription to Admin's ID!
+      subscription: { endpoint: "https://fcm.googleapis.com/fcm/send/qa-test-endpoint", keys: { p256dh: "k1", auth: "a1" } },
+    }),
+  });
+  assert.equal(rSub.status, 200);
+  const savedSub = pushSubsStore.get("https://fcm.googleapis.com/fcm/send/qa-test-endpoint");
+  assert.ok(savedSub, "Push subscription should be saved");
+  assert.equal(savedSub.userId, String(testStaff.id), "Push subscription must bind to authenticated req.user.id, not body userId");
+
+  // 9. Password change bumps token_version and immediately revokes prior JWTs
+  const rPwdChange = await fetch(`${base}/auth/change-password`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${staffJson.token}`,
+    },
+    body: JSON.stringify({
+      currentPassword: "StaffPass#2026!",
+      newPassword: "StaffNew#2026!",
+    }),
+  });
+  assert.equal(rPwdChange.status, 200, "Expected 200 on valid strong password change");
+
+  const rAfterRevoke = await fetch(`${base}/team/sync`, {
+    headers: { Authorization: `Bearer ${staffJson.token}` },
+  });
+  assert.equal(rAfterRevoke.status, 401, "Prior JWT must be rejected (401) after token_version bump");
+
+  // 10. Repeated failed logins trigger persistent brute-force lockout without "N attempts remaining" leak
+  for (let i = 0; i < 6; i++) {
+    const rFail = await fetch(`${base}/team/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: "sso-staff@crossworld.test", password: "WrongPassword#1" }),
+    });
+    const failJson = await rFail.json();
+    assert.ok(!/attempts remaining/i.test(failJson.message || failJson.error || ""), "Login error must not leak exact attempts remaining");
+    if (i === 5) {
+      assert.equal(rFail.status, 429, "Expected 429 lockout after 5 failed /team/login attempts");
+    }
+  }
+
+  console.log("ALL UNIFIED SSO, TOKEN REVOCATION, PUSH OWNERSHIP & BRUTE-FORCE TESTS PASSED (10 assertions).");
 } finally {
   database.users.findByEmail = origFindByEmail;
   database.users.findById = origFindById;
   database.users.findAll = origFindAll;
   database.users.update = origUpdate;
-  server.close();
+  TeamPushSubscription.findOneAndUpdate = origPushUpsert;
+  TeamPushSubscription.deleteOne = origPushDelete;
+  server.closeAllConnections?.();
+  await new Promise((resolve) => server.close(resolve));
 }
