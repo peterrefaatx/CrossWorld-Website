@@ -1,11 +1,12 @@
 import express from 'express';
 import { database } from '../db/database.js';
-import { authenticateToken, requireAdmin } from '../middleware/auth.js';
+import { authenticateToken, requireAdmin, requireAdminOrEditor } from '../middleware/auth.js';
 
 const router = express.Router();
 
-// Protect all invoice endpoints - require valid authentication
+// Protect all invoice endpoints - require valid Admin or Editor authentication
 router.use(authenticateToken);
+router.use(requireAdminOrEditor);
 
 /**
  * GET /api/v1/invoices/next-serial

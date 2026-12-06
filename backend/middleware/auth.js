@@ -17,6 +17,18 @@ export const authenticateToken = (req, res, next) => {
   });
 };
 
+export const optionalAuthenticateToken = (req, res, next) => {
+  const authHeader = req.headers['authorization'];
+  const token = authHeader && authHeader.split(' ')[1];
+  if (!token) return next();
+  jwt.verify(token, process.env.JWT_SECRET, (err, user) => {
+    if (!err && user) {
+      req.user = user;
+    }
+    next();
+  });
+};
+
 export const requireRole = (role) => (req, res, next) => {
   if (!req.user || req.user.role !== role) {
     return res.status(403).json({ message: `Access denied: ${role} privileges required` });
@@ -24,4 +36,12 @@ export const requireRole = (role) => (req, res, next) => {
   next();
 };
 
+export const requireAnyRole = (...roles) => (req, res, next) => {
+  if (!req.user || !roles.includes(req.user.role)) {
+    return res.status(403).json({ message: 'Access denied: insufficient privileges' });
+  }
+  next();
+};
+
 export const requireAdmin = requireRole('admin');
+export const requireAdminOrEditor = requireAnyRole('admin', 'editor');

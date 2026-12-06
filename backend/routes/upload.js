@@ -4,14 +4,14 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import sharp from 'sharp';
 import cloudinary from '../config/cloudinary.js';
-import { authenticateToken } from '../middleware/auth.js';
+import { authenticateToken, requireAdminOrEditor } from '../middleware/auth.js';
 
 const router = express.Router();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Upload image (to Cloudinary, or local fallback in development)
-router.post('/image', authenticateToken, async (req, res) => {
+// Upload image (admin & editor only)
+router.post('/image', authenticateToken, requireAdminOrEditor, async (req, res) => {
   try {
     const { image, filename } = req.body;
     

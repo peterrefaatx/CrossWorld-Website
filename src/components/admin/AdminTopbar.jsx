@@ -25,6 +25,7 @@ import {
   Loader2,
 } from "lucide-react";
 import { useAdminTheme } from "@/lib/AdminThemeContext";
+import { useBodyScrollLock } from "@/lib/useBodyScrollLock";
 import { api } from "@/api/apiClient";
 
 export function AdminTopbar({
@@ -47,16 +48,22 @@ export function AdminTopbar({
     invoices: [],
   });
   const [loadingData, setLoadingData] = useState(false);
+  const [highlightedIdx, setHighlightedIdx] = useState(-1);
 
   const [profileOpen, setProfileOpen] = useState(false);
   const profileMenuRef = useRef(null);
   const searchContainerRef = useRef(null);
   const mobileInputRef = useRef(null);
   const desktopInputRef = useRef(null);
+  const lastFetchedAtRef = useRef(0);
 
-  // Lazy load search index records on first search interaction
-  const loadSearchData = async () => {
-    if (searchData.submissions.length > 0 || searchData.articles.length > 0) return;
+  useBodyScrollLock(mobileSearchOpen, 639);
+
+  // Lazy load & auto-refresh search index records when stale or mutated
+  const loadSearchData = async (force = false) => {
+    const isFresh =
+      lastFetchedAtRef.current > 0 && Date.now() - lastFetchedAtRef.current < 60000;
+    if (!force && isFresh) return;
     setLoadingData(true);
     try {
       const [subs, arts, invs] = await Promise.allSettled([
@@ -79,12 +86,34 @@ export function AdminTopbar({
             ? invs.value
             : [],
       });
-    } catch (err) {
-      console.warn("Failed to preload search data:", err);
+      lastFetchedAtRef.current = Date.now();
+    } catch {
+      // Non-blocking search preload fallback
     } finally {
       setLoadingData(false);
     }
   };
+
+  useEffect(() => {
+    const handleMutated = () => {
+      lastFetchedAtRef.current = 0;
+    };
+    const handleAuthReset = () => {
+      lastFetchedAtRef.current = 0;
+      setSearchData({ submissions: [], articles: [], invoices: [] });
+      setSearchQuery("");
+      setSearchOpen(false);
+      setMobileSearchOpen(false);
+    };
+    window.addEventListener("cw:admin-data-mutated", handleMutated);
+    window.addEventListener("cw:auth-cleared", handleAuthReset);
+    window.addEventListener("cw:auth-switched", handleAuthReset);
+    return () => {
+      window.removeEventListener("cw:admin-data-mutated", handleMutated);
+      window.removeEventListener("cw:auth-cleared", handleAuthReset);
+      window.removeEventListener("cw:auth-switched", handleAuthReset);
+    };
+  }, []);
 
   // Keyboard shortcut listener ('/' to focus search, 'Escape' to dismiss)
   useEffect(() => {
@@ -150,10 +179,22 @@ export function AdminTopbar({
     }
   }, [mobileSearchOpen]);
 
-  // Real-time categorized search results filter
+  // Real-time ranked & categorized search results filter
   const searchResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     if (!q) return null;
+
+    const scoreText = (fields) => {
+      let best = 0;
+      for (const f of fields) {
+        const s = String(f || "").toLowerCase();
+        if (!s) continue;
+        if (s === q) best = Math.max(best, 3);
+        else if (s.startsWith(q)) best = Math.max(best, 2);
+        else if (s.includes(q)) best = Math.max(best, 1);
+      }
+      return best;
+    };
 
     // 1. Navigation Pages
     const pages = [
@@ -199,48 +240,70 @@ export function AdminTopbar({
         path: "/islamworld/settings",
         icon: Settings,
       },
-    ].filter(
-      (p) =>
-        p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)
-    );
+    ]
+      .filter(
+        (p) =>
+          p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)
+      )
+      .map((p) => ({ ...p, _score: scoreText([p.title, p.desc]) }));
 
     // 2. Client Submissions
     const submissions = (searchData.submissions || [])
-      .filter(
-        (s) =>
-          String(s.name || "").toLowerCase().includes(q) ||
-          String(s.email || "").toLowerCase().includes(q) ||
-          String(s.phone || "").toLowerCase().includes(q) ||
-          String(s.service || "").toLowerCase().includes(q)
-      )
+      .map((s) => ({
+        ...s,
+        _score: scoreText([s.name, s.email, s.phone, s.service]),
+      }))
+      .filter((s) => s._score > 0)
+      .sort((a, b) => b._score - a._score)
       .slice(0, 5);
 
     // 3. Articles
     const articles = (searchData.articles || [])
-      .filter(
-        (a) =>
-          String(a.title || "").toLowerCase().includes(q) ||
-          String(a.content || "").toLowerCase().includes(q)
-      )
+      .map((a) => ({
+        ...a,
+        _score: scoreText([a.title, a.content]),
+      }))
+      .filter((a) => a._score > 0)
+      .sort((a, b) => b._score - a._score)
       .slice(0, 4);
 
     // 4. Invoices
     const invoices = (searchData.invoices || [])
-      .filter(
-        (inv) =>
-          String(inv.invoiceNumber || "").toLowerCase().includes(q) ||
-          String(inv.clientName || "").toLowerCase().includes(q) ||
-          String(inv.passportNumber || "").toLowerCase().includes(q)
-      )
+      .map((inv) => ({
+        ...inv,
+        _score: scoreText([inv.invoiceNumber, inv.clientName, inv.passportNumber]),
+      }))
+      .filter((inv) => inv._score > 0)
+      .sort((a, b) => b._score - a._score)
       .slice(0, 4);
 
     const totalCount =
       pages.length + submissions.length + articles.length + invoices.length;
 
-    return { pages, submissions, articles, invoices, totalCount };
+    const flatDestinations = [
+      ...pages.map((p) => p.path),
+      ...submissions.map(
+        (s) => `/islamworld/submissions?q=${encodeURIComponent(s.name || s.email || "")}`
+      ),
+      ...articles.map(
+        (a) => `/islamworld/articles?q=${encodeURIComponent(a.title || "")}`
+      ),
+      ...invoices.map(
+        (inv) =>
+          `/islamworld/invoices?q=${encodeURIComponent(
+            inv.invoiceNumber || inv.clientName || ""
+          )}`
+      ),
+    ];
+
+    return { pages, submissions, articles, invoices, totalCount, flatDestinations };
   }, [searchQuery, searchData]);
 
-  // Handle explicit form submission (Enter key)
+  useEffect(() => {
+    setHighlightedIdx(-1);
+  }, [searchQuery]);
+
+  // Handle explicit form submission (Enter key): navigates to highlighted result or highest-ranked matching category
   const handleSearchSubmit = (e) => {
     if (e) e.preventDefault();
     const query = searchQuery.trim();
@@ -248,7 +311,55 @@ export function AdminTopbar({
 
     setSearchOpen(false);
     setMobileSearchOpen(false);
+
+    if (
+      searchResults &&
+      highlightedIdx >= 0 &&
+      searchResults.flatDestinations[highlightedIdx]
+    ) {
+      navigate(searchResults.flatDestinations[highlightedIdx]);
+      return;
+    }
+
+    if (searchResults && searchResults.totalCount > 0) {
+      const topInv = searchResults.invoices[0]?._score || 0;
+      const topArt = searchResults.articles[0]?._score || 0;
+      const topSub = searchResults.submissions[0]?._score || 0;
+      const topPage = searchResults.pages[0]?._score || 0;
+
+      if (topInv >= topSub && topInv >= topArt && topInv > 0) {
+        navigate(`/islamworld/invoices?q=${encodeURIComponent(query)}`);
+        return;
+      }
+      if (topArt >= topSub && topArt > 0) {
+        navigate(`/islamworld/articles?q=${encodeURIComponent(query)}`);
+        return;
+      }
+      if (topSub > 0) {
+        navigate(`/islamworld/submissions?q=${encodeURIComponent(query)}`);
+        return;
+      }
+      if (topPage > 0 && searchResults.pages[0]) {
+        navigate(searchResults.pages[0].path);
+        return;
+      }
+    }
+
     navigate(`/islamworld/submissions?q=${encodeURIComponent(query)}`);
+  };
+
+  const handleInputKeyDown = (e) => {
+    const total = searchResults?.flatDestinations?.length || 0;
+    if (!total) return;
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setSearchOpen(true);
+      setHighlightedIdx((prev) => (prev + 1) % total);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setSearchOpen(true);
+      setHighlightedIdx((prev) => (prev <= 0 ? total - 1 : prev - 1));
+    }
   };
 
   const handleSelectResult = (path) => {
@@ -508,6 +619,7 @@ export function AdminTopbar({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
+              onKeyDown={handleInputKeyDown}
               onFocus={() => {
                 setSearchOpen(true);
                 loadSearchData();
@@ -560,6 +672,7 @@ export function AdminTopbar({
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
+                onKeyDown={handleInputKeyDown}
                 placeholder="Search inquiries, articles, invoices..."
                 className="w-full bg-transparent border-none outline-none text-xs text-[#202124] dark:text-[#E8EAED] placeholder-[#5F6368] dark:placeholder-[#9AA0A6] shadow-none focus:shadow-none focus:ring-0"
                 style={{ backgroundColor: "transparent", borderColor: "transparent", boxShadow: "none" }}

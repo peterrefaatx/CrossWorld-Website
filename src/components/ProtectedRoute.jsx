@@ -1,4 +1,4 @@
-import { Navigate, useLocation, Link } from 'react-router-dom';
+import { Navigate, useLocation, Link, useNavigate } from 'react-router-dom';
 import { ShieldAlert, LogOut } from 'lucide-react';
 import { useAuth } from '@/lib/AuthContext';
 
@@ -7,8 +7,9 @@ export default function ProtectedRoute({
   allowedRoles = ['admin', 'editor', 'staff'],
   loginPath = '/islamworld/login',
 }) {
-  const { user, isAuthenticated, isLoadingAuth, logout } = useAuth();
+  const { user, isAuthenticated, isLoadingAuth, wasExplicitLogout, logout } = useAuth();
   const location = useLocation();
+  const navigate = useNavigate();
 
   if (isLoadingAuth) {
     return (
@@ -19,6 +20,9 @@ export default function ProtectedRoute({
   }
 
   if (!isAuthenticated) {
+    if (wasExplicitLogout) {
+      return <Navigate to={loginPath} replace />;
+    }
     const target = `${location.pathname}${location.search || ''}`;
     const qs = target && target !== '/' ? `?redirect=${encodeURIComponent(target)}` : '';
     return <Navigate to={`${loginPath}${qs}`} replace />;
@@ -56,7 +60,10 @@ export default function ProtectedRoute({
           </div>
           <button
             type="button"
-            onClick={logout}
+            onClick={() => {
+              logout();
+              navigate(loginPath, { replace: true });
+            }}
             className="inline-flex items-center gap-1.5 text-xs text-[#C5221F] dark:text-[#F28B82] hover:underline cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" />

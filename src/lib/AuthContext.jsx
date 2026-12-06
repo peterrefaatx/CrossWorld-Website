@@ -1,5 +1,6 @@
 import React, { createContext, useState, useContext, useEffect, useCallback } from 'react';
-import { api } from '@/api/apiClient';
+import { api, clearCache } from '@/api/apiClient';
+import { logger } from '@/lib/logger';
 
 const AuthContext = createContext();
 
@@ -95,6 +96,7 @@ export const AuthProvider = ({ children }) => {
   const [isAuthenticated, setIsAuthenticated] = useState(initial.isAuthenticated);
   const [isLoadingAuth, setIsLoadingAuth] = useState(initial.isLoadingAuth);
   const [authError, setAuthError] = useState(null);
+  const [wasExplicitLogout, setWasExplicitLogout] = useState(false);
 
   const checkAuth = useCallback(async () => {
     try {
@@ -110,24 +112,32 @@ export const AuthProvider = ({ children }) => {
       // If user was already restored from localStorage, keep them authenticated while validating
       const currentUser = await api.auth.me();
       if (currentUser && currentUser.id) {
-        setUser(currentUser);
+        setUser((prevUser) => {
+          if (prevUser?.id && String(prevUser.id) !== String(currentUser.id)) {
+            clearCache();
+          }
+          return currentUser;
+        });
         setIsAuthenticated(true);
         localStorage.setItem(STORAGE_USER_KEY, JSON.stringify(currentUser));
       }
       setIsLoadingAuth(false);
     } catch (error) {
-      console.warn('Auth validation note:', error?.message || error);
+      logger.warn('Auth validation note:', error?.message || error);
       setIsLoadingAuth(false);
 
       // ONLY clear credentials if server explicitly rejected the token as 401 Unauthorized or 403 Forbidden.
       // Transient network drops, Render sleeping wake-up (502/503), offline mode MUST NOT log the user out!
       const status = error?.status || error?.response?.status;
       if (status === 401 || status === 403) {
+        clearCache();
         setIsAuthenticated(false);
         setUser(null);
         localStorage.removeItem(STORAGE_TOKEN_KEY);
         localStorage.removeItem(STORAGE_USER_KEY);
         localStorage.removeItem('token_expiry');
+        localStorage.removeItem('cw_team_auth_session_v6');
+        localStorage.removeItem('cw_team_jwt');
       } else {
         // Network error / server spin-up: preserve existing session from localStorage
         const savedUser = localStorage.getItem(STORAGE_USER_KEY);
@@ -145,10 +155,46 @@ export const AuthProvider = ({ children }) => {
     checkAuth();
   }, [checkAuth]);
 
+  // Synchronize auth expiry, account switches, and cross-tab logout immediately
+  useEffect(() => {
+    const syncOut = () => {
+      clearCache();
+      setUser(null);
+      setIsAuthenticated(false);
+    };
+
+    const handleStorage = (e) => {
+      if (
+        e.key === STORAGE_TOKEN_KEY ||
+        e.key === STORAGE_USER_KEY ||
+        e.key === 'cw_auth_logout_ts'
+      ) {
+        clearCache();
+        const nextState = getInitialAuthState();
+        setUser(nextState.user);
+        setIsAuthenticated(nextState.isAuthenticated);
+        if (nextState.isAuthenticated) {
+          checkAuth();
+        }
+      }
+    };
+
+    window.addEventListener('cw:auth-expired', syncOut);
+    window.addEventListener('cw:auth-cleared', syncOut);
+    window.addEventListener('storage', handleStorage);
+    return () => {
+      window.removeEventListener('cw:auth-expired', syncOut);
+      window.removeEventListener('cw:auth-cleared', syncOut);
+      window.removeEventListener('storage', handleStorage);
+    };
+  }, [checkAuth]);
+
   const login = async (email, password, deviceId, deviceName) => {
     try {
       const data = await api.auth.login(email, password, deviceId, deviceName);
       if (data.status === 'success' && data.user) {
+        clearCache();
+        setWasExplicitLogout(false);
         setUser(data.user);
         setIsAuthenticated(true);
         localStorage.setItem(STORAGE_USER_KEY, JSON.stringify(data.user));
@@ -163,6 +209,8 @@ export const AuthProvider = ({ children }) => {
     try {
       const data = await api.auth.verify2FA({ tempToken, code, deviceId, deviceName, trustDevice });
       if (data.status === 'success' && data.user) {
+        clearCache();
+        setWasExplicitLogout(false);
         setUser(data.user);
         setIsAuthenticated(true);
         localStorage.setItem(STORAGE_USER_KEY, JSON.stringify(data.user));
@@ -173,14 +221,17 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const logout = () => {
+  const logout = useCallback(() => {
+    clearCache();
+    setWasExplicitLogout(true);
     setUser(null);
     setIsAuthenticated(false);
+    setAuthError(null);
     localStorage.removeItem(STORAGE_USER_KEY);
-    localStorage.removeItem("cw_team_auth_session_v6");
-    localStorage.removeItem("cw_team_jwt");
+    localStorage.removeItem('cw_team_auth_session_v6');
+    localStorage.removeItem('cw_team_jwt');
     api.auth.logout();
-  };
+  }, []);
 
   return (
     <AuthContext.Provider value={{ 
@@ -188,6 +239,7 @@ export const AuthProvider = ({ children }) => {
       isAuthenticated, 
       isLoadingAuth,
       authError,
+      wasExplicitLogout,
       login,
       verify2FA,
       logout,

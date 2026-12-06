@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import { toast } from "sonner";
+import { logger } from "@/lib/logger";
 
 /**
  * Dynamically resolves backend API base URL across local and production environments
@@ -20,7 +22,7 @@ export const getApiUrl = () => {
   return (import.meta.env.VITE_API_URL || "http://localhost:5000/api").replace(/\/$/, "");
 };
 
-const getSsoToken = () => {
+export const getTeamAuthToken = () => {
   try {
     return localStorage.getItem("auth_token") || localStorage.getItem("cw_team_jwt") || null;
   } catch {
@@ -29,7 +31,7 @@ const getSsoToken = () => {
 };
 
 const teamFetch = (url, options = {}) => {
-  const token = getSsoToken();
+  const token = getTeamAuthToken();
   const headers = {
     ...(options.headers || {}),
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
@@ -37,7 +39,7 @@ const teamFetch = (url, options = {}) => {
   return window.fetch(url, { ...options, headers });
 };
 
-// Cross-tab real-time event broadcaster (0ms synchronization between open tabs)
+// Cross-tab real-time event broadcaster
 const syncChannel =
   typeof window !== "undefined" && typeof BroadcastChannel !== "undefined"
     ? new BroadcastChannel("cw_team_sync_channel")
@@ -74,6 +76,7 @@ const STORAGE_AUTH_SESSION = "cw_team_auth_session_v6";
 const STORAGE_DELETED_IDS_KEY = "cw_team_deleted_ids_v1";
 const STORAGE_DELETED_CHECKLIST_KEY = "cw_team_deleted_checklist_ids_v1";
 const STORAGE_INITIALIZED_KEY = "cw_team_store_initialized_v3";
+const STORAGE_OUTBOX_KEY = "cw_team_outbox_v1";
 
 // In-memory module cache for referential stability (prevents React re-render cascades and JSON.parse churn)
 let cachedUsers = null;
@@ -86,7 +89,72 @@ let cachedCurrentUser = null;
 const pendingTaskMutations = new Map(); // taskId -> { timestamp: number, task: object }
 const pendingClientMutations = new Map(); // clientId -> { timestamp: number, client: object }
 const taskSaveTimers = new Map(); // taskId -> timerId (debounced backend PUT dispatch)
-const MUTATION_GRACE_PERIOD_MS = 25000; // 25 seconds grace period for server write propagation
+const inFlightMutationAborts = new Map(); // dedupKey -> AbortController
+const MUTATION_GRACE_PERIOD_MS = 25000;
+const MAX_OUTBOX_RETRIES = 4;
+
+function readOutbox() {
+  try {
+    const raw = localStorage.getItem(STORAGE_OUTBOX_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+let outboxQueue = typeof window !== "undefined" ? readOutbox() : [];
+let syncStatusState = {
+  state:
+    typeof window === "undefined"
+      ? "idle"
+      : !getTeamAuthToken()
+      ? "local_only"
+      : !navigator.onLine
+      ? "offline"
+      : outboxQueue.length > 0
+      ? "pending"
+      : "idle",
+  pendingCount: outboxQueue.length,
+  lastError: null,
+  httpStatus: null,
+  lastSyncedAt: null,
+};
+let outboxRetryTimer = null;
+let isFlushingOutbox = false;
+
+function persistOutbox(nextQueue) {
+  outboxQueue = nextQueue;
+  try {
+    if (nextQueue.length === 0) {
+      localStorage.removeItem(STORAGE_OUTBOX_KEY);
+    } else {
+      localStorage.setItem(STORAGE_OUTBOX_KEY, JSON.stringify(nextQueue));
+    }
+  } catch (e) {
+    logger.warn("Team outbox storage warning:", e?.message);
+  }
+}
+
+function setSyncStatus(patch) {
+  const next = {
+    ...syncStatusState,
+    ...patch,
+    pendingCount: outboxQueue.length,
+  };
+  if (
+    next.state === syncStatusState.state &&
+    next.pendingCount === syncStatusState.pendingCount &&
+    next.lastError === syncStatusState.lastError &&
+    next.httpStatus === syncStatusState.httpStatus &&
+    next.lastSyncedAt === syncStatusState.lastSyncedAt
+  ) {
+    return;
+  }
+  syncStatusState = next;
+  notifyListeners();
+}
 
 export const getDeletedIds = () => {
   try {
@@ -104,6 +172,17 @@ export const recordDeletedId = (id) => {
     const str = String(id).trim();
     set.add(str);
     set.add(str.toLowerCase());
+    localStorage.setItem(STORAGE_DELETED_IDS_KEY, JSON.stringify(Array.from(set)));
+  } catch {}
+};
+
+const unrecordDeletedId = (id) => {
+  if (!id) return;
+  try {
+    const set = getDeletedIds();
+    const str = String(id).trim();
+    set.delete(str);
+    set.delete(str.toLowerCase());
     localStorage.setItem(STORAGE_DELETED_IDS_KEY, JSON.stringify(Array.from(set)));
   } catch {}
 };
@@ -173,7 +252,7 @@ export const notifyListeners = () => {
     try {
       listener();
     } catch (e) {
-      console.error("Listener error:", e);
+      logger.error("Listener error:", e);
     }
   });
 };
@@ -313,54 +392,356 @@ function reconcileClients(serverClients, localClients) {
   return result;
 }
 
+function enqueueOutbox(entry) {
+  // Deduplicate by dedupKey so rapid updates supersede older queued payloads instead of duplicating calls
+  const filtered = outboxQueue.filter((item) => item.dedupKey !== entry.dedupKey);
+  filtered.push({
+    ...entry,
+    retryCount: entry.retryCount || 0,
+    queuedAt: Date.now(),
+  });
+  persistOutbox(filtered);
+}
+
+function removeFromOutbox(dedupKey) {
+  const next = outboxQueue.filter((item) => item.dedupKey !== dedupKey);
+  if (next.length !== outboxQueue.length) {
+    persistOutbox(next);
+  }
+}
+
+function scheduleOutboxFlush(delayMs) {
+  clearTimeout(outboxRetryTimer);
+  outboxRetryTimer = setTimeout(() => {
+    flushOutbox();
+  }, delayMs);
+}
+
+async function sendMutationRequest({ dedupKey, url, method, body }) {
+  const prevAbort = inFlightMutationAborts.get(dedupKey);
+  if (prevAbort && method !== "POST") {
+    prevAbort.abort();
+  }
+  // Prevent duplicate concurrent identical non-idempotent/redundant dispatches while previous is still active
+  if (prevAbort && method === "POST") {
+    return { skippedDuplicate: true, ok: true };
+  }
+
+  const controller = new AbortController();
+  inFlightMutationAborts.set(dedupKey, controller);
+  const timeoutId = setTimeout(() => controller.abort(), 12000);
+
+  try {
+    const res = await teamFetch(url, {
+      method,
+      headers: body !== undefined ? { "Content-Type": "application/json" } : undefined,
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+      signal: controller.signal,
+    });
+    clearTimeout(timeoutId);
+    let data = null;
+    try {
+      data = await res.json();
+    } catch {
+      data = null;
+    }
+    return { ok: res.ok, status: res.status, data };
+  } catch (err) {
+    clearTimeout(timeoutId);
+    if (err?.name === "AbortError" && inFlightMutationAborts.get(dedupKey) !== controller) {
+      return { abortedSuperseded: true, ok: false };
+    }
+    return { ok: false, status: 0, networkError: true, error: err?.message || "Network error" };
+  } finally {
+    if (inFlightMutationAborts.get(dedupKey) === controller) {
+      inFlightMutationAborts.delete(dedupKey);
+    }
+  }
+}
+
+async function flushOutbox() {
+  if (isFlushingOutbox || outboxQueue.length === 0) return;
+  const token = getTeamAuthToken();
+  if (!token) {
+    setSyncStatus({ state: "local_only" });
+    return;
+  }
+  if (typeof navigator !== "undefined" && !navigator.onLine) {
+    setSyncStatus({ state: "offline" });
+    return;
+  }
+
+  isFlushingOutbox = true;
+  setSyncStatus({ state: "syncing" });
+  try {
+    const queueCopy = [...outboxQueue];
+    for (const item of queueCopy) {
+      const result = await sendMutationRequest(item);
+      if (result.abortedSuperseded || result.ok) {
+        removeFromOutbox(item.dedupKey);
+        continue;
+      }
+
+      const msgLower = String(result.data?.error || result.data?.message || "").toLowerCase();
+      const isTokenRejected =
+        result.status === 401 ||
+        (result.status === 403 && (msgLower.includes("token") || msgLower.includes("expired")));
+
+      if (isTokenRejected) {
+        setSyncStatus({ state: "auth_expired", httpStatus: result.status, lastError: "Session expired" });
+        if (typeof window !== "undefined") {
+          window.dispatchEvent(new CustomEvent("cw:auth-expired", { detail: { status: result.status } }));
+        }
+        return;
+      }
+
+      if (result.status === 403) {
+        removeFromOutbox(item.dedupKey);
+        setSyncStatus({ state: "permission_denied", httpStatus: 403, lastError: result.data?.message || "Permission denied" });
+        continue;
+      }
+
+      if (result.status >= 400 && result.status < 500 && result.status !== 429) {
+        removeFromOutbox(item.dedupKey);
+        setSyncStatus({ state: "error", httpStatus: result.status, lastError: result.data?.error || result.data?.message || "Request rejected" });
+        continue;
+      }
+
+      // Transient 429 / 5xx / network error: increment retry count with exponential backoff
+      const nextRetry = (item.retryCount || 0) + 1;
+      if (nextRetry > MAX_OUTBOX_RETRIES) {
+        setSyncStatus({
+          state: typeof navigator !== "undefined" && !navigator.onLine ? "offline" : "error",
+          httpStatus: result.status || null,
+          lastError: result.data?.error || result.data?.message || result.error || "Sync retry limit reached",
+        });
+        return;
+      }
+      const updatedQueue = outboxQueue.map((q) =>
+        q.dedupKey === item.dedupKey ? { ...q, retryCount: nextRetry } : q
+      );
+      persistOutbox(updatedQueue);
+      setSyncStatus({
+        state: typeof navigator !== "undefined" && !navigator.onLine ? "offline" : "error",
+        httpStatus: result.status || null,
+        lastError: result.data?.error || result.data?.message || result.error || "Temporary sync issue",
+      });
+      scheduleOutboxFlush(Math.min(30000, 2000 * 2 ** (nextRetry - 1)));
+      return;
+    }
+
+    if (outboxQueue.length === 0) {
+      setSyncStatus({
+        state: "synced",
+        httpStatus: 200,
+        lastError: null,
+        lastSyncedAt: new Date().toISOString(),
+      });
+    }
+  } finally {
+    isFlushingOutbox = false;
+  }
+}
+
+async function dispatchTeamMutation({
+  dedupKey,
+  url,
+  method,
+  body,
+  rollback,
+  onConfirmed,
+  silentError = false,
+}) {
+  const token = getTeamAuthToken();
+  if (!token) {
+    setSyncStatus({ state: "local_only" });
+    return { ok: true, localOnly: true };
+  }
+
+  enqueueOutbox({ dedupKey, url, method, body });
+
+  if (typeof navigator !== "undefined" && !navigator.onLine) {
+    setSyncStatus({ state: "offline", lastError: "Offline — change queued for sync" });
+    return { ok: false, offline: true, queued: true };
+  }
+
+  setSyncStatus({ state: "syncing" });
+  const result = await sendMutationRequest({ dedupKey, url, method, body });
+
+  if (result.abortedSuperseded || result.skippedDuplicate) {
+    return { ok: true, superseded: true };
+  }
+
+  if (result.ok) {
+    removeFromOutbox(dedupKey);
+    if (onConfirmed) onConfirmed(result.data);
+    setSyncStatus({
+      state: outboxQueue.length > 0 ? "pending" : "synced",
+      httpStatus: result.status,
+      lastError: null,
+      lastSyncedAt: new Date().toISOString(),
+    });
+    return { ok: true, data: result.data };
+  }
+
+  const serverMsg = result.data?.error || result.data?.message || result.error || "Sync failed";
+  const msgLower = String(serverMsg).toLowerCase();
+  const isTokenRejected =
+    result.status === 401 ||
+    (result.status === 403 && (msgLower.includes("token") || msgLower.includes("expired")));
+
+  if (isTokenRejected) {
+    setSyncStatus({ state: "auth_expired", httpStatus: result.status, lastError: "Session expired" });
+    if (!silentError) {
+      toast.error("Session expired — please sign in again to sync changes.");
+    }
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new CustomEvent("cw:auth-expired", { detail: { status: result.status } }));
+    }
+    return { ok: false, authExpired: true, status: result.status };
+  }
+
+  if (result.status === 403) {
+    removeFromOutbox(dedupKey);
+    if (rollback) rollback();
+    setSyncStatus({ state: "permission_denied", httpStatus: 403, lastError: serverMsg });
+    if (!silentError) {
+      toast.error(serverMsg || "Permission denied: you do not have access for this action.");
+    }
+    return { ok: false, permissionDenied: true, status: 403 };
+  }
+
+  // Non-recoverable validation / not found (400 / 404 / 422): roll back optimistic state, do not retry
+  if (result.status >= 400 && result.status < 500 && result.status !== 429) {
+    removeFromOutbox(dedupKey);
+    if (rollback) rollback();
+    setSyncStatus({ state: "error", httpStatus: result.status, lastError: serverMsg });
+    if (!silentError) {
+      toast.error(serverMsg);
+    }
+    return { ok: false, status: result.status, error: serverMsg };
+  }
+
+  // Transient error (429 / 5xx / network failure): retain in outbox and retry with exponential backoff
+  const isOff = typeof navigator !== "undefined" && !navigator.onLine;
+  setSyncStatus({
+    state: isOff ? "offline" : "error",
+    httpStatus: result.status || null,
+    lastError: serverMsg,
+  });
+  if (!isOff) {
+    scheduleOutboxFlush(2500);
+  }
+  if (!silentError && !isOff) {
+    toast.error(`Cloud sync paused (${serverMsg}). Saved locally and will retry automatically.`);
+  }
+  return { ok: false, queued: true, status: result.status, error: serverMsg };
+}
+
 /**
  * Debounces and serializes task PUT updates to prevent race conditions during rapid typing/toggling
  */
-function scheduleTaskBackendSave(taskId, taskPayload) {
+function scheduleTaskBackendSave(taskId, taskPayload, previousTaskSnapshot = null) {
   if (taskSaveTimers.has(taskId)) {
     clearTimeout(taskSaveTimers.get(taskId));
   }
 
-  const timer = setTimeout(async () => {
+  const timer = setTimeout(() => {
     taskSaveTimers.delete(taskId);
     const apiUrl = getApiUrl();
     if (!apiUrl) return;
-    try {
-      await teamFetch(`${apiUrl}/v1/team/tasks/${taskId}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(taskPayload),
-      });
-      setTimeout(() => {
+
+    dispatchTeamMutation({
+      dedupKey: `task_put_${taskId}`,
+      url: `${apiUrl}/v1/team/tasks/${taskId}`,
+      method: "PUT",
+      body: taskPayload,
+      onConfirmed: () => {
         if (!taskSaveTimers.has(taskId)) {
           pendingTaskMutations.delete(taskId);
         }
-      }, 5000);
-    } catch (e) {
-      console.warn("Failed to persist task to backend:", e);
-    }
+      },
+      rollback: previousTaskSnapshot
+        ? () => {
+            pendingTaskMutations.delete(taskId);
+            const cur = teamStore.getTasks();
+            teamStore.saveTasks(
+              cur.map((t) => (t.id === taskId ? previousTaskSnapshot : t)),
+              false
+            );
+          }
+        : null,
+    });
   }, 150);
 
   taskSaveTimers.set(taskId, timer);
 }
 
-let isSyncing = false;
+let inFlightSyncPromise = null;
+let syncSequenceCounter = 0;
+let lastSyncCompletedAt = 0;
 
 export const teamStore = {
+  getSyncStatus: () => syncStatusState,
+
   // ================= ASYNC BACKEND SYNCHRONIZATION =================
-  syncWithBackend: async () => {
-    if (isSyncing) return;
+  syncWithBackend: async ({ force = false } = {}) => {
+    const token = getTeamAuthToken();
+    if (!token) {
+      setSyncStatus({ state: "local_only" });
+      return;
+    }
+    if (typeof navigator !== "undefined" && !navigator.onLine) {
+      setSyncStatus({ state: "offline" });
+      return;
+    }
+    if (syncStatusState.state === "auth_expired" && !force) {
+      return;
+    }
+    if (inFlightSyncPromise) return inFlightSyncPromise;
+
     const apiUrl = getApiUrl();
     if (!apiUrl) return;
-    isSyncing = true;
-    try {
-      const res = await teamFetch(`${apiUrl}/v1/team/sync`, {
-        headers: { "Content-Type": "application/json" },
-      });
-      if (res.ok) {
+
+    const mySeq = ++syncSequenceCounter;
+
+    inFlightSyncPromise = (async () => {
+      try {
+        // Flush any queued pending offline mutations BEFORE pulling remote state so newer local edits win
+        if (outboxQueue.length > 0) {
+          await flushOutbox();
+        }
+
+        const res = await teamFetch(`${apiUrl}/v1/team/sync`, {
+          headers: { "Content-Type": "application/json" },
+        });
+
+        if (mySeq !== syncSequenceCounter) {
+          // A newer sync started; skip stale state application
+          return;
+        }
+
+        if (!res.ok) {
+          if (res.status === 401 || res.status === 403) {
+            const errBody = await res.json().catch(() => ({}));
+            const msg = String(errBody?.message || errBody?.error || "").toLowerCase();
+            if (res.status === 401 || msg.includes("token") || msg.includes("expired")) {
+              setSyncStatus({ state: "auth_expired", httpStatus: res.status, lastError: "Session expired" });
+              if (typeof window !== "undefined") {
+                window.dispatchEvent(new CustomEvent("cw:auth-expired", { detail: { status: res.status } }));
+              }
+            } else {
+              setSyncStatus({ state: "permission_denied", httpStatus: 403, lastError: errBody?.message || "Access denied" });
+            }
+          } else {
+            setSyncStatus({ state: "error", httpStatus: res.status, lastError: `Sync HTTP ${res.status}` });
+          }
+          return;
+        }
+
         const data = await res.json();
 
-        // 1. Incorporate server-side tombstones (synchronizes deletions across all accounts/devices)
+        // 1. Incorporate server-side tombstones
         let tombstonesChanged = false;
         if (Array.isArray(data.deletedIds)) {
           const currentDeleted = getDeletedIds();
@@ -389,9 +770,8 @@ export const teamStore = {
         const serverUsers = Array.isArray(data.users)
           ? cleanUsersList(data.users)
           : [];
-        const serverPrograms = Array.isArray(data.programs) && data.programs.length > 0
-          ? data.programs
-          : null;
+        const serverPrograms =
+          Array.isArray(data.programs) && data.programs.length > 0 ? data.programs : null;
 
         const currentTasks = teamStore.getTasks();
         const currentClients = teamStore.getClients();
@@ -399,25 +779,28 @@ export const teamStore = {
         const serverClients = reconcileClients(rawServerClients, currentClients);
         const serverTasks = reconcileTasks(rawServerTasks, currentTasks);
 
-        // 3. Instruct backend of any local deletions it might still hold
+        // 3. Reconcile any offline local tombstones with server
         if (Array.isArray(data.clients)) {
           data.clients.forEach((c) => {
             if (deleted.has(String(c.id))) {
-              teamFetch(`${apiUrl}/v1/team/clients/${c.id}`, { method: "DELETE" }).catch(() => {});
+              dispatchTeamMutation({
+                dedupKey: `client_del_${c.id}`,
+                url: `${apiUrl}/v1/team/clients/${c.id}`,
+                method: "DELETE",
+                silentError: true,
+              });
             }
           });
         }
         if (Array.isArray(data.tasks)) {
           data.tasks.forEach((t) => {
             if (deleted.has(String(t.id))) {
-              teamFetch(`${apiUrl}/v1/team/tasks/${t.id}`, { method: "DELETE" }).catch(() => {});
-            }
-          });
-        }
-        if (Array.isArray(data.users)) {
-          data.users.forEach((u) => {
-            if (deleted.has(String(u.id)) || (u.email && deleted.has(u.email.toLowerCase().trim()))) {
-              teamFetch(`${apiUrl}/v1/team/users/${u.id}`, { method: "DELETE" }).catch(() => {});
+              dispatchTeamMutation({
+                dedupKey: `task_del_${t.id}`,
+                url: `${apiUrl}/v1/team/tasks/${t.id}`,
+                method: "DELETE",
+                silentError: true,
+              });
             }
           });
         }
@@ -429,7 +812,8 @@ export const teamStore = {
         const tasksChanged = JSON.stringify(serverTasks) !== JSON.stringify(currentTasks);
         const clientsChanged = JSON.stringify(serverClients) !== JSON.stringify(currentClients);
         const usersChanged = JSON.stringify(serverUsers) !== JSON.stringify(currentUsers);
-        const programsChanged = serverPrograms && JSON.stringify(serverPrograms) !== JSON.stringify(currentPrograms);
+        const programsChanged =
+          serverPrograms && JSON.stringify(serverPrograms) !== JSON.stringify(currentPrograms);
 
         const hasAnyChange = tasksChanged || clientsChanged || usersChanged || programsChanged;
 
@@ -456,12 +840,27 @@ export const teamStore = {
         } else if (localStorage.getItem(STORAGE_INITIALIZED_KEY) !== "true") {
           localStorage.setItem(STORAGE_INITIALIZED_KEY, "true");
         }
+
+        lastSyncCompletedAt = Date.now();
+        setSyncStatus({
+          state: outboxQueue.length > 0 ? "pending" : "synced",
+          httpStatus: 200,
+          lastError: null,
+          lastSyncedAt: new Date().toISOString(),
+        });
+      } catch (err) {
+        const isOff = typeof navigator !== "undefined" && !navigator.onLine;
+        setSyncStatus({
+          state: isOff ? "offline" : "error",
+          httpStatus: null,
+          lastError: isOff ? "Offline mode" : err?.message || "Connection failed",
+        });
+      } finally {
+        inFlightSyncPromise = null;
       }
-    } catch {
-      // Offline fallback to local storage
-    } finally {
-      isSyncing = false;
-    }
+    })();
+
+    return inFlightSyncPromise;
   },
 
   // ================= USERS MANAGEMENT (ADMIN) =================
@@ -499,15 +898,15 @@ export const teamStore = {
     }
   },
 
-  saveUsers: (users) => {
+  saveUsers: (users, shouldBroadcast = true) => {
     try {
       const cleaned = cleanUsersList(users);
       cachedUsers = cleaned;
       localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(cleaned));
       notifyListeners();
-      broadcastChange();
+      if (shouldBroadcast) broadcastChange();
     } catch (e) {
-      console.error("Failed to save users:", e);
+      logger.error("Failed to save users:", e);
     }
   },
 
@@ -535,16 +934,19 @@ export const teamStore = {
       createdAt: new Date().toISOString(),
     };
 
+    const prevUsersSnapshot = [...users];
     const updated = [...users, newUser];
     teamStore.saveUsers(updated);
 
     const apiUrl = getApiUrl();
     if (apiUrl) {
-      teamFetch(`${apiUrl}/v1/team/users`, {
+      dispatchTeamMutation({
+        dedupKey: `user_post_${newUser.id}`,
+        url: `${apiUrl}/v1/team/users`,
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(newUser),
-      }).catch(() => {});
+        body: newUser,
+        rollback: () => teamStore.saveUsers(prevUsersSnapshot, false),
+      });
     }
 
     return { success: true, user: newUser };
@@ -570,7 +972,9 @@ export const teamStore = {
       updates.avatar = getInitials(updates.name);
     }
 
-    const updatedUser = { ...users[userIndex], ...updates };
+    const prevUserSnapshot = users[userIndex];
+    const prevUsersSnapshot = [...users];
+    const updatedUser = { ...prevUserSnapshot, ...updates };
     const updatedUsers = [...users];
     updatedUsers[userIndex] = updatedUser;
 
@@ -585,11 +989,21 @@ export const teamStore = {
 
     const apiUrl = getApiUrl();
     if (apiUrl) {
-      teamFetch(`${apiUrl}/v1/team/users/${id}`, {
+      dispatchTeamMutation({
+        dedupKey: `user_put_${id}`,
+        url: `${apiUrl}/v1/team/users/${id}`,
         method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(updatedUser),
-      }).catch(() => {});
+        body: updatedUser,
+        rollback: () => {
+          teamStore.saveUsers(prevUsersSnapshot, false);
+          const cur = teamStore.getCurrentUser();
+          if (cur && cur.id === id) {
+            cachedCurrentUser = prevUserSnapshot;
+            localStorage.setItem(STORAGE_AUTH_SESSION, JSON.stringify(prevUserSnapshot));
+            notifyListeners();
+          }
+        },
+      });
     }
 
     return { success: true, user: updatedUser };
@@ -612,6 +1026,9 @@ export const teamStore = {
       }
     }
 
+    const prevUsersSnapshot = [...users];
+    const prevTasksSnapshot = [...teamStore.getTasks()];
+
     recordDeletedId(id);
     if (target.email) recordDeletedId(target.email);
 
@@ -631,9 +1048,17 @@ export const teamStore = {
 
     const apiUrl = getApiUrl();
     if (apiUrl) {
-      teamFetch(`${apiUrl}/v1/team/users/${id}`, {
+      dispatchTeamMutation({
+        dedupKey: `user_del_${id}`,
+        url: `${apiUrl}/v1/team/users/${id}`,
         method: "DELETE",
-      }).catch(() => {});
+        rollback: () => {
+          unrecordDeletedId(id);
+          if (target.email) unrecordDeletedId(target.email);
+          teamStore.saveUsers(prevUsersSnapshot, false);
+          teamStore.saveTasks(prevTasksSnapshot, false);
+        },
+      });
     }
 
     return { success: true };
@@ -706,11 +1131,22 @@ export const teamStore = {
 
   logout: () => {
     cachedCurrentUser = null;
+    cachedUsers = null;
+    cachedClients = null;
+    cachedTasks = null;
+    cachedPrograms = null;
+    pendingTaskMutations.clear();
+    pendingClientMutations.clear();
+    taskSaveTimers.forEach((timer) => clearTimeout(timer));
+    taskSaveTimers.clear();
+    clearTimeout(outboxRetryTimer);
+    persistOutbox([]);
     localStorage.removeItem(STORAGE_AUTH_SESSION);
     localStorage.removeItem("auth_token");
     localStorage.removeItem("token_expiry");
     localStorage.removeItem("cw_admin_user_session");
     localStorage.removeItem("cw_team_jwt");
+    setSyncStatus({ state: "local_only", lastError: null, httpStatus: null });
     notifyListeners();
   },
 
@@ -779,7 +1215,7 @@ export const teamStore = {
     }
   },
 
-  saveClients: (clients) => {
+  saveClients: (clients, shouldBroadcast = true) => {
     try {
       const deleted = getDeletedIds();
       const clean = (clients || []).filter(
@@ -788,9 +1224,9 @@ export const teamStore = {
       cachedClients = clean;
       localStorage.setItem(STORAGE_CLIENTS_KEY, JSON.stringify(clean));
       notifyListeners();
-      broadcastChange();
+      if (shouldBroadcast) broadcastChange();
     } catch (e) {
-      console.error("Failed to save clients:", e);
+      logger.error("Failed to save clients:", e);
     }
   },
 
@@ -800,7 +1236,7 @@ export const teamStore = {
     const newClient = {
       ...clientData,
       fullName: clientData.fullName.trim(),
-      phone: clientData.phone.trim(),
+      phone: clientData.phone ? clientData.phone.trim() : "",
       email: clientData.email ? clientData.email.trim() : "",
       program: clientData.program || "General Immigration",
       notes: clientData.notes ? clientData.notes.trim() : "",
@@ -820,17 +1256,28 @@ export const teamStore = {
 
     const apiUrl = getApiUrl();
     if (apiUrl) {
-      teamFetch(`${apiUrl}/v1/team/clients`, {
+      dispatchTeamMutation({
+        dedupKey: `client_post_${clientId}`,
+        url: `${apiUrl}/v1/team/clients`,
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(newClient),
-      })
-        .then(() => {
-          setTimeout(() => {
-            pendingClientMutations.delete(clientId);
-          }, 5000);
-        })
-        .catch(() => {});
+        body: newClient,
+        onConfirmed: () => {
+          pendingClientMutations.delete(clientId);
+          teamStore.saveClients(
+            teamStore.getClients().map((c) =>
+              c.id === clientId ? { ...c, _isLocalOptimistic: false } : c
+            ),
+            false
+          );
+        },
+        rollback: () => {
+          pendingClientMutations.delete(clientId);
+          teamStore.saveClients(
+            teamStore.getClients().filter((c) => c.id !== clientId),
+            false
+          );
+        },
+      });
     }
 
     return newClient;
@@ -838,9 +1285,11 @@ export const teamStore = {
 
   updateClient: (id, updates) => {
     const clients = teamStore.getClients();
+    let prevClientSnapshot = null;
     let updatedClient = null;
     const updated = clients.map((c) => {
       if (c.id === id) {
+        prevClientSnapshot = c;
         updatedClient = { ...c, ...updates };
         return updatedClient;
       }
@@ -855,32 +1304,46 @@ export const teamStore = {
 
     const apiUrl = getApiUrl();
     if (apiUrl && updatedClient) {
-      teamFetch(`${apiUrl}/v1/team/clients/${id}`, {
+      dispatchTeamMutation({
+        dedupKey: `client_put_${id}`,
+        url: `${apiUrl}/v1/team/clients/${id}`,
         method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(updatedClient),
-      })
-        .then(() => {
-          setTimeout(() => {
-            pendingClientMutations.delete(id);
-          }, 5000);
-        })
-        .catch(() => {});
+        body: updatedClient,
+        onConfirmed: () => {
+          pendingClientMutations.delete(id);
+        },
+        rollback: prevClientSnapshot
+          ? () => {
+              pendingClientMutations.delete(id);
+              teamStore.saveClients(
+                teamStore.getClients().map((c) => (c.id === id ? prevClientSnapshot : c)),
+                false
+              );
+            }
+          : null,
+      });
     }
   },
 
   deleteClient: (id) => {
+    const clients = teamStore.getClients();
+    const prevSnapshot = [...clients];
     recordDeletedId(id);
     pendingClientMutations.delete(id);
-    const clients = teamStore.getClients();
     const updated = clients.filter((c) => c.id !== id && !getDeletedIds().has(String(c.id)));
     teamStore.saveClients(updated);
 
     const apiUrl = getApiUrl();
     if (apiUrl) {
-      teamFetch(`${apiUrl}/v1/team/clients/${id}`, {
+      dispatchTeamMutation({
+        dedupKey: `client_del_${id}`,
+        url: `${apiUrl}/v1/team/clients/${id}`,
         method: "DELETE",
-      }).catch(() => {});
+        rollback: () => {
+          unrecordDeletedId(id);
+          teamStore.saveClients(prevSnapshot, false);
+        },
+      });
     }
   },
 
@@ -910,7 +1373,7 @@ export const teamStore = {
     }
   },
 
-  saveTasks: (tasks) => {
+  saveTasks: (tasks, shouldBroadcast = true) => {
     try {
       const deleted = getDeletedIds();
       const clean = (tasks || []).filter(
@@ -919,9 +1382,9 @@ export const teamStore = {
       cachedTasks = clean;
       localStorage.setItem(STORAGE_TASKS_KEY, JSON.stringify(clean));
       notifyListeners();
-      broadcastChange();
+      if (shouldBroadcast) broadcastChange();
     } catch (e) {
-      console.error("Failed to save tasks:", e);
+      logger.error("Failed to save tasks:", e);
     }
   },
 
@@ -956,17 +1419,28 @@ export const teamStore = {
 
     const apiUrl = getApiUrl();
     if (apiUrl) {
-      teamFetch(`${apiUrl}/v1/team/tasks`, {
+      dispatchTeamMutation({
+        dedupKey: `task_post_${taskId}`,
+        url: `${apiUrl}/v1/team/tasks`,
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(newTask),
-      })
-        .then(() => {
-          setTimeout(() => {
-            pendingTaskMutations.delete(taskId);
-          }, 5000);
-        })
-        .catch(() => {});
+        body: newTask,
+        onConfirmed: () => {
+          pendingTaskMutations.delete(taskId);
+          teamStore.saveTasks(
+            teamStore.getTasks().map((t) =>
+              t.id === taskId ? { ...t, _isLocalOptimistic: false } : t
+            ),
+            false
+          );
+        },
+        rollback: () => {
+          pendingTaskMutations.delete(taskId);
+          teamStore.saveTasks(
+            teamStore.getTasks().filter((t) => t.id !== taskId),
+            false
+          );
+        },
+      });
     }
 
     return newTask;
@@ -978,6 +1452,7 @@ export const teamStore = {
     if (!trimmed) return null;
 
     const tasks = teamStore.getTasks();
+    let prevTaskSnapshot = null;
     let updatedTask = null;
     const newItem = {
       id: `c_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
@@ -987,6 +1462,7 @@ export const teamStore = {
 
     const updated = tasks.map((t) => {
       if (t.id === taskId) {
+        prevTaskSnapshot = t;
         const checklist = [...(t.checklist || []), newItem];
         updatedTask = {
           ...t,
@@ -1005,7 +1481,11 @@ export const teamStore = {
     teamStore.saveTasks(updated);
 
     if (updatedTask) {
-      scheduleTaskBackendSave(taskId, { ...updatedTask, suppressNotification: true });
+      scheduleTaskBackendSave(
+        taskId,
+        { ...updatedTask, suppressNotification: true },
+        prevTaskSnapshot
+      );
     }
 
     return newItem;
@@ -1013,9 +1493,11 @@ export const teamStore = {
 
   toggleChecklistItem: (taskId, checkId) => {
     const tasks = teamStore.getTasks();
+    let prevTaskSnapshot = null;
     let updatedTask = null;
     const updated = tasks.map((t) => {
       if (t.id === taskId) {
+        prevTaskSnapshot = t;
         const newChecklist = (t.checklist || []).map((item) =>
           item.id === checkId ? { ...item, completed: !item.completed } : item
         );
@@ -1037,16 +1519,22 @@ export const teamStore = {
     teamStore.saveTasks(updated);
 
     if (updatedTask) {
-      scheduleTaskBackendSave(taskId, { ...updatedTask, suppressNotification: true });
+      scheduleTaskBackendSave(
+        taskId,
+        { ...updatedTask, suppressNotification: true },
+        prevTaskSnapshot
+      );
     }
   },
 
   deleteChecklistItem: (taskId, checkId) => {
     recordDeletedChecklistItem(checkId);
     const tasks = teamStore.getTasks();
+    let prevTaskSnapshot = null;
     let updatedTask = null;
     const updated = tasks.map((t) => {
       if (t.id === taskId) {
+        prevTaskSnapshot = t;
         const newChecklist = (t.checklist || []).filter((item) => item.id !== checkId);
         const allDone = newChecklist.length > 0 && newChecklist.every((i) => i.completed);
         updatedTask = {
@@ -1066,16 +1554,22 @@ export const teamStore = {
     teamStore.saveTasks(updated);
 
     if (updatedTask) {
-      scheduleTaskBackendSave(taskId, { ...updatedTask, suppressNotification: true });
+      scheduleTaskBackendSave(
+        taskId,
+        { ...updatedTask, suppressNotification: true },
+        prevTaskSnapshot
+      );
     }
   },
 
   toggleTaskStatus: (taskId, completerUser) => {
     const tasks = teamStore.getTasks();
     const user = completerUser || teamStore.getCurrentUser();
+    let prevTaskSnapshot = null;
     let updatedTask = null;
     const updated = tasks.map((t) => {
       if (t.id === taskId) {
+        prevTaskSnapshot = t;
         const isNowDone = t.status !== "done";
         updatedTask = {
           ...t,
@@ -1096,15 +1590,17 @@ export const teamStore = {
     teamStore.saveTasks(updated);
 
     if (updatedTask) {
-      scheduleTaskBackendSave(taskId, updatedTask);
+      scheduleTaskBackendSave(taskId, updatedTask, prevTaskSnapshot);
     }
   },
 
   updateTask: (taskId, updates) => {
     const tasks = teamStore.getTasks();
+    let prevTaskSnapshot = null;
     let updatedTask = null;
     const updated = tasks.map((t) => {
       if (t.id === taskId) {
+        prevTaskSnapshot = t;
         updatedTask = {
           ...t,
           ...updates,
@@ -1122,28 +1618,35 @@ export const teamStore = {
     teamStore.saveTasks(updated);
 
     if (updatedTask) {
-      scheduleTaskBackendSave(taskId, updatedTask);
+      scheduleTaskBackendSave(taskId, updatedTask, prevTaskSnapshot);
     }
 
     return updatedTask;
   },
 
   deleteTask: (taskId) => {
+    const tasks = teamStore.getTasks();
+    const prevSnapshot = [...tasks];
     recordDeletedId(taskId);
     pendingTaskMutations.delete(taskId);
     if (taskSaveTimers.has(taskId)) {
       clearTimeout(taskSaveTimers.get(taskId));
       taskSaveTimers.delete(taskId);
     }
-    const tasks = teamStore.getTasks();
     const updated = tasks.filter((t) => t.id !== taskId && !getDeletedIds().has(String(t.id)));
     teamStore.saveTasks(updated);
 
     const apiUrl = getApiUrl();
     if (apiUrl) {
-      teamFetch(`${apiUrl}/v1/team/tasks/${taskId}`, {
+      dispatchTeamMutation({
+        dedupKey: `task_del_${taskId}`,
+        url: `${apiUrl}/v1/team/tasks/${taskId}`,
         method: "DELETE",
-      }).catch(() => {});
+        rollback: () => {
+          unrecordDeletedId(taskId);
+          teamStore.saveTasks(prevSnapshot, false);
+        },
+      });
     }
   },
 
@@ -1172,23 +1675,26 @@ export const teamStore = {
     }
   },
 
-  savePrograms: (programs) => {
+  savePrograms: (programs, shouldBroadcast = true, skipRemote = false) => {
     try {
+      const prevPrograms = [...teamStore.getPrograms()];
       cachedPrograms = programs;
       localStorage.setItem(STORAGE_PROGRAMS_KEY, JSON.stringify(programs));
       notifyListeners();
-      broadcastChange();
+      if (shouldBroadcast) broadcastChange();
 
       const apiUrl = getApiUrl();
-      if (apiUrl) {
-        teamFetch(`${apiUrl}/v1/team/programs`, {
+      if (apiUrl && !skipRemote) {
+        dispatchTeamMutation({
+          dedupKey: "programs_put",
+          url: `${apiUrl}/v1/team/programs`,
           method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ programs }),
-        }).catch(() => {});
+          body: { programs },
+          rollback: () => teamStore.savePrograms(prevPrograms, false, true),
+        });
       }
     } catch (e) {
-      console.error("Failed to save programs:", e);
+      logger.error("Failed to save programs:", e);
     }
   },
 
@@ -1198,23 +1704,23 @@ export const teamStore = {
       return { success: false, error: "Program name cannot be empty." };
     }
     const programs = teamStore.getPrograms();
-    const exists = programs.some(
-      (p) => p.toLowerCase() === trimmed.toLowerCase()
-    );
+    const exists = programs.some((p) => p.toLowerCase() === trimmed.toLowerCase());
     if (exists) {
       return { success: false, error: "A program with this name already exists." };
     }
 
     const updated = [...programs, trimmed];
-    teamStore.savePrograms(updated);
+    teamStore.savePrograms(updated, true, true);
 
     const apiUrl = getApiUrl();
     if (apiUrl) {
-      teamFetch(`${apiUrl}/v1/team/programs`, {
+      dispatchTeamMutation({
+        dedupKey: `program_post_${trimmed.toLowerCase()}`,
+        url: `${apiUrl}/v1/team/programs`,
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: trimmed }),
-      }).catch(() => {});
+        body: { name: trimmed },
+        rollback: () => teamStore.savePrograms(programs, false, true),
+      });
     }
 
     return { success: true, program: trimmed };
@@ -1227,9 +1733,7 @@ export const teamStore = {
       return { success: false, error: "New program name cannot be empty." };
     }
     const programs = teamStore.getPrograms();
-    const idx = programs.findIndex(
-      (p) => p.toLowerCase() === trimmedOld.toLowerCase()
-    );
+    const idx = programs.findIndex((p) => p.toLowerCase() === trimmedOld.toLowerCase());
     if (idx === -1) {
       return { success: false, error: "Program not found." };
     }
@@ -1243,9 +1747,10 @@ export const teamStore = {
 
     const updated = [...programs];
     updated[idx] = trimmedNew;
-    teamStore.savePrograms(updated);
+    teamStore.savePrograms(updated, true, true);
 
     const clients = teamStore.getClients();
+    const prevClients = [...clients];
     let clientsModified = false;
     const updatedClients = clients.map((c) => {
       if (c.program === trimmedOld) {
@@ -1261,11 +1766,18 @@ export const teamStore = {
 
     const apiUrl = getApiUrl();
     if (apiUrl) {
-      teamFetch(`${apiUrl}/v1/team/programs`, {
+      dispatchTeamMutation({
+        dedupKey: `program_rename_${trimmedOld.toLowerCase()}`,
+        url: `${apiUrl}/v1/team/programs`,
         method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ oldName: trimmedOld, newName: trimmedNew }),
-      }).catch(() => {});
+        body: { oldName: trimmedOld, newName: trimmedNew },
+        rollback: () => {
+          teamStore.savePrograms(programs, false, true);
+          if (clientsModified) {
+            teamStore.saveClients(prevClients, false);
+          }
+        },
+      });
     }
 
     return { success: true };
@@ -1275,13 +1787,16 @@ export const teamStore = {
     const target = (name || "").trim().toLowerCase();
     const programs = teamStore.getPrograms();
     const updated = programs.filter((p) => p.trim().toLowerCase() !== target);
-    teamStore.savePrograms(updated);
+    teamStore.savePrograms(updated, true, true);
 
     const apiUrl = getApiUrl();
     if (apiUrl) {
-      teamFetch(`${apiUrl}/v1/team/programs/${encodeURIComponent(name)}`, {
+      dispatchTeamMutation({
+        dedupKey: `program_del_${target}`,
+        url: `${apiUrl}/v1/team/programs/${encodeURIComponent(name)}`,
         method: "DELETE",
-      }).catch(() => {});
+        rollback: () => teamStore.savePrograms(programs, false, true),
+      });
     }
 
     return { success: true };
@@ -1289,34 +1804,91 @@ export const teamStore = {
 };
 
 let isRealtimeStarted = false;
+let realtimePollInterval = null;
+let realtimeHandlers = null;
+const BACKGROUND_SYNC_INTERVAL_MS = 45000;
+const MIN_FOCUS_SYNC_GAP_MS = 5000;
+
+export const stopRealtimeSync = () => {
+  if (!isRealtimeStarted || typeof window === "undefined") return;
+  isRealtimeStarted = false;
+  if (realtimePollInterval) {
+    clearInterval(realtimePollInterval);
+    realtimePollInterval = null;
+  }
+  if (realtimeHandlers) {
+    window.removeEventListener("focus", realtimeHandlers.onFocus);
+    document.removeEventListener("visibilitychange", realtimeHandlers.onVisibility);
+    window.removeEventListener("online", realtimeHandlers.onOnline);
+    window.removeEventListener("offline", realtimeHandlers.onOffline);
+    window.removeEventListener("cw:auth-cleared", realtimeHandlers.onAuthCleared);
+    window.removeEventListener("cw:auth-switched", realtimeHandlers.onAuthSwitched);
+    realtimeHandlers = null;
+  }
+};
 
 /**
- * Initializes continuous background polling and instant focus/visibility syncing
+ * Initializes adaptive background syncing and instant focus/visibility/reconnect syncing
  */
 export const startRealtimeSync = () => {
   if (typeof window === "undefined" || isRealtimeStarted) return;
   isRealtimeStarted = true;
 
-  // 1. Immediate sync upon initialization
   teamStore.syncWithBackend();
 
-  // 2. High-performance background sync every 8 seconds when tab is visible
-  setInterval(() => {
-    if (document.visibilityState === "visible") {
+  realtimePollInterval = setInterval(() => {
+    if (
+      document.visibilityState === "visible" &&
+      navigator.onLine &&
+      getTeamAuthToken() &&
+      syncStatusState.state !== "auth_expired"
+    ) {
       teamStore.syncWithBackend();
     }
-  }, 8000);
+  }, BACKGROUND_SYNC_INTERVAL_MS);
 
-  // 3. Instant sync on tab focus or visibility change
-  window.addEventListener("focus", () => teamStore.syncWithBackend());
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible") {
+  const onFocus = () => {
+    if (Date.now() - lastSyncCompletedAt > MIN_FOCUS_SYNC_GAP_MS) {
       teamStore.syncWithBackend();
     }
-  });
+  };
+  const onVisibility = () => {
+    if (
+      document.visibilityState === "visible" &&
+      Date.now() - lastSyncCompletedAt > MIN_FOCUS_SYNC_GAP_MS
+    ) {
+      teamStore.syncWithBackend();
+    }
+  };
+  const onOnline = () => {
+    flushOutbox().then(() => teamStore.syncWithBackend({ force: true }));
+  };
+  const onOffline = () => {
+    setSyncStatus({ state: "offline" });
+  };
+  const onAuthCleared = () => {
+    teamStore.logout();
+  };
+  const onAuthSwitched = () => {
+    cachedCurrentUser = null;
+    teamStore.syncWithBackend({ force: true });
+  };
 
-  // 4. Instant sync when network connection recovers
-  window.addEventListener("online", () => teamStore.syncWithBackend());
+  realtimeHandlers = {
+    onFocus,
+    onVisibility,
+    onOnline,
+    onOffline,
+    onAuthCleared,
+    onAuthSwitched,
+  };
+
+  window.addEventListener("focus", onFocus);
+  document.addEventListener("visibilitychange", onVisibility);
+  window.addEventListener("online", onOnline);
+  window.addEventListener("offline", onOffline);
+  window.addEventListener("cw:auth-cleared", onAuthCleared);
+  window.addEventListener("cw:auth-switched", onAuthSwitched);
 };
 
 // React hook
@@ -1327,7 +1899,12 @@ export function useTeamData() {
     startRealtimeSync();
     const handler = () => setTick((prev) => prev + 1);
     listeners.add(handler);
-    return () => listeners.delete(handler);
+    return () => {
+      listeners.delete(handler);
+      if (listeners.size === 0) {
+        stopRealtimeSync();
+      }
+    };
   }, []);
 
   return {
@@ -1336,6 +1913,7 @@ export function useTeamData() {
     tasks: teamStore.getTasks(),
     teamMembers: teamStore.getTeamMembers(),
     programs: teamStore.getPrograms(),
+    syncStatus: teamStore.getSyncStatus(),
     store: teamStore,
   };
 }
@@ -1348,7 +1926,7 @@ if (typeof window !== "undefined") {
       const current = teamStore.getTasks().find((t) => t.id === taskId);
       if (current) {
         const apiUrl = getApiUrl();
-        if (apiUrl) {
+        if (apiUrl && getTeamAuthToken()) {
           teamFetch(`${apiUrl}/v1/team/tasks/${taskId}`, {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
@@ -1361,5 +1939,7 @@ if (typeof window !== "undefined") {
     taskSaveTimers.clear();
   });
 
-  startRealtimeSync();
+  if (getTeamAuthToken()) {
+    startRealtimeSync();
+  }
 }

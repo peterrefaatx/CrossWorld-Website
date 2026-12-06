@@ -53,6 +53,9 @@ export default function Articles() {
 
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadStatus, setLoadStatus] = useState("loading"); // 'loading' | 'ready' | 'empty' | 'auth_error' | 'permission_error' | 'error'
+  const [loadErrorMsg, setLoadErrorMsg] = useState("");
+  const [usingPublicFallback, setUsingPublicFallback] = useState(false);
   const [view, setView] = useState("list");
   const [editing, setEditing] = useState(null);
   const [form, setForm] = useState({
@@ -89,21 +92,46 @@ export default function Articles() {
 
   const load = async () => {
     setLoading(true);
+    setLoadStatus("loading");
+    setLoadErrorMsg("");
+    setUsingPublicFallback(false);
     try {
       const data = await api.articles.getAllAdmin();
-      if (Array.isArray(data) && data.length > 0) {
+      if (Array.isArray(data)) {
         setArticles(sortArticles(data));
+        setLoadStatus(data.length > 0 ? "ready" : "empty");
       } else {
-        const fallback = await api.articles.getPublished();
-        setArticles(Array.isArray(fallback) ? sortArticles(fallback) : []);
+        setArticles([]);
+        setLoadStatus("error");
+        setLoadErrorMsg("Unexpected response format from admin articles endpoint.");
       }
     } catch (error) {
-      try {
-        const fallback = await api.articles.getPublished();
-        setArticles(Array.isArray(fallback) ? sortArticles(fallback) : []);
-      } catch {
-        toast.error("Failed to load articles");
+      const st = error?.status;
+      if (st === 401) {
+        setLoadStatus("auth_error");
+        setLoadErrorMsg("Session expired — please sign in again.");
+      } else if (st === 403) {
+        setLoadStatus("permission_error");
+        setLoadErrorMsg(error?.message || "Permission denied: Administrator or Editor access required.");
+      } else {
+        setLoadStatus("error");
+        setLoadErrorMsg(error?.message || "Failed to load admin articles from server.");
       }
+      setArticles([]);
+      toast.error(error?.message || "Failed to load admin articles");
+    }
+    setLoading(false);
+  };
+
+  const loadOptionalPublicFallback = async () => {
+    setLoading(true);
+    try {
+      const fallback = await api.articles.getPublished();
+      setArticles(Array.isArray(fallback) ? sortArticles(fallback) : []);
+      setUsingPublicFallback(true);
+      setLoadStatus("ready");
+    } catch {
+      toast.error("Failed to load public published cache");
     }
     setLoading(false);
   };
@@ -454,6 +482,37 @@ export default function Articles() {
           </AdminButton>
         }
       />
+
+      {/* ── API Error / Public Fallback Banner (Never hides failures as empty CMS) ── */}
+      {(loadStatus === "error" || loadStatus === "auth_error" || loadStatus === "permission_error") && (
+        <div className="rounded-lg bg-[#FCE8E6] dark:bg-[#3C1E1E] text-[#C5221F] dark:text-[#F28B82] px-4 py-3 text-xs flex flex-wrap items-center justify-between gap-3">
+          <span>{loadErrorMsg}</span>
+          <div className="flex items-center gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={load}
+              className="font-semibold underline cursor-pointer"
+            >
+              Retry Admin Fetch
+            </button>
+            <button
+              type="button"
+              onClick={loadOptionalPublicFallback}
+              className="font-medium underline opacity-90 cursor-pointer"
+            >
+              View Public Published Only
+            </button>
+          </div>
+        </div>
+      )}
+      {usingPublicFallback && (
+        <div className="rounded-lg bg-[#FEF7E0] dark:bg-[#3B3014] text-[#B06000] dark:text-[#FDD663] px-4 py-2.5 text-xs flex items-center justify-between gap-3">
+          <span>Showing public published articles only (admin endpoint unavailable — unpublished drafts are hidden).</span>
+          <button type="button" onClick={load} className="font-semibold underline shrink-0 cursor-pointer">
+            Retry Admin
+          </button>
+        </div>
+      )}
 
       {/* ── Filter & Search Toolbar ── */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">

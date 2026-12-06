@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import {
   Search,
@@ -56,10 +57,36 @@ export default function TeamFiles() {
   const { clients, programs = [], store } = useTeamData();
   const programsList = programs && programs.length > 0 ? programs : INITIAL_PROGRAMS;
 
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchParams] = useSearchParams();
+  const [searchQuery, setSearchQuery] = useState(() => searchParams.get("q") || "");
+  const [highlightedClientId, setHighlightedClientId] = useState(() => searchParams.get("clientId") || null);
   const [programFilter, setProgramFilter] = useState("all");
   const [stageFilter, setStageFilter] = useState("all");
   const [modalOpen, setModalOpen] = useState(false);
+
+  // Synchronize search query & deep-linked client selection from global search
+  useEffect(() => {
+    const qParam = searchParams.get("q");
+    const cidParam = searchParams.get("clientId");
+    if (qParam !== null) {
+      setSearchQuery(qParam);
+    }
+    if (cidParam) {
+      setHighlightedClientId(cidParam);
+      setStageFilter("all");
+      setProgramFilter("all");
+      setSearchQuery("");
+      const timer = setTimeout(() => {
+        const el = document.querySelector(`[data-client-id="${CSS.escape(cidParam)}"]`);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }, 120);
+      return () => clearTimeout(timer);
+    } else {
+      setHighlightedClientId(null);
+    }
+  }, [searchParams]);
   const [modalMode, setModalMode] = useState("add"); // "add" | "edit"
   const [editingClientId, setEditingClientId] = useState(null);
   const [copiedId, setCopiedId] = useState(null);
@@ -445,12 +472,16 @@ export default function TeamFiles() {
             {/* List Rows */}
             <div className="divide-y divide-[#F0F4F9] dark:divide-[#282A2C]">
               {filteredClients.map((client) => {
-                const cleanPhone = client.phone.replace(/[^0-9]/g, "");
+                const cleanPhone = (client.phone || "").replace(/[^0-9]/g, "");
+                const isHighlighted = highlightedClientId === client.id;
 
                 return (
                   <div
                     key={client.id}
-                    className="hover:bg-[#F9FAFB] dark:hover:bg-[#303134] transition-colors"
+                    data-client-id={client.id}
+                    className={`hover:bg-[#F9FAFB] dark:hover:bg-[#303134] transition-colors ${
+                      isHighlighted ? "bg-[#E8F0FE]/60 dark:bg-[#004A77]/30 ring-2 ring-inset ring-[#1A73E8]" : ""
+                    }`}
                   >
                     {/* ── Desktop Row (>= md) ── */}
                     <div className="hidden md:grid md:grid-cols-12 gap-3 items-center px-4 py-3">
@@ -490,23 +521,29 @@ export default function TeamFiles() {
                       {/* Col 3: Phone & Email */}
                       <div className="col-span-3 space-y-0.5 min-w-0">
                         {/* Phone with copy */}
-                        <div className="flex items-center gap-1.5 text-xs font-mono text-[#111827] dark:text-[#E8EAED]">
-                          <span className="truncate">{client.phone}</span>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              copyToClipboard(client.phone, `ph_${client.id}`)
-                            }
-                            className="text-[#6B7280] hover:text-[#111827] p-0.5 shrink-0 cursor-pointer"
-                            title="Copy phone"
-                          >
-                            {copiedId === `ph_${client.id}` ? (
-                              <Check className="w-3 h-3 text-[#1E8E3E]" />
-                            ) : (
-                              <Copy className="w-3 h-3" />
-                            )}
-                          </button>
-                        </div>
+                        {client.phone ? (
+                          <div className="flex items-center gap-1.5 text-xs font-mono text-[#111827] dark:text-[#E8EAED]">
+                            <span className="truncate">{client.phone}</span>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                copyToClipboard(client.phone, `ph_${client.id}`)
+                              }
+                              className="text-[#6B7280] hover:text-[#111827] p-0.5 shrink-0 cursor-pointer"
+                              title="Copy phone"
+                            >
+                              {copiedId === `ph_${client.id}` ? (
+                                <Check className="w-3 h-3 text-[#1E8E3E]" />
+                              ) : (
+                                <Copy className="w-3 h-3" />
+                              )}
+                            </button>
+                          </div>
+                        ) : (
+                          <div className="text-[11px] text-[#9CA3AF] dark:text-[#5F6368]">
+                            No phone number
+                          </div>
+                        )}
 
                         {/* Email with copy */}
                         {client.email && (
@@ -533,16 +570,18 @@ export default function TeamFiles() {
                       {/* Col 4: Quick Action Buttons */}
                       <div className="col-span-2 flex items-center justify-end gap-1.5 shrink-0">
                         {/* WhatsApp (Icon only) */}
-                        <a
-                          href={`https://wa.me/${cleanPhone}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="w-8 h-8 rounded-full flex items-center justify-center bg-[#E6F4EA] dark:bg-[#0F5132]/30 text-[#137333] dark:text-[#81C995] hover:bg-[#CEEAD6] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#137333]"
-                          title={`WhatsApp ${client.fullName}`}
-                          aria-label={`Open WhatsApp chat with ${client.fullName}`}
-                        >
-                          <MessageCircle className="w-4 h-4" />
-                        </a>
+                        {cleanPhone && (
+                          <a
+                            href={`https://wa.me/${cleanPhone}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="w-8 h-8 rounded-full flex items-center justify-center bg-[#E6F4EA] dark:bg-[#0F5132]/30 text-[#137333] dark:text-[#81C995] hover:bg-[#CEEAD6] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#137333]"
+                            title={`WhatsApp ${client.fullName}`}
+                            aria-label={`Open WhatsApp chat with ${client.fullName}`}
+                          >
+                            <MessageCircle className="w-4 h-4" />
+                          </a>
+                        )}
 
                         {/* Email */}
                         {client.email && (
@@ -603,16 +642,18 @@ export default function TeamFiles() {
                         {/* Quick WhatsApp & Edit & Delete */}
                         <div className="flex items-center gap-1.5 shrink-0">
                           {/* WhatsApp (Icon only) */}
-                          <a
-                            href={`https://wa.me/${cleanPhone}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="w-9 h-9 rounded-full flex items-center justify-center bg-[#E6F4EA] dark:bg-[#0F5132]/30 text-[#137333] dark:text-[#81C995] hover:bg-[#CEEAD6] transition-colors active:scale-95"
-                            title={`WhatsApp ${client.fullName}`}
-                            aria-label={`Open WhatsApp chat with ${client.fullName}`}
-                          >
-                            <MessageCircle className="w-4 h-4" />
-                          </a>
+                          {cleanPhone && (
+                            <a
+                              href={`https://wa.me/${cleanPhone}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="w-9 h-9 rounded-full flex items-center justify-center bg-[#E6F4EA] dark:bg-[#0F5132]/30 text-[#137333] dark:text-[#81C995] hover:bg-[#CEEAD6] transition-colors active:scale-95"
+                              title={`WhatsApp ${client.fullName}`}
+                              aria-label={`Open WhatsApp chat with ${client.fullName}`}
+                            >
+                              <MessageCircle className="w-4 h-4" />
+                            </a>
+                          )}
 
                           {/* Options Arrow Dropdown with Edit and Delete */}
                           <AdminActionMenu
@@ -636,15 +677,13 @@ export default function TeamFiles() {
                       </div>
 
                       {/* Contact row for mobile */}
-                      <div className="flex items-center gap-3 text-xs font-mono text-[#5F6368] dark:text-[#9AA0A6] pl-10">
-                        <span>{client.phone}</span>
-                        {client.email && (
-                          <>
-                            <span>•</span>
-                            <span className="truncate">{client.email}</span>
-                          </>
-                        )}
-                      </div>
+                      {(client.phone || client.email) && (
+                        <div className="flex items-center gap-3 text-xs font-mono text-[#5F6368] dark:text-[#9AA0A6] pl-10">
+                          {client.phone && <span>{client.phone}</span>}
+                          {client.phone && client.email && <span>•</span>}
+                          {client.email && <span className="truncate">{client.email}</span>}
+                        </div>
+                      )}
 
                       {/* Notes snippet for mobile */}
                       {client.notes && (

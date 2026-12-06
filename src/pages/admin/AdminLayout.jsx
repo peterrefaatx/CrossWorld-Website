@@ -1,6 +1,7 @@
 import React, { useState, Suspense, useEffect } from "react";
-import { Outlet, useLocation } from "react-router-dom";
+import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
+import { useBodyScrollLock } from "@/lib/useBodyScrollLock";
 import { useTranslation } from "react-i18next";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { AdminTopbar } from "@/components/admin/AdminTopbar";
@@ -12,6 +13,7 @@ import SEO from "@/components/SEO";
 
 function AdminLayoutContent() {
   const location = useLocation();
+  const navigate = useNavigate();
   const { user, logout } = useAuth();
   const { i18n } = useTranslation();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -170,45 +172,13 @@ function AdminLayoutContent() {
     }
   }, [mounted]);
 
-  // Lock background scroll when mobile sidebar drawer is open
-  useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [mobileOpen]);
+  const handleLogout = () => {
+    logout();
+    navigate("/islamworld/login", { replace: true });
+  };
 
-  // Prevent mobile browsers (especially iOS Safari) from auto-zooming on input focus
-  useEffect(() => {
-    const lockViewport = (e) => {
-      const target = e.target;
-      if (
-        target &&
-        (target.tagName === "INPUT" ||
-          target.tagName === "TEXTAREA" ||
-          target.tagName === "SELECT")
-      ) {
-        const meta = document.querySelector('meta[name="viewport"]');
-        if (meta) {
-          meta.setAttribute(
-            "content",
-            "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
-          );
-        }
-      }
-    };
-
-    document.addEventListener("focusin", lockViewport, { passive: true });
-    document.addEventListener("touchstart", lockViewport, { passive: true });
-    return () => {
-      document.removeEventListener("focusin", lockViewport);
-      document.removeEventListener("touchstart", lockViewport);
-    };
-  }, []);
+  // Lock background scroll when mobile sidebar drawer is open using shared ref-counted utility
+  useBodyScrollLock(mobileOpen, 1023);
 
   const themeBgMap = {
     zinc: "bg-[#F0F4F9] text-[#202124]",
@@ -234,7 +204,7 @@ function AdminLayoutContent() {
         }}
         onOpenShortcuts={() => setShortcutsOpen(true)}
         user={user}
-        onLogout={logout}
+        onLogout={handleLogout}
       />
 
       {/* ── Sidebar (Desktop Collapsible & Mobile Drawer, Clipped strictly under header at top-16) ── */}
@@ -246,7 +216,7 @@ function AdminLayoutContent() {
         mobileOpen={mobileOpen}
         onCloseMobile={() => setMobileOpen(false)}
         user={user}
-        onLogout={logout}
+        onLogout={handleLogout}
       />
 
       {/* ── Main Layout Wrapper (Padded top by 16 + safe-area-inset-top to sit below fixed header, padded left beside sidebar) ── */}

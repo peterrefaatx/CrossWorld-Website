@@ -1,6 +1,6 @@
 import express from 'express';
 import { database } from '../db/database.js';
-import { authenticateToken, requireAdmin } from '../middleware/auth.js';
+import { authenticateToken, requireAdmin, requireAdminOrEditor } from '../middleware/auth.js';
 import { publishTestimonialsJson } from '../utils/publishStatic.js';
 
 const router = express.Router();
@@ -15,8 +15,8 @@ router.get('/', async (req, res) => {
   }
 });
 
-// Get all testimonials (admin)
-router.get('/admin', authenticateToken, async (req, res) => {
+// Get all testimonials (admin & editor)
+router.get('/admin', authenticateToken, requireAdminOrEditor, async (req, res) => {
   try {
     const { status } = req.query;
     let testimonials;
@@ -35,8 +35,8 @@ router.get('/admin', authenticateToken, async (req, res) => {
   }
 });
 
-// Get pending testimonials count (admin)
-router.get('/admin/pending-count', authenticateToken, async (req, res) => {
+// Get pending testimonials count (admin & editor)
+router.get('/admin/pending-count', authenticateToken, requireAdminOrEditor, async (req, res) => {
   try {
     const pending = await database.testimonials.findByStatus('pending');
     res.json({ count: pending.length });
@@ -45,8 +45,8 @@ router.get('/admin/pending-count', authenticateToken, async (req, res) => {
   }
 });
 
-// Approve testimonial (admin)
-router.patch('/:id/approve', authenticateToken, async (req, res) => {
+// Approve testimonial (admin & editor)
+router.patch('/:id/approve', authenticateToken, requireAdminOrEditor, async (req, res) => {
   try {
     const testimonial = await database.testimonials.update(req.params.id, {
       status: 'approved',
@@ -70,8 +70,8 @@ router.patch('/:id/approve', authenticateToken, async (req, res) => {
   }
 });
 
-// Reject testimonial (admin)
-router.patch('/:id/reject', authenticateToken, async (req, res) => {
+// Reject testimonial (admin & editor)
+router.patch('/:id/reject', authenticateToken, requireAdminOrEditor, async (req, res) => {
   try {
     const testimonial = await database.testimonials.update(req.params.id, {
       status: 'rejected',
@@ -92,8 +92,8 @@ router.patch('/:id/reject', authenticateToken, async (req, res) => {
   }
 });
 
-// Create testimonial
-router.post('/', authenticateToken, async (req, res) => {
+// Create testimonial (admin & editor)
+router.post('/', authenticateToken, requireAdminOrEditor, async (req, res) => {
   try {
     const testimonial = await database.testimonials.create(req.body);
     await publishTestimonialsJson();
@@ -103,8 +103,8 @@ router.post('/', authenticateToken, async (req, res) => {
   }
 });
 
-// Update testimonial
-router.put('/:id', authenticateToken, async (req, res) => {
+// Update testimonial (admin & editor)
+router.put('/:id', authenticateToken, requireAdminOrEditor, async (req, res) => {
   try {
     const testimonial = await database.testimonials.update(req.params.id, req.body);
     if (!testimonial) {

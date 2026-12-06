@@ -19,14 +19,18 @@ import {
   HelpCircle,
   Command,
   Menu,
+  WifiOff,
+  AlertTriangle,
 } from "lucide-react";
 import { useAdminTheme } from "@/lib/AdminThemeContext";
+import { useBodyScrollLock } from "@/lib/useBodyScrollLock";
 import { AdminButton, AdminModal } from "@/components/admin";
 
 export function TeamTopbar({
   clients = [],
   tasks = [],
   currentUser,
+  syncStatus,
   onOpenQuickAdd,
   onToggleSidebar,
   onOpenShortcuts,
@@ -38,8 +42,11 @@ export function TeamTopbar({
   const [searchQuery, setSearchQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+  const [highlightedIdx, setHighlightedIdx] = useState(-1);
   const [profileOpen, setProfileOpen] = useState(false);
   const [helpModalOpen, setHelpModalOpen] = useState(false);
+
+  useBodyScrollLock(mobileSearchOpen, 639);
 
   const profileMenuRef = useRef(null);
   const searchContainerRef = useRef(null);
@@ -113,53 +120,148 @@ export function TeamTopbar({
     };
   }, []);
 
-  // Filtered live results
+  // Filtered & ranked live results
   const searchResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    if (!q) return { clients: [], tasks: [] };
+    if (!q) return { clients: [], tasks: [], totalClients: 0, totalTasks: 0, flatItems: [] };
 
-    const matchingClients = (clients || [])
+    const scoreClient = (c) => {
+      const name = (c.fullName || "").toLowerCase();
+      const phone = (c.phone || "").toLowerCase();
+      const nie = (c.nieOrPassport || "").toLowerCase();
+      const exp = (c.expedienteNumber || "").toLowerCase();
+      if (name === q || nie === q || exp === q) return 3;
+      if (name.startsWith(q) || phone.startsWith(q) || nie.startsWith(q)) return 2;
+      return 1;
+    };
+
+    const allMatchingClients = (clients || [])
       .filter((c) => {
+        if (!c) return false;
         const name = (c.fullName || "").toLowerCase();
         const phone = (c.phone || "").toLowerCase();
         const email = (c.email || "").toLowerCase();
         const program = (c.program || "").toLowerCase();
+        const nie = (c.nieOrPassport || "").toLowerCase();
+        const exp = (c.expedienteNumber || "").toLowerCase();
         return (
           name.includes(q) ||
           phone.includes(q) ||
           email.includes(q) ||
-          program.includes(q)
+          program.includes(q) ||
+          nie.includes(q) ||
+          exp.includes(q)
         );
       })
-      .slice(0, 5);
+      .sort((a, b) => scoreClient(b) - scoreClient(a));
 
-    const matchingTasks = (tasks || [])
+    const scoreTask = (t) => {
+      const title = (t.title || "").toLowerCase();
+      if (title === q) return 3;
+      if (title.startsWith(q)) return 2;
+      return 1;
+    };
+
+    const allMatchingTasks = (tasks || [])
       .filter((t) => {
+        if (!t) return false;
         const title = (t.title || "").toLowerCase();
         const desc = (t.description || "").toLowerCase();
         const cName = (t.clientName || "").toLowerCase();
         return title.includes(q) || desc.includes(q) || cName.includes(q);
       })
-      .slice(0, 5);
+      .sort((a, b) => scoreTask(b) - scoreTask(a));
 
-    return { clients: matchingClients, tasks: matchingTasks };
+    const topClients = allMatchingClients.slice(0, 5);
+    const topTasks = allMatchingTasks.slice(0, 5);
+    const flatItems = [
+      ...topClients.map((c) => ({ kind: "client", item: c })),
+      ...topTasks.map((t) => ({ kind: "task", item: t })),
+    ];
+
+    return {
+      clients: topClients,
+      tasks: topTasks,
+      totalClients: allMatchingClients.length,
+      totalTasks: allMatchingTasks.length,
+      flatItems,
+    };
   }, [searchQuery, clients, tasks]);
 
+  useEffect(() => {
+    setHighlightedIdx(-1);
+  }, [searchQuery]);
+
   const handleSelectClient = (client) => {
+    const qSnapshot = searchQuery.trim();
     setSearchOpen(false);
     setMobileSearchOpen(false);
-    setSearchQuery("");
-    navigate("/team/files");
+    navigate(
+      `/team/files?clientId=${encodeURIComponent(client.id)}${qSnapshot ? `&fromQ=${encodeURIComponent(qSnapshot)}` : ""}`
+    );
   };
 
   const handleSelectTask = (task) => {
+    const qSnapshot = searchQuery.trim();
     setSearchOpen(false);
     setMobileSearchOpen(false);
-    setSearchQuery("");
-    if (task && (task.isReminder || task.assignedToId === "reminder")) {
-      navigate("/team/reminders");
-    } else {
-      navigate("/team/tasks");
+    const base =
+      task && (task.isReminder || task.assignedToId === "reminder")
+        ? "/team/reminders"
+        : "/team/tasks";
+    navigate(
+      `${base}?taskId=${encodeURIComponent(task.id)}${qSnapshot ? `&fromQ=${encodeURIComponent(qSnapshot)}` : ""}`
+    );
+  };
+
+  const handleSearchKeyDown = (e) => {
+    const total = searchResults.flatItems.length;
+    if (e.key === "ArrowDown" && total > 0) {
+      e.preventDefault();
+      setSearchOpen(true);
+      setHighlightedIdx((prev) => (prev + 1) % total);
+      return;
+    }
+    if (e.key === "ArrowUp" && total > 0) {
+      e.preventDefault();
+      setSearchOpen(true);
+      setHighlightedIdx((prev) => (prev <= 0 ? total - 1 : prev - 1));
+      return;
+    }
+    if (e.key === "Enter") {
+      e.preventDefault();
+      const q = searchQuery.trim();
+      if (!q) return;
+      if (highlightedIdx >= 0 && searchResults.flatItems[highlightedIdx]) {
+        const chosen = searchResults.flatItems[highlightedIdx];
+        if (chosen.kind === "client") handleSelectClient(chosen.item);
+        else handleSelectTask(chosen.item);
+        return;
+      }
+      if (searchResults.clients.length > 0) {
+        if (searchResults.totalClients === 1 && searchResults.totalTasks === 0) {
+          handleSelectClient(searchResults.clients[0]);
+        } else {
+          setSearchOpen(false);
+          setMobileSearchOpen(false);
+          navigate(`/team/files?q=${encodeURIComponent(q)}`);
+        }
+        return;
+      }
+      if (searchResults.tasks.length > 0) {
+        const firstTask = searchResults.tasks[0];
+        if (searchResults.totalTasks === 1) {
+          handleSelectTask(firstTask);
+        } else {
+          setSearchOpen(false);
+          setMobileSearchOpen(false);
+          navigate(`/team/tasks?q=${encodeURIComponent(q)}`);
+        }
+        return;
+      }
+      setSearchOpen(false);
+      setMobileSearchOpen(false);
+      navigate(`/team/files?q=${encodeURIComponent(q)}`);
     }
   };
 
@@ -181,15 +283,34 @@ export function TeamTopbar({
         {/* Clients / Opened Files */}
         {searchResults.clients.length > 0 && (
           <div className="p-2">
-            <div className="text-[10px] font-semibold uppercase tracking-wider text-[#5F6368] dark:text-[#9AA0A6] px-2.5 py-1">
-              Opened Files ({searchResults.clients.length})
+            <div className="flex items-center justify-between px-2.5 py-1">
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-[#5F6368] dark:text-[#9AA0A6]">
+                Opened Files ({searchResults.totalClients})
+              </span>
+              {searchResults.totalClients > 5 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchOpen(false);
+                    setMobileSearchOpen(false);
+                    navigate(`/team/files?q=${encodeURIComponent(searchQuery.trim())}`);
+                  }}
+                  className="text-[10px] font-semibold text-[#1A73E8] dark:text-[#8AB4F8] hover:underline cursor-pointer"
+                >
+                  View all {searchResults.totalClients}
+                </button>
+              )}
             </div>
-            {searchResults.clients.map((c) => (
+            {searchResults.clients.map((c, idx) => (
               <button
                 key={c.id}
                 type="button"
                 onClick={() => handleSelectClient(c)}
-                className="w-full text-left px-2.5 py-1.5 rounded-lg flex items-center justify-between hover:bg-[#F0F4F9] dark:hover:bg-[#252729] transition-colors cursor-pointer group"
+                className={`w-full text-left px-2.5 py-2 rounded-lg flex items-center justify-between transition-colors cursor-pointer group ${
+                  highlightedIdx === idx
+                    ? "bg-[#E8F0FE] dark:bg-[#004A77]/60"
+                    : "hover:bg-[#F0F4F9] dark:hover:bg-[#252729]"
+                }`}
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <FolderKanban className="w-4 h-4 text-[#1A73E8] dark:text-[#8AB4F8] shrink-0" />
@@ -198,7 +319,7 @@ export function TeamTopbar({
                       {c.fullName}
                     </span>
                     <span className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] block truncate">
-                      {c.phone} • {c.program}
+                      {[c.phone, c.program].filter(Boolean).join(" • ")}
                     </span>
                   </div>
                 </div>
@@ -213,34 +334,56 @@ export function TeamTopbar({
         {/* Tasks */}
         {searchResults.tasks.length > 0 && (
           <div className="p-2">
-            <div className="text-[10px] font-semibold uppercase tracking-wider text-[#5F6368] dark:text-[#9AA0A6] px-2.5 py-1">
-              Tasks ({searchResults.tasks.length})
+            <div className="flex items-center justify-between px-2.5 py-1">
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-[#5F6368] dark:text-[#9AA0A6]">
+                Tasks ({searchResults.totalTasks})
+              </span>
+              {searchResults.totalTasks > 5 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchOpen(false);
+                    setMobileSearchOpen(false);
+                    navigate(`/team/tasks?q=${encodeURIComponent(searchQuery.trim())}`);
+                  }}
+                  className="text-[10px] font-semibold text-[#1A73E8] dark:text-[#8AB4F8] hover:underline cursor-pointer"
+                >
+                  View all {searchResults.totalTasks}
+                </button>
+              )}
             </div>
-            {searchResults.tasks.map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => handleSelectTask(t)}
-                className="w-full text-left px-2.5 py-1.5 rounded-lg flex items-center justify-between hover:bg-[#F0F4F9] dark:hover:bg-[#252729] transition-colors cursor-pointer group"
-              >
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <CheckSquare className="w-4 h-4 text-[#1E8E3E] dark:text-[#81C995] shrink-0" />
-                  <div className="min-w-0">
-                    <span className="font-medium text-xs text-[#202124] dark:text-[#E8EAED] block truncate">
-                      {t.title}
-                    </span>
-                    <span className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] block truncate">
-                      {t.clientName ? `Case: ${t.clientName}` : "General Task"}
-                    </span>
+            {searchResults.tasks.map((t, tIdx) => {
+              const flatIdx = searchResults.clients.length + tIdx;
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => handleSelectTask(t)}
+                  className={`w-full text-left px-2.5 py-2 rounded-lg flex items-center justify-between transition-colors cursor-pointer group ${
+                    highlightedIdx === flatIdx
+                      ? "bg-[#E8F0FE] dark:bg-[#004A77]/60"
+                      : "hover:bg-[#F0F4F9] dark:hover:bg-[#252729]"
+                  }`}
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <CheckSquare className="w-4 h-4 text-[#1E8E3E] dark:text-[#81C995] shrink-0" />
+                    <div className="min-w-0">
+                      <span className="font-medium text-xs text-[#202124] dark:text-[#E8EAED] block truncate">
+                        {t.title}
+                      </span>
+                      <span className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] block truncate">
+                        {t.clientName ? `Case: ${t.clientName}` : "General Task"}
+                      </span>
+                    </div>
                   </div>
-                </div>
-                {t.priority === "urgent" && (
-                  <span className="text-[10px] px-1.5 py-0.5 rounded font-semibold bg-[#FCE8E6] text-[#D93025] dark:bg-[#3C1E1E] dark:text-[#F28B82] shrink-0 ml-2">
-                    Urgent
-                  </span>
-                )}
-              </button>
-            ))}
+                  {t.priority === "urgent" && (
+                    <span className="text-[10px] px-1.5 py-0.5 rounded font-semibold bg-[#FCE8E6] text-[#D93025] dark:bg-[#3C1E1E] dark:text-[#F28B82] shrink-0 ml-2">
+                      Urgent
+                    </span>
+                  )}
+                </button>
+              );
+            })}
           </div>
         )}
       </div>
@@ -300,6 +443,7 @@ export function TeamTopbar({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               onFocus={() => setSearchOpen(true)}
+              onKeyDown={handleSearchKeyDown}
               placeholder="Search clients, phone numbers, tasks... (/)"
               className="w-full bg-transparent border-none outline-none text-xs sm:text-[13px] text-[#202124] dark:text-[#E8EAED] placeholder-[#5F6368] dark:placeholder-[#9AA0A6] font-normal shadow-none focus:shadow-none focus:ring-0"
               style={{
@@ -358,6 +502,7 @@ export function TeamTopbar({
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
+                onKeyDown={handleSearchKeyDown}
                 placeholder="Search files, tasks..."
                 className="w-full bg-transparent border-none outline-none text-[13px] text-[#111827] dark:text-[#E8EAED] placeholder-[#9CA3AF] dark:placeholder-[#9AA0A6] shadow-none focus:shadow-none focus:ring-0"
                 style={{
@@ -397,8 +542,28 @@ export function TeamTopbar({
         </div>
       )}
 
-      {/* ── Right Controls: Mobile Search, Quick Add, Theme, External & Profile ── */}
+      {/* ── Right Controls: Sync Notice, Mobile Search, Quick Add, Theme, External & Profile ── */}
       <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+        {syncStatus?.state === "offline" && (
+          <span
+            className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-[#E8F0FE] dark:bg-[#004A77] text-[#1967D2] dark:text-[#C2E7FF] text-[11px] font-semibold"
+            title={syncStatus.lastError || "Offline — changes saved locally"}
+          >
+            <WifiOff className="w-3.5 h-3.5" />
+            <span className="hidden md:inline">
+              {syncStatus.pendingCount > 0 ? `Offline (${syncStatus.pendingCount})` : "Offline"}
+            </span>
+          </span>
+        )}
+        {(syncStatus?.state === "error" || syncStatus?.state === "permission_denied") && (
+          <span
+            className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-[#FEF7E0] dark:bg-[#3B3014] text-[#B06000] dark:text-[#FDD663] text-[11px] font-semibold"
+            title={syncStatus.lastError || "Sync error"}
+          >
+            <AlertTriangle className="w-3.5 h-3.5" />
+            <span className="hidden md:inline">Sync</span>
+          </span>
+        )}
         {/* Mobile Search Button Trigger */}
         <button
           type="button"

@@ -29,6 +29,7 @@ import { TeamMobileNav } from "./TeamMobileNav";
 import { getTeamServiceWorkerRegistration, syncAppBadge } from "./teamNotifications";
 import { AdminThemeProvider, useAdminTheme } from "@/lib/AdminThemeContext";
 import { useAuth } from "@/lib/AuthContext";
+import { useBodyScrollLock } from "@/lib/useBodyScrollLock";
 import {
   AdminButton,
   AdminModal,
@@ -42,7 +43,7 @@ import SEO from "@/components/SEO";
 
 function TeamLayoutContent() {
   const { logout: authLogout } = useAuth();
-  const { clients, tasks, teamMembers, currentUser, programs = [], store } = useTeamData();
+  const { clients, tasks, teamMembers, currentUser, programs = [], syncStatus, store } = useTeamData();
   const programsList = programs && programs.length > 0 ? programs : INITIAL_PROGRAMS;
   const navigate = useNavigate();
   const location = useLocation();
@@ -81,10 +82,21 @@ function TeamLayoutContent() {
     };
   }, []);
 
-  // Initialize Service Worker for PWA Push Notifications & Mobile Badging
+  // Initialize Service Worker & listen for SW push/click messages to recalculate live task badge
   useEffect(() => {
     getTeamServiceWorkerRegistration();
-  }, []);
+    if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) return undefined;
+    const onSwMessage = (event) => {
+      if (
+        event?.data?.type === "TEAM_PUSH_RECEIVED" ||
+        event?.data?.type === "TEAM_NOTIFICATION_CLICKED"
+      ) {
+        store.syncWithBackend({ force: true });
+      }
+    };
+    navigator.serviceWorker.addEventListener("message", onSwMessage);
+    return () => navigator.serviceWorker.removeEventListener("message", onSwMessage);
+  }, [store]);
 
   // Synchronize App Icon Badge whenever tasks change
   useEffect(() => {
@@ -222,6 +234,7 @@ function TeamLayoutContent() {
   ).length;
 
   const handleLogout = () => {
+    syncAppBadge(0);
     authLogout();
     store.logout();
     navigate("/team/login", { replace: true });
@@ -233,7 +246,7 @@ function TeamLayoutContent() {
 
     store.addClient({
       fullName: clientForm.fullName.trim(),
-      phone: clientForm.phone.trim() || "+34600000000",
+      phone: clientForm.phone.trim(),
       email: clientForm.email.trim(),
       nieOrPassport: clientForm.nieOrPassport.trim(),
       expedienteNumber: clientForm.expedienteNumber.trim(),
@@ -328,17 +341,8 @@ function TeamLayoutContent() {
     document.title = "CrossWorld | Team Space";
   }, [location.pathname]);
 
-  // Lock background scroll when mobile sidebar drawer is open
-  useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [mobileOpen]);
+  // Lock background scroll when mobile sidebar drawer is open using shared ref-counted utility
+  useBodyScrollLock(mobileOpen, 1023);
 
   // Global Keyboard Shortcuts
   useEffect(() => {
@@ -440,6 +444,7 @@ function TeamLayoutContent() {
         clients={clients}
         tasks={tasks}
         currentUser={currentUser}
+        syncStatus={syncStatus}
         onOpenQuickAdd={() => {
           setTaskForm({
             taskKind: "task",
@@ -690,8 +695,7 @@ function TeamLayoutContent() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <AdminInput
-                  label="Phone / WhatsApp"
-                  required
+                  label="Phone / WhatsApp (Optional)"
                   type="tel"
                   value={clientForm.phone}
                   onChange={(e) => setClientForm({ ...clientForm, phone: e.target.value })}

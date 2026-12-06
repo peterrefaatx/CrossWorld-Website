@@ -27,6 +27,7 @@ import {
 import { SUBMISSION_STATUS_OPTIONS } from "./Submissions";
 import { toast } from "sonner";
 import { useAdminTheme } from "@/lib/AdminThemeContext";
+import { logger } from "@/lib/logger";
 
 export function formatDateTime(rawDate, lang = "en") {
   if (!rawDate) return "";
@@ -64,8 +65,10 @@ export default function Dashboard() {
   const [allSubmissions, setAllSubmissions] = useState([]);
   const [recentSubs, setRecentSubs] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(null);
 
   const loadData = async (showToast = false) => {
+    setLoadError(null);
     try {
       if (showToast) toast.loading("Refreshing data...", { id: "dash-refresh" });
       const [subs, tests, arts] = await Promise.all([
@@ -93,8 +96,13 @@ export default function Dashboard() {
 
       if (showToast) toast.success("Data refreshed!", { id: "dash-refresh" });
     } catch (error) {
-      console.error("Failed to load dashboard data:", error);
-      if (showToast) toast.error("Failed to refresh data", { id: "dash-refresh" });
+      logger.error("Failed to load dashboard data:", error);
+      setLoadError(error?.message || "Failed to load dashboard statistics from server.");
+      if (showToast) {
+        toast.error("Failed to refresh data", { id: "dash-refresh" });
+      } else {
+        toast.error(error?.message || "Failed to load dashboard statistics");
+      }
     }
     setLoading(false);
   };
@@ -128,9 +136,18 @@ export default function Dashboard() {
   const updateStatus = async (id, newStatus) => {
     try {
       await api.submissions.updateStatus(id, newStatus);
-      setRecentSubs((prev) =>
-        prev.map((s) => (s.id === id ? { ...s, status: newStatus } : s))
-      );
+      setAllSubmissions((prevAll) => {
+        const nextAll = prevAll.map((s) =>
+          s.id === id ? { ...s, status: newStatus } : s
+        );
+        setRecentSubs(nextAll.slice(0, 6));
+        setStats((prevStats) => ({
+          ...prevStats,
+          submissions: nextAll.length,
+          newSubs: nextAll.filter((s) => s.status === "new" || !s.status).length,
+        }));
+        return nextAll;
+      });
       toast.success("Submission status updated");
     } catch (err) {
       toast.error(err.message || "Failed to update status");
@@ -171,7 +188,19 @@ export default function Dashboard() {
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto font-gsc">
-      {/* ── Top Bar Action ── */}
+      {/* ── Top Bar Action & Error Notice ── */}
+      {loadError && (
+        <div className="rounded-lg bg-[#FCE8E6] dark:bg-[#3C1E1E] text-[#C5221F] dark:text-[#F28B82] px-4 py-2.5 text-xs flex items-center justify-between gap-3">
+          <span>{loadError}</span>
+          <button
+            type="button"
+            onClick={() => loadData(true)}
+            className="font-semibold underline shrink-0 cursor-pointer"
+          >
+            Retry
+          </button>
+        </div>
+      )}
       <div className="flex items-center justify-end pb-1">
         <button
           type="button"

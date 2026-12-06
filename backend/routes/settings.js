@@ -1,6 +1,6 @@
 import express from 'express';
 import { database } from '../db/database.js';
-import { authenticateToken } from '../middleware/auth.js';
+import { authenticateToken, requireAdmin } from '../middleware/auth.js';
 
 const router = express.Router();
 
@@ -15,7 +15,7 @@ router.get('/', (req, res) => {
 });
 
 // Update settings (admin only)
-router.put('/', authenticateToken, (req, res) => {
+router.put('/', authenticateToken, requireAdmin, (req, res) => {
   try {
     const settings = database.settings.update(req.body);
     res.json(settings);

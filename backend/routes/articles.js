@@ -1,6 +1,11 @@
 import express from 'express';
 import { database } from '../db/database.js';
-import { authenticateToken, requireAdmin } from '../middleware/auth.js';
+import {
+  authenticateToken,
+  optionalAuthenticateToken,
+  requireAdmin,
+  requireAdminOrEditor,
+} from '../middleware/auth.js';
 import { publishArticlesJson } from '../utils/publishStatic.js';
 
 const router = express.Router();
@@ -15,8 +20,8 @@ router.get('/', async (req, res) => {
   }
 });
 
-// Get all articles (admin - includes unpublished)
-router.get('/admin', authenticateToken, async (req, res) => {
+// Get all articles (admin & editor - includes unpublished)
+router.get('/admin', authenticateToken, requireAdminOrEditor, async (req, res) => {
   try {
     const articles = await database.articles.findAll();
     res.json(articles);
@@ -25,11 +30,14 @@ router.get('/admin', authenticateToken, async (req, res) => {
   }
 });
 
-// Get single article
-router.get('/:id', async (req, res) => {
+// Get single article (drafts restricted to authenticated admin & editor)
+router.get('/:id', optionalAuthenticateToken, async (req, res) => {
   try {
     const article = await database.articles.findById(req.params.id);
     if (!article) {
+      return res.status(404).json({ message: 'Article not found' });
+    }
+    if (!article.published && (!req.user || !['admin', 'editor'].includes(req.user.role))) {
       return res.status(404).json({ message: 'Article not found' });
     }
     res.json(article);
@@ -38,8 +46,8 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-// Create article
-router.post('/', authenticateToken, async (req, res) => {
+// Create article (admin & editor)
+router.post('/', authenticateToken, requireAdminOrEditor, async (req, res) => {
   try {
     const articleData = {
       ...req.body,
@@ -53,8 +61,8 @@ router.post('/', authenticateToken, async (req, res) => {
   }
 });
 
-// Update article
-router.put('/:id', authenticateToken, async (req, res) => {
+// Update article (admin & editor)
+router.put('/:id', authenticateToken, requireAdminOrEditor, async (req, res) => {
   try {
     const article = await database.articles.update(req.params.id, req.body);
     if (!article) {

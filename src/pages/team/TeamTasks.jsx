@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
 import {
@@ -47,14 +48,48 @@ export default function TeamTasks() {
   const { tasks, clients, teamMembers, currentUser, store } = useTeamData();
 
   // Search & Filter state
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchParams] = useSearchParams();
+  const [searchQuery, setSearchQuery] = useState(() => searchParams.get("q") || "");
+  const [highlightedTaskId, setHighlightedTaskId] = useState(() => searchParams.get("taskId") || null);
   const [filter, setFilter] = useState("all"); // 'all' | 'my' | 'standalone' | 'files' | 'urgent' | 'done'
   const [priorityFilter, setPriorityFilter] = useState("all"); // 'all' | 'urgent' | 'high' | 'normal'
   const [newChecklistText, setNewChecklistText] = useState({});
   const [isAddOpen, setIsAddOpen] = useState(false);
 
   // Collapsible tasks state (Set of expanded task IDs)
-  const [expandedTasks, setExpandedTasks] = useState(() => new Set());
+  const [expandedTasks, setExpandedTasks] = useState(() => {
+    const tid = searchParams.get("taskId");
+    return tid ? new Set([tid]) : new Set();
+  });
+
+  useEffect(() => {
+    const qParam = searchParams.get("q");
+    const tidParam = searchParams.get("taskId");
+    if (qParam !== null) {
+      setSearchQuery(qParam);
+    }
+    if (tidParam) {
+      setHighlightedTaskId(tidParam);
+      const target = (tasks || []).find((t) => t.id === tidParam);
+      if (target) {
+        setFilter(target.status === "done" ? "done" : "all");
+        setPriorityFilter("all");
+        setSearchQuery("");
+      }
+      setExpandedTasks((prev) => {
+        const next = new Set(prev);
+        next.add(tidParam);
+        return next;
+      });
+      const timer = setTimeout(() => {
+        const el = document.querySelector(`[data-task-id="${CSS.escape(tidParam)}"]`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 120);
+      return () => clearTimeout(timer);
+    } else {
+      setHighlightedTaskId(null);
+    }
+  }, [searchParams, tasks]);
 
   const toggleTaskExpanded = (taskId) => {
     setExpandedTasks((prev) => {
@@ -577,8 +612,14 @@ export default function TeamTasks() {
             return (
               <AdminCard
                 key={task.id}
-                className={`border border-[#DADCE0]/40 dark:border-[#3C4043]/40 shadow-none rounded-xl overflow-hidden bg-white dark:bg-[#282A2C] transition-colors ${task.status === "done" ? "opacity-75" : ""
-                  }`}
+                data-task-id={task.id}
+                className={`border border-[#DADCE0]/40 dark:border-[#3C4043]/40 shadow-none rounded-xl overflow-hidden bg-white dark:bg-[#282A2C] transition-colors ${
+                  task.status === "done" ? "opacity-75" : ""
+                } ${
+                  highlightedTaskId === task.id
+                    ? "ring-2 ring-[#1A73E8] bg-[#E8F0FE]/30 dark:bg-[#004A77]/25"
+                    : ""
+                }`}
               >
                 {/* Header: Checkbox, Title, Subtasks Badge, Priority, Actions & Expand Chevron */}
                 <AdminCardHeader

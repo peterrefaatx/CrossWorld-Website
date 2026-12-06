@@ -1,6 +1,6 @@
 import express from 'express';
 import { database } from '../db/database.js';
-import { authenticateToken, requireAdmin } from '../middleware/auth.js';
+import { authenticateToken, requireAdmin, requireAdminOrEditor } from '../middleware/auth.js';
 import { sendSubmissionNotification, sendCampaignEmail } from '../utils/emailNotifier.js';
 
 const router = express.Router();
@@ -76,8 +76,8 @@ router.post('/send-campaign', authenticateToken, requireAdmin, async (req, res) 
   }
 });
 
-// Get all submissions (admin only)
-router.get('/', authenticateToken, async (req, res) => {
+// Get all submissions (admin & editor only)
+router.get('/', authenticateToken, requireAdminOrEditor, async (req, res) => {
   try {
     const submissions = await database.submissions.findAll();
     res.json(submissions);
@@ -86,8 +86,8 @@ router.get('/', authenticateToken, async (req, res) => {
   }
 });
 
-// Update submission status
-router.put('/:id', authenticateToken, async (req, res) => {
+// Update submission status (admin & editor only)
+router.put('/:id', authenticateToken, requireAdminOrEditor, async (req, res) => {
   try {
     const submission = await database.submissions.update(req.params.id, { status: req.body.status });
     if (!submission) {

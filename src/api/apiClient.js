@@ -24,15 +24,76 @@ const API_VERSION = '/v1';
 
 
 
-// Multi-Tier Cache with Stale-While-Revalidate & Persistent Storage
+// Multi-Tier Identity-Scoped Cache (L1 Memory + L2 SessionStorage for non-sensitive public reads only)
 const memoryCache = new Map();
 const DEFAULT_TTL = 5 * 60 * 1000; // 5 minutes fresh
 const STORAGE_PREFIX = 'cw_admin_cache:';
+const PRIVATE_ENDPOINT_PREFIXES = [
+  '/submissions',
+  '/invoices',
+  '/testimonials/admin',
+  '/articles/admin',
+  '/auth',
+  '/datacenter',
+  '/team',
+  '/settings',
+];
+let lastCacheScope = null;
 
-const readStorageCache = (key) => {
+const isPrivateEndpoint = (endpoint = '') => {
+  const path = String(endpoint).split('?')[0];
+  return PRIVATE_ENDPOINT_PREFIXES.some((prefix) => path.startsWith(prefix));
+};
+
+const parseTokenIdentity = (token) => {
+  if (!token || typeof token !== 'string') return null;
+  try {
+    const parts = token.split('.');
+    if (parts.length !== 3) return null;
+    const base64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+    const json = decodeURIComponent(
+      window
+        .atob(base64)
+        .split('')
+        .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
+        .join('')
+    );
+    const payload = JSON.parse(json);
+    if (payload.exp && Date.now() >= payload.exp * 1000) {
+      return null;
+    }
+    if (!payload.id) return null;
+    return {
+      scope: `u:${String(payload.id)}:${String(payload.role || 'staff')}`,
+      id: String(payload.id),
+      role: String(payload.role || 'staff'),
+    };
+  } catch {
+    return null;
+  }
+};
+
+const getActiveCacheIdentity = () => {
+  const token = getToken();
+  if (!token) return { scope: 'anon', authenticated: false, role: null };
+  const parsed = parseTokenIdentity(token);
+  if (parsed) {
+    return { scope: parsed.scope, authenticated: true, role: parsed.role };
+  }
+  // Fallback non-secret digest if token format is opaque
+  let hash = 0;
+  for (let i = 0; i < token.length; i++) {
+    hash = ((hash << 5) - hash + token.charCodeAt(i)) | 0;
+  }
+  return { scope: `tok:${Math.abs(hash)}`, authenticated: true, role: null };
+};
+
+const buildScopedKey = (scope, endpoint) => `${scope}::${endpoint}`;
+
+const readStorageCache = (scopedKey) => {
   if (typeof window === 'undefined') return null;
   try {
-    const raw = sessionStorage.getItem(STORAGE_PREFIX + key);
+    const raw = sessionStorage.getItem(STORAGE_PREFIX + scopedKey);
     if (!raw) return null;
     return JSON.parse(raw);
   } catch {
@@ -40,11 +101,11 @@ const readStorageCache = (key) => {
   }
 };
 
-const writeStorageCache = (key, data, timestamp) => {
+const writeStorageCache = (scopedKey, data, timestamp) => {
   if (typeof window === 'undefined') return;
   try {
     sessionStorage.setItem(
-      STORAGE_PREFIX + key,
+      STORAGE_PREFIX + scopedKey,
       JSON.stringify({ data, timestamp })
     );
   } catch {
@@ -60,7 +121,14 @@ const removeStorageCache = (prefixOrPattern) => {
       const k = sessionStorage.key(i);
       if (k && k.startsWith(STORAGE_PREFIX)) {
         const sub = k.slice(STORAGE_PREFIX.length);
-        if (!prefixOrPattern || sub.startsWith(prefixOrPattern) || sub.includes(prefixOrPattern)) {
+        // Always purge legacy unscoped keys (missing '::') or matching pattern
+        const endpointPart = sub.includes('::') ? sub.split('::').slice(1).join('::') : sub;
+        if (
+          !prefixOrPattern ||
+          !sub.includes('::') ||
+          endpointPart.startsWith(prefixOrPattern) ||
+          endpointPart.includes(prefixOrPattern)
+        ) {
           keysToRemove.push(k);
         }
       }
@@ -77,17 +145,22 @@ export const clearCache = (prefixOrPattern) => {
     return;
   }
   for (const key of memoryCache.keys()) {
-    if (key.startsWith(prefixOrPattern) || key.includes(prefixOrPattern)) {
+    const endpointPart = key.includes('::') ? key.split('::').slice(1).join('::') : key;
+    if (
+      !key.includes('::') ||
+      endpointPart.startsWith(prefixOrPattern) ||
+      endpointPart.includes(prefixOrPattern)
+    ) {
       memoryCache.delete(key);
     }
   }
   removeStorageCache(prefixOrPattern);
 };
 
-// Background prefetch for instant admin panel navigation
+// Background prefetch for instant admin panel navigation (Admins & Editors only)
 export const prefetchAdminData = async () => {
-  const token = getToken();
-  if (!token) return;
+  const { authenticated, role } = getActiveCacheIdentity();
+  if (!authenticated || (role !== 'admin' && role !== 'editor')) return;
 
   const endpoints = [
     '/submissions',
@@ -97,13 +170,11 @@ export const prefetchAdminData = async () => {
   ];
 
   for (const ep of endpoints) {
-    const mem = memoryCache.get(ep);
+    const identity = getActiveCacheIdentity();
+    if (!identity.authenticated) return;
+    const scopedKey = buildScopedKey(identity.scope, ep);
+    const mem = memoryCache.get(scopedKey);
     if (mem && Date.now() - mem.timestamp < DEFAULT_TTL) continue;
-    const stor = readStorageCache(ep);
-    if (stor && Date.now() - stor.timestamp < DEFAULT_TTL) {
-      memoryCache.set(ep, stor);
-      continue;
-    }
 
     try {
       await apiRequest(ep);
@@ -121,15 +192,20 @@ const getToken = () => {
   const token = localStorage.getItem('auth_token');
   if (!token) return null;
 
+  const parsed = parseTokenIdentity(token);
+  if (token.includes('.') && !parsed) {
+    // JWT is structurally invalid or past its signed exp claim
+    removeToken();
+    return null;
+  }
+
   const expiry = localStorage.getItem('token_expiry');
-  // If token exists but expiry was omitted or corrupt, replenish with a valid 90-day window
   if (!expiry || isNaN(parseInt(expiry))) {
     const freshExpiry = Date.now() + DEFAULT_TOKEN_LIFETIME;
     localStorage.setItem('token_expiry', freshExpiry.toString());
     return token;
   }
 
-  // Check if token is expired
   if (Date.now() > parseInt(expiry)) {
     removeToken();
     return null;
@@ -138,26 +214,51 @@ const getToken = () => {
   return token;
 };
 
-// Set token in localStorage with 90-day expiry for persistent PWA login
+// Set token in localStorage with 90-day expiry for persistent PWA login and reset prior caches on account change
 const setToken = (token) => {
   if (typeof window === 'undefined' || !token) return;
+  const prevScope = lastCacheScope;
+  clearCache();
   const expiry = Date.now() + DEFAULT_TOKEN_LIFETIME;
   localStorage.setItem('auth_token', token);
   localStorage.setItem('token_expiry', expiry.toString());
+  const nextIdentity = parseTokenIdentity(token);
+  lastCacheScope = nextIdentity ? nextIdentity.scope : null;
+  if (prevScope && lastCacheScope && prevScope !== lastCacheScope) {
+    window.dispatchEvent(new CustomEvent('cw:auth-switched', { detail: { scope: lastCacheScope } }));
+  }
 };
 
-// Remove token from localStorage and clean user session
+// Remove token from localStorage, purge user sessions, and wipe ALL private caches
 const removeToken = () => {
   if (typeof window === 'undefined') return;
+  lastCacheScope = null;
   localStorage.removeItem('auth_token');
   localStorage.removeItem('token_expiry');
   localStorage.removeItem('cw_admin_user_session');
+  localStorage.removeItem('cw_team_auth_session_v6');
+  localStorage.removeItem('cw_team_jwt');
+  clearCache();
+  window.dispatchEvent(new CustomEvent('cw:auth-cleared'));
 };
 
-// API request helper with Multi-Tier Cache (L1 Memory + L2 SessionStorage)
+// API request helper with Identity-Scoped Cache (L1 Memory + non-private L2 SessionStorage)
 const apiRequest = async (endpoint, options = {}) => {
   const { skipCache = false, ttl = DEFAULT_TTL, ...fetchOptions } = options;
   const token = getToken();
+  const identity = token
+    ? getActiveCacheIdentity()
+    : { scope: 'anon', authenticated: false, role: null };
+
+  // Detect out-of-band account switch and wipe previous account's memory cache
+  if (lastCacheScope && lastCacheScope !== identity.scope) {
+    clearCache();
+  }
+  lastCacheScope = identity.scope;
+
+  const isPrivate = isPrivateEndpoint(endpoint);
+  const canUseCache = !skipCache && (!isPrivate || identity.authenticated);
+  const scopedKey = buildScopedKey(identity.scope, endpoint);
 
   const headers = {
     'Content-Type': 'application/json',
@@ -168,18 +269,19 @@ const apiRequest = async (endpoint, options = {}) => {
   const method = (fetchOptions.method || 'GET').toUpperCase();
   const isGet = method === 'GET';
 
-  // 1. Check L1 Memory Cache
-  if (isGet && !skipCache) {
-    const cachedMemory = memoryCache.get(endpoint);
+  if (isGet && canUseCache) {
+    const cachedMemory = memoryCache.get(scopedKey);
     if (cachedMemory && Date.now() - cachedMemory.timestamp < ttl) {
       return cachedMemory.data;
     }
 
-    // 2. Check L2 SessionStorage Cache (persists across page reloads & navigation)
-    const cachedStorage = readStorageCache(endpoint);
-    if (cachedStorage && Date.now() - cachedStorage.timestamp < ttl) {
-      memoryCache.set(endpoint, cachedStorage);
-      return cachedStorage.data;
+    // Only read persistent sessionStorage cache for non-private public endpoints
+    if (!isPrivate) {
+      const cachedStorage = readStorageCache(scopedKey);
+      if (cachedStorage && Date.now() - cachedStorage.timestamp < ttl) {
+        memoryCache.set(scopedKey, cachedStorage);
+        return cachedStorage.data;
+      }
     }
   }
 
@@ -190,22 +292,42 @@ const apiRequest = async (endpoint, options = {}) => {
 
   if (!response.ok) {
     const error = await response.json().catch(() => ({ message: 'Request failed' }));
-    throw { status: response.status, message: error.message, data: error };
+    const errMsgLower = String(error?.message || '').toLowerCase();
+    const isAuthEndpoint = endpoint.startsWith('/auth/login') || endpoint.startsWith('/auth/verify-2fa') || endpoint.startsWith('/auth/resend-2fa');
+    const isTokenRejected =
+      response.status === 401 ||
+      (response.status === 403 && (errMsgLower.includes('token') || errMsgLower.includes('expired')));
+
+    if (token && !isAuthEndpoint && isTokenRejected) {
+      removeToken();
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('cw:auth-expired', { detail: { status: response.status, endpoint } }));
+      }
+    }
+    throw { status: response.status, message: error.message || 'Request failed', data: error };
   }
 
   const data = await response.json();
 
-  // Cache GET responses in both L1 and L2
-  if (isGet && !skipCache) {
-    const cacheEntry = { data, timestamp: Date.now() };
-    memoryCache.set(endpoint, cacheEntry);
-    writeStorageCache(endpoint, data, cacheEntry.timestamp);
+  if (isGet && canUseCache) {
+    // Re-check current identity after await to prevent caching across an intervening logout/account switch
+    const postIdentity = getActiveCacheIdentity();
+    if (postIdentity.scope === identity.scope && (!isPrivate || postIdentity.authenticated)) {
+      const cacheEntry = { data, timestamp: Date.now() };
+      memoryCache.set(scopedKey, cacheEntry);
+      if (!isPrivate) {
+        writeStorageCache(scopedKey, data, cacheEntry.timestamp);
+      }
+    }
   } else if (!isGet) {
     // Invalidate cache for the resource family on mutation (POST, PUT, DELETE, PATCH)
     const pathWithoutQuery = endpoint.split('?')[0];
     const segments = pathWithoutQuery.split('/').filter(Boolean);
     if (segments.length > 0) {
       clearCache(`/${segments[0]}`);
+    }
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('cw:admin-data-mutated', { detail: { endpoint, method } }));
     }
   }
 
@@ -217,6 +339,7 @@ const apiRequest = async (endpoint, options = {}) => {
 // Auth API
 export const auth = {
   login: async (email, password, deviceId, deviceName) => {
+    clearCache();
     const data = await apiRequest('/auth/login', {
       method: 'POST',
       body: JSON.stringify({ email, password, deviceId, deviceName }),
@@ -230,6 +353,7 @@ export const auth = {
   },
 
   verify2FA: async ({ tempToken, code, deviceId, deviceName, trustDevice = true }) => {
+    clearCache();
     const data = await apiRequest('/auth/verify-2fa', {
       method: 'POST',
       body: JSON.stringify({ tempToken, code, deviceId, deviceName, trustDevice }),
@@ -251,7 +375,9 @@ export const auth = {
 
   logout: () => {
     removeToken();
-    window.location.href = '/islamworld/login';
+    try {
+      localStorage.setItem('cw_auth_logout_ts', String(Date.now()));
+    } catch {}
   },
 
 

@@ -1,5 +1,5 @@
 // CrossWorld Tasks Service Worker (Push Notifications & App Badging)
-self.addEventListener('install', (event) => {
+self.addEventListener('install', () => {
   self.skipWaiting();
 });
 
@@ -13,61 +13,68 @@ self.addEventListener('push', (event) => {
   if (event.data) {
     try {
       data = event.data.json();
-    } catch (e) {
+    } catch {
       data = { title: 'CrossWorld Tasks', body: event.data.text() };
     }
   }
 
   const title = data.title || 'CrossWorld Tasks';
+  const taskId = data.data?.taskId;
+  const stableTag = data.tag || (taskId ? `cw_task_${taskId}` : 'cw_task_general');
   const options = {
     body: data.body || 'You have an updated task in your workspace.',
     icon: data.icon || '/team-manifest-192x192.png',
     badge: data.badge || '/team-manifest-192x192.png',
-    tag: data.tag || `cw_task_${Date.now()}`,
+    tag: stableTag,
+    renotify: Boolean(data.tag || taskId),
     vibrate: [200, 100, 200],
     data: data.data || { url: '/team/tasks' },
     requireInteraction: false,
-    actions: [
-      { action: 'open', title: 'View Task' },
-    ],
+    actions: [{ action: 'open', title: 'View Task' }],
   };
 
-  // Update App Icon Badge (shows red dot / count on mobile home screen)
-  if ('setAppBadge' in self.navigator) {
-    const count = typeof data.badgeCount === 'number' ? data.badgeCount : 1;
-    self.navigator.setAppBadge(count).catch(() => {});
-  }
-
-  event.waitUntil(self.registration.showNotification(title, options));
+  event.waitUntil(
+    (async () => {
+      if ('setAppBadge' in self.navigator && typeof data.badgeCount === 'number' && data.badgeCount > 0) {
+        self.navigator.setAppBadge(data.badgeCount).catch(() => {});
+      }
+      await self.registration.showNotification(title, options);
+      const windowClients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+      for (const client of windowClients) {
+        if (client.url.includes('/team') && 'postMessage' in client) {
+          client.postMessage({ type: 'TEAM_PUSH_RECEIVED', data: options.data });
+        }
+      }
+    })()
+  );
 });
 
-// Handle User Tap on the Mobile Notification Banner
+// Handle User Tap on Notification Banner — preserve badge until live task state recalculates it
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-
-  // Clear or decrement the App Icon Badge
-  if ('clearAppBadge' in self.navigator) {
-    self.navigator.clearAppBadge().catch(() => {});
-  }
-
   const targetUrl = event.notification.data?.url || '/team/tasks';
 
   event.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((windowClients) => {
-      // Focus existing tab if open
       for (const client of windowClients) {
         if (client.url.includes('/team') && 'focus' in client) {
+          if ('postMessage' in client) {
+            client.postMessage({
+              type: 'TEAM_NOTIFICATION_CLICKED',
+              url: targetUrl,
+              data: event.notification.data || {},
+            });
+          }
           if ('navigate' in client) {
-            client.navigate(targetUrl);
+            client.navigate(targetUrl).catch(() => {});
           }
           return client.focus();
         }
       }
-      // Otherwise open a new window
       if (self.clients.openWindow) {
         return self.clients.openWindow(targetUrl);
       }
+      return undefined;
     })
   );
 });
-

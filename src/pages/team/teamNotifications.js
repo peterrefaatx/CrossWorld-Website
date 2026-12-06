@@ -1,4 +1,4 @@
-import { getApiUrl } from "./teamStore";
+import { getApiUrl, getTeamAuthToken } from "./teamStore";
 
 /**
  * Utility to convert URL-safe base64 string to Uint8Array for VAPID key
@@ -100,10 +100,14 @@ export async function enablePushNotifications(userId) {
 
     // 3. Fetch VAPID Public Key from backend
     const apiUrl = getApiUrl();
-    const keyRes = await fetch(`${apiUrl}/v1/team/notifications/vapid-public-key`);
+    const token = getTeamAuthToken();
+    const authHeaders = token ? { Authorization: `Bearer ${token}` } : {};
+    const keyRes = await fetch(`${apiUrl}/v1/team/notifications/vapid-public-key`, {
+      headers: authHeaders,
+    });
     const keyData = await keyRes.json();
-    if (!keyData.success || !keyData.publicKey) {
-      throw new Error("Could not retrieve VAPID public key from server");
+    if (!keyRes.ok || !keyData.success || !keyData.publicKey) {
+      throw new Error(keyData?.error || "Could not retrieve VAPID public key from server");
     }
 
     // 4. Subscribe to Push Manager
@@ -120,7 +124,7 @@ export async function enablePushNotifications(userId) {
     // 5. Send subscription to MongoDB Atlas backend
     const subRes = await fetch(`${apiUrl}/v1/team/notifications/subscribe`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...authHeaders },
       body: JSON.stringify({
         subscription,
         userId: userId || "all",
@@ -153,9 +157,13 @@ export async function disablePushNotifications() {
       const subscription = await registration.pushManager.getSubscription();
       if (subscription) {
         const apiUrl = getApiUrl();
+        const token = getTeamAuthToken();
         fetch(`${apiUrl}/v1/team/notifications/unsubscribe`, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+          },
           body: JSON.stringify({ endpoint: subscription.endpoint }),
         }).catch(() => {});
 
@@ -175,9 +183,13 @@ export async function disablePushNotifications() {
 export async function sendTestNotification(userId) {
   try {
     const apiUrl = getApiUrl();
+    const token = getTeamAuthToken();
     const res = await fetch(`${apiUrl}/v1/team/notifications/test`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
       body: JSON.stringify({ userId: userId || "all" }),
     });
     return await res.json();

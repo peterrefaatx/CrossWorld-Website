@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
+import { useSearchParams } from "react-router-dom";
 import {
   Printer,
   Download,
@@ -307,10 +308,19 @@ export default function InvoiceGenerator() {
     };
   });
 
+  const [searchParams] = useSearchParams();
   const [savedInvoices, setSavedInvoices] = useState([]);
-  const [isHistoryOpen, setIsHistoryOpen] = useState(false);
+  const [isHistoryOpen, setIsHistoryOpen] = useState(() => Boolean(searchParams.get("q")));
   const [isLoadingHistory, setIsLoadingHistory] = useState(false);
-  const [historySearch, setHistorySearch] = useState("");
+  const [historySearch, setHistorySearch] = useState(() => searchParams.get("q") || "");
+
+  useEffect(() => {
+    const qParam = searchParams.get("q");
+    if (qParam) {
+      setHistorySearch(qParam);
+      setIsHistoryOpen(true);
+    }
+  }, [searchParams]);
   const [isSyncing, setIsSyncing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [isEditingSaved, setIsEditingSaved] = useState(false);

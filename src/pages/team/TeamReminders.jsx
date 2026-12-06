@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import {
   Bell,
@@ -42,10 +43,36 @@ export default function TeamReminders() {
   const { tasks, clients, teamMembers, currentUser, store } = useTeamData();
 
   // Search & Filter state
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchParams] = useSearchParams();
+  const [searchQuery, setSearchQuery] = useState(() => searchParams.get("q") || "");
+  const [highlightedTaskId, setHighlightedTaskId] = useState(() => searchParams.get("taskId") || null);
   const [filter, setFilter] = useState("all"); // 'all' | 'my' | 'team' | 'done'
   const [priorityFilter, setPriorityFilter] = useState("all"); // 'all' | 'urgent' | 'high' | 'normal'
   const [isAddOpen, setIsAddOpen] = useState(false);
+
+  useEffect(() => {
+    const qParam = searchParams.get("q");
+    const tidParam = searchParams.get("taskId");
+    if (qParam !== null) {
+      setSearchQuery(qParam);
+    }
+    if (tidParam) {
+      setHighlightedTaskId(tidParam);
+      const target = (tasks || []).find((t) => t.id === tidParam);
+      if (target) {
+        setFilter(target.status === "done" ? "done" : "all");
+        setPriorityFilter("all");
+        setSearchQuery("");
+      }
+      const timer = setTimeout(() => {
+        const el = document.querySelector(`[data-task-id="${CSS.escape(tidParam)}"]`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 120);
+      return () => clearTimeout(timer);
+    } else {
+      setHighlightedTaskId(null);
+    }
+  }, [searchParams, tasks]);
   const [modalMode, setModalMode] = useState("add"); // 'add' | 'edit'
   const [editingReminderId, setEditingReminderId] = useState(null);
 
@@ -436,8 +463,14 @@ export default function TeamReminders() {
             return (
               <AdminCard
                 key={reminder.id}
-                className={`border border-[#DADCE0]/40 dark:border-[#3C4043]/40 shadow-none rounded-xl overflow-hidden bg-white dark:bg-[#282A2C] transition-colors ${reminder.status === "done" ? "opacity-75" : ""
-                  }`}
+                data-task-id={reminder.id}
+                className={`border border-[#DADCE0]/40 dark:border-[#3C4043]/40 shadow-none rounded-xl overflow-hidden bg-white dark:bg-[#282A2C] transition-colors ${
+                  reminder.status === "done" ? "opacity-75" : ""
+                } ${
+                  highlightedTaskId === reminder.id
+                    ? "ring-2 ring-[#1A73E8] bg-[#E8F0FE]/30 dark:bg-[#004A77]/25"
+                    : ""
+                }`}
               >
                 {/* Header: Checkbox, Title, Priority, Action Menu */}
                 <AdminCardHeader
