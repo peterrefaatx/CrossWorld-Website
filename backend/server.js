@@ -34,8 +34,9 @@ const __dirname = dirname(__filename);
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Enable trust proxy for reverse proxies (Render, Cloudflare, etc.)
-app.set('trust proxy', 1);
+// Enable trust proxy for reverse proxies (Render default = 1; set TRUST_PROXY_HOPS=2 behind Cloudflare)
+const trustProxyHops = Number.parseInt(process.env.TRUST_PROXY_HOPS || '1', 10);
+app.set('trust proxy', Number.isFinite(trustProxyHops) && trustProxyHops >= 0 ? trustProxyHops : 1);
 
 // Environment validation
 const requiredEnvVars = ['JWT_SECRET'];
@@ -54,8 +55,12 @@ if (missingEnvVars.length > 0) {
   });
 }
 
-// Connect to MongoDB
+// Connect to MongoDB (fail fast in production so ephemeral Render disks never mask DB outages)
 const mongoConnected = await connectDB();
+if (process.env.NODE_ENV === 'production' && !mongoConnected) {
+  logger.error('FATAL: MongoDB connection is required in production; refusing ephemeral JSON fallback');
+  process.exit(1);
+}
 await setMongoDBStatus(mongoConnected);
 
 // Start 12-Hour Team Task Reminder background scheduler

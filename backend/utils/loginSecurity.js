@@ -86,7 +86,11 @@ export async function recordFailure(scope, ip, email, maxAttempts = MAX_PASSWORD
     } catch {}
   }
 
-  return { isLocked: Boolean(lockedUntilMs) };
+  return {
+    isLocked: Boolean(lockedUntilMs),
+    count: nextCount,
+    remaining: Math.max(0, maxAttempts - nextCount),
+  };
 }
 
 export async function clearFailures(scope, ip, email) {

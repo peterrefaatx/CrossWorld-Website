@@ -2,10 +2,12 @@ import express from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import crypto from 'crypto';
+import mongoose from 'mongoose';
 import { v4 as uuidv4 } from 'uuid';
 import { body, validationResult } from 'express-validator';
 import { database } from '../db/database.js';
 import { authenticateToken } from '../middleware/auth.js';
+import PendingTwoFactorModel from '../models/PendingTwoFactor.js';
 import { sendLoginVerificationEmail } from '../utils/emailNotifier.js';
 import {
   DUMMY_BCRYPT_HASH,
@@ -33,57 +35,75 @@ const validate = (req, res, next) => {
   next();
 };
 
-// In-memory active 2FA pending challenges
-const pending2FAChallenges = new Map();
-const codeSendCounter = new Map();
+// Persistent (MongoDB TTL) + local-dev fallback store for active 2FA challenges & resend quotas
+const memory2FAChallenges = new Map();
 const MAX_CODE_SEND_COUNT = 5;
-const CODE_LOCK_MS = 4 * 60 * 60 * 1000;
+const CODE_SEND_SCOPE = 'admin_2fa_send';
+const useMongo2FA = () => mongoose.connection?.readyState === 1;
 
-const checkCodeSendLockout = (ip, email) => {
-  const now = Date.now();
-  const key = `codesend:${ip}:${email}`;
-  const record = codeSendCounter.get(key);
-  if (record && record.lockedUntil && record.lockedUntil > now) {
-    return { isLocked: true, remainingTime: formatRemainingTime(record.lockedUntil - now) };
-  }
-  return { isLocked: false };
-};
-
-const recordCodeSent = (ip, email) => {
-  const now = Date.now();
-  const key = `codesend:${ip}:${email}`;
-  const record = codeSendCounter.get(key) || { count: 0, lockedUntil: null, updatedAt: now };
-  if (record.lockedUntil && record.lockedUntil <= now) {
-    record.count = 0;
-    record.lockedUntil = null;
-  }
-  record.count += 1;
-  record.updatedAt = now;
-  if (record.count >= MAX_CODE_SEND_COUNT) {
-    record.lockedUntil = now + CODE_LOCK_MS;
-  }
-  codeSendCounter.set(key, record);
+const normalizeChallenge = (doc) => {
+  if (!doc) return null;
   return {
-    isLocked: Boolean(record.lockedUntil),
-    codesSent: record.count,
-    codesRemaining: Math.max(0, MAX_CODE_SEND_COUNT - record.count),
+    ...doc,
+    expiresAt: new Date(doc.expiresAt).getTime(),
+    resendAvailableAt: new Date(doc.resendAvailableAt).getTime(),
   };
 };
 
-const clearCodeSendCounter = (ip, email) => {
-  codeSendCounter.delete(`codesend:${ip}:${email}`);
+const savePendingChallenge = async (tempToken, challenge) => {
+  const normalized = { ...challenge, tempToken };
+  if (useMongo2FA()) {
+    await PendingTwoFactorModel.findOneAndUpdate(
+      { tempToken },
+      {
+        $set: {
+          ...normalized,
+          expiresAt: new Date(normalized.expiresAt),
+          resendAvailableAt: new Date(normalized.resendAvailableAt),
+        },
+      },
+      { upsert: true, new: true }
+    );
+    return;
+  }
+  memory2FAChallenges.set(tempToken, normalized);
 };
+
+const getPendingChallenge = async (tempToken) => {
+  if (!tempToken) return null;
+  if (useMongo2FA()) {
+    const doc = await PendingTwoFactorModel.findOne({ tempToken }).lean();
+    return normalizeChallenge(doc);
+  }
+  return memory2FAChallenges.get(tempToken) || null;
+};
+
+const deletePendingChallenge = async (tempToken) => {
+  if (!tempToken) return;
+  memory2FAChallenges.delete(tempToken);
+  if (useMongo2FA()) {
+    await PendingTwoFactorModel.deleteOne({ tempToken }).catch(() => {});
+  }
+};
+
+const checkCodeSendLockout = (ip, email) => checkLockout(CODE_SEND_SCOPE, ip, email);
+
+const recordCodeSent = async (ip, email) => {
+  const res = await recordFailure(CODE_SEND_SCOPE, ip, email, MAX_CODE_SEND_COUNT);
+  return {
+    isLocked: res.isLocked,
+    codesSent: res.count,
+    codesRemaining: res.remaining,
+  };
+};
+
+const clearCodeSendCounter = (ip, email) => clearFailures(CODE_SEND_SCOPE, ip, email);
 
 setInterval(() => {
   const now = Date.now();
-  for (const [token, challenge] of pending2FAChallenges.entries()) {
+  for (const [token, challenge] of memory2FAChallenges.entries()) {
     if (challenge.expiresAt < now) {
-      pending2FAChallenges.delete(token);
-    }
-  }
-  for (const [key, record] of codeSendCounter.entries()) {
-    if (record.lockedUntil && record.lockedUntil <= now && now - record.updatedAt > CODE_LOCK_MS) {
-      codeSendCounter.delete(key);
+      memory2FAChallenges.delete(token);
     }
   }
 }, 5 * 60 * 1000).unref?.();
@@ -203,7 +223,7 @@ router.post('/login',
 
     // ── Device is NOT trusted: Require 2-Step Email Verification ──
     // Check 4-hour lockout for verification codes sent (max 5 codes)
-    const codeLock = checkCodeSendLockout(ip, normalizedEmail);
+    const codeLock = await checkCodeSendLockout(ip, normalizedEmail);
     if (codeLock.isLocked) {
       return res.status(429).json({
         message: `Maximum verification codes (5) reached. Code sending is locked for 4 hours. Please try again in ${codeLock.remainingTime}.`,
@@ -211,13 +231,13 @@ router.post('/login',
     }
 
     // Record code sent
-    const codeSendResult = recordCodeSent(ip, normalizedEmail);
+    const codeSendResult = await recordCodeSent(ip, normalizedEmail);
 
     const code = crypto.randomInt(100000, 1000000).toString();
     const tempToken = uuidv4();
     const now = Date.now();
 
-    pending2FAChallenges.set(tempToken, {
+    await savePendingChallenge(tempToken, {
       userId: user.id,
       userEmail: user.email,
       userRole: user.role,
@@ -266,7 +286,7 @@ router.post('/verify-2fa',
   async (req, res) => {
   try {
     const { tempToken, code, deviceId, deviceName, trustDevice = true } = req.body;
-    const challenge = pending2FAChallenges.get(tempToken);
+    const challenge = await getPendingChallenge(tempToken);
 
     if (!challenge) {
       return res.status(400).json({
@@ -285,14 +305,14 @@ router.post('/verify-2fa',
     }
 
     if (Date.now() > challenge.expiresAt) {
-      pending2FAChallenges.delete(tempToken);
+      await deletePendingChallenge(tempToken);
       return res.status(400).json({
         message: 'Verification code has expired (10 min limit). Please sign in again.',
       });
     }
 
     if (challenge.attemptsLeft <= 0) {
-      pending2FAChallenges.delete(tempToken);
+      await deletePendingChallenge(tempToken);
       await recordFailure('admin_otp', ip, normalizedEmail, 1);
       return res.status(429).json({
         message: 'Too many incorrect attempts. 2-Step Verification is locked for 4 hours.',
@@ -301,9 +321,10 @@ router.post('/verify-2fa',
 
     if (challenge.code !== code.toString().trim()) {
       challenge.attemptsLeft -= 1;
+      await savePendingChallenge(tempToken, challenge);
       await recordFailure('admin_otp', ip, normalizedEmail);
       if (challenge.attemptsLeft <= 0) {
-        pending2FAChallenges.delete(tempToken);
+        await deletePendingChallenge(tempToken);
         return res.status(429).json({
           message: 'Too many incorrect attempts. 2-Step Verification is locked for 4 hours.',
         });
@@ -313,8 +334,8 @@ router.post('/verify-2fa',
       });
     }
 
-    pending2FAChallenges.delete(tempToken);
-    clearCodeSendCounter(ip, normalizedEmail);
+    await deletePendingChallenge(tempToken);
+    await clearCodeSendCounter(ip, normalizedEmail);
     await clearFailures('admin_otp', ip, normalizedEmail);
 
     const user = await database.users.findById(challenge.userId);
@@ -377,7 +398,7 @@ router.post('/resend-2fa',
   async (req, res) => {
   try {
     const { tempToken } = req.body;
-    const challenge = pending2FAChallenges.get(tempToken);
+    const challenge = await getPendingChallenge(tempToken);
 
     if (!challenge) {
       return res.status(400).json({
@@ -389,7 +410,7 @@ router.post('/resend-2fa',
     const normalizedEmail = (challenge.userEmail || '').trim().toLowerCase();
 
     // Check 4-hour lockout for verification codes sent:
-    const codeLock = checkCodeSendLockout(ip, normalizedEmail);
+    const codeLock = await checkCodeSendLockout(ip, normalizedEmail);
     if (codeLock.isLocked) {
       return res.status(429).json({
         message: `Maximum verification codes (5) reached. Code requests are locked for 4 hours. Please try again in ${codeLock.remainingTime}.`,
@@ -405,7 +426,7 @@ router.post('/resend-2fa',
     }
 
     // Record code sent:
-    const codeSendResult = recordCodeSent(ip, normalizedEmail);
+    const codeSendResult = await recordCodeSent(ip, normalizedEmail);
     if (codeSendResult.isLocked) {
       return res.status(429).json({
         message: 'Maximum verification codes (5/5) reached. Code requests are locked for 4 hours. Please try again in 4 hours.',
@@ -419,6 +440,7 @@ router.post('/resend-2fa',
     challenge.expiresAt = now + 10 * 60 * 1000;
     challenge.resendAvailableAt = now + 60 * 1000;
     challenge.codesSent = codeSendResult.codesSent;
+    await savePendingChallenge(tempToken, challenge);
 
     await sendLoginVerificationEmail({
       code: newCode,
