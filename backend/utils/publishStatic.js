@@ -335,11 +335,34 @@ export const publishRssFeedsJson = async () => {
   // 2. Fetch & Publish Para Inmigrantes (with Arabic & English translation)
   try {
     console.log('Fetching Para Inmigrantes feed for static publishing...');
-    const feedRes = await fetch('https://www.parainmigrantes.info/feed/');
-    if (!feedRes.ok) {
-      throw new Error(`WordPress feed returned status: ${feedRes.status}`);
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+    let feedRes;
+    try {
+      feedRes = await fetch('https://www.parainmigrantes.info/feed/', {
+        signal: controller.signal,
+        headers: {
+          'User-Agent': 'CrossWorld-FeedSync/1.0 (+https://www.crossworldspain.com)',
+          'Accept': 'application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8',
+          'Accept-Language': 'es-ES,es;q=0.9,en;q=0.8',
+        },
+      });
+    } finally {
+      clearTimeout(timer);
     }
+    if (!feedRes.ok) {
+      console.warn(`⚠️ Skipped parainmigrantes.json refresh: feed returned HTTP ${feedRes.status}`);
+      return;
+    }
+    const contentType = (feedRes.headers.get('content-type') || '').toLowerCase();
     const feedXml = await feedRes.text();
+    const trimmed = feedXml.trimStart();
+    if (!trimmed.startsWith('<?xml') && !trimmed.startsWith('<rss') && !trimmed.startsWith('<feed')) {
+      console.warn(
+        `⚠️ Skipped parainmigrantes.json refresh: remote host returned non-XML (${contentType || 'unknown'}); keeping existing cache`
+      );
+      return;
+    }
     const feed = await parser.parseString(feedXml);
     
     // Load existing translations cache if it exists
@@ -505,6 +528,6 @@ export const publishRssFeedsJson = async () => {
       }
     }
   } catch (error) {
-    console.error('❌ Failed to publish parainmigrantes.json:', error);
+    console.warn('⚠️ Failed to refresh parainmigrantes.json:', error?.message || error);
   }
 };
