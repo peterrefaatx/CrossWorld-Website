@@ -16,7 +16,6 @@ import {
   Check,
 } from "lucide-react";
 import { AdminCard, AdminButton, AdminSelect } from "@/components/admin";
-import { useBodyScrollLock } from "@/lib/useBodyScrollLock";
 import {
   FP_FAMILIAS_26,
   FP_REGIONAL_CALENDARS_2026,
@@ -28,6 +27,7 @@ import {
 import { FP_CAMPUS_REGISTRY } from "@/data/datacenter/fpCampusesData";
 import { findRecordById, normalizeText } from "./searchIndex";
 import { RecordDetailPanel, VerificationBadge } from "./RecordDetailPanel";
+import { MobileFilterSheet } from "./MobileFilterSheet";
 import {
   useDataCenterStore,
   buildDirectoryGroupsMessage,
@@ -79,7 +79,6 @@ export default function FpExplorer({ sector = "all" }) {
   const [copiedKey, setCopiedKey] = useState(null);
   const copyTimerRef = useRef(null);
   const detailColRef = useRef(null);
-  useBodyScrollLock(filtersOpen, 767);
 
   useEffect(() => {
     return () => {
@@ -650,104 +649,64 @@ export default function FpExplorer({ sector = "all" }) {
       </AdminCard>
 
       {/* Mobile Filter Bottom Sheet */}
-      {filtersOpen && (
-        <div
-          className="md:hidden fixed inset-0 z-[115] bg-black/40 flex items-end overscroll-contain"
-          onClick={() => setFiltersOpen(false)}
-        >
-          <div
-            dir={isEn ? "ltr" : "rtl"}
-            className="w-full max-h-[85dvh] flex flex-col overflow-hidden rounded-t-2xl bg-white dark:bg-[#282A2C] shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="shrink-0 flex items-center justify-between px-4 pt-4 pb-3 border-b border-[#E8EAED] dark:border-[#3C4043]">
-              <span className="text-sm font-bold text-[#202124] dark:text-[#E8EAED]">
-                {isEn ? "Filter Vocational Training" : "تصفية التكوين المهني"}
-              </span>
-              <button
-                type="button"
-                onClick={() => setFiltersOpen(false)}
-                className="relative after:content-[''] after:absolute after:-inset-2 p-1.5 rounded-full text-[#5F6368] hover:bg-black/5 dark:hover:bg-white/10 touch-manipulation cursor-pointer"
-                aria-label={isEn ? "Close" : "إغلاق"}
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div
-              className="flex-1 min-h-0 overflow-y-auto overscroll-y-contain touch-pan-y p-4 space-y-3"
-              style={{ WebkitOverflowScrolling: "touch" }}
-            >
-              <AdminSelect
-                inModal
-                label={isEn ? "Professional Family" : "المجال المهني"}
-                value={familiaFilter}
-                onChange={(e) => setFamiliaFilter(e.target.value)}
-                options={[
-                  { value: "all", label: isEn ? "All Professional Families" : "كل المجالات" },
-                  ...FP_FAMILIAS_26.map((f) => ({
-                    value: f.id,
-                    label: isEn ? FP_FAMILIA_EN_MAP[f.id] || f.nameEs : f.nameAr,
-                  })),
-                ]}
-              />
-              <AdminSelect
-                inModal
-                label={isEn ? "Programme Level" : "مستوى البرنامج"}
-                value={levelFilter}
-                onChange={(e) => setLevelFilter(e.target.value)}
-                options={[
-                  { value: "all", label: isEn ? "Grado Superior (All)" : "Grado Superior (الكل)" },
-                  { value: "superior", label: isEn ? "Grado Superior (Higher)" : "Grado Superior (درجة عليا)" },
-                ]}
-              />
-              <AdminSelect
-                inModal
-                label={isEn ? "Region" : "الإقليم"}
-                value={locationFilter}
-                onChange={(e) => setLocationFilter(e.target.value)}
-                options={[
-                  { value: "all", label: isEn ? "All Regions" : "كل الأقاليم" },
-                  ...regionOptions,
-                ]}
-              />
-              {activeSector !== "public" && (
-                <AdminSelect
-                  inModal
-                  label={isEn ? "Study Modality" : "نمط الحضور"}
-                  value={modalityFilter}
-                  onChange={(e) => setModalityFilter(e.target.value)}
-                  options={[
-                    { value: "all", label: isEn ? "All Modalities" : "كل الأنماط" },
-                    { value: "presencial", label: isEn ? "On-campus (Presencial)" : "حضوري (Presencial)" },
-                    { value: "hybrid", label: isEn ? "Hybrid (Semipresencial)" : "هجين (Semipresencial)" },
-                    { value: "online", label: isEn ? "Online (Visa Ineligible)" : "أونلاين (غير مؤهل للفيزا)" },
-                  ]}
-                />
-              )}
-            </div>
-
-            <div
-              className="shrink-0 grid grid-cols-2 gap-2 px-4 pt-3 border-t border-[#E8EAED] dark:border-[#3C4043] bg-white dark:bg-[#282A2C]"
-              style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom, 0px))" }}
-            >
-              <AdminButton
-                variant="secondary"
-                size="md"
-                onClick={() => {
-                  resetAllFilters();
-                  setFiltersOpen(false);
-                }}
-              >
-                {isEn ? "Reset" : "إعادة ضبط"}
-              </AdminButton>
-              <AdminButton variant="primary" size="md" onClick={() => setFiltersOpen(false)}>
-                {isEn ? `Show (${totalMatches})` : `عرض (${totalMatches})`}
-              </AdminButton>
-            </div>
-          </div>
-        </div>
-      )}
+      <MobileFilterSheet
+        open={filtersOpen}
+        onClose={() => setFiltersOpen(false)}
+        onReset={resetAllFilters}
+        title={isEn ? "Filter Vocational Training" : "تصفية التكوين المهني"}
+        showLabel={isEn ? `Show (${totalMatches})` : `عرض (${totalMatches})`}
+        resetLabel={isEn ? "Reset" : "إعادة ضبط"}
+        closeLabel={isEn ? "Close" : "إغلاق"}
+        isEn={isEn}
+      >
+        <AdminSelect
+          inModal
+          label={isEn ? "Professional Family" : "المجال المهني"}
+          value={familiaFilter}
+          onChange={(e) => setFamiliaFilter(e.target.value)}
+          options={[
+            { value: "all", label: isEn ? "All Professional Families" : "كل المجالات" },
+            ...FP_FAMILIAS_26.map((f) => ({
+              value: f.id,
+              label: isEn ? FP_FAMILIA_EN_MAP[f.id] || f.nameEs : f.nameAr,
+            })),
+          ]}
+        />
+        <AdminSelect
+          inModal
+          label={isEn ? "Programme Level" : "مستوى البرنامج"}
+          value={levelFilter}
+          onChange={(e) => setLevelFilter(e.target.value)}
+          options={[
+            { value: "all", label: isEn ? "Grado Superior (All)" : "Grado Superior (الكل)" },
+            { value: "superior", label: isEn ? "Grado Superior (Higher)" : "Grado Superior (درجة عليا)" },
+          ]}
+        />
+        <AdminSelect
+          inModal
+          label={isEn ? "Region" : "الإقليم"}
+          value={locationFilter}
+          onChange={(e) => setLocationFilter(e.target.value)}
+          options={[
+            { value: "all", label: isEn ? "All Regions" : "كل الأقاليم" },
+            ...regionOptions,
+          ]}
+        />
+        {activeSector !== "public" && (
+          <AdminSelect
+            inModal
+            label={isEn ? "Study Modality" : "نمط الحضور"}
+            value={modalityFilter}
+            onChange={(e) => setModalityFilter(e.target.value)}
+            options={[
+              { value: "all", label: isEn ? "All Modalities" : "كل الأنماط" },
+              { value: "presencial", label: isEn ? "On-campus (Presencial)" : "حضوري (Presencial)" },
+              { value: "hybrid", label: isEn ? "Hybrid (Semipresencial)" : "هجين (Semipresencial)" },
+              { value: "online", label: isEn ? "Online (Visa Ineligible)" : "أونلاين (غير مؤهل للفيزا)" },
+            ]}
+          />
+        )}
+      </MobileFilterSheet>
 
       {/* Desktop Master-Detail Split / Mobile Full-Width List */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
@@ -1023,6 +982,7 @@ export default function FpExplorer({ sector = "all" }) {
           <RecordDetailPanel
             record={activeRecord}
             isMobileOverlay
+            historyDepth={mobileHistory.length}
             backLabel={
               mobileHistory.length > 0
                 ? isEn

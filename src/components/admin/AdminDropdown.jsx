@@ -4,6 +4,7 @@ import { ChevronDown, Check, Filter } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAdminTheme } from "@/lib/AdminThemeContext";
 import { useBodyScrollLock } from "@/lib/useBodyScrollLock";
+import { useOverlayHistory } from "@/lib/useOverlayHistory";
 import { useAdminModal } from "./AdminModalContext";
 
 /**
@@ -35,6 +36,7 @@ export function AdminDropdown({
 
   const { adminTheme, isDark } = useAdminTheme();
   useBodyScrollLock(isOpen, 767);
+  useOverlayHistory(isOpen, () => setIsOpen(false));
   const { inModal } = useAdminModal();
   const isInModal = inModalProp !== undefined ? inModalProp : inModal;
 

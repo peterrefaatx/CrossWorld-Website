@@ -16,6 +16,8 @@ import {
 import { searchAndFilterRecords, groupSearchResults } from "./searchIndex";
 import { useDataCenterStore } from "./useDataCenterStore";
 import { useBodyScrollLock } from "@/lib/useBodyScrollLock";
+import { useOverlayHistory } from "@/lib/useOverlayHistory";
+import { useSwipeDismiss } from "@/lib/useSwipeDismiss";
 import {
   CATEGORY_LABELS_EN,
   getRecordDisplayTitle,
@@ -39,8 +41,19 @@ export function DataCenterCommandModal({ open, onClose, onNavigate }) {
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef(null);
+  const modalRef = useRef(null);
+  const backdropRef = useRef(null);
   const { lang, isEn, recentRecords, trackView, trackQuery } = useDataCenterStore();
   useBodyScrollLock(open);
+  useOverlayHistory(open, onClose);
+  useSwipeDismiss({
+    enabled: open,
+    direction: "down",
+    containerRef: modalRef,
+    backdropRef,
+    onDismiss: onClose,
+    maxWidthPx: 639,
+  });
 
   useEffect(() => {
     if (open) {
@@ -96,15 +109,23 @@ export function DataCenterCommandModal({ open, onClose, onNavigate }) {
 
   return (
     <div
+      ref={backdropRef}
       dir={isEn ? "ltr" : "rtl"}
       className="fixed inset-0 z-[120] flex items-start justify-center px-3 bg-black/60 backdrop-blur-xs overscroll-contain"
       style={{ paddingTop: "max(3.5rem, calc(1rem + env(safe-area-inset-top, 0px)))" }}
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl rounded-2xl bg-white dark:bg-[#282A2C] border-0 shadow-2xl overflow-hidden"
+        ref={modalRef}
+        className="w-full max-w-2xl rounded-2xl bg-white dark:bg-[#282A2C] border-0 shadow-2xl overflow-hidden animate-mobile-sheet sm:animate-google-dialog"
         onClick={(e) => e.stopPropagation()}
       >
+        <div
+          data-swipe-handle
+          className="sm:hidden flex justify-center pt-2 pb-0.5 cursor-grab active:cursor-grabbing touch-none"
+        >
+          <span className="w-10 h-1 rounded-full bg-[#DADCE0] dark:bg-[#5F6368]" />
+        </div>
         <div className="flex items-center gap-3 px-4 py-3 border-b border-[#E8EAED] dark:border-[#3C4043] focus-within:ring-2 focus-within:ring-inset focus-within:ring-[#1A73E8]/35 dark:focus-within:ring-[#8AB4F8]/40">
           <Search className="w-4 h-4 text-[#1A73E8] dark:text-[#8AB4F8] shrink-0" />
           <input

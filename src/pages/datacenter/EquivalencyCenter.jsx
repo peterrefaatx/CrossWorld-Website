@@ -28,6 +28,8 @@ import {
 import { toast } from "sonner";
 import { AdminCard, AdminButton } from "@/components/admin";
 import { useBodyScrollLock } from "@/lib/useBodyScrollLock";
+import { useOverlayHistory } from "@/lib/useOverlayHistory";
+import { useSwipeDismiss } from "@/lib/useSwipeDismiss";
 import {
   EQUIVALENCY_COUNTRIES,
   EQUIVALENCY_METADATA,
@@ -129,7 +131,18 @@ export default function EquivalencyCenter() {
   const [equivTableOpen, setEquivTableOpen] = useState(true);
   const [mobileCountryOpen, setMobileCountryOpen] = useState(false);
   const detailColRef = useRef(null);
-  useBodyScrollLock(mobileCountryOpen && mode === "secondary", 1023);
+  const mobileCountryOverlayRef = useRef(null);
+  const mobileCountryActive = mobileCountryOpen && mode === "secondary";
+  useBodyScrollLock(mobileCountryActive, 1023);
+  useOverlayHistory(mobileCountryActive, () => setMobileCountryOpen(false));
+  useSwipeDismiss({
+    enabled: mobileCountryActive,
+    direction: "edge-back",
+    isRtl: !isEn,
+    containerRef: mobileCountryOverlayRef,
+    onDismiss: () => setMobileCountryOpen(false),
+    maxWidthPx: 1023,
+  });
 
   useEffect(() => {
     const c = searchParams.get("country");
@@ -998,22 +1011,24 @@ export default function EquivalencyCenter() {
       {/* Mobile Dedicated Full-Screen Country View (Collapsible sections + preserved search context) */}
       {mobileCountryOpen && selectedCountry && mode === "secondary" && (
         <div
+          ref={mobileCountryOverlayRef}
           dir={isEn ? "ltr" : "rtl"}
-          className="lg:hidden fixed inset-0 h-[100dvh] z-[110] bg-[#F0F4F9] dark:bg-[#202124] flex flex-col overflow-hidden overscroll-contain"
+          className="lg:hidden fixed inset-0 h-[100dvh] z-[110] bg-[#F0F4F9] dark:bg-[#202124] flex flex-col overflow-hidden overscroll-contain animate-mobile-overlay"
         >
           <div
             className="px-4 pb-3 bg-[#F8F9FA] dark:bg-[#282A2C] border-b border-[#E8EAED] dark:border-[#3C4043] shrink-0 space-y-2"
             style={{ paddingTop: "calc(0.75rem + env(safe-area-inset-top, 0px))" }}
           >
             <div className="flex items-center justify-between gap-2">
-              <button
-                type="button"
+              <AdminButton
+                variant="outline"
+                size="xs"
+                icon={isEn ? ArrowLeft : ArrowRight}
                 onClick={() => setMobileCountryOpen(false)}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1A73E8] dark:text-[#8AB4F8] cursor-pointer"
+                className="relative after:content-[''] after:absolute after:-inset-y-2 after:-inset-x-1 touch-manipulation"
               >
-                {isEn ? <ArrowLeft className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
-                <span>{isEn ? "Countries" : "الدول"}</span>
-              </button>
+                {isEn ? "Countries" : "الدول"}
+              </AdminButton>
               <VerificationBadge status={selectedCountry.verificationStatus} lang={lang} />
             </div>
 

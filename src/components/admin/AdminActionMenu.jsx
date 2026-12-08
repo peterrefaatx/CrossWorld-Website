@@ -4,6 +4,7 @@ import { MoreHorizontal } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAdminTheme } from "@/lib/AdminThemeContext";
 import { useBodyScrollLock } from "@/lib/useBodyScrollLock";
+import { useOverlayHistory } from "@/lib/useOverlayHistory";
 
 /**
  * Animated Action Dropdown Menu (e.g. Edit / Delete / Mark Complete on cards & table rows)
@@ -27,6 +28,7 @@ export function AdminActionMenu({
 
   const { adminTheme, isDark } = useAdminTheme();
   useBodyScrollLock(isOpen, 767);
+  useOverlayHistory(isOpen, () => setIsOpen(false));
 
   // Exact theme styles matching AdminDropdown (Filters select)
   const themeStyles = {

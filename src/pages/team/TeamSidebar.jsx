@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
   FolderKanban,
@@ -11,6 +11,8 @@ import {
   Users,
 } from "lucide-react";
 import { useAdminTheme } from "@/lib/AdminThemeContext";
+import { useOverlayHistory } from "@/lib/useOverlayHistory";
+import { useSwipeDismiss } from "@/lib/useSwipeDismiss";
 
 export function TeamSidebar({
   isCollapsed,
@@ -26,6 +28,18 @@ export function TeamSidebar({
 }) {
   const location = useLocation();
   const { isDark } = useAdminTheme();
+  const drawerRef = useRef(null);
+  const backdropRef = useRef(null);
+
+  useOverlayHistory(mobileOpen, onCloseMobile);
+  useSwipeDismiss({
+    enabled: mobileOpen,
+    direction: "drawer-left",
+    containerRef: drawerRef,
+    backdropRef,
+    onDismiss: onCloseMobile,
+    maxWidthPx: 1023,
+  });
 
   // Collapsible section state
   const [openSections, setOpenSections] = useState({
@@ -221,6 +235,7 @@ export function TeamSidebar({
       {/* Mobile Drawer Overlay Backdrop (< lg screens) */}
       {mobileOpen && (
         <div
+          ref={backdropRef}
           className="fixed inset-x-0 bottom-0 z-40 bg-black/40 backdrop-blur-[2px] lg:hidden animate-in fade-in duration-200"
           style={{ top: "calc(4rem + env(safe-area-inset-top, 0px))" }}
           onClick={onCloseMobile}
@@ -229,6 +244,7 @@ export function TeamSidebar({
 
       {/* Main Sidebar Shell (Fixed left, sits under fixed topbar) */}
       <aside
+        ref={drawerRef}
         className={`fixed left-0 bottom-0 z-40 bg-[#F0F4F9] dark:bg-[#202124] border-0 shadow-none transition-all duration-200 ease-out flex flex-col justify-between overflow-x-hidden ${
           mobileOpen
             ? "translate-x-0 w-64 shadow-2xl"

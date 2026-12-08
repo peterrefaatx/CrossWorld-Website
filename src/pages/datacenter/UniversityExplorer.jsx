@@ -15,7 +15,6 @@ import {
   Check,
 } from "lucide-react";
 import { AdminCard, AdminButton, AdminSelect } from "@/components/admin";
-import { useBodyScrollLock } from "@/lib/useBodyScrollLock";
 import {
   SPANISH_PUBLIC_UNIVERSITIES,
   SPANISH_PRIVATE_UNIVERSITIES,
@@ -24,6 +23,7 @@ import {
 } from "@/data/datacenter/universitiesData";
 import { findRecordById, normalizeText } from "./searchIndex";
 import { RecordDetailPanel } from "./RecordDetailPanel";
+import { MobileFilterSheet } from "./MobileFilterSheet";
 import { cleanCityLabel } from "./UniversityRegionList";
 import {
   useDataCenterStore,
@@ -55,7 +55,6 @@ export default function UniversityExplorer({ sector = "all" }) {
   const [mobileDetailOpen, setMobileDetailOpen] = useState(false);
   const [mobileHistory, setMobileHistory] = useState([]);
   const detailColRef = useRef(null);
-  useBodyScrollLock(filtersOpen, 767);
 
   useEffect(() => {
     return () => {
@@ -443,93 +442,55 @@ export default function UniversityExplorer({ sector = "all" }) {
       </AdminCard>
 
       {/* Mobile Bottom-Sheet Filters */}
-      {filtersOpen && (
-        <div
-          dir={isEn ? "ltr" : "rtl"}
-          className="md:hidden fixed inset-0 z-[115] bg-black/50 backdrop-blur-[1px] flex items-end overscroll-contain"
-          onClick={() => setFiltersOpen(false)}
-        >
-          <div
-            className="w-full max-h-[85dvh] flex flex-col overflow-hidden rounded-t-2xl bg-white dark:bg-[#282A2C] shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="shrink-0 flex items-center justify-between px-4 pt-4 pb-3 border-b border-[#E8EAED] dark:border-[#3C4043]">
-              <span className="text-sm font-bold text-[#202124] dark:text-[#E8EAED]">
-                {isEn ? "Filter Universities & Degrees" : "تصفية الجامعات والتخصصات"}
-              </span>
-              <button
-                type="button"
-                onClick={() => setFiltersOpen(false)}
-                className="relative after:content-[''] after:absolute after:-inset-2 p-1.5 rounded-full text-[#5F6368] hover:bg-black/5 dark:hover:bg-white/10 touch-manipulation cursor-pointer"
-                aria-label={isEn ? "Close" : "إغلاق"}
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div
-              className="flex-1 min-h-0 overflow-y-auto overscroll-y-contain touch-pan-y p-4 space-y-3 text-xs"
-              style={{ WebkitOverflowScrolling: "touch" }}
-            >
-              <AdminSelect
-                inModal
-                label={isEn ? "Academic Branch" : "المجال الأكاديمي"}
-                value={branchFilter}
-                onChange={(e) => setBranchFilter(e.target.value)}
-                options={[
-                  { value: "all", label: isEn ? "All Branches (5)" : "كل المجالات (5)" },
-                  ...UNIVERSITY_BRANCHES.map((b) => ({
-                    value: b.id,
-                    label: isEn ? UNIVERSITY_BRANCH_EN_MAP[b.id] || b.nameEs : b.nameAr,
-                  })),
-                ]}
-              />
-              <AdminSelect
-                inModal
-                label={isEn ? "Region" : "الإقليم"}
-                value={regionFilter}
-                onChange={(e) => setRegionFilter(e.target.value)}
-                options={[
-                  { value: "all", label: isEn ? "All Regions" : "كل الأقاليم" },
-                  ...uniqueRegions.map((reg) => ({ value: reg, label: reg })),
-                ]}
-              />
-              <AdminSelect
-                inModal
-                label={isEn ? "Degree Regulation" : "التنظيم المهني للتخصص"}
-                value={regulatedFilter}
-                onChange={(e) => setRegulatedFilter(e.target.value)}
-                options={[
-                  { value: "all", label: isEn ? "All Degrees" : "الكل" },
-                  { value: "regulated", label: isEn ? "Regulated degrees only" : "تخصصات منظمة فقط" },
-                  { value: "unregulated", label: isEn ? "Non-regulated only" : "غير منظمة فقط" },
-                ]}
-              />
-            </div>
-
-            <div
-              className="shrink-0 grid grid-cols-2 gap-2 px-4 pt-3 border-t border-[#E8EAED] dark:border-[#3C4043] bg-white dark:bg-[#282A2C]"
-              style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom, 0px))" }}
-            >
-              <AdminButton
-                variant="secondary"
-                size="md"
-                onClick={() => {
-                  resetAllFilters();
-                  setFiltersOpen(false);
-                }}
-              >
-                {isEn ? "Reset" : "إعادة ضبط"}
-              </AdminButton>
-              <AdminButton variant="primary" size="md" onClick={() => setFiltersOpen(false)}>
-                {isEn
-                  ? `Show (${filteredUniversities.length})`
-                  : `عرض (${filteredUniversities.length})`}
-              </AdminButton>
-            </div>
-          </div>
-        </div>
-      )}
+      <MobileFilterSheet
+        open={filtersOpen}
+        onClose={() => setFiltersOpen(false)}
+        onReset={resetAllFilters}
+        title={isEn ? "Filter Universities & Degrees" : "تصفية الجامعات والتخصصات"}
+        showLabel={
+          isEn
+            ? `Show (${filteredUniversities.length})`
+            : `عرض (${filteredUniversities.length})`
+        }
+        resetLabel={isEn ? "Reset" : "إعادة ضبط"}
+        closeLabel={isEn ? "Close" : "إغلاق"}
+        isEn={isEn}
+      >
+        <AdminSelect
+          inModal
+          label={isEn ? "Academic Branch" : "المجال الأكاديمي"}
+          value={branchFilter}
+          onChange={(e) => setBranchFilter(e.target.value)}
+          options={[
+            { value: "all", label: isEn ? "All Branches (5)" : "كل المجالات (5)" },
+            ...UNIVERSITY_BRANCHES.map((b) => ({
+              value: b.id,
+              label: isEn ? UNIVERSITY_BRANCH_EN_MAP[b.id] || b.nameEs : b.nameAr,
+            })),
+          ]}
+        />
+        <AdminSelect
+          inModal
+          label={isEn ? "Region" : "الإقليم"}
+          value={regionFilter}
+          onChange={(e) => setRegionFilter(e.target.value)}
+          options={[
+            { value: "all", label: isEn ? "All Regions" : "كل الأقاليم" },
+            ...uniqueRegions.map((reg) => ({ value: reg, label: reg })),
+          ]}
+        />
+        <AdminSelect
+          inModal
+          label={isEn ? "Degree Regulation" : "التنظيم المهني للتخصص"}
+          value={regulatedFilter}
+          onChange={(e) => setRegulatedFilter(e.target.value)}
+          options={[
+            { value: "all", label: isEn ? "All Degrees" : "الكل" },
+            { value: "regulated", label: isEn ? "Regulated degrees only" : "تخصصات منظمة فقط" },
+            { value: "unregulated", label: isEn ? "Non-regulated only" : "غير منظمة فقط" },
+          ]}
+        />
+      </MobileFilterSheet>
 
       {/* Desktop Master-Detail Split / Mobile Full-Width Directory */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
@@ -779,6 +740,7 @@ export default function UniversityExplorer({ sector = "all" }) {
           <RecordDetailPanel
             record={activeRecord}
             isMobileOverlay
+            historyDepth={mobileHistory.length}
             backLabel={
               mobileHistory.length > 0
                 ? isEn

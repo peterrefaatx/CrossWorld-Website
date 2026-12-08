@@ -925,6 +925,7 @@ export default function GlobalResearchWorkspace() {
           <RecordDetailPanel
             record={selectedRecord}
             isMobileOverlay
+            historyDepth={mobileHistory.length}
             backLabel={
               mobileHistory.length > 0
                 ? isEn

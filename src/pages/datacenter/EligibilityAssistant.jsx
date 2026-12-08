@@ -22,6 +22,7 @@ import { evaluateApplicantEligibility, ELIGIBILITY_OUTCOMES } from "./eligibilit
 import { exportConsultationPdf } from "./exportConsultationPdf";
 import { useDataCenterStore, formatClipboardMessage } from "./useDataCenterStore";
 import { DEGREE_EN_MAP, getCountryNameEn } from "./dcI18n";
+import { useOverlayHistory } from "@/lib/useOverlayHistory";
 
 const DRAFT_STORAGE_KEY = "crossworld_dc_eligibility_v1";
 
@@ -237,6 +238,9 @@ export default function EligibilityAssistant() {
     setStep(1);
     toast.success(isEn ? "Assessment reset to new case" : "تم بدء حالة تقييم جديدة");
   };
+
+  const stepDepth = Math.max(0, steps.findIndex((s) => s.id === step));
+  useOverlayHistory(stepDepth, handleBack);
 
   const buildSummarySections = () => {
     const labels = getLabelMap();

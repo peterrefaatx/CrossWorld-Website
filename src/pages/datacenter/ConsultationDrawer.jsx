@@ -1,7 +1,9 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { X, Copy, FileDown, Trash2, ClipboardList, ExternalLink } from "lucide-react";
 import { AdminButton, AdminSelect } from "@/components/admin";
 import { useBodyScrollLock } from "@/lib/useBodyScrollLock";
+import { useOverlayHistory } from "@/lib/useOverlayHistory";
+import { useSwipeDismiss } from "@/lib/useSwipeDismiss";
 import { useDataCenterStore } from "./useDataCenterStore";
 import { CATEGORY_LABELS_EN, getRecordDisplayTitle } from "./dcI18n";
 
@@ -20,7 +22,27 @@ export function ConsultationDrawer({ open, onClose, onInspectRecord }) {
 
   const [reportMode, setReportMode] = useState("client"); // 'client' | 'internal'
   const [reportLang, setReportLang] = useState(lang); // 'ar' | 'en' | 'es'
+  const drawerRef = useRef(null);
+  const backdropRef = useRef(null);
+
   useBodyScrollLock(open);
+  useOverlayHistory(open, onClose);
+  useSwipeDismiss({
+    enabled: open,
+    direction: isEn ? "drawer-right" : "drawer-left",
+    containerRef: drawerRef,
+    backdropRef,
+    onDismiss: onClose,
+  });
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => {
+      if (e.key === "Escape") onClose?.();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
 
   useEffect(() => {
     setReportLang(lang);
@@ -29,8 +51,14 @@ export function ConsultationDrawer({ open, onClose, onInspectRecord }) {
   if (!open) return null;
 
   return (
-    <div dir={isEn ? "ltr" : "rtl"} className="fixed inset-0 z-[120] flex justify-end bg-black/50 backdrop-blur-xs overscroll-contain" onClick={onClose}>
+    <div
+      ref={backdropRef}
+      dir={isEn ? "ltr" : "rtl"}
+      className="fixed inset-0 z-[120] flex justify-end bg-black/50 backdrop-blur-xs overscroll-contain"
+      onClick={onClose}
+    >
       <div
+        ref={drawerRef}
         className="w-full max-w-md h-[100dvh] bg-white dark:bg-[#282A2C] border-0 flex flex-col overflow-hidden shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >

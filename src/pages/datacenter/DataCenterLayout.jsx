@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import { Outlet, Link, useLocation, useNavigate } from "react-router-dom";
 import {
   Landmark,
@@ -16,6 +16,8 @@ import {
   ClipboardList,
   ChevronLeft,
   ChevronRight,
+  ArrowLeft,
+  ArrowRight,
   CheckCircle2,
   LogOut,
   AlertTriangle,
@@ -24,6 +26,8 @@ import { toast } from "sonner";
 import { AdminThemeProvider, useAdminTheme } from "@/lib/AdminThemeContext";
 import { useAuth } from "@/lib/AuthContext";
 import { useBodyScrollLock } from "@/lib/useBodyScrollLock";
+import { useOverlayHistory } from "@/lib/useOverlayHistory";
+import { useSwipeDismiss } from "@/lib/useSwipeDismiss";
 import { AdminButton } from "@/components/admin";
 import { DataCenterCommandModal } from "./DataCenterCommandModal";
 import { ConsultationDrawer } from "./ConsultationDrawer";
@@ -121,6 +125,7 @@ function DataCenterShell() {
   const location = useLocation();
   const navigate = useNavigate();
   const { consultationRecords, isEn, toggleLang, syncState } = useDataCenterStore();
+  const isRtl = !isEn;
 
   const primaryNav = useMemo(() => getPrimaryNav(isEn), [isEn]);
   const secondaryNav = useMemo(() => getSecondaryNav(isEn), [isEn]);
@@ -143,6 +148,10 @@ function DataCenterShell() {
   const [commandOpen, setCommandOpen] = useState(false);
   const [consultationOpen, setConsultationOpen] = useState(false);
   const [regulatedModalOpen, setRegulatedModalOpen] = useState(false);
+  const mobileDrawerRef = useRef(null);
+  const mobileBackdropRef = useRef(null);
+  const regulatedSheetRef = useRef(null);
+  const regulatedBackdropRef = useRef(null);
   const [isOnline, setIsOnline] = useState(
     typeof navigator !== "undefined" ? navigator.onLine : true
   );
@@ -266,6 +275,24 @@ function DataCenterShell() {
   // Lock background scroll via shared reference-counted lock (preserves user zoom accessibility)
   useBodyScrollLock(mobileOpen, 1023);
   useBodyScrollLock(regulatedModalOpen);
+  useOverlayHistory(mobileOpen, () => setMobileOpen(false));
+  useOverlayHistory(regulatedModalOpen, () => setRegulatedModalOpen(false));
+  useSwipeDismiss({
+    enabled: mobileOpen,
+    direction: isRtl ? "drawer-right" : "drawer-left",
+    containerRef: mobileDrawerRef,
+    backdropRef: mobileBackdropRef,
+    onDismiss: () => setMobileOpen(false),
+    maxWidthPx: 1023,
+  });
+  useSwipeDismiss({
+    enabled: regulatedModalOpen,
+    direction: "down",
+    containerRef: regulatedSheetRef,
+    backdropRef: regulatedBackdropRef,
+    onDismiss: () => setRegulatedModalOpen(false),
+    maxWidthPx: 639,
+  });
 
   // Global keyboard shortcuts matching /islamworld & /tasks
   useEffect(() => {
@@ -334,7 +361,6 @@ function DataCenterShell() {
     [allNav, primaryNav, location.pathname, location.search]
   );
 
-  const isRtl = !isEn;
   const isExpandedVisual = !isCollapsed || mobileOpen;
   const isCollapsedVisual = isCollapsed && !mobileOpen;
 
@@ -566,6 +592,7 @@ function DataCenterShell() {
       {/* Mobile Drawer Overlay (< lg screens, clipped under header) */}
       {mobileOpen && (
         <div
+          ref={mobileBackdropRef}
           className="fixed inset-x-0 bottom-0 z-40 bg-black/40 backdrop-blur-[2px] lg:hidden"
           style={{ top: "calc(4rem + env(safe-area-inset-top, 0px))" }}
           onClick={() => setMobileOpen(false)}
@@ -575,6 +602,7 @@ function DataCenterShell() {
 
       {/* Collapsible Sidebar (RTL right-anchored in Arabic; LTR left-anchored in English) */}
       <aside
+        ref={mobileDrawerRef}
         dir={isRtl ? "rtl" : "ltr"}
         className={`fixed bottom-0 ${isRtl ? "right-0" : "left-0"} z-40 flex flex-col bg-[#F0F4F9] dark:bg-[#202124] border-0 shadow-none transition-all duration-200 ease-out select-none overflow-x-hidden ${
           isCollapsed ? "lg:w-16" : "lg:w-64"
@@ -688,8 +716,25 @@ function DataCenterShell() {
           dir={isEn ? "ltr" : "rtl"}
           className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-5 pb-[calc(5.25rem+env(safe-area-inset-bottom,0px))] lg:pb-8"
         >
-          <div className="mb-2.5 lg:hidden">
-            <h1 className="text-xs font-semibold text-[#5F6368] dark:text-[#9AA0A6]">
+          <div className="mb-2.5 lg:hidden flex items-center gap-2">
+            {!isWorkspaceHome && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (location.key !== "default" && window.history.length > 1) {
+                    navigate(-1);
+                  } else {
+                    navigate("/datacenter");
+                  }
+                }}
+                aria-label={isEn ? "Back" : "رجوع"}
+                className="relative after:content-[''] after:absolute after:-inset-1.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white dark:bg-[#282A2C] text-[11px] font-semibold text-[#1A73E8] dark:text-[#8AB4F8] shadow-xs cursor-pointer touch-manipulation shrink-0"
+              >
+                {isEn ? <ArrowLeft className="w-3.5 h-3.5" /> : <ArrowRight className="w-3.5 h-3.5" />}
+                <span>{isEn ? "Back" : "رجوع"}</span>
+              </button>
+            )}
+            <h1 className="text-xs font-semibold text-[#5F6368] dark:text-[#9AA0A6] truncate">
               {activeNav.label}
             </h1>
           </div>
@@ -768,21 +813,29 @@ function DataCenterShell() {
 
       {regulatedModalOpen && (
         <div
+          ref={regulatedBackdropRef}
           dir={isEn ? "ltr" : "rtl"}
-          className="fixed inset-0 z-[120] flex items-center justify-center px-3 sm:p-6 bg-black/55 backdrop-blur-xs overscroll-contain"
+          className="fixed inset-0 z-[120] flex items-end sm:items-center justify-center p-0 sm:p-6 bg-black/55 backdrop-blur-xs overscroll-contain"
           style={{
             paddingTop: "max(0.75rem, env(safe-area-inset-top, 0px))",
-            paddingBottom: "max(0.75rem, env(safe-area-inset-bottom, 0px))",
           }}
           onClick={() => setRegulatedModalOpen(false)}
         >
           <div
-            className="w-full max-w-2xl max-h-[85dvh] flex flex-col overflow-hidden rounded-2xl bg-white dark:bg-[#282A2C] border-0 shadow-2xl"
+            ref={regulatedSheetRef}
+            className="w-full max-w-2xl max-h-[88dvh] sm:max-h-[85dvh] flex flex-col overflow-hidden rounded-t-2xl sm:rounded-2xl bg-white dark:bg-[#282A2C] border-0 shadow-2xl animate-mobile-sheet sm:animate-google-dialog"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="shrink-0 flex items-center justify-between gap-3 border-b border-[#E8EAED] dark:border-[#3C4043] px-5 py-4">
+            <div
+              data-swipe-handle
+              className="sm:hidden flex justify-center pt-2.5 pb-1 shrink-0 cursor-grab active:cursor-grabbing touch-none"
+            >
+              <span className="w-10 h-1 rounded-full bg-[#DADCE0] dark:bg-[#5F6368]" />
+            </div>
+
+            <div className="shrink-0 flex items-center justify-between gap-3 border-b border-[#E8EAED] dark:border-[#3C4043] px-4 sm:px-5 pt-2 pb-3 sm:py-4">
               <div>
-                <h2 className="text-base font-bold text-[#202124] dark:text-[#E8EAED]">
+                <h2 className="text-sm sm:text-base font-bold text-[#202124] dark:text-[#E8EAED]">
                   {isEn
                     ? "Regulated Professions in Spain (36 Currently + Actuario/a in 2027)"
                     : "المهن المنظمة في إسبانيا (36 حالياً + إضافة Actuario/a في 2027)"}
@@ -791,15 +844,19 @@ function DataCenterShell() {
               <button
                 type="button"
                 onClick={() => setRegulatedModalOpen(false)}
-                className="p-2 rounded-full hover:bg-[#F1F3F4] dark:hover:bg-[#303134] cursor-pointer shrink-0"
+                className="relative after:content-[''] after:absolute after:-inset-2 p-2 rounded-full hover:bg-[#F1F3F4] dark:hover:bg-[#303134] cursor-pointer shrink-0 touch-manipulation"
+                aria-label={isEn ? "Close" : "إغلاق"}
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div
-              className="flex-1 min-h-0 overflow-y-auto overscroll-y-contain touch-pan-y p-5 space-y-4"
-              style={{ WebkitOverflowScrolling: "touch" }}
+              className="flex-1 min-h-0 overflow-y-auto overscroll-y-contain touch-pan-y p-4 sm:p-5 space-y-4"
+              style={{
+                WebkitOverflowScrolling: "touch",
+                paddingBottom: "max(1.25rem, env(safe-area-inset-bottom, 0px))",
+              }}
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {REGULATED_PROFESSIONS_36.map((grp) => (

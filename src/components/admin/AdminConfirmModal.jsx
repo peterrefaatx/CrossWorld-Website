@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { AlertTriangle, Trash2, X, AlertCircle, CheckCircle2 } from "lucide-react";
 import { useAdminTheme } from "@/lib/AdminThemeContext";
 import { useBodyScrollLock } from "@/lib/useBodyScrollLock";
+import { useOverlayHistory } from "@/lib/useOverlayHistory";
 
 /**
  * AdminConfirmModal — Google Material inspired minimal and clean confirmation modal.
@@ -37,6 +38,7 @@ export function AdminConfirmModal({
   const { isDark } = useAdminTheme();
   const confirmRef = useRef(null);
   useBodyScrollLock(open);
+  useOverlayHistory(open, onClose);
 
   // ESC handler
   useEffect(() => {

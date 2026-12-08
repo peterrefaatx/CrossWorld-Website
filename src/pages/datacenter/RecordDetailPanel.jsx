@@ -34,6 +34,8 @@ import {
 import { toast } from "sonner";
 import { AdminButton } from "@/components/admin";
 import { useBodyScrollLock } from "@/lib/useBodyScrollLock";
+import { useOverlayHistory } from "@/lib/useOverlayHistory";
+import { useSwipeDismiss } from "@/lib/useSwipeDismiss";
 import {
   VERIFICATION_LABELS_AR,
   VERIFICATION_LABELS_EN,
@@ -180,6 +182,7 @@ export function RecordDetailPanel({
   backLabel,
   onSelectRecordId,
   isMobileOverlay = false,
+  historyDepth = 0,
 }) {
   const {
     lang,
@@ -197,7 +200,17 @@ export function RecordDetailPanel({
   const [menuOpen, setMenuOpen] = useState(false);
   const [noteDraft, setNoteDraft] = useState("");
   const menuRef = useRef(null);
+  const overlayRef = useRef(null);
   useBodyScrollLock(isMobileOverlay, 1023);
+  useOverlayHistory(isMobileOverlay ? 1 + Math.max(0, historyDepth) : 0, onClose);
+  useSwipeDismiss({
+    enabled: isMobileOverlay,
+    direction: "edge-back",
+    isRtl: !isEn,
+    containerRef: overlayRef,
+    onDismiss: onClose,
+    maxWidthPx: 1023,
+  });
 
   useEffect(() => {
     setMenuOpen(false);
@@ -265,11 +278,12 @@ export function RecordDetailPanel({
   };
 
   const containerClass = isMobileOverlay
-    ? "fixed inset-0 h-[100dvh] z-[110] bg-[#F0F4F9] dark:bg-[#202124] flex flex-col overflow-hidden overscroll-contain"
+    ? "fixed inset-0 h-[100dvh] z-[110] bg-[#F0F4F9] dark:bg-[#202124] flex flex-col overflow-hidden overscroll-contain animate-mobile-overlay"
     : "bg-white dark:bg-[#282A2C] rounded-2xl border-0 shadow-none flex flex-col overflow-hidden";
 
   return (
     <aside
+      ref={isMobileOverlay ? overlayRef : undefined}
       dir={isEn ? "ltr" : "rtl"}
       className={containerClass}
       aria-label={

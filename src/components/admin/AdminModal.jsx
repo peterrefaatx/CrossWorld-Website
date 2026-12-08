@@ -1,8 +1,10 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { useAdminTheme } from "@/lib/AdminThemeContext";
 import { useBodyScrollLock } from "@/lib/useBodyScrollLock";
+import { useOverlayHistory } from "@/lib/useOverlayHistory";
+import { useSwipeDismiss } from "@/lib/useSwipeDismiss";
 import { AdminModalContext } from "./AdminModalContext";
 
 export function AdminModal({
@@ -15,7 +17,18 @@ export function AdminModal({
   maxWidth = "max-w-lg",
 }) {
   const { adminTheme, isDark } = useAdminTheme();
+  const dialogRef = useRef(null);
+  const backdropRef = useRef(null);
   useBodyScrollLock(open);
+  useOverlayHistory(open, onClose);
+  useSwipeDismiss({
+    enabled: open,
+    direction: "down",
+    containerRef: dialogRef,
+    backdropRef,
+    onDismiss: onClose,
+    maxWidthPx: 639,
+  });
 
   useEffect(() => {
     if (!open) return;
@@ -56,25 +69,35 @@ export function AdminModal({
   const th = themeStyles[adminTheme] || themeStyles.zinc;
 
   return createPortal(
-    <div className={`fixed inset-0 z-[9999] flex items-center justify-center p-4 admin-scope font-roboto-admin overscroll-contain ${isDark ? "dark text-zinc-100" : "text-zinc-900"}`}>
+    <div className={`fixed inset-0 z-[9999] flex items-end sm:items-center justify-center p-0 sm:p-4 admin-scope font-roboto-admin overscroll-contain ${isDark ? "dark text-zinc-100" : "text-zinc-900"}`}>
       {/* Backdrop */}
       <div
+        ref={backdropRef}
         className="fixed inset-0 bg-black/45 backdrop-blur-[3px] animate-google-scrim"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      {/* Modal Dialog */}
+      {/* Modal Dialog (Bottom sheet on mobile < sm, centered dialog on sm+) */}
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={title ? "admin-modal-title" : undefined}
-        className={`relative z-10 w-full ${maxWidth} ${th.card} admin-modal-dialog rounded-xl overflow-hidden animate-google-dialog flex flex-col max-h-[90vh]`}
+        className={`relative z-10 w-full ${maxWidth} ${th.card} admin-modal-dialog rounded-t-2xl sm:rounded-xl overflow-hidden animate-mobile-sheet sm:animate-google-dialog flex flex-col max-h-[90dvh] sm:max-h-[90vh]`}
       >
         <AdminModalContext.Provider value={{ inModal: true }}>
+          {/* Mobile Swipe Grab Handle */}
+          <div
+            data-swipe-handle
+            className="sm:hidden flex justify-center pt-2.5 pb-1 shrink-0 cursor-grab active:cursor-grabbing touch-none"
+          >
+            <span className="w-10 h-1 rounded-full bg-[#DADCE0] dark:bg-[#5F6368]" />
+          </div>
+
           {/* Header */}
           {(title || description) && (
-            <div className={`px-6 py-4 flex items-center justify-between gap-4 ${th.headerBorder}`}>
+            <div className={`px-4 sm:px-6 pt-2 pb-3 sm:py-4 flex items-center justify-between gap-4 ${th.headerBorder}`}>
               <div className="min-w-0">
                 {title && (
                   <h3
@@ -91,8 +114,9 @@ export function AdminModal({
                 )}
               </div>
               <button
+                type="button"
                 onClick={onClose}
-                className={`p-1.5 rounded-lg transition-colors shrink-0 cursor-pointer ${th.closeBtn}`}
+                className={`relative after:content-[''] after:absolute after:-inset-2 p-1.5 rounded-lg transition-colors shrink-0 cursor-pointer touch-manipulation ${th.closeBtn}`}
                 aria-label="Close modal"
               >
                 <X className="w-4 h-4" />
@@ -102,7 +126,7 @@ export function AdminModal({
 
           {/* Body */}
           <div
-            className={`p-6 flex-1 min-h-0 overflow-y-auto overscroll-y-contain touch-pan-y space-y-4 text-xs ${th.body}`}
+            className={`p-4 sm:p-6 flex-1 min-h-0 overflow-y-auto overscroll-y-contain touch-pan-y space-y-4 text-xs ${th.body}`}
             style={{ WebkitOverflowScrolling: "touch" }}
           >
             {children}
@@ -110,7 +134,10 @@ export function AdminModal({
 
           {/* Footer */}
           {footer && (
-            <div className={`px-6 py-3.5 flex items-center justify-end gap-2.5 shrink-0 ${th.footerBg}`}>
+            <div
+              className={`px-4 sm:px-6 py-3 sm:py-3.5 flex items-center justify-end gap-2.5 shrink-0 ${th.footerBg}`}
+              style={{ paddingBottom: "max(0.85rem, env(safe-area-inset-bottom, 0px))" }}
+            >
               {footer}
             </div>
           )}
