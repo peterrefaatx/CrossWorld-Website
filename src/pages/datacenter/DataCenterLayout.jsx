@@ -13,7 +13,6 @@ import {
   X,
   WifiOff,
   Calendar,
-  ClipboardList,
   ChevronLeft,
   ChevronRight,
   ArrowLeft,
@@ -21,6 +20,8 @@ import {
   CheckCircle2,
   LogOut,
   AlertTriangle,
+  ExternalLink,
+  ShieldCheck,
 } from "lucide-react";
 import { toast } from "sonner";
 import { AdminThemeProvider, useAdminTheme } from "@/lib/AdminThemeContext";
@@ -28,9 +29,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { useBodyScrollLock } from "@/lib/useBodyScrollLock";
 import { useOverlayHistory } from "@/lib/useOverlayHistory";
 import { useSwipeDismiss } from "@/lib/useSwipeDismiss";
-import { AdminButton } from "@/components/admin";
 import { DataCenterCommandModal } from "./DataCenterCommandModal";
-import { ConsultationDrawer } from "./ConsultationDrawer";
 import { DataCenterStoreProvider, useDataCenterStore } from "./useDataCenterStore";
 import { trEn } from "./dcDataTranslations";
 import {
@@ -124,7 +123,7 @@ function DataCenterShell() {
   const { user, logout } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
-  const { consultationRecords, isEn, toggleLang, syncState } = useDataCenterStore();
+  const { isEn, toggleLang, syncState } = useDataCenterStore();
   const isRtl = !isEn;
 
   const primaryNav = useMemo(() => getPrimaryNav(isEn), [isEn]);
@@ -146,12 +145,13 @@ function DataCenterShell() {
   });
   const [mobileOpen, setMobileOpen] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
-  const [consultationOpen, setConsultationOpen] = useState(false);
   const [regulatedModalOpen, setRegulatedModalOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
   const mobileDrawerRef = useRef(null);
   const mobileBackdropRef = useRef(null);
   const regulatedSheetRef = useRef(null);
   const regulatedBackdropRef = useRef(null);
+  const profileMenuRef = useRef(null);
   const [isOnline, setIsOnline] = useState(
     typeof navigator !== "undefined" ? navigator.onLine : true
   );
@@ -290,7 +290,19 @@ function DataCenterShell() {
   // Close mobile drawer on route change
   useEffect(() => {
     setMobileOpen(false);
+    setProfileOpen(false);
   }, [location.pathname]);
+
+  useEffect(() => {
+    if (!profileOpen) return;
+    const handleOutside = (e) => {
+      if (profileMenuRef.current && !profileMenuRef.current.contains(e.target)) {
+        setProfileOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleOutside);
+    return () => document.removeEventListener("mousedown", handleOutside);
+  }, [profileOpen]);
 
   // Lock background scroll via shared reference-counted lock (preserves user zoom accessibility)
   useBodyScrollLock(mobileOpen, 1023);
@@ -318,6 +330,10 @@ function DataCenterShell() {
   useEffect(() => {
     const onKeyDown = (e) => {
       if (e.key === "Escape") {
+        if (profileOpen) {
+          setProfileOpen(false);
+          return;
+        }
         if (mobileOpen) {
           setMobileOpen(false);
           return;
@@ -372,7 +388,7 @@ function DataCenterShell() {
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [isWorkspaceHome, mobileOpen, regulatedModalOpen, isDark, setAdminTheme]);
+  }, [isWorkspaceHome, mobileOpen, regulatedModalOpen, profileOpen, isDark, setAdminTheme]);
 
   const activeNav = useMemo(
     () =>
@@ -398,8 +414,13 @@ function DataCenterShell() {
       <img
         src={isDark ? "/images/logofooterdark.svg" : "/images/logofooter.svg"}
         alt="CrossWorld"
-        className="h-5 sm:h-8 w-auto object-contain shrink-0"
+        className="h-7 sm:h-8 w-auto object-contain shrink-0"
       />
+      <div className="hidden sm:flex items-baseline">
+        <span className="font-gsc font-medium text-[17px] sm:text-[18px] tracking-[-0.02em] text-[#5F6368] dark:text-[#9AA0A6]">
+          {isEn ? "Data Center" : "مركز البيانات"}
+        </span>
+      </div>
     </Link>
   );
 
@@ -451,19 +472,19 @@ function DataCenterShell() {
         themeBgMap[adminTheme] || themeBgMap.zinc
       } ${isDark ? "dark" : ""}`}
     >
-      {/* Full-Width Stationary Topbar (RTL in Arabic with logo kept on left; LTR in English) */}
+      {/* Full-Width Stationary Topbar (Matches /islamworld AdminTopbar geometry & logo sizing) */}
       <header
         dir={isRtl ? "rtl" : "ltr"}
-        className={`fixed top-0 left-0 right-0 w-full z-50 bg-[#F0F4F9] dark:bg-[#202124] border-0 shadow-none overflow-x-hidden ${
-          isRtl ? "px-2 sm:px-3 sm:pl-6" : "px-2 sm:px-3 sm:pr-6"
-        } flex items-center justify-between gap-1.5 sm:gap-4 transition-colors duration-150 select-none`}
+        className={`fixed top-0 left-0 right-0 w-full z-50 bg-[#F0F4F9] dark:bg-[#202124] border-0 shadow-none ${
+          isRtl ? "px-3 sm:pl-6" : "px-3 sm:pr-6"
+        } flex items-center justify-between gap-2 sm:gap-4 transition-colors duration-150 select-none`}
         style={{
           paddingTop: "env(safe-area-inset-top, 0px)",
           height: "calc(4rem + env(safe-area-inset-top, 0px))",
         }}
       >
         {/* Start Side: Hamburger Toggle + Official CrossWorld Logo */}
-        <div className="flex items-center gap-1 sm:gap-3 shrink-0 min-w-0">
+        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0 min-w-0">
           <button
             type="button"
             onClick={() => {
@@ -473,7 +494,7 @@ function DataCenterShell() {
                 toggleCollapse();
               }
             }}
-            className="relative after:content-[''] after:absolute after:-inset-1 w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer active:scale-95 shrink-0 touch-manipulation"
+            className="relative after:content-[''] after:absolute after:-inset-1 w-10 h-10 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer active:scale-95 shrink-0 touch-manipulation"
             title={isEn ? "Menu" : "القائمة"}
             aria-label={isEn ? "Toggle navigation menu" : "تبديل القائمة الجانبية"}
           >
@@ -554,18 +575,6 @@ function DataCenterShell() {
             <span>{isEn ? "Regulated Professions" : "المهن المنظمة"}</span>
           </button>
 
-          <AdminButton
-            variant="primary"
-            size="sm"
-            icon={ClipboardList}
-            onClick={() => setConsultationOpen(true)}
-          >
-            <span className="hidden sm:inline">{isEn ? "Consultation" : "الاستشارة"}</span>
-            <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-white/20 tabular-nums">
-              {consultationRecords.length}
-            </span>
-          </AdminButton>
-
           <button
             type="button"
             onClick={toggleLang}
@@ -589,23 +598,102 @@ function DataCenterShell() {
                 : "التبديل للوضع الداكن (T)"
             }
             aria-label={isEn ? "Toggle theme" : "تبديل المظهر"}
-            className="relative after:content-[''] after:absolute after:-inset-y-1.5 after:-inset-x-0.5 w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer shrink-0 touch-manipulation"
+            className="relative after:content-[''] after:absolute after:-inset-y-1.5 after:-inset-x-0.5 w-9 h-9 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer shrink-0 touch-manipulation"
           >
-            {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            {isDark ? (
+              <Sun className="w-5 h-5 text-amber-400" />
+            ) : (
+              <Moon className="w-5 h-5 text-[#5F6368]" />
+            )}
           </button>
 
-          <button
-            type="button"
-            onClick={() => {
-              logout();
-              navigate("/islamworld/login?redirect=%2Fdatacenter", { replace: true });
-            }}
-            title={isEn ? `Sign out (${user?.email || ""})` : `تسجيل الخروج (${user?.email || ""})`}
-            aria-label={isEn ? "Sign out" : "تسجيل الخروج"}
-            className="hidden min-[400px]:flex relative after:content-[''] after:absolute after:-inset-y-1.5 after:-inset-x-0.5 w-8 h-8 sm:w-9 sm:h-9 rounded-full items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-[#FCE8E6] hover:text-[#C5221F] dark:hover:bg-[#3C1E1E] dark:hover:text-[#F28B82] transition-colors cursor-pointer shrink-0 touch-manipulation"
-          >
-            <LogOut className="w-4 h-4" />
-          </button>
+          {/* Google Account Profile Avatar & Dropdown (Matching /islamworld AdminTopbar) */}
+          <div className="relative" ref={profileMenuRef}>
+            <button
+              type="button"
+              onClick={() => setProfileOpen((prev) => !prev)}
+              className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#1A73E8] hover:bg-[#1557B0] text-white flex items-center justify-center font-medium text-xs sm:text-sm tracking-wider uppercase transition-transform active:scale-95 ${
+                isRtl ? "mr-0.5" : "ml-0.5"
+              } cursor-pointer ring-2 ring-white dark:ring-[#202124] touch-manipulation`}
+              title={user?.full_name || user?.email || (isEn ? "Account" : "الحساب")}
+              aria-label={isEn ? "User account menu" : "قائمة حساب المستخدم"}
+            >
+              {String(user?.full_name || user?.email || "C").slice(0, 1)}
+            </button>
+
+            {profileOpen && (
+              <div
+                className={`absolute ${
+                  isRtl ? "left-0" : "right-0"
+                } mt-2 w-72 rounded-lg bg-white dark:bg-[#303134] border-0 shadow-2xl p-3 z-50 animate-in fade-in zoom-in-95 duration-150 font-gsc`}
+              >
+                <div className="flex items-center gap-3 p-2.5 rounded-lg bg-[#F8FAFD] dark:bg-[#202124] mb-2 border-0">
+                  <div className="w-10 h-10 rounded-full bg-[#1A73E8] text-white flex items-center justify-center font-medium text-sm shrink-0 uppercase">
+                    {String(user?.full_name || user?.email || "C").slice(0, 1)}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="font-gsc font-medium text-xs text-[#202124] dark:text-[#E8EAED] truncate">
+                      {user?.full_name || (isEn ? "Consultant" : "مستشار")}
+                    </div>
+                    <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate mt-0.5">
+                      {user?.email || ""}
+                    </div>
+                    <div className="inline-block mt-1 px-1.5 py-0.2 rounded text-[10px] font-semibold bg-[#E8F0FE] dark:bg-[#004A77] text-[#1A73E8] dark:text-[#8AB4F8] uppercase tracking-wider">
+                      {user?.role === "admin"
+                        ? "Super Admin"
+                        : user?.role === "editor"
+                        ? "Editor"
+                        : "Staff"}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-0.5 text-xs">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setProfileOpen(false);
+                      setRegulatedModalOpen(true);
+                    }}
+                    className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-[#202124] dark:text-[#E8EAED] hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] transition-colors cursor-pointer ${
+                      isEn ? "text-left" : "text-right"
+                    }`}
+                  >
+                    <ShieldCheck className="w-4 h-4 text-[#1A73E8] dark:text-[#8AB4F8]" />
+                    <span>{isEn ? "Regulated Professions (36)" : "المهن المنظمة في إسبانيا (36)"}</span>
+                  </button>
+
+                  {(user?.role === "admin" || user?.role === "editor") && (
+                    <Link
+                      to="/islamworld"
+                      onClick={() => setProfileOpen(false)}
+                      className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[#202124] dark:text-[#E8EAED] hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] transition-colors"
+                    >
+                      <ExternalLink className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6]" />
+                      <span>{isEn ? "Admin Panel (/islamworld)" : "لوحة الإدارة (/islamworld)"}</span>
+                    </Link>
+                  )}
+
+                  <div className="my-1 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setProfileOpen(false);
+                        logout();
+                        navigate("/islamworld/login?redirect=%2Fdatacenter", { replace: true });
+                      }}
+                      className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-[#D93025] dark:text-[#F28B82] hover:bg-[#FCE8E6] dark:hover:bg-[#3C1E1E] transition-colors cursor-pointer ${
+                        isEn ? "text-left" : "text-right"
+                      }`}
+                    >
+                      <LogOut className="w-4 h-4 shrink-0" />
+                      <span>{isEn ? "Sign out" : "تسجيل الخروج"}</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </header>
 
@@ -820,14 +908,6 @@ function DataCenterShell() {
         onNavigate={(path) => {
           setCommandOpen(false);
           navigate(path);
-        }}
-      />
-
-      <ConsultationDrawer
-        open={consultationOpen}
-        onClose={() => setConsultationOpen(false)}
-        onInspectRecord={(recId) => {
-          navigate(`/datacenter?record=${encodeURIComponent(recId)}`);
         }}
       />
 

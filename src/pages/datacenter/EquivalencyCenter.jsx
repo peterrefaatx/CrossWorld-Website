@@ -22,7 +22,6 @@ import {
   FileDown,
   Bookmark,
   BookmarkCheck,
-  PlusCircle,
   X,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -118,8 +117,6 @@ export default function EquivalencyCenter() {
     isEn,
     isSaved,
     toggleSave,
-    addToConsultation,
-    isInConsultation,
   } = useDataCenterStore();
   const [mode, setMode] = useState("secondary");
   const [countryQuery, setCountryQuery] = useState("");
@@ -189,7 +186,6 @@ export default function EquivalencyCenter() {
   );
 
   const selectedRecordId = `country_${selectedCountry.id}`;
-  const inConsultation = isInConsultation(selectedRecordId);
   const saved = isSaved(selectedRecordId);
 
   const handleSelectCountry = (id) => {
@@ -772,20 +768,6 @@ export default function EquivalencyCenter() {
                 <AdminButton variant="primary" size="sm" icon={Copy} onClick={copyCountryChecklist}>
                   {isEn ? "Copy Checklist" : "نسخ المتطلبات"}
                 </AdminButton>
-                <AdminButton
-                  variant={inConsultation ? "secondary" : "secondary"}
-                  size="sm"
-                  icon={inConsultation ? CheckCircle2 : PlusCircle}
-                  onClick={() => addToConsultation(selectedRecordId)}
-                >
-                  {inConsultation
-                    ? isEn
-                      ? "In Consultation"
-                      : "في الاستشارة"
-                    : isEn
-                    ? "Add to Consultation"
-                    : "أضف للاستشارة"}
-                </AdminButton>
                 <AdminButton variant="ghost" size="sm" icon={FileDown} onClick={handleExportCountryPdf}>
                   PDF
                 </AdminButton>
@@ -1069,14 +1051,6 @@ export default function EquivalencyCenter() {
           >
             <AdminButton variant="primary" size="sm" icon={Copy} onClick={copyCountryChecklist}>
               {isEn ? "Copy" : "نسخ"}
-            </AdminButton>
-            <AdminButton
-              variant="secondary"
-              size="sm"
-              icon={inConsultation ? CheckCircle2 : PlusCircle}
-              onClick={() => addToConsultation(selectedRecordId)}
-            >
-              {inConsultation ? (isEn ? "Added" : "مضاف") : isEn ? "Consult" : "استشارة"}
             </AdminButton>
             <AdminButton variant="ghost" size="sm" icon={FileDown} onClick={handleExportCountryPdf}>
               PDF

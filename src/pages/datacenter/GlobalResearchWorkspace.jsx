@@ -6,8 +6,6 @@ import {
   SlidersHorizontal,
   Bookmark,
   Clock,
-  CheckCircle2,
-  PlusCircle,
   Landmark,
   Building2,
   GraduationCap,
@@ -118,8 +116,6 @@ export default function GlobalResearchWorkspace() {
     recentQueries,
     trackView,
     trackQuery,
-    addToConsultation,
-    isInConsultation,
     toggleSave,
     isSaved,
   } = useDataCenterStore();
@@ -786,23 +782,6 @@ export default function GlobalResearchWorkspace() {
                                 }`}
                               >
                                 <Bookmark className="w-3.5 h-3.5" />
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => addToConsultation(item.id)}
-                                title={isEn ? "Add to consultation" : "أضف للاستشارة"}
-                                aria-label={isEn ? "Add to consultation" : "أضف للاستشارة"}
-                                className={`relative after:content-[''] after:absolute after:-inset-y-2 after:-inset-x-1 p-1.5 rounded-full cursor-pointer touch-manipulation ${
-                                  isInConsultation(item.id)
-                                    ? "text-[#137333] dark:text-[#81C995]"
-                                    : "text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#1A73E8] hover:bg-black/5 dark:hover:bg-white/10"
-                                }`}
-                              >
-                                {isInConsultation(item.id) ? (
-                                  <CheckCircle2 className="w-3.5 h-3.5" />
-                                ) : (
-                                  <PlusCircle className="w-3.5 h-3.5" />
-                                )}
                               </button>
                             </div>
                           </div>

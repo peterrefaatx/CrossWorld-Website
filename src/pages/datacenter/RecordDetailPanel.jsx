@@ -8,7 +8,6 @@ import {
   ExternalLink,
   Bookmark,
   BookmarkCheck,
-  PlusCircle,
   CheckCircle2,
   FileDown,
   ShieldAlert,
@@ -191,8 +190,6 @@ export function RecordDetailPanel({
     isEn,
     isSaved,
     toggleSave,
-    addToConsultation,
-    isInConsultation,
     getRecordNote,
     saveRecordNote,
   } = useDataCenterStore();
@@ -248,7 +245,6 @@ export function RecordDetailPanel({
   if (!record) return null;
 
   const saved = isSaved(record.id);
-  const inConsultation = isInConsultation(record.id);
   const m = record.meta || {};
   const relatedRecords = findRelatedRecords(record);
 
@@ -377,21 +373,6 @@ export function RecordDetailPanel({
               onClick={handleCopySummary}
             >
               {isEn ? "Copy Client Summary" : "نسخ ملخص للعميل"}
-            </AdminButton>
-
-            <AdminButton
-              variant={inConsultation ? "secondary" : "outline"}
-              size="sm"
-              icon={inConsultation ? CheckCircle2 : PlusCircle}
-              onClick={() => addToConsultation(record.id)}
-            >
-              {inConsultation
-                ? isEn
-                  ? "In Consultation"
-                  : "في الاستشارة"
-                : isEn
-                ? "Add to Consultation"
-                : "أضف للاستشارة"}
             </AdminButton>
 
             <div className={`relative ${isEn ? "ml-auto" : "mr-auto"}`} ref={menuRef}>
@@ -761,15 +742,6 @@ export function RecordDetailPanel({
             className="flex-1"
           >
             {isEn ? "Copy Client Summary" : "نسخ ملخص للعميل"}
-          </AdminButton>
-
-          <AdminButton
-            variant={inConsultation ? "secondary" : "outline"}
-            size="md"
-            icon={inConsultation ? CheckCircle2 : PlusCircle}
-            onClick={() => addToConsultation(record.id)}
-          >
-            {inConsultation ? (isEn ? "Added" : "مضاف") : isEn ? "Consult" : "استشارة"}
           </AdminButton>
 
           <div className="relative" ref={menuRef}>
