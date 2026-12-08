@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useEffect, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
+import { toast } from "sonner";
 import {
   Search,
   ShieldAlert,
@@ -11,6 +12,8 @@ import {
   ChevronUp,
   GraduationCap,
   Building2,
+  Copy,
+  Check,
 } from "lucide-react";
 import { AdminCard, AdminButton, AdminSelect } from "@/components/admin";
 import { useBodyScrollLock } from "@/lib/useBodyScrollLock";
@@ -68,8 +71,47 @@ export default function FpExplorer({ sector = "all" }) {
   const [selectedRecordId, setSelectedRecordId] = useState(null);
   const [mobileDetailOpen, setMobileDetailOpen] = useState(false);
   const [mobileHistory, setMobileHistory] = useState([]);
+  const [expandedFamilies, setExpandedFamilies] = useState({});
+  const [copiedKey, setCopiedKey] = useState(null);
+  const copyTimerRef = useRef(null);
   const detailColRef = useRef(null);
   useBodyScrollLock(filtersOpen, 767);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
+
+  const copyToClipboard = async (text, key, successMessage) => {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      setCopiedKey(key);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => setCopiedKey(null), 1800);
+      toast.success(successMessage);
+    } catch {
+      toast.error(isEn ? "Failed to copy text" : "تعذر نسخ النص");
+    }
+  };
+
+  const toggleFamily = (familyId) => {
+    setExpandedFamilies((prev) => ({
+      ...prev,
+      [familyId]: !prev[familyId],
+    }));
+  };
 
   useEffect(() => {
     setActiveSector(sector);
@@ -240,10 +282,28 @@ export default function FpExplorer({ sector = "all" }) {
     return results;
   }, [query, activeSector, modalityFilter, locationFilter, isEn]);
 
+  const groupedCyclesByFamily = useMemo(() => {
+    const groups = new Map();
+    filteredCycles.forEach((c) => {
+      if (!groups.has(c.familiaId)) groups.set(c.familiaId, []);
+      groups.get(c.familiaId).push(c);
+    });
+    return FP_FAMILIAS_26.filter((f) => groups.has(f.id)).map((family) => ({
+      family,
+      cycles: groups.get(family.id),
+    }));
+  }, [filteredCycles]);
+
+  const autoExpandFamilies = Boolean(
+    query.trim() || familiaFilter !== "all" || locationFilter !== "all"
+  );
+
   const matchingFamilias = useMemo(() => {
     const q = normalizeText(query);
     if (!q && familiaFilter === "all") return [];
+    const groupedIds = new Set(groupedCyclesByFamily.map((g) => g.family.id));
     return FP_FAMILIAS_26.filter((f) => {
+      if (groupedIds.has(f.id)) return false;
       if (familiaFilter !== "all" && f.id !== familiaFilter) return false;
       if (!q) return true;
       return (
@@ -253,7 +313,7 @@ export default function FpExplorer({ sector = "all" }) {
         normalizeText(f.code).includes(q)
       );
     });
-  }, [query, familiaFilter]);
+  }, [query, familiaFilter, groupedCyclesByFamily]);
 
   const activeFilterCount =
     (familiaFilter !== "all" ? 1 : 0) +
@@ -310,11 +370,59 @@ export default function FpExplorer({ sector = "all" }) {
       { id: "ifc", type: "familia", label: isEn ? "IT & Web (IFC)" : "البرمجة والشبكات (IFC)" },
       { id: "san", type: "familia", label: isEn ? "Healthcare (SAN)" : "الصحة (SAN)" },
       { id: "adg", type: "familia", label: isEn ? "Admin & Finance" : "الإدارة والمالية" },
+      { id: "com", type: "familia", label: isEn ? "Commerce & Trade" : "التجارة واللوجستيات" },
       { id: "superior", type: "level", label: "Grado Superior" },
-      { id: "medio", type: "level", label: "Grado Medio" },
     ],
     [isEn]
   );
+
+  const handleCopyAllFamilies = () => {
+    const RLM = "\u200F";
+    const LRM = "\u200E";
+    const lines = groupedCyclesByFamily.map(({ family }, idx) => {
+      if (isEn) {
+        const enName = FP_FAMILIA_EN_MAP[family.id] || family.nameEs;
+        return `${LRM}${idx + 1}. ${enName} (${family.nameEs})`;
+      }
+      return `${RLM}${idx + 1}. ${family.nameAr} (${LRM}${family.nameEs}${RLM})${RLM}`;
+    });
+    const footer = isEn
+      ? `\n${LRM}These are the available Higher Vocational Training (Grado Superior) professional families, each offering multiple official specialties. Let us know which field interests you so we can share its detailed programmes.`
+      : `\n${RLM}هذه هي المجالات المهنية المتاحة في التكوين المهني العالي (${LRM}Grado Superior${RLM})، ويندرج تحت كل مجال عدد من التخصصات الرسمية المعتمدة. يرجى اختيار المجال المناسب لنرسل لكم قائمة التخصصات التفصيلية الخاصة به.${RLM}`;
+    copyToClipboard(
+      [...lines, footer].join("\n"),
+      "all_families",
+      isEn
+        ? `Copied ${groupedCyclesByFamily.length} FP families`
+        : `تم نسخ ${groupedCyclesByFamily.length} مجالاً مهنياً`
+    );
+  };
+
+  const handleCopyFamily = (family, cycles) => {
+    const RLM = "\u200F";
+    const LRM = "\u200E";
+    if (isEn) {
+      const enName = FP_FAMILIA_EN_MAP[family.id] || family.nameEs;
+      const lines = [
+        `${LRM}${enName} (${family.nameEs} · ${family.code})`,
+        ...cycles.map((c) => `${LRM}- ${FP_CYCLE_EN_MAP[c.id] || c.titleEs} — ${c.titleEs}`),
+      ];
+      return copyToClipboard(
+        lines.join("\n"),
+        `fam_${family.id}`,
+        `Copied ${family.nameEs} (${cycles.length})`
+      );
+    }
+    const lines = [
+      `${RLM}${family.nameAr} (${LRM}${family.nameEs}${RLM} · ${family.code})${RLM}`,
+      ...cycles.map((c) => `${RLM}- ${c.titleAr} — ${LRM}${c.titleEs}${RLM}`),
+    ];
+    copyToClipboard(
+      lines.join("\n"),
+      `fam_${family.id}`,
+      `تم نسخ ${family.nameAr} (${cycles.length} تخصص)`
+    );
+  };
 
   const totalMatches = filteredCycles.length + filteredCentres.length + matchingFamilias.length;
 
@@ -508,9 +616,8 @@ export default function FpExplorer({ sector = "all" }) {
               value={levelFilter}
               onChange={(e) => setLevelFilter(e.target.value)}
               options={[
-                { value: "all", label: isEn ? "Level: All" : "المستوى: الكل" },
-                { value: "medio", label: isEn ? "Grado Medio (Intermediate)" : "Grado Medio (متوسط)" },
-                { value: "superior", label: isEn ? "Grado Superior (Higher)" : "Grado Superior (عالي)" },
+                { value: "all", label: isEn ? "Level: Grado Superior (All)" : "المستوى: Grado Superior (الكل)" },
+                { value: "superior", label: isEn ? "Grado Superior (Higher)" : "Grado Superior (درجة عليا)" },
               ]}
             />
             <AdminSelect
@@ -595,9 +702,8 @@ export default function FpExplorer({ sector = "all" }) {
                 value={levelFilter}
                 onChange={(e) => setLevelFilter(e.target.value)}
                 options={[
-                  { value: "all", label: isEn ? "All Levels" : "كل المستويات" },
-                  { value: "medio", label: isEn ? "Grado Medio (Intermediate)" : "Grado Medio (متوسط)" },
-                  { value: "superior", label: isEn ? "Grado Superior (Higher)" : "Grado Superior (عالي)" },
+                  { value: "all", label: isEn ? "Grado Superior (All)" : "Grado Superior (الكل)" },
+                  { value: "superior", label: isEn ? "Grado Superior (Higher)" : "Grado Superior (درجة عليا)" },
                 ]}
               />
               <AdminSelect
@@ -651,50 +757,158 @@ export default function FpExplorer({ sector = "all" }) {
       {/* Desktop Master-Detail Split / Mobile Full-Width List */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         <div className="lg:col-span-5 space-y-3">
-          {/* Matched FP Programmes */}
-          {filteredCycles.length > 0 && (
+          {/* Matched FP Programmes Grouped by Professional Family (Collapsible Accordion) */}
+          {groupedCyclesByFamily.length > 0 && (
             <AdminCard className="divide-y divide-[#F1F3F4] dark:divide-[#3C4043] overflow-hidden">
-              <div className="px-4 py-2 bg-[#F8F9FA] dark:bg-[#202124] flex items-center gap-1.5 text-[11px] font-semibold text-[#5F6368] dark:text-[#9AA0A6]">
-                <GraduationCap className="w-3.5 h-3.5 text-[#1A73E8] dark:text-[#8AB4F8]" />
-                <span>{isEn ? `FP Programmes · ${filteredCycles.length}` : `التخصصات المهنية · ${filteredCycles.length}`}</span>
+              <div className="px-4 py-2 bg-[#F8F9FA] dark:bg-[#202124] flex items-center justify-between gap-2 text-[11px] font-semibold text-[#5F6368] dark:text-[#9AA0A6]">
+                <span className="flex items-center gap-1.5 min-w-0 truncate">
+                  <GraduationCap className="w-3.5 h-3.5 text-[#1A73E8] dark:text-[#8AB4F8] shrink-0" />
+                  <span className="truncate">
+                    {isEn
+                      ? `FP Families (${groupedCyclesByFamily.length}) · ${filteredCycles.length} Superior Cycles`
+                      : `المجالات المهنية (${groupedCyclesByFamily.length}) · ${filteredCycles.length} تخصص درجة عليا`}
+                  </span>
+                </span>
+                <button
+                  type="button"
+                  onClick={handleCopyAllFamilies}
+                  aria-label={isEn ? "Copy all family titles" : "نسخ عناوين كل المجالات"}
+                  className="relative after:content-[''] after:absolute after:-inset-1.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white dark:bg-[#303134] border border-[#DADCE0] dark:border-[#3C4043] text-[#1967D2] dark:text-[#8AB4F8] hover:bg-[#E8F0FE] dark:hover:bg-[#3C4043] transition-colors cursor-pointer touch-manipulation shrink-0"
+                >
+                  {copiedKey === "all_families" ? (
+                    <Check className="w-3 h-3 text-[#137333] dark:text-[#81C995]" />
+                  ) : (
+                    <Copy className="w-3 h-3" />
+                  )}
+                  <span>
+                    {copiedKey === "all_families"
+                      ? isEn
+                        ? "Copied"
+                        : "تم النسخ"
+                      : isEn
+                      ? "Copy all"
+                      : "نسخ الكل"}
+                  </span>
+                </button>
               </div>
-              {filteredCycles.map((cycle) => {
-                const recId = `fp_cyc_${cycle.id}`;
-                const isActive = activeRecord?.id === recId;
+
+              {groupedCyclesByFamily.map(({ family, cycles }) => {
+                const isExpanded =
+                  autoExpandFamilies || Boolean(expandedFamilies[family.id]);
+                const hasSelectedCycle = cycles.some(
+                  (c) => activeRecord?.id === `fp_cyc_${c.id}`
+                );
+                const isFamilyCopied = copiedKey === `fam_${family.id}`;
                 return (
-                  <button
-                    key={cycle.id}
-                    type="button"
-                    onClick={() => handleSelectRecord(recId)}
-                    className={`w-full px-4 py-3 min-h-[56px] flex items-center justify-between gap-2.5 ${
-                      isEn ? "text-left" : "text-right"
-                    } transition-colors cursor-pointer ${
-                      isActive
-                        ? "bg-[#D3E3FD]/55 dark:bg-[#004A77]/70"
-                        : "hover:bg-[#F8F9FA] dark:hover:bg-[#303134]/60"
-                    }`}
-                  >
-                    <div className="min-w-0 flex-1 space-y-0.5">
-                      <div className="text-xs font-semibold text-[#202124] dark:text-[#E8EAED] truncate">
-                        {isEn ? FP_CYCLE_EN_MAP[cycle.id] || cycle.titleEs : cycle.titleAr}
-                      </div>
-                      <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
-                        {cycle.isRegulated && (
-                          <span className="inline-flex items-center gap-1 text-[#1967D2] dark:text-[#8AB4F8] font-semibold">
-                            <ShieldAlert className="w-3 h-3" /> {isEn ? "Regulated" : "منظم"} ·
+                  <div key={family.id}>
+                    <div
+                      className={`w-full flex items-center justify-between gap-1 ${
+                        isEn ? "pr-2.5" : "pl-2.5"
+                      } transition-colors ${
+                        hasSelectedCycle && !isExpanded
+                          ? "bg-[#D3E3FD]/35 dark:bg-[#004A77]/45"
+                          : "hover:bg-[#F8F9FA] dark:hover:bg-[#303134]/60"
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        aria-expanded={isExpanded}
+                        onClick={() => toggleFamily(family.id)}
+                        className={`flex-1 min-w-0 px-4 py-3 min-h-[54px] flex items-center justify-between gap-2.5 ${
+                          isEn ? "text-left pr-2" : "text-right pl-2"
+                        } cursor-pointer`}
+                      >
+                        <div className="min-w-0 flex-1 space-y-0.5">
+                          <div className="text-xs font-bold text-[#202124] dark:text-[#E8EAED] truncate">
+                            {isEn
+                              ? FP_FAMILIA_EN_MAP[family.id] || family.nameEs
+                              : family.nameAr}
+                          </div>
+                          <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate">
+                            <bdi dir="ltr">{family.nameEs}</bdi> ·{" "}
+                            <span className="font-mono font-medium">{family.code}</span>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-2 shrink-0">
+                          <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums bg-[#E9EEF6] dark:bg-[#303134] text-[#1967D2] dark:text-[#8AB4F8]">
+                            {cycles.length}
                           </span>
+                          {isExpanded ? (
+                            <ChevronUp className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6]" />
+                          ) : (
+                            <ChevronDown className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6]" />
+                          )}
+                        </div>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => handleCopyFamily(family, cycles)}
+                        aria-label={
+                          isEn
+                            ? `Copy ${family.nameEs} programmes`
+                            : `نسخ تخصصات ${family.nameAr}`
+                        }
+                        title={
+                          isEn
+                            ? `Copy ${family.nameEs} (${cycles.length})`
+                            : `نسخ ${family.nameAr} وتخصصاتها`
+                        }
+                        className="relative after:content-[''] after:absolute after:-inset-2 p-2 rounded-full text-[#5F6368] dark:text-[#9AA0A6] hover:bg-[#E9EEF6] dark:hover:bg-[#303134] hover:text-[#1A73E8] dark:hover:text-[#8AB4F8] transition-colors cursor-pointer touch-manipulation shrink-0"
+                      >
+                        {isFamilyCopied ? (
+                          <Check className="w-3.5 h-3.5 text-[#137333] dark:text-[#81C995]" />
+                        ) : (
+                          <Copy className="w-3.5 h-3.5" />
                         )}
-                        <span dir={isEn ? "ltr" : "rtl"}>
-                          {isEn ? trEn(cycle.level, true) : renderFpCycleLevelAr(cycle.level)}
-                        </span>
-                      </div>
+                      </button>
                     </div>
-                    {isEn ? (
-                      <ChevronRight className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
-                    ) : (
-                      <ChevronLeft className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+
+                    {isExpanded && (
+                      <div className="bg-[#F8F9FA]/60 dark:bg-[#202124]/45 divide-y divide-[#F1F3F4] dark:divide-[#3C4043] border-t border-[#E8EAED] dark:border-[#3C4043]">
+                        {cycles.map((cycle) => {
+                          const recId = `fp_cyc_${cycle.id}`;
+                          const isActive = activeRecord?.id === recId;
+                          return (
+                            <button
+                              key={cycle.id}
+                              type="button"
+                              onClick={() => handleSelectRecord(recId)}
+                              className={`w-full ps-6 pe-4 py-2.5 min-h-[52px] flex items-center justify-between gap-2.5 ${
+                                isEn ? "text-left" : "text-right"
+                              } transition-colors cursor-pointer ${
+                                isActive
+                                  ? "bg-[#D3E3FD]/55 dark:bg-[#004A77]/70"
+                                  : "hover:bg-white/80 dark:hover:bg-[#303134]/60"
+                              }`}
+                            >
+                              <div className="min-w-0 flex-1 space-y-0.5">
+                                <div className="text-xs font-semibold text-[#202124] dark:text-[#E8EAED] truncate">
+                                  {isEn ? FP_CYCLE_EN_MAP[cycle.id] || cycle.titleEs : cycle.titleAr}
+                                </div>
+                                <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
+                                  {cycle.isRegulated && (
+                                    <span className="inline-flex items-center gap-1 text-[#1967D2] dark:text-[#8AB4F8] font-semibold">
+                                      <ShieldAlert className="w-3 h-3" /> {isEn ? "Regulated" : "منظم"} ·
+                                    </span>
+                                  )}
+                                  <span dir={isEn ? "ltr" : "rtl"}>
+                                    {isEn ? trEn(cycle.level, true) : renderFpCycleLevelAr(cycle.level)}
+                                  </span>
+                                </div>
+                              </div>
+                              {isEn ? (
+                                <ChevronRight className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                              ) : (
+                                <ChevronLeft className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
                     )}
-                  </button>
+                  </div>
                 );
               })}
             </AdminCard>

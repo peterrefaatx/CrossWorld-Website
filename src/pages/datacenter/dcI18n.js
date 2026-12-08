@@ -45,19 +45,120 @@ export const DEGREE_EN_MAP = {
 };
 
 export const FP_CYCLE_EN_MAP = {
+  // IFC
   daw: "Web Application Development (DAW — Higher Technician)",
   dam: "Multiplatform App Development (DAM — Higher Technician)",
   asir: "Networked Computer Systems Admin (ASIR — Higher Technician)",
-  smr: "Microcomputer Systems & Networks (SMR — Intermediate)",
-  tcae: "Auxiliary Nursing Care (TCAE — Intermediate Regulated)",
+  // SAN
   higiene_bucodental: "Oral Hygiene (Higher Technician — Regulated Healthcare)",
   imagen_diagnostico: "Diagnostic Imaging & Nuclear Medicine (Higher Technician — Regulated)",
   laboratorio_clinico: "Clinical & Biomedical Laboratory (Higher Technician — Regulated)",
+  anatomia_patologica: "Anatomical Pathology & Cytodiagnosis (Higher Technician — Regulated)",
+  dietetica: "Dietetics & Clinical Nutrition (Higher Technician — Regulated)",
+  documentacion_sanitaria: "Health Documentation & Hospital Admin (Higher Technician)",
+  radioterapia: "Radiotherapy & Dosimetry (Higher Technician — Regulated)",
+  protesis_dentales: "Dental Prosthetics (Higher Technician — Regulated)",
+  audiologia_protesica: "Prosthetic Audiology (Higher Technician — Regulated)",
+  ortoprotesis: "Orthoprosthetics & Support Products (Higher Technician — Regulated)",
+  // ADG
   administracion_finanzas: "Administration & Finance (Higher Technician)",
+  asistencia_direccion: "Executive Management Assistance (Higher Technician)",
+  // COM
   comercio_internacional: "International Trade & Logistics (Higher Technician)",
+  marketing_publicidad: "Marketing & Advertising (Higher Technician)",
+  transporte_logistica: "Transport & Logistics Management (Higher Technician)",
+  gestion_ventas: "Sales & Retail Spaces Management (Higher Technician)",
+  // SSC
   educacion_infantil_fp: "Early Childhood Education FP (Higher Technician — Regulated)",
-  instalaciones_electricas: "Electrical Installations / Industrial Mechatronics (Regulated)",
-  cocina_gastronomia: "Culinary Arts & Kitchen Management",
+  integracion_social: "Social Integration (Higher Technician)",
+  animacion_sociocultural: "Sociocultural & Tourist Animation (Higher Technician)",
+  mediacion_comunicativa: "Communicative Mediation & Sign Language (Higher Technician)",
+  igualdad_genero: "Gender Equality Promotion (Higher Technician)",
+  movilidad_segura: "Safe & Sustainable Mobility Training (Higher Technician — Regulated)",
+  // HOT
+  direccion_cocina: "Culinary Arts & Kitchen Management (Higher Technician)",
+  direccion_restauracion: "Restaurant Services Management (Higher Technician)",
+  alojamientos_turisticos: "Tourist Accommodation & Hotel Management (Higher Technician)",
+  agencias_viajes_eventos: "Travel Agencies & Event Management (Higher Technician)",
+  guia_turistico: "Tourist Guiding, Information & Assistance (Higher Technician — Regulated)",
+  // ELE
+  sistemas_electrotecnicos: "Electrotechnical & Automated Systems (Higher Technician — Regulated)",
+  automatizacion_robotica: "Automation & Industrial Robotics (Higher Technician)",
+  sistemas_telecomunicaciones: "Telecommunications & Computer Systems (Higher Technician)",
+  mantenimiento_electronico: "Electronic Maintenance (Higher Technician)",
+  electromedicina_clinica: "Clinical Electromedicine (Higher Technician)",
+  // IMA
+  mecatronica_industrial: "Industrial Mechatronics (Higher Technician — Regulated)",
+  mantenimiento_termicas: "Thermal & Fluid Installations Maintenance (Higher Technician — Regulated)",
+  proyectos_termicas: "Thermal & Fluid Installations Project Development (Higher Technician)",
+  // ENA
+  energias_renovables: "Renewable Energies (Higher Technician)",
+  eficiencia_energetica: "Energy Efficiency & Solar Thermal Energy (Higher Technician)",
+  centrales_electricas: "Power Plants Operation & Maintenance (Higher Technician)",
+  gestion_agua: "Water Management & Treatment (Higher Technician)",
+  // EOC
+  proyectos_edificacion: "Building & Architecture Projects (Higher Technician)",
+  proyectos_obra_civil: "Civil Works Engineering Projects (Higher Technician)",
+  control_obras: "Construction Works Organization & Control (Higher Technician)",
+  // FME
+  programacion_fabricacion_mecanica: "Mechanical Manufacturing Production Programming (Higher Technician)",
+  diseno_fabricacion_mecanica: "Mechanical Manufacturing Design CAD/CAM (Higher Technician)",
+  construcciones_metalicas: "Metal Constructions (Higher Technician)",
+  moldeo_metales_polimeros: "Metal & Polymer Moulding Production (Higher Technician)",
+  optica_anteojeria: "Eyewear & Optical Technology (Higher Technician)",
+  // TMV
+  automocion: "Automotive Engineering & Technology (Higher Technician)",
+  aeromecanica_aviones_turbina: "Turbine Aeroplane Aeromechanical Maintenance (Higher Technician — Regulated)",
+  aeromecanica_helicopteros: "Turbine Helicopter Aeromechanical Maintenance (Higher Technician — Regulated)",
+  avionica: "Aircraft Avionics & Electronic Systems Maintenance (Higher Technician — Regulated)",
+  // AFM
+  acondicionamiento_fisico: "Physical Conditioning & Fitness Coaching (Higher Technician — Regulated)",
+  animacion_sociodeportiva: "Sports Teaching & Sociosport Animation (Higher Technician — Regulated)",
+  // IMS
+  animaciones_3d_juegos: "3D Animation, Games & Interactive Environments (Higher Technician)",
+  produccion_audiovisuales: "Audiovisual & Live Events Production (Higher Technician)",
+  realizacion_audiovisuales: "Audiovisual & Show Directing (Higher Technician)",
+  sonido_audiovisuales: "Sound Engineering for Audiovisuals & Events (Higher Technician)",
+  iluminacion_imagen: "Lighting, Camera & Image Processing (Higher Technician)",
+  // IMP
+  estetica_integral: "Integral Aesthetics & Wellness (Higher Technician)",
+  caracterizacion_maquillaje: "Characterization & Professional Makeup (Higher Technician)",
+  estilismo_peluqueria: "Hair Styling & Salon Direction (Higher Technician)",
+  asesoria_imagen: "Personal & Corporate Image Consulting (Higher Technician)",
+  termalismo_bienestar: "Thermal Spa & Hydrotherapy Wellness (Higher Technician)",
+  // ARG
+  diseno_edicion_multimedia: "Print & Multimedia Publications Design & Editing (Higher Technician)",
+  diseno_produccion_grafica: "Graphic Production Design & Management (Higher Technician)",
+  // QUI
+  laboratorio_analisis_calidad: "Analysis & Quality Control Laboratory (Higher Technician)",
+  quimica_industrial: "Industrial Chemistry (Higher Technician)",
+  fabricacion_farmaceutica: "Pharmaceutical & Biotech Manufacturing (Higher Technician)",
+  quimica_salud_ambiental: "Chemistry & Environmental Health (Higher Technician — Regulated)",
+  // SEA
+  educacion_control_ambiental: "Environmental Education & Control (Higher Technician)",
+  coordinacion_emergencias: "Emergencies & Civil Protection Coordination (Higher Technician)",
+  // AGA
+  ganaderia_sanidad_animal: "Livestock & Animal Health Assistance (Higher Technician)",
+  gestion_forestal: "Forestry & Natural Environment Management (Higher Technician)",
+  paisajismo_medio_rural: "Landscaping & Rural Environment (Higher Technician)",
+  // INA
+  calidad_industria_alimentaria: "Food Industry Processes & Quality (Higher Technician)",
+  vitivinicultura: "Viticulture & Winemaking (Higher Technician)",
+  // TCP
+  patronaje_moda: "Fashion Design & Pattern Making (Higher Technician)",
+  diseno_tecnico_textil: "Technical Textile & Leather Design (Higher Technician)",
+  calzado_complementos: "Footwear & Accessories Design & Production (Higher Technician)",
+  vestuario_espectaculos: "Bespoke & Stage Costume Design (Higher Technician)",
+  // MAM
+  diseno_amueblamiento: "Furniture & Woodworking Design (Higher Technician)",
+  // MAP
+  transporte_maritimo: "Maritime Transport & Deep-Sea Fishing (Higher Technician — Regulated)",
+  maquinaria_buques: "Ship & Vessel Machinery Maintenance Organization (Higher Technician — Regulated)",
+  acuicultura: "Aquaculture & Marine Farming (Higher Technician)",
+  // ART
+  artista_fallero_escenografias: "Sculpture Arts & Stage Scenography Construction (Higher Technician)",
+  // VIC
+  productos_ceramicos: "Ceramic Products Development & Manufacturing (Higher Technician)",
 };
 
 export const FP_FAMILIA_EN_MAP = {

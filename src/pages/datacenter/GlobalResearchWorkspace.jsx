@@ -453,7 +453,6 @@ export default function GlobalResearchWorkspace() {
                   { value: "all", label: isEn ? "Academic Level: All" : "المستوى الدراسي: الكل" },
                   { value: "grado", label: isEn ? "Bachelor's (Grado)" : "Grado (بكالوريوس)" },
                   { value: "master", label: isEn ? "Master's (Máster)" : "Máster (ماجستير)" },
-                  { value: "medio", label: "FP Grado Medio" },
                   { value: "superior", label: "FP Grado Superior" },
                 ]}
               />

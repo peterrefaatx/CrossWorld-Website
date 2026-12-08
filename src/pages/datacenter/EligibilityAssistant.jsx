@@ -54,13 +54,6 @@ const ASSESSMENT_PATH_CARDS = [
     descAr: "القبول بالماجستير الرسمي، موافقة الوصول ومتطلبات اللغة",
   },
   {
-    id: "fp_medio",
-    titleEn: "Intermediate FP (Grado Medio)",
-    titleAr: "تكوين مهني متوسط (FP Medio)",
-    descEn: "ESO equivalency, entrance age thresholds & RCD centre visa rules",
-    descAr: "معادلة الإعدادي، شروط السن القانوني وفحص مركز RCD",
-  },
-  {
     id: "fp_superior",
     titleEn: "Higher FP (Grado Superior)",
     titleAr: "تكوين مهني عالي (FP Superior)",
@@ -82,8 +75,9 @@ function loadSavedDraft() {
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     if (parsed && parsed.form && typeof parsed.form === "object") {
+      const sanitizedTarget = parsed.form.targetPath === "fp_medio" ? "fp_superior" : parsed.form.targetPath;
       return {
-        form: { ...DEFAULT_FORM, ...parsed.form },
+        form: { ...DEFAULT_FORM, ...parsed.form, ...(sanitizedTarget ? { targetPath: sanitizedTarget } : {}) },
         step: typeof parsed.step === "number" && parsed.step >= 1 && parsed.step <= 6 ? parsed.step : 1,
         evaluatedAt: parsed.evaluatedAt || null,
       };

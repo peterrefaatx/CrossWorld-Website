@@ -1231,6 +1231,58 @@ export const AR_TO_EN = {
   "Grado Medio (CFGM · 1,400 ساعة)": "Grado Medio (CFGM · 1,400 hrs)",
   "Grado Medio أو Superior (2,000 ساعة · سنتان)": "Grado Medio or Superior (2,000 hrs · 2 years)",
   "Grado Medio أو Superior (2,000 ساعة)": "Grado Medio or Superior (2,000 hrs)",
+  "نعم (بشرط الحضور >= 50% في مركز معتمد في RCD وفق RD 1155/2024)":
+    "Yes (requires >=50% on-campus attendance at an RCD-accredited centre under RD 1155/2024)",
+  "مؤهل مهني منظم أو مرتبط بتراخيص ممارسة قطاعية؛ يُراجع اشتراط التدريب العملي وسجل المركز في RCD.":
+    "Regulated or sector-licensed vocational qualification; verify practical placement (FCT) and RCD centre code.",
+  "تخصص غير منظم مهنياً؛ يؤهل للتدريب العملي وسوق العمل الإسباني مباشرة عند استيفاء متطلبات الإقامة.":
+    "Non-regulated vocational qualification; prepares directly for placements and Spanish labour market.",
+  "B1/B2 إسباني": "B1/B2 Spanish",
+  "B2 إسباني": "B2 Spanish",
+  "B1/B2 إسباني + إنجليزي": "B1/B2 Spanish + English",
+  "B2 إسباني + لغات": "B2 Spanish + additional languages",
+  "B2 إسباني + إنجليزي/لغة أجنبية": "B2 Spanish + English/foreign language",
+  "شهادة اللغة": "Language certificate",
+  "مهنة صحية منظمة في مختبرات الأنسجة والمستشفيات (يتطلب تدريباً سريرياً FCT).":
+    "Regulated healthcare profession for pathology labs and hospitals (clinical FCT placement required).",
+  "مؤهل صحي منظم (Dietista) للعمل في العيادات والمستشفيات ومراكز التغذية؛ يتيح أيضاً الجسر نحو الجامعة.":
+    "Regulated healthcare qualification (Dietista) for clinics and hospitals; also provides a bridge into university.",
+  "تخصص إداري-صحي للعمل في إدارة المستشفيات والترميز الطبي والتأمين الصحي.":
+    "Health administration & medical coding specialization for hospitals and health insurers.",
+  "مهنة صحية منظمة في وحدات العلاج الإشعاعي والأورام (تتطلب اعتماد المشغل الإشعاعي CSN).":
+    "Regulated healthcare role in oncology radiotherapy units (CSN radiological operator license required).",
+  "مهنة صحية منظمة لتصنيع التركيبات السنية داخل مختبرات الأسنان.":
+    "Regulated dental technician qualification for dental prosthesis laboratories.",
+  "مهنة صحية منظمة لفحص السمع وضبط المعينات السمعية في مراكز السمعيات.":
+    "Regulated clinical audiology qualification for hearing assessment and hearing-aid fitting.",
+  "مهنة صحية منظمة لتصميم وتجهيز الأطراف الصناعية وأجهزة الدعم الحركي.":
+    "Regulated orthotics & prosthetics technician qualification.",
+  "تخصص غير منظم مهنياً لكنه يؤهل مبدئياً لإثبات الكفاءة المهنية لنشاط النقل (Competencia Profesional) عند التقديم.":
+    "Non-regulated trade qualification supporting transport operator competence credentials.",
+  "يؤهل كمدرب معتمد لتعليم القيادة والسلامة المرورية في مدارس القيادة الإسبانية.":
+    "Qualifies as a certified driving and road-safety instructor in Spain.",
+  "بعض الأقاليم تشترط اعتماد المرشد السياحي الإقليمي لمزاولة الإرشاد داخل المواقع الأثرية.":
+    "Some regions require official regional tourist guide licensing for historic monuments.",
+  "من المهن التقنية المطلوبة بشدة وتفتح مسار التأهيل المهني (Carnet de Instalador) وفق لوائح الجهد المنخفض.":
+    "High-demand electrical trade qualifying towards official licensed installer credentials (Carnet de Instalador).",
+  "يجمع الميكانيكا والكهرباء والتحكم؛ أعلى طلب في المصانع وقطاع السيارات واللوجستيات الآلية.":
+    "Combines mechanics, electricity & automation; high demand in manufacturing and automated logistics.",
+  "مرتبط بتأهيل فني التكييف والغازات المبردة (RITE / Gases Fluorados).":
+    "Linked to certified HVAC & fluorinated gases technician credentials (RITE).",
+  "قطاع طيران منظم (EASA Part-66 / AESA) يتطلب استكمال ساعات الاعتماد الفني للترخيص.":
+    "Regulated aviation maintenance sector (EASA Part-66 / AESA licensing track).",
+  "قطاع طيران منظم (EASA / AESA).": "Regulated aviation maintenance sector (EASA / AESA).",
+  "قطاع طيران منظم (EASA Part-66 B2).": "Regulated avionics maintenance sector (EASA Part-66 B2).",
+  "تخضع مهنة المدرب البدني للتنظيم الإقليمي في معظم الأقاليم الإسبانية (مدريد، كتالونيا، الأندلس...).":
+    "Fitness coaching is regionally regulated across most autonomous communities (Madrid, Catalonia, Andalusia, etc.).",
+  "مؤهل لتدريب الأنشطة الرياضية والترفيهية؛ يخضع للتسجيل المهني الرياضي حسب الإقليم.":
+    "Qualifies for sports instruction & animation; subject to regional sports register rules.",
+  "مؤهل لمراقبة الصحة البيئية ومكافحة الآفات وفق لوائح الصحة العامة.":
+    "Qualifies for public health environmental control and pest management roles.",
+  "يخضع لاعتماد الملاحة التجارية (DGMM / STCW) لممارسة القيادة والضباط البحريين.":
+    "Subject to merchant marine certification (DGMM / STCW) for maritime officers.",
+  "يخضع لضوابط STCW والملاحة التجارية للضباط المهندسين على السفن.":
+    "Subject to STCW maritime engineering certification rules.",
 };
 
 export function trEn(text, isEn = true) {
