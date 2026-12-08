@@ -36,8 +36,13 @@ import {
 } from "@/data/datacenter/equivalencyCountries";
 import { normalizeText, findRecordById } from "./searchIndex";
 import { exportConsultationPdf } from "./exportConsultationPdf";
-import { useDataCenterStore, formatClipboardMessage } from "./useDataCenterStore";
-import { VerificationBadge } from "./RecordDetailPanel";
+import {
+  useDataCenterStore,
+  formatClipboardMessage,
+  getCountryClientDocs,
+  buildCountryLegalizationMessage,
+} from "./useDataCenterStore";
+import { VerificationBadge, CopyDocsPill } from "./RecordDetailPanel";
 import { REGION_GROUP_EN_MAP, getCountryNameEn } from "./dcI18n";
 import { trEn } from "./dcDataTranslations";
 
@@ -70,27 +75,35 @@ function CollapsibleDetailSection({
   title,
   defaultOpen = true,
   isMobileView = false,
+  action = null,
   children,
 }) {
   const [open, setOpen] = useState(defaultOpen);
   if (!isMobileView) {
     return (
       <div className="space-y-2">
-        <div className="text-xs font-bold text-[#202124] dark:text-[#E8EAED]">{title}</div>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="text-xs font-bold text-[#202124] dark:text-[#E8EAED]">{title}</div>
+          {action}
+        </div>
         {children}
       </div>
     );
   }
   return (
     <div className="rounded-xl bg-white dark:bg-[#282A2C] overflow-hidden border border-[#E8EAED] dark:border-[#3C4043]">
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        className="w-full px-3.5 py-3 flex items-center justify-between gap-2 text-xs font-bold text-[#202124] dark:text-[#E8EAED] cursor-pointer"
-      >
-        <span>{title}</span>
-        {open ? <ChevronUp className="w-4 h-4 shrink-0" /> : <ChevronDown className="w-4 h-4 shrink-0" />}
-      </button>
+      <div className="w-full px-3.5 py-2.5 flex items-center justify-between gap-2">
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          className="flex-1 min-w-0 py-0.5 flex items-center justify-between gap-2 text-xs font-bold text-[#202124] dark:text-[#E8EAED] cursor-pointer text-start"
+        >
+          <span className="truncate">{title}</span>
+          {open ? <ChevronUp className="w-4 h-4 shrink-0" /> : <ChevronDown className="w-4 h-4 shrink-0" />}
+        </button>
+        {action}
+      </div>
       {open && <div className="px-3.5 pb-3.5 pt-0.5 space-y-2.5">{children}</div>}
     </div>
   );
@@ -289,39 +302,11 @@ export default function EquivalencyCenter() {
 
   const renderCountryDetailContent = (isMobileView = false) => {
     const rec = findRecordById(selectedRecordId);
-    const sources = Array.isArray(selectedCountry.sources) ? selectedCountry.sources : [];
     return (
       <div className="space-y-3.5 text-xs">
-        {/* 1. Recognition Overview & Legal Distinctions */}
+        {/* 1. Qualification Info & LOE Equivalents */}
         <CollapsibleDetailSection
-          title={isEn ? "1. Recognition Overview" : "١. نظرة عامة على الاعتراف والمعادلة"}
-          defaultOpen={true}
-          isMobileView={isMobileView}
-        >
-          <div className="p-3.5 rounded-xl bg-[#E8F0FE] dark:bg-[#004A77]/45 space-y-1.5">
-            <div className="font-bold text-[#1967D2] dark:text-[#C2E7FF]">
-              {isEn ? "Recognition Route Distinction" : "التمييز بين مسارات المعادلة والتصديق"}
-            </div>
-            <p className="text-[#3C4043] dark:text-[#E8EAED]">
-              {selectedCountry.inPdf
-                ? isEn
-                  ? `Listed in Spain's Official Non-University MOE Annex (Decree p. ${selectedCountry.pdfPage}). Secondary equivalency (Homologación de Bachillerato/ESO) follows fixed LOE mapping tables.`
-                  : `مدرجة في جدول المعادلات غير الجامعية الرسمي لوزارة التعليم الإسبانية (ص ${selectedCountry.pdfPage}).`
-                : isEn
-                ? "Assessed under Spain's general Ministry criteria (outside automatic bilateral LOE tables)."
-                : "تخضع للمعايير العامة لوزارة التعليم الإسبانية خارج جداول المعادلة الآلية."}
-            </p>
-            <p className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
-              {isEn
-                ? "Informational reference only — final qualification equivalence is decided solely by the Spanish Ministry of Education or host university."
-                : "مرجع استرشادي للمستشار — القرار النهائي بالمعادلة يصدر حصراً عن وزارة التعليم الإسبانية أو الجهة المختصة."}
-            </p>
-          </div>
-        </CollapsibleDetailSection>
-
-        {/* 2. Qualification Info & LOE Equivalents */}
-        <CollapsibleDetailSection
-          title={isEn ? "2. Qualification & Spanish Equivalents" : "٢. تفاصيل المؤهلات والمكافئ الإسباني"}
+          title={isEn ? "1. Qualification & Spanish Equivalents" : "١. تفاصيل المؤهلات والمكافئ الإسباني"}
           defaultOpen={true}
           isMobileView={isMobileView}
         >
@@ -379,12 +364,12 @@ export default function EquivalencyCenter() {
           )}
 
           {selectedCountry.specialNotes?.length > 0 && (
-            <div className="p-3.5 rounded-xl bg-[#FCE8E6] dark:bg-[#3C1E1E] text-[#C5221F] dark:text-[#F28B82] space-y-1.5">
+            <div className="p-3.5 rounded-xl bg-[#FEF7E0] dark:bg-[#3F2E12] text-[#B06000] dark:text-[#FDD663] space-y-1.5">
               <div className="font-bold flex items-center gap-1.5">
                 <AlertTriangle className="w-4 h-4 shrink-0" />
                 <span>{isEn ? "Known Limitations & Country Notes" : "تنبيهات وحالات خاصة بالدولة"}</span>
               </div>
-              <ul className="space-y-1">
+              <ul className="space-y-1 text-[#3C4043] dark:text-[#E8EAED]">
                 {selectedCountry.specialNotes.map((n) => (
                   <li key={n}>
                     • <bdi dir="auto">{trEn(n, isEn)}</bdi>
@@ -427,11 +412,29 @@ export default function EquivalencyCenter() {
           )}
         </CollapsibleDetailSection>
 
-        {/* 3. Procedure & Competent Authority */}
+        {/* 2. Procedure & Competent Authority */}
         <CollapsibleDetailSection
-          title={isEn ? "3. Legalization & Procedure" : "٣. مسار التصديق والجهة المختصة"}
+          title={isEn ? "2. Legalization & Procedure" : "٢. مسار التصديق والجهة المختصة"}
           defaultOpen={!isMobileView}
           isMobileView={isMobileView}
+          action={
+            <CopyDocsPill
+              label={isEn ? "Copy Procedure" : "نسخ المسار"}
+              ariaLabel={isEn ? "Copy legalization and procedure" : "نسخ مسار التصديق والجهة المختصة"}
+              toastSuccess={
+                isEn ? "Legalization & procedure copied" : "تم نسخ مسار التصديق والجهة المختصة"
+              }
+              textOverride={buildCountryLegalizationMessage({
+                subject: isEn
+                  ? `${getCountryNameEn(selectedCountry)} (${selectedCountry.nameEs})`
+                  : `${selectedCountry.nameAr} (${selectedCountry.nameEs})`,
+                legalizationLabel: trEn(selectedCountry.legalizationLabel, isEn),
+                legalizationSteps: selectedCountry.legalizationSteps.map((s) => trEn(s, isEn)),
+                lang,
+              })}
+              lang={lang}
+            />
+          }
         >
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div
@@ -467,12 +470,8 @@ export default function EquivalencyCenter() {
               <p className="text-[#5F6368] dark:text-[#9AA0A6]">
                 <bdi dir="auto">{trEn(selectedCountry.translationNote, isEn)}</bdi>
               </p>
-              <div className="pt-1 border-t border-[#E8EAED] dark:border-[#3C4043] text-[11px] text-[#5F6368] dark:text-[#9AA0A6] space-y-0.5">
-                <div>
-                  <strong>{isEn ? "Competent Authority (Non-Uni):" : "الجهة المختصة (غير جامعي):"}</strong>{" "}
-                  MEFPD (Sede Electrónica)
-                </div>
-                {rec?.officialUrl && (
+              {rec?.officialUrl && (
+                <div className="pt-1 border-t border-[#E8EAED] dark:border-[#3C4043] text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
                   <a
                     href={rec.officialUrl}
                     target="_blank"
@@ -482,117 +481,71 @@ export default function EquivalencyCenter() {
                     <ExternalLink className="w-3 h-3" />
                     <span>{isEn ? "Open Official MOE Portal" : "فتح بوابة الوزارة الرسمية"}</span>
                   </a>
-                )}
-              </div>
+                </div>
+              )}
             </div>
           </div>
         </CollapsibleDetailSection>
 
-        {/* 4. Required Documentation (Categorized cleanly) */}
-        <CollapsibleDetailSection
-          title={isEn ? "4. Documentation by Requirement Type" : "٤. تصنيف الوثائق المطلوبة"}
-          defaultOpen={!isMobileView}
-          isMobileView={isMobileView}
-        >
-          <div className="rounded-xl bg-[#F8F9FA] dark:bg-[#202124] divide-y divide-[#E8EAED] dark:divide-[#3C4043]">
-            {[
-              {
-                Icon: User,
-                badge: isEn ? "General" : "عام",
-                text: isEn
-                  ? "Valid Passport or National ID / TIE"
-                  : "جواز السفر أو بطاقة الهوية / الإقامة سارية المفعول",
-              },
-              {
-                Icon: Lock,
-                badge: isEn ? "Country-Specific" : "حسب الدولة",
-                text: isEn
-                  ? `Original diploma & academic transcripts legalized via ${
-                      selectedCountry.legalizationType === "eu_exempt"
-                        ? "EU exemption / public verification"
-                        : selectedCountry.legalizationType === "diplomatic"
-                        ? "Diplomatic Legalization Chain"
-                        : "Hague Apostille"
-                    } in country of origin`
-                  : `الشهادة الأصلية وكشوف الدرجات لآخر السنوات مصدقة (${
-                      selectedCountry.legalizationType === "eu_exempt"
-                        ? "معفاة EU"
-                        : selectedCountry.legalizationType === "diplomatic"
-                        ? "مسار دبلوماسي"
-                        : "أبوستيل لاهاي"
-                    }) في بلد الإصدار`,
-              },
-              {
-                Icon: Globe,
-                badge: isEn ? "Translation" : "ترجمة",
-                text: isEn
-                  ? selectedCountry.translationRequired
-                    ? "Sworn Translation into Spanish (MAEC Traductor Jurado) completed after legalization"
-                    : "Issued in an accepted / Spanish language — translation generally exempt"
-                  : selectedCountry.translationRequired
-                  ? `ترجمة رسمية محلفة للإسبانية (${selectedCountry.translationNote})`
-                  : "الشهادة بلغة مقبولة/إسبانية — لا تلزم ترجمة",
-              },
-              {
-                Icon: GraduationCap,
-                badge: isEn ? "Track-Specific" : "حسب المسار",
-                text: isEn
-                  ? "Additional pathway requirements vary (e.g. UNEDasiss proof for public Bachillerato university entry; syllabus/Modelo 790 for university degree Homologación — see Spanish Legislation tab)."
-                  : "تختلف المتطلبات الإضافية حسب المسار (مثل اعتماد UNEDasiss لدخول الجامعات الحكومية، أو الخطة الدراسية ونموذج 790 لمعادلة الشهادات الجامعية).",
-              },
-            ].map((row, idx) => (
-              <div key={idx} className="flex items-start gap-2.5 p-2.5">
-                <row.Icon className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#1A73E8] dark:text-[#8AB4F8]" />
-                <div className="min-w-0 flex-1 space-y-0.5">
-                  <span className="inline-block text-[10px] font-semibold text-[#1967D2] dark:text-[#8AB4F8]">
-                    {row.badge}
-                  </span>
-                  <div className="text-[#202124] dark:text-[#E8EAED]">{row.text}</div>
-                </div>
+        {/* 3. Client Required Documents Checklist */}
+        {(() => {
+          const clientDocs = getCountryClientDocs(isEn);
+          const docRows = [
+            {
+              Icon: User,
+              badge: isEn ? "Passport" : "جواز السفر",
+              text: clientDocs[0],
+            },
+            {
+              Icon: Lock,
+              badge: isEn ? "Diploma" : "الشهادة",
+              text: clientDocs[1],
+            },
+            {
+              Icon: Globe,
+              badge: isEn ? "Transcripts" : "كشوف الدرجات",
+              text: clientDocs[2],
+            },
+            {
+              Icon: GraduationCap,
+              badge: isEn ? "Fee & Filing" : "الرسوم والتفويض",
+              text: `${clientDocs[3]} · ${clientDocs[4]}`,
+            },
+          ];
+          return (
+            <CollapsibleDetailSection
+              title={isEn ? "3. Client Required Documents Checklist" : "٣. الأوراق المطلوبة من العميل (للمعادلة)"}
+              defaultOpen={!isMobileView}
+              isMobileView={isMobileView}
+              action={
+                <CopyDocsPill
+                  subject={
+                    isEn
+                      ? `${getCountryNameEn(selectedCountry)} (${selectedCountry.nameEs})`
+                      : `${selectedCountry.nameAr} (${selectedCountry.nameEs})`
+                  }
+                  docs={clientDocs}
+                  lang={lang}
+                />
+              }
+            >
+              <div className="rounded-xl bg-[#F8F9FA] dark:bg-[#202124] divide-y divide-[#E8EAED] dark:divide-[#3C4043]">
+                {docRows.map((row, idx) => (
+                  <div key={idx} className="flex items-start gap-2.5 p-2.5">
+                    <row.Icon className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#1A73E8] dark:text-[#8AB4F8]" />
+                    <div className="min-w-0 flex-1 space-y-0.5">
+                      <span className="inline-block text-[11px] font-semibold text-[#1967D2] dark:text-[#8AB4F8]">
+                        {row.badge}
+                      </span>
+                      <div className="text-[#202124] dark:text-[#E8EAED]">{row.text}</div>
+                    </div>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-        </CollapsibleDetailSection>
+            </CollapsibleDetailSection>
+          );
+        })()}
 
-        {/* 5. Official Sources & Verification Metadata */}
-        <CollapsibleDetailSection
-          title={isEn ? "5. Official Sources & Verification" : "٥. المصادر الرسمية والتحقق"}
-          defaultOpen={!isMobileView}
-          isMobileView={isMobileView}
-        >
-          <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] text-[11px] text-[#5F6368] dark:text-[#9AA0A6] space-y-2">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <span className="font-bold text-[#202124] dark:text-[#E8EAED]">
-                  {isEn ? "Official Sources" : "المصادر الرسمية"}
-                </span>
-                <VerificationBadge status={selectedCountry.verificationStatus} lang={lang} />
-              </div>
-              <span className="tabular-nums">
-                {isEn ? "Last verified:" : "آخر تحقق:"}{" "}
-                <bdi dir="ltr">{selectedCountry.lastVerifiedAt || EQUIVALENCY_METADATA.lastVerifiedAt}</bdi>
-              </span>
-            </div>
-            <div className="rounded-lg bg-white dark:bg-[#282A2C] divide-y divide-[#F1F3F4] dark:divide-[#3C4043]">
-              {sources.map((src, idx) => (
-                <div key={`${src.url}_${idx}`} className="px-3 py-2 flex flex-col gap-0.5">
-                  <span className="font-semibold text-[#202124] dark:text-[#E8EAED] truncate">
-                    {src.title || src.publisher}
-                  </span>
-                  <a
-                    href={src.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center gap-1 text-[#1A73E8] dark:text-[#8AB4F8] hover:underline break-all"
-                  >
-                    <ExternalLink className="w-3 h-3 shrink-0" />
-                    <bdi dir="ltr">{src.url}</bdi>
-                  </a>
-                </div>
-              ))}
-            </div>
-          </div>
-        </CollapsibleDetailSection>
       </div>
     );
   };
@@ -868,6 +821,58 @@ export default function EquivalencyCenter() {
                   <bdi dir="auto">{trEn(dt.rule, isEn)}</bdi>
                 </div>
               ))}
+            </div>
+          </AdminCard>
+
+          <AdminCard className="p-4 sm:p-5 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E8EAED] dark:border-[#3C4043] pb-3">
+              <div>
+                <h3 className="text-base font-bold text-[#202124] dark:text-white flex items-center gap-2">
+                  <BookOpen className="w-5 h-5 text-[#1A73E8] dark:text-[#8AB4F8]" />
+                  <span>
+                    {isEn
+                      ? "High School Equivalency (Homologación al Título de Bachiller — MEFPD)"
+                      : GENERAL_EQUIVALENCY_RULES.nonUniversityBachillerato.title}
+                  </span>
+                </h3>
+                <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-0.5">
+                  <bdi dir="auto">
+                    {trEn(GENERAL_EQUIVALENCY_RULES.nonUniversityBachillerato.privateVsPublicFpNote, isEn)}
+                  </bdi>
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <CopyDocsPill
+                  subject={isEn ? "Bachillerato Equivalency" : "معادلة الثانوية العامة"}
+                  docs={getCountryClientDocs(isEn)}
+                  lang={lang}
+                />
+                <a
+                  href={GENERAL_EQUIVALENCY_RULES.nonUniversityBachillerato.sourceUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#1A73E8] dark:text-[#8AB4F8] hover:underline"
+                >
+                  <span>{isEn ? "MEFPD Official Page" : "صفحة وزارة التعليم"}</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
+
+            <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-2 text-xs">
+              <div className="font-bold text-[#202124] dark:text-white">
+                {isEn
+                  ? "Required Documents for Bachillerato Homologación:"
+                  : "الأوراق المطلوبة لمعادلة الثانوية العامة (Bachillerato):"}
+              </div>
+              <ul className="space-y-1.5">
+                {GENERAL_EQUIVALENCY_RULES.nonUniversityBachillerato.requiredDocuments.map((doc) => (
+                  <li key={doc} className="flex items-start gap-1.5">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#137333] dark:text-[#81C995] shrink-0 mt-0.5" />
+                    <bdi dir="auto">{trEn(doc, isEn)}</bdi>
+                  </li>
+                ))}
+              </ul>
             </div>
           </AdminCard>
 

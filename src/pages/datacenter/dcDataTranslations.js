@@ -314,7 +314,7 @@ export const AR_TO_EN = {
   "تصديق عبر المسار الدبلوماسي (أفغانستان ليست في لاهاي)": "Diplomatic Legalization Chain (Afghanistan is not a Hague Apostille member)",
 
   // Country legalizationSteps (135)
-  "1. وزارة التربية والتعليم (أو التعليم العالي للشهادات الجامعية) في مصر": "1. Egyptian Ministry of Education (or Ministry of Higher Education for university degrees)",
+  "1. وزارة التربية والتعليم في مصر": "1. Egyptian Ministry of Education",
   "2. وزارة الخارجية المصرية": "2. Egyptian Ministry of Foreign Affairs",
   "3. السفارة أو القنصلية الإسبانية في مصر (على الأصل)": "3. Spanish Embassy or Consulate in Egypt (on the original)",
   "تصديق وزارة التعليم السعودية (عند اللزوم محلياً) ثم أبوستيل وزارة الخارجية السعودية على الوثيقة الأصلية.": "Saudi Ministry of Education authentication (when locally required) followed by Saudi MOFA Hague Apostille on original.",
@@ -1283,6 +1283,41 @@ export const AR_TO_EN = {
     "Subject to merchant marine certification (DGMM / STCW) for maritime officers.",
   "يخضع لضوابط STCW والملاحة التجارية للضباط المهندسين على السفن.":
     "Subject to STCW maritime engineering certification rules.",
+  "جواز السفر ساري المفعول (Scan واضح أونلاين أو صورة طبق الأصل عند التقديم الورقي)":
+    "Valid Passport (clear color scan for online filing, or certified copy / Copia compulsada for paper filing)",
+  "شهادة الثانوية العامة الأصلية + كشوف درجات آخر 3 سنوات مصدقة ومترجمة ترجمة محلفة":
+    "Original High School Diploma + last 3 years transcripts, legalized & sworn translated",
+  "قرار معادلة Bachillerato أو إيصال التقديم (Volante + سداد Tasa 079) للتسجيل المشروط بالمعاهد الخاصة":
+    "Bachillerato Homologación decision or Volante de inscripción condicional (with Tasa 079 receipt) for conditional private FP enrolment",
+  "إثبات اللغة الإسبانية المطلوبة (B1/B2)": "Spanish Language Proof (B1/B2)",
+  "جواز السفر / NIE ساري المفعول (Scan واضح أونلاين أو صورة طبق الأصل ورقياً)":
+    "Valid Passport / NIE (clear scan online or Copia compulsada on paper)",
+  "قرار معادلة Bachillerato أو إيصال التقديم (Volante + سداد Tasa 079) للتسجيل المشروط":
+    "Bachillerato Homologación decision or Volante filing receipt (with Tasa 079) for conditional enrolment",
+  "إثبات المستوى اللغوي (B1/B2 إسباني حسب متطلبات المركز أو التأشيرة)":
+    "Language Proof (B1/B2 Spanish per centre/consulate requirements)",
+  "جواز السفر ساري المفعول (Scan واضح أو صورة طبق الأصل عند التقديم الورقي)":
+    "Valid Passport (clear scan online or Copia compulsada on paper)",
+  "معادلة Bachillerato أو إيصال التقديم (Volante + Tasa 079) للتسجيل المشروط بالخاص":
+    "Bachillerato Homologación or Volante filing receipt (with Tasa 079) for private conditional enrolment",
+  "جواز السفر ساري المفعول (Scan واضح أو صورة طبق الأصل ورقياً)":
+    "Valid Passport (clear scan online or Copia compulsada on paper)",
+  "قرار معادلة Bachillerato أو إيصال التقديم (Volante + Tasa 079)":
+    "Bachillerato Homologación decision or Volante filing receipt (with Tasa 079)",
+  "شهادة الثانوية العامة + كشوف درجات آخر 3 سنوات مصدقة ومترجمة ترجمة محلفة":
+    "High School Diploma + last 3 years transcripts, legalized & sworn translated",
+  "جواز السفر أو NIE ساري المفعول (Scan ملون واضح عند التقديم الإلكتروني بشهادة رقمية؛ وصورة طبق الأصل مصدّقة Copia compulsada عند التقديم الورقي/القنصلي).":
+    "Valid Passport or NIE (color scan for online Certificado Digital submission; Copia compulsada certified copy for paper/consular filing).",
+  "شهادة الثانوية العامة الأصلية مصدّقة (أبوستيل لاهاي أو مسار دبلوماسي في بلد الإصدار) + ترجمة رسمية محلفة للإسبانية.":
+    "Original High School Diploma legalized via Hague Apostille or Diplomatic route in country of origin + Sworn Spanish Translation.",
+  "كشوف الدرجات الأصلية لآخر 3 سنوات دراسية (توضح المواد والدرجات والسنوات) مصدّقة ومترجمة ترجمة محلفة.":
+    "Original academic transcripts for the last 3 school years (showing subjects, grades & years), legalized & sworn translated.",
+  "إيصال سداد الرسم الحكومي Modelo 790 - Código 079 (إلزامي لـ Bachillerato؛ الإعفاء يقتصر على 4º ESO فقط).":
+    "Official fee receipt Modelo 790 - Código 079 (mandatory for Bachillerato; fee exemption applies only to 4º ESO).",
+  "استمارة الطلب الموقعة + توكيل رسمي (Autorización / Poder) عند التقديم عبر وكيل أو مكتب.":
+    "Signed application form + Power of Attorney (Autorización / Poder) if filed through a representative/agency.",
+  "المعادلة الرسمية واحدة (Título de Bachiller) سواء للتكوين المهني الخاص أو الحكومي. الفرق العملي: المعاهد الخاصة غالباً تقبل التسجيل المشروط (Matrícula condicional) بموجب إيصال التقديم Volante de inscripción condicional، بينما المفاضلة الحكومية تتطلب في معظم الأقاليم القرار النهائي أو تمنح أولوية/درجة دنيا مؤقتة.":
+    "The official equivalency is identical (Título de Bachiller) for both private and public FP. Practical difference: private FP centres generally accept conditional enrolment (Matrícula condicional) using the Volante de inscripción condicional receipt, whereas public regional admissions usually require the final decision or assign provisional minimum priority.",
 };
 
 export function trEn(text, isEn = true) {

@@ -382,9 +382,9 @@ export default function FpExplorer({ sector = "all" }) {
     const lines = groupedCyclesByFamily.map(({ family }, idx) => {
       if (isEn) {
         const enName = FP_FAMILIA_EN_MAP[family.id] || family.nameEs;
-        return `${LRM}${idx + 1}. ${enName} (${family.nameEs})`;
+        return `${LRM}${idx + 1}. *${enName}* (${family.nameEs})`;
       }
-      return `${RLM}${idx + 1}. ${family.nameAr} (${LRM}${family.nameEs}${RLM})${RLM}`;
+      return `${RLM}${idx + 1}. *${family.nameAr}* (${LRM}${family.nameEs}${RLM})${RLM}`;
     });
     const footer = isEn
       ? `\n${LRM}These are the available Higher Vocational Training (Grado Superior) professional families, each offering multiple official specialties. Let us know which field interests you so we can share its detailed programmes.`
@@ -404,8 +404,11 @@ export default function FpExplorer({ sector = "all" }) {
     if (isEn) {
       const enName = FP_FAMILIA_EN_MAP[family.id] || family.nameEs;
       const lines = [
-        `${LRM}${enName} (${family.nameEs} · ${family.code})`,
-        ...cycles.map((c) => `${LRM}- ${FP_CYCLE_EN_MAP[c.id] || c.titleEs} — ${c.titleEs}`),
+        `${LRM}*${enName}* (${family.nameEs})`,
+        "",
+        ...cycles.map(
+          (c, idx) => `${LRM}${idx + 1}. *${(FP_CYCLE_EN_MAP[c.id] || c.titleEs).trim()}* (${c.titleEs.trim()})`
+        ),
       ];
       return copyToClipboard(
         lines.join("\n"),
@@ -414,8 +417,11 @@ export default function FpExplorer({ sector = "all" }) {
       );
     }
     const lines = [
-      `${RLM}${family.nameAr} (${LRM}${family.nameEs}${RLM} · ${family.code})${RLM}`,
-      ...cycles.map((c) => `${RLM}- ${c.titleAr} — ${LRM}${c.titleEs}${RLM}`),
+      `${RLM}*${family.nameAr.trim()}* (${LRM}${family.nameEs.trim()}${RLM})${RLM}`,
+      "",
+      ...cycles.map(
+        (c, idx) => `${RLM}${idx + 1}. *${c.titleAr.trim()}* (${LRM}${c.titleEs.trim()}${RLM})${RLM}`
+      ),
     ];
     copyToClipboard(
       lines.join("\n"),

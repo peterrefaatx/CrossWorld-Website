@@ -169,6 +169,125 @@ function computeWorkspaceDigest({ savedIds, collections, recordNotes }) {
 }
 
 const RLM = "\u200F";
+const LRM = "\u200E";
+
+const stripEmojis = (val) =>
+  String(val ?? "")
+    .replace(/[\p{Extended_Pictographic}]/gu, "")
+    .trim();
+
+function frameBidiLine(line, isEn = false) {
+  const clean = stripEmojis(line);
+  if (!clean) return "";
+  if (isEn) return `${LRM}${clean}`;
+  // Protect embedded Latin/numbers segments (including Spanish accents and internal parenthetical terms) so punctuation does not flip
+  const protectedText = clean.replace(
+    /([A-Za-z\u00C0-\u024F0-9]+(?:[A-Za-z\u00C0-\u024F0-9\s/.:+_-]*[A-Za-z\u00C0-\u024F0-9]|\s*\([A-Za-z\u00C0-\u024F0-9\s/.:+_-]+\))*)/g,
+    (m) => `${LRM}${m}${RLM}`
+  );
+  return `${RLM}${protectedText}${RLM}`;
+}
+
+/**
+ * Formats client-facing checklist lines with strict RTL (\u200F) framing in Arabic
+ * (protecting embedded Latin segments with \u200E...\u200F) and pure LTR (\u200E) in English.
+ */
+export function buildClientDocsMessage({ subject = "", docs = [], note = "", lang = "ar" }) {
+  const isEn = lang === "en";
+  const lines = [];
+  if (subject) {
+    lines.push(
+      frameBidiLine(
+        isEn ? `Required Documents — ${stripEmojis(subject)}` : `الأوراق المطلوبة — ${stripEmojis(subject)}`,
+        isEn
+      )
+    );
+  }
+
+  docs
+    .map(stripEmojis)
+    .filter(Boolean)
+    .forEach((doc, idx) => {
+      lines.push(frameBidiLine(`${idx + 1}. ${doc}`, isEn));
+    });
+
+  if (note) {
+    lines.push("");
+    lines.push(frameBidiLine(note, isEn));
+  }
+
+  return lines.join("\n");
+}
+
+/**
+ * Formats legalization track and numbered steps
+ * with strict RTL (\u200F) framing in Arabic and pure LTR (\u200E) in English.
+ */
+export function buildCountryLegalizationMessage({
+  subject = "",
+  legalizationLabel = "",
+  legalizationSteps = [],
+  lang = "ar",
+}) {
+  const isEn = lang === "en";
+  const lines = [];
+  if (subject) {
+    lines.push(
+      frameBidiLine(
+        isEn
+          ? `Required Legalization Track — ${stripEmojis(subject)}`
+          : `مسار التصديق المطلوب — ${stripEmojis(subject)}`,
+        isEn
+      )
+    );
+  }
+  const cleanLabel = stripEmojis(legalizationLabel);
+  if (cleanLabel) {
+    lines.push(frameBidiLine(isEn ? `Track: ${cleanLabel}` : `المسار: ${cleanLabel}`, isEn));
+  }
+  legalizationSteps
+    .map((s) => stripEmojis(s).replace(/^\d+\.\s*/, "").trim())
+    .filter(Boolean)
+    .forEach((step, idx) => {
+      lines.push(frameBidiLine(`${idx + 1}. ${step}`, isEn));
+    });
+
+  return lines.join("\n");
+}
+
+export function getCountryClientDocs(isEn = false) {
+  if (isEn) {
+    return [
+      "Passport (certified copy)",
+      "Original High School Diploma",
+      "Transcripts for the last 3 school years (showing subjects, grades & years)",
+      "Equivalency fee payment receipt (Modelo 790 - Código 079)",
+      "Authorization / Power of Attorney if submitted through our office",
+    ];
+  }
+  return [
+    "جواز السفر ( صورة طبق الأصل )",
+    "شهادة الثانوية العامة الأصلية",
+    "كشوف درجات آخر 3 سنوات دراسية (توضح المواد والدرجات والسنوات)",
+    "إيصال سداد رسم المعادلة (Modelo 790 - Código 079)",
+    "تفويض/توكيل إذا تم التقديم عبر المكتب",
+  ];
+}
+
+export async function copyTextToClipboard(text) {
+  if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand("copy");
+  document.body.removeChild(ta);
+}
 
 /**
  * Formats sections into a clean, zero-emoji, right-aligned (RLM) message for WhatsApp / clipboard.
@@ -260,9 +379,10 @@ export function buildRecordBrief(record, { includeSources = true, includeInstitu
           {
             heading: "Core Equivalency Documents",
             lines: [
-              "Valid passport or national ID",
+              "Valid passport or national ID (color scan for digital Certificate submission; Copia compulsada for paper/consular filing)",
               "Original diploma legalized via the country's required route",
-              "Original transcripts covering the final 3 secondary years, legalized",
+              "Original transcripts covering the final 3 secondary years (showing subjects, grades & academic years), legalized",
+              "Fee receipt Modelo 790 - Código 079 (mandatory for Bachillerato; 4º ESO is exempt) & Volante for conditional private FP enrolment",
             ],
           },
           ...(c.secondaryTable?.length
@@ -400,9 +520,10 @@ export function buildRecordBrief(record, { includeSources = true, includeInstitu
         {
           heading: "الأوراق الأساسية للمعادلة",
           lines: [
-            "جواز السفر أو بطاقة الهوية سارية المفعول",
+            "جواز السفر ساري المفعول (Scan ملون للتقديم الإلكتروني بشهادة رقمية؛ أو صورة طبق الأصل Copia compulsada للتقديم الورقي)",
             "الشهادة الأصلية مصدقة حسب مسار الدولة",
             "كشوف الدرجات الأصلية لآخر 3 سنوات مصدقة بنفس المسار",
+            "إيصال سداد رسم Modelo 790 - Código 079 (إلزامي للثانوية Bachillerato) + إيصال التقديم Volante للتسجيل المشروط بالمعاهد الخاصة",
             c.translationRequired
               ? "ترجمة رسمية محلفة إلى اللغة الإسبانية"
               : "لا تلزم ترجمة إضافية للشهادة",

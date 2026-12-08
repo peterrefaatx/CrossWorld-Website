@@ -146,6 +146,20 @@ export const GENERAL_EQUIVALENCY_RULES = {
       "إثبات عقد عمل مسبق / قبول ماجستير / وضع حماية دولية في حال التقدم للمعالجة التفضيلية أو ذات الأولوية.",
     ],
   },
+  nonUniversityBachillerato: {
+    title: "معادلة الثانوية العامة (Homologación al Título de Bachiller)",
+    sourceUrl:
+      "https://www.educacionfpydeportes.gob.es/servicios-al-ciudadano/catalogo/gestion-titulos/estudios-no-universitarios/titulos-extranjeros/homologacion-convalidacion-no-universitarios.html",
+    requiredDocuments: [
+      "جواز السفر أو NIE ساري المفعول (Scan ملون واضح عند التقديم الإلكتروني بشهادة رقمية؛ وصورة طبق الأصل مصدّقة Copia compulsada عند التقديم الورقي/القنصلي).",
+      "شهادة الثانوية العامة الأصلية مصدّقة (أبوستيل لاهاي أو مسار دبلوماسي في بلد الإصدار) + ترجمة رسمية محلفة للإسبانية.",
+      "كشوف الدرجات الأصلية لآخر 3 سنوات دراسية (توضح المواد والدرجات والسنوات) مصدّقة ومترجمة ترجمة محلفة.",
+      "إيصال سداد الرسم الحكومي Modelo 790 - Código 079 (إلزامي لـ Bachillerato؛ الإعفاء يقتصر على 4º ESO فقط).",
+      "استمارة الطلب الموقعة + توكيل رسمي (Autorización / Poder) عند التقديم عبر وكيل أو مكتب.",
+    ],
+    privateVsPublicFpNote:
+      "المعادلة الرسمية واحدة (Título de Bachiller) سواء للتكوين المهني الخاص أو الحكومي. الفرق العملي: المعاهد الخاصة غالباً تقبل التسجيل المشروط (Matrícula condicional) بموجب إيصال التقديم Volante de inscripción condicional، بينما المفاضلة الحكومية تتطلب في معظم الأقاليم القرار النهائي أو تمنح أولوية/درجة دنيا مؤقتة.",
+  },
 };
 
 // Detailed US Subject Equivalency Table from PDF Pages 26-28
@@ -179,7 +193,7 @@ export const EQUIVALENCY_COUNTRIES = [
     legalizationType: "diplomatic",
     legalizationLabel: "تصديق عبر المسار الدبلوماسي (مصر ليست عضواً في لاهاي)",
     legalizationSteps: [
-      "1. وزارة التربية والتعليم (أو التعليم العالي للشهادات الجامعية) في مصر",
+      "1. وزارة التربية والتعليم في مصر",
       "2. وزارة الخارجية المصرية",
       "3. السفارة أو القنصلية الإسبانية في مصر (على الأصل)",
     ],

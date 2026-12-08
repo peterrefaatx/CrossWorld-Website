@@ -29,6 +29,7 @@ import {
   ChevronLeft,
   ChevronRight,
   StickyNote,
+  Check,
 } from "lucide-react";
 import { toast } from "sonner";
 import { AdminButton } from "@/components/admin";
@@ -42,6 +43,8 @@ import {
 import {
   CATEGORY_LABELS_EN,
   DEGREE_EN_MAP,
+  FP_CYCLE_EN_MAP,
+  getCountryNameEn,
   getRecordDisplayTitle,
   getRecordDisplaySubtitle,
   getRecordLocationLabel,
@@ -64,7 +67,64 @@ import {
   useDataCenterStore,
   buildRecordBrief,
   formatRecordSummaryText,
+  buildClientDocsMessage,
+  buildCountryLegalizationMessage,
+  getCountryClientDocs,
+  copyTextToClipboard,
 } from "./useDataCenterStore";
+
+export function CopyDocsPill({
+  subject,
+  docs = [],
+  note = "",
+  lang = "ar",
+  label,
+  ariaLabel,
+  toastSuccess,
+  textOverride,
+}) {
+  const [copied, setCopied] = useState(false);
+  const timerRef = useRef(null);
+  const isEn = lang === "en";
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  const handleCopy = async () => {
+    const text =
+      typeof textOverride === "string"
+        ? textOverride
+        : buildClientDocsMessage({ subject, docs, note, lang });
+    if (!text) return;
+    try {
+      await copyTextToClipboard(text);
+      setCopied(true);
+      if (timerRef.current) clearTimeout(timerRef.current);
+      timerRef.current = setTimeout(() => setCopied(false), 1800);
+      toast.success(
+        toastSuccess ||
+          (isEn ? "Required documents copied for client" : "تم نسخ الأوراق المطلوبة لإرسالها للعميل")
+      );
+    } catch {
+      toast.error(isEn ? "Failed to copy documents" : "تعذر نسخ قائمة الأوراق");
+    }
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={handleCopy}
+      aria-label={ariaLabel || label || (isEn ? "Copy required documents" : "نسخ الأوراق المطلوبة للعميل")}
+      className="relative after:content-[''] after:absolute after:-inset-1.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white dark:bg-[#303134] border border-[#DADCE0] dark:border-[#3C4043] text-[#1967D2] dark:text-[#8AB4F8] hover:bg-[#E8F0FE] dark:hover:bg-[#3C4043] transition-colors cursor-pointer touch-manipulation shrink-0"
+    >
+      {copied ? <Check className="w-3 h-3 text-[#137333] dark:text-[#81C995]" /> : <Copy className="w-3 h-3" />}
+      <span>{copied ? (isEn ? "Copied" : "تم النسخ") : label || (isEn ? "Copy Docs" : "نسخ الأوراق")}</span>
+    </button>
+  );
+}
 
 export function VerificationBadge({ status, lang: langProp }) {
   const { lang: storeLang } = useDataCenterStore();
@@ -756,9 +816,27 @@ function CountryDetailBody({
             : "bg-[#E6F4EA] dark:bg-[#1E8E3E]/20 text-[#137333] dark:text-[#81C995]"
         }`}
       >
-        <div className="font-bold flex items-center gap-1.5">
-          <Stamp className="w-4 h-4 shrink-0" />
-          <span>{trEn(country.legalizationLabel, isEn)}</span>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="font-bold flex items-center gap-1.5">
+            <Stamp className="w-4 h-4 shrink-0" />
+            <span>{trEn(country.legalizationLabel, isEn)}</span>
+          </div>
+          <CopyDocsPill
+            label={isEn ? "Copy Procedure" : "نسخ المسار"}
+            ariaLabel={isEn ? "Copy legalization and procedure" : "نسخ مسار التصديق والجهة المختصة"}
+            toastSuccess={
+              isEn ? "Legalization & procedure copied" : "تم نسخ مسار التصديق والجهة المختصة"
+            }
+            textOverride={buildCountryLegalizationMessage({
+              subject: isEn
+                ? `${getCountryNameEn(country)} (${country.nameEs})`
+                : `${country.nameAr} (${country.nameEs})`,
+              legalizationLabel: trEn(country.legalizationLabel, isEn),
+              legalizationSteps: country.legalizationSteps.map((step) => trEn(step, isEn)),
+              lang: isEn ? "en" : "ar",
+            })}
+            lang={isEn ? "en" : "ar"}
+          />
         </div>
         <ul className="space-y-1">
           {country.legalizationSteps.map((step) => (
@@ -785,58 +863,42 @@ function CountryDetailBody({
       </div>
 
       <div className="space-y-1.5">
-        <div className="font-bold text-[#202124] dark:text-[#E8EAED]">
-          {isEn
-            ? "Required Documents for Equivalency (Secondary / Pre-University):"
-            : "الأوراق المطلوبة للمعادلة (ثانوي / ما قبل الجامعي):"}
-        </div>
-        <div className="rounded-xl bg-[#F8F9FA] dark:bg-[#202124] divide-y divide-[#E8EAED] dark:divide-[#3C4043]">
-          {[
-            {
-              Icon: User,
-              text: isEn
-                ? "Valid Passport or National ID"
-                : "جواز السفر أو بطاقة الهوية سارية المفعول",
-            },
-            {
-              Icon: Lock,
-              text: isEn
-                ? `Legalized Original Diploma (${
-                    isEu ? "EU Exempt" : isDiplomatic ? "Diplomatic Track" : "Hague Apostille"
-                  }) — issued & legalized in country of origin`
-                : `الشهادة الأصلية مصدقة (${
-                    isEu ? "معفاة EU" : isDiplomatic ? "مسار دبلوماسي" : "أبوستيل لاهاي"
-                  }) — في بلد الإصدار وعلى الأصل`,
-            },
-            {
-              Icon: FileText,
-              text: isEn
-                ? "Original transcripts for last 3 years legalized via the same route"
-                : "كشوف الدرجات الأصلية لآخر 3 سنوات مصدقة بنفس المسار",
-            },
-            {
-              Icon: Globe,
-              text: isEn
-                ? country.translationRequired
-                  ? "Official Sworn Translation into Spanish (Traductor Jurado)"
-                  : "Document in an accepted / Spanish language — translation usually not required"
-                : country.translationRequired
-                ? `ترجمة رسمية محلفة للإسبانية (${country.translationNote})`
-                : "الشهادة بلغة مقبولة/إسبانية — عادةً لا تلزم ترجمة",
-            },
-            {
-              Icon: GraduationCap,
-              text: isEn
-                ? "Proof of university admission eligibility in home country (where required)"
-                : "إثبات تأهيل الشهادة لدخول الجامعات في بلدها (للتحقق الجامعي)",
-            },
-          ].map((row, idx) => (
-            <div key={idx} className="flex items-start gap-2.5 p-2.5">
-              <row.Icon className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#1A73E8] dark:text-[#8AB4F8]" />
-              <span className="text-[#202124] dark:text-[#E8EAED]">{row.text}</span>
-            </div>
-          ))}
-        </div>
+        {(() => {
+          const clientDocs = getCountryClientDocs(isEn);
+          const docIcons = [User, GraduationCap, FileText, Lock, Stamp];
+          const docRows = clientDocs.map((text, idx) => ({
+            Icon: docIcons[idx] || FileText,
+            text,
+          }));
+          return (
+            <>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="font-bold text-[#202124] dark:text-[#E8EAED]">
+                  {isEn
+                    ? "Required Documents for Equivalency (Secondary / Bachillerato):"
+                    : "الأوراق المطلوبة للمعادلة (الثانوية العامة / ما قبل الجامعي):"}
+                </div>
+                <CopyDocsPill
+                  subject={
+                    isEn
+                      ? `${getCountryNameEn(country)} (${country.nameEs})`
+                      : `${country.nameAr} (${country.nameEs})`
+                  }
+                  docs={clientDocs}
+                  lang={lang}
+                />
+              </div>
+              <div className="rounded-xl bg-[#F8F9FA] dark:bg-[#202124] divide-y divide-[#E8EAED] dark:divide-[#3C4043]">
+                {docRows.map((row, idx) => (
+                  <div key={idx} className="flex items-start gap-2.5 p-2.5">
+                    <row.Icon className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#1A73E8] dark:text-[#8AB4F8]" />
+                    <span className="text-[#202124] dark:text-[#E8EAED]">{row.text}</span>
+                  </div>
+                ))}
+              </div>
+            </>
+          );
+        })()}
       </div>
 
       {country.secondaryTable?.length > 0 && (
@@ -889,13 +951,13 @@ function CountryDetailBody({
       )}
 
       {country.specialNotes?.length > 0 && (
-        <div className="p-3.5 rounded-xl bg-[#FCE8E6] dark:bg-[#3C1E1E] text-[#D93025] dark:text-[#F28B82] space-y-1">
+        <div className="p-3.5 rounded-xl bg-[#FEF7E0] dark:bg-[#3F2E12] text-[#B06000] dark:text-[#FDD663] space-y-1">
           <div className="font-bold flex items-center gap-1.5">
             <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
             <span>{isEn ? "Country-Specific Notes:" : "تنبيهات خاصة بالدولة:"}</span>
           </div>
           {country.specialNotes.map((n) => (
-            <div key={n}>
+            <div key={n} className="text-[#3C4043] dark:text-[#E8EAED]">
               • <bdi dir="auto">{trEn(n, isEn)}</bdi>
             </div>
           ))}
@@ -989,9 +1051,20 @@ function DegreeDetailBody({ degree, pubUnis, privUnis, onSelectRecordId, isEn, l
             </div>
           ))}
         </div>
-        <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-1">
-          <div className="font-bold text-[#202124] dark:text-white">
-            {isEn ? "Required Documents" : "الأوراق المطلوبة"}
+        <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-1.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="font-bold text-[#202124] dark:text-white">
+              {isEn ? "Required Documents" : "الأوراق المطلوبة"}
+            </div>
+            <CopyDocsPill
+              subject={
+                isEn
+                  ? `${DEGREE_EN_MAP[degree.id]?.titleEn || degree.titleEs} (${degree.titleEs})`
+                  : `${degree.titleAr} (${degree.titleEs})`
+              }
+              docs={degree.requiredDocs.map((d) => trEn(d, isEn))}
+              lang={lang}
+            />
           </div>
           {degree.requiredDocs.map((d) => (
             <div key={d} className="flex items-start gap-1.5">
@@ -1322,8 +1395,19 @@ function FpCycleDetailBody({ cycle, record, onSelectRecordId, isEn, lang, isMobi
           </div>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-white dark:bg-[#282A2C] sm:bg-[#F8F9FA] sm:dark:bg-[#202124] space-y-1">
-          <div className="font-bold">{isEn ? "Required Documents" : "الأوراق المطلوبة"}</div>
+        <div className="p-3.5 rounded-xl bg-white dark:bg-[#282A2C] sm:bg-[#F8F9FA] sm:dark:bg-[#202124] space-y-1.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="font-bold">{isEn ? "Required Documents" : "الأوراق المطلوبة"}</div>
+            <CopyDocsPill
+              subject={
+                isEn
+                  ? `${FP_CYCLE_EN_MAP[cycle.id] || cycle.titleEs}`
+                  : `${cycle.titleAr} (${cycle.titleEs})`
+              }
+              docs={cycle.requiredDocs.map((d) => trEn(d, isEn))}
+              lang={lang}
+            />
+          </div>
           {cycle.requiredDocs.map((d) => (
             <div key={d} className="flex items-start gap-1.5">
               <CheckCircle2 className="w-3.5 h-3.5 text-[#137333] dark:text-[#81C995] shrink-0 mt-0.5" />
