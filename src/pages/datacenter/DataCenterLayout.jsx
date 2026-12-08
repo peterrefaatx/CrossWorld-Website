@@ -230,10 +230,30 @@ function DataCenterShell() {
       swControllerUnsub = () =>
         navigator.serviceWorker.removeEventListener("controllerchange", onControllerChange);
 
+      const warmCacheAssets = (reg) => {
+        const target = navigator.serviceWorker.controller || reg?.active;
+        if (!target) return;
+        const urls = [];
+        try {
+          document.querySelectorAll('script[src], link[rel="stylesheet"][href], link[rel="modulepreload"][href]').forEach((el) => {
+            const u = el.getAttribute("src") || el.getAttribute("href");
+            if (u) urls.push(u);
+          });
+          if (typeof performance !== "undefined" && performance.getEntriesByType) {
+            performance.getEntriesByType("resource").forEach((entry) => {
+              if (entry.name && entry.name.includes("/assets/")) urls.push(entry.name);
+            });
+          }
+          target.postMessage({ type: "PRECACHE_ASSETS", urls });
+        } catch {}
+      };
+
       navigator.serviceWorker
         .register("/datacenter-sw.js", { scope: "/datacenter" })
         .then((reg) => {
           reg.update().catch(() => {});
+          warmCacheAssets(reg);
+          navigator.serviceWorker.ready.then(warmCacheAssets).catch(() => {});
           if (reg.waiting && navigator.serviceWorker.controller) {
             notifyUpdate(reg.waiting);
           }

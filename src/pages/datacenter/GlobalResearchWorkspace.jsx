@@ -138,6 +138,10 @@ export default function GlobalResearchWorkspace() {
     const qUrl = searchParams.get("q");
     const recUrl = searchParams.get("record");
     const viewUrl = searchParams.get("view");
+    const catUrl = searchParams.get("cat");
+    if (catUrl) {
+      setCategoryGroup(catUrl);
+    }
     if (qUrl !== null && qUrl !== query) {
       setQuery(qUrl);
       setDebouncedQuery(qUrl);

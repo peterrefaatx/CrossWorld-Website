@@ -1,6 +1,6 @@
-// CrossWorld Study Data Center Service Worker (Reliable PWA Caching & Offline Shell)
-// v5: Strategy-per-resource (Cache-first hashed assets, SWR images/manifest, Network-first navigation, Network-only API)
-const CACHE_NAME = 'cw-datacenter-v5';
+// CrossWorld Study Data Center Service Worker (Static-Feel Mobile Cache & Offline Shell)
+// v6: SWR app-shell navigation, Cache-first hashed /assets/* + active chunk warming, Network-only /api/ & /auth/
+const CACHE_NAME = 'cw-datacenter-v6';
 
 const KNOWN_DATACENTER_PATHS = new Set([
   '/datacenter',
@@ -17,6 +17,12 @@ const KNOWN_DATACENTER_PATHS = new Set([
 
 const PRECACHE_URLS = [
   '/datacenter',
+  '/datacenter/universities',
+  '/datacenter/fp',
+  '/datacenter/equivalency',
+  '/datacenter/admissions',
+  '/datacenter/eligibility',
+  '/head-init.js',
   '/datacenter.webmanifest',
   '/images/logofooter.svg',
   '/images/logofooterdark.svg',
@@ -43,6 +49,15 @@ function isCacheableBasicResponse(res) {
   return Boolean(res && res.ok && !res.redirected && res.type === 'basic');
 }
 
+function isAllowedStaticAssetPath(pathname) {
+  return (
+    pathname.startsWith('/assets/') ||
+    pathname.startsWith('/images/') ||
+    pathname === '/head-init.js' ||
+    pathname === '/datacenter.webmanifest'
+  );
+}
+
 function offlineResponse(title, message, status = 503) {
   return new Response(
     `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title></head><body style="font-family:system-ui,-apple-system,sans-serif;padding:32px 20px;max-width:480px;margin:0 auto;text-align:center;color:#202124;background:#F0F4F9;"><h2 style="margin:0 0 8px;font-size:18px;">${title}</h2><p style="margin:0 0 16px;font-size:14px;color:#5F6368;line-height:1.5;">${message}</p><a href="/datacenter" style="display:inline-block;padding:10px 18px;border-radius:999px;background:#1A73E8;color:#fff;text-decoration:none;font-size:13px;font-weight:600;">العودة إلى مركز البيانات / Data Center</a></body></html>`,
@@ -54,6 +69,23 @@ function offlineResponse(title, message, status = 503) {
       },
     }
   );
+}
+
+async function trimAssetsCache(cache, maxEntries) {
+  try {
+    const keys = await cache.keys();
+    const assetKeys = keys.filter((req) => {
+      try {
+        return new URL(req.url).pathname.startsWith('/assets/');
+      } catch {
+        return false;
+      }
+    });
+    if (assetKeys.length > maxEntries) {
+      const excess = assetKeys.length - maxEntries;
+      await Promise.all(assetKeys.slice(0, excess).map((req) => cache.delete(req)));
+    }
+  } catch {}
 }
 
 self.addEventListener('install', (event) => {
@@ -91,6 +123,41 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('message', (event) => {
   if (event.data?.type === 'SKIP_WAITING') {
     self.skipWaiting();
+    return;
+  }
+  if (event.data?.type === 'PRECACHE_ASSETS' && Array.isArray(event.data.urls)) {
+    const uniqueUrls = Array.from(
+      new Set(
+        event.data.urls
+          .map((raw) => {
+            try {
+              const u = new URL(String(raw), self.location.origin);
+              if (u.origin !== self.location.origin) return null;
+              if (!isAllowedStaticAssetPath(u.pathname)) return null;
+              return u.pathname + u.search;
+            } catch {
+              return null;
+            }
+          })
+          .filter(Boolean)
+      )
+    );
+    if (uniqueUrls.length === 0) return;
+    event.waitUntil(
+      caches.open(CACHE_NAME).then(async (cache) => {
+        await Promise.allSettled(
+          uniqueUrls.map(async (assetUrl) => {
+            const already = await cache.match(assetUrl);
+            if (already) return;
+            const res = await fetch(assetUrl, { credentials: 'same-origin' });
+            if (isCacheableBasicResponse(res)) {
+              await cache.put(assetUrl, res);
+            }
+          })
+        );
+        await trimAssetsCache(cache, 80);
+      }).catch(() => {})
+    );
   }
 });
 
@@ -110,63 +177,57 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 1. Navigation & known Data Center routes: Network-first with safe offline fallback
+  // 1. Navigation & known Data Center routes: Stale-While-Revalidate for instant mobile boot
   if (event.request.mode === 'navigate' || isDatacenterPath(url.pathname)) {
     if (!isDatacenterPath(url.pathname)) return;
+
     event.respondWith(
-      fetch(event.request)
-        .then((res) => {
-          if (isCacheableBasicResponse(res) && isKnownDatacenterPath(url.pathname)) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
-          }
-          return res;
-        })
-        .catch(() =>
-          caches.match(event.request, { ignoreSearch: false }).then((exactMatch) => {
-            if (exactMatch) return exactMatch;
-            // For valid deep links, serve cached app shell if available
-            if (isKnownDatacenterPath(url.pathname)) {
-              return caches.match('/datacenter').then(
-                (shell) =>
-                  shell ||
-                  offlineResponse(
-                    'CrossWorld Data Center — وضع عدم الاتصال',
-                    'الاتصال بالإنترنت غير متاح ولم يتم تخزين هذا المسار محلياً بعد.'
-                  )
-              );
+      caches.open(CACHE_NAME).then(async (cache) => {
+        const canonicalPath = normalizePath(url.pathname);
+        const cachedExact = await cache.match(event.request, { ignoreSearch: false });
+        const cachedRoute = cachedExact || (isKnownDatacenterPath(canonicalPath) ? await cache.match(canonicalPath) : null);
+        const cachedShell = cachedRoute || (isKnownDatacenterPath(canonicalPath) ? await cache.match('/datacenter') : null);
+
+        const networkFetch = fetch(event.request)
+          .then((res) => {
+            if (isCacheableBasicResponse(res) && isKnownDatacenterPath(canonicalPath)) {
+              cache.put(event.request, res.clone()).catch(() => {});
+              if (canonicalPath !== '/datacenter') {
+                cache.put(canonicalPath, res.clone()).catch(() => {});
+              } else {
+                cache.put('/datacenter', res.clone()).catch(() => {});
+              }
             }
-            // Do not mask unknown routes as valid pages when offline
-            return offlineResponse(
-              'المسار غير متاح بدون اتصال (Offline)',
-              'هذا الرابط غير مخزن مسبقاً أو غير معروف. يرجى إعادة المحاولة عند عودة الاتصال.',
-              404
-            );
+            return res;
           })
-        )
+          .catch(() => null);
+
+        if (cachedShell) {
+          event.waitUntil(networkFetch);
+          return cachedShell;
+        }
+
+        const networkRes = await networkFetch;
+        if (networkRes) return networkRes;
+
+        if (isKnownDatacenterPath(canonicalPath)) {
+          return offlineResponse(
+            'CrossWorld Data Center — وضع عدم الاتصال',
+            'الاتصال بالإنترنت غير متاح ولم يتم تخزين هذا المسار محلياً بعد.'
+          );
+        }
+        return offlineResponse(
+          'المسار غير متاح بدون اتصال (Offline)',
+          'هذا الرابط غير مخزن مسبقاً أو غير معروف. يرجى إعادة المحاولة عند عودة الاتصال.',
+          404
+        );
+      })
     );
     return;
   }
 
-  async function trimAssetsCache(cache, maxEntries) {
-    try {
-      const keys = await cache.keys();
-      const assetKeys = keys.filter((req) => {
-        try {
-          return new URL(req.url).pathname.startsWith('/assets/');
-        } catch {
-          return false;
-        }
-      });
-      if (assetKeys.length > maxEntries) {
-        const excess = assetKeys.length - maxEntries;
-        await Promise.all(assetKeys.slice(0, excess).map((req) => cache.delete(req)));
-      }
-    } catch {}
-  }
-
-  // 2. Hashed static build bundles (/assets/*): Cache-first (content-addressed filenames)
-  if (url.pathname.startsWith('/assets/')) {
+  // 2. Hashed static build bundles (/assets/*) & anti-FOUC init script: Cache-first
+  if (url.pathname.startsWith('/assets/') || url.pathname === '/head-init.js') {
     event.respondWith(
       caches.match(event.request).then((cached) => {
         if (cached) return cached;

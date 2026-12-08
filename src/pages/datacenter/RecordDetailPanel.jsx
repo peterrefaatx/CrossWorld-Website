@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
 import {
   X,
   ArrowRight,
@@ -42,6 +43,7 @@ import {
   ADMISSION_STATUS_LABELS_AR,
   ADMISSION_STATUS_LABELS_EN,
 } from "@/data/datacenter/schema";
+import { findRelatedRecords } from "./searchIndex";
 import {
   CATEGORY_LABELS_EN,
   DEGREE_EN_MAP,
@@ -212,13 +214,18 @@ export function RecordDetailPanel({
     maxWidthPx: 1023,
   });
 
+  const storedNote = record?.id ? getRecordNote(record.id) : "";
+
   useEffect(() => {
     setMenuOpen(false);
     setEquivTableOpen(false);
     setUsTableOpen(false);
     setAuditOpen(!isMobileOverlay);
-    setNoteDraft(record?.id ? getRecordNote(record.id) : "");
-  }, [record?.id, getRecordNote, isMobileOverlay]);
+  }, [record?.id, isMobileOverlay]);
+
+  useEffect(() => {
+    setNoteDraft(storedNote);
+  }, [record?.id, storedNote]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -243,6 +250,7 @@ export function RecordDetailPanel({
   const saved = isSaved(record.id);
   const inConsultation = isInConsultation(record.id);
   const m = record.meta || {};
+  const relatedRecords = findRelatedRecords(record);
 
   const displayTitle = getRecordDisplayTitle(record, lang);
   const displaySubtitle = getRecordDisplaySubtitle(record, lang);
@@ -481,11 +489,13 @@ export function RecordDetailPanel({
         {record.type === "country" && m.country && (
           <CountryDetailBody
             country={m.country}
+            record={record}
             equivTableOpen={equivTableOpen}
             setEquivTableOpen={setEquivTableOpen}
             usTableOpen={usTableOpen}
             setUsTableOpen={setUsTableOpen}
             isEn={isEn}
+            lang={lang}
           />
         )}
 
@@ -569,7 +579,9 @@ export function RecordDetailPanel({
           </div>
         )}
 
-        {record.type === "procedure" && <ProcedureDetailBody meta={m} isEn={isEn} />}
+        {record.type === "procedure" && (
+          <ProcedureDetailBody meta={m} record={record} isEn={isEn} />
+        )}
 
         {record.type === "admission_calendar" && m.calendar && (
           <CalendarDetailBody kind={m.kind} calendar={m.calendar} isEn={isEn} />
@@ -598,6 +610,42 @@ export function RecordDetailPanel({
             )}
           </div>
         )}
+
+        {/* Related Records & Cross-Links */}
+        {relatedRecords.length > 0 && onSelectRecordId && (
+          <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-2">
+            <div className="font-bold text-[#202124] dark:text-[#E8EAED] text-[11px] flex items-center gap-1.5">
+              <Link2 className="w-3.5 h-3.5 text-[#1A73E8] dark:text-[#8AB4F8]" />
+              <span>{isEn ? "Related Guides & Records" : "سجلات وإجراءات مرتبطة"}</span>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {relatedRecords.map((rel) => (
+                <button
+                  key={rel.id}
+                  type="button"
+                  onClick={() => onSelectRecordId(rel.id)}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#282A2C] hover:bg-[#D3E3FD]/60 dark:hover:bg-[#004A77]/60 text-[11px] font-medium text-[#1A73E8] dark:text-[#8AB4F8] transition-colors cursor-pointer"
+                >
+                  <span>{getRecordDisplayTitle(rel, lang)}</span>
+                  {isEn ? (
+                    <ChevronRight className="w-3 h-3 shrink-0" />
+                  ) : (
+                    <ChevronLeft className="w-3 h-3 shrink-0" />
+                  )}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Official Sources Card for Equivalency / Country / Procedure / Profession */}
+        {(record.type === "country" ||
+          record.type === "procedure" ||
+          record.type === "profession") &&
+          ((Array.isArray(record.sources) && record.sources.length > 0) ||
+            record.officialUrl) && (
+            <FpOfficialSourcesCard record={record} isEn={isEn} lang={lang} />
+          )}
 
         {/* Confidential Team Internal Notes (Never Included in Client Reports) */}
         <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-2">
@@ -812,17 +860,41 @@ export function RecordDetailPanel({
 
 function CountryDetailBody({
   country,
+  record,
   equivTableOpen,
   setEquivTableOpen,
   usTableOpen,
   setUsTableOpen,
   isEn,
+  lang = "ar",
 }) {
   const isDiplomatic = country.legalizationType === "diplomatic";
   const isEu = country.legalizationType === "eu_exempt";
 
   return (
     <div className="space-y-3">
+      <div className="flex flex-wrap items-center gap-2">
+        <Link
+          to={`/datacenter/equivalency?country=${encodeURIComponent(country.id)}`}
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#E8F0FE] dark:bg-[#004A77] text-[#1967D2] dark:text-[#C2E7FF] text-[11px] font-semibold hover:bg-[#D3E3FD] dark:hover:bg-[#005B94] transition-colors"
+        >
+          <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+          <span>
+            {isEn ? "Open in Full Equivalency Center" : "فتح في مركز المعادلات الكامل"}
+          </span>
+        </Link>
+        {(country.legalizationSource || record?.officialUrl) && (
+          <a
+            href={country.legalizationSource || record.officialUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F8F9FA] dark:bg-[#202124] text-[#1A73E8] dark:text-[#8AB4F8] text-[11px] font-semibold hover:bg-[#E8EAED] dark:hover:bg-[#303134] transition-colors"
+          >
+            <Globe className="w-3.5 h-3.5 shrink-0" />
+            <span>{isEn ? "Legalization Reference" : "المرجع الرسمي للتصديق"}</span>
+          </a>
+        )}
+      </div>
       <div
         className={`p-3.5 rounded-xl space-y-1.5 ${
           isDiplomatic
@@ -1602,6 +1674,7 @@ function FpPrivateDetailBody({ provider, campuses = [], record, onSelectRecordId
   const providerCampuses = campuses.length > 0 ? campuses : FP_CAMPUS_REGISTRY.filter((c) => c.providerId === provider.id);
   return (
     <div className="space-y-3">
+      {centerShortcut}
       <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-1.5">
         <div className="font-bold">
           {isEn
@@ -1826,11 +1899,72 @@ function CalendarDetailBody({ kind, calendar, isEn }) {
   );
 }
 
-function ProcedureDetailBody({ meta, isEn }) {
+function ProcedureDetailBody({ meta, record, isEn }) {
+  const centerShortcut = (
+    <div className="flex flex-wrap items-center gap-2">
+      <Link
+        to="/datacenter/equivalency"
+        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#E8F0FE] dark:bg-[#004A77] text-[#1967D2] dark:text-[#C2E7FF] text-[11px] font-semibold hover:bg-[#D3E3FD] dark:hover:bg-[#005B94] transition-colors"
+      >
+        <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+        <span>
+          {isEn ? "Open Full Equivalency Center" : "فتح مركز المعادلات الكامل"}
+        </span>
+      </Link>
+      {record?.officialUrl && (
+        <a
+          href={record.officialUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F8F9FA] dark:bg-[#202124] text-[#1A73E8] dark:text-[#8AB4F8] text-[11px] font-semibold hover:bg-[#E8EAED] dark:hover:bg-[#303134] transition-colors"
+        >
+          <Globe className="w-3.5 h-3.5 shrink-0" />
+          <span>{isEn ? "Official Source" : "المصدر الرسمي"}</span>
+        </a>
+      )}
+    </div>
+  );
+
+  if (meta.kind === "non_univ") {
+    const d = GENERAL_EQUIVALENCY_RULES.nonUniversityBachillerato;
+    return (
+      <div className="space-y-3">
+        {centerShortcut}
+        <div className="p-3.5 rounded-xl bg-[#E8F0FE] dark:bg-[#004A77]/45 text-[#1967D2] dark:text-[#C2E7FF] space-y-1.5">
+          <div className="font-bold">
+            {isEn
+              ? "High School & Secondary Equivalency (Homologación al Título de Bachiller)"
+              : d.title}
+          </div>
+          <p className="text-[#3C4043] dark:text-[#E8EAED]">
+            <bdi dir="auto">{trEn(d.privateVsPublicFpNote, isEn)}</bdi>
+          </p>
+        </div>
+        <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-1.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="font-bold">
+              {isEn ? "Required Documents for Secondary Equivalency" : "الأوراق المطلوبة لمعادلة الثانوية العامة"}
+            </div>
+            <CopyDocsPill
+              subject={isEn ? "Bachillerato Equivalency" : "معادلة الثانوية العامة"}
+              docs={getCountryClientDocs(isEn)}
+              lang={isEn ? "en" : "ar"}
+            />
+          </div>
+          {getCountryClientDocs(isEn).map((doc) => (
+            <div key={doc}>
+              • <bdi dir="auto">{doc}</bdi>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
   if (meta.kind === "rd1074") {
     const d = meta.data;
     return (
       <div className="space-y-3">
+        {centerShortcut}
         <div className="p-3.5 rounded-xl bg-[#E8F0FE] dark:bg-[#004A77]/45 text-[#1967D2] dark:text-[#C2E7FF] space-y-1">
           <div className="font-bold">
             {isEn ? "Published Legislation — Effective on" : "تشريع منشور — يدخل حيز التنفيذ يوم"}{" "}
@@ -1858,6 +1992,7 @@ function ProcedureDetailBody({ meta, isEn }) {
     const d = GENERAL_EQUIVALENCY_RULES.universityRD889_2022;
     return (
       <div className="space-y-3">
+        {centerShortcut}
         <div className="p-3.5 rounded-xl bg-[#E6F4EA] dark:bg-[#1E8E3E]/20 text-[#137333] dark:text-[#81C995]">
           <div className="font-bold">
             {isEn
@@ -1924,6 +2059,7 @@ function ProcedureDetailBody({ meta, isEn }) {
   }
   return (
     <div className="space-y-3">
+      {centerShortcut}
       <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-1.5">
         <div className="font-bold">
           {isEn ? "Distinction by Document Type" : "التمييز حسب نوع الوثيقة"}

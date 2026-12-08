@@ -148,6 +148,9 @@ export default function EquivalencyCenter() {
     const c = searchParams.get("country");
     if (c && EQUIVALENCY_COUNTRIES.some((item) => item.id === c)) {
       setSelectedCountryId(c);
+      if (typeof window !== "undefined" && window.innerWidth < 1024) {
+        setMobileCountryOpen(true);
+      }
     }
   }, [searchParams]);
 
