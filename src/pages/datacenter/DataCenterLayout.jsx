@@ -128,7 +128,6 @@ function DataCenterShell() {
 
   const primaryNav = useMemo(() => getPrimaryNav(isEn), [isEn]);
   const secondaryNav = useMemo(() => getSecondaryNav(isEn), [isEn]);
-  const allNav = useMemo(() => [...primaryNav, ...secondaryNav], [primaryNav, secondaryNav]);
   const mobileBottomTabs = useMemo(
     () => [primaryNav[0], primaryNav[1], primaryNav[2], primaryNav[3]],
     [primaryNav]
@@ -389,13 +388,6 @@ function DataCenterShell() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isWorkspaceHome, mobileOpen, regulatedModalOpen, profileOpen, isDark, setAdminTheme]);
-
-  const activeNav = useMemo(
-    () =>
-      allNav.find((item) => isNavItemActive(item, location.pathname, location.search)) ||
-      primaryNav[0],
-    [allNav, primaryNav, location.pathname, location.search]
-  );
 
   const isExpandedVisual = !isCollapsed || mobileOpen;
   const isCollapsedVisual = isCollapsed && !mobileOpen;
@@ -824,8 +816,8 @@ function DataCenterShell() {
           dir={isEn ? "ltr" : "rtl"}
           className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-5 pb-[calc(5.25rem+env(safe-area-inset-bottom,0px))] lg:pb-8"
         >
-          <div className="mb-2.5 lg:hidden flex items-center gap-2">
-            {!isWorkspaceHome && (
+          {!isWorkspaceHome && (
+            <div className="mb-2.5 lg:hidden flex items-center">
               <button
                 type="button"
                 onClick={() => {
@@ -841,11 +833,8 @@ function DataCenterShell() {
                 {isEn ? <ArrowLeft className="w-3.5 h-3.5" /> : <ArrowRight className="w-3.5 h-3.5" />}
                 <span>{isEn ? "Back" : "رجوع"}</span>
               </button>
-            )}
-            <h1 className="text-xs font-semibold text-[#5F6368] dark:text-[#9AA0A6] truncate">
-              {activeNav.label}
-            </h1>
-          </div>
+            </div>
+          )}
           <Outlet />
         </main>
       </div>
@@ -878,7 +867,7 @@ function DataCenterShell() {
                 >
                   <Icon className="w-4 h-4" strokeWidth={active ? 2.3 : 2} />
                 </div>
-                <span className="text-[10px] tracking-tight mt-0.5 font-gsc leading-none truncate max-w-[66px]">
+                <span className="text-[10px] tracking-tight mt-0.5 font-gsc leading-[1.4] whitespace-nowrap">
                   {item.shortLabel}
                 </span>
               </Link>
@@ -894,7 +883,7 @@ function DataCenterShell() {
             <div className="flex items-center justify-center w-10 h-7 rounded-full">
               <Menu className="w-4 h-4" strokeWidth={2} />
             </div>
-            <span className="text-[10px] tracking-tight mt-0.5 font-gsc leading-none truncate">
+            <span className="text-[10px] tracking-tight mt-0.5 font-gsc leading-[1.4] whitespace-nowrap">
               {isEn ? "More" : "المزيد"}
             </span>
           </button>
