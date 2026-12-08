@@ -218,6 +218,9 @@ export function AdminDropdown({
     if (v === "done" || v === "paid" || v.includes("paid") || v.includes("one-time")) {
       return isDarkTheme ? "text-emerald-400 hover:text-emerald-300" : "text-emerald-600 hover:text-emerald-700";
     }
+    if (v === "not_qualified") {
+      return isDarkTheme ? "text-zinc-400 hover:text-zinc-300" : "text-zinc-600 hover:text-zinc-800";
+    }
     return isDarkTheme ? "text-zinc-200 hover:text-zinc-100" : "text-zinc-800 hover:text-zinc-900";
   };
 

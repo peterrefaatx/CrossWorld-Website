@@ -38,6 +38,11 @@ export function AdminBadge({
       textClass: "text-[#137333]",
       dotClass: "bg-[#1E8E3E]",
     },
+    not_qualified: {
+      label: t("admin.statusNotQualified", "Not Qualified"),
+      textClass: "text-[#5F6368]",
+      dotClass: "bg-[#80868B]",
+    },
     approved: {
       label: t("admin.approved", "Approved"),
       textClass: "text-[#137333]",
@@ -105,6 +110,11 @@ export function AdminBadge({
       label: t("admin.statusDone", "Done"),
       textClass: "text-[#81C995]",
       dotClass: "bg-[#34A853]",
+    },
+    not_qualified: {
+      label: t("admin.statusNotQualified", "Not Qualified"),
+      textClass: "text-[#9AA0A6]",
+      dotClass: "bg-[#80868B]",
     },
     approved: {
       label: t("admin.approved", "Approved"),

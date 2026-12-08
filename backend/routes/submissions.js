@@ -88,10 +88,23 @@ router.get('/', authenticateToken, requireAdminOrEditor, async (req, res) => {
   }
 });
 
+const ALLOWED_SUBMISSION_STATUSES = new Set([
+  'new',
+  'read',
+  'replied',
+  'pending',
+  'done',
+  'not_qualified',
+]);
+
 // Update submission status (admin & editor only)
 router.put('/:id', authenticateToken, requireAdminOrEditor, async (req, res) => {
   try {
-    const submission = await database.submissions.update(req.params.id, { status: req.body.status });
+    const nextStatus = String(req.body?.status || '').trim();
+    if (!ALLOWED_SUBMISSION_STATUSES.has(nextStatus)) {
+      return res.status(400).json({ message: 'Invalid submission status' });
+    }
+    const submission = await database.submissions.update(req.params.id, { status: nextStatus });
     if (!submission) {
       return res.status(404).json({ message: 'Submission not found' });
     }

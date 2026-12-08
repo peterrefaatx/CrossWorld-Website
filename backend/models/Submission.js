@@ -31,7 +31,7 @@ const submissionSchema = new mongoose.Schema({
   },
   status: {
     type: String,
-    enum: ['new', 'read', 'replied', 'pending', 'done'],
+    enum: ['new', 'read', 'replied', 'pending', 'done', 'not_qualified'],
     default: 'new'
   },
   currentJob: {

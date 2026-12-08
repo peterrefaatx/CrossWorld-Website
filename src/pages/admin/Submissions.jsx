@@ -778,6 +778,7 @@ export const SUBMISSION_STATUS_OPTIONS = [
   { value: "replied", label: "Replied", dot: "bg-slate-700" },
   { value: "pending", label: "Pending", dot: "bg-amber-500" },
   { value: "done", label: "Done", dot: "bg-emerald-500" },
+  { value: "not_qualified", label: "Not Qualified", dot: "bg-zinc-500" },
 ];
 
 export default function Submissions() {
@@ -1027,6 +1028,11 @@ export default function Submissions() {
               label: "Done",
               count: list.filter((s) => s.status === "done").length,
             },
+            {
+              id: "not_qualified",
+              label: "Not Qualified",
+              count: list.filter((s) => s.status === "not_qualified").length,
+            },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -1091,7 +1097,12 @@ export default function Submissions() {
         <div className={`px-4 sm:px-5 py-3 ${th.subStripBg} border-b border-[#F0F4F9] dark:border-[#282A2C] flex items-center justify-between text-xs`}>
           <div className="flex items-center gap-2">
             <span className={`font-semibold ${th.textPrimary}`}>
-              {filterStatus === "all" ? "All Inquiries" : `${filterStatus.toUpperCase()} Inquiries`}
+              {filterStatus === "all"
+                ? "All Inquiries"
+                : `${(
+                    SUBMISSION_STATUS_OPTIONS.find((o) => o.value === filterStatus)?.label ||
+                    filterStatus
+                  ).toUpperCase()} Inquiries`}
             </span>
             <span className={`text-[11px] px-2 py-0.2 rounded font-mono font-medium border ${th.badgeBg}`}>
               {filtered.length} of {list.length}
