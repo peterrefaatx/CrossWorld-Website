@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useEffect, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
+import { toast } from "sonner";
 import {
   Search,
   ShieldAlert,
@@ -7,20 +8,30 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
+  ChevronUp,
   GraduationCap,
+  Copy,
+  Check,
 } from "lucide-react";
 import { AdminCard, AdminButton, AdminSelect } from "@/components/admin";
 import { useBodyScrollLock } from "@/lib/useBodyScrollLock";
 import {
   SPANISH_PUBLIC_UNIVERSITIES,
   SPANISH_PRIVATE_UNIVERSITIES,
+  UNIVERSITY_BRANCHES,
   DEGREE_PROGRAMS_CATALOG,
 } from "@/data/datacenter/universitiesData";
 import { findRecordById, normalizeText } from "./searchIndex";
 import { RecordDetailPanel } from "./RecordDetailPanel";
 import { cleanCityLabel } from "./UniversityRegionList";
-import { useDataCenterStore } from "./useDataCenterStore";
-import { DEGREE_EN_MAP } from "./dcI18n";
+import {
+  useDataCenterStore,
+  buildDirectoryGroupsMessage,
+  buildGroupItemsMessage,
+  copyTextToClipboard,
+} from "./useDataCenterStore";
+import { DEGREE_EN_MAP, UNIVERSITY_BRANCH_EN_MAP } from "./dcI18n";
 
 const ALL_UNIVERSITIES = [
   ...SPANISH_PUBLIC_UNIVERSITIES.map((u) => ({ ...u, _sector: "public" })),
@@ -34,14 +45,23 @@ export default function UniversityExplorer({ sector = "all" }) {
 
   const [query, setQuery] = useState(() => searchParams.get("q") || "");
   const [regionFilter, setRegionFilter] = useState("all");
+  const [branchFilter, setBranchFilter] = useState("all");
   const [regulatedFilter, setRegulatedFilter] = useState("all");
-  const [selectedDegreeId, setSelectedDegreeId] = useState(null);
+  const [expandedBranches, setExpandedBranches] = useState({});
+  const [copiedKey, setCopiedKey] = useState(null);
+  const copyTimerRef = useRef(null);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [selectedRecordId, setSelectedRecordId] = useState(null);
   const [mobileDetailOpen, setMobileDetailOpen] = useState(false);
   const [mobileHistory, setMobileHistory] = useState([]);
   const detailColRef = useRef(null);
   useBodyScrollLock(filtersOpen, 767);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     setSectorFilter(sector);
@@ -69,6 +89,11 @@ export default function UniversityExplorer({ sector = "all" }) {
     return Array.from(set).sort();
   }, [sectorUniversities]);
 
+  const branchMap = useMemo(
+    () => Object.fromEntries(UNIVERSITY_BRANCHES.map((b) => [b.id, b])),
+    []
+  );
+
   const matchingDegrees = useMemo(() => {
     const q = normalizeText(query);
     return DEGREE_PROGRAMS_CATALOG.map((deg) => {
@@ -81,42 +106,110 @@ export default function UniversityExplorer({ sector = "all" }) {
       return { ...deg, uniIds, matchingUnisCount };
     }).filter((deg) => {
       if (deg.matchingUnisCount === 0) return false;
+      if (branchFilter !== "all" && deg.branchId !== branchFilter) return false;
       if (regulatedFilter === "regulated" && !deg.isRegulated) return false;
       if (regulatedFilter === "unregulated" && deg.isRegulated) return false;
-      if (!q) return regulatedFilter !== "all";
+      if (!q) return true;
       const titleEn = DEGREE_EN_MAP[deg.id]?.titleEn || "";
+      const bObj = branchMap[deg.branchId];
+      const bEn = UNIVERSITY_BRANCH_EN_MAP[deg.branchId] || "";
       return (
         normalizeText(deg.titleAr).includes(q) ||
         normalizeText(deg.titleEs).includes(q) ||
         normalizeText(titleEn).includes(q) ||
         normalizeText(deg.branch).includes(q) ||
+        normalizeText(bObj?.nameAr || "").includes(q) ||
+        normalizeText(bEn).includes(q) ||
         (deg.aliases || []).some((a) => normalizeText(a).includes(q))
       );
     });
-  }, [query, sectorFilter, regionFilter, regulatedFilter, sectorUniversities]);
+  }, [query, sectorFilter, regionFilter, branchFilter, regulatedFilter, sectorUniversities, branchMap]);
+
+  const groupedDegreesByBranch = useMemo(() => {
+    const groups = new Map();
+    UNIVERSITY_BRANCHES.forEach((b) => groups.set(b.id, { branch: b, degrees: [] }));
+    matchingDegrees.forEach((deg) => {
+      const bucket = groups.get(deg.branchId);
+      if (bucket) bucket.degrees.push(deg);
+    });
+    return Array.from(groups.values()).filter((g) => g.degrees.length > 0);
+  }, [matchingDegrees]);
+
+  const autoExpandBranches = Boolean(
+    normalizeText(query) || branchFilter !== "all" || regulatedFilter !== "all"
+  );
+
+  const toggleBranch = (branchId) => {
+    setExpandedBranches((prev) => ({
+      ...prev,
+      [branchId]: !(autoExpandBranches || prev[branchId]),
+    }));
+  };
+
+  const copyToClipboard = async (text, key, successMsg) => {
+    try {
+      await copyTextToClipboard(text);
+      setCopiedKey(key);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => setCopiedKey(null), 1800);
+      toast.success(successMsg);
+    } catch {
+      toast.error(isEn ? "Clipboard copy failed" : "تعذر النسخ للحافظة");
+    }
+  };
+
+  const handleCopyAllBranches = () => {
+    const text = buildDirectoryGroupsMessage({
+      items: groupedDegreesByBranch.map(({ branch }) => ({
+        nameAr: branch.nameAr,
+        nameEn: UNIVERSITY_BRANCH_EN_MAP[branch.id] || branch.nameEs,
+        nameEs: branch.nameEs,
+      })),
+      footer: isEn
+        ? "These are the 5 official Spanish university academic branches (Grado / Máster), each offering multiple degree programmes. Let us know which branch interests you so we can send you its detailed degrees."
+        : "هذه هي المجالات الأكاديمية الرسمية المتاحة في الجامعات الإسبانية (Grado / Máster)، ويندرج تحت كل مجال عدد من التخصصات الجامعية المعتمدة. يرجى اختيار المجال المناسب لنرسل لكم قائمة التخصصات التفصيلية الخاصة به.",
+      lang: isEn ? "en" : "ar",
+    });
+    copyToClipboard(
+      text,
+      "all_branches",
+      isEn
+        ? `Copied ${groupedDegreesByBranch.length} university branches`
+        : `تم نسخ ${groupedDegreesByBranch.length} مجالات جامعية`
+    );
+  };
+
+  const handleCopyBranch = (branch, degrees) => {
+    const text = buildGroupItemsMessage({
+      groupName: isEn ? UNIVERSITY_BRANCH_EN_MAP[branch.id] || branch.nameEs : branch.nameAr,
+      groupNameEs: branch.nameEs,
+      items: degrees.map((d) => ({
+        nameAr: d.titleAr,
+        nameEn: DEGREE_EN_MAP[d.id]?.titleEn || d.titleEs,
+        nameEs: d.titleEs,
+      })),
+      lang: isEn ? "en" : "ar",
+    });
+    copyToClipboard(
+      text,
+      `branch_${branch.id}`,
+      isEn ? `Copied ${branch.nameEs} (${degrees.length})` : `تم نسخ ${branch.nameAr} (${degrees.length} تخصص)`
+    );
+  };
 
   const filteredUniversities = useMemo(() => {
     const q = normalizeText(query);
-    const activeDegreeObj = selectedDegreeId
-      ? DEGREE_PROGRAMS_CATALOG.find((d) => d.id === selectedDegreeId)
+    const hasDegreeFilter = Boolean(q || branchFilter !== "all" || regulatedFilter !== "all");
+    const matchedDegIds = hasDegreeFilter
+      ? new Set(matchingDegrees.flatMap((d) => Array.from(d.uniIds)))
       : null;
-    const degreeUniIdSet = activeDegreeObj
-      ? new Set([
-          ...(sectorFilter === "private" ? [] : activeDegreeObj.publicUniversityIds || []),
-          ...(sectorFilter === "public" ? [] : activeDegreeObj.privateUniversityIds || []),
-        ])
-      : null;
-
-    const matchedDegIds =
-      q || regulatedFilter !== "all"
-        ? new Set(matchingDegrees.flatMap((d) => Array.from(d.uniIds)))
-        : null;
 
     return sectorUniversities
       .filter((u) => {
         if (regionFilter !== "all" && u.regionEs !== regionFilter) return false;
-        if (degreeUniIdSet && !degreeUniIdSet.has(u.id)) return false;
-        if (regulatedFilter !== "all" && matchedDegIds && !matchedDegIds.has(u.id)) return false;
+        if ((branchFilter !== "all" || regulatedFilter !== "all") && matchedDegIds && !matchedDegIds.has(u.id)) {
+          return false;
+        }
         if (!q) return true;
         const directMatch =
           normalizeText(u.nameEs).includes(q) ||
@@ -133,10 +226,9 @@ export default function UniversityExplorer({ sector = "all" }) {
       });
   }, [
     sectorUniversities,
-    sectorFilter,
     regionFilter,
+    branchFilter,
     regulatedFilter,
-    selectedDegreeId,
     query,
     matchingDegrees,
     isEn,
@@ -144,18 +236,20 @@ export default function UniversityExplorer({ sector = "all" }) {
 
   const activeFilterCount =
     (regionFilter !== "all" ? 1 : 0) +
-    (regulatedFilter !== "all" ? 1 : 0) +
-    (selectedDegreeId ? 1 : 0);
+    (branchFilter !== "all" ? 1 : 0) +
+    (regulatedFilter !== "all" ? 1 : 0);
 
   const fallbackRecordId = useMemo(() => {
-    if (selectedDegreeId) return `deg_${selectedDegreeId}`;
+    if ((branchFilter !== "all" || regulatedFilter !== "all") && matchingDegrees.length > 0) {
+      return `deg_${matchingDegrees[0].id}`;
+    }
     if (filteredUniversities.length > 0) {
       const first = filteredUniversities[0];
       return `${first._sector === "public" ? "pub_uni" : "priv_uni"}_${first.id}`;
     }
     if (matchingDegrees.length > 0) return `deg_${matchingDegrees[0].id}`;
     return null;
-  }, [selectedDegreeId, filteredUniversities, matchingDegrees]);
+  }, [branchFilter, regulatedFilter, filteredUniversities, matchingDegrees]);
 
   const activeRecord = useMemo(() => {
     const id = selectedRecordId || fallbackRecordId;
@@ -189,8 +283,8 @@ export default function UniversityExplorer({ sector = "all" }) {
 
   const resetAllFilters = () => {
     setRegionFilter("all");
+    setBranchFilter("all");
     setRegulatedFilter("all");
-    setSelectedDegreeId(null);
   };
 
   return (
@@ -270,33 +364,54 @@ export default function UniversityExplorer({ sector = "all" }) {
           </div>
 
           <div className="flex items-center gap-1.5 overflow-x-auto overscroll-x-contain pe-2 flex-nowrap pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {DEGREE_PROGRAMS_CATALOG.slice(0, 7).map((deg) => {
-              const active = selectedDegreeId === deg.id;
+            {UNIVERSITY_BRANCHES.map((branch) => {
+              const active = branchFilter === branch.id;
               return (
                 <button
-                  key={deg.id}
+                  key={branch.id}
                   type="button"
-                  onClick={() => {
-                    const nextId = active ? null : deg.id;
-                    setSelectedDegreeId(nextId);
-                    if (nextId) setSelectedRecordId(`deg_${nextId}`);
-                  }}
+                  onClick={() => setBranchFilter(active ? "all" : branch.id)}
                   className={`px-2.5 py-1 rounded-full text-[11px] font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                     active
                       ? "bg-[#D3E3FD] dark:bg-[#004A77] text-[#202124] dark:text-[#C2E7FF] font-semibold"
                       : "bg-[#F8F9FA] dark:bg-[#202124] text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED]"
                   }`}
                 >
-                  {isEn ? DEGREE_EN_MAP[deg.id]?.titleEn || deg.titleEs : deg.titleAr}
+                  {isEn ? UNIVERSITY_BRANCH_EN_MAP[branch.id] || branch.nameEs : branch.nameAr}
                 </button>
               );
             })}
+            <button
+              type="button"
+              onClick={() =>
+                setRegulatedFilter(regulatedFilter === "regulated" ? "all" : "regulated")
+              }
+              className={`px-2.5 py-1 rounded-full text-[11px] font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                regulatedFilter === "regulated"
+                  ? "bg-[#D3E3FD] dark:bg-[#004A77] text-[#202124] dark:text-[#C2E7FF] font-semibold"
+                  : "bg-[#F8F9FA] dark:bg-[#202124] text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED]"
+              }`}
+            >
+              {isEn ? "Regulated Professions" : "المهن المنظمة فقط"}
+            </button>
           </div>
         </div>
 
         {/* Desktop Progressive Disclosure Filters */}
-        {(filtersOpen || regionFilter !== "all" || regulatedFilter !== "all") && (
-          <div className="hidden md:grid grid-cols-3 gap-2.5 pt-2.5 border-t border-[#E8EAED] dark:border-[#3C4043] items-center">
+        {(filtersOpen || regionFilter !== "all" || branchFilter !== "all" || regulatedFilter !== "all") && (
+          <div className="hidden md:grid grid-cols-4 gap-2.5 pt-2.5 border-t border-[#E8EAED] dark:border-[#3C4043] items-center">
+            <AdminSelect
+              inModal
+              value={branchFilter}
+              onChange={(e) => setBranchFilter(e.target.value)}
+              options={[
+                { value: "all", label: isEn ? "Branch: All (5)" : "المجال الأكاديمي: الكل (5)" },
+                ...UNIVERSITY_BRANCHES.map((b) => ({
+                  value: b.id,
+                  label: isEn ? UNIVERSITY_BRANCH_EN_MAP[b.id] || b.nameEs : b.nameAr,
+                })),
+              ]}
+            />
             <AdminSelect
               inModal
               value={regionFilter}
@@ -358,6 +473,19 @@ export default function UniversityExplorer({ sector = "all" }) {
             >
               <AdminSelect
                 inModal
+                label={isEn ? "Academic Branch" : "المجال الأكاديمي"}
+                value={branchFilter}
+                onChange={(e) => setBranchFilter(e.target.value)}
+                options={[
+                  { value: "all", label: isEn ? "All Branches (5)" : "كل المجالات (5)" },
+                  ...UNIVERSITY_BRANCHES.map((b) => ({
+                    value: b.id,
+                    label: isEn ? UNIVERSITY_BRANCH_EN_MAP[b.id] || b.nameEs : b.nameAr,
+                  })),
+                ]}
+              />
+              <AdminSelect
+                inModal
                 label={isEn ? "Region" : "الإقليم"}
                 value={regionFilter}
                 onChange={(e) => setRegionFilter(e.target.value)}
@@ -406,55 +534,156 @@ export default function UniversityExplorer({ sector = "all" }) {
       {/* Desktop Master-Detail Split / Mobile Full-Width Directory */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         <div className="lg:col-span-5 space-y-3">
-          {/* Matched Degrees (when searching or filtering by regulation) */}
-          {matchingDegrees.length > 0 && (
+          {/* University Degrees Grouped by Academic Branch (Collapsible Accordion like FP Families) */}
+          {groupedDegreesByBranch.length > 0 && (
             <AdminCard className="divide-y divide-[#F1F3F4] dark:divide-[#3C4043] overflow-hidden">
-              <div className="px-4 py-2 bg-[#F8F9FA] dark:bg-[#202124] flex items-center gap-1.5 text-[11px] font-semibold text-[#5F6368] dark:text-[#9AA0A6]">
-                <GraduationCap className="w-3.5 h-3.5 text-[#1A73E8] dark:text-[#8AB4F8]" />
-                <span>{isEn ? `Degree Programmes · ${matchingDegrees.length}` : `التخصصات · ${matchingDegrees.length}`}</span>
+              <div className="px-4 py-2 bg-[#F8F9FA] dark:bg-[#202124] flex items-center justify-between gap-2 text-[11px] font-semibold text-[#5F6368] dark:text-[#9AA0A6]">
+                <span className="flex items-center gap-1.5 min-w-0 truncate">
+                  <GraduationCap className="w-3.5 h-3.5 text-[#1A73E8] dark:text-[#8AB4F8] shrink-0" />
+                  <span className="truncate">
+                    {isEn
+                      ? `Academic Branches (${groupedDegreesByBranch.length}) · ${matchingDegrees.length} Degrees`
+                      : `المجالات الجامعية (${groupedDegreesByBranch.length}) · ${matchingDegrees.length} تخصصاً`}
+                  </span>
+                </span>
+                <button
+                  type="button"
+                  onClick={handleCopyAllBranches}
+                  aria-label={isEn ? "Copy all university branches" : "نسخ عناوين كل المجالات الجامعية"}
+                  className="relative after:content-[''] after:absolute after:-inset-1.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white dark:bg-[#303134] border border-[#DADCE0] dark:border-[#3C4043] text-[#1967D2] dark:text-[#8AB4F8] hover:bg-[#E8F0FE] dark:hover:bg-[#3C4043] transition-colors cursor-pointer touch-manipulation shrink-0"
+                >
+                  {copiedKey === "all_branches" ? (
+                    <Check className="w-3 h-3 text-[#137333] dark:text-[#81C995]" />
+                  ) : (
+                    <Copy className="w-3 h-3" />
+                  )}
+                  <span>
+                    {copiedKey === "all_branches"
+                      ? isEn
+                        ? "Copied"
+                        : "تم النسخ"
+                      : isEn
+                      ? "Copy all"
+                      : "نسخ الكل"}
+                  </span>
+                </button>
               </div>
-              {matchingDegrees.map((deg) => {
-                const recId = `deg_${deg.id}`;
-                const isActive = activeRecord?.id === recId;
+
+              {groupedDegreesByBranch.map(({ branch, degrees }) => {
+                const isExpanded = autoExpandBranches || Boolean(expandedBranches[branch.id]);
+                const hasSelectedDeg = degrees.some((d) => activeRecord?.id === `deg_${d.id}`);
+                const isBranchCopied = copiedKey === `branch_${branch.id}`;
                 return (
-                  <button
-                    key={deg.id}
-                    type="button"
-                    onClick={() => handleSelectRecord(recId)}
-                    className={`w-full px-4 py-3 min-h-[54px] flex items-center justify-between gap-2.5 ${
-                      isEn ? "text-left" : "text-right"
-                    } transition-colors cursor-pointer ${
-                      isActive
-                        ? "bg-[#D3E3FD]/55 dark:bg-[#004A77]/70"
-                        : "hover:bg-[#F8F9FA] dark:hover:bg-[#303134]/60"
-                    }`}
-                  >
-                    <div className="min-w-0 flex-1 space-y-0.5">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="text-xs font-semibold text-[#202124] dark:text-[#E8EAED]">
-                          {isEn ? DEGREE_EN_MAP[deg.id]?.titleEn || deg.titleEs : deg.titleAr}
-                        </span>
-                        <span className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
-                          <bdi dir="ltr">{deg.titleEs}</bdi>
-                        </span>
-                      </div>
-                      <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
-                        {deg.isRegulated && (
-                          <span className="inline-flex items-center gap-1 text-[#1967D2] dark:text-[#8AB4F8] font-semibold">
-                            <ShieldAlert className="w-3 h-3" /> {isEn ? "Regulated" : "منظم"} ·
+                  <div key={branch.id}>
+                    <div
+                      className={`w-full flex items-center justify-between gap-1 ${
+                        isEn ? "pr-2.5" : "pl-2.5"
+                      } transition-colors ${
+                        hasSelectedDeg && !isExpanded
+                          ? "bg-[#D3E3FD]/35 dark:bg-[#004A77]/45"
+                          : "hover:bg-[#F8F9FA] dark:hover:bg-[#303134]/60"
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        aria-expanded={isExpanded}
+                        onClick={() => toggleBranch(branch.id)}
+                        className={`flex-1 min-w-0 px-4 py-3 min-h-[54px] flex items-center justify-between gap-2.5 ${
+                          isEn ? "text-left pr-2" : "text-right pl-2"
+                        } cursor-pointer`}
+                      >
+                        <div className="min-w-0 flex-1 space-y-0.5">
+                          <div className="text-xs font-bold text-[#202124] dark:text-[#E8EAED] truncate">
+                            {isEn ? UNIVERSITY_BRANCH_EN_MAP[branch.id] || branch.nameEs : branch.nameAr}
+                          </div>
+                          <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate">
+                            <bdi dir="ltr">{branch.nameEs}</bdi> ·{" "}
+                            <span className="font-mono font-medium">{branch.code}</span>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-2 shrink-0">
+                          <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums bg-[#E9EEF6] dark:bg-[#303134] text-[#1967D2] dark:text-[#8AB4F8]">
+                            {degrees.length}
                           </span>
+                          {isExpanded ? (
+                            <ChevronUp className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6]" />
+                          ) : (
+                            <ChevronDown className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6]" />
+                          )}
+                        </div>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => handleCopyBranch(branch, degrees)}
+                        aria-label={
+                          isEn
+                            ? `Copy ${branch.nameEs} degrees`
+                            : `نسخ تخصصات ${branch.nameAr}`
+                        }
+                        title={
+                          isEn
+                            ? `Copy ${branch.nameEs} (${degrees.length})`
+                            : `نسخ ${branch.nameAr} وتخصصاتها`
+                        }
+                        className="relative after:content-[''] after:absolute after:-inset-2 p-2 rounded-full text-[#5F6368] dark:text-[#9AA0A6] hover:bg-[#E9EEF6] dark:hover:bg-[#303134] hover:text-[#1A73E8] dark:hover:text-[#8AB4F8] transition-colors cursor-pointer touch-manipulation shrink-0"
+                      >
+                        {isBranchCopied ? (
+                          <Check className="w-3.5 h-3.5 text-[#137333] dark:text-[#81C995]" />
+                        ) : (
+                          <Copy className="w-3.5 h-3.5" />
                         )}
-                        <span>
-                          {deg.matchingUnisCount} {isEn ? "universities" : "جامعة"}
-                        </span>
-                      </div>
+                      </button>
                     </div>
-                    {isEn ? (
-                      <ChevronRight className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
-                    ) : (
-                      <ChevronLeft className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+
+                    {isExpanded && (
+                      <div className="bg-[#F8F9FA]/60 dark:bg-[#202124]/45 divide-y divide-[#F1F3F4] dark:divide-[#3C4043] border-t border-[#E8EAED] dark:border-[#3C4043]">
+                        {degrees.map((deg) => {
+                          const recId = `deg_${deg.id}`;
+                          const isActive = activeRecord?.id === recId;
+                          return (
+                            <button
+                              key={deg.id}
+                              type="button"
+                              onClick={() => handleSelectRecord(recId)}
+                              className={`w-full ps-6 pe-4 py-2.5 min-h-[52px] flex items-center justify-between gap-2.5 ${
+                                isEn ? "text-left" : "text-right"
+                              } transition-colors cursor-pointer ${
+                                isActive
+                                  ? "bg-[#D3E3FD]/55 dark:bg-[#004A77]/70"
+                                  : "hover:bg-[#E9EEF6]/60 dark:hover:bg-[#303134]/60"
+                              }`}
+                            >
+                              <div className="min-w-0 flex-1 space-y-0.5">
+                                <div className="text-xs font-semibold text-[#202124] dark:text-[#E8EAED] truncate">
+                                  {isEn ? DEGREE_EN_MAP[deg.id]?.titleEn || deg.titleEs : deg.titleAr}
+                                </div>
+                                <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
+                                  <span className="truncate">
+                                    <bdi dir="ltr">{deg.titleEs}</bdi>
+                                  </span>
+                                  {deg.isRegulated && (
+                                    <span className="inline-flex items-center gap-0.5 text-[#1967D2] dark:text-[#8AB4F8] font-semibold">
+                                      · <ShieldAlert className="w-3 h-3" /> {isEn ? "Regulated" : "منظم"}
+                                    </span>
+                                  )}
+                                  <span>
+                                    · {deg.matchingUnisCount} {isEn ? "unis" : "جامعة"}
+                                  </span>
+                                </div>
+                              </div>
+                              {isEn ? (
+                                <ChevronRight className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                              ) : (
+                                <ChevronLeft className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
                     )}
-                  </button>
+                  </div>
                 );
               })}
             </AdminCard>
@@ -474,13 +703,13 @@ export default function UniversityExplorer({ sector = "all" }) {
             <AdminCard className="divide-y divide-[#F1F3F4] dark:divide-[#3C4043] overflow-hidden">
               <div className="px-4 py-2 bg-[#F8F9FA] dark:bg-[#202124] flex items-center justify-between text-[11px] font-semibold text-[#5F6368] dark:text-[#9AA0A6]">
                 <span>{isEn ? `Universities · ${filteredUniversities.length}` : `الجامعات · ${filteredUniversities.length}`}</span>
-                {selectedDegreeId && (
+                {branchFilter !== "all" && (
                   <button
                     type="button"
-                    onClick={() => setSelectedDegreeId(null)}
+                    onClick={() => setBranchFilter("all")}
                     className="text-[#1A73E8] dark:text-[#8AB4F8] hover:underline cursor-pointer"
                   >
-                    {isEn ? "Show all degrees" : "إظهار الكل"}
+                    {isEn ? "Show all branches" : "إظهار كل المجالات"}
                   </button>
                 )}
               </div>

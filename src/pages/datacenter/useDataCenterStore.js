@@ -219,6 +219,48 @@ export function buildClientDocsMessage({ subject = "", docs = [], note = "", lan
   return lines.join("\n");
 }
 
+function formatBoldNumberedEntry(idx, primaryName, esName, isEn = false) {
+  const primary = stripEmojis(primaryName);
+  const es = stripEmojis(esName);
+  return isEn
+    ? `${LRM}${idx + 1}. *${primary}* (${es})`
+    : `${RLM}${idx + 1}. *${primary}* (${LRM}${es}${RLM})${RLM}`;
+}
+
+/**
+ * Formats a numbered list of bold directory groups (e.g. FP Families or University Branches)
+ * plus an optional closing guidance note, framed strictly in RTL for Arabic and LTR for English.
+ */
+export function buildDirectoryGroupsMessage({ items = [], footer = "", lang = "ar" }) {
+  const isEn = lang === "en";
+  const lines = items.map((item, idx) =>
+    formatBoldNumberedEntry(idx, isEn ? item.nameEn || item.nameEs : item.nameAr, item.nameEs, isEn)
+  );
+  if (footer) {
+    lines.push(`\n${frameBidiLine(footer, isEn)}`);
+  }
+  return lines.join("\n");
+}
+
+/**
+ * Formats a single group's bold title + blank line + numbered bold items
+ * framed strictly in RTL for Arabic and LTR for English.
+ */
+export function buildGroupItemsMessage({ groupName = "", groupNameEs = "", items = [], lang = "ar" }) {
+  const isEn = lang === "en";
+  const titleClean = stripEmojis(groupName);
+  const titleEsClean = stripEmojis(groupNameEs);
+  const header = isEn
+    ? `${LRM}*${titleClean}* (${titleEsClean})`
+    : `${RLM}*${titleClean}* (${LRM}${titleEsClean}${RLM})${RLM}`;
+
+  const itemLines = items.map((item, idx) =>
+    formatBoldNumberedEntry(idx, isEn ? item.nameEn || item.nameEs : item.nameAr, item.nameEs, isEn)
+  );
+
+  return [header, "", ...itemLines].join("\n");
+}
+
 /**
  * Formats legalization track and numbered steps
  * with strict RTL (\u200F) framing in Arabic and pure LTR (\u200E) in English.

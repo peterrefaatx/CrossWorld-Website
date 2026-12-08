@@ -8,6 +8,7 @@
 import {
   SPANISH_PUBLIC_UNIVERSITIES,
   SPANISH_PRIVATE_UNIVERSITIES,
+  UNIVERSITY_BRANCHES,
   DEGREE_PROGRAMS_CATALOG,
   REGIONAL_ADMISSION_CALENDARS_2026,
   REGULATED_PROFESSIONS_36,
@@ -58,6 +59,16 @@ const SYNONYM_CLUSTERS = [
   ["computer science", "informatica", "software", "programming", "برمجة", "حاسوب", "كمبيوتر", "daw", "dam", "asir"],
   ["law", "derecho", "abogado", "محاماة", "قانون", "حقوق"],
   ["business", "ade", "bba", "management", "ادارة اعمال", "بيزنس", "اقتصاد"],
+  ["economics", "economia", "finance", "finanzas", "accounting", "contabilidad", "مالية", "محاسبة"],
+  ["marketing", "advertising", "publicidad", "تسويق", "اعلان"],
+  ["international relations", "relaciones internacionales", "political science", "علاقات دولية", "علوم سياسية"],
+  ["journalism", "periodismo", "comunicacion", "media", "اعلام", "صحافة"],
+  ["biotechnology", "biotecnologia", "biomedicine", "biomedicina", "تكنولوجيا حيوية", "طب حيوي"],
+  ["mathematics", "matematicas", "physics", "fisica", "chemistry", "quimica", "biology", "biologia", "رياضيات", "فيزياء", "كيمياء", "احياء"],
+  ["translation", "traduccion", "interpretacion", "ترجمة", "لغات"],
+  ["design", "diseno", "bellas artes", "fine arts", "تصميم", "فنون"],
+  ["mechanical engineering", "ingenieria mecanica", "هندسة ميكانيكية", "electrical engineering", "ingenieria electrica", "هندسة كهربائية"],
+  ["speech therapy", "logopedia", "تخاطب", "نطق", "optometry", "optometria", "بصريات", "podiatry", "podologia", "occupational therapy", "terapia ocupacional"],
   ["high school equivalency", "homologacion de bachillerato", "bachillerato", "معادلة الثانوية", "معادلة الشهادة", "ثانوية عامة", "loe"],
   ["vocational education", "formacion profesional", "fp", "تكوين مهني", "التكوين المهني", "مهني", "todofp"],
   ["apostille", "apostilla", "legalization", "legalizacion", "تصديق", "ابوستيل", "لاهاي", "توثيق"],
@@ -267,9 +278,11 @@ function buildSearchIndex() {
   const records = [];
 
   // 1. Degrees
+  const BRANCH_MAP = Object.fromEntries(UNIVERSITY_BRANCHES.map((b) => [b.id, b]));
   DEGREE_PROGRAMS_CATALOG.forEach((d) => {
     const pubUnis = d.publicUniversityIds.map((id) => PUB_UNI_MAP[id]).filter(Boolean);
     const privUnis = d.privateUniversityIds.map((id) => PRIV_UNI_MAP[id]).filter(Boolean);
+    const branchObj = BRANCH_MAP[d.branchId];
     records.push({
       id: `deg_${d.id}`,
       type: "degree",
@@ -296,7 +309,7 @@ function buildSearchIndex() {
       internalNotes: d.internalNotes || "",
       relatedIds: [...d.publicUniversityIds.slice(0, 6).map((id) => `pub_uni_${id}`), ...d.privateUniversityIds.slice(0, 4).map((id) => `priv_uni_${id}`)],
       officialUrl: d.sourceUrl,
-      keywords: [d.branch, d.regulatedProfession, d.level, "degree", "grado", "master", "تخصص"],
+      keywords: [d.branch, branchObj?.nameAr, d.branchId, d.regulatedProfession, d.level, "degree", "grado", "master", "تخصص"].filter(Boolean),
       meta: { degree: d, pubUnis, privUnis },
     });
   });

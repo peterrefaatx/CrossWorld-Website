@@ -28,7 +28,11 @@ import {
 import { FP_CAMPUS_REGISTRY } from "@/data/datacenter/fpCampusesData";
 import { findRecordById, normalizeText } from "./searchIndex";
 import { RecordDetailPanel, VerificationBadge } from "./RecordDetailPanel";
-import { useDataCenterStore } from "./useDataCenterStore";
+import {
+  useDataCenterStore,
+  buildDirectoryGroupsMessage,
+  buildGroupItemsMessage,
+} from "./useDataCenterStore";
 import { FP_CYCLE_EN_MAP, FP_FAMILIA_EN_MAP } from "./dcI18n";
 import { trEn } from "./dcDataTranslations";
 
@@ -377,20 +381,19 @@ export default function FpExplorer({ sector = "all" }) {
   );
 
   const handleCopyAllFamilies = () => {
-    const RLM = "\u200F";
-    const LRM = "\u200E";
-    const lines = groupedCyclesByFamily.map(({ family }, idx) => {
-      if (isEn) {
-        const enName = FP_FAMILIA_EN_MAP[family.id] || family.nameEs;
-        return `${LRM}${idx + 1}. *${enName}* (${family.nameEs})`;
-      }
-      return `${RLM}${idx + 1}. *${family.nameAr}* (${LRM}${family.nameEs}${RLM})${RLM}`;
+    const text = buildDirectoryGroupsMessage({
+      items: groupedCyclesByFamily.map(({ family }) => ({
+        nameAr: family.nameAr,
+        nameEn: FP_FAMILIA_EN_MAP[family.id] || family.nameEs,
+        nameEs: family.nameEs,
+      })),
+      footer: isEn
+        ? "These are the available Higher Vocational Training (Grado Superior) professional families, each offering multiple official specialties. Let us know which field interests you so we can share its detailed programmes."
+        : "هذه هي المجالات المهنية المتاحة في التكوين المهني العالي (Grado Superior)، ويندرج تحت كل مجال عدد من التخصصات الرسمية المعتمدة. يرجى اختيار المجال المناسب لنرسل لكم قائمة التخصصات التفصيلية الخاصة به.",
+      lang: isEn ? "en" : "ar",
     });
-    const footer = isEn
-      ? `\n${LRM}These are the available Higher Vocational Training (Grado Superior) professional families, each offering multiple official specialties. Let us know which field interests you so we can share its detailed programmes.`
-      : `\n${RLM}هذه هي المجالات المهنية المتاحة في التكوين المهني العالي (${LRM}Grado Superior${RLM})، ويندرج تحت كل مجال عدد من التخصصات الرسمية المعتمدة. يرجى اختيار المجال المناسب لنرسل لكم قائمة التخصصات التفصيلية الخاصة به.${RLM}`;
     copyToClipboard(
-      [...lines, footer].join("\n"),
+      text,
       "all_families",
       isEn
         ? `Copied ${groupedCyclesByFamily.length} FP families`
@@ -399,34 +402,20 @@ export default function FpExplorer({ sector = "all" }) {
   };
 
   const handleCopyFamily = (family, cycles) => {
-    const RLM = "\u200F";
-    const LRM = "\u200E";
-    if (isEn) {
-      const enName = FP_FAMILIA_EN_MAP[family.id] || family.nameEs;
-      const lines = [
-        `${LRM}*${enName}* (${family.nameEs})`,
-        "",
-        ...cycles.map(
-          (c, idx) => `${LRM}${idx + 1}. *${(FP_CYCLE_EN_MAP[c.id] || c.titleEs).trim()}* (${c.titleEs.trim()})`
-        ),
-      ];
-      return copyToClipboard(
-        lines.join("\n"),
-        `fam_${family.id}`,
-        `Copied ${family.nameEs} (${cycles.length})`
-      );
-    }
-    const lines = [
-      `${RLM}*${family.nameAr.trim()}* (${LRM}${family.nameEs.trim()}${RLM})${RLM}`,
-      "",
-      ...cycles.map(
-        (c, idx) => `${RLM}${idx + 1}. *${c.titleAr.trim()}* (${LRM}${c.titleEs.trim()}${RLM})${RLM}`
-      ),
-    ];
+    const text = buildGroupItemsMessage({
+      groupName: isEn ? FP_FAMILIA_EN_MAP[family.id] || family.nameEs : family.nameAr,
+      groupNameEs: family.nameEs,
+      items: cycles.map((c) => ({
+        nameAr: c.titleAr,
+        nameEn: FP_CYCLE_EN_MAP[c.id] || c.titleEs,
+        nameEs: c.titleEs,
+      })),
+      lang: isEn ? "en" : "ar",
+    });
     copyToClipboard(
-      lines.join("\n"),
+      text,
       `fam_${family.id}`,
-      `تم نسخ ${family.nameAr} (${cycles.length} تخصص)`
+      isEn ? `Copied ${family.nameEs} (${cycles.length})` : `تم نسخ ${family.nameAr} (${cycles.length} تخصص)`
     );
   };
 
