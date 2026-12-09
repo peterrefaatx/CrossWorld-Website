@@ -93,23 +93,28 @@ export function AdminDropdown({
     }
   };
 
-  // Keep dropdown locked to trigger during resize and external scroll (never re-measure during internal menu scroll)
+  // Reposition on viewport resize; close immediately when scrolling any external container/page
   useEffect(() => {
     if (!isOpen) return;
 
-    const handleUpdate = (e) => {
-      if (e?.type === "scroll" && popoverRef.current && popoverRef.current.contains(e.target)) {
-        return;
-      }
+    const handleResize = () => {
       const pos = calculatePosition();
       if (pos) setCoords(pos);
     };
 
-    window.addEventListener("resize", handleUpdate);
-    window.addEventListener("scroll", handleUpdate, true);
+    const handleScroll = (e) => {
+      if (Date.now() - openedAtRef.current < 120) return;
+      if (popoverRef.current && (e.target === popoverRef.current || popoverRef.current.contains(e.target))) {
+        return;
+      }
+      setIsOpen(false);
+    };
+
+    window.addEventListener("resize", handleResize);
+    window.addEventListener("scroll", handleScroll, true);
     return () => {
-      window.removeEventListener("resize", handleUpdate);
-      window.removeEventListener("scroll", handleUpdate, true);
+      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("scroll", handleScroll, true);
     };
   }, [isOpen, calculatePosition]);
 
@@ -340,6 +345,7 @@ export function AdminDropdown({
                 <div
                   className="fixed inset-0 z-[999998] md:hidden touch-none"
                   onClick={() => setIsOpen(false)}
+                  onTouchMove={() => setIsOpen(false)}
                   aria-hidden="true"
                 />
                 <motion.div

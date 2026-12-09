@@ -251,6 +251,7 @@ export const clearWorkspaceClientStorage = () => {
       'cw_dc_report_meta_v1',
       'cw_dc_pending_sync_v1',
       'crossworld_dc_eligibility_v1',
+      'cw_dc_cutoffs_v1',
     ].forEach((k) => localStorage.removeItem(k));
   } catch {}
 };

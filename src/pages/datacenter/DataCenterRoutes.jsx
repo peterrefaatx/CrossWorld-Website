@@ -7,6 +7,7 @@ import FpExplorer from "./FpExplorer";
 import EquivalencyCenter from "./EquivalencyCenter";
 import AdmissionsHub from "./AdmissionsHub";
 import EligibilityAssistant from "./EligibilityAssistant";
+import CutoffsCalculator from "./CutoffsCalculator";
 
 export default function DataCenterRoutes() {
   return (
@@ -22,6 +23,7 @@ export default function DataCenterRoutes() {
         <Route path="equivalency" element={<EquivalencyCenter />} />
         <Route path="admissions" element={<AdmissionsHub />} />
         <Route path="eligibility" element={<EligibilityAssistant />} />
+        <Route path="cutoffs" element={<CutoffsCalculator />} />
         <Route path="*" element={<Navigate to="/datacenter" replace />} />
       </Route>
     </Routes>

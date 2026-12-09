@@ -21,6 +21,7 @@ import {
   AlertTriangle,
   ExternalLink,
   ShieldCheck,
+  Calculator,
 } from "lucide-react";
 import { toast } from "sonner";
 import { AdminThemeProvider, useAdminTheme } from "@/lib/AdminThemeContext";
@@ -85,6 +86,14 @@ const getPrimaryNav = (isEn) => [
     path: "/datacenter/eligibility",
     matchPaths: ["/datacenter/eligibility"],
     icon: CheckCircle2,
+  },
+  {
+    key: "cutoffs",
+    label: isEn ? "Cutoffs" : "حاسبة التنسيق",
+    shortLabel: isEn ? "Cutoffs" : "التنسيق",
+    path: "/datacenter/cutoffs",
+    matchPaths: ["/datacenter/cutoffs"],
+    icon: Calculator,
   },
 ];
 

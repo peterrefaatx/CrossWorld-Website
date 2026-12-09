@@ -1,6 +1,6 @@
 // CrossWorld Study Data Center Service Worker (Static-Feel Mobile Cache & Offline Shell)
-// v7: Midnight Navy shell refresh + SWR app-shell navigation, Cache-first hashed /assets/* + active chunk warming, Network-only /api/ & /auth/
-const CACHE_NAME = 'cw-datacenter-v7';
+// v8: Added /datacenter/cutoffs + Midnight Navy shell + SWR app-shell navigation, Cache-first hashed /assets/*, Network-only /api/ & /auth/
+const CACHE_NAME = 'cw-datacenter-v8';
 
 const KNOWN_DATACENTER_PATHS = new Set([
   '/datacenter',
@@ -13,6 +13,7 @@ const KNOWN_DATACENTER_PATHS = new Set([
   '/datacenter/equivalency',
   '/datacenter/admissions',
   '/datacenter/eligibility',
+  '/datacenter/cutoffs',
 ]);
 
 const PRECACHE_URLS = [
@@ -22,6 +23,7 @@ const PRECACHE_URLS = [
   '/datacenter/equivalency',
   '/datacenter/admissions',
   '/datacenter/eligibility',
+  '/datacenter/cutoffs',
   '/head-init.js',
   '/datacenter.webmanifest',
   '/images/logofooter.svg',
