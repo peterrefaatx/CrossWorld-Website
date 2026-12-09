@@ -323,7 +323,9 @@ export default function CutoffsCalculator() {
   const buildReportSections = () => {
     const isUni = state.sector === "university";
     const reg = isUni ? uniResult.region : fpResult.region;
-    const degTitle = DEGREE_EN_MAP[activeDegree.id] && isEn ? DEGREE_EN_MAP[activeDegree.id] : activeDegree.titleAr;
+    const degTitle = isEn
+      ? DEGREE_EN_MAP[activeDegree.id]?.titleEn || activeDegree.titleEs
+      : activeDegree.titleAr;
     const fam = FP_FAMILIAS_26.find((f) => f.id === state.familiaId);
 
     const commonLines = [
@@ -367,15 +369,19 @@ export default function CutoffsCalculator() {
           `${isEn ? "Converted FP Score:" : "درجة المفاضلة المحولة:"} ${fpResult.fpScore.toFixed(2)} / 10.00`,
           `${isEn ? "Indicative Range:" : "نطاق التنسيق الاسترشادي بالإقليم:"} ${fpResult.targetRange.low} – ${fpResult.targetRange.high}`,
           `${isEn ? "Homologación Status:" : "حالة المعادلة:"} ${state.homologacionStatus}`,
-          fpResult.priorityNoticeAr,
+          isEn ? fpResult.priorityNoticeEn : fpResult.priorityNoticeAr,
           `${isEn ? "Assessment:" : "التقييم:"} ${isEn ? fpResult.statusEn : fpResult.statusAr}`,
         ],
       },
       {
         heading: isEn ? "Regional FP Rules & Portal" : "قواعد FP في الإقليم وبوابة التقديم",
         lines: [
-          `${isEn ? "Quotas (Cupos):" : "الحصص:"} ${reg.fp.cuposSummaryAr}`,
-          reg.fp.volantePolicyAr,
+          isEn
+            ? "Quotas (Cupos): Bachillerato (~45%–60%) · Grado Medio (~30%–40%) · Entrance Exams (~10%)"
+            : `الحصص: ${reg.fp.cuposSummaryAr}`,
+          isEn
+            ? "Public FP centers generally require a finalized Bachillerato Homologación or prioritize resolved credentials over conditional Volante receipts."
+            : reg.fp.volantePolicyAr,
           reg.fp.portalUrl,
           isEn ? CUTOFFS_METADATA.disclaimerEn : CUTOFFS_METADATA.disclaimerAr,
         ],
@@ -773,7 +779,7 @@ export default function CutoffsCalculator() {
                 onChange={(e) => handleDegreeChange(e.target.value)}
                 options={gradoPrograms.map((d) => ({
                   value: d.id,
-                  label: isEn ? DEGREE_EN_MAP[d.id] || d.titleEs : `${d.titleAr} — ${d.titleEs}`,
+                  label: isEn ? DEGREE_EN_MAP[d.id]?.titleEn || d.titleEs : `${d.titleAr} — ${d.titleEs}`,
                 }))}
               />
             ) : (
@@ -976,7 +982,7 @@ export default function CutoffsCalculator() {
                 <div className="p-2.5 rounded-lg bg-[#F8FAFD] dark:bg-[#081726] flex items-center text-[11px] text-[#5F6368] dark:text-[#94ADC7]">
                   <span>
                     {isEn
-                      ? `Quotas: ${fpResult.region.fp.cuposSummaryAr}`
+                      ? "Quotas: Bachillerato (~45%–60%) · Grado Medio (~30%–40%) · Entrance Exams (~10%)"
                       : `حصص القبول: ${fpResult.region.fp.cuposSummaryAr}`}
                   </span>
                 </div>
@@ -1066,7 +1072,7 @@ export default function CutoffsCalculator() {
                     </strong>
                   </span>
                   <span>
-                    {fpResult.famBand.demandLabelAr}
+                    {isEn ? fpResult.famBand.demandLabelEn : fpResult.famBand.demandLabelAr}
                   </span>
                 </div>
               ) : null}
@@ -1152,7 +1158,9 @@ export default function CutoffsCalculator() {
               {isEn ? "Regional FP Admission Policy" : "سياسة القبول والمفاضلة في الإقليم"}
             </div>
             <p className="text-[#5F6368] dark:text-[#94ADC7] leading-relaxed">
-              {fpResult.priorityNoticeAr} — {fpResult.region.fp.volantePolicyAr}
+              {isEn
+                ? `${fpResult.priorityNoticeEn} Public FP portals normally give final ranking priority to resolved Homologación credentials over conditional Volante receipts.`
+                : `${fpResult.priorityNoticeAr} — ${fpResult.region.fp.volantePolicyAr}`}
             </p>
           </div>
         )}

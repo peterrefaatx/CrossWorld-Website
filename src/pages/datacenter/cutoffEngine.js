@@ -440,6 +440,7 @@ export function evaluateFpCutoff({
     baseCutoff: { low: 5.5, mid: 6.5, high: 7.5 },
     relatedTrackId: "ciencias_tecnologia",
     demandLabelAr: "تقدير عام",
+    demandLabelEn: "General Estimate",
   };
 
   const shift = region.fp?.cutoffShift || 0;
@@ -501,6 +502,12 @@ export function evaluateFpCutoff({
         : region.fp?.modalidadVinculadaPriority && hasTrackPriority
         ? "ميزة إضافية: مسارك الثانوي متوافق مع العائلة المهنية مما يمنحك أولوية داخل حصة Bachillerato."
         : "الإقليم يرتب المتقدمين داخل الحصة بالدرجة المحولة أساساً.",
+    priorityNoticeEn:
+      region.fp?.modalidadVinculadaPriority && !hasTrackPriority
+        ? "Note: This region prioritizes applicants from a linked Bachillerato track before comparing raw scores."
+        : region.fp?.modalidadVinculadaPriority && hasTrackPriority
+        ? "Priority Advantage: Your high school track matches this FP family within the Bachillerato quota."
+        : "This region ranks applicants within the quota primarily by converted grade.",
     statusKey,
     statusAr,
     statusEn,
