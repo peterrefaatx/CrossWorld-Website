@@ -20,7 +20,6 @@ import { DEGREE_PROGRAMS_CATALOG } from "@/data/datacenter/universitiesData";
 import { FP_FAMILIAS_26, FP_CYCLES_CATALOG } from "@/data/datacenter/fpData";
 import {
   COUNTRY_CUTOFF_PROFILES,
-  COMING_COUNTRIES_ROADMAP,
   ALL_SPAIN_REGIONAL_RULES,
   PCE_SUBJECTS,
   TRACK_OPTIONS,
@@ -498,30 +497,17 @@ export default function CutoffsCalculator() {
             </span>
           </div>
 
-          {/* Country Selector + Roadmap note */}
-          <div>
-            <AdminSelect
-              inModal
-              label={isEn ? "Education Country" : "دولة الشهادة الثانوية"}
-              value={state.countryId}
-              onChange={(e) => setState((prev) => ({ ...prev, countryId: e.target.value }))}
-              options={COUNTRY_CUTOFF_PROFILES.map((c) => ({
-                value: c.id,
-                label: `${c.flag} ${isEn ? c.nameEn : c.nameAr} (${isEn ? "National + Intl" : "الوطنية + الإنترناشيونال"})`,
-              }))}
-            />
-            <div className="mt-1.5 flex flex-wrap items-center gap-1 text-[10px] text-[#5F6368] dark:text-[#94ADC7]">
-              <span>{isEn ? "Next countries:" : "قريباً بالدور:"}</span>
-              {COMING_COUNTRIES_ROADMAP.map((item) => (
-                <span
-                  key={item.id}
-                  className="px-1.5 py-0.5 rounded bg-[#F1F3F4] dark:bg-[#162C46] text-[#5F6368] dark:text-[#94ADC7]"
-                >
-                  {item.flag} {isEn ? item.nameEn : item.nameAr}
-                </span>
-              ))}
-            </div>
-          </div>
+          {/* Country Selector */}
+          <AdminSelect
+            inModal
+            label={isEn ? "Education Country" : "دولة الشهادة الثانوية"}
+            value={state.countryId}
+            onChange={(e) => setState((prev) => ({ ...prev, countryId: e.target.value }))}
+            options={COUNTRY_CUTOFF_PROFILES.map((c) => ({
+              value: c.id,
+              label: `${c.flag} ${isEn ? c.nameEn : c.nameAr} (${isEn ? "National + Intl" : "الوطنية + الإنترناشيونال"})`,
+            }))}
+          />
 
           {/* Certificate Selector grouped cleanly */}
           <AdminSelect

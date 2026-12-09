@@ -3,7 +3,6 @@ import { createPortal } from "react-dom";
 import { ChevronDown, Check, Filter } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAdminTheme } from "@/lib/AdminThemeContext";
-import { useBodyScrollLock } from "@/lib/useBodyScrollLock";
 import { useOverlayHistory } from "@/lib/useOverlayHistory";
 import { useAdminModal } from "./AdminModalContext";
 
@@ -35,7 +34,6 @@ export function AdminDropdown({
   const openedAtRef = useRef(0);
 
   const { adminTheme, isDark } = useAdminTheme();
-  useBodyScrollLock(isOpen, 767);
   useOverlayHistory(isOpen, () => setIsOpen(false));
   const { inModal } = useAdminModal();
   const isInModal = inModalProp !== undefined ? inModalProp : inModal;
@@ -341,13 +339,6 @@ export function AdminDropdown({
         createPortal(
           <AnimatePresence>
             {isOpen && coords && (
-              <>
-                <div
-                  className="fixed inset-0 z-[999998] md:hidden touch-none"
-                  onClick={() => setIsOpen(false)}
-                  onTouchMove={() => setIsOpen(false)}
-                  aria-hidden="true"
-                />
                 <motion.div
                   ref={popoverRef}
                   role="listbox"
@@ -424,7 +415,6 @@ export function AdminDropdown({
                   })}
                   </div>
                 </motion.div>
-              </>
             )}
           </AnimatePresence>,
           document.body
