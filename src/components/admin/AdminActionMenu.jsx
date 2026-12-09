@@ -44,15 +44,15 @@ export function AdminActionMenu({
       badgeBg: "bg-[#F0F4F9] text-[#3C4043] border-0",
     },
     dark: {
-      bgTrigger: "bg-[#303134] text-[#E8EAED] hover:bg-[#3C4043] border-0 shadow-xs",
-      focusRing: "ring-2 ring-[#8AB4F8]/40 bg-[#282A2C]",
-      popoverBg: "bg-[#282A2C]",
+      bgTrigger: "bg-[#162C46] text-[#E8F0F8] hover:bg-[#213D5D] border-0 shadow-xs",
+      focusRing: "ring-2 ring-[#8AB4F8]/40 bg-[#0F2136]",
+      popoverBg: "bg-[#0F2136]",
       popoverBorder: "border-0",
       popoverShadow: "shadow-2xl",
-      itemHover: "hover:bg-[#35373A] text-[#E8EAED]",
+      itemHover: "hover:bg-[#1C3654] text-[#E8F0F8]",
       itemDanger: "text-[#F28B82] hover:bg-[#3C1E1E]",
-      iconMuted: "text-[#9AA0A6]",
-      badgeBg: "bg-[#282A2C] text-[#BDC1C6] border-0",
+      iconMuted: "text-[#94ADC7]",
+      badgeBg: "bg-[#0F2136] text-[#B9CBE0] border-0",
     },
   };
 
@@ -202,7 +202,7 @@ export function AdminActionMenu({
                 className={`rounded-xl border overflow-hidden shadow-2xl admin-scope font-gsc select-none ${
                   th.popoverBg
                 } ${th.popoverBorder} ${th.popoverShadow} ${
-                  isDark ? "text-[#E8EAED]" : "text-[#111827]"
+                  isDark ? "text-[#E8F0F8]" : "text-[#111827]"
                 }`}
                 onClick={(e) => e.stopPropagation()}
               >
@@ -238,7 +238,7 @@ export function AdminActionMenu({
                           setIsOpen(false);
                           item.onClick?.(e);
                         }}
-                        className={`w-full flex items-center justify-between px-3.5 py-2.5 text-left border-b border-[#F3F4F6] dark:border-[#35373A] last:border-b-0 transition-colors duration-150 cursor-pointer select-none group min-h-[38px] ${
+                        className={`w-full flex items-center justify-between px-3.5 py-2.5 text-left border-b border-[#F3F4F6] dark:border-[#1C3654] last:border-b-0 transition-colors duration-150 cursor-pointer select-none group min-h-[38px] ${
                           isDanger ? th.itemDanger : th.itemHover
                         }`}
                         role="menuitem"

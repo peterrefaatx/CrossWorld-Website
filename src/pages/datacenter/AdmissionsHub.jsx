@@ -77,14 +77,14 @@ export default function AdmissionsHub() {
     <div className="space-y-4">
       <AdminCard className="p-4 sm:p-5 space-y-3">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div className="grid grid-cols-2 sm:inline-flex rounded-full bg-[#F1F3F4] dark:bg-[#202124] p-1 w-full sm:w-auto shrink-0">
+          <div className="grid grid-cols-2 sm:inline-flex rounded-full bg-[#F1F3F4] dark:bg-[#081726] p-1 w-full sm:w-auto shrink-0">
             <button
               type="button"
               onClick={() => setTab("universities")}
               className={`px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer truncate ${
                 tab === "universities"
                   ? "bg-[#1A73E8] text-white"
-                  : "text-[#5F6368] dark:text-[#9AA0A6]"
+                  : "text-[#5F6368] dark:text-[#94ADC7]"
               }`}
             >
               {isEn ? "Public Universities (18)" : "الجامعات الحكومية (18)"}
@@ -95,7 +95,7 @@ export default function AdmissionsHub() {
               className={`px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer truncate ${
                 tab === "fp"
                   ? "bg-[#1A73E8] text-white"
-                  : "text-[#5F6368] dark:text-[#9AA0A6]"
+                  : "text-[#5F6368] dark:text-[#94ADC7]"
               }`}
             >
               {isEn ? "Vocational FP (15)" : "التكوين المهني (15)"}
@@ -112,7 +112,7 @@ export default function AdmissionsHub() {
         <div className="flex flex-col sm:flex-row gap-2.5">
           <div className="relative flex-1">
             <Search
-              className={`w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] absolute ${
+              className={`w-4 h-4 text-[#5F6368] dark:text-[#94ADC7] absolute ${
                 isEn ? "left-3.5" : "right-3.5"
               } top-1/2 -translate-y-1/2 pointer-events-none`}
             />
@@ -125,7 +125,7 @@ export default function AdmissionsHub() {
               }
               className={`w-full h-10 ${
                 isEn ? "pl-10 pr-9" : "pr-10 pl-9"
-              } rounded-full bg-[#E9EEF6] dark:bg-[#303134] text-xs text-[#202124] dark:text-[#E8EAED] placeholder:text-[#5F6368] dark:placeholder:text-[#9AA0A6] focus:outline-none focus:bg-white dark:focus:bg-[#202124] focus:ring-2 focus:ring-[#1A73E8]/30`}
+              } rounded-full bg-[#E9EEF6] dark:bg-[#162C46] text-xs text-[#202124] dark:text-[#E8F0F8] placeholder:text-[#5F6368] dark:placeholder:text-[#94ADC7] border-0 focus:outline-none focus:bg-white dark:focus:bg-[#081726] focus:ring-2 focus:ring-[#1A73E8]/30 dark:focus:ring-[#8AB4F8]/40 transition-all`}
             />
             {query && (
               <button
@@ -165,7 +165,7 @@ export default function AdmissionsHub() {
       <AdminCard className="hidden md:block overflow-hidden">
         <div className="overflow-x-auto">
           <table className={`w-full text-xs ${isEn ? "text-left" : "text-right"}`}>
-            <thead className="bg-[#F8F9FA] dark:bg-[#202124] border-b border-[#E8EAED] dark:border-[#3C4043] text-[11px] font-semibold text-[#5F6368] dark:text-[#9AA0A6]">
+            <thead className="bg-[#F8F9FA] dark:bg-[#081726] border-b border-[#E8EAED] dark:border-[#213D5D] text-[11px] font-semibold text-[#5F6368] dark:text-[#94ADC7]">
               <tr>
                 <th className="py-3 px-4">{isEn ? "Region / Portal" : "الإقليم / البوابة"}</th>
                 <th className="py-3 px-4">{isEn ? "2027–2028 Status & Notes" : "حالة دورة 2027–2028"}</th>
@@ -173,7 +173,7 @@ export default function AdmissionsHub() {
                 <th className="py-3 px-4 text-end">{isEn ? "Actions" : "إجراءات"}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#F1F3F4] dark:divide-[#3C4043]">
+            <tbody className="divide-y divide-[#F1F3F4] dark:divide-[#213D5D]">
               {items.map((cal) => {
                 const isUniv = tab === "universities";
                 const titleAr = isUniv ? cal.nameAr : cal.regionAr;
@@ -181,19 +181,19 @@ export default function AdmissionsHub() {
                 const badgeCls =
                   cal.nextCycle2027Status === "upcoming"
                     ? "bg-[#E6F4EA] dark:bg-[#1E8E3E]/20 text-[#137333] dark:text-[#81C995]"
-                    : "bg-[#E8F0FE] dark:bg-[#004A77] text-[#1967D2] dark:text-[#C2E7FF]";
+                    : "bg-[#E8F0FE] dark:bg-[#0E4B82] text-[#1967D2] dark:text-[#C2E7FF]";
                 const statusMap = isEn ? ADMISSION_STATUS_LABELS_EN : ADMISSION_STATUS_LABELS_AR;
 
                 return (
                   <tr
                     key={cal.id}
-                    className="hover:bg-[#F8F9FA] dark:hover:bg-[#303134]/50 transition-colors align-top"
+                    className="hover:bg-[#F8F9FA] dark:hover:bg-[#162C46]/50 transition-colors align-top"
                   >
                     <td className="py-3 px-4 min-w-[200px]">
-                      <div className="font-bold text-[#202124] dark:text-[#E8EAED]">
+                      <div className="font-bold text-[#202124] dark:text-[#E8F0F8]">
                         {isEn ? titleEs : titleAr}
                       </div>
-                      <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
+                      <div className="text-[11px] text-[#5F6368] dark:text-[#94ADC7]">
                         <bdi dir="auto">{isEn ? trEn(cal.portalName || titleAr, isEn) : titleEs}</bdi>
                         {!isEn && cal.portalName ? ` · ${cal.portalName}` : ""}
                       </div>
@@ -208,7 +208,7 @@ export default function AdmissionsHub() {
                       </div>
                     </td>
 
-                    <td className="py-3 px-4 text-[11px] text-[#5F6368] dark:text-[#9AA0A6] space-y-0.5 min-w-[240px]">
+                    <td className="py-3 px-4 text-[11px] text-[#5F6368] dark:text-[#94ADC7] space-y-0.5 min-w-[240px]">
                       {isUniv ? (
                         <>
                           <div>
@@ -253,7 +253,7 @@ export default function AdmissionsHub() {
                           href={cal.portalUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="relative after:content-[''] after:absolute after:-inset-y-2 after:inset-x-0 inline-flex items-center gap-1 px-2.5 h-7 rounded-full bg-[#F1F3F4] dark:bg-[#303134] text-[11px] font-semibold text-[#1A73E8] dark:text-[#8AB4F8] hover:underline touch-manipulation"
+                          className="relative after:content-[''] after:absolute after:-inset-y-2 after:inset-x-0 inline-flex items-center gap-1 px-2.5 h-7 rounded-full bg-[#F1F3F4] dark:bg-[#162C46] text-[11px] font-semibold text-[#1A73E8] dark:text-[#8AB4F8] hover:underline touch-manipulation"
                         >
                           <span>{isEn ? "Portal" : "البوابة"}</span>
                           <ExternalLink className="w-3 h-3" />
@@ -277,17 +277,17 @@ export default function AdmissionsHub() {
           const badgeCls =
             cal.nextCycle2027Status === "upcoming"
               ? "bg-[#E6F4EA] dark:bg-[#1E8E3E]/20 text-[#137333] dark:text-[#81C995]"
-              : "bg-[#E8F0FE] dark:bg-[#004A77] text-[#1967D2] dark:text-[#C2E7FF]";
+              : "bg-[#E8F0FE] dark:bg-[#0E4B82] text-[#1967D2] dark:text-[#C2E7FF]";
           const statusMap = isEn ? ADMISSION_STATUS_LABELS_EN : ADMISSION_STATUS_LABELS_AR;
 
           return (
             <AdminCard key={cal.id} className="p-4 space-y-2.5 text-xs">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <h3 className="text-sm font-bold text-[#202124] dark:text-[#E8EAED]">
+                  <h3 className="text-sm font-bold text-[#202124] dark:text-[#E8F0F8]">
                     {isEn ? titleEs : titleAr}
                   </h3>
-                  <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
+                  <div className="text-[11px] text-[#5F6368] dark:text-[#94ADC7]">
                     <bdi dir="auto">{isEn ? trEn(cal.portalName || titleAr, isEn) : titleEs}</bdi>
                     {!isEn && cal.portalName ? ` · ${cal.portalName}` : ""}
                   </div>
@@ -306,7 +306,7 @@ export default function AdmissionsHub() {
                     href={cal.portalUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="relative after:content-[''] after:absolute after:-inset-y-2 after:inset-x-0 inline-flex items-center gap-1 px-2.5 h-7 rounded-full bg-[#F1F3F4] dark:bg-[#303134] text-[11px] font-semibold text-[#1A73E8] dark:text-[#8AB4F8] hover:underline touch-manipulation"
+                    className="relative after:content-[''] after:absolute after:-inset-y-2 after:inset-x-0 inline-flex items-center gap-1 px-2.5 h-7 rounded-full bg-[#F1F3F4] dark:bg-[#162C46] text-[11px] font-semibold text-[#1A73E8] dark:text-[#8AB4F8] hover:underline touch-manipulation"
                   >
                     <span>{isEn ? "Portal" : "البوابة"}</span>
                     <ExternalLink className="w-3 h-3" />
@@ -324,7 +324,7 @@ export default function AdmissionsHub() {
                 <bdi dir="auto">{trEn(cal.nextCycleNote, isEn)}</bdi>
               </p>
 
-              <div className="p-3 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-1 text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
+              <div className="p-3 rounded-xl bg-[#F8F9FA] dark:bg-[#081726] space-y-1 text-[11px] text-[#5F6368] dark:text-[#94ADC7]">
                 {isUniv ? (
                   <>
                     <div>

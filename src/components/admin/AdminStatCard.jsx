@@ -24,7 +24,7 @@ export function AdminStatCard({
 
   const badgeClasses = {
     default:
-      "bg-[#F1F3F4] dark:bg-[#303134] text-[#3C4043] dark:text-[#BDC1C6] border-[#DADCE0] dark:border-[#3C4043]",
+      "bg-[#F1F3F4] dark:bg-[#162C46] text-[#3C4043] dark:text-[#B9CBE0] border-[#DADCE0] dark:border-[#213D5D]",
     urgent:
       "bg-[#FCE8E6] dark:bg-[#3C1E1E] text-[#D93025] dark:text-[#F28B82] border-[#FAD2CF] dark:border-[#5C2B29]",
     success:
@@ -34,9 +34,9 @@ export function AdminStatCard({
   return (
     <div
       onClick={onClick}
-      className={`rounded-lg p-3.5 sm:p-5 flex flex-col justify-between transition-all duration-150 bg-white dark:bg-[#282A2C] border-0 shadow-none ${
+      className={`rounded-lg p-3.5 sm:p-5 flex flex-col justify-between transition-all duration-150 bg-white dark:bg-[#0F2136] border-0 shadow-none ${
         onClick
-          ? "hover:bg-[#F8FAFD] dark:hover:bg-[#303134] cursor-pointer active:scale-[0.99]"
+          ? "hover:bg-[#F8FAFD] dark:hover:bg-[#162C46] cursor-pointer active:scale-[0.99]"
           : ""
       } ${className}`}
     >
@@ -47,12 +47,12 @@ export function AdminStatCard({
               accentDashMap[accentColor] || accentDashMap.blue
             }`}
           />
-          <span className="text-xs font-medium truncate text-[#5F6368] dark:text-[#9AA0A6] font-gsc">
+          <span className="text-xs font-medium truncate text-[#5F6368] dark:text-[#94ADC7] font-gsc">
             {label}
           </span>
         </div>
         {Icon && (
-          <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center shrink-0 bg-[#F1F3F4] dark:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6]">
+          <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center shrink-0 bg-[#F1F3F4] dark:bg-[#162C46] text-[#5F6368] dark:text-[#94ADC7]">
             <Icon className="w-3 sm:w-3.5 h-3 sm:h-3.5" />
           </div>
         )}
@@ -60,9 +60,9 @@ export function AdminStatCard({
 
       <div className="flex items-baseline gap-1.5 sm:gap-2 flex-wrap">
         {loading ? (
-          <div className="h-7 sm:h-8 w-16 sm:w-20 bg-[#F1F3F4] dark:bg-[#303134] rounded animate-pulse" />
+          <div className="h-7 sm:h-8 w-16 sm:w-20 bg-[#F1F3F4] dark:bg-[#162C46] rounded animate-pulse" />
         ) : (
-          <div className="text-xl sm:text-[26px] font-normal tracking-tight font-gsc tabular-nums text-[#202124] dark:text-[#E8EAED]">
+          <div className="text-xl sm:text-[26px] font-normal tracking-tight font-gsc tabular-nums text-[#202124] dark:text-[#E8F0F8]">
             {value}
           </div>
         )}
@@ -79,7 +79,7 @@ export function AdminStatCard({
       </div>
 
       {sub && (
-        <div className="text-[11px] font-normal mt-1.5 truncate text-[#5F6368] dark:text-[#9AA0A6]">
+        <div className="text-[11px] font-normal mt-1.5 truncate text-[#5F6368] dark:text-[#94ADC7]">
           {sub}
         </div>
       )}

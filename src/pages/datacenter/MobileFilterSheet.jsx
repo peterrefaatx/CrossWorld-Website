@@ -54,7 +54,7 @@ export function MobileFilterSheet({
     >
       <div
         ref={sheetRef}
-        className="w-full max-h-[85dvh] flex flex-col overflow-hidden rounded-t-2xl bg-white dark:bg-[#282A2C] shadow-2xl animate-mobile-bottom-sheet"
+        className="w-full max-h-[85dvh] flex flex-col overflow-hidden rounded-t-2xl bg-white dark:bg-[#0F2136] shadow-2xl animate-mobile-bottom-sheet"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Mobile Grab Handle */}
@@ -65,8 +65,8 @@ export function MobileFilterSheet({
           <span className="w-10 h-1 rounded-full bg-[#DADCE0] dark:bg-[#5F6368]" />
         </div>
 
-        <div className="shrink-0 flex items-center justify-between px-4 pt-1.5 pb-3 border-b border-[#E8EAED] dark:border-[#3C4043]">
-          <span className="text-sm font-bold text-[#202124] dark:text-[#E8EAED]">{title}</span>
+        <div className="shrink-0 flex items-center justify-between px-4 pt-1.5 pb-3 border-b border-[#E8EAED] dark:border-[#213D5D]">
+          <span className="text-sm font-bold text-[#202124] dark:text-[#E8F0F8]">{title}</span>
           <button
             type="button"
             onClick={onClose}
@@ -85,7 +85,7 @@ export function MobileFilterSheet({
         </div>
 
         <div
-          className="shrink-0 grid grid-cols-2 gap-2 px-4 pt-3 border-t border-[#E8EAED] dark:border-[#3C4043] bg-white dark:bg-[#282A2C]"
+          className="shrink-0 grid grid-cols-2 gap-2 px-4 pt-3 border-t border-[#E8EAED] dark:border-[#213D5D] bg-white dark:bg-[#0F2136]"
           style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom, 0px))" }}
         >
           <AdminButton

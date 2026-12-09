@@ -322,43 +322,43 @@ export const MODAL_THEMES = {
     shortLabel: "Dark",
     dot: "bg-[#8AB4F8]",
     backdrop: "bg-black/70",
-    cardBg: "bg-[#282A2C]",
+    cardBg: "bg-[#0F2136]",
     cardBorder: "border-0",
     shadow: "shadow-none",
-    subStripBg: "bg-[#202124]",
-    subStripBorder: "border-b border-[#202124]",
-    headerBorder: "border-b border-[#202124]",
-    footerBg: "bg-[#202124]",
-    footerBorder: "border-t border-[#202124]",
-    textPrimary: "text-[#E8EAED]",
-    textSecondary: "text-[#9AA0A6]",
-    textMuted: "text-[#9AA0A6]",
-    iconBoxBg: "bg-[#004A77] text-[#8AB4F8]",
+    subStripBg: "bg-[#081726]",
+    subStripBorder: "border-b border-[#081726]",
+    headerBorder: "border-b border-[#081726]",
+    footerBg: "bg-[#081726]",
+    footerBorder: "border-t border-[#081726]",
+    textPrimary: "text-[#E8F0F8]",
+    textSecondary: "text-[#94ADC7]",
+    textMuted: "text-[#94ADC7]",
+    iconBoxBg: "bg-[#0E4B82] text-[#8AB4F8]",
     iconColor: "text-[#8AB4F8]",
-    segmentedTrack: "bg-[#202124]",
-    activeTab: "bg-[#004A77] text-[#C2E7FF] font-medium",
-    inactiveTab: "text-[#9AA0A6] hover:text-[#E8EAED]",
-    badgeBg: "bg-[#303134] text-[#BDC1C6] border-0",
-    metricPill: "bg-[#303134] text-[#9AA0A6]",
-    metricValue: "text-[#E8EAED]",
-    inputBg: "bg-[#202124] text-[#E8EAED] placeholder:text-[#9AA0A6] border-0 focus:ring-2 focus:ring-[#8AB4F8]/40",
-    searchBg: "bg-[#303134] hover:bg-[#202124] focus:bg-[#202124] text-[#E8EAED] placeholder:text-[#9AA0A6] border-0 focus:ring-2 focus:ring-[#8AB4F8]/40",
+    segmentedTrack: "bg-[#081726]",
+    activeTab: "bg-[#0E4B82] text-[#C2E7FF] font-medium",
+    inactiveTab: "text-[#94ADC7] hover:text-[#E8F0F8]",
+    badgeBg: "bg-[#162C46] text-[#B9CBE0] border-0",
+    metricPill: "bg-[#162C46] text-[#94ADC7]",
+    metricValue: "text-[#E8F0F8]",
+    inputBg: "bg-[#081726] text-[#E8F0F8] placeholder:text-[#94ADC7] border-0 focus:ring-2 focus:ring-[#8AB4F8]/40",
+    searchBg: "bg-[#162C46] hover:bg-[#081726] focus:bg-[#081726] text-[#E8F0F8] placeholder:text-[#94ADC7] border-0 focus:ring-2 focus:ring-[#8AB4F8]/40",
     accentCheckbox: "accent-[#8AB4F8]",
-    btnPrimary: "bg-[#8AB4F8] hover:bg-[#AECBFA] active:scale-[0.99] text-[#202124] font-medium",
-    btnSecondary: "bg-[#303134] hover:bg-[#3C4043] text-[#8AB4F8] border-0",
+    btnPrimary: "bg-[#8AB4F8] hover:bg-[#AECBFA] active:scale-[0.99] text-[#081726] font-medium",
+    btnSecondary: "bg-[#162C46] hover:bg-[#213D5D] text-[#8AB4F8] border-0",
     tableBorder: "border-0",
-    tableHeaderBg: "bg-[#202124] text-[#9AA0A6]",
-    tableDivide: "divide-[#202124]",
-    tableRowHover: "hover:bg-[#303134]",
-    avatarBg: "bg-[#004A77] text-[#C2E7FF]",
+    tableHeaderBg: "bg-[#081726] text-[#94ADC7]",
+    tableDivide: "divide-[#081726]",
+    tableRowHover: "hover:bg-[#162C46]",
+    avatarBg: "bg-[#0E4B82] text-[#C2E7FF]",
     subBadge: "bg-[#133A20] text-[#81C995]",
-    optOutBadge: "bg-[#303134] text-[#80868B]",
-    actionCardBg: "bg-[#202124]",
-    previewCardBg: "bg-[#282A2C]",
-    previewInnerBg: "bg-[#202124]",
-    previewHeaderBg: "bg-[#202124]",
-    previewFooterBg: "bg-[#202124] text-[#9AA0A6]",
-    previewBadge: "bg-[#303134] text-[#BDC1C6] border-0",
+    optOutBadge: "bg-[#162C46] text-[#80868B]",
+    actionCardBg: "bg-[#081726]",
+    previewCardBg: "bg-[#0F2136]",
+    previewInnerBg: "bg-[#081726]",
+    previewHeaderBg: "bg-[#081726]",
+    previewFooterBg: "bg-[#081726] text-[#94ADC7]",
+    previewBadge: "bg-[#162C46] text-[#B9CBE0] border-0",
   },
 };
 
@@ -1004,7 +1004,7 @@ export default function Submissions() {
       {/* ── Filter & Search Toolbar ── */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 font-gsc">
         {/* Status Filter Tabs - Theme Aware Segmented Control */}
-        <div className="flex items-center p-1 rounded-xl bg-[#E1E8F5] dark:bg-[#252729] max-w-full overflow-x-auto no-scrollbar flex-nowrap shrink-0">
+        <div className="flex items-center p-1 rounded-xl bg-[#E1E8F5] dark:bg-[#0B1C2F] max-w-full overflow-x-auto no-scrollbar flex-nowrap shrink-0">
           {[
             { id: "all", label: "All", count: list.length },
             { id: "new", label: "New", count: newCount, urgent: newCount > 0 },
@@ -1039,8 +1039,8 @@ export default function Submissions() {
               onClick={() => setFilterStatus(tab.id)}
               className={`px-3 py-1.5 text-xs rounded-lg transition-all cursor-pointer shrink-0 flex items-center gap-1.5 ${
                 filterStatus === tab.id
-                  ? "bg-white dark:bg-[#004A77] text-[#1A73E8] dark:text-[#C2E7FF] font-medium"
-                  : "text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED]"
+                  ? "bg-white dark:bg-[#0E4B82] text-[#1A73E8] dark:text-[#C2E7FF] font-medium"
+                  : "text-[#5F6368] dark:text-[#94ADC7] hover:text-[#202124] dark:hover:text-[#E8F0F8]"
               }`}
             >
               <span>{tab.label}</span>
@@ -1048,7 +1048,7 @@ export default function Submissions() {
                 className={`text-[10px] px-1.5 py-0.2 rounded font-mono font-medium ${
                   tab.urgent
                     ? "bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300"
-                    : "bg-[#F0F4F9] dark:bg-[#1E1F20] text-[#3C4043] dark:text-[#BDC1C6]"
+                    : "bg-[#F0F4F9] dark:bg-[#081726] text-[#3C4043] dark:text-[#B9CBE0]"
                 }`}
               >
                 {tab.count}
@@ -1094,7 +1094,7 @@ export default function Submissions() {
       {/* ── Submissions Ingestion Pipeline List ── */}
       <div className={`${th.cardBg} rounded-lg overflow-hidden`}>
         {/* Sub-header strip with metrics */}
-        <div className={`px-4 sm:px-5 py-3 ${th.subStripBg} border-b border-[#F0F4F9] dark:border-[#282A2C] flex items-center justify-between text-xs`}>
+        <div className={`px-4 sm:px-5 py-3 ${th.subStripBg} border-b border-[#F0F4F9] dark:border-[#0F2136] flex items-center justify-between text-xs`}>
           <div className="flex items-center gap-2">
             <span className={`font-semibold ${th.textPrimary}`}>
               {filterStatus === "all"
@@ -1120,7 +1120,7 @@ export default function Submissions() {
         </div>
 
         {/* Column Headers for Desktop */}
-        <div className={`hidden md:grid md:grid-cols-12 gap-3 px-5 py-2.5 border-b border-[#F0F4F9] dark:border-[#282A2C] text-[12px] font-medium ${th.textMuted} ${th.subStripBg}`}>
+        <div className={`hidden md:grid md:grid-cols-12 gap-3 px-5 py-2.5 border-b border-[#F0F4F9] dark:border-[#0F2136] text-[12px] font-medium ${th.textMuted} ${th.subStripBg}`}>
           <div className="col-span-5">Client</div>
           <div className="col-span-3">Service & Date</div>
           <div className="col-span-2 text-left">Status</div>

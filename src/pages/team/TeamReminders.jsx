@@ -381,7 +381,7 @@ export default function TeamReminders() {
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="text-[#5F6368] hover:text-[#202124] dark:hover:text-[#E8EAED] cursor-pointer"
+                  className="text-[#5F6368] hover:text-[#202124] dark:hover:text-[#E8F0F8] cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -419,8 +419,8 @@ export default function TeamReminders() {
       </div>
 
       {/* Sub-header strip */}
-      <div className="px-4 sm:px-5 py-3 bg-[#F8FAFD] dark:bg-[#202124] border border-[#DADCE0]/40 dark:border-[#3C4043]/40 rounded-xl flex items-center justify-between text-xs font-gsc">
-        <span className="font-semibold text-[#202124] dark:text-[#E8EAED]">
+      <div className="px-4 sm:px-5 py-3 bg-[#F8FAFD] dark:bg-[#081726] border border-[#DADCE0]/40 dark:border-[#213D5D]/40 rounded-xl flex items-center justify-between text-xs font-gsc">
+        <span className="font-semibold text-[#202124] dark:text-[#E8F0F8]">
           {filter === "all"
             ? "Active Reminders"
             : filter === "my"
@@ -434,7 +434,7 @@ export default function TeamReminders() {
       {/* Reminders List */}
       <div className="space-y-3">
         {filteredReminders.length === 0 ? (
-          <AdminCard className="border border-[#DADCE0]/40 dark:border-[#3C4043]/40 shadow-none bg-white dark:bg-[#282A2C] rounded-xl">
+          <AdminCard className="border border-[#DADCE0]/40 dark:border-[#213D5D]/40 shadow-none bg-white dark:bg-[#0F2136] rounded-xl">
             <AdminEmptyState
               icon={Bell}
               title="No Reminders Found"
@@ -464,17 +464,17 @@ export default function TeamReminders() {
               <AdminCard
                 key={reminder.id}
                 data-task-id={reminder.id}
-                className={`border border-[#DADCE0]/40 dark:border-[#3C4043]/40 shadow-none rounded-xl overflow-hidden bg-white dark:bg-[#282A2C] transition-colors ${
+                className={`border border-[#DADCE0]/40 dark:border-[#213D5D]/40 shadow-none rounded-xl overflow-hidden bg-white dark:bg-[#0F2136] transition-colors ${
                   reminder.status === "done" ? "opacity-75" : ""
                 } ${
                   highlightedTaskId === reminder.id
-                    ? "ring-2 ring-[#1A73E8] bg-[#E8F0FE]/30 dark:bg-[#004A77]/25"
+                    ? "ring-2 ring-[#1A73E8] bg-[#E8F0FE]/30 dark:bg-[#0E4B82]/25"
                     : ""
                 }`}
               >
                 {/* Header: Checkbox, Title, Priority, Action Menu */}
                 <AdminCardHeader
-                  className="bg-white dark:bg-[#282A2C]"
+                  className="bg-white dark:bg-[#0F2136]"
                   action={
                     <div className="flex items-center gap-1.5 shrink-0">
                       {getPriorityBadge(reminder.priority)}
@@ -516,7 +516,7 @@ export default function TeamReminders() {
                         aria-label={`Mark reminder "${reminder.title}" as ${reminder.status === "done" ? "incomplete" : "complete"
                           }`}
                         onClick={() => handleToggleReminderStatus(reminder)}
-                        className="w-5 h-5 flex items-center justify-center rounded text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#111827] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]/20 dark:focus-visible:ring-white/30"
+                        className="w-5 h-5 flex items-center justify-center rounded text-[#5F6368] dark:text-[#94ADC7] hover:text-[#111827] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]/20 dark:focus-visible:ring-white/30"
                       >
                         {reminder.status === "done" ? (
                           <CheckSquare className="w-4 h-4 text-[#1E8E3E] dark:text-[#81C995]" />
@@ -526,8 +526,8 @@ export default function TeamReminders() {
                       </button>
 
                       <h3
-                        className={`text-sm font-semibold tracking-tight text-[#202124] dark:text-[#E8EAED] leading-snug truncate ${reminder.status === "done"
-                          ? "line-through text-[#5F6368] dark:text-[#9AA0A6]"
+                        className={`text-sm font-semibold tracking-tight text-[#202124] dark:text-[#E8F0F8] leading-snug truncate ${reminder.status === "done"
+                          ? "line-through text-[#5F6368] dark:text-[#94ADC7]"
                           : ""
                           }`}
                       >
@@ -536,7 +536,7 @@ export default function TeamReminders() {
                     </div>
 
                     {reminder.description && (
-                      <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-1 pl-[30px] leading-relaxed">
+                      <p className="text-xs text-[#5F6368] dark:text-[#94ADC7] mt-1 pl-[30px] leading-relaxed">
                         {reminder.description}
                       </p>
                     )}
@@ -544,7 +544,7 @@ export default function TeamReminders() {
                 </AdminCardHeader>
 
                 {/* Content: Scope Tag */}
-                <AdminCardContent className="space-y-3 py-3 bg-white dark:bg-[#282A2C]">
+                <AdminCardContent className="space-y-3 py-3 bg-white dark:bg-[#0F2136]">
                   <div>
                     {reminder.clientId || reminder.fileId ? (
                       <span className="inline-flex items-center gap-1.5 text-[#1967D2] dark:text-[#8AB4F8] text-[11px] font-medium">
@@ -552,7 +552,7 @@ export default function TeamReminders() {
                         <span>Case: {reminder.clientName || "Client File"}</span>
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1.5 text-[#5F6368] dark:text-[#9AA0A6] text-[11px] font-medium">
+                      <span className="inline-flex items-center gap-1.5 text-[#5F6368] dark:text-[#94ADC7] text-[11px] font-medium">
                         <Pin className="w-3.5 h-3.5" />
                         <span>Office Duty (No file linked)</span>
                       </span>
@@ -561,8 +561,8 @@ export default function TeamReminders() {
                 </AdminCardContent>
 
                 {/* SubStrip: Matches TeamTasks SubStrip styling */}
-                <AdminCardSubStrip className="bg-[#F8F9FA] dark:bg-[#202124]">
-                  <div className="flex items-center gap-1.5 text-xs text-[#6B7280] dark:text-[#9AA0A6] font-medium">
+                <AdminCardSubStrip className="bg-[#F8F9FA] dark:bg-[#081726]">
+                  <div className="flex items-center gap-1.5 text-xs text-[#6B7280] dark:text-[#94ADC7] font-medium">
                     <Bell className="w-3.5 h-3.5 text-[#111827] dark:text-white" />
                     <span>Every {interval}h Reminder • Reminding: {targetInfo.label}</span>
                   </div>
@@ -622,9 +622,9 @@ export default function TeamReminders() {
           </div>
 
           {/* Custom Hours Selector */}
-          <div className="space-y-2 p-3.5 rounded-xl bg-[#F3F4F6] dark:bg-[#282A2C] border-0">
+          <div className="space-y-2 p-3.5 rounded-xl bg-[#F3F4F6] dark:bg-[#0F2136] border-0">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-semibold text-[#111827] dark:text-[#E8EAED] flex items-center gap-1.5">
+              <label className="text-xs font-semibold text-[#111827] dark:text-[#E8F0F8] flex items-center gap-1.5">
                 <Clock className="w-3.5 h-3.5 text-[#111827] dark:text-white" />
                 <span>Repeat Interval (Hours)</span>
               </label>
@@ -646,9 +646,9 @@ export default function TeamReminders() {
                     reminderIntervalHours: Math.max(1, parseInt(e.target.value, 10) || 1),
                   })
                 }
-                className="w-20 h-10 px-3 text-xs border-0 rounded-xl bg-white dark:bg-[#202124] text-[#111827] dark:text-[#E8EAED] font-mono focus:outline-none focus:ring-2 focus:ring-[#111827]/20"
+                className="w-20 h-10 px-3 text-xs border-0 rounded-xl bg-white dark:bg-[#081726] text-[#111827] dark:text-[#E8F0F8] font-mono focus:outline-none focus:ring-2 focus:ring-[#111827]/20"
               />
-              <span className="text-xs text-[#6B7280] dark:text-[#9AA0A6]">hours</span>
+              <span className="text-xs text-[#6B7280] dark:text-[#94ADC7]">hours</span>
 
               {/* Quick preset buttons */}
               <div className="flex items-center gap-1 ml-auto flex-wrap">
@@ -659,7 +659,7 @@ export default function TeamReminders() {
                     onClick={() => setForm({ ...form, reminderIntervalHours: hrs })}
                     className={`h-8 px-2.5 rounded-lg text-[11px] font-medium border-0 transition-all cursor-pointer ${(form.reminderIntervalHours || 12) === hrs
                       ? "bg-[#111827] text-white dark:bg-white dark:text-[#111827] font-bold"
-                      : "bg-white/80 dark:bg-[#282A2C] text-[#6B7280] dark:text-[#9AA0A6] hover:text-[#111827] dark:hover:text-white"
+                      : "bg-white/80 dark:bg-[#0F2136] text-[#6B7280] dark:text-[#94ADC7] hover:text-[#111827] dark:hover:text-white"
                       }`}
                   >
                     {hrs}h
@@ -668,7 +668,7 @@ export default function TeamReminders() {
               </div>
             </div>
 
-            <p className="text-[11px] text-[#6B7280] dark:text-[#9AA0A6] leading-relaxed">
+            <p className="text-[11px] text-[#6B7280] dark:text-[#94ADC7] leading-relaxed">
               Sends a mobile push notification and updates the app icon badge every <strong>{form.reminderIntervalHours || 12} hours</strong> to <strong>{form.remindTarget === "all" ? "the entire team" : "the selected member"}</strong> until completed.
             </p>
           </div>

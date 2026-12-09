@@ -77,7 +77,7 @@
   .dark .admin-modal-dialog textarea,
   .dark .admin-modal-dialog select,
   .dark .admin-modal-dialog button[aria-haspopup="listbox"] {
-    border-color: #3C4043 !important;
+    border-color: #213D5D !important;
   }
 
   body:not(:has(.admin-scope)),
@@ -137,12 +137,12 @@
   }
 
   .dark .aether-checkset {
-    --aether-ink: #f2f1ee;
-    --aether-void: #06070a;
-    --aether-stratum: #1c1d20;
-    --aether-vapor: #8a8e97;
-    --aether-hairline: #2a2f38;
-    --aether-hairline-strong: #3c4043;
+    --aether-ink: #e8f0f8;
+    --aether-void: #081726;
+    --aether-stratum: #0f2136;
+    --aether-vapor: #94adc7;
+    --aether-hairline: #1e3755;
+    --aether-hairline-strong: #213d5d;
     --aether-magenta: #ff4fa3;
     --aether-grad: linear-gradient(90deg, #4ed8ff 0%, #ff4fa3 52%, #9333ea 100%);
   }
@@ -389,38 +389,38 @@ body:not(:has(.admin-scope)) {
   .admin-scope.dark,
   .admin-scope .dark {
     color-scheme: dark;
-    /* ─── Elevated Charcoal Black Dark Mode (Slightly Lighter Black) ── */
-    --background: 240 6% 9%;
-    /* #151518 canvas                */
-    --foreground: 0 0% 98%;
+    /* ─── CrossWorld Midnight Navy Dark Mode ── */
+    --background: 210 65% 9%;
+    /* #081726 canvas                */
+    --foreground: 210 40% 96%;
 
-    --card: 240 8% 12.5%;
-    /* #1c1c21 surface               */
-    --card-foreground: 0 0% 98%;
+    --card: 212 56% 14%;
+    /* #0F2136 surface               */
+    --card-foreground: 210 40% 96%;
 
-    --popover: 240 8% 12.5%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 212 56% 14%;
+    --popover-foreground: 210 40% 96%;
 
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 6% 12.5%;
+    --primary: 210 40% 96%;
+    --primary-foreground: 210 65% 9%;
 
-    --secondary: 240 6% 16%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 212 52% 18%;
+    --secondary-foreground: 210 40% 96%;
 
-    --muted: 240 6% 16%;
-    --muted-foreground: 240 5% 65%;
+    --muted: 212 52% 18%;
+    --muted-foreground: 210 30% 68%;
 
-    --accent: 240 6% 16%;
-    --accent-foreground: 0 0% 98%;
+    --accent: 212 52% 18%;
+    --accent-foreground: 210 40% 96%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 240 4% 17%;
-    /* #27272c neutral zinc border  */
-    --input: 240 4% 17%;
-    /* #27272c neutral zinc input   */
-    --ring: 240 4.9% 83.9%;
+    --border: 212 48% 25%;
+    /* #213D5D midnight navy border  */
+    --input: 212 48% 25%;
+    /* #213D5D midnight navy input   */
+    --ring: 213 89% 76%;
 
     --chart-1: 220 70% 50%;
     --chart-2: 160 60% 45%;
@@ -428,14 +428,14 @@ body:not(:has(.admin-scope)) {
     --chart-4: 280 65% 60%;
     --chart-5: 340 75% 55%;
 
-    --sidebar-background: 240 7% 10.5%;
-    --sidebar-foreground: 0 0% 95%;
-    --sidebar-primary: 0 0% 98%;
-    --sidebar-primary-foreground: 240 6% 12.5%;
-    --sidebar-accent: 240 6% 16%;
-    --sidebar-accent-foreground: 0 0% 95%;
-    --sidebar-border: 240 4% 17%;
-    --sidebar-ring: 240 4.9% 83.9%;
+    --sidebar-background: 211 63% 7%;
+    --sidebar-foreground: 210 40% 96%;
+    --sidebar-primary: 210 40% 96%;
+    --sidebar-primary-foreground: 210 65% 9%;
+    --sidebar-accent: 212 52% 18%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 212 48% 25%;
+    --sidebar-ring: 213 89% 76%;
   }
 }
 
@@ -469,15 +469,10 @@ body:not(:has(.admin-scope)) {
     outline: none !important;
   }
 
-  .dark .admin-scope input:not(.bg-transparent):not([class*="bg-transparent"]):not([type="checkbox"]):not([type="radio"]),
-  .dark .admin-scope textarea:not(.bg-transparent):not([class*="bg-transparent"]),
-  .dark .admin-scope select:not(.bg-transparent):not([class*="bg-transparent"]),
-  .admin-scope.dark input:not(.bg-transparent):not([class*="bg-transparent"]):not([type="checkbox"]):not([type="radio"]),
-  .admin-scope.dark textarea:not(.bg-transparent):not([class*="bg-transparent"]),
-  .admin-scope.dark select:not(.bg-transparent):not([class*="bg-transparent"]) {
-    background-color: #18181b !important;
-    border-color: #27272a !important;
-    color: #f4f4f5 !important;
+  :where(.dark .admin-scope, .admin-scope.dark) :where(input:not(.bg-transparent):not([class*="bg-transparent"]):not([type="checkbox"]):not([type="radio"]), textarea:not(.bg-transparent):not([class*="bg-transparent"]), select:not(.bg-transparent):not([class*="bg-transparent"])) {
+    background-color: #162C46;
+    border-color: #213D5D;
+    color: #E8F0F8;
   }
 
   .admin-scope input.bg-transparent:not(:-webkit-autofill):not(:autofill),
@@ -491,21 +486,13 @@ body:not(:has(.admin-scope)) {
     box-shadow: none !important;
   }
 
-  .dark .admin-scope input::placeholder,
-  .dark .admin-scope textarea::placeholder,
-  .admin-scope.dark input::placeholder,
-  .admin-scope.dark textarea::placeholder {
-    color: #71717a !important;
+  :where(.dark .admin-scope, .admin-scope.dark) :where(input, textarea)::placeholder {
+    color: #94ADC7;
   }
 
-  .dark .admin-scope input:not(.bg-transparent):not([class*="bg-transparent"]):focus,
-  .dark .admin-scope textarea:not(.bg-transparent):not([class*="bg-transparent"]):focus,
-  .dark .admin-scope select:not(.bg-transparent):not([class*="bg-transparent"]):focus,
-  .admin-scope.dark input:not(.bg-transparent):not([class*="bg-transparent"]):focus,
-  .admin-scope.dark textarea:not(.bg-transparent):not([class*="bg-transparent"]):focus,
-  .admin-scope.dark select:not(.bg-transparent):not([class*="bg-transparent"]):focus {
-    border-color: #52525b !important;
-    box-shadow: 0 0 0 1px rgba(161, 161, 170, 0.25) !important;
+  :where(.dark .admin-scope, .admin-scope.dark) :where(input:not(.bg-transparent):not([class*="bg-transparent"]), textarea:not(.bg-transparent):not([class*="bg-transparent"]), select:not(.bg-transparent):not([class*="bg-transparent"])):focus {
+    border-color: rgba(138, 180, 248, 0.45);
+    box-shadow: 0 0 0 2px rgba(138, 180, 248, 0.22);
   }
 }
 
@@ -620,27 +607,21 @@ body:not(:has(.admin-scope)) {
     user-select: none;
   }
 
-  /* ─── Input defaults ─────────────────────────────────────────── */
-  input,
-  textarea,
-  select {
+  /* ─── Input defaults (Zero specificity so utility classes & bg-transparent always win) ── */
+  :where(input, textarea, select) {
     @apply bg-white text-gray-900 border-border;
   }
 
-  .dark input:not(.bg-white):not([class*="bg-white"]):not([class*="!bg-white"]),
-  .dark textarea:not(.bg-white):not([class*="bg-white"]):not([class*="!bg-white"]),
-  .dark select:not(.bg-white):not([class*="bg-white"]):not([class*="!bg-white"]) {
-    @apply bg-[hsl(var(--card))] text-white border-[hsl(var(--border))];
+  :where(.dark) :where(input, textarea, select):where(:not(.bg-white):not(.bg-transparent):not([class*="bg-white"]):not([class*="bg-transparent"]):not([class*="dark:bg-"])) {
+    @apply bg-[hsl(var(--card))] text-[#E8F0F8] border-[hsl(var(--border))];
   }
 
-  input::placeholder,
-  textarea::placeholder {
+  :where(input, textarea)::placeholder {
     @apply text-muted-foreground/60;
   }
 
-  .dark input:not(.bg-white):not([class*="bg-white"]):not([class*="!bg-white"])::placeholder,
-  .dark textarea:not(.bg-white):not([class*="bg-white"]):not([class*="!bg-white"])::placeholder {
-    @apply text-muted-foreground/50;
+  :where(.dark) :where(input, textarea):where(:not(.bg-white):not(.bg-transparent):not([class*="bg-white"]):not([class*="bg-transparent"]):not([class*="dark:placeholder"]))::placeholder {
+    color: #94ADC7;
   }
 
   /* ─── Focus styles for accessibility ────────────────────────── */
@@ -956,12 +937,12 @@ html.contact-active body,
   box-shadow: 0 1px 3px 0 rgba(60, 64, 67, 0.15), 0 4px 14px 2px rgba(60, 64, 67, 0.08) !important;
 }
 
-/* Dark Mode: Google Material 3 Charcoal Surface (#282A2C) */
+/* Dark Mode: CrossWorld Midnight Navy Elevated Surface (#0F2136) */
 .dark [data-sonner-toast],
 [data-theme='dark'] [data-sonner-toast] {
-  background-color: #282a2c !important;
-  color: #f1f3f4 !important;
-  border-color: rgba(255, 255, 255, 0.08) !important;
+  background-color: #0f2136 !important;
+  color: #e8f0f8 !important;
+  border-color: rgba(148, 173, 199, 0.16) !important;
   box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.5) !important;
 }
 
@@ -1134,16 +1115,16 @@ html[dir="rtl"] [data-sonner-toast] [data-close-button] {
 .dark {
   --gsc-blue: #8ab4f8;
   --gsc-blue-hover: #aecbfa;
-  --gsc-blue-light: #004a77;
-  --gsc-blue-active-pill: #004a77;
+  --gsc-blue-light: #0e4b82;
+  --gsc-blue-active-pill: #0e4b82;
   --gsc-blue-active-text: #c2e7ff;
-  --gsc-canvas: #202124;
-  --gsc-surface: #282a2c;
-  --gsc-surface-elevated: #303134;
-  --gsc-border: #3c4043;
-  --gsc-hover: #35373a;
-  --gsc-text-primary: #e8eaed;
-  --gsc-text-secondary: #9aa0a6;
+  --gsc-canvas: #081726;
+  --gsc-surface: #0f2136;
+  --gsc-surface-elevated: #162c46;
+  --gsc-border: #213d5d;
+  --gsc-hover: #1c3654;
+  --gsc-text-primary: #e8f0f8;
+  --gsc-text-secondary: #94adc7;
   --gsc-green: #81c995;
   --gsc-yellow: #fdd663;
   --gsc-red: #f28b82;
@@ -1160,7 +1141,7 @@ html[dir="rtl"] [data-sonner-toast] [data-close-button] {
 }
 
 .dark .gsc-nav-pill-active {
-  background-color: #004a77 !important;
+  background-color: #0e4b82 !important;
   color: #c2e7ff !important;
   font-weight: 500 !important;
 }
@@ -1173,7 +1154,7 @@ html[dir="rtl"] [data-sonner-toast] [data-close-button] {
 }
 
 .dark .gsc-card {
-  background-color: #282a2c;
+  background-color: #0f2136;
   border: none !important;
   border-radius: 8px !important;
   box-shadow: none !important;
@@ -1259,12 +1240,12 @@ html.dark input:-webkit-autofill:active,
 html.dark input:-internal-autofill-selected,
 .dark textarea:-webkit-autofill,
 .dark select:-webkit-autofill {
-  -webkit-text-fill-color: #E8EAED !important;
-  color: #E8EAED !important;
-  -webkit-box-shadow: 0 0 0 1000px #303134 inset !important;
-  box-shadow: 0 0 0 1000px #303134 inset !important;
+  -webkit-text-fill-color: #E8F0F8 !important;
+  color: #E8F0F8 !important;
+  -webkit-box-shadow: 0 0 0 1000px #162C46 inset !important;
+  box-shadow: 0 0 0 1000px #162C46 inset !important;
   caret-color: #8AB4F8 !important;
-  background-color: #303134 !important;
+  background-color: #162C46 !important;
   transition: background-color 5000000s ease-in-out 0s !important;
 }
 

@@ -425,7 +425,7 @@ export default function FpExplorer({ sector = "all" }) {
       {/* Compact Header & Unified Search Bar */}
       <AdminCard className="p-3.5 sm:p-4 space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="hidden lg:block text-sm font-bold text-[#202124] dark:text-[#E8EAED]">
+          <h2 className="hidden lg:block text-sm font-bold text-[#202124] dark:text-[#E8F0F8]">
             {isEn ? "Vocational Training (FP)" : "التكوين المهني (FP)"}
           </h2>
 
@@ -444,28 +444,28 @@ export default function FpExplorer({ sector = "all" }) {
         </div>
 
         {systemGuideOpen && (
-          <div className="pt-2.5 border-t border-[#E8EAED] dark:border-[#3C4043] space-y-2.5 text-xs">
+          <div className="pt-2.5 border-t border-[#E8EAED] dark:border-[#213D5D] space-y-2.5 text-xs">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
               {FP_SYSTEM_OVERVIEW.grades.map((g) => (
                 <div
                   key={g.grade}
-                  className="p-2.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-1"
+                  className="p-2.5 rounded-xl bg-[#F8F9FA] dark:bg-[#081726] space-y-1"
                 >
                   <div className="font-bold text-[#1A73E8] dark:text-[#8AB4F8]">{g.grade}</div>
                   <div className="font-semibold">{isEn ? g.titleEs : g.titleAr}</div>
-                  <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
+                  <div className="text-[11px] text-[#5F6368] dark:text-[#94ADC7]">
                     <bdi dir="auto">{trEn(g.scaleNote, isEn)}</bdi>
                   </div>
                 </div>
               ))}
             </div>
-            <div className="p-3 rounded-xl bg-[#E8F0FE] dark:bg-[#004A77]/45 text-[#1967D2] dark:text-[#C2E7FF] space-y-1">
+            <div className="p-3 rounded-xl bg-[#E8F0FE] dark:bg-[#0E4B82]/45 text-[#1967D2] dark:text-[#C2E7FF] space-y-1">
               <div className="font-bold">
                 {isEn
                   ? "Student Visa & Stay Rules (RD 1155/2024)"
                   : FP_SYSTEM_OVERVIEW.immigrationNoteRD1155_2024.title}
               </div>
-              <div className="text-[#3C4043] dark:text-[#E8EAED] space-y-0.5">
+              <div className="text-[#3C4043] dark:text-[#E8F0F8] space-y-0.5">
                 {(isEn
                   ? [
                       "Must be enrolled at an officially RCD-registered educational centre in Spain (brand network alone is insufficient).",
@@ -485,7 +485,7 @@ export default function FpExplorer({ sector = "all" }) {
         <div className="flex items-center gap-2">
           <div className="relative flex-1">
             <Search
-              className={`w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] absolute ${
+              className={`w-4 h-4 text-[#5F6368] dark:text-[#94ADC7] absolute ${
                 isEn ? "left-3.5" : "right-3.5"
               } top-1/2 -translate-y-1/2 pointer-events-none`}
             />
@@ -500,7 +500,7 @@ export default function FpExplorer({ sector = "all" }) {
               }
               className={`w-full h-11 sm:h-10 ${
                 isEn ? "pl-10 pr-9" : "pr-10 pl-9"
-              } rounded-full bg-[#E9EEF6] dark:bg-[#303134] text-xs text-[#202124] dark:text-[#E8EAED] placeholder:text-[#5F6368] dark:placeholder:text-[#9AA0A6] focus:outline-none focus:bg-white dark:focus:bg-[#202124] focus:ring-2 focus:ring-[#1A73E8]/30`}
+              } rounded-full bg-[#E9EEF6] dark:bg-[#162C46] text-xs text-[#202124] dark:text-[#E8F0F8] placeholder:text-[#5F6368] dark:placeholder:text-[#94ADC7] border-0 focus:outline-none focus:bg-white dark:focus:bg-[#081726] focus:ring-2 focus:ring-[#1A73E8]/30 dark:focus:ring-[#8AB4F8]/40 transition-all`}
             />
             {query && (
               <button
@@ -533,7 +533,7 @@ export default function FpExplorer({ sector = "all" }) {
 
         {/* Sector Tabs + Compact Quick Filters */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div className="inline-flex rounded-full bg-[#F1F3F4] dark:bg-[#202124] p-1 self-start">
+          <div className="inline-flex rounded-full bg-[#F1F3F4] dark:bg-[#081726] p-1 self-start">
             {[
               { id: "all", label: isEn ? "All" : "الكل" },
               { id: "public", label: isEn ? "Public" : "حكومي" },
@@ -551,7 +551,7 @@ export default function FpExplorer({ sector = "all" }) {
                   className={`px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-colors ${
                     active
                       ? "bg-[#1A73E8] text-white"
-                      : "text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED]"
+                      : "text-[#5F6368] dark:text-[#94ADC7] hover:text-[#202124] dark:hover:text-[#E8F0F8]"
                   }`}
                 >
                   {tab.label}
@@ -579,8 +579,8 @@ export default function FpExplorer({ sector = "all" }) {
                   }}
                   className={`px-2.5 py-1 rounded-full text-[11px] font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                     active
-                      ? "bg-[#D3E3FD] dark:bg-[#004A77] text-[#1A73E8] dark:text-[#C2E7FF] font-semibold"
-                      : "bg-[#F1F3F4] dark:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED]"
+                      ? "bg-[#D3E3FD] dark:bg-[#0E4B82] text-[#1A73E8] dark:text-[#C2E7FF] font-semibold"
+                      : "bg-[#F1F3F4] dark:bg-[#162C46] text-[#5F6368] dark:text-[#94ADC7] hover:text-[#202124] dark:hover:text-[#E8F0F8]"
                   }`}
                 >
                   {chip.label}
@@ -592,7 +592,7 @@ export default function FpExplorer({ sector = "all" }) {
 
         {/* Desktop Inline Contextual Filters */}
         {filtersOpen && (
-          <div className="hidden md:grid md:grid-cols-4 gap-2.5 pt-2.5 border-t border-[#E8EAED] dark:border-[#3C4043] items-center">
+          <div className="hidden md:grid md:grid-cols-4 gap-2.5 pt-2.5 border-t border-[#E8EAED] dark:border-[#213D5D] items-center">
             <AdminSelect
               inModal
               value={familiaFilter}
@@ -713,8 +713,8 @@ export default function FpExplorer({ sector = "all" }) {
         <div className="lg:col-span-5 space-y-3">
           {/* Matched FP Programmes Grouped by Professional Family (Collapsible Accordion) */}
           {groupedCyclesByFamily.length > 0 && (
-            <AdminCard className="divide-y divide-[#F1F3F4] dark:divide-[#3C4043] overflow-hidden">
-              <div className="px-4 py-2 bg-[#F8F9FA] dark:bg-[#202124] flex items-center justify-between gap-2 text-[11px] font-semibold text-[#5F6368] dark:text-[#9AA0A6]">
+            <AdminCard className="divide-y divide-[#F1F3F4] dark:divide-[#213D5D] overflow-hidden">
+              <div className="px-4 py-2 bg-[#F8F9FA] dark:bg-[#081726] flex items-center justify-between gap-2 text-[11px] font-semibold text-[#5F6368] dark:text-[#94ADC7]">
                 <span className="flex items-center gap-1.5 min-w-0 truncate">
                   <GraduationCap className="w-3.5 h-3.5 text-[#1A73E8] dark:text-[#8AB4F8] shrink-0" />
                   <span className="truncate">
@@ -727,7 +727,7 @@ export default function FpExplorer({ sector = "all" }) {
                   type="button"
                   onClick={handleCopyAllFamilies}
                   aria-label={isEn ? "Copy all family titles" : "نسخ عناوين كل المجالات"}
-                  className="relative after:content-[''] after:absolute after:-inset-1.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white dark:bg-[#303134] border border-[#DADCE0] dark:border-[#3C4043] text-[#1967D2] dark:text-[#8AB4F8] hover:bg-[#E8F0FE] dark:hover:bg-[#3C4043] transition-colors cursor-pointer touch-manipulation shrink-0"
+                  className="relative after:content-[''] after:absolute after:-inset-1.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white dark:bg-[#162C46] border border-[#DADCE0] dark:border-[#213D5D] text-[#1967D2] dark:text-[#8AB4F8] hover:bg-[#E8F0FE] dark:hover:bg-[#213D5D] transition-colors cursor-pointer touch-manipulation shrink-0"
                 >
                   {copiedKey === "all_families" ? (
                     <Check className="w-3 h-3 text-[#137333] dark:text-[#81C995]" />
@@ -760,8 +760,8 @@ export default function FpExplorer({ sector = "all" }) {
                         isEn ? "pr-2.5" : "pl-2.5"
                       } transition-colors ${
                         hasSelectedCycle && !isExpanded
-                          ? "bg-[#D3E3FD]/35 dark:bg-[#004A77]/45"
-                          : "hover:bg-[#F8F9FA] dark:hover:bg-[#303134]/60"
+                          ? "bg-[#D3E3FD]/35 dark:bg-[#0E4B82]/45"
+                          : "hover:bg-[#F8F9FA] dark:hover:bg-[#162C46]/60"
                       }`}
                     >
                       <button
@@ -773,25 +773,25 @@ export default function FpExplorer({ sector = "all" }) {
                         } cursor-pointer`}
                       >
                         <div className="min-w-0 flex-1 space-y-0.5">
-                          <div className="text-xs font-bold text-[#202124] dark:text-[#E8EAED] truncate">
+                          <div className="text-xs font-bold text-[#202124] dark:text-[#E8F0F8] truncate">
                             {isEn
                               ? FP_FAMILIA_EN_MAP[family.id] || family.nameEs
                               : family.nameAr}
                           </div>
-                          <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate">
+                          <div className="text-[11px] text-[#5F6368] dark:text-[#94ADC7] truncate">
                             <bdi dir="ltr">{family.nameEs}</bdi> ·{" "}
                             <span className="font-mono font-medium">{family.code}</span>
                           </div>
                         </div>
 
                         <div className="flex items-center gap-2 shrink-0">
-                          <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums bg-[#E9EEF6] dark:bg-[#303134] text-[#1967D2] dark:text-[#8AB4F8]">
+                          <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums bg-[#E9EEF6] dark:bg-[#162C46] text-[#1967D2] dark:text-[#8AB4F8]">
                             {cycles.length}
                           </span>
                           {isExpanded ? (
-                            <ChevronUp className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6]" />
+                            <ChevronUp className="w-4 h-4 text-[#5F6368] dark:text-[#94ADC7]" />
                           ) : (
-                            <ChevronDown className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6]" />
+                            <ChevronDown className="w-4 h-4 text-[#5F6368] dark:text-[#94ADC7]" />
                           )}
                         </div>
                       </button>
@@ -809,7 +809,7 @@ export default function FpExplorer({ sector = "all" }) {
                             ? `Copy ${family.nameEs} (${cycles.length})`
                             : `نسخ ${family.nameAr} وتخصصاتها`
                         }
-                        className="relative after:content-[''] after:absolute after:-inset-2 p-2 rounded-full text-[#5F6368] dark:text-[#9AA0A6] hover:bg-[#E9EEF6] dark:hover:bg-[#303134] hover:text-[#1A73E8] dark:hover:text-[#8AB4F8] transition-colors cursor-pointer touch-manipulation shrink-0"
+                        className="relative after:content-[''] after:absolute after:-inset-2 p-2 rounded-full text-[#5F6368] dark:text-[#94ADC7] hover:bg-[#E9EEF6] dark:hover:bg-[#162C46] hover:text-[#1A73E8] dark:hover:text-[#8AB4F8] transition-colors cursor-pointer touch-manipulation shrink-0"
                       >
                         {isFamilyCopied ? (
                           <Check className="w-3.5 h-3.5 text-[#137333] dark:text-[#81C995]" />
@@ -820,7 +820,7 @@ export default function FpExplorer({ sector = "all" }) {
                     </div>
 
                     {isExpanded && (
-                      <div className="bg-[#F8F9FA]/60 dark:bg-[#202124]/45 divide-y divide-[#F1F3F4] dark:divide-[#3C4043] border-t border-[#E8EAED] dark:border-[#3C4043]">
+                      <div className="bg-[#F8F9FA]/60 dark:bg-[#081726]/45 divide-y divide-[#F1F3F4] dark:divide-[#213D5D] border-t border-[#E8EAED] dark:border-[#213D5D]">
                         {cycles.map((cycle) => {
                           const recId = `fp_cyc_${cycle.id}`;
                           const isActive = activeRecord?.id === recId;
@@ -833,15 +833,15 @@ export default function FpExplorer({ sector = "all" }) {
                                 isEn ? "text-left" : "text-right"
                               } transition-colors cursor-pointer ${
                                 isActive
-                                  ? "bg-[#D3E3FD]/55 dark:bg-[#004A77]/70"
-                                  : "hover:bg-white/80 dark:hover:bg-[#303134]/60"
+                                  ? "bg-[#D3E3FD]/55 dark:bg-[#0E4B82]/70"
+                                  : "hover:bg-white/80 dark:hover:bg-[#162C46]/60"
                               }`}
                             >
                               <div className="min-w-0 flex-1 space-y-0.5">
-                                <div className="text-xs font-semibold text-[#202124] dark:text-[#E8EAED] truncate">
+                                <div className="text-xs font-semibold text-[#202124] dark:text-[#E8F0F8] truncate">
                                   {isEn ? FP_CYCLE_EN_MAP[cycle.id] || cycle.titleEs : cycle.titleAr}
                                 </div>
-                                <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
+                                <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#5F6368] dark:text-[#94ADC7]">
                                   {cycle.isRegulated && (
                                     <span className="inline-flex items-center gap-1 text-[#1967D2] dark:text-[#8AB4F8] font-semibold">
                                       <ShieldAlert className="w-3 h-3" /> {isEn ? "Regulated" : "منظم"} ·
@@ -853,9 +853,9 @@ export default function FpExplorer({ sector = "all" }) {
                                 </div>
                               </div>
                               {isEn ? (
-                                <ChevronRight className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                                <ChevronRight className="w-4 h-4 text-[#5F6368] dark:text-[#94ADC7] shrink-0" />
                               ) : (
-                                <ChevronLeft className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                                <ChevronLeft className="w-4 h-4 text-[#5F6368] dark:text-[#94ADC7] shrink-0" />
                               )}
                             </button>
                           );
@@ -870,8 +870,8 @@ export default function FpExplorer({ sector = "all" }) {
 
           {/* Matched Centres, Portals & RCD Campuses */}
           {filteredCentres.length > 0 && (
-            <AdminCard className="divide-y divide-[#F1F3F4] dark:divide-[#3C4043] overflow-hidden">
-              <div className="px-4 py-2 bg-[#F8F9FA] dark:bg-[#202124] flex items-center gap-1.5 text-[11px] font-semibold text-[#5F6368] dark:text-[#9AA0A6]">
+            <AdminCard className="divide-y divide-[#F1F3F4] dark:divide-[#213D5D] overflow-hidden">
+              <div className="px-4 py-2 bg-[#F8F9FA] dark:bg-[#081726] flex items-center gap-1.5 text-[11px] font-semibold text-[#5F6368] dark:text-[#94ADC7]">
                 <Building2 className="w-3.5 h-3.5 text-[#1A73E8] dark:text-[#8AB4F8]" />
                 <span>{isEn ? `Centres & Portals · ${filteredCentres.length}` : `المراكز والبوابات · ${filteredCentres.length}`}</span>
               </div>
@@ -886,23 +886,23 @@ export default function FpExplorer({ sector = "all" }) {
                       isEn ? "text-left" : "text-right"
                     } transition-colors cursor-pointer ${
                       isActive
-                        ? "bg-[#D3E3FD]/55 dark:bg-[#004A77]/70"
-                        : "hover:bg-[#F8F9FA] dark:hover:bg-[#303134]/60"
+                        ? "bg-[#D3E3FD]/55 dark:bg-[#0E4B82]/70"
+                        : "hover:bg-[#F8F9FA] dark:hover:bg-[#162C46]/60"
                     }`}
                   >
                     <div className="min-w-0 flex-1 space-y-0.5">
-                      <div className="text-xs font-semibold text-[#202124] dark:text-[#E8EAED] truncate">
+                      <div className="text-xs font-semibold text-[#202124] dark:text-[#E8F0F8] truncate">
                         {item.title}
                       </div>
-                      <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
+                      <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#5F6368] dark:text-[#94ADC7]">
                         {item.status && <VerificationBadge status={item.status} lang={lang} />}
                         <span className="truncate">{item.metaLine}</span>
                       </div>
                     </div>
                     {isEn ? (
-                      <ChevronRight className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                      <ChevronRight className="w-4 h-4 text-[#5F6368] dark:text-[#94ADC7] shrink-0" />
                     ) : (
-                      <ChevronLeft className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                      <ChevronLeft className="w-4 h-4 text-[#5F6368] dark:text-[#94ADC7] shrink-0" />
                     )}
                   </button>
                 );
@@ -912,8 +912,8 @@ export default function FpExplorer({ sector = "all" }) {
 
           {/* Contextual Matching Professional Families (shown when searching/filtering by family) */}
           {matchingFamilias.length > 0 && (
-            <AdminCard className="divide-y divide-[#F1F3F4] dark:divide-[#3C4043] overflow-hidden">
-              <div className="px-4 py-2 bg-[#F8F9FA] dark:bg-[#202124] text-[11px] font-semibold text-[#5F6368] dark:text-[#9AA0A6]">
+            <AdminCard className="divide-y divide-[#F1F3F4] dark:divide-[#213D5D] overflow-hidden">
+              <div className="px-4 py-2 bg-[#F8F9FA] dark:bg-[#081726] text-[11px] font-semibold text-[#5F6368] dark:text-[#94ADC7]">
                 {isEn ? `Professional Families · ${matchingFamilias.length}` : `المجالات المهنية · ${matchingFamilias.length}`}
               </div>
               {matchingFamilias.map((f) => {
@@ -928,19 +928,19 @@ export default function FpExplorer({ sector = "all" }) {
                       isEn ? "text-left" : "text-right"
                     } transition-colors cursor-pointer ${
                       isActive
-                        ? "bg-[#D3E3FD]/55 dark:bg-[#004A77]/70"
-                        : "hover:bg-[#F8F9FA] dark:hover:bg-[#303134]/60"
+                        ? "bg-[#D3E3FD]/55 dark:bg-[#0E4B82]/70"
+                        : "hover:bg-[#F8F9FA] dark:hover:bg-[#162C46]/60"
                     }`}
                   >
                     <div className="min-w-0">
-                      <div className="text-xs font-semibold text-[#202124] dark:text-[#E8EAED] truncate">
+                      <div className="text-xs font-semibold text-[#202124] dark:text-[#E8F0F8] truncate">
                         {isEn ? FP_FAMILIA_EN_MAP[f.id] || f.nameEs : f.nameAr}
                       </div>
-                      <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate">
+                      <div className="text-[11px] text-[#5F6368] dark:text-[#94ADC7] truncate">
                         <bdi dir="ltr">{f.nameEs}</bdi>
                       </div>
                     </div>
-                    <span className="font-mono text-[11px] font-medium text-[#5F6368] dark:text-[#9AA0A6] shrink-0">
+                    <span className="font-mono text-[11px] font-medium text-[#5F6368] dark:text-[#94ADC7] shrink-0">
                       {f.code}
                     </span>
                   </button>
@@ -950,7 +950,7 @@ export default function FpExplorer({ sector = "all" }) {
           )}
 
           {totalMatches === 0 && (
-            <AdminCard className="p-6 text-center text-xs text-[#5F6368] dark:text-[#9AA0A6] space-y-2">
+            <AdminCard className="p-6 text-center text-xs text-[#5F6368] dark:text-[#94ADC7] space-y-2">
               <div>{isEn ? "No matching vocational programmes or centres." : "لا توجد برامج أو مراكز مطابقة."}</div>
               {activeFilterCount > 0 && (
                 <AdminButton variant="secondary" size="sm" onClick={resetAllFilters}>
@@ -969,7 +969,7 @@ export default function FpExplorer({ sector = "all" }) {
               onSelectRecordId={(id) => handleSelectRecord(id)}
             />
           ) : (
-            <AdminCard className="p-8 text-center text-xs text-[#5F6368] dark:text-[#9AA0A6]">
+            <AdminCard className="p-8 text-center text-xs text-[#5F6368] dark:text-[#94ADC7]">
               {isEn ? "Select a vocational programme or centre." : "اختر تخصصاً مهنياً أو مركزاً."}
             </AdminCard>
           )}

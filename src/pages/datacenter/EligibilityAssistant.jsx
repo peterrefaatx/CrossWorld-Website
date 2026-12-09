@@ -141,7 +141,7 @@ export default function EligibilityAssistant() {
     [ELIGIBILITY_OUTCOMES.POTENTIALLY_ELIGIBLE]:
       "bg-[#E6F4EA] dark:bg-[#1E8E3E]/20 text-[#137333] dark:text-[#81C995]",
     [ELIGIBILITY_OUTCOMES.CONDITIONAL]:
-      "bg-[#E8F0FE] dark:bg-[#004A77]/45 text-[#1967D2] dark:text-[#C2E7FF]",
+      "bg-[#E8F0FE] dark:bg-[#0E4B82]/45 text-[#1967D2] dark:text-[#C2E7FF]",
     [ELIGIBILITY_OUTCOMES.REQUIRES_ASSESSMENT]:
       "bg-[#FCE8E6] dark:bg-[#3C1E1E] text-[#C5221F] dark:text-[#F28B82]",
   }[assessment.outcome];
@@ -330,9 +330,9 @@ export default function EligibilityAssistant() {
     <div className="space-y-4">
       <AdminCard className="p-4 sm:p-5 space-y-4">
         {/* Progress Header & Draft/Completed Status */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-[#E8EAED] dark:border-[#3C4043]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-[#E8EAED] dark:border-[#213D5D]">
           <div className="flex items-center gap-2">
-            <h2 className="text-sm font-bold text-[#202124] dark:text-[#E8EAED]">
+            <h2 className="text-sm font-bold text-[#202124] dark:text-[#E8F0F8]">
               {isEn ? "Eligibility Assessment" : "مساعد تقييم الأهلية"}
             </h2>
             <span
@@ -341,7 +341,7 @@ export default function EligibilityAssistant() {
               className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${
                 step === 6 && evaluatedAt
                   ? "bg-[#E6F4EA] dark:bg-[#1E8E3E]/20 text-[#137333] dark:text-[#81C995]"
-                  : "bg-[#F1F3F4] dark:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6]"
+                  : "bg-[#F1F3F4] dark:bg-[#162C46] text-[#5F6368] dark:text-[#94ADC7]"
               }`}
             >
               {step === 6 && evaluatedAt
@@ -357,7 +357,7 @@ export default function EligibilityAssistant() {
           <button
             type="button"
             onClick={handleResetDraft}
-            className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-white cursor-pointer self-start sm:self-center"
+            className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#5F6368] dark:text-[#94ADC7] hover:text-[#202124] dark:hover:text-white cursor-pointer self-start sm:self-center"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>{isEn ? "New Assessment" : "حالة جديدة"}</span>
@@ -382,8 +382,8 @@ export default function EligibilityAssistant() {
                   active
                     ? "bg-[#1A73E8] text-white"
                     : completed
-                    ? "bg-[#D3E3FD]/60 dark:bg-[#004A77]/60 text-[#202124] dark:text-[#C2E7FF]"
-                    : "text-[#5F6368] dark:text-[#9AA0A6] hover:bg-[#F1F3F4] dark:hover:bg-[#303134]"
+                    ? "bg-[#D3E3FD]/60 dark:bg-[#0E4B82]/60 text-[#202124] dark:text-[#C2E7FF]"
+                    : "text-[#5F6368] dark:text-[#94ADC7] hover:bg-[#F1F3F4] dark:hover:bg-[#162C46]"
                 }`}
               >
                 <span className="sm:hidden">{s.short}</span>
@@ -396,7 +396,7 @@ export default function EligibilityAssistant() {
         {/* Stage 1: Select Assessment Type */}
         {step === 1 && (
           <div className="space-y-3">
-            <div className="text-xs font-bold text-[#202124] dark:text-[#E8EAED]">
+            <div className="text-xs font-bold text-[#202124] dark:text-[#E8F0F8]">
               {isEn ? "Select the pathway or recognition procedure to evaluate:" : "اختر المسار أو الإجراء المطلوب تقييمه:"}
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
@@ -419,14 +419,14 @@ export default function EligibilityAssistant() {
                       isEn ? "text-left" : "text-right"
                     } space-y-1 transition-colors cursor-pointer min-h-[76px] ${
                       selected
-                        ? "bg-[#D3E3FD]/55 dark:bg-[#004A77]/65 border-[#1A73E8] dark:border-[#8AB4F8]"
-                        : "bg-[#F8F9FA] dark:bg-[#202124] border-[#E8EAED] dark:border-[#3C4043] hover:bg-[#E1E8F5]/50 dark:hover:bg-[#303134]"
+                        ? "bg-[#D3E3FD]/55 dark:bg-[#0E4B82]/65 border-[#1A73E8] dark:border-[#8AB4F8]"
+                        : "bg-[#F8F9FA] dark:bg-[#081726] border-[#E8EAED] dark:border-[#213D5D] hover:bg-[#E1E8F5]/50 dark:hover:bg-[#162C46]"
                     }`}
                   >
-                    <div className="text-xs font-bold text-[#202124] dark:text-[#E8EAED]">
+                    <div className="text-xs font-bold text-[#202124] dark:text-[#E8F0F8]">
                       {isEn ? p.titleEn : p.titleAr}
                     </div>
-                    <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
+                    <div className="text-[11px] text-[#5F6368] dark:text-[#94ADC7]">
                       {isEn ? p.descEn : p.descAr}
                     </div>
                   </button>
@@ -454,15 +454,15 @@ export default function EligibilityAssistant() {
               <div className="w-full space-y-1.5 font-gsc">
                 <label
                   htmlFor="eligibility-applicant-age"
-                  className="block text-xs font-semibold text-[#111827] dark:text-[#E8EAED]"
+                  className="block text-xs font-semibold text-[#111827] dark:text-[#E8F0F8]"
                 >
                   {isEn ? "Applicant Age (Years)" : "عمر المتقدم (بالسنوات)"}
                 </label>
                 <div
-                  className={`flex items-center h-11 sm:h-10 rounded-xl bg-white dark:bg-[#303134] border shadow-xs focus-within:ring-2 transition-all ${
+                  className={`flex items-center h-11 sm:h-10 rounded-xl bg-white dark:bg-[#162C46] border shadow-xs focus-within:ring-2 transition-all ${
                     validationError
                       ? "border-[#C5221F] focus-within:ring-[#C5221F]/30"
-                      : "border-[#DADCE0] dark:border-[#3C4043] focus-within:ring-[#1A73E8]/30 dark:focus-within:ring-[#8AB4F8]/40"
+                      : "border-[#DADCE0] dark:border-[#213D5D] focus-within:ring-[#1A73E8]/30 dark:focus-within:ring-[#8AB4F8]/40"
                   }`}
                 >
                   <input
@@ -480,7 +480,7 @@ export default function EligibilityAssistant() {
                       setValidationError("");
                       setForm((f) => ({ ...f, age: e.target.value }));
                     }}
-                    className="w-full h-full px-3.5 text-[13px] bg-transparent border-0 text-[#202124] dark:text-[#E8EAED] placeholder:text-[#5F6368] dark:placeholder:text-[#9AA0A6] focus:outline-none"
+                    className="w-full h-full px-3.5 text-[13px] bg-transparent border-0 text-[#202124] dark:text-[#E8F0F8] placeholder:text-[#5F6368] dark:placeholder:text-[#94ADC7] focus:outline-none"
                   />
                 </div>
                 {validationError && (
@@ -492,7 +492,7 @@ export default function EligibilityAssistant() {
             </div>
 
             {showConditionsStep && (
-              <label className="inline-flex items-center gap-2.5 cursor-pointer text-xs text-[#202124] dark:text-[#E8EAED] py-1">
+              <label className="inline-flex items-center gap-2.5 cursor-pointer text-xs text-[#202124] dark:text-[#E8F0F8] py-1">
                 <input
                   type="checkbox"
                   checked={form.needsStudentVisa}
@@ -567,7 +567,7 @@ export default function EligibilityAssistant() {
             </div>
 
             {showDegreeOptions && (
-              <label className="inline-flex items-center gap-2.5 cursor-pointer text-xs text-[#202124] dark:text-[#E8EAED] py-1">
+              <label className="inline-flex items-center gap-2.5 cursor-pointer text-xs text-[#202124] dark:text-[#E8F0F8] py-1">
                 <input
                   type="checkbox"
                   checked={form.isRegulatedTarget}
@@ -611,7 +611,7 @@ export default function EligibilityAssistant() {
         {/* Stage 5: Review Entered Answers Before Calculating */}
         {step === 5 && (
           <div className="space-y-3 text-xs">
-            <div className="font-bold text-[#202124] dark:text-[#E8EAED]">
+            <div className="font-bold text-[#202124] dark:text-[#E8F0F8]">
               {isEn ? "Review Applicant Details Before Evaluation" : "مراجعة البيانات المدخلة قبل إصدار التقييم"}
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -671,12 +671,12 @@ export default function EligibilityAssistant() {
               ].map((block) => (
                 <div
                   key={block.title}
-                  className="p-3 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] flex items-start justify-between gap-2"
+                  className="p-3 rounded-xl bg-[#F8F9FA] dark:bg-[#081726] flex items-start justify-between gap-2"
                 >
                   <div className="space-y-0.5 min-w-0">
-                    <div className="font-bold text-[#202124] dark:text-[#E8EAED]">{block.title}</div>
+                    <div className="font-bold text-[#202124] dark:text-[#E8F0F8]">{block.title}</div>
                     {block.items.map((line) => (
-                      <div key={line} className="text-[#5F6368] dark:text-[#9AA0A6]">
+                      <div key={line} className="text-[#5F6368] dark:text-[#94ADC7]">
                         {line}
                       </div>
                     ))}
@@ -697,7 +697,7 @@ export default function EligibilityAssistant() {
 
         {/* Navigation Controls Bar for Steps 1..5 */}
         {step < 6 && (
-          <div className="flex items-center justify-between gap-2 pt-3 border-t border-[#E8EAED] dark:border-[#3C4043]">
+          <div className="flex items-center justify-between gap-2 pt-3 border-t border-[#E8EAED] dark:border-[#213D5D]">
             <div>
               {step > 1 && (
                 <AdminButton
@@ -724,7 +724,7 @@ export default function EligibilityAssistant() {
 
         {/* Completed Assessment Top Summary Strip (Step 6) */}
         {step === 6 && (
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5F6368] dark:text-[#9AA0A6]">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5F6368] dark:text-[#94ADC7]">
             <div>
               {labels.pathway} · {assessment.countrySummary}
               {form.age ? ` · ${isEn ? `Age ${form.age}` : `${form.age} سنة`}` : ""}
@@ -761,7 +761,7 @@ export default function EligibilityAssistant() {
               <div className="space-y-1">
                 <div className="text-sm font-bold">{assessment.outcomeLabel}</div>
                 {assessment.reasons.length > 0 && (
-                  <div className="text-xs text-[#3C4043] dark:text-[#E8EAED]">
+                  <div className="text-xs text-[#3C4043] dark:text-[#E8F0F8]">
                     {assessment.reasons.join(" · ")}
                   </div>
                 )}
@@ -770,10 +770,10 @@ export default function EligibilityAssistant() {
 
             {/* Conditions Satisfied */}
             <div className="space-y-1.5 text-xs">
-              <div className="font-bold text-[#202124] dark:text-[#E8EAED]">
+              <div className="font-bold text-[#202124] dark:text-[#E8F0F8]">
                 {isEn ? "Conditions Evaluated & Verified Rules" : "الشروط المستوفاة والحقائق المطبَّقة"}
               </div>
-              <div className="rounded-xl bg-[#F8F9FA] dark:bg-[#202124] divide-y divide-[#E8EAED] dark:divide-[#3C4043]">
+              <div className="rounded-xl bg-[#F8F9FA] dark:bg-[#081726] divide-y divide-[#E8EAED] dark:divide-[#213D5D]">
                 {assessment.verifiedFacts.map((fact) => (
                   <div key={fact} className="px-3 py-2 flex items-start gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#137333] dark:text-[#81C995] shrink-0 mt-0.5" />
@@ -811,10 +811,10 @@ export default function EligibilityAssistant() {
           <AdminCard className="lg:col-span-5 p-4 sm:p-5 space-y-4 text-xs">
             {/* Required Documents & Missing Information */}
             <div className="space-y-1.5">
-              <div className="font-bold text-[#202124] dark:text-[#E8EAED]">
+              <div className="font-bold text-[#202124] dark:text-[#E8F0F8]">
                 {isEn ? "Required Documentation & Missing Steps" : "الأوراق والخطوات المطلوبة"}
               </div>
-              <div className="rounded-xl bg-[#F8F9FA] dark:bg-[#202124] divide-y divide-[#E8EAED] dark:divide-[#3C4043]">
+              <div className="rounded-xl bg-[#F8F9FA] dark:bg-[#081726] divide-y divide-[#E8EAED] dark:divide-[#213D5D]">
                 {assessment.missingDocs.map((doc) => (
                   <div key={doc} className="px-3 py-2">
                     • {doc}
@@ -824,17 +824,17 @@ export default function EligibilityAssistant() {
             </div>
 
             {/* Regional Timeline */}
-            <div className="p-3 rounded-xl bg-[#E8F0FE] dark:bg-[#004A77]/45 text-[#1967D2] dark:text-[#C2E7FF] space-y-1">
+            <div className="p-3 rounded-xl bg-[#E8F0FE] dark:bg-[#0E4B82]/45 text-[#1967D2] dark:text-[#C2E7FF] space-y-1">
               <div className="font-bold">
                 {isEn ? "Regional Admission Timeline" : "موقف المواعيد الإقليمية"}
               </div>
-              <div className="text-[#3C4043] dark:text-[#E8EAED]">{assessment.deadlineNote}</div>
+              <div className="text-[#3C4043] dark:text-[#E8F0F8]">{assessment.deadlineNote}</div>
             </div>
 
             {/* Sources */}
             {assessment.sources.length > 0 && (
-              <div className="p-3 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-1.5 text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
-                <div className="font-bold text-[#202124] dark:text-[#E8EAED]">
+              <div className="p-3 rounded-xl bg-[#F8F9FA] dark:bg-[#081726] space-y-1.5 text-[11px] text-[#5F6368] dark:text-[#94ADC7]">
+                <div className="font-bold text-[#202124] dark:text-[#E8F0F8]">
                   {isEn ? "Reference Sources" : "المصادر المرجعية"}
                 </div>
                 {assessment.sources.map((s) => (
@@ -847,7 +847,7 @@ export default function EligibilityAssistant() {
             )}
 
             {/* Non-Guarantee Preliminary Notice */}
-            <div className="p-3 rounded-xl border border-[#DADCE0] dark:border-[#3C4043] text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
+            <div className="p-3 rounded-xl border border-[#DADCE0] dark:border-[#213D5D] text-[11px] text-[#5F6368] dark:text-[#94ADC7]">
               {assessment.preliminaryNotice}
             </div>
           </AdminCard>

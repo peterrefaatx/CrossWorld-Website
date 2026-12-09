@@ -20,7 +20,7 @@ export function AdminPageHeader({
           {breadcrumbs.length > 0 && (
             <nav
               aria-label="Breadcrumb"
-              className="flex items-center gap-1.5 text-xs text-[#5F6368] dark:text-[#9AA0A6] mb-1 font-gsc"
+              className="flex items-center gap-1.5 text-xs text-[#5F6368] dark:text-[#94ADC7] mb-1 font-gsc"
             >
               {breadcrumbs.map((b, i) => (
                 <React.Fragment key={i}>
@@ -35,7 +35,7 @@ export function AdminPageHeader({
                       {b.label}
                     </Link>
                   ) : (
-                    <span className="font-medium text-[#202124] dark:text-[#E8EAED]">
+                    <span className="font-medium text-[#202124] dark:text-[#E8F0F8]">
                       {b.label}
                     </span>
                   )}
@@ -45,7 +45,7 @@ export function AdminPageHeader({
           )}
 
           {title && (
-            <h1 className="text-xl sm:text-[22px] font-medium tracking-tight text-[#202124] dark:text-[#E8EAED] font-gsc leading-tight">
+            <h1 className="text-xl sm:text-[22px] font-medium tracking-tight text-[#202124] dark:text-[#E8F0F8] font-gsc leading-tight">
               {title}
             </h1>
           )}

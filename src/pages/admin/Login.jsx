@@ -196,7 +196,7 @@ function LoginContent({ defaultPortal = "admin" }) {
 
   if (isLoadingAuth) {
     return (
-      <div className="min-h-screen bg-[#F0F4F9] dark:bg-[#202124] flex items-center justify-center">
+      <div className="min-h-screen bg-[#F0F4F9] dark:bg-[#081726] flex items-center justify-center">
         <div className="w-8 h-8 rounded-full border-2 border-[#1A73E8] border-t-transparent animate-spin" />
       </div>
     );
@@ -386,7 +386,7 @@ function LoginContent({ defaultPortal = "admin" }) {
 
   return (
     <div
-      className="min-h-dvh min-h-screen flex flex-col justify-between items-center px-4 sm:px-6 py-6 sm:py-10 bg-white dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] font-gsc admin-scope selection:bg-[#D3E3FD] selection:text-[#041E49]"
+      className="min-h-dvh min-h-screen flex flex-col justify-between items-center px-4 sm:px-6 py-6 sm:py-10 bg-white dark:bg-[#081726] text-[#202124] dark:text-[#E8F0F8] font-gsc admin-scope selection:bg-[#D3E3FD] selection:text-[#041E49]"
       dir="ltr"
     >
       <SEO fallbackTitle="Sign in – CrossWorld Admin Console" noindex={true} />
@@ -401,7 +401,7 @@ function LoginContent({ defaultPortal = "admin" }) {
           {/* Linear Indeterminate Progress Bar */}
           <div
             className={`absolute -top-2 left-2 right-2 h-[3px] rounded-full overflow-hidden transition-colors ${
-              loading ? "bg-[#D3E3FD] dark:bg-[#004A77]" : "bg-transparent"
+              loading ? "bg-[#D3E3FD] dark:bg-[#0E4B82]" : "bg-transparent"
             }`}
           >
             {loading && (
@@ -425,10 +425,10 @@ function LoginContent({ defaultPortal = "admin" }) {
                 </div>
 
                 <div className="pt-1">
-                  <h1 className="text-2xl sm:text-[28px] font-normal text-[#202124] dark:text-[#E8EAED] tracking-tight leading-tight">
+                  <h1 className="text-2xl sm:text-[28px] font-normal text-[#202124] dark:text-[#E8F0F8] tracking-tight leading-tight">
                     Sign in
                   </h1>
-                  <p className="text-[14px] sm:text-[15px] text-[#5F6368] dark:text-[#9AA0A6] mt-1.5 font-normal">
+                  <p className="text-[14px] sm:text-[15px] text-[#5F6368] dark:text-[#94ADC7] mt-1.5 font-normal">
                     to continue to the admin panel
                   </p>
                 </div>
@@ -442,8 +442,8 @@ function LoginContent({ defaultPortal = "admin" }) {
                   <div
                     className={`relative rounded-lg transition-all ${
                       error
-                        ? "border border-[#D93025] ring-1 ring-[#D93025] bg-white dark:bg-[#303134]"
-                        : "border border-[#747775]/50 dark:border-0 hover:border-[#1F1F1F] focus-within:border-[#1A73E8] focus-within:ring-1 focus-within:ring-[#1A73E8] dark:focus-within:ring-2 dark:focus-within:ring-[#8AB4F8] bg-white dark:bg-[#303134]"
+                        ? "border border-[#D93025] ring-1 ring-[#D93025] bg-white dark:bg-[#162C46]"
+                        : "border border-[#747775]/50 dark:border-0 hover:border-[#1F1F1F] focus-within:border-[#1A73E8] focus-within:ring-1 focus-within:ring-[#1A73E8] dark:focus-within:ring-2 dark:focus-within:ring-[#8AB4F8] bg-white dark:bg-[#162C46]"
                     }`}
                   >
                     <div className="px-3.5 pt-2.5 pb-2">
@@ -452,7 +452,7 @@ function LoginContent({ defaultPortal = "admin" }) {
                         className={`block text-[11px] font-medium tracking-wide transition-colors ${
                           error
                             ? "text-[#D93025] dark:text-[#F28B82]"
-                            : "text-[#5F6368] dark:text-[#9AA0A6]"
+                            : "text-[#5F6368] dark:text-[#94ADC7]"
                         }`}
                       >
                         Email or username
@@ -471,7 +471,7 @@ function LoginContent({ defaultPortal = "admin" }) {
                           if (error) setError("");
                         }}
                         style={{ colorScheme: isDark ? "dark" : "light" }}
-                        className="w-full bg-transparent border-0 outline-none text-base sm:text-[15px] text-[#202124] dark:text-[#E8EAED] p-0 focus:ring-0 shadow-none font-normal"
+                        className="w-full bg-transparent border-0 outline-none text-base sm:text-[15px] text-[#202124] dark:text-[#E8F0F8] p-0 focus:ring-0 shadow-none font-normal"
                       />
                     </div>
                   </div>
@@ -482,8 +482,8 @@ function LoginContent({ defaultPortal = "admin" }) {
                   <div
                     className={`relative rounded-lg transition-all ${
                       error
-                        ? "border border-[#D93025] ring-1 ring-[#D93025] bg-white dark:bg-[#303134]"
-                        : "border border-[#747775]/50 dark:border-0 hover:border-[#1F1F1F] focus-within:border-[#1A73E8] focus-within:ring-1 focus-within:ring-[#1A73E8] dark:focus-within:ring-2 dark:focus-within:ring-[#8AB4F8] bg-white dark:bg-[#303134]"
+                        ? "border border-[#D93025] ring-1 ring-[#D93025] bg-white dark:bg-[#162C46]"
+                        : "border border-[#747775]/50 dark:border-0 hover:border-[#1F1F1F] focus-within:border-[#1A73E8] focus-within:ring-1 focus-within:ring-[#1A73E8] dark:focus-within:ring-2 dark:focus-within:ring-[#8AB4F8] bg-white dark:bg-[#162C46]"
                     }`}
                   >
                     <div className="flex items-center px-3.5 pt-2.5 pb-2">
@@ -493,7 +493,7 @@ function LoginContent({ defaultPortal = "admin" }) {
                           className={`block text-[11px] font-medium tracking-wide transition-colors ${
                             error
                               ? "text-[#D93025] dark:text-[#F28B82]"
-                              : "text-[#5F6368] dark:text-[#9AA0A6]"
+                              : "text-[#5F6368] dark:text-[#94ADC7]"
                           }`}
                         >
                           Enter your password
@@ -511,7 +511,7 @@ function LoginContent({ defaultPortal = "admin" }) {
                             if (error) setError("");
                           }}
                           style={{ colorScheme: isDark ? "dark" : "light" }}
-                          className="w-full bg-transparent border-0 outline-none text-base sm:text-[15px] text-[#202124] dark:text-[#E8EAED] p-0 focus:ring-0 shadow-none font-normal"
+                          className="w-full bg-transparent border-0 outline-none text-base sm:text-[15px] text-[#202124] dark:text-[#E8F0F8] p-0 focus:ring-0 shadow-none font-normal"
                         />
                       </div>
 
@@ -519,7 +519,7 @@ function LoginContent({ defaultPortal = "admin" }) {
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
-                        className="w-10 h-10 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED] hover:bg-black/5 dark:hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-[#1A73E8] focus:outline-none transition-colors shrink-0 ml-1 cursor-pointer"
+                        className="w-10 h-10 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#94ADC7] hover:text-[#202124] dark:hover:text-[#E8F0F8] hover:bg-black/5 dark:hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-[#1A73E8] focus:outline-none transition-colors shrink-0 ml-1 cursor-pointer"
                         aria-label={showPassword ? "Hide password" : "Show password"}
                         title={showPassword ? "Hide password" : "Show password"}
                       >
@@ -559,7 +559,7 @@ function LoginContent({ defaultPortal = "admin" }) {
 
                 {/* Stay Signed In Checkbox */}
                 <div className="pt-1">
-                  <label className="flex items-center gap-2.5 cursor-pointer select-none text-xs text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED] transition-colors">
+                  <label className="flex items-center gap-2.5 cursor-pointer select-none text-xs text-[#5F6368] dark:text-[#94ADC7] hover:text-[#202124] dark:hover:text-[#E8F0F8] transition-colors">
                     <input
                       type="checkbox"
                       checked={rememberMe}
@@ -571,7 +571,7 @@ function LoginContent({ defaultPortal = "admin" }) {
                 </div>
 
                 {/* Private Browsing Disclaimer */}
-                <div className="pt-3 text-[12px] text-[#5F6368] dark:text-[#9AA0A6] leading-relaxed">
+                <div className="pt-3 text-[12px] text-[#5F6368] dark:text-[#94ADC7] leading-relaxed">
                   <span>Not your device? Use a private browsing window to sign in securely.</span>{" "}
                   <button
                     type="button"
@@ -587,7 +587,7 @@ function LoginContent({ defaultPortal = "admin" }) {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3 sm:py-2.5 rounded-full text-sm font-medium bg-[#1A73E8] hover:bg-[#1557B0] active:bg-[#174EA6] dark:bg-[#8AB4F8] dark:hover:bg-[#AECBFA] text-white dark:text-[#001D35] shadow-[0_1px_2px_rgba(60,64,67,0.3)] hover:shadow transition-all disabled:opacity-60 cursor-pointer min-w-[100px] select-none text-center"
+                    className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3 sm:py-2.5 rounded-full text-sm font-medium bg-[#1A73E8] hover:bg-[#1557B0] active:bg-[#174EA6] dark:bg-[#8AB4F8] dark:hover:bg-[#AECBFA] text-white dark:text-[#092746] shadow-[0_1px_2px_rgba(60,64,67,0.3)] hover:shadow transition-all disabled:opacity-60 cursor-pointer min-w-[100px] select-none text-center"
                   >
                     {loading ? (
                       <span className="flex items-center justify-center gap-2">
@@ -618,20 +618,20 @@ function LoginContent({ defaultPortal = "admin" }) {
                   />
 
                   {/* 2-Step Verification Badge */}
-                  <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#E8F0FE] dark:bg-[#004A77] text-[11px] font-medium text-[#1A73E8] dark:text-[#C2E7FF] select-none">
+                  <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#E8F0FE] dark:bg-[#0E4B82] text-[11px] font-medium text-[#1A73E8] dark:text-[#C2E7FF] select-none">
                     <KeyRound className="w-3.5 h-3.5" />
                     <span className="tracking-tight text-[11px]">2-Step Verification</span>
                   </div>
                 </div>
 
                 <div className="pt-1">
-                  <h1 className="text-2xl sm:text-[28px] font-normal text-[#202124] dark:text-[#E8EAED] tracking-tight leading-tight">
+                  <h1 className="text-2xl sm:text-[28px] font-normal text-[#202124] dark:text-[#E8F0F8] tracking-tight leading-tight">
                     Check your email
                   </h1>
-                  <p className="text-[13px] sm:text-[14px] text-[#5F6368] dark:text-[#9AA0A6] mt-1.5 leading-relaxed">
+                  <p className="text-[13px] sm:text-[14px] text-[#5F6368] dark:text-[#94ADC7] mt-1.5 leading-relaxed">
                     A 6-digit verification code was sent to:
                   </p>
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 mt-2 rounded-md bg-[#F1F3F4] dark:bg-[#303134] text-xs font-mono font-medium text-[#202124] dark:text-[#E8EAED]">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 mt-2 rounded-md bg-[#F1F3F4] dark:bg-[#162C46] text-xs font-mono font-medium text-[#202124] dark:text-[#E8F0F8]">
                     <Mail className="w-3.5 h-3.5 text-[#1A73E8] dark:text-[#8AB4F8]" />
                     <span>{maskEmail(emailHint)}</span>
                   </div>
@@ -643,7 +643,7 @@ function LoginContent({ defaultPortal = "admin" }) {
                 
                 {/* 6-Digit OTP Boxes Container */}
                 <div>
-                  <label className="block text-[11px] font-medium text-[#5F6368] dark:text-[#9AA0A6] mb-2.5 tracking-wide text-center">
+                  <label className="block text-[11px] font-medium text-[#5F6368] dark:text-[#94ADC7] mb-2.5 tracking-wide text-center">
                     Enter the 6-digit code
                   </label>
 
@@ -664,8 +664,8 @@ function LoginContent({ defaultPortal = "admin" }) {
                         onKeyDown={(e) => handleOtpKeyDown(index, e)}
                         className={`w-11 sm:w-13 h-12 sm:h-14 text-center font-mono text-xl sm:text-2xl font-semibold rounded-xl transition-all ${
                           error
-                            ? "border border-[#D93025] ring-1 ring-[#D93025] bg-white dark:bg-[#303134] text-[#D93025]"
-                            : "border border-[#747775]/50 dark:border-0 hover:border-[#1F1F1F] focus:border-[#1A73E8] focus:ring-2 focus:ring-[#1A73E8]/20 dark:focus:ring-2 dark:focus:ring-[#8AB4F8] bg-white dark:bg-[#303134] text-[#202124] dark:text-[#E8EAED]"
+                            ? "border border-[#D93025] ring-1 ring-[#D93025] bg-white dark:bg-[#162C46] text-[#D93025]"
+                            : "border border-[#747775]/50 dark:border-0 hover:border-[#1F1F1F] focus:border-[#1A73E8] focus:ring-2 focus:ring-[#1A73E8]/20 dark:focus:ring-2 dark:focus:ring-[#8AB4F8] bg-white dark:bg-[#162C46] text-[#202124] dark:text-[#E8F0F8]"
                         } outline-none`}
                         autoComplete={index === 0 ? "one-time-code" : "off"}
                       />
@@ -689,8 +689,8 @@ function LoginContent({ defaultPortal = "admin" }) {
                 {/* Resend Link with 60s Live Cooldown */}
                 <div className="flex items-center justify-between text-xs pt-1">
                   {cooldown > 0 ? (
-                    <span className="text-[#5F6368] dark:text-[#9AA0A6] select-none">
-                      Resend code in <strong className="font-mono text-[#202124] dark:text-[#E8EAED]">0:{cooldown < 10 ? `0${cooldown}` : cooldown}</strong>
+                    <span className="text-[#5F6368] dark:text-[#94ADC7] select-none">
+                      Resend code in <strong className="font-mono text-[#202124] dark:text-[#E8F0F8]">0:{cooldown < 10 ? `0${cooldown}` : cooldown}</strong>
                     </span>
                   ) : (
                     <button
@@ -703,14 +703,14 @@ function LoginContent({ defaultPortal = "admin" }) {
                     </button>
                   )}
 
-                  <span className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
+                  <span className="text-[11px] text-[#5F6368] dark:text-[#94ADC7]">
                     Expires in 10 mins
                   </span>
                 </div>
 
                 {/* Trusted Device Checkbox ("Don't ask again on this device") */}
-                <div className="p-3.5 rounded-xl bg-[#F8FAFD] dark:bg-[#303134] border border-[#DADCE0]/60 dark:border-0 space-y-1">
-                  <label className="flex items-center gap-2.5 cursor-pointer select-none text-xs font-medium text-[#202124] dark:text-[#E8EAED]">
+                <div className="p-3.5 rounded-xl bg-[#F8FAFD] dark:bg-[#162C46] border border-[#DADCE0]/60 dark:border-0 space-y-1">
+                  <label className="flex items-center gap-2.5 cursor-pointer select-none text-xs font-medium text-[#202124] dark:text-[#E8F0F8]">
                     <input
                       type="checkbox"
                       checked={trustDevice}
@@ -719,7 +719,7 @@ function LoginContent({ defaultPortal = "admin" }) {
                     />
                     <span>Don't ask again on this device</span>
                   </label>
-                  <p className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] pl-6.5 leading-relaxed">
+                  <p className="text-[11px] text-[#5F6368] dark:text-[#94ADC7] pl-6.5 leading-relaxed">
                     CrossWorld will remember this computer so you won't need to enter a code on future logins.
                   </p>
                 </div>
@@ -741,7 +741,7 @@ function LoginContent({ defaultPortal = "admin" }) {
                   <button
                     type="submit"
                     disabled={loading || otp.join("").length < 6}
-                    className="inline-flex items-center justify-center px-6 py-2.5 rounded-full text-sm font-medium bg-[#1A73E8] hover:bg-[#1557B0] active:bg-[#174EA6] dark:bg-[#8AB4F8] dark:hover:bg-[#AECBFA] text-white dark:text-[#001D35] shadow-[0_1px_2px_rgba(60,64,67,0.3)] hover:shadow transition-all disabled:opacity-50 cursor-pointer min-w-[96px] select-none"
+                    className="inline-flex items-center justify-center px-6 py-2.5 rounded-full text-sm font-medium bg-[#1A73E8] hover:bg-[#1557B0] active:bg-[#174EA6] dark:bg-[#8AB4F8] dark:hover:bg-[#AECBFA] text-white dark:text-[#092746] shadow-[0_1px_2px_rgba(60,64,67,0.3)] hover:shadow transition-all disabled:opacity-50 cursor-pointer min-w-[96px] select-none"
                   >
                     {loading ? (
                       <span className="flex items-center gap-2">
@@ -761,9 +761,9 @@ function LoginContent({ defaultPortal = "admin" }) {
       </div>
 
       {/* ── Signature Google Bottom Bar (Cleanly docked at footer) ── */}
-      <footer className="w-full max-w-[400px] sm:max-w-[440px] mt-auto pt-8 pb-2 px-3 flex items-center justify-between text-xs text-[#5F6368] dark:text-[#9AA0A6] select-none">
+      <footer className="w-full max-w-[400px] sm:max-w-[440px] mt-auto pt-8 pb-2 px-3 flex items-center justify-between text-xs text-[#5F6368] dark:text-[#94ADC7] select-none">
         {/* Left: Language Indicator */}
-        <span className="hover:text-[#202124] dark:hover:text-[#E8EAED] transition-colors cursor-default">
+        <span className="hover:text-[#202124] dark:hover:text-[#E8F0F8] transition-colors cursor-default">
           English (United States)
         </span>
 
@@ -772,14 +772,14 @@ function LoginContent({ defaultPortal = "admin" }) {
           <button
             type="button"
             onClick={() => setHelpOpen(true)}
-            className="hover:text-[#202124] dark:hover:text-[#E8EAED] transition-colors cursor-pointer py-1"
+            className="hover:text-[#202124] dark:hover:text-[#E8F0F8] transition-colors cursor-pointer py-1"
           >
             Help
           </button>
           <button
             type="button"
             onClick={() => setPrivacyOpen(true)}
-            className="hover:text-[#202124] dark:hover:text-[#E8EAED] transition-colors cursor-pointer py-1"
+            className="hover:text-[#202124] dark:hover:text-[#E8F0F8] transition-colors cursor-pointer py-1"
           >
             Privacy
           </button>
@@ -788,7 +788,7 @@ function LoginContent({ defaultPortal = "admin" }) {
           <button
             type="button"
             onClick={toggleTheme}
-            className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/10 text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED] focus-visible:ring-2 focus-visible:ring-[#1A73E8] focus:outline-none transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/10 text-[#5F6368] dark:text-[#94ADC7] hover:text-[#202124] dark:hover:text-[#E8F0F8] focus-visible:ring-2 focus-visible:ring-[#1A73E8] focus:outline-none transition-colors cursor-pointer"
             title={isDark ? "Switch to light mode" : "Switch to dark mode"}
             aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
           >
@@ -808,29 +808,29 @@ function LoginContent({ defaultPortal = "admin" }) {
           onClick={() => setHelpOpen(false)}
         >
           <div
-            className="w-full max-w-md bg-white dark:bg-[#282A2C] border-0 sm:border sm:border-[#DADCE0] dark:sm:border-0 rounded-[28px] p-6 sm:p-7 shadow-xl dark:shadow-none space-y-4 text-left font-gsc"
+            className="w-full max-w-md bg-white dark:bg-[#0F2136] border-0 sm:border sm:border-[#DADCE0] dark:sm:border-0 rounded-[28px] p-6 sm:p-7 shadow-xl dark:shadow-none space-y-4 text-left font-gsc"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-1">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-full bg-[#E8F0FE] dark:bg-[#004A77] flex items-center justify-center text-[#1A73E8] dark:text-[#C2E7FF]">
+                <div className="w-9 h-9 rounded-full bg-[#E8F0FE] dark:bg-[#0E4B82] flex items-center justify-center text-[#1A73E8] dark:text-[#C2E7FF]">
                   <HelpCircle className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-medium text-[#202124] dark:text-[#E8EAED]">
+                <h3 className="text-lg font-medium text-[#202124] dark:text-[#E8F0F8]">
                   Account & Sign-in Help
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setHelpOpen(false)}
-                className="w-8 h-8 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+                className="w-8 h-8 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#94ADC7] hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
                 aria-label="Close"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="space-y-3 text-xs text-[#5F6368] dark:text-[#9AA0A6] leading-relaxed">
+            <div className="space-y-3 text-xs text-[#5F6368] dark:text-[#94ADC7] leading-relaxed">
               <p>
                 Access to the CrossWorld Administration Console is restricted to authorized team members and internal staff.
               </p>
@@ -843,7 +843,7 @@ function LoginContent({ defaultPortal = "admin" }) {
               <button
                 type="button"
                 onClick={() => setHelpOpen(false)}
-                className="px-5 py-2 rounded-full text-xs font-medium bg-[#1A73E8] hover:bg-[#1557B0] dark:bg-[#8AB4F8] dark:hover:bg-[#AECBFA] text-white dark:text-[#001D35] transition-colors cursor-pointer"
+                className="px-5 py-2 rounded-full text-xs font-medium bg-[#1A73E8] hover:bg-[#1557B0] dark:bg-[#8AB4F8] dark:hover:bg-[#AECBFA] text-white dark:text-[#092746] transition-colors cursor-pointer"
               >
                 Got it
               </button>
@@ -859,28 +859,28 @@ function LoginContent({ defaultPortal = "admin" }) {
           onClick={() => setPrivacyOpen(false)}
         >
           <div
-            className="w-full max-w-md bg-white dark:bg-[#282A2C] border-0 sm:border sm:border-[#DADCE0] dark:sm:border-0 rounded-[28px] p-6 sm:p-7 shadow-xl dark:shadow-none space-y-4 text-left font-gsc"
+            className="w-full max-w-md bg-white dark:bg-[#0F2136] border-0 sm:border sm:border-[#DADCE0] dark:sm:border-0 rounded-[28px] p-6 sm:p-7 shadow-xl dark:shadow-none space-y-4 text-left font-gsc"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-1">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-full bg-[#E8F0FE] dark:bg-[#004A77] flex items-center justify-center text-[#1A73E8] dark:text-[#C2E7FF]">
+                <div className="w-9 h-9 rounded-full bg-[#E8F0FE] dark:bg-[#0E4B82] flex items-center justify-center text-[#1A73E8] dark:text-[#C2E7FF]">
                   <Lock className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-medium text-[#202124] dark:text-[#E8EAED]">
+                <h3 className="text-lg font-medium text-[#202124] dark:text-[#E8F0F8]">
                   Signing In Safely
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setPrivacyOpen(false)}
-                className="w-8 h-8 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+                className="w-8 h-8 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#94ADC7] hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="space-y-3 text-xs text-[#5F6368] dark:text-[#9AA0A6] leading-relaxed">
+            <div className="space-y-3 text-xs text-[#5F6368] dark:text-[#94ADC7] leading-relaxed">
               <p>
                 When accessing the CrossWorld Admin Console from a shared or public computer:
               </p>
@@ -889,10 +889,10 @@ function LoginContent({ defaultPortal = "admin" }) {
                   Always use an Incognito / Private window so authentication cookies and search history are not preserved.
                 </li>
                 <li>
-                  Do not select <strong className="text-[#202124] dark:text-[#E8EAED]">"Don't ask again on this device"</strong> on shared or public workstations.
+                  Do not select <strong className="text-[#202124] dark:text-[#E8F0F8]">"Don't ask again on this device"</strong> on shared or public workstations.
                 </li>
                 <li>
-                  When finished, click <strong className="text-[#202124] dark:text-[#E8EAED]">Sign out</strong> from the top navigation bar and close all browser windows.
+                  When finished, click <strong className="text-[#202124] dark:text-[#E8F0F8]">Sign out</strong> from the top navigation bar and close all browser windows.
                 </li>
               </ul>
             </div>
@@ -901,7 +901,7 @@ function LoginContent({ defaultPortal = "admin" }) {
               <button
                 type="button"
                 onClick={() => setPrivacyOpen(false)}
-                className="px-5 py-2 rounded-full text-xs font-medium bg-[#1A73E8] hover:bg-[#1557B0] dark:bg-[#8AB4F8] dark:hover:bg-[#AECBFA] text-white dark:text-[#001D35] transition-colors cursor-pointer"
+                className="px-5 py-2 rounded-full text-xs font-medium bg-[#1A73E8] hover:bg-[#1557B0] dark:bg-[#8AB4F8] dark:hover:bg-[#AECBFA] text-white dark:text-[#092746] transition-colors cursor-pointer"
               >
                 Got it
               </button>

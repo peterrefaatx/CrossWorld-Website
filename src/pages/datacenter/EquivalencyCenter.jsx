@@ -84,7 +84,7 @@ function CollapsibleDetailSection({
     return (
       <div className="space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="text-xs font-bold text-[#202124] dark:text-[#E8EAED]">{title}</div>
+          <div className="text-xs font-bold text-[#202124] dark:text-[#E8F0F8]">{title}</div>
           {action}
         </div>
         {children}
@@ -92,13 +92,13 @@ function CollapsibleDetailSection({
     );
   }
   return (
-    <div className="rounded-xl bg-white dark:bg-[#282A2C] overflow-hidden border border-[#E8EAED] dark:border-[#3C4043]">
+    <div className="rounded-xl bg-white dark:bg-[#0F2136] overflow-hidden border border-[#E8EAED] dark:border-[#213D5D]">
       <div className="w-full px-3.5 py-2.5 flex items-center justify-between gap-2">
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          className="flex-1 min-w-0 py-0.5 flex items-center justify-between gap-2 text-xs font-bold text-[#202124] dark:text-[#E8EAED] cursor-pointer text-start"
+          className="flex-1 min-w-0 py-0.5 flex items-center justify-between gap-2 text-xs font-bold text-[#202124] dark:text-[#E8F0F8] cursor-pointer text-start"
         >
           <span className="truncate">{title}</span>
           {open ? <ChevronUp className="w-4 h-4 shrink-0" /> : <ChevronDown className="w-4 h-4 shrink-0" />}
@@ -328,7 +328,7 @@ export default function EquivalencyCenter() {
                 <button
                   type="button"
                   onClick={() => setEquivTableOpen((v) => !v)}
-                  className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] font-semibold text-[#202124] dark:text-[#E8EAED] cursor-pointer"
+                  className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#F8F9FA] dark:bg-[#081726] font-semibold text-[#202124] dark:text-[#E8F0F8] cursor-pointer"
                 >
                   <span>
                     {isEn
@@ -343,15 +343,15 @@ export default function EquivalencyCenter() {
                 </button>
               )}
               {(isMobileView || equivTableOpen) && (
-                <div className="overflow-x-auto rounded-xl bg-[#F8F9FA] dark:bg-[#202124]">
+                <div className="overflow-x-auto rounded-xl bg-[#F8F9FA] dark:bg-[#081726]">
                   <table className={`w-full text-xs ${isEn ? "text-left" : "text-right"}`}>
-                    <thead className="bg-[#E9EEF6] dark:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6]">
+                    <thead className="bg-[#E9EEF6] dark:bg-[#162C46] text-[#5F6368] dark:text-[#94ADC7]">
                       <tr>
                         <th className="p-2.5">{isEn ? "Foreign Qualification" : "الشهادة الأجنبية"}</th>
                         <th className="p-2.5">{isEn ? "Spanish Equivalent" : "المكافئ الإسباني"}</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#E8EAED] dark:divide-[#3C4043]">
+                    <tbody className="divide-y divide-[#E8EAED] dark:divide-[#213D5D]">
                       {selectedCountry.secondaryTable.map((row, idx) => (
                         <tr key={idx}>
                           <td className="p-2.5">
@@ -368,7 +368,7 @@ export default function EquivalencyCenter() {
               )}
             </div>
           ) : (
-            <div className="p-3 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] text-[#5F6368] dark:text-[#9AA0A6]">
+            <div className="p-3 rounded-xl bg-[#F8F9FA] dark:bg-[#081726] text-[#5F6368] dark:text-[#94ADC7]">
               {isEn
                 ? "Individual syllabus and academic cycle evaluation applies under Ministry general rules."
                 : "تُقيَّم الشهادات والمستويات الدراسية فردياً وفق المعايير العامة لوزارة التعليم الإسبانية."}
@@ -381,7 +381,7 @@ export default function EquivalencyCenter() {
                 <AlertTriangle className="w-4 h-4 shrink-0" />
                 <span>{isEn ? "Known Limitations & Country Notes" : "تنبيهات وحالات خاصة بالدولة"}</span>
               </div>
-              <ul className="space-y-1 text-[#3C4043] dark:text-[#E8EAED]">
+              <ul className="space-y-1 text-[#3C4043] dark:text-[#E8F0F8]">
                 {selectedCountry.specialNotes.map((n) => (
                   <li key={n}>
                     • <bdi dir="auto">{trEn(n, isEn)}</bdi>
@@ -404,16 +404,16 @@ export default function EquivalencyCenter() {
                 </button>
               )}
               {usTableOpen && (
-                <div className="pt-2 space-y-1 text-[#202124] dark:text-[#E8EAED]">
+                <div className="pt-2 space-y-1 text-[#202124] dark:text-[#E8F0F8]">
                   {USA_SUBJECT_EQUIVALENCIES.map((row) => (
                     <div
                       key={row.spanish}
-                      className="p-2 rounded-lg bg-white dark:bg-[#282A2C] flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11px]"
+                      className="p-2 rounded-lg bg-white dark:bg-[#0F2136] flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11px]"
                     >
                       <strong className="text-[#1A73E8] dark:text-[#8AB4F8]">
                         <bdi dir="ltr">{row.spanish}</bdi>
                       </strong>
-                      <span className="text-[#5F6368] dark:text-[#9AA0A6]">
+                      <span className="text-[#5F6368] dark:text-[#94ADC7]">
                         <bdi dir="ltr">{row.usNames.join(", ")}</bdi>
                       </span>
                     </div>
@@ -452,7 +452,7 @@ export default function EquivalencyCenter() {
             <div
               className={`p-3.5 rounded-xl space-y-2 ${
                 selectedCountry.legalizationType === "diplomatic"
-                  ? "bg-[#E8F0FE] dark:bg-[#004A77]/45 text-[#1967D2] dark:text-[#C2E7FF]"
+                  ? "bg-[#E8F0FE] dark:bg-[#0E4B82]/45 text-[#1967D2] dark:text-[#C2E7FF]"
                   : "bg-[#E6F4EA] dark:bg-[#1E8E3E]/20 text-[#137333] dark:text-[#81C995]"
               }`}
             >
@@ -460,7 +460,7 @@ export default function EquivalencyCenter() {
                 <Stamp className="w-4 h-4 shrink-0" />
                 <span>{trEn(selectedCountry.legalizationLabel, isEn)}</span>
               </div>
-              <ul className="space-y-1 text-[#3C4043] dark:text-[#E8EAED]">
+              <ul className="space-y-1 text-[#3C4043] dark:text-[#E8F0F8]">
                 {selectedCountry.legalizationSteps.map((step) => (
                   <li key={step} className="flex items-start gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#1967D2] dark:text-[#8AB4F8]" />
@@ -470,7 +470,7 @@ export default function EquivalencyCenter() {
               </ul>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-2">
+            <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#081726] space-y-2">
               <div className="font-bold flex items-center gap-1.5">
                 <Languages className="w-4 h-4 text-[#1A73E8] dark:text-[#8AB4F8]" />
                 <span>
@@ -479,11 +479,11 @@ export default function EquivalencyCenter() {
                     : `الترجمة الرسمية: ${selectedCountry.translationRequired ? "إلزامية" : "غير مطلوبة"}`}
                 </span>
               </div>
-              <p className="text-[#5F6368] dark:text-[#9AA0A6]">
+              <p className="text-[#5F6368] dark:text-[#94ADC7]">
                 <bdi dir="auto">{trEn(selectedCountry.translationNote, isEn)}</bdi>
               </p>
               {rec?.officialUrl && (
-                <div className="pt-1 border-t border-[#E8EAED] dark:border-[#3C4043] text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
+                <div className="pt-1 border-t border-[#E8EAED] dark:border-[#213D5D] text-[11px] text-[#5F6368] dark:text-[#94ADC7]">
                   <a
                     href={rec.officialUrl}
                     target="_blank"
@@ -541,7 +541,7 @@ export default function EquivalencyCenter() {
                 />
               }
             >
-              <div className="rounded-xl bg-[#F8F9FA] dark:bg-[#202124] divide-y divide-[#E8EAED] dark:divide-[#3C4043]">
+              <div className="rounded-xl bg-[#F8F9FA] dark:bg-[#081726] divide-y divide-[#E8EAED] dark:divide-[#213D5D]">
                 {docRows.map((row, idx) => (
                   <div key={idx} className="flex items-start gap-2.5 p-2.5">
                     <row.Icon className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#1A73E8] dark:text-[#8AB4F8]" />
@@ -549,7 +549,7 @@ export default function EquivalencyCenter() {
                       <span className="inline-block text-[11px] font-semibold text-[#1967D2] dark:text-[#8AB4F8]">
                         {row.badge}
                       </span>
-                      <div className="text-[#202124] dark:text-[#E8EAED]">{row.text}</div>
+                      <div className="text-[#202124] dark:text-[#E8F0F8]">{row.text}</div>
                     </div>
                   </div>
                 ))}
@@ -566,18 +566,18 @@ export default function EquivalencyCenter() {
     <div className="space-y-4">
       {/* Compact Header & Clear Separation Between Country Research and General Legislation */}
       <AdminCard className="p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <h2 className="hidden lg:block text-sm font-bold text-[#202124] dark:text-[#E8EAED]">
+        <h2 className="hidden lg:block text-sm font-bold text-[#202124] dark:text-[#E8F0F8]">
           {isEn ? "Equivalency" : "المعادلات والاعتراف"}
         </h2>
 
-        <div className="grid grid-cols-2 sm:inline-flex rounded-full bg-[#F1F3F4] dark:bg-[#202124] p-1 w-full sm:w-auto">
+        <div className="grid grid-cols-2 sm:inline-flex rounded-full bg-[#F1F3F4] dark:bg-[#081726] p-1 w-full sm:w-auto">
           <button
             type="button"
             onClick={() => setMode("secondary")}
             className={`px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer truncate ${
               mode === "secondary"
                 ? "bg-[#1A73E8] text-white"
-                : "text-[#5F6368] dark:text-[#9AA0A6]"
+                : "text-[#5F6368] dark:text-[#94ADC7]"
             }`}
           >
             {isEn ? "By Country (96)" : "حسب الدولة (96)"}
@@ -588,7 +588,7 @@ export default function EquivalencyCenter() {
             className={`px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer truncate ${
               mode === "university"
                 ? "bg-[#1A73E8] text-white"
-                : "text-[#5F6368] dark:text-[#9AA0A6]"
+                : "text-[#5F6368] dark:text-[#94ADC7]"
             }`}
           >
             {isEn ? "Spanish Legislation (RD 889 / 1074)" : "التشريعات الإسبانية (RD 889 / 1074)"}
@@ -600,7 +600,7 @@ export default function EquivalencyCenter() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
           {/* Country-First Picker (Non-scrollable on desktop & mobile) */}
           <AdminCard className="lg:col-span-4 p-4 space-y-3">
-            <div className="text-xs font-bold text-[#202124] dark:text-[#E8EAED]">
+            <div className="text-xs font-bold text-[#202124] dark:text-[#E8F0F8]">
               {isEn
                 ? "Which country's qualification do you want to research?"
                 : "ما الدولة التي صدرت منها الشهادة؟"}
@@ -608,7 +608,7 @@ export default function EquivalencyCenter() {
 
             <div className="relative">
               <Search
-                className={`w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] absolute ${
+                className={`w-4 h-4 text-[#5F6368] dark:text-[#94ADC7] absolute ${
                   isEn ? "left-3.5" : "right-3.5"
                 } top-1/2 -translate-y-1/2 pointer-events-none`}
               />
@@ -623,7 +623,7 @@ export default function EquivalencyCenter() {
                 }
                 className={`w-full h-11 sm:h-10 ${
                   isEn ? "pl-10 pr-9" : "pr-10 pl-9"
-                } rounded-full bg-[#E9EEF6] dark:bg-[#303134] text-xs text-[#202124] dark:text-[#E8EAED] placeholder:text-[#5F6368] dark:placeholder:text-[#9AA0A6] focus:outline-none focus:bg-white dark:focus:bg-[#202124] focus:ring-2 focus:ring-[#1A73E8]/30`}
+                } rounded-full bg-[#E9EEF6] dark:bg-[#162C46] text-xs text-[#202124] dark:text-[#E8F0F8] placeholder:text-[#5F6368] dark:placeholder:text-[#94ADC7] border-0 focus:outline-none focus:bg-white dark:focus:bg-[#081726] focus:ring-2 focus:ring-[#1A73E8]/30 dark:focus:ring-[#8AB4F8]/40 transition-all`}
               />
               {countryQuery && (
                 <button
@@ -651,7 +651,7 @@ export default function EquivalencyCenter() {
                     className={`px-2.5 py-1.5 rounded-full text-[11px] font-medium cursor-pointer transition-colors whitespace-nowrap shrink-0 ${
                       selectedCountryId === id
                         ? "bg-[#1A73E8] text-white"
-                        : "bg-[#F1F3F4] dark:bg-[#303134] text-[#202124] dark:text-[#E8EAED]"
+                        : "bg-[#F1F3F4] dark:bg-[#162C46] text-[#202124] dark:text-[#E8F0F8]"
                     }`}
                   >
                     {isEn ? getCountryNameEn(c) : c.nameAr}
@@ -661,9 +661,9 @@ export default function EquivalencyCenter() {
             </div>
 
             {/* Compact Results List — No Internal Scrollbar */}
-            <div className="rounded-xl bg-[#F8F9FA] dark:bg-[#202124] divide-y divide-[#E8EAED] dark:divide-[#3C4043] overflow-hidden">
+            <div className="rounded-xl bg-[#F8F9FA] dark:bg-[#081726] divide-y divide-[#E8EAED] dark:divide-[#213D5D] overflow-hidden">
               {filteredCountries.length === 0 ? (
-                <div className="p-4 text-center text-xs text-[#5F6368] dark:text-[#9AA0A6]">
+                <div className="p-4 text-center text-xs text-[#5F6368] dark:text-[#94ADC7]">
                   {isEn ? "No matching country found." : "لا توجد دولة مطابقة للبحث."}
                 </div>
               ) : (
@@ -678,13 +678,13 @@ export default function EquivalencyCenter() {
                         isEn ? "text-left" : "text-right"
                       } text-xs transition-colors cursor-pointer ${
                         active
-                          ? "bg-[#D3E3FD]/65 dark:bg-[#004A77]/70 font-semibold text-[#202124] dark:text-[#C2E7FF]"
-                          : "hover:bg-[#E1E8F5]/50 dark:hover:bg-[#303134]"
+                          ? "bg-[#D3E3FD]/65 dark:bg-[#0E4B82]/70 font-semibold text-[#202124] dark:text-[#C2E7FF]"
+                          : "hover:bg-[#E1E8F5]/50 dark:hover:bg-[#162C46]"
                       }`}
                     >
                       <span className="truncate">
                         {isEn ? getCountryNameEn(c) : c.nameAr}{" "}
-                        <span className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
+                        <span className="text-[11px] text-[#5F6368] dark:text-[#94ADC7]">
                           (<bdi dir="ltr">{c.nameEs}</bdi>)
                         </span>
                       </span>
@@ -694,8 +694,8 @@ export default function EquivalencyCenter() {
                             c.legalizationType === "apostille"
                               ? "bg-[#E6F4EA] dark:bg-[#1E8E3E]/20 text-[#137333] dark:text-[#81C995]"
                               : c.legalizationType === "diplomatic"
-                              ? "bg-[#E8F0FE] dark:bg-[#004A77] text-[#1967D2] dark:text-[#C2E7FF]"
-                              : "bg-[#F1F3F4] dark:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6]"
+                              ? "bg-[#E8F0FE] dark:bg-[#0E4B82] text-[#1967D2] dark:text-[#C2E7FF]"
+                              : "bg-[#F1F3F4] dark:bg-[#162C46] text-[#5F6368] dark:text-[#94ADC7]"
                           }`}
                         >
                           {c.legalizationType === "apostille"
@@ -710,7 +710,7 @@ export default function EquivalencyCenter() {
                             ? "EU Exempt"
                             : "معفى EU"}
                         </span>
-                        <span className="lg:hidden text-[#5F6368] dark:text-[#9AA0A6]">
+                        <span className="lg:hidden text-[#5F6368] dark:text-[#94ADC7]">
                           {isEn ? <ChevronRight className="w-3.5 h-3.5" /> : <ChevronLeft className="w-3.5 h-3.5" />}
                         </span>
                       </span>
@@ -740,16 +740,16 @@ export default function EquivalencyCenter() {
           {/* Desktop Structured Country Details (Non-scrollable natural height) */}
           <div ref={detailColRef} className="hidden lg:block lg:col-span-8 scroll-mt-20">
             <AdminCard className="p-4 sm:p-5 space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E8EAED] dark:border-[#3C4043] pb-3.5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E8EAED] dark:border-[#213D5D] pb-3.5">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="text-base sm:text-lg font-bold text-[#202124] dark:text-[#E8EAED]">
+                  <h3 className="text-base sm:text-lg font-bold text-[#202124] dark:text-[#E8F0F8]">
                     {isEn ? getCountryNameEn(selectedCountry) : selectedCountry.nameAr} —{" "}
                     <bdi dir="ltr">{selectedCountry.nameEs}</bdi>
                   </h3>
                   <VerificationBadge status={selectedCountry.verificationStatus} lang={lang} />
                 </div>
-                <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-0.5">
+                <p className="text-xs text-[#5F6368] dark:text-[#94ADC7] mt-0.5">
                   {isEn
                     ? REGION_GROUP_EN_MAP[selectedCountry.regionGroup] || selectedCountry.regionGroup
                     : selectedCountry.regionGroup}{" "}
@@ -777,8 +777,8 @@ export default function EquivalencyCenter() {
                   aria-label={isEn ? "Save country record" : "حفظ الدولة"}
                   className={`p-2 rounded-full cursor-pointer transition-colors ${
                     saved
-                      ? "bg-[#D3E3FD] dark:bg-[#004A77] text-[#1A73E8] dark:text-[#C2E7FF]"
-                      : "bg-[#F1F3F4] dark:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6]"
+                      ? "bg-[#D3E3FD] dark:bg-[#0E4B82] text-[#1A73E8] dark:text-[#C2E7FF]"
+                      : "bg-[#F1F3F4] dark:bg-[#162C46] text-[#5F6368] dark:text-[#94ADC7]"
                   }`}
                 >
                   {saved ? <BookmarkCheck className="w-4 h-4" /> : <Bookmark className="w-4 h-4" />}
@@ -803,14 +803,14 @@ export default function EquivalencyCenter() {
                 (<bdi dir="ltr">{EQUIVALENCY_METADATA.lastVerifiedAt}</bdi>)
               </span>
             </div>
-            <ul className="space-y-1 text-[#5F6368] dark:text-[#9AA0A6]">
+            <ul className="space-y-1 text-[#5F6368] dark:text-[#94ADC7]">
               {GENERAL_EQUIVALENCY_RULES.pdfGeneralNotes.map((rule) => (
                 <li key={rule}>
                   • <bdi dir="auto">{trEn(rule, isEn)}</bdi>
                 </li>
               ))}
             </ul>
-            <div className="pt-2 border-t border-[#E8EAED] dark:border-[#3C4043] space-y-1 text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
+            <div className="pt-2 border-t border-[#E8EAED] dark:border-[#213D5D] space-y-1 text-[11px] text-[#5F6368] dark:text-[#94ADC7]">
               {GENERAL_EQUIVALENCY_RULES.legalizationDocumentTypes.map((dt) => (
                 <div key={dt.docType}>
                   <strong>
@@ -823,7 +823,7 @@ export default function EquivalencyCenter() {
           </AdminCard>
 
           <AdminCard className="p-4 sm:p-5 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E8EAED] dark:border-[#3C4043] pb-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E8EAED] dark:border-[#213D5D] pb-3">
               <div>
                 <h3 className="text-base font-bold text-[#202124] dark:text-white flex items-center gap-2">
                   <BookOpen className="w-5 h-5 text-[#1A73E8] dark:text-[#8AB4F8]" />
@@ -833,7 +833,7 @@ export default function EquivalencyCenter() {
                       : GENERAL_EQUIVALENCY_RULES.nonUniversityBachillerato.title}
                   </span>
                 </h3>
-                <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-0.5">
+                <p className="text-xs text-[#5F6368] dark:text-[#94ADC7] mt-0.5">
                   <bdi dir="auto">
                     {trEn(GENERAL_EQUIVALENCY_RULES.nonUniversityBachillerato.privateVsPublicFpNote, isEn)}
                   </bdi>
@@ -857,7 +857,7 @@ export default function EquivalencyCenter() {
               </div>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-2 text-xs">
+            <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#081726] space-y-2 text-xs">
               <div className="font-bold text-[#202124] dark:text-white">
                 {isEn
                   ? "Required Documents for Bachillerato Homologación:"
@@ -875,7 +875,7 @@ export default function EquivalencyCenter() {
           </AdminCard>
 
           <AdminCard className="p-4 sm:p-5 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E8EAED] dark:border-[#3C4043] pb-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E8EAED] dark:border-[#213D5D] pb-3">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <h3 className="text-base font-bold text-[#202124] dark:text-white flex items-center gap-2">
@@ -890,7 +890,7 @@ export default function EquivalencyCenter() {
                     {isEn ? "In Force Now (Until 16 Jan 2027)" : "ساري المفعول الآن (حتى 16 يناير 2027)"}
                   </span>
                 </div>
-                <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-0.5">
+                <p className="text-xs text-[#5F6368] dark:text-[#94ADC7] mt-0.5">
                   <bdi dir="auto">{trEn(GENERAL_EQUIVALENCY_RULES.universityRD889_2022.note, isEn)}</bdi> ·{" "}
                   <bdi dir="auto">{trEn(GENERAL_EQUIVALENCY_RULES.universityRD889_2022.statutoryTimeline, isEn)}</bdi>
                 </p>
@@ -910,7 +910,7 @@ export default function EquivalencyCenter() {
               {GENERAL_EQUIVALENCY_RULES.universityRD889_2022.procedures.map((proc) => (
                 <div
                   key={proc.type}
-                  className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-2 text-xs"
+                  className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#081726] space-y-2 text-xs"
                 >
                   <div className="font-bold text-sm text-[#1A73E8] dark:text-[#8AB4F8]">
                     {trEn(proc.type, isEn)}
@@ -919,7 +919,7 @@ export default function EquivalencyCenter() {
                     <strong>{isEn ? "When used:" : "متى نختاره؟"}</strong>{" "}
                     <bdi dir="auto">{trEn(proc.when, isEn)}</bdi>
                   </div>
-                  <div className="text-[#5F6368] dark:text-[#9AA0A6]">
+                  <div className="text-[#5F6368] dark:text-[#94ADC7]">
                     <strong>{isEn ? "Outcome:" : "النتيجة:"}</strong>{" "}
                     <bdi dir="auto">{trEn(proc.result, isEn)}</bdi>
                   </div>
@@ -927,7 +927,7 @@ export default function EquivalencyCenter() {
               ))}
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-2 text-xs">
+            <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#081726] space-y-2 text-xs">
               <div className="font-bold text-[#202124] dark:text-white">
                 {isEn
                   ? "Required Documents for University Equivalency (Fully Online Submission):"
@@ -945,21 +945,21 @@ export default function EquivalencyCenter() {
           </AdminCard>
 
           <AdminCard className="p-4 sm:p-5 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E8EAED] dark:border-[#3C4043] pb-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E8EAED] dark:border-[#213D5D] pb-3">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="text-base font-bold text-[#202124] dark:text-[#E8EAED]">
+                  <h3 className="text-base font-bold text-[#202124] dark:text-[#E8F0F8]">
                     {isEn
                       ? "New Decree RD 1074/2026 & Central ONR-NARIC Authority"
                       : GENERAL_EQUIVALENCY_RULES.universityRD1074_2026.title}
                   </h3>
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#E8F0FE] dark:bg-[#004A77] text-[#1967D2] dark:text-[#C2E7FF]">
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#E8F0FE] dark:bg-[#0E4B82] text-[#1967D2] dark:text-[#C2E7FF]">
                     {isEn
                       ? `Published in BOE (${GENERAL_EQUIVALENCY_RULES.universityRD1074_2026.boeId}) — Effective 17/01/2027`
                       : `منشور بالـ BOE (${GENERAL_EQUIVALENCY_RULES.universityRD1074_2026.boeId}) — يبدأ النفاذ 17/01/2027`}
                   </span>
                 </div>
-                <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-0.5">
+                <p className="text-xs text-[#5F6368] dark:text-[#94ADC7] mt-0.5">
                   <bdi dir="auto">{trEn(GENERAL_EQUIVALENCY_RULES.universityRD1074_2026.onrNaric, isEn)}</bdi>
                 </p>
               </div>
@@ -974,14 +974,14 @@ export default function EquivalencyCenter() {
               </a>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[#E8F0FE] dark:bg-[#004A77]/45 text-xs text-[#1967D2] dark:text-[#C2E7FF]">
+            <div className="p-3.5 rounded-xl bg-[#E8F0FE] dark:bg-[#0E4B82]/45 text-xs text-[#1967D2] dark:text-[#C2E7FF]">
               <strong>{isEn ? "Transitional Rule:" : "القاعدة الانتقالية:"}</strong>{" "}
-              <span className="text-[#3C4043] dark:text-[#E8EAED]">
+              <span className="text-[#3C4043] dark:text-[#E8F0F8]">
                 <bdi dir="auto">{trEn(GENERAL_EQUIVALENCY_RULES.universityRD1074_2026.transitionalNote, isEn)}</bdi>
               </span>
             </div>
 
-            <ul className="space-y-1.5 text-xs text-[#3C4043] dark:text-[#BDC1C6]">
+            <ul className="space-y-1.5 text-xs text-[#3C4043] dark:text-[#B9CBE0]">
               {GENERAL_EQUIVALENCY_RULES.universityRD1074_2026.keyChanges.map((chg) => (
                 <li key={chg} className="flex items-start gap-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#1A73E8] dark:text-[#8AB4F8] shrink-0 mt-0.5" />
@@ -998,10 +998,10 @@ export default function EquivalencyCenter() {
         <div
           ref={mobileCountryOverlayRef}
           dir={isEn ? "ltr" : "rtl"}
-          className="lg:hidden fixed inset-0 h-[100dvh] z-[110] bg-[#F0F4F9] dark:bg-[#202124] flex flex-col overflow-hidden overscroll-contain animate-mobile-overlay"
+          className="lg:hidden fixed inset-0 h-[100dvh] z-[110] bg-[#F0F4F9] dark:bg-[#081726] flex flex-col overflow-hidden overscroll-contain animate-mobile-overlay"
         >
           <div
-            className="px-4 pb-3 bg-[#F8F9FA] dark:bg-[#282A2C] border-b border-[#E8EAED] dark:border-[#3C4043] shrink-0 space-y-2"
+            className="px-4 pb-3 bg-[#F8F9FA] dark:bg-[#0F2136] border-b border-[#E8EAED] dark:border-[#213D5D] shrink-0 space-y-2"
             style={{ paddingTop: "calc(0.75rem + env(safe-area-inset-top, 0px))" }}
           >
             <div className="flex items-center justify-between gap-2">
@@ -1018,11 +1018,11 @@ export default function EquivalencyCenter() {
             </div>
 
             <div>
-              <h3 className="text-base font-bold text-[#202124] dark:text-[#E8EAED] leading-snug">
+              <h3 className="text-base font-bold text-[#202124] dark:text-[#E8F0F8] leading-snug">
                 {isEn ? getCountryNameEn(selectedCountry) : selectedCountry.nameAr} —{" "}
                 <bdi dir="ltr">{selectedCountry.nameEs}</bdi>
               </h3>
-              <p className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
+              <p className="text-[11px] text-[#5F6368] dark:text-[#94ADC7]">
                 {isEn
                   ? REGION_GROUP_EN_MAP[selectedCountry.regionGroup] || selectedCountry.regionGroup
                   : selectedCountry.regionGroup}{" "}
@@ -1046,7 +1046,7 @@ export default function EquivalencyCenter() {
           </div>
 
           <div
-            className="shrink-0 px-3.5 pt-2.5 bg-white dark:bg-[#282A2C] border-t border-[#E8EAED] dark:border-[#3C4043] flex items-center gap-2"
+            className="shrink-0 px-3.5 pt-2.5 bg-white dark:bg-[#0F2136] border-t border-[#E8EAED] dark:border-[#213D5D] flex items-center gap-2"
             style={{ paddingBottom: "calc(0.65rem + env(safe-area-inset-bottom, 0px))" }}
           >
             <AdminButton variant="primary" size="sm" icon={Copy} onClick={copyCountryChecklist}>
@@ -1061,8 +1061,8 @@ export default function EquivalencyCenter() {
               aria-label={isEn ? "Save" : "حفظ"}
               className={`ms-auto p-2 rounded-full cursor-pointer ${
                 saved
-                  ? "bg-[#D3E3FD] dark:bg-[#004A77] text-[#1A73E8] dark:text-[#C2E7FF]"
-                  : "bg-[#F1F3F4] dark:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6]"
+                  ? "bg-[#D3E3FD] dark:bg-[#0E4B82] text-[#1A73E8] dark:text-[#C2E7FF]"
+                  : "bg-[#F1F3F4] dark:bg-[#162C46] text-[#5F6368] dark:text-[#94ADC7]"
               }`}
             >
               {saved ? <BookmarkCheck className="w-4 h-4" /> : <Bookmark className="w-4 h-4" />}

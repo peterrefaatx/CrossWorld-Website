@@ -34,7 +34,7 @@ function TypeIcon({ type }) {
   if (type === "country") return <FileCheck2 className={`${cls} text-[#137333] dark:text-[#81C995]`} />;
   if (type === "profession") return <ShieldAlert className={`${cls} text-[#B06000] dark:text-[#FDD663]`} />;
   if (type === "admission_calendar") return <Calendar className={`${cls} text-[#1A73E8] dark:text-[#8AB4F8]`} />;
-  return <BookOpen className={`${cls} text-[#5F6368] dark:text-[#9AA0A6]`} />;
+  return <BookOpen className={`${cls} text-[#5F6368] dark:text-[#94ADC7]`} />;
 }
 
 export function DataCenterCommandModal({ open, onClose, onNavigate }) {
@@ -117,7 +117,7 @@ export function DataCenterCommandModal({ open, onClose, onNavigate }) {
     >
       <div
         ref={modalRef}
-        className="w-full max-w-2xl rounded-2xl bg-white dark:bg-[#282A2C] border-0 shadow-2xl overflow-hidden animate-mobile-sheet sm:animate-google-dialog"
+        className="w-full max-w-2xl rounded-2xl bg-white dark:bg-[#0F2136] border-0 shadow-2xl overflow-hidden animate-mobile-sheet sm:animate-google-dialog"
         onClick={(e) => e.stopPropagation()}
       >
         <div
@@ -126,7 +126,7 @@ export function DataCenterCommandModal({ open, onClose, onNavigate }) {
         >
           <span className="w-10 h-1 rounded-full bg-[#DADCE0] dark:bg-[#5F6368]" />
         </div>
-        <div className="flex items-center gap-3 px-4 py-3 border-b border-[#E8EAED] dark:border-[#3C4043] focus-within:ring-2 focus-within:ring-inset focus-within:ring-[#1A73E8]/35 dark:focus-within:ring-[#8AB4F8]/40">
+        <div className="flex items-center gap-3 px-4 py-3 border-b border-[#E8EAED] dark:border-[#213D5D] focus-within:ring-2 focus-within:ring-inset focus-within:ring-[#1A73E8]/35 dark:focus-within:ring-[#8AB4F8]/40">
           <Search className="w-4 h-4 text-[#1A73E8] dark:text-[#8AB4F8] shrink-0" />
           <input
             ref={inputRef}
@@ -141,13 +141,13 @@ export function DataCenterCommandModal({ open, onClose, onNavigate }) {
                 ? "Instant search (AR / ES / EN): Medicina, Nursing, DAW, Egypt..."
                 : "بحث فوري (عربي / إسباني / إنجليزي): Medicina، تمريض، DAW، مصر..."
             }
-            className="flex-1 bg-transparent text-sm text-[#202124] dark:text-[#E8EAED] placeholder:text-[#5F6368] dark:placeholder:text-[#9AA0A6] focus:outline-none"
+            className="flex-1 bg-transparent border-0 shadow-none text-sm text-[#202124] dark:text-[#E8F0F8] placeholder:text-[#5F6368] dark:placeholder:text-[#94ADC7] focus:outline-none focus:ring-0"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery("")}
-              className="relative after:content-[''] after:absolute after:-inset-2.5 p-1 rounded-full hover:bg-[#F1F3F4] dark:hover:bg-[#303134] text-[#5F6368] cursor-pointer touch-manipulation"
+              className="relative after:content-[''] after:absolute after:-inset-2.5 p-1 rounded-full hover:bg-[#F1F3F4] dark:hover:bg-[#162C46] text-[#5F6368] cursor-pointer touch-manipulation"
               aria-label={isEn ? "Clear search" : "مسح البحث"}
             >
               <X className="w-3.5 h-3.5" />
@@ -156,7 +156,7 @@ export function DataCenterCommandModal({ open, onClose, onNavigate }) {
           <button
             type="button"
             onClick={onClose}
-            className="relative after:content-[''] after:absolute after:-inset-2 px-2.5 py-1 rounded-full text-[11px] bg-[#F1F3F4] dark:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6] cursor-pointer touch-manipulation"
+            className="relative after:content-[''] after:absolute after:-inset-2 px-2.5 py-1 rounded-full text-[11px] bg-[#F1F3F4] dark:bg-[#162C46] text-[#5F6368] dark:text-[#94ADC7] cursor-pointer touch-manipulation"
           >
             Esc
           </button>
@@ -168,7 +168,7 @@ export function DataCenterCommandModal({ open, onClose, onNavigate }) {
         >
           {!query.trim() && recentRecords.length > 0 && (
             <div className="space-y-1">
-              <div className="px-2 text-[11px] font-bold text-[#5F6368] dark:text-[#9AA0A6]">
+              <div className="px-2 text-[11px] font-bold text-[#5F6368] dark:text-[#94ADC7]">
                 {isEn ? "Recently Viewed" : "المعاينة مؤخراً"}
               </div>
               {recentRecords.slice(0, 5).map((item) => {
@@ -187,17 +187,17 @@ export function DataCenterCommandModal({ open, onClose, onNavigate }) {
                       isEn ? "text-left" : "text-right"
                     } cursor-pointer ${
                       idx === activeIndex
-                        ? "bg-[#D3E3FD]/60 dark:bg-[#004A77]/70"
-                        : "hover:bg-[#F8F9FA] dark:hover:bg-[#303134]/60"
+                        ? "bg-[#D3E3FD]/60 dark:bg-[#0E4B82]/70"
+                        : "hover:bg-[#F8F9FA] dark:hover:bg-[#162C46]/60"
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <TypeIcon type={item.type} />
                       <div className="min-w-0">
-                        <div className="text-xs font-semibold truncate text-[#202124] dark:text-[#E8EAED]">
+                        <div className="text-xs font-semibold truncate text-[#202124] dark:text-[#E8F0F8]">
                           {displayTitle}
                         </div>
-                        <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate">
+                        <div className="text-[11px] text-[#5F6368] dark:text-[#94ADC7] truncate">
                           {catLabel} {locLabel ? `· ${locLabel}` : ""}
                         </div>
                       </div>
@@ -214,7 +214,7 @@ export function DataCenterCommandModal({ open, onClose, onNavigate }) {
           )}
 
           {grouped.length === 0 ? (
-            <div className="py-8 text-center text-xs text-[#5F6368] dark:text-[#9AA0A6]">
+            <div className="py-8 text-center text-xs text-[#5F6368] dark:text-[#94ADC7]">
               {isEn
                 ? `No matching results for "${query}"`
                 : `لا توجد نتائج مطابقة لـ "${query}"`}
@@ -222,7 +222,7 @@ export function DataCenterCommandModal({ open, onClose, onNavigate }) {
           ) : (
             grouped.map((grp) => (
               <div key={grp.type} className="space-y-1">
-                <div className="px-2 text-[11px] font-bold text-[#5F6368] dark:text-[#9AA0A6]">
+                <div className="px-2 text-[11px] font-bold text-[#5F6368] dark:text-[#94ADC7]">
                   {isEn ? CATEGORY_LABELS_EN[grp.type] || grp.label : grp.label} ({grp.items.length})
                 </div>
                 {grp.items.slice(0, query.trim() ? 8 : 5).map((item) => {
@@ -239,14 +239,14 @@ export function DataCenterCommandModal({ open, onClose, onNavigate }) {
                         isEn ? "text-left" : "text-right"
                       } transition-colors cursor-pointer ${
                         idx === activeIndex
-                          ? "bg-[#D3E3FD]/60 dark:bg-[#004A77]/70"
-                          : "hover:bg-[#F8F9FA] dark:hover:bg-[#303134]/60"
+                          ? "bg-[#D3E3FD]/60 dark:bg-[#0E4B82]/70"
+                          : "hover:bg-[#F8F9FA] dark:hover:bg-[#162C46]/60"
                       }`}
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
                         <TypeIcon type={item.type} />
                         <div className="min-w-0">
-                          <div className="text-xs font-semibold text-[#202124] dark:text-[#E8EAED] truncate">
+                          <div className="text-xs font-semibold text-[#202124] dark:text-[#E8F0F8] truncate">
                             {displayTitle}{" "}
                             {item.titleEs && item.titleEs !== displayTitle && (
                               <span className="opacity-70">
@@ -254,7 +254,7 @@ export function DataCenterCommandModal({ open, onClose, onNavigate }) {
                               </span>
                             )}
                           </div>
-                          <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate">
+                          <div className="text-[11px] text-[#5F6368] dark:text-[#94ADC7] truncate">
                             {locLabel ? `${locLabel} · ` : ""}
                             {descLabel}
                           </div>

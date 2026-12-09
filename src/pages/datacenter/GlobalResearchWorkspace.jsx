@@ -5,7 +5,6 @@ import {
   X,
   SlidersHorizontal,
   Bookmark,
-  Clock,
   Landmark,
   Building2,
   GraduationCap,
@@ -86,7 +85,7 @@ function RecordTypeIcon({ type }) {
   if (type === "profession") return <ShieldAlert className={`${cls} text-[#B06000] dark:text-[#FDD663]`} />;
   if (type === "admission_calendar")
     return <Calendar className={`${cls} text-[#1A73E8] dark:text-[#8AB4F8]`} />;
-  return <BookOpen className={`${cls} text-[#5F6368] dark:text-[#9AA0A6]`} />;
+  return <BookOpen className={`${cls} text-[#5F6368] dark:text-[#94ADC7]`} />;
 }
 
 export default function GlobalResearchWorkspace() {
@@ -105,7 +104,7 @@ export default function GlobalResearchWorkspace() {
   const [mobileDetailOpen, setMobileDetailOpen] = useState(false);
   const [mobileHistory, setMobileHistory] = useState([]);
   const [activeIndex, setActiveIndex] = useState(-1);
-  const [listViewMode, setListViewMode] = useState("search"); // 'search' | 'saved' | 'recent'
+  const [listViewMode, setListViewMode] = useState("search"); // 'search' | 'saved'
   const inputRef = useRef(null);
 
   const {
@@ -113,9 +112,7 @@ export default function GlobalResearchWorkspace() {
     isEn,
     savedRecords,
     recentRecords,
-    recentQueries,
     trackView,
-    trackQuery,
     toggleSave,
     isSaved,
   } = useDataCenterStore();
@@ -142,8 +139,8 @@ export default function GlobalResearchWorkspace() {
       setQuery(qUrl);
       setDebouncedQuery(qUrl);
     }
-    if (viewUrl === "saved" || viewUrl === "recent") {
-      setListViewMode(viewUrl);
+    if (viewUrl === "saved") {
+      setListViewMode("saved");
     } else if (!recUrl) {
       setListViewMode("search");
     }
@@ -162,10 +159,9 @@ export default function GlobalResearchWorkspace() {
   useEffect(() => {
     const t = setTimeout(() => {
       setDebouncedQuery(query);
-      if (query.trim().length >= 2) trackQuery(query.trim());
     }, 80);
     return () => clearTimeout(t);
-  }, [query, trackQuery]);
+  }, [query]);
 
   const uniqueRegions = useMemo(() => {
     const set = new Set(SEARCH_INDEX.map((r) => r.region).filter(Boolean));
@@ -184,13 +180,12 @@ export default function GlobalResearchWorkspace() {
 
   const rawResults = useMemo(() => {
     if (listViewMode === "saved") return savedRecords;
-    if (listViewMode === "recent") return recentRecords;
     return searchAndFilterRecords({
       query: debouncedQuery,
       categoryGroup,
       filters,
     });
-  }, [listViewMode, savedRecords, recentRecords, debouncedQuery, categoryGroup, filters]);
+  }, [listViewMode, savedRecords, debouncedQuery, categoryGroup, filters]);
 
   const groupedResults = useMemo(() => groupSearchResults(rawResults), [rawResults]);
   const flatVisible = useMemo(
@@ -270,7 +265,7 @@ export default function GlobalResearchWorkspace() {
         <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
           <div className="relative flex-1">
             <Search
-              className={`w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] absolute ${
+              className={`w-4 h-4 text-[#5F6368] dark:text-[#94ADC7] absolute ${
                 isEn ? "left-4" : "right-4"
               } top-1/2 -translate-y-1/2 pointer-events-none`}
             />
@@ -291,7 +286,7 @@ export default function GlobalResearchWorkspace() {
               }
               className={`w-full h-11 ${
                 isEn ? "pl-11 pr-14" : "pr-11 pl-14"
-              } rounded-full bg-[#E9EEF6] dark:bg-[#303134] text-sm text-[#202124] dark:text-[#E8EAED] placeholder:text-[#5F6368] dark:placeholder:text-[#9AA0A6] border-0 focus:outline-none focus:bg-white dark:focus:bg-[#202124] focus:ring-2 focus:ring-[#1A73E8]/30 dark:focus:ring-[#8AB4F8]/40 transition-all`}
+              } rounded-full bg-[#E9EEF6] dark:bg-[#162C46] text-sm text-[#202124] dark:text-[#E8F0F8] placeholder:text-[#5F6368] dark:placeholder:text-[#94ADC7] border-0 focus:outline-none focus:bg-white dark:focus:bg-[#081726] focus:ring-2 focus:ring-[#1A73E8]/30 dark:focus:ring-[#8AB4F8]/40 transition-all`}
             />
             {query ? (
               <button
@@ -304,7 +299,7 @@ export default function GlobalResearchWorkspace() {
                 aria-label={isEn ? "Clear search" : "مسح البحث"}
                 className={`absolute ${
                   isEn ? "right-3.5" : "left-3.5"
-                } top-1/2 -translate-y-1/2 after:content-[''] after:absolute after:-inset-2 p-1 rounded-full hover:bg-black/5 dark:hover:bg-white/10 text-[#5F6368] dark:text-[#9AA0A6] cursor-pointer touch-manipulation`}
+                } top-1/2 -translate-y-1/2 after:content-[''] after:absolute after:-inset-2 p-1 rounded-full hover:bg-black/5 dark:hover:bg-white/10 text-[#5F6368] dark:text-[#94ADC7] cursor-pointer touch-manipulation`}
               >
                 <X className="w-4 h-4" />
               </button>
@@ -312,7 +307,7 @@ export default function GlobalResearchWorkspace() {
               <kbd
                 className={`hidden sm:inline-flex absolute ${
                   isEn ? "right-4" : "left-4"
-                } top-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full bg-white/75 dark:bg-[#202124] text-[10px] font-mono text-[#5F6368] dark:text-[#9AA0A6]`}
+                } top-1/2 -translate-y-1/2 px-2 py-0.5 rounded-full bg-white/75 dark:bg-[#081726] text-[10px] font-mono text-[#5F6368] dark:text-[#94ADC7]`}
               >
                 /
               </kbd>
@@ -336,7 +331,7 @@ export default function GlobalResearchWorkspace() {
 
         {/* Clean Scope Pills — Single-Row Swipeable on Mobile */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <div className="flex items-center gap-1 bg-[#F1F3F4] dark:bg-[#202124] p-1 rounded-full overflow-x-auto overscroll-x-contain flex-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="flex items-center gap-1 bg-[#F1F3F4] dark:bg-[#081726] p-1 rounded-full overflow-x-auto overscroll-x-contain flex-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {categoryTabs.map((tab) => {
               const active = listViewMode === "search" && categoryGroup === tab.id;
               return (
@@ -347,7 +342,7 @@ export default function GlobalResearchWorkspace() {
                   className={`px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap shrink-0 ${
                     active
                       ? "bg-[#1A73E8] text-white"
-                      : "text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED]"
+                      : "text-[#5F6368] dark:text-[#94ADC7] hover:text-[#202124] dark:hover:text-[#E8F0F8]"
                   }`}
                 >
                   {tab.label}
@@ -359,35 +354,30 @@ export default function GlobalResearchWorkspace() {
           <div className="flex items-center gap-1.5 text-xs overflow-x-auto overscroll-x-contain pe-2 flex-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden shrink-0">
             <button
               type="button"
-              onClick={() => setListViewMode((m) => (m === "saved" ? "search" : "saved"))}
+              onClick={() => {
+                const next = listViewMode === "saved" ? "search" : "saved";
+                setListViewMode(next);
+                if (searchParams.get("view") === "saved" && next === "search") {
+                  const nextParams = new URLSearchParams(searchParams);
+                  nextParams.delete("view");
+                  setSearchParams(nextParams, { replace: true });
+                }
+              }}
               className={`px-3 py-1.5 rounded-full inline-flex items-center gap-1.5 font-medium cursor-pointer transition-colors ${
                 listViewMode === "saved"
-                  ? "bg-[#D3E3FD] dark:bg-[#004A77] text-[#202124] dark:text-[#C2E7FF]"
-                  : "bg-[#F1F3F4] dark:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED]"
+                  ? "bg-[#D3E3FD] dark:bg-[#0E4B82] text-[#202124] dark:text-[#C2E7FF]"
+                  : "bg-[#F1F3F4] dark:bg-[#162C46] text-[#5F6368] dark:text-[#94ADC7] hover:text-[#202124] dark:hover:text-[#E8F0F8]"
               }`}
             >
               <Bookmark className="w-3.5 h-3.5" />
               <span>{isEn ? `Saved (${savedRecords.length})` : `المحفوظات (${savedRecords.length})`}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setListViewMode((m) => (m === "recent" ? "search" : "recent"))}
-              className={`px-3 py-1.5 rounded-full inline-flex items-center gap-1.5 font-medium cursor-pointer transition-colors ${
-                listViewMode === "recent"
-                  ? "bg-[#D3E3FD] dark:bg-[#004A77] text-[#202124] dark:text-[#C2E7FF]"
-                  : "bg-[#F1F3F4] dark:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED]"
-              }`}
-            >
-              <Clock className="w-3.5 h-3.5" />
-              <span>{isEn ? `Recent (${recentRecords.length})` : `الأخيرة (${recentRecords.length})`}</span>
             </button>
           </div>
         </div>
 
         {/* Contextual Filters */}
         {filtersOpen && (
-          <div className="pt-3 border-t border-[#E8EAED] dark:border-[#3C4043] grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5 text-xs">
+          <div className="pt-3 border-t border-[#E8EAED] dark:border-[#213D5D] grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5 text-xs">
             {(categoryGroup === "all" ||
               categoryGroup === "universities" ||
               categoryGroup === "fp") && (
@@ -522,7 +512,7 @@ export default function GlobalResearchWorkspace() {
                 key={`mob-${p.q}`}
                 type="button"
                 onClick={() => setQuery(p.q)}
-                className="px-3 py-1.5 rounded-full bg-white dark:bg-[#282A2C] text-xs font-medium text-[#202124] dark:text-[#E8EAED] whitespace-nowrap shrink-0 cursor-pointer active:scale-95"
+                className="px-3 py-1.5 rounded-full bg-white dark:bg-[#0F2136] text-xs font-medium text-[#202124] dark:text-[#E8F0F8] whitespace-nowrap shrink-0 cursor-pointer active:scale-95"
               >
                 {isEn ? p.label : p.labelAr}
               </button>
@@ -536,13 +526,13 @@ export default function GlobalResearchWorkspace() {
         {/* Results Column */}
         <div className="lg:col-span-5 space-y-3">
           {showStarterList ? (
-            <AdminCard>
-              <div className="px-4 py-2.5 bg-[#F8F9FA] dark:bg-[#202124] flex items-center justify-between">
-                <span className="text-xs font-semibold text-[#5F6368] dark:text-[#9AA0A6]">
+            <AdminCard key="starter-list">
+              <div className="px-4 py-2.5 bg-[#F8F9FA] dark:bg-[#081726] flex items-center justify-between">
+                <span className="text-xs font-semibold text-[#5F6368] dark:text-[#94ADC7]">
                   {isEn ? "Quick Reference" : "الوصول السريع"}
                 </span>
               </div>
-              <div className="divide-y divide-[#F1F3F4] dark:divide-[#3C4043]">
+              <div className="divide-y divide-[#F1F3F4] dark:divide-[#213D5D]">
                 {starterRecords.map((item) => {
                   const isSelected = selectedId === item.id;
                   const displayTitle = getRecordDisplayTitle(item, lang);
@@ -558,8 +548,8 @@ export default function GlobalResearchWorkspace() {
                         isEn ? "text-left" : "text-right"
                       } transition-colors cursor-pointer ${
                         isSelected
-                          ? "bg-[#D3E3FD]/55 dark:bg-[#004A77]/70"
-                          : "hover:bg-[#F8F9FA] dark:hover:bg-[#303134]/60"
+                          ? "bg-[#D3E3FD]/55 dark:bg-[#0E4B82]/70"
+                          : "hover:bg-[#F8F9FA] dark:hover:bg-[#162C46]/60"
                       }`}
                     >
                       <div className="flex items-start gap-2.5 min-w-0 flex-1">
@@ -568,120 +558,37 @@ export default function GlobalResearchWorkspace() {
                         </div>
                         <div className="min-w-0 flex-1 space-y-0.5">
                           <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="text-xs font-semibold text-[#202124] dark:text-[#E8EAED] truncate">
+                            <span className="text-xs font-semibold text-[#202124] dark:text-[#E8F0F8] truncate">
                               {displayTitle}
                             </span>
                             {item.titleEs && item.titleEs !== displayTitle && (
-                              <span className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate">
+                              <span className="text-[11px] text-[#5F6368] dark:text-[#94ADC7] truncate">
                                 <bdi dir="ltr">{item.titleEs}</bdi>
                               </span>
                             )}
                           </div>
-                          <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate">
+                          <div className="text-[11px] text-[#5F6368] dark:text-[#94ADC7] truncate">
                             {categoryLabel}
                           </div>
                         </div>
                       </div>
                       {isEn ? (
-                        <ChevronRight className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                        <ChevronRight className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#94ADC7] shrink-0" />
                       ) : (
-                        <ChevronLeft className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                        <ChevronLeft className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#94ADC7] shrink-0" />
                       )}
                     </button>
                   );
                 })}
               </div>
             </AdminCard>
-          ) : listViewMode === "recent" && groupedResults.length === 0 && recentQueries.length === 0 ? (
-            <AdminCard className="p-6 text-center space-y-2.5">
-              <div className="text-xs font-semibold text-[#5F6368] dark:text-[#9AA0A6]">
-                {isEn ? "No recent searches." : "لا توجد عمليات بحث حديثة."}
-              </div>
-            </AdminCard>
-          ) : listViewMode === "recent" ? (
-            <div className="space-y-3">
-              {recentQueries.length > 0 && (
-                <AdminCard className="p-4 space-y-2">
-                  <div className="text-[11px] font-semibold text-[#5F6368] dark:text-[#9AA0A6]">
-                    {isEn ? "Recent Searches" : "عمليات البحث الأخيرة"}
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {recentQueries.map((rq) => (
-                      <button
-                        key={rq}
-                        type="button"
-                        onClick={() => {
-                          setListViewMode("search");
-                          setQuery(rq);
-                          setSearchParams({ q: rq });
-                        }}
-                        className="px-3 py-1 rounded-full bg-[#F1F3F4] dark:bg-[#303134] hover:bg-[#D3E3FD] dark:hover:bg-[#004A77] text-xs text-[#202124] dark:text-[#E8EAED] cursor-pointer transition-colors"
-                      >
-                        {rq}
-                      </button>
-                    ))}
-                  </div>
-                </AdminCard>
-              )}
-              {groupedResults.length > 0 && (
-                <AdminCard>
-                  <div className="px-4 py-2 bg-[#F8F9FA] dark:bg-[#202124] text-[11px] font-semibold text-[#5F6368] dark:text-[#9AA0A6]">
-                    {isEn ? "Recently Inspected" : "السجلات المفتوحة مؤخراً"}
-                  </div>
-                  <div className="divide-y divide-[#F1F3F4] dark:divide-[#3C4043]">
-                    {recentRecords.slice(0, 12).map((item) => {
-                      const isSelected = selectedId === item.id;
-                      const displayTitle = getRecordDisplayTitle(item, lang);
-                      const locLabel = getRecordLocationLabel(item, lang);
-                      return (
-                        <button
-                          key={`rec-${item.id}`}
-                          type="button"
-                          onClick={() => handleOpenRecord(item.id)}
-                          className={`w-full flex items-center justify-between gap-2 px-4 py-2.5 ${
-                            isEn ? "text-left" : "text-right"
-                          } transition-colors cursor-pointer ${
-                            isSelected
-                              ? "bg-[#D3E3FD]/55 dark:bg-[#004A77]/70"
-                              : "hover:bg-[#F8F9FA] dark:hover:bg-[#303134]/60"
-                          }`}
-                        >
-                          <div className="flex items-center gap-2.5 min-w-0">
-                            <RecordTypeIcon type={item.type} />
-                            <div className="min-w-0">
-                              <div className="text-xs font-semibold text-[#202124] dark:text-[#E8EAED] truncate">
-                                {displayTitle}
-                              </div>
-                              {locLabel && (
-                                <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate">
-                                  {locLabel}
-                                </div>
-                              )}
-                            </div>
-                          </div>
-                          {isEn ? (
-                            <ChevronRight className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
-                          ) : (
-                            <ChevronLeft className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
-                          )}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </AdminCard>
-              )}
-            </div>
           ) : groupedResults.length === 0 ? (
-            <AdminCard className="p-6 text-center space-y-2.5">
-              <div className="text-xs font-semibold text-[#5F6368] dark:text-[#9AA0A6]">
+            <AdminCard key="empty-results" className="p-6 text-center space-y-2.5">
+              <div className="text-xs font-semibold text-[#5F6368] dark:text-[#94ADC7]">
                 {listViewMode === "saved"
                   ? isEn
                     ? "No saved records."
                     : "لا توجد سجلات محفوظة."
-                  : listViewMode === "recent"
-                  ? isEn
-                    ? "No recent records."
-                    : "لا توجد سجلات حديثة."
                   : isEn
                   ? "No matching records."
                   : "لا توجد نتائج مطابقة."}
@@ -704,13 +611,13 @@ export default function GlobalResearchWorkspace() {
                   : group.label;
                 return (
                   <AdminCard key={group.type}>
-                    <div className="px-4 py-2 bg-[#F8F9FA] dark:bg-[#202124] flex items-center justify-between">
-                      <span className="text-[11px] font-semibold text-[#5F6368] dark:text-[#9AA0A6]">
+                    <div className="px-4 py-2 bg-[#F8F9FA] dark:bg-[#081726] flex items-center justify-between">
+                      <span className="text-[11px] font-semibold text-[#5F6368] dark:text-[#94ADC7]">
                         {groupTitle} · {group.items.length}
                       </span>
                     </div>
 
-                    <div className="divide-y divide-[#F1F3F4] dark:divide-[#3C4043]">
+                    <div className="divide-y divide-[#F1F3F4] dark:divide-[#213D5D]">
                       {itemsToShow.map((item) => {
                         const isSelected = selectedId === item.id;
                         const flatPos = flatVisible.findIndex((x) => x.id === item.id);
@@ -723,10 +630,10 @@ export default function GlobalResearchWorkspace() {
                             key={item.id}
                             className={`flex items-center justify-between gap-2 px-4 py-2.5 transition-colors ${
                               isSelected
-                                ? "bg-[#D3E3FD]/55 dark:bg-[#004A77]/70"
+                                ? "bg-[#D3E3FD]/55 dark:bg-[#0E4B82]/70"
                                 : isKeyboardFocused
-                                ? "bg-[#E1E8F5]/60 dark:bg-[#303134]"
-                                : "hover:bg-[#F8F9FA] dark:hover:bg-[#303134]/60"
+                                ? "bg-[#E1E8F5]/60 dark:bg-[#162C46]"
+                                : "hover:bg-[#F8F9FA] dark:hover:bg-[#162C46]/60"
                             }`}
                           >
                             <button
@@ -741,11 +648,11 @@ export default function GlobalResearchWorkspace() {
                               </div>
                               <div className="min-w-0 flex-1 space-y-0.5">
                                 <div className="flex flex-wrap items-center gap-1.5">
-                                  <span className="text-xs font-semibold text-[#202124] dark:text-[#E8EAED]">
+                                  <span className="text-xs font-semibold text-[#202124] dark:text-[#E8F0F8]">
                                     {displayTitle}
                                   </span>
                                   {item.titleEs && item.titleEs !== displayTitle && (
-                                    <span className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
+                                    <span className="text-[11px] text-[#5F6368] dark:text-[#94ADC7]">
                                       <bdi dir="ltr">{item.titleEs}</bdi>
                                     </span>
                                   )}
@@ -754,7 +661,7 @@ export default function GlobalResearchWorkspace() {
                                   )}
                                 </div>
                                 {(locLabel || descLabel) && (
-                                  <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate">
+                                  <div className="text-[11px] text-[#5F6368] dark:text-[#94ADC7] truncate">
                                     {[locLabel, descLabel].filter(Boolean).join(" · ")}
                                   </div>
                                 )}
@@ -778,7 +685,7 @@ export default function GlobalResearchWorkspace() {
                                 className={`relative after:content-[''] after:absolute after:-inset-y-2 after:-inset-x-1 p-1.5 rounded-full cursor-pointer touch-manipulation ${
                                   isSaved(item.id)
                                     ? "text-[#1A73E8] dark:text-[#8AB4F8]"
-                                    : "text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10"
+                                    : "text-[#5F6368] dark:text-[#94ADC7] hover:bg-black/5 dark:hover:bg-white/10"
                                 }`}
                               >
                                 <Bookmark className="w-3.5 h-3.5" />
@@ -795,7 +702,7 @@ export default function GlobalResearchWorkspace() {
                         onClick={() =>
                           setExpandedGroups((prev) => ({ ...prev, [group.type]: true }))
                         }
-                        className="w-full py-2.5 text-xs font-semibold text-[#1A73E8] dark:text-[#8AB4F8] bg-[#F8F9FA] dark:bg-[#202124] hover:bg-[#E1E8F5]/50 dark:hover:bg-[#303134] cursor-pointer flex items-center justify-center gap-1"
+                        className="w-full py-2.5 text-xs font-semibold text-[#1A73E8] dark:text-[#8AB4F8] bg-[#F8F9FA] dark:bg-[#081726] hover:bg-[#E1E8F5]/50 dark:hover:bg-[#162C46] cursor-pointer flex items-center justify-center gap-1"
                       >
                         <span>
                           {isEn
@@ -824,7 +731,7 @@ export default function GlobalResearchWorkspace() {
             <AdminCard className="p-5 space-y-4">
               {/* Quick Searches */}
               <div className="space-y-2">
-                <div className="text-xs font-semibold text-[#5F6368] dark:text-[#9AA0A6]">
+                <div className="text-xs font-semibold text-[#5F6368] dark:text-[#94ADC7]">
                   {isEn ? "Quick Searches" : "عمليات بحث شائعة"}
                 </div>
                 <div className="flex flex-wrap gap-1.5">
@@ -833,7 +740,7 @@ export default function GlobalResearchWorkspace() {
                       key={p.q}
                       type="button"
                       onClick={() => setQuery(p.q)}
-                      className="px-3 py-1.5 rounded-full bg-[#F1F3F4] dark:bg-[#303134] hover:bg-[#D3E3FD] dark:hover:bg-[#004A77] text-xs font-medium text-[#202124] dark:text-[#E8EAED] cursor-pointer transition-colors"
+                      className="px-3 py-1.5 rounded-full bg-[#F1F3F4] dark:bg-[#162C46] hover:bg-[#D3E3FD] dark:hover:bg-[#0E4B82] text-xs font-medium text-[#202124] dark:text-[#E8F0F8] cursor-pointer transition-colors"
                     >
                       {isEn ? p.label : p.labelAr}
                     </button>
@@ -841,56 +748,36 @@ export default function GlobalResearchWorkspace() {
                 </div>
               </div>
 
-              {recentQueries.length > 0 && (
-                <div className="space-y-2">
-                  <div className="text-xs font-semibold text-[#5F6368] dark:text-[#9AA0A6]">
-                    {isEn ? "Recent Searches" : "عمليات البحث الأخيرة"}
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {recentQueries.map((rq) => (
-                      <button
-                        key={rq}
-                        type="button"
-                        onClick={() => setQuery(rq)}
-                        className="px-3 py-1 rounded-full bg-[#F8F9FA] dark:bg-[#202124] text-xs text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED] cursor-pointer"
-                      >
-                        {rq}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-
               {recentRecords.length > 0 && (
-                <div className="space-y-2 pt-2 border-t border-[#E8EAED] dark:border-[#3C4043]">
-                  <div className="text-xs font-semibold text-[#5F6368] dark:text-[#9AA0A6]">
+                <div className="space-y-2 pt-2 border-t border-[#E8EAED] dark:border-[#213D5D]">
+                  <div className="text-xs font-semibold text-[#5F6368] dark:text-[#94ADC7]">
                     {isEn ? "Recently Viewed" : "السجلات المفتوحة مؤخراً"}
                   </div>
-                  <div className="divide-y divide-[#F1F3F4] dark:divide-[#3C4043] rounded-xl bg-[#F8F9FA] dark:bg-[#202124] overflow-hidden">
+                  <div className="divide-y divide-[#F1F3F4] dark:divide-[#213D5D] rounded-xl bg-[#F8F9FA] dark:bg-[#081726] overflow-hidden">
                     {recentRecords.slice(0, 6).map((r) => (
                       <button
                         key={r.id}
                         type="button"
                         onClick={() => handleOpenRecord(r.id)}
-                        className={`w-full flex items-center justify-between gap-2.5 px-3.5 py-2.5 hover:bg-[#E1E8F5]/60 dark:hover:bg-[#303134] ${
+                        className={`w-full flex items-center justify-between gap-2.5 px-3.5 py-2.5 hover:bg-[#E1E8F5]/60 dark:hover:bg-[#162C46] ${
                           isEn ? "text-left" : "text-right"
                         } cursor-pointer transition-colors`}
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
                           <RecordTypeIcon type={r.type} />
                           <div className="min-w-0">
-                            <div className="text-xs font-semibold truncate text-[#202124] dark:text-[#E8EAED]">
+                            <div className="text-xs font-semibold truncate text-[#202124] dark:text-[#E8F0F8]">
                               {getRecordDisplayTitle(r, lang)}
                             </div>
-                            <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate">
+                            <div className="text-[11px] text-[#5F6368] dark:text-[#94ADC7] truncate">
                               {isEn ? CATEGORY_LABELS_EN[r.type] || r.categoryLabel : r.categoryLabel}
                             </div>
                           </div>
                         </div>
                         {isEn ? (
-                          <ChevronRight className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                          <ChevronRight className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#94ADC7] shrink-0" />
                         ) : (
-                          <ChevronLeft className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                          <ChevronLeft className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#94ADC7] shrink-0" />
                         )}
                       </button>
                     ))}

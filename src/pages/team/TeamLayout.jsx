@@ -423,7 +423,7 @@ function TeamLayoutContent() {
 
   const themeBgMap = {
     zinc: "bg-[#F0F4F9] text-[#202124]",
-    dark: "bg-[#202124] text-[#E8EAED] dark",
+    dark: "bg-[#081726] text-[#E8EAED] dark",
   };
 
   return (
@@ -521,13 +521,13 @@ function TeamLayoutContent() {
       >
         <div className="space-y-4">
           {/* Type Selector Pills */}
-          <div className="flex items-center gap-2 p-1 rounded-lg bg-[#F1F3F4] dark:bg-[#303134]">
+          <div className="flex items-center gap-2 p-1 rounded-lg bg-[#F1F3F4] dark:bg-[#162C46]">
             <button
               type="button"
               onClick={() => setNewType("task")}
               className={`flex-1 py-1.5 px-3 rounded-md text-xs font-medium transition-colors cursor-pointer ${newType === "task"
-                ? "bg-white dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] shadow-sm font-semibold"
-                : "text-[#5F6368] dark:text-[#9AA0A6]"
+                ? "bg-white dark:bg-[#081726] text-[#081726] dark:text-[#E8F0F8] shadow-sm font-semibold"
+                : "text-[#5F6368] dark:text-[#94ADC7]"
                 }`}
             >
               Task
@@ -536,8 +536,8 @@ function TeamLayoutContent() {
               type="button"
               onClick={() => setNewType("client")}
               className={`flex-1 py-1.5 px-3 rounded-md text-xs font-medium transition-colors cursor-pointer ${newType === "client"
-                ? "bg-white dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] shadow-sm font-semibold"
-                : "text-[#5F6368] dark:text-[#9AA0A6]"
+                ? "bg-white dark:bg-[#081726] text-[#081726] dark:text-[#E8F0F8] shadow-sm font-semibold"
+                : "text-[#5F6368] dark:text-[#94ADC7]"
                 }`}
             >
               Client (Opened File)
@@ -547,13 +547,13 @@ function TeamLayoutContent() {
           {newType === "task" ? (
             <form onSubmit={handleCreateTask} className="space-y-3">
               {/* Task Type Switcher: Standard Task vs Reminder */}
-              <div className="grid grid-cols-2 p-1 rounded-xl bg-[#E1E8F5] dark:bg-[#252729] border-0 gap-1">
+              <div className="grid grid-cols-2 p-1 rounded-xl bg-[#E1E8F5] dark:bg-[#0B1C2F] border-0 gap-1">
                 <button
                   type="button"
                   onClick={() => setTaskForm({ ...taskForm, taskKind: "task" })}
                   className={`py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-all border-0 ${taskForm.taskKind === "task"
-                    ? "bg-white dark:bg-[#202124] text-[#111827] dark:text-white shadow-sm"
-                    : "text-[#6B7280] dark:text-[#9AA0A6] hover:text-[#111827] dark:hover:text-[#E8EAED]"
+                    ? "bg-white dark:bg-[#081726] text-[#111827] dark:text-white shadow-sm"
+                    : "text-[#6B7280] dark:text-[#94ADC7] hover:text-[#111827] dark:hover:text-[#E8F0F8]"
                     }`}
                 >
                   <CheckSquare className="w-3.5 h-3.5" />
@@ -563,8 +563,8 @@ function TeamLayoutContent() {
                   type="button"
                   onClick={() => setTaskForm({ ...taskForm, taskKind: "reminder" })}
                   className={`py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-all border-0 ${taskForm.taskKind === "reminder"
-                    ? "bg-white dark:bg-[#202124] text-[#111827] dark:text-white shadow-sm"
-                    : "text-[#6B7280] dark:text-[#9AA0A6] hover:text-[#111827]"
+                    ? "bg-white dark:bg-[#081726] text-[#111827] dark:text-white shadow-sm"
+                    : "text-[#6B7280] dark:text-[#94ADC7] hover:text-[#111827]"
                     }`}
                 >
                   <Bell className="w-3.5 h-3.5 text-[#111827] dark:text-white" />
@@ -616,9 +616,9 @@ function TeamLayoutContent() {
               </div>
 
               {taskForm.taskKind === "reminder" && (
-                <div className="space-y-2 p-3.5 rounded-xl bg-[#F3F4F6] dark:bg-[#282A2C] border-0">
+                <div className="space-y-2 p-3.5 rounded-xl bg-[#F3F4F6] dark:bg-[#0F2136] border-0">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-semibold text-[#111827] dark:text-[#E8EAED] flex items-center gap-1.5">
+                    <label className="text-xs font-semibold text-[#111827] dark:text-[#E8F0F8] flex items-center gap-1.5">
                       <Bell className="w-3.5 h-3.5 text-[#111827] dark:text-white" />
                       <span>Remind Every (Hours)</span>
                     </label>
@@ -640,9 +640,9 @@ function TeamLayoutContent() {
                           reminderIntervalHours: Math.max(1, parseInt(e.target.value, 10) || 1),
                         })
                       }
-                      className="w-20 h-10 px-3 text-xs border-0 rounded-xl bg-white dark:bg-[#202124] text-[#111827] dark:text-[#E8EAED] font-mono focus:outline-none focus:ring-2 focus:ring-[#111827]/20"
+                      className="w-20 h-10 px-3 text-xs border-0 rounded-xl bg-white dark:bg-[#081726] text-[#111827] dark:text-[#E8F0F8] font-mono focus:outline-none focus:ring-2 focus:ring-[#111827]/20"
                     />
-                    <span className="text-xs text-[#6B7280] dark:text-[#9AA0A6]">hours</span>
+                    <span className="text-xs text-[#6B7280] dark:text-[#94ADC7]">hours</span>
 
                     {/* Preset quick buttons */}
                     <div className="flex items-center gap-1 ml-auto flex-wrap">
@@ -653,7 +653,7 @@ function TeamLayoutContent() {
                           onClick={() => setTaskForm({ ...taskForm, reminderIntervalHours: hrs })}
                           className={`h-8 px-2.5 rounded-lg text-[11px] font-medium border-0 transition-all cursor-pointer ${(taskForm.reminderIntervalHours || 12) === hrs
                             ? "bg-[#111827] text-white dark:bg-white dark:text-[#111827] font-bold"
-                            : "bg-white/80 dark:bg-[#282A2C] text-[#6B7280] dark:text-[#9AA0A6] hover:text-[#111827] dark:hover:text-white"
+                            : "bg-white/80 dark:bg-[#0F2136] text-[#6B7280] dark:text-[#94ADC7] hover:text-[#111827] dark:hover:text-white"
                             }`}
                         >
                           {hrs}h
@@ -662,7 +662,7 @@ function TeamLayoutContent() {
                     </div>
                   </div>
 
-                  <p className="text-[11px] text-[#6B7280] dark:text-[#9AA0A6] leading-relaxed">
+                  <p className="text-[11px] text-[#6B7280] dark:text-[#94ADC7] leading-relaxed">
                     Sends a phone notification and updates the app icon badge every <strong>{taskForm.reminderIntervalHours || 12} hours</strong> to <strong>{taskForm.remindTarget === "all" ? "the entire team" : "the selected member"}</strong> until completed.
                   </p>
                 </div>

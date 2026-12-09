@@ -121,7 +121,7 @@ export function CopyDocsPill({
       type="button"
       onClick={handleCopy}
       aria-label={ariaLabel || label || (isEn ? "Copy required documents" : "نسخ الأوراق المطلوبة للعميل")}
-      className="relative after:content-[''] after:absolute after:-inset-1.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white dark:bg-[#303134] border border-[#DADCE0] dark:border-[#3C4043] text-[#1967D2] dark:text-[#8AB4F8] hover:bg-[#E8F0FE] dark:hover:bg-[#3C4043] transition-colors cursor-pointer touch-manipulation shrink-0"
+      className="relative after:content-[''] after:absolute after:-inset-1.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white dark:bg-[#162C46] border border-[#DADCE0] dark:border-[#213D5D] text-[#1967D2] dark:text-[#8AB4F8] hover:bg-[#E8F0FE] dark:hover:bg-[#213D5D] transition-colors cursor-pointer touch-manipulation shrink-0"
     >
       {copied ? <Check className="w-3 h-3 text-[#137333] dark:text-[#81C995]" /> : <Copy className="w-3 h-3" />}
       <span>{copied ? (isEn ? "Copied" : "تم النسخ") : label || (isEn ? "Copy Docs" : "نسخ الأوراق")}</span>
@@ -135,11 +135,11 @@ export function VerificationBadge({ status, lang: langProp }) {
   const styles = {
     verified: "bg-[#E6F4EA] dark:bg-[#1E8E3E]/20 text-[#137333] dark:text-[#81C995]",
     partially_verified: "bg-[#FEF7E0] dark:bg-[#3F2E12] text-[#B06000] dark:text-[#FDD663]",
-    awaiting_publication: "bg-[#E8F0FE] dark:bg-[#004A77] text-[#1967D2] dark:text-[#C2E7FF]",
+    awaiting_publication: "bg-[#E8F0FE] dark:bg-[#0E4B82] text-[#1967D2] dark:text-[#C2E7FF]",
     outdated: "bg-[#FCE8E6] dark:bg-[#3C1E1E] text-[#C5221F] dark:text-[#F28B82]",
     conflicting: "bg-[#FCE8E6] dark:bg-[#3C1E1E] text-[#C5221F] dark:text-[#F28B82]",
-    archived: "bg-[#F1F3F4] dark:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6]",
-    unverified: "bg-[#F1F3F4] dark:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6]",
+    archived: "bg-[#F1F3F4] dark:bg-[#162C46] text-[#5F6368] dark:text-[#94ADC7]",
+    unverified: "bg-[#F1F3F4] dark:bg-[#162C46] text-[#5F6368] dark:text-[#94ADC7]",
   };
   const labels = activeLang === "en" ? VERIFICATION_LABELS_EN : VERIFICATION_LABELS_AR;
   return (
@@ -282,8 +282,8 @@ export function RecordDetailPanel({
   };
 
   const containerClass = isMobileOverlay
-    ? "fixed inset-0 h-[100dvh] z-[110] bg-[#F0F4F9] dark:bg-[#202124] flex flex-col overflow-hidden overscroll-contain animate-mobile-overlay"
-    : "bg-white dark:bg-[#282A2C] rounded-2xl border-0 shadow-none flex flex-col overflow-hidden";
+    ? "fixed inset-0 h-[100dvh] z-[110] bg-[#F0F4F9] dark:bg-[#081726] flex flex-col overflow-hidden overscroll-contain animate-mobile-overlay"
+    : "bg-white dark:bg-[#0F2136] rounded-2xl border-0 shadow-none flex flex-col overflow-hidden";
 
   return (
     <aside
@@ -302,7 +302,7 @@ export function RecordDetailPanel({
     >
       {/* Clean Header Strip (Matches AdminCardSubStrip with iOS safe-area-inset-top clearance) */}
       <div
-        className="px-4 pb-3.5 sm:p-5 bg-[#F8F9FA] dark:bg-[#282A2C] border-b border-[#E8EAED] dark:border-[#3C4043] shrink-0 space-y-2.5"
+        className="px-4 pb-3.5 sm:p-5 bg-[#F8F9FA] dark:bg-[#0F2136] border-b border-[#E8EAED] dark:border-[#213D5D] shrink-0 space-y-2.5"
         style={
           isMobileOverlay
             ? { paddingTop: "calc(0.85rem + env(safe-area-inset-top, 0px))" }
@@ -322,12 +322,12 @@ export function RecordDetailPanel({
                 {resolvedBackLabel}
               </AdminButton>
             )}
-            <span className="text-[11px] font-semibold text-[#5F6368] dark:text-[#9AA0A6]">
+            <span className="text-[11px] font-semibold text-[#5F6368] dark:text-[#94ADC7]">
               {categoryLabel}
             </span>
             <VerificationBadge status={record.verificationStatus} lang={lang} />
             {record.lastVerifiedAt && (
-              <span className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] tabular-nums">
+              <span className="text-[11px] text-[#5F6368] dark:text-[#94ADC7] tabular-nums">
                 · <bdi dir="ltr">{record.lastVerifiedAt}</bdi>
               </span>
             )}
@@ -337,7 +337,7 @@ export function RecordDetailPanel({
             <button
               type="button"
               onClick={onClose}
-              className="relative after:content-[''] after:absolute after:-inset-2 p-1.5 rounded-full hover:bg-[#E8EAED] dark:hover:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6] cursor-pointer shrink-0 touch-manipulation"
+              className="relative after:content-[''] after:absolute after:-inset-2 p-1.5 rounded-full hover:bg-[#E8EAED] dark:hover:bg-[#162C46] text-[#5F6368] dark:text-[#94ADC7] cursor-pointer shrink-0 touch-manipulation"
               aria-label={isEn ? "Close panel" : "إغلاق اللوحة"}
             >
               <X className="w-4 h-4" />
@@ -347,16 +347,16 @@ export function RecordDetailPanel({
 
         {/* Title */}
         <div>
-          <h2 className="text-base sm:text-lg font-bold text-[#202124] dark:text-[#E8EAED] leading-snug">
+          <h2 className="text-base sm:text-lg font-bold text-[#202124] dark:text-[#E8F0F8] leading-snug">
             {displayTitle}
           </h2>
           {displaySubtitle && (
-            <div className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-0.5">
+            <div className="text-xs text-[#5F6368] dark:text-[#94ADC7] mt-0.5">
               <bdi dir="ltr">{displaySubtitle}</bdi>
             </div>
           )}
           {displayLocation && (
-            <div className="flex items-center gap-1 text-[11px] text-[#5F6368] dark:text-[#9AA0A6] mt-1">
+            <div className="flex items-center gap-1 text-[11px] text-[#5F6368] dark:text-[#94ADC7] mt-1">
               <MapPin className="w-3 h-3 shrink-0" />
               <span>{displayLocation}</span>
             </div>
@@ -390,14 +390,14 @@ export function RecordDetailPanel({
                 <div
                   className={`absolute ${
                     isEn ? "right-0" : "left-0"
-                  } mt-1.5 w-48 rounded-xl bg-white dark:bg-[#303134] shadow-xl p-1.5 z-30 text-xs space-y-0.5`}
+                  } mt-1.5 w-48 rounded-xl bg-white dark:bg-[#162C46] shadow-xl p-1.5 z-30 text-xs space-y-0.5`}
                 >
                   <button
                     type="button"
                     onClick={handleExportPdf}
                     className={`w-full px-3 py-2 rounded-lg ${
                       isEn ? "text-left" : "text-right"
-                    } flex items-center gap-2 hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] text-[#202124] dark:text-[#E8EAED] cursor-pointer`}
+                    } flex items-center gap-2 hover:bg-[#F1F3F4] dark:hover:bg-[#213D5D] text-[#202124] dark:text-[#E8F0F8] cursor-pointer`}
                   >
                     <FileDown className="w-3.5 h-3.5 text-[#1A73E8] dark:text-[#8AB4F8]" />
                     <span>{isEn ? "Export PDF Brief" : "تصدير PDF للاستشارة"}</span>
@@ -410,12 +410,12 @@ export function RecordDetailPanel({
                     }}
                     className={`w-full px-3 py-2 rounded-lg ${
                       isEn ? "text-left" : "text-right"
-                    } flex items-center gap-2 hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] text-[#202124] dark:text-[#E8EAED] cursor-pointer`}
+                    } flex items-center gap-2 hover:bg-[#F1F3F4] dark:hover:bg-[#213D5D] text-[#202124] dark:text-[#E8F0F8] cursor-pointer`}
                   >
                     {saved ? (
                       <BookmarkCheck className="w-3.5 h-3.5 text-[#1A73E8] dark:text-[#8AB4F8]" />
                     ) : (
-                      <Bookmark className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6]" />
+                      <Bookmark className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#94ADC7]" />
                     )}
                     <span>
                       {saved
@@ -434,9 +434,9 @@ export function RecordDetailPanel({
                         onClick={handleCopyUrl}
                         className={`w-full px-3 py-2 rounded-lg ${
                           isEn ? "text-left" : "text-right"
-                        } flex items-center gap-2 hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] text-[#202124] dark:text-[#E8EAED] cursor-pointer`}
+                        } flex items-center gap-2 hover:bg-[#F1F3F4] dark:hover:bg-[#213D5D] text-[#202124] dark:text-[#E8F0F8] cursor-pointer`}
                       >
-                        <Link2 className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6]" />
+                        <Link2 className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#94ADC7]" />
                         <span>{isEn ? "Copy Official URL" : "نسخ الرابط الرسمي"}</span>
                       </button>
                       <a
@@ -446,7 +446,7 @@ export function RecordDetailPanel({
                         onClick={() => setMenuOpen(false)}
                         className={`w-full px-3 py-2 rounded-lg ${
                           isEn ? "text-left" : "text-right"
-                        } flex items-center gap-2 hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] text-[#1A73E8] dark:text-[#8AB4F8] font-semibold`}
+                        } flex items-center gap-2 hover:bg-[#F1F3F4] dark:hover:bg-[#213D5D] text-[#1A73E8] dark:text-[#8AB4F8] font-semibold`}
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
                         <span>{isEn ? "Open Official Source" : "فتح المصدر الرسمي"}</span>
@@ -462,7 +462,7 @@ export function RecordDetailPanel({
 
       {/* Body (Scrollable only inside mobile fullscreen overlay; full natural height on desktop) */}
       <div
-        className={`p-4 sm:p-5 space-y-4 text-xs bg-white dark:bg-[#282A2C] ${
+        className={`p-4 sm:p-5 space-y-4 text-xs bg-white dark:bg-[#0F2136] ${
           isMobileOverlay ? "flex-1 min-h-0 overflow-y-auto overscroll-y-contain touch-pan-y" : ""
         }`}
         style={isMobileOverlay ? { WebkitOverflowScrolling: "touch" } : undefined}
@@ -547,12 +547,12 @@ export function RecordDetailPanel({
         )}
 
         {record.type === "fp_familia" && m.familia && (
-          <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-2">
+          <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#081726] space-y-2">
             <div className="font-bold text-[#202124] dark:text-white">
               {isEn ? "Official FP Professional Family" : "مجال مهني رسمي"} —{" "}
               <bdi dir="ltr">{m.familia.code}</bdi>
             </div>
-            <p className="text-[#5F6368] dark:text-[#9AA0A6]">
+            <p className="text-[#5F6368] dark:text-[#94ADC7]">
               {isEn
                 ? "One of the 26 official Spanish vocational families on TodoFP (covering grades A through E)."
                 : "أحد المجالات المهنية الـ 26 الرسمية في إسبانيا على بوابة TodoFP. يشمل تخصصات بدرجات A إلى E."}
@@ -569,14 +569,14 @@ export function RecordDetailPanel({
         )}
 
         {record.type === "profession" && (
-          <div className="p-3.5 rounded-xl bg-[#E8F0FE] dark:bg-[#004A77]/45 text-[#1967D2] dark:text-[#C2E7FF] space-y-2">
+          <div className="p-3.5 rounded-xl bg-[#E8F0FE] dark:bg-[#0E4B82]/45 text-[#1967D2] dark:text-[#C2E7FF] space-y-2">
             <div className="font-bold flex items-center gap-1.5">
               <ShieldAlert className="w-4 h-4 shrink-0" />
               <span>
                 {isEn ? "Statutorily Regulated Profession in Spain" : "مهنة منظمة قانوناً في إسبانيا"}
               </span>
             </div>
-            <p className="text-[#3C4043] dark:text-[#E8EAED]">
+            <p className="text-[#3C4043] dark:text-[#E8F0F8]">
               {m.isFutureUpdate
                 ? m.detail?.note
                 : isEn
@@ -594,8 +594,8 @@ export function RecordDetailPanel({
 
         {/* Related Records & Cross-Links */}
         {relatedRecords.length > 0 && onSelectRecordId && (
-          <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-2">
-            <div className="font-bold text-[#202124] dark:text-[#E8EAED] text-[11px] flex items-center gap-1.5">
+          <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#081726] space-y-2">
+            <div className="font-bold text-[#202124] dark:text-[#E8F0F8] text-[11px] flex items-center gap-1.5">
               <Link2 className="w-3.5 h-3.5 text-[#1A73E8] dark:text-[#8AB4F8]" />
               <span>{isEn ? "Related Guides & Records" : "سجلات وإجراءات مرتبطة"}</span>
             </div>
@@ -605,7 +605,7 @@ export function RecordDetailPanel({
                   key={rel.id}
                   type="button"
                   onClick={() => onSelectRecordId(rel.id)}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#282A2C] hover:bg-[#D3E3FD]/60 dark:hover:bg-[#004A77]/60 text-[11px] font-medium text-[#1A73E8] dark:text-[#8AB4F8] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#0F2136] hover:bg-[#D3E3FD]/60 dark:hover:bg-[#0E4B82]/60 text-[11px] font-medium text-[#1A73E8] dark:text-[#8AB4F8] transition-colors cursor-pointer"
                 >
                   <span>{getRecordDisplayTitle(rel, lang)}</span>
                   {isEn ? (
@@ -629,9 +629,9 @@ export function RecordDetailPanel({
           )}
 
         {/* Confidential Team Internal Notes (Never Included in Client Reports) */}
-        <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-2">
+        <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#081726] space-y-2">
           <div className="flex items-center justify-between gap-2">
-            <div className="font-bold text-[#202124] dark:text-[#E8EAED] flex items-center gap-1.5 text-[11px]">
+            <div className="font-bold text-[#202124] dark:text-[#E8F0F8] flex items-center gap-1.5 text-[11px]">
               <StickyNote className="w-3.5 h-3.5 text-[#1A73E8] dark:text-[#8AB4F8]" />
               <span>{isEn ? "Internal Team Notes" : "ملاحظات الفريق الداخلية"}</span>
             </div>
@@ -640,7 +640,7 @@ export function RecordDetailPanel({
             </span>
           </div>
           {record.internalNotes && (
-            <div className="p-2 rounded-lg bg-white dark:bg-[#282A2C] text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
+            <div className="p-2 rounded-lg bg-white dark:bg-[#0F2136] text-[11px] text-[#5F6368] dark:text-[#94ADC7]">
               <bdi dir="auto">{trEn(record.internalNotes, isEn)}</bdi>
             </div>
           )}
@@ -654,7 +654,7 @@ export function RecordDetailPanel({
                   ? "Add a private team research note on this record..."
                   : "أضف ملاحظة بحثية خاصة بالفريق على هذا السجل..."
               }
-              className="flex-1 h-9 px-3 rounded-xl bg-white dark:bg-[#282A2C] border border-[#DADCE0] dark:border-[#3C4043] text-xs text-[#202124] dark:text-[#E8EAED]"
+              className="flex-1 h-9 px-3 rounded-xl bg-white dark:bg-[#0F2136] border border-[#DADCE0] dark:border-[#213D5D] text-xs text-[#202124] dark:text-[#E8F0F8]"
             />
             <AdminButton
               variant="secondary"
@@ -673,7 +673,7 @@ export function RecordDetailPanel({
               <button
                 type="button"
                 onClick={() => setAuditOpen((v) => !v)}
-                className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] text-xs font-semibold text-[#202124] dark:text-[#E8EAED] cursor-pointer"
+                className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#F8F9FA] dark:bg-[#081726] text-xs font-semibold text-[#202124] dark:text-[#E8F0F8] cursor-pointer"
               >
                 <span>
                   {isEn ? "Verification Audit" : "تدقيق التحقق"}
@@ -683,31 +683,31 @@ export function RecordDetailPanel({
             )}
 
             {auditOpen && (
-              <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-2">
+              <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#081726] space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="font-bold text-[#202124] dark:text-[#E8EAED]">
+                  <div className="font-bold text-[#202124] dark:text-[#E8F0F8]">
                     {isEn
                       ? "Claim-Level Verification Matrix"
                       : "حالة التحقق على مستوى كل بند (Claim Verification)"}
                   </div>
-                  <span className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] tabular-nums">
+                  <span className="text-[11px] text-[#5F6368] dark:text-[#94ADC7] tabular-nums">
                     {isEn ? "Next review:" : "مراجعة مقبلة:"}{" "}
                     <bdi dir="ltr">{record.nextReviewAt || "2027-03-01"}</bdi>
                   </span>
                 </div>
-                <div className="rounded-lg bg-white dark:bg-[#282A2C] divide-y divide-[#F1F3F4] dark:divide-[#3C4043]">
+                <div className="rounded-lg bg-white dark:bg-[#0F2136] divide-y divide-[#F1F3F4] dark:divide-[#213D5D]">
                   {record.claims.map((cl) => (
                     <div
                       key={cl.key}
                       className="px-3 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5"
                     >
                       <div className="min-w-0 space-y-0.5">
-                        <div className="font-semibold text-[11px] text-[#202124] dark:text-[#E8EAED]">
+                        <div className="font-semibold text-[11px] text-[#202124] dark:text-[#E8F0F8]">
                           {isEn
                             ? CLAIM_KEY_EN_LABELS[cl.key] || trEn(cl.labelAr, true) || cl.labelEn || cl.key
                             : cl.labelAr}
                         </div>
-                        <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] break-words">
+                        <div className="text-[11px] text-[#5F6368] dark:text-[#94ADC7] break-words">
                           <bdi dir="auto">{trEn(cl.value, isEn)}</bdi>
                         </div>
                         {cl.notes && (
@@ -731,7 +731,7 @@ export function RecordDetailPanel({
       {/* Mobile Sticky Bottom Thumb Dock */}
       {isMobileOverlay && (
         <div
-          className="shrink-0 px-3.5 pt-2.5 bg-white dark:bg-[#282A2C] border-t border-[#E8EAED] dark:border-[#3C4043] flex items-center gap-2"
+          className="shrink-0 px-3.5 pt-2.5 bg-white dark:bg-[#0F2136] border-t border-[#E8EAED] dark:border-[#213D5D] flex items-center gap-2"
           style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
         >
           <AdminButton
@@ -758,14 +758,14 @@ export function RecordDetailPanel({
               <div
                 className={`absolute bottom-full ${
                   isEn ? "right-0" : "left-0"
-                } mb-2 w-52 rounded-2xl bg-white dark:bg-[#303134] shadow-2xl border border-[#E8EAED] dark:border-[#3C4043] p-1.5 z-40 text-xs space-y-0.5`}
+                } mb-2 w-52 rounded-2xl bg-white dark:bg-[#162C46] shadow-2xl border border-[#E8EAED] dark:border-[#213D5D] p-1.5 z-40 text-xs space-y-0.5`}
               >
                 <button
                   type="button"
                   onClick={handleExportPdf}
                   className={`w-full px-3 py-2.5 rounded-xl ${
                     isEn ? "text-left" : "text-right"
-                  } flex items-center gap-2 hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] text-[#202124] dark:text-[#E8EAED] cursor-pointer`}
+                  } flex items-center gap-2 hover:bg-[#F1F3F4] dark:hover:bg-[#213D5D] text-[#202124] dark:text-[#E8F0F8] cursor-pointer`}
                 >
                   <FileDown className="w-4 h-4 text-[#1A73E8] dark:text-[#8AB4F8]" />
                   <span>{isEn ? "Export PDF Brief" : "تصدير PDF للاستشارة"}</span>
@@ -778,12 +778,12 @@ export function RecordDetailPanel({
                   }}
                   className={`w-full px-3 py-2.5 rounded-xl ${
                     isEn ? "text-left" : "text-right"
-                  } flex items-center gap-2 hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] text-[#202124] dark:text-[#E8EAED] cursor-pointer`}
+                  } flex items-center gap-2 hover:bg-[#F1F3F4] dark:hover:bg-[#213D5D] text-[#202124] dark:text-[#E8F0F8] cursor-pointer`}
                 >
                   {saved ? (
                     <BookmarkCheck className="w-4 h-4 text-[#1A73E8] dark:text-[#8AB4F8]" />
                   ) : (
-                    <Bookmark className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6]" />
+                    <Bookmark className="w-4 h-4 text-[#5F6368] dark:text-[#94ADC7]" />
                   )}
                   <span>
                     {saved
@@ -802,9 +802,9 @@ export function RecordDetailPanel({
                       onClick={handleCopyUrl}
                       className={`w-full px-3 py-2.5 rounded-xl ${
                         isEn ? "text-left" : "text-right"
-                      } flex items-center gap-2 hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] text-[#202124] dark:text-[#E8EAED] cursor-pointer`}
+                      } flex items-center gap-2 hover:bg-[#F1F3F4] dark:hover:bg-[#213D5D] text-[#202124] dark:text-[#E8F0F8] cursor-pointer`}
                     >
-                      <Link2 className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6]" />
+                      <Link2 className="w-4 h-4 text-[#5F6368] dark:text-[#94ADC7]" />
                       <span>{isEn ? "Copy Official URL" : "نسخ الرابط الرسمي"}</span>
                     </button>
                     <a
@@ -814,7 +814,7 @@ export function RecordDetailPanel({
                       onClick={() => setMenuOpen(false)}
                       className={`w-full px-3 py-2.5 rounded-xl ${
                         isEn ? "text-left" : "text-right"
-                      } flex items-center gap-2 hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] text-[#1A73E8] dark:text-[#8AB4F8] font-semibold`}
+                      } flex items-center gap-2 hover:bg-[#F1F3F4] dark:hover:bg-[#213D5D] text-[#1A73E8] dark:text-[#8AB4F8] font-semibold`}
                     >
                       <ExternalLink className="w-4 h-4" />
                       <span>{isEn ? "Open Official Source" : "فتح المصدر الرسمي"}</span>
@@ -848,7 +848,7 @@ function CountryDetailBody({
       <div className="flex flex-wrap items-center gap-2">
         <Link
           to={`/datacenter/equivalency?country=${encodeURIComponent(country.id)}`}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#E8F0FE] dark:bg-[#004A77] text-[#1967D2] dark:text-[#C2E7FF] text-[11px] font-semibold hover:bg-[#D3E3FD] dark:hover:bg-[#005B94] transition-colors"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#E8F0FE] dark:bg-[#0E4B82] text-[#1967D2] dark:text-[#C2E7FF] text-[11px] font-semibold hover:bg-[#D3E3FD] dark:hover:bg-[#155D9E] transition-colors"
         >
           <ExternalLink className="w-3.5 h-3.5 shrink-0" />
           <span>
@@ -860,7 +860,7 @@ function CountryDetailBody({
             href={country.legalizationSource || record.officialUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F8F9FA] dark:bg-[#202124] text-[#1A73E8] dark:text-[#8AB4F8] text-[11px] font-semibold hover:bg-[#E8EAED] dark:hover:bg-[#303134] transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F8F9FA] dark:bg-[#081726] text-[#1A73E8] dark:text-[#8AB4F8] text-[11px] font-semibold hover:bg-[#E8EAED] dark:hover:bg-[#162C46] transition-colors"
           >
             <Globe className="w-3.5 h-3.5 shrink-0" />
             <span>{isEn ? "Legalization Reference" : "المرجع الرسمي للتصديق"}</span>
@@ -906,7 +906,7 @@ function CountryDetailBody({
         </ul>
       </div>
 
-      <div className="p-3 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-1">
+      <div className="p-3 rounded-xl bg-[#F8F9FA] dark:bg-[#081726] space-y-1">
         <div className="font-bold flex items-center gap-1.5">
           <Languages className="w-4 h-4 text-[#1A73E8] dark:text-[#8AB4F8]" />
           <span>
@@ -915,7 +915,7 @@ function CountryDetailBody({
               : `الترجمة الرسمية للإسبانية: ${country.translationRequired ? "إلزامية" : "غير مطلوبة"}`}
           </span>
         </div>
-        <p className="text-[#5F6368] dark:text-[#9AA0A6]">
+        <p className="text-[#5F6368] dark:text-[#94ADC7]">
           <bdi dir="auto">{trEn(country.translationNote, isEn)}</bdi>
         </p>
       </div>
@@ -931,7 +931,7 @@ function CountryDetailBody({
           return (
             <>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="font-bold text-[#202124] dark:text-[#E8EAED]">
+                <div className="font-bold text-[#202124] dark:text-[#E8F0F8]">
                   {isEn
                     ? "Required Documents for Equivalency (Secondary / Bachillerato):"
                     : "الأوراق المطلوبة للمعادلة (الثانوية العامة / ما قبل الجامعي):"}
@@ -946,11 +946,11 @@ function CountryDetailBody({
                   lang={lang}
                 />
               </div>
-              <div className="rounded-xl bg-[#F8F9FA] dark:bg-[#202124] divide-y divide-[#E8EAED] dark:divide-[#3C4043]">
+              <div className="rounded-xl bg-[#F8F9FA] dark:bg-[#081726] divide-y divide-[#E8EAED] dark:divide-[#213D5D]">
                 {docRows.map((row, idx) => (
                   <div key={idx} className="flex items-start gap-2.5 p-2.5">
                     <row.Icon className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#1A73E8] dark:text-[#8AB4F8]" />
-                    <span className="text-[#202124] dark:text-[#E8EAED]">{row.text}</span>
+                    <span className="text-[#202124] dark:text-[#E8F0F8]">{row.text}</span>
                   </div>
                 ))}
               </div>
@@ -964,7 +964,7 @@ function CountryDetailBody({
           <button
             type="button"
             onClick={() => setEquivTableOpen((v) => !v)}
-            className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] font-semibold text-[#202124] dark:text-[#E8EAED] cursor-pointer"
+            className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#F8F9FA] dark:bg-[#081726] font-semibold text-[#202124] dark:text-[#E8F0F8] cursor-pointer"
           >
             <span>
               {isEn
@@ -982,15 +982,15 @@ function CountryDetailBody({
             )}
           </button>
           {equivTableOpen && (
-            <div className="overflow-x-auto rounded-xl bg-[#F8F9FA] dark:bg-[#202124]">
+            <div className="overflow-x-auto rounded-xl bg-[#F8F9FA] dark:bg-[#081726]">
               <table className={`w-full text-xs ${isEn ? "text-left" : "text-right"}`}>
-                <thead className="bg-[#E9EEF6] dark:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6]">
+                <thead className="bg-[#E9EEF6] dark:bg-[#162C46] text-[#5F6368] dark:text-[#94ADC7]">
                   <tr>
                     <th className="p-2.5">{isEn ? "Foreign Qualification" : "الشهادة الأجنبية"}</th>
                     <th className="p-2.5">{isEn ? "Spanish Equivalent" : "المكافئ الإسباني"}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E8EAED] dark:divide-[#3C4043]">
+                <tbody className="divide-y divide-[#E8EAED] dark:divide-[#213D5D]">
                   {country.secondaryTable.map((r, i) => (
                     <tr key={i}>
                       <td className="p-2.5">
@@ -1015,7 +1015,7 @@ function CountryDetailBody({
             <span>{isEn ? "Country-Specific Notes:" : "تنبيهات خاصة بالدولة:"}</span>
           </div>
           {country.specialNotes.map((n) => (
-            <div key={n} className="text-[#3C4043] dark:text-[#E8EAED]">
+            <div key={n} className="text-[#3C4043] dark:text-[#E8F0F8]">
               • <bdi dir="auto">{trEn(n, isEn)}</bdi>
             </div>
           ))}
@@ -1035,11 +1035,11 @@ function CountryDetailBody({
             </button>
           )}
           {usTableOpen && (
-            <div className="pt-2 space-y-1 text-[#202124] dark:text-[#E8EAED]">
+            <div className="pt-2 space-y-1 text-[#202124] dark:text-[#E8F0F8]">
               {USA_SUBJECT_EQUIVALENCIES.map((row) => (
                 <div
                   key={row.spanish}
-                  className="text-[11px] bg-white dark:bg-[#282A2C] p-2 rounded-lg"
+                  className="text-[11px] bg-white dark:bg-[#0F2136] p-2 rounded-lg"
                 >
                   <strong>{row.spanish}:</strong> <bdi dir="ltr">{row.usNames.join(", ")}</bdi>
                 </div>
@@ -1060,7 +1060,7 @@ function DegreeDetailBody({ degree, pubUnis, privUnis, onSelectRecordId, isEn, l
       <div
         className={`p-3.5 rounded-xl space-y-1 ${
           degree.isRegulated
-            ? "bg-[#E8F0FE] dark:bg-[#004A77]/45 text-[#1967D2] dark:text-[#C2E7FF]"
+            ? "bg-[#E8F0FE] dark:bg-[#0E4B82]/45 text-[#1967D2] dark:text-[#C2E7FF]"
             : "bg-[#E6F4EA] dark:bg-[#1E8E3E]/20 text-[#137333] dark:text-[#81C995]"
         }`}
       >
@@ -1077,7 +1077,7 @@ function DegreeDetailBody({ degree, pubUnis, privUnis, onSelectRecordId, isEn, l
               : "تخصص غير منظم"}
           </span>
         </div>
-        <p className={degree.isRegulated ? "text-[#3C4043] dark:text-[#E8EAED]" : ""}>
+        <p className={degree.isRegulated ? "text-[#3C4043] dark:text-[#E8F0F8]" : ""}>
           <bdi dir="auto">{trEn(degree.anecaNote, isEn)}</bdi>
         </p>
         {degree.requiresMasterHabilitante && degree.masterName && (
@@ -1088,18 +1088,18 @@ function DegreeDetailBody({ degree, pubUnis, privUnis, onSelectRecordId, isEn, l
         )}
       </div>
 
-      <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-1">
+      <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#081726] space-y-1">
         <div className="font-bold flex items-center gap-1.5">
           <Languages className="w-3.5 h-3.5 text-[#1A73E8] dark:text-[#8AB4F8]" />
           <span>{isEn ? "Language Requirements" : "متطلبات اللغة"}</span>
         </div>
-        <p className="text-[#5F6368] dark:text-[#9AA0A6]">
+        <p className="text-[#5F6368] dark:text-[#94ADC7]">
           <bdi dir="auto">{trEn(degree.languageReq, isEn)}</bdi>
         </p>
       </div>
 
       <div className="grid grid-cols-1 gap-2.5">
-        <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-1">
+        <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#081726] space-y-1">
           <div className="font-bold text-[#202124] dark:text-white">
             {isEn ? "Admission Tracks" : "مسارات القبول"}
           </div>
@@ -1109,7 +1109,7 @@ function DegreeDetailBody({ degree, pubUnis, privUnis, onSelectRecordId, isEn, l
             </div>
           ))}
         </div>
-        <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-1.5">
+        <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#081726] space-y-1.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="font-bold text-[#202124] dark:text-white">
               {isEn ? "Required Documents" : "الأوراق المطلوبة"}
@@ -1139,14 +1139,14 @@ function DegreeDetailBody({ degree, pubUnis, privUnis, onSelectRecordId, isEn, l
           <div className="font-bold text-[#202124] dark:text-white">
             {isEn ? "Universities Offering This Degree:" : "الجامعات التي توفر هذا التخصص:"}
           </div>
-          <div className="inline-flex rounded-full bg-[#F1F3F4] dark:bg-[#303134] p-1">
+          <div className="inline-flex rounded-full bg-[#F1F3F4] dark:bg-[#162C46] p-1">
             <button
               type="button"
               onClick={() => setSectorTab("public")}
               className={`px-3 py-1 rounded-full text-[11px] font-semibold cursor-pointer transition-colors ${
                 sectorTab === "public"
                   ? "bg-[#1A73E8] text-white"
-                  : "text-[#5F6368] dark:text-[#9AA0A6]"
+                  : "text-[#5F6368] dark:text-[#94ADC7]"
               }`}
             >
               {isEn ? `Public (${pubUnis.length})` : `حكومي (${pubUnis.length})`}
@@ -1157,7 +1157,7 @@ function DegreeDetailBody({ degree, pubUnis, privUnis, onSelectRecordId, isEn, l
               className={`px-3 py-1 rounded-full text-[11px] font-semibold cursor-pointer transition-colors ${
                 sectorTab === "private"
                   ? "bg-[#1A73E8] text-white"
-                  : "text-[#5F6368] dark:text-[#9AA0A6]"
+                  : "text-[#5F6368] dark:text-[#94ADC7]"
               }`}
             >
               {isEn ? `Private (${privUnis.length})` : `خاص (${privUnis.length})`}
@@ -1187,47 +1187,47 @@ function UniversityDetailBody({ uni, isPublic, calendar, onSelectRecordId, isEn 
   return (
     <div className="space-y-3">
       {/* 1. Key Operational Facts Strip */}
-      <div className="rounded-xl bg-[#F8F9FA] dark:bg-[#202124] p-3.5 space-y-2.5">
+      <div className="rounded-xl bg-[#F8F9FA] dark:bg-[#081726] p-3.5 space-y-2.5">
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-[11px]">
           <div>
-            <div className="text-[#5F6368] dark:text-[#9AA0A6]">{isEn ? "Sector" : "القطاع"}</div>
-            <div className="font-semibold text-[#202124] dark:text-[#E8EAED]">
+            <div className="text-[#5F6368] dark:text-[#94ADC7]">{isEn ? "Sector" : "القطاع"}</div>
+            <div className="font-semibold text-[#202124] dark:text-[#E8F0F8]">
               {isPublic ? (isEn ? "Public (RUCT)" : "حكومية (RUCT)") : isEn ? "Private (RUCT)" : "خاصة (RUCT)"}
             </div>
           </div>
           <div>
-            <div className="text-[#5F6368] dark:text-[#9AA0A6]">{isEn ? "City & Region" : "المدينة والإقليم"}</div>
-            <div className="font-semibold text-[#202124] dark:text-[#E8EAED] truncate">
+            <div className="text-[#5F6368] dark:text-[#94ADC7]">{isEn ? "City & Region" : "المدينة والإقليم"}</div>
+            <div className="font-semibold text-[#202124] dark:text-[#E8F0F8] truncate">
               {trEn(uni.city, isEn)} · {uni.regionEs}
             </div>
           </div>
           {!isPublic && (
             <div>
-              <div className="text-[#5F6368] dark:text-[#9AA0A6]">{isEn ? "Modality" : "النمط"}</div>
-              <div className="font-semibold text-[#202124] dark:text-[#E8EAED]">
+              <div className="text-[#5F6368] dark:text-[#94ADC7]">{isEn ? "Modality" : "النمط"}</div>
+              <div className="font-semibold text-[#202124] dark:text-[#E8F0F8]">
                 <bdi dir="ltr">{uni.modality}</bdi>
               </div>
             </div>
           )}
           {!isPublic && (
             <div>
-              <div className="text-[#5F6368] dark:text-[#9AA0A6]">{isEn ? "Tuition (Est.)" : "الرسوم (تقديري)"}</div>
-              <div className="font-semibold text-[#202124] dark:text-[#E8EAED]">
+              <div className="text-[#5F6368] dark:text-[#94ADC7]">{isEn ? "Tuition (Est.)" : "الرسوم (تقديري)"}</div>
+              <div className="font-semibold text-[#202124] dark:text-[#E8F0F8]">
                 <bdi dir="auto">{trEn(uni.tuitionRange, isEn)}</bdi>
               </div>
             </div>
           )}
           {!isPublic && (
             <div className="col-span-2 sm:col-span-2">
-              <div className="text-[#5F6368] dark:text-[#9AA0A6]">{isEn ? "Admission Cycle" : "دورة القبول"}</div>
-              <div className="font-semibold text-[#202124] dark:text-[#E8EAED]">
+              <div className="text-[#5F6368] dark:text-[#94ADC7]">{isEn ? "Admission Cycle" : "دورة القبول"}</div>
+              <div className="font-semibold text-[#202124] dark:text-[#E8F0F8]">
                 <bdi dir="auto">{trEn(uni.admissionCycle, isEn)}</bdi>
               </div>
             </div>
           )}
         </div>
 
-        <div className="pt-2 border-t border-[#E8EAED] dark:border-[#3C4043] space-y-1 text-xs">
+        <div className="pt-2 border-t border-[#E8EAED] dark:border-[#213D5D] space-y-1 text-xs">
           <div className="font-bold text-[#202124] dark:text-white">
             {isEn ? "Language & Admission Policy" : "سياسة اللغة والقبول"}
           </div>
@@ -1235,7 +1235,7 @@ function UniversityDetailBody({ uni, isPublic, calendar, onSelectRecordId, isEn 
             <bdi dir="auto">{trEn(uni.languagePolicy, isEn)}</bdi>
           </p>
           {!isPublic && uni.admissionReq && (
-            <p className="text-[#5F6368] dark:text-[#9AA0A6]">
+            <p className="text-[#5F6368] dark:text-[#94ADC7]">
               <strong>{isEn ? "Requirements:" : "شروط التقديم:"}</strong>{" "}
               <bdi dir="auto">{trEn(uni.admissionReq, isEn)}</bdi>
             </p>
@@ -1249,7 +1249,7 @@ function UniversityDetailBody({ uni, isPublic, calendar, onSelectRecordId, isEn 
       </div>
 
       {calendar && (
-        <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-1.5">
+        <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#081726] space-y-1.5">
           <div className="flex items-center justify-between gap-2">
             <span className="font-bold flex items-center gap-1.5">
               <Calendar className="w-3.5 h-3.5 text-[#1A73E8] dark:text-[#8AB4F8]" />
@@ -1257,14 +1257,14 @@ function UniversityDetailBody({ uni, isPublic, calendar, onSelectRecordId, isEn 
                 {isEn ? "Calendar:" : "تقويم"} <bdi dir="ltr">{trEn(calendar.portalName, isEn)}</bdi>
               </span>
             </span>
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#D3E3FD] dark:bg-[#004A77] text-[#202124] dark:text-[#C2E7FF]">
+            <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#D3E3FD] dark:bg-[#0E4B82] text-[#202124] dark:text-[#C2E7FF]">
               {statusLabels[calendar.nextCycle2027Status] || calendar.nextCycle2027Status}
             </span>
           </div>
           <p className="text-[#B06000] dark:text-[#FDD663] font-medium">
             <bdi dir="auto">{trEn(calendar.nextCycleNote, isEn)}</bdi>
           </p>
-          <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] space-y-0.5 pt-1">
+          <div className="text-[11px] text-[#5F6368] dark:text-[#94ADC7] space-y-0.5 pt-1">
             <div>
               {isEn ? "2026-2027 Ref (Closed): Ordinaria" : "مرجع 2026-2027 (مغلق): العادية"}{" "}
               <bdi dir="auto">{trEn(calendar.ordinaria, isEn)}</bdi>
@@ -1287,7 +1287,7 @@ function UniversityDetailBody({ uni, isPublic, calendar, onSelectRecordId, isEn 
               ? `Indexed Degrees at This University (${offeredDegrees.length}):`
               : `التخصصات المفهرسة بهذه الجامعة (${offeredDegrees.length}):`}
           </div>
-          <div className="rounded-xl bg-[#F8F9FA] dark:bg-[#202124] divide-y divide-[#E8EAED] dark:divide-[#3C4043] overflow-hidden">
+          <div className="rounded-xl bg-[#F8F9FA] dark:bg-[#081726] divide-y divide-[#E8EAED] dark:divide-[#213D5D] overflow-hidden">
             {offeredDegrees.map((d) => (
               <button
                 key={d.id}
@@ -1295,18 +1295,18 @@ function UniversityDetailBody({ uni, isPublic, calendar, onSelectRecordId, isEn 
                 onClick={() => onSelectRecordId?.(`deg_${d.id}`)}
                 className={`w-full px-3.5 py-2.5 flex items-center justify-between gap-2 ${
                   isEn ? "text-left" : "text-right"
-                } hover:bg-[#E1E8F5]/60 dark:hover:bg-[#303134] transition-colors cursor-pointer`}
+                } hover:bg-[#E1E8F5]/60 dark:hover:bg-[#162C46] transition-colors cursor-pointer`}
               >
-                <span className="font-semibold text-[#202124] dark:text-[#E8EAED]">
+                <span className="font-semibold text-[#202124] dark:text-[#E8F0F8]">
                   {isEn ? DEGREE_EN_MAP[d.id]?.titleEn || d.titleEs : d.titleAr}{" "}
-                  <span className="text-[11px] font-normal text-[#5F6368] dark:text-[#9AA0A6]">
+                  <span className="text-[11px] font-normal text-[#5F6368] dark:text-[#94ADC7]">
                     (<bdi dir="ltr">{d.titleEs}</bdi>)
                   </span>
                 </span>
                 {isEn ? (
-                  <ChevronRight className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                  <ChevronRight className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#94ADC7] shrink-0" />
                 ) : (
-                  <ChevronLeft className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                  <ChevronLeft className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#94ADC7] shrink-0" />
                 )}
               </button>
             ))}
@@ -1323,11 +1323,11 @@ function FpCollapsibleSection({ title, defaultOpenDesktop = true, defaultOpenMob
     return <div className="space-y-1.5">{children}</div>;
   }
   return (
-    <div className="rounded-xl bg-[#F8F9FA] dark:bg-[#202124] overflow-hidden">
+    <div className="rounded-xl bg-[#F8F9FA] dark:bg-[#081726] overflow-hidden">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs font-bold text-[#202124] dark:text-[#E8EAED] cursor-pointer"
+        className="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs font-bold text-[#202124] dark:text-[#E8F0F8] cursor-pointer"
       >
         <span>{title}</span>
         {open ? <ChevronUp className="w-4 h-4 shrink-0" /> : <ChevronDown className="w-4 h-4 shrink-0" />}
@@ -1346,10 +1346,10 @@ function FpOfficialSourcesCard({ record, isEn, lang }) {
     : [];
   if (sources.length === 0) return null;
   return (
-    <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] text-[11px] text-[#5F6368] dark:text-[#9AA0A6] space-y-2">
+    <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#081726] text-[11px] text-[#5F6368] dark:text-[#94ADC7] space-y-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className="font-bold text-[#202124] dark:text-[#E8EAED]">
+          <span className="font-bold text-[#202124] dark:text-[#E8F0F8]">
             {isEn ? "Official Sources" : "المصادر الرسمية"}
           </span>
           <VerificationBadge status={record.verificationStatus} lang={lang} />
@@ -1359,10 +1359,10 @@ function FpOfficialSourcesCard({ record, isEn, lang }) {
           <bdi dir="ltr">{record.lastVerifiedAt || "2026-11-30"}</bdi>
         </span>
       </div>
-      <div className="rounded-lg bg-white dark:bg-[#282A2C] divide-y divide-[#F1F3F4] dark:divide-[#3C4043]">
+      <div className="rounded-lg bg-white dark:bg-[#0F2136] divide-y divide-[#F1F3F4] dark:divide-[#213D5D]">
         {sources.map((src, idx) => (
           <div key={`${src.url}_${idx}`} className="px-3 py-2 flex flex-col gap-0.5">
-            <span className="font-semibold text-[#202124] dark:text-[#E8EAED] truncate">
+            <span className="font-semibold text-[#202124] dark:text-[#E8F0F8] truncate">
               {src.title || src.publisher}
             </span>
             <a
@@ -1392,7 +1392,7 @@ function FpCycleDetailBody({ cycle, record, onSelectRecordId, isEn, lang, isMobi
       <div
         className={`p-3.5 rounded-xl space-y-1.5 ${
           cycle.isRegulated
-            ? "bg-[#E8F0FE] dark:bg-[#004A77]/45 text-[#1967D2] dark:text-[#C2E7FF]"
+            ? "bg-[#E8F0FE] dark:bg-[#0E4B82]/45 text-[#1967D2] dark:text-[#C2E7FF]"
             : "bg-[#E6F4EA] dark:bg-[#1E8E3E]/20 text-[#137333] dark:text-[#81C995]"
         }`}
       >
@@ -1408,13 +1408,13 @@ function FpCycleDetailBody({ cycle, record, onSelectRecordId, isEn, lang, isMobi
               : "تخصص غير منظم"}
           </span>
         </div>
-        <p className="text-[#3C4043] dark:text-[#E8EAED]">
+        <p className="text-[#3C4043] dark:text-[#E8F0F8]">
           <bdi dir="auto">{trEn(cycle.regulatedNote, isEn)}</bdi>
         </p>
         <p className="font-medium text-[#1967D2] dark:text-[#8AB4F8]">
           <bdi dir="auto">{trEn(cycle.arraigoCompatible, isEn)}</bdi>
         </p>
-        <p className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
+        <p className="text-[11px] text-[#5F6368] dark:text-[#94ADC7]">
           {isEn
             ? "Visa rule (RD 1155/2024): Requires an RCD-registered campus and >=50% on-campus attendance."
             : "قاعدة التأشيرة (RD 1155/2024): تتطلب مركزاً مرخصاً في RCD وحضوراً فعلياً لا يقل عن 50%."}
@@ -1427,13 +1427,13 @@ function FpCycleDetailBody({ cycle, record, onSelectRecordId, isEn, lang, isMobi
         defaultOpenMobile={true}
         isMobileOverlay={isMobileOverlay}
       >
-        <div className="p-3.5 rounded-xl bg-white dark:bg-[#282A2C] sm:bg-[#F8F9FA] sm:dark:bg-[#202124] space-y-1.5">
+        <div className="p-3.5 rounded-xl bg-white dark:bg-[#0F2136] sm:bg-[#F8F9FA] sm:dark:bg-[#081726] space-y-1.5">
           {!isMobileOverlay && (
-            <div className="font-bold text-[#202124] dark:text-[#E8EAED]">
+            <div className="font-bold text-[#202124] dark:text-[#E8F0F8]">
               {isEn ? "Study Information & Admission Tracks" : "بيانات الدراسة ومسارات القبول"}
             </div>
           )}
-          <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
+          <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[#5F6368] dark:text-[#94ADC7]">
             <span>
               <strong>{isEn ? "Level & Duration:" : "المستوى والمدة:"}</strong>{" "}
               <bdi dir="auto">{trEn(cycle.level, isEn)}</bdi>
@@ -1453,7 +1453,7 @@ function FpCycleDetailBody({ cycle, record, onSelectRecordId, isEn, lang, isMobi
           </div>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-white dark:bg-[#282A2C] sm:bg-[#F8F9FA] sm:dark:bg-[#202124] space-y-1.5">
+        <div className="p-3.5 rounded-xl bg-white dark:bg-[#0F2136] sm:bg-[#F8F9FA] sm:dark:bg-[#081726] space-y-1.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="font-bold">{isEn ? "Required Documents" : "الأوراق المطلوبة"}</div>
             <CopyDocsPill
@@ -1488,14 +1488,14 @@ function FpCycleDetailBody({ cycle, record, onSelectRecordId, isEn, lang, isMobi
                 {isEn ? "Centres & Regional Admissions" : "أماكن وبوابات دراسة التخصص"}
               </div>
             )}
-            <div className="inline-flex rounded-full bg-[#F1F3F4] dark:bg-[#303134] p-1">
+            <div className="inline-flex rounded-full bg-[#F1F3F4] dark:bg-[#162C46] p-1">
               <button
                 type="button"
                 onClick={() => setPlaceTab("public")}
                 className={`px-3 py-1 rounded-full text-[11px] font-semibold cursor-pointer transition-colors ${
                   placeTab === "public"
                     ? "bg-[#1A73E8] text-white"
-                    : "text-[#5F6368] dark:text-[#9AA0A6]"
+                    : "text-[#5F6368] dark:text-[#94ADC7]"
                 }`}
               >
                 {isEn ? `Public (${cycle.publicRegions.length})` : `حكومي (${cycle.publicRegions.length})`}
@@ -1506,7 +1506,7 @@ function FpCycleDetailBody({ cycle, record, onSelectRecordId, isEn, lang, isMobi
                 className={`px-3 py-1 rounded-full text-[11px] font-semibold cursor-pointer transition-colors ${
                   placeTab === "private"
                     ? "bg-[#1A73E8] text-white"
-                    : "text-[#5F6368] dark:text-[#9AA0A6]"
+                    : "text-[#5F6368] dark:text-[#94ADC7]"
                 }`}
               >
                 {isEn ? `Private (${providers.length})` : `خاص (${providers.length})`}
@@ -1514,13 +1514,13 @@ function FpCycleDetailBody({ cycle, record, onSelectRecordId, isEn, lang, isMobi
             </div>
           </div>
 
-          <p className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
+          <p className="text-[11px] text-[#5F6368] dark:text-[#94ADC7]">
             {isEn
               ? "Seat availability and annual course opening must be confirmed directly for each academic year."
               : "إدراج المركز يوضح المسار المتاح ويلزم تأكيد فتح الشعبة وتوفر المقاعد لكل عام دراسي."}
           </p>
 
-          <div className="rounded-xl bg-white dark:bg-[#282A2C] sm:bg-[#F8F9FA] sm:dark:bg-[#202124] divide-y divide-[#E8EAED] dark:divide-[#3C4043] overflow-hidden">
+          <div className="rounded-xl bg-white dark:bg-[#0F2136] sm:bg-[#F8F9FA] sm:dark:bg-[#081726] divide-y divide-[#E8EAED] dark:divide-[#213D5D] overflow-hidden">
             {placeTab === "public" ? (
               cycle.publicRegions.map((regId) => {
                 const portal = FP_PUBLIC_CENTERS.find((p) => p.regionId === regId);
@@ -1533,10 +1533,10 @@ function FpCycleDetailBody({ cycle, record, onSelectRecordId, isEn, lang, isMobi
                     onClick={() => onSelectRecordId?.(targetId)}
                     className={`w-full px-3.5 py-2.5 flex items-center justify-between gap-2 ${
                       isEn ? "text-left" : "text-right"
-                    } hover:bg-[#E1E8F5]/60 dark:hover:bg-[#303134] transition-colors cursor-pointer`}
+                    } hover:bg-[#E1E8F5]/60 dark:hover:bg-[#162C46] transition-colors cursor-pointer`}
                   >
                     <div className="min-w-0 flex-1">
-                      <div className="text-xs font-semibold text-[#202124] dark:text-[#E8EAED] truncate">
+                      <div className="text-xs font-semibold text-[#202124] dark:text-[#E8F0F8] truncate">
                         {isEn
                           ? portal
                             ? portal.nameEs
@@ -1545,14 +1545,14 @@ function FpCycleDetailBody({ cycle, record, onSelectRecordId, isEn, lang, isMobi
                           ? portal.nameAr
                           : `بوابة القبول الحكومية — ${cal?.regionAr || regId}`}
                       </div>
-                      <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate">
+                      <div className="text-[11px] text-[#5F6368] dark:text-[#94ADC7] truncate">
                         {trEn(portal?.cities || cal?.regionEs, isEn)}
                       </div>
                     </div>
                     {isEn ? (
-                      <ChevronRight className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                      <ChevronRight className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#94ADC7] shrink-0" />
                     ) : (
-                      <ChevronLeft className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                      <ChevronLeft className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#94ADC7] shrink-0" />
                     )}
                   </button>
                 );
@@ -1565,20 +1565,20 @@ function FpCycleDetailBody({ cycle, record, onSelectRecordId, isEn, lang, isMobi
                   onClick={() => onSelectRecordId?.(`fp_priv_${p.id}`)}
                   className={`w-full px-3.5 py-2.5 flex items-center justify-between gap-2 ${
                     isEn ? "text-left" : "text-right"
-                  } hover:bg-[#E1E8F5]/60 dark:hover:bg-[#303134] transition-colors cursor-pointer`}
+                  } hover:bg-[#E1E8F5]/60 dark:hover:bg-[#162C46] transition-colors cursor-pointer`}
                 >
                   <div className="min-w-0 flex-1">
-                    <div className="text-xs font-semibold text-[#202124] dark:text-[#E8EAED] truncate">
+                    <div className="text-xs font-semibold text-[#202124] dark:text-[#E8F0F8] truncate">
                       {isEn ? p.nameEs || p.nameAr : p.nameAr}
                     </div>
-                    <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate">
+                    <div className="text-[11px] text-[#5F6368] dark:text-[#94ADC7] truncate">
                       <bdi dir="ltr">{p.modality}</bdi> · {trEn(p.cities, isEn)}
                     </div>
                   </div>
                   {isEn ? (
-                    <ChevronRight className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                    <ChevronRight className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#94ADC7] shrink-0" />
                   ) : (
-                    <ChevronLeft className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                    <ChevronLeft className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#94ADC7] shrink-0" />
                   )}
                 </button>
               ))
@@ -1602,7 +1602,7 @@ function FpCycleDetailBody({ cycle, record, onSelectRecordId, isEn, lang, isMobi
 function FpPortalDetailBody({ portal, calendar, record, isEn, lang, isMobileOverlay }) {
   return (
     <div className="space-y-3">
-      <div className="p-3.5 rounded-xl bg-[#E8F0FE] dark:bg-[#004A77]/35 space-y-1.5">
+      <div className="p-3.5 rounded-xl bg-[#E8F0FE] dark:bg-[#0E4B82]/35 space-y-1.5">
         <div className="font-bold text-[#1967D2] dark:text-[#C2E7FF]">
           {isEn ? "Regional Public FP Admissions Portal" : "بوابة قبول إقليمية للمعاهد الحكومية"}
         </div>
@@ -1647,7 +1647,7 @@ function FpPrivateDetailBody({ provider, campuses = [], record, onSelectRecordId
   return (
     <div className="space-y-3">
       {centerShortcut}
-      <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-1.5">
+      <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#081726] space-y-1.5">
         <div className="font-bold">
           {isEn
             ? "Network Brand vs Official RCD Campus Distinction (RD 1155/2024)"
@@ -1694,7 +1694,7 @@ function FpPrivateDetailBody({ provider, campuses = [], record, onSelectRecordId
                   : `حالة الفروع ومقار الدراسة التابعة (${providerCampuses.length})`}
               </div>
             )}
-            <div className="rounded-xl bg-white dark:bg-[#282A2C] sm:bg-[#F8F9FA] sm:dark:bg-[#202124] divide-y divide-[#E8EAED] dark:divide-[#3C4043] overflow-hidden">
+            <div className="rounded-xl bg-white dark:bg-[#0F2136] sm:bg-[#F8F9FA] sm:dark:bg-[#081726] divide-y divide-[#E8EAED] dark:divide-[#213D5D] overflow-hidden">
               {providerCampuses.map((camp) => (
                 <button
                   key={camp.id}
@@ -1702,16 +1702,16 @@ function FpPrivateDetailBody({ provider, campuses = [], record, onSelectRecordId
                   onClick={() => onSelectRecordId?.(`fp_camp_${camp.id}`)}
                   className={`w-full px-3.5 py-2.5 flex items-center justify-between gap-2 ${
                     isEn ? "text-left" : "text-right"
-                  } hover:bg-[#E1E8F5]/60 dark:hover:bg-[#303134] transition-colors cursor-pointer`}
+                  } hover:bg-[#E1E8F5]/60 dark:hover:bg-[#162C46] transition-colors cursor-pointer`}
                 >
                   <div className="min-w-0 flex-1 space-y-0.5">
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="text-xs font-semibold text-[#202124] dark:text-[#E8EAED]">
+                      <span className="text-xs font-semibold text-[#202124] dark:text-[#E8F0F8]">
                         {isEn ? trEn(camp.officialCentreName || camp.campusNameAr, true) : camp.campusNameAr}
                       </span>
                       <VerificationBadge status={camp.verificationStatus} lang={lang} />
                     </div>
-                    <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate">
+                    <div className="text-[11px] text-[#5F6368] dark:text-[#94ADC7] truncate">
                       <bdi dir="ltr">{camp.modality}</bdi> ·{" "}
                       {camp.rcdCode
                         ? `RCD ${camp.rcdCode}`
@@ -1721,9 +1721,9 @@ function FpPrivateDetailBody({ provider, campuses = [], record, onSelectRecordId
                     </div>
                   </div>
                   {isEn ? (
-                    <ChevronRight className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                    <ChevronRight className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#94ADC7] shrink-0" />
                   ) : (
-                    <ChevronLeft className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                    <ChevronLeft className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#94ADC7] shrink-0" />
                   )}
                 </button>
               ))}
@@ -1750,7 +1750,7 @@ function FpCampusDetailBody({ campus, record, onSelectRecordId, isEn, lang, isMo
         className={`p-3.5 rounded-xl space-y-1.5 ${
           campus.visaEligibility === "ineligible"
             ? "bg-[#FCE8E6] dark:bg-[#3C1E1E] text-[#C5221F] dark:text-[#F28B82]"
-            : "bg-[#E8F0FE] dark:bg-[#004A77]/45 text-[#1967D2] dark:text-[#C2E7FF]"
+            : "bg-[#E8F0FE] dark:bg-[#0E4B82]/45 text-[#1967D2] dark:text-[#C2E7FF]"
         }`}
       >
         <div className="font-bold">
@@ -1758,7 +1758,7 @@ function FpCampusDetailBody({ campus, record, onSelectRecordId, isEn, lang, isMo
             ? "Campus Student Visa Eligibility Assessment (RD 1155/2024)"
             : "تقييم أهلية الفرع لإقامة الدراسة (RD 1155/2024)"}
         </div>
-        <p className={campus.visaEligibility === "ineligible" ? "" : "text-[#3C4043] dark:text-[#E8EAED]"}>
+        <p className={campus.visaEligibility === "ineligible" ? "" : "text-[#3C4043] dark:text-[#E8F0F8]"}>
           <bdi dir="auto">{trEn(campus.visaNote, isEn)}</bdi>
         </p>
       </div>
@@ -1768,7 +1768,7 @@ function FpCampusDetailBody({ campus, record, onSelectRecordId, isEn, lang, isMo
         defaultOpenMobile={true}
         isMobileOverlay={isMobileOverlay}
       >
-        <div className="p-3.5 rounded-xl bg-white dark:bg-[#282A2C] sm:bg-[#F8F9FA] sm:dark:bg-[#202124] space-y-1.5">
+        <div className="p-3.5 rounded-xl bg-white dark:bg-[#0F2136] sm:bg-[#F8F9FA] sm:dark:bg-[#081726] space-y-1.5">
           {!isMobileOverlay && (
             <div className="font-bold">
               {isEn ? "Centre & National RCD Registry Details" : "تفاصيل المركز والسجل الوطني RCD"}
@@ -1829,12 +1829,12 @@ function FpCampusDetailBody({ campus, record, onSelectRecordId, isEn, lang, isMo
 function CalendarDetailBody({ kind, calendar, isEn }) {
   const statusLabels = isEn ? ADMISSION_STATUS_LABELS_EN : ADMISSION_STATUS_LABELS_AR;
   return (
-    <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-2">
+    <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#081726] space-y-2">
       <div className="flex items-center justify-between gap-2">
         <span className="font-bold">
           {isEn ? "Current Cycle Status (2027–2028)" : "حالة الدورة الحالية (2027–2028)"}
         </span>
-        <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#D3E3FD] dark:bg-[#004A77] text-[#202124] dark:text-[#C2E7FF]">
+        <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#D3E3FD] dark:bg-[#0E4B82] text-[#202124] dark:text-[#C2E7FF]">
           {statusLabels[calendar.nextCycle2027Status] ||
             (isEn ? "Awaiting Publication" : "بانتظار النشر")}
         </span>
@@ -1842,8 +1842,8 @@ function CalendarDetailBody({ kind, calendar, isEn }) {
       <p className="font-medium text-[#1967D2] dark:text-[#8AB4F8]">
         <bdi dir="auto">{trEn(calendar.nextCycleNote, isEn)}</bdi>
       </p>
-      <div className="p-2.5 rounded-lg bg-white dark:bg-[#282A2C] space-y-1 text-[11px]">
-        <div className="font-bold text-[#5F6368] dark:text-[#9AA0A6]">
+      <div className="p-2.5 rounded-lg bg-white dark:bg-[#0F2136] space-y-1 text-[11px]">
+        <div className="font-bold text-[#5F6368] dark:text-[#94ADC7]">
           {isEn ? "Past Cycle Reference (2026-2027 — Closed):" : "مرجع الدورة السابقة (2026-2027 — مغلقة):"}
         </div>
         {kind === "university" ? (
@@ -1876,7 +1876,7 @@ function ProcedureDetailBody({ meta, record, isEn }) {
     <div className="flex flex-wrap items-center gap-2">
       <Link
         to="/datacenter/equivalency"
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#E8F0FE] dark:bg-[#004A77] text-[#1967D2] dark:text-[#C2E7FF] text-[11px] font-semibold hover:bg-[#D3E3FD] dark:hover:bg-[#005B94] transition-colors"
+        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#E8F0FE] dark:bg-[#0E4B82] text-[#1967D2] dark:text-[#C2E7FF] text-[11px] font-semibold hover:bg-[#D3E3FD] dark:hover:bg-[#155D9E] transition-colors"
       >
         <ExternalLink className="w-3.5 h-3.5 shrink-0" />
         <span>
@@ -1888,7 +1888,7 @@ function ProcedureDetailBody({ meta, record, isEn }) {
           href={record.officialUrl}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F8F9FA] dark:bg-[#202124] text-[#1A73E8] dark:text-[#8AB4F8] text-[11px] font-semibold hover:bg-[#E8EAED] dark:hover:bg-[#303134] transition-colors"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F8F9FA] dark:bg-[#081726] text-[#1A73E8] dark:text-[#8AB4F8] text-[11px] font-semibold hover:bg-[#E8EAED] dark:hover:bg-[#162C46] transition-colors"
         >
           <Globe className="w-3.5 h-3.5 shrink-0" />
           <span>{isEn ? "Official Source" : "المصدر الرسمي"}</span>
@@ -1902,17 +1902,17 @@ function ProcedureDetailBody({ meta, record, isEn }) {
     return (
       <div className="space-y-3">
         {centerShortcut}
-        <div className="p-3.5 rounded-xl bg-[#E8F0FE] dark:bg-[#004A77]/45 text-[#1967D2] dark:text-[#C2E7FF] space-y-1.5">
+        <div className="p-3.5 rounded-xl bg-[#E8F0FE] dark:bg-[#0E4B82]/45 text-[#1967D2] dark:text-[#C2E7FF] space-y-1.5">
           <div className="font-bold">
             {isEn
               ? "High School & Secondary Equivalency (Homologación al Título de Bachiller)"
               : d.title}
           </div>
-          <p className="text-[#3C4043] dark:text-[#E8EAED]">
+          <p className="text-[#3C4043] dark:text-[#E8F0F8]">
             <bdi dir="auto">{trEn(d.privateVsPublicFpNote, isEn)}</bdi>
           </p>
         </div>
-        <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-1.5">
+        <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#081726] space-y-1.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="font-bold">
               {isEn ? "Required Documents for Secondary Equivalency" : "الأوراق المطلوبة لمعادلة الثانوية العامة"}
@@ -1937,16 +1937,16 @@ function ProcedureDetailBody({ meta, record, isEn }) {
     return (
       <div className="space-y-3">
         {centerShortcut}
-        <div className="p-3.5 rounded-xl bg-[#E8F0FE] dark:bg-[#004A77]/45 text-[#1967D2] dark:text-[#C2E7FF] space-y-1">
+        <div className="p-3.5 rounded-xl bg-[#E8F0FE] dark:bg-[#0E4B82]/45 text-[#1967D2] dark:text-[#C2E7FF] space-y-1">
           <div className="font-bold">
             {isEn ? "Published Legislation — Effective on" : "تشريع منشور — يدخل حيز التنفيذ يوم"}{" "}
             <bdi dir="ltr">{d.inForceFrom}</bdi>
           </div>
-          <p className="text-[#3C4043] dark:text-[#E8EAED]">
+          <p className="text-[#3C4043] dark:text-[#E8F0F8]">
             <bdi dir="auto">{d.transitionalNote}</bdi>
           </p>
         </div>
-        <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-1">
+        <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#081726] space-y-1">
           <div className="font-bold">
             {isEn ? `Central Authority & Key Changes (${d.boeId})` : `الجهة المركزية وأبرز التعديلات (${d.boeId})`}
           </div>
@@ -1978,13 +1978,13 @@ function ProcedureDetailBody({ meta, record, isEn }) {
         {d.procedures.map((p) => (
           <div
             key={p.type}
-            className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-1"
+            className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#081726] space-y-1"
           >
             <div className="font-bold text-[#1A73E8] dark:text-[#8AB4F8]">{p.type}</div>
             <div>
               <bdi dir="auto">{p.when}</bdi>
             </div>
-            <div className="text-[#5F6368] dark:text-[#9AA0A6]">
+            <div className="text-[#5F6368] dark:text-[#94ADC7]">
               <bdi dir="auto">{p.result}</bdi>
             </div>
           </div>
@@ -1996,29 +1996,29 @@ function ProcedureDetailBody({ meta, record, isEn }) {
     const f = meta.data;
     return (
       <div className="space-y-3">
-        <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-2">
+        <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#081726] space-y-2">
           <div className="font-bold">
             {isEn ? `Grades Structure A–E (${f.lawRef})` : `هيكل الدرجات A–E (${f.lawRef})`}
           </div>
           {f.grades.map((g) => (
             <div
               key={g.grade}
-              className="p-2.5 rounded-lg bg-white dark:bg-[#282A2C]"
+              className="p-2.5 rounded-lg bg-white dark:bg-[#0F2136]"
             >
               <div className="font-bold">
                 {g.grade}: {isEn ? g.titleEs : g.titleAr} (<bdi dir="ltr">{g.titleEs}</bdi>)
               </div>
-              <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
+              <div className="text-[11px] text-[#5F6368] dark:text-[#94ADC7]">
                 <bdi dir="auto">{g.scaleNote}</bdi>
               </div>
             </div>
           ))}
         </div>
-        <div className="p-3.5 rounded-xl bg-[#E8F0FE] dark:bg-[#004A77]/45 text-[#1967D2] dark:text-[#C2E7FF] space-y-1">
+        <div className="p-3.5 rounded-xl bg-[#E8F0FE] dark:bg-[#0E4B82]/45 text-[#1967D2] dark:text-[#C2E7FF] space-y-1">
           <div className="font-bold">
             <bdi dir="auto">{f.immigrationNoteRD1155_2024.title}</bdi>
           </div>
-          <div className="text-[#3C4043] dark:text-[#E8EAED] space-y-1">
+          <div className="text-[#3C4043] dark:text-[#E8F0F8] space-y-1">
             {f.immigrationNoteRD1155_2024.rules.map((r) => (
               <div key={r}>
                 • <bdi dir="auto">{r}</bdi>
@@ -2032,7 +2032,7 @@ function ProcedureDetailBody({ meta, record, isEn }) {
   return (
     <div className="space-y-3">
       {centerShortcut}
-      <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-1.5">
+      <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#081726] space-y-1.5">
         <div className="font-bold">
           {isEn ? "Distinction by Document Type" : "التمييز حسب نوع الوثيقة"}
         </div>
@@ -2043,7 +2043,7 @@ function ProcedureDetailBody({ meta, record, isEn }) {
           </div>
         ))}
       </div>
-      <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-1">
+      <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#081726] space-y-1">
         <div className="font-bold">{isEn ? "Accepted Sworn Translations" : "الترجمة المعتمدة"}</div>
         {GENERAL_EQUIVALENCY_RULES.acceptedTranslations.map((t) => (
           <div key={t}>

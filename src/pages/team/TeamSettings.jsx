@@ -295,7 +295,7 @@ export default function TeamSettings() {
         <AdminCardHeader
           title="Active Session"
           icon={User}
-          className="bg-white dark:bg-[#282A2C]"
+          className="bg-white dark:bg-[#0F2136]"
           action={
             <AdminButton
               variant="danger"
@@ -307,7 +307,7 @@ export default function TeamSettings() {
             </AdminButton>
           }
         />
-        <AdminCardContent className="bg-white dark:bg-[#282A2C] py-4">
+        <AdminCardContent className="bg-white dark:bg-[#0F2136] py-4">
           <div className="flex items-center gap-3">
             <div
               className={`w-12 h-12 rounded-full ${currentUser?.color || "bg-blue-600"} text-white font-bold text-sm flex items-center justify-center shadow-sm shrink-0`}
@@ -316,7 +316,7 @@ export default function TeamSettings() {
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2">
-                <h3 className="text-sm font-semibold text-[#202124] dark:text-[#E8EAED]">
+                <h3 className="text-sm font-semibold text-[#202124] dark:text-[#E8F0F8]">
                   {currentUser?.name}
                 </h3>
                 {currentUser?.isAdmin ? (
@@ -325,7 +325,7 @@ export default function TeamSettings() {
                   <AdminBadge status="read">Team Member</AdminBadge>
                 )}
               </div>
-              <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6]">{currentUser?.role}</p>
+              <p className="text-xs text-[#5F6368] dark:text-[#94ADC7]">{currentUser?.role}</p>
               <p className="text-xs text-[#1A73E8] dark:text-[#8AB4F8] font-mono mt-0.5">
                 {currentUser?.email}
               </p>
@@ -339,7 +339,7 @@ export default function TeamSettings() {
         <AdminCardHeader
           title="Mobile Notifications & App Badge"
           icon={Bell}
-          className="bg-white dark:bg-[#282A2C]"
+          className="bg-white dark:bg-[#0F2136]"
           action={
             notificationState === "granted" ? (
               <AdminBadge status="approved">Active on this device</AdminBadge>
@@ -350,8 +350,8 @@ export default function TeamSettings() {
             )
           }
         />
-        <AdminCardContent className="bg-white dark:bg-[#282A2C] py-4 space-y-3.5">
-          <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] leading-relaxed">
+        <AdminCardContent className="bg-white dark:bg-[#0F2136] py-4 space-y-3.5">
+          <p className="text-xs text-[#5F6368] dark:text-[#94ADC7] leading-relaxed">
             Receive native lock-screen notification banners and an app icon badge dot on your mobile phone whenever a task is assigned to you or updated.
           </p>
 
@@ -372,7 +372,7 @@ export default function TeamSettings() {
 
           {/* Feedback status message */}
           {notificationFeedback && (
-            <div className="p-2.5 rounded-lg bg-[#F8FAFD] dark:bg-[#202124] border-0 text-xs text-[#202124] dark:text-[#E8EAED]">
+            <div className="p-2.5 rounded-lg bg-[#F8FAFD] dark:bg-[#081726] border-0 text-xs text-[#202124] dark:text-[#E8F0F8]">
               {notificationFeedback}
             </div>
           )}
@@ -384,7 +384,7 @@ export default function TeamSettings() {
         <AdminCardHeader
           title={`Unified CrossWorld Accounts (${teamMembers.length})`}
           icon={Users}
-          className="bg-white dark:bg-[#282A2C]"
+          className="bg-white dark:bg-[#0F2136]"
           action={
             currentUser?.isAdmin && (
               <AdminButton
@@ -399,18 +399,18 @@ export default function TeamSettings() {
           }
         />
 
-        <div className="px-4 py-2.5 bg-[#F8FAFD] dark:bg-[#202124] border-y border-[#F0F4F9] dark:border-[#3C4043] text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
+        <div className="px-4 py-2.5 bg-[#F8FAFD] dark:bg-[#081726] border-y border-[#F0F4F9] dark:border-[#213D5D] text-[11px] text-[#5F6368] dark:text-[#94ADC7]">
           All user accounts, passwords, and roles (Admin, Editor, Staff) across /islamworld, /datacenter, and /team are managed centrally in /islamworld/settings.
         </div>
 
-        <AdminCardContent className="bg-white dark:bg-[#282A2C] p-0 divide-y divide-[#F0F4F9] dark:divide-[#3C4043]">
+        <AdminCardContent className="bg-white dark:bg-[#0F2136] p-0 divide-y divide-[#F0F4F9] dark:divide-[#213D5D]">
           {teamMembers.map((member) => {
             const isMe = currentUser?.id === member.id;
 
             return (
               <div
                 key={member.id}
-                className="flex items-center justify-between p-3.5 hover:bg-[#F8FAFD] dark:hover:bg-[#303134] transition-colors"
+                className="flex items-center justify-between p-3.5 hover:bg-[#F8FAFD] dark:hover:bg-[#162C46] transition-colors"
               >
                 <div className="flex items-center gap-3 min-w-0 flex-1">
                   <div
@@ -419,7 +419,7 @@ export default function TeamSettings() {
                     {member.avatar}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-1.5 font-semibold text-xs text-[#202124] dark:text-[#E8EAED]">
+                    <div className="flex items-center gap-1.5 font-semibold text-xs text-[#202124] dark:text-[#E8F0F8]">
                       <span className="truncate">{member.name}</span>
                       {isMe && (
                         <span className="text-[11px] text-[#1967D2] dark:text-[#8AB4F8] font-medium shrink-0">
@@ -427,7 +427,7 @@ export default function TeamSettings() {
                         </span>
                       )}
                     </div>
-                    <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] flex items-center gap-2 truncate">
+                    <div className="text-[11px] text-[#5F6368] dark:text-[#94ADC7] flex items-center gap-2 truncate">
                       <span className="truncate">{member.role}</span>
                       <span>•</span>
                       <span className="font-mono truncate">{member.email}</span>
@@ -471,7 +471,7 @@ export default function TeamSettings() {
         </AdminCardContent>
 
         {!currentUser?.isAdmin && (
-          <AdminCardSubStrip className="bg-[#F8FAFD] dark:bg-[#202124] text-center justify-center">
+          <AdminCardSubStrip className="bg-[#F8FAFD] dark:bg-[#081726] text-center justify-center">
             <span>Note: Only administrators can create, edit, or delete team accounts.</span>
           </AdminCardSubStrip>
         )}
@@ -482,7 +482,7 @@ export default function TeamSettings() {
         <AdminCardHeader
           title={`Immigration Programs & Services (${programs.length})`}
           icon={Briefcase}
-          className="bg-white dark:bg-[#282A2C] cursor-pointer select-none"
+          className="bg-white dark:bg-[#0F2136] cursor-pointer select-none"
           onClick={() => setProgramsCollapsed((prev) => !prev)}
           action={
             <div className="flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
@@ -499,7 +499,7 @@ export default function TeamSettings() {
               <button
                 type="button"
                 onClick={() => setProgramsCollapsed((prev) => !prev)}
-                className="p-1.5 rounded-lg text-[#5F6368] hover:text-[#202124] dark:text-[#9AA0A6] dark:hover:text-[#E8EAED] hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer shrink-0"
+                className="p-1.5 rounded-lg text-[#5F6368] hover:text-[#202124] dark:text-[#94ADC7] dark:hover:text-[#E8F0F8] hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer shrink-0"
                 aria-label={programsCollapsed ? "Expand programs list" : "Collapse programs list"}
                 title={programsCollapsed ? "Expand" : "Collapse"}
               >
@@ -513,7 +513,7 @@ export default function TeamSettings() {
         />
 
         {!programsCollapsed && (
-          <AdminCardContent className="bg-white dark:bg-[#282A2C] p-0 divide-y divide-[#F0F4F9]/60 dark:divide-[#202124]">
+          <AdminCardContent className="bg-white dark:bg-[#0F2136] p-0 divide-y divide-[#F0F4F9]/60 dark:divide-[#081726]">
             {programs.map((prog) => {
               const count = clients.filter(
                 (c) => (c.program || "").toLowerCase() === prog.toLowerCase()
@@ -522,17 +522,17 @@ export default function TeamSettings() {
               return (
                 <div
                   key={prog}
-                  className="flex items-center justify-between p-3.5 hover:bg-[#F8FAFD] dark:hover:bg-[#303134] transition-colors"
+                  className="flex items-center justify-between p-3.5 hover:bg-[#F8FAFD] dark:hover:bg-[#162C46] transition-colors"
                 >
                   <div className="flex items-center gap-3 min-w-0 flex-1">
-                    <div className="w-8 h-8 rounded-full bg-[#E8F0FE] dark:bg-[#004A77] text-[#1A73E8] dark:text-[#C2E7FF] flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-[#E8F0FE] dark:bg-[#0E4B82] text-[#1A73E8] dark:text-[#C2E7FF] flex items-center justify-center shrink-0">
                       <Briefcase className="w-4 h-4" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="font-semibold text-xs text-[#202124] dark:text-[#E8EAED] truncate">
+                      <div className="font-semibold text-xs text-[#202124] dark:text-[#E8F0F8] truncate">
                         {prog}
                       </div>
-                      <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] mt-0.5">
+                      <div className="text-[11px] text-[#5F6368] dark:text-[#94ADC7] mt-0.5">
                         Available for opened client files
                       </div>
                     </div>
@@ -633,7 +633,7 @@ export default function TeamSettings() {
 
           {/* Color theme */}
           <div className="space-y-1.5">
-            <label className="block text-xs font-medium text-[#202124] dark:text-[#E8EAED]">
+            <label className="block text-xs font-medium text-[#202124] dark:text-[#E8F0F8]">
               Avatar Color
             </label>
             <div className="flex items-center gap-2">
@@ -712,7 +712,7 @@ export default function TeamSettings() {
           />
 
           {programModalMode === "edit" && (
-            <p className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] italic">
+            <p className="text-[11px] text-[#5F6368] dark:text-[#94ADC7] italic">
               Note: Renaming will automatically update the case type for all existing client files currently set to "{editingProgramName}".
             </p>
           )}

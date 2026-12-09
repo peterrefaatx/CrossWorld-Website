@@ -391,7 +391,7 @@ export default function TeamFiles() {
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="text-[#5F6368] hover:text-[#202124] dark:hover:text-[#E8EAED] cursor-pointer"
+                  className="text-[#5F6368] hover:text-[#202124] dark:hover:text-[#E8F0F8] cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -424,16 +424,16 @@ export default function TeamFiles() {
       </div>
 
       {/* ================= LIST VIEW CONTAINER ================= */}
-      <AdminCard className="border border-[#DADCE0]/40 dark:border-[#3C4043]/40 shadow-none overflow-visible bg-white dark:bg-[#282A2C] rounded-xl">
+      <AdminCard className="border border-[#DADCE0]/40 dark:border-[#213D5D]/40 shadow-none overflow-visible bg-white dark:bg-[#0F2136] rounded-xl">
         {/* Card Header */}
-        <div className="px-4 sm:px-5 py-3 bg-[#F8FAFD] dark:bg-[#202124] border-b border-[#F0F4F9] dark:border-[#282A2C] flex items-center justify-between text-xs font-gsc">
-          <span className="font-semibold text-[#202124] dark:text-[#E8EAED]">
+        <div className="px-4 sm:px-5 py-3 bg-[#F8FAFD] dark:bg-[#081726] border-b border-[#F0F4F9] dark:border-[#0F2136] flex items-center justify-between text-xs font-gsc">
+          <span className="font-semibold text-[#202124] dark:text-[#E8F0F8]">
             {stageFilter === "all" ? "All Files" : `${stageFilter}`}
           </span>
           {programFilter !== "all" && (
-            <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] hidden sm:flex items-center">
+            <div className="text-[11px] text-[#5F6368] dark:text-[#94ADC7] hidden sm:flex items-center">
               <span>
-                Program: <strong className="text-[#202124] dark:text-[#E8EAED]">{programFilter}</strong>
+                Program: <strong className="text-[#202124] dark:text-[#E8F0F8]">{programFilter}</strong>
               </span>
             </div>
           )}
@@ -462,7 +462,7 @@ export default function TeamFiles() {
         ) : (
           <div>
             {/* Desktop Table Column Header */}
-            <div className="hidden md:grid md:grid-cols-12 gap-3 px-5 py-2.5 bg-[#F8FAFD] dark:bg-[#202124] border-b border-[#F0F4F9] dark:border-[#282A2C] text-[12px] font-medium text-[#5F6368] dark:text-[#9AA0A6]">
+            <div className="hidden md:grid md:grid-cols-12 gap-3 px-5 py-2.5 bg-[#F8FAFD] dark:bg-[#081726] border-b border-[#F0F4F9] dark:border-[#0F2136] text-[12px] font-medium text-[#5F6368] dark:text-[#94ADC7]">
               <div className="col-span-4">Client Name & Details</div>
               <div className="col-span-3">Program / Case Type</div>
               <div className="col-span-3">Contact (Phone & Email)</div>
@@ -470,7 +470,7 @@ export default function TeamFiles() {
             </div>
 
             {/* List Rows */}
-            <div className="divide-y divide-[#F0F4F9] dark:divide-[#282A2C]">
+            <div className="divide-y divide-[#F0F4F9] dark:divide-[#0F2136]">
               {filteredClients.map((client) => {
                 const cleanPhone = (client.phone || "").replace(/[^0-9]/g, "");
                 const isHighlighted = highlightedClientId === client.id;
@@ -479,28 +479,28 @@ export default function TeamFiles() {
                   <div
                     key={client.id}
                     data-client-id={client.id}
-                    className={`hover:bg-[#F9FAFB] dark:hover:bg-[#303134] transition-colors ${
-                      isHighlighted ? "bg-[#E8F0FE]/60 dark:bg-[#004A77]/30 ring-2 ring-inset ring-[#1A73E8]" : ""
+                    className={`hover:bg-[#F9FAFB] dark:hover:bg-[#162C46] transition-colors ${
+                      isHighlighted ? "bg-[#E8F0FE]/60 dark:bg-[#0E4B82]/30 ring-2 ring-inset ring-[#1A73E8]" : ""
                     }`}
                   >
                     {/* ── Desktop Row (>= md) ── */}
                     <div className="hidden md:grid md:grid-cols-12 gap-3 items-center px-4 py-3">
                       {/* Col 1: Avatar + Name + Notes */}
                       <div className="col-span-4 flex items-center gap-2.5 min-w-0">
-                        <div className="w-8 h-8 rounded-full bg-[#E8F0FE] dark:bg-[#004A77] text-[#1A73E8] dark:text-[#C2E7FF] flex items-center justify-center font-bold text-xs shrink-0">
+                        <div className="w-8 h-8 rounded-full bg-[#E8F0FE] dark:bg-[#0E4B82] text-[#1A73E8] dark:text-[#C2E7FF] flex items-center justify-center font-bold text-xs shrink-0">
                           {client.fullName.slice(0, 1).toUpperCase()}
                         </div>
                         <div className="min-w-0 flex-1">
-                          <div className="font-semibold text-xs text-[#202124] dark:text-[#E8EAED] flex items-center gap-1.5 truncate">
+                          <div className="font-semibold text-xs text-[#202124] dark:text-[#E8F0F8] flex items-center gap-1.5 truncate">
                             <span className="truncate">{client.fullName}</span>
                             {client.nieOrPassport && (
-                              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-[#F1F3F4] dark:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6] shrink-0 font-normal">
+                              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-[#F1F3F4] dark:bg-[#162C46] text-[#5F6368] dark:text-[#94ADC7] shrink-0 font-normal">
                                 {client.nieOrPassport}
                               </span>
                             )}
                           </div>
                           {client.notes ? (
-                            <div className="text-[11px] text-[#6B7280] dark:text-[#9AA0A6] truncate italic mt-0.5">
+                            <div className="text-[11px] text-[#6B7280] dark:text-[#94ADC7] truncate italic mt-0.5">
                               "{client.notes}"
                             </div>
                           ) : (
@@ -513,7 +513,7 @@ export default function TeamFiles() {
 
                       {/* Col 2: Program Name */}
                       <div className="col-span-3 min-w-0 flex items-center">
-                        <span className="text-xs font-medium text-[#202124] dark:text-[#E8EAED] truncate max-w-full">
+                        <span className="text-xs font-medium text-[#202124] dark:text-[#E8F0F8] truncate max-w-full">
                           {client.program}
                         </span>
                       </div>
@@ -522,7 +522,7 @@ export default function TeamFiles() {
                       <div className="col-span-3 space-y-0.5 min-w-0">
                         {/* Phone with copy */}
                         {client.phone ? (
-                          <div className="flex items-center gap-1.5 text-xs font-mono text-[#111827] dark:text-[#E8EAED]">
+                          <div className="flex items-center gap-1.5 text-xs font-mono text-[#111827] dark:text-[#E8F0F8]">
                             <span className="truncate">{client.phone}</span>
                             <button
                               type="button"
@@ -547,7 +547,7 @@ export default function TeamFiles() {
 
                         {/* Email with copy */}
                         {client.email && (
-                          <div className="flex items-center gap-1.5 text-[11px] font-mono text-[#6B7280] dark:text-[#9AA0A6] truncate">
+                          <div className="flex items-center gap-1.5 text-[11px] font-mono text-[#6B7280] dark:text-[#94ADC7] truncate">
                             <span className="truncate">{client.email}</span>
                             <button
                               type="button"
@@ -589,7 +589,7 @@ export default function TeamFiles() {
                             href={`mailto:${client.email}?subject=${encodeURIComponent(
                               `CrossWorld - Trámite de ${client.program}`
                             )}`}
-                            className="w-8 h-8 rounded-full flex items-center justify-center bg-[#F1F3F4] dark:bg-[#303134] text-[#202124] dark:text-[#E8EAED] hover:bg-[#E8EAED] dark:hover:bg-[#3C4043] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8]"
+                            className="w-8 h-8 rounded-full flex items-center justify-center bg-[#F1F3F4] dark:bg-[#162C46] text-[#202124] dark:text-[#E8F0F8] hover:bg-[#E8EAED] dark:hover:bg-[#213D5D] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8]"
                             title={`Email ${client.fullName}`}
                             aria-label={`Send email to ${client.fullName}`}
                           >
@@ -621,19 +621,19 @@ export default function TeamFiles() {
                     <div className="md:hidden p-3.5 space-y-2">
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                          <div className="w-8 h-8 rounded-full bg-[#E8F0FE] dark:bg-[#004A77] text-[#1A73E8] dark:text-[#C2E7FF] flex items-center justify-center font-bold text-xs shrink-0">
+                          <div className="w-8 h-8 rounded-full bg-[#E8F0FE] dark:bg-[#0E4B82] text-[#1A73E8] dark:text-[#C2E7FF] flex items-center justify-center font-bold text-xs shrink-0">
                             {client.fullName.slice(0, 1).toUpperCase()}
                           </div>
                           <div className="min-w-0 flex-1">
-                            <div className="font-semibold text-xs text-[#202124] dark:text-[#E8EAED] flex items-center gap-1.5 truncate">
+                            <div className="font-semibold text-xs text-[#202124] dark:text-[#E8F0F8] flex items-center gap-1.5 truncate">
                               <span className="truncate">{client.fullName}</span>
                               {client.nieOrPassport && (
-                                <span className="text-[10px] font-mono px-1 py-0.2 rounded bg-[#F1F3F4] dark:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6] shrink-0 font-normal">
+                                <span className="text-[10px] font-mono px-1 py-0.2 rounded bg-[#F1F3F4] dark:bg-[#162C46] text-[#5F6368] dark:text-[#94ADC7] shrink-0 font-normal">
                                   {client.nieOrPassport}
                                 </span>
                               )}
                             </div>
-                            <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] font-medium truncate mt-0.5">
+                            <div className="text-[11px] text-[#5F6368] dark:text-[#94ADC7] font-medium truncate mt-0.5">
                               <span className="truncate">{client.program}</span>
                             </div>
                           </div>
@@ -678,7 +678,7 @@ export default function TeamFiles() {
 
                       {/* Contact row for mobile */}
                       {(client.phone || client.email) && (
-                        <div className="flex items-center gap-3 text-xs font-mono text-[#5F6368] dark:text-[#9AA0A6] pl-10">
+                        <div className="flex items-center gap-3 text-xs font-mono text-[#5F6368] dark:text-[#94ADC7] pl-10">
                           {client.phone && <span>{client.phone}</span>}
                           {client.phone && client.email && <span>•</span>}
                           {client.email && <span className="truncate">{client.email}</span>}
@@ -687,7 +687,7 @@ export default function TeamFiles() {
 
                       {/* Notes snippet for mobile */}
                       {client.notes && (
-                        <p className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] italic pl-10">
+                        <p className="text-[11px] text-[#5F6368] dark:text-[#94ADC7] italic pl-10">
                           "{client.notes}"
                         </p>
                       )}

@@ -215,22 +215,22 @@ export default function AdminSettings() {
               title="Profile Overview"
             />
             <AdminCardContent className="space-y-3">
-              <div className="flex items-center gap-3 pb-3 border-b border-[#F0F4F9] dark:border-[#282A2C]">
+              <div className="flex items-center gap-3 pb-3 border-b border-[#F0F4F9] dark:border-[#0F2136]">
                 <div className="w-10 h-10 rounded-full bg-[#1A73E8] text-white text-sm font-medium flex items-center justify-center shrink-0 uppercase">
                   {String(user?.full_name || user?.email || "A").slice(0, 1)}
                 </div>
                 <div className="min-w-0">
-                  <div className="text-xs font-medium truncate text-[#202124] dark:text-[#E8EAED] font-gsc">
+                  <div className="text-xs font-medium truncate text-[#202124] dark:text-[#E8F0F8] font-gsc">
                     {user?.full_name || "Administrator"}
                   </div>
-                  <div className="text-[11px] truncate text-[#5F6368] dark:text-[#9AA0A6]">
+                  <div className="text-[11px] truncate text-[#5F6368] dark:text-[#94ADC7]">
                     {user?.email}
                   </div>
                 </div>
               </div>
 
               <div className="flex items-center justify-between text-xs pt-1">
-                <span className="text-[#5F6368] dark:text-[#9AA0A6]">Account Role</span>
+                <span className="text-[#5F6368] dark:text-[#94ADC7]">Account Role</span>
                 <AdminBadge status={user?.role || "staff"} />
               </div>
 
@@ -320,7 +320,7 @@ export default function AdminSettings() {
               <AdminCardSubStrip>
                 <div className="flex items-center gap-2">
                   <span className="font-semibold text-zinc-900 dark:text-zinc-100">Team Roster</span>
-                  <span className="text-[11px] px-2 py-0.2 rounded font-mono font-medium bg-[#F0F4F9] dark:bg-[#282A2C] text-zinc-700 dark:text-zinc-300">
+                  <span className="text-[11px] px-2 py-0.2 rounded font-mono font-medium bg-[#F0F4F9] dark:bg-[#0F2136] text-zinc-700 dark:text-zinc-300">
                     {users.length} members
                   </span>
                 </div>
@@ -336,29 +336,29 @@ export default function AdminSettings() {
                 {users.length > 0 ? (
                   <table className="w-full text-left border-collapse">
                     <thead>
-                      <tr className="border-b text-[12px] font-medium border-[#F0F4F9] dark:border-[#282A2C] bg-[#F8FAFD] dark:bg-[#252729] text-[#5F6368] dark:text-[#9AA0A6]">
+                      <tr className="border-b text-[12px] font-medium border-[#F0F4F9] dark:border-[#0F2136] bg-[#F8FAFD] dark:bg-[#0B1C2F] text-[#5F6368] dark:text-[#94ADC7]">
                         <th className="py-2.5 px-5">Team Member</th>
                         <th className="py-2.5 px-4 hidden sm:table-cell">Email</th>
                         <th className="py-2.5 px-4 text-center">Role</th>
                         <th className="py-2.5 px-5 text-right">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y text-xs divide-[#F0F4F9] dark:divide-[#282A2C]">
+                    <tbody className="divide-y text-xs divide-[#F0F4F9] dark:divide-[#0F2136]">
                       {users.map((u) => (
                         <tr
                           key={u.id}
-                          className="transition-colors group hover:bg-[#F8FAFD] dark:hover:bg-[#252729]"
+                          className="transition-colors group hover:bg-[#F8FAFD] dark:hover:bg-[#0B1C2F]"
                         >
                           <td className="py-3 px-5">
                             <div className="flex items-center gap-3">
-                              <div className="w-8 h-8 rounded-full bg-[#EEF3FB] dark:bg-[#004A77] text-[#1A73E8] dark:text-[#8AB4F8] text-[11px] font-medium flex items-center justify-center shrink-0 uppercase font-mono">
+                              <div className="w-8 h-8 rounded-full bg-[#EEF3FB] dark:bg-[#0E4B82] text-[#1A73E8] dark:text-[#8AB4F8] text-[11px] font-medium flex items-center justify-center shrink-0 uppercase font-mono">
                                 {String(u.full_name || u.email || "U").slice(0, 1)}
                               </div>
                               <div className="min-w-0">
-                                <div className="font-medium truncate text-[#202124] dark:text-[#E8EAED] font-gsc">
+                                <div className="font-medium truncate text-[#202124] dark:text-[#E8F0F8] font-gsc">
                                   {u.full_name || "Unnamed Member"}
                                 </div>
-                                <div className="text-[11px] truncate sm:hidden font-mono text-[#5F6368] dark:text-[#9AA0A6]">
+                                <div className="text-[11px] truncate sm:hidden font-mono text-[#5F6368] dark:text-[#94ADC7]">
                                   {u.email}
                                 </div>
                               </div>

@@ -36,8 +36,8 @@
       if (isDark) {
         root.classList.add('dark');
         root.style.colorScheme = 'dark';
-        themeColor = isTeam ? '#202124' : '#18181c';
-        bgColor = isTeam ? '#202124' : '#151518';
+        themeColor = '#081726';
+        bgColor = '#081726';
       } else {
         root.classList.remove('dark');
         root.style.colorScheme = 'light';

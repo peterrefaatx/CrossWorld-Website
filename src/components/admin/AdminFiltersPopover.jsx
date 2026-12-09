@@ -66,22 +66,22 @@ export function AdminFiltersPopover({
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className={`h-10 px-3 sm:px-3.5 inline-flex items-center justify-center gap-2 rounded-xl transition-all cursor-pointer select-none border-0 shadow-xs bg-white dark:bg-[#303134] text-[#202124] dark:text-[#E8EAED] hover:bg-[#F8FAFD] dark:hover:bg-[#3C4043] focus:outline-none focus:ring-2 focus:ring-[#1A73E8]/30 dark:focus:ring-[#8AB4F8]/40 ${
-          isOpen ? "ring-2 ring-[#1A73E8]/30 dark:ring-[#8AB4F8]/40 bg-[#F8FAFD] dark:bg-[#3C4043]" : ""
+        className={`h-10 px-3 sm:px-3.5 inline-flex items-center justify-center gap-2 rounded-xl transition-all cursor-pointer select-none border-0 shadow-xs bg-white dark:bg-[#162C46] text-[#202124] dark:text-[#E8F0F8] hover:bg-[#F8FAFD] dark:hover:bg-[#213D5D] focus:outline-none focus:ring-2 focus:ring-[#1A73E8]/30 dark:focus:ring-[#8AB4F8]/40 ${
+          isOpen ? "ring-2 ring-[#1A73E8]/30 dark:ring-[#8AB4F8]/40 bg-[#F8FAFD] dark:bg-[#213D5D]" : ""
         }`}
         aria-haspopup="dialog"
         aria-expanded={isOpen}
         title="Filter options"
       >
         <div className="relative flex items-center justify-center">
-          <Filter className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+          <Filter className="w-4 h-4 text-[#5F6368] dark:text-[#94ADC7] shrink-0" />
           {activeCount > 0 && (
-            <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-[#1A73E8] dark:bg-[#8AB4F8] ring-2 ring-white dark:ring-[#303134]" />
+            <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-[#1A73E8] dark:bg-[#8AB4F8] ring-2 ring-white dark:ring-[#162C46]" />
           )}
         </div>
         <span className="text-xs font-medium hidden sm:inline">Filters</span>
         {activeCount > 0 && (
-          <span className="text-[10px] px-1.5 py-0.2 rounded font-mono font-medium bg-[#E8F0FE] text-[#1A73E8] dark:bg-[#004A77] dark:text-[#C2E7FF]">
+          <span className="text-[10px] px-1.5 py-0.2 rounded font-mono font-medium bg-[#E8F0FE] text-[#1A73E8] dark:bg-[#0E4B82] dark:text-[#C2E7FF]">
             {activeCount}
           </span>
         )}
@@ -97,17 +97,17 @@ export function AdminFiltersPopover({
             transition={{ duration: 0.15, ease: "easeOut" }}
             className={`absolute top-[calc(100%+8px)] ${
               align === "right" ? "right-0" : "left-0"
-            } z-[9999] w-[min(92vw,320px)] p-3.5 rounded-2xl bg-white dark:bg-[#282A2C] border-0 shadow-2xl shadow-black/15 font-gsc space-y-3.5`}
+            } z-[9999] w-[min(92vw,320px)] p-3.5 rounded-2xl bg-white dark:bg-[#0F2136] border-0 shadow-2xl shadow-black/15 font-gsc space-y-3.5`}
           >
             {/* Header */}
-            <div className="flex items-center justify-between pb-2 border-b border-[#F0F4F9] dark:border-[#35373A]">
+            <div className="flex items-center justify-between pb-2 border-b border-[#F0F4F9] dark:border-[#1C3654]">
               <div className="flex items-center gap-1.5">
-                <Filter className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6]" />
-                <span className="font-semibold text-xs text-[#202124] dark:text-[#E8EAED]">
+                <Filter className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#94ADC7]" />
+                <span className="font-semibold text-xs text-[#202124] dark:text-[#E8F0F8]">
                   Filter Options
                 </span>
                 {activeCount > 0 && (
-                  <span className="text-[10px] px-1.5 py-0.2 rounded font-mono font-medium bg-[#E8F0FE] text-[#1A73E8] dark:bg-[#004A77] dark:text-[#C2E7FF]">
+                  <span className="text-[10px] px-1.5 py-0.2 rounded font-mono font-medium bg-[#E8F0FE] text-[#1A73E8] dark:bg-[#0E4B82] dark:text-[#C2E7FF]">
                     {activeCount} active
                   </span>
                 )}
@@ -129,7 +129,7 @@ export function AdminFiltersPopover({
             <div className="space-y-3">
               {filters.map((filter) => (
                 <div key={filter.id} className="space-y-1">
-                  <label className="block text-[11px] font-semibold text-[#5F6368] dark:text-[#9AA0A6]">
+                  <label className="block text-[11px] font-semibold text-[#5F6368] dark:text-[#94ADC7]">
                     {filter.label}
                   </label>
                   <AdminDropdown
@@ -151,7 +151,7 @@ export function AdminFiltersPopover({
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                className="w-full py-2 text-xs font-semibold rounded-xl bg-[#F0F4F9] dark:bg-[#303134] text-[#202124] dark:text-[#E8EAED] hover:bg-[#E1E8F5] dark:hover:bg-[#3C4043] transition-colors cursor-pointer"
+                className="w-full py-2 text-xs font-semibold rounded-xl bg-[#F0F4F9] dark:bg-[#162C46] text-[#202124] dark:text-[#E8F0F8] hover:bg-[#E1E8F5] dark:hover:bg-[#213D5D] transition-colors cursor-pointer"
               >
                 Apply Filters
               </button>

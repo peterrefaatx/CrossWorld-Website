@@ -72,10 +72,10 @@ export default function Testimonials() {
       badge: "bg-[#F0F4F9] text-[#3C4043]",
     },
     dark: {
-      track: "bg-[#202124]",
-      active: "bg-[#004A77] text-[#C2E7FF] font-medium shadow-none",
-      inactive: "text-[#9AA0A6] hover:text-[#E8EAED]",
-      badge: "bg-[#303134] text-[#BDC1C6]",
+      track: "bg-[#081726]",
+      active: "bg-[#0E4B82] text-[#C2E7FF] font-medium shadow-none",
+      inactive: "text-[#94ADC7] hover:text-[#E8F0F8]",
+      badge: "bg-[#162C46] text-[#B9CBE0]",
     },
   };
   const th = themeTabs[adminTheme] || themeTabs.zinc;
@@ -351,7 +351,7 @@ export default function Testimonials() {
                           className="w-10 h-10 rounded-full object-cover shrink-0 cursor-pointer hover:opacity-90 transition-opacity"
                         />
                       ) : (
-                        <div className="w-10 h-10 rounded-full bg-[#EEF3FB] dark:bg-[#004A77] text-[#1A73E8] dark:text-[#C2E7FF] flex items-center justify-center font-semibold text-xs shrink-0 uppercase font-mono">
+                        <div className="w-10 h-10 rounded-full bg-[#EEF3FB] dark:bg-[#0E4B82] text-[#1A73E8] dark:text-[#C2E7FF] flex items-center justify-center font-semibold text-xs shrink-0 uppercase font-mono">
                           {String(item.name || "C").slice(0, 1)}
                         </div>
                       )}
@@ -384,7 +384,7 @@ export default function Testimonials() {
                 </div>
 
                 {/* Card Action Footer */}
-                <div className="px-5 py-3 border-t flex items-center justify-between text-xs transition-colors bg-[#F8FAFD] dark:bg-[#252729] border-[#F0F4F9] dark:border-[#282A2C]">
+                <div className="px-5 py-3 border-t flex items-center justify-between text-xs transition-colors bg-[#F8FAFD] dark:bg-[#0B1C2F] border-[#F0F4F9] dark:border-[#0F2136]">
                   <span className={`text-[11px] ${isDark ? "text-zinc-500" : "text-zinc-400"}`}>
                     {item.country || "Spain"}
                   </span>

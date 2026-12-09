@@ -41,7 +41,7 @@ export function UniversityRegionList({
 
   if (!sorted.length) {
     return (
-      <div className="px-3 py-4 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] text-xs text-[#5F6368] dark:text-[#9AA0A6] text-center">
+      <div className="px-3 py-4 rounded-xl bg-[#F8F9FA] dark:bg-[#081726] text-xs text-[#5F6368] dark:text-[#94ADC7] text-center">
         {isEn
           ? "No universities listed for this track in this sector."
           : "لا توجد جامعات مدرجة لهذا المسار في هذا القطاع."}
@@ -50,7 +50,7 @@ export function UniversityRegionList({
   }
 
   return (
-    <div className="rounded-xl overflow-hidden bg-[#F8F9FA] dark:bg-[#202124] divide-y divide-[#E8EAED] dark:divide-[#3C4043]">
+    <div className="rounded-xl overflow-hidden bg-[#F8F9FA] dark:bg-[#081726] divide-y divide-[#E8EAED] dark:divide-[#213D5D]">
       {sorted.map((u) => {
         const isActive = activeId === u.id;
         const cityText = cleanCityLabel(u.city, isEn);
@@ -65,15 +65,15 @@ export function UniversityRegionList({
               isEn ? "text-left" : "text-right"
             } transition-colors cursor-pointer ${
               isActive
-                ? "bg-[#D3E3FD]/60 dark:bg-[#004A77]/70"
-                : "hover:bg-[#E1E8F5]/50 dark:hover:bg-[#303134]/60"
+                ? "bg-[#D3E3FD]/60 dark:bg-[#0E4B82]/70"
+                : "hover:bg-[#E1E8F5]/50 dark:hover:bg-[#162C46]/60"
             }`}
           >
             <div className="min-w-0 flex-1">
-              <div className="text-xs font-semibold text-[#202124] dark:text-[#E8EAED] truncate">
+              <div className="text-xs font-semibold text-[#202124] dark:text-[#E8F0F8] truncate">
                 {isEn ? u.nameEs : u.nameAr}
               </div>
-              <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate flex items-center gap-1">
+              <div className="text-[11px] text-[#5F6368] dark:text-[#94ADC7] truncate flex items-center gap-1">
                 <span>
                   {cityText ? `${cityText} · ` : ""}
                   {u.regionEs}
@@ -83,7 +83,7 @@ export function UniversityRegionList({
 
             <div className="flex items-center gap-2 shrink-0">
               {cityText && (
-                <span className="hidden sm:inline-flex items-center gap-1 text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
+                <span className="hidden sm:inline-flex items-center gap-1 text-[11px] text-[#5F6368] dark:text-[#94ADC7]">
                   <MapPin className="w-3 h-3 shrink-0 opacity-75" />
                   <bdi dir="ltr">{cityText}</bdi>
                 </span>
@@ -100,9 +100,9 @@ export function UniversityRegionList({
                 <bdi dir="ltr">{u.acronym}</bdi>
               </span>
               {isEn ? (
-                <ChevronRight className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                <ChevronRight className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#94ADC7] shrink-0" />
               ) : (
-                <ChevronLeft className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                <ChevronLeft className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#94ADC7] shrink-0" />
               )}
             </div>
           </button>

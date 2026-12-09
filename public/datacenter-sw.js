@@ -1,6 +1,6 @@
 // CrossWorld Study Data Center Service Worker (Static-Feel Mobile Cache & Offline Shell)
-// v6: SWR app-shell navigation, Cache-first hashed /assets/* + active chunk warming, Network-only /api/ & /auth/
-const CACHE_NAME = 'cw-datacenter-v6';
+// v7: Midnight Navy shell refresh + SWR app-shell navigation, Cache-first hashed /assets/* + active chunk warming, Network-only /api/ & /auth/
+const CACHE_NAME = 'cw-datacenter-v7';
 
 const KNOWN_DATACENTER_PATHS = new Set([
   '/datacenter',

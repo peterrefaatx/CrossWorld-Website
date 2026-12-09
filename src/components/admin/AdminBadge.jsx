@@ -162,8 +162,8 @@ export function AdminBadge({
   const key = String(status || "").toLowerCase();
   const config = statusMap[key] || {
     label: children || status,
-    textClass: isDark ? "text-[#BDC1C6]" : "text-[#5F6368]",
-    dotClass: isDark ? "bg-[#9AA0A6]" : "bg-[#5F6368]",
+    textClass: isDark ? "text-[#B9CBE0]" : "text-[#5F6368]",
+    dotClass: isDark ? "bg-[#94ADC7]" : "bg-[#5F6368]",
   };
 
   const sizeClasses = {

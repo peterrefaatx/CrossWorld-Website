@@ -56,13 +56,13 @@ export function AdminModal({
     },
     dark: {
       backdrop: "bg-black/70",
-      card: "bg-[#1E1F20] border border-[#3C4043] shadow-2xl",
-      headerBorder: "border-b border-[#3C4043]",
-      title: "text-[#E8EAED] font-gsc",
-      desc: "text-[#9AA0A6]",
-      closeBtn: "text-[#9AA0A6] hover:text-[#E8EAED] hover:bg-[#282A2C] rounded-full",
-      body: "text-[#E8EAED]",
-      footerBg: "bg-[#282A2C] border-t border-[#3C4043]",
+      card: "bg-[#081726] border border-[#213D5D] shadow-2xl",
+      headerBorder: "border-b border-[#213D5D]",
+      title: "text-[#E8F0F8] font-gsc",
+      desc: "text-[#94ADC7]",
+      closeBtn: "text-[#94ADC7] hover:text-[#E8F0F8] hover:bg-[#0F2136] rounded-full",
+      body: "text-[#E8F0F8]",
+      footerBg: "bg-[#0F2136] border-t border-[#213D5D]",
     },
   };
 

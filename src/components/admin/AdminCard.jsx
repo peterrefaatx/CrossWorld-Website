@@ -4,7 +4,7 @@ import { useAdminTheme } from "@/lib/AdminThemeContext";
 export function AdminCard({ children, className = "", ...props }) {
   return (
     <div
-      className={`rounded-2xl overflow-hidden transition-all duration-150 bg-white dark:bg-[#282A2C] border-0 shadow-none ${className}`}
+      className={`rounded-2xl overflow-hidden transition-colors duration-150 bg-white dark:bg-[#0F2136] border-0 shadow-none ${className}`}
       {...props}
     >
       {children}
@@ -29,10 +29,10 @@ export function AdminCardHeader({
       {title ? (
         <div className="flex items-center gap-2.5 min-w-0">
           {Icon && (
-            <Icon className="w-4 h-4 shrink-0 text-[#6B7280] dark:text-[#9AA0A6]" />
+            <Icon className="w-4 h-4 shrink-0 text-[#6B7280] dark:text-[#94ADC7]" />
           )}
           <div className="min-w-0">
-            <h3 className="text-sm font-semibold tracking-tight truncate text-[#111827] dark:text-[#E8EAED] font-gsc">
+            <h3 className="text-sm font-semibold tracking-tight truncate text-[#111827] dark:text-[#E8F0F8] font-gsc">
               {title}
             </h3>
           </div>
@@ -48,7 +48,7 @@ export function AdminCardHeader({
 export function AdminCardSubStrip({ children, className = "", ...props }) {
   return (
     <div
-      className={`px-4 sm:px-5 py-2.5 border-b-0 bg-[#F8F9FA] dark:bg-[#202124] text-[#6B7280] dark:text-[#9AA0A6] flex items-center justify-between text-xs transition-colors ${className}`}
+      className={`px-4 sm:px-5 py-2.5 border-b-0 bg-[#F8F9FA] dark:bg-[#081726] text-[#6B7280] dark:text-[#94ADC7] flex items-center justify-between text-xs transition-colors ${className}`}
       {...props}
     >
       {children}
@@ -67,7 +67,7 @@ export function AdminCardContent({ children, className = "", ...props }) {
 export function AdminCardFooter({ children, className = "", ...props }) {
   return (
     <div
-      className={`px-4 sm:px-5 py-3 border-t-0 bg-[#F8F9FA] dark:bg-[#202124] text-[#6B7280] dark:text-[#9AA0A6] flex items-center justify-between gap-3 text-xs ${className}`}
+      className={`px-4 sm:px-5 py-3 border-t-0 bg-[#F8F9FA] dark:bg-[#081726] text-[#6B7280] dark:text-[#94ADC7] flex items-center justify-between gap-3 text-xs ${className}`}
       {...props}
     >
       {children}

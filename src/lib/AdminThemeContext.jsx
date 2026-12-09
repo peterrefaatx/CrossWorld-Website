@@ -43,7 +43,7 @@ export function AdminThemeProvider({ children }) {
     };
 
     const isTeam = window.location.pathname.startsWith('/team') || window.location.pathname.startsWith('/datacenter');
-    const darkBg = isTeam ? '#202124' : '#151518';
+    const darkBg = '#081726';
     const lightBg = isTeam ? '#F0F4F9' : '#F4F4F5';
 
     if (isDark) {

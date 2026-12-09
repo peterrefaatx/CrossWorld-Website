@@ -119,8 +119,8 @@ export function AdminConfirmModal({
         aria-modal="true"
         aria-labelledby="confirm-modal-title"
         aria-describedby="confirm-modal-desc"
-        className={`relative z-10 w-full max-w-[420px] rounded-xl p-5 sm:p-6 transition-all animate-google-dialog border border-[#DADCE0] dark:border-[#3C4043] shadow-2xl admin-modal-dialog ${
-          isDark ? "bg-[#1E1F20]" : "bg-white"
+        className={`relative z-10 w-full max-w-[420px] rounded-xl p-5 sm:p-6 transition-all animate-google-dialog border border-[#DADCE0] dark:border-[#213D5D] shadow-2xl admin-modal-dialog ${
+          isDark ? "bg-[#081726]" : "bg-white"
         }`}
       >
         {/* Top Header Row: Icon on start, Close X on opposite side (never above each other) */}
@@ -138,7 +138,7 @@ export function AdminConfirmModal({
           <button
             type="button"
             onClick={onClose}
-            className="w-7 h-7 rounded-lg flex items-center justify-center text-[#5F6368] hover:text-[#1F1F1F] hover:bg-[#F1F3F4] dark:text-[#9AA0A6] dark:hover:text-[#F1F3F4] dark:hover:bg-[#383A3D] transition-colors cursor-pointer shrink-0"
+            className="w-7 h-7 rounded-lg flex items-center justify-center text-[#5F6368] hover:text-[#1F1F1F] hover:bg-[#F1F3F4] dark:text-[#94ADC7] dark:hover:text-[#F1F3F4] dark:hover:bg-[#1C3654] transition-colors cursor-pointer shrink-0"
             aria-label="Close dialog"
           >
             <X className="w-4 h-4" />
@@ -160,7 +160,7 @@ export function AdminConfirmModal({
           <p
             id="confirm-modal-desc"
             className={`text-[13px] leading-relaxed mt-1.5 ${
-              isDark ? "text-[#9AA0A6]" : "text-[#5F6368]"
+              isDark ? "text-[#94ADC7]" : "text-[#5F6368]"
             }`}
           >
             {modalDescription}
@@ -173,7 +173,7 @@ export function AdminConfirmModal({
             type="button"
             onClick={onClose}
             disabled={loading}
-            className="rounded-lg px-4 py-2 text-xs font-semibold text-[#5F6368] hover:text-[#1F1F1F] hover:bg-[#F1F3F4] dark:text-[#9AA0A6] dark:hover:text-[#F1F3F4] dark:hover:bg-[#383A3D] transition-colors cursor-pointer disabled:opacity-50"
+            className="rounded-lg px-4 py-2 text-xs font-semibold text-[#5F6368] hover:text-[#1F1F1F] hover:bg-[#F1F3F4] dark:text-[#94ADC7] dark:hover:text-[#F1F3F4] dark:hover:bg-[#1C3654] transition-colors cursor-pointer disabled:opacity-50"
           >
             {cancelLabel}
           </button>

@@ -150,8 +150,8 @@ export function AdminSidebar({
         title={isCollapsedVisual ? item.label : undefined}
         className={`group flex items-center h-10 mx-3 px-0 rounded-lg transition-colors select-none ${
           active
-            ? "bg-[#D3E3FD] dark:bg-[#004A77] text-[#202124] dark:text-[#C2E7FF] font-semibold"
-            : "text-[#5F6368] dark:text-[#9AA0A6] font-medium hover:bg-[#E1E8F5] dark:hover:bg-[#303134] hover:text-[#202124] dark:hover:text-[#E8EAED]"
+            ? "bg-[#D3E3FD] dark:bg-[#0E4B82] text-[#202124] dark:text-[#C2E7FF] font-semibold"
+            : "text-[#5F6368] dark:text-[#94ADC7] font-medium hover:bg-[#E1E8F5] dark:hover:bg-[#162C46] hover:text-[#202124] dark:hover:text-[#E8F0F8]"
         }`}
       >
         <div className="w-10 h-10 flex items-center justify-center shrink-0">
@@ -159,7 +159,7 @@ export function AdminSidebar({
             className={`w-[18px] h-[18px] shrink-0 transition-colors ${
               active
                 ? "text-[#202124] dark:text-[#C2E7FF]"
-                : "text-[#5F6368] dark:text-[#9AA0A6] group-hover:text-[#202124] dark:group-hover:text-[#E8EAED]"
+                : "text-[#5F6368] dark:text-[#94ADC7] group-hover:text-[#202124] dark:group-hover:text-[#E8F0F8]"
             }`}
             strokeWidth={active ? 2.3 : 2}
           />
@@ -196,14 +196,14 @@ export function AdminSidebar({
           <button
             type="button"
             onClick={() => toggleSection(key)}
-            className="w-full flex items-center justify-between px-3.5 pt-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED] transition-colors cursor-pointer select-none group font-gsc"
+            className="w-full flex items-center justify-between px-3.5 pt-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[#5F6368] dark:text-[#94ADC7] hover:text-[#202124] dark:hover:text-[#E8F0F8] transition-colors cursor-pointer select-none group font-gsc"
             title={isOpen ? `Collapse ${title}` : `Expand ${title}`}
           >
             <span className="whitespace-nowrap truncate font-semibold">
               {title}
             </span>
             <ChevronDown
-              className={`w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] group-hover:text-[#202124] dark:group-hover:text-[#E8EAED] transition-transform duration-200 shrink-0 ${
+              className={`w-3.5 h-3.5 text-[#5F6368] dark:text-[#94ADC7] group-hover:text-[#202124] dark:group-hover:text-[#E8F0F8] transition-transform duration-200 shrink-0 ${
                 isOpen ? "rotate-0" : "-rotate-90"
               }`}
             />
@@ -237,7 +237,7 @@ export function AdminSidebar({
 
       {/* ── Admin Left Sidebar (Starts strictly under header, matching layout background) ── */}
       <aside
-        className={`fixed bottom-0 left-0 z-40 flex flex-col bg-[#F0F4F9] dark:bg-[#202124] border-0 shadow-none transition-all duration-200 ease-out select-none overflow-x-hidden ${
+        className={`fixed bottom-0 left-0 z-40 flex flex-col bg-[#F0F4F9] dark:bg-[#081726] border-0 shadow-none transition-all duration-200 ease-out select-none overflow-x-hidden ${
           isCollapsed ? "lg:w-16" : "lg:w-64"
         } w-72 max-w-[85vw] lg:max-w-none ${
           mobileOpen
@@ -252,7 +252,7 @@ export function AdminSidebar({
             href="https://crossworldspain.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center h-10 px-0 rounded-lg bg-white dark:bg-[#282A2C] text-[#202124] dark:text-[#E8EAED] hover:bg-white/90 dark:hover:bg-[#303134] transition-colors border-0 shadow-none overflow-hidden select-none"
+            className="group flex items-center h-10 px-0 rounded-lg bg-white dark:bg-[#0F2136] text-[#202124] dark:text-[#E8F0F8] hover:bg-white/90 dark:hover:bg-[#162C46] transition-colors border-0 shadow-none overflow-hidden select-none"
             title="Open crossworldspain.com in new tab"
           >
             <div className="w-10 h-10 flex items-center justify-center shrink-0">
@@ -268,10 +268,10 @@ export function AdminSidebar({
                   : "max-w-[180px] opacity-100 ml-1.5"
               }`}
             >
-              <span className="text-xs font-semibold truncate font-gsc whitespace-nowrap text-[#202124] dark:text-[#E8EAED]">
+              <span className="text-xs font-semibold truncate font-gsc whitespace-nowrap text-[#202124] dark:text-[#E8F0F8]">
                 crossworldspain.com
               </span>
-              <ExternalLink className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] shrink-0 ml-1.5 opacity-60 group-hover:opacity-100 transition-opacity" />
+              <ExternalLink className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#94ADC7] shrink-0 ml-1.5 opacity-60 group-hover:opacity-100 transition-opacity" />
             </div>
           </a>
         </div>
@@ -301,7 +301,7 @@ export function AdminSidebar({
           <button
             type="button"
             onClick={onToggleCollapse}
-            className="w-full hidden lg:flex items-center h-10 px-0 rounded-lg text-[#5F6368] dark:text-[#9AA0A6] hover:bg-[#E1E8F5] dark:hover:bg-[#303134] hover:text-[#202124] dark:hover:text-[#E8EAED] transition-colors cursor-pointer text-xs select-none overflow-hidden"
+            className="w-full hidden lg:flex items-center h-10 px-0 rounded-lg text-[#5F6368] dark:text-[#94ADC7] hover:bg-[#E1E8F5] dark:hover:bg-[#162C46] hover:text-[#202124] dark:hover:text-[#E8F0F8] transition-colors cursor-pointer text-xs select-none overflow-hidden"
             title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
             <div className="w-10 h-10 flex items-center justify-center shrink-0">

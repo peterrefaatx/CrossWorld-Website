@@ -39,20 +39,20 @@ export function AdminShortcutsModal({ open, onClose }) {
       <div className="space-y-4 py-1 text-xs font-gsc">
         {shortcutGroups.map((group, idx) => (
           <div key={idx} className="space-y-2">
-            <div className="text-[11px] font-medium text-[#5F6368] dark:text-[#9AA0A6]">
+            <div className="text-[11px] font-medium text-[#5F6368] dark:text-[#94ADC7]">
               {group.title}
             </div>
-            <div className="divide-y rounded-lg overflow-hidden border-0 divide-[#E8EAED] dark:divide-[#333537] bg-[#F0F4F9] dark:bg-[#282A2C]">
+            <div className="divide-y rounded-lg overflow-hidden border-0 divide-[#E8EAED] dark:divide-[#1C3654] bg-[#F0F4F9] dark:bg-[#0F2136]">
               {group.items.map((item, i) => (
                 <div key={i} className="flex items-center justify-between px-3.5 py-2.5 gap-3">
-                  <span className="text-[#202124] dark:text-[#E8EAED]">
+                  <span className="text-[#202124] dark:text-[#E8F0F8]">
                     {item.label}
                   </span>
                   <div className="flex items-center gap-1 shrink-0">
                     {item.keys.map((k, kIdx) => (
                       <kbd
                         key={kIdx}
-                        className="min-w-[22px] px-2 py-0.5 text-[11px] font-mono font-medium rounded-lg text-center bg-white dark:bg-[#1E1F20] text-[#202124] dark:text-[#E8EAED] border-0 shadow-none"
+                        className="min-w-[22px] px-2 py-0.5 text-[11px] font-mono font-medium rounded-lg text-center bg-white dark:bg-[#081726] text-[#202124] dark:text-[#E8F0F8] border-0 shadow-none"
                       >
                         {k}
                       </kbd>

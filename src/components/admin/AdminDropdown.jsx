@@ -178,23 +178,23 @@ export function AdminDropdown({
       popoverBorder: isInModal ? "border border-[#DADCE0]" : "border-0",
       popoverShadow: "shadow-xl shadow-black/8",
       itemHover: "hover:bg-[#F1F3F4] text-[#202124]",
-      itemActive: "bg-[#E8F0FE] text-[#1A73E8] font-semibold dark:bg-[#004A77] dark:text-[#C2E7FF]",
+      itemActive: "bg-[#E8F0FE] text-[#1A73E8] font-semibold dark:bg-[#0E4B82] dark:text-[#C2E7FF]",
       badgeBg: "bg-[#F0F4F9] text-[#3C4043] border-0",
     },
     dark: {
-      border: isInModal ? "border border-[#3C4043]" : "border-0",
+      border: isInModal ? "border border-[#213D5D]" : "border-0",
       borderHover: isInModal ? "hover:border-[#5F6368]" : "",
       focusRing: "focus:ring-2 focus:ring-[#8AB4F8]/40",
-      bgTrigger: "bg-[#303134] text-[#E8EAED] hover:bg-[#3C4043] shadow-xs",
-      textPrimary: "text-[#E8EAED]",
-      textSecondary: "text-[#9AA0A6]",
-      textMuted: "text-[#9AA0A6]",
-      popoverBg: "bg-[#282A2C]",
-      popoverBorder: isInModal ? "border border-[#3C4043]" : "border-0",
+      bgTrigger: "bg-[#162C46] text-[#E8F0F8] hover:bg-[#213D5D] shadow-xs",
+      textPrimary: "text-[#E8F0F8]",
+      textSecondary: "text-[#94ADC7]",
+      textMuted: "text-[#94ADC7]",
+      popoverBg: "bg-[#0F2136]",
+      popoverBorder: isInModal ? "border border-[#213D5D]" : "border-0",
       popoverShadow: "shadow-2xl",
-      itemHover: "hover:bg-[#35373A] text-[#E8EAED]",
-      itemActive: "bg-[#004A77] text-[#C2E7FF] font-medium",
-      badgeBg: "bg-[#202124] text-[#BDC1C6] border-0",
+      itemHover: "hover:bg-[#1C3654] text-[#E8F0F8]",
+      itemActive: "bg-[#0E4B82] text-[#C2E7FF] font-medium",
+      badgeBg: "bg-[#081726] text-[#B9CBE0] border-0",
     },
   };
 
@@ -254,7 +254,7 @@ export function AdminDropdown({
           disabled={disabled}
           onClick={handleToggle}
           className={`h-10 w-10 inline-flex items-center justify-center font-medium rounded-xl transition-all cursor-pointer select-none relative ${th.border} ${th.borderHover} ${th.bgTrigger} ${
-            isOpen ? `${th.focusRing} ring-2 ring-[#1A73E8]/30 dark:ring-[#8AB4F8]/40 bg-white dark:bg-[#282A2C]` : ""
+            isOpen ? `${th.focusRing} ring-2 ring-[#1A73E8]/30 dark:ring-[#8AB4F8]/40 bg-white dark:bg-[#0F2136]` : ""
           } ${disabled ? "opacity-50 cursor-not-allowed bg-zinc-50 dark:bg-zinc-900" : ""}`}
           aria-haspopup="listbox"
           aria-expanded={isOpen}
@@ -296,7 +296,7 @@ export function AdminDropdown({
           className={`w-full inline-flex items-center justify-between font-medium rounded-xl transition-all cursor-pointer select-none ${th.border} ${th.borderHover} ${
             sizeClasses[size] || sizeClasses.sm
           } ${th.bgTrigger} ${
-            isOpen ? `${th.focusRing} ring-2 ring-[#1A73E8]/30 dark:ring-[#8AB4F8]/40 bg-white dark:bg-[#282A2C]` : ""
+            isOpen ? `${th.focusRing} ring-2 ring-[#1A73E8]/30 dark:ring-[#8AB4F8]/40 bg-white dark:bg-[#0F2136]` : ""
           } ${disabled ? "opacity-50 cursor-not-allowed bg-zinc-50 dark:bg-zinc-900" : ""}`}
           aria-haspopup="listbox"
           aria-expanded={isOpen}
@@ -361,7 +361,7 @@ export function AdminDropdown({
                   className={`rounded-xl border overflow-hidden shadow-2xl overscroll-contain ${
                     th.popoverBg
                   } ${th.popoverBorder} ${th.popoverShadow} admin-scope font-gsc select-none ${
-                    isDark ? "dark text-[#E8EAED]" : "text-[#111827]"
+                    isDark ? "dark text-[#E8F0F8]" : "text-[#111827]"
                   }`}
                 >
                   <div
@@ -385,7 +385,7 @@ export function AdminDropdown({
                           if (onChange) onChange(optValue);
                           setIsOpen(false);
                         }}
-                        className={`w-full flex items-center justify-between px-3.5 py-2.5 text-left border-b border-[#F3F4F6] dark:border-[#35373A] last:border-b-0 transition-colors duration-150 cursor-pointer select-none group min-h-[38px] ${
+                        className={`w-full flex items-center justify-between px-3.5 py-2.5 text-left border-b border-[#F3F4F6] dark:border-[#1C3654] last:border-b-0 transition-colors duration-150 cursor-pointer select-none group min-h-[38px] ${
                           isSelected ? th.itemActive : th.itemHover
                         }`}
                         role="option"

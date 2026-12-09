@@ -125,7 +125,7 @@ function TeamLoginContent() {
 
   return (
     <div
-      className="min-h-dvh min-h-screen flex flex-col justify-between items-center px-4 sm:px-6 py-6 sm:py-10 bg-white dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] font-gsc admin-scope selection:bg-[#D3E3FD] selection:text-[#041E49]"
+      className="min-h-dvh min-h-screen flex flex-col justify-between items-center px-4 sm:px-6 py-6 sm:py-10 bg-white dark:bg-[#081726] text-[#202124] dark:text-[#E8F0F8] font-gsc admin-scope selection:bg-[#D3E3FD] selection:text-[#041E49]"
       style={{
         paddingTop: "calc(1.5rem + env(safe-area-inset-top, 0px))",
         paddingBottom: "calc(1.5rem + env(safe-area-inset-bottom, 0px))",
@@ -143,7 +143,7 @@ function TeamLoginContent() {
 
           {/* Linear Indeterminate Progress Bar */}
           <div
-            className={`absolute -top-2 left-2 right-2 h-[3px] rounded-full overflow-hidden transition-colors ${loading ? "bg-[#D3E3FD] dark:bg-[#004A77]" : "bg-transparent"
+            className={`absolute -top-2 left-2 right-2 h-[3px] rounded-full overflow-hidden transition-colors ${loading ? "bg-[#D3E3FD] dark:bg-[#0E4B82]" : "bg-transparent"
               }`}
           >
             {loading && (
@@ -171,8 +171,8 @@ function TeamLoginContent() {
             <div className="space-y-1.5">
               <div
                 className={`relative rounded-xl border-0 transition-all ${error
-                  ? "ring-2 ring-[#D93025] bg-[#F1F3F4] dark:bg-[#303134]"
-                  : "focus-within:ring-2 focus-within:ring-[#1A73E8]/40 dark:focus-within:ring-[#8AB4F8]/40 bg-[#F1F3F4] dark:bg-[#303134]"
+                  ? "ring-2 ring-[#D93025] bg-[#F1F3F4] dark:bg-[#162C46]"
+                  : "focus-within:ring-2 focus-within:ring-[#1A73E8]/40 dark:focus-within:ring-[#8AB4F8]/40 bg-[#F1F3F4] dark:bg-[#162C46]"
                   }`}
               >
                 <div className="px-3.5 pt-2.5 pb-2">
@@ -180,7 +180,7 @@ function TeamLoginContent() {
                     htmlFor="team-email-input"
                     className={`block text-[11px] font-medium tracking-wide transition-colors ${error
                       ? "text-[#D93025] dark:text-[#F28B82]"
-                      : "text-[#5F6368] dark:text-[#9AA0A6]"
+                      : "text-[#5F6368] dark:text-[#94ADC7]"
                       }`}
                   >
                     Email or username
@@ -199,7 +199,7 @@ function TeamLoginContent() {
                       if (error) setError("");
                     }}
                     style={{ colorScheme: isDark ? "dark" : "light" }}
-                    className="w-full bg-transparent border-0 outline-none text-[13px] text-[#202124] dark:text-[#E8EAED] p-0 focus:ring-0 shadow-none font-normal"
+                    className="w-full bg-transparent border-0 outline-none text-[13px] text-[#202124] dark:text-[#E8F0F8] p-0 focus:ring-0 shadow-none font-normal"
                   />
                 </div>
               </div>
@@ -209,8 +209,8 @@ function TeamLoginContent() {
             <div className="space-y-1.5">
               <div
                 className={`relative rounded-xl border-0 transition-all ${error
-                  ? "ring-2 ring-[#D93025] bg-[#F1F3F4] dark:bg-[#303134]"
-                  : "focus-within:ring-2 focus-within:ring-[#1A73E8]/40 dark:focus-within:ring-[#8AB4F8]/40 bg-[#F1F3F4] dark:bg-[#303134]"
+                  ? "ring-2 ring-[#D93025] bg-[#F1F3F4] dark:bg-[#162C46]"
+                  : "focus-within:ring-2 focus-within:ring-[#1A73E8]/40 dark:focus-within:ring-[#8AB4F8]/40 bg-[#F1F3F4] dark:bg-[#162C46]"
                   }`}
               >
                 <div className="flex items-center px-3.5 pt-2.5 pb-2">
@@ -219,7 +219,7 @@ function TeamLoginContent() {
                       htmlFor="team-password-input"
                       className={`block text-[11px] font-medium tracking-wide transition-colors ${error
                         ? "text-[#D93025] dark:text-[#F28B82]"
-                        : "text-[#5F6368] dark:text-[#9AA0A6]"
+                        : "text-[#5F6368] dark:text-[#94ADC7]"
                         }`}
                     >
                       Enter your password
@@ -237,7 +237,7 @@ function TeamLoginContent() {
                         if (error) setError("");
                       }}
                       style={{ colorScheme: isDark ? "dark" : "light" }}
-                      className="w-full bg-transparent border-0 outline-none text-[13px] text-[#202124] dark:text-[#E8EAED] p-0 focus:ring-0 shadow-none font-normal"
+                      className="w-full bg-transparent border-0 outline-none text-[13px] text-[#202124] dark:text-[#E8F0F8] p-0 focus:ring-0 shadow-none font-normal"
                     />
                   </div>
 
@@ -245,7 +245,7 @@ function TeamLoginContent() {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="w-10 h-10 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED] hover:bg-black/5 dark:hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-[#1A73E8] focus:outline-none transition-colors shrink-0 ml-1 cursor-pointer"
+                    className="w-10 h-10 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#94ADC7] hover:text-[#202124] dark:hover:text-[#E8F0F8] hover:bg-black/5 dark:hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-[#1A73E8] focus:outline-none transition-colors shrink-0 ml-1 cursor-pointer"
                     aria-label={showPassword ? "Hide password" : "Show password"}
                     title={showPassword ? "Hide password" : "Show password"}
                   >
@@ -285,7 +285,7 @@ function TeamLoginContent() {
 
             {/* Stay Signed In Checkbox */}
             <div className="pt-1">
-              <label className="flex items-center gap-2.5 cursor-pointer select-none text-xs text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED] transition-colors">
+              <label className="flex items-center gap-2.5 cursor-pointer select-none text-xs text-[#5F6368] dark:text-[#94ADC7] hover:text-[#202124] dark:hover:text-[#E8F0F8] transition-colors">
                 <input
                   type="checkbox"
                   checked={rememberMe}
@@ -297,7 +297,7 @@ function TeamLoginContent() {
             </div>
 
             {/* Private Browsing Disclaimer */}
-            <div className="pt-3 text-[12px] text-[#5F6368] dark:text-[#9AA0A6] leading-relaxed">
+            <div className="pt-3 text-[12px] text-[#5F6368] dark:text-[#94ADC7] leading-relaxed">
               <span>Not your device? Use a private browsing window to sign in securely.</span>{" "}
               <button
                 type="button"
@@ -313,7 +313,7 @@ function TeamLoginContent() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3 sm:py-2.5 rounded-full text-sm font-medium bg-[#1A73E8] hover:bg-[#1557B0] active:bg-[#174EA6] dark:bg-[#8AB4F8] dark:hover:bg-[#AECBFA] text-white dark:text-[#001D35] shadow-[0_1px_2px_rgba(60,64,67,0.3)] hover:shadow transition-all disabled:opacity-60 cursor-pointer min-w-[100px] select-none text-center"
+                className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3 sm:py-2.5 rounded-full text-sm font-medium bg-[#1A73E8] hover:bg-[#1557B0] active:bg-[#174EA6] dark:bg-[#8AB4F8] dark:hover:bg-[#AECBFA] text-white dark:text-[#092746] shadow-[0_1px_2px_rgba(60,64,67,0.3)] hover:shadow transition-all disabled:opacity-60 cursor-pointer min-w-[100px] select-none text-center"
               >
                 {loading ? (
                   <span className="flex items-center justify-center gap-2">
@@ -330,9 +330,9 @@ function TeamLoginContent() {
       </div>
 
       {/* ── Signature Google Bottom Bar (Cleanly docked at footer) ── */}
-      <footer className="w-full max-w-[400px] sm:max-w-[440px] mt-auto pt-8 pb-2 px-3 flex items-center justify-between text-xs text-[#5F6368] dark:text-[#9AA0A6] select-none">
+      <footer className="w-full max-w-[400px] sm:max-w-[440px] mt-auto pt-8 pb-2 px-3 flex items-center justify-between text-xs text-[#5F6368] dark:text-[#94ADC7] select-none">
         {/* Left: Language Indicator */}
-        <span className="hover:text-[#202124] dark:hover:text-[#E8EAED] transition-colors cursor-default">
+        <span className="hover:text-[#202124] dark:hover:text-[#E8F0F8] transition-colors cursor-default">
           English (United States)
         </span>
 
@@ -341,14 +341,14 @@ function TeamLoginContent() {
           <button
             type="button"
             onClick={() => setHelpOpen(true)}
-            className="hover:text-[#202124] dark:hover:text-[#E8EAED] transition-colors cursor-pointer py-1"
+            className="hover:text-[#202124] dark:hover:text-[#E8F0F8] transition-colors cursor-pointer py-1"
           >
             Help
           </button>
           <button
             type="button"
             onClick={() => setPrivacyOpen(true)}
-            className="hover:text-[#202124] dark:hover:text-[#E8EAED] transition-colors cursor-pointer py-1"
+            className="hover:text-[#202124] dark:hover:text-[#E8F0F8] transition-colors cursor-pointer py-1"
           >
             Privacy
           </button>
@@ -357,7 +357,7 @@ function TeamLoginContent() {
           <button
             type="button"
             onClick={toggleTheme}
-            className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/10 text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED] focus-visible:ring-2 focus-visible:ring-[#1A73E8] focus:outline-none transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/10 text-[#5F6368] dark:text-[#94ADC7] hover:text-[#202124] dark:hover:text-[#E8F0F8] focus-visible:ring-2 focus-visible:ring-[#1A73E8] focus:outline-none transition-colors cursor-pointer"
             title={isDark ? "Switch to light mode" : "Switch to dark mode"}
             aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
           >
@@ -377,29 +377,29 @@ function TeamLoginContent() {
           onClick={() => setHelpOpen(false)}
         >
           <div
-            className="w-full max-w-md bg-white dark:bg-[#282A2C] border-0 rounded-[28px] p-6 sm:p-7 shadow-xl dark:shadow-none space-y-4 text-left font-gsc"
+            className="w-full max-w-md bg-white dark:bg-[#0F2136] border-0 rounded-[28px] p-6 sm:p-7 shadow-xl dark:shadow-none space-y-4 text-left font-gsc"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-1">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-full bg-[#E8F0FE] dark:bg-[#004A77] flex items-center justify-center text-[#1A73E8] dark:text-[#C2E7FF]">
+                <div className="w-9 h-9 rounded-full bg-[#E8F0FE] dark:bg-[#0E4B82] flex items-center justify-center text-[#1A73E8] dark:text-[#C2E7FF]">
                   <HelpCircle className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-medium text-[#202124] dark:text-[#E8EAED]">
+                <h3 className="text-lg font-medium text-[#202124] dark:text-[#E8F0F8]">
                   Account & Sign-in Help
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setHelpOpen(false)}
-                className="w-8 h-8 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#94ADC7] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
                 aria-label="Close"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="space-y-3 text-xs text-[#5F6368] dark:text-[#9AA0A6] leading-relaxed">
+            <div className="space-y-3 text-xs text-[#5F6368] dark:text-[#94ADC7] leading-relaxed">
               <p>
                 Access to the CrossWorld Team Portal is restricted to authorized team members and operations personnel.
               </p>
@@ -412,7 +412,7 @@ function TeamLoginContent() {
               <button
                 type="button"
                 onClick={() => setHelpOpen(false)}
-                className="px-5 py-2 rounded-full text-xs font-medium bg-[#1A73E8] hover:bg-[#1557B0] dark:bg-[#8AB4F8] dark:hover:bg-[#AECBFA] text-white dark:text-[#001D35] transition-colors cursor-pointer"
+                className="px-5 py-2 rounded-full text-xs font-medium bg-[#1A73E8] hover:bg-[#1557B0] dark:bg-[#8AB4F8] dark:hover:bg-[#AECBFA] text-white dark:text-[#092746] transition-colors cursor-pointer"
               >
                 Got it
               </button>
@@ -428,29 +428,29 @@ function TeamLoginContent() {
           onClick={() => setPrivacyOpen(false)}
         >
           <div
-            className="w-full max-w-md bg-white dark:bg-[#282A2C] border-0 rounded-[28px] p-6 sm:p-7 shadow-xl dark:shadow-none space-y-4 text-left font-gsc"
+            className="w-full max-w-md bg-white dark:bg-[#0F2136] border-0 rounded-[28px] p-6 sm:p-7 shadow-xl dark:shadow-none space-y-4 text-left font-gsc"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-1">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-full bg-[#E8F0FE] dark:bg-[#004A77] flex items-center justify-center text-[#1A73E8] dark:text-[#C2E7FF]">
+                <div className="w-9 h-9 rounded-full bg-[#E8F0FE] dark:bg-[#0E4B82] flex items-center justify-center text-[#1A73E8] dark:text-[#C2E7FF]">
                   <Lock className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-medium text-[#202124] dark:text-[#E8EAED]">
+                <h3 className="text-lg font-medium text-[#202124] dark:text-[#E8F0F8]">
                   Signing In Safely
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setPrivacyOpen(false)}
-                className="w-8 h-8 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#94ADC7] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
                 aria-label="Close"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="space-y-3 text-xs text-[#5F6368] dark:text-[#9AA0A6] leading-relaxed">
+            <div className="space-y-3 text-xs text-[#5F6368] dark:text-[#94ADC7] leading-relaxed">
               <p>
                 When accessing the CrossWorld Team Portal from a shared or public device:
               </p>
@@ -459,10 +459,10 @@ function TeamLoginContent() {
                   Always use an Incognito or Private browsing window so your session and sensitive client files are not saved locally.
                 </li>
                 <li>
-                  Do not select <strong className="text-[#202124] dark:text-[#E8EAED]">"Stay signed in on this device"</strong> on shared or public workstations.
+                  Do not select <strong className="text-[#202124] dark:text-[#E8F0F8]">"Stay signed in on this device"</strong> on shared or public workstations.
                 </li>
                 <li>
-                  When finished, click <strong className="text-[#202124] dark:text-[#E8EAED]">Sign out</strong> from the top navigation bar and close all browser windows.
+                  When finished, click <strong className="text-[#202124] dark:text-[#E8F0F8]">Sign out</strong> from the top navigation bar and close all browser windows.
                 </li>
               </ul>
             </div>
@@ -471,7 +471,7 @@ function TeamLoginContent() {
               <button
                 type="button"
                 onClick={() => setPrivacyOpen(false)}
-                className="px-5 py-2 rounded-full text-xs font-medium bg-[#1A73E8] hover:bg-[#1557B0] dark:bg-[#8AB4F8] dark:hover:bg-[#AECBFA] text-white dark:text-[#001D35] transition-colors cursor-pointer"
+                className="px-5 py-2 rounded-full text-xs font-medium bg-[#1A73E8] hover:bg-[#1557B0] dark:bg-[#8AB4F8] dark:hover:bg-[#AECBFA] text-white dark:text-[#092746] transition-colors cursor-pointer"
               >
                 Got it
               </button>

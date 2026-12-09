@@ -43,10 +43,10 @@ export default function Articles() {
       badge: "bg-[#F0F4F9] text-[#3C4043]",
     },
     dark: {
-      track: "bg-[#202124]",
-      active: "bg-[#004A77] text-[#C2E7FF] font-medium shadow-none",
-      inactive: "text-[#9AA0A6] hover:text-[#E8EAED]",
-      badge: "bg-[#303134] text-[#BDC1C6]",
+      track: "bg-[#081726]",
+      active: "bg-[#0E4B82] text-[#C2E7FF] font-medium shadow-none",
+      inactive: "text-[#94ADC7] hover:text-[#E8F0F8]",
+      badge: "bg-[#162C46] text-[#B9CBE0]",
     },
   };
   const th = themeTabs[adminTheme] || themeTabs.zinc;
@@ -312,12 +312,12 @@ export default function Articles() {
       <div className="space-y-6">
         {/* Navigation Toolbar */}
         <div className={`flex items-center justify-between gap-3 pb-2 border-b flex-wrap ${
-          isDark ? "border-[#282A2C]" : "border-[#F0F4F9]"
+          isDark ? "border-[#0F2136]" : "border-[#F0F4F9]"
         }`}>
           <button
             onClick={() => setView("list")}
             className={`inline-flex items-center gap-1.5 text-xs font-medium transition-colors cursor-pointer ${
-              isDark ? "text-[#9AA0A6] hover:text-[#E8EAED]" : "text-[#5F6368] hover:text-[#202124]"
+              isDark ? "text-[#94ADC7] hover:text-[#E8F0F8]" : "text-[#5F6368] hover:text-[#081726]"
             }`}
           >
             <ChevronLeft className="w-4 h-4 opacity-70" />
@@ -575,7 +575,7 @@ export default function Articles() {
             <span className="font-semibold text-zinc-900 dark:text-zinc-100">
               {filterTab === "all" ? "All Articles" : filterTab === "published" ? "Published Articles" : "Draft Articles"}
             </span>
-            <span className="text-[11px] px-2 py-0.2 rounded font-mono font-medium bg-[#F0F4F9] dark:bg-[#282A2C] text-zinc-700 dark:text-zinc-300">
+            <span className="text-[11px] px-2 py-0.2 rounded font-mono font-medium bg-[#F0F4F9] dark:bg-[#0F2136] text-zinc-700 dark:text-zinc-300">
               {filteredArticles.length} of {articles.length}
             </span>
           </div>
@@ -588,18 +588,18 @@ export default function Articles() {
         </AdminCardSubStrip>
 
         {/* ── Mobile Article Cards List (< sm screens - No horizontal scroll!) ── */}
-        <div className="sm:hidden divide-y divide-[#F0F4F9] dark:divide-[#282A2C]">
+        <div className="sm:hidden divide-y divide-[#F0F4F9] dark:divide-[#0F2136]">
           {loading ? (
             <div className="p-4 space-y-3">
-              <div className="h-24 bg-[#F8FAFD] dark:bg-[#252729] rounded-lg animate-pulse" />
-              <div className="h-24 bg-[#F8FAFD] dark:bg-[#252729] rounded-lg animate-pulse" />
-              <div className="h-24 bg-[#F8FAFD] dark:bg-[#252729] rounded-lg animate-pulse" />
+              <div className="h-24 bg-[#F8FAFD] dark:bg-[#0B1C2F] rounded-lg animate-pulse" />
+              <div className="h-24 bg-[#F8FAFD] dark:bg-[#0B1C2F] rounded-lg animate-pulse" />
+              <div className="h-24 bg-[#F8FAFD] dark:bg-[#0B1C2F] rounded-lg animate-pulse" />
             </div>
           ) : filteredArticles.length > 0 ? (
             filteredArticles.map((a) => (
               <div
                 key={a.id || a._id}
-                className="p-3.5 space-y-2.5 transition-colors hover:bg-[#F8FAFD] dark:hover:bg-[#252729]"
+                className="p-3.5 space-y-2.5 transition-colors hover:bg-[#F8FAFD] dark:hover:bg-[#0B1C2F]"
               >
                 {/* Top Row: Thumbnail + Title + Status + Date */}
                 <div className="flex items-start gap-3">
@@ -719,18 +719,18 @@ export default function Articles() {
           ) : filteredArticles.length > 0 ? (
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-[#F0F4F9] dark:border-[#282A2C] text-[12px] font-medium text-[#5F6368] dark:text-[#9AA0A6] bg-[#F8FAFD] dark:bg-[#252729]">
+                <tr className="border-b border-[#F0F4F9] dark:border-[#0F2136] text-[12px] font-medium text-[#5F6368] dark:text-[#94ADC7] bg-[#F8FAFD] dark:bg-[#0B1C2F]">
                   <th className="py-2.5 px-5 font-medium">Article</th>
                   <th className="py-2.5 px-4 font-medium hidden md:table-cell">Date</th>
                   <th className="py-2.5 px-4 font-medium text-center">Status</th>
                   <th className="py-2.5 px-5 font-medium text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F0F4F9] dark:divide-[#282A2C] text-xs">
+              <tbody className="divide-y divide-[#F0F4F9] dark:divide-[#0F2136] text-xs">
                 {filteredArticles.map((a) => (
                   <tr
                     key={a.id || a._id}
-                    className="transition-colors group hover:bg-[#F8FAFD] dark:hover:bg-[#252729]"
+                    className="transition-colors group hover:bg-[#F8FAFD] dark:hover:bg-[#0B1C2F]"
                   >
                     {/* Article Thumbnail + Title */}
                     <td className="py-3 px-5">
@@ -739,7 +739,7 @@ export default function Articles() {
                           <img
                             src={a.image}
                             alt=""
-                            className="w-12 h-9 rounded-lg object-cover border border-[#DADCE0] dark:border-[#3C4043] shrink-0 shadow-[0_1px_2px_rgba(0,0,0,0.04)] bg-zinc-100 dark:bg-zinc-900"
+                            className="w-12 h-9 rounded-lg object-cover border border-[#DADCE0] dark:border-[#213D5D] shrink-0 shadow-[0_1px_2px_rgba(0,0,0,0.04)] bg-zinc-100 dark:bg-zinc-900"
                             onError={(e) => {
                               e.currentTarget.style.display = "none";
                             }}

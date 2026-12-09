@@ -239,7 +239,7 @@ export default function TeamTasks() {
         );
       }
       return (
-        <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#F1F3F4] text-[#5F6368] dark:bg-[#303134] dark:text-[#9AA0A6] inline-flex items-center gap-1 shrink-0">
+        <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#F1F3F4] text-[#5F6368] dark:bg-[#162C46] dark:text-[#94ADC7] inline-flex items-center gap-1 shrink-0">
           <Calendar className="w-3 h-3" />
           <span>Due {dueDate}</span>
         </span>
@@ -526,7 +526,7 @@ export default function TeamTasks() {
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="text-[#5F6368] hover:text-[#202124] dark:hover:text-[#E8EAED] cursor-pointer"
+                  className="text-[#5F6368] hover:text-[#202124] dark:hover:text-[#E8F0F8] cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -579,7 +579,7 @@ export default function TeamTasks() {
       {/* Task List */}
       <div className="space-y-3">
         {filteredTasks.length === 0 ? (
-          <AdminCard className="border border-[#DADCE0]/40 dark:border-[#3C4043]/40 shadow-none bg-white dark:bg-[#282A2C] rounded-xl">
+          <AdminCard className="border border-[#DADCE0]/40 dark:border-[#213D5D]/40 shadow-none bg-white dark:bg-[#0F2136] rounded-xl">
             <AdminEmptyState
               icon={CheckSquare}
               title="No Tasks Found"
@@ -613,17 +613,17 @@ export default function TeamTasks() {
               <AdminCard
                 key={task.id}
                 data-task-id={task.id}
-                className={`border border-[#DADCE0]/40 dark:border-[#3C4043]/40 shadow-none rounded-xl overflow-hidden bg-white dark:bg-[#282A2C] transition-colors ${
+                className={`border border-[#DADCE0]/40 dark:border-[#213D5D]/40 shadow-none rounded-xl overflow-hidden bg-white dark:bg-[#0F2136] transition-colors ${
                   task.status === "done" ? "opacity-75" : ""
                 } ${
                   highlightedTaskId === task.id
-                    ? "ring-2 ring-[#1A73E8] bg-[#E8F0FE]/30 dark:bg-[#004A77]/25"
+                    ? "ring-2 ring-[#1A73E8] bg-[#E8F0FE]/30 dark:bg-[#0E4B82]/25"
                     : ""
                 }`}
               >
                 {/* Header: Checkbox, Title, Subtasks Badge, Priority, Actions & Expand Chevron */}
                 <AdminCardHeader
-                  className="bg-white dark:bg-[#282A2C] cursor-pointer select-none"
+                  className="bg-white dark:bg-[#0F2136] cursor-pointer select-none"
                   onClick={() => toggleTaskExpanded(task.id)}
                   action={
                     <div
@@ -674,7 +674,7 @@ export default function TeamTasks() {
                           e.stopPropagation();
                           toggleTaskExpanded(task.id);
                         }}
-                        className="w-8 h-8 flex items-center justify-center rounded-lg text-[#6B7280] dark:text-[#9AA0A6] hover:text-[#111827] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
+                        className="w-8 h-8 flex items-center justify-center rounded-lg text-[#6B7280] dark:text-[#94ADC7] hover:text-[#111827] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
                         aria-expanded={isExpanded}
                         title={isExpanded ? "Collapse task" : "Expand task"}
                       >
@@ -700,7 +700,7 @@ export default function TeamTasks() {
                           e.stopPropagation();
                           handleToggleTaskStatus(task);
                         }}
-                        className="w-5 h-5 flex items-center justify-center rounded text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#111827] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]/20 dark:focus-visible:ring-white/30"
+                        className="w-5 h-5 flex items-center justify-center rounded text-[#5F6368] dark:text-[#94ADC7] hover:text-[#111827] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]/20 dark:focus-visible:ring-white/30"
                       >
                         {task.status === "done" ? (
                           <CheckSquare className="w-4 h-4 text-[#1E8E3E] dark:text-[#81C995]" />
@@ -710,7 +710,7 @@ export default function TeamTasks() {
                       </button>
 
                       <h3
-                        className={`text-sm font-semibold tracking-tight text-[#111827] dark:text-[#E8EAED] leading-snug truncate ${task.status === "done" ? "line-through text-[#6B7280] dark:text-[#9AA0A6]" : ""
+                        className={`text-sm font-semibold tracking-tight text-[#111827] dark:text-[#E8F0F8] leading-snug truncate ${task.status === "done" ? "line-through text-[#6B7280] dark:text-[#94ADC7]" : ""
                           }`}
                       >
                         {task.title}
@@ -718,7 +718,7 @@ export default function TeamTasks() {
                     </div>
 
                     {task.description && !isExpanded && (
-                      <p className="text-xs text-[#6B7280] dark:text-[#9AA0A6] mt-1 pl-[30px] truncate max-w-md">
+                      <p className="text-xs text-[#6B7280] dark:text-[#94ADC7] mt-1 pl-[30px] truncate max-w-md">
                         {task.description}
                       </p>
                     )}
@@ -737,9 +737,9 @@ export default function TeamTasks() {
                       className="overflow-hidden"
                     >
                       {/* Content: Full Description + Checklist */}
-                      <AdminCardContent className="space-y-3 py-3 bg-white dark:bg-[#282A2C] border-t border-[#F3F4F6] dark:border-[#35373A]">
+                      <AdminCardContent className="space-y-3 py-3 bg-white dark:bg-[#0F2136] border-t border-[#F3F4F6] dark:border-[#1C3654]">
                         {task.description && (
-                          <p className="text-xs text-[#6B7280] dark:text-[#9AA0A6] leading-relaxed">
+                          <p className="text-xs text-[#6B7280] dark:text-[#94ADC7] leading-relaxed">
                             {task.description}
                           </p>
                         )}
@@ -816,7 +816,7 @@ export default function TeamTasks() {
                                 [task.id]: e.target.value,
                               })
                             }
-                            className="flex-1 h-10 px-3.5 text-[13px] rounded-xl bg-white dark:bg-[#303134] border-0 text-[#202124] dark:text-[#E8EAED] placeholder:text-[#5F6368] dark:placeholder:text-[#9AA0A6] shadow-xs focus:outline-none focus:ring-2 focus:ring-[#1A73E8]/30 dark:focus:ring-[#8AB4F8]/40"
+                            className="flex-1 h-10 px-3.5 text-[13px] rounded-xl bg-white dark:bg-[#162C46] border-0 text-[#202124] dark:text-[#E8F0F8] placeholder:text-[#5F6368] dark:placeholder:text-[#94ADC7] shadow-xs focus:outline-none focus:ring-2 focus:ring-[#1A73E8]/30 dark:focus:ring-[#8AB4F8]/40"
                           />
                           <AdminButton variant="secondary" size="sm" type="submit">
                             Add
@@ -825,7 +825,7 @@ export default function TeamTasks() {
                       </AdminCardContent>
 
                       {/* SubStrip: Assignee, Linked File & Priority */}
-                      <AdminCardSubStrip className="bg-[#F8FAFD] dark:bg-[#202124]">
+                      <AdminCardSubStrip className="bg-[#F8FAFD] dark:bg-[#081726]">
                         <div className="flex flex-wrap items-center justify-between gap-2.5 text-xs w-full">
                           {/* Assignee */}
                           <div className="flex items-center gap-2">
@@ -835,9 +835,9 @@ export default function TeamTasks() {
                             >
                               {assignee.avatar}
                             </div>
-                            <span className="text-[#6B7280] dark:text-[#9AA0A6]">
+                            <span className="text-[#6B7280] dark:text-[#94ADC7]">
                               Assigned to:{" "}
-                              <strong className="text-[#111827] dark:text-[#E8EAED]">
+                              <strong className="text-[#111827] dark:text-[#E8F0F8]">
                                 {assignee.name}
                               </strong>{" "}
                               {assignee.id === currentUser?.id ? "(You)" : ""}
@@ -852,7 +852,7 @@ export default function TeamTasks() {
                                 <span>Case: {task.clientName || "Client File"}</span>
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#F1F3F4] text-[#5F6368] dark:bg-[#303134] dark:text-[#9AA0A6]">
+                              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#F1F3F4] text-[#5F6368] dark:bg-[#162C46] dark:text-[#94ADC7]">
                                 <Pin className="w-3.5 h-3.5" />
                                 <span>Office Duty</span>
                               </span>

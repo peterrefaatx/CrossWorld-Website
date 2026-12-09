@@ -6,7 +6,6 @@ import {
   FileCheck2,
   Search,
   Bookmark,
-  Clock,
   Sun,
   Moon,
   Menu,
@@ -96,13 +95,6 @@ const getSecondaryNav = (isEn) => [
     path: "/datacenter?view=saved",
     viewParam: "saved",
     icon: Bookmark,
-  },
-  {
-    key: "recent",
-    label: isEn ? "Recent Searches" : "عمليات البحث الأخيرة",
-    path: "/datacenter?view=recent",
-    viewParam: "recent",
-    icon: Clock,
   },
 ];
 
@@ -286,11 +278,11 @@ function DataCenterShell() {
     };
   }, []);
 
-  // Close mobile drawer on route change
+  // Close mobile drawer on route or query change
   useEffect(() => {
     setMobileOpen(false);
     setProfileOpen(false);
-  }, [location.pathname]);
+  }, [location.pathname, location.search]);
 
   useEffect(() => {
     if (!profileOpen) return;
@@ -394,7 +386,7 @@ function DataCenterShell() {
 
   const themeBgMap = {
     zinc: "bg-[#F0F4F9] text-[#202124]",
-    dark: "bg-[#202124] text-[#E8EAED] dark",
+    dark: "bg-[#081726] text-[#E8EAED] dark",
   };
 
   const logoElement = (
@@ -409,7 +401,7 @@ function DataCenterShell() {
         className="h-7 sm:h-8 w-auto object-contain shrink-0"
       />
       <div className="hidden sm:flex items-baseline">
-        <span className="font-gsc font-medium text-[17px] sm:text-[18px] tracking-[-0.02em] text-[#5F6368] dark:text-[#9AA0A6]">
+        <span className="font-gsc font-medium text-[17px] sm:text-[18px] tracking-[-0.02em] text-[#5F6368] dark:text-[#94ADC7]">
           {isEn ? "Data Center" : "مركز البيانات"}
         </span>
       </div>
@@ -427,16 +419,16 @@ function DataCenterShell() {
         title={isCollapsedVisual ? item.label : undefined}
         className={`group flex items-center h-10 mx-3 px-0 rounded-lg transition-colors select-none ${
           active
-            ? "bg-[#D3E3FD] dark:bg-[#004A77] text-[#202124] dark:text-[#C2E7FF] font-semibold"
-            : "text-[#5F6368] dark:text-[#9AA0A6] font-medium hover:bg-[#E1E8F5] dark:hover:bg-[#303134] hover:text-[#202124] dark:hover:text-[#E8EAED]"
+            ? "bg-[#D3E3FD] dark:bg-[#0E4B82] text-[#081726] dark:text-[#C2E7FF] font-semibold"
+            : "text-[#5F6368] dark:text-[#94ADC7] font-medium hover:bg-[#E1E8F5] dark:hover:bg-[#162C46] hover:text-[#202124] dark:hover:text-[#E8F0F8]"
         }`}
       >
         <div className="w-10 h-10 flex items-center justify-center shrink-0">
           <Icon
             className={`w-[18px] h-[18px] shrink-0 transition-colors ${
               active
-                ? "text-[#202124] dark:text-[#C2E7FF]"
-                : "text-[#5F6368] dark:text-[#9AA0A6] group-hover:text-[#202124] dark:group-hover:text-[#E8EAED]"
+                ? "text-[#081726] dark:text-[#C2E7FF]"
+                : "text-[#5F6368] dark:text-[#94ADC7] group-hover:text-[#202124] dark:group-hover:text-[#E8F0F8]"
             }`}
             strokeWidth={active ? 2.3 : 2}
           />
@@ -467,7 +459,7 @@ function DataCenterShell() {
       {/* Full-Width Stationary Topbar (Matches /islamworld AdminTopbar geometry & logo sizing) */}
       <header
         dir={isRtl ? "rtl" : "ltr"}
-        className={`fixed top-0 left-0 right-0 w-full z-50 bg-[#F0F4F9] dark:bg-[#202124] border-0 shadow-none ${
+        className={`fixed top-0 left-0 right-0 w-full z-50 bg-[#F0F4F9] dark:bg-[#081726] border-0 shadow-none ${
           isRtl ? "px-3 sm:pl-6" : "px-3 sm:pr-6"
         } flex items-center justify-between gap-2 sm:gap-4 transition-colors duration-150 select-none`}
         style={{
@@ -486,7 +478,7 @@ function DataCenterShell() {
                 toggleCollapse();
               }
             }}
-            className="relative after:content-[''] after:absolute after:-inset-1 w-10 h-10 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer active:scale-95 shrink-0 touch-manipulation"
+            className="relative after:content-[''] after:absolute after:-inset-1 w-10 h-10 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#94ADC7] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer active:scale-95 shrink-0 touch-manipulation"
             title={isEn ? "Menu" : "القائمة"}
             aria-label={isEn ? "Toggle navigation menu" : "تبديل القائمة الجانبية"}
           >
@@ -502,7 +494,7 @@ function DataCenterShell() {
             <button
               type="button"
               onClick={() => setCommandOpen(true)}
-              className="flex items-center justify-between w-full h-10 px-4 rounded-full bg-[#E9EEF6] dark:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6] hover:bg-white dark:hover:bg-[#282A2C] hover:text-[#202124] dark:hover:text-[#E8EAED] border-0 transition-all duration-150 cursor-pointer text-xs sm:text-[13px]"
+              className="flex items-center justify-between w-full h-10 px-4 rounded-full bg-[#E9EEF6] dark:bg-[#162C46] text-[#5F6368] dark:text-[#94ADC7] hover:bg-white dark:hover:bg-[#0F2136] hover:text-[#202124] dark:hover:text-[#E8F0F8] border-0 transition-all duration-150 cursor-pointer text-xs sm:text-[13px]"
             >
               <span className="flex items-center gap-2.5 truncate">
                 <Search className="w-4 h-4 shrink-0" />
@@ -510,7 +502,7 @@ function DataCenterShell() {
                   {isEn ? "Search all universities, degrees & countries... (/)" : "بحث شامل في كل الجامعات، التخصصات والدول... (/)"}
                 </span>
               </span>
-              <kbd className="px-2 py-0.5 rounded-full bg-white/70 dark:bg-[#202124] text-[10px] font-mono shrink-0">
+              <kbd className="px-2 py-0.5 rounded-full bg-white/70 dark:bg-[#081726] text-[10px] font-mono shrink-0">
                 Ctrl+K
               </kbd>
             </button>
@@ -520,7 +512,7 @@ function DataCenterShell() {
         {/* End Controls */}
         <div className="flex items-center gap-1 sm:gap-2 shrink-0">
           {!isOnline && (
-            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-[#E8F0FE] dark:bg-[#004A77] text-[#1967D2] dark:text-[#C2E7FF] text-[11px] font-semibold">
+            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-[#E8F0FE] dark:bg-[#0E4B82] text-[#1967D2] dark:text-[#C2E7FF] text-[11px] font-semibold">
               <WifiOff className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">{isEn ? "Offline" : "أوفلاين"}</span>
             </span>
@@ -552,7 +544,7 @@ function DataCenterShell() {
             <button
               type="button"
               onClick={() => setCommandOpen(true)}
-              className="relative after:content-[''] after:absolute after:-inset-y-1.5 after:-inset-x-0.5 sm:hidden w-8 h-8 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer shrink-0 touch-manipulation"
+              className="relative after:content-[''] after:absolute after:-inset-y-1.5 after:-inset-x-0.5 sm:hidden w-8 h-8 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#94ADC7] hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer shrink-0 touch-manipulation"
               aria-label={isEn ? "Global Search" : "بحث شامل"}
             >
               <Search className="w-4 h-4" />
@@ -562,7 +554,7 @@ function DataCenterShell() {
           <button
             type="button"
             onClick={() => setRegulatedModalOpen(true)}
-            className="hidden md:inline-flex items-center h-8 px-3 rounded-full bg-white dark:bg-[#282A2C] text-[#202124] dark:text-[#E8EAED] hover:bg-[#E1E8F5] dark:hover:bg-[#303134] text-xs font-medium transition-colors cursor-pointer shrink-0"
+            className="hidden md:inline-flex items-center h-8 px-3 rounded-full bg-white dark:bg-[#0F2136] text-[#202124] dark:text-[#E8F0F8] hover:bg-[#E1E8F5] dark:hover:bg-[#162C46] text-xs font-medium transition-colors cursor-pointer shrink-0"
           >
             <span>{isEn ? "Regulated Professions" : "المهن المنظمة"}</span>
           </button>
@@ -572,7 +564,7 @@ function DataCenterShell() {
             onClick={toggleLang}
             title={isEn ? "التحويل للعربية" : "Switch to English"}
             aria-label={isEn ? "Switch to Arabic" : "التبديل للإنجليزية"}
-            className="relative after:content-[''] after:absolute after:-inset-y-1.5 after:-inset-x-0.5 h-8 px-2 sm:px-2.5 rounded-full bg-white dark:bg-[#282A2C] text-[#202124] dark:text-[#E8EAED] hover:bg-[#E1E8F5] dark:hover:bg-[#303134] text-[11px] font-semibold transition-colors cursor-pointer shrink-0 touch-manipulation"
+            className="relative after:content-[''] after:absolute after:-inset-y-1.5 after:-inset-x-0.5 h-8 px-2 sm:px-2.5 rounded-full bg-white dark:bg-[#0F2136] text-[#202124] dark:text-[#E8F0F8] hover:bg-[#E1E8F5] dark:hover:bg-[#162C46] text-[11px] font-semibold transition-colors cursor-pointer shrink-0 touch-manipulation"
           >
             {isEn ? "عربي" : "EN"}
           </button>
@@ -590,7 +582,7 @@ function DataCenterShell() {
                 : "التبديل للوضع الداكن (T)"
             }
             aria-label={isEn ? "Toggle theme" : "تبديل المظهر"}
-            className="relative after:content-[''] after:absolute after:-inset-y-1.5 after:-inset-x-0.5 w-9 h-9 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer shrink-0 touch-manipulation"
+            className="relative after:content-[''] after:absolute after:-inset-y-1.5 after:-inset-x-0.5 w-9 h-9 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#94ADC7] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer shrink-0 touch-manipulation"
           >
             {isDark ? (
               <Sun className="w-5 h-5 text-amber-400" />
@@ -606,7 +598,7 @@ function DataCenterShell() {
               onClick={() => setProfileOpen((prev) => !prev)}
               className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#1A73E8] hover:bg-[#1557B0] text-white flex items-center justify-center font-medium text-xs sm:text-sm tracking-wider uppercase transition-transform active:scale-95 ${
                 isRtl ? "mr-0.5" : "ml-0.5"
-              } cursor-pointer ring-2 ring-white dark:ring-[#202124] touch-manipulation`}
+              } cursor-pointer ring-2 ring-white dark:ring-[#081726] touch-manipulation`}
               title={user?.full_name || user?.email || (isEn ? "Account" : "الحساب")}
               aria-label={isEn ? "User account menu" : "قائمة حساب المستخدم"}
             >
@@ -617,20 +609,20 @@ function DataCenterShell() {
               <div
                 className={`absolute ${
                   isRtl ? "left-0" : "right-0"
-                } mt-2 w-72 rounded-lg bg-white dark:bg-[#303134] border-0 shadow-2xl p-3 z-50 animate-in fade-in zoom-in-95 duration-150 font-gsc`}
+                } mt-2 w-72 rounded-lg bg-white dark:bg-[#162C46] border-0 shadow-2xl p-3 z-50 animate-in fade-in zoom-in-95 duration-150 font-gsc`}
               >
-                <div className="flex items-center gap-3 p-2.5 rounded-lg bg-[#F8FAFD] dark:bg-[#202124] mb-2 border-0">
+                <div className="flex items-center gap-3 p-2.5 rounded-lg bg-[#F8FAFD] dark:bg-[#081726] mb-2 border-0">
                   <div className="w-10 h-10 rounded-full bg-[#1A73E8] text-white flex items-center justify-center font-medium text-sm shrink-0 uppercase">
                     {String(user?.full_name || user?.email || "C").slice(0, 1)}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="font-gsc font-medium text-xs text-[#202124] dark:text-[#E8EAED] truncate">
+                    <div className="font-gsc font-medium text-xs text-[#202124] dark:text-[#E8F0F8] truncate">
                       {user?.full_name || (isEn ? "Consultant" : "مستشار")}
                     </div>
-                    <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate mt-0.5">
+                    <div className="text-[11px] text-[#5F6368] dark:text-[#94ADC7] truncate mt-0.5">
                       {user?.email || ""}
                     </div>
-                    <div className="inline-block mt-1 px-1.5 py-0.2 rounded text-[10px] font-semibold bg-[#E8F0FE] dark:bg-[#004A77] text-[#1A73E8] dark:text-[#8AB4F8] uppercase tracking-wider">
+                    <div className="inline-block mt-1 px-1.5 py-0.2 rounded text-[10px] font-semibold bg-[#E8F0FE] dark:bg-[#0E4B82] text-[#1A73E8] dark:text-[#8AB4F8] uppercase tracking-wider">
                       {user?.role === "admin"
                         ? "Super Admin"
                         : user?.role === "editor"
@@ -647,7 +639,7 @@ function DataCenterShell() {
                       setProfileOpen(false);
                       setRegulatedModalOpen(true);
                     }}
-                    className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-[#202124] dark:text-[#E8EAED] hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] transition-colors cursor-pointer ${
+                    className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-[#202124] dark:text-[#E8F0F8] hover:bg-[#F1F3F4] dark:hover:bg-[#213D5D] transition-colors cursor-pointer ${
                       isEn ? "text-left" : "text-right"
                     }`}
                   >
@@ -659,9 +651,9 @@ function DataCenterShell() {
                     <Link
                       to="/islamworld"
                       onClick={() => setProfileOpen(false)}
-                      className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[#202124] dark:text-[#E8EAED] hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] transition-colors"
+                      className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[#202124] dark:text-[#E8F0F8] hover:bg-[#F1F3F4] dark:hover:bg-[#213D5D] transition-colors"
                     >
-                      <ExternalLink className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6]" />
+                      <ExternalLink className="w-4 h-4 text-[#5F6368] dark:text-[#94ADC7]" />
                       <span>{isEn ? "Admin Panel (/islamworld)" : "لوحة الإدارة (/islamworld)"}</span>
                     </Link>
                   )}
@@ -704,7 +696,7 @@ function DataCenterShell() {
       <aside
         ref={mobileDrawerRef}
         dir={isRtl ? "rtl" : "ltr"}
-        className={`fixed bottom-0 ${isRtl ? "right-0" : "left-0"} z-40 flex flex-col bg-[#F0F4F9] dark:bg-[#202124] border-0 shadow-none transition-all duration-200 ease-out select-none overflow-x-hidden ${
+        className={`fixed bottom-0 ${isRtl ? "right-0" : "left-0"} z-40 flex flex-col bg-[#F0F4F9] dark:bg-[#081726] border-0 shadow-none transition-all duration-200 ease-out select-none overflow-x-hidden ${
           isCollapsed ? "lg:w-16" : "lg:w-64"
         } w-72 max-w-[85vw] lg:max-w-none ${
           mobileOpen
@@ -721,7 +713,7 @@ function DataCenterShell() {
           style={{ WebkitOverflowScrolling: "touch" }}
         >
           <div className="space-y-0.5">{primaryNav.map(renderSidebarItem)}</div>
-          <div className="mx-3 border-t border-[#E0E4E9] dark:border-[#303134]" />
+          <div className="mx-3 border-t border-[#E0E4E9] dark:border-[#162C46]" />
           <div className="space-y-0.5">{secondaryNav.map(renderSidebarItem)}</div>
         </nav>
 
@@ -737,7 +729,7 @@ function DataCenterShell() {
                 setMobileOpen(false);
                 setRegulatedModalOpen(true);
               }}
-              className="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-white dark:bg-[#282A2C] text-xs font-medium text-[#202124] dark:text-[#E8EAED] hover:bg-[#E1E8F5] dark:hover:bg-[#303134] transition-colors cursor-pointer lg:hidden"
+              className="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-white dark:bg-[#0F2136] text-xs font-medium text-[#202124] dark:text-[#E8F0F8] hover:bg-[#E1E8F5] dark:hover:bg-[#162C46] transition-colors cursor-pointer lg:hidden"
             >
               <span>{isEn ? "Regulated Professions" : "المهن المنظمة"}</span>
             </button>
@@ -749,7 +741,7 @@ function DataCenterShell() {
               logout();
               navigate("/islamworld/login?redirect=%2Fdatacenter", { replace: true });
             }}
-            className="w-full flex items-center gap-2 px-3 py-2 rounded-lg bg-white dark:bg-[#282A2C] text-xs font-medium text-[#C5221F] dark:text-[#F28B82] hover:bg-[#FCE8E6]/60 dark:hover:bg-[#3C1E1E] transition-colors cursor-pointer lg:hidden"
+            className="w-full flex items-center gap-2 px-3 py-2 rounded-lg bg-white dark:bg-[#0F2136] text-xs font-medium text-[#C5221F] dark:text-[#F28B82] hover:bg-[#FCE8E6]/60 dark:hover:bg-[#3C1E1E] transition-colors cursor-pointer lg:hidden"
           >
             <LogOut className="w-4 h-4 shrink-0" />
             <span>{isEn ? "Sign out" : "تسجيل الخروج"}</span>
@@ -758,7 +750,7 @@ function DataCenterShell() {
           <button
             type="button"
             onClick={toggleCollapse}
-            className="w-full hidden lg:flex items-center h-10 px-0 rounded-lg text-[#5F6368] dark:text-[#9AA0A6] hover:bg-[#E1E8F5] dark:hover:bg-[#303134] hover:text-[#202124] dark:hover:text-[#E8EAED] transition-colors cursor-pointer text-xs select-none overflow-hidden"
+            className="w-full hidden lg:flex items-center h-10 px-0 rounded-lg text-[#5F6368] dark:text-[#94ADC7] hover:bg-[#E1E8F5] dark:hover:bg-[#162C46] hover:text-[#202124] dark:hover:text-[#E8F0F8] transition-colors cursor-pointer text-xs select-none overflow-hidden"
             title={
               isCollapsed
                 ? isEn
@@ -799,7 +791,7 @@ function DataCenterShell() {
 
       {/* Main Content Wrapper */}
       <div
-        className={`min-h-screen flex flex-col transition-all duration-200 ease-out ${
+        className={`min-h-screen flex flex-col transition-[padding] duration-200 ease-out ${
           isRtl
             ? isCollapsed
               ? "lg:pr-16"
@@ -828,7 +820,7 @@ function DataCenterShell() {
                   }
                 }}
                 aria-label={isEn ? "Back" : "رجوع"}
-                className="relative after:content-[''] after:absolute after:-inset-1.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white dark:bg-[#282A2C] text-[11px] font-semibold text-[#1A73E8] dark:text-[#8AB4F8] shadow-xs cursor-pointer touch-manipulation shrink-0"
+                className="relative after:content-[''] after:absolute after:-inset-1.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white dark:bg-[#0F2136] text-[11px] font-semibold text-[#1A73E8] dark:text-[#8AB4F8] shadow-xs cursor-pointer touch-manipulation shrink-0"
               >
                 {isEn ? <ArrowLeft className="w-3.5 h-3.5" /> : <ArrowRight className="w-3.5 h-3.5" />}
                 <span>{isEn ? "Back" : "رجوع"}</span>
@@ -843,7 +835,7 @@ function DataCenterShell() {
       <nav
         dir={isRtl ? "rtl" : "ltr"}
         aria-label="Data Center Mobile Navigation"
-        className="fixed bottom-0 left-0 right-0 z-30 lg:hidden border-0 shadow-none bg-[#F0F4F9]/95 dark:bg-[#131314]/95 backdrop-blur-md px-2 py-1.5 transition-colors"
+        className="fixed bottom-0 left-0 right-0 z-30 lg:hidden border-0 shadow-none bg-[#F0F4F9]/95 dark:bg-[#06111D]/95 backdrop-blur-md px-2 py-1.5 transition-colors"
         style={{ paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))" }}
       >
         <div className="flex items-center justify-around max-w-lg mx-auto">
@@ -854,15 +846,15 @@ function DataCenterShell() {
               <Link
                 key={item.key}
                 to={item.path}
-                className={`flex flex-col items-center justify-center flex-1 py-1 px-1 rounded-xl transition-all min-h-[46px] select-none ${
+                className={`flex flex-col items-center justify-center flex-1 py-1 px-1 rounded-xl transition-colors min-h-[46px] select-none ${
                   active
                     ? "text-[#041E49] dark:text-[#C2E7FF] font-semibold"
-                    : "text-[#5F6368] dark:text-[#9AA0A6] font-medium hover:text-[#202124] dark:hover:text-[#E8EAED]"
+                    : "text-[#5F6368] dark:text-[#94ADC7] font-medium hover:text-[#202124] dark:hover:text-[#E8F0F8]"
                 }`}
               >
                 <div
                   className={`flex items-center justify-center w-10 h-7 rounded-full transition-colors ${
-                    active ? "bg-[#D3E3FD] dark:bg-[#004A77]" : ""
+                    active ? "bg-[#D3E3FD] dark:bg-[#0E4B82]" : ""
                   }`}
                 >
                   <Icon className="w-4 h-4" strokeWidth={active ? 2.3 : 2} />
@@ -877,7 +869,7 @@ function DataCenterShell() {
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            className="flex flex-col items-center justify-center flex-1 py-1 px-1 rounded-xl transition-all min-h-[46px] select-none cursor-pointer text-[#5F6368] dark:text-[#9AA0A6] font-medium hover:text-[#202124] dark:hover:text-[#E8EAED]"
+            className="flex flex-col items-center justify-center flex-1 py-1 px-1 rounded-xl transition-colors min-h-[46px] select-none cursor-pointer text-[#5F6368] dark:text-[#94ADC7] font-medium hover:text-[#202124] dark:hover:text-[#E8F0F8]"
             aria-label={isEn ? "More sections" : "المزيد من الأقسام"}
           >
             <div className="flex items-center justify-center w-10 h-7 rounded-full">
@@ -912,7 +904,7 @@ function DataCenterShell() {
         >
           <div
             ref={regulatedSheetRef}
-            className="w-full max-w-2xl max-h-[88dvh] sm:max-h-[85dvh] flex flex-col overflow-hidden rounded-t-2xl sm:rounded-2xl bg-white dark:bg-[#282A2C] border-0 shadow-2xl animate-mobile-sheet sm:animate-google-dialog"
+            className="w-full max-w-2xl max-h-[88dvh] sm:max-h-[85dvh] flex flex-col overflow-hidden rounded-t-2xl sm:rounded-2xl bg-white dark:bg-[#0F2136] border-0 shadow-2xl animate-mobile-sheet sm:animate-google-dialog"
             onClick={(e) => e.stopPropagation()}
           >
             <div
@@ -922,9 +914,9 @@ function DataCenterShell() {
               <span className="w-10 h-1 rounded-full bg-[#DADCE0] dark:bg-[#5F6368]" />
             </div>
 
-            <div className="shrink-0 flex items-center justify-between gap-3 border-b border-[#E8EAED] dark:border-[#3C4043] px-4 sm:px-5 pt-2 pb-3 sm:py-4">
+            <div className="shrink-0 flex items-center justify-between gap-3 border-b border-[#E8EAED] dark:border-[#213D5D] px-4 sm:px-5 pt-2 pb-3 sm:py-4">
               <div>
-                <h2 className="text-sm sm:text-base font-bold text-[#202124] dark:text-[#E8EAED]">
+                <h2 className="text-sm sm:text-base font-bold text-[#202124] dark:text-[#E8F0F8]">
                   {isEn
                     ? "Regulated Professions in Spain (36 Currently + Actuario/a in 2027)"
                     : "المهن المنظمة في إسبانيا (36 حالياً + إضافة Actuario/a في 2027)"}
@@ -933,7 +925,7 @@ function DataCenterShell() {
               <button
                 type="button"
                 onClick={() => setRegulatedModalOpen(false)}
-                className="relative after:content-[''] after:absolute after:-inset-2 p-2 rounded-full hover:bg-[#F1F3F4] dark:hover:bg-[#303134] cursor-pointer shrink-0 touch-manipulation"
+                className="relative after:content-[''] after:absolute after:-inset-2 p-2 rounded-full hover:bg-[#F1F3F4] dark:hover:bg-[#162C46] cursor-pointer shrink-0 touch-manipulation"
                 aria-label={isEn ? "Close" : "إغلاق"}
               >
                 <X className="w-4 h-4" />
@@ -951,12 +943,12 @@ function DataCenterShell() {
                 {REGULATED_PROFESSIONS_36.map((grp) => (
                   <div
                     key={grp.group}
-                    className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#202124] space-y-2"
+                    className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#081726] space-y-2"
                   >
                     <div className="text-xs font-bold text-[#1A73E8] dark:text-[#8AB4F8]">
                       {trEn(grp.group, isEn)}
                     </div>
-                    <ul className="space-y-1 text-xs text-[#3C4043] dark:text-[#BDC1C6]">
+                    <ul className="space-y-1 text-xs text-[#3C4043] dark:text-[#B9CBE0]">
                       {grp.items.map((prof) => (
                         <li key={prof} className="flex items-start gap-1.5">
                           <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#1A73E8] dark:bg-[#8AB4F8] shrink-0" />
@@ -971,14 +963,14 @@ function DataCenterShell() {
               {REGULATED_PROFESSIONS_UPDATES_2027.map((u) => (
                 <div
                   key={u.professionEs}
-                  className="p-3 rounded-xl bg-[#E8F0FE] dark:bg-[#004A77]/45 text-xs text-[#1967D2] dark:text-[#C2E7FF] space-y-1"
+                  className="p-3 rounded-xl bg-[#E8F0FE] dark:bg-[#0E4B82]/45 text-xs text-[#1967D2] dark:text-[#C2E7FF] space-y-1"
                 >
                   <div className="font-bold">
                     {isEn
                       ? `RD 1074/2026 Update (Effective ${u.effectiveFrom}): ${trEn(u.professionAr, true)}`
                       : `تحديث RD 1074/2026 (ساري من ${u.effectiveFrom}): ${u.professionAr}`}
                   </div>
-                  <div className="text-[#3C4043] dark:text-[#E8EAED]">{trEn(u.note, isEn)}</div>
+                  <div className="text-[#3C4043] dark:text-[#E8F0F8]">{trEn(u.note, isEn)}</div>
                 </div>
               ))}
             </div>

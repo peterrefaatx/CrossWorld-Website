@@ -25,11 +25,11 @@ export const AdminButton = React.forwardRef(function AdminButton(
     accent:
       "bg-[#1A73E8] hover:bg-[#1557B0] active:bg-[#174EA6] text-white shadow-[0_1px_2px_rgba(60,64,67,0.3)] font-medium",
     outline:
-      "border border-[#DADCE0] dark:border-[#5F6368] bg-white dark:bg-[#202124] text-[#1A73E8] dark:text-[#8AB4F8] hover:bg-[#F8FAFD] dark:hover:bg-[#282A2C] shadow-[0_1px_2px_rgba(60,64,67,0.06)] font-medium",
+      "border border-[#DADCE0] dark:border-[#5F6368] bg-white dark:bg-[#081726] text-[#1A73E8] dark:text-[#8AB4F8] hover:bg-[#F8FAFD] dark:hover:bg-[#0F2136] shadow-[0_1px_2px_rgba(60,64,67,0.06)] font-medium",
     secondary:
-      "bg-[#F1F3F4] dark:bg-[#303134] text-[#202124] dark:text-[#E8EAED] hover:bg-[#E8EAED] dark:hover:bg-[#3C4043] border border-transparent font-medium",
+      "bg-[#F1F3F4] dark:bg-[#162C46] text-[#202124] dark:text-[#E8F0F8] hover:bg-[#E8EAED] dark:hover:bg-[#213D5D] border border-transparent font-medium",
     ghost:
-      "bg-transparent hover:bg-[#F1F3F4] dark:hover:bg-[#303134] text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED]",
+      "bg-transparent hover:bg-[#F1F3F4] dark:hover:bg-[#162C46] text-[#5F6368] dark:text-[#94ADC7] hover:text-[#202124] dark:hover:text-[#E8F0F8]",
     danger:
       "bg-[#FCE8E6] dark:bg-[#3C1E1E] text-[#D93025] dark:text-[#F28B82] border border-[#FAD2CF] dark:border-[#5C2B29] hover:bg-[#FAD2CF] dark:hover:bg-[#4C2424]",
   };

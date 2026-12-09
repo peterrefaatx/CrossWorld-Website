@@ -372,7 +372,7 @@ export function AdminTopbar({
   const renderResultsList = () => {
     if (loadingData) {
       return (
-        <div className="p-5 text-center text-xs text-[#5F6368] dark:text-[#9AA0A6] flex items-center justify-center gap-2">
+        <div className="p-5 text-center text-xs text-[#5F6368] dark:text-[#94ADC7] flex items-center justify-center gap-2">
           <Loader2 className="w-4 h-4 animate-spin text-[#1A73E8]" />
           <span>Searching records...</span>
         </div>
@@ -384,8 +384,8 @@ export function AdminTopbar({
     if (searchResults.totalCount === 0) {
       return (
         <div className="p-5 text-center text-xs space-y-2">
-          <p className="text-[#5F6368] dark:text-[#9AA0A6]">
-            No records matched <strong className="text-[#202124] dark:text-[#E8EAED]">"{searchQuery}"</strong>
+          <p className="text-[#5F6368] dark:text-[#94ADC7]">
+            No records matched <strong className="text-[#202124] dark:text-[#E8F0F8]">"{searchQuery}"</strong>
           </p>
           <button
             type="button"
@@ -399,11 +399,11 @@ export function AdminTopbar({
     }
 
     return (
-      <div className="divide-y divide-[#F0F4F9] dark:divide-[#282A2C] text-xs">
+      <div className="divide-y divide-[#F0F4F9] dark:divide-[#0F2136] text-xs">
         {/* Navigation Pages Matches */}
         {searchResults.pages.length > 0 && (
           <div className="p-2">
-            <div className="text-[10px] font-semibold uppercase tracking-wider text-[#5F6368] dark:text-[#9AA0A6] px-2.5 py-1">
+            <div className="text-[10px] font-semibold uppercase tracking-wider text-[#5F6368] dark:text-[#94ADC7] px-2.5 py-1">
               Admin Pages
             </div>
             {searchResults.pages.map((p) => {
@@ -413,22 +413,22 @@ export function AdminTopbar({
                   key={p.path}
                   type="button"
                   onClick={() => handleSelectResult(p.path)}
-                  className="w-full text-left px-2.5 py-1.5 rounded-lg flex items-center justify-between hover:bg-[#F0F4F9] dark:hover:bg-[#252729] transition-colors cursor-pointer group"
+                  className="w-full text-left px-2.5 py-1.5 rounded-lg flex items-center justify-between hover:bg-[#F0F4F9] dark:hover:bg-[#0B1C2F] transition-colors cursor-pointer group"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-6 h-6 rounded-full bg-[#E8F0FE] dark:bg-[#004A77] text-[#1A73E8] dark:text-[#C2E7FF] flex items-center justify-center shrink-0">
+                    <div className="w-6 h-6 rounded-full bg-[#E8F0FE] dark:bg-[#0E4B82] text-[#1A73E8] dark:text-[#C2E7FF] flex items-center justify-center shrink-0">
                       <Icon className="w-3.5 h-3.5" />
                     </div>
                     <div className="min-w-0">
-                      <span className="font-medium text-[#202124] dark:text-[#E8EAED] block truncate">
+                      <span className="font-medium text-[#202124] dark:text-[#E8F0F8] block truncate">
                         {p.title}
                       </span>
-                      <span className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] block truncate">
+                      <span className="text-[11px] text-[#5F6368] dark:text-[#94ADC7] block truncate">
                         {p.desc}
                       </span>
                     </div>
                   </div>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#9AA0A6] opacity-0 group-hover:opacity-100 transition-opacity shrink-0 ml-2" />
+                  <ArrowRight className="w-3.5 h-3.5 text-[#5F6368] dark:text-[#94ADC7] opacity-0 group-hover:opacity-100 transition-opacity shrink-0 ml-2" />
                 </button>
               );
             })}
@@ -438,7 +438,7 @@ export function AdminTopbar({
         {/* Submissions / Client Inquiries */}
         {searchResults.submissions.length > 0 && (
           <div className="p-2">
-            <div className="text-[10px] font-semibold uppercase tracking-wider text-[#5F6368] dark:text-[#9AA0A6] px-2.5 py-1">
+            <div className="text-[10px] font-semibold uppercase tracking-wider text-[#5F6368] dark:text-[#94ADC7] px-2.5 py-1">
               Inquiries ({searchResults.submissions.length})
             </div>
             {searchResults.submissions.map((s) => (
@@ -452,22 +452,22 @@ export function AdminTopbar({
                     )}`
                   )
                 }
-                className="w-full text-left px-2.5 py-1.5 rounded-lg flex items-center justify-between hover:bg-[#F0F4F9] dark:hover:bg-[#252729] transition-colors cursor-pointer group"
+                className="w-full text-left px-2.5 py-1.5 rounded-lg flex items-center justify-between hover:bg-[#F0F4F9] dark:hover:bg-[#0B1C2F] transition-colors cursor-pointer group"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-6 h-6 rounded-full bg-[#E1E8F5] dark:bg-[#282A2C] text-[#1A73E8] dark:text-[#8AB4F8] flex items-center justify-center shrink-0 uppercase font-mono text-[10px] font-bold">
+                  <div className="w-6 h-6 rounded-full bg-[#E1E8F5] dark:bg-[#0F2136] text-[#1A73E8] dark:text-[#8AB4F8] flex items-center justify-center shrink-0 uppercase font-mono text-[10px] font-bold">
                     {String(s.name || "C").slice(0, 1)}
                   </div>
                   <div className="min-w-0">
-                    <span className="font-medium text-[#202124] dark:text-[#E8EAED] block truncate">
+                    <span className="font-medium text-[#202124] dark:text-[#E8F0F8] block truncate">
                       {s.name || "Client Inquiry"}
                     </span>
-                    <span className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] block truncate">
+                    <span className="text-[11px] text-[#5F6368] dark:text-[#94ADC7] block truncate">
                       {s.service || "General Inquiry"} • {s.email || s.phone}
                     </span>
                   </div>
                 </div>
-                <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-[#F1F3F4] dark:bg-[#282A2C] text-[#3C4043] dark:text-[#BDC1C6] shrink-0 ml-2">
+                <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-[#F1F3F4] dark:bg-[#0F2136] text-[#3C4043] dark:text-[#B9CBE0] shrink-0 ml-2">
                   Inspect
                 </span>
               </button>
@@ -478,7 +478,7 @@ export function AdminTopbar({
         {/* Articles */}
         {searchResults.articles.length > 0 && (
           <div className="p-2">
-            <div className="text-[10px] font-semibold uppercase tracking-wider text-[#5F6368] dark:text-[#9AA0A6] px-2.5 py-1">
+            <div className="text-[10px] font-semibold uppercase tracking-wider text-[#5F6368] dark:text-[#94ADC7] px-2.5 py-1">
               Articles ({searchResults.articles.length})
             </div>
             {searchResults.articles.map((a) => (
@@ -490,11 +490,11 @@ export function AdminTopbar({
                     `/islamworld/articles?q=${encodeURIComponent(a.title || "")}`
                   )
                 }
-                className="w-full text-left px-2.5 py-1.5 rounded-lg flex items-center justify-between hover:bg-[#F0F4F9] dark:hover:bg-[#252729] transition-colors cursor-pointer group"
+                className="w-full text-left px-2.5 py-1.5 rounded-lg flex items-center justify-between hover:bg-[#F0F4F9] dark:hover:bg-[#0B1C2F] transition-colors cursor-pointer group"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <Newspaper className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
-                  <span className="font-medium text-[#202124] dark:text-[#E8EAED] truncate">
+                  <Newspaper className="w-4 h-4 text-[#5F6368] dark:text-[#94ADC7] shrink-0" />
+                  <span className="font-medium text-[#202124] dark:text-[#E8F0F8] truncate">
                     {a.title}
                   </span>
                 </div>
@@ -502,7 +502,7 @@ export function AdminTopbar({
                   className={`text-[10px] px-1.5 py-0.2 rounded font-medium shrink-0 ml-2 ${
                     a.published
                       ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400"
-                      : "bg-[#F1F3F4] dark:bg-[#282A2C] text-[#5F6368] dark:text-[#9AA0A6]"
+                      : "bg-[#F1F3F4] dark:bg-[#0F2136] text-[#5F6368] dark:text-[#94ADC7]"
                   }`}
                 >
                   {a.published ? "Published" : "Draft"}
@@ -515,7 +515,7 @@ export function AdminTopbar({
         {/* Invoices */}
         {searchResults.invoices.length > 0 && (
           <div className="p-2">
-            <div className="text-[10px] font-semibold uppercase tracking-wider text-[#5F6368] dark:text-[#9AA0A6] px-2.5 py-1">
+            <div className="text-[10px] font-semibold uppercase tracking-wider text-[#5F6368] dark:text-[#94ADC7] px-2.5 py-1">
               Invoices ({searchResults.invoices.length})
             </div>
             {searchResults.invoices.map((inv) => (
@@ -529,15 +529,15 @@ export function AdminTopbar({
                     )}`
                   )
                 }
-                className="w-full text-left px-2.5 py-1.5 rounded-lg flex items-center justify-between hover:bg-[#F0F4F9] dark:hover:bg-[#252729] transition-colors cursor-pointer group"
+                className="w-full text-left px-2.5 py-1.5 rounded-lg flex items-center justify-between hover:bg-[#F0F4F9] dark:hover:bg-[#0B1C2F] transition-colors cursor-pointer group"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <FileText className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                  <FileText className="w-4 h-4 text-[#5F6368] dark:text-[#94ADC7] shrink-0" />
                   <div className="min-w-0">
-                    <span className="font-mono font-medium text-[#202124] dark:text-[#E8EAED] block truncate">
+                    <span className="font-mono font-medium text-[#202124] dark:text-[#E8F0F8] block truncate">
                       {inv.invoiceNumber}
                     </span>
-                    <span className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] block truncate">
+                    <span className="text-[11px] text-[#5F6368] dark:text-[#94ADC7] block truncate">
                       {inv.clientName || "Client"}
                     </span>
                   </div>
@@ -556,7 +556,7 @@ export function AdminTopbar({
         <button
           type="button"
           onClick={handleSearchSubmit}
-          className="w-full px-4 py-2.5 text-xs text-left font-medium text-[#1A73E8] dark:text-[#8AB4F8] hover:bg-[#F0F4F9] dark:hover:bg-[#252729] flex items-center justify-between transition-colors cursor-pointer"
+          className="w-full px-4 py-2.5 text-xs text-left font-medium text-[#1A73E8] dark:text-[#8AB4F8] hover:bg-[#F0F4F9] dark:hover:bg-[#0B1C2F] flex items-center justify-between transition-colors cursor-pointer"
         >
           <span>
             Search all inquiries for <strong>"{searchQuery}"</strong>
@@ -569,7 +569,7 @@ export function AdminTopbar({
 
   return (
     <header
-      className="fixed top-0 left-0 right-0 w-full z-50 bg-[#F0F4F9] dark:bg-[#202124] border-0 shadow-none px-3 sm:pr-6 flex items-center justify-between gap-2 sm:gap-4 transition-colors duration-150 select-none"
+      className="fixed top-0 left-0 right-0 w-full z-50 bg-[#F0F4F9] dark:bg-[#081726] border-0 shadow-none px-3 sm:pr-6 flex items-center justify-between gap-2 sm:gap-4 transition-colors duration-150 select-none"
       style={{
         paddingTop: "env(safe-area-inset-top, 0px)",
         height: "calc(4rem + env(safe-area-inset-top, 0px))",
@@ -580,7 +580,7 @@ export function AdminTopbar({
         <button
           type="button"
           onClick={onToggleSidebar}
-          className="w-10 h-10 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer active:scale-95"
+          className="w-10 h-10 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#94ADC7] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer active:scale-95"
           title="Main menu"
           aria-label="Toggle navigation menu"
         >
@@ -599,7 +599,7 @@ export function AdminTopbar({
           />
 
           <div className="flex items-baseline">
-            <span className="font-gsc font-medium text-[17px] sm:text-[18px] tracking-[-0.02em] text-[#5F6368] dark:text-[#9AA0A6] ml-1.5 hidden xs:inline">
+            <span className="font-gsc font-medium text-[17px] sm:text-[18px] tracking-[-0.02em] text-[#5F6368] dark:text-[#94ADC7] ml-1.5 hidden xs:inline">
               Admin
             </span>
           </div>
@@ -612,8 +612,8 @@ export function AdminTopbar({
         className="hidden sm:flex flex-1 max-w-xl mx-3 lg:mx-8 relative"
       >
         <form onSubmit={handleSearchSubmit} className="relative w-full">
-          <div className="flex items-center w-full h-10 px-4 rounded-full bg-[#E9EEF6] dark:bg-[#303134] text-[#202124] dark:text-[#E8EAED] border-0 focus-within:bg-white dark:focus-within:bg-[#202124] focus-within:ring-2 focus-within:ring-[#1A73E8]/30 dark:focus-within:ring-[#8AB4F8]/40 focus-within:shadow-md transition-all duration-150">
-            <Search className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] shrink-0 mr-2.5" />
+          <div className="flex items-center w-full h-10 px-4 rounded-full bg-[#E9EEF6] dark:bg-[#162C46] text-[#202124] dark:text-[#E8F0F8] border-0 focus-within:bg-white dark:focus-within:bg-[#081726] focus-within:ring-2 focus-within:ring-[#1A73E8]/30 dark:focus-within:ring-[#8AB4F8]/40 focus-within:shadow-md transition-all duration-150">
+            <Search className="w-4 h-4 text-[#5F6368] dark:text-[#94ADC7] shrink-0 mr-2.5" />
             <input
               ref={desktopInputRef}
               type="text"
@@ -625,14 +625,14 @@ export function AdminTopbar({
                 loadSearchData();
               }}
               placeholder="Search submissions, articles, invoices... (/)"
-              className="w-full bg-transparent border-none outline-none text-xs sm:text-[13px] text-[#202124] dark:text-[#E8EAED] placeholder-[#5F6368] dark:placeholder-[#9AA0A6] font-normal shadow-none focus:shadow-none focus:ring-0"
+              className="w-full bg-transparent border-none outline-none text-xs sm:text-[13px] text-[#202124] dark:text-[#E8F0F8] placeholder-[#5F6368] dark:placeholder-[#94ADC7] font-normal shadow-none focus:shadow-none focus:ring-0"
               style={{ backgroundColor: "transparent", borderColor: "transparent", boxShadow: "none" }}
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
-                className="text-xs text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-white px-1.5 py-0.5 rounded cursor-pointer"
+                className="text-xs text-[#5F6368] dark:text-[#94ADC7] hover:text-[#202124] dark:hover:text-white px-1.5 py-0.5 rounded cursor-pointer"
                 title="Clear query"
               >
                 <X className="w-3.5 h-3.5" />
@@ -643,7 +643,7 @@ export function AdminTopbar({
 
         {/* Desktop Live Search Dropdown */}
         {searchOpen && searchQuery.trim() && (
-          <div className="absolute top-full left-0 right-0 mt-2 z-50 rounded-lg bg-white dark:bg-[#303134] shadow-2xl border-0 overflow-hidden max-h-[75vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-150 font-gsc">
+          <div className="absolute top-full left-0 right-0 mt-2 z-50 rounded-lg bg-white dark:bg-[#162C46] shadow-2xl border-0 overflow-hidden max-h-[75vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-150 font-gsc">
             {renderResultsList()}
           </div>
         )}
@@ -651,22 +651,22 @@ export function AdminTopbar({
 
       {/* ── Mobile Search Overlay (< sm) ── */}
       {mobileSearchOpen && (
-        <div className="sm:hidden absolute inset-0 z-50 bg-[#F0F4F9] dark:bg-[#202124] px-2.5 flex items-center gap-2 animate-in fade-in duration-150">
+        <div className="sm:hidden absolute inset-0 z-50 bg-[#F0F4F9] dark:bg-[#081726] px-2.5 flex items-center gap-2 animate-in fade-in duration-150">
           <button
             type="button"
             onClick={() => {
               setMobileSearchOpen(false);
               setSearchQuery("");
             }}
-            className="w-9 h-9 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 shrink-0 cursor-pointer"
+            className="w-9 h-9 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#94ADC7] hover:bg-black/5 dark:hover:bg-white/10 shrink-0 cursor-pointer"
             aria-label="Back / Close search"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
 
           <form onSubmit={handleSearchSubmit} className="flex-1 min-w-0">
-            <div className="flex items-center w-full h-10 px-3 rounded-full bg-white dark:bg-[#303134] text-[#202124] dark:text-[#E8EAED] border-0 shadow-sm">
-              <Search className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] shrink-0 mr-2" />
+            <div className="flex items-center w-full h-10 px-3 rounded-full bg-white dark:bg-[#162C46] text-[#202124] dark:text-[#E8F0F8] border-0 shadow-sm">
+              <Search className="w-4 h-4 text-[#5F6368] dark:text-[#94ADC7] shrink-0 mr-2" />
               <input
                 ref={mobileInputRef}
                 type="text"
@@ -674,14 +674,14 @@ export function AdminTopbar({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyDown={handleInputKeyDown}
                 placeholder="Search inquiries, articles, invoices..."
-                className="w-full bg-transparent border-none outline-none text-xs text-[#202124] dark:text-[#E8EAED] placeholder-[#5F6368] dark:placeholder-[#9AA0A6] shadow-none focus:shadow-none focus:ring-0"
+                className="w-full bg-transparent border-none outline-none text-xs text-[#202124] dark:text-[#E8F0F8] placeholder-[#5F6368] dark:placeholder-[#94ADC7] shadow-none focus:shadow-none focus:ring-0"
                 style={{ backgroundColor: "transparent", borderColor: "transparent", boxShadow: "none" }}
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="p-1 text-[#5F6368] dark:text-[#9AA0A6] shrink-0"
+                  className="p-1 text-[#5F6368] dark:text-[#94ADC7] shrink-0"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -702,7 +702,7 @@ export function AdminTopbar({
             }
           }}
         >
-          <div className="max-h-[80vh] overflow-y-auto rounded-lg bg-white dark:bg-[#1E1F20] shadow-xl border border-[#DADCE0] dark:border-[#3C4043] overflow-hidden">
+          <div className="max-h-[80vh] overflow-y-auto rounded-lg bg-white dark:bg-[#081726] shadow-xl border border-[#DADCE0] dark:border-[#213D5D] overflow-hidden">
             {renderResultsList()}
           </div>
         </div>
@@ -717,7 +717,7 @@ export function AdminTopbar({
             setMobileSearchOpen(true);
             loadSearchData();
           }}
-          className="sm:hidden w-9 h-9 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
+          className="sm:hidden w-9 h-9 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#94ADC7] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
           title="Search"
           aria-label="Search"
         >
@@ -728,7 +728,7 @@ export function AdminTopbar({
         <button
           type="button"
           onClick={onOpenShortcuts}
-          className="w-9 h-9 rounded-full hidden sm:flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
+          className="w-9 h-9 rounded-full hidden sm:flex items-center justify-center text-[#5F6368] dark:text-[#94ADC7] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
           title="Help & Shortcuts (?)"
           aria-label="Help and keyboard shortcuts"
         >
@@ -739,7 +739,7 @@ export function AdminTopbar({
         <button
           type="button"
           onClick={onOpenShortcuts}
-          className="w-9 h-9 rounded-full hidden md:flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
+          className="w-9 h-9 rounded-full hidden md:flex items-center justify-center text-[#5F6368] dark:text-[#94ADC7] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
           title="Keyboard shortcuts (/)"
           aria-label="Keyboard shortcuts"
         >
@@ -750,7 +750,7 @@ export function AdminTopbar({
         <button
           type="button"
           onClick={() => setAdminTheme(isDark ? "zinc" : "dark")}
-          className="w-9 h-9 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
+          className="w-9 h-9 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#94ADC7] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
           title={isDark ? "Switch to Google Light Theme" : "Switch to Google Dark Theme"}
           aria-label="Toggle theme"
         >
@@ -766,7 +766,7 @@ export function AdminTopbar({
           to="/"
           target="_blank"
           rel="noopener noreferrer"
-          className="w-9 h-9 rounded-full hidden sm:flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+          className="w-9 h-9 rounded-full hidden sm:flex items-center justify-center text-[#5F6368] dark:text-[#94ADC7] hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
           title="Open crossworldspain.com in new tab"
           aria-label="Open website in new tab"
         >
@@ -778,7 +778,7 @@ export function AdminTopbar({
           <button
             type="button"
             onClick={() => setProfileOpen((prev) => !prev)}
-            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#1A73E8] hover:bg-[#1557B0] text-white flex items-center justify-center font-medium text-xs sm:text-sm tracking-wider uppercase transition-transform active:scale-95 ml-1 cursor-pointer ring-2 ring-white dark:ring-[#202124]"
+            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#1A73E8] hover:bg-[#1557B0] text-white flex items-center justify-center font-medium text-xs sm:text-sm tracking-wider uppercase transition-transform active:scale-95 ml-1 cursor-pointer ring-2 ring-white dark:ring-[#081726]"
             title={`Account: ${user?.full_name || user?.email || "Admin"}`}
             aria-label="User account menu"
           >
@@ -787,19 +787,19 @@ export function AdminTopbar({
 
           {/* Profile Dropdown Menu */}
           {profileOpen && (
-            <div className="absolute right-0 mt-2 w-72 rounded-lg bg-white dark:bg-[#303134] border-0 shadow-2xl p-3 z-50 animate-in fade-in zoom-in-95 duration-150 font-gsc">
-              <div className="flex items-center gap-3 p-2.5 rounded-lg bg-[#F8FAFD] dark:bg-[#202124] mb-2 border-0">
+            <div className="absolute right-0 mt-2 w-72 rounded-lg bg-white dark:bg-[#162C46] border-0 shadow-2xl p-3 z-50 animate-in fade-in zoom-in-95 duration-150 font-gsc">
+              <div className="flex items-center gap-3 p-2.5 rounded-lg bg-[#F8FAFD] dark:bg-[#081726] mb-2 border-0">
                 <div className="w-10 h-10 rounded-full bg-[#1A73E8] text-white flex items-center justify-center font-medium text-sm shrink-0 uppercase">
                   {String(user?.full_name || user?.email || "A").slice(0, 1)}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="font-gsc font-medium text-xs text-[#202124] dark:text-[#E8EAED] truncate">
+                  <div className="font-gsc font-medium text-xs text-[#202124] dark:text-[#E8F0F8] truncate">
                     {user?.full_name || "Administrator"}
                   </div>
-                  <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate mt-0.5">
+                  <div className="text-[11px] text-[#5F6368] dark:text-[#94ADC7] truncate mt-0.5">
                     {user?.email || "admin@crossworldspain.com"}
                   </div>
-                  <div className="inline-block mt-1 px-1.5 py-0.2 rounded text-[10px] font-semibold bg-[#E8F0FE] dark:bg-[#004A77] text-[#1A73E8] dark:text-[#8AB4F8] uppercase tracking-wider">
+                  <div className="inline-block mt-1 px-1.5 py-0.2 rounded text-[10px] font-semibold bg-[#E8F0FE] dark:bg-[#0E4B82] text-[#1A73E8] dark:text-[#8AB4F8] uppercase tracking-wider">
                     {user?.role === "admin" ? "Super Admin" : "Editor"}
                   </div>
                 </div>
@@ -809,9 +809,9 @@ export function AdminTopbar({
                 <Link
                   to="/islamworld/settings"
                   onClick={() => setProfileOpen(false)}
-                  className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[#202124] dark:text-[#E8EAED] hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] transition-colors"
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[#202124] dark:text-[#E8F0F8] hover:bg-[#F1F3F4] dark:hover:bg-[#213D5D] transition-colors"
                 >
-                  <Settings className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6]" />
+                  <Settings className="w-4 h-4 text-[#5F6368] dark:text-[#94ADC7]" />
                   <span>Account Settings</span>
                 </Link>
 
@@ -820,9 +820,9 @@ export function AdminTopbar({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setProfileOpen(false)}
-                  className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[#202124] dark:text-[#E8EAED] hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] transition-colors"
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[#202124] dark:text-[#E8F0F8] hover:bg-[#F1F3F4] dark:hover:bg-[#213D5D] transition-colors"
                 >
-                  <ExternalLink className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6]" />
+                  <ExternalLink className="w-4 h-4 text-[#5F6368] dark:text-[#94ADC7]" />
                   <span>Visit crossworldspain.com</span>
                 </Link>
 

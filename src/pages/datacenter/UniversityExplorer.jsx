@@ -293,7 +293,7 @@ export default function UniversityExplorer({ sector = "all" }) {
         <div className="flex items-center gap-2">
           <div className="relative flex-1">
             <Search
-              className={`w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] absolute ${
+              className={`w-4 h-4 text-[#5F6368] dark:text-[#94ADC7] absolute ${
                 isEn ? "left-3.5" : "right-3.5"
               } top-1/2 -translate-y-1/2 pointer-events-none`}
             />
@@ -308,7 +308,7 @@ export default function UniversityExplorer({ sector = "all" }) {
               }
               className={`w-full h-10 ${
                 isEn ? "pl-10 pr-9" : "pr-10 pl-9"
-              } rounded-full bg-[#E9EEF6] dark:bg-[#303134] text-xs sm:text-[13px] text-[#202124] dark:text-[#E8EAED] placeholder:text-[#5F6368] dark:placeholder:text-[#9AA0A6] focus:outline-none focus:bg-white dark:focus:bg-[#202124] focus:ring-2 focus:ring-[#1A73E8]/30`}
+              } rounded-full bg-[#E9EEF6] dark:bg-[#162C46] text-xs sm:text-[13px] text-[#202124] dark:text-[#E8F0F8] placeholder:text-[#5F6368] dark:placeholder:text-[#94ADC7] border-0 focus:outline-none focus:bg-white dark:focus:bg-[#081726] focus:ring-2 focus:ring-[#1A73E8]/30 dark:focus:ring-[#8AB4F8]/40 transition-all`}
             />
             {query && (
               <button
@@ -341,7 +341,7 @@ export default function UniversityExplorer({ sector = "all" }) {
 
         {/* Single-Row Sector Scope + Quick Degree Chips */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div className="inline-flex rounded-full bg-[#F1F3F4] dark:bg-[#202124] p-1 self-start shrink-0">
+          <div className="inline-flex rounded-full bg-[#F1F3F4] dark:bg-[#081726] p-1 self-start shrink-0">
             {[
               { id: "all", label: isEn ? "All" : "الكل" },
               { id: "public", label: isEn ? "Public" : "حكومي" },
@@ -354,7 +354,7 @@ export default function UniversityExplorer({ sector = "all" }) {
                 className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                   sectorFilter === tab.id
                     ? "bg-[#1A73E8] text-white"
-                    : "text-[#5F6368] dark:text-[#9AA0A6]"
+                    : "text-[#5F6368] dark:text-[#94ADC7]"
                 }`}
               >
                 {tab.label}
@@ -372,8 +372,8 @@ export default function UniversityExplorer({ sector = "all" }) {
                   onClick={() => setBranchFilter(active ? "all" : branch.id)}
                   className={`px-2.5 py-1 rounded-full text-[11px] font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                     active
-                      ? "bg-[#D3E3FD] dark:bg-[#004A77] text-[#202124] dark:text-[#C2E7FF] font-semibold"
-                      : "bg-[#F8F9FA] dark:bg-[#202124] text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED]"
+                      ? "bg-[#D3E3FD] dark:bg-[#0E4B82] text-[#202124] dark:text-[#C2E7FF] font-semibold"
+                      : "bg-[#F8F9FA] dark:bg-[#081726] text-[#5F6368] dark:text-[#94ADC7] hover:text-[#202124] dark:hover:text-[#E8F0F8]"
                   }`}
                 >
                   {isEn ? UNIVERSITY_BRANCH_EN_MAP[branch.id] || branch.nameEs : branch.nameAr}
@@ -387,8 +387,8 @@ export default function UniversityExplorer({ sector = "all" }) {
               }
               className={`px-2.5 py-1 rounded-full text-[11px] font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                 regulatedFilter === "regulated"
-                  ? "bg-[#D3E3FD] dark:bg-[#004A77] text-[#202124] dark:text-[#C2E7FF] font-semibold"
-                  : "bg-[#F8F9FA] dark:bg-[#202124] text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED]"
+                  ? "bg-[#D3E3FD] dark:bg-[#0E4B82] text-[#202124] dark:text-[#C2E7FF] font-semibold"
+                  : "bg-[#F8F9FA] dark:bg-[#081726] text-[#5F6368] dark:text-[#94ADC7] hover:text-[#202124] dark:hover:text-[#E8F0F8]"
               }`}
             >
               {isEn ? "Regulated Professions" : "المهن المنظمة فقط"}
@@ -398,7 +398,7 @@ export default function UniversityExplorer({ sector = "all" }) {
 
         {/* Desktop Progressive Disclosure Filters */}
         {(filtersOpen || regionFilter !== "all" || branchFilter !== "all" || regulatedFilter !== "all") && (
-          <div className="hidden md:grid grid-cols-4 gap-2.5 pt-2.5 border-t border-[#E8EAED] dark:border-[#3C4043] items-center">
+          <div className="hidden md:grid grid-cols-4 gap-2.5 pt-2.5 border-t border-[#E8EAED] dark:border-[#213D5D] items-center">
             <AdminSelect
               inModal
               value={branchFilter}
@@ -497,8 +497,8 @@ export default function UniversityExplorer({ sector = "all" }) {
         <div className="lg:col-span-5 space-y-3">
           {/* University Degrees Grouped by Academic Branch (Collapsible Accordion like FP Families) */}
           {groupedDegreesByBranch.length > 0 && (
-            <AdminCard className="divide-y divide-[#F1F3F4] dark:divide-[#3C4043] overflow-hidden">
-              <div className="px-4 py-2 bg-[#F8F9FA] dark:bg-[#202124] flex items-center justify-between gap-2 text-[11px] font-semibold text-[#5F6368] dark:text-[#9AA0A6]">
+            <AdminCard className="divide-y divide-[#F1F3F4] dark:divide-[#213D5D] overflow-hidden">
+              <div className="px-4 py-2 bg-[#F8F9FA] dark:bg-[#081726] flex items-center justify-between gap-2 text-[11px] font-semibold text-[#5F6368] dark:text-[#94ADC7]">
                 <span className="flex items-center gap-1.5 min-w-0 truncate">
                   <GraduationCap className="w-3.5 h-3.5 text-[#1A73E8] dark:text-[#8AB4F8] shrink-0" />
                   <span className="truncate">
@@ -511,7 +511,7 @@ export default function UniversityExplorer({ sector = "all" }) {
                   type="button"
                   onClick={handleCopyAllBranches}
                   aria-label={isEn ? "Copy all university branches" : "نسخ عناوين كل المجالات الجامعية"}
-                  className="relative after:content-[''] after:absolute after:-inset-1.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white dark:bg-[#303134] border border-[#DADCE0] dark:border-[#3C4043] text-[#1967D2] dark:text-[#8AB4F8] hover:bg-[#E8F0FE] dark:hover:bg-[#3C4043] transition-colors cursor-pointer touch-manipulation shrink-0"
+                  className="relative after:content-[''] after:absolute after:-inset-1.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white dark:bg-[#162C46] border border-[#DADCE0] dark:border-[#213D5D] text-[#1967D2] dark:text-[#8AB4F8] hover:bg-[#E8F0FE] dark:hover:bg-[#213D5D] transition-colors cursor-pointer touch-manipulation shrink-0"
                 >
                   {copiedKey === "all_branches" ? (
                     <Check className="w-3 h-3 text-[#137333] dark:text-[#81C995]" />
@@ -541,8 +541,8 @@ export default function UniversityExplorer({ sector = "all" }) {
                         isEn ? "pr-2.5" : "pl-2.5"
                       } transition-colors ${
                         hasSelectedDeg && !isExpanded
-                          ? "bg-[#D3E3FD]/35 dark:bg-[#004A77]/45"
-                          : "hover:bg-[#F8F9FA] dark:hover:bg-[#303134]/60"
+                          ? "bg-[#D3E3FD]/35 dark:bg-[#0E4B82]/45"
+                          : "hover:bg-[#F8F9FA] dark:hover:bg-[#162C46]/60"
                       }`}
                     >
                       <button
@@ -554,23 +554,23 @@ export default function UniversityExplorer({ sector = "all" }) {
                         } cursor-pointer`}
                       >
                         <div className="min-w-0 flex-1 space-y-0.5">
-                          <div className="text-xs font-bold text-[#202124] dark:text-[#E8EAED] truncate">
+                          <div className="text-xs font-bold text-[#202124] dark:text-[#E8F0F8] truncate">
                             {isEn ? UNIVERSITY_BRANCH_EN_MAP[branch.id] || branch.nameEs : branch.nameAr}
                           </div>
-                          <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate">
+                          <div className="text-[11px] text-[#5F6368] dark:text-[#94ADC7] truncate">
                             <bdi dir="ltr">{branch.nameEs}</bdi> ·{" "}
                             <span className="font-mono font-medium">{branch.code}</span>
                           </div>
                         </div>
 
                         <div className="flex items-center gap-2 shrink-0">
-                          <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums bg-[#E9EEF6] dark:bg-[#303134] text-[#1967D2] dark:text-[#8AB4F8]">
+                          <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums bg-[#E9EEF6] dark:bg-[#162C46] text-[#1967D2] dark:text-[#8AB4F8]">
                             {degrees.length}
                           </span>
                           {isExpanded ? (
-                            <ChevronUp className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6]" />
+                            <ChevronUp className="w-4 h-4 text-[#5F6368] dark:text-[#94ADC7]" />
                           ) : (
-                            <ChevronDown className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6]" />
+                            <ChevronDown className="w-4 h-4 text-[#5F6368] dark:text-[#94ADC7]" />
                           )}
                         </div>
                       </button>
@@ -588,7 +588,7 @@ export default function UniversityExplorer({ sector = "all" }) {
                             ? `Copy ${branch.nameEs} (${degrees.length})`
                             : `نسخ ${branch.nameAr} وتخصصاتها`
                         }
-                        className="relative after:content-[''] after:absolute after:-inset-2 p-2 rounded-full text-[#5F6368] dark:text-[#9AA0A6] hover:bg-[#E9EEF6] dark:hover:bg-[#303134] hover:text-[#1A73E8] dark:hover:text-[#8AB4F8] transition-colors cursor-pointer touch-manipulation shrink-0"
+                        className="relative after:content-[''] after:absolute after:-inset-2 p-2 rounded-full text-[#5F6368] dark:text-[#94ADC7] hover:bg-[#E9EEF6] dark:hover:bg-[#162C46] hover:text-[#1A73E8] dark:hover:text-[#8AB4F8] transition-colors cursor-pointer touch-manipulation shrink-0"
                       >
                         {isBranchCopied ? (
                           <Check className="w-3.5 h-3.5 text-[#137333] dark:text-[#81C995]" />
@@ -599,7 +599,7 @@ export default function UniversityExplorer({ sector = "all" }) {
                     </div>
 
                     {isExpanded && (
-                      <div className="bg-[#F8F9FA]/60 dark:bg-[#202124]/45 divide-y divide-[#F1F3F4] dark:divide-[#3C4043] border-t border-[#E8EAED] dark:border-[#3C4043]">
+                      <div className="bg-[#F8F9FA]/60 dark:bg-[#081726]/45 divide-y divide-[#F1F3F4] dark:divide-[#213D5D] border-t border-[#E8EAED] dark:border-[#213D5D]">
                         {degrees.map((deg) => {
                           const recId = `deg_${deg.id}`;
                           const isActive = activeRecord?.id === recId;
@@ -612,15 +612,15 @@ export default function UniversityExplorer({ sector = "all" }) {
                                 isEn ? "text-left" : "text-right"
                               } transition-colors cursor-pointer ${
                                 isActive
-                                  ? "bg-[#D3E3FD]/55 dark:bg-[#004A77]/70"
-                                  : "hover:bg-[#E9EEF6]/60 dark:hover:bg-[#303134]/60"
+                                  ? "bg-[#D3E3FD]/55 dark:bg-[#0E4B82]/70"
+                                  : "hover:bg-[#E9EEF6]/60 dark:hover:bg-[#162C46]/60"
                               }`}
                             >
                               <div className="min-w-0 flex-1 space-y-0.5">
-                                <div className="text-xs font-semibold text-[#202124] dark:text-[#E8EAED] truncate">
+                                <div className="text-xs font-semibold text-[#202124] dark:text-[#E8F0F8] truncate">
                                   {isEn ? DEGREE_EN_MAP[deg.id]?.titleEn || deg.titleEs : deg.titleAr}
                                 </div>
-                                <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
+                                <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#5F6368] dark:text-[#94ADC7]">
                                   <span className="truncate">
                                     <bdi dir="ltr">{deg.titleEs}</bdi>
                                   </span>
@@ -635,9 +635,9 @@ export default function UniversityExplorer({ sector = "all" }) {
                                 </div>
                               </div>
                               {isEn ? (
-                                <ChevronRight className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                                <ChevronRight className="w-4 h-4 text-[#5F6368] dark:text-[#94ADC7] shrink-0" />
                               ) : (
-                                <ChevronLeft className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                                <ChevronLeft className="w-4 h-4 text-[#5F6368] dark:text-[#94ADC7] shrink-0" />
                               )}
                             </button>
                           );
@@ -652,7 +652,7 @@ export default function UniversityExplorer({ sector = "all" }) {
 
           {/* Flat Immediately-Scannable Universities Directory */}
           {filteredUniversities.length === 0 ? (
-            <AdminCard className="p-6 text-center text-xs text-[#5F6368] dark:text-[#9AA0A6] space-y-2">
+            <AdminCard className="p-6 text-center text-xs text-[#5F6368] dark:text-[#94ADC7] space-y-2">
               <div>{isEn ? "No matching universities." : "لا توجد جامعات مطابقة."}</div>
               {activeFilterCount > 0 && (
                 <AdminButton variant="secondary" size="sm" onClick={resetAllFilters}>
@@ -661,8 +661,8 @@ export default function UniversityExplorer({ sector = "all" }) {
               )}
             </AdminCard>
           ) : (
-            <AdminCard className="divide-y divide-[#F1F3F4] dark:divide-[#3C4043] overflow-hidden">
-              <div className="px-4 py-2 bg-[#F8F9FA] dark:bg-[#202124] flex items-center justify-between text-[11px] font-semibold text-[#5F6368] dark:text-[#9AA0A6]">
+            <AdminCard className="divide-y divide-[#F1F3F4] dark:divide-[#213D5D] overflow-hidden">
+              <div className="px-4 py-2 bg-[#F8F9FA] dark:bg-[#081726] flex items-center justify-between text-[11px] font-semibold text-[#5F6368] dark:text-[#94ADC7]">
                 <span>{isEn ? `Universities · ${filteredUniversities.length}` : `الجامعات · ${filteredUniversities.length}`}</span>
                 {branchFilter !== "all" && (
                   <button
@@ -688,15 +688,15 @@ export default function UniversityExplorer({ sector = "all" }) {
                       isEn ? "text-left" : "text-right"
                     } transition-colors cursor-pointer ${
                       isActive
-                        ? "bg-[#D3E3FD]/55 dark:bg-[#004A77]/70"
-                        : "hover:bg-[#F8F9FA] dark:hover:bg-[#303134]/60"
+                        ? "bg-[#D3E3FD]/55 dark:bg-[#0E4B82]/70"
+                        : "hover:bg-[#F8F9FA] dark:hover:bg-[#162C46]/60"
                     }`}
                   >
                     <div className="min-w-0 flex-1 space-y-0.5">
-                      <div className="text-xs font-semibold text-[#202124] dark:text-[#E8EAED] truncate">
+                      <div className="text-xs font-semibold text-[#202124] dark:text-[#E8F0F8] truncate">
                         {isEn ? u.nameEs : u.nameAr}
                       </div>
-                      <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate">
+                      <div className="text-[11px] text-[#5F6368] dark:text-[#94ADC7] truncate">
                         <span className="font-mono font-semibold text-[#1967D2] dark:text-[#8AB4F8]">
                           <bdi dir="ltr">{u.acronym}</bdi>
                         </span>
@@ -708,9 +708,9 @@ export default function UniversityExplorer({ sector = "all" }) {
                       </div>
                     </div>
                     {isEn ? (
-                      <ChevronRight className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                      <ChevronRight className="w-4 h-4 text-[#5F6368] dark:text-[#94ADC7] shrink-0" />
                     ) : (
-                      <ChevronLeft className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] shrink-0" />
+                      <ChevronLeft className="w-4 h-4 text-[#5F6368] dark:text-[#94ADC7] shrink-0" />
                     )}
                   </button>
                 );
@@ -727,7 +727,7 @@ export default function UniversityExplorer({ sector = "all" }) {
               onSelectRecordId={(id) => handleSelectRecord(id)}
             />
           ) : (
-            <AdminCard className="p-8 text-center text-xs text-[#5F6368] dark:text-[#9AA0A6]">
+            <AdminCard className="p-8 text-center text-xs text-[#5F6368] dark:text-[#94ADC7]">
               {isEn ? "Select a university or degree." : "اختر جامعة أو تخصصاً."}
             </AdminCard>
           )}

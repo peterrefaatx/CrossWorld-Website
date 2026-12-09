@@ -271,7 +271,7 @@ export function TeamTopbar({
 
     if (totalCount === 0) {
       return (
-        <div className="p-4 text-center text-xs text-[#5F6368] dark:text-[#9AA0A6]">
+        <div className="p-4 text-center text-xs text-[#5F6368] dark:text-[#94ADC7]">
           No matching files or tasks found for{" "}
           <strong>"{searchQuery}"</strong>
         </div>
@@ -279,12 +279,12 @@ export function TeamTopbar({
     }
 
     return (
-      <div className="divide-y divide-[#F0F4F9] dark:divide-[#3C4043]">
+      <div className="divide-y divide-[#F0F4F9] dark:divide-[#213D5D]">
         {/* Clients / Opened Files */}
         {searchResults.clients.length > 0 && (
           <div className="p-2">
             <div className="flex items-center justify-between px-2.5 py-1">
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-[#5F6368] dark:text-[#9AA0A6]">
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-[#5F6368] dark:text-[#94ADC7]">
                 Opened Files ({searchResults.totalClients})
               </span>
               {searchResults.totalClients > 5 && (
@@ -308,22 +308,22 @@ export function TeamTopbar({
                 onClick={() => handleSelectClient(c)}
                 className={`w-full text-left px-2.5 py-2 rounded-lg flex items-center justify-between transition-colors cursor-pointer group ${
                   highlightedIdx === idx
-                    ? "bg-[#E8F0FE] dark:bg-[#004A77]/60"
-                    : "hover:bg-[#F0F4F9] dark:hover:bg-[#252729]"
+                    ? "bg-[#E8F0FE] dark:bg-[#0E4B82]/60"
+                    : "hover:bg-[#F0F4F9] dark:hover:bg-[#0B1C2F]"
                 }`}
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <FolderKanban className="w-4 h-4 text-[#1A73E8] dark:text-[#8AB4F8] shrink-0" />
                   <div className="min-w-0">
-                    <span className="font-medium text-xs text-[#202124] dark:text-[#E8EAED] block truncate">
+                    <span className="font-medium text-xs text-[#202124] dark:text-[#E8F0F8] block truncate">
                       {c.fullName}
                     </span>
-                    <span className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] block truncate">
+                    <span className="text-[11px] text-[#5F6368] dark:text-[#94ADC7] block truncate">
                       {[c.phone, c.program].filter(Boolean).join(" • ")}
                     </span>
                   </div>
                 </div>
-                <span className="text-[10px] px-1.5 py-0.5 rounded font-medium bg-[#E8F0FE] text-[#1967D2] dark:bg-[#004A77] dark:text-[#C2E7FF] shrink-0 ml-2">
+                <span className="text-[10px] px-1.5 py-0.5 rounded font-medium bg-[#E8F0FE] text-[#1967D2] dark:bg-[#0E4B82] dark:text-[#C2E7FF] shrink-0 ml-2">
                   File
                 </span>
               </button>
@@ -335,7 +335,7 @@ export function TeamTopbar({
         {searchResults.tasks.length > 0 && (
           <div className="p-2">
             <div className="flex items-center justify-between px-2.5 py-1">
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-[#5F6368] dark:text-[#9AA0A6]">
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-[#5F6368] dark:text-[#94ADC7]">
                 Tasks ({searchResults.totalTasks})
               </span>
               {searchResults.totalTasks > 5 && (
@@ -361,17 +361,17 @@ export function TeamTopbar({
                   onClick={() => handleSelectTask(t)}
                   className={`w-full text-left px-2.5 py-2 rounded-lg flex items-center justify-between transition-colors cursor-pointer group ${
                     highlightedIdx === flatIdx
-                      ? "bg-[#E8F0FE] dark:bg-[#004A77]/60"
-                      : "hover:bg-[#F0F4F9] dark:hover:bg-[#252729]"
+                      ? "bg-[#E8F0FE] dark:bg-[#0E4B82]/60"
+                      : "hover:bg-[#F0F4F9] dark:hover:bg-[#0B1C2F]"
                   }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <CheckSquare className="w-4 h-4 text-[#1E8E3E] dark:text-[#81C995] shrink-0" />
                     <div className="min-w-0">
-                      <span className="font-medium text-xs text-[#202124] dark:text-[#E8EAED] block truncate">
+                      <span className="font-medium text-xs text-[#202124] dark:text-[#E8F0F8] block truncate">
                         {t.title}
                       </span>
-                      <span className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] block truncate">
+                      <span className="text-[11px] text-[#5F6368] dark:text-[#94ADC7] block truncate">
                         {t.clientName ? `Case: ${t.clientName}` : "General Task"}
                       </span>
                     </div>
@@ -392,7 +392,7 @@ export function TeamTopbar({
 
   return (
     <header
-      className="fixed top-0 left-0 right-0 w-full z-50 bg-[#F0F4F9] dark:bg-[#202124] border-0 shadow-none px-3 sm:pr-6 flex items-center justify-between gap-2 sm:gap-4 transition-colors duration-150 select-none"
+      className="fixed top-0 left-0 right-0 w-full z-50 bg-[#F0F4F9] dark:bg-[#081726] border-0 shadow-none px-3 sm:pr-6 flex items-center justify-between gap-2 sm:gap-4 transition-colors duration-150 select-none"
       style={{
         paddingTop: "env(safe-area-inset-top, 0px)",
         height: "calc(4rem + env(safe-area-inset-top, 0px))",
@@ -403,7 +403,7 @@ export function TeamTopbar({
         <button
           type="button"
           onClick={onToggleSidebar}
-          className="w-10 h-10 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer active:scale-95"
+          className="w-10 h-10 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#94ADC7] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer active:scale-95"
           title="Main menu"
           aria-label="Toggle navigation menu"
         >
@@ -422,7 +422,7 @@ export function TeamTopbar({
           />
 
           <div className="flex items-baseline">
-            <span className="font-gsc font-medium text-[17px] sm:text-[18px] tracking-[-0.02em] text-[#5F6368] dark:text-[#9AA0A6] ml-1.5 hidden xs:inline">
+            <span className="font-gsc font-medium text-[17px] sm:text-[18px] tracking-[-0.02em] text-[#5F6368] dark:text-[#94ADC7] ml-1.5 hidden xs:inline">
               Team
             </span>
           </div>
@@ -435,8 +435,8 @@ export function TeamTopbar({
         className="hidden sm:flex flex-1 max-w-xl mx-3 lg:mx-8 relative"
       >
         <div className="relative w-full">
-          <div className="flex items-center w-full h-10 px-4 rounded-full bg-[#E9EEF6] dark:bg-[#303134] text-[#202124] dark:text-[#E8EAED] border-0 focus-within:bg-white dark:focus-within:bg-[#202124] focus-within:ring-2 focus-within:ring-[#1A73E8]/30 dark:focus-within:ring-[#8AB4F8]/40 focus-within:shadow-md transition-all duration-150">
-            <Search className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6] shrink-0 mr-2.5" />
+          <div className="flex items-center w-full h-10 px-4 rounded-full bg-[#E9EEF6] dark:bg-[#162C46] text-[#202124] dark:text-[#E8F0F8] border-0 focus-within:bg-white dark:focus-within:bg-[#081726] focus-within:ring-2 focus-within:ring-[#1A73E8]/30 dark:focus-within:ring-[#8AB4F8]/40 focus-within:shadow-md transition-all duration-150">
+            <Search className="w-4 h-4 text-[#5F6368] dark:text-[#94ADC7] shrink-0 mr-2.5" />
             <input
               ref={desktopInputRef}
               type="text"
@@ -445,7 +445,7 @@ export function TeamTopbar({
               onFocus={() => setSearchOpen(true)}
               onKeyDown={handleSearchKeyDown}
               placeholder="Search clients, phone numbers, tasks... (/)"
-              className="w-full bg-transparent border-none outline-none text-xs sm:text-[13px] text-[#202124] dark:text-[#E8EAED] placeholder-[#5F6368] dark:placeholder-[#9AA0A6] font-normal shadow-none focus:shadow-none focus:ring-0"
+              className="w-full bg-transparent border-none outline-none text-xs sm:text-[13px] text-[#202124] dark:text-[#E8F0F8] placeholder-[#5F6368] dark:placeholder-[#94ADC7] font-normal shadow-none focus:shadow-none focus:ring-0"
               style={{
                 backgroundColor: "transparent",
                 borderColor: "transparent",
@@ -456,7 +456,7 @@ export function TeamTopbar({
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
-                className="text-xs text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-white px-1.5 py-0.5 rounded cursor-pointer"
+                className="text-xs text-[#5F6368] dark:text-[#94ADC7] hover:text-[#202124] dark:hover:text-white px-1.5 py-0.5 rounded cursor-pointer"
                 title="Clear query"
               >
                 <X className="w-3.5 h-3.5" />
@@ -467,7 +467,7 @@ export function TeamTopbar({
 
         {/* Desktop Live Search Dropdown */}
         {searchOpen && searchQuery.trim() && (
-          <div className="absolute top-full left-0 right-0 mt-2 z-50 rounded-lg bg-white dark:bg-[#303134] shadow-2xl border-0 overflow-hidden max-h-[75vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-150 font-gsc">
+          <div className="absolute top-full left-0 right-0 mt-2 z-50 rounded-lg bg-white dark:bg-[#162C46] shadow-2xl border-0 overflow-hidden max-h-[75vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-150 font-gsc">
             {renderResultsList()}
           </div>
         )}
@@ -476,7 +476,7 @@ export function TeamTopbar({
       {/* ── Mobile Search Overlay (< sm) ── */}
       {mobileSearchOpen && (
         <div
-          className="sm:hidden absolute inset-0 z-50 bg-[#F5F6F8] dark:bg-[#202124] px-2.5 flex items-center gap-2 animate-in fade-in duration-150"
+          className="sm:hidden absolute inset-0 z-50 bg-[#F5F6F8] dark:bg-[#081726] px-2.5 flex items-center gap-2 animate-in fade-in duration-150"
           style={{
             paddingTop: "env(safe-area-inset-top, 0px)",
             height: "calc(4rem + env(safe-area-inset-top, 0px))",
@@ -488,15 +488,15 @@ export function TeamTopbar({
               setMobileSearchOpen(false);
               setSearchQuery("");
             }}
-            className="w-9 h-9 rounded-full flex items-center justify-center text-[#6B7280] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 shrink-0 cursor-pointer"
+            className="w-9 h-9 rounded-full flex items-center justify-center text-[#6B7280] dark:text-[#94ADC7] hover:bg-black/5 dark:hover:bg-white/10 shrink-0 cursor-pointer"
             aria-label="Back / Close search"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
 
           <div className="flex-1 min-w-0">
-            <div className="flex items-center w-full h-10 px-3 rounded-full bg-white dark:bg-[#303134] text-[#111827] dark:text-[#E8EAED] border-0 shadow-sm">
-              <Search className="w-4 h-4 text-[#6B7280] dark:text-[#9AA0A6] shrink-0 mr-2" />
+            <div className="flex items-center w-full h-10 px-3 rounded-full bg-white dark:bg-[#162C46] text-[#111827] dark:text-[#E8F0F8] border-0 shadow-sm">
+              <Search className="w-4 h-4 text-[#6B7280] dark:text-[#94ADC7] shrink-0 mr-2" />
               <input
                 ref={mobileInputRef}
                 type="text"
@@ -504,7 +504,7 @@ export function TeamTopbar({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyDown={handleSearchKeyDown}
                 placeholder="Search files, tasks..."
-                className="w-full bg-transparent border-none outline-none text-[13px] text-[#111827] dark:text-[#E8EAED] placeholder-[#9CA3AF] dark:placeholder-[#9AA0A6] shadow-none focus:shadow-none focus:ring-0"
+                className="w-full bg-transparent border-none outline-none text-[13px] text-[#111827] dark:text-[#E8F0F8] placeholder-[#9CA3AF] dark:placeholder-[#94ADC7] shadow-none focus:shadow-none focus:ring-0"
                 style={{
                   backgroundColor: "transparent",
                   borderColor: "transparent",
@@ -515,7 +515,7 @@ export function TeamTopbar({
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="p-1 text-[#5F6368] dark:text-[#9AA0A6] shrink-0"
+                  className="p-1 text-[#5F6368] dark:text-[#94ADC7] shrink-0"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -536,7 +536,7 @@ export function TeamTopbar({
             }
           }}
         >
-          <div className="max-h-[80vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#1E1F20] shadow-2xl border-0 overflow-hidden">
+          <div className="max-h-[80vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#081726] shadow-2xl border-0 overflow-hidden">
             {renderResultsList()}
           </div>
         </div>
@@ -546,7 +546,7 @@ export function TeamTopbar({
       <div className="flex items-center gap-1 sm:gap-2 shrink-0">
         {syncStatus?.state === "offline" && (
           <span
-            className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-[#E8F0FE] dark:bg-[#004A77] text-[#1967D2] dark:text-[#C2E7FF] text-[11px] font-semibold"
+            className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-[#E8F0FE] dark:bg-[#0E4B82] text-[#1967D2] dark:text-[#C2E7FF] text-[11px] font-semibold"
             title={syncStatus.lastError || "Offline — changes saved locally"}
           >
             <WifiOff className="w-3.5 h-3.5" />
@@ -571,7 +571,7 @@ export function TeamTopbar({
             setMobileSearchOpen(true);
             setTimeout(() => mobileInputRef.current?.focus(), 80);
           }}
-          className="sm:hidden w-9 h-9 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
+          className="sm:hidden w-9 h-9 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#94ADC7] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
           title="Search"
           aria-label="Search"
         >
@@ -582,7 +582,7 @@ export function TeamTopbar({
         <button
           type="button"
           onClick={() => (onOpenShortcuts ? onOpenShortcuts() : setHelpModalOpen(true))}
-          className="w-9 h-9 rounded-full hidden sm:flex items-center justify-center text-[#6B7280] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
+          className="w-9 h-9 rounded-full hidden sm:flex items-center justify-center text-[#6B7280] dark:text-[#94ADC7] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
           title="Help & Keyboard Shortcuts (?)"
           aria-label="Open workspace help and keyboard shortcuts"
         >
@@ -593,7 +593,7 @@ export function TeamTopbar({
         <button
           type="button"
           onClick={onOpenQuickAdd}
-          className="w-9 h-9 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer border-0 bg-transparent shadow-none"
+          className="w-9 h-9 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#94ADC7] hover:text-[#202124] dark:hover:text-[#E8F0F8] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer border-0 bg-transparent shadow-none"
           title="Quick Add"
           aria-label="Quick Add"
         >
@@ -604,7 +604,7 @@ export function TeamTopbar({
         <button
           type="button"
           onClick={() => setAdminTheme(isDark ? "zinc" : "dark")}
-          className="w-9 h-9 rounded-full flex items-center justify-center text-[#6B7280] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
+          className="w-9 h-9 rounded-full flex items-center justify-center text-[#6B7280] dark:text-[#94ADC7] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
           title={isDark ? "Switch to Light Theme" : "Switch to Dark Theme"}
           aria-label="Toggle theme"
         >
@@ -620,7 +620,7 @@ export function TeamTopbar({
           to="/"
           target="_blank"
           rel="noopener noreferrer"
-          className="w-9 h-9 rounded-full hidden sm:flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+          className="w-9 h-9 rounded-full hidden sm:flex items-center justify-center text-[#5F6368] dark:text-[#94ADC7] hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
           title="Open crossworldspain.com in new tab"
           aria-label="Open website in new tab"
         >
@@ -632,7 +632,7 @@ export function TeamTopbar({
           <button
             type="button"
             onClick={() => setProfileOpen((prev) => !prev)}
-            className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full ${currentUser?.color || "bg-[#1A73E8]"} hover:opacity-90 text-white flex items-center justify-center font-medium text-xs sm:text-sm tracking-wider uppercase transition-transform active:scale-95 ml-1 cursor-pointer ring-2 ring-white dark:ring-[#202124]`}
+            className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full ${currentUser?.color || "bg-[#1A73E8]"} hover:opacity-90 text-white flex items-center justify-center font-medium text-xs sm:text-sm tracking-wider uppercase transition-transform active:scale-95 ml-1 cursor-pointer ring-2 ring-white dark:ring-[#081726]`}
             title={`Account: ${currentUser?.name || "User"}`}
             aria-label="User account menu"
           >
@@ -641,23 +641,23 @@ export function TeamTopbar({
 
           {/* Profile Dropdown Menu */}
           {profileOpen && (
-            <div className="absolute right-0 mt-2 w-72 rounded-lg bg-white dark:bg-[#303134] border-0 shadow-2xl p-3 z-50 animate-in fade-in zoom-in-95 duration-150 font-gsc">
-              <div className="flex items-center gap-3 p-2.5 rounded-lg bg-[#F8FAFD] dark:bg-[#202124] mb-2 border-0">
+            <div className="absolute right-0 mt-2 w-72 rounded-lg bg-white dark:bg-[#162C46] border-0 shadow-2xl p-3 z-50 animate-in fade-in zoom-in-95 duration-150 font-gsc">
+              <div className="flex items-center gap-3 p-2.5 rounded-lg bg-[#F8FAFD] dark:bg-[#081726] mb-2 border-0">
                 <div
                   className={`w-10 h-10 rounded-full ${currentUser?.color || "bg-[#1A73E8]"} text-white flex items-center justify-center font-medium text-sm shrink-0 uppercase`}
                 >
                   {currentUser?.avatar || String(currentUser?.name || "U").slice(0, 1)}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="font-gsc font-medium text-xs text-[#202124] dark:text-[#E8EAED] truncate">
+                  <div className="font-gsc font-medium text-xs text-[#202124] dark:text-[#E8F0F8] truncate">
                     {currentUser?.name || "Team Member"}
                   </div>
                   {currentUser?.email && (
-                    <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate mt-0.5 font-mono">
+                    <div className="text-[11px] text-[#5F6368] dark:text-[#94ADC7] truncate mt-0.5 font-mono">
                       {currentUser.email}
                     </div>
                   )}
-                  <div className="inline-block mt-1 px-1.5 py-0.2 rounded text-[10px] font-semibold bg-[#E8F0FE] dark:bg-[#004A77] text-[#1A73E8] dark:text-[#8AB4F8] uppercase tracking-wider">
+                  <div className="inline-block mt-1 px-1.5 py-0.2 rounded text-[10px] font-semibold bg-[#E8F0FE] dark:bg-[#0E4B82] text-[#1A73E8] dark:text-[#8AB4F8] uppercase tracking-wider">
                     {currentUser?.isAdmin ? "Administrator" : currentUser?.role || "Team Member"}
                   </div>
                 </div>
@@ -667,9 +667,9 @@ export function TeamTopbar({
                 <Link
                   to="/team/settings"
                   onClick={() => setProfileOpen(false)}
-                  className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[#202124] dark:text-[#E8EAED] hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] transition-colors"
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[#202124] dark:text-[#E8F0F8] hover:bg-[#F1F3F4] dark:hover:bg-[#213D5D] transition-colors"
                 >
-                  <Settings className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6]" />
+                  <Settings className="w-4 h-4 text-[#5F6368] dark:text-[#94ADC7]" />
                   <span>
                     {currentUser?.isAdmin ? "Manage Team Accounts & Settings" : "Account & App Info"}
                   </span>
@@ -680,9 +680,9 @@ export function TeamTopbar({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setProfileOpen(false)}
-                  className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[#202124] dark:text-[#E8EAED] hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] transition-colors"
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[#202124] dark:text-[#E8F0F8] hover:bg-[#F1F3F4] dark:hover:bg-[#213D5D] transition-colors"
                 >
-                  <ExternalLink className="w-4 h-4 text-[#5F6368] dark:text-[#9AA0A6]" />
+                  <ExternalLink className="w-4 h-4 text-[#5F6368] dark:text-[#94ADC7]" />
                   <span>Visit crossworldspain.com</span>
                 </Link>
 
@@ -712,7 +712,7 @@ export function TeamTopbar({
         title="Workspace Guide & Shortcuts"
         description="Quick reference for CrossWorld Legal Operations Portal"
       >
-        <div className="space-y-4 font-gsc text-xs text-[#374151] dark:text-[#BDC1C6]">
+        <div className="space-y-4 font-gsc text-xs text-[#374151] dark:text-[#B9CBE0]">
           {/* Keyboard Shortcuts */}
           <div>
             <h4 className="font-semibold text-xs text-[#111827] dark:text-white uppercase tracking-wider mb-2 flex items-center gap-1.5">
@@ -720,15 +720,15 @@ export function TeamTopbar({
               <span>Keyboard Shortcuts</span>
             </h4>
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between p-2 rounded-lg bg-[#F8FAFD] dark:bg-[#202124]">
+              <div className="flex items-center justify-between p-2 rounded-lg bg-[#F8FAFD] dark:bg-[#081726]">
                 <span>Focus Global Search</span>
-                <kbd className="px-2 py-0.5 rounded bg-white dark:bg-[#303134] border border-[#E5E7EB] dark:border-[#3C4043] font-mono text-[11px] font-semibold text-[#111827] dark:text-white shadow-xs">
+                <kbd className="px-2 py-0.5 rounded bg-white dark:bg-[#162C46] border border-[#E5E7EB] dark:border-[#213D5D] font-mono text-[11px] font-semibold text-[#111827] dark:text-white shadow-xs">
                   /
                 </kbd>
               </div>
-              <div className="flex items-center justify-between p-2 rounded-lg bg-[#F8FAFD] dark:bg-[#202124]">
+              <div className="flex items-center justify-between p-2 rounded-lg bg-[#F8FAFD] dark:bg-[#081726]">
                 <span>Close Modals / Dismiss Search</span>
-                <kbd className="px-2 py-0.5 rounded bg-white dark:bg-[#303134] border border-[#E5E7EB] dark:border-[#3C4043] font-mono text-[11px] font-semibold text-[#111827] dark:text-white shadow-xs">
+                <kbd className="px-2 py-0.5 rounded bg-white dark:bg-[#162C46] border border-[#E5E7EB] dark:border-[#213D5D] font-mono text-[11px] font-semibold text-[#111827] dark:text-white shadow-xs">
                   Esc
                 </kbd>
               </div>
@@ -741,19 +741,19 @@ export function TeamTopbar({
               Extranjería Procedural Stages
             </h4>
             <div className="grid grid-cols-2 gap-1.5 text-[11px]">
-              <div className="p-2 rounded-lg bg-[#F8FAFD] dark:bg-[#202124] flex items-center gap-1.5">
+              <div className="p-2 rounded-lg bg-[#F8FAFD] dark:bg-[#081726] flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-blue-500 shrink-0" />
                 <span><strong className="text-[#111827] dark:text-white">En trámite</strong> (Under review)</span>
               </div>
-              <div className="p-2 rounded-lg bg-[#F8FAFD] dark:bg-[#202124] flex items-center gap-1.5">
+              <div className="p-2 rounded-lg bg-[#F8FAFD] dark:bg-[#081726] flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-amber-500 shrink-0" />
                 <span><strong className="text-[#111827] dark:text-white">Requerido</strong> (Subsanación)</span>
               </div>
-              <div className="p-2 rounded-lg bg-[#F8FAFD] dark:bg-[#202124] flex items-center gap-1.5">
+              <div className="p-2 rounded-lg bg-[#F8FAFD] dark:bg-[#081726] flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
                 <span><strong className="text-[#111827] dark:text-white">Favorable</strong> (Approved)</span>
               </div>
-              <div className="p-2 rounded-lg bg-[#F8FAFD] dark:bg-[#202124] flex items-center gap-1.5">
+              <div className="p-2 rounded-lg bg-[#F8FAFD] dark:bg-[#081726] flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-purple-500 shrink-0" />
                 <span><strong className="text-[#111827] dark:text-white">Toma de Huellas</strong> (TIE card)</span>
               </div>
@@ -761,11 +761,11 @@ export function TeamTopbar({
           </div>
 
           {/* Plazos & Instant Undo */}
-          <div className="p-3 rounded-xl bg-[#F8FAFD] dark:bg-[#202124] border border-[#DADCE0]/40 dark:border-[#3C4043]/40 text-[11px] space-y-1">
+          <div className="p-3 rounded-xl bg-[#F8FAFD] dark:bg-[#081726] border border-[#DADCE0]/40 dark:border-[#213D5D]/40 text-[11px] space-y-1">
             <p className="font-semibold text-[#111827] dark:text-white">
               Instant Task Toggle & Undo
             </p>
-            <p className="text-[#6B7280] dark:text-[#9AA0A6] leading-relaxed">
+            <p className="text-[#6B7280] dark:text-[#94ADC7] leading-relaxed">
               Checking off a task or reminder marks it completed immediately. A 5-second popup allows you to undo the action instantly with one tap.
             </p>
           </div>
