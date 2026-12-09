@@ -1646,7 +1646,6 @@ function FpPrivateDetailBody({ provider, campuses = [], record, onSelectRecordId
   const providerCampuses = campuses.length > 0 ? campuses : FP_CAMPUS_REGISTRY.filter((c) => c.providerId === provider.id);
   return (
     <div className="space-y-3">
-      {centerShortcut}
       <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#081726] space-y-1.5">
         <div className="font-bold">
           {isEn
