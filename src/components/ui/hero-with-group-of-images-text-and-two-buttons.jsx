@@ -36,13 +36,13 @@ function Hero({
           <div className="flex gap-4 sm:gap-5 flex-col">
             <h1
               className={`${
-                isRTL ? "text-[35px] xs:text-[38px] sm:text-4xl" : "text-[23px] sm:text-4xl"
-              } md:text-5xl lg:text-6xl xl:text-[64px] 2xl:text-[70px] font-bold tracking-tight ltr:text-left rtl:text-right text-[#FBF7F4] ltr:leading-[1.15] sm:ltr:leading-[1.15] rtl:leading-[1.20] sm:rtl:leading-[1.24] whitespace-pre-line`}
+                isRTL ? "text-[28px] xs:text-[32px] sm:text-4xl" : "text-[23px] sm:text-4xl"
+              } md:text-5xl lg:text-6xl xl:text-[64px] 2xl:text-[70px] font-bold tracking-tight ltr:text-left rtl:text-right text-[#FBF7F4] ltr:leading-[1.2] sm:ltr:leading-[1.15] rtl:leading-[1.3] sm:rtl:leading-[1.24] break-words max-w-full`}
             >
               {title}
             </h1>
             <p
-              className="text-base sm:text-lg md:text-xl lg:text-2xl leading-relaxed tracking-normal text-[#FBF7F4]/95 max-w-xl lg:max-w-3xl ltr:mr-auto ltr:ml-0 ltr:text-left rtl:ml-auto rtl:mr-0 rtl:text-right font-medium"
+              className="text-sm sm:text-lg md:text-xl lg:text-2xl leading-relaxed tracking-normal text-[#FBF7F4]/95 max-w-xl lg:max-w-3xl ltr:mr-auto ltr:ml-0 ltr:text-left rtl:ml-auto rtl:mr-0 rtl:text-right font-medium break-words"
             >
               {description}
             </p>

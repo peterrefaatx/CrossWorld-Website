@@ -13,6 +13,15 @@ const VIDEOS = [
   },
 ];
 
+const prefersReducedMotion = () => {
+  if (typeof window === "undefined" || !window.matchMedia) return false;
+  try {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  } catch {
+    return false;
+  }
+};
+
 const getIsMobile = () =>
   typeof window !== "undefined" && window.innerWidth <= 768;
 
@@ -198,7 +207,7 @@ export function HeroLogoMediaPlayer({ isRTL = false, onVideoReady }) {
         x5-playsinline="true"
         disablePictureInPicture
         disableRemotePlayback
-        preload="auto"
+        preload="metadata"
         onLoadedData={notifyVideoReady}
         onCanPlay={notifyVideoReady}
         onTimeUpdate={() => handleTimeUpdate(0)}
