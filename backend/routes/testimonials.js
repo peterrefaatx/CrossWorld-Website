@@ -7,6 +7,35 @@ const router = express.Router();
 const safeErr = (err, fallback = 'Internal server error') =>
   process.env.NODE_ENV === 'production' ? fallback : (err?.message || fallback);
 
+const ALLOWED_TESTIMONIAL_STATUSES = new Set(['pending', 'approved', 'rejected']);
+
+function pickTestimonialFields(body = {}, { isCreate = false } = {}) {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return null;
+  const out = {};
+  if (typeof body.name === 'string') out.name = body.name.trim().slice(0, 120);
+  if (typeof body.role === 'string') out.role = body.role.trim().slice(0, 120);
+  if (typeof body.country === 'string') out.country = body.country.trim().slice(0, 120);
+  if (typeof body.text === 'string') out.text = body.text.trim().slice(0, 2000);
+  if (typeof body.photo === 'string') out.photo = body.photo.trim().slice(0, 2000);
+  if (body.rating !== undefined) {
+    const num = Number.parseInt(String(body.rating), 10);
+    if (Number.isInteger(num) && num >= 1 && num <= 5) out.rating = num;
+  } else if (isCreate) {
+    out.rating = 5;
+  }
+  if (typeof body.status === 'string' && ALLOWED_TESTIMONIAL_STATUSES.has(body.status)) {
+    out.status = body.status;
+  } else if (isCreate) {
+    out.status = 'approved';
+  }
+  if (body.published !== undefined) {
+    out.published = Boolean(body.published);
+  } else if (isCreate) {
+    out.published = true;
+  }
+  return out;
+}
+
 // Get all testimonials (public)
 router.get('/', async (req, res) => {
   try {
@@ -97,7 +126,11 @@ router.patch('/:id/reject', authenticateToken, requireAdminOrEditor, async (req,
 // Create testimonial (admin & editor)
 router.post('/', authenticateToken, requireAdminOrEditor, async (req, res) => {
   try {
-    const testimonial = await database.testimonials.create(req.body);
+    const clean = pickTestimonialFields(req.body, { isCreate: true });
+    if (!clean || !clean.name || !clean.country || !clean.text) {
+      return res.status(400).json({ message: 'Testimonial name, country, and text are required' });
+    }
+    const testimonial = await database.testimonials.create(clean);
     await publishTestimonialsJson();
     res.status(201).json(testimonial);
   } catch (error) {
@@ -108,7 +141,11 @@ router.post('/', authenticateToken, requireAdminOrEditor, async (req, res) => {
 // Update testimonial (admin & editor)
 router.put('/:id', authenticateToken, requireAdminOrEditor, async (req, res) => {
   try {
-    const testimonial = await database.testimonials.update(req.params.id, req.body);
+    const clean = pickTestimonialFields(req.body, { isCreate: false });
+    if (!clean || Object.keys(clean).length === 0) {
+      return res.status(400).json({ message: 'Valid testimonial fields are required' });
+    }
+    const testimonial = await database.testimonials.update(req.params.id, clean);
     if (!testimonial) {
       return res.status(404).json({ message: 'Testimonial not found' });
     }

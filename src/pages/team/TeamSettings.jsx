@@ -5,12 +5,9 @@ import {
   Plus,
   Pencil,
   Trash2,
-  Check,
   User,
-  Lock,
   LogOut,
   AlertCircle,
-  Building2,
   Briefcase,
   Bell,
   Smartphone,
@@ -22,10 +19,8 @@ import {
   enablePushNotifications,
   disablePushNotifications,
   getNotificationPermissionState,
-  isPushNotificationSupported,
 } from "./teamNotifications";
 import {
-  AdminPageHeader,
   AdminCard,
   AdminCardHeader,
   AdminCardContent,
@@ -33,35 +28,13 @@ import {
   AdminButton,
   AdminBadge,
   AdminInput,
-  AdminSelect,
-  AdminDropdown,
   AdminModal,
   AdminConfirmModal,
 } from "@/components/admin";
 
-const COLOR_OPTIONS = [
-  { label: "Blue", value: "bg-blue-600", dot: "#1A73E8" },
-  { label: "Emerald", value: "bg-emerald-600", dot: "#1E8E3E" },
-  { label: "Purple", value: "bg-purple-600", dot: "#9334E9" },
-  { label: "Amber", value: "bg-amber-600", dot: "#D97706" },
-  { label: "Rose", value: "bg-rose-600", dot: "#E11D48" },
-  { label: "Cyan", value: "bg-cyan-600", dot: "#0891B2" },
-];
-
 export default function TeamSettings() {
   const { teamMembers, currentUser, clients, programs = [], store } = useTeamData();
   const navigate = useNavigate();
-
-  // Modal State for Add / Edit User
-  const [modalOpen, setModalOpen] = useState(false);
-  const [modalMode, setModalMode] = useState("add"); // 'add' | 'edit'
-  const [editingUserId, setEditingUserId] = useState(null);
-  const [formError, setFormError] = useState("");
-
-  // In-DOM Confirm Modal State (Never blocked by mobile browsers)
-  const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
-  const [userToDelete, setUserToDelete] = useState(null);
-  const [deleteError, setDeleteError] = useState("");
 
   // Programs Management State
   const [programsCollapsed, setProgramsCollapsed] = useState(true);
@@ -72,15 +45,6 @@ export default function TeamSettings() {
   const [programFormError, setProgramFormError] = useState("");
   const [deleteProgramConfirmOpen, setDeleteProgramConfirmOpen] = useState(false);
   const [programToDelete, setProgramToDelete] = useState(null);
-
-  const [userForm, setUserForm] = useState({
-    name: "",
-    email: "",
-    password: "",
-    role: "Immigration Specialist",
-    isAdmin: false,
-    color: "bg-blue-600",
-  });
 
   const [notificationState, setNotificationState] = useState(() => getNotificationPermissionState());
   const [notificationLoading, setNotificationLoading] = useState(false);
@@ -108,107 +72,6 @@ export default function TeamSettings() {
     }
   };
 
-  const handleOpenAdd = () => {
-    setModalMode("add");
-    setEditingUserId(null);
-    setFormError("");
-    setUserForm({
-      name: "",
-      email: "",
-      password: "",
-      role: "Immigration Specialist",
-      isAdmin: false,
-      color: COLOR_OPTIONS[Math.floor(Math.random() * COLOR_OPTIONS.length)].value,
-    });
-    setModalOpen(true);
-  };
-
-  const handleOpenEdit = (user) => {
-    setModalMode("edit");
-    setEditingUserId(user.id);
-    setFormError("");
-    setUserForm({
-      name: user.name,
-      email: user.email,
-      password: "",
-      role: user.role || "Team Member",
-      isAdmin: Boolean(user.isAdmin),
-      color: user.color || "bg-blue-600",
-    });
-    setModalOpen(true);
-  };
-
-  const handleSaveUser = (e) => {
-    e.preventDefault();
-    setFormError("");
-
-    if (!userForm.name.trim() || !userForm.email.trim()) {
-      setFormError("Name and email are required.");
-      return;
-    }
-
-    if (modalMode === "add") {
-      if (!userForm.password.trim()) {
-        setFormError("Password is required for new accounts.");
-        return;
-      }
-      const res = store.addUser({
-        name: userForm.name.trim(),
-        email: userForm.email.trim(),
-        password: userForm.password.trim(),
-        role: userForm.role.trim() || "Legal Assistant",
-        isAdmin: userForm.isAdmin,
-        color: userForm.color,
-      });
-
-      if (!res.success) {
-        setFormError(res.error || "Failed to create user.");
-        return;
-      }
-    } else {
-      const updatePayload = {
-        name: userForm.name.trim(),
-        email: userForm.email.trim(),
-        role: userForm.role.trim() || "Legal Assistant",
-        isAdmin: userForm.isAdmin,
-        color: userForm.color,
-      };
-      if (userForm.password.trim()) {
-        updatePayload.password = userForm.password.trim();
-      }
-
-      const res = store.updateUser(editingUserId, updatePayload);
-
-      if (!res.success) {
-        setFormError(res.error || "Failed to update user.");
-        return;
-      }
-    }
-
-    setModalOpen(false);
-  };
-
-  const handlePromptDelete = (user) => {
-    setDeleteError("");
-    setUserToDelete(user);
-    setDeleteConfirmOpen(true);
-  };
-
-  const handleConfirmDelete = () => {
-    if (!userToDelete) return;
-    setDeleteError("");
-
-    const res = store.deleteUser(userToDelete.id);
-    if (!res.success) {
-      setDeleteError(res.error || "Could not delete user.");
-      return;
-    }
-
-    setDeleteConfirmOpen(false);
-    setUserToDelete(null);
-  };
-
-  // Program Management Handlers
   const handleOpenAddProgram = () => {
     setProgramModalMode("add");
     setEditingProgramName("");
@@ -273,23 +136,6 @@ export default function TeamSettings() {
 
   return (
     <div className="space-y-4 font-gsc" dir="ltr">
-      {/* Delete error notification if any */}
-      {deleteError && (
-        <div className="p-3 rounded-lg bg-[#FCE8E6] dark:bg-[#3C1E1E] text-[#D93025] dark:text-[#F28B82] text-xs flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 shrink-0" />
-            <span>{deleteError}</span>
-          </div>
-          <button
-            type="button"
-            onClick={() => setDeleteError("")}
-            className="text-xs font-semibold hover:underline"
-          >
-            Dismiss
-          </button>
-        </div>
-      )}
-
       {/* Current User Card */}
       <AdminCard className="border-0 shadow-none">
         <AdminCardHeader
@@ -441,29 +287,6 @@ export default function TeamSettings() {
                   ) : (
                     <AdminBadge status="read">Member</AdminBadge>
                   )}
-
-                  {currentUser?.isAdmin && (
-                    <div className="flex items-center gap-1 pl-1 border-0">
-                      <AdminButton
-                        variant="ghost"
-                        size="icon"
-                        onClick={() => handleOpenEdit(member)}
-                        title="Edit User"
-                        aria-label={`Edit user ${member.name}`}
-                      >
-                        <Pencil className="w-3.5 h-3.5 text-[#5F6368] hover:text-[#1A73E8]" />
-                      </AdminButton>
-
-                      <AdminButton
-                        variant="ghost"
-                        size="icon-xs"
-                        onClick={() => handlePromptDelete(member)}
-                        title="Delete User"
-                      >
-                        <Trash2 className="w-3.5 h-3.5 text-[#5F6368] hover:text-[#D93025]" />
-                      </AdminButton>
-                    </div>
-                  )}
                 </div>
               </div>
             );
@@ -571,119 +394,6 @@ export default function TeamSettings() {
           </AdminCardContent>
         )}
       </AdminCard>
-
-      {/* Add / Edit User Modal (AdminModal) */}
-      <AdminModal
-        open={modalOpen}
-        onClose={() => setModalOpen(false)}
-        title={modalMode === "add" ? "Add New Team User" : "Edit User Account"}
-        description={
-          modalMode === "add"
-            ? "Create credentials for an admin or team member"
-            : "Update member permissions and credentials"
-        }
-      >
-        <form onSubmit={handleSaveUser} className="space-y-3">
-          {formError && (
-            <div className="p-2.5 rounded-lg bg-[#FCE8E6] dark:bg-[#3C1E1E] text-[#D93025] dark:text-[#F28B82] text-xs flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0" />
-              <span>{formError}</span>
-            </div>
-          )}
-
-          <AdminInput
-            label="Full Name"
-            required
-            value={userForm.name}
-            onChange={(e) => setUserForm({ ...userForm, name: e.target.value })}
-          />
-
-          <AdminInput
-            label="Email Address"
-            required
-            type="email"
-            value={userForm.email}
-            onChange={(e) => setUserForm({ ...userForm, email: e.target.value })}
-          />
-
-          <AdminInput
-            label={modalMode === "add" ? "Password" : "New Password (Optional)"}
-            required={modalMode === "add"}
-            type="password"
-            value={userForm.password}
-            onChange={(e) => setUserForm({ ...userForm, password: e.target.value })}
-          />
-
-          <AdminInput
-            label="Position / Job Title"
-            value={userForm.role}
-            onChange={(e) => setUserForm({ ...userForm, role: e.target.value })}
-          />
-
-          <AdminDropdown
-            label="System Access Level"
-            value={userForm.isAdmin ? "admin" : "member"}
-            onChange={(val) => setUserForm({ ...userForm, isAdmin: val === "admin" })}
-            options={[
-              { value: "member", label: "Team Member (Standard access)", icon: User },
-              { value: "admin", label: "Administrator (Full system management)", icon: Shield },
-            ]}
-            className="w-full"
-          />
-
-          {/* Color theme */}
-          <div className="space-y-1.5">
-            <label className="block text-xs font-medium text-[#202124] dark:text-[#E8F0F8]">
-              Avatar Color
-            </label>
-            <div className="flex items-center gap-2">
-              {COLOR_OPTIONS.map((c) => (
-                <button
-                  key={c.value}
-                  type="button"
-                  onClick={() => setUserForm({ ...userForm, color: c.value })}
-                  className={`w-7 h-7 rounded-full flex items-center justify-center transition-transform cursor-pointer ${c.value
-                    } ${userForm.color === c.value ? "ring-2 ring-offset-2 ring-[#1A73E8] scale-110" : "opacity-80 hover:opacity-100"}`}
-                >
-                  {userForm.color === c.value && <Check className="w-3.5 h-3.5 text-white" />}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="pt-2 flex justify-end gap-2">
-            <AdminButton variant="secondary" onClick={() => setModalOpen(false)}>
-              Cancel
-            </AdminButton>
-            <AdminButton variant="primary" type="submit">
-              {modalMode === "add" ? "Create Account" : "Save Changes"}
-            </AdminButton>
-          </div>
-        </form>
-      </AdminModal>
-
-      {/* Delete User Confirmation Modal (AdminConfirmModal) */}
-      <AdminConfirmModal
-        open={deleteConfirmOpen}
-        onClose={() => {
-          setDeleteConfirmOpen(false);
-          setUserToDelete(null);
-        }}
-        onConfirm={handleConfirmDelete}
-        title={
-          userToDelete?.id === currentUser?.id
-            ? "Delete Your Account?"
-            : `Delete "${userToDelete?.name}"?`
-        }
-        description={
-          userToDelete?.id === currentUser?.id
-            ? "You are about to delete your own account. You will be logged out immediately."
-            : `Are you sure you want to delete the account for ${userToDelete?.name} (${userToDelete?.email})? This user will no longer be able to log in.`
-        }
-        confirmLabel="Delete Account"
-        cancelLabel="Keep Account"
-        variant="danger"
-      />
 
       {/* Add / Edit Program Modal */}
       <AdminModal

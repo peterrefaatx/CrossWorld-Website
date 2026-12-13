@@ -294,12 +294,15 @@ export default function RichArticleBody({
       // Markdown Image: ![Alt text](url)
       const imgMatch = line.match(/^!\[([^\]]*)\]\(([^\)]+)\)$/);
       if (imgMatch) {
-        flushList();
-        elements.push({
-          type: 'image',
-          alt: imgMatch[1],
-          src: imgMatch[2],
-        });
+        const imgSrc = (imgMatch[2] || '').trim();
+        if (/^(https?:\/\/|\/(?!\/))/i.test(imgSrc)) {
+          flushList();
+          elements.push({
+            type: 'image',
+            alt: imgMatch[1],
+            src: imgSrc,
+          });
+        }
         continue;
       }
 

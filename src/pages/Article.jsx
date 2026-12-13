@@ -507,7 +507,7 @@ export default function Article() {
                   if (navigator.share) {
                     navigator.share({ title: articleTitle, url: shareUrl }).catch(() => {});
                   } else {
-                    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(articleTitle + '\n' + shareUrl)}`, '_blank');
+                    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(articleTitle + '\n' + shareUrl)}`, '_blank', 'noopener,noreferrer');
                   }
                 }}
                 className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-600/90 hover:bg-emerald-600 text-white text-xs font-bold rounded-[5px] transition-colors shadow-xs ml-auto rtl:mr-auto rtl:ml-0 cursor-pointer"

@@ -71,16 +71,31 @@ function resolveSafeRedirect(redirectParam, role, defaultPortal = "admin") {
       ? "/datacenter"
       : "/islamworld";
 
-  if (!redirectParam || !redirectParam.startsWith("/") || redirectParam.startsWith("//")) {
+  if (
+    !redirectParam ||
+    typeof redirectParam !== "string" ||
+    /[\x00-\x1f\\]/.test(redirectParam) ||
+    !redirectParam.startsWith("/") ||
+    redirectParam.startsWith("//")
+  ) {
     return defaultDest;
   }
-  if (redirectParam.startsWith("/islamworld/login") || redirectParam.startsWith("/team/login")) {
+  try {
+    const resolved = new URL(redirectParam, "https://crossworldspain.com");
+    if (resolved.origin !== "https://crossworldspain.com") {
+      return defaultDest;
+    }
+    const cleanPath = `${resolved.pathname}${resolved.search}${resolved.hash}`;
+    if (cleanPath.startsWith("/islamworld/login") || cleanPath.startsWith("/team/login")) {
+      return defaultDest;
+    }
+    if (role === "staff" && cleanPath.startsWith("/islamworld")) {
+      return "/datacenter";
+    }
+    return cleanPath;
+  } catch {
     return defaultDest;
   }
-  if (role === "staff" && redirectParam.startsWith("/islamworld")) {
-    return "/datacenter";
-  }
-  return redirectParam;
 }
 
 function LoginContent({ defaultPortal = "admin" }) {

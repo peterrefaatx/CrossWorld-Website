@@ -23,6 +23,13 @@ import {
 const router = express.Router();
 const isProd = () => process.env.NODE_ENV === 'production';
 
+// Strip password and raw trusted_devices (contains device_id tokens that bypass 2FA) from API responses
+const sanitizeAuthUser = (user) => {
+  if (!user) return null;
+  const { password: _pwd, trusted_devices: _td, ...safe } = user;
+  return safe;
+};
+
 // Validation middleware
 const validate = (req, res, next) => {
   const errors = validationResult(req);
@@ -144,7 +151,7 @@ router.post('/login',
     const ip = getClientIp(req);
     const normalizedEmail = (email || '').trim().toLowerCase();
 
-    const passwordLock = await checkLockout('admin_pwd', ip, normalizedEmail);
+    const passwordLock = await checkLockout('account_pwd', ip, normalizedEmail);
     if (passwordLock.isLocked) {
       return res.status(429).json({
         message: `Too many incorrect password attempts. Sign-in is locked for 4 hours. Please try again in ${passwordLock.remainingTime}.`,
@@ -156,7 +163,7 @@ router.post('/login',
     const isValidPassword = await bcrypt.compare(password, hashToCompare);
 
     if (!user || !isValidPassword) {
-      const result = await recordFailure('admin_pwd', ip, normalizedEmail);
+      const result = await recordFailure('account_pwd', ip, normalizedEmail);
       if (result.isLocked) {
         return res.status(429).json({
           message: 'Too many incorrect password attempts. Sign-in is locked for 4 hours.',
@@ -167,7 +174,7 @@ router.post('/login',
       });
     }
 
-    await clearFailures('admin_pwd', ip, normalizedEmail);
+    await clearFailures('account_pwd', ip, normalizedEmail);
 
     const userAgent = req.headers['user-agent'] || 'Unknown Browser';
     const tokenVersion = Number(user.token_version || 0);
@@ -467,8 +474,7 @@ router.get('/me', authenticateToken, async (req, res) => {
     if (!user) {
       return res.status(404).json({ message: 'User not found' });
     }
-    const { password, ...userWithoutPassword } = user;
-    res.json(userWithoutPassword);
+    res.json(sanitizeAuthUser(user));
   } catch (error) {
     res.status(500).json({ message: isProd() ? 'Failed to load user' : error.message });
   }
@@ -481,8 +487,7 @@ router.get('/users', authenticateToken, async (req, res) => {
       return res.status(403).json({ message: 'Access denied' });
     }
     const users = await database.users.findAll();
-    const usersWithoutPasswords = users.map(({ password, ...user }) => user);
-    res.json(usersWithoutPasswords);
+    res.json(users.map(sanitizeAuthUser));
   } catch (error) {
     res.status(500).json({ message: isProd() ? 'Failed to load users' : error.message });
   }
@@ -496,10 +501,8 @@ router.post('/users', authenticateToken,
       .normalizeEmail()
       .withMessage('Valid email is required'),
     body('password')
-      .isLength({ min: 8 })
-      .withMessage('Password must be at least 8 characters')
-      .matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]/)
-      .withMessage('Password must contain: uppercase, lowercase, number, and special character'),
+      .custom((val) => isStrongPassword(val))
+      .withMessage('Password must be at least 8 characters and include uppercase, lowercase, number, and special character'),
     body('full_name')
       .trim()
       .isLength({ min: 2, max: 100 })
@@ -531,8 +534,7 @@ router.post('/users', authenticateToken,
       role: role || 'editor'
     });
 
-    const { password: _, ...userWithoutPassword } = user;
-    res.status(201).json(userWithoutPassword);
+    res.status(201).json(sanitizeAuthUser(user));
   } catch (error) {
     res.status(500).json({ message: isProd() ? 'Failed to create user' : error.message });
   }
@@ -655,8 +657,7 @@ router.put('/users/:id',
       return res.status(404).json({ message: 'User not found' });
     }
 
-    const { password: _, ...userWithoutPassword } = user;
-    res.json(userWithoutPassword);
+    res.json(sanitizeAuthUser(user));
   } catch (error) {
     console.error('[Auth] PUT /users/:id error:', error?.message);
     res.status(500).json({ message: 'Failed to update user' });

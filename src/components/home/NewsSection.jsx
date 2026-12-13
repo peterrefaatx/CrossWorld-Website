@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Calendar } from "lucide-react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import { getOptimizedImageUrl } from "@/utils/imageOptimizer";
+import { safeHref } from "@/lib/utils";
 
 function NewsSection() {
   const { t, i18n } = useTranslation();
@@ -284,7 +285,7 @@ function NewsSection() {
                 >
                   {isExternalArticle(featuredArticle) ? (
                     <a
-                      href={featuredArticle.link}
+                      href={safeHref(featuredArticle.link)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="group relative block w-full h-full min-h-[360px] sm:min-h-[420px] lg:min-h-[460px] rounded-2xl overflow-hidden border border-slate-200/80 hover:border-slate-300 shadow-md hover:shadow-xl transition-all duration-300"
@@ -474,7 +475,7 @@ function NewsSection() {
                         className="flex-1"
                       >
                         {isExternalArticle(article) ? (
-                          <a href={article.link} target="_blank" rel="noopener noreferrer" className="block h-full">
+                          <a href={safeHref(article.link)} target="_blank" rel="noopener noreferrer" className="block h-full">
                             {content}
                           </a>
                         ) : (
@@ -551,7 +552,7 @@ function NewsSection() {
                       rootMargin="160px 0px 50px 0px"
                     >
                       {isExternalArticle(article) ? (
-                        <a href={article.link} target="_blank" rel="noopener noreferrer" className="block">
+                        <a href={safeHref(article.link)} target="_blank" rel="noopener noreferrer" className="block">
                           {cardContent}
                         </a>
                       ) : (

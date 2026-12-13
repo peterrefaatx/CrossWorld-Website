@@ -1,10 +1,12 @@
 import express from 'express';
 import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
+import mongoose from 'mongoose';
 import { database } from '../db/database.js';
 import { authenticateToken, requireAdmin } from '../middleware/auth.js';
 import { sendTeamPushNotification, getVapidPublicKey } from '../config/webPush.js';
 import TeamPushSubscription from '../models/TeamPushSubscription.js';
+import { isAllowedPushEndpoint } from '../utils/urlSecurity.js';
 import {
   DUMMY_BCRYPT_HASH,
   getClientIp,
@@ -77,7 +79,7 @@ router.post('/login', async (req, res) => {
     }
 
     const ip = getClientIp(req);
-    const lock = await checkLockout('team_pwd', ip, cleanEmail);
+    const lock = await checkLockout('account_pwd', ip, cleanEmail);
     if (lock.isLocked) {
       return res.status(429).json({
         success: false,
@@ -90,7 +92,7 @@ router.post('/login', async (req, res) => {
     const isValid = await bcrypt.compare(rawPassword, hashToCompare);
 
     if (!user || !isValid) {
-      const fail = await recordFailure('team_pwd', ip, cleanEmail);
+      const fail = await recordFailure('account_pwd', ip, cleanEmail);
       if (fail.isLocked) {
         return res.status(429).json({
           success: false,
@@ -100,7 +102,7 @@ router.post('/login', async (req, res) => {
       return res.status(401).json({ success: false, error: 'Invalid email or password.' });
     }
 
-    await clearFailures('team_pwd', ip, cleanEmail);
+    await clearFailures('account_pwd', ip, cleanEmail);
 
     if (user.role !== 'staff') {
       return res.status(403).json({
@@ -184,13 +186,27 @@ router.get('/users', async (req, res) => {
   }
 });
 
+function pickTeamUserProfileFields(body = {}, fixedId = null) {
+  const email = typeof body.email === 'string' ? body.email.trim().toLowerCase().slice(0, 200) : '';
+  const name = typeof body.name === 'string' ? body.name.trim().slice(0, 120) : '';
+  return {
+    ...(fixedId || body.id ? { id: String(fixedId || body.id).slice(0, 120) } : {}),
+    ...(email ? { email } : {}),
+    ...(name ? { name } : {}),
+    ...(typeof body.role === 'string' ? { role: body.role.trim().slice(0, 100) } : {}),
+    ...(body.isAdmin !== undefined ? { isAdmin: Boolean(body.isAdmin) } : {}),
+    ...(typeof body.avatar === 'string' ? { avatar: body.avatar.trim().slice(0, 16) } : {}),
+    ...(typeof body.color === 'string' ? { color: body.color.trim().slice(0, 40) } : {}),
+  };
+}
+
 router.post('/users', requireAdmin, async (req, res) => {
   try {
-    const user = req.body;
-    if (!user || !user.email) {
+    const profile = pickTeamUserProfileFields(req.body || {});
+    if (!profile.email) {
       return res.status(400).json({ error: 'User email is required' });
     }
-    const saved = await database.team.saveUser(user);
+    const saved = await database.team.saveUser(profile);
     res.status(201).json(sanitizeUser(saved));
   } catch (err) {
     res.status(500).json({ error: safeTeamErr(err, 'Failed to create team user') });
@@ -199,8 +215,8 @@ router.post('/users', requireAdmin, async (req, res) => {
 
 router.put('/users/:id', requireAdmin, async (req, res) => {
   try {
-    const user = { ...req.body, id: req.params.id };
-    const saved = await database.team.saveUser(user);
+    const profile = pickTeamUserProfileFields(req.body || {}, req.params.id);
+    const saved = await database.team.saveUser(profile);
     res.json(sanitizeUser(saved));
   } catch (err) {
     res.status(500).json({ error: safeTeamErr(err, 'Failed to update team user') });
@@ -559,20 +575,37 @@ router.get('/notifications/vapid-public-key', (req, res) => {
 router.post('/notifications/subscribe', async (req, res) => {
   try {
     const { subscription } = req.body || {};
-    if (!subscription || !subscription.endpoint || !subscription.keys) {
+    const endpoint = typeof subscription?.endpoint === 'string' ? subscription.endpoint.trim() : '';
+    const p256dh = typeof subscription?.keys?.p256dh === 'string' ? subscription.keys.p256dh.trim() : '';
+    const authKey = typeof subscription?.keys?.auth === 'string' ? subscription.keys.auth.trim() : '';
+    if (!endpoint || !p256dh || !authKey || p256dh.length > 512 || authKey.length > 512) {
       return res.status(400).json({ success: false, error: 'Invalid push subscription payload' });
     }
 
+    if (!(await isAllowedPushEndpoint(endpoint))) {
+      return res.status(400).json({ success: false, error: 'Unsupported or unsafe push subscription endpoint' });
+    }
+
     const authenticatedUserId = String(req.user.id);
+    if (mongoose.connection?.readyState === 1) {
+      const existing = await TeamPushSubscription.findOne({ endpoint }).lean();
+      if (existing && String(existing.userId) !== authenticatedUserId && existing.keys?.auth !== authKey) {
+        return res.status(409).json({
+          success: false,
+          error: 'Push endpoint belongs to another user. Please re-enable notifications on this device.',
+        });
+      }
+    }
+
     const userAgent = req.headers['user-agent'] || '';
     const ip = req.ip || '';
 
     await TeamPushSubscription.findOneAndUpdate(
-      { endpoint: subscription.endpoint },
+      { endpoint },
       {
-        endpoint: subscription.endpoint,
+        endpoint,
         userId: authenticatedUserId,
-        keys: subscription.keys,
+        keys: { p256dh, auth: authKey },
         device: { userAgent, ip },
       },
       { upsert: true, new: true }

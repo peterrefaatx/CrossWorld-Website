@@ -91,12 +91,25 @@ deletedSet.add("tm_3");
 deletedSet.add("tm_4");
 
 if (Array.isArray(db.teamUsers)) {
-  db.teamUsers = db.teamUsers.filter(
-    (u) =>
-      u &&
-      !deletedSet.has(String(u.id)) &&
-      (!u.email || !deletedSet.has(u.email.toLowerCase().trim()))
-  );
+  let scrubbedLegacyPwd = false;
+  db.teamUsers = db.teamUsers
+    .filter(
+      (u) =>
+        u &&
+        !deletedSet.has(String(u.id)) &&
+        (!u.email || !deletedSet.has(u.email.toLowerCase().trim()))
+    )
+    .map((u) => {
+      if ('password' in u) {
+        scrubbedLegacyPwd = true;
+        const { password: _pwd, ...safeUser } = u;
+        return safeUser;
+      }
+      return u;
+    });
+  if (scrubbedLegacyPwd) {
+    save();
+  }
 }
 if (Array.isArray(db.teamClients)) {
   db.teamClients = db.teamClients.filter((c) => c && !deletedSet.has(String(c.id)));
@@ -206,7 +219,7 @@ export const memoryDatabase = {
       const now = new Date().toISOString();
       const newSubmission = {
         ...submission,
-        status: submission.status || 'new',
+        status: 'new',
         id: db._counters.submissions++,
         created_at: now,
         created_date: now
@@ -353,14 +366,16 @@ export const memoryDatabase = {
       ),
     save: (user) => {
       if (!db.teamUsers) db.teamUsers = [];
-      const cleanEmail = user.email.toLowerCase().trim();
+      const { password: _pwd, ...safeUser } = user || {};
+      const cleanEmail = safeUser.email.toLowerCase().trim();
       const existingIdx = db.teamUsers.findIndex(
-        (u) => u.id === user.id || u.email.toLowerCase() === cleanEmail
+        (u) => u.id === safeUser.id || u.email.toLowerCase() === cleanEmail
       );
       if (existingIdx !== -1) {
+        const { password: _prevPwd, ...existingSafe } = db.teamUsers[existingIdx] || {};
         db.teamUsers[existingIdx] = {
-          ...db.teamUsers[existingIdx],
-          ...user,
+          ...existingSafe,
+          ...safeUser,
           email: cleanEmail,
           updatedAt: new Date().toISOString(),
         };
@@ -368,8 +383,8 @@ export const memoryDatabase = {
         return db.teamUsers[existingIdx];
       }
       const newUser = {
-        ...user,
-        id: user.id || `tm_${Date.now()}`,
+        ...safeUser,
+        id: safeUser.id || `tm_${Date.now()}`,
         email: cleanEmail,
         createdAt: new Date().toISOString(),
       };

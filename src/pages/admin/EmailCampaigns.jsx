@@ -399,7 +399,7 @@ export default function EmailCampaigns() {
     const subjectEncoded = encodeURIComponent(subject || "CrossWorld Updates");
     const bodyEncoded = encodeURIComponent(message || "");
     const mailtoUrl = `mailto:info@crossworldspain.com?bcc=${bcc}&subject=${subjectEncoded}&body=${bodyEncoded}`;
-    window.open(mailtoUrl, "_blank");
+    window.open(mailtoUrl, "_blank", "noopener,noreferrer");
   };
 
   return (

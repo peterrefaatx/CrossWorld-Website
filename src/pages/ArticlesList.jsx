@@ -25,6 +25,7 @@ import staticArticles from "@/data/articles";
 import { articles as apiArticles, rss } from "@/api/apiClient";
 import { CONTACT, WHATSAPP_MESSAGES } from "@/config/constants";
 import { getOptimizedImageUrl } from "@/utils/imageOptimizer";
+import { safeHref } from "@/lib/utils";
 
 export default function ArticlesList() {
   const { t, i18n } = useTranslation();
@@ -745,7 +746,7 @@ export default function ArticlesList() {
                         const isCrossWorld = currentTab === "articles";
                         const isExternal = isExternalArticle(article) || !isCrossWorld;
                         const articleUrl = isExternal
-                          ? article.link
+                          ? safeHref(article.link)
                           : `/${currentLang}/article/${getArticleSlug(article)}/`;
 
                         const CardWrapper = isExternal ? "a" : Link;
@@ -863,7 +864,7 @@ export default function ArticlesList() {
                         const isCrossWorld = currentTab === "articles";
                         const isExternal = isExternalArticle(article) || !isCrossWorld;
                         const articleUrl = isExternal
-                          ? article.link
+                          ? safeHref(article.link)
                           : `/${currentLang}/article/${getArticleSlug(article)}/`;
 
                         const CardWrapper = isExternal ? "a" : Link;

@@ -22,14 +22,20 @@ export const setMongoDBStatus = async (status) => {
 
   if (useMongoDB) {
     try {
-      // Sync/migrate existing data.json team users to MongoDB if empty
+      // Sync/migrate existing data.json team users to MongoDB if empty (strip any legacy password)
       const userCount = await TeamUserModel.countDocuments();
       if (userCount === 0) {
         const jsonUsers = await memoryDatabase.teamUsers.findAll();
         for (const u of jsonUsers) {
-          await TeamUserModel.findOneAndUpdate({ id: u.id }, { $set: u }, { upsert: true });
+          const { password: _pwd, ...safeUser } = u || {};
+          await TeamUserModel.findOneAndUpdate({ id: safeUser.id }, { $set: safeUser }, { upsert: true });
         }
       }
+      // Purge any legacy plaintext passwords previously stored on team_users documents
+      await TeamUserModel.updateMany(
+        { password: { $exists: true } },
+        { $unset: { password: '' } }
+      ).catch(() => {});
 
       // Sync programs if empty
       const progCount = await TeamProgramModel.countDocuments();
@@ -489,19 +495,20 @@ export const database = {
       return memoryDatabase.teamUsers.findByEmail(email);
     },
     saveUser: async (user) => {
+      const { password: _pwd, ...safeUser } = user || {};
       if (useMongoDB) {
-        const id = user.id || `tm_${Date.now()}`;
-        const cleanEmail = String(user.email || '').trim().toLowerCase();
-        const payload = { ...user, id, email: cleanEmail };
+        const id = safeUser.id || `tm_${Date.now()}`;
+        const cleanEmail = String(safeUser.email || '').trim().toLowerCase();
+        const payload = { ...safeUser, id, email: cleanEmail };
         const saved = await TeamUserModel.findOneAndUpdate(
           { id },
-          { $set: payload },
+          { $set: payload, $unset: { password: '' } },
           { upsert: true, new: true }
         ).lean();
         await memoryDatabase.teamUsers.save(payload);
         return toPlainObject(saved);
       }
-      return memoryDatabase.teamUsers.save(user);
+      return memoryDatabase.teamUsers.save(safeUser);
     },
     deleteUser: async (id) => {
       if (useMongoDB) {

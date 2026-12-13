@@ -36,17 +36,13 @@ const teamUserSchema = new mongoose.Schema(
       type: String,
       default: 'bg-blue-600',
     },
-    password: {
-      type: String,
-      default: '',
-    },
     createdAt: {
       type: String,
       default: () => new Date().toISOString(),
     },
   },
   {
-    strict: false,
+    strict: true,
     timestamps: true,
     collection: 'team_users',
   }

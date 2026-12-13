@@ -4,8 +4,59 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import sharp from 'sharp';
+import { isSafePublicHttpUrl } from '../utils/urlSecurity.js';
 
 const router = express.Router();
+const isProd = () => process.env.NODE_ENV === 'production';
+
+const ALLOWED_IMAGE_PROXY_REFERERS = {
+  'espanaenarabe.com': 'https://espanaenarabe.com/',
+  'www.espanaenarabe.com': 'https://espanaenarabe.com/',
+  'parainmigrantes.info': 'https://www.parainmigrantes.info/',
+  'www.parainmigrantes.info': 'https://www.parainmigrantes.info/',
+};
+
+const ALLOWED_RASTER_IMAGE_MIMES = new Set([
+  'image/jpeg',
+  'image/jpg',
+  'image/png',
+  'image/webp',
+  'image/gif',
+  'image/avif',
+]);
+
+async function fetchImageWithSafeRedirects(initialUrl, referer, maxRedirects = 3) {
+  let currentUrl = initialUrl;
+  for (let hop = 0; hop <= maxRedirects; hop += 1) {
+    if (!(await isSafePublicHttpUrl(currentUrl))) {
+      return { blocked: true };
+    }
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    let res;
+    try {
+      res = await fetch(currentUrl, {
+        headers: { Referer: referer },
+        redirect: 'manual',
+        signal: controller.signal,
+      });
+    } finally {
+      clearTimeout(timer);
+    }
+
+    if (res.status >= 300 && res.status < 400) {
+      const location = res.headers.get('location');
+      if (!location || hop === maxRedirects) {
+        return { badRedirect: true };
+      }
+      currentUrl = new URL(location, currentUrl).toString();
+      continue;
+    }
+
+    return { res };
+  }
+  return { badRedirect: true };
+}
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
@@ -57,38 +108,44 @@ const truncate = (text, maxLength = 200) => {
 // GET /api/v1/rss/image-proxy?url=...
 router.get('/image-proxy', async (req, res) => {
   try {
-    const imageUrl = req.query.url;
-    if (!imageUrl) {
-      return res.status(400).json({ error: 'Missing image url parameter' });
+    const rawUrl = req.query.url;
+    if (!rawUrl || typeof rawUrl !== 'string' || rawUrl.length > 2048) {
+      return res.status(400).json({ error: 'Missing or invalid image url parameter' });
     }
 
-    // Ensure the image URL belongs to allowed domains for security
-    let referer = '';
-    if (imageUrl.startsWith('https://espanaenarabe.com/') || imageUrl.startsWith('http://espanaenarabe.com/')) {
-      referer = 'https://espanaenarabe.com/';
-    } else if (imageUrl.startsWith('https://www.parainmigrantes.info/') || imageUrl.startsWith('http://www.parainmigrantes.info/') ||
-               imageUrl.startsWith('https://parainmigrantes.info/') || imageUrl.startsWith('http://parainmigrantes.info/')) {
-      referer = 'https://www.parainmigrantes.info/';
+    let parsedUrl;
+    try {
+      parsedUrl = new URL(rawUrl);
+    } catch {
+      return res.status(400).json({ error: 'Invalid image URL' });
     }
 
+    if (parsedUrl.protocol !== 'http:' && parsedUrl.protocol !== 'https:') {
+      return res.status(403).json({ error: 'Unsupported URL protocol' });
+    }
+
+    const referer = ALLOWED_IMAGE_PROXY_REFERERS[parsedUrl.hostname.toLowerCase()];
     if (!referer) {
       return res.status(403).json({ error: 'Access forbidden: Only espanaenarabe.com and parainmigrantes.info images can be proxied' });
     }
 
-    // Fetch the image from the origin site, spoofing the referer
-    const imgRes = await fetch(imageUrl, {
-      headers: {
-        'Referer': referer
-      }
-    });
-
-    if (!imgRes.ok) {
-      throw new Error(`Failed to fetch image from source: ${imgRes.status}`);
+    const fetchResult = await fetchImageWithSafeRedirects(parsedUrl.toString(), referer);
+    if (fetchResult.blocked) {
+      return res.status(403).json({ error: 'Blocked unsafe image target' });
+    }
+    if (fetchResult.badRedirect || !fetchResult.res) {
+      return res.status(502).json({ error: 'Invalid redirect from image origin' });
     }
 
-    const contentType = imgRes.headers.get('content-type') || '';
-    if (!contentType.startsWith('image/')) {
-      return res.status(400).json({ error: 'Source URL does not return a valid image' });
+    const imgRes = fetchResult.res;
+    if (!imgRes.ok) {
+      return res.status(502).json({ error: 'Failed to fetch image from upstream origin' });
+    }
+
+    const rawContentType = imgRes.headers.get('content-type') || '';
+    const mimeType = rawContentType.split(';')[0].trim().toLowerCase();
+    if (!ALLOWED_RASTER_IMAGE_MIMES.has(mimeType)) {
+      return res.status(400).json({ error: 'Source URL does not return an allowed raster image' });
     }
 
     const contentLength = parseInt(imgRes.headers.get('content-length') || '0', 10);
@@ -103,38 +160,39 @@ router.get('/image-proxy', async (req, res) => {
     }
 
     let outputBuffer = Buffer.from(blob);
-    let outputContentType = contentType || 'image/jpeg';
+    let outputContentType = mimeType;
 
     const requestedWidth = parseInt(req.query.w, 10);
-    const isResizableFormat =
-      contentType.startsWith('image/') &&
-      !contentType.includes('svg') &&
-      !contentType.includes('gif');
+    const isResizableFormat = mimeType !== 'image/gif';
 
     if (isResizableFormat && Number.isFinite(requestedWidth) && requestedWidth > 0) {
       const clampedWidth = Math.min(Math.max(requestedWidth, 100), 1200);
       try {
-        outputBuffer = await sharp(outputBuffer)
+        outputBuffer = await sharp(outputBuffer, { limitInputPixels: 40_000_000 })
           .rotate()
           .resize({ width: clampedWidth, withoutEnlargement: true })
           .webp({ quality: 78, effort: 4 })
           .toBuffer();
         outputContentType = 'image/webp';
-      } catch (sharpErr) {
-        // Fallback silently to original image buffer if sharp cannot decode
+      } catch {
+        // Fallback silently to original raster buffer if sharp cannot decode
       }
     }
 
     // Set headers and caching so the client/CDN caches the optimized image
     res.setHeader('Content-Type', outputContentType);
+    res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
     res.setHeader('Content-Length', outputBuffer.length);
     res.setHeader('Cache-Control', 'public, max-age=2592000, stale-while-revalidate=86400'); // Cache for 30 days
 
     res.send(outputBuffer);
   } catch (error) {
-    console.error('Error in image proxy:', error);
-    res.status(500).json({ error: 'Failed to proxy image', message: error.message });
+    console.error('Error in image proxy:', error?.message);
+    res.status(500).json({
+      error: 'Failed to proxy image',
+      ...(isProd() ? {} : { message: error?.message }),
+    });
   }
 });
 

@@ -209,13 +209,19 @@ export const recordDeletedChecklistItem = (id) => {
 const cleanUsersList = (list) => {
   if (!Array.isArray(list)) return [];
   const deleted = getDeletedIds();
-  return list.filter(
-    (u) =>
-      u &&
-      !PURGED_ACCOUNT_IDS.has(u.id) &&
-      !deleted.has(String(u.id)) &&
-      !deleted.has(String(u.email || "").toLowerCase().trim())
-  );
+  return list
+    .filter(
+      (u) =>
+        u &&
+        !PURGED_ACCOUNT_IDS.has(u.id) &&
+        !deleted.has(String(u.id)) &&
+        !deleted.has(String(u.email || "").toLowerCase().trim())
+    )
+    .map((u) => {
+      if (!u || typeof u !== "object") return u;
+      const { password: _pwd, trusted_devices: _td, ...safeUser } = u;
+      return safeUser;
+    });
 };
 
 // Hardcoded sample tasks and client files are removed; collections start clean and grow dynamically
@@ -875,8 +881,9 @@ export const teamStore = {
       if (data) {
         const parsed = JSON.parse(data);
         if (Array.isArray(parsed)) {
+          const hadSecretField = parsed.some((u) => u && ("password" in u || "trusted_devices" in u));
           const cleaned = cleanUsersList(parsed);
-          if (cleaned.length !== parsed.length) {
+          if (cleaned.length !== parsed.length || hadSecretField) {
             localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(cleaned));
           }
           cachedUsers = cleaned;
@@ -931,7 +938,6 @@ export const teamStore = {
       isAdmin: Boolean(userData.isAdmin),
       avatar: userData.avatar || getInitials(userData.name),
       color: userData.color || "bg-blue-600",
-      password: userData.password ? userData.password.trim() : "",
       createdAt: new Date().toISOString(),
     };
 
@@ -973,9 +979,10 @@ export const teamStore = {
       updates.avatar = getInitials(updates.name);
     }
 
+    const { password: _ignoredPwd, ...safeUpdates } = updates || {};
     const prevUserSnapshot = users[userIndex];
     const prevUsersSnapshot = [...users];
-    const updatedUser = { ...prevUserSnapshot, ...updates };
+    const updatedUser = { ...prevUserSnapshot, ...safeUpdates };
     const updatedUsers = [...users];
     updatedUsers[userIndex] = updatedUser;
 
@@ -1087,15 +1094,16 @@ export const teamStore = {
         });
         const data = await resp.json();
         if (resp.ok && data.success && data.user) {
-          cachedCurrentUser = data.user;
-          localStorage.setItem(STORAGE_AUTH_SESSION, JSON.stringify(data.user));
+          const { password: _pwd, trusted_devices: _td, ...safeUser } = data.user;
+          cachedCurrentUser = safeUser;
+          localStorage.setItem(STORAGE_AUTH_SESSION, JSON.stringify(safeUser));
           if (data.token) {
             localStorage.setItem("cw_team_jwt", data.token);
           }
           teamStore.syncWithBackend();
           notifyListeners();
           broadcastChange();
-          return { success: true, user: data.user };
+          return { success: true, user: safeUser };
         } else if (resp.status === 401 || (data && data.error)) {
           return {
             success: false,
@@ -1103,30 +1111,16 @@ export const teamStore = {
           };
         }
       } catch {
-        // Fallback to local user verification if backend unavailable
+        return {
+          success: false,
+          error: "Unable to reach the authentication server. Please check your connection and try again.",
+        };
       }
-    }
-
-    const users = teamStore.getUsers();
-    const account = users.find(
-      (a) =>
-        a.email &&
-        a.email.toLowerCase().trim() === cleanEmail &&
-        a.password &&
-        a.password === cleanPassword
-    );
-
-    if (account) {
-      const { password: _, ...safeUser } = account;
-      cachedCurrentUser = safeUser;
-      localStorage.setItem(STORAGE_AUTH_SESSION, JSON.stringify(safeUser));
-      notifyListeners();
-      return { success: true, user: safeUser };
     }
 
     return {
       success: false,
-      error: "Wrong email or password. Please verify your credentials.",
+      error: "Authentication requires an active server connection.",
     };
   },
 

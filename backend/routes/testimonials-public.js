@@ -4,10 +4,9 @@ import sharp from 'sharp';
 import cloudinary from '../config/cloudinary.js';
 import Testimonial from '../models/Testimonial.js';
 import { database } from '../db/database.js';
-import path from 'path';
-import fs from 'fs';
 
 const router = express.Router();
+const isProd = () => process.env.NODE_ENV === 'production';
 
 // Configure multer for memory storage
 const upload = multer({
@@ -26,15 +25,48 @@ const upload = multer({
 });
 
 // Public endpoint to submit a testimonial
-router.post('/', upload.single('photo'), async (req, res) => {
+router.post('/', (req, res, next) => {
+  upload.single('photo')(req, res, (err) => {
+    if (err) {
+      return res.status(400).json({
+        success: false,
+        message: err.message || 'Invalid photo upload',
+      });
+    }
+    next();
+  });
+}, async (req, res) => {
   try {
-    const { name, country, role, text, rating } = req.body;
+    const { name, country, role, text, rating } = req.body || {};
 
-    // Validation
-    if (!name || !country || !text || !rating) {
-      return res.status(400).json({ 
-        success: false, 
-        message: 'Name, country, text, and rating are required' 
+    if (
+      typeof name !== 'string' ||
+      typeof country !== 'string' ||
+      typeof text !== 'string'
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: 'Name, country, text, and rating are required',
+      });
+    }
+
+    const cleanName = name.trim();
+    const cleanCountry = country.trim();
+    const cleanRole = typeof role === 'string' ? role.trim() : '';
+    const cleanText = text.trim();
+    const parsedRating = Number.parseInt(String(rating ?? ''), 10);
+
+    if (!cleanName || !cleanCountry || !cleanText || !Number.isInteger(parsedRating) || parsedRating < 1 || parsedRating > 5) {
+      return res.status(400).json({
+        success: false,
+        message: 'Valid name, country, text, and rating (1-5) are required',
+      });
+    }
+
+    if (cleanName.length > 100 || cleanCountry.length > 100 || cleanRole.length > 100) {
+      return res.status(400).json({
+        success: false,
+        message: 'Name, country, and role must be 100 characters or fewer',
       });
     }
 
@@ -46,18 +78,26 @@ router.post('/', upload.single('photo'), async (req, res) => {
     }
 
     // Validate text length
-    if (text.length < 50 || text.length > 500) {
+    if (cleanText.length < 50 || cleanText.length > 500) {
       return res.status(400).json({ 
         success: false, 
         message: 'Testimonial text must be between 50 and 500 characters' 
       });
     }
 
-    // Process image with sharp: resize to 200x200, convert to webp, compress
-    const processedImage = await sharp(req.file.buffer)
-      .resize(200, 200, { fit: 'cover', position: 'center' })
-      .webp({ quality: 85 })
-      .toBuffer();
+    // Process image with sharp: resize to 200x200, convert to webp, compress (bounded pixel count)
+    let processedImage;
+    try {
+      processedImage = await sharp(req.file.buffer, { limitInputPixels: 25_000_000 })
+        .resize(200, 200, { fit: 'cover', position: 'center' })
+        .webp({ quality: 85 })
+        .toBuffer();
+    } catch {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid or unsupported image file',
+      });
+    }
 
     // Generate unique filename
     const filename = `testimonial-${Date.now()}-${Math.random().toString(36).substring(7)}.webp`;
@@ -81,11 +121,11 @@ router.post('/', upload.single('photo'), async (req, res) => {
 
     // Create testimonial with pending status
     const testimonialData = {
-      name: name.trim(),
-      country: country.trim(),
-      role: role ? role.trim() : '',
-      text: text.trim(),
-      rating: parseInt(rating),
+      name: cleanName,
+      country: cleanCountry,
+      role: cleanRole,
+      text: cleanText,
+      rating: parsedRating,
       photo: uploadResult.secure_url,
       status: 'pending',
       published: false
@@ -109,10 +149,12 @@ router.post('/', upload.single('photo'), async (req, res) => {
     });
 
   } catch (error) {
-    console.error('Error submitting testimonial:', error);
+    console.error('Error submitting testimonial:', error?.message);
     res.status(500).json({
       success: false,
-      message: error.message || 'Failed to submit testimonial. Please try again.'
+      message: isProd()
+        ? 'Failed to submit testimonial. Please try again.'
+        : (error?.message || 'Failed to submit testimonial. Please try again.')
     });
   }
 });

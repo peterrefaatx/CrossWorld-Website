@@ -115,11 +115,29 @@ app.use(helmet({
   }
 }));
 
-// Force HTTPS in production
+// Force HTTPS in production using an allowlisted canonical host (prevents Host header open redirects)
+const allowedBackendHosts = new Set(
+  [
+    'crossworld-backend.onrender.com',
+    'api.crossworldspain.com',
+    process.env.RENDER_EXTERNAL_HOSTNAME,
+    process.env.BACKEND_PUBLIC_HOST,
+    ...(process.env.ALLOWED_BACKEND_HOSTS ? process.env.ALLOWED_BACKEND_HOSTS.split(',') : []),
+  ]
+    .filter(Boolean)
+    .map((h) => h.trim().toLowerCase().replace(/^https?:\/\//, '').split('/')[0].split(':')[0])
+    .filter(Boolean)
+);
+
 if (process.env.NODE_ENV === 'production') {
   app.use((req, res, next) => {
     if (req.header('x-forwarded-proto') !== 'https') {
-      res.redirect(301, `https://${req.header('host')}${req.url}`);
+      const reqHost = String(req.hostname || '').trim().toLowerCase();
+      const targetHost = allowedBackendHosts.has(reqHost)
+        ? reqHost
+        : (process.env.BACKEND_PUBLIC_HOST || process.env.RENDER_EXTERNAL_HOSTNAME || 'crossworld-backend.onrender.com');
+      const safePath = typeof req.url === 'string' && req.url.startsWith('/') ? req.url : '/';
+      res.redirect(301, `https://${targetHost}${safePath}`);
     } else {
       next();
     }
