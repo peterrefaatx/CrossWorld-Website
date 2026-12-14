@@ -63,7 +63,7 @@ function PrivacyPolicy() {
                         </ul>
                       )}
                       {sub.note && (
-                        <p className="text-sm text-slate-600 italic mt-2">
+                        <p className="text-sm text-slate-600 mt-2">
                           {sub.note}
                         </p>
                       )}

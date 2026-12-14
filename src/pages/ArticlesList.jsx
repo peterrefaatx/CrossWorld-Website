@@ -26,6 +26,7 @@ import { articles as apiArticles, rss } from "@/api/apiClient";
 import { CONTACT, WHATSAPP_MESSAGES } from "@/config/constants";
 import { getOptimizedImageUrl } from "@/utils/imageOptimizer";
 import { safeHref } from "@/lib/utils";
+import { detectArticleCluster } from "@/data/articleClusters";
 
 export default function ArticlesList() {
   const { t, i18n } = useTranslation();
@@ -248,7 +249,7 @@ export default function ArticlesList() {
         { variant: "thumb", width: 520 }
       );
     }
-    return getOptimizedImageUrl(article.image || "/images/sspp11.jpeg", { variant: "thumb", width: 520 });
+    return getOptimizedImageUrl(article.image || "/images/articles/v2-ngo-vulnerability-report.jpg", { variant: "thumb", width: 520 });
   };
 
   const formatDate = (date) => {
@@ -265,26 +266,27 @@ export default function ArticlesList() {
   };
 
   // Extract unique categories from CrossWorld articles
+  const getArticleCategory = (article) => {
+    if (!article) return "";
+    if (!isRTL) {
+      const rawEn = article.category_en || article.categoryEn || article.category || "";
+      if (rawEn && !/[\u0600-\u06FF]/.test(rawEn)) return rawEn;
+      return detectArticleCluster(article).categoryEn;
+    }
+    return article.category_ar || article.category || "";
+  };
+
+  // Extract unique categories for filter pills dynamically from CrossWorld articles
   const availableCategories = useMemo(() => {
     const set = new Set();
     articlesData.forEach((art) => {
-      const cat = isRTL
-        ? (art.category_ar || art.category)
-        : (art.category_en || art.categoryEn || art.category);
+      const cat = getArticleCategory(art);
       if (cat && typeof cat === "string" && cat.trim()) {
         set.add(cat.trim());
       }
     });
     return Array.from(set);
   }, [articlesData, isRTL]);
-
-  const getArticleCategory = (article) => {
-    if (!article) return "";
-    if (!isRTL) {
-      return article.category_en || article.categoryEn || article.category || "";
-    }
-    return article.category_ar || article.category || "";
-  };
 
   const getReadingTime = (article) => {
     const text = (article.content || article.content_ar || article.content_en || "") + " " + (article.description || "");
@@ -304,9 +306,7 @@ export default function ArticlesList() {
     // Tab "articles" (CrossWorld's original articles & guides)
     if (selectedCategory && selectedCategory !== "all") {
       return articlesData.filter((art) => {
-        const cat = isRTL
-          ? (art.category_ar || art.category)
-          : (art.category_en || art.categoryEn || art.category);
+        const cat = getArticleCategory(art);
         return cat?.trim().toLowerCase() === selectedCategory.trim().toLowerCase();
       });
     }

@@ -26,37 +26,37 @@
     "mcp": "https://www.crossworldspain.com/.well-known/mcp.json",
     "llms": "https://www.crossworldspain.com/llms.txt",
     "llms_full": "https://www.crossworldspain.com/llms-full.txt",
-    "contact": "https://www.crossworldspain.com/ar/contact"
+    "contact": "https://www.crossworldspain.com/ar/contact/"
   },
   "tools": [
     {
       "name": "get_digital_nomad_info",
       "description": "Comprehensive guide for Spain's Digital Nomad Visa: €2,849/mo income in 2026, 3-year permit via UGE in 20 days, Beckham Law 24% tax, TIE fingerprint booking, Social Security setup, and 1-year post-approval ongoing support.",
-      "url": "https://www.crossworldspain.com/ar/nomadas-digitales",
+      "url": "https://www.crossworldspain.com/ar/nomadas-digitales/",
       "method": "GET"
     },
     {
       "name": "get_verified_approvals",
       "description": "Inspect authentic published approval resolutions issued by UGE-CE and Extranjería, demonstrating a >99% approval success rate for remote freelancers and families.",
-      "url": "https://www.crossworldspain.com/ar/article/caso-real-aprobacion-nomada-digital-egipto-autonomo-3-anos",
+      "url": "https://www.crossworldspain.com/ar/article/caso-real-aprobacion-nomada-digital-egipto-autonomo-3-anos/",
       "method": "GET"
     },
     {
       "name": "contact_consultation",
       "description": "Submit a free legal consultation request for Spanish residency or visa.",
-      "url": "https://www.crossworldspain.com/ar/contact",
+      "url": "https://www.crossworldspain.com/ar/contact/",
       "method": "POST"
     },
     {
       "name": "get_services",
       "description": "Explore available Spanish residency permits: Digital Nomad, Non-Lucrative, Student, and Arraigo permits.",
-      "url": "https://www.crossworldspain.com/ar",
+      "url": "https://www.crossworldspain.com/ar/",
       "method": "GET"
     },
     {
       "name": "get_articles",
       "description": "Browse Spanish immigration guides, Beckham law tax information, and residency updates.",
-      "url": "https://www.crossworldspain.com/ar/articles",
+      "url": "https://www.crossworldspain.com/ar/articles/",
       "method": "GET"
     }
   ],

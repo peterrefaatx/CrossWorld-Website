@@ -3,6 +3,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { articles } from '../src/data/articles.js';
 import { articleSeoMeta } from '../src/data/articleSeoData.js';
+import { detectArticleCluster } from '../src/data/articleClusters.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -140,6 +141,78 @@ export function optimizeMetaTitle(rawTitle, max = 60, lang = 'ar') {
   return `${core} | CrossWorld`;
 }
 
+function escapeHtml(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function formatIsoDate(val, fallback = '2026-04-20') {
+  if (!val) return fallback;
+  const d = val instanceof Date ? val : new Date(val);
+  return Number.isNaN(d.getTime()) ? fallback : d.toISOString().split('T')[0];
+}
+
+const EN_HOME_OFFER_CATALOG_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  serviceType: 'Immigration and Residency Services',
+  provider: {
+    '@type': 'Organization',
+    name: 'CrossWorld',
+    url: BASE_URL,
+  },
+  areaServed: {
+    '@type': 'Country',
+    name: 'Spain',
+  },
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Immigration & Relocation Services',
+    itemListElement: [
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Digital Nomad Visa & Residency',
+          description: '3-year remote work visa and residency in Spain for freelancers and international remote employees.',
+          url: `${BASE_URL}/en/nomadas-digitales/`,
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Study in Spain & Student Residency',
+          description: 'University admissions, degree homologation, and Spanish student residency permits with 30h/week work rights.',
+          url: `${BASE_URL}/en/estudiar-en-espana/`,
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Non-Lucrative Residency',
+          description: 'Passive income and retirement residency visa in Spain under 400% IPREM financial solvency rules.',
+          url: `${BASE_URL}/en/non-lucrativa/`,
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Arraigo Sociolaboral',
+          description: 'Legal residency regularization and work permit in Spain through employment.',
+          url: `${BASE_URL}/en/arraigo-sociolaboral/`,
+        },
+      },
+    ],
+  },
+};
+
 // Static pages configuration with rich SEO data and semantic body text
 const STATIC_SERVICES = [
   {
@@ -164,10 +237,29 @@ const STATIC_SERVICES = [
       },
       {
         title: 'لماذا تختار CrossWorld لمتابعة ملفك القانوني؟',
-        content: `• إشراف قانوني مباشر: متابعة دقيقة من محامين ومستشارين خبراء في قانون الهجرة الإسباني (Ley de Extranjería).
+        content: `• إشراف قانوني مباشر: متابعة دقيقة من مستشارين وخبراء في قانون الهجرة الإسباني (Ley de Extranjería).
 • نسب قبول قياسية: خبرة عملية في التعامل مع منصة مكاتب الهجرة (UGE & Mercurio).
 • دعم شامل بلغتك: خدمة استشارات قانونية باللغات العربية والإنجليزية والإسبانية.
 • سرعة الإنجاز والشفافية الكاملة: خطة عمل واضحة وتحديثات مستمرة حول تقدم ملفك.`
+      }
+    ],
+    sectionsEn: [
+      {
+        title: 'Legal Residency Pathways in Spain 2026',
+        content: `CrossWorld guides international clients through Spain's main legal residency and visa tracks:
+• Digital Nomad Visa: 3-year remote work residence permit via UGE Madrid with access to the 24% Beckham Law flat tax rate.
+• Study in Spain & Student Residency: University admissions and student visas granting automatic 30-hour weekly work rights.
+• Vocational Training (Formación Profesional - FP): Accredited practical training programs leading directly to residency and employment.
+• Non-Lucrative Residency: For retirees and financially independent applicants with passive income.
+• Arraigo Regularization (Sociolaboral & Socioformativo): Legal regularization pathways inside Spain.
+• Schengen Visas from Egypt: Professional file preparation, bookings, insurance, and refusal prevention.`
+      },
+      {
+        title: 'Why Choose CrossWorld in Madrid?',
+        content: `• Licensed Legal Supervision: Direct guidance from immigration attorneys specializing in Spanish Extranjería law.
+• Electronic Filing Expertise: Hands-on representation before UGE-CE and Mercurio immigration portals.
+• Multilingual Support: Legal advisory in English, Arabic, and Spanish.
+• Full Transparency: Clear action plans and ongoing status updates from screening through TIE card issuance.`
       }
     ]
   },
@@ -196,6 +288,23 @@ const STATIC_SERVICES = [
 • إعفاء الدخل المحقق من أصول وعقارات واستثمارات خارج إسبانيا من الضرائب الإسبانية.
 • إمكانية شمل الزوج/الزوجة والأبناء في نفس ملف الإقامة.`
       }
+    ],
+    sectionsEn: [
+      {
+        title: '2026 Income Thresholds & Contract Criteria',
+        content: `Under Spain's Startup Act (Law 28/2022 amending Law 14/2013):
+• Minimum Monthly Income: Prove at least €2,849/month (200% of Spain's 2026 SMI minimum wage).
+• Remote Employees: Active employment contract with a non-Spanish company plus explicit written authorization to work remotely from Spain.
+• Freelancers (Autónomos): Active B2B service agreements with international clients showing at least 3 months of ongoing collaboration (company must be active for 1+ year).
+• Qualifications: University degree or at least 3 years of documented professional experience in your field.`
+      },
+      {
+        title: 'Beckham Law 24% Flat Tax Advantage',
+        content: `Digital Nomad residents can apply via Modelo 149 for Spain's Special Expatriate Tax Regime:
+• Flat 24% income tax rate on Spanish-sourced earned income up to €600,000 instead of progressive rates reaching 47%.
+• Non-Spanish passive assets and investments remain shielded from Spanish wealth tax.
+• Spouses and dependent children can join in the same application with immediate legal work authorization.`
+      }
     ]
   },
   {
@@ -220,6 +329,20 @@ const STATIC_SERVICES = [
         content: `• يمنح القانون الإسباني الطلاب الأجانب تصريح عمل قانوني تلقائي حتى 30 ساعة أسبوعياً.
 • بعد إتمام الدراسة بنجاح، يمكن للطلاب تعديل إقامة الطالب مباشرة إلى إقامة عمل لحساب الغير أو لحسابهم الخاص.`
       }
+    ],
+    sectionsEn: [
+      {
+        title: 'Spain Student Visa & Residency Requirements',
+        content: `• Unconditional admission letter from a recognized Spanish university or accredited educational institution.
+• Proof of Financial Solvency: Bank statements covering living expenses (100% of monthly IPREM).
+• Comprehensive Spanish Private Health Insurance with zero copayments (Sin Copago).
+• Clean criminal record certificate and official medical certificate (apostilled and sworn translated).`
+      },
+      {
+        title: '30-Hour Work Rights & Post-Graduation Conversion',
+        content: `• Spanish law grants university and higher-vocational students automatic authorization to work up to 30 hours per week alongside studies.
+• After graduating, students can switch directly inside Spain from student residency to an employee work permit or self-employed permit.`
+      }
     ]
   },
   {
@@ -237,6 +360,14 @@ const STATIC_SERVICES = [
         content: `• برامج دراسية تطبيقية مدتها سنتان تركز على التخصصات الأكثر طلباً في سوق العمل الإسباني.
 • تدريب عملي إلزامي مدفوع أو مؤهل للتوظيف في كبرى الشركات الإسبانية (FCT / FP Dual).
 • رسوم دراسية منخفضة مقارنة بالجامعات، مع إمكانية تحويل الإقامة إلى إقامة عمل فور التخرج.`
+      }
+    ],
+    sectionsEn: [
+      {
+        title: 'Why Study Vocational Training (FP) in Spain?',
+        content: `• Practical 2-year programs (Grado Medio and Grado Superior) aligned with high-demand sectors in Spain's job market.
+• Mandatory hands-on company internships (FCT / FP Dual) that frequently convert into full-time job offers.
+• Significantly lower tuition at public institutes compared to degree programs, plus 30h/week student work rights and direct conversion to work residency after graduation.`
       }
     ]
   },
@@ -263,6 +394,21 @@ const STATIC_SERVICES = [
 • شحن دولي مؤمّن عبر DHL أو FedEx إلى مصر، دول الخليج، وأوروبا مع كود تتبع فوري.
 • إصدار نسخة رقمية معتمدة بالتوقيع الإلكتروني الرسمي (Firma Digital con CSV) للتقديم الفوري عبر منصات الهجرة.`
       }
+    ],
+    sectionsEn: [
+      {
+        title: 'Official Ministries & Consular Legalization in Madrid',
+        content: `• Ministry of Justice (Spain): Hague Apostille authentication for Spanish criminal records, certificates, and public documents.
+• Ministry of Foreign Affairs (MAEC): Diplomatic and commercial document legalization plus MAEC-certified sworn translations (Traductor Jurado).
+• Embassy & Consulate of Egypt in Madrid: In-person authentication of powers of attorney, birth/marriage certificates, diplomas, and commercial records.
+• Foreign Consulates in Madrid: Full in-person representation for diplomatic stamps.`
+      },
+      {
+        title: 'Insured Door-to-Door Courier Delivery',
+        content: `• Express 24–48h insured delivery across Spain (Madrid, Barcelona, Valencia, Málaga, and all provinces).
+• International courier shipping via DHL and FedEx to Egypt, Gulf states, and Europe with live tracking.
+• Certified digital PDF copies with official CSV digital signature (Firma Digital) ready for immediate online immigration upload.`
+      }
     ]
   },
   {
@@ -281,6 +427,15 @@ const STATIC_SERVICES = [
 • إضافة 100% من مؤشر IPREM لكل فرد من أفراد الأسرة المرافقين.
 • إثبات مصادر دخل دورية سلبية (أرباح شركات، عوائد عقارات، معاشات تقاعدية، أو فوائد استثمارية).
 • بوليصة تأمين صحي إسباني شامل بدون دفع مشترك وعقد إيجار أو ملكية سكن في إسبانيا.`
+      }
+    ],
+    sectionsEn: [
+      {
+        title: 'Financial Solvency Requirements for Non-Lucrative Residency',
+        content: `• Annual financial proof equal to 400% of Spain's IPREM for the main applicant (approximately €28,800 per year).
+• Additional 100% of IPREM for each accompanying family member.
+• Verifiable passive income sources (dividends, rental income, pensions, or investment yields).
+• Comprehensive Spanish private health insurance without copayments and proof of accommodation in Spain.`
       }
     ]
   },
@@ -301,6 +456,15 @@ const STATIC_SERVICES = [
 • عدم وجود سوابق جنائية في إسبانيا أو في بلد المنشأ خلال السنوات الخمس الأخيرة.
 • تقديم تقرير الاندماج الاجتماعي (Informe de Inserción Social) أو إثبات علاقات أسرية وثيقة.`
       }
+    ],
+    sectionsEn: [
+      {
+        title: 'Core Eligibility for Arraigo Sociolaboral',
+        content: `• Continuous residence in Spain for at least 2 years (evidenced by municipal Padrón and official records).
+• Valid job contract meeting minimum wage (SMI) and statutory working-hour requirements.
+• Clean criminal record in Spain and in your countries of residence over the last 5 years.
+• Social integration report (Informe de Inserción Social) or documented qualifying family ties.`
+      }
     ]
   },
   {
@@ -318,6 +482,14 @@ const STATIC_SERVICES = [
         content: `• إثبات الإقامة الفعلية في إسبانيا لمدة سنتين على الأقل.
 • الالتزام بالتسجيل في دورة تدريب مهني معتمدة من وزارة العمل أو مكاتب التشغيل (SEPE).
 • الحصول على إقامة لمدة سنة قابلة للتمديد أثناء فترة الدراسة، والتحويل إلى إقامة عمل فور تلقي عرض عمل بعد التخرج.`
+      }
+    ],
+    sectionsEn: [
+      {
+        title: 'How Arraigo Socioformativo Works',
+        content: `• Prove continuous presence in Spain for at least 2 years prior to filing.
+• Enroll in an accredited vocational training course recognized by SEPE or the Ministry of Education.
+• Obtain a residency authorization valid for study/training with pathway to work residency upon completing training and securing a qualifying job offer.`
       }
     ]
   },
@@ -337,6 +509,14 @@ const STATIC_SERVICES = [
 • إثبات الإقامة المستمرة في إسبانيا لمدة سنتين سابقتين على الأقل.
 • خلو السجل الجنائي من أي إدانات في إسبانيا.`
       }
+    ],
+    sectionsEn: [
+      {
+        title: 'Requirements to Recover a Lost Residence Permit',
+        content: `• Applicant previously held a legal residence permit in Spain that was not renewed due to administrative or employment gaps.
+• Documented continuous stay in Spain over at least the preceding 2 years.
+• Clean criminal record in Spain and home country.`
+      }
     ]
   },
   {
@@ -354,6 +534,14 @@ const STATIC_SERVICES = [
         content: `• تدقيق حركة كشف الحساب البنكي للأشهر الستة الأخيرة لتجنب الإيداعات المفاجئة غير المبررة.
 • صياغة خطاب تغطية (Cover Letter) مخصص يشرح خطة الرحلة والروابط الوثيقة بمصر لإثبات نية العودة.
 • تأمين حجوزات طيران وإقامة فندقية مؤكدة وقابلة للتحقق من قنصليات الاتحاد الأوروبي في القاهرة والإسكندرية.`
+      }
+    ],
+    sectionsEn: [
+      {
+        title: 'Preventing Schengen Refusals (Grounds 10 & 13)',
+        content: `• Thorough audit of your last 6 months of bank statements to prevent unexplained lump-sum deposits.
+• Tailored cover letter detailing your itinerary, purpose of travel, and verifiable economic/family ties in Egypt.
+• Verifiable flight itineraries, confirmed hotel reservations, and compliant Schengen travel insurance for EU consulates in Cairo and Alexandria.`
       }
     ]
   },
@@ -374,6 +562,15 @@ const STATIC_SERVICES = [
 • الإقامة غير الربحية وحساب مؤشر IPREM للملاءة المالية.
 • قوانين تسوية الأوضاع (Arraigo) وتحديثات مكاتب الهجرة في مدريد وبرشلونة.`
       }
+    ],
+    sectionsEn: [
+      {
+        title: 'Available Legal Guide Categories',
+        content: `• Spain Digital Nomad Visa, remote work rules, Autónomo setup, and the 24% Beckham Law tax regime.
+• University admissions in Spain, degree homologation (Homologación), and Formación Profesional (FP).
+• Non-Lucrative Residency, IPREM solvency calculation, and renewal criteria.
+• Arraigo pathways, 2026 regularization updates, and UGE/Extranjería practice in Madrid and Barcelona.`
+      }
     ]
   },
   {
@@ -393,6 +590,15 @@ const STATIC_SERVICES = [
 • البريد الإلكتروني: info@crossworldspain.com
 • ساعات العمل: من الإثنين إلى الجمعة من الساعة 9:00 صباحاً حتى 6:00 مساءً (توقيت مدريد).`
       }
+    ],
+    sectionsEn: [
+      {
+        title: 'Official Office & Consultation Details',
+        content: `• Office Address: Av. de los Pirineos, 9, 28703 San Sebastián de los Reyes, Madrid, Spain
+• Phone & WhatsApp: +34 624 78 35 98
+• Email: info@crossworldspain.com
+• Hours: Monday to Friday, 9:00 AM – 6:00 PM (Madrid time).`
+      }
     ]
   },
   {
@@ -408,6 +614,12 @@ const STATIC_SERVICES = [
       {
         title: 'قصص نجاح عملائنا',
         content: `ساعدنا مئات المهنيين والعائلات والطلاب على الانتقال القانوني والاستقرار السلس في مختلف المدن الإسبانية.`
+      }
+    ],
+    sectionsEn: [
+      {
+        title: 'Client Relocation Stories & Testimonials',
+        content: `We have assisted remote professionals, entrepreneurs, students, and families with legal approvals and seamless relocation across Madrid, Barcelona, Valencia, Málaga, and throughout Spain.`
       }
     ]
   },
@@ -425,6 +637,12 @@ const STATIC_SERVICES = [
         title: 'معالجة البيانات والسرية',
         content: `يتم استخدام البيانات المدخلة حصرياً لغايات دراسة ومعالجة طلبات الاستشارة وخدمات الهجرة، ولا يتم مشاركتها إطلاقاً مع أي أطراف ثالثة خارج الإطار القانوني لطلبك.`
       }
+    ],
+    sectionsEn: [
+      {
+        title: 'Data Processing & Client Confidentiality',
+        content: `Submitted consultation details are processed exclusively to evaluate and manage your immigration and legal residency requests in compliance with EU GDPR standards and are never sold or shared outside the scope of your representation.`
+      }
     ]
   },
   {
@@ -441,9 +659,27 @@ const STATIC_SERVICES = [
         title: 'سياسة الاسترداد والضمان',
         content: `توضح هذه السياسة حقوق والتزامات الطرفين في حال طلب إلغاء الاستشارة أو مراجعة شروط الخدمة وفق العقود المبرمة مع العميل.`
       }
+    ],
+    sectionsEn: [
+      {
+        title: 'Refund & Service Terms',
+        content: `This policy sets out cancellation rights, milestone refund eligibility, and legal representation terms under signed CrossWorld engagement agreements.`
+      }
     ]
   }
 ];
+
+function renderInlineMarkdownHtml(text) {
+  if (!text) return '';
+  return String(text)
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="text-amber-400 underline hover:text-amber-300">$1</a>')
+    .replace(/`([^`\n]+)`/g, '<code class="px-1 py-0.5 rounded bg-slate-800 text-slate-100 text-sm">$1</code>')
+    .replace(/\*\*\*((?:(?!\*\*\*).)+)\*\*\*/g, '<strong class="font-semibold text-slate-100">$1</strong>')
+    .replace(/\*\*((?:(?!\*\*).)+)\*\*/g, '<strong class="font-semibold text-slate-100">$1</strong>')
+    .replace(/\*([^\s*](?:[^*\n]*[^\s*])?)\*/g, '<span>$1</span>');
+}
 
 function markdownToSemanticHtml(md) {
   if (!md) return '';
@@ -452,29 +688,78 @@ function markdownToSemanticHtml(md) {
     .map((block) => {
       block = block.trim();
       if (!block) return '';
-      if (block === '---') return '<hr class="my-6 border-slate-700" />';
+      if (block === '---' || block === '***') return '<hr class="my-6 border-slate-700" />';
       if (block.startsWith('### ')) {
-        return `<h3 class="text-xl font-bold text-slate-100 mt-6 mb-3">${block.replace('### ', '').trim()}</h3>`;
+        return `<h3 class="text-xl font-bold text-slate-100 mt-6 mb-3">${renderInlineMarkdownHtml(block.replace('### ', '').trim())}</h3>`;
       }
       if (block.startsWith('## ')) {
-        return `<h2 class="text-2xl font-bold text-slate-100 mt-8 mb-4 border-b border-slate-700 pb-2">${block.replace('## ', '').trim()}</h2>`;
+        return `<h2 class="text-2xl font-bold text-slate-100 mt-8 mb-4 border-b border-slate-700 pb-2">${renderInlineMarkdownHtml(block.replace('## ', '').trim())}</h2>`;
       }
       if (block.startsWith('# ')) {
-        return `<h2 class="text-2xl font-bold text-slate-100 mt-8 mb-4">${block.replace('# ', '').trim()}</h2>`;
+        return `<h2 class="text-2xl font-bold text-slate-100 mt-8 mb-4">${renderInlineMarkdownHtml(block.replace('# ', '').trim())}</h2>`;
       }
-      // Bullet list
+
       const lines = block.split('\n').map((l) => l.trim()).filter(Boolean);
-      if (lines.every((l) => l.startsWith('•') || l.startsWith('-') || l.startsWith('*'))) {
+
+      // Markdown blockquotes / [!NOTE] / [!IMPORTANT] / [!WARNING] callouts
+      if (lines.every((l) => l.startsWith('>'))) {
+        const quoteLines = lines
+          .map((l) => l.replace(/^>\s?/, '').trim())
+          .filter(Boolean)
+          .filter((l) => !/^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]$/i.test(l));
+        const body = quoteLines
+          .map((l) => {
+            const cleaned = l.replace(/^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*/i, '');
+            if (/^[•\-\*]\s+/.test(cleaned)) {
+              return `<p class="mb-1 text-slate-200">&bull; ${renderInlineMarkdownHtml(cleaned.replace(/^[•\-\*]\s+/, ''))}</p>`;
+            }
+            return `<p class="mb-1 text-slate-200">${renderInlineMarkdownHtml(cleaned)}</p>`;
+          })
+          .join('');
+        return `<blockquote class="my-4 p-4 border-l-4 border-amber-400 bg-slate-900/60 rounded">${body}</blockquote>`;
+      }
+
+      // Markdown tables
+      if (lines.length >= 2 && lines[0].includes('|') && /^\|?(\s*:?-+:?\s*\|)+\s*:?-+:?\s*\|?$/.test(lines[1])) {
+        const splitCells = (row) => {
+          const cells = row.split('|').map((c) => c.trim());
+          if (cells[0] === '') cells.shift();
+          if (cells.length && cells[cells.length - 1] === '') cells.pop();
+          return cells;
+        };
+        const headers = splitCells(lines[0])
+          .map((h) => `<th class="px-3 py-2 border border-slate-700 text-slate-100">${renderInlineMarkdownHtml(h)}</th>`)
+          .join('');
+        const bodyRows = lines
+          .slice(2)
+          .map((row) => {
+            const cols = splitCells(row)
+              .map((c) => `<td class="px-3 py-2 border border-slate-800 text-slate-300">${renderInlineMarkdownHtml(c)}</td>`)
+              .join('');
+            return `<tr>${cols}</tr>`;
+          })
+          .join('');
+        return `<div class="overflow-x-auto my-4"><table class="w-full border-collapse text-sm"><thead><tr>${headers}</tr></thead><tbody>${bodyRows}</tbody></table></div>`;
+      }
+
+      // Bullet list
+      if (lines.every((l) => l.startsWith('•') || l.startsWith('- ') || l.startsWith('* '))) {
         const items = lines
-          .map((l) => `<li class="mb-2 leading-relaxed text-slate-300">${l.replace(/^[•\-\*]\s*/, '').trim()}</li>`)
+          .map((l) => `<li class="mb-2 leading-relaxed text-slate-300">${renderInlineMarkdownHtml(l.replace(/^[•\-\*]\s*/, '').trim())}</li>`)
           .join('');
         return `<ul class="list-disc list-inside my-4 space-y-1">${items}</ul>`;
       }
+
+      // Numbered list
+      if (lines.every((l) => /^\d+\.\s+/.test(l))) {
+        const items = lines
+          .map((l) => `<li class="mb-2 leading-relaxed text-slate-300">${renderInlineMarkdownHtml(l.replace(/^\d+\.\s+/, '').trim())}</li>`)
+          .join('');
+        return `<ol class="list-decimal list-inside my-4 space-y-1">${items}</ol>`;
+      }
+
       // Formatted paragraph
-      let html = block
-        .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-slate-100">$1</strong>')
-        .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" class="text-amber-400 underline hover:text-amber-300">$1</a>')
-        .replace(/\n/g, '<br />');
+      const html = lines.map((l) => renderInlineMarkdownHtml(l)).join('<br />');
       return `<p class="my-4 text-base leading-relaxed text-slate-300">${html}</p>`;
     })
     .join('\n');
@@ -600,6 +885,7 @@ function renderHtmlFile({
   bodyContentHtml,
   schemaJson,
   isHome = false,
+  noindex = false,
 }) {
   const isAr = lang === 'ar';
   const dir = isAr ? 'rtl' : 'ltr';
@@ -618,10 +904,29 @@ function renderHtmlFile({
       .replace(/<link\s+rel="preload"[^>]*\/Herosecvideos\/hero-poster[^>]*>\s*/gi, '');
   }
 
-  // 1. html lang & dir & dark mode class
+  // 1. html lang & dir & dark mode class + language & robots meta tags
   const isContact = Boolean(canonicalUrl && canonicalUrl.includes('/contact'));
   const htmlClass = isContact ? 'contact-active' : 'dark';
   html = html.replace(/<html[^>]*>/i, `<html lang="${lang}" dir="${dir}" class="${htmlClass}">`);
+  html = html.replace(
+    /<meta\s+name="language"\s+content=".*?"\s*\/?>/i,
+    `<meta name="language" content="${isAr ? 'Arabic' : 'English'}" />`
+  );
+  html = html.replace(
+    /<meta\s+name="robots"\s+content=".*?"\s*\/?>/i,
+    `<meta name="robots" content="${noindex ? 'noindex, nofollow' : 'index, follow'}" />`
+  );
+
+  // Strip or localize inherited Arabic homepage OfferCatalog schema from index.html
+  html = html.replace(
+    /<script\s+type="application\/ld\+json">\s*\{[\s\S]*?"@type"\s*:\s*"Service"[\s\S]*?"serviceType"\s*:\s*"Immigration and Residency Services"[\s\S]*?<\/script>\s*/i,
+    (match) => {
+      if (noindex || !isHome) return '';
+      return isAr
+        ? match
+        : `<script type="application/ld+json">\n${JSON.stringify(EN_HOME_OFFER_CATALOG_SCHEMA, null, 2)}\n  </script>\n  `;
+    }
+  );
 
   // 2. title
   html = html.replace(/<title>.*?<\/title>/i, `<title>${cleanTitle}</title>`);
@@ -659,25 +964,36 @@ function renderHtmlFile({
   );
   html = html.replace(/<meta\s+name="twitter:url"\s+content=".*?"\s*\/?>/i, `<meta name="twitter:url" content="${canonicalUrl}" />`);
 
-  // 5. Canonical and Hreflangs
-  const seoTagsBlock = `  <link rel="canonical" href="${canonicalUrl}" />
-  <link rel="alternate" hreflang="ar" href="${arUrl}" />
-  <link rel="alternate" hreflang="en" href="${enUrl}" />
-  <link rel="alternate" hreflang="x-default" href="${arUrl}" />`;
-
-  // Replace existing canonical and alternates block in head
-  html = html.replace(
-    /<!-- Canonical & Alternate Languages \(hreflang cluster\) -->[\s\S]*?<link rel="alternate" hreflang="x-default" href=".*?" \/>/i,
-    `<!-- Canonical & Alternate Languages (hreflang cluster) -->\n${seoTagsBlock}`
-  );
-
-  // If not matched, try general replacement or insert
-  if (!html.includes(canonicalUrl)) {
+  // 5. Canonical and Hreflangs (omitted on noindex legal routes)
+  if (noindex) {
+    html = html.replace(
+      /<!-- Canonical & Alternate Languages \(hreflang cluster\) -->[\s\S]*?<link rel="alternate" hreflang="x-default" href=".*?" \/>/i,
+      ''
+    );
     html = html.replace(
       /(<link\s+rel="canonical"[\s\S]*?\/>|<link\s+rel="alternate"\s+hreflang=".*?"[\s\S]*?\/>)+/gi,
       ''
     );
-    html = html.replace('</head>', `${seoTagsBlock}\n</head>`);
+  } else {
+    const seoTagsBlock = `  <link rel="canonical" href="${canonicalUrl}" />
+  <link rel="alternate" hreflang="ar" href="${arUrl}" />
+  <link rel="alternate" hreflang="en" href="${enUrl}" />
+  <link rel="alternate" hreflang="x-default" href="${arUrl}" />`;
+
+    // Replace existing canonical and alternates block in head
+    html = html.replace(
+      /<!-- Canonical & Alternate Languages \(hreflang cluster\) -->[\s\S]*?<link rel="alternate" hreflang="x-default" href=".*?" \/>/i,
+      `<!-- Canonical & Alternate Languages (hreflang cluster) -->\n${seoTagsBlock}`
+    );
+
+    // If not matched, try general replacement or insert
+    if (!html.includes(canonicalUrl)) {
+      html = html.replace(
+        /(<link\s+rel="canonical"[\s\S]*?\/>|<link\s+rel="alternate"\s+hreflang=".*?"[\s\S]*?\/>)+/gi,
+        ''
+      );
+      html = html.replace('</head>', `${seoTagsBlock}\n</head>`);
+    }
   }
 
   // 6. Schema JSON-LD injection before </head>
@@ -746,8 +1062,13 @@ export function prerender() {
       const description = optimizeMetaDescription(rawDescription, 155, 120, lang);
       const h1Text = isAr ? page.h1Ar : page.h1En;
       const leadText = isAr ? page.leadAr : page.leadEn;
+      const isLegalNoindex = page.path === 'privacy-policy' || page.path === 'refund-policy';
 
-      const sectionsHtml = (page.sectionsAr || [])
+      const localizedSections = isAr
+        ? (page.sectionsAr || [])
+        : (page.sectionsEn || page.sectionsAr || []);
+
+      const sectionsHtml = localizedSections
         .map(
           (sec) => `
             <div class="my-8">
@@ -773,7 +1094,7 @@ export function prerender() {
             <div class="my-10 p-6 rounded-2xl bg-gradient-to-r from-amber-500/10 to-amber-500/5 border border-amber-500/30 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div>
                 <h3 class="text-xl font-bold text-amber-400">${isAr ? 'هل تحتاج إلى استشارة قانونية مخصصة؟' : 'Need Specialized Legal Assistance?'}</h3>
-                <p class="text-sm text-slate-300 mt-1">${isAr ? 'تواصل مباشرة مع فريق المحامين في مدريد عبر الواتساب' : 'Speak directly with our immigration lawyers in Madrid'}</p>
+                <p class="text-sm text-slate-300 mt-1">${isAr ? 'تواصل مباشرة مع فريق المستشارين في مدريد عبر الواتساب' : 'Speak directly with our immigration advisors in Madrid'}</p>
               </div>
               <a href="https://wa.me/34624783598" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl bg-amber-500 text-slate-950 font-bold hover:bg-amber-400 transition-colors">
                 ${isAr ? 'تواصل عبر واتساب (+34624783598)' : 'Contact on WhatsApp'}
@@ -784,21 +1105,23 @@ export function prerender() {
         ${buildFooterHtml(lang)}
       `;
 
-      const schemaJson = {
-        '@context': 'https://schema.org',
-        '@type': 'Service',
-        name: h1Text,
-        description: description,
-        provider: {
-          '@type': 'Organization',
-          name: 'CrossWorld',
-          url: BASE_URL,
-        },
-        areaServed: {
-          '@type': 'Country',
-          name: 'Spain',
-        },
-      };
+      const schemaJson = isLegalNoindex
+        ? null
+        : {
+            '@context': 'https://schema.org',
+            '@type': 'Service',
+            name: h1Text,
+            description: description,
+            provider: {
+              '@type': 'Organization',
+              name: 'CrossWorld',
+              url: BASE_URL,
+            },
+            areaServed: {
+              '@type': 'Country',
+              name: 'Spain',
+            },
+          };
 
       const finalHtml = renderHtmlFile({
         template,
@@ -813,6 +1136,7 @@ export function prerender() {
         bodyContentHtml,
         schemaJson,
         isHome: page.path === '',
+        noindex: isLegalNoindex,
       });
 
       const writeDir = page.path ? `${lang}/${page.path}` : `${lang}`;
@@ -847,11 +1171,50 @@ export function prerender() {
       const contentRaw = isAr ? art.content_ar || art.content : art.content_en || art.content;
       const contentHtml = markdownToSemanticHtml(contentRaw);
 
-      const category = isAr ? art.category_ar || art.category : art.category_en || art.category;
-      const datePublished = art.date || '2026-04-20';
+      const clusterInfo = detectArticleCluster(art);
+      const rawCategory = isAr ? art.category_ar || art.category : art.category_en || art.category;
+      const category = !isAr && /[\u0600-\u06FF]/.test(rawCategory || '')
+        ? clusterInfo.categoryEn
+        : rawCategory;
+      const datePublished = formatIsoDate(art.created_at || art.date);
+      const dateModified = formatIsoDate(art.updated_at || art.created_at || art.date, datePublished);
 
-      const relatedArticlesHtml = articles
-        .filter((a) => a.id !== art.id)
+      const faqsList = Array.isArray(art.faqs) ? art.faqs : [];
+      const faqsHtml = faqsList.length
+        ? `
+          <section aria-label="${isAr ? 'الأسئلة الشائعة' : 'Frequently Asked Questions'}" class="mt-10 pt-8 border-t border-slate-800 space-y-5">
+            <h2 class="text-2xl font-bold text-slate-100 mb-4">${isAr ? 'الأسئلة الشائعة والأجوبة القانونية' : 'Frequently Asked Questions'}</h2>
+            ${faqsList
+              .map((f) => {
+                const q = isAr ? (f.question_ar || f.question || f.q) : (f.question_en || f.question || f.q);
+                const a = isAr ? (f.answer_ar || f.answer || f.a) : (f.answer_en || f.answer || f.a);
+                if (!q || !a) return '';
+                return `
+                  <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+                    <h3 class="text-lg font-bold text-slate-100 mb-2">${escapeHtml(q)}</h3>
+                    <p class="text-sm md:text-base leading-relaxed text-slate-300">${renderInlineMarkdownHtml(a)}</p>
+                  </div>
+                `;
+              })
+              .join('\n')}
+          </section>
+        `
+        : '';
+
+      const sortByNewest = (a, b) =>
+        new Date(b.created_at || b.date || 0) - new Date(a.created_at || a.date || 0);
+      const sameClusterSiblings = articles
+        .filter((a) => a.id !== art.id && detectArticleCluster(a).key === clusterInfo.key)
+        .sort(sortByNewest);
+      const otherSiblings = articles
+        .filter((a) => a.id !== art.id && detectArticleCluster(a).key !== clusterInfo.key)
+        .sort(sortByNewest);
+      const relatedCandidates =
+        sameClusterSiblings.length >= 3
+          ? sameClusterSiblings
+          : [...sameClusterSiblings, ...otherSiblings];
+
+      const relatedArticlesHtml = relatedCandidates
         .slice(0, 3)
         .map((rel) => {
           const relSlug = isAr ? rel.slug_ar || rel.slug : rel.slug_en || rel.slug;
@@ -859,7 +1222,7 @@ export function prerender() {
           return `
             <li class="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-amber-400 transition-colors">
               <a href="/${lang}/article/${relSlug}/" class="text-sm font-semibold text-slate-200 hover:text-amber-400 block">
-                ${relTitle}
+                ${escapeHtml(relTitle)}
               </a>
             </li>
           `;
@@ -894,6 +1257,14 @@ export function prerender() {
                 ${contentHtml}
               </div>
 
+              ${faqsHtml}
+
+              <div class="my-8 p-4 rounded-xl bg-slate-900/80 border border-slate-800">
+                <a href="/${lang}/${clusterInfo.hubPath}/" class="text-sm font-bold text-amber-400 hover:underline">
+                  ${isAr ? clusterInfo.hubLabelAr : clusterInfo.hubLabelEn}
+                </a>
+              </div>
+
               <div class="my-10 p-6 rounded-2xl bg-gradient-to-r from-amber-500/10 to-amber-500/5 border border-amber-500/30 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div>
                   <h3 class="text-xl font-bold text-amber-400">${isAr ? 'استشارة قانونية في مدريد' : 'Immigration Consultation in Madrid'}</h3>
@@ -922,7 +1293,7 @@ export function prerender() {
         headline: fullArtTitle,
         description: description,
         datePublished: datePublished,
-        dateModified: datePublished,
+        dateModified: dateModified,
         mainEntityOfPage: {
           '@type': 'WebPage',
           '@id': canonicalUrl,

@@ -9,6 +9,19 @@ const __dirname = path.dirname(__filename);
 const BASE_URL = 'https://www.crossworldspain.com';
 const TODAY = new Date().toISOString().split('T')[0];
 
+function formatIsoDate(val, fallback = TODAY) {
+  if (!val) return fallback;
+  const d = val instanceof Date ? val : new Date(val);
+  return Number.isNaN(d.getTime()) ? fallback : d.toISOString().split('T')[0];
+}
+
+const ARTICLE_DATES = articles
+  .map((a) => formatIsoDate(a.updated_at || a.created_at || a.date, ''))
+  .filter(Boolean)
+  .sort();
+const LATEST_ARTICLE_DATE = ARTICLE_DATES[ARTICLE_DATES.length - 1] || TODAY;
+const STATIC_SERVICE_LASTMOD = '2026-12-14';
+
 const STATIC_PAGES = [
   { path: '', priorityAr: '1.0', priorityEn: '0.9', changefreq: 'weekly' },
   { path: 'nomadas-digitales', priorityAr: '0.9', priorityEn: '0.85', changefreq: 'weekly' },
@@ -45,6 +58,8 @@ export function generateSitemap() {
     const subPath = page.path ? `/${page.path}` : '';
     const arUrl = `${BASE_URL}/ar${subPath}/`;
     const enUrl = `${BASE_URL}/en${subPath}/`;
+    const staticLastmod =
+      page.path === '' || page.path === 'articles' ? LATEST_ARTICLE_DATE : STATIC_SERVICE_LASTMOD;
 
     // Arabic URL
     urlEntries.push(
@@ -52,7 +67,7 @@ export function generateSitemap() {
         loc: arUrl,
         arUrl,
         enUrl,
-        lastmod: TODAY,
+        lastmod: staticLastmod,
         changefreq: page.changefreq,
         priority: page.priorityAr,
       })
@@ -64,7 +79,7 @@ export function generateSitemap() {
         loc: enUrl,
         arUrl,
         enUrl,
-        lastmod: TODAY,
+        lastmod: staticLastmod,
         changefreq: page.changefreq,
         priority: page.priorityEn,
       })
@@ -77,7 +92,7 @@ export function generateSitemap() {
     const slugEn = art.slug_en || art.slug;
     const arUrl = `${BASE_URL}/ar/article/${slugAr}/`;
     const enUrl = `${BASE_URL}/en/article/${slugEn}/`;
-    const lastmod = art.date || TODAY;
+    const lastmod = formatIsoDate(art.updated_at || art.created_at || art.date, LATEST_ARTICLE_DATE);
 
     // Arabic article URL
     urlEntries.push(

@@ -96,7 +96,7 @@ const rawArticles = [
             "answer": "لا نهائياً. إصدار تقرير الهشاشة خدمة إنسانية مجانية ممولة بالكامل من الحكومة الإسبانية والاتحاد الأوروبي، ويُحظر قانوناً تحصيل أي مبالغ مالية مقابل هذه التقارير."
       }
 ],
-    image: "/images/sspp11.jpeg",
+    image: "/images/articles/v2-ngo-vulnerability-report.jpg",
     created_at: new Date("2026-04-26T09:15:00"),
     published: true,
   },
@@ -186,7 +186,7 @@ const rawArticles = [
             "answer": "تمنحك فترة التطوع إقامة قانونية فعلية ورقم تعريف للأجانب (NIE)، وبعد إتمام مشروعك بنجاح يمكنك استكشاف مسارات الدراسة أو عقود العمل وتعديل وضعك القانوني وفق ضوابط قانون الهجرة الإسباني."
       }
 ],
-    image: "/images/volu.jpeg",
+    image: "/images/articles/v2-european-volunteering-spain.jpg",
     created_at: new Date("2026-04-27T14:30:00"),
     published: true,
   },
@@ -254,7 +254,7 @@ const rawArticles = [
 
 ## المصادر والمراجع الرسمية المعتمدة
 • [وزارة الإدماج والضمان الاجتماعي والهجرة - بوابة المتابعة الرسمية للتسوية](https://www.inclusion.gob.es/es/web/migraciones)
-• [منصة ميركوريو الإلكترونية لتقديم طلبات الهجرة (Plataforma Mercurio)](https://sede.administracionespublicas.gob.es/mercurio/)
+• [منصة ميركوريو الإلكترونية لتقديم طلبات الهجرة (Plataforma Mercurio)](https://mercurio.delegaciondelgobierno.gob.es/mercurio)
 • [الجريدة الرسمية للدولة (BOE) - قانون تسوية أوضاع الأجانب لعام 2026](https://www.boe.es/buscar/act.php?id=BOE-A-2011-7703)`,
     slug: "semana-primera-ley-regularizacion-inmigrantes-espana-2026",
     faqs: [
@@ -267,7 +267,7 @@ const rawArticles = [
             "answer": "لا، بمجرد تقديم الطلب واستلام إيصال الإيداع (Resguardo de Presentación)، يتم تثبيت تاريخ الأسبقية القانوني، وفي حال وجود أي نقص ترسل لك إدارة الهجرة إشعار استكمال (Requerimiento) يمنحك مهلة 10 أيام عمل لتسليم النواقص دون فقدان ترتيبك."
       }
 ],
-    image: "/images/regularization.jpeg",
+    image: "/images/articles/v2-spain-regularization-update.jpg",
     created_at: new Date("2026-04-27T11:45:00"),
     published: true,
   },
@@ -348,7 +348,7 @@ const rawArticles = [
             "answer": "نعم، بموجب القانون الإسباني، بعد مرور سنة واحدة من تقديم الطلب يعتبر الملف في حالة صمت سلبي، مما يتيح لك قانوناً رفع دعوى استئناف قضائية أمام المحكمة الوطنية في مدريد للحصول على قرار فوري وسريع."
       }
 ],
-    image: "/images/Spanish_passport.jpeg",
+    image: "/images/articles/v2-spanish-citizenship-fasttrack.jpg",
     created_at: new Date("2026-04-27T16:20:00"),
     published: true,
   },
@@ -427,7 +427,7 @@ const rawArticles = [
             "answer": "توجه فوراً إلى أقرب مكتب للخزينة العامة للضمان الاجتماعي (TGSS) مصحوباً بوثيقة القبول المبدئي، جواز السفر، واستمارة TA.1 لطلب استخراج الرقم فورياً لتفادي فوات فرصة العمل."
       }
 ],
-    image: "/images/ss_article_cover.png",
+    image: "/images/articles/v2-social-security-nuss-spain.jpg",
     created_at: new Date("2026-05-30T10:00:00"),
     published: true,
     steps: [
@@ -538,7 +538,7 @@ const rawArticles = [
 ## المصادر والمراجع الرسمية المعتمدة
 • [الجريدة الرسمية للدولة (BOE) - قانون الشركات الناشئة رقم 28/2022 المنظم لإقامة العمل عن بعد](https://www.boe.es/eli/es/l/2022/12/21/28)
 • [وزارة الإدماج والضمان الاجتماعي والهجرة - بوابة ترحال العمل الدولي (Teletrabajadores)](https://www.inclusion.gob.es/es/web/migraciones)
-• [وحدة الشركات الكبرى والقطاعات الاستراتيجية الإسبانية (UGE-CE)](https://sede.administracionespublicas.gob.es/procedimientos/index/categoria/35)`,
+• [وحدة الشركات الكبرى والقطاعات الاستراتيجية الإسبانية (UGE-CE)](https://www.inclusion.gob.es/web/unidadgrandesempresas)`,
     slug: "digital-nomad-visa-spain-requirements-2026",
     faqs: [
       {
@@ -554,7 +554,7 @@ const rawArticles = [
             "answer": "لا، لا يُشترط إطلاقاً إتقان اللغة الإسبانية للحصول على إقامة الرحل الرقميين، ولكنها مفيدة للاندماج اليومي في الحياة الإسبانية."
       }
 ],
-    image: "/images/articles/nomad-visa-requirements.jpg",
+    image: "/images/articles/v2-nomad-visa-requirements.jpg",
     created_at: new Date("2026-06-05T11:00:00"),
     published: true,
   },
@@ -652,7 +652,7 @@ const rawArticles = [
             "answer": "يؤدي فوات مهلة الـ 6 أشهر إلى السقوط التلقائي للحق في تطبيق قانون بيكهام، وتخضع عندها للنظام الضريبي التصاعدي العام (حتى 47%)."
       }
 ],
-    image: "/images/articles/nomad-beckham-taxes.jpg",
+    image: "/images/articles/v2-nomad-beckham-tax.jpg",
     created_at: new Date("2026-06-06T14:30:00"),
     published: true,
   },
@@ -730,7 +730,7 @@ const rawArticles = [
 ---
 
 ## المصادر والمراجع الرسمية المعتمدة
-• [وزارة الإدماج والضمان الاجتماعي والهجرة - البوابة الإلكترونية لوحدة الشركات الكبرى UGE-CE](https://sede.administracionespublicas.gob.es/procedimientos/index/categoria/35)
+• [وزارة الإدماج والضمان الاجتماعي والهجرة - البوابة الإلكترونية لوحدة الشركات الكبرى UGE-CE](https://www.inclusion.gob.es/web/unidadgrandesempresas)
 • [وزارة الشؤون الخارجية والاتحاد الأوروبي والتعاون (MAEC) - تأشيرة العمل عن بعد القنصلية](https://www.exteriores.gob.es/es/ServiciosAlCiudadano/Paginas/index.aspx)
 • [الجريدة الرسمية للدولة (BOE) - قانون الإجراءات الإدارية المشتركة 39/2015 والبت الإيجابي](https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565)`,
     slug: "digital-nomad-spain-consulate-vs-uge-application-2026",
@@ -748,7 +748,7 @@ const rawArticles = [
             "answer": "بموجب التحديثات القضائية والقانونية الأخيرة لقانون الشركات الناشئة، تم تخفيف قيود الغياب الصارمة، ومع ذلك يُنصح بعدم الغياب لأكثر من 6 أشهر متصلة للحفاظ على استمرارية مسار الإقامة الدائمة والجنسية."
       }
 ],
-    image: "/images/articles/nomad-spain-application.jpg",
+    image: "/images/articles/v2-nomad-spain-application.jpg",
     created_at: new Date("2026-06-07T16:00:00"),
     published: true,
   },
@@ -826,7 +826,7 @@ const rawArticles = [
             "answer": "طالما أنك مستمر في ممارسة نشاطك المهني وتدفع اشتراكات الضمان الاجتماعي بانتظام وتحافظ على الحد الأدنى للدخل، فإن تجديد الإقامة لمدة سنتين إضافيتين يتم بكل سلاسة."
       }
 ],
-    image: "/images/articles/nomad-freelancer-autonomo.jpg",
+    image: "/images/articles/v2-nomad-freelancer-autonomo.jpg",
     created_at: new Date("2026-10-04T12:00:00"),
     published: true,
   },
@@ -898,8 +898,8 @@ const rawArticles = [
 ---
 
 ## المصادر والمراجع الرسمية المعتمدة
-• [المعهد الوطني الإسباني للإحصاء (INE) - مؤشرات تكلفة المعيشة وأسعار الإيجار في المقاطعات](https://www.ine.es/)
-• [وزارة التحول الرقمي والوظيفة العامة - تقرير التغطية الوطنية للألياف الضوئية FTTH](https://avancedigital.mineco.gob.es/banda-ancha/cobertura/Paginas/informes-cobertura.aspx)
+• [وزارة الإسكان والأجندة الحضرية الإسبانية (MIVAU) - المؤشر الرسمي لأسعار الإيجار والسكن في إسبانيا](https://www.mivau.gob.es/)
+• [وزارة التحول الرقمي والوظيفة العامة - تقرير التغطية الوطنية للألياف الضوئية FTTH](https://digital.gob.es/)
 • [بوابة السجل البلدي والتسجيل السكاني في إسبانيا (Padrón Municipal)](https://sede.administracionespublicas.gob.es/)`,
     slug: "best-spanish-cities-digital-nomads-cost-comparison-2026",
     faqs: [
@@ -912,7 +912,7 @@ const rawArticles = [
             "answer": "نعم بكل تأكيد، تصريح الإقامة يمنحك حرية تامة في التنقل والعيش والعمل في أي مقاطعة أو مدينة داخل الأراضي الإسبانية دون قيود، ويكفيك فقط تحديث عنوانك في البلدية (Padrón)."
       }
 ],
-    image: "/images/articles/nomad-cities-comparison.jpg",
+    image: "/images/articles/v2-nomad-cities-comparison.jpg",
     created_at: new Date("2026-10-04T14:30:00"),
     published: true,
   },
@@ -985,7 +985,7 @@ const rawArticles = [
 ---
 
 ## المصادر والمراجع الرسمية المعتمدة
-• [الإدارة العامة للتأمين وصناديق التقاعد (DGSFP) - السجل الرسمي لشركات التأمين المرخصة في إسبانيا](https://sede.mineco.gob.es/)
+• [الإدارة العامة للتأمين وصناديق التقاعد (DGSFP) - السجل الرسمي لشركات التأمين المرخصة في إسبانيا](https://dgsfp.mineco.gob.es/)
 • [الجريدة الرسمية للدولة (BOE) - قانون الشركات الناشئة رقم 28/2022 وتعديلاته](https://www.boe.es/eli/es/l/2022/12/21/28)
 • [وزارة الإدماج والضمان الاجتماعي والهجرة - متطلبات التأمين الصحي للأجانب](https://www.inclusion.gob.es/es/web/migraciones)`,
     slug: "seguro-medico-nomadas-digitales-espana-2026",
@@ -1007,7 +1007,7 @@ const rawArticles = [
             "answer": "لا، ترفض مصلحة الهجرة أي بوليصة تحتوي على أي مبلغ دفع مشترك أياً كانت قيمته، وتشترط شرط 'Sin Copago' التام."
       }
 ],
-    image: "/images/articles/nomad-medical-insurance.jpg",
+    image: "/images/articles/v2-nomad-medical-insurance.jpg",
     created_at: new Date("2026-07-15T11:00:00"),
     published: true,
   },
@@ -1069,7 +1069,7 @@ const rawArticles = [
 ---
 
 ## المصادر والمراجع الرسمية المعتمدة
-• [وحدة الشركات الكبرى والقطاعات الاستراتيجية (UGE-CE) - دليل تجديد تصاريح الإقامة](https://sede.administracionespublicas.gob.es/procedimientos/index/categoria/35)
+• [وحدة الشركات الكبرى والقطاعات الاستراتيجية (UGE-CE) - دليل تجديد تصاريح الإقامة](https://www.inclusion.gob.es/web/unidadgrandesempresas)
 • [وكالة الضرائب الإسبانية (AEAT) - إصدار شهادات الامتثال الضريبي الإلكترونية](https://sede.agenciatributaria.gob.es/)
 • [المؤسسة العامة للضمان الاجتماعي - شهادة براءة الذمة للمشتغلين لحسابهم الخاص](https://sede.seg-social.gob.es/)`,
     slug: "renovacion-residencia-nomada-digital-espana-2-anos",
@@ -1161,7 +1161,7 @@ const rawArticles = [
             "answer": "تقديم الطعن الإداري يثبت أن ملفك قيد النزاع القضائي والإداري، ومع ذلك يُفضل التنسيق المباشر مع مستشارك أو خبرائنا لتثبيت وضعك القانوني وتفادي مغادرة إسبانيا أثناء نظر الطعن."
       }
 ],
-    image: "/images/articles/nomad-legal-appeal.jpg",
+    image: "/images/articles/v2-nomad-legal-appeal.jpg",
     created_at: new Date("2026-09-20T14:15:00"),
     published: true,
   },
@@ -1234,7 +1234,7 @@ const rawArticles = [
 
 ## المصادر والمراجع الرسمية المعتمدة
 • [لائحة قانون التأشيرات الأوروبي الموحد (Visa Code - Regulation EC No 810/2009)](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex%3A32009R0810)
-• [بوابة القنصلية العامة لإسبانيا في القاهرة - إجراءات التأشيرة والتظلمات](https://www.exteriores.gob.es/Consulados/elcairo/)
+• [سفارة إسبانيا في القاهرة - القسم القنصلي وإجراءات التأشيرة والتظلمات](https://www.exteriores.gob.es/Embajadas/elcairo/es/Paginas/index.aspx)
 • [المركز الرسمي المعتمد لخدمات التأشيرة الإسبانية في مصر (BLS Spain Egypt)](https://egypt.blsspainvisa.com/)`,
     slug: "reasons-schengen-visa-rejection-egypt-solutions",
     faqs: [
@@ -1314,7 +1314,7 @@ const rawArticles = [
 
 ## المصادر والمراجع الرسمية المعتمدة
 • [الجريدة الرسمية للدولة (BOE) - قرار وزارة الداخلية الإسبانية بتحديد المبالغ المالية اليومية لدخول الأجانب](https://www.boe.es/buscar/act.php?id=BOE-A-2007-9607)
-• [بوابة المفوضية الأوروبية - المتطلبات المالية اليومية لدول منطقة شنغن](https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en)
+• [بوابة المفوضية الأوروبية - المتطلبات المالية اليومية لدول منطقة شنغن](https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas_en)
 • [مركز تأشيرات إسبانيا في مصر - قائمة المستندات المالية المعتمدة (BLS Egypt)](https://egypt.blsspainvisa.com/)`,
     slug: "bank-statement-schengen-visa-egypt-guide-2026",
     faqs: [
@@ -1625,7 +1625,7 @@ const rawArticles = [
 
 ## المصادر والمراجع الرسمية المعتمدة
 • [الجريدة الرسمية للدولة (BOE) - اللائحة التنفيذية لقانون الأجانب (تأشيرات وإقامات الدراسة)](https://www.boe.es/buscar/act.php?id=BOE-A-2011-7703)
-• [وزارة الجامعات والعلوم والابتكار - دليل تصاريح الإقامة للطلاب والباحثين](https://www.universidades.gob.es/)
+• [وزارة الجامعات والعلوم والابتكار - البوابة الإلكترونية لتصاريح وخدمات الطلاب والباحثين](https://ciencia.sede.gob.es/)
 • [بوابة وزارة الإدماج والهجرة - إجراءات إقامة الدراسة في إسبانيا](https://www.inclusion.gob.es/es/web/migraciones)`,
     slug: "study-visa-spain-complete-guide-requirements-2026",
     faqs: [
@@ -1783,7 +1783,7 @@ const rawArticles = [
 
 ## المصادر والمراجع الرسمية المعتمدة
 • [الجريدة الرسمية للدولة (BOE) - المرسوم الملكي 889/2022 المنظم لإجراءات معادلة الشهادات الجامعية الأجنبية](https://www.boe.es/buscar/act.php?id=BOE-A-2022-17107)
-• [بوابة وزارة العلوم والابتكار والجامعات - منصة تقديم طلبات المعادلة الرقمية](https://www.universidades.gob.es/)
+• [بوابة وزارة العلوم والابتكار والجامعات - منصة تقديم طلبات المعادلة الرقمية](https://ciencia.sede.gob.es/procedimiento/portada?idProc=132376)
 • [وزارة التربية والتعليم والتدريب المهني - معادلة شهادات التعليم الثانوي والـ Bachillerato](https://www.educacionfpydeportes.gob.es/)
 • [وزارة الشؤون الخارجية والاتحاد الأوروبي (MAEC) - قائمة المترجمين المحلفين المعتمدين](https://www.exteriores.gob.es/)`,
     slug: "homologacion-titulos-universitarios-bachillerato-espana",
@@ -2041,7 +2041,7 @@ const rawArticles = [
 
 ## المصادر والمراجع الرسمية المعتمدة
 • [الجريدة الرسمية للدولة (BOE) - قانون 28/2022 لتشجيع منظومة الشركات الناشئة ورواد الأعمال (Ley de Startups)](https://www.boe.es/buscar/act.php?id=BOE-A-2022-21739)
-• [وزارة الإدماج والضمان الاجتماعي والهجرة - وحدة الشركات الكبرى والمجموعات الاستراتيجية (UGE-CE)](https://www.inclusion.gob.es/web/migraciones/unidad-de-grandes-empresas)`,
+• [وزارة الإدماج والضمان الاجتماعي والهجرة - وحدة الشركات الكبرى والمجموعات الاستراتيجية (UGE-CE)](https://www.inclusion.gob.es/web/unidadgrandesempresas)`,
     slug: "spain-digital-nomad-visa-family-dependents",
     faqs: [
       {
@@ -2122,7 +2122,7 @@ const rawArticles = [
 
 ## المصادر والمراجع الرسمية المعتمدة
 • [الضمان الاجتماعي الإسباني - قائمة الدول الموقعة على اتفاقيات ثنائية للحماية التأمينية](https://www.seg-social.es/wps/portal/wss/internet/InformacionUtil/4700/4701)
-• [وحدة الشركات الكبرى (UGE-CE) - معايير تقييم عقود العمل عن بعد الدولية](https://www.inclusion.gob.es/web/migraciones/unidad-de-grandes-empresas)`,
+• [وحدة الشركات الكبرى (UGE-CE) - معايير تقييم عقود العمل عن بعد الدولية](https://www.inclusion.gob.es/web/unidadgrandesempresas)`,
     slug: "remote-employee-vs-contractor-spain-digital-nomad-social-security",
     faqs: [
       {
@@ -2211,7 +2211,7 @@ const rawArticles = [
 
 ## المصادر والمراجع الرسمية المعتمدة
 • [الجريدة الرسمية للدولة (BOE) - القانون المدني الإسباني (المادة 22 المنظمة للجنسية بالإقامة)](https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763)
-• [وزارة العدل الإسبانية - البوابة الإلكترونية لتقديم طلبات الجنسية](https://www.mjusticia.gob.es/es/ciudadanos/nacionalidad)`,
+• [وزارة العدل الإسبانية - البوابة الإلكترونية لتقديم طلبات الجنسية](https://sede.mjusticia.gob.es/es/tramites/nacionalidad-espanola)`,
     slug: "spain-digital-nomad-visa-permanent-residency-citizenship-travel-limits",
     faqs: [
       {
@@ -2401,7 +2401,7 @@ const rawArticles = [
 
 ## المصادر والمراجع الرسمية المعتمدة
 • [الجريدة الرسمية للدولة (BOE) - قانون الشركات الناشئة رقم 28/2022 المنظم لإقامة العمل عن بعد](https://www.boe.es/eli/es/l/2022/12/21/28)
-• [وزارة الإدماج والضمان الاجتماعي والهجرة - وحدة الشركات الكبرى (UGE-CE)](https://sede.administracionespublicas.gob.es/procedimientos/index/categoria/35)`,
+• [وزارة الإدماج والضمان الاجتماعي والهجرة - وحدة الشركات الكبرى (UGE-CE)](https://www.inclusion.gob.es/web/unidadgrandesempresas)`,
   },
   {
     id: 34,
@@ -2710,8 +2710,8 @@ const rawArticles = [
 ---
 
 ## المصادر والمراجع الرسمية المعتمدة
-• [السجل الرسمي للمراكز التعليمية غير الجامعية في إسبانيا (Registro Estatal de Centros Docentes - RCE)](https://www.educacionfpydeportes.gob.es/centros/buscar-centro.html)
-• [وزارة التعليم والتكوين المهني والرياضة - دليل المؤهلات الفنية الرسمية](https://www.todofp.es/que-estudiar/ciclos.html)
+• [السجل الرسمي للمراكز التعليمية غير الجامعية في إسبانيا (Registro Estatal de Centros Docentes - RCE)](https://www.educacion.gob.es/centros/)
+• [وزارة التعليم والتكوين المهني والرياضة - دليل المؤهلات الفنية الرسمية](https://www.todofp.es/que-estudiar/familias-profesionales.html)
 • [الجريدة الرسمية للدولة (BOE) - اللائحة التنفيذية للتكوين المهني](https://www.boe.es/eli/es/lo/2022/03/31/3)`
   },
   {
@@ -2942,7 +2942,7 @@ const rawArticles = [
 
 ## المصادر والمراجع الرسمية المعتمدة
 • [الجريدة الرسمية للدولة (BOE) - قانون الشركات الناشئة رقم 28/2022 المنظم لإقامة العمل عن بعد](https://www.boe.es/eli/es/l/2022/12/21/28)  
-• [وزارة الإدماج والضمان الاجتماعي والهجرة - وحدة الشركات الكبرى والجماعات الاستراتيجية (UGE-CE)](https://sede.administracionespublicas.gob.es/procedimientos/index/categoria/35)  
+• [وزارة الإدماج والضمان الاجتماعي والهجرة - وحدة الشركات الكبرى والجماعات الاستراتيجية (UGE-CE)](https://www.inclusion.gob.es/web/unidadgrandesempresas)  
 • [مصلحة الضرائب الإسبانية (Agencia Tributaria) - نظام الضرائب الخاص للعمال الوافدين (قانون بيكهام - المادة 93)](https://sede.agenciatributaria.gob.es/)`
   },
   {
@@ -3182,7 +3182,7 @@ const rawArticles = [
 
 ## المصادر والمراجع الرسمية المعتمدة
 • [الجريدة الرسمية للدولة (BOE) - قانون الشركات الناشئة رقم 28/2022 المنظم لإقامة العمل عن بعد](https://www.boe.es/eli/es/l/2022/12/21/28)
-• [وزارة الإدماج والضمان الاجتماعي والهجرة - وحدة الشركات الكبرى والجماعات الاستراتيجية (UGE-CE)](https://sede.administracionespublicas.gob.es/procedimientos/index/categoria/35)
+• [وزارة الإدماج والضمان الاجتماعي والهجرة - وحدة الشركات الكبرى والجماعات الاستراتيجية (UGE-CE)](https://www.inclusion.gob.es/web/unidadgrandesempresas)
 • [القانون 14/2013 لدعم رواد الأعمال وتدويلهم](https://www.boe.es/buscar/act.php?id=BOE-A-2013-10074)`
   },
   {
@@ -3361,7 +3361,7 @@ const rawArticles = [
 > **المسار الثاني: الطعن القضائي المباشر أمام محكمة مدريد العليا**  
 > • المهلة القانونية: شهران كاملان من تاريخ استلام قرار الرفض (أو من تاريخ انقضاء مهلة الطعن الإداري).  
 > • المحكمة المختصة: الغرفة الإدارية بمحكمة العدل العليا في مدريد.  
-> • المتطلبات: يتطلب توكيل محامٍ إسباني معتمد وممثل قضائي، ويتميز بنسب نجاح عالية في النزاعات المالية.
+> • المتطلبات: يتطلب توكيل مستشار قانوني إسباني معتمد وممثل قضائي، ويتميز بنسب نجاح عالية في النزاعات المالية.
 
 ---
 
@@ -3611,7 +3611,7 @@ const rawArticles = [
 ## المصادر والمراجع الرسمية المعتمدة
 • [الجريدة الرسمية للدولة (BOE) - القانون 14/2013 لدعم رواد الأعمال وتدويلهم (المادة 76)](https://www.boe.es/buscar/act.php?id=BOE-A-2013-10074)
 • [الجريدة الرسمية للدولة (BOE) - القانون 39/2015 للإجراءات الإدارية المشتركة (المادة 24 - الصمت الإداري)](https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565)
-• [وزارة الإدماج والضمان الاجتماعي والهجرة - وحدة الشركات الكبرى (UGE-CE)](https://sede.administracionespublicas.gob.es/procedimientos/index/categoria/35)`,
+• [وزارة الإدماج والضمان الاجتماعي والهجرة - وحدة الشركات الكبرى (UGE-CE)](https://www.inclusion.gob.es/web/unidadgrandesempresas)`,
   },
   {
     id: 45,
@@ -3727,7 +3727,7 @@ const rawArticles = [
 ---
 
 **هل ترغب في الانتقال مع عائلتك إلى إسبانيا والاستفادة من مرونة وسرعة إقامة الرحل الرقميين؟**
-يتولى مستشارو ومحامو **CrossWorld** في مدريد تدقيق كافة شهادات الأسرة وتصديقاتها وترجمتها المحلفة، وضمان بناء ملف مالي وقانوني خالٍ من الثغرات أمام وحدة الشركات الكبرى (UGE-CE) لضمان حصولك أنت وأسرتك على الإقامة دون تعقيد.
+يتولى مستشارو **CrossWorld** في مدريد تدقيق كافة شهادات الأسرة وتصديقاتها وترجمتها المحلفة، وضمان بناء ملف مالي وقانوني خالٍ من الثغرات أمام وحدة الشركات الكبرى (UGE-CE) لضمان حصولك أنت وأسرتك على الإقامة دون تعقيد.
 
 تصفح دليلنا المتكامل عن [إقامة العمل عن بُعد والرحل الرقميين في إسبانيا](/ar/nomadas-digitales/) أو [احجز جلستك الاستشارية المتخصصة مع فريقنا اليوم](/ar/contact/?service=digital-nomad).
 
@@ -3755,7 +3755,7 @@ const rawArticles = [
 ## المصادر والمراجع الرسمية المعتمدة
 • [الجريدة الرسمية للدولة (BOE) - قانون دعم رواد الأعمال وتدويلهم رقم 14/2013 (المواد 71 و72 و76)](https://www.boe.es/buscar/act.php?id=BOE-A-2013-10074)
 • [الجريدة الرسمية للدولة (BOE) - القرار الوزاري Orden ISM/1245/2024 بشأن تفويض الاختصاصات وتعيين نواب الإدارة العامة للهجرة](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-23395)
-• [بوابة وزارة الإدماج والضمان الاجتماعي والهجرة - وحدة الشركات الكبرى (UGE-CE)](https://sede.administracionespublicas.gob.es/procedimientos/index/categoria/35)
+• [بوابة وزارة الإدماج والضمان الاجتماعي والهجرة - وحدة الشركات الكبرى (UGE-CE)](https://www.inclusion.gob.es/web/unidadgrandesempresas)
 • [القانون الأساسي 4/2000 بشأن حقوق وحريات الأجانب في إسبانيا واندماجهم الاجتماعي (المادة 4.2)](https://www.boe.es/buscar/act.php?id=BOE-A-2000-544)`,
   },
   {
@@ -3833,7 +3833,15 @@ const rawArticles = [
 * إتمام [الترجمة المحلفة المعتمدة (Traducción Jurada)](/ar/traduccion-jurada-legalizacion/) ومراجعة الأبوستيل والتصديقات لضمان مطابقتها للمتطلبات الإسبانية.
 * التنسيق المباشر مع مكاتب الدراسات العليا بالجامعات الإسبانية وإدارة مراحل التنسيق حتى استخراج خطاب القبول الجامعي الرسمي والنهائي.
 
-للمزيد من التفاصيل، راجع دليلنا المتكامل حول [الدراسة الجامعية في إسبانيا](/ar/estudiar-en-espana/) أو [احجز استشارتك الأكاديمية اليوم](/ar/contact/?service=study).`,
+للمزيد من التفاصيل، راجع دليلنا المتكامل حول [الدراسة الجامعية في إسبانيا](/ar/estudiar-en-espana/) أو [احجز استشارتك الأكاديمية اليوم](/ar/contact/?service=study).
+
+---
+
+## المصادر والمراجع الرسمية المعتمدة
+
+• [السجل الرسمي للجامعات والمراكز والشهادات المعتمدة في إسبانيا (RUCT - وزارة التعليم والجامعات)](https://www.educacion.gob.es/ruct/)
+• [المقر الإلكتروني لوزارة العلوم والابتكار والجامعات الإسبانية (Sede Electrónica)](https://ciencia.sede.gob.es/)
+• [الجريدة الرسمية الإسبانية (BOE) - المرسوم الملكي 822/2021 لتنظيم الشهادات الجامعية الرسمية](https://www.boe.es/buscar/act.php?id=BOE-A-2021-15781)`,
     faqs: [
       {
             "question": "هل يمكنني إكمال الدكتوراه بعد الماجستير الخاص (Título Propio) في إسبانيا؟",
@@ -3922,7 +3930,15 @@ const rawArticles = [
 3. صورة جواز السفر ساري المفعول.
 4. إيصال دفع الرسوم الإدارية لمعادلة وزارة التعليم الإسبانية ورسوم UNEDasiss.
 
-يقوم مستشارو **CrossWorld** في مدريد بإدارة ملفك بالكامل، بدءاً من تسجيل UNEDasiss واختيار أفضل المواد التخصصية، وصولاً إلى التنسيق الإلكتروني للجامعات واستخراج القبول الجامعي الرسمي النهائي. تواصل معنا عبر صفحة [الدراسة الجامعية في إسبانيا](/ar/estudiar-en-espana/) أو [قدم طلبك مباشرة](/ar/contact/?service=study).`,
+يقوم مستشارو **CrossWorld** في مدريد بإدارة ملفك بالكامل، بدءاً من تسجيل UNEDasiss واختيار أفضل المواد التخصصية، وصولاً إلى التنسيق الإلكتروني للجامعات واستخراج القبول الجامعي الرسمي النهائي. تواصل معنا عبر صفحة [الدراسة الجامعية في إسبانيا](/ar/estudiar-en-espana/) أو [قدم طلبك مباشرة](/ar/contact/?service=study).
+
+---
+
+## المصادر والمراجع الرسمية المعتمدة
+
+• [البوابة الرسمية لاعتماد الشهادات الثانوية واختبارات القبول الجامعي (UNEDasiss - UNED)](https://unedasiss.uned.es/)
+• [السجل الرسمي للجامعات والمؤهلات الجامعية المعتمدة في إسبانيا (RUCT)](https://www.educacion.gob.es/ruct/)
+• [المقر الإلكتروني لوزارة العلوم والابتكار والجامعات - خدمة معادلة الشهادات الأجنبية](https://ciencia.sede.gob.es/procedimiento/portada?idProc=132376)`,
     faqs: [
       {
             "question": "هل يمكن دخول الجامعة الإسبانية دون اجتياز اختبارات PCE؟",
@@ -4007,9 +4023,17 @@ const rawArticles = [
 لا يوجد أي اختلاف في المعاملة القانونية بين الطالب الذي يدرس بالإسبانية أو الإنجليزية:
 * يُمنح الطالب **تأشيرة طالب (Visado de Estudiante)** وتصريح إقامة سنوي يُجدد بانتظام طوال فترة الدراسة.
 * يمنحك القانون الإسباني حق العمل القانوني الفوري لمدة **30 ساعة أسبوعياً** دون الحاجة لطلب تصريح عمل منفصل.
-* بعد التخرج، يحق لك التقدم مباشرة بطلب [تأشيرة البحث عن عمل (Búsqueda de Empleo)](/ar/articles/post-study-job-search-residence-permit-spain-2026/) لمدة عام إلى عامين والتحويل إلى إقامة عمل دائمة.
+* بعد التخرج، يحق لك التقدم مباشرة بطلب [تأشيرة البحث عن عمل (Búsqueda de Empleo)](/ar/article/post-study-job-search-residence-permit-spain-2026/) لمدة عام إلى عامين والتحويل إلى إقامة عمل دائمة.
 
-للبدء في اختيار جامعتك وبرنامجك الدراسي المناسب، اطلع على صفحة [الدراسة الجامعية في إسبانيا](/ar/estudiar-en-espana/) وتواصل مع مستشاري **CrossWorld** عبر [نموذج الاستشارات](/ar/contact/?service=study).`,
+للبدء في اختيار جامعتك وبرنامجك الدراسي المناسب، اطلع على صفحة [الدراسة الجامعية في إسبانيا](/ar/estudiar-en-espana/) وتواصل مع مستشاري **CrossWorld** عبر [نموذج الاستشارات](/ar/contact/?service=study).
+
+---
+
+## المصادر والمراجع الرسمية المعتمدة
+
+• [السجل الرسمي للجامعات والشهادات المعتمدة في إسبانيا (RUCT - وزارة التعليم)](https://www.educacion.gob.es/ruct/)
+• [الخدمة الإسبانية لتدويل التعليم (SEPIE - الدراسة في إسبانيا)](http://sepie.es/)
+• [بوابة وزارة الإدماج والضمان الاجتماعي والهجرة الإسبانية - قسم الطلاب والتأشيرات](https://www.inclusion.gob.es/es/web/migraciones)`,
     faqs: [
       {
             "question": "هل أحتاج لتعلم الإسبانية في حال دراستي لبرنامج كامل بالإنجليزية؟",
@@ -4099,7 +4123,15 @@ const rawArticles = [
 لا تنس أن التعديلات الجديدة لقانون الهجرة الإسباني تتيح للطلاب الأجانب العمل رسمياً لمدة تصل إلى **30 ساعة أسبوعياً**. 
 * الحد الأدنى للأجور في إسبانيا لعام 2026 يضمن للطالب دخلاً شهرياً يتراوح بين **600 إلى 950 يورو** عند العمل بدوام جزئي، وهو ما يكفي لتغطية معظم تكاليف المعيشة الشخصية والسكن.
 
-للمزيد من التوجيه حول شروط القبول والتسجيل ومعادلة الشهادات، تفضل بزيارة صفحة [الدراسة الجامعية في إسبانيا](/ar/estudiar-en-espana/) أو [تواصل مع فريقنا في مدريد](/ar/contact/?service=study).`,
+للمزيد من التوجيه حول شروط القبول والتسجيل ومعادلة الشهادات، تفضل بزيارة صفحة [الدراسة الجامعية في إسبانيا](/ar/estudiar-en-espana/) أو [تواصل مع فريقنا في مدريد](/ar/contact/?service=study).
+
+---
+
+## المصادر والمراجع الرسمية المعتمدة
+
+• [المؤشر الرسمي للدخل العام في إسبانيا (IPREM - حساب الملاءة المالية لتأشيرة الدراسة)](https://www.iprem.com.es/)
+• [بوابة وزارة الإدماج والضمان الاجتماعي والهجرة الإسبانية (تصاريح الإقامة والدراسة)](https://www.inclusion.gob.es/es/web/migraciones)
+• [السجل الرسمي للجامعات والشهادات الجامعية المعتمدة في إسبانيا (RUCT)](https://www.educacion.gob.es/ruct/)`,
     faqs: [
       {
             "question": "ما هي أرخص المدن الإسبانية للدراسة الجامعية من حيث السكن والمعيشة؟",
@@ -4183,7 +4215,15 @@ const rawArticles = [
 3. بفضل المؤهل الجامعي الإسباني، **يُعفى ملفك من شرط فحص الوضع الوطني للتوظيف (Situación Nacional de Empleo)**، مما يعني عدم اشتراط عدم وجود مواطن إسباني لشغل الوظيفة.
 4. فور صدور الموافقة، تتوجه لحجز موعد البصمات (Toma de huellas) لاستخراج بطاقة إقامة وعمل رسمية.
 
-تتولى إدارة الهجرة في **CrossWorld** في مدريد إيداع ملفات خريجي الجامعات إلكترونياً باستخدام الشهادة الرقمية المعتمدة لضمان أسرع وقت معالجة ودقة قانونية متناهية. تفضل بزيارة صفحة [الدراسة الجامعية في إسبانيا](/ar/estudiar-en-espana/) أو [تواصل معنا مباشرة عبر نموذج التواصل](/ar/contact/?service=study).`,
+تتولى إدارة الهجرة في **CrossWorld** في مدريد إيداع ملفات خريجي الجامعات إلكترونياً باستخدام الشهادة الرقمية المعتمدة لضمان أسرع وقت معالجة ودقة قانونية متناهية. تفضل بزيارة صفحة [الدراسة الجامعية في إسبانيا](/ar/estudiar-en-espana/) أو [تواصل معنا مباشرة عبر نموذج التواصل](/ar/contact/?service=study).
+
+---
+
+## المصادر والمراجع الرسمية المعتمدة
+
+• [الجريدة الرسمية الإسبانية (BOE) - قانون رواد الأعمال 14/2013 المنظم لتصريح البحث عن عمل](https://www.boe.es/buscar/act.php?id=BOE-A-2013-10074)
+• [الجريدة الرسمية الإسبانية (BOE) - تعديل لائحة الهجرة (المرسوم الملكي 629/2022) للخريجين](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2022-12504)
+• [الإدارة العامة للهجرة - الأدلة والمعلومات الرسمية لتصاريح الخريجين والطلاب](https://www.inclusion.gob.es/web/migraciones/hojas-informativas)`,
     faqs: [
       {
             "question": "هل يُسمح لي بالعمل أثناء حملي لتصريح البحث عن عمل؟",
@@ -4244,11 +4284,6 @@ const categoriesAr = {
   43: "الإقامة غير الربحية في إسبانيا",
   44: "قصص نجاح وموافقات معتمدة",
   45: "قصص نجاح وموافقات معتمدة",
-  46: "Master's Degrees in Spain",
-  47: "University Admissions & PCE Tests",
-  48: "English-Taught Degrees in Spain",
-  49: "Student Tuition & Living Costs",
-  50: "Post-Study Job Search Visa",
   46: "دراسة الماجستير في إسبانيا",
   47: "القبول الجامعي واختبارات PCE",
   48: "الدراسة باللغة الإنجليزية في إسبانيا",
@@ -4294,10 +4329,15 @@ const categoriesEn = {
   39: "Child Birth Rights & Spanish Citizenship",
   40: "Success Stories & Official Approvals",
   41: "Spanish Citizenship & Nationality",
-  42: "الإقامة غير الربحية في إسبانيا",
-  43: "الإقامة غير الربحية في إسبانيا",
+  42: "Non-Lucrative Residency (NLV)",
+  43: "Non-Lucrative Residency (NLV)",
   44: "Success Stories & Official Approvals",
   45: "Success Stories & Official Approvals",
+  46: "Master's Degrees in Spain",
+  47: "University Admissions & PCE Tests",
+  48: "English-Taught Degrees in Spain",
+  49: "Student Tuition & Living Costs",
+  50: "Post-Study Job Search Visa",
 };
 
 export const articles = rawArticles.map((art) => {

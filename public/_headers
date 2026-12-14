@@ -1,0 +1,41 @@
+/ar/privacy-policy
+  X-Robots-Tag: noindex, nofollow
+
+/ar/privacy-policy/
+  X-Robots-Tag: noindex, nofollow
+
+/en/privacy-policy
+  X-Robots-Tag: noindex, nofollow
+
+/en/privacy-policy/
+  X-Robots-Tag: noindex, nofollow
+
+/ar/refund-policy
+  X-Robots-Tag: noindex, nofollow
+
+/ar/refund-policy/
+  X-Robots-Tag: noindex, nofollow
+
+/en/refund-policy
+  X-Robots-Tag: noindex, nofollow
+
+/en/refund-policy/
+  X-Robots-Tag: noindex, nofollow
+
+/team
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+
+/team/*
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+
+/islamworld
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+
+/islamworld/*
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+
+/datacenter
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+
+/datacenter/*
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet

@@ -11,8 +11,10 @@ import {
   ArrowUpRight,
   MessageCircle
 } from 'lucide-react';
-import { CONTACT, WHATSAPP_MESSAGES } from '@/config/constants';
+import { CONTACT } from '@/config/constants';
 import { getOptimizedImageUrl } from '@/utils/imageOptimizer';
+import { detectArticleCluster } from '@/data/articleClusters';
+import { trackEvent, trackWhatsAppClick } from '@/lib/analytics';
 
 /**
  * Enhanced, minimal article body component.
@@ -28,6 +30,8 @@ export default function RichArticleBody({
   formattedDate = '',
   currentLang = 'ar',
   isRTL = true,
+  articleId = null,
+  articleSlug = '',
 }) {
   const [copied, setCopied] = useState(false);
 
@@ -44,38 +48,62 @@ export default function RichArticleBody({
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const isNomadArticle = useMemo(() => {
-    const cat = (category || '').toLowerCase();
-    const txt = (content || '').toLowerCase();
-    return (
-      cat.includes('nomad') ||
-      cat.includes('الرحل') ||
-      cat.includes('العمل عن بعد') ||
-      cat.includes('freelanc') ||
-      cat.includes('beckham') ||
-      txt.includes('nomadas-digitales') ||
-      txt.includes('digital nomad')
-    );
-  }, [category, content]);
+  const articleCluster = useMemo(
+    () => detectArticleCluster({ id: articleId, category }, content),
+    [articleId, category, content]
+  );
 
-  // Helper to parse markdown links, bare URLs, bold text, and isolate parenthesized Latin phrases & Latin initials
-  const renderFormattedText = (text) => {
+  // Helper to parse markdown links, bare URLs, bold, italic, code, and isolate parenthesized Latin phrases & Latin initials
+  const renderFormattedText = (text, depth = 0) => {
     if (!text) return null;
 
-    // Pattern matches: [linkText](url), https://..., **boldText**, parenthesized Latin phrases like (IPREM) or (RD 557/2011), and standalone Latin initials like W. or M.
-    const tokenRegex = /(\[[^\]]+\]\([^\)]+\)|https?:\/\/[^\s]+|\*\*[^*]+\*\*|\([A-Za-z0-9\s\-_+%/€.,&\u200E]+\)|\b[A-Z]\.(?:\u200E)?)/g;
+    // Order matters: links and URLs first, then `code`, ***bold+italic***, **bold**, *italic*, then RTL BiDi helpers
+    const tokenRegex = /(\[[^\]]+\]\([^)]+\)|https?:\/\/[^\s]+|`[^`\n]+`|\*\*\*(?:(?!\*\*\*).)+\*\*\*|\*\*(?:(?!\*\*).)+\*\*|\*[^\s*](?:[^*\n]*[^\s*])?\*|\([A-Za-z0-9\s\-_+%/€.,&\u200E]+\)|\b[A-Z]\.(?:\u200E)?)/g;
     const parts = text.split(tokenRegex);
 
     return parts.map((part, index) => {
       if (!part) return null;
 
-      // Bold **text**
-      const boldMatch = part.match(/^\*\*([^*]+)\*\*$/);
+      // Inline code `code`
+      const codeMatch = part.match(/^`([^`\n]+)`$/);
+      if (codeMatch) {
+        return (
+          <code
+            key={index}
+            className="px-1.5 py-0.5 mx-0.5 rounded bg-[#032C48]/6 text-[#032C48] font-mono text-[0.9em]"
+          >
+            {codeMatch[1]}
+          </code>
+        );
+      }
+
+      // Bold ***text*** (rendered bold without italic)
+      const boldItalicMatch = part.match(/^\*\*\*([\s\S]+)\*\*\*$/);
+      if (boldItalicMatch) {
+        return (
+          <strong key={index} className="font-bold text-[#032C48]">
+            <bdi>{depth < 3 ? renderFormattedText(boldItalicMatch[1], depth + 1) : boldItalicMatch[1]}</bdi>
+          </strong>
+        );
+      }
+
+      // Bold **text** (supports nested *text* inside bold spans)
+      const boldMatch = part.match(/^\*\*([\s\S]+)\*\*$/);
       if (boldMatch) {
         return (
           <strong key={index} className="font-bold text-[#032C48]">
-            <bdi>{boldMatch[1]}</bdi>
+            <bdi>{depth < 3 ? renderFormattedText(boldMatch[1], depth + 1) : boldMatch[1]}</bdi>
           </strong>
+        );
+      }
+
+      // Single-asterisk *text* (strips asterisks and renders upright without italic)
+      const singleStarMatch = part.match(/^\*([^\n]+)\*$/);
+      if (singleStarMatch) {
+        return (
+          <span key={index} className="not-italic">
+            <bdi>{depth < 3 ? renderFormattedText(singleStarMatch[1], depth + 1) : singleStarMatch[1]}</bdi>
+          </span>
         );
       }
 
@@ -306,14 +334,57 @@ export default function RichArticleBody({
         continue;
       }
 
-      // Callout / Note / Tip (lines with 💡, ملاحظة مهمة, نقطة مهمة, Important Note, etc.)
+      // Markdown Blockquotes & GitHub Alerts (`> [!WARNING]`, `> ...`)
+      if (line.startsWith('>')) {
+        flushList();
+        const quoteLines = [];
+        let variant = 'note';
+        const firstLineText = line.replace(/^>\s?/, '').trim();
+
+        const alertMatch = firstLineText.match(/^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*(.*)$/i);
+        if (alertMatch) {
+          variant = alertMatch[1].toLowerCase();
+          if (alertMatch[2]) quoteLines.push(alertMatch[2].trim());
+        } else if (firstLineText) {
+          quoteLines.push(firstLineText);
+        }
+
+        while (i + 1 < lines.length) {
+          const nextTrimmed = lines[i + 1].trim();
+          if (!nextTrimmed.startsWith('>')) break;
+          i++;
+          const stripped = nextTrimmed.replace(/^>\s?/, '').trim();
+          if (stripped) quoteLines.push(stripped);
+        }
+
+        if (!alertMatch && quoteLines.length === 1 && /^\*["«“]/.test(quoteLines[0])) {
+          variant = 'quote';
+        }
+
+        if (quoteLines.length > 0) {
+          elements.push({
+            type: 'callout',
+            variant,
+            lines: quoteLines,
+          });
+        }
+        continue;
+      }
+
+      // Single-line legacy Callout / Note / Tip (lines with 💡, ملاحظة مهمة, نقطة مهمة, Important Note, etc.)
       const isCallout =
         /^(?:💡|ملاحظة مهمة|نقطة مهمة|تنبيه هام|تنويه|ملحوظة|Important Note|Note:|Tip:|Warning:)/i.test(line);
       if (isCallout) {
         flushList();
+        const isWarn = /^(?:تنبيه هام|Warning:)/i.test(line);
+        const cleaned = line.replace(
+          /^(?:💡|ملاحظة مهمة|نقطة مهمة|تنبيه هام|تنويه|ملحوظة|Important Note|Note:|Tip:|Warning:)[:\s]*/i,
+          ''
+        );
         elements.push({
           type: 'callout',
-          text: line,
+          variant: isWarn ? 'warning' : 'note',
+          lines: [cleaned].filter(Boolean),
         });
         continue;
       }
@@ -386,17 +457,17 @@ export default function RichArticleBody({
           1. Editorial Meta Bar (Reading time, Date, Share)
          ───────────────────────────────────────────────────────────── */}
       <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-[#032C48]/10 text-xs text-[#032C48]/70">
-        <div className="flex items-center gap-4">
-          <span className="inline-flex items-center gap-1.5 font-medium">
-            <Clock className="w-3.5 h-3.5 text-[#F15F22]" />
+        <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+          <span className="inline-flex items-center gap-1.5 font-medium whitespace-nowrap">
+            <Clock className="w-3.5 h-3.5 text-[#F15F22] shrink-0" />
             <span>
               {readTimeMinutes} {isRTL ? "دقائق قراءة" : "min read"}
             </span>
           </span>
 
           {formattedDate && (
-            <span className="inline-flex items-center gap-1.5 font-medium">
-              <Calendar className="w-3.5 h-3.5 text-[#032C48]/50" />
+            <span className="inline-flex items-center gap-1.5 font-medium whitespace-nowrap">
+              <Calendar className="w-3.5 h-3.5 text-[#032C48]/50 shrink-0" />
               <span>{formattedDate}</span>
             </span>
           )}
@@ -437,8 +508,12 @@ export default function RichArticleBody({
                 id={el.id}
                 className={`scroll-mt-28 ${isH2 ? 'pt-6 pb-2' : 'pt-4 pb-1'}`}
               >
-                <div className="flex items-center gap-2.5">
-                  <span className="w-1.5 h-5 bg-[#F15F22] rounded-full shrink-0" />
+                <div className="flex items-start gap-2.5">
+                  <span
+                    className={`w-1.5 ${
+                      isH2 ? 'h-5 mt-[4px] sm:mt-[7px]' : 'h-4 mt-[4px] sm:mt-[6px]'
+                    } bg-[#F15F22] rounded-full shrink-0`}
+                  />
                   {isH2 ? (
                     <h2 className="text-lg sm:text-xl lg:text-[22px] font-bold text-[#032C48] leading-normal sm:leading-relaxed tracking-tight">
                       {renderFormattedText(el.text)}
@@ -573,19 +648,67 @@ export default function RichArticleBody({
             );
           }
 
-          // E. Callouts / Notes
+          // E. Callouts / Notes / Warnings / Legal Blockquotes
           if (el.type === 'callout') {
+            const calloutLines = el.lines && el.lines.length ? el.lines : (el.text ? [el.text] : []);
+            const variant = el.variant || 'note';
+
+            if (variant === 'quote') {
+              return (
+                <blockquote
+                  key={index}
+                  className="bg-[#F8FAFB] border-s-3 border-[#032C48]/40 p-4 sm:p-5 rounded-[5px] my-5 text-sm sm:text-base text-[#032C48]/90 leading-relaxed space-y-2 shadow-2xs"
+                >
+                  {calloutLines.map((qLine, qIdx) => (
+                    <p key={qIdx}>{renderFormattedText(qLine)}</p>
+                  ))}
+                </blockquote>
+              );
+            }
+
+            const isWarning = variant === 'warning' || variant === 'caution';
+            const isImportant = variant === 'important';
+            const boxClass = isWarning
+              ? 'bg-[#FEF2F2] border-s-3 border-[#DC2626] p-4.5 rounded-[5px] my-5 space-y-2 shadow-2xs'
+              : 'bg-[#FFF9F5] border-s-3 border-[#F15F22] p-4.5 rounded-[5px] my-5 space-y-2 shadow-2xs';
+            const headerClass = isWarning
+              ? 'flex items-center gap-2 text-xs font-bold text-[#DC2626]'
+              : 'flex items-center gap-2 text-xs font-bold text-[#F15F22]';
+            const label = isWarning
+              ? (isRTL ? 'تحذير هام' : 'Warning')
+              : isImportant
+                ? (isRTL ? 'تنبيه هام' : 'Important')
+                : variant === 'tip'
+                  ? (isRTL ? 'نصيحة عملية' : 'Tip')
+                  : (isRTL ? 'ملاحظة هامة' : 'Important Note');
+
             return (
-              <div
-                key={index}
-                className="bg-[#FFF9F5] border-s-3 border-[#F15F22] p-4.5 rounded-[5px] my-5 space-y-1 shadow-2xs"
-              >
-                <div className="flex items-center gap-2 text-xs font-bold text-[#F15F22]">
-                  <Lightbulb className="w-4 h-4 shrink-0" />
-                  <span>{isRTL ? "ملاحظة هامة" : "Important Note"}</span>
+              <div key={index} className={boxClass}>
+                <div className={headerClass}>
+                  {isWarning || isImportant ? (
+                    <AlertCircle className="w-4 h-4 shrink-0" />
+                  ) : (
+                    <Lightbulb className="w-4 h-4 shrink-0" />
+                  )}
+                  <span>{label}</span>
                 </div>
-                <div className="text-xs sm:text-sm text-[#032C48]/85 leading-relaxed">
-                  {renderFormattedText(el.text.replace(/^(?:💡|ملاحظة مهمة|نقطة مهمة|تنبيه هام|تنويه|ملحوظة|Important Note|Note:|Tip:|Warning:)[:\s]*/i, ''))}
+                <div className="space-y-1.5 text-xs sm:text-sm text-[#032C48]/85 leading-relaxed">
+                  {calloutLines.map((qLine, qIdx) => {
+                    const bulletMatch = qLine.match(/^[•\-\*]\s+(.+)$/);
+                    if (bulletMatch) {
+                      return (
+                        <div key={qIdx} className="flex items-start gap-2.5">
+                          <span
+                            className={`w-1.5 h-1.5 rounded-full shrink-0 mt-2 ${
+                              isWarning ? 'bg-[#DC2626]' : 'bg-[#F15F22]'
+                            }`}
+                          />
+                          <span className="flex-1">{renderFormattedText(bulletMatch[1])}</span>
+                        </div>
+                      );
+                    }
+                    return <p key={qIdx}>{renderFormattedText(qLine)}</p>;
+                  })}
                 </div>
               </div>
             );
@@ -620,7 +743,7 @@ export default function RichArticleBody({
                   />
                 </div>
                 {el.alt && (
-                  <figcaption className="text-center text-xs text-[#032C48]/60 italic font-medium pt-1">
+                  <figcaption className="text-center text-xs text-[#032C48]/60 font-medium pt-1">
                     {el.alt}
                   </figcaption>
                 )}
@@ -642,8 +765,8 @@ export default function RichArticleBody({
          ───────────────────────────────────────────────────────────── */}
       {steps && steps.length > 0 && (
         <section id="sec-steps" className="scroll-mt-28 pt-8 border-t border-[#032C48]/10 space-y-6">
-          <div className="flex items-center gap-2.5 pb-2">
-            <span className="w-1.5 h-5 bg-[#F15F22] rounded-full shrink-0" />
+          <div className="flex items-start gap-2.5 pb-2">
+            <span className="w-1.5 h-5 mt-[4px] sm:mt-[5px] bg-[#F15F22] rounded-full shrink-0" />
             <h2 className="text-lg sm:text-xl font-bold text-[#032C48]">
               {isRTL ? "دليل الخطوات التوضيحي:" : "Step-by-Step Guide:"}
             </h2>
@@ -689,8 +812,8 @@ export default function RichArticleBody({
          ───────────────────────────────────────────────────────────── */}
       {!hasInTextFaq && faqs && faqs.length > 0 && (
         <section id="sec-faqs" className="scroll-mt-28 pt-8 border-t border-[#032C48]/10 space-y-6">
-          <div className="flex items-center gap-2.5 pb-2">
-            <span className="w-1.5 h-5 bg-[#F15F22] rounded-full shrink-0" />
+          <div className="flex items-start gap-2.5 pb-2">
+            <span className="w-1.5 h-5 mt-[4px] sm:mt-[5px] bg-[#F15F22] rounded-full shrink-0" />
             <h2 className="text-lg sm:text-xl font-bold text-[#032C48]">
               {isRTL ? "الأسئلة الشائعة والأجوبة القانونية" : "Frequently Asked Questions"}
             </h2>
@@ -717,48 +840,74 @@ export default function RichArticleBody({
       )}
 
       {/* ─────────────────────────────────────────────────────────────
-          4.5. High-Intent In-Article Conversion Card for Digital Nomads
+          4.5. High-Intent In-Article Conversion Card (Topic-Routed)
          ───────────────────────────────────────────────────────────── */}
-      {isNomadArticle && (
-        <div className="my-8 p-6 sm:p-7 bg-[#032C48] text-white rounded-2xl relative overflow-hidden shadow-md">
+      {articleCluster && (
+        <div className="hidden lg:block my-8 p-6 sm:p-7 bg-[#032C48] text-white rounded-2xl relative overflow-hidden shadow-md">
           <div className="relative z-10 space-y-4">
             <span className="inline-block px-3 py-1 text-xs font-bold rounded-md bg-[#F15F22] text-white">
-              {isRTL ? "المسار السريع UGE بمدريد (3 سنوات)" : "Fast-Track UGE 3-Year Permit"}
+              {isRTL ? articleCluster.inArticleTagAr : articleCluster.inArticleTagEn}
             </span>
 
             <h3 className={`text-lg sm:text-xl font-bold text-white leading-snug ${isRTL ? "font-cairo" : "font-heading"}`}>
-              {isRTL
-                ? "هل ترغب في الحصول على إقامة 3 سنوات للعمل عن بُعد في إسبانيا؟"
-                : "Looking to Relocate to Spain on the 3-Year Digital Nomad Permit?"}
+              {isRTL ? articleCluster.ctaHeadingAr : articleCluster.ctaHeadingEn}
             </h3>
 
             <p className="text-xs sm:text-sm text-white/80 leading-relaxed max-w-2xl">
-              {isRTL
-                ? "فريق CrossWorld في مدريد يساعدك في مراجعة عقود العمل الحر والتوظيف الأجنبي، إثبات الدخل المالي (2,850€ شهرياً)، والاستفادة من ضريبة 24% الثابتة (قانون بيكهام) لمعالجة سريعة خلال 20 يوم عمل."
-                : "CrossWorld's Madrid legal team helps remote employees and independent contractors review qualifying contracts, verify the €2,850 monthly income requirement, and secure 24% Beckham Law flat tax savings."}
+              {isRTL ? articleCluster.ctaDescAr : articleCluster.ctaDescEn}
             </p>
 
-            <div className="pt-2 flex flex-col sm:flex-row items-center gap-3">
+            <div className="pt-2 grid grid-cols-1 md:grid-cols-3 gap-2.5 sm:gap-3">
               <Link
-                to={`/${currentLang}/nomadas-digitales/`}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-2.5 px-5 rounded-xl bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-xs sm:text-sm shadow-sm transition-colors"
+                to={`/${currentLang}/${articleCluster.hubPath}/`}
+                onClick={() =>
+                  trackEvent('service_cta_click', {
+                    placement: 'in_article_banner',
+                    service: articleCluster.serviceParam,
+                    article_slug: articleSlug || String(articleId || ''),
+                    lang: currentLang,
+                  })
+                }
+                className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-xs shadow-sm transition-colors text-center whitespace-nowrap"
               >
-                <span>{isRTL ? "دليل ومسار إقامة الرحل الرقميين" : "Explore Digital Nomad Residency"}</span>
-                <ArrowUpRight className="w-4 h-4" />
+                <span>{isRTL ? articleCluster.hubBtnAr : articleCluster.hubBtnEn}</span>
+                <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+              </Link>
+
+              <Link
+                to={`/${currentLang}/contact/?service=${articleCluster.serviceParam}`}
+                onClick={() =>
+                  trackEvent('service_cta_click', {
+                    placement: 'in_article_contact',
+                    service: articleCluster.serviceParam,
+                    article_slug: articleSlug || String(articleId || ''),
+                    lang: currentLang,
+                  })
+                }
+                className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs transition-colors text-center whitespace-nowrap"
+              >
+                <span>{isRTL ? "تقييم مجاني لملفك" : "Free Case Check"}</span>
               </Link>
 
               <a
                 href={`https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(
-                  isRTL
-                    ? (WHATSAPP_MESSAGES.digitalNomad || "مرحباً، أود الاستفسار عن إقامة وتأشيرة الرحل الرقميين في إسبانيا")
-                    : "Hello, I would like to consult about Spain's Digital Nomad 3-Year Residency"
+                  isRTL ? articleCluster.waMessageAr : articleCluster.waMessageEn
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm border border-white/20 transition-colors"
+                onClick={() => {
+                  trackWhatsAppClick();
+                  trackEvent('article_whatsapp_click', {
+                    placement: 'in_article_banner',
+                    service: articleCluster.serviceParam,
+                    article_slug: articleSlug || String(articleId || ''),
+                    lang: currentLang,
+                  });
+                }}
+                className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs border border-white/20 transition-colors text-center whitespace-nowrap"
               >
-                <MessageCircle className="w-4 h-4 text-[#25D366]" />
-                <span>{isRTL ? "استشر محامي العمل عن بعد" : "Chat with Nomad Counsel"}</span>
+                <MessageCircle className="w-3.5 h-3.5 text-[#25D366] shrink-0" />
+                <span>{isRTL ? articleCluster.waBtnAr : articleCluster.waBtnEn}</span>
               </a>
             </div>
           </div>

@@ -3,37 +3,7 @@ import { Link } from 'react-router-dom';
 import { Calendar, ArrowLeft, ArrowRight } from 'lucide-react';
 import staticArticles from '@/data/articles';
 import { getOptimizedImageUrl } from '@/utils/imageOptimizer';
-
-// Categorize articles into coherent thematic clusters
-const detectArticleTopic = (art) => {
-  if (!art) return 'general';
-  const id = Number(art.id);
-  if ([10, 11, 12, 13, 14, 15, 17, 18, 29, 30, 31, 32, 33].includes(id)) return 'nomad';
-  if ([24, 25, 26, 27, 28].includes(id)) return 'student';
-  if ([21, 22, 23].includes(id)) return 'nonlucrative';
-  if ([19, 20].includes(id)) return 'schengen';
-  if ([1, 2, 3, 4, 5, 34].includes(id)) return 'regularization_nationality';
-
-  const text = [
-    art.slug || '',
-    art.slug_ar || '',
-    art.slug_en || '',
-    art.title || '',
-    art.title_ar || '',
-    art.title_en || '',
-    art.category || '',
-    art.category_ar || '',
-    art.category_en || '',
-  ].join(' ').toLowerCase();
-
-  if (/nomad|nomada|رحال|رحل|autonomo|freelancer|مستقل|عن بعد|remoto|beckham|بيكهام|uge/.test(text)) return 'nomad';
-  if (/estudiant|طالب|طلاب|جامع|homologac|معادلة الشهادات|تأشيرة الدراسة/.test(text) || (/\bstudy\b|\bstudent\b/.test(text))) return 'student';
-  if (/non-lucrat|no lucrat|غير ربحي|غير الربحي/.test(text)) return 'nonlucrative';
-  if (/schengen|شنغن/.test(text)) return 'schengen';
-  if (/menor|nacido|مولود|مواليد|جنسية|nacionalidad|regulariz|تسوية|تطوع|voluntari|asociac|جمعيات/.test(text)) return 'regularization_nationality';
-
-  return 'general';
-};
+import { detectArticleCluster } from '@/data/articleClusters';
 
 export default function RelatedArticles({
   currentArticle,
@@ -41,7 +11,12 @@ export default function RelatedArticles({
   currentLang = 'ar',
   isRTL = true,
 }) {
-  // Select top 3 relevant articles using topic clustering & actual cover images
+  const currentCluster = useMemo(
+    () => detectArticleCluster(currentArticle),
+    [currentArticle]
+  );
+
+  // Select top 3 relevant articles using unified topic cluster mapping
   const relatedList = useMemo(() => {
     if (!currentArticle) return [];
 
@@ -49,8 +24,7 @@ export default function RelatedArticles({
     const pool = (allArticles && allArticles.length >= staticArticles.length) ? allArticles : staticArticles;
     const currentId = currentArticle.id?.toString() || currentArticle._id?.toString() || '';
     const currentSlug = currentArticle.slug || currentArticle.slug_ar || currentArticle.slug_en || '';
-    const currentTopic = detectArticleTopic(currentArticle);
-    const isApproval = Number(currentArticle.id) === 33 || Number(currentArticle.id) === 34;
+    const currentTopic = detectArticleCluster(currentArticle).key;
 
     // Exclude current article
     const candidates = pool.filter((art) => {
@@ -61,10 +35,7 @@ export default function RelatedArticles({
 
     // 1. Same topic candidates, sorted newest first
     const sameTopic = candidates
-      .filter((art) => {
-        if (isApproval && (Number(art.id) === 33 || Number(art.id) === 34)) return true;
-        return detectArticleTopic(art) === currentTopic;
-      })
+      .filter((art) => detectArticleCluster(art).key === currentTopic)
       .sort((a, b) => new Date(b.created_at || b.date || 0) - new Date(a.created_at || a.date || 0));
 
     // 2. Fallbacks from remaining newest articles
@@ -72,8 +43,7 @@ export default function RelatedArticles({
       .filter((art) => !sameTopic.includes(art))
       .sort((a, b) => new Date(b.created_at || b.date || 0) - new Date(a.created_at || a.date || 0));
 
-    const combined = [...sameTopic, ...remaining];
-    return combined.slice(0, 3);
+    return [...sameTopic, ...remaining].slice(0, 3);
   }, [currentArticle, allArticles]);
 
   if (!relatedList || relatedList.length === 0) {
@@ -96,7 +66,9 @@ export default function RelatedArticles({
 
   const getArticleCategory = (art) => {
     if (!isRTL) {
-      return art.category_en || art.categoryEn || art.category || '';
+      const rawEn = art.category_en || art.categoryEn || art.category || '';
+      if (rawEn && !/[\u0600-\u06FF]/.test(rawEn)) return rawEn;
+      return detectArticleCluster(art).categoryEn;
     }
     return art.category_ar || art.category || '';
   };
@@ -131,8 +103,8 @@ export default function RelatedArticles({
       {/* Section Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
         <div>
-          <div className="flex items-center gap-2 mb-1.5">
-            <span className="w-1.5 h-4.5 bg-[#F15F22] rounded-full inline-block" />
+          <div className="flex items-start gap-2 mb-1.5">
+            <span className="w-1.5 h-4.5 mt-[5px] sm:mt-[6px] bg-[#F15F22] rounded-full inline-block shrink-0" />
             <h2 className="text-xl sm:text-2xl font-bold text-[#032C48]">
               {isRTL ? "مقالات وأخبار ذات صلة" : "Related Articles & Guides"}
             </h2>
@@ -144,13 +116,23 @@ export default function RelatedArticles({
           </p>
         </div>
 
-        <Link
-          to={`/${currentLang}/articles/`}
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#F15F22] hover:text-[#d94f18] transition-colors self-start sm:self-auto shrink-0"
-        >
-          <span>{isRTL ? "تصفح جميع المقالات" : "View All Articles"}</span>
-          {isRTL ? <ArrowLeft className="w-3.5 h-3.5" /> : <ArrowRight className="w-3.5 h-3.5" />}
-        </Link>
+        <div className="flex flex-wrap items-center gap-4 self-start sm:self-auto shrink-0">
+          <Link
+            to={`/${currentLang}/${currentCluster.hubPath}/`}
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#032C48] hover:text-[#F15F22] transition-colors"
+          >
+            <span>{isRTL ? currentCluster.hubBtnAr : currentCluster.hubBtnEn}</span>
+            {isRTL ? <ArrowLeft className="w-3.5 h-3.5" /> : <ArrowRight className="w-3.5 h-3.5" />}
+          </Link>
+
+          <Link
+            to={`/${currentLang}/articles/`}
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#F15F22] hover:text-[#d94f18] transition-colors"
+          >
+            <span>{isRTL ? "تصفح جميع المقالات" : "View All Articles"}</span>
+            {isRTL ? <ArrowLeft className="w-3.5 h-3.5" /> : <ArrowRight className="w-3.5 h-3.5" />}
+          </Link>
+        </div>
       </div>
 
       {/* 3-Card Grid */}

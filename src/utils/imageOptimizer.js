@@ -4,6 +4,18 @@
  */
 
 const OPTIMIZED_LOCAL_BASES = new Set([
+  "/images/articles/v2-ngo-vulnerability-report",
+  "/images/articles/v2-european-volunteering-spain",
+  "/images/articles/v2-spain-regularization-update",
+  "/images/articles/v2-spanish-citizenship-fasttrack",
+  "/images/articles/v2-social-security-nuss-spain",
+  "/images/articles/v2-nomad-visa-requirements",
+  "/images/articles/v2-nomad-beckham-tax",
+  "/images/articles/v2-nomad-spain-application",
+  "/images/articles/v2-nomad-freelancer-autonomo",
+  "/images/articles/v2-nomad-cities-comparison",
+  "/images/articles/v2-nomad-medical-insurance",
+  "/images/articles/v2-nomad-legal-appeal",
   "/images/articles/approval-digital-nomad-egypt-autonomo-uge",
   "/images/articles/approval-digital-nomad-egypt-autonomo",
   "/images/articles/approval-digital-nomad-egypt-silencio-positivo",

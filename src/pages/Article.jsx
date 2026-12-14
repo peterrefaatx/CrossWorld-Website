@@ -10,11 +10,14 @@ import {
   MapPin,
   FileText,
   Home,
-  Share2
+  Share2,
+  MessageCircle
 } from "lucide-react";
 import { motion } from "framer-motion";
 import staticArticles from "@/data/articles";
 import { articleSeoMeta } from "@/data/articleSeoData";
+import { detectArticleCluster } from "@/data/articleClusters";
+import { trackEvent, trackWhatsAppClick } from "@/lib/analytics";
 import { articles as apiArticles } from "@/api/apiClient";
 import { CONTACT } from "@/config/constants";
 import RichArticleBody from "@/components/article/RichArticleBody";
@@ -65,6 +68,26 @@ export default function Article() {
   const [article, setArticle] = useState(null);
   const [allArticles, setAllArticles] = useState(staticArticles);
   const [loading, setLoading] = useState(true);
+  const [showMobileBar, setShowMobileBar] = useState(false);
+
+  const articleCluster = useMemo(
+    () => detectArticleCluster(article),
+    [article]
+  );
+
+  useEffect(() => {
+    const syncMobileBar = () => {
+      const isStickyActive = window.scrollY > 360;
+      setShowMobileBar(isStickyActive);
+      document.body.classList.toggle("article-sticky-bar-active", isStickyActive);
+    };
+    window.addEventListener("scroll", syncMobileBar, { passive: true });
+    syncMobileBar();
+    return () => {
+      window.removeEventListener("scroll", syncMobileBar);
+      document.body.classList.remove("article-sticky-bar-active");
+    };
+  }, []);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -197,7 +220,9 @@ export default function Article() {
   const articleCategory = useMemo(() => {
     if (!article) return "";
     if (!isRTL) {
-      return article.category_en || article.categoryEn || article.category || "";
+      const rawEn = article.category_en || article.categoryEn || article.category || "";
+      if (rawEn && !/[\u0600-\u06FF]/.test(rawEn)) return rawEn;
+      return detectArticleCluster(article).categoryEn;
     }
     return article.category_ar || article.category || "";
   }, [article, isRTL]);
@@ -419,7 +444,7 @@ export default function Article() {
   return (
     <div
       dir={isRTL ? "rtl" : "ltr"}
-      className="min-h-screen bg-[#F8FAFB] text-[#032C48] selection:bg-[#F15F22] selection:text-white"
+      className="min-h-screen bg-[#F8FAFB] text-[#032C48] selection:bg-[#F15F22] selection:text-white pb-20 lg:pb-0"
     >
       <SEO
         fallbackTitle={articleMetaTitle || "CrossWorld"}
@@ -486,36 +511,38 @@ export default function Article() {
           </nav>
 
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
-            <div className="flex items-center gap-3 mb-4">
+            <div className="flex flex-col sm:flex-row sm:items-center items-start gap-3 sm:gap-4 mb-5">
               {articleCategory && (
-                <span className="bg-[#F15F22] text-white text-xs font-bold px-3 py-1 rounded-[5px]">
+                <span className="bg-[#F15F22] text-white text-xs font-bold px-3 py-1 rounded-[5px] inline-block max-w-full">
                   {articleCategory}
                 </span>
               )}
 
-              {formattedDate && (
-                <span className="flex items-center gap-1.5 text-xs text-white/80 font-medium">
-                  <Calendar className="w-3.5 h-3.5 text-[#F15F22]" />
-                  <span>{formattedDate}</span>
-                </span>
-              )}
+              <div className="flex items-center justify-between sm:justify-start gap-3 w-full sm:w-auto sm:flex-1">
+                {formattedDate && (
+                  <span className="inline-flex items-center gap-1.5 text-xs text-white/85 font-medium whitespace-nowrap">
+                    <Calendar className="w-3.5 h-3.5 text-[#F15F22] shrink-0" />
+                    <span>{formattedDate}</span>
+                  </span>
+                )}
 
-              <button
-                type="button"
-                onClick={() => {
-                  const shareUrl = `https://www.crossworldspain.com/${currentLang}/article/${currentSlug}/`;
-                  if (navigator.share) {
-                    navigator.share({ title: articleTitle, url: shareUrl }).catch(() => {});
-                  } else {
-                    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(articleTitle + '\n' + shareUrl)}`, '_blank', 'noopener,noreferrer');
-                  }
-                }}
-                className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-600/90 hover:bg-emerald-600 text-white text-xs font-bold rounded-[5px] transition-colors shadow-xs ml-auto rtl:mr-auto rtl:ml-0 cursor-pointer"
-                title={isRTL ? "مشاركة المقال عبر واتساب" : "Share via WhatsApp"}
-              >
-                <Share2 className="w-3.5 h-3.5" />
-                <span>{isRTL ? "مشاركة" : "Share"}</span>
-              </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const shareUrl = `https://www.crossworldspain.com/${currentLang}/article/${currentSlug}/`;
+                    if (navigator.share) {
+                      navigator.share({ title: articleTitle, url: shareUrl }).catch(() => {});
+                    } else {
+                      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(articleTitle + '\n' + shareUrl)}`, '_blank', 'noopener,noreferrer');
+                    }
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-600/90 hover:bg-emerald-600 text-white text-xs font-bold rounded-[5px] transition-colors shadow-xs shrink-0 sm:ms-auto cursor-pointer"
+                  title={isRTL ? "مشاركة المقال عبر واتساب" : "Share via WhatsApp"}
+                >
+                  <Share2 className="w-3.5 h-3.5" />
+                  <span>{isRTL ? "مشاركة" : "Share"}</span>
+                </button>
+              </div>
             </div>
 
             <h1 className={`text-xl sm:text-3xl lg:text-4xl font-black text-white leading-normal sm:leading-[1.55] lg:leading-[1.6] max-w-4xl drop-shadow-sm ${isRTL ? "font-cairo" : "font-heading"}`}>
@@ -565,6 +592,8 @@ export default function Article() {
               formattedDate={formattedDate}
               currentLang={currentLang}
               isRTL={isRTL}
+              articleId={article?.id}
+              articleSlug={currentSlug}
             />
 
             {/* Back to articles button */}
@@ -586,13 +615,16 @@ export default function Article() {
               <ArticleIndex sections={sections} isRTL={isRTL} isMobile={false} />
             </div>
 
-            {/* 2. Free Consultation Card (Context-Aware for Digital Nomads & General) */}
-            <ConsultationCard
-              currentLang={currentLang}
-              isRTL={isRTL}
-              category={articleCategory}
-              articleId={article?.id}
-            />
+            {/* 2. Free Consultation Card (Shown below article on mobile/tablet; hidden on desktop where wide 3-button in-article CTA renders) */}
+            <div className="lg:hidden">
+              <ConsultationCard
+                currentLang={currentLang}
+                isRTL={isRTL}
+                category={articleCategory}
+                articleId={article?.id}
+                articleSlug={currentSlug}
+              />
+            </div>
 
             {/* 3. Madrid Headquarters Office Card */}
             <div className="bg-[#F8FAFB] p-5 rounded-[6px] border border-[#032C48]/10 shadow-xs text-xs space-y-3">
@@ -626,6 +658,53 @@ export default function Article() {
           isRTL={isRTL}
         />
       </div>
+
+      {/* 5. Sticky Mobile Conversion Bar */}
+      {showMobileBar && (
+        <div
+          className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#032C48]/15 px-3 py-2.5 shadow-lg"
+          role="region"
+          aria-label={isRTL ? "تواصل واستشارة سريعة" : "Quick Consultation Actions"}
+        >
+          <div className="max-w-lg mx-auto flex items-center gap-2">
+            <Link
+              to={`/${currentLang}/contact/?service=${articleCluster.serviceParam}`}
+              onClick={() =>
+                trackEvent("service_cta_click", {
+                  placement: "mobile_sticky_bar",
+                  service: articleCluster.serviceParam,
+                  article_slug: currentSlug,
+                  lang: currentLang,
+                })
+              }
+              className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-xs shadow-xs transition-colors"
+            >
+              <span>{isRTL ? articleCluster.stickyBtnAr : articleCluster.stickyBtnEn}</span>
+            </Link>
+
+            <a
+              href={`https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(
+                isRTL ? articleCluster.waMessageAr : articleCluster.waMessageEn
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => {
+                trackWhatsAppClick();
+                trackEvent("article_whatsapp_click", {
+                  placement: "mobile_sticky_bar",
+                  service: articleCluster.serviceParam,
+                  article_slug: currentSlug,
+                  lang: currentLang,
+                });
+              }}
+              className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3.5 rounded-lg bg-[#032C48] hover:bg-[#021D30] text-white font-bold text-xs shadow-xs transition-colors shrink-0"
+            >
+              <MessageCircle className="w-4 h-4 text-[#25D366]" />
+              <span>{isRTL ? "واتساب" : "WhatsApp"}</span>
+            </a>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

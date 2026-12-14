@@ -142,7 +142,7 @@ function NewsSection() {
       }
       return getOptimizedImageUrl(article.image, { variant, width });
     }
-    return getOptimizedImageUrl("/images/sspp11.jpeg", { variant, width });
+    return getOptimizedImageUrl("/images/articles/v2-ngo-vulnerability-report.jpg", { variant, width });
   };
 
   const getArticleSlug = (article) => {

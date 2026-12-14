@@ -8,14 +8,14 @@
       "name": "get_digital_nomad_info",
       "description": "Explore requirements, income thresholds (€2,849/month in 2026), Beckham Law tax perks (24%), and UGE 20-day processing for Spain's Digital Nomad Visa.",
       "action": "digital_nomad",
-      "target": "https://www.crossworldspain.com/ar/nomadas-digitales",
+      "target": "https://www.crossworldspain.com/ar/nomadas-digitales/",
       "method": "GET"
     },
     {
       "name": "contact_consultation",
       "description": "Submit a free legal consultation request for Spanish residency or visa.",
       "action": "contact",
-      "target": "https://www.crossworldspain.com/ar/contact",
+      "target": "https://www.crossworldspain.com/ar/contact/",
       "method": "POST",
       "parameters": {
         "type": "object",
@@ -59,14 +59,14 @@
       "name": "explore_services",
       "description": "Explore available Spanish residency permits and legal requirements.",
       "action": "explore_services",
-      "target": "https://www.crossworldspain.com/ar",
+      "target": "https://www.crossworldspain.com/ar/",
       "method": "GET"
     },
     {
       "name": "browse_articles",
       "description": "Browse legal articles, guides, and updates regarding Spanish immigration law.",
       "action": "browse_articles",
-      "target": "https://www.crossworldspain.com/ar/articles",
+      "target": "https://www.crossworldspain.com/ar/articles/",
       "method": "GET"
     }
   ]

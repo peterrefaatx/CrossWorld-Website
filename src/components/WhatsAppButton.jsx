@@ -232,6 +232,14 @@ export default function WhatsAppButton() {
           transform: scale(0.85) !important;
           transition: opacity 0.3s ease, transform 0.3s ease !important;
         }
+        @media (max-width: 1023px) {
+          body.article-sticky-bar-active .whatsapp-floating-container {
+            opacity: 0 !important;
+            pointer-events: none !important;
+            transform: translateY(16px) scale(0.9) !important;
+            transition: opacity 0.2s ease, transform 0.2s ease !important;
+          }
+        }
       `}</style>
     </div>
   );
