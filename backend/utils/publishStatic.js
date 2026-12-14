@@ -34,85 +34,155 @@ const truncate = (text, maxLength = 200) => {
   return text.substring(0, maxLength).trim() + '...';
 };
 
-// Translation function using Google Translate (GTX API + vitalets fallback) with retry logic
-const translateText = async (text, { from, to }) => {
-  if (!text || text.trim() === '') return text;
+const hasArabic = (text = '') => /[\u0600-\u06FF]/.test(String(text));
 
-  // 1. Primary: Google Chrome Extension endpoint (most reliable, never blocks server IPs, handles HTML/entities)
-  try {
-    const url = `https://translate.googleapis.com/translate_a/single?client=dict-chrome-ex&sl=${from}&tl=${to}&dt=t&q=${encodeURIComponent(text)}`;
-    const res = await fetch(url, {
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
-        'Accept': '*/*',
-      },
-      signal: AbortSignal.timeout(6000),
-    });
-    if (res.ok) {
-      const data = await res.json();
-      if (data && data[0] && Array.isArray(data[0])) {
-        const fullTranslation = data[0].map(item => item[0]).filter(Boolean).join('');
-        if (fullTranslation.trim() !== '') {
-          return fullTranslation;
-        }
-      }
+const isValidTranslatedText = (source, translated, to) => {
+  if (typeof translated !== 'string' || !translated.trim()) return false;
+  const normSrc = String(source || '').trim().toLowerCase();
+  const normOut = translated.trim().toLowerCase();
+  if (normSrc && normSrc.length >= 4 && normSrc === normOut) return false;
+  if (to === 'ar') return hasArabic(translated);
+  if (to === 'en') {
+    if (hasArabic(translated)) return false;
+    // Reject obvious untranslated Spanish strings when source is Spanish
+    if (/[áéíóúñü¿¡]/i.test(translated) && normSrc.length > 15) {
+      const spanishMarkers = /\b(el|la|los|las|de|del|en|para|con|por|una|uno|cómo|qué|puedes|pueden|también|más|sin|sobre|extranjería|nacionalidad)\b/i;
+      if (spanishMarkers.test(translated)) return false;
     }
-  } catch (e) {
-    // continue to fallback
+    return true;
+  }
+  return true;
+};
+
+const fetchGoogleTranslate = async (text, { from, to }, client) => {
+  const url = `https://translate.googleapis.com/translate_a/single?client=${client}&sl=${from}&tl=${to}&dt=t&q=${encodeURIComponent(text)}`;
+  const res = await fetch(url, {
+    headers: {
+      'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36',
+      'Accept': '*/*',
+    },
+    signal: AbortSignal.timeout(7000),
+  });
+  if (!res.ok) return null;
+  const data = await res.json();
+  if (data && Array.isArray(data[0])) {
+    const out = data[0].map(item => item[0]).filter(Boolean).join('').trim();
+    return out || null;
+  }
+  return null;
+};
+
+// Translation function using multiple endpoints with strict validation (never echoes raw source as valid translation)
+const translateText = async (text, { from, to }) => {
+  if (!text || text.trim() === '') return null;
+
+  // 1. Primary: Google Translate GTX endpoint
+  for (const client of ['gtx', 'dict-chrome-ex']) {
+    try {
+      const candidate = await fetchGoogleTranslate(text, { from, to }, client);
+      if (isValidTranslatedText(text, candidate, to)) {
+        return candidate;
+      }
+    } catch {
+      // continue to next endpoint
+    }
   }
 
-  // 2. Fallback: MyMemory Translation API (truncate to 450 chars to avoid query length limit)
+  // 2. Fallback: clients5 endpoint
+  try {
+    const url = `https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=${from}&tl=${to}&q=${encodeURIComponent(text)}`;
+    const res = await fetch(url, { signal: AbortSignal.timeout(6000) });
+    if (res.ok) {
+      const data = await res.json();
+      const candidate = Array.isArray(data) ? data[0] : null;
+      if (isValidTranslatedText(text, candidate, to)) {
+        return candidate.trim();
+      }
+    }
+  } catch {
+    // continue
+  }
+
+  // 3. Fallback: MyMemory Translation API (truncate to 450 chars to avoid query length limit)
   try {
     const safeText = text.length > 450 ? text.substring(0, 450) : text;
     const myMemoryUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(safeText)}&langpair=${from}|${to}&de=info@crossworldspain.com`;
-    const res = await fetch(myMemoryUrl, { signal: AbortSignal.timeout(5000) });
+    const res = await fetch(myMemoryUrl, { signal: AbortSignal.timeout(6000) });
     if (res.ok) {
       const data = await res.json();
       const translated = data?.responseData?.translatedText;
-      if (translated && translated.trim() !== '' && !translated.startsWith('MYMEMORY WARNING')) {
-        return translated;
+      if (translated && !translated.startsWith('MYMEMORY WARNING') && isValidTranslatedText(text, translated, to)) {
+        return translated.trim();
       }
     }
-  } catch (e) {
+  } catch {
     // continue to next fallback
   }
 
-  // 3. Fallback: @vitalets/google-translate-api
+  // 4. Fallback: @vitalets/google-translate-api
   try {
     const result = await translate(text, { from, to });
-    if (result.text && result.text.trim() !== '') {
-      return result.text;
+    if (isValidTranslatedText(text, result?.text, to)) {
+      return result.text.trim();
     }
-  } catch (error) {
-    // If all fail, return original text gracefully
+  } catch {
+    // all translation attempts failed
   }
 
-  return text;
+  return null;
 };
 
-// Batch translation with delay and retry logic
+// Batch translation using multi-item chunks first (reduces rate limits) with per-item fallback
 const translateBatch = async (texts, { from, to }) => {
-  const translations = [];
+  const translations = new Array(texts.length).fill(null);
   let successCount = 0;
   let failCount = 0;
-  
-  for (let i = 0; i < texts.length; i++) {
-    const translated = await translateText(texts[i], { from, to });
-    translations.push(translated);
-    
-    // Track success/failure
-    if (translated !== texts[i]) {
-      successCount++;
-    } else {
-      failCount++;
+  const CHUNK_SEP = '\n[[CW_SEG]]\n';
+  const CHUNK_SIZE = 6;
+
+  for (let start = 0; start < texts.length; start += CHUNK_SIZE) {
+    const slice = texts.slice(start, start + CHUNK_SIZE);
+    const joined = slice.join(CHUNK_SEP);
+    let chunkSucceeded = false;
+
+    if (slice.length > 1 && joined.length <= 1600) {
+      const chunkOut = await translateText(joined, { from, to });
+      if (chunkOut) {
+        const parts = chunkOut.split(/\[\[\s*CW_SEG\s*\]\]/i).map(s => s.trim());
+        if (parts.length === slice.length) {
+          parts.forEach((p, idx) => {
+            if (isValidTranslatedText(slice[idx], p, to)) {
+              translations[start + idx] = p;
+              successCount++;
+            } else {
+              failCount++;
+            }
+          });
+          chunkSucceeded = true;
+        }
+      }
     }
-    
-    // Small delay between requests (300ms) to avoid rate limiting
-    if (i < texts.length - 1) {
-      await new Promise(resolve => setTimeout(resolve, 300));
+
+    if (!chunkSucceeded) {
+      for (let idx = 0; idx < slice.length; idx++) {
+        const translated = await translateText(slice[idx], { from, to });
+        translations[start + idx] = translated;
+        if (translated) {
+          successCount++;
+        } else {
+          failCount++;
+        }
+        if (idx < slice.length - 1) {
+          await new Promise(resolve => setTimeout(resolve, 350));
+        }
+      }
+    }
+
+    if (start + CHUNK_SIZE < texts.length) {
+      await new Promise(resolve => setTimeout(resolve, 450));
     }
   }
-  
+
   console.log(`Translation (${from}->${to}) summary: ${successCount} succeeded, ${failCount} failed out of ${texts.length} total`);
   return translations;
 };
@@ -219,26 +289,32 @@ export const publishRssFeedsJson = async () => {
     }
     const posts = await wpRes.json();
 
-    // Load existing translations cache for Spain in Arabic if it exists
+    // Load existing valid translations cache for Spain in Arabic from backend or public uploads
     const localSpainPath = path.join(uploadDir, 'spain-in-arabic.json');
+    const publicSpainPath = path.join(__dirname, '../../public/uploads/spain-in-arabic.json');
     let spainTranslationCache = {};
-    if (fs.existsSync(localSpainPath)) {
+    for (const cacheCandidate of [publicSpainPath, localSpainPath]) {
+      if (!fs.existsSync(cacheCandidate)) continue;
       try {
-        const existingData = JSON.parse(fs.readFileSync(localSpainPath, 'utf8'));
+        const existingData = JSON.parse(fs.readFileSync(cacheCandidate, 'utf8'));
         if (existingData.articles) {
           existingData.articles.forEach(article => {
-            if (article.id && article.titleEn) {
+            if (article.id && isValidTranslatedText(article.title, article.titleEn, 'en')) {
               spainTranslationCache[article.id] = {
                 titleEn: article.titleEn,
-                descriptionEn: article.descriptionEn
+                descriptionEn: isValidTranslatedText(article.description, article.descriptionEn, 'en')
+                  ? article.descriptionEn
+                  : null
               };
             }
           });
-          console.log(`📦 Loaded ${Object.keys(spainTranslationCache).length} cached English translations for Spain in Arabic`);
         }
       } catch (err) {
         console.warn('Could not load Spain in Arabic translation cache:', err.message);
       }
+    }
+    if (Object.keys(spainTranslationCache).length > 0) {
+      console.log(`📦 Loaded ${Object.keys(spainTranslationCache).length} validated English translations for Spain in Arabic`);
     }
 
     const articles = posts.map(post => {
@@ -272,61 +348,65 @@ export const publishRssFeedsJson = async () => {
     });
 
     // Find Spain in Arabic articles needing English translation
-    const spainToTranslateEn = articles.filter(a => !a.titleEn);
-    console.log(`📊 Spain in Arabic translation status: ${articles.length - spainToTranslateEn.length} cached, ${spainToTranslateEn.length} need English translation`);
+    const spainToTranslateTitleEn = articles.filter(a => !isValidTranslatedText(a.title, a.titleEn, 'en'));
+    const spainToTranslateDescEn = articles.filter(a => a.description && !isValidTranslatedText(a.description, a.descriptionEn, 'en'));
+    console.log(`📊 Spain in Arabic translation status: ${articles.length - spainToTranslateTitleEn.length} cached, ${spainToTranslateTitleEn.length} need English title translation`);
 
-    if (spainToTranslateEn.length > 0) {
-      console.log(`Translating ${spainToTranslateEn.length} Spain in Arabic articles to English...`);
-      const titlesToTranslate = spainToTranslateEn.map(a => a.title);
-      const descriptionsToTranslate = spainToTranslateEn.map(a => a.description);
-
-      const translatedTitles = await translateBatch(titlesToTranslate, { from: 'ar', to: 'en' });
-      const translatedDescriptions = await translateBatch(descriptionsToTranslate, { from: 'ar', to: 'en' });
-
-      spainToTranslateEn.forEach((article, index) => {
-        article.titleEn = translatedTitles[index];
-        article.descriptionEn = translatedDescriptions[index];
+    if (spainToTranslateTitleEn.length > 0) {
+      console.log(`Translating ${spainToTranslateTitleEn.length} Spain in Arabic titles to English...`);
+      const translatedTitles = await translateBatch(spainToTranslateTitleEn.map(a => a.title), { from: 'ar', to: 'en' });
+      spainToTranslateTitleEn.forEach((article, index) => {
+        article.titleEn = translatedTitles[index] || null;
       });
-
-      console.log('✅ English translation completed for Spain in Arabic articles');
+    }
+    if (spainToTranslateDescEn.length > 0) {
+      console.log(`Translating ${spainToTranslateDescEn.length} Spain in Arabic descriptions to English...`);
+      const translatedDescriptions = await translateBatch(spainToTranslateDescEn.map(a => a.description), { from: 'ar', to: 'en' });
+      spainToTranslateDescEn.forEach((article, index) => {
+        article.descriptionEn = translatedDescriptions[index] || null;
+      });
     }
 
-    const spainData = {
-      success: true,
-      feed: {
-        title: 'إسبانيا بالعربي',
-        description: 'أخبار ومستجدات إسبانيا باللغة العربية',
-        link: 'https://espanaenarabe.com'
-      },
-      articles: articles,
-      cachedAt: new Date().toISOString()
-    };
+    const validSpainEnCount = articles.filter(a => isValidTranslatedText(a.title, a.titleEn, 'en')).length;
+    if (validSpainEnCount === 0 && fs.existsSync(localSpainPath)) {
+      console.error('❌ Aborting spain-in-arabic.json overwrite/upload: 0 valid English translations produced; preserving previous cache.');
+    } else {
+      const spainData = {
+        success: true,
+        feed: {
+          title: 'إسبانيا بالعربي',
+          description: 'أخبار ومستجدات إسبانيا باللغة العربية',
+          link: 'https://espanaenarabe.com'
+        },
+        articles: articles,
+        cachedAt: new Date().toISOString()
+      };
 
-    const spainJson = JSON.stringify(spainData, null, 2);
-    fs.writeFileSync(localSpainPath, spainJson, 'utf8');
-    const publicSpainPath = path.join(__dirname, '../../public/uploads/spain-in-arabic.json');
-    try {
-      const publicDir = path.dirname(publicSpainPath);
-      if (!fs.existsSync(publicDir)) fs.mkdirSync(publicDir, { recursive: true });
-      fs.writeFileSync(publicSpainPath, spainJson, 'utf8');
-    } catch (e) {
-      console.warn('Could not write to public/uploads:', e.message);
-    }
-    console.log('✅ Generated spain-in-arabic.json locally (with English translations)');
+      const spainJson = JSON.stringify(spainData, null, 2);
+      fs.writeFileSync(localSpainPath, spainJson, 'utf8');
+      try {
+        const publicDir = path.dirname(publicSpainPath);
+        if (!fs.existsSync(publicDir)) fs.mkdirSync(publicDir, { recursive: true });
+        fs.writeFileSync(publicSpainPath, spainJson, 'utf8');
+      } catch (e) {
+        console.warn('Could not write to public/uploads:', e.message);
+      }
+      console.log(`✅ Generated spain-in-arabic.json locally (${validSpainEnCount}/${articles.length} translated to English)`);
 
-    if (process.env.CLOUDINARY_CLOUD_NAME) {
-      const base64Data = Buffer.from(spainJson).toString('base64');
-      const dataUri = `data:application/json;base64,${base64Data}`;
-      const uploadResult = await cloudinary.uploader.upload(dataUri, {
-        resource_type: 'raw',
-        public_id: 'crossworld/spain-in-arabic',
-        format: 'json',
-        invalidate: true,
-        overwrite: true
-      });
-      console.log('✅ Published spain-in-arabic.json to Cloudinary CDN');
-      console.log('   URL:', uploadResult.secure_url);
-      console.log('   Public ID:', uploadResult.public_id);
+      if (process.env.CLOUDINARY_CLOUD_NAME && validSpainEnCount > 0) {
+        const base64Data = Buffer.from(spainJson).toString('base64');
+        const dataUri = `data:application/json;base64,${base64Data}`;
+        const uploadResult = await cloudinary.uploader.upload(dataUri, {
+          resource_type: 'raw',
+          public_id: 'crossworld/spain-in-arabic',
+          format: 'json',
+          invalidate: true,
+          overwrite: true
+        });
+        console.log('✅ Published spain-in-arabic.json to Cloudinary CDN');
+        console.log('   URL:', uploadResult.secure_url);
+        console.log('   Public ID:', uploadResult.public_id);
+      }
     }
   } catch (error) {
     console.error('❌ Failed to publish spain-in-arabic.json:', error);
@@ -365,31 +445,41 @@ export const publishRssFeedsJson = async () => {
     }
     const feed = await parser.parseString(feedXml);
     
-    // Load existing translations cache if it exists
+    // Load existing validated translations cache from public or backend uploads
     const cacheFilePath = path.join(uploadDir, 'parainmigrantes.json');
+    const publicParaPath = path.join(__dirname, '../../public/uploads/parainmigrantes.json');
     let translationCache = {};
-    
-    if (fs.existsSync(cacheFilePath)) {
+
+    for (const cacheCandidate of [publicParaPath, cacheFilePath]) {
+      if (!fs.existsSync(cacheCandidate)) continue;
       try {
-        const existingData = JSON.parse(fs.readFileSync(cacheFilePath, 'utf8'));
+        const existingData = JSON.parse(fs.readFileSync(cacheCandidate, 'utf8'));
         if (existingData.articles) {
           existingData.articles.forEach(article => {
             if (article.id && article.titleEs) {
-              translationCache[article.id] = {
-                title: article.title,
-                description: article.description,
-                titleEs: article.titleEs,
-                descriptionEs: article.descriptionEs,
-                titleEn: article.titleEn || null,
-                descriptionEn: article.descriptionEn || null
-              };
+              const titleAr = isValidTranslatedText(article.titleEs, article.title, 'ar') ? article.title : null;
+              const descAr = isValidTranslatedText(article.descriptionEs, article.description, 'ar') ? article.description : null;
+              const titleEn = isValidTranslatedText(article.titleEs, article.titleEn, 'en') ? article.titleEn : null;
+              const descEn = isValidTranslatedText(article.descriptionEs, article.descriptionEn, 'en') ? article.descriptionEn : null;
+              if (titleAr || titleEn) {
+                translationCache[article.id] = {
+                  title: titleAr,
+                  description: descAr,
+                  titleEs: article.titleEs,
+                  descriptionEs: article.descriptionEs,
+                  titleEn,
+                  descriptionEn: descEn
+                };
+              }
             }
           });
-          console.log(`📦 Loaded ${Object.keys(translationCache).length} cached translations for Parainmigrantes`);
         }
       } catch (err) {
         console.warn('Could not load Parainmigrantes translation cache:', err.message);
       }
+    }
+    if (Object.keys(translationCache).length > 0) {
+      console.log(`📦 Loaded ${Object.keys(translationCache).length} validated translations for Parainmigrantes`);
     }
     
     // First, prepare articles with original Spanish content
@@ -419,17 +509,17 @@ export const publishRssFeedsJson = async () => {
       const cached = translationCache[article.id];
       const matchesOriginal = cached && cached.titleEs === article.titleOriginal;
 
-      const titleAr = matchesOriginal ? cached.title : null;
-      const descriptionAr = matchesOriginal ? cached.description : null;
-      const titleEn = matchesOriginal ? cached.titleEn : null;
-      const descriptionEn = matchesOriginal ? cached.descriptionEn : null;
+      const titleAr = matchesOriginal && cached.title ? cached.title : null;
+      const descriptionAr = matchesOriginal && cached.description ? cached.description : null;
+      const titleEn = matchesOriginal && cached.titleEn ? cached.titleEn : null;
+      const descriptionEn = matchesOriginal && cached.descriptionEn ? cached.descriptionEn : null;
 
       const preparedArticle = {
         ...article,
-        title: titleAr,
+        title: titleAr || article.titleOriginal,
         titleEs: article.titleOriginal,
         titleEn: titleEn,
-        description: descriptionAr,
+        description: descriptionAr || article.descriptionOriginal,
         descriptionEs: article.descriptionOriginal,
         descriptionEn: descriptionEn
       };
@@ -450,81 +540,79 @@ export const publishRssFeedsJson = async () => {
     // 1. Translate Arabic if needed
     if (articlesToTranslateAr.length > 0) {
       console.log(`Translating ${articlesToTranslateAr.length} Parainmigrantes articles to Arabic...`);
-      const titlesToTranslate = articlesToTranslateAr.map(a => a.titleOriginal);
-      const descriptionsToTranslate = articlesToTranslateAr.map(a => a.descriptionOriginal);
-      
-      const translatedTitles = await translateBatch(titlesToTranslate, { from: 'es', to: 'ar' });
-      const translatedDescriptions = await translateBatch(descriptionsToTranslate, { from: 'es', to: 'ar' });
+      const translatedTitles = await translateBatch(articlesToTranslateAr.map(a => a.titleOriginal), { from: 'es', to: 'ar' });
+      const translatedDescriptions = await translateBatch(articlesToTranslateAr.map(a => a.descriptionOriginal), { from: 'es', to: 'ar' });
       
       articlesToTranslateAr.forEach((article, index) => {
-        article.title = translatedTitles[index];
-        article.description = translatedDescriptions[index];
+        if (translatedTitles[index]) article.title = translatedTitles[index];
+        if (translatedDescriptions[index]) article.description = translatedDescriptions[index];
       });
-      console.log('✅ Arabic translation completed for Parainmigrantes');
     }
     
     // 2. Translate English if needed
     if (articlesToTranslateEn.length > 0) {
       console.log(`Translating ${articlesToTranslateEn.length} Parainmigrantes articles to English...`);
-      const titlesToTranslate = articlesToTranslateEn.map(a => a.titleOriginal);
-      const descriptionsToTranslate = articlesToTranslateEn.map(a => a.descriptionOriginal);
-      
-      const translatedTitles = await translateBatch(titlesToTranslate, { from: 'es', to: 'en' });
-      const translatedDescriptions = await translateBatch(descriptionsToTranslate, { from: 'es', to: 'en' });
+      const translatedTitles = await translateBatch(articlesToTranslateEn.map(a => a.titleOriginal), { from: 'es', to: 'en' });
+      const translatedDescriptions = await translateBatch(articlesToTranslateEn.map(a => a.descriptionOriginal), { from: 'es', to: 'en' });
       
       articlesToTranslateEn.forEach((article, index) => {
-        article.titleEn = translatedTitles[index];
-        article.descriptionEn = translatedDescriptions[index];
+        article.titleEn = translatedTitles[index] || null;
+        article.descriptionEn = translatedDescriptions[index] || null;
       });
-      console.log('✅ English translation completed for Parainmigrantes');
     }
     
     // Sort articles by date (newest first)
     articles.sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
 
-    const paraData = {
-      success: true,
-      feed: {
-        title: feed.title || 'Parainmigrantes',
-        description: feed.description || 'Noticias y novedades de extranjería y nacionalidad española',
-        link: feed.link || 'https://www.parainmigrantes.info'
-      },
-      articles: articles,
-      cachedAt: new Date().toISOString()
-    };
+    const validParaArCount = articles.filter(a => isValidTranslatedText(a.titleOriginal, a.title, 'ar')).length;
+    const validParaEnCount = articles.filter(a => isValidTranslatedText(a.titleOriginal, a.titleEn, 'en')).length;
 
-    const paraJson = JSON.stringify(paraData, null, 2);
-    fs.writeFileSync(cacheFilePath, paraJson, 'utf8');
-    const publicParaPath = path.join(__dirname, '../../public/uploads/parainmigrantes.json');
-    try {
-      const publicDir = path.dirname(publicParaPath);
-      if (!fs.existsSync(publicDir)) fs.mkdirSync(publicDir, { recursive: true });
-      fs.writeFileSync(publicParaPath, paraJson, 'utf8');
-    } catch (e) {
-      console.warn('Could not write to public/uploads:', e.message);
-    }
-    console.log('✅ Generated parainmigrantes.json locally (with cached Arabic & English translations)');
+    if ((validParaArCount === 0 || validParaEnCount === 0) && fs.existsSync(cacheFilePath)) {
+      console.error('❌ Aborting parainmigrantes.json overwrite/upload: translation returned 0 valid items; preserving previous cache.');
+    } else {
+      const paraData = {
+        success: true,
+        feed: {
+          title: feed.title || 'Parainmigrantes',
+          description: feed.description || 'Noticias y novedades de extranjería y nacionalidad española',
+          link: feed.link || 'https://www.parainmigrantes.info'
+        },
+        articles: articles,
+        cachedAt: new Date().toISOString()
+      };
 
-    if (process.env.CLOUDINARY_CLOUD_NAME) {
-      console.log('Uploading parainmigrantes.json to Cloudinary...');
-      const base64Data = Buffer.from(paraJson).toString('base64');
-      const dataUri = `data:application/json;base64,${base64Data}`;
-      
+      const paraJson = JSON.stringify(paraData, null, 2);
+      fs.writeFileSync(cacheFilePath, paraJson, 'utf8');
       try {
-        const uploadResult = await cloudinary.uploader.upload(dataUri, {
-          resource_type: 'raw',
-          public_id: 'crossworld/parainmigrantes',
-          format: 'json',
-          invalidate: true,
-          overwrite: true
-        });
-        console.log('✅ Published parainmigrantes.json to Cloudinary CDN');
-        console.log('   URL:', uploadResult.secure_url);
-        console.log('   Public ID:', uploadResult.public_id);
-      } catch (uploadError) {
-        console.error('❌ Cloudinary upload failed for parainmigrantes:', uploadError.message);
-        console.error('   Error details:', uploadError);
-        throw uploadError;
+        const publicDir = path.dirname(publicParaPath);
+        if (!fs.existsSync(publicDir)) fs.mkdirSync(publicDir, { recursive: true });
+        fs.writeFileSync(publicParaPath, paraJson, 'utf8');
+      } catch (e) {
+        console.warn('Could not write to public/uploads:', e.message);
+      }
+      console.log(`✅ Generated parainmigrantes.json locally (${validParaArCount}/${articles.length} AR, ${validParaEnCount}/${articles.length} EN)`);
+
+      if (process.env.CLOUDINARY_CLOUD_NAME && validParaArCount > 0 && validParaEnCount > 0) {
+        console.log('Uploading parainmigrantes.json to Cloudinary...');
+        const base64Data = Buffer.from(paraJson).toString('base64');
+        const dataUri = `data:application/json;base64,${base64Data}`;
+        
+        try {
+          const uploadResult = await cloudinary.uploader.upload(dataUri, {
+            resource_type: 'raw',
+            public_id: 'crossworld/parainmigrantes',
+            format: 'json',
+            invalidate: true,
+            overwrite: true
+          });
+          console.log('✅ Published parainmigrantes.json to Cloudinary CDN');
+          console.log('   URL:', uploadResult.secure_url);
+          console.log('   Public ID:', uploadResult.public_id);
+        } catch (uploadError) {
+          console.error('❌ Cloudinary upload failed for parainmigrantes:', uploadError.message);
+          console.error('   Error details:', uploadError);
+          throw uploadError;
+        }
       }
     }
   } catch (error) {

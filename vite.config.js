@@ -84,8 +84,55 @@ export default defineConfig({
       '/uploads': {
         target: 'http://localhost:5000',
         changeOrigin: true,
+        configure: (proxy) => {
+          proxy.on('error', async (_err, req, res) => {
+            if (!res || res.headersSent) return;
+            try {
+              const [{ default: fs }, { default: path }, { fileURLToPath }] = await Promise.all([
+                import('node:fs'),
+                import('node:path'),
+                import('node:url'),
+              ]);
+              const publicRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), 'public');
+              const uploadsRoot = path.resolve(publicRoot, 'uploads');
+              const reqPath = (req.url || '').split('?')[0];
+              const relPath = decodeURIComponent(reqPath).replace(/^\/+/, '');
+              const candidate = path.resolve(publicRoot, relPath);
+              if (
+                reqPath.startsWith('/uploads/') &&
+                candidate.startsWith(uploadsRoot + path.sep) &&
+                fs.existsSync(candidate) &&
+                fs.statSync(candidate).isFile()
+              ) {
+                const ext = path.extname(candidate).toLowerCase();
+                const mime =
+                  ext === '.json'
+                    ? 'application/json; charset=utf-8'
+                    : ext === '.webp'
+                    ? 'image/webp'
+                    : ext === '.png'
+                    ? 'image/png'
+                    : ext === '.jpg' || ext === '.jpeg'
+                    ? 'image/jpeg'
+                    : 'application/octet-stream';
+                res.writeHead(200, { 'Content-Type': mime });
+                fs.createReadStream(candidate).pipe(res);
+                return;
+              }
+            } catch {
+              // Fall through to 404 when static fallback fails
+            }
+            if (!res.headersSent) {
+              res.writeHead(404, { 'Content-Type': 'text/plain' });
+              res.end('Not found');
+            }
+          });
+        },
       }
     }
+  },
+  preview: {
+    proxy: {},
   },
   optimizeDeps: {
     include: [

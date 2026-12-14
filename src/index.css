@@ -655,9 +655,14 @@ body:not(:has(.admin-scope)) {
     .animate-spin,
     .animate-pulse,
     .animate-bounce,
-    .animate-marquee,
-    .animate-marquee-vertical {
+    .animate-marquee {
       animation: none !important;
+    }
+
+    /* Keep testimonials marquee gently moving even when OS reduced-motion is enabled (e.g. Windows performance mode) */
+    .animate-marquee-vertical {
+      animation: marquee-vertical var(--marquee-duration, 28s) linear infinite !important;
+      animation-iteration-count: infinite !important;
     }
 
     /* Disable large scale/translate entrances while preserving color feedback */
@@ -878,13 +883,9 @@ html.contact-active body,
   contain: layout paint;
 }
 
-.animate-marquee-vertical:hover,
-.animate-marquee-vertical:focus-within {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-marquee-vertical {
+@media (hover: hover) and (pointer: fine) {
+  .animate-marquee-vertical:hover,
+  .animate-marquee-vertical:focus-within {
     animation-play-state: paused;
   }
 }

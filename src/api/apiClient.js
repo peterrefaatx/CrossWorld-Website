@@ -586,35 +586,116 @@ const getTestimonialsJson = async () => {
   return response.json();
 };
 
-// Helper to fetch the static Spain in Arabic JSON file
-const getSpainInArabicJson = async () => {
-  const localUrl = API_URL ? `${API_URL.replace('/api', '')}/uploads/spain-in-arabic.json` : '/uploads/spain-in-arabic.json';
-  const jsonUrl = import.meta.env.DEV
-    ? localUrl
-    : (import.meta.env.VITE_SPAIN_IN_ARABIC_JSON_URL || localUrl);
-  
-  const urlWithCacheBuster = `${jsonUrl}?t=${Date.now()}`;
-  const response = await fetch(urlWithCacheBuster);
-  if (!response.ok) {
-    throw new Error(`Failed to fetch Spain in Arabic JSON: ${response.statusText}`);
-  }
-  return response.json();
+const looksLikeArabicText = (str = '') => /[\u0600-\u06FF]/.test(String(str));
+
+const looksLikeUntranslatedSpanish = (orig, candidate) => {
+  if (!candidate) return true;
+  const o = String(orig || '').trim().toLowerCase();
+  const c = String(candidate || '').trim().toLowerCase();
+  if (!c) return true;
+  if (o && c === o) return true;
+  if (/[¿¡]/.test(candidate)) return true;
+  return (
+    /[áéíóúñü]/i.test(candidate) &&
+    /\b(el|la|los|las|de|del|al|un|una|en|por|para|con|sin|sobre|qué|cómo|cuál|puedes|pueden|también|siendo|estas|son|más|extranjería|nacionalidad)\b/i.test(candidate)
+  );
 };
 
-// Helper to fetch the static Para Inmigrantes JSON file
-const getParaInmigrantesJson = async () => {
-  const localUrl = API_URL ? `${API_URL.replace('/api', '')}/uploads/parainmigrantes.json` : '/uploads/parainmigrantes.json';
-  const jsonUrl = import.meta.env.DEV
-    ? localUrl
-    : (import.meta.env.VITE_PARA_INMIGRANTES_JSON_URL || localUrl);
-  
-  const urlWithCacheBuster = `${jsonUrl}?t=${Date.now()}`;
-  const response = await fetch(urlWithCacheBuster);
-  if (!response.ok) {
-    throw new Error(`Failed to fetch Para Inmigrantes JSON: ${response.statusText}`);
+const isFeedItemTranslated = (item, feedType) => {
+  if (!item || typeof item !== 'object') return false;
+  if (feedType === 'spain-in-arabic') {
+    const titleOrig = String(item.title || '').trim();
+    const titleEn = String(item.titleEn || '').trim();
+    if (!titleEn || titleEn === titleOrig || looksLikeArabicText(titleEn)) return false;
+    if (item.description) {
+      const descEn = String(item.descriptionEn || '').trim();
+      if (!descEn || descEn === String(item.description).trim() || looksLikeArabicText(descEn)) return false;
+    }
+    return true;
   }
-  return response.json();
+
+  // Parainmigrantes: require BOTH Arabic translation (title) AND valid English translation (titleEn)
+  const titleAr = String(item.title || '').trim();
+  const titleEs = String(item.titleOriginal || item.titleEs || '').trim();
+  const titleEn = String(item.titleEn || '').trim();
+  if (!titleAr || !looksLikeArabicText(titleAr)) return false;
+  if (!titleEn || looksLikeArabicText(titleEn) || looksLikeUntranslatedSpanish(titleEs, titleEn)) return false;
+  if (item.description || item.descriptionEs) {
+    const descEs = String(item.descriptionOriginal || item.descriptionEs || '').trim();
+    const descEn = String(item.descriptionEn || '').trim();
+    if (!descEn || looksLikeArabicText(descEn) || looksLikeUntranslatedSpanish(descEs, descEn)) return false;
+  }
+  return true;
 };
+
+const scoreFeedTranslation = (data, feedType) => {
+  const list = data?.articles;
+  if (!Array.isArray(list) || list.length === 0) return { validCount: 0, total: 0, ratio: 0 };
+  const validCount = list.filter((item) => isFeedItemTranslated(item, feedType)).length;
+  return { validCount, total: list.length, ratio: validCount / list.length };
+};
+
+const fetchValidatedFeed = async ({ filename, cdnUrl, feedType }) => {
+  const localBackendUrl = API_URL ? `${API_URL.replace('/api', '')}/uploads/${filename}` : `/uploads/${filename}`;
+  const bundledUrl = `/uploads/${filename}`;
+
+  const candidates = import.meta.env.DEV
+    ? [localBackendUrl, bundledUrl, cdnUrl].filter(Boolean)
+    : [cdnUrl, bundledUrl].filter(Boolean);
+
+  let bestMatch = null;
+  let fallbackData = null;
+
+  for (const baseUrl of candidates) {
+    try {
+      const response = await fetch(`${baseUrl}?t=${Date.now()}`);
+      if (!response.ok) continue;
+      const data = await response.json();
+      if (!data || !Array.isArray(data.articles) || data.articles.length === 0) continue;
+
+      if (!fallbackData) {
+        fallbackData = data;
+      }
+
+      const score = scoreFeedTranslation(data, feedType);
+      if (score.validCount === score.total) {
+        return data;
+      }
+      if (
+        score.validCount > 0 &&
+        (!bestMatch || score.ratio > bestMatch.score.ratio || (score.ratio === bestMatch.score.ratio && score.validCount > bestMatch.score.validCount))
+      ) {
+        bestMatch = { data, score };
+      }
+    } catch {
+      // Try next feed source
+    }
+  }
+
+  if (bestMatch) {
+    return bestMatch.data;
+  }
+  if (fallbackData) {
+    return fallbackData;
+  }
+  throw new Error(`Failed to fetch valid ${filename} from all sources`);
+};
+
+// Helper to fetch the static Spain in Arabic JSON file with translation validation & bundled fallback
+const getSpainInArabicJson = () =>
+  fetchValidatedFeed({
+    filename: 'spain-in-arabic.json',
+    cdnUrl: import.meta.env.VITE_SPAIN_IN_ARABIC_JSON_URL,
+    feedType: 'spain-in-arabic',
+  });
+
+// Helper to fetch the static Para Inmigrantes JSON file with translation validation & bundled fallback
+const getParaInmigrantesJson = () =>
+  fetchValidatedFeed({
+    filename: 'parainmigrantes.json',
+    cdnUrl: import.meta.env.VITE_PARA_INMIGRANTES_JSON_URL,
+    feedType: 'parainmigrantes',
+  });
 
 // Articles API
 export const articles = {
