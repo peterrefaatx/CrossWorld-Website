@@ -316,7 +316,7 @@ function NonLucrativa() {
       <SEO
         titleKey="seo.nonLucrativa.title"
         descriptionKey="seo.nonLucrativa.description"
-        image="/images/services/hero-non-lucrativa.webp"
+        image="/images/services/card-non-lucrativa.webp"
         schema={structuredData}
       />
 

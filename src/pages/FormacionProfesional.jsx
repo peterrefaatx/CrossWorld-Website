@@ -486,7 +486,7 @@ function FormacionProfesional() {
         titleKey="seo.formacionProfesional.title"
         descriptionKey="seo.formacionProfesional.description"
         canonicalPath={`/${currentLang}/formacion-profesional/`}
-        image="/images/services/hero-formacion-profesional.webp"
+        image="/images/services/card-formacion-profesional.webp"
         schema={structuredData}
       />
 

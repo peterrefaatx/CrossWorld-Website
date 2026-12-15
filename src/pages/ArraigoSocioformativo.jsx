@@ -343,7 +343,7 @@ function ArraigoSocioformativo() {
       <SEO
         titleKey="seo.arraigoSocioformativo.title"
         descriptionKey="seo.arraigoSocioformativo.description"
-        image="/images/services/hero-arraigo-socioformativo.webp"
+        image="/images/services/card-arraigo-socioformativo.webp"
         schema={structuredData}
       />
 

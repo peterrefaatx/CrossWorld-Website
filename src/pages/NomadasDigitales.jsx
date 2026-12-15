@@ -445,7 +445,7 @@ function NomadasDigitales() {
       <SEO
         titleKey="seo.digitalNomad.title"
         descriptionKey="seo.digitalNomad.description"
-        image="/images/services/hero-digital-nomad.webp"
+        image="/images/services/card-digital-nomad.webp"
         schema={structuredData}
       />
 

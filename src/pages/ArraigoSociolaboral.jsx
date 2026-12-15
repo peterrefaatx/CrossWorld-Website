@@ -353,7 +353,7 @@ function ArraigoSociolaboral() {
       <SEO
         titleKey="seo.arraigoSociolaboral.title"
         descriptionKey="seo.arraigoSociolaboral.description"
-        image="/images/services/hero-arraigo-sociolaboral.webp"
+        image="/images/services/card-arraigo-sociolaboral.webp"
         schema={structuredData}
       />
 

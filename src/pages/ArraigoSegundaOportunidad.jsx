@@ -347,7 +347,7 @@ function ArraigoSegundaOportunidad() {
       <SEO
         titleKey="seo.arraigoSegunda.title"
         descriptionKey="seo.arraigoSegunda.description"
-        image="/images/services/hero-arraigo-segunda.webp"
+        image="/images/services/card-arraigo-segunda.webp"
         schema={structuredData}
       />
 

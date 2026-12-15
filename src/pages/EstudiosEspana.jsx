@@ -354,7 +354,7 @@ function EstudiosEspana() {
         titleKey="seo.studySpain.title"
         descriptionKey="seo.studySpain.description"
         canonicalPath={`/${currentLang}/estudiar-en-espana/`}
-        image="/images/services/hero-study-spain.webp"
+        image="/images/services/card-study-spain.webp"
         schema={structuredData}
       />
 

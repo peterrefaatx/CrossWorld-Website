@@ -266,7 +266,7 @@ const STATIC_SERVICES = [
   {
     path: 'nomadas-digitales',
     seoKey: 'digitalNomad',
-    image: '/images/services/digital-nomad.webp',
+    image: '/images/services/card-digital-nomad.webp',
     h1Ar: 'إقامة وتأشيرة الرحل الرقميين في إسبانيا 2026 (Digital Nomad Visa)',
     h1En: 'Spain Digital Nomad Visa & Residency 2026',
     category: 'Digital Nomad',
@@ -310,7 +310,7 @@ const STATIC_SERVICES = [
   {
     path: 'estudiar-en-espana',
     seoKey: 'studySpain',
-    image: '/images/services/study-spain.webp',
+    image: '/images/services/card-study-spain.webp',
     h1Ar: 'الدراسة في إسبانيا والقبول الجامعي وتأشيرة الطالب',
     h1En: 'Study in Spain: University Admissions & Student Residency',
     category: 'Education',
@@ -348,7 +348,7 @@ const STATIC_SERVICES = [
   {
     path: 'formacion-profesional',
     seoKey: 'formacionProfesional',
-    image: '/images/services/formacion-profesional.webp',
+    image: '/images/services/card-formacion-profesional.webp',
     h1Ar: 'دراسة التكوين المهني في إسبانيا (Formación Profesional - FP)',
     h1En: 'Vocational Training in Spain (Formación Profesional - FP)',
     category: 'Vocational Training',
@@ -374,7 +374,7 @@ const STATIC_SERVICES = [
   {
     path: 'traduccion-jurada-legalizacion',
     seoKey: 'traduccionLegalizacion',
-    image: '/images/services/degree-homologation-desk.webp',
+    image: '/images/services/hero-traduccion-jurada.webp',
     h1Ar: 'الترجمة المحلفة وتوثيق المستندات في إسبانيا من الباب للباب',
     h1En: 'Certified Translation & Legalization in Spain (Door-to-Door)',
     category: 'Translation & Legalization',
@@ -414,7 +414,7 @@ const STATIC_SERVICES = [
   {
     path: 'non-lucrativa',
     seoKey: 'nonLucrativa',
-    image: '/images/services/non-lucrativa.webp',
+    image: '/images/services/card-non-lucrativa.webp',
     h1Ar: 'تأشيرة الإقامة غير الربحية في إسبانيا (Non-Lucrative Residence)',
     h1En: 'Spain Non-Lucrative Residency Visa (Residencia No Lucrativa)',
     category: 'Non-Lucrative',
@@ -442,7 +442,7 @@ const STATIC_SERVICES = [
   {
     path: 'arraigo-sociolaboral',
     seoKey: 'arraigoSociolaboral',
-    image: '/images/services/arraigo-sociolaboral.webp',
+    image: '/images/services/card-arraigo-sociolaboral.webp',
     h1Ar: 'تسوية الأوضاع عبر إقامة العمل في إسبانيا (Arraigo Sociolaboral)',
     h1En: 'Arraigo Sociolaboral: Legal Residency & Work Permit in Spain',
     category: 'Arraigo',
@@ -470,7 +470,7 @@ const STATIC_SERVICES = [
   {
     path: 'arraigo-socioformativo',
     seoKey: 'arraigoSocioformativo',
-    image: '/images/services/arraigo-socioformativo.webp',
+    image: '/images/services/card-arraigo-socioformativo.webp',
     h1Ar: 'الإقامة عبر التدريب والتأهيل المهني في إسبانيا (Arraigo Socioformativo)',
     h1En: 'Arraigo Socioformativo: Residency through Training in Spain',
     category: 'Arraigo',
@@ -496,7 +496,7 @@ const STATIC_SERVICES = [
   {
     path: 'arraigo-segunda-oportunidad',
     seoKey: 'arraigoSegunda',
-    image: '/images/services/arraigo-segunda.webp',
+    image: '/images/services/card-arraigo-segunda.webp',
     h1Ar: 'استعادة تصريح الإقامة في إسبانيا (Arraigo Segunda Oportunidad)',
     h1En: 'Arraigo Segunda Oportunidad: Recover Your Spanish Residence Permit',
     category: 'Arraigo',
@@ -522,7 +522,7 @@ const STATIC_SERVICES = [
   {
     path: 'schengen-visa-egypt',
     seoKey: 'schengenVisa',
-    image: '/images/services/schengen-egypt.webp',
+    image: '/images/services/card-schengen-egypt.webp',
     h1Ar: 'تجهيز ملف تأشيرة شنغن من مصر باحترافية وتفادي أسباب الرفض',
     h1En: 'Schengen Visa File Preparation from Egypt & Rejection Prevention',
     category: 'Schengen',
@@ -955,6 +955,11 @@ function renderHtmlFile({
     const fullImageUrl = image.startsWith('http') ? image : `${BASE_URL}${image}`;
     html = html.replace(/<meta\s+property="og:image"\s+content=".*?"\s*\/?>/i, `<meta property="og:image" content="${fullImageUrl}" />`);
     html = html.replace(/<meta\s+name="twitter:image"\s+content=".*?"\s*\/?>/i, `<meta name="twitter:image" content="${fullImageUrl}" />`);
+    if (!image.includes('logo-official-brand.png')) {
+      html = html
+        .replace(/\s*<meta\s+property="og:image:width"\s+content=".*?"\s*\/?>/gi, '')
+        .replace(/\s*<meta\s+property="og:image:height"\s+content=".*?"\s*\/?>/gi, '');
+    }
   }
 
   html = html.replace(/<meta\s+name="twitter:title"\s+content=".*?"\s*\/?>/i, `<meta name="twitter:title" content="${cleanTitle}" />`);

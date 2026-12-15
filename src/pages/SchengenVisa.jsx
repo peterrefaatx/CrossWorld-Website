@@ -421,7 +421,7 @@ function SchengenVisa() {
       <SEO
         titleKey="seo.schengenVisa.title"
         descriptionKey="seo.schengenVisa.description"
-        image="/images/services/hero-schengen-egypt.webp"
+        image="/images/services/card-schengen-egypt.webp"
         schema={structuredData}
       />
 
