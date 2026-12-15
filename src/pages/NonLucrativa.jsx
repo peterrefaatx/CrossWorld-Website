@@ -25,14 +25,11 @@ import {
 import SEO from "../components/SEO";
 import ServiceHero from "../components/services/ServiceHero";
 import ServiceStatsBar from "../components/services/ServiceStatsBar";
-import { CONTACT, WHATSAPP_MESSAGES } from "@/config/constants";
+import { CONTACT, getWhatsAppUrl } from "@/config/constants";
 
 // Sticky Architectural Sidebar matching NomadasDigitales aesthetic
 const Sidebar = memo(({ isRTL, t, currentLang }) => {
-  const whatsappMessage = encodeURIComponent(
-    WHATSAPP_MESSAGES.nonLucrativa || "مرحباً، أود الاستفسار عن الإقامة غير الربحية في إسبانيا"
-  );
-  const whatsappUrl = `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}?text=${whatsappMessage}`;
+  const whatsappUrl = getWhatsAppUrl("nonLucrativa", isRTL);
 
   const tocItems = [
     { id: "what-is", label: t("nonLucrativa.sidebar.toc.whatIs", "ما هي الإقامة غير الربحية؟") },

@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router-dom";
 import { X } from "lucide-react";
+import { getWhatsAppUrl } from "@/config/constants";
 
 function WhatsAppIcon({ className = "w-6 h-6", ...props }) {
   return (
@@ -35,12 +36,7 @@ export default function WhatsAppButton() {
   const isReadingSurface =
     location.pathname.includes("/articles") || location.pathname.includes("/article/");
 
-  const phone = "34624783598";
-  const clientMessage = isRTL
-    ? "مرحباً! وجدت معلومات التواصل الخاصة بكم على موقعكم. أود التحدث معكم بخصوص خيارات الإقامة في إسبانيا."
-    : "Hello! I found your contact information on your website. I would like to talk to you about residence options in Spain.";
-
-  const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(clientMessage)}`;
+  const whatsappUrl = getWhatsAppUrl("default", isRTL);
 
   // Handle open/close toggle with spin animation
   const toggleOpen = () => {

@@ -21,7 +21,7 @@ import {
   Home,
 } from "lucide-react";
 import { toast } from "sonner";
-import { CONTACT, VALIDATION } from "@/config/constants";
+import { CONTACT, VALIDATION, getWhatsAppUrl } from "@/config/constants";
 import { useTranslation } from "react-i18next";
 import { getTrafficAttribution } from "@/utils/trafficTracker";
 import { trackFormSubmit } from "@/lib/analytics";
@@ -788,9 +788,7 @@ function Contact() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [serviceDropdownOpen]);
 
-  const whatsappUrl = `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(
-    isRTL ? "مرحباً، أود الاستفسار عن خدمات الإقامة في إسبانيا" : "Hello, I would like to inquire about Spanish residency services"
-  )}`;
+  const whatsappUrl = getWhatsAppUrl("default", isRTL);
 
   const contactSchema = useMemo(() => {
     return [

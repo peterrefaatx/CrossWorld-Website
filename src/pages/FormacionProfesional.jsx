@@ -32,7 +32,7 @@ import {
 import SEO from "../components/SEO";
 import ServiceHero from "../components/services/ServiceHero";
 import ServiceStatsBar from "../components/services/ServiceStatsBar";
-import { CONTACT, WHATSAPP_MESSAGES } from "@/config/constants";
+import { CONTACT, getWhatsAppUrl } from "@/config/constants";
 
 // Sticky Sidebar matching brand architectural design
 const Sidebar = memo(() => {
@@ -40,11 +40,7 @@ const Sidebar = memo(() => {
   const currentLang = i18n.language || "ar";
   const isRTL = currentLang === "ar" || currentLang.startsWith("ar");
 
-  const whatsappMessage = encodeURIComponent(
-    WHATSAPP_MESSAGES.formacionProfesional ||
-      "مرحباً، أود الاستفسار عن دراسة التكوين المهني في إسبانيا وخدمات القبول والمعادلة والتأشيرة"
-  );
-  const whatsappUrl = `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}?text=${whatsappMessage}`;
+  const whatsappUrl = getWhatsAppUrl("formacionProfesional", isRTL);
 
   const tocItems = [
     { id: "what-is", label: isRTL ? "ما هو التكوين المهني (FP)؟" : "What is Vocational Training (FP)?" },
@@ -163,12 +159,6 @@ function FormacionProfesional() {
   const toggleFaq = (index) => {
     setOpenFaq((prev) => (prev === index ? null : index));
   };
-
-  const whatsappMessage = encodeURIComponent(
-    WHATSAPP_MESSAGES.formacionProfesional ||
-      "مرحباً، أود الاستفسار عن دراسة التكوين المهني في إسبانيا وخدمات القبول والمعادلة والتأشيرة"
-  );
-  const whatsappUrl = `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}?text=${whatsappMessage}`;
 
   // 4 Key Metrics Bar
   const keyStats = useMemo(

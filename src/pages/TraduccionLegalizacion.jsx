@@ -31,7 +31,7 @@ import {
 import SEO from "../components/SEO";
 import ServiceHero from "../components/services/ServiceHero";
 import ServiceStatsBar from "../components/services/ServiceStatsBar";
-import { CONTACT, WHATSAPP_MESSAGES } from "@/config/constants";
+import { CONTACT, getWhatsAppUrl } from "@/config/constants";
 
 // Sticky Architectural Sidebar matching exactly NomadasDigitales & SchengenVisa design
 const Sidebar = memo(() => {
@@ -39,11 +39,7 @@ const Sidebar = memo(() => {
   const currentLang = i18n.language || "ar";
   const isRTL = currentLang === "ar" || currentLang.startsWith("ar");
 
-  const whatsappMessage = encodeURIComponent(
-    WHATSAPP_MESSAGES.translationLegalization ||
-      "مرحباً CrossWorld، أود الاستفسار عن خدمة الترجمة المحلفة وتوثيق المستندات في إسبانيا"
-  );
-  const whatsappUrl = `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}?text=${whatsappMessage}`;
+  const whatsappUrl = getWhatsAppUrl("translationLegalization", isRTL);
 
   const tocItems = [
     { id: "what-is", label: isRTL ? "ما هي خدمة الترجمة والتوثيق؟" : "What is Translation & Legalization?" },
@@ -164,11 +160,7 @@ export default function TraduccionLegalizacion() {
     setOpenFaq((prev) => (prev === index ? null : index));
   };
 
-  const whatsappMessage = encodeURIComponent(
-    WHATSAPP_MESSAGES.translationLegalization ||
-      "مرحباً CrossWorld، أود الاستفسار عن خدمة الترجمة المحلفة وتوثيق المستندات في إسبانيا"
-  );
-  const whatsappUrl = `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}?text=${whatsappMessage}`;
+  const whatsappUrl = getWhatsAppUrl("translationLegalization", isRTL);
 
   // 4 Key Metrics Data (Directly beneath hero in light blue bar)
   const keyStats = useMemo(

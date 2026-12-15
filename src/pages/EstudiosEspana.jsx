@@ -26,7 +26,7 @@ import {
 import SEO from "../components/SEO";
 import ServiceHero from "../components/services/ServiceHero";
 import ServiceStatsBar from "../components/services/ServiceStatsBar";
-import { CONTACT, WHATSAPP_MESSAGES } from "@/config/constants";
+import { CONTACT, getWhatsAppUrl } from "@/config/constants";
 
 // Sticky Architectural Sidebar matching NomadasDigitales design
 const Sidebar = memo(() => {
@@ -34,10 +34,7 @@ const Sidebar = memo(() => {
   const currentLang = i18n.language || "ar";
   const isRTL = currentLang === "ar" || currentLang.startsWith("ar");
 
-  const whatsappMessage = encodeURIComponent(
-    WHATSAPP_MESSAGES.default || "مرحباً، أود الاستفسار عن الدراسة وتأشيرة الطالب في إسبانيا"
-  );
-  const whatsappUrl = `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}?text=${whatsappMessage}`;
+  const whatsappUrl = getWhatsAppUrl("studySpain", isRTL);
 
   const tocItems = [
     { id: "what-is", label: isRTL ? "ما هي إقامة وتأشيرة الطالب؟" : "What is Student Residency?" },

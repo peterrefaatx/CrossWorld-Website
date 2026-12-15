@@ -27,14 +27,11 @@ import {
   ServiceSectionHeading,
   ServiceStepsTimeline,
 } from "../components/services/ServiceSections";
-import { CONTACT, WHATSAPP_MESSAGES } from "@/config/constants";
+import { CONTACT, getWhatsAppUrl } from "@/config/constants";
 
 // Sticky Architectural Sidebar matching NomadasDigitales aesthetic
 const Sidebar = memo(({ isRTL, t, currentLang }) => {
-  const whatsappMessage = encodeURIComponent(
-    WHATSAPP_MESSAGES.arraigoSegunda || "مرحباً، أود الاستفسار عن استعادة الإقامة والفرصة الثانية (Arraigo Segunda Oportunidad)"
-  );
-  const whatsappUrl = `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}?text=${whatsappMessage}`;
+  const whatsappUrl = getWhatsAppUrl("arraigoSegunda", isRTL);
 
   const tocItems = [
     { id: "what-is", label: t("arraigoSegundaPage.sidebar.toc.whatIs", "ما هي إقامة الفرصة الثانية؟") },

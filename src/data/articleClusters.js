@@ -25,8 +25,8 @@ export const ARTICLE_CLUSTERS = {
     waBtnEn: 'WhatsApp Nomad Team',
     stickyBtnAr: 'فحص ملف النوماد',
     stickyBtnEn: 'Check Nomad Eligibility',
-    waMessageAr: 'مرحباً، أعمل عن بُعد / فريلانسر بدخل يتجاوز 2850€ شهرياً، وأود فحص أهليتي لإقامة الرحل الرقميين في إسبانيا (UGE 3 سنوات).',
-    waMessageEn: 'Hello, I am a remote worker/contractor earning over €2,850/mo and would like to check my eligibility for Spain’s 3-Year Digital Nomad Residency (UGE).',
+    waMessageAr: 'مرحباً فريق CrossWorld، أرغب في الاستفسار عن إقامة العمل عن بُعد (الرحل الرقميون) في إسبانيا.',
+    waMessageEn: 'Hello CrossWorld team, I would like to inquire about Spain’s Digital Nomad residency program.',
   },
   vocational_fp: {
     key: 'vocational_fp',
@@ -52,8 +52,8 @@ export const ARTICLE_CLUSTERS = {
     waBtnEn: 'WhatsApp FP Team',
     stickyBtnAr: 'استشارة التكوين المهني',
     stickyBtnEn: 'Check FP Eligibility',
-    waMessageAr: 'مرحباً، أود الاستفسار عن شروط وتكاليف دراسة التكوين المهني (FP) في إسبانيا',
-    waMessageEn: 'Hello, I would like to inquire about Vocational Training (FP) programs and admission requirements in Spain.',
+    waMessageAr: 'مرحباً فريق CrossWorld، أرغب في الاستفسار عن برامج التكوين المهني (FP) وإجراءات القبول في إسبانيا.',
+    waMessageEn: 'Hello CrossWorld team, I would like to inquire about Vocational Training (FP) programs and admissions in Spain.',
   },
   study_spain: {
     key: 'study_spain',
@@ -79,8 +79,8 @@ export const ARTICLE_CLUSTERS = {
     waBtnEn: 'WhatsApp Study Team',
     stickyBtnAr: 'استشارة القبول والدراسة',
     stickyBtnEn: 'Check Study Eligibility',
-    waMessageAr: 'مرحباً، أود الاستفسار عن الدراسة والقبول الجامعي وتأشيرة الطالب في إسبانيا',
-    waMessageEn: 'Hello, I would like to inquire about university admissions and student visas in Spain.',
+    waMessageAr: 'مرحباً فريق CrossWorld، أرغب في الاستفسار عن الدراسة الجامعية وتأشيرة الطالب في إسبانيا.',
+    waMessageEn: 'Hello CrossWorld team, I would like to inquire about university admissions and student visas in Spain.',
   },
   non_lucrative: {
     key: 'non_lucrative',
@@ -106,8 +106,8 @@ export const ARTICLE_CLUSTERS = {
     waBtnEn: 'WhatsApp NLV Team',
     stickyBtnAr: 'فحص ملف غير الربحية',
     stickyBtnEn: 'Check NLV Eligibility',
-    waMessageAr: 'مرحباً، أود الاستفسار عن تأشيرة الإقامة غير الربحية في إسبانيا (توفر مدخرات بنكية أو دخل سلبي)',
-    waMessageEn: 'Hello, I would like to inquire about Spain’s Non-Lucrative Visa (sufficient savings/passive income).',
+    waMessageAr: 'مرحباً فريق CrossWorld، أرغب في الاستفسار عن شروط وإجراءات الإقامة غير الربحية في إسبانيا.',
+    waMessageEn: 'Hello CrossWorld team, I would like to inquire about Spain’s Non-Lucrative residency requirements.',
   },
   arraigo_regularization: {
     key: 'arraigo_regularization',
@@ -133,8 +133,8 @@ export const ARTICLE_CLUSTERS = {
     waBtnEn: 'WhatsApp Advisor',
     stickyBtnAr: 'فحص الوضع القانوني',
     stickyBtnEn: 'Free Case Check',
-    waMessageAr: 'مرحباً، أود الاستفسار عن إقامة Arraigo والتسوية أو الجنسية في إسبانيا',
-    waMessageEn: 'Hello, I would like legal guidance regarding residency regularization, Arraigo, or citizenship in Spain.',
+    waMessageAr: 'مرحباً فريق CrossWorld، أرغب في الاستفسار عن إجراءات الإقامة وتسوية الوضع القانوني في إسبانيا.',
+    waMessageEn: 'Hello CrossWorld team, I would like to inquire about legal residency and regularization options in Spain.',
   },
   schengen: {
     key: 'schengen',
@@ -160,8 +160,8 @@ export const ARTICLE_CLUSTERS = {
     waBtnEn: 'WhatsApp Schengen',
     stickyBtnAr: 'مراجعة ملف شنغن',
     stickyBtnEn: 'Check Schengen File',
-    waMessageAr: 'مرحباً، أود الاستفسار عن خدمة تجهيز ملف تأشيرة شنغن من مصر أو الطعن على الرفض',
-    waMessageEn: 'Hello, I would like to inquire about Schengen visa preparation from Egypt or filing an appeal.',
+    waMessageAr: 'مرحباً فريق CrossWorld، أرغب في الاستفسار عن خدمة تجهيز ملف تأشيرة شنغن من مصر.',
+    waMessageEn: 'Hello CrossWorld team, I would like to inquire about Schengen visa file preparation from Egypt.',
   },
 };
 

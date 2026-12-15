@@ -26,7 +26,7 @@ import SEO from "@/components/SEO";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import staticArticles from "@/data/articles";
 import { articles as apiArticles, rss } from "@/api/apiClient";
-import { CONTACT, WHATSAPP_MESSAGES } from "@/config/constants";
+import { CONTACT, getWhatsAppUrl } from "@/config/constants";
 import { getOptimizedImageUrl } from "@/utils/imageOptimizer";
 import { safeHref } from "@/lib/utils";
 import { detectArticleCluster } from "@/data/articleClusters";
@@ -490,10 +490,7 @@ export default function ArticlesList() {
     };
   };
 
-  const whatsappMessage = encodeURIComponent(
-    WHATSAPP_MESSAGES.default || "مرحباً، أود الاستفسار بخصوص مستجدات الهجرة والإقامة في إسبانيا"
-  );
-  const whatsappUrl = `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}?text=${whatsappMessage}`;
+  const whatsappUrl = getWhatsAppUrl("default", isRTL);
 
   const listBreadcrumbs = useMemo(() => {
     const crumbs = [

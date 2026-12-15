@@ -28,14 +28,11 @@ import {
   ServiceSectionHeading,
   ServiceStepsTimeline,
 } from "../components/services/ServiceSections";
-import { CONTACT, WHATSAPP_MESSAGES } from "@/config/constants";
+import { CONTACT, getWhatsAppUrl } from "@/config/constants";
 
 // Sticky Architectural Sidebar matching NomadasDigitales aesthetic
 const Sidebar = memo(({ isRTL, t, currentLang }) => {
-  const whatsappMessage = encodeURIComponent(
-    WHATSAPP_MESSAGES.arraigoSociolaboral || "مرحباً، أود الاستفسار عن تسوية الوضع عن طريق عقد العمل (Arraigo Sociolaboral)"
-  );
-  const whatsappUrl = `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}?text=${whatsappMessage}`;
+  const whatsappUrl = getWhatsAppUrl("arraigoSociolaboral", isRTL);
 
   const tocItems = [
     { id: "what-is", label: t("arraigoSociolaboralPage.sidebar.toc.whatIs", "ما هو Arraigo Sociolaboral؟") },

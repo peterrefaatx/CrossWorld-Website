@@ -28,7 +28,7 @@ import {
 import SEO from "../components/SEO";
 import ServiceHero from "../components/services/ServiceHero";
 import ServiceStatsBar from "../components/services/ServiceStatsBar";
-import { CONTACT, WHATSAPP_MESSAGES } from "@/config/constants";
+import { CONTACT, getWhatsAppUrl } from "@/config/constants";
 import { getOptimizedImageUrl } from "@/utils/imageOptimizer";
 
 // Sticky Architectural Sidebar matching HomeNew aesthetic with rounded-2xl
@@ -37,10 +37,7 @@ const Sidebar = memo(() => {
   const currentLang = i18n.language || "ar";
   const isRTL = currentLang === "ar" || currentLang.startsWith("ar");
 
-  const whatsappMessage = encodeURIComponent(
-    WHATSAPP_MESSAGES.digitalNomad || "مرحباً، أود الاستفسار عن إقامة وتأشيرة الرحل الرقميين"
-  );
-  const whatsappUrl = `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}?text=${whatsappMessage}`;
+  const whatsappUrl = getWhatsAppUrl("digitalNomad", isRTL);
 
   const tocItems = [
     { id: "what-is", label: t("digitalNomad.sidebar.toc.whatIs", "ما هي إقامة الرحل الرقميين؟") },
