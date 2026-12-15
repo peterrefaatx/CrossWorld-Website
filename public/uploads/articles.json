@@ -522,7 +522,7 @@
         "answer_en": "Yes! Every year spent on a Digital Nomad residence permit counts 100% toward the continuous legal residence required for Spanish citizenship (2 years for Ibero-American nationals, 10 years for other nationalities)."
       }
     ],
-    "image": "/images/articles/nomad-residency-renewal.jpg",
+    "image": "/images/articles/v2-nomad-residency-renewal.jpg",
     "created_at": "2026-09-01T06:45:00.000Z",
     "published": true,
     "category": "تجديد إقامة الرحالة الرقمي",
@@ -604,7 +604,7 @@
         "answer_en": "The law establishes a statutory window of one month for the consulate to rule on the appeal. In practice, most reconsiderations are resolved within 15 to 30 calendar days from formal filing of the appeal brief."
       }
     ],
-    "image": "/images/services/schengen-egypt.webp",
+    "image": "/images/articles/v2-schengen-visa-rejection-egypt.jpg",
     "created_at": "2026-05-10T09:00:00.000Z",
     "published": true,
     "category": "تأشيرة شنغن والطعن على الرفض",
@@ -645,7 +645,7 @@
         "answer_en": "Accounts denominated in Egyptian Pounds (EGP) are fully accepted. Consular evaluators convert the closing balance and turnover to Euros using the official Central Bank of Egypt exchange rate on the date of review."
       }
     ],
-    "image": "/images/services/schengen-bank-statement.webp",
+    "image": "/images/articles/v2-schengen-bank-statement-egypt.jpg",
     "created_at": "2026-07-01T12:00:00.000Z",
     "published": true,
     "category": "كشف الحساب البنكي لفيزا شنغن",
@@ -686,7 +686,7 @@
         "answer_en": "Yes, absolutely. Dependent children possess full rights to enroll in Spanish public, private, or international schools and universities, enjoying full educational and healthcare access."
       }
     ],
-    "image": "/images/services/non-lucrativa-residency.webp",
+    "image": "/images/articles/v2-non-lucrative-visa-spain.jpg",
     "created_at": "2026-05-20T07:00:00.000Z",
     "published": true,
     "category": "الإقامة غير الربحية (Non-Lucrativa)",
@@ -727,7 +727,7 @@
         "answer_en": "Both pathways count 100% toward the 5 continuous years required to secure Permanent Residency (Residencia de Larga Duración) in Spain and the European Union."
       }
     ],
-    "image": "/images/services/nomad-vs-nonlucrative.webp",
+    "image": "/images/articles/v2-nlv-vs-digital-nomad-spain.jpg",
     "created_at": "2026-06-25T10:30:00.000Z",
     "published": true,
     "category": "مقارنة التأشيرات والإقامات",
@@ -768,7 +768,7 @@
         "answer_en": "Spanish immigration law grants a grace period of 90 calendar days following the card expiration date. While a minor administrative fine may be levied for late filing, the renewal remains fully valid and legally actionable."
       }
     ],
-    "image": "/images/services/non-lucrativa.webp",
+    "image": "/images/articles/v2-nlv-renewal-work-switch.jpg",
     "created_at": "2026-08-25T08:15:00.000Z",
     "published": true,
     "category": "تجديد الإقامة والتحويل لتصريح عمل",
@@ -809,7 +809,7 @@
         "answer_en": "The statutory deadline is one month (30 calendar days). Under Spanish immigration law, if authorities fail to issue a resolution within this window, positive administrative silence (Silencio Administrativo Positivo) legally applies, granting approval."
       }
     ],
-    "image": "/images/services/student-visa-campus.webp",
+    "image": "/images/articles/v2-spain-student-visa-guide.jpg",
     "created_at": "2026-04-30T07:00:00.000Z",
     "published": true,
     "category": "تأشيرة وإقامة الدراسة",
@@ -850,7 +850,7 @@
         "answer_en": "Automatic work authorization is reserved for higher education students (Bachelor's, Master's, Doctorate, and Higher Vocational FP). Students enrolled in non-degree language programs must still apply for a separate employer-sponsored work authorization."
       }
     ],
-    "image": "/images/services/student-work-parttime.webp",
+    "image": "/images/articles/v2-student-work-rights-spain.jpg",
     "created_at": "2026-05-15T11:00:00.000Z",
     "published": true,
     "category": "حقوق وقوانين عمل الطلاب",
@@ -891,7 +891,7 @@
         "answer_en": "Yes. Most Spanish universities permit Master's enrollment via an internal university mechanism called 'Postgraduate Access Authorization' (Autorización de Acceso), where the university internally validates your foreign degree without requiring full ministerial homologation."
       }
     ],
-    "image": "/images/services/degree-homologation-desk.webp",
+    "image": "/images/articles/v2-degree-homologation-spain.jpg",
     "created_at": "2026-06-15T06:30:00.000Z",
     "published": true,
     "category": "معادلة وتصديق الشهادات (Homologación)",
@@ -932,7 +932,7 @@
         "answer_en": "Yes. The Spanish Ministry of Education, regional autonomous governments, and individual universities offer competitive annual merit scholarships covering tuition fees and partial living stipends, typically opening between March and May."
       }
     ],
-    "image": "/images/services/spanish-universities-campus.webp",
+    "image": "/images/articles/v2-spanish-universities-international.jpg",
     "created_at": "2026-07-20T08:00:00.000Z",
     "published": true,
     "category": "الجامعات الإسبانية والقبول الجامعي",
@@ -973,7 +973,7 @@
         "answer_en": "Yes! Graduates possess full rights to modify into a Self-Employed Residence & Work Authorization (Cuenta Propia) to launch their enterprise or work as a freelancer based on an accredited business feasibility plan."
       }
     ],
-    "image": "/images/services/student-graduate-work-permit.webp",
+    "image": "/images/articles/v2-student-to-work-residency.jpg",
     "created_at": "2026-08-30T13:00:00.000Z",
     "published": true,
     "category": "تحويل إقامة الدراسة إلى إقامة عمل",
@@ -1014,7 +1014,7 @@
         "answer_en": "Yes, provided you prove that they are enrolled in full-time education, financially dependent on you, and have not formed an independent household."
       }
     ],
-    "image": "/images/services/nomad-family-spain.webp",
+    "image": "/images/articles/v2-nomad-family-dependents.jpg",
     "created_at": "2026-09-10T07:00:00.000Z",
     "published": true,
     "category": "إلحاق العائلة للرحالة الرقمي",
@@ -1055,7 +1055,7 @@
         "answer_en": "No. You only need to submit a sworn commitment (Declaración Responsable) to register within one month of receiving your official approval."
       }
     ],
-    "image": "/images/services/remote-contractor-spain.webp",
+    "image": "/images/articles/v2-remote-employee-vs-contractor.jpg",
     "created_at": "2026-09-15T08:30:00.000Z",
     "published": true,
     "category": "عقود العمل والضمان الاجتماعي",
@@ -1096,7 +1096,7 @@
         "answer_en": "Absences must not exceed 6 consecutive months, and the total cumulative absence must not exceed 10 months over the entire 5-year qualifying period."
       }
     ],
-    "image": "/images/services/spain-citizenship-passport.webp",
+    "image": "/images/articles/v2-nomad-permanent-residency-citizenship.jpg",
     "created_at": "2026-09-20T11:00:00.000Z",
     "published": true,
     "category": "الإقامة الدائمة والجنسية",
@@ -1137,7 +1137,7 @@
         "answer_en": "Using your NIE number, passport, and UGE approval resolution, you can open accounts with authorized digital banks (like N26 Spain) or traditional Spanish banks."
       }
     ],
-    "image": "/images/services/spain-apartment-padron.webp",
+    "image": "/images/articles/v2-spain-apartment-banking-padron.jpg",
     "created_at": "2026-09-25T13:45:00.000Z",
     "published": true,
     "category": "السكن والبنوك في إسبانيا",
@@ -1284,7 +1284,7 @@
         "answer_en": "Yes, degrees awarded by the Ministry of Education are officially accredited across all EU member states under the European Qualifications Framework (EQF Level 5) and enable direct university admission without entrance exams."
       }
     ],
-    "image": "/images/services/formacion-profesional.webp",
+    "image": "/images/articles/v2-public-vocational-training-fp.jpg",
     "created_at": "2026-06-12T07:00:00.000Z",
     "published": true,
     "category": "التكوين المهني الحكومي (FP)",
@@ -1349,7 +1349,7 @@
         "answer_en": "The decisive advantage is guaranteed admission, instant seat reservation, and immediate issuance of the official acceptance letter (Carta de Admisión) required for embassy visa appointments, completely bypassing competitive public waiting lists."
       }
     ],
-    "image": "/images/services/formacion-profesional-privada.webp",
+    "image": "/images/articles/v2-private-vocational-training-fp.jpg",
     "created_at": "2026-06-14T08:00:00.000Z",
     "published": true,
     "category": "التكوين المهني الخاص (FP)",
@@ -1414,7 +1414,7 @@
         "answer_en": "Time spent under student stay (Estancia) counts at 50% towards EU long-term residency. Once modified to regular employment residency (Residencia), years count at 100% towards Spanish permanent residency and citizenship."
       }
     ],
-    "image": "/images/services/formacion-profesional-residencia.webp",
+    "image": "/images/articles/v2-fp-to-residency-work.jpg",
     "created_at": "2026-06-16T09:00:00.000Z",
     "published": true,
     "category": "الإقامة والعمل للطلاب الدوليين",
@@ -1479,7 +1479,7 @@
         "answer_en": "Yes. Spain's digital nomad authorization is a full legal residence permit (Residencia Legal). Every year counts 100% towards permanent residency (after 5 years) and Spanish citizenship (after 2 years for Latin American nationals, or 10 years standard)."
       }
     ],
-    "image": "/images/articles/best-digital-nomad-visas-spain.jpg",
+    "image": "/images/articles/v2-best-digital-nomad-visas-2026.jpg",
     "created_at": "2026-10-15T10:00:00.000Z",
     "published": true,
     "category": "مقارنات برامج البدو والرحالة الرقميين",
@@ -1544,7 +1544,7 @@
         "answer_en": "Required documents include the child's literal Spanish birth certificate, valid foreign passport, the child's biometric TIE residence card showing 1 year of validity, historical municipal registration (Padrón Histórico), parents' identification documents, and proof of healthcare/school enrollment."
       }
     ],
-    "image": "/images/articles/spain-citizenship-newborn-rights.jpg",
+    "image": "/images/articles/v2-spain-birthright-citizenship-rights.jpg",
     "created_at": "2026-10-15T11:00:00.000Z",
     "published": true,
     "category": "حقوق المواليد والجنسية الإسبانية",
@@ -1614,7 +1614,7 @@
     "id": 41,
     "description": "تفاصيل مقترح الحزب الشعبي (PP) لإقرار قانون جديد للجنسية الإسبانية وتشديد شروط جواز السفر، والفرق بين الوعود الانتخابية والوضع القانوني الراهن للمهاجرين.",
     "title": "مقترح قانون الجنسية الإسبانية الجديد للحزب الشعبي (PP): تشديد الشروط ومصير ملفات التجنيس 2026",
-    "content": "أشعلت التصريحات الأخيرة لزعيم المعارضة الإسبانية ورئيس **الحزب الشعبي (Partido Popular - PP)**، ألبرتو نونييث فيخو (Alberto Núñez Feijóo)، نقاشاً قانونياً وسياسياً واسعاً في أوساط المهاجرين والمقيمين داخل إسبانيا، بعد إعلانه الصريح عن نية حزبه صياغة **قانون جديد ومستقل للجنسية الإسبانية (Nueva Ley de Nacionalidad)** يهدف إلى تشديد معايير منح الجواز الإسباني وفصلها تماماً عن المنظومة الحالية.\n\nجاء هذا الإعلان في سياق تشديد الخطاب السياسي حول ملفات الهجرة والاندماج، رافعاً شعاراً واضحاً مفاده أن *\"جواز السفر الإسباني لا يُمنح كهدية، بل يجب استحقاقه بجدية\"*. يستعرض هذا الدليل من **CrossWorld** تفاصيل المقترح، وحقيقة سريانه القانوني، وما يعنيه عملياً لكل من يستعد لتقديم ملف الجنسية بالإقامة في الوقت الراهن.\n\n![مقترح قانون الجنسية الإسبانية الجديد للحزب الشعبي أمام البرلمان في مدريد](/images/spanish_nationality_law_pp_2026.jpg)\n\n---\n\n## 1. تفاصيل مقترح الحزب الشعبي: فصل الجنسية عن القانون المدني الإسباني\n\nيخضع اكتساب الجنسية الإسبانية حالياً لأحكام **القانون المدني الإسباني (Código Civil)**، وتحديداً المواد من 17 إلى 28، والتي تحدد آليات الحصول على الجنسية سواء بالأصل، أو الإقامة (Nacionalidad por Residencia)، أو الخيار (Opción)، أو التقديرية (Carta de Naturaleza).\n\nيرتكز مقترح الحزب الشعبي على سحب ملف الجنسية برمته من نصوص القانون المدني، واستحداث قانون خاص قائم بذاته تحت مسمى **قانون الجنسية الإسبانية (Ley de Nacionalidad)**. بموجب هذا المقترح، لن تقتصر التعديلات على الشروط الموضوعية فقط، بل ستشمل إعادة هيكلة كاملة لإجراءات تقديم الطلب، وحالات إسقاط الجنسية (Pérdida de Nacionalidad)، وآليات الاحتفاظ بها (Conservación)، مع فرض قيود إجرائية وبيروقراطية مشددة.\n\n---\n\n## 2. ما هي الشروط المتوقع تشديدها للحصول على جواز السفر الإسباني؟\n\nوفقاً للخطوط العريضة التي طرحها قادة الحزب الشعبي في وسائل الإعلام الإسبانية، فإن مشروع القانون الجديد يستهدف مراجعة عدة محاور رئيسية:\n\n**1. إثبات الاندماج الحقيقي والفحص الأمني المشدد:**\n• إعادة النظر في طبيعة ومستوى اختبار الاندماج الثقافي والدستوري **(CCSE)** واختبار اللغة الإسبانية **(DELE)** التابعين لمعهد ثربانتس (Instituto Cervantes)، مع احتمالية رفع مستوى الكفاءة اللغوية المطلوبة من A2 إلى مستويات متقدمة.\n• التدقيق الصارم في السجلات الجنائية والأمنية وسوابق السلوك المدني (Buena Conducta Cívica)، ليس فقط داخل إسبانيا، بل وفي بلد المنشأ.\n\n**2. الاستقرار الاقتصادي والاعتماد المالي الذاتي:**\n• وضع معايير دخل مالي واستقرار وظيفي واضحة كشرط أساسي للتجنيس، لضمان عدم اعتماد مقدم الطلب على المساعدات الحكومية أو الإعانات الاجتماعية فور حصوله على الأوراق.\n\n**3. مدد الإقامة القانونية المؤهلة للتجنيس:**\n• مراجعة فترات الإقامة الفعلية المشروطة، والتأكد من استمرارية الإقامة دون انقطاعات طويلة خارج الأراضي الإسبانية قبل تاريخ إيداع الطلب.\n\n![المستندات واختبارات معهد ثربانتس المطلوبة للحصول على الجنسية الإسبانية بالإقامة](/images/spanish_citizenship_requirements_process_2026.jpg)\n\n---\n\n## 3. هل المقترح سارٍ حالياً؟ الواقع القانوني مقابل المناورة الانتخابية\n\n**المقترح لا يمثل أي تعديل تشريعي نافذ في الوقت الحاضر.** الحزب الشعبي يمثل تيار المعارضة في البرلمان الإسباني (Congreso de los Diputados)، ولا يملك الأغلبية التشريعية المنفردة لإقرار تعديل جذري على القانون المدني في ظل الحكومة الائتلافية الحالية.\n\nلكي يدخل هذا المشروع حيز التنفيذ العملي، يتعين تحقق مسار سياسي كامل:\n1. فوز الحزب الشعبي في الانتخابات العامة المقبلة وتشكيله للحكومة.\n2. صياغة مشروع القانون ومناقشته تفصيلياً في مجلس النواب ومجلس الشيوخ.\n3. التصويت عليه بالأغلبية القانونية المطلوبة ثم نشره رسمياً في الجريدة الرسمية للدولة (BOE).\n\nحتى تاريخه، تظل كافة إجراءات طلب الجنسية الإسبانية بالإقامة تسير وفق الضوابط القانونية المعمول بها سابقاً دون أي تغيير أو تشديد إضافي.\n\n---\n\n## 4. شروط التقديم الحالية على الجنسية الإسبانية بالإقامة (Nacionalidad por Residencia)\n\nتستمر وزارة العدل الإسبانية (Ministerio de Justicia) في استقبال ومعالجة طلبات الجنسية وفق المدد القانونية المحددة في المادة 22 من القانون المدني:\n\n• **10 سنوات:** كقاعدة عامة لجميع المقيمين بصفة شرعية ومستمرة في إسبانيا.\n• **5 سنوات:** للاجئين المعترف بهم رسمياً بصفة الحماية الدولية.\n• **سنتان:** لمواطني دول أمريكا اللاتينية، وأندورا، والفلبين، وغينيا الاستوائية، والبرتغال، والمنحدرين من أصول سفارديم.\n• **سنة واحدة:** للمتزوجين من مواطنين إسبان، أو المولودين داخل الأراضي الإسبانية، أو الخاضعين للوصاية القانونية لمؤسسة إسبانية.\n\n---\n\n💡 **نصيحة قانونية من CrossWorld:**\nالمبدأ الدستوري المستقر في القانون الإسباني يمنع الأثر الرجعي للقوانين المشددة على المراكز القانونية المكتسبة؛ بمعنى أن أي تشديد مستقبلي لن يمس الطلبات التي تم تسجيلها رسمياً وتثبيت تاريخ أسبقيتها (Número de Expediente) قبل نفاذ القانون الجديد. إذا كنت مستوفياً لشرط مدة الإقامة واختبارات معهد ثربانتس، فإن تأجيل إيداع ملفك يعد مخاطرة مجانية تضعك تحت رحمة التقلبات السياسية.\n\n---\n\n## الأسئلة الشائعة والأجوبة القانونية\n\nس: هل يؤثر إعلان الحزب الشعبي على ملفات الجنسية الإسبانية المقدمة حالياً؟\nج: لا نهائياً. الملفات المودعة قيد الدراسة حالياً تخضع حصرياً للقوانين السارية وقت تقديمها، ولا تتأثر بالتصريحات السياسية أو الوعود الانتخابية للأحزاب.\n\nس: هل سيتم إلغاء شرط السنتين لمواطني دول أمريكا اللاتينية؟\nج: لم يطرح الحزب الشعبي إلغاء الروابط التاريخية مع دول أمريكا اللاتينية، لكن مشروع القانون المستقل قد يفرض شروط اندماج وفحوصات دخل مالي إضافية دون المساس المباشر بمدد الإقامة التفضيلية المحمية باتفاقيات ثنائية.\n\nس: ما هي المستندات الأساسية للتقديم على الجنسية الإسبانية بالإقامة قبل أي تعديل محتمل؟\nج: يتطلب الملف: شهادة الميلاد الأصلية مصدقة ومترجمة، صحيفة السوابق الجنائية لبلد المنشأ (مصدقة بالأبوستيل ومترجمة محلفاً)، شهادة السكن التاريخية (Empadronamiento)، بطاقة الإقامة سارية المفعول (TIE)، وشهادات اجتياز اختباري DELE و CCSE.\n\n---\n\n## المصادر والمراجع الرسمية المعتمدة\n• [وزارة العدل الإسبانية - البوابة الرسمية لمعاملات الجنسية الإسبانية بالإقامة](https://sede.mjusticia.gob.es/)\n• [الجريدة الرسمية للدولة (BOE) - مواد القانون المدني الإسباني المنظمة للجنسية](https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763)\n• [معهد ثربانتس (Instituto Cervantes) - منصة اختبارات CCSE و DELE للحصول على الجنسية](https://examenes.cervantes.es/)",
+    "content": "أشعلت التصريحات الأخيرة لزعيم المعارضة الإسبانية ورئيس **الحزب الشعبي (Partido Popular - PP)**، ألبرتو نونييث فيخو (Alberto Núñez Feijóo)، نقاشاً قانونياً وسياسياً واسعاً في أوساط المهاجرين والمقيمين داخل إسبانيا، بعد إعلانه الصريح عن نية حزبه صياغة **قانون جديد ومستقل للجنسية الإسبانية (Nueva Ley de Nacionalidad)** يهدف إلى تشديد معايير منح الجواز الإسباني وفصلها تماماً عن المنظومة الحالية.\n\nجاء هذا الإعلان في سياق تشديد الخطاب السياسي حول ملفات الهجرة والاندماج، رافعاً شعاراً واضحاً مفاده أن *\"جواز السفر الإسباني لا يُمنح كهدية، بل يجب استحقاقه بجدية\"*. يستعرض هذا الدليل من **CrossWorld** تفاصيل المقترح، وحقيقة سريانه القانوني، وما يعنيه عملياً لكل من يستعد لتقديم ملف الجنسية بالإقامة في الوقت الراهن.\n\n![مقترح قانون الجنسية الإسبانية الجديد للحزب الشعبي أمام البرلمان في مدريد](/images/articles/v2-spain-pp-nationality-law.jpg)\n\n---\n\n## 1. تفاصيل مقترح الحزب الشعبي: فصل الجنسية عن القانون المدني الإسباني\n\nيخضع اكتساب الجنسية الإسبانية حالياً لأحكام **القانون المدني الإسباني (Código Civil)**، وتحديداً المواد من 17 إلى 28، والتي تحدد آليات الحصول على الجنسية سواء بالأصل، أو الإقامة (Nacionalidad por Residencia)، أو الخيار (Opción)، أو التقديرية (Carta de Naturaleza).\n\nيرتكز مقترح الحزب الشعبي على سحب ملف الجنسية برمته من نصوص القانون المدني، واستحداث قانون خاص قائم بذاته تحت مسمى **قانون الجنسية الإسبانية (Ley de Nacionalidad)**. بموجب هذا المقترح، لن تقتصر التعديلات على الشروط الموضوعية فقط، بل ستشمل إعادة هيكلة كاملة لإجراءات تقديم الطلب، وحالات إسقاط الجنسية (Pérdida de Nacionalidad)، وآليات الاحتفاظ بها (Conservación)، مع فرض قيود إجرائية وبيروقراطية مشددة.\n\n---\n\n## 2. ما هي الشروط المتوقع تشديدها للحصول على جواز السفر الإسباني؟\n\nوفقاً للخطوط العريضة التي طرحها قادة الحزب الشعبي في وسائل الإعلام الإسبانية، فإن مشروع القانون الجديد يستهدف مراجعة عدة محاور رئيسية:\n\n**1. إثبات الاندماج الحقيقي والفحص الأمني المشدد:**\n• إعادة النظر في طبيعة ومستوى اختبار الاندماج الثقافي والدستوري **(CCSE)** واختبار اللغة الإسبانية **(DELE)** التابعين لمعهد ثربانتس (Instituto Cervantes)، مع احتمالية رفع مستوى الكفاءة اللغوية المطلوبة من A2 إلى مستويات متقدمة.\n• التدقيق الصارم في السجلات الجنائية والأمنية وسوابق السلوك المدني (Buena Conducta Cívica)، ليس فقط داخل إسبانيا، بل وفي بلد المنشأ.\n\n**2. الاستقرار الاقتصادي والاعتماد المالي الذاتي:**\n• وضع معايير دخل مالي واستقرار وظيفي واضحة كشرط أساسي للتجنيس، لضمان عدم اعتماد مقدم الطلب على المساعدات الحكومية أو الإعانات الاجتماعية فور حصوله على الأوراق.\n\n**3. مدد الإقامة القانونية المؤهلة للتجنيس:**\n• مراجعة فترات الإقامة الفعلية المشروطة، والتأكد من استمرارية الإقامة دون انقطاعات طويلة خارج الأراضي الإسبانية قبل تاريخ إيداع الطلب.\n\n![المستندات واختبارات معهد ثربانتس المطلوبة للحصول على الجنسية الإسبانية بالإقامة](/images/spanish_citizenship_requirements_process_2026.jpg)\n\n---\n\n## 3. هل المقترح سارٍ حالياً؟ الواقع القانوني مقابل المناورة الانتخابية\n\n**المقترح لا يمثل أي تعديل تشريعي نافذ في الوقت الحاضر.** الحزب الشعبي يمثل تيار المعارضة في البرلمان الإسباني (Congreso de los Diputados)، ولا يملك الأغلبية التشريعية المنفردة لإقرار تعديل جذري على القانون المدني في ظل الحكومة الائتلافية الحالية.\n\nلكي يدخل هذا المشروع حيز التنفيذ العملي، يتعين تحقق مسار سياسي كامل:\n1. فوز الحزب الشعبي في الانتخابات العامة المقبلة وتشكيله للحكومة.\n2. صياغة مشروع القانون ومناقشته تفصيلياً في مجلس النواب ومجلس الشيوخ.\n3. التصويت عليه بالأغلبية القانونية المطلوبة ثم نشره رسمياً في الجريدة الرسمية للدولة (BOE).\n\nحتى تاريخه، تظل كافة إجراءات طلب الجنسية الإسبانية بالإقامة تسير وفق الضوابط القانونية المعمول بها سابقاً دون أي تغيير أو تشديد إضافي.\n\n---\n\n## 4. شروط التقديم الحالية على الجنسية الإسبانية بالإقامة (Nacionalidad por Residencia)\n\nتستمر وزارة العدل الإسبانية (Ministerio de Justicia) في استقبال ومعالجة طلبات الجنسية وفق المدد القانونية المحددة في المادة 22 من القانون المدني:\n\n• **10 سنوات:** كقاعدة عامة لجميع المقيمين بصفة شرعية ومستمرة في إسبانيا.\n• **5 سنوات:** للاجئين المعترف بهم رسمياً بصفة الحماية الدولية.\n• **سنتان:** لمواطني دول أمريكا اللاتينية، وأندورا، والفلبين، وغينيا الاستوائية، والبرتغال، والمنحدرين من أصول سفارديم.\n• **سنة واحدة:** للمتزوجين من مواطنين إسبان، أو المولودين داخل الأراضي الإسبانية، أو الخاضعين للوصاية القانونية لمؤسسة إسبانية.\n\n---\n\n💡 **نصيحة قانونية من CrossWorld:**\nالمبدأ الدستوري المستقر في القانون الإسباني يمنع الأثر الرجعي للقوانين المشددة على المراكز القانونية المكتسبة؛ بمعنى أن أي تشديد مستقبلي لن يمس الطلبات التي تم تسجيلها رسمياً وتثبيت تاريخ أسبقيتها (Número de Expediente) قبل نفاذ القانون الجديد. إذا كنت مستوفياً لشرط مدة الإقامة واختبارات معهد ثربانتس، فإن تأجيل إيداع ملفك يعد مخاطرة مجانية تضعك تحت رحمة التقلبات السياسية.\n\n---\n\n## الأسئلة الشائعة والأجوبة القانونية\n\nس: هل يؤثر إعلان الحزب الشعبي على ملفات الجنسية الإسبانية المقدمة حالياً؟\nج: لا نهائياً. الملفات المودعة قيد الدراسة حالياً تخضع حصرياً للقوانين السارية وقت تقديمها، ولا تتأثر بالتصريحات السياسية أو الوعود الانتخابية للأحزاب.\n\nس: هل سيتم إلغاء شرط السنتين لمواطني دول أمريكا اللاتينية؟\nج: لم يطرح الحزب الشعبي إلغاء الروابط التاريخية مع دول أمريكا اللاتينية، لكن مشروع القانون المستقل قد يفرض شروط اندماج وفحوصات دخل مالي إضافية دون المساس المباشر بمدد الإقامة التفضيلية المحمية باتفاقيات ثنائية.\n\nس: ما هي المستندات الأساسية للتقديم على الجنسية الإسبانية بالإقامة قبل أي تعديل محتمل؟\nج: يتطلب الملف: شهادة الميلاد الأصلية مصدقة ومترجمة، صحيفة السوابق الجنائية لبلد المنشأ (مصدقة بالأبوستيل ومترجمة محلفاً)، شهادة السكن التاريخية (Empadronamiento)، بطاقة الإقامة سارية المفعول (TIE)، وشهادات اجتياز اختباري DELE و CCSE.\n\n---\n\n## المصادر والمراجع الرسمية المعتمدة\n• [وزارة العدل الإسبانية - البوابة الرسمية لمعاملات الجنسية الإسبانية بالإقامة](https://sede.mjusticia.gob.es/)\n• [الجريدة الرسمية للدولة (BOE) - مواد القانون المدني الإسباني المنظمة للجنسية](https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763)\n• [معهد ثربانتس (Instituto Cervantes) - منصة اختبارات CCSE و DELE للحصول على الجنسية](https://examenes.cervantes.es/)",
     "slug": "nueva-ley-nacionalidad-espanola-propuesta-pp-requisitos-2026",
     "faqs": [
       {
@@ -1642,7 +1642,7 @@
         "answer_en": "Original legalized and apostilled birth certificate (translated by a sworn translator), legalized and translated police clearance certificate from your home country, historic municipal registration (Padrón histórico), valid TIE residency card, and Instituto Cervantes exam certificates (CCSE & DELE)."
       }
     ],
-    "image": "/images/spanish_nationality_law_pp_2026.jpg",
+    "image": "/images/articles/v2-spain-pp-nationality-law.jpg",
     "created_at": "2026-10-25T21:01:00.000Z",
     "published": true,
     "category": "الجنسية الإسبانية",
@@ -1650,10 +1650,10 @@
     "category_en": "Spanish Citizenship & Nationality",
     "categoryEn": "Spanish Citizenship & Nationality",
     "title_ar": "مقترح قانون الجنسية الإسبانية الجديد للحزب الشعبي (PP): تشديد الشروط ومصير ملفات التجنيس 2026",
-    "content_ar": "أشعلت التصريحات الأخيرة لزعيم المعارضة الإسبانية ورئيس **الحزب الشعبي (Partido Popular - PP)**، ألبرتو نونييث فيخو (Alberto Núñez Feijóo)، نقاشاً قانونياً وسياسياً واسعاً في أوساط المهاجرين والمقيمين داخل إسبانيا، بعد إعلانه الصريح عن نية حزبه صياغة **قانون جديد ومستقل للجنسية الإسبانية (Nueva Ley de Nacionalidad)** يهدف إلى تشديد معايير منح الجواز الإسباني وفصلها تماماً عن المنظومة الحالية.\n\nجاء هذا الإعلان في سياق تشديد الخطاب السياسي حول ملفات الهجرة والاندماج، رافعاً شعاراً واضحاً مفاده أن *\"جواز السفر الإسباني لا يُمنح كهدية، بل يجب استحقاقه بجدية\"*. يستعرض هذا الدليل من **CrossWorld** تفاصيل المقترح، وحقيقة سريانه القانوني، وما يعنيه عملياً لكل من يستعد لتقديم ملف الجنسية بالإقامة في الوقت الراهن.\n\n![مقترح قانون الجنسية الإسبانية الجديد للحزب الشعبي أمام البرلمان في مدريد](/images/spanish_nationality_law_pp_2026.jpg)\n\n---\n\n## 1. تفاصيل مقترح الحزب الشعبي: فصل الجنسية عن القانون المدني الإسباني\n\nيخضع اكتساب الجنسية الإسبانية حالياً لأحكام **القانون المدني الإسباني (Código Civil)**، وتحديداً المواد من 17 إلى 28، والتي تحدد آليات الحصول على الجنسية سواء بالأصل، أو الإقامة (Nacionalidad por Residencia)، أو الخيار (Opción)، أو التقديرية (Carta de Naturaleza).\n\nيرتكز مقترح الحزب الشعبي على سحب ملف الجنسية برمته من نصوص القانون المدني، واستحداث قانون خاص قائم بذاته تحت مسمى **قانون الجنسية الإسبانية (Ley de Nacionalidad)**. بموجب هذا المقترح، لن تقتصر التعديلات على الشروط الموضوعية فقط، بل ستشمل إعادة هيكلة كاملة لإجراءات تقديم الطلب، وحالات إسقاط الجنسية (Pérdida de Nacionalidad)، وآليات الاحتفاظ بها (Conservación)، مع فرض قيود إجرائية وبيروقراطية مشددة.\n\n---\n\n## 2. ما هي الشروط المتوقع تشديدها للحصول على جواز السفر الإسباني؟\n\nوفقاً للخطوط العريضة التي طرحها قادة الحزب الشعبي في وسائل الإعلام الإسبانية، فإن مشروع القانون الجديد يستهدف مراجعة عدة محاور رئيسية:\n\n**1. إثبات الاندماج الحقيقي والفحص الأمني المشدد:**\n• إعادة النظر في طبيعة ومستوى اختبار الاندماج الثقافي والدستوري **(CCSE)** واختبار اللغة الإسبانية **(DELE)** التابعين لمعهد ثربانتس (Instituto Cervantes)، مع احتمالية رفع مستوى الكفاءة اللغوية المطلوبة من A2 إلى مستويات متقدمة.\n• التدقيق الصارم في السجلات الجنائية والأمنية وسوابق السلوك المدني (Buena Conducta Cívica)، ليس فقط داخل إسبانيا، بل وفي بلد المنشأ.\n\n**2. الاستقرار الاقتصادي والاعتماد المالي الذاتي:**\n• وضع معايير دخل مالي واستقرار وظيفي واضحة كشرط أساسي للتجنيس، لضمان عدم اعتماد مقدم الطلب على المساعدات الحكومية أو الإعانات الاجتماعية فور حصوله على الأوراق.\n\n**3. مدد الإقامة القانونية المؤهلة للتجنيس:**\n• مراجعة فترات الإقامة الفعلية المشروطة، والتأكد من استمرارية الإقامة دون انقطاعات طويلة خارج الأراضي الإسبانية قبل تاريخ إيداع الطلب.\n\n![المستندات واختبارات معهد ثربانتس المطلوبة للحصول على الجنسية الإسبانية بالإقامة](/images/spanish_citizenship_requirements_process_2026.jpg)\n\n---\n\n## 3. هل المقترح سارٍ حالياً؟ الواقع القانوني مقابل المناورة الانتخابية\n\n**المقترح لا يمثل أي تعديل تشريعي نافذ في الوقت الحاضر.** الحزب الشعبي يمثل تيار المعارضة في البرلمان الإسباني (Congreso de los Diputados)، ولا يملك الأغلبية التشريعية المنفردة لإقرار تعديل جذري على القانون المدني في ظل الحكومة الائتلافية الحالية.\n\nلكي يدخل هذا المشروع حيز التنفيذ العملي، يتعين تحقق مسار سياسي كامل:\n1. فوز الحزب الشعبي في الانتخابات العامة المقبلة وتشكيله للحكومة.\n2. صياغة مشروع القانون ومناقشته تفصيلياً في مجلس النواب ومجلس الشيوخ.\n3. التصويت عليه بالأغلبية القانونية المطلوبة ثم نشره رسمياً في الجريدة الرسمية للدولة (BOE).\n\nحتى تاريخه، تظل كافة إجراءات طلب الجنسية الإسبانية بالإقامة تسير وفق الضوابط القانونية المعمول بها سابقاً دون أي تغيير أو تشديد إضافي.\n\n---\n\n## 4. شروط التقديم الحالية على الجنسية الإسبانية بالإقامة (Nacionalidad por Residencia)\n\nتستمر وزارة العدل الإسبانية (Ministerio de Justicia) في استقبال ومعالجة طلبات الجنسية وفق المدد القانونية المحددة في المادة 22 من القانون المدني:\n\n• **10 سنوات:** كقاعدة عامة لجميع المقيمين بصفة شرعية ومستمرة في إسبانيا.\n• **5 سنوات:** للاجئين المعترف بهم رسمياً بصفة الحماية الدولية.\n• **سنتان:** لمواطني دول أمريكا اللاتينية، وأندورا، والفلبين، وغينيا الاستوائية، والبرتغال، والمنحدرين من أصول سفارديم.\n• **سنة واحدة:** للمتزوجين من مواطنين إسبان، أو المولودين داخل الأراضي الإسبانية، أو الخاضعين للوصاية القانونية لمؤسسة إسبانية.\n\n---\n\n💡 **نصيحة قانونية من CrossWorld:**\nالمبدأ الدستوري المستقر في القانون الإسباني يمنع الأثر الرجعي للقوانين المشددة على المراكز القانونية المكتسبة؛ بمعنى أن أي تشديد مستقبلي لن يمس الطلبات التي تم تسجيلها رسمياً وتثبيت تاريخ أسبقيتها (Número de Expediente) قبل نفاذ القانون الجديد. إذا كنت مستوفياً لشرط مدة الإقامة واختبارات معهد ثربانتس، فإن تأجيل إيداع ملفك يعد مخاطرة مجانية تضعك تحت رحمة التقلبات السياسية.\n\n---\n\n## الأسئلة الشائعة والأجوبة القانونية\n\nس: هل يؤثر إعلان الحزب الشعبي على ملفات الجنسية الإسبانية المقدمة حالياً؟\nج: لا نهائياً. الملفات المودعة قيد الدراسة حالياً تخضع حصرياً للقوانين السارية وقت تقديمها، ولا تتأثر بالتصريحات السياسية أو الوعود الانتخابية للأحزاب.\n\nس: هل سيتم إلغاء شرط السنتين لمواطني دول أمريكا اللاتينية؟\nج: لم يطرح الحزب الشعبي إلغاء الروابط التاريخية مع دول أمريكا اللاتينية، لكن مشروع القانون المستقل قد يفرض شروط اندماج وفحوصات دخل مالي إضافية دون المساس المباشر بمدد الإقامة التفضيلية المحمية باتفاقيات ثنائية.\n\nس: ما هي المستندات الأساسية للتقديم على الجنسية الإسبانية بالإقامة قبل أي تعديل محتمل؟\nج: يتطلب الملف: شهادة الميلاد الأصلية مصدقة ومترجمة، صحيفة السوابق الجنائية لبلد المنشأ (مصدقة بالأبوستيل ومترجمة محلفاً)، شهادة السكن التاريخية (Empadronamiento)، بطاقة الإقامة سارية المفعول (TIE)، وشهادات اجتياز اختباري DELE و CCSE.\n\n---\n\n## المصادر والمراجع الرسمية المعتمدة\n• [وزارة العدل الإسبانية - البوابة الرسمية لمعاملات الجنسية الإسبانية بالإقامة](https://sede.mjusticia.gob.es/)\n• [الجريدة الرسمية للدولة (BOE) - مواد القانون المدني الإسباني المنظمة للجنسية](https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763)\n• [معهد ثربانتس (Instituto Cervantes) - منصة اختبارات CCSE و DELE للحصول على الجنسية](https://examenes.cervantes.es/)",
+    "content_ar": "أشعلت التصريحات الأخيرة لزعيم المعارضة الإسبانية ورئيس **الحزب الشعبي (Partido Popular - PP)**، ألبرتو نونييث فيخو (Alberto Núñez Feijóo)، نقاشاً قانونياً وسياسياً واسعاً في أوساط المهاجرين والمقيمين داخل إسبانيا، بعد إعلانه الصريح عن نية حزبه صياغة **قانون جديد ومستقل للجنسية الإسبانية (Nueva Ley de Nacionalidad)** يهدف إلى تشديد معايير منح الجواز الإسباني وفصلها تماماً عن المنظومة الحالية.\n\nجاء هذا الإعلان في سياق تشديد الخطاب السياسي حول ملفات الهجرة والاندماج، رافعاً شعاراً واضحاً مفاده أن *\"جواز السفر الإسباني لا يُمنح كهدية، بل يجب استحقاقه بجدية\"*. يستعرض هذا الدليل من **CrossWorld** تفاصيل المقترح، وحقيقة سريانه القانوني، وما يعنيه عملياً لكل من يستعد لتقديم ملف الجنسية بالإقامة في الوقت الراهن.\n\n![مقترح قانون الجنسية الإسبانية الجديد للحزب الشعبي أمام البرلمان في مدريد](/images/articles/v2-spain-pp-nationality-law.jpg)\n\n---\n\n## 1. تفاصيل مقترح الحزب الشعبي: فصل الجنسية عن القانون المدني الإسباني\n\nيخضع اكتساب الجنسية الإسبانية حالياً لأحكام **القانون المدني الإسباني (Código Civil)**، وتحديداً المواد من 17 إلى 28، والتي تحدد آليات الحصول على الجنسية سواء بالأصل، أو الإقامة (Nacionalidad por Residencia)، أو الخيار (Opción)، أو التقديرية (Carta de Naturaleza).\n\nيرتكز مقترح الحزب الشعبي على سحب ملف الجنسية برمته من نصوص القانون المدني، واستحداث قانون خاص قائم بذاته تحت مسمى **قانون الجنسية الإسبانية (Ley de Nacionalidad)**. بموجب هذا المقترح، لن تقتصر التعديلات على الشروط الموضوعية فقط، بل ستشمل إعادة هيكلة كاملة لإجراءات تقديم الطلب، وحالات إسقاط الجنسية (Pérdida de Nacionalidad)، وآليات الاحتفاظ بها (Conservación)، مع فرض قيود إجرائية وبيروقراطية مشددة.\n\n---\n\n## 2. ما هي الشروط المتوقع تشديدها للحصول على جواز السفر الإسباني؟\n\nوفقاً للخطوط العريضة التي طرحها قادة الحزب الشعبي في وسائل الإعلام الإسبانية، فإن مشروع القانون الجديد يستهدف مراجعة عدة محاور رئيسية:\n\n**1. إثبات الاندماج الحقيقي والفحص الأمني المشدد:**\n• إعادة النظر في طبيعة ومستوى اختبار الاندماج الثقافي والدستوري **(CCSE)** واختبار اللغة الإسبانية **(DELE)** التابعين لمعهد ثربانتس (Instituto Cervantes)، مع احتمالية رفع مستوى الكفاءة اللغوية المطلوبة من A2 إلى مستويات متقدمة.\n• التدقيق الصارم في السجلات الجنائية والأمنية وسوابق السلوك المدني (Buena Conducta Cívica)، ليس فقط داخل إسبانيا، بل وفي بلد المنشأ.\n\n**2. الاستقرار الاقتصادي والاعتماد المالي الذاتي:**\n• وضع معايير دخل مالي واستقرار وظيفي واضحة كشرط أساسي للتجنيس، لضمان عدم اعتماد مقدم الطلب على المساعدات الحكومية أو الإعانات الاجتماعية فور حصوله على الأوراق.\n\n**3. مدد الإقامة القانونية المؤهلة للتجنيس:**\n• مراجعة فترات الإقامة الفعلية المشروطة، والتأكد من استمرارية الإقامة دون انقطاعات طويلة خارج الأراضي الإسبانية قبل تاريخ إيداع الطلب.\n\n![المستندات واختبارات معهد ثربانتس المطلوبة للحصول على الجنسية الإسبانية بالإقامة](/images/spanish_citizenship_requirements_process_2026.jpg)\n\n---\n\n## 3. هل المقترح سارٍ حالياً؟ الواقع القانوني مقابل المناورة الانتخابية\n\n**المقترح لا يمثل أي تعديل تشريعي نافذ في الوقت الحاضر.** الحزب الشعبي يمثل تيار المعارضة في البرلمان الإسباني (Congreso de los Diputados)، ولا يملك الأغلبية التشريعية المنفردة لإقرار تعديل جذري على القانون المدني في ظل الحكومة الائتلافية الحالية.\n\nلكي يدخل هذا المشروع حيز التنفيذ العملي، يتعين تحقق مسار سياسي كامل:\n1. فوز الحزب الشعبي في الانتخابات العامة المقبلة وتشكيله للحكومة.\n2. صياغة مشروع القانون ومناقشته تفصيلياً في مجلس النواب ومجلس الشيوخ.\n3. التصويت عليه بالأغلبية القانونية المطلوبة ثم نشره رسمياً في الجريدة الرسمية للدولة (BOE).\n\nحتى تاريخه، تظل كافة إجراءات طلب الجنسية الإسبانية بالإقامة تسير وفق الضوابط القانونية المعمول بها سابقاً دون أي تغيير أو تشديد إضافي.\n\n---\n\n## 4. شروط التقديم الحالية على الجنسية الإسبانية بالإقامة (Nacionalidad por Residencia)\n\nتستمر وزارة العدل الإسبانية (Ministerio de Justicia) في استقبال ومعالجة طلبات الجنسية وفق المدد القانونية المحددة في المادة 22 من القانون المدني:\n\n• **10 سنوات:** كقاعدة عامة لجميع المقيمين بصفة شرعية ومستمرة في إسبانيا.\n• **5 سنوات:** للاجئين المعترف بهم رسمياً بصفة الحماية الدولية.\n• **سنتان:** لمواطني دول أمريكا اللاتينية، وأندورا، والفلبين، وغينيا الاستوائية، والبرتغال، والمنحدرين من أصول سفارديم.\n• **سنة واحدة:** للمتزوجين من مواطنين إسبان، أو المولودين داخل الأراضي الإسبانية، أو الخاضعين للوصاية القانونية لمؤسسة إسبانية.\n\n---\n\n💡 **نصيحة قانونية من CrossWorld:**\nالمبدأ الدستوري المستقر في القانون الإسباني يمنع الأثر الرجعي للقوانين المشددة على المراكز القانونية المكتسبة؛ بمعنى أن أي تشديد مستقبلي لن يمس الطلبات التي تم تسجيلها رسمياً وتثبيت تاريخ أسبقيتها (Número de Expediente) قبل نفاذ القانون الجديد. إذا كنت مستوفياً لشرط مدة الإقامة واختبارات معهد ثربانتس، فإن تأجيل إيداع ملفك يعد مخاطرة مجانية تضعك تحت رحمة التقلبات السياسية.\n\n---\n\n## الأسئلة الشائعة والأجوبة القانونية\n\nس: هل يؤثر إعلان الحزب الشعبي على ملفات الجنسية الإسبانية المقدمة حالياً؟\nج: لا نهائياً. الملفات المودعة قيد الدراسة حالياً تخضع حصرياً للقوانين السارية وقت تقديمها، ولا تتأثر بالتصريحات السياسية أو الوعود الانتخابية للأحزاب.\n\nس: هل سيتم إلغاء شرط السنتين لمواطني دول أمريكا اللاتينية؟\nج: لم يطرح الحزب الشعبي إلغاء الروابط التاريخية مع دول أمريكا اللاتينية، لكن مشروع القانون المستقل قد يفرض شروط اندماج وفحوصات دخل مالي إضافية دون المساس المباشر بمدد الإقامة التفضيلية المحمية باتفاقيات ثنائية.\n\nس: ما هي المستندات الأساسية للتقديم على الجنسية الإسبانية بالإقامة قبل أي تعديل محتمل؟\nج: يتطلب الملف: شهادة الميلاد الأصلية مصدقة ومترجمة، صحيفة السوابق الجنائية لبلد المنشأ (مصدقة بالأبوستيل ومترجمة محلفاً)، شهادة السكن التاريخية (Empadronamiento)، بطاقة الإقامة سارية المفعول (TIE)، وشهادات اجتياز اختباري DELE و CCSE.\n\n---\n\n## المصادر والمراجع الرسمية المعتمدة\n• [وزارة العدل الإسبانية - البوابة الرسمية لمعاملات الجنسية الإسبانية بالإقامة](https://sede.mjusticia.gob.es/)\n• [الجريدة الرسمية للدولة (BOE) - مواد القانون المدني الإسباني المنظمة للجنسية](https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763)\n• [معهد ثربانتس (Instituto Cervantes) - منصة اختبارات CCSE و DELE للحصول على الجنسية](https://examenes.cervantes.es/)",
     "slug_ar": "nueva-ley-nacionalidad-espanola-propuesta-pp-requisitos-2026",
     "title_en": "Spain's Proposed New Nationality Law by the PP: Stricter Rules & What It Means for Immigrants in 2026",
-    "content_en": "Recent public statements by Alberto Núñez Feijóo, leader of Spain's main opposition party, the **Partido Popular (PP)**, have ignited widespread debate across the immigrant and expatriate community in Spain. Feijóo announced his party's definitive commitment to create a brand-new, standalone **Spanish Nationality Law (Nueva Ley de Nacionalidad)** designed to significantly tighten requirements for acquiring Spanish citizenship and a European passport.\n\nFramed under the political slogan *\"A passport is not given away as a gift; it must be earned\"*, the proposal reflects a broader European conservative trend toward hardening immigration and integration policies. This detailed legal briefing by **CrossWorld** deconstructs the political proposal, assesses its real-world legislative viability, and outlines the urgent procedural recommendations for eligible foreign residents.\n\n![Spain New Nationality Law Proposal by Partido Popular - Spanish Congress](/images/spanish_nationality_law_pp_2026.jpg)\n\n---\n\n## 1. What the PP Proposes: Carving Nationality Out of the Spanish Civil Code\n\nCurrently, the acquisition of Spanish nationality is regulated under the **Spanish Civil Code (Código Civil)**, specifically within Articles 17 through 28, governing citizenship by origin, residence (Nacionalidad por Residencia), option, and naturalization charter (Carta de Naturaleza).\n\nThe core of the PP's proposal is to completely extract citizenship regulations from the Civil Code and enact a dedicated, comprehensive **Spanish Nationality Law (Ley de Nacionalidad)**. This autonomous framework would unilaterally:\n• Standardize and tighten eligibility criteria across all nationality acquisition tracks.\n• Introduce stricter conditions under which citizenship can be forfeited or revoked (Pérdida de Nacionalidad).\n• Overhaul the administrative procedural mechanics to impose higher scrutiny on applicants.\n\n---\n\n## 2. Anticipated Tightened Requirements for the Spanish Passport\n\nWhile full legislative text will only emerge if the PP forms a government, their leadership outlined key areas slated for heightened restrictions:\n\n1. **Enhanced Civic & Language Integration Tests:**\n   The current requirement involves passing the **CCSE** (constitutional and sociocultural knowledge) and **DELE A2** (Spanish language) exams administered by the Instituto Cervantes. Under the proposed law, language proficiency thresholds could rise from beginner A2 to intermediate B1/B2, alongside more rigorous cultural integration vetting.\n\n2. **Strict Financial Independence & Social Security Metrics:**\n   The reform aims to mandate demonstrated sustained employment, tax compliance, and proof of personal financial independence, minimizing access to citizenship for individuals reliant on public subsidies or minimal contributions.\n\n3. **In-Depth Criminal & Civil Background Scrutiny:**\n   Stricter background checks covering both clean criminal records in Spain and comprehensive verification of civil conduct records from countries of origin.\n\n![Required Cervantes Diplomas CCSE, DELE and Residency Documents for Spanish Nationality](/images/spanish_citizenship_requirements_process_2026.jpg)\n\n---\n\n## 3. Is the Proposal in Effect Today? Political Campaign vs. Enacted Law\n\n**The proposal has zero current legal force.** The Partido Popular is currently in opposition, and passing an autonomous nationality law requires:\n1. Winning a parliamentary majority in future general elections.\n2. Drafting a formal bill (Proyecto de Ley) and steering it through the Congress of Deputies and the Senate.\n3. Official ratification and publication in the Official State Gazette (BOE).\n\nFor applicants today, the legal landscape remains completely unchanged: all standard criteria, residency durations, and electronic filing routes via the Ministry of Justice (Ministerio de Justicia) continue to operate normally.\n\n---\n\n## 4. Current Legal Pathways: Spanish Citizenship by Residency\n\nForeign residents continue to qualify under the standard statutory residency thresholds of Article 22 of the Civil Code:\n• **10 years:** Standard general residency rule for most foreign nationals.\n• **5 years:** Recognized refugees and beneficiaries of international protection.\n• **2 years:** Citizens of Ibero-American countries, Andorra, the Philippines, Equatorial Guinea, Portugal, and persons of Sephardic origin.\n• **1 year:** Foreign spouses married to Spanish citizens, or children born on Spanish soil.\n\n---\n\n💡 **Legal Insight from CrossWorld:**\nA fundamental constitutional principle of Spanish administrative law is the **non-retroactivity of restrictive laws** (Irretroactividad de las disposiciones sancionadoras o restrictivas). Any future restrictive law passed by a new parliament will strictly govern new applications, leaving files officially registered and assigned an expediente number under existing rules intact. If you meet the current legal requirements, postponing your application is an unnecessary strategic risk.\n\n---\n\n## Frequently Asked Questions (FAQs)\n\n**Q: Does the PP's political announcement affect pending Spanish citizenship applications?**  \nA: No, not at all. Applications currently submitted and under processing are evaluated strictly under the laws in force at the time of submission and are entirely unaffected by opposition proposals.\n\n**Q: Will the 2-year expedited citizenship rule for Latin American nationals be abolished?**  \nA: Abolishing the 2-year preferential timeline for Latin American nationals has not been proposed, as it is anchored in historical bilateral agreements. However, additional integration and financial proofs may be introduced around it.\n\n**Q: What essential documents are required to file for citizenship under current rules?**  \nA: Original legalized and apostilled birth certificate (translated by a sworn translator), legalized and translated police clearance certificate from your home country, historic municipal registration (Padrón histórico), valid TIE residency card, and Instituto Cervantes exam certificates (CCSE & DELE).\n\n---\n\n## Official Sources & Legal References\n• [Spanish Ministry of Justice - Official Telematics Citizenship Portal](https://sede.mjusticia.gob.es/)  \n• [Official State Gazette (BOE) - Civil Code Provisions on Nationality](https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763)  \n• [Instituto Cervantes - Official Examination Portal (CCSE & DELE)](https://examenes.cervantes.es/)",
+    "content_en": "Recent public statements by Alberto Núñez Feijóo, leader of Spain's main opposition party, the **Partido Popular (PP)**, have ignited widespread debate across the immigrant and expatriate community in Spain. Feijóo announced his party's definitive commitment to create a brand-new, standalone **Spanish Nationality Law (Nueva Ley de Nacionalidad)** designed to significantly tighten requirements for acquiring Spanish citizenship and a European passport.\n\nFramed under the political slogan *\"A passport is not given away as a gift; it must be earned\"*, the proposal reflects a broader European conservative trend toward hardening immigration and integration policies. This detailed legal briefing by **CrossWorld** deconstructs the political proposal, assesses its real-world legislative viability, and outlines the urgent procedural recommendations for eligible foreign residents.\n\n![Spain New Nationality Law Proposal by Partido Popular - Spanish Congress](/images/articles/v2-spain-pp-nationality-law.jpg)\n\n---\n\n## 1. What the PP Proposes: Carving Nationality Out of the Spanish Civil Code\n\nCurrently, the acquisition of Spanish nationality is regulated under the **Spanish Civil Code (Código Civil)**, specifically within Articles 17 through 28, governing citizenship by origin, residence (Nacionalidad por Residencia), option, and naturalization charter (Carta de Naturaleza).\n\nThe core of the PP's proposal is to completely extract citizenship regulations from the Civil Code and enact a dedicated, comprehensive **Spanish Nationality Law (Ley de Nacionalidad)**. This autonomous framework would unilaterally:\n• Standardize and tighten eligibility criteria across all nationality acquisition tracks.\n• Introduce stricter conditions under which citizenship can be forfeited or revoked (Pérdida de Nacionalidad).\n• Overhaul the administrative procedural mechanics to impose higher scrutiny on applicants.\n\n---\n\n## 2. Anticipated Tightened Requirements for the Spanish Passport\n\nWhile full legislative text will only emerge if the PP forms a government, their leadership outlined key areas slated for heightened restrictions:\n\n1. **Enhanced Civic & Language Integration Tests:**\n   The current requirement involves passing the **CCSE** (constitutional and sociocultural knowledge) and **DELE A2** (Spanish language) exams administered by the Instituto Cervantes. Under the proposed law, language proficiency thresholds could rise from beginner A2 to intermediate B1/B2, alongside more rigorous cultural integration vetting.\n\n2. **Strict Financial Independence & Social Security Metrics:**\n   The reform aims to mandate demonstrated sustained employment, tax compliance, and proof of personal financial independence, minimizing access to citizenship for individuals reliant on public subsidies or minimal contributions.\n\n3. **In-Depth Criminal & Civil Background Scrutiny:**\n   Stricter background checks covering both clean criminal records in Spain and comprehensive verification of civil conduct records from countries of origin.\n\n![Required Cervantes Diplomas CCSE, DELE and Residency Documents for Spanish Nationality](/images/spanish_citizenship_requirements_process_2026.jpg)\n\n---\n\n## 3. Is the Proposal in Effect Today? Political Campaign vs. Enacted Law\n\n**The proposal has zero current legal force.** The Partido Popular is currently in opposition, and passing an autonomous nationality law requires:\n1. Winning a parliamentary majority in future general elections.\n2. Drafting a formal bill (Proyecto de Ley) and steering it through the Congress of Deputies and the Senate.\n3. Official ratification and publication in the Official State Gazette (BOE).\n\nFor applicants today, the legal landscape remains completely unchanged: all standard criteria, residency durations, and electronic filing routes via the Ministry of Justice (Ministerio de Justicia) continue to operate normally.\n\n---\n\n## 4. Current Legal Pathways: Spanish Citizenship by Residency\n\nForeign residents continue to qualify under the standard statutory residency thresholds of Article 22 of the Civil Code:\n• **10 years:** Standard general residency rule for most foreign nationals.\n• **5 years:** Recognized refugees and beneficiaries of international protection.\n• **2 years:** Citizens of Ibero-American countries, Andorra, the Philippines, Equatorial Guinea, Portugal, and persons of Sephardic origin.\n• **1 year:** Foreign spouses married to Spanish citizens, or children born on Spanish soil.\n\n---\n\n💡 **Legal Insight from CrossWorld:**\nA fundamental constitutional principle of Spanish administrative law is the **non-retroactivity of restrictive laws** (Irretroactividad de las disposiciones sancionadoras o restrictivas). Any future restrictive law passed by a new parliament will strictly govern new applications, leaving files officially registered and assigned an expediente number under existing rules intact. If you meet the current legal requirements, postponing your application is an unnecessary strategic risk.\n\n---\n\n## Frequently Asked Questions (FAQs)\n\n**Q: Does the PP's political announcement affect pending Spanish citizenship applications?**  \nA: No, not at all. Applications currently submitted and under processing are evaluated strictly under the laws in force at the time of submission and are entirely unaffected by opposition proposals.\n\n**Q: Will the 2-year expedited citizenship rule for Latin American nationals be abolished?**  \nA: Abolishing the 2-year preferential timeline for Latin American nationals has not been proposed, as it is anchored in historical bilateral agreements. However, additional integration and financial proofs may be introduced around it.\n\n**Q: What essential documents are required to file for citizenship under current rules?**  \nA: Original legalized and apostilled birth certificate (translated by a sworn translator), legalized and translated police clearance certificate from your home country, historic municipal registration (Padrón histórico), valid TIE residency card, and Instituto Cervantes exam certificates (CCSE & DELE).\n\n---\n\n## Official Sources & Legal References\n• [Spanish Ministry of Justice - Official Telematics Citizenship Portal](https://sede.mjusticia.gob.es/)  \n• [Official State Gazette (BOE) - Civil Code Provisions on Nationality](https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763)  \n• [Instituto Cervantes - Official Examination Portal (CCSE & DELE)](https://examenes.cervantes.es/)",
     "slug_en": "nueva-ley-nacionalidad-espanola-propuesta-pp-requisitos-2026",
     "description_ar": "تفاصيل مقترح الحزب الشعبي (PP) لإقرار قانون جديد للجنسية الإسبانية وتشديد شروط جواز السفر، والفرق بين الوعود الانتخابية والوضع القانوني الراهن للمهاجرين.",
     "description_en": "Details on the Spanish PP party proposal for a new standalone Nationality Law, tighter passport requirements, and why current applicants must file now.",
@@ -1699,7 +1699,7 @@
         "answer_en": "The statutory deadline is exactly one calendar month (30 days) starting from the day after you receive the written refusal notice."
       }
     ],
-    "image": "/images/articles/non-lucrative-rejection-appeal.jpg",
+    "image": "/images/articles/v2-nlv-rejection-appeal-spain.jpg",
     "created_at": "2026-10-29T07:00:00.000Z",
     "published": true,
     "category": "الإقامة غير الربحية في إسبانيا",
@@ -1756,7 +1756,7 @@
         "answer_en": "No, active remote work is strictly barred; remote professionals must instead apply under Spain's Digital Nomad Visa scheme."
       }
     ],
-    "image": "/images/articles/non-lucrative-bank-income-iprem.jpg",
+    "image": "/images/articles/v2-nlv-bank-passive-income.jpg",
     "created_at": "2026-10-29T07:00:00.000Z",
     "published": true,
     "category": "الإقامة غير الربحية في إسبانيا",
@@ -1927,7 +1927,7 @@
         "answer_en": "Yes. Spanish student residency automatically confers the legal right to work up to 30 hours per week provided it does not overlap with official class schedules."
       }
     ],
-    "image": "/images/articles/master-degree-spain-guide.jpg",
+    "image": "/images/articles/v2-master-degree-spain-guide.jpg",
     "created_at": "2026-11-18T08:00:00.000Z",
     "published": true,
     "category": "دراسة الماجستير في إسبانيا",
@@ -1976,7 +1976,7 @@
         "answer_en": "Homologación is an official legal equivalency from Spain's Ministry of Education, whereas UNEDasiss is the university admission service converting your grades and managing entry exams."
       }
     ],
-    "image": "/images/articles/undergraduate-admission-pce-uned.jpg",
+    "image": "/images/articles/v2-undergraduate-pce-uned-spain.jpg",
     "created_at": "2026-11-18T10:30:00.000Z",
     "published": true,
     "category": "القبول الجامعي واختبارات PCE",
@@ -2025,7 +2025,7 @@
         "answer_en": "Most Spanish universities accept IELTS Academic, TOEFL iBT, and Cambridge certificates, while several institutions also accept the Duolingo English Test or conduct direct online language assessments. Students from accredited English-medium high schools or universities are typically exempt."
       }
     ],
-    "image": "/images/articles/english-taught-degrees-spain.jpg",
+    "image": "/images/articles/v2-english-taught-degrees-spain.jpg",
     "created_at": "2026-11-18T13:00:00.000Z",
     "published": true,
     "category": "الدراسة باللغة الإنجليزية في إسبانيا",
@@ -2074,7 +2074,7 @@
         "answer_en": "Yes. Spanish consulates strictly require comprehensive private health insurance from an authorized Spanish provider featuring zero copayments (Sin Copago) and no waiting periods (Sin Carencia)."
       }
     ],
-    "image": "/images/articles/university-study-costs-living-spain.jpg",
+    "image": "/images/articles/v2-university-costs-living-spain.jpg",
     "created_at": "2026-11-18T15:30:00.000Z",
     "published": true,
     "category": "تكاليف الدراسة والمعيشة للطلاب",
@@ -2123,7 +2123,7 @@
         "answer_en": "Before your permit lapses, alternative pathways include enrolling in another official master's program, transitioning to a digital nomad visa if servicing foreign clients, or applying for self-employed residency."
       }
     ],
-    "image": "/images/articles/post-study-job-search-spain.jpg",
+    "image": "/images/articles/v2-post-study-job-search-spain.jpg",
     "created_at": "2026-11-18T18:00:00.000Z",
     "published": true,
     "category": "تأشيرة البحث عن عمل بعد التخرج",

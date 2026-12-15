@@ -1083,7 +1083,7 @@ const rawArticles = [
             "answer": "نعم، سنوات الإقامة تحت مظلة الرحل الرقميين تُحسب بالكامل ضمن سنوات الإقامة القانونية والمستمرة المؤهلة للجنسية الإسبانية (سنتان لمواطني الدول الأيبيرية-الأمريكية والفلبين، و10 سنوات لمواطني الدول العربية وباقي دول العالم)."
       }
 ],
-    image: "/images/articles/nomad-residency-renewal.jpg",
+    image: "/images/articles/v2-nomad-residency-renewal.jpg",
     created_at: new Date("2026-09-01T09:45:00"),
     published: true,
   },
@@ -1247,7 +1247,7 @@ const rawArticles = [
             "answer": "يحدد القانون مهلة شهر واحد للقنصلية للرد على التظلم، وفي الواقع العملي تصدر أغلب القرارات خلال مدة تتراوح بين 15 إلى 30 يوماً من تاريخ إيداع المذكرة ومستندات الإثبات."
       }
 ],
-    image: "/images/services/schengen-egypt.webp",
+    image: "/images/articles/v2-schengen-visa-rejection-egypt.jpg",
     created_at: new Date("2026-05-10T12:00:00"),
     published: true,
   },
@@ -1327,7 +1327,7 @@ const rawArticles = [
             "answer": "يُقبل كشف الحساب بالجنيه المصري تماماً دون أي مشكلة، وتقوم القنصلية بتحويل الرصيد الختامي ومعدلات الحركة إلى اليورو وفق السعر الرسمي للبنك المركزي في يوم فحص الملف."
       }
 ],
-    image: "/images/services/schengen-bank-statement.webp",
+    image: "/images/articles/v2-schengen-bank-statement-egypt.jpg",
     created_at: new Date("2026-07-01T15:00:00"),
     published: true,
   },
@@ -1410,7 +1410,7 @@ const rawArticles = [
             "answer": "نعم بكل تأكيد، يحق للأبناء الالتحاق بكافة المدارس الحكومية والخاصة والجامعات الإسبانية والتمتع بكافة حقوق التعليم والرعاية الصحية الكاملة."
       }
 ],
-    image: "/images/services/non-lucrativa-residency.webp",
+    image: "/images/articles/v2-non-lucrative-visa-spain.jpg",
     created_at: new Date("2026-05-20T10:00:00"),
     published: true,
   },
@@ -1490,7 +1490,7 @@ const rawArticles = [
             "answer": "كلا البرنامجين يحتسبان بالكامل ضمن مدة الـ 5 سنوات اللازمة للحصول على الإقامة الدائمة في إسبانيا طالما استمرت الإقامة بصورة قانونية ودون انقطاع غير مبرر."
       }
 ],
-    image: "/images/services/nomad-vs-nonlucrative.webp",
+    image: "/images/articles/v2-nlv-vs-digital-nomad-spain.jpg",
     created_at: new Date("2026-06-25T13:30:00"),
     published: true,
   },
@@ -1561,7 +1561,7 @@ const rawArticles = [
             "answer": "يمنحك القانون مهلة 90 يوماً بعد تاريخ الانتهاء، ومع ذلك قد تُفرض غرامة إدارية بسيطة، لذا نوصي دائماً بالتقديم خلال فترة الـ 60 يوماً السابقة لانتهاء الصلاحية."
       }
 ],
-    image: "/images/services/non-lucrativa.webp",
+    image: "/images/articles/v2-nlv-renewal-work-switch.jpg",
     created_at: new Date("2026-08-25T11:15:00"),
     published: true,
   },
@@ -1638,7 +1638,7 @@ const rawArticles = [
             "answer": "يحدد القانون مهلة شهر واحد (30 يوماً) لمكاتب الهجرة لإصدار القرار، وفي حال عدم الرد خلال هذه المدة، ينطبق مبدأ 'الصمت الإداري الإيجابي' (Silencio Positivo) ويعتبر الطلب مقبولاً قانونياً."
       }
 ],
-    image: "/images/services/student-visa-campus.webp",
+    image: "/images/articles/v2-spain-student-visa-guide.jpg",
     created_at: new Date("2026-04-30T10:00:00"),
     published: true,
   },
@@ -1710,7 +1710,7 @@ const rawArticles = [
             "answer": "يقتصر حق العمل التلقائي المدمج على طلاب التعليم العالي (البكالوريوس، الماجستير، والدكتوراه، والتدريب المهني العالي FP)، بينما يحتاج طلاب دورات اللغة لتقديم طلب إذن عمل منفصل ومبرر إذا رغبوا في العمل."
       }
 ],
-    image: "/images/services/student-work-parttime.webp",
+    image: "/images/articles/v2-student-work-rights-spain.jpg",
     created_at: new Date("2026-05-15T14:00:00"),
     published: true,
   },
@@ -1797,7 +1797,7 @@ const rawArticles = [
             "answer": "نعم، تقبل معظم الجامعات الإسبانية التسجيل في برامج الماجستير عبر إجراء داخلي يُسمى 'ترخيص الوصول للدراسات العليا' (Autorización de Acceso)، حيث تفحص الجامعة شهادتك الأجنبية ذاتياً لقبولك في البرنامج دون اشتراط المعادلة الوزارية الكاملة."
       }
 ],
-    image: "/images/services/degree-homologation-desk.webp",
+    image: "/images/articles/v2-degree-homologation-spain.jpg",
     created_at: new Date("2026-06-15T09:30:00"),
     published: true,
   },
@@ -1883,7 +1883,7 @@ const rawArticles = [
             "answer": "نعم، تقدم وزارة التعليم الإسبانية وحكومات الأقاليم منحاً سنوية للطلاب المتفوقين تغطي الرسوم الدراسية وجزءاً من تكاليف المعيشة، وتُفتح طلباتها سنوياً بين شهري مارس ومايو."
       }
 ],
-    image: "/images/services/spanish-universities-campus.webp",
+    image: "/images/articles/v2-spanish-universities-international.jpg",
     created_at: new Date("2026-07-20T11:00:00"),
     published: true,
   },
@@ -1953,7 +1953,7 @@ const rawArticles = [
             "answer": "نعم، يحق للخريج التقديم على تحويل إقامته إلى (Residencia y Trabajo por Cuenta Propia) لفتح شركته أو العمل كمستقل بناءً على خطة عمل معتمدة تثبت الجدوى الاقتصادية للمشروع."
       }
 ],
-    image: "/images/services/student-graduate-work-permit.webp",
+    image: "/images/articles/v2-student-to-work-residency.jpg",
     created_at: new Date("2026-08-30T16:00:00"),
     published: true,
   },
@@ -2053,7 +2053,7 @@ const rawArticles = [
             "answer": "نعم، بشرط إثبات أنهم يواصلون دراستهم ويعتمدون مالياً بنسبة 100% على صاحب الطلب الرئيسي، مع تقديم إثبات القيد الدراسي وعدم زواجهم."
       }
 ],
-    image: "/images/services/nomad-family-spain.webp",
+    image: "/images/articles/v2-nomad-family-dependents.jpg",
     created_at: new Date("2026-09-10T10:00:00"),
     published: true,
   },
@@ -2134,7 +2134,7 @@ const rawArticles = [
             "answer": "لا، تكتفي وحدة الهجرة بتقديم إقرار بالتعهد بالتسجيل (Declaración Responsable) بعد صدور الموافقة ودخول الإقامة حيز التنفيذ."
       }
 ],
-    image: "/images/services/remote-contractor-spain.webp",
+    image: "/images/articles/v2-remote-employee-vs-contractor.jpg",
     created_at: new Date("2026-09-15T11:30:00"),
     published: true,
   },
@@ -2223,7 +2223,7 @@ const rawArticles = [
             "answer": "يشترط القانون ألا تتجاوز فترات الغياب 6 أشهر متواصلة، وألا تتجاوز 10 أشهر كحد إجمالي تراكمي على مدار السنوات الخمس."
       }
 ],
-    image: "/images/services/spain-citizenship-passport.webp",
+    image: "/images/articles/v2-nomad-permanent-residency-citizenship.jpg",
     created_at: new Date("2026-09-20T14:00:00"),
     published: true,
   },
@@ -2321,7 +2321,7 @@ const rawArticles = [
             "answer": "يمكن فتح الحساب برقم الـ NIE وجواز السفر وقرار موافقة الـ UGE عبر البنوك الرقمية المعتمدة (مثل N26 Spain) أو البنوك التقليدية الكبرى."
       }
 ],
-    image: "/images/services/spain-apartment-padron.webp",
+    image: "/images/articles/v2-spain-apartment-banking-padron.jpg",
     created_at: new Date("2026-09-25T16:45:00"),
     published: true,
   },
@@ -2490,7 +2490,7 @@ const rawArticles = [
     description: "دليل دراسة التكوين المهني الحكومي في إسبانيا 2026: تخصصات Grado Superior، شروط التسجيل، الرسوم الرمزية للطلاب الدوليين، والتقويم الزمني الرسمي.",
     title: "دليل التكوين المهني الحكومي في إسبانيا 2026: تخصصات Grado Superior، التسجيل، وشروط الطلاب الدوليين",
     slug: "formacion-profesional-publica-espana-guia-completa-2026",
-    image: "/images/services/formacion-profesional.webp",
+    image: "/images/articles/v2-public-vocational-training-fp.jpg",
     created_at: new Date("2026-06-12T10:00:00"),
     published: true,
     faqs: [
@@ -2620,7 +2620,7 @@ const rawArticles = [
     description: "دليل دراسة التكوين المهني الخاص المعتمد في إسبانيا 2026: برامج Grado Superior، المراكز المعتمدة رسمياً، طبيعة الرسوم الدراسية، ضمان القبول السريع، ومقارنة شاملة مع FP الحكومي.",
     title: "التكوين المهني الخاص في إسبانيا: المراكز المعتمدة، التكاليف، وكيف تختار البرنامج المناسب",
     slug: "formacion-profesional-privada-espana-centros-autorizados-costes",
-    image: "/images/services/formacion-profesional-privada.webp",
+    image: "/images/articles/v2-private-vocational-training-fp.jpg",
     created_at: new Date("2026-06-14T11:00:00"),
     published: true,
     faqs: [
@@ -2719,7 +2719,7 @@ const rawArticles = [
     description: "دليل الطلاب الدوليين: كيف تفتح لك دراسة التكوين المهني Grado Superior في إسبانيا باب الإقامة القانونية والعمل: تأشيرة الطالب، حق العمل 30 ساعة، وتعديل الإقامة لعقد عمل فور التخرج.",
     title: "من التكوين المهني إلى الإقامة والعمل في إسبانيا للطلاب الدوليين: حق العمل 30 ساعة والتحويل المباشر بعد التخرج",
     slug: "formacion-profesional-residencia-trabajo-estudiantes-espana",
-    image: "/images/services/formacion-profesional-residencia.webp",
+    image: "/images/articles/v2-fp-to-residency-work.jpg",
     created_at: new Date("2026-06-16T12:00:00"),
     published: true,
     faqs: [
@@ -2811,7 +2811,7 @@ const rawArticles = [
     description: "مقارنة تفصيلية بين أفضل تأشيرات وبرامج البدو الرقميين لعام 2026 بين إسبانيا، البرتغال، مالطا، اليونان، والإمارات. شروط الدخل، الضرائب، ومزايا الإقامة الإسبانية.",
     title: "أفضل برامج وتأشيرات البدو الرقميين في العالم 2026: لماذا تتصدر إسبانيا القائمة؟ (مقارنة شاملة)",
     slug: "afdal-baramij-taashirat-albadw-ar-raqamiyin-muqaranah-isbania",
-    image: "/images/articles/best-digital-nomad-visas-spain.jpg",
+    image: "/images/articles/v2-best-digital-nomad-visas-2026.jpg",
     created_at: new Date("2026-10-15T10:00:00.000Z"),
     published: true,
     faqs: [
@@ -2950,7 +2950,7 @@ const rawArticles = [
     description: "هل يحصل المولود في إسبانيا على الجنسية الإسبانية تلقائياً؟ دليل شامل حول حقوق الطفل المولود بإسبانيا، شروط الحصول على الجنسية بعد سنة واحدة، وتسوية وضع الوالدين.",
     title: "هل تمنح إسبانيا الجنسية للمواليد؟ دليل حقوق الطفل المولود بإسبانيا والجنسية بعد عام واحد",
     slug: "hal-tamnah-isbania-aljinsiyah-lilmawalid-huquq-al-tifl-sanah",
-    image: "/images/articles/spain-citizenship-newborn-rights.jpg",
+    image: "/images/articles/v2-spain-birthright-citizenship-rights.jpg",
     created_at: new Date("2026-10-15T11:00:00.000Z"),
     published: true,
     faqs: [
@@ -3190,14 +3190,14 @@ const rawArticles = [
     description: "تفاصيل مقترح الحزب الشعبي (PP) لإقرار قانون جديد للجنسية الإسبانية وتشديد شروط جواز السفر، والفرق بين الوعود الانتخابية والوضع القانوني الراهن للمهاجرين.",
     title: "مقترح قانون الجنسية الإسبانية الجديد للحزب الشعبي (PP): تشديد الشروط ومصير ملفات التجنيس 2026",
     slug: "nueva-ley-nacionalidad-espanola-propuesta-pp-requisitos-2026",
-    image: "/images/spanish_nationality_law_pp_2026.jpg",
+    image: "/images/articles/v2-spain-pp-nationality-law.jpg",
     created_at: new Date("2026-10-26T00:01:00"),
     published: true,
     content: `أشعلت التصريحات الأخيرة لزعيم المعارضة الإسبانية ورئيس **الحزب الشعبي (Partido Popular - PP)**، ألبرتو نونييث فيخو (Alberto Núñez Feijóo)، نقاشاً قانونياً وسياسياً واسعاً في أوساط المهاجرين والمقيمين داخل إسبانيا، بعد إعلانه الصريح عن نية حزبه صياغة **قانون جديد ومستقل للجنسية الإسبانية (Nueva Ley de Nacionalidad)** يهدف إلى تشديد معايير منح الجواز الإسباني وفصلها تماماً عن المنظومة الحالية.
 
 جاء هذا الإعلان في سياق تشديد الخطاب السياسي حول ملفات الهجرة والاندماج، رافعاً شعاراً واضحاً مفاده أن *"جواز السفر الإسباني لا يُمنح كهدية، بل يجب استحقاقه بجدية"*. يستعرض هذا الدليل من **CrossWorld** تفاصيل المقترح، وحقيقة سريانه القانوني، وما يعنيه عملياً لكل من يستعد لتقديم ملف الجنسية بالإقامة في الوقت الراهن.
 
-![مقترح قانون الجنسية الإسبانية الجديد للحزب الشعبي أمام البرلمان في مدريد](/images/spanish_nationality_law_pp_2026.jpg)
+![مقترح قانون الجنسية الإسبانية الجديد للحزب الشعبي أمام البرلمان في مدريد](/images/articles/v2-spain-pp-nationality-law.jpg)
 
 ---
 
@@ -3405,7 +3405,7 @@ const rawArticles = [
         answer: "المهلة القانونية الصارمة هي شهر واحد (30 يوماً تقويمياً) تبدأ من اليوم التالي لتاريخ استلام قرار الرفض الرسمي."
       }
     ],
-    image: "/images/articles/non-lucrative-rejection-appeal.jpg",
+    image: "/images/articles/v2-nlv-rejection-appeal-spain.jpg",
     created_at: new Date("2026-10-29T10:00:00"),
     published: true,
   },
@@ -3511,7 +3511,7 @@ const rawArticles = [
         answer: "لا يجوز مطلقاً، فظهور راتب وظيفي نشط يؤدي للرفض الفوري ويستدعي تحويل الملف لمسار فيزا الرحل الرقميين (Digital Nomad)."
       }
     ],
-    image: "/images/articles/non-lucrative-bank-income-iprem.jpg",
+    image: "/images/articles/v2-nlv-bank-passive-income.jpg",
     created_at: new Date("2026-10-29T10:00:00"),
     published: true,
   },
@@ -3765,7 +3765,7 @@ const rawArticles = [
     slug: "master-degree-spain-guide-2026",
     title: "دراسة الماجستير في إسبانيا 2026: الفرق بين الماجستير الرسمي (Oficial) والخاص (Propio) وشروط القبول",
     description: "دليل شامل وموثق يوضح شروط دراسة الماجستير في إسبانيا للطلاب الدوليين لعام 2026، والفرق الجوهري بين الماجستير الرسمي والخاص، الرسوم الدراسية، والترجمة المحلفة للأوراق.",
-    image: "/images/articles/master-degree-spain-guide.jpg",
+    image: "/images/articles/v2-master-degree-spain-guide.jpg",
     content: `تُعد إسبانيا إحدى أكثر الوجهات التعليمية جذباً للطلاب الدوليين والعرب الراغبين في استكمال دراساتهم العليا (الماجستير والدكتوراه) في قارة أوروبا. فإلى جانب جودة التعليم في الجامعات الإسبانية العريقة، يتميز النظام الجامعي الإسباني بتكاليف دراسية مناسبة جداً مقارنة ببريطانيا وأمريكا، فضلاً عن اندماج شهاداتها الكامل في **فضاء التعليم العالي الأوروبي (EEES / Bologna Process)**.
 
 ومع ذلك، يقع العديد من الطلاب الدوليين في خطأ شائع يتعلق باختيار نوع الماجستير المناسب لأهدافهم المستقبلية في الهجرة والعمل أو مواصلة المسار الأكاديمي. نستعرض في هذا الدليل التخصصي لعام 2026 كافة الفروق القانونية والأكاديمية، وشروط التقديم والقبول خطوة بخطوة.
@@ -3864,7 +3864,7 @@ const rawArticles = [
     slug: "undergraduate-admission-pce-unedasiss-spain-2026",
     title: "دليل القبول الجامعي للبكالوريوس في إسبانيا 2026: اختبارات PCE ومركز UNEDasiss وحساب درجة القبول (Nota de Corte)",
     description: "شرح خطوة بخطوة للطلاب الحاصلين على الثانوية العامة للالتحاق بالجامعات الإسبانية، دور مركز UNEDasiss، اختيار اختبارات PCE، وحساب درجة القبول من 14.",
-    image: "/images/articles/undergraduate-admission-pce-uned.jpg",
+    image: "/images/articles/v2-undergraduate-pce-uned-spain.jpg",
     content: `يُمثل الالتحاق بالجامعات الحكومية الإسبانية لدراسة مرحلة البكالوريوس (Grado Universitario) فرصة استثنائية للطلاب من مصر وكافة الدول العربية للحصول على تعليم أكاديمي أوروبي معترف به عالمياً. ومع ذلك، يختلف نظام القبول في الجامعات الإسبانية عن معظم الأنظمة التعليمية الأخرى، حيث يخضع لمنظومة تقييم مركزية تشمل معادلة الثانوية العامة واختبارات كفاءة تخصصية لتحديد درجة القبول النهائية (**Nota de Corte**).
 
 في هذا الدليل التفصيلي لعام 2026، نشرح بالتفصيل كيفية التقديم عبر مركز **UNEDasiss**، المواد المطلوبة لاختبارات **PCE**، وطريقة حساب الدرجة من 14 نقطة لضمان مقعدك في التخصص الذي تطمح إليه.
@@ -3961,7 +3961,7 @@ const rawArticles = [
     slug: "english-taught-degrees-spain-universities-2026",
     title: "دراسة البكالوريوس والماجستير باللغة الإنجليزية في إسبانيا 2026: أفضل الجامعات والتخصصات وشروط اللغة",
     description: "دليل دراسة البرامج الجامعية المعتمدة باللغة الإنجليزية في إسبانيا، أفضل الجامعات الحكومية والخاصة، شروط إثبات اللغة IELTS و TOEFL، وحقوق عمل الطلاب.",
-    image: "/images/articles/english-taught-degrees-spain.jpg",
+    image: "/images/articles/v2-english-taught-degrees-spain.jpg",
     content: `يعتقد الكثير من الطلاب الراغبين في الدراسة في إسبانيا أن إتقان اللغة الإسبانية شرط إلزامي ومسبق للالتحاق بالجامعات. ولكن في الواقع، تشهد الجامعات الإسبانية الحكومية والخاصة توسعاً غير مسبوق في طرح برامج بكالوريوس وماجستير معتمدة **تُدرس بالكامل باللغة الإنجليزية (100% English-Taught Degrees)** لجذب الكفاءات والعقول الدولية من كافة أنحاء العالم.
 
 يوضح هذا الدليل الشامل لعام 2026 أفضل الجامعات الإسبانية التي تدرس بالإنجليزية، التخصصات الأكثر طلباً، متطلبات شهادات اللغة، والحقوق القانونية الكاملة لتأشيرة الطالب وحق العمل أثناء الدراسة.
@@ -4056,7 +4056,7 @@ const rawArticles = [
     slug: "university-study-costs-living-expenses-spain-2026",
     title: "تكاليف الدراسة الجامعية والمعيشة في إسبانيا 2026: ميزانية الطالب الكاملة، حساب IPREM لكشف الحساب، وأرخص المدن",
     description: "دليل مالي شامل يوضح تكاليف الرسوم الجامعية الحكومية والخاصة في إسبانيا 2026، أسعار السكن الطلابي والمعيشة، وشروط كشف الحساب البنكي لإثبات الملاءة المالية.",
-    image: "/images/articles/university-study-costs-living-spain.jpg",
+    image: "/images/articles/v2-university-costs-living-spain.jpg",
     content: `يُعد الجانب المالي والتخطيط الدقيق لميزانية الدراسة والمعيشة الخطوة الأكثر أهمية لضمان تجربة أكاديمية ناجحة في إسبانيا وتفادي مخاطر رفض تأشيرة الطالب من القنصليات الإسبانية بسبب نقص الملاءة المالية. مقارنة بدول غرب أوروبا كفرنسا وألمانيا وهولندا، تظل إسبانيا من أكثر الدول الأوروبية توازناً وجودة في توفير مستوى معيشي ممتاز بتكاليف معقولة.
 
 في هذا الدليل المالي الشامل لعام 2026، نفصل كافة الرسوم الجامعية، أسعار السكن والمعيشة في مختلف المدن الإسبانية، وكيفية حساب كشف الحساب البنكي القانوني المطلوب وفق مؤشر **IPREM** الرسمي.
@@ -4154,7 +4154,7 @@ const rawArticles = [
     slug: "post-study-job-search-residence-permit-spain-2026",
     title: "تأشيرة البحث عن عمل بعد التخرج من الجامعة في إسبانيا 2026 (Búsqueda de Empleo): الشروط والتحويل المباشر لإقامة عمل",
     description: "دليل شامل لخريجي الجامعات الإسبانية للحصول على إقامة البحث عن عمل وتأسيس الشركات الناشئة لمدة عام كامل، ومواعيد التقديم القانونية وخطوات التحويل لإقامة عمل.",
-    image: "/images/articles/post-study-job-search-spain.jpg",
+    image: "/images/articles/v2-post-study-job-search-spain.jpg",
     content: `يُمثل التخرج من إحدى الجامعات الإسبانية المعتمدة بوابة كبرى للاستقرار القانوني وبناء مستقبل مهني واعد في قارة أوروبا. فبدلاً من مغادرة إسبانيا فور انتهاء الامتحانات، يمنح القانون الإسباني خريجي الجامعات الأجانب مساراً قانونياً متميزاً يُعرف بـ **تصريح الإقامة للبحث عن عمل أو تأسيس مشروع ريادي (Autorización de Residencia al Estudiante para la Búsqueda de Empleo o para Emprender un Proyecto Empresarial)**.
 
 صُمم هذا التصريح بموجب **قانون دعم رواد الأعمال رقم 14/2013**، ويمنح الخريجين إقامة قانونية لمدة تتراوح بين **12 إلى 24 شهراً** دون الحاجة لمغادرة إسبانيا، مع إمكانية التحويل المباشر إلى إقامة وعمل فور تلقي عرض وظيفي أو بدء نشاط حر.

@@ -143,7 +143,7 @@ export default function RelatedArticles({
           const cat = getArticleCategory(item);
           const excerpt = getArticleExcerpt(item);
           const dateStr = formatDate(item.created_at || item.date);
-          const rawImgUrl = item.image || item.image_url || item.imageUrl || '/images/articles/nomad-visa-requirements.jpg';
+          const rawImgUrl = item.image || item.image_url || item.imageUrl || '/images/articles/v2-nomad-visa-requirements.jpg';
           const imgUrl = getOptimizedImageUrl(rawImgUrl, { variant: 'thumb', width: 520 });
 
           return (
@@ -164,7 +164,7 @@ export default function RelatedArticles({
                   onError={(e) => {
                     if (!e.currentTarget.dataset.fallbackApplied) {
                       e.currentTarget.dataset.fallbackApplied = '1';
-                      e.currentTarget.src = '/images/articles/nomad-visa-requirements-thumb.webp';
+                      e.currentTarget.src = '/images/articles/v2-nomad-visa-requirements-thumb.webp';
                     }
                   }}
                 />
