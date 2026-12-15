@@ -218,7 +218,7 @@ const STATIC_SERVICES = [
   {
     path: '',
     seoKey: 'home',
-    image: '/images/services/digital-nomad.webp',
+    image: '/images/logo-official-brand.png',
     h1Ar: 'خدمات قانونية متخصصة في الهجرة والإقامة في إسبانيا',
     h1En: 'Specialized Legal & Relocation Services in Spain',
     category: 'Home',
