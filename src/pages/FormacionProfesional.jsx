@@ -30,6 +30,8 @@ import {
   TrendingUp,
 } from "lucide-react";
 import SEO from "../components/SEO";
+import ServiceHero from "../components/services/ServiceHero";
+import ServiceStatsBar from "../components/services/ServiceStatsBar";
 import { CONTACT, WHATSAPP_MESSAGES } from "@/config/constants";
 
 // Sticky Sidebar matching brand architectural design
@@ -171,22 +173,10 @@ function FormacionProfesional() {
   // 4 Key Metrics Bar
   const keyStats = useMemo(
     () => [
-      {
-        value: isRTL ? "سنتان (٢٠٠٠ ساعة)" : "2 Years (2000h)",
-        label: isRTL ? "برامج Grado Superior" : "Grado Superior Programs",
-      },
-      {
-        value: isRTL ? "رسوم رمزية" : "Nominal Fees",
-        label: isRTL ? "في المعاهد الحكومية" : "Public FP Institutes",
-      },
-      {
-        value: isRTL ? "٣٠ ساعة / أسبوع" : "30h / Week",
-        label: isRTL ? "حق العمل القانوني" : "Legal Work Rights",
-      },
-      {
-        value: isRTL ? "٤٠٠ ساعة تدريب" : "400h Practical FCT",
-        label: isRTL ? "تدريب عملي إلزامي FCT" : "Mandatory Company Training",
-      },
+      { value: isRTL ? "عامان دراسيان" : "2 Years" },
+      { value: isRTL ? "رسوم رمزية" : "Low Tuition" },
+      { value: isRTL ? "٣٠ ساعة" : "30h Weekly" },
+      { value: isRTL ? "تدريب عملي" : "400h Internship" },
     ],
     [isRTL]
   );
@@ -478,7 +468,7 @@ function FormacionProfesional() {
         },
         "description": isRTL
           ? "خدمات متكاملة لدراسة التكوين المهني الحكومي والخاص في إسبانيا: معادلة الشهادة، القبول الدراسي المعتمد، وتأشيرة الطالب مع حق العمل ٣٠ ساعة."
-          : "Comprehensive legal and educational guidance for Spanish Vocational Training (FP): diploma homologation, certified admission, and student visa with 30-hour work rights.",
+          : "Complete legal and educational guidance for Spanish Vocational Training (FP): diploma homologation, certified admission, and student visa with 30-hour work rights.",
       },
       {
         "@type": "FAQPage",
@@ -506,81 +496,27 @@ function FormacionProfesional() {
         titleKey="seo.formacionProfesional.title"
         descriptionKey="seo.formacionProfesional.description"
         canonicalPath={`/${currentLang}/formacion-profesional/`}
-        image="/images/services/formacion-profesional.webp"
+        image="/images/services/hero-formacion-profesional.webp"
         schema={structuredData}
       />
 
-      {/* ─────────────────────────────────────────────────────────────
-          1. Hero Section (Image Banner)
-         ───────────────────────────────────────────────────────────── */}
-      <section className="relative pt-20 sm:pt-24 h-[180px] sm:h-[240px] lg:h-[280px] w-full overflow-hidden">
-        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-          <img
-            src="/images/services/formacion-profesional.webp"
-            alt="Formación Profesional Spain Vocational Training"
-            className="w-full h-full object-cover object-[center_45%] transition-transform duration-200"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-black/20" />
-        </div>
-      </section>
+      <ServiceHero
+        currentLang={currentLang}
+        isRTL={isRTL}
+        breadcrumbLabel={isRTL ? "التكوين المهني (FP)" : "Vocational Training (FP)"}
+        title={isRTL ? "التكوين المهني في إسبانيا (FP)" : "Vocational Training in Spain (FP)"}
+        subtitle={
+          isRTL
+            ? "الالتحاق ببرامج FP المعتمدة مع تأشيرة الطالب وتصريح العمل حتى 30 ساعة أسبوعياً."
+            : "Enroll in accredited Spanish FP colleges with a student visa and 30-hour work rights."
+        }
+        imageSrc="/images/services/hero-formacion-profesional.webp"
+        imageAlt={isRTL ? "التكوين المهني في إسبانيا" : "Formación Profesional Spain Vocational Training"}
+        objectPosition="66% 24%"
+        flipInRTL
+      />
 
-      {/* ─────────────────────────────────────────────────────────────
-          2. Title & Description Section (Navy Blue Background)
-         ───────────────────────────────────────────────────────────── */}
-      <section className="bg-[#032C48] text-white py-6 sm:py-7 lg:py-8 relative overflow-hidden shadow-md">
-        <div
-          className="absolute -bottom-6 -right-6 rtl:-left-6 rtl:right-auto w-24 h-24 sm:w-32 sm:h-32 opacity-10 pointer-events-none select-none"
-          aria-hidden="true"
-        >
-          <img
-            src="/images/logostencil.svg"
-            alt=""
-            className="w-full h-full object-contain"
-          />
-        </div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="w-full text-center mx-auto space-y-2">
-            <h1
-              className={`text-2xl sm:text-3xl lg:text-4xl xl:text-[38px] font-black tracking-tight text-white leading-tight  ${
-                isRTL ? "font-cairo" : "font-heading"
-              }`}
-            >
-              {isRTL
-                ? "التكوين المهني (Formación Profesional)"
-                : "Vocational Training (Formación Profesional - FP)"}
-            </h1>
-            <p className="text-sm sm:text-base text-white/85 max-w-3xl mx-auto font-medium">
-              {isRTL
-                ? "دليلك الكامل لدراسة FP الحكومي والخاص: تخصصات سوق العمل، شروط القبول، معادلة الشهادة، تأشيرة الطالب، وحق العمل القانوني حتى 30 ساعة أسبوعياً."
-                : "Your complete roadmap to accredited public and private vocational colleges in Spain: degrees, job sectors, diploma homologation, and student work rights."}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ─────────────────────────────────────────────────────────────
-          3. Key Highlights Bar (4 Columns)
-         ───────────────────────────────────────────────────────────── */}
-      <section className="bg-[#E6EFF6] text-[#032C48] py-3 sm:py-5 lg:py-6 border-t border-slate-200/80 relative z-20 shadow-2xs">
-        <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-4 gap-1 sm:gap-4 lg:gap-8 divide-x divide-slate-200/80 rtl:divide-x-reverse items-center">
-            {keyStats.map((st, idx) => (
-              <div
-                key={idx}
-                className="flex flex-col items-center justify-center text-center px-1 sm:px-3 lg:px-6 min-w-0"
-              >
-                <div className="text-xs sm:text-lg lg:text-xl xl:text-[24px] font-black text-[#032C48] tracking-tight text-center truncate w-full">
-                  {st.value}
-                </div>
-                <div className="text-[9px] sm:text-xs lg:text-sm text-[#032C48]/80 font-semibold mt-0.5 sm:mt-1 leading-tight text-center break-words">
-                  {st.label}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ServiceStatsBar stats={keyStats} />
 
       {/* ─────────────────────────────────────────────────────────────
           4. Main Content & Sticky Sidebar Grid
@@ -612,7 +548,7 @@ function FormacionProfesional() {
                   <p className="text-[#032C48]/85">
                     {isRTL
                       ? "يتميز التكوين المهني بتركيزه التطبيقي المباشر على احتياجات سوق العمل الفعلية وسرعة توظيف خريجيه مقارنة بالشهادات الأكاديمية التقليدية؛ حيث يقضي الطالب 2000 ساعة دراسية تتضمن 400 ساعة تدريب عملي إلزامي (FCT) داخل شركات ومؤسسات إسبانية حقيقية، مما يمنحه خبرة أوروبية مباشرة تؤهله للحصول على عقد عمل وإقامة قانونية."
-                      : "FP stands out for its high employment rate and hands-on curriculum tailored to modern industry demands. Across 2,000 academic hours, students complete 400 mandatory on-the-job training hours (FCT) in Spanish companies, opening a direct bridge to full employment residency."}
+                      : "FP stands out for its high employment rate and hands-on training built around real industry needs. Across 2,000 academic hours, students complete 400 mandatory on-the-job training hours (FCT) in Spanish companies, opening a direct route to full employment residency."}
                   </p>
                 </div>
 
@@ -806,7 +742,7 @@ function FormacionProfesional() {
                   <h2 className={`text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight ${isRTL ? "font-cairo" : ""}`}>
                     {isRTL
                       ? "نظرة سريعة ومعايير أساسية في التكوين المهني ٢٠٢٦"
-                      : "Quick Facts & Core Standards — FP 2026"}
+                      : "Quick Facts & Core Standards (FP 2026)"}
                   </h2>
                   <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
@@ -894,8 +830,8 @@ function FormacionProfesional() {
                 <div>
                   <h2 className={`text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight ${isRTL ? "font-cairo" : ""}`}>
                     {isRTL
-                      ? "مقارنة شاملة: التكوين المهني الحكومي مقابل الخاص"
-                      : "Comprehensive Comparison: Public vs. Private FP"}
+                      ? "مقارنة تفصيلية: التكوين المهني الحكومي مقابل الخاص"
+                      : "Detailed Comparison: Public vs. Private FP"}
                   </h2>
                   <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
@@ -971,7 +907,7 @@ function FormacionProfesional() {
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                   <div>
                     <h2 className={`text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight ${isRTL ? "font-cairo" : ""}`}>
-                      {isRTL ? "أدلة وإرشادات التكوين المهني في إسبانيا" : "Comprehensive FP In-Depth Guides"}
+                      {isRTL ? "أدلة وإرشادات التكوين المهني في إسبانيا" : "Practical FP In-Depth Guides"}
                     </h2>
                     <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                   </div>

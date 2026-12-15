@@ -140,8 +140,8 @@ function Footer() {
                 </h2>
                 <p className="text-sm sm:text-base text-white/85 leading-relaxed">
                   {isRTL
-                    ? "ابقَ على تواصل معنا للحصول على آخر الأخبار والعروض الخاصة."
-                    : "Stay in touch with us to get latest news and special offers."}
+                    ? "تواصل مع مكتبنا في مدريد لمراجعة أوراقك وتحديد مسارك القانوني."
+                    : "Speak with our Madrid office to check your eligibility and next steps."}
                 </p>
               </div>
 

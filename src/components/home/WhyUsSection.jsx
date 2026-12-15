@@ -47,7 +47,7 @@ function WhyUsSection() {
         lng: currentLang,
         defaultValue: isRTL
           ? "تقييم قانوني صريح وواقعي حتى وإن كان غير مريح؛ لا نبيع أوهاماً لمجرد إتمام تعاقد."
-          : "Realistic legal feasibility even when uncomfortable. Zero false promises or gambles.",
+          : "Honest legal review of your file before filing, with clear conditions.",
       }),
     },
     {
@@ -59,8 +59,8 @@ function WhyUsSection() {
       desc: t("whyUs.footnote3.desc", {
         lng: currentLang,
         defaultValue: isRTL
-          ? "لا نرى في قضايا الإقامة مجرد معاملات روتينية، بل تمكين حقيقي لحريتك واستقرار عائلتك."
-          : "We don't just file papers; we unlock long-term European mobility and lasting family security.",
+          ? "نجهز ملف إقامتك ليحفظ حقوق أسرتك ويمنحك حرية الحركة والتجديد القانوني المستمر داخل أوروبا."
+          : "Your application covers European Schengen travel, spouse and child visas, and long-term residency renewals.",
       }),
     },
     {

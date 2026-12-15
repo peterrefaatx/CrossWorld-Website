@@ -27,6 +27,8 @@ import {
   Fingerprint,
 } from "lucide-react";
 import SEO from "../components/SEO";
+import ServiceHero from "../components/services/ServiceHero";
+import ServiceStatsBar from "../components/services/ServiceStatsBar";
 import { CONTACT, WHATSAPP_MESSAGES } from "@/config/constants";
 
 // Sticky Architectural Sidebar
@@ -159,22 +161,10 @@ function SchengenVisa() {
   // 4 Key Stats
   const keyStats = useMemo(
     () => [
-      {
-        value: isRTL ? "٢٩ دولة" : "29 Countries",
-        label: isRTL ? "دول الشنغن المتاحة" : "Schengen Destinations",
-      },
-      {
-        value: isRTL ? "ملف متكامل" : "Full Dossier",
-        label: isRTL ? "تجهيز شامل من الألف للياء" : "Complete A-to-Z Preparation",
-      },
-      {
-        value: isRTL ? "🇪🇬 مصر" : "🇪🇬 Egypt",
-        label: isRTL ? "متاح حالياً من مصر فقط" : "Currently Available from Egypt",
-      },
-      {
-        value: isRTL ? "جميع الأغراض" : "All Purposes",
-        label: isRTL ? "سياحة • عمل • زيارة" : "Tourism • Business • Visit",
-      },
+      { value: isRTL ? "٢٩ دولة" : "29 Countries" },
+      { value: isRTL ? "ملف متكامل" : "Full Dossier" },
+      { value: isRTL ? "من مصر" : "Egypt Residents" },
+      { value: isRTL ? "كافة الأغراض" : "All Visas" },
     ],
     [isRTL]
   );
@@ -434,73 +424,27 @@ function SchengenVisa() {
       <SEO
         titleKey="seo.schengenVisa.title"
         descriptionKey="seo.schengenVisa.description"
-        image="/images/services/schengen-egypt.jpg"
+        image="/images/services/hero-schengen-egypt.webp"
         schema={structuredData}
       />
 
-      {/* ─────────────────────────────────────────────────────────────
-          1. Hero Section (Image Banner)
-         ───────────────────────────────────────────────────────────── */}
-      <section className="relative pt-20 sm:pt-24 h-[180px] sm:h-[240px] lg:h-[280px] w-full overflow-hidden">
-        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-          <img
-            src="/images/services/schengen-egypt.jpg"
-            alt="Schengen Visa Preparation"
-            className="w-full h-full object-cover object-[center_45%] transition-transform duration-200"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20" />
-        </div>
-      </section>
+      <ServiceHero
+        currentLang={currentLang}
+        isRTL={isRTL}
+        breadcrumbLabel={isRTL ? "تأشيرة شنغن" : "Schengen Visa"}
+        title={isRTL ? "تأشيرة شنغن من مصر" : "Schengen Visa Preparation"}
+        subtitle={
+          isRTL
+            ? "تجهيز ومراجعة ملف تأشيرة شنغن للمقيمين والمواطنين في جمهورية مصر العربية."
+            : "Complete Schengen visa file preparation for residents and citizens in Egypt."
+        }
+        imageSrc="/images/services/hero-schengen-egypt.webp"
+        imageAlt={isRTL ? "تجهيز ملف تأشيرة شنغن من مصر" : "Schengen Visa Preparation"}
+        objectPosition="66% 74%"
+        flipInRTL
+      />
 
-      {/* ─────────────────────────────────────────────────────────────
-          2. Title & Description Section (Navy Blue Background)
-         ───────────────────────────────────────────────────────────── */}
-      <section className="bg-[#032C48] text-white py-5 sm:py-6 lg:py-7 relative overflow-hidden shadow-md">
-        <div
-          className="absolute -bottom-6 -right-6 rtl:-left-6 rtl:right-auto w-24 h-24 sm:w-32 sm:h-32 opacity-10 pointer-events-none select-none"
-          aria-hidden="true"
-        >
-          <img
-            src="/images/logostencil.svg"
-            alt=""
-            className="w-full h-full object-contain"
-          />
-        </div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="w-full text-center mx-auto">
-            <h1 className={`text-2xl sm:text-3xl lg:text-4xl xl:text-[38px] font-black tracking-tight text-white leading-tight  ${isRTL ? "font-cairo" : "font-heading"}`}>
-              {isRTL ? "تجهيز ملف تأشيرة شنغن" : "Schengen Visa File Preparation"}
-            </h1>
-            <p className="mt-2 text-sm sm:text-base text-white/70 font-medium">
-              {isRTL ? "🇪🇬 الخدمة متاحة حالياً للمقيمين والمواطنين في جمهورية مصر العربية" : "🇪🇬 Currently available for residents and citizens of Egypt"}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ─────────────────────────────────────────────────────────────
-          3. Key Highlights Bar
-         ───────────────────────────────────────────────────────────── */}
-      <section className="bg-[#E6EFF6] text-[#032C48] py-3 sm:py-6 lg:py-7 border-t border-slate-200/80 relative z-20 shadow-2xs">
-        <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-4 gap-1 sm:gap-4 lg:gap-8 divide-x divide-slate-200/80 rtl:divide-x-reverse items-center">
-            {keyStats.map((st, idx) => (
-              <div
-                key={idx}
-                className="flex flex-col items-center justify-center text-center px-1 sm:px-3 lg:px-6 min-w-0"
-              >
-                <div className="text-xs sm:text-xl lg:text-2xl xl:text-[28px] font-black text-[#032C48] tracking-tight text-center truncate w-full">
-                  {st.value}
-                </div>
-                <div className="text-[9px] sm:text-xs lg:text-sm text-[#032C48]/75 font-semibold mt-0.5 sm:mt-1 leading-tight text-center truncate w-full">
-                  {st.label}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ServiceStatsBar stats={keyStats} />
 
       {/* ─────────────────────────────────────────────────────────────
           4. Main Content & Sticky Sidebar Grid
@@ -524,13 +468,13 @@ function SchengenVisa() {
                 <div className="text-base sm:text-lg text-[#1E293B] leading-relaxed sm:leading-loose space-y-4">
                   <p>
                     {isRTL
-                      ? "خدمة متكاملة ومتخصصة لتجهيز ملف تأشيرة شنغن من مصر لأي دولة أوروبية في منطقة الشنغن. نتولى إعداد كل ما يلزم من حجوزات الطيران والفنادق والتأمين الطبي وخطاب التغطية والاستمارة الرسمية، مع تدقيق شامل لجميع مستنداتك لضمان ملف قوي ومقنع."
-                      : "A comprehensive, specialized service for preparing Schengen visa files from Egypt for any European country in the Schengen zone. We handle everything from flight and hotel reservations to medical insurance, cover letter, and official form, with thorough review of all your documents to ensure a strong, convincing dossier."}
+                      ? "خدمة متخصصة لتجهيز ملف تأشيرة شنغن من مصر لأي دولة أوروبية في منطقة الشنغن. نتولى إعداد كل ما يلزم من حجوزات الطيران والفنادق والتأمين الطبي وخطاب التغطية والاستمارة الرسمية، مع مراجعة كاملة لجميع مستنداتك لتجهيز ملف قوي ومقنع."
+                      : "A focused, specialized service for preparing Schengen visa files from Egypt for any European country in the Schengen zone. We handle everything from flight and hotel reservations to medical insurance, cover letter, and official form, with thorough review of all your documents to prepare a clear, convincing dossier."}
                   </p>
                   <p className="text-[#032C48]/80">
                     {isRTL
-                      ? "مع تزايد نسب الرفض بسبب أخطاء شائعة في تجهيز الأوراق — كعدم تناسق كشف الحساب مع خطة الرحلة، أو غياب خطاب التغطية المقنع، أو عدم اكتمال المستندات — نوفر لك ملفاً احترافياً متكاملاً يعكس جدية طلبك ويعالج كل الثغرات التي تؤدي للرفض."
-                      : "With increasing rejection rates due to common file preparation mistakes — such as bank statement inconsistency with travel plan, missing convincing cover letter, or incomplete documentation — we provide you with a professional, complete dossier that reflects the seriousness of your application and addresses all gaps that lead to rejection."}
+                      ? "مع تزايد نسب الرفض بسبب أخطاء شائعة في تجهيز الأوراق، كعدم تناسق كشف الحساب مع خطة الرحلة أو غياب خطاب التغطية المقنع أو نقص المستندات، نوفر لك ملفاً احترافياً كاملاً يعكس جدية طلبك ويعالج كافة الثغرات التي تؤدي للرفض."
+                      : "With rising rejection rates due to common file preparation mistakes, such as bank statement mismatches with your travel plan, weak cover letters, or incomplete documentation, we provide a complete, structured dossier that reflects your travel intent clearly and fixes every common refusal gap."}
                   </p>
                   <p>
                     {isRTL
@@ -715,8 +659,8 @@ function SchengenVisa() {
                       ? "في حال زيارة أكثر من دولة شنغن، قدّم على قنصلية الدولة التي ستقضي فيها أطول فترة (وليس الدولة الأولى في خط سيرك)."
                       : "When visiting multiple Schengen countries, apply at the consulate of the country where you'll spend the longest period (not the first country in your itinerary).",
                     isRTL
-                      ? "إذا كان لديك تاريخ سفر سابق لدول شنغن، أرفق صور التأشيرات السابقة — هذا يعزز ملفك بشكل كبير."
-                      : "If you have previous Schengen travel history, include copies of past visas — this significantly strengthens your file.",
+                      ? "إذا كان لديك تاريخ سفر سابق لدول شنغن، أرفق صور التأشيرات السابقة لأنها تعزز ملفك بشكل كبير."
+                      : "If you have previous Schengen travel history, include copies of past visas since they strengthen your file.",
                   ].map((note, idx) => (
                     <div
                       key={idx}
@@ -736,7 +680,7 @@ function SchengenVisa() {
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                   <div>
                     <h2 className={`text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight ${isRTL ? "font-cairo" : "font-heading"}`}>
-                      {isRTL ? "أدلة وإرشادات شاملة لتأشيرة شنغن" : "Comprehensive Schengen Visa Guides"}
+                      {isRTL ? "أدلة وإرشادات تأشيرة شنغن" : "Practical Schengen Visa Guides"}
                     </h2>
                     <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                   </div>

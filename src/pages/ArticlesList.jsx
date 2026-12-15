@@ -533,8 +533,8 @@ export default function ArticlesList() {
         ? "أحدث مقالات الهجرة والإقامة في إسبانيا | CrossWorld"
         : "Latest Spain Immigration & Residency Articles | CrossWorld",
       description: isRTL
-        ? "دليل شامل ومقالات قانونية محدثة حول تأشيرات وإقامات إسبانيا، قانون الهجرة، وتجارب المستفيدين."
-        : "Comprehensive guide and updated legal articles on Spanish visas, residency, immigration law, and practical procedures.",
+        ? "أدلة قانونية ومقالات محدثة حول تأشيرات وإقامات إسبانيا، قواعد الهجرة، وتجارب المتقدمين الفعلية."
+        : "Updated legal articles and practical guides on Spanish visas, residency rules, immigration law, and filing procedures.",
       url: `https://www.crossworldspain.com/${currentLang}/articles/`,
       mainEntity: {
         "@type": "ItemList",
@@ -652,12 +652,12 @@ export default function ArticlesList() {
           <h3 className={`text-xl sm:text-2xl font-bold text-white leading-snug ${isRTL ? "font-cairo" : "font-heading"}`}>
             {isRTL
               ? "هل تحتاج خطة قانونية واضحة لإقامتك في إسبانيا؟"
-              : "Need tailored legal guidance on Spanish residency or visas?"}
+              : "Need clear legal advice on Spanish residency or visas?"}
           </h3>
           <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
             {isRTL
               ? "يراجع مستشارونا في مدريد ملفك المالي وعقودك ويحددون المسار الأسرع والأكثر أماناً لوضعك."
-              : "Our Madrid specialists audit your profile, income threshold, and filings to map the fastest compliant pathway."}
+              : "Our Madrid specialists check your profile, income proof, and documents to pick the right filing route."}
           </p>
         </div>
 
@@ -718,7 +718,7 @@ export default function ArticlesList() {
           1. Photographic Hero Banner + Clean Editorial Tab Bar
          ───────────────────────────────────────────────────────────── */}
       <section className="relative bg-[#032C48] border-b border-slate-200 overflow-hidden">
-        <div className="relative pt-24 sm:pt-28 lg:pt-32 pb-8 sm:pb-10 lg:pb-12 min-h-[260px] sm:min-h-[290px] lg:min-h-[320px] flex items-end">
+        <div className="relative pt-24 sm:pt-28 lg:pt-32 pb-8 sm:pb-10 lg:pb-12 h-[260px] sm:h-[290px] lg:h-[320px] flex items-end">
           {/* Background Architectural & Press Photography */}
           <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
             <img
@@ -736,56 +736,70 @@ export default function ArticlesList() {
           </div>
 
           <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <nav aria-label="Breadcrumb" className="mb-3.5">
-              <ol className="inline-flex flex-wrap items-center gap-2 text-xs text-white/95 bg-[#021A2B]/80 px-3 py-1.5 rounded-[var(--articles-radius-control)] border border-white/15">
-                <li className="flex items-center gap-1.5">
-                  <Link
-                    to={`/${currentLang}/`}
-                    className="hover:text-[#F15F22] transition-colors inline-flex items-center gap-1.5 font-medium focus-visible:outline-none focus-visible:text-[#F15F22]"
-                  >
-                    <Home className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>{t("news.backToHome", "الرئيسية")}</span>
-                  </Link>
-                  <span aria-hidden="true" className="opacity-45">/</span>
-                </li>
-                <li>
-                  <span aria-current="page" className="font-bold text-white">
-                    {currentTab === "articles"
-                      ? isRTL ? "المقالات والأدلة القانونية" : "Articles & Legal Guides"
-                      : currentTab === "spain-in-arabic"
-                      ? isRTL ? "إسبانيا بالعربي" : "Spain in Arabic"
-                      : "Parainmigrantes"}
-                  </span>
-                </li>
-              </ol>
-            </nav>
+            <div className="flex items-center justify-between gap-2 mb-3.5">
+              <nav aria-label="Breadcrumb">
+                <ol className="inline-flex flex-wrap items-center gap-2 text-xs text-white/95 bg-[#021A2B]/80 px-3 py-1.5 rounded-[var(--articles-radius-control)] border border-white/15">
+                  <li className="flex items-center gap-1.5">
+                    <Link
+                      to={`/${currentLang}/`}
+                      className="hover:text-[#F15F22] transition-colors inline-flex items-center gap-1.5 font-medium focus-visible:outline-none focus-visible:text-[#F15F22]"
+                    >
+                      <Home className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>{isRTL ? "الرئيسية" : "Home"}</span>
+                    </Link>
+                    <span aria-hidden="true" className="opacity-45">/</span>
+                  </li>
+                  <li>
+                    <span aria-current="page" className="font-bold text-white">
+                      {currentTab === "articles"
+                        ? isRTL ? "المقالات والأدلة" : "Articles & Guides"
+                        : currentTab === "spain-in-arabic"
+                        ? isRTL ? "إسبانيا بالعربي" : "Spain in Arabic"
+                        : "Parainmigrantes"}
+                    </span>
+                  </li>
+                </ol>
+              </nav>
+
+              {currentTab !== "articles" && (
+                <a
+                  href={currentTab === "spain-in-arabic" ? "https://espanaenarabe.com" : "https://www.parainmigrantes.info"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="lg:hidden inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-[var(--articles-radius-control)] bg-white/15 hover:bg-[#F15F22] text-white border border-white/25 transition-colors text-[11px] font-bold shrink-0"
+                >
+                  <span>{isRTL ? "المصدر" : "Source"}</span>
+                  <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                </a>
+              )}
+            </div>
 
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-              <div className="max-w-3xl space-y-2.5">
+              <div className="max-w-xl space-y-2">
                 <h1
-                  className={`text-2xl sm:text-3xl lg:text-[40px] font-black tracking-tight text-white leading-[1.16] [text-wrap:balance] ${
+                  className={`text-[22px] sm:text-3xl lg:text-[40px] font-black tracking-tight text-white leading-[1.2] whitespace-nowrap truncate ${
                     isRTL ? "font-cairo" : "font-heading"
                   }`}
                 >
                   {currentTab === "articles"
-                    ? isRTL ? "أدلة ومقالات الهجرة والإقامة في إسبانيا" : "Spain Immigration & Residency Journal"
+                    ? isRTL ? "المقالات والأدلة" : "Articles & Guides"
                     : currentTab === "spain-in-arabic"
-                    ? isRTL ? "أخبار إسبانيا بالعربي" : "Spain in Arabic News Feed"
-                    : isRTL ? "مستجدات Parainmigrantes القانونية" : "Parainmigrantes Legal News"}
+                    ? isRTL ? "إسبانيا بالعربي" : "Spain in Arabic"
+                    : "Parainmigrantes"}
                 </h1>
 
-                <p className="text-sm sm:text-[15px] text-white/85 leading-relaxed max-w-2xl">
+                <p className="text-[13px] sm:text-[15px] text-white/85 leading-[1.48] max-w-md sm:max-w-xl line-clamp-2 min-h-[2.96em]">
                   {currentTab === "articles"
                     ? isRTL
-                      ? "أدلة قانونية محدثة وشروط تفصيلية لتأشيرات العمل عن بُعد، الدراسة، الإقامات، وقرارات الموافقات الرسمية."
-                      : "Verified legal guides covering Digital Nomad visas, Non-Lucrative residency, study pathways, and official approvals in Spain."
+                      ? "أدلة قانونية محدثة لتأشيرات العمل والدراسة والإقامات والموافقات في إسبانيا."
+                      : "Updated legal guides for visas, residency, study pathways, and approvals in Spain."
                     : currentTab === "spain-in-arabic"
                     ? isRTL
-                      ? "متابعة يومية منقولة ومترجمة عن صحيفة إسبانيا بالعربي لتطورات القوانين والمجتمع."
-                      : "Daily syndicated reporting translated from Spain in Arabic covering migration updates and domestic affairs."
+                      ? "متابعة يومية مترجمة من صحيفة إسبانيا بالعربي لأهم أخبار القوانين والمجتمع."
+                      : "Daily translated news from Spain in Arabic covering laws and community updates."
                     : isRTL
-                      ? "أحدث المستجدات القانونية من مكاتب المحاماة والهجرة في إسبانيا نقلاً عن Parainmigrantes."
-                      : "Up-to-date legal immigration updates syndicated and translated from Parainmigrantes."}
+                      ? "أحدث أخبار الهجرة والقوانين في إسبانيا مترجمة عن موقع Parainmigrantes."
+                      : "Latest Spanish immigration law news and updates translated from Parainmigrantes."}
                 </p>
               </div>
 
@@ -794,7 +808,7 @@ export default function ArticlesList() {
                   href={currentTab === "spain-in-arabic" ? "https://espanaenarabe.com" : "https://www.parainmigrantes.info"}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 min-h-[40px] px-4 py-2 rounded-[var(--articles-radius-control)] bg-white/15 hover:bg-[#F15F22] text-white border border-white/25 hover:border-[#F15F22] transition-colors duration-200 text-xs font-bold self-start lg:self-end shrink-0"
+                  className="hidden lg:inline-flex items-center justify-center gap-2 min-h-[40px] px-4 py-2 rounded-[var(--articles-radius-control)] bg-white/15 hover:bg-[#F15F22] text-white border border-white/25 hover:border-[#F15F22] transition-colors duration-200 text-xs font-bold shrink-0"
                 >
                   <span>{isRTL ? "زيارة المصدر الرسمي" : "Official Source"}</span>
                   <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />

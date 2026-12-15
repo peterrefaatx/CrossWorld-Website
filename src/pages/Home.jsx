@@ -160,7 +160,7 @@ export default function Home() {
         description={
           isRTL
             ? "إستشارات وخدمات متكاملة للإقامة والإنتقال إلى إسبانيا, من إختيار المسار المناسب وتجهيز ملفك، إلى القبول والتأشيرة والإجراءات القانونية."
-            : "Comprehensive residency and relocation legal services for Spain, from choosing the right pathway and preparing your file, to approval, visa, and legal formalities."
+            : "Direct residency and relocation legal services for Spain, from picking the right permit and preparing your file, to approval, visa, and local registration."
         }
         primaryCtaText={isRTL ? "تعرّف على المزيد" : "Learn More"}
         primaryCtaLink="#services"

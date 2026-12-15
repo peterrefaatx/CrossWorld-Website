@@ -24,6 +24,8 @@ import {
   Lightbulb,
 } from "lucide-react";
 import SEO from "../components/SEO";
+import ServiceHero from "../components/services/ServiceHero";
+import ServiceStatsBar from "../components/services/ServiceStatsBar";
 import { CONTACT, WHATSAPP_MESSAGES } from "@/config/constants";
 
 // Sticky Architectural Sidebar matching NomadasDigitales design
@@ -157,22 +159,10 @@ function EstudiosEspana() {
   // 4 Key Metrics Data (Directly beneath hero in light blue bar)
   const keyStats = useMemo(
     () => [
-      {
-        value: isRTL ? "٣٠ ساعة / أسبوع" : "30h / Week",
-        label: isRTL ? "حق العمل القانوني أثناء الدراسة" : "Legal Work Permission",
-      },
-      {
-        value: isRTL ? "سنة قابلة للتجديد" : "Annual Renewal",
-        label: isRTL ? "صلاحية تصريح الإقامة الأكاديمية" : "Academic Residency Validity",
-      },
-      {
-        value: isRTL ? "٢٩ دولة" : "29 Nations",
-        label: isRTL ? "حرية السفر عبر الشنغن" : "Schengen Visa-Free Mobility",
-      },
-      {
-        value: isRTL ? "تحويل مباشر" : "Direct Transition",
-        label: isRTL ? "إلى إقامة وعمل فور التخرج" : "Direct Post-Grad Work Permit",
-      },
+      { value: isRTL ? "٣٠ ساعة" : "30h Weekly" },
+      { value: isRTL ? "تجديد سنوي" : "Annual Renewal" },
+      { value: isRTL ? "٢٩ دولة" : "29 Countries" },
+      { value: isRTL ? "تحويل مباشر" : "Direct Switch" },
     ],
     [isRTL]
   );
@@ -339,7 +329,7 @@ function EstudiosEspana() {
         },
         "description": isRTL
           ? "خدمات متكاملة للطلاب الدوليين والعرب للدراسة في إسبانيا، القبول الجامعي، وتصريح إقامة الطالب."
-          : "Comprehensive legal and admissions guidance for international students studying in Spain.",
+          : "Direct legal and admissions guidance for international students studying in Spain.",
       },
       {
         "@type": "FAQPage",
@@ -367,82 +357,27 @@ function EstudiosEspana() {
         titleKey="seo.studySpain.title"
         descriptionKey="seo.studySpain.description"
         canonicalPath={`/${currentLang}/estudiar-en-espana/`}
-        image="/images/services/study-spain.jpg"
+        image="/images/services/hero-study-spain.webp"
         schema={structuredData}
       />
 
-      {/* ─────────────────────────────────────────────────────────────
-          1. Hero Section with Historic Spanish University Library Photo
-         ───────────────────────────────────────────────────────────── */}
-      {/* ─────────────────────────────────────────────────────────────
-          1. Hero Section (Image Banner)
-         ───────────────────────────────────────────────────────────── */}
-      <section className="relative pt-20 sm:pt-24 h-[180px] sm:h-[240px] lg:h-[280px] w-full overflow-hidden">
-        {/* Historic University Library Background */}
-        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-          <img
-            src="/images/services/study-spain.jpg"
-            alt="Study in Spain Student Visa"
-            className="w-full h-full object-cover object-[center_68%] transition-transform duration-200"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20" />
-        </div>
-      </section>
+      <ServiceHero
+        currentLang={currentLang}
+        isRTL={isRTL}
+        breadcrumbLabel={isRTL ? "الدراسة في إسبانيا" : "Study in Spain"}
+        title={isRTL ? "تأشيرة الدراسة في إسبانيا" : "Spain Student Visa & Residency"}
+        subtitle={
+          isRTL
+            ? "القبول الأكاديمي وتأشيرة الطالب وتجديد الإقامة وتعديلها للعمل في إسبانيا."
+            : "Academic admissions, student visa filing, renewal, and work permit modification in Spain."
+        }
+        imageSrc="/images/services/hero-study-spain.webp"
+        imageAlt={isRTL ? "مكتبة جامعية تاريخية في إسبانيا" : "Historic Spanish university library"}
+        objectPosition="62% 62%"
+        flipInRTL
+      />
 
-      {/* ─────────────────────────────────────────────────────────────
-          2. Title & Description Section (Navy Blue Background)
-         ───────────────────────────────────────────────────────────── */}
-      <section className="bg-[#032C48] text-white py-5 sm:py-6 lg:py-7 relative overflow-hidden shadow-md">
-        {/* Subtle Stencil Watermark */}
-        <div
-          className="absolute -bottom-6 -right-6 rtl:-left-6 rtl:right-auto w-24 h-24 sm:w-32 sm:h-32 opacity-10 pointer-events-none select-none"
-          aria-hidden="true"
-        >
-          <img
-            src="/images/logostencil.svg"
-            alt=""
-            className="w-full h-full object-contain"
-          />
-        </div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="w-full text-center mx-auto">
-            {/* Main Headline with Cairo */}
-            <h1
-              className={`text-2xl sm:text-3xl lg:text-4xl xl:text-[38px] font-black tracking-tight text-white leading-tight  ${
-                isRTL ? "font-cairo" : "font-heading"
-              }`}
-            >
-              {isRTL
-                ? "إقامة وتأشيرة الدراسة في إسبانيا"
-                : "Study in Spain & Student Visa Residency"}
-            </h1>
-          </div>
-        </div>
-      </section>
-
-      {/* ─────────────────────────────────────────────────────────────
-          3. Key Highlights / Bullets Bar (1 Line in Mobile View)
-         ───────────────────────────────────────────────────────────── */}
-      <section className="bg-[#E6EFF6] text-[#032C48] py-3 sm:py-6 lg:py-7 border-t border-slate-200/80 relative z-20 shadow-2xs">
-        <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-4 gap-1 sm:gap-4 lg:gap-8 divide-x divide-slate-200/80 rtl:divide-x-reverse items-center">
-            {keyStats.map((st, idx) => (
-              <div
-                key={idx}
-                className="flex flex-col items-center justify-center text-center px-1 sm:px-3 lg:px-6 min-w-0"
-              >
-                <div className="text-xs sm:text-xl lg:text-2xl xl:text-[28px] font-black text-[#032C48] tracking-tight text-center truncate w-full">
-                  {st.value}
-                </div>
-                <div className="text-[9px] sm:text-xs lg:text-sm text-[#032C48]/75 font-semibold mt-0.5 sm:mt-1 leading-tight text-center truncate w-full">
-                  {st.label}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ServiceStatsBar stats={keyStats} />
 
       {/* ─────────────────────────────────────────────────────────────
           3. Main Content & Sticky Sidebar Grid
@@ -513,8 +448,8 @@ function EstudiosEspana() {
                   <AlertTriangle className="w-5 h-5 text-[#F15F22] shrink-0" />
                   <h3 className="text-sm sm:text-base font-bold text-[#032C48] uppercase tracking-wider">
                     {isRTL
-                      ? "إصلاح قانون الهجرة الطلابي — التحديث القانوني الجديد"
-                      : "Legal Alert — Student Immigration Reform"}
+                      ? "إصلاح قانون الهجرة الطلابي: التحديث القانوني الجديد"
+                      : "Legal Alert: Student Immigration Reform"}
                   </h3>
                 </div>
                 <p className="text-sm sm:text-base text-[#032C48]/85 leading-relaxed">
@@ -529,8 +464,8 @@ function EstudiosEspana() {
                 <div>
                   <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
                     {isRTL
-                      ? "نظرة سريعة ومعايير أساسية — دراسة ٢٠٢٦"
-                      : "Quick Facts & Core Criteria — 2026"}
+                      ? "نظرة سريعة ومعايير أساسية: دراسة ٢٠٢٦"
+                      : "Quick Facts & Core Criteria (2026)"}
                   </h2>
                   <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>
@@ -790,7 +725,7 @@ function EstudiosEspana() {
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                   <div>
                     <h2 className={`text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight ${isRTL ? "font-cairo" : "font-heading"}`}>
-                      {isRTL ? "أدلة وإرشادات شاملة للدراسة والعمل في إسبانيا" : "Comprehensive Study & Work Guides in Spain"}
+                      {isRTL ? "أدلة وإرشادات الدراسة والعمل في إسبانيا" : "Practical Study & Work Guides in Spain"}
                     </h2>
                     <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                   </div>

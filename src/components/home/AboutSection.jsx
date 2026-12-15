@@ -58,19 +58,19 @@ function AboutSection() {
             {isRTL ? (
               <>
                 <p>
-                  كروس وورلد (CrossWorld) هي شركة استشارية متخصصة في تيسير الهجرة القانونية والاستقرار في إسبانيا، بخبرة تفوق 3 سنوات وأكثر من 100 ملف مكتمل. نُمثل الجسر الموثوق لعملائنا في مصر، دول الخليج، والشرق الأوسط نحو المنظومة الإسبانية، بالتنسيق مع شبكة معتمدة من نخبة الخبراء والمستشارين في مدريد، برشلونة، وكافة المقاطعات.
+                  كروس وورلد (CrossWorld) هي شركة استشارية متخصصة في تنظيم ملفات الهجرة والإقامة القانونية في إسبانيا، بخبرة تفوق 3 سنوات وأكثر من 100 ملف مقبول. نساعد عملاءنا من مصر ودول الخليج والشرق الأوسط في التعامل مع كافة الإجراءات الإدارية الإسبانية، بالتنسيق المباشر مع مستشارين ومختصين معتمدين في مدريد وبرشلونة وبقية المقاطعات الإسبانية.
                 </p>
                 <p>
-                  نُدير مسارات الإقامة والانتقال بمهنية متكاملة؛ تشمل إقامة العمل عن بعد (Digital Nomad Visa)، الإقامة غير الربحية (Non-Lucrative Visa)، قبولات وتأشيرات الدراسة في إسبانيا (Study in Spain)، واستخراج تأشيرة شنغن إسبانيا (Schengen Visa)، بالإضافة إلى تصاريح تسوية الأوضاع (Arraigo). نرافقك من الترجمة المحلفة وتجهيز المستندات وحتى استلام بطاقة الإقامة (TIE) لضمان انتقال آمن وسلس لك ولعائلتك.
+                  ندير مسارات الإقامة والانتقال حسب وضعك القانوني الفعلي، وتشمل إقامة العمل عن بعد، والإقامة غير الربحية، وقبولات وتأشيرات الدراسة في إسبانيا، وتأشيرة شنغن من مصر، إلى جانب تصاريح تسوية الأوضاع القانونية (Arraigo). نتابع معك الترجمة المحلفة ومراجعة وفحص كافة المستندات الرسمية وتقديم الطلب القانوني النهائي وحتى استلام بطاقة الإقامة (TIE) في إسبانيا لك ولعائلتك.
                 </p>
               </>
             ) : (
               <>
                 <p>
-                  CrossWorld is a premier immigration and relocation consultancy facilitating legal residency and settlement in Spain, backed by 3+ years of expertise and 100+ approved cases. We are the trusted bridge for clients across Egypt, the Gulf, and the Middle East, coordinating directly with accredited immigration specialists and advisors in Madrid, Barcelona, and nationwide.
+                  CrossWorld advises individuals and families relocating to Spain from Egypt, the Gulf, and the Middle East, backed by 3+ years of practice and 100+ approved residency cases. Our team coordinates your paperwork directly with accredited immigration specialists and local legal advisors in Madrid, Barcelona, and across all other Spanish provinces.
                 </p>
                 <p>
-                  We manage key relocation pathways tailored to your goals—including the Spain Digital Nomad Visa, Non-Lucrative Visa, Study in Spain & Student Visas, and Spain Schengen Visas, alongside residency regularization (Arraigo). From certified translations to administrative filing and TIE residency card delivery, we ensure a smooth, fully compliant move to Spain.
+                  We handle Digital Nomad, Non-Lucrative, university and vocational student visas, and Schengen travel applications from Egypt, alongside legal residency regularization under current Spanish Arraigo rules. From official sworn translations to thorough document checks, formal administrative filing, and final local TIE residency card pickup, we guide your entire application across Madrid and Spain cleanly.
                 </p>
               </>
             )}
@@ -123,19 +123,19 @@ function AboutSection() {
                 {isRTL ? (
                   <>
                     <p>
-                      كروس وورلد (CrossWorld) هي شركة استشارية متخصصة في تيسير الهجرة القانونية والاستقرار في إسبانيا، بخبرة تفوق 3 سنوات وأكثر من 100 ملف مكتمل. نُمثل الجسر الموثوق لعملائنا في مصر، دول الخليج، والشرق الأوسط نحو المنظومة الإسبانية، بالتنسيق مع شبكة معتمدة من نخبة الخبراء والمستشارين في مدريد، برشلونة، وكافة المقاطعات.
+                      كروس وورلد (CrossWorld) هي شركة استشارية متخصصة في تنظيم ملفات الهجرة والإقامة القانونية في إسبانيا، بخبرة تفوق 3 سنوات وأكثر من 100 ملف مقبول. نساعد عملاءنا من مصر ودول الخليج والشرق الأوسط في التعامل مع كافة الإجراءات الإدارية الإسبانية، بالتنسيق المباشر مع مستشارين ومختصين معتمدين في مدريد وبرشلونة وبقية المقاطعات الإسبانية.
                     </p>
                     <p>
-                      نُدير مسارات الإقامة والانتقال بمهنية متكاملة؛ تشمل إقامة العمل عن بعد (Digital Nomad Visa)، الإقامة غير الربحية (Non-Lucrative Visa)، قبولات وتأشيرات الدراسة في إسبانيا (Study in Spain)، واستخراج تأشيرة شنغن إسبانيا (Schengen Visa)، بالإضافة إلى تصاريح تسوية الأوضاع (Arraigo). نرافقك من الترجمة المحلفة وتجهيز المستندات وحتى استلام بطاقة الإقامة (TIE) لضمان انتقال آمن وسلس لك ولعائلتك.
+                      ندير مسارات الإقامة والانتقال حسب وضعك القانوني الفعلي، وتشمل إقامة العمل عن بعد، والإقامة غير الربحية، وقبولات وتأشيرات الدراسة في إسبانيا، وتأشيرة شنغن من مصر، إلى جانب تصاريح تسوية الأوضاع القانونية (Arraigo). نتابع معك الترجمة المحلفة ومراجعة وفحص كافة المستندات الرسمية وتقديم الطلب القانوني النهائي وحتى استلام بطاقة الإقامة (TIE) في إسبانيا لك ولعائلتك.
                     </p>
                   </>
                 ) : (
                   <>
                     <p>
-                      CrossWorld is a premier immigration and relocation consultancy facilitating legal residency and settlement in Spain, backed by 3+ years of expertise and 100+ approved cases. We are the trusted bridge for clients across Egypt, the Gulf, and the Middle East, coordinating directly with accredited immigration specialists and advisors in Madrid, Barcelona, and nationwide.
+                      CrossWorld advises individuals and families relocating to Spain from Egypt, the Gulf, and the Middle East, backed by 3+ years of practice and 100+ approved residency cases. Our team coordinates your paperwork directly with accredited immigration specialists and local legal advisors in Madrid, Barcelona, and across all other Spanish provinces.
                     </p>
                     <p>
-                      We manage key relocation pathways tailored to your goals—including the Spain Digital Nomad Visa, Non-Lucrative Visa, Study in Spain & Student Visas, and Spain Schengen Visas, alongside residency regularization (Arraigo). From certified translations to administrative filing and TIE residency card delivery, we ensure a smooth, fully compliant move to Spain.
+                      We handle Digital Nomad, Non-Lucrative, university and vocational student visas, and Schengen travel applications from Egypt, alongside legal residency regularization under current Spanish Arraigo rules. From official sworn translations to thorough document checks, formal administrative filing, and final local TIE residency card pickup, we guide your entire application across Madrid and Spain cleanly.
                     </p>
                   </>
                 )}

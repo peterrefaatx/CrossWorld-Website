@@ -70,7 +70,7 @@ export const ARTICLE_CLUSTERS = {
     ctaDescAr:
       'نتولى معادلة الشهادات (Homologación / UNEDasiss)، القبول الجامعي، ملف تأشيرة الدراسة مع عمل 30 ساعة، وتحويلها لإقامة عمل بعد التخرج.',
     ctaDescEn:
-      'End-to-end help with degree homologation, Spanish university admissions, IPREM student visa solvency & post-study work permits.',
+      'Direct legal help with degree homologation, university admissions, IPREM student visa proof, and post-study work permits.',
     hubBtnAr: 'دليل الدراسة الجامعية',
     hubBtnEn: 'Study in Spain Guide',
     hubLabelAr: 'خدمة القبول الجامعي وتأشيرة الدراسة في إسبانيا',

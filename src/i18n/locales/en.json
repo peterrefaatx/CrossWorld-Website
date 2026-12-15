@@ -15,7 +15,7 @@
     "title2": "We manage what comes next.",
     "title3": "",
     "title4": "",
-    "description": "Comprehensive residency and relocation legal services for Spain, from choosing the right pathway and preparing your file, to approval, visa, and legal formalities.",
+    "description": "Direct residency and relocation legal services for Spain, from picking the right permit and preparing your file, to approval, visa, and local registration.",
     "location": "Madrid, Spain",
     "startJourney": "Start Your Journey",
     "exploreServices": "Explore Our Services",
@@ -23,7 +23,7 @@
   },
   "services": {
     "title": "Pathways & Residencies",
-    "description": "At CrossWorld, we dedicate our expertise to offer you the finest residency programs in Spain. We guide you toward achieving the European residency dream through calculated steps and secure options, ensuring a stable future and a fresh start for you and your family in the heart of Europe.",
+    "description": "At CrossWorld, we handle residency, study, and visa applications across Spain with clear legal checks at each stage. We help you pick the right permit, prepare every required document, and coordinate your case with local advisors so both you and your family can settle legally in Spain today.",
     "digitalNomad": {
       "title": "Digital Nomad Residency",
       "description": "For remote workers and freelancers, legal residence in Spain while keeping your clients abroad."
@@ -64,7 +64,7 @@
     "formacionProfesional": {
       "title": "Vocational Training (FP)",
       "fullTitle": "Vocational Training in Spain (Formación Profesional)",
-      "description": "Complete guide and pathway for studying vocational training (Formación Profesional) in Spain — public and private programs — with enrollment, admission, and legal residency and work pathways after graduation."
+      "description": "Full practical guide and pathway for studying vocational training (Formación Profesional) across accredited public and private Spanish institutes, with enrollment, admission, and legal residency and work permits after graduation."
     },
     "readMore": "Read More"
   },
@@ -104,7 +104,7 @@
     "description": "We accompany you through every stage of your journey to legal residency in Spain",
     "step1": {
       "title": "Case Assessment",
-      "description": "We analyze your professional and financial situation and determine the best path for you through elite specialists."
+      "description": "We review your work and financial documents carefully and find the right residency path through Madrid specialists."
     },
     "step2": {
       "title": "File Preparation",
@@ -112,7 +112,7 @@
     },
     "step3": {
       "title": "Application Submission",
-      "description": "We handle submitting your complete file to the relevant Spanish authorities through elite specialists."
+      "description": "We handle filing your finished dossier with the relevant Spanish authorities through local specialists."
     },
     "step4": {
       "title": "Follow-up Until Decision",
@@ -123,7 +123,7 @@
     "title": "Why Us",
     "badge": "The CrossWorld Standard",
     "mainTitle": "YOUR TRUSTED LEGAL ADVISOR FOR ALL RESIDENCY & SETTLEMENT PATHWAYS IN SPAIN",
-    "quote": "“Your file is not just paperwork, but the foundation of a new life we build together; we provide total legal clarity and protect every step with complete accountability.”",
+    "quote": "“Every residence application carries real long-term plans for your family; we explain current Spanish legal rules clearly from day one and review every document carefully before official submission.”",
     "signoff": "CrossWorld Team",
     "footnote1": {
       "num": "01",
@@ -133,12 +133,12 @@
     "footnote2": {
       "num": "02",
       "title": "Radical Honesty",
-      "desc": "Realistic legal feasibility even when uncomfortable. Zero false promises or gambles."
+      "desc": "Honest legal review of your file before filing, with clear conditions."
     },
     "footnote3": {
       "num": "03",
       "title": "Family Freedom",
-      "desc": "We don't just file papers; we unlock long-term European mobility and lasting family security."
+      "desc": "Your application covers European Schengen travel, spouse and child visas, and long-term residency renewals."
     },
     "footnote4": {
       "num": "04",
@@ -163,7 +163,7 @@
     "facebookPage": "Facebook Page",
     "facebookGroup": "Facebook Group",
     "rights": "All Rights Reserved",
-    "description": "Expert guidance for your residency, study, and digital nomad journey in Spain. We turn your Spanish dream into reality.",
+    "description": "Direct support for residency permits, student visas, remote work filings, and sworn translations handled from our Madrid office daily.",
     "quickLinks": "Quick Links",
     "residencies": "Residencies",
     "services": "Services",
@@ -251,7 +251,7 @@
   },
   "contact": {
     "title": "Contact Us",
-    "subtitle": "We provide you with specialized legal consultation and comprehensive assessment of your case through specialists to determine the best path to obtain residency in Spain",
+    "subtitle": "We provide you with clear legal consultation and full profile assessment of your file through specialists to determine the best path toward residency in Spain",
     "info": {
       "title": "Contact Information",
       "phone": "Phone",

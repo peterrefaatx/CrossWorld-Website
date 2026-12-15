@@ -29,6 +29,8 @@ import {
   AlertTriangle
 } from "lucide-react";
 import SEO from "../components/SEO";
+import ServiceHero from "../components/services/ServiceHero";
+import ServiceStatsBar from "../components/services/ServiceStatsBar";
 import { CONTACT, WHATSAPP_MESSAGES } from "@/config/constants";
 
 // Sticky Architectural Sidebar matching exactly NomadasDigitales & SchengenVisa design
@@ -77,7 +79,7 @@ const Sidebar = memo(() => {
           <p className="text-sm text-white/80 leading-relaxed mb-6">
             {isRTL
               ? "ندرس ملفك ومستنداتك بدقة ونوافيك ببيان التكلفة ومدة التنفيذ الرسمية خلال ٢٤ ساعة عمل."
-              : "We review your files and provide a comprehensive quotation and completion timeline within 24 working hours."}
+              : "We review your files and provide an accurate quotation and completion timeline within 24 working hours."}
           </p>
 
           <div className="space-y-3">
@@ -171,22 +173,10 @@ export default function TraduccionLegalizacion() {
   // 4 Key Metrics Data (Directly beneath hero in light blue bar)
   const keyStats = useMemo(
     () => [
-      {
-        value: isRTL ? "٢٤ ساعة" : "24 Hours",
-        label: isRTL ? "دراسة الملف وتحديد التكلفة" : "File Review & Timeline",
-      },
-      {
-        value: isRTL ? "معتمد MAEC" : "MAEC Sworn",
-        label: isRTL ? "اعتماد رسمي لكافة الوزارات" : "Official Spanish Certification",
-      },
-      {
-        value: isRTL ? "من الباب للباب" : "Door-to-Door",
-        label: isRTL ? "شحن محلي لجميع مدن إسبانيا" : "Local Express Across Spain",
-      },
-      {
-        value: isRTL ? "شحن دولي" : "Worldwide",
-        label: isRTL ? "توصيل مؤمن لمصر ومختلف الدول" : "Insured Global Courier",
-      },
+      { value: isRTL ? "٢٤ ساعة" : "24 Hours" },
+      { value: isRTL ? "معتمد MAEC" : "MAEC Sworn" },
+      { value: isRTL ? "توصيل مباشر" : "Courier Delivery" },
+      { value: isRTL ? "شحن دولي" : "Global Shipping" },
     ],
     [isRTL]
   );
@@ -351,7 +341,7 @@ export default function TraduccionLegalizacion() {
           : "How does door-to-door courier delivery work inside Spain and internationally?",
         a: isRTL
           ? "نتعامل مع كبرى شركات الشحن السريع والمؤمن (SEUR, MRW, DHL, FedEx). نرسل مندوباً لاستلام المستندات الورقية من عنوانك (أو ترسلها إلينا)، وفور إتمام الترجمة والتوثيق، يتم شحنها إلى عنوانك داخل أي مدينة في إسبانيا أو دولياً إلى مصر أو أي دولة في العالم مع رقم تتبع فوري (Tracking Number)."
-          : "We partner with premier secured couriers (SEUR, MRW, DHL, FedEx). We arrange pickup from your address and express dispatch with live parcel tracking directly to your door in Spain or worldwide.",
+          : "We ship via insured express couriers (SEUR, MRW, DHL, FedEx). We arrange pickup from your address and express dispatch with live parcel tracking directly to your door in Spain or worldwide.",
       },
       {
         q: isRTL
@@ -419,75 +409,27 @@ export default function TraduccionLegalizacion() {
             ? "ترجمة محلفة معتمدة (MAEC) وتوثيق رسمي لدى وزارة العدل والخارجية والسفارة المصرية بمدريد مع شحن من الباب للباب داخل إسبانيا وحول العالم. رد خلال 24 ساعة."
             : "MAEC sworn translation and official document legalizations at Justice, Foreign Affairs, and the Egyptian Embassy in Madrid. Door-to-door courier worldwide."
         }
-        image="/images/services/degree-homologation-desk.webp"
+        image="/images/services/hero-traduccion-jurada.webp"
         schema={structuredData}
       />
 
-      {/* ─────────────────────────────────────────────────────────────
-          1. Hero Section (Image Banner)
-         ───────────────────────────────────────────────────────────── */}
-      <section className="relative pt-20 sm:pt-24 h-[180px] sm:h-[240px] lg:h-[280px] w-full overflow-hidden">
-        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-          <img
-            src="/images/services/degree-homologation-desk.webp"
-            alt="Certified Translation and Document Legalization in Spain"
-            className="w-full h-full object-cover object-[center_50%] transition-transform duration-200"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20" />
-        </div>
-      </section>
+      <ServiceHero
+        currentLang={currentLang}
+        isRTL={isRTL}
+        breadcrumbLabel={isRTL ? "الترجمة المحلفة والتصديقات" : "Sworn Translation & Legalization"}
+        title={isRTL ? "الترجمة المحلفة والتصديقات" : "Sworn Translation & Legalization"}
+        subtitle={
+          isRTL
+            ? "ترجمة معتمدة (MAEC) وتوثيق العدل والخارجية والسفارة المصرية في مدريد."
+            : "MAEC sworn translation and official ministry and embassy legalizations in Madrid."
+        }
+        imageSrc="/images/services/hero-traduccion-jurada.webp"
+        imageAlt={isRTL ? "ملف توثيق وترجمة محلفة في مدريد" : "Legal dossier and sworn translation desk in Madrid"}
+        objectPosition="62% 72%"
+        flipInRTL
+      />
 
-      {/* ─────────────────────────────────────────────────────────────
-          2. Title & Description Section (Navy Blue Background)
-         ───────────────────────────────────────────────────────────── */}
-      <section className="bg-[#032C48] text-white py-5 sm:py-6 lg:py-7 relative overflow-hidden shadow-md">
-        <div
-          className="absolute -bottom-6 -right-6 rtl:-left-6 rtl:right-auto w-24 h-24 sm:w-32 sm:h-32 opacity-10 pointer-events-none select-none"
-          aria-hidden="true"
-        >
-          <img
-            src="/images/logostencil.svg"
-            alt=""
-            className="w-full h-full object-contain"
-          />
-        </div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="w-full text-center mx-auto">
-            <h1 className={`text-2xl sm:text-3xl lg:text-4xl xl:text-[38px] font-black tracking-tight text-white leading-tight  ${isRTL ? "font-cairo" : "font-heading"}`}>
-              {isRTL ? "الترجمة المحلفة وتوثيق المستندات في إسبانيا" : "Certified Translation & Legalization in Spain"}
-            </h1>
-            <p className="mt-2 text-sm sm:text-base text-white/70 font-medium">
-              {isRTL
-                ? "ترجمة معتمدة (MAEC) وتوثيق رسمي لدى وزارة العدل والخارجية والسفارة المصرية بمدريد من الباب للباب"
-                : "MAEC Sworn Translation & Authentication at Justice, Foreign Affairs and Egyptian Embassy in Madrid"}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ─────────────────────────────────────────────────────────────
-          3. Key Highlights Bar
-         ───────────────────────────────────────────────────────────── */}
-      <section className="bg-[#E6EFF6] text-[#032C48] py-3 sm:py-6 lg:py-7 border-t border-slate-200/80 relative z-20 shadow-2xs">
-        <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-4 gap-1 sm:gap-4 lg:gap-8 divide-x divide-slate-200/80 rtl:divide-x-reverse items-center">
-            {keyStats.map((st, idx) => (
-              <div
-                key={idx}
-                className="flex flex-col items-center justify-center text-center px-1 sm:px-3 lg:px-6 min-w-0"
-              >
-                <div className="text-xs sm:text-xl lg:text-2xl xl:text-[28px] font-black text-[#032C48] tracking-tight text-center truncate w-full">
-                  {st.value}
-                </div>
-                <div className="text-[9px] sm:text-xs lg:text-sm text-[#032C48]/75 font-semibold mt-0.5 sm:mt-1 leading-tight text-center truncate w-full">
-                  {st.label}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ServiceStatsBar stats={keyStats} />
 
       {/* ─────────────────────────────────────────────────────────────
           4. Main Content & Sticky Sidebar Grid
@@ -560,7 +502,7 @@ export default function TraduccionLegalizacion() {
                 <div className="flex items-center gap-3 mb-2.5">
                   <Clock className="w-5 h-5 text-[#F15F22] shrink-0" />
                   <h3 className="text-sm sm:text-base font-bold text-[#032C48] uppercase tracking-wider">
-                    {isRTL ? "التزام زمني — دراسة الملف والرد في خلال ٢٤ ساعة" : "24-Hour Review & Quotation Commitment"}
+                    {isRTL ? "التزام زمني: دراسة الملف والرد خلال ٢٤ ساعة" : "24-Hour Review & Quotation Commitment"}
                   </h3>
                 </div>
                 <p className="text-sm sm:text-base text-[#032C48]/85 leading-relaxed">
@@ -760,7 +702,7 @@ export default function TraduccionLegalizacion() {
               <div id="process" className="scroll-mt-28 space-y-6">
                 <div>
                   <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#032C48] tracking-tight leading-tight whitespace-nowrap">
-                    {isRTL ? "خطوات العمل — الرد خلال ٢٤ ساعة" : "How It Works — 24h Assessment"}
+                    {isRTL ? "خطوات العمل: الرد خلال ٢٤ ساعة" : "How It Works: 24h Assessment"}
                   </h2>
                   <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                 </div>

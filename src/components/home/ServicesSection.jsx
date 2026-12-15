@@ -36,7 +36,7 @@ function ServicesSection() {
         }
       ),
       href: `/${currentLang}/nomadas-digitales/`,
-      image: "/images/digitalnomadhero.webp",
+      image: "/images/services/card-digital-nomad.webp",
     },
     {
       id: "non-lucrativa",
@@ -54,7 +54,7 @@ function ServicesSection() {
         }
       ),
       href: `/${currentLang}/non-lucrativa/`,
-      image: "/images/services/non-lucrativa.webp",
+      image: "/images/services/card-non-lucrativa.webp",
     },
     {
       id: "study",
@@ -72,7 +72,7 @@ function ServicesSection() {
         }
       ),
       href: `/${currentLang}/estudiar-en-espana/`,
-      image: "/images/services/study-spain.webp",
+      image: "/images/services/card-study-spain.webp",
     },
     {
       id: "schengen-visa-egypt",
@@ -85,12 +85,12 @@ function ServicesSection() {
         {
           lng: currentLang,
           defaultValue: isRTL
-            ? "خدمة متكاملة لتجهيز ملف تأشيرة شنغن من مصر لأي دولة أوروبية. تشمل الحجوزات وخطاب التغطية وتدقيق المستندات — ملف احترافي يعزّز فرص قبولك."
+            ? "نجهز ملف تأشيرة شنغن من مصر لأي دولة أوروبية، مع مراجعة كشف الحساب البنكي والحجوزات والتأمين وخطاب التغطية لتقديم طلب مكتمل أمام القنصلية المختصة."
             : "Complete Schengen visa file preparation from Egypt for any European country. Includes reservations, cover letter, and document review.",
         }
       ),
       href: `/${currentLang}/schengen-visa-egypt/`,
-      image: "/images/services/schengen-egypt.webp",
+      image: "/images/services/card-schengen-egypt.webp",
     },
     {
       id: "formacion-profesional",
@@ -103,12 +103,12 @@ function ServicesSection() {
         {
           lng: currentLang,
           defaultValue: isRTL
-            ? "دليل شامل ومسار متكامل لدراسة التكوين المهني (Formación Profesional) في إسبانيا — الحكومي والخاص — مع التسجيل والقبول ومسارات الإقامة والعمل القانوني بعد التخرج."
-            : "Complete guide for vocational training (FP) in Spain — public and private — with enrollment, admission, and legal residency and work pathways.",
+            ? "دليل عملي ومسار متكامل لدراسة التكوين المهني (Formación Profesional) في إسبانيا بين المعاهد الحكومية والخاصة مع التسجيل والقبول ومسارات الإقامة والعمل القانوني بعد التخرج."
+            : "Full practical guide and pathway for studying vocational training (Formación Profesional) across accredited public and private Spanish institutes, with enrollment, admission, and legal residency and work permits after graduation.",
         }
       ),
       href: `/${currentLang}/formacion-profesional/`,
-      image: "/images/services/formacion-profesional.webp",
+      image: "/images/services/card-formacion-profesional.webp",
     },
     {
       id: "arraigo-sociolaboral",
@@ -126,7 +126,7 @@ function ServicesSection() {
         }
       ),
       href: `/${currentLang}/arraigo-sociolaboral/`,
-      image: "/images/services/arraigo-sociolaboral.webp",
+      image: "/images/services/card-arraigo-sociolaboral.webp",
     },
     {
       id: "arraigo-socioformativo",
@@ -144,7 +144,7 @@ function ServicesSection() {
         }
       ),
       href: `/${currentLang}/arraigo-socioformativo/`,
-      image: "/images/services/arraigo-socioformativo.webp",
+      image: "/images/services/card-arraigo-socioformativo.webp",
     },
     {
       id: "arraigo-segunda-oportunidad",
@@ -162,7 +162,7 @@ function ServicesSection() {
         }
       ),
       href: `/${currentLang}/arraigo-segunda-oportunidad/`,
-      image: "/images/services/arraigo-segunda.webp",
+      image: "/images/services/card-arraigo-segunda.webp",
     },
   ];
 
@@ -220,8 +220,8 @@ function ServicesSection() {
                 {
                   lng: currentLang,
                   defaultValue: isRTL
-                    ? "في كروس وورلد، نكرس خبراتنا لنقدم لك أفضل برامج الإقامة في إسبانيا. نرشدك نحو تحقيق حلم الإقامة الأوروبية من خلال خطوات مدروسة وخيارات آمنة، لنضمن لك ولعائلتك مستقبلاً مستقراً وبداية جديدة في قلب أوروبا."
-                    : "At CrossWorld, we dedicate our expertise to offer you the finest residency programs in Spain. We guide you toward achieving the European residency dream through calculated steps and secure options, ensuring a stable future and a fresh start for you and your family in the heart of Europe.",
+                    ? "في كروس وورلد، نتولى تجهيز طلبات الإقامة والدراسة والتأشيرات في إسبانيا. نساعدك على اختيار المسار القانوني المناسب وفحص الأوراق خطوة بخطوة مع مستشارين معتمدين، حتى تستقر أنت وعائلتك بشكل نظامي وآمن داخل إسبانيا بثقة."
+                    : "At CrossWorld, we handle residency, study, and visa applications across Spain with clear legal checks at each stage. We help you pick the right permit, prepare every required document, and coordinate your case with local advisors so both you and your family can settle legally in Spain today.",
                 }
               )}
             </p>

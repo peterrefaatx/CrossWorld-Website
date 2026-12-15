@@ -23,6 +23,8 @@ import {
   Landmark,
 } from "lucide-react";
 import SEO from "../components/SEO";
+import ServiceHero from "../components/services/ServiceHero";
+import ServiceStatsBar from "../components/services/ServiceStatsBar";
 import { CONTACT, WHATSAPP_MESSAGES } from "@/config/constants";
 
 // Sticky Architectural Sidebar matching NomadasDigitales aesthetic
@@ -153,24 +155,12 @@ function NonLucrativa() {
   // 4 Key Metrics Data
   const keyStats = useMemo(
     () => [
-      {
-        value: isRTL ? "١ سنة" : "1 Year",
-        label: t("nonLucrativa.hero.stats.validity", "صلاحية أولية قابلة للتجديد"),
-      },
-      {
-        value: isRTL ? "٢٨٬٨٠٠€ / سنة" : "€28,800 / yr",
-        label: t("nonLucrativa.hero.stats.income", "الحد الأدنى للقدرة المالية (٤٠٠٪ IPREM)"),
-      },
-      {
-        value: isRTL ? "٠٪ شرط عمل" : "0% Work Requirement",
-        label: t("nonLucrativa.hero.stats.work", "استقرار قانوني دون الحاجة للعمل محلياً"),
-      },
-      {
-        value: isRTL ? "٢٩ دولة" : "29 Nations",
-        label: t("nonLucrativa.hero.stats.freedom", "حرية التنقل والإقامة في الشنغن"),
-      },
+      { value: isRTL ? "١ سنة" : "1 Year" },
+      { value: isRTL ? "٢٨٬٨٠٠€ سنوياً" : "€28,800 Yearly" },
+      { value: isRTL ? "بدون عمل" : "No Employment" },
+      { value: isRTL ? "٢٩ دولة" : "29 Countries" },
     ],
-    [t, isRTL]
+    [isRTL]
   );
 
   // Pillars / Benefits
@@ -205,7 +195,7 @@ function NonLucrativa() {
         title: isRTL ? "حرية حركة أوروبية مطلقة" : "Schengen Visa-Free Mobility",
         desc: isRTL
           ? "السفر بدون تأشيرة والإقامة عبر ٢٩ دولة في منطقة الشنغن الأوروبية لأغراض السياحة والاستكشاف."
-          : "Travel seamlessly without border visas across all 29 Schengen member states.",
+          : "Travel freely without border visas across all 29 Schengen member states.",
         bg: "bg-[#EDEFEA]",
       },
       {
@@ -329,77 +319,27 @@ function NonLucrativa() {
       <SEO
         titleKey="seo.nonLucrativa.title"
         descriptionKey="seo.nonLucrativa.description"
-        image="/images/services/non-lucrativa.jpg"
+        image="/images/services/hero-non-lucrativa.webp"
         schema={structuredData}
       />
 
-      {/* ─────────────────────────────────────────────────────────────
-          1. Hero Section (Image Banner)
-         ───────────────────────────────────────────────────────────── */}
-      <section className="relative pt-20 sm:pt-24 h-[180px] sm:h-[240px] lg:h-[280px] w-full overflow-hidden">
-        {/* Full Serene Photo Background */}
-        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-          <img
-            src="/images/services/non-lucrativa.jpg"
-            alt="Spain Non-Lucrative Residency"
-            className="w-full h-full object-cover object-[center_70%] transition-transform duration-200"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20" />
-        </div>
-      </section>
+      <ServiceHero
+        currentLang={currentLang}
+        isRTL={isRTL}
+        breadcrumbLabel={isRTL ? "الإقامة غير الربحية" : "Non-Lucrative Residency"}
+        title={isRTL ? "الإقامة غير الربحية في إسبانيا" : "Spain Non-Lucrative Residency"}
+        subtitle={
+          isRTL
+            ? "تصريح إقامة لأصحاب الدخل السلبي والمدخرات للعيش في إسبانيا دون عمل محلي."
+            : "Long-term Spanish residency for applicants living on passive income or savings."
+        }
+        imageSrc="/images/services/hero-non-lucrativa.webp"
+        imageAlt={isRTL ? "كورنيش البحر الأبيض المتوسط في أليكانتي" : "Mediterranean seafront promenade in Alicante"}
+        objectPosition="48% 58%"
+        flipInRTL
+      />
 
-      {/* ─────────────────────────────────────────────────────────────
-          2. Title & Description Section (Navy Blue Background)
-         ───────────────────────────────────────────────────────────── */}
-      <section className="bg-[#032C48] text-white py-5 sm:py-6 lg:py-7 relative overflow-hidden shadow-md">
-        {/* Subtle Stencil Watermark */}
-        <div
-          className="absolute -bottom-6 -right-6 rtl:-left-6 rtl:right-auto w-24 h-24 sm:w-32 sm:h-32 opacity-10 pointer-events-none select-none"
-          aria-hidden="true"
-        >
-          <img
-            src="/images/logostencil.svg"
-            alt=""
-            className="w-full h-full object-contain"
-          />
-        </div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="w-full text-center mx-auto">
-            {/* Main Headline with Cairo */}
-            <h1
-              className={`text-2xl sm:text-3xl lg:text-4xl xl:text-[38px] font-black tracking-tight text-white leading-tight ${
-                isRTL ? "font-cairo" : "font-heading"
-              }`}
-            >
-              {isRTL ? "الإقامة غير الربحية في إسبانيا" : "Spain Non-Lucrative Residency"}
-            </h1>
-          </div>
-        </div>
-      </section>
-
-      {/* ─────────────────────────────────────────────────────────────
-          3. Key Highlights / Bullets Bar (1 Line in Mobile View)
-         ───────────────────────────────────────────────────────────── */}
-      <section className="bg-[#E6EFF6] text-[#032C48] py-3 sm:py-6 lg:py-7 border-t border-slate-200/80 relative z-20 shadow-2xs">
-        <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-4 gap-1 sm:gap-4 lg:gap-8 divide-x divide-slate-200/80 rtl:divide-x-reverse items-center">
-            {keyStats.map((st, idx) => (
-              <div
-                key={idx}
-                className="flex flex-col items-center justify-center text-center px-1 sm:px-3 lg:px-6 min-w-0"
-              >
-                <div className="text-xs sm:text-xl lg:text-2xl xl:text-[28px] font-black text-[#032C48] tracking-tight text-center truncate w-full">
-                  {st.value}
-                </div>
-                <div className="text-[9px] sm:text-xs lg:text-sm text-[#032C48]/75 font-semibold mt-0.5 sm:mt-1 leading-tight text-center truncate w-full">
-                  {st.label}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ServiceStatsBar stats={keyStats} />
 
       {/* ─────────────────────────────────────────────────────────────
           3. Main Content & Sticky Sidebar Grid
@@ -758,7 +698,7 @@ function NonLucrativa() {
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                   <div>
                     <h2 className={`text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight ${isRTL ? "font-cairo" : "font-heading"}`}>
-                      {isRTL ? "أدلة وإرشادات شاملة للإقامة غير الربحية" : "Comprehensive Non-Lucrative Residency Guides"}
+                      {isRTL ? "أدلة وإرشادات للإقامة غير الربحية" : "Detailed Non-Lucrative Residency Guides"}
                     </h2>
                     <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                   </div>

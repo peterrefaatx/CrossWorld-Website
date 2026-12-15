@@ -191,8 +191,8 @@ function Contact() {
         value: "general",
         label: isRTL ? "إستشارة قانونية عامة" : "General Legal Consultation",
         desc: isRTL
-          ? "تقييم شامل لملفك وتحديد أفضل مسار قانوني يناسبك."
-          : "Comprehensive profile assessment to determine your best legal path.",
+          ? "مراجعة كاملة لأوراقك وتحديد أنسب مسار قانوني يناسبك."
+          : "Full legal file review to determine your best permit path.",
       },
     ],
     [t, isRTL]
@@ -859,7 +859,7 @@ function Contact() {
       {/* ─────────────────────────────────────────────────────────────
           1. Hero Section with Asymmetric Madrid Executive Background
          ───────────────────────────────────────────────────────────── */}
-      <section className="relative bg-[#032C48] border-b border-slate-200 pt-24 sm:pt-28 lg:pt-32 pb-8 sm:pb-10 lg:pb-12 min-h-[260px] sm:min-h-[290px] lg:min-h-[320px] flex items-end overflow-hidden">
+      <section className="relative bg-[#032C48] border-b border-slate-200 pt-24 sm:pt-28 lg:pt-32 pb-8 sm:pb-10 lg:pb-12 h-[260px] sm:h-[290px] lg:h-[320px] flex items-end overflow-hidden">
         {/* Asymmetric Photograph (Office on one side, open negative space on the other) */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
           <picture>
@@ -890,30 +890,32 @@ function Contact() {
         </div>
 
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <nav aria-label="Breadcrumb" className="mb-3.5">
-            <ol className="inline-flex flex-wrap items-center gap-2 text-xs text-white/95 bg-[#021A2B]/80 px-3 py-1.5 rounded-[var(--articles-radius-control)] border border-white/15">
-              <li className="flex items-center gap-1.5">
-                <Link
-                  to={`/${currentLang}/`}
-                  className="hover:text-[#F15F22] transition-colors inline-flex items-center gap-1.5 font-medium focus-visible:outline-none focus-visible:text-[#F15F22]"
-                >
-                  <Home className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>{isRTL ? "الرئيسية" : "Home"}</span>
-                </Link>
-                <span aria-hidden="true" className="opacity-45">/</span>
-              </li>
-              <li>
-                <span aria-current="page" className="font-bold text-white">
-                  {isRTL ? "تواصل معنا" : "Contact Us"}
-                </span>
-              </li>
-            </ol>
-          </nav>
+          <div className="flex items-center justify-between gap-2 mb-3.5">
+            <nav aria-label="Breadcrumb">
+              <ol className="inline-flex flex-wrap items-center gap-2 text-xs text-white/95 bg-[#021A2B]/80 px-3 py-1.5 rounded-[var(--articles-radius-control)] border border-white/15">
+                <li className="flex items-center gap-1.5">
+                  <Link
+                    to={`/${currentLang}/`}
+                    className="hover:text-[#F15F22] transition-colors inline-flex items-center gap-1.5 font-medium focus-visible:outline-none focus-visible:text-[#F15F22]"
+                  >
+                    <Home className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>{isRTL ? "الرئيسية" : "Home"}</span>
+                  </Link>
+                  <span aria-hidden="true" className="opacity-45">/</span>
+                </li>
+                <li>
+                  <span aria-current="page" className="font-bold text-white">
+                    {isRTL ? "تواصل معنا" : "Contact Us"}
+                  </span>
+                </li>
+              </ol>
+            </nav>
+          </div>
 
-          <div className="max-w-4xl text-right rtl:text-right ltr:text-left rtl:mr-0 rtl:ml-auto ltr:ml-0 ltr:mr-auto">
+          <div className="max-w-xl space-y-2 text-right rtl:text-right ltr:text-left rtl:mr-0 rtl:ml-auto ltr:ml-0 ltr:mr-auto">
             {/* Main Headline */}
             <h1
-              className={`text-2xl sm:text-3xl lg:text-[40px] font-black tracking-tight text-white leading-[1.16] [text-wrap:balance] mb-2.5 sm:mb-3 ${
+              className={`text-[22px] sm:text-3xl lg:text-[40px] font-black tracking-tight text-white leading-[1.2] whitespace-nowrap truncate ${
                 isRTL ? "font-cairo" : "font-heading"
               }`}
             >
@@ -921,10 +923,10 @@ function Contact() {
             </h1>
 
             {/* Editorial Subtitle */}
-            <p className="text-sm sm:text-[15px] text-white/85 leading-relaxed font-normal max-w-2xl">
+            <p className="text-[13px] sm:text-[15px] text-white/85 leading-[1.48] font-normal max-w-md sm:max-w-xl line-clamp-2 min-h-[2.96em]">
               {isRTL
-                ? "استشارات قانونية مباشرة وفحص رسمي لملفات الإقامة والتأشيرات من مقرنا في مدريد؛ خطوتك الأولى والموثوقة نحو الاستقرار القانوني في إسبانيا."
-                : "Direct legal consultation and official file evaluation directly from our Madrid headquarters. Your official, reliable gateway to legal residency in Spain."}
+                ? "استشارات قانونية مباشرة وفحص ملفات الإقامة والتأشيرات من مكتبنا في مدريد."
+                : "Direct legal consultation and residency file evaluation from our Madrid office."}
             </p>
           </div>
         </div>

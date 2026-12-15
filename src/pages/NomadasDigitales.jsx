@@ -26,6 +26,8 @@ import {
   X,
 } from "lucide-react";
 import SEO from "../components/SEO";
+import ServiceHero from "../components/services/ServiceHero";
+import ServiceStatsBar from "../components/services/ServiceStatsBar";
 import { CONTACT, WHATSAPP_MESSAGES } from "@/config/constants";
 import { getOptimizedImageUrl } from "@/utils/imageOptimizer";
 
@@ -257,24 +259,12 @@ function NomadasDigitales() {
   // 4 Key Metrics Data
   const keyStats = useMemo(
     () => [
-      {
-        value: isRTL ? "٣ سنوات" : "3 Years",
-        label: t("digitalNomad.hero.stats.validity", "صلاحية الإقامة المباشرة"),
-      },
-      {
-        value: isRTL ? "٢٬٨٥٠€ / شهر" : "€2,850 / mo",
-        label: t("digitalNomad.hero.stats.income", "الحد الأدنى للدخل الشهري"),
-      },
-      {
-        value: isRTL ? "٢٩ دولة" : "29 Nations",
-        label: t("digitalNomad.hero.stats.freedom", "حرية السفر عبر الشنغن"),
-      },
-      {
-        value: isRTL ? "٢٤٪" : "24%",
-        label: t("digitalNomad.hero.stats.tax", "ضريبة ثابتة (قانون بيكهام)"),
-      },
+      { value: isRTL ? "٣ سنوات" : "3 Years" },
+      { value: isRTL ? "٢٬٨٥٠€ شهرياً" : "€2,850 Monthly" },
+      { value: isRTL ? "٢٩ دولة" : "29 Countries" },
+      { value: isRTL ? "٢٤٪ ضريبة" : "24% Tax" },
     ],
-    [t, isRTL]
+    [isRTL]
   );
 
   // Benefits pillars
@@ -458,95 +448,27 @@ function NomadasDigitales() {
       <SEO
         titleKey="seo.digitalNomad.title"
         descriptionKey="seo.digitalNomad.description"
-        image="/images/digitalnomadhero.png"
+        image="/images/services/hero-digital-nomad.webp"
         schema={structuredData}
       />
 
-      {/* ─────────────────────────────────────────────────────────────
-          1. Hero Section (Image Banner)
-         ───────────────────────────────────────────────────────────── */}
-      <section className="relative pt-20 sm:pt-24 h-[180px] sm:h-[240px] lg:h-[280px] w-full overflow-hidden">
-        {/* Full Sunlit Laptop Workspace Photo Background */}
-        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-          <img
-            src="/images/digitalnomadhero.png"
-            alt={isRTL ? "مكتب عمل حديث للرحل الرقميين في إسبانيا" : "Modern remote workspace for digital nomads in Spain"}
-            fetchPriority="high"
-            decoding="async"
-            width="1920"
-            height="560"
-            className="w-full h-full object-cover object-[center_55%] transition-transform duration-200"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20" />
-        </div>
-      </section>
+      <ServiceHero
+        currentLang={currentLang}
+        isRTL={isRTL}
+        breadcrumbLabel={isRTL ? "إقامة العمل عن بُعد" : "Digital Nomad Visa"}
+        title={isRTL ? "إقامة العمل عن بُعد في إسبانيا" : "Spain Digital Nomad Visa"}
+        subtitle={
+          isRTL
+            ? "مسار إقامة الرحل الرقميين لمدة 3 سنوات عبر وحدة الشركات الكبرى (UGE) في مدريد."
+            : "Three-year residency for remote employees and freelancers via Spain's UGE in Madrid."
+        }
+        imageSrc="/images/services/hero-digital-nomad.webp"
+        imageAlt={isRTL ? "العمل عن بعد من مقهى في مدريد" : "Remote worker at a sunny Madrid cafe terrace"}
+        objectPosition="68% 22%"
+        flipInRTL
+      />
 
-      {/* ─────────────────────────────────────────────────────────────
-          2. Title & Description Section (Navy Blue Background)
-         ───────────────────────────────────────────────────────────── */}
-      <section className="bg-[#032C48] text-white py-6 sm:py-8 lg:py-10 relative overflow-hidden shadow-md">
-        {/* Subtle Stencil Watermark */}
-        <div
-          className="absolute -bottom-6 -right-6 rtl:-left-6 rtl:right-auto w-24 h-24 sm:w-32 sm:h-32 opacity-10 pointer-events-none select-none"
-          aria-hidden="true"
-        >
-          <img
-            src="/images/logostencil.svg"
-            alt=""
-            width="128"
-            height="128"
-            decoding="async"
-            className="w-full h-full object-contain"
-          />
-        </div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="w-full max-w-6xl text-center mx-auto space-y-3">
-            {/* Main Headline with Cairo */}
-            <h1 className={`text-xl sm:text-2xl md:text-3xl lg:text-[30px] xl:text-[36px] font-black tracking-tight text-white leading-snug sm:leading-tight lg:leading-tight break-words lg:break-normal lg:whitespace-nowrap text-balance px-1 ${isRTL ? "font-cairo" : "font-heading"}`}>
-              {isRTL ? (
-                <>
-                  إقامة وفيزا الرحل الرقميين في إسبانيا{" "}
-                  <span className="inline-block whitespace-nowrap">(ديجيتال نوماد 2026)</span>
-                </>
-              ) : (
-                <>
-                  Spain Digital Nomad Visa & 3-Year Residency{" "}
-                  <span className="inline-block whitespace-nowrap">Guide (2026)</span>
-                </>
-              )}
-            </h1>
-            <p className="text-xs sm:text-sm lg:text-base text-white/85 leading-relaxed max-w-4xl mx-auto break-words text-balance px-1">
-              {isRTL
-                ? "الدليل القانوني الشامل للحصول على تصريح إقامة العمل عن بُعد لمدة 3 سنوات عبر UGE بمدريد، شروط الدخل 2,850€، ومزايا قانون بيكهام الضريبي (24%)."
-                : "Complete legal roadmap to Spain's 3-year remote work permit via UGE Madrid, €2,850 monthly income criteria, and 24% Beckham Law flat tax shield."}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ─────────────────────────────────────────────────────────────
-          3. Key Highlights / Bullets Bar (1 Line in Mobile View)
-         ───────────────────────────────────────────────────────────── */}
-      <section className="bg-[#E6EFF6] text-[#032C48] py-3 sm:py-6 lg:py-7 border-t border-slate-200/80 relative z-20 shadow-2xs">
-        <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-4 gap-1 sm:gap-4 lg:gap-8 divide-x divide-slate-200/80 rtl:divide-x-reverse items-center">
-            {keyStats.map((st, idx) => (
-              <div
-                key={idx}
-                className="flex flex-col items-center justify-center text-center px-1 sm:px-3 lg:px-6 min-w-0"
-              >
-                <div className="text-xs sm:text-lg lg:text-2xl xl:text-[28px] font-black text-[#032C48] tracking-tight text-center leading-tight">
-                  {st.value}
-                </div>
-                <div className="text-[9px] sm:text-xs lg:text-sm text-[#032C48]/75 font-semibold mt-0.5 sm:mt-1 leading-tight text-center break-words">
-                  {st.label}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ServiceStatsBar stats={keyStats} />
 
       {/* ─────────────────────────────────────────────────────────────
           3. Main Content & Sticky Sidebar Grid
@@ -903,7 +825,7 @@ function NomadasDigitales() {
                         </>
                       ) : (
                         <>
-                          This unlocks unrestricted European banking with an <strong>official Spanish IBAN</strong>, seamless integration with global payment processors like Stripe and PayPal without currency devaluation risk, and the ability to establish your home in thriving tech hubs like Valencia, Madrid, or Málaga while placing your family on the direct path to permanent EU residency.
+                          With this residency, you can open a standard European bank account with an <strong>official Spanish IBAN</strong>, connect global payment platforms like Stripe and PayPal without currency conversion restrictions, and settle together with your family in major cities like Valencia, Madrid, or Málaga while building full qualifying residency years toward permanent EU status.
                         </>
                       )}
                     </p>
@@ -1115,7 +1037,7 @@ function NomadasDigitales() {
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                   <div>
                     <h2 className={`text-xl sm:text-2xl lg:text-3xl font-black text-[#032C48] tracking-tight leading-snug break-words ${isRTL ? "font-cairo" : "font-heading"}`}>
-                      {isRTL ? "أدلة وإرشادات شاملة للرحل الرقميين" : "Comprehensive Guides for Digital Nomads"}
+                      {isRTL ? "أدلة وإرشادات للرحل الرقميين" : "Detailed Guides for Digital Nomads"}
                     </h2>
                     <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
                   </div>
