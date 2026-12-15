@@ -72,10 +72,6 @@ const Sidebar = memo(() => {
         </div>
 
         <div className="relative z-10">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-full bg-[#F15F22] text-white tracking-wide mb-4">
-            {isRTL ? "تقييم أكاديمي وقانوني شامل" : "Free Academic & Legal Evaluation"}
-          </span>
-
           <h3 className="text-xl font-bold text-white mb-2 leading-snug">
             {isRTL ? "هل تخطط لدراسة FP في إسبانيا؟" : "Planning to Study FP in Spain?"}
           </h3>

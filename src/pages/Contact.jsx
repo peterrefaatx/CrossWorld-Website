@@ -1,7 +1,8 @@
 import { useState, useEffect, memo, useCallback, useMemo, useRef } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { api } from "@/api/apiClient";
+import ScrollReveal from "@/components/ui/ScrollReveal";
 import {
   Mail,
   MapPin,
@@ -17,6 +18,7 @@ import {
   MessageCircle,
   HelpCircle,
   Phone,
+  Home,
 } from "lucide-react";
 import { toast } from "sonner";
 import { CONTACT, VALIDATION } from "@/config/constants";
@@ -843,7 +845,7 @@ function Contact() {
     <div
       dir={isRTL ? "rtl" : "ltr"}
       style={{ colorScheme: "light" }}
-      className={`bg-[#F8FAFB] text-[#032C48] min-h-screen contact-page ${
+      className={`bg-[var(--articles-canvas)] text-[var(--articles-ink-primary)] min-h-screen contact-page overflow-x-clip ${
         isRTL ? "font-cairo" : "font-heading"
       }`}
     >
@@ -857,7 +859,7 @@ function Contact() {
       {/* ─────────────────────────────────────────────────────────────
           1. Hero Section with Asymmetric Madrid Executive Background
          ───────────────────────────────────────────────────────────── */}
-      <section className="relative pt-20 sm:pt-22 lg:pt-24 pb-5 sm:pb-6 lg:pb-7 min-h-[220px] sm:min-h-[250px] lg:min-h-[270px] flex items-end overflow-hidden">
+      <section className="relative bg-[#032C48] border-b border-slate-200 pt-24 sm:pt-28 lg:pt-32 pb-8 sm:pb-10 lg:pb-12 min-h-[260px] sm:min-h-[290px] lg:min-h-[320px] flex items-end overflow-hidden">
         {/* Asymmetric Photograph (Office on one side, open negative space on the other) */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
           <picture>
@@ -881,16 +883,37 @@ function Contact() {
               className="w-full h-full object-cover object-[center_50%] rtl:scale-x-100 ltr:-scale-x-100 transition-transform duration-200"
             />
           </picture>
-          {/* Directional contrast gradient: darker on text side, clear on photo side */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/25" />
-          <div className="absolute inset-0 rtl:bg-gradient-to-l rtl:from-black/80 rtl:via-black/45 rtl:to-transparent ltr:bg-gradient-to-r ltr:from-black/80 ltr:via-black/45 ltr:to-transparent" />
+          {/* Deep Navy Brand Atmospheric Scrim matching Articles Hero */}
+          <div className="absolute inset-0 bg-[#021A2B]/45" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#021A2B]/90 via-[#032C48]/45 to-[#032C48]/25" />
+          <div className="absolute inset-0 rtl:bg-gradient-to-l rtl:from-[#021A2B]/85 rtl:via-[#032C48]/50 rtl:to-transparent ltr:bg-gradient-to-r ltr:from-[#021A2B]/85 ltr:via-[#032C48]/50 ltr:to-transparent" />
         </div>
 
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <nav aria-label="Breadcrumb" className="mb-3.5">
+            <ol className="inline-flex flex-wrap items-center gap-2 text-xs text-white/95 bg-[#021A2B]/80 px-3 py-1.5 rounded-[var(--articles-radius-control)] border border-white/15">
+              <li className="flex items-center gap-1.5">
+                <Link
+                  to={`/${currentLang}/`}
+                  className="hover:text-[#F15F22] transition-colors inline-flex items-center gap-1.5 font-medium focus-visible:outline-none focus-visible:text-[#F15F22]"
+                >
+                  <Home className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{isRTL ? "الرئيسية" : "Home"}</span>
+                </Link>
+                <span aria-hidden="true" className="opacity-45">/</span>
+              </li>
+              <li>
+                <span aria-current="page" className="font-bold text-white">
+                  {isRTL ? "تواصل معنا" : "Contact Us"}
+                </span>
+              </li>
+            </ol>
+          </nav>
+
           <div className="max-w-4xl text-right rtl:text-right ltr:text-left rtl:mr-0 rtl:ml-auto ltr:ml-0 ltr:mr-auto">
-            {/* Main Headline with Cairo */}
+            {/* Main Headline */}
             <h1
-              className={`text-2xl sm:text-3xl lg:text-4xl xl:text-[42px] font-black tracking-tight text-white leading-snug sm:leading-tight mb-2.5 sm:mb-3.5 ${
+              className={`text-2xl sm:text-3xl lg:text-[40px] font-black tracking-tight text-white leading-[1.16] [text-wrap:balance] mb-2.5 sm:mb-3 ${
                 isRTL ? "font-cairo" : "font-heading"
               }`}
             >
@@ -898,7 +921,7 @@ function Contact() {
             </h1>
 
             {/* Editorial Subtitle */}
-            <p className="text-sm sm:text-base lg:text-[17px] text-white/85 leading-relaxed font-normal max-w-3xl">
+            <p className="text-sm sm:text-[15px] text-white/85 leading-relaxed font-normal max-w-2xl">
               {isRTL
                 ? "استشارات قانونية مباشرة وفحص رسمي لملفات الإقامة والتأشيرات من مقرنا في مدريد؛ خطوتك الأولى والموثوقة نحو الاستقرار القانوني في إسبانيا."
                 : "Direct legal consultation and official file evaluation directly from our Madrid headquarters. Your official, reliable gateway to legal residency in Spain."}
@@ -910,27 +933,27 @@ function Contact() {
       {/* ─────────────────────────────────────────────────────────────
           2. Main Content: Booking Form & Corporate Office Details
          ───────────────────────────────────────────────────────────── */}
-      <section className="py-12 sm:py-16 lg:py-20">
+      <section className="py-10 sm:py-14 lg:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             
             {/* Main Column: Consultation Form (7 cols on lg) */}
             <div className="lg:col-span-7">
               <div
                 style={{ colorScheme: "light", backgroundColor: "#ffffff" }}
-                className="bg-white p-6 sm:p-8 lg:p-10 rounded-2xl border border-slate-200/80 shadow-xs"
+                className="bg-white p-6 sm:p-8 lg:p-10 rounded-[var(--articles-radius-card)] border border-[var(--articles-hairline)] shadow-[var(--articles-card-shadow)]"
               >
                 
                 {/* Header Title */}
-                <div className="mb-8">
+                <div className="mb-7 pb-6 border-b border-slate-100">
                   <h2
-                    className={`text-2xl sm:text-3xl font-black text-[#032C48] leading-tight mb-2 ${
+                    className={`text-2xl sm:text-[28px] font-black text-[#032C48] leading-tight mb-2 ${
                       isRTL ? "font-cairo" : "font-heading"
                     }`}
                   >
                     {t("contact.form.title", "احجز إستشارتك المجانية")}
                   </h2>
-                  <p className="text-sm sm:text-base text-[#032C48]/70 leading-relaxed font-normal">
+                  <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed font-normal">
                     {t(
                       "contact.form.subtitle",
                       "املأ النموذج وسيقوم فريقنا بدراسة ملفك والتواصل معك خلال ٢٤ ساعة عمل."
@@ -965,7 +988,7 @@ function Contact() {
                       id="service"
                       onClick={() => setServiceDropdownOpen((prev) => !prev)}
                       style={{ colorScheme: "light", backgroundColor: "#ffffff", color: "#032C48" }}
-                      className={`w-full h-12 px-4 text-sm rounded-xl !bg-white !text-[#032C48] border transition-colors flex items-center justify-between outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 text-left rtl:text-right cursor-pointer shadow-2xs ${
+                      className={`w-full h-12 px-4 text-sm rounded-[var(--articles-radius-control)] !bg-white !text-[#032C48] border transition-colors flex items-center justify-between outline-none focus:!border-[#F15F22] focus-visible:[box-shadow:var(--articles-focus-ring)] text-left rtl:text-right cursor-pointer shadow-2xs ${
                         errors.service
                           ? "!border-red-500 !bg-red-50/20"
                           : "!border-slate-200 hover:!border-slate-400"
@@ -995,7 +1018,7 @@ function Contact() {
                           exit={{ opacity: 0, y: 4 }}
                           transition={{ duration: 0.15 }}
                           style={{ backgroundColor: "#ffffff" }}
-                          className="absolute top-full inset-x-0 mt-1.5 !bg-white rounded-xl border !border-slate-200 shadow-xl z-50 overflow-hidden"
+                          className="absolute top-full inset-x-0 mt-1.5 !bg-white rounded-[var(--articles-radius-control)] border !border-slate-200 shadow-xl z-50 overflow-hidden"
                         >
                           <div className="max-h-60 overflow-y-auto divide-y divide-[#032C48]/5">
                             {serviceOptions.map((opt) => (
@@ -1033,7 +1056,7 @@ function Contact() {
                       initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.2 }}
-                      className="p-6 sm:p-8 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 space-y-6 sm:space-y-7"
+                      className="p-6 sm:p-8 rounded-[var(--articles-radius-card)] bg-[#F8FAFC] border border-slate-200/90 space-y-6 sm:space-y-7"
                     >
                       <div className="pb-3 border-b border-[#032C48]/10">
                         <h3 className="text-xs sm:text-sm font-bold text-[#032C48]">
@@ -1066,8 +1089,8 @@ function Contact() {
                           }
                           dir={isRTL ? "rtl" : "ltr"}
                           style={{ colorScheme: "light", backgroundColor: "#ffffff", color: "#032C48" }}
-                          className={`w-full h-12 px-4 text-sm rounded-xl !bg-white !text-[#032C48] border transition-colors shadow-2xs outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 ${
-                            errors.currentJob ? "!border-red-500 !bg-red-50/20" : "!border-[#032C48]/15"
+                          className={`w-full h-12 px-4 text-sm rounded-[var(--articles-radius-control)] !bg-white !text-[#032C48] border transition-colors shadow-2xs outline-none focus:!border-[#F15F22] focus-visible:[box-shadow:var(--articles-focus-ring)] placeholder:!text-[#032C48]/40 ${
+                            errors.currentJob ? "!border-red-500 !bg-red-50/20" : "!border-slate-200 hover:!border-slate-400"
                           }`}
                         />
                         {errors.currentJob && (
@@ -1290,7 +1313,7 @@ function Contact() {
                           }
                           dir={isRTL ? "rtl" : "ltr"}
                           style={{ colorScheme: "light", backgroundColor: "#ffffff", color: "#032C48" }}
-                          className="w-full p-3 text-xs sm:text-sm rounded-xl !bg-white !text-[#032C48] border !border-slate-200 hover:!border-slate-400 transition-colors shadow-2xs outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 resize-none"
+                          className="w-full p-3 text-xs sm:text-sm rounded-[var(--articles-radius-control)] !bg-white !text-[#032C48] border !border-slate-200 hover:!border-slate-400 transition-colors shadow-2xs outline-none focus:!border-[#F15F22] focus-visible:[box-shadow:var(--articles-focus-ring)] placeholder:!text-[#032C48]/40 resize-none"
                         />
                       </div>
                     </motion.div>
@@ -1300,7 +1323,7 @@ function Contact() {
                       initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.2 }}
-                      className="p-6 sm:p-8 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 space-y-6 sm:space-y-7"
+                      className="p-6 sm:p-8 rounded-[var(--articles-radius-card)] bg-[#F8FAFC] border border-slate-200/90 space-y-6 sm:space-y-7"
                     >
                       <div className="pb-3 border-b border-[#032C48]/10">
                         <h3 className="text-xs sm:text-sm font-bold text-[#032C48]">
@@ -1491,7 +1514,7 @@ function Contact() {
                           }
                           dir={isRTL ? "rtl" : "ltr"}
                           style={{ colorScheme: "light", backgroundColor: "#ffffff", color: "#032C48" }}
-                          className="w-full p-3 text-xs sm:text-sm rounded-xl !bg-white !text-[#032C48] border !border-slate-200 hover:!border-slate-400 transition-colors shadow-2xs outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 resize-none"
+                          className="w-full p-3 text-xs sm:text-sm rounded-[var(--articles-radius-control)] !bg-white !text-[#032C48] border !border-slate-200 hover:!border-slate-400 transition-colors shadow-2xs outline-none focus:!border-[#F15F22] focus-visible:[box-shadow:var(--articles-focus-ring)] placeholder:!text-[#032C48]/40 resize-none"
                         />
                       </div>
                     </motion.div>
@@ -1501,7 +1524,7 @@ function Contact() {
                       initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.2 }}
-                      className="p-6 sm:p-8 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 space-y-6 sm:space-y-7"
+                      className="p-6 sm:p-8 rounded-[var(--articles-radius-card)] bg-[#F8FAFC] border border-slate-200/90 space-y-6 sm:space-y-7"
                     >
                       <div className="pb-3 border-b border-[#032C48]/10">
                         <h3 className="text-xs sm:text-sm font-bold text-[#032C48]">
@@ -1601,7 +1624,7 @@ function Contact() {
                               }
                               dir={isRTL ? "rtl" : "ltr"}
                               style={{ backgroundColor: "#ffffff", color: "#032C48" }}
-                              className={`w-full h-11 px-4 text-xs sm:text-sm rounded-xl !bg-white !text-[#032C48] border transition-colors shadow-2xs outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 ${
+                              className={`w-full h-11 px-4 text-xs sm:text-sm rounded-[var(--articles-radius-control)] !bg-white !text-[#032C48] border transition-colors shadow-2xs outline-none focus:!border-[#F15F22] focus-visible:[box-shadow:var(--articles-focus-ring)] placeholder:!text-[#032C48]/40 ${
                                 errors.fpEducationCountry
                                   ? "!border-red-500 !bg-red-50/20"
                                   : "!border-slate-200 hover:!border-slate-400"
@@ -1630,7 +1653,7 @@ function Contact() {
                                   key={chip.en}
                                   type="button"
                                   onClick={() => handleFieldChange("fpEducationCountry", chip.val)}
-                                  className={`px-2.5 py-1 text-xs rounded-lg border transition-all cursor-pointer select-none ${
+                                  className={`px-2.5 py-1 text-xs rounded-[4px] border transition-all cursor-pointer select-none ${
                                     isSelected
                                       ? "!bg-[#032C48] text-white !border-[#032C48] font-bold shadow-xs"
                                       : "!bg-white text-[#032C48]/80 !border-slate-200 hover:!border-[#032C48]/50 hover:text-[#032C48]"
@@ -1674,7 +1697,7 @@ function Contact() {
                               style={{ backgroundColor: "#ffffff", color: "#032C48" }}
                               className={`w-full h-11 px-4 ${
                                 isRTL ? "pl-16 text-right" : "pr-16 text-left"
-                              } text-xs sm:text-sm rounded-xl !bg-white !text-[#032C48] border transition-colors shadow-2xs outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 ${
+                              } text-xs sm:text-sm rounded-[var(--articles-radius-control)] !bg-white !text-[#032C48] border transition-colors shadow-2xs outline-none focus:!border-[#F15F22] focus-visible:[box-shadow:var(--articles-focus-ring)] placeholder:!text-[#032C48]/40 ${
                                 errors.fpAge ? "!border-red-500 !bg-red-50/20" : "!border-slate-200 hover:!border-slate-400"
                               }`}
                             />
@@ -1699,7 +1722,7 @@ function Contact() {
                                   key={quickAge}
                                   type="button"
                                   onClick={() => handleFieldChange("fpAge", String(quickAge))}
-                                  className={`px-2.5 py-1 text-xs rounded-lg border transition-all cursor-pointer select-none ${
+                                  className={`px-2.5 py-1 text-xs rounded-[4px] border transition-all cursor-pointer select-none ${
                                     isSelected
                                       ? "!bg-[#032C48] text-white !border-[#032C48] font-bold shadow-xs"
                                       : "!bg-white text-[#032C48]/80 !border-slate-200 hover:!border-[#032C48]/50 hover:text-[#032C48]"
@@ -1867,7 +1890,7 @@ function Contact() {
                                 }
                                 dir={isRTL ? "rtl" : "ltr"}
                                 style={{ backgroundColor: "#ffffff", color: "#032C48" }}
-                                className="w-full h-11 px-4 text-xs sm:text-sm rounded-xl !bg-white !text-[#032C48] border !border-slate-200 hover:!border-slate-400 transition-colors shadow-2xs outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40"
+                                className="w-full h-11 px-4 text-xs sm:text-sm rounded-[var(--articles-radius-control)] !bg-white !text-[#032C48] border !border-slate-200 hover:!border-slate-400 transition-colors shadow-2xs outline-none focus:!border-[#F15F22] focus-visible:[box-shadow:var(--articles-focus-ring)] placeholder:!text-[#032C48]/40"
                               />
                             </div>
                           )}
@@ -1981,7 +2004,7 @@ function Contact() {
                                 }
                                 dir={isRTL ? "rtl" : "ltr"}
                                 style={{ backgroundColor: "#ffffff", color: "#032C48" }}
-                                className="w-full h-11 px-4 text-xs sm:text-sm rounded-xl !bg-white !text-[#032C48] border !border-slate-200 hover:!border-slate-400 transition-colors shadow-2xs outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40"
+                                className="w-full h-11 px-4 text-xs sm:text-sm rounded-[var(--articles-radius-control)] !bg-white !text-[#032C48] border !border-slate-200 hover:!border-slate-400 transition-colors shadow-2xs outline-none focus:!border-[#F15F22] focus-visible:[box-shadow:var(--articles-focus-ring)] placeholder:!text-[#032C48]/40"
                               />
                             </div>
                           )}
@@ -2136,7 +2159,7 @@ function Contact() {
                           }
                           dir={isRTL ? "rtl" : "ltr"}
                           style={{ colorScheme: "light", backgroundColor: "#ffffff", color: "#032C48" }}
-                          className="w-full p-3 text-xs sm:text-sm rounded-xl !bg-white !text-[#032C48] border !border-slate-200 hover:!border-slate-400 transition-colors shadow-2xs outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 resize-none"
+                          className="w-full p-3 text-xs sm:text-sm rounded-[var(--articles-radius-control)] !bg-white !text-[#032C48] border !border-slate-200 hover:!border-slate-400 transition-colors shadow-2xs outline-none focus:!border-[#F15F22] focus-visible:[box-shadow:var(--articles-focus-ring)] placeholder:!text-[#032C48]/40 resize-none"
                         />
                       </div>
                     </motion.div>
@@ -2146,7 +2169,7 @@ function Contact() {
                       initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.2 }}
-                      className="p-6 sm:p-8 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 space-y-6 sm:space-y-7"
+                      className="p-6 sm:p-8 rounded-[var(--articles-radius-card)] bg-[#F8FAFC] border border-slate-200/90 space-y-6 sm:space-y-7"
                     >
                       <div className="pb-3 border-b border-[#032C48]/10">
                         <h3 className="text-xs sm:text-sm font-bold text-[#032C48]">
@@ -2375,7 +2398,7 @@ function Contact() {
                           }
                           dir={isRTL ? "rtl" : "ltr"}
                           style={{ colorScheme: "light", backgroundColor: "#ffffff", color: "#032C48" }}
-                          className="w-full p-3 text-xs sm:text-sm rounded-xl !bg-white !text-[#032C48] border !border-slate-200 hover:!border-slate-400 transition-colors shadow-2xs outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 resize-none"
+                          className="w-full p-3 text-xs sm:text-sm rounded-[var(--articles-radius-control)] !bg-white !text-[#032C48] border !border-slate-200 hover:!border-slate-400 transition-colors shadow-2xs outline-none focus:!border-[#F15F22] focus-visible:[box-shadow:var(--articles-focus-ring)] placeholder:!text-[#032C48]/40 resize-none"
                         />
                       </div>
                     </motion.div>
@@ -2401,8 +2424,8 @@ function Contact() {
                         }
                         dir={isRTL ? "rtl" : "ltr"}
                         style={{ colorScheme: "light", backgroundColor: "#ffffff", color: "#032C48" }}
-                        className={`w-full p-3.5 text-sm rounded-xl !bg-white !text-[#032C48] border transition-colors shadow-2xs outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 resize-none ${
-                          errors.message ? "!border-red-500 !bg-red-50/20" : "!border-[#032C48]/15"
+                        className={`w-full p-3.5 text-sm rounded-[var(--articles-radius-control)] !bg-white !text-[#032C48] border transition-colors shadow-2xs outline-none focus:!border-[#F15F22] focus-visible:[box-shadow:var(--articles-focus-ring)] placeholder:!text-[#032C48]/40 resize-none ${
+                          errors.message ? "!border-red-500 !bg-red-50/20" : "!border-slate-200 hover:!border-slate-400"
                         }`}
                       />
                       {errors.message && (
@@ -2412,7 +2435,7 @@ function Contact() {
                   )}
 
                   {/* 3. Applicant Contact Details (Name, Phone, Email) */}
-                  <div className="pt-6 sm:pt-7 border-t border-[#032C48]/10 space-y-5">
+                  <div className="pt-6 sm:pt-7 border-t border-slate-100 space-y-5">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       <div>
                         <label
@@ -2432,8 +2455,8 @@ function Contact() {
                           placeholder={isRTL ? "مثال: محمد أحمد" : "e.g. John Doe"}
                           dir={isRTL ? "rtl" : "ltr"}
                           style={{ colorScheme: "light", backgroundColor: "#ffffff", color: "#032C48" }}
-                          className={`w-full h-12 px-4 text-sm rounded-xl !bg-white !text-[#032C48] border transition-colors shadow-2xs outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 ${
-                            errors.name ? "!border-red-500 !bg-red-50/20" : "!border-[#032C48]/15"
+                          className={`w-full h-12 px-4 text-sm rounded-[var(--articles-radius-control)] !bg-white !text-[#032C48] border transition-colors shadow-2xs outline-none focus:!border-[#F15F22] focus-visible:[box-shadow:var(--articles-focus-ring)] placeholder:!text-[#032C48]/40 ${
+                            errors.name ? "!border-red-500 !bg-red-50/20" : "!border-slate-200 hover:!border-slate-400"
                           }`}
                         />
                         {errors.name && (
@@ -2458,8 +2481,8 @@ function Contact() {
                           placeholder="+34 ..."
                           dir="ltr"
                           style={{ colorScheme: "light", backgroundColor: "#ffffff", color: "#032C48" }}
-                          className={`w-full h-12 px-4 text-sm rounded-xl !bg-white !text-[#032C48] border transition-colors shadow-2xs outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 ${
-                            errors.phone ? "!border-red-500 !bg-red-50/20" : "!border-[#032C48]/15"
+                          className={`w-full h-12 px-4 text-sm rounded-[var(--articles-radius-control)] !bg-white !text-[#032C48] border transition-colors shadow-2xs outline-none focus:!border-[#F15F22] focus-visible:[box-shadow:var(--articles-focus-ring)] placeholder:!text-[#032C48]/40 ${
+                            errors.phone ? "!border-red-500 !bg-red-50/20" : "!border-slate-200 hover:!border-slate-400"
                           }`}
                         />
                         {errors.phone && (
@@ -2486,8 +2509,8 @@ function Contact() {
                         placeholder="name@example.com"
                         dir="ltr"
                         style={{ colorScheme: "light", backgroundColor: "#ffffff", color: "#032C48" }}
-                        className={`w-full h-12 px-4 text-sm rounded-xl !bg-white !text-[#032C48] border transition-colors shadow-2xs outline-none focus:!border-[#032C48] focus:ring-1 focus:!ring-[#032C48]/15 placeholder:!text-[#032C48]/40 ${
-                          errors.email ? "!border-red-500 !bg-red-50/20" : "!border-[#032C48]/15"
+                        className={`w-full h-12 px-4 text-sm rounded-[var(--articles-radius-control)] !bg-white !text-[#032C48] border transition-colors shadow-2xs outline-none focus:!border-[#F15F22] focus-visible:[box-shadow:var(--articles-focus-ring)] placeholder:!text-[#032C48]/40 ${
+                          errors.email ? "!border-red-500 !bg-red-50/20" : "!border-slate-200 hover:!border-slate-400"
                         }`}
                       />
                       {errors.email && (
@@ -2531,7 +2554,7 @@ function Contact() {
                   <button
                     type="submit"
                     disabled={loading || sent}
-                    className={`w-full py-4 px-6 rounded-full font-bold text-sm sm:text-base transition-all duration-200 flex items-center justify-center gap-2.5 shadow-md hover:-translate-y-0.5 ${
+                    className={`w-full min-h-[48px] py-3.5 px-6 rounded-[var(--articles-radius-control)] font-bold text-sm sm:text-base transition-[background-color,transform,box-shadow] duration-200 flex items-center justify-center gap-2.5 shadow-md hover:-translate-y-0.5 focus-visible:outline-none focus-visible:[box-shadow:var(--articles-focus-ring)] ${
                       sent
                         ? "bg-emerald-600 text-white cursor-default"
                         : "bg-[#F15F22] hover:bg-[#d94f18] text-white cursor-pointer active:scale-[0.99]"
@@ -2572,10 +2595,10 @@ function Contact() {
             <div className="lg:col-span-5 space-y-6">
               
               {/* Card 1: Official Madrid Headquarters */}
-              <div className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
+              <div className="bg-white p-6 sm:p-8 rounded-[var(--articles-radius-card)] border border-[var(--articles-hairline)] shadow-[var(--articles-card-shadow)] space-y-4">
                 <div className="flex items-center pb-3 border-b border-slate-100">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-9 h-9 rounded-xl bg-slate-100 flex items-center justify-center text-[#F15F22]">
+                    <div className="w-9 h-9 rounded-[var(--articles-radius-control)] bg-slate-100 flex items-center justify-center text-[#F15F22]">
                       <Building2 className="w-4 h-4" />
                     </div>
                     <h3 className="font-bold text-sm sm:text-base text-[#032C48]">
@@ -2646,8 +2669,24 @@ function Contact() {
                 </div>
               </div>
 
-              {/* Card 2: Instant WhatsApp Direct Contact */}
-              <div className="bg-[#032C48] text-white p-6 sm:p-8 rounded-2xl border-0 shadow-xl relative overflow-hidden">
+              {/* Card 2: Instant WhatsApp Direct Contact (No CTA Tags) */}
+              <ScrollReveal
+                y={14}
+                rootMargin="100px 0px"
+                className="bg-[#032C48] text-white p-6 sm:p-8 rounded-[var(--articles-radius-card)] border border-[#032C48] shadow-md relative overflow-hidden"
+              >
+                <div
+                  className="absolute -bottom-10 ltr:-right-6 rtl:-left-6 w-36 h-36 opacity-[0.08] pointer-events-none select-none"
+                  aria-hidden="true"
+                >
+                  <img
+                    src="/images/logostencil.svg"
+                    alt=""
+                    width="144"
+                    height="144"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
                 <div className="relative z-10 space-y-4">
                   <h4 className="text-lg font-bold text-white leading-snug">
                     {isRTL ? "هل تفضل التواصل عبر واتساب؟" : "Prefer Instant WhatsApp Chat?"}
@@ -2661,26 +2700,73 @@ function Contact() {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2.5 py-3.5 px-5 bg-white hover:bg-white/95 text-[#032C48] font-bold text-sm transition-all duration-200 rounded-full shadow-md hover:-translate-y-0.5 mt-2 active:scale-98"
+                    className="w-full min-h-[44px] inline-flex items-center justify-center gap-2.5 py-3 px-5 bg-white hover:bg-white/95 text-[#032C48] font-bold text-sm transition-[background-color,transform] duration-200 rounded-[var(--articles-radius-control)] shadow-md hover:-translate-y-0.5 mt-2 active:scale-[0.99]"
                   >
                     <MessageCircle className="w-4 h-4 text-[#25D366]" />
                     <span>{isRTL ? "تحدث معنا عبر واتساب الآن" : "Chat on WhatsApp Now"}</span>
                   </a>
                 </div>
-              </div>
+              </ScrollReveal>
 
-              {/* Card 3: Free Preliminary Assessment Note */}
-              <div className="bg-[#F8FAFC] p-6 rounded-2xl border border-slate-200/80 text-xs sm:text-[13px] text-slate-700 space-y-2.5 shadow-xs">
-                <div className="flex items-center gap-2 font-bold text-sm text-[#032C48]">
-                  <HelpCircle className="w-4 h-4 text-[#F15F22]" />
+              {/* Card 3: Scannable 1-2-3 Assessment Timeline */}
+              <ScrollReveal
+                y={14}
+                delay={0.05}
+                rootMargin="100px 0px"
+                className="bg-white p-6 sm:p-7 rounded-[var(--articles-radius-card)] border border-[var(--articles-hairline)] shadow-[var(--articles-card-shadow)] space-y-4"
+              >
+                <div className="flex items-center gap-2 font-bold text-sm text-[#032C48] pb-3 border-b border-slate-100">
+                  <HelpCircle className="w-4 h-4 text-[#F15F22] shrink-0" />
                   <span>{isRTL ? "ماذا يحدث بعد إرسال الطلب؟" : "What happens after submitting?"}</span>
                 </div>
-                <p className="leading-relaxed">
-                  {isRTL
-                    ? "يقوم فريقنا المختص بمراجعة بياناتك الأولية والتأكد من مطابقتها للقوانين الإسبانية السارية، ثم نقوم بالرد عليك بتقرير تقييمي أولي مع الخطوات المقترحة."
-                    : "Our specialized team reviews your initial details to verify eligibility under Spanish immigration regulations, followed by a personalized preliminary guidance report."}
-                </p>
-              </div>
+                <ol className="space-y-3.5 text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+                  <li className="flex items-start gap-3">
+                    <span className="w-5 h-5 rounded-[4px] bg-[#032C48] text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5 tabular-nums">
+                      1
+                    </span>
+                    <div>
+                      <p className="font-bold text-[#032C48]">
+                        {isRTL ? "مراجعة الملف في مدريد" : "Case Review in Madrid"}
+                      </p>
+                      <p className="mt-0.5">
+                        {isRTL
+                          ? "يدرس مستشارونا بياناتك الأولية ومصدر الدخل أو الدراسة بدقة."
+                          : "Our Madrid desk reviews your background, income, or study goals."}
+                      </p>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="w-5 h-5 rounded-[4px] bg-[#032C48] text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5 tabular-nums">
+                      2
+                    </span>
+                    <div>
+                      <p className="font-bold text-[#032C48]">
+                        {isRTL ? "مطابقة الشروط القانونية" : "Legal Eligibility Check"}
+                      </p>
+                      <p className="mt-0.5">
+                        {isRTL
+                          ? "نتأكد من تطابق ملفك مع أحدث لوائح الهجرة الإسبانية السارية."
+                          : "We verify your file against current Spanish immigration rules."}
+                      </p>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="w-5 h-5 rounded-[4px] bg-[#F15F22] text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5 tabular-nums">
+                      3
+                    </span>
+                    <div>
+                      <p className="font-bold text-[#032C48]">
+                        {isRTL ? "خطة عمل خلال ٢٤ ساعة" : "Personalized Plan in 24h"}
+                      </p>
+                      <p className="mt-0.5">
+                        {isRTL
+                          ? "نتواصل معك بتقرير أولي واضح يحدد المسار والخطوة التالية."
+                          : "You receive a clear assessment report and exact next steps."}
+                      </p>
+                    </div>
+                  </li>
+                </ol>
+              </ScrollReveal>
 
             </div>
 

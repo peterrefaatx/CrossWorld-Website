@@ -32,6 +32,8 @@ export default function WhatsAppButton() {
     ? "en"
     : "ar";
   const isRTL = currentLang === "ar";
+  const isReadingSurface =
+    location.pathname.includes("/articles") || location.pathname.includes("/article/");
 
   const phone = "34624783598";
   const clientMessage = isRTL
@@ -87,8 +89,8 @@ export default function WhatsAppButton() {
         ...(isRTL ? { right: "14px" } : { left: "14px" }),
       }}
     >
-      {/* 1. Tooltip (Visible when closed) */}
-      {!isOpen && (
+      {/* 1. Tooltip (Visible when closed outside reading/hub surfaces to avoid covering article headlines) */}
+      {!isOpen && !isReadingSurface && (
         <div
           onClick={toggleOpen}
           className={`absolute bottom-2.5 flex items-center gap-1.5 py-2 px-3.5 bg-[#f3f4f6] hover:bg-[#e5e7eb] text-[#1f2937] text-xs font-semibold rounded-full border-0 shadow-md cursor-pointer whitespace-nowrap transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 select-none ${
@@ -112,11 +114,13 @@ export default function WhatsAppButton() {
         type="button"
         onClick={toggleOpen}
         aria-label={isOpen ? "Close WhatsApp chat" : "Open WhatsApp chat"}
-        className={`whatsapp-main-trigger w-[60px] h-[60px] rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white flex items-center justify-center shadow-[0_4px_16px_rgba(37,211,102,0.4)] hover:shadow-[0_6px_20px_rgba(37,211,102,0.5)] transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer relative z-10 border-0 outline-none focus:outline-none ring-0 focus:ring-0 ${
+        className={`whatsapp-main-trigger ${
+          isReadingSurface ? "w-12 h-12 sm:w-[56px] sm:h-[56px]" : "w-[60px] h-[60px]"
+        } rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white flex items-center justify-center shadow-[0_4px_16px_rgba(37,211,102,0.4)] hover:shadow-[0_6px_20px_rgba(37,211,102,0.5)] transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer relative z-10 border-0 outline-none focus:outline-none ring-0 focus:ring-0 ${
           isSpinning ? "whatsapp-spin-anim" : ""
         }`}
       >
-        <WhatsAppIcon className="w-8 h-8 fill-white" />
+        <WhatsAppIcon className={`${isReadingSurface ? "w-6 h-6 sm:w-7 sm:h-7" : "w-8 h-8"} fill-white`} />
       </button>
 
       {/* 3. WhatsApp Chat Box */}

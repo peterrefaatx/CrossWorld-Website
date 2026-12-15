@@ -845,10 +845,6 @@ export default function RichArticleBody({
       {articleCluster && (
         <div className="hidden lg:block my-8 p-6 sm:p-7 bg-[#032C48] text-white rounded-2xl relative overflow-hidden shadow-md">
           <div className="relative z-10 space-y-4">
-            <span className="inline-block px-3 py-1 text-xs font-bold rounded-md bg-[#F15F22] text-white">
-              {isRTL ? articleCluster.inArticleTagAr : articleCluster.inArticleTagEn}
-            </span>
-
             <h3 className={`text-lg sm:text-xl font-bold text-white leading-snug ${isRTL ? "font-cairo" : "font-heading"}`}>
               {isRTL ? articleCluster.ctaHeadingAr : articleCluster.ctaHeadingEn}
             </h3>

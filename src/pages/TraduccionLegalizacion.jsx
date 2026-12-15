@@ -70,10 +70,6 @@ const Sidebar = memo(() => {
         </div>
 
         <div className="relative z-10">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-full bg-[#F15F22] text-white tracking-wide mb-4">
-            {isRTL ? "مترجمون محلفون معتمدون (MAEC)" : "Official Sworn Translators"}
-          </span>
-
           <h3 className="text-xl font-bold text-white mb-2 leading-snug">
             {isRTL ? "أرسل مستنداتك للفحص والتقييم" : "Submit Documents for Review"}
           </h3>

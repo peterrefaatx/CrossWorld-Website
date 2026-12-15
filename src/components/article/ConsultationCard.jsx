@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, MessageCircle, ShieldCheck, Laptop } from 'lucide-react';
+import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import { CONTACT } from '@/config/constants';
 import { detectArticleCluster } from '@/data/articleClusters';
 import { trackEvent, trackWhatsAppClick } from '@/lib/analytics';
@@ -12,7 +12,6 @@ export default function ConsultationCard({
   articleSlug = '',
 }) {
   const cluster = detectArticleCluster({ id: articleId, category });
-  const isNomad = cluster.key === 'digital_nomad';
 
   const rawWaMsg = isRTL ? cluster.waMessageAr : cluster.waMessageEn;
   const whatsappUrl = `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(rawWaMsg)}`;
@@ -39,16 +38,6 @@ export default function ConsultationCard({
   return (
     <div className="bg-[#F8FAFB] rounded-[6px] border border-[#032C48]/10 p-5 shadow-xs relative overflow-hidden">
       <div className="space-y-3.5">
-        {/* Cluster Badge */}
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold rounded-full bg-white text-[#032C48] border border-[#032C48]/10 shadow-2xs">
-          {isNomad ? (
-            <Laptop className="w-3.5 h-3.5 text-[#F15F22]" />
-          ) : (
-            <ShieldCheck className="w-3.5 h-3.5 text-[#F15F22]" />
-          )}
-          <span>{isRTL ? cluster.badgeAr : cluster.badgeEn}</span>
-        </div>
-
         {/* Heading & Subtext */}
         <div className="space-y-1.5">
           <h3 className="text-sm sm:text-base font-bold text-[#032C48] leading-snug">

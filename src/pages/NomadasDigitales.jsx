@@ -72,10 +72,6 @@ const Sidebar = memo(() => {
         </div>
 
         <div className="relative z-10">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-md bg-[#F15F22] text-white tracking-wide mb-4 shadow-2xs">
-            {isRTL ? "تقييم أولي مجاني" : "Free Assessment"}
-          </span>
-
           <h3 className={`text-xl font-bold text-white mb-2 leading-snug ${isRTL ? "font-cairo" : "font-heading"}`}>
             {t("digitalNomad.sidebar.cta.title", "هل أنت مؤهل للتقديم؟")}
           </h3>
