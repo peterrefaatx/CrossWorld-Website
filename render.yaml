@@ -703,6 +703,30 @@ services:
       - type: redirect
         source: /en/article/post-study-job-search-residence-permit-spain-2026
         destination: /en/article/post-study-job-search-residence-permit-spain-2026/
+      - type: redirect
+        source: /ar/article/spain-smi-2027-digital-nomad-visa-income-update
+        destination: /ar/article/spain-smi-2027-digital-nomad-visa-income-update/
+      - type: redirect
+        source: /en/article/spain-smi-2027-digital-nomad-visa-income-update
+        destination: /en/article/spain-smi-2027-digital-nomad-visa-income-update/
+      - type: redirect
+        source: /ar/article/spain-immigration-law-boe-update-late-2026-2027
+        destination: /ar/article/spain-immigration-law-boe-update-late-2026-2027/
+      - type: redirect
+        source: /en/article/spain-immigration-law-boe-update-late-2026-2027
+        destination: /en/article/spain-immigration-law-boe-update-late-2026-2027/
+      - type: redirect
+        source: /ar/article/vocational-training-fp-spain-language-requirements-in-demand-majors
+        destination: /ar/article/vocational-training-fp-spain-language-requirements-in-demand-majors/
+      - type: redirect
+        source: /en/article/vocational-training-fp-spain-language-requirements-in-demand-majors
+        destination: /en/article/vocational-training-fp-spain-language-requirements-in-demand-majors/
+      - type: redirect
+        source: /ar/article/spain-residency-renewal-rejection-reasons-appeals-guide
+        destination: /ar/article/spain-residency-renewal-rejection-reasons-appeals-guide/
+      - type: redirect
+        source: /en/article/spain-residency-renewal-rejection-reasons-appeals-guide
+        destination: /en/article/spain-residency-renewal-rejection-reasons-appeals-guide/
       - type: rewrite
         source: /team
         destination: /team.html

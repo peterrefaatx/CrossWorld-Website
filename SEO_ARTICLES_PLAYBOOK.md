@@ -133,6 +133,17 @@
 | 41 | 2026-10-25 | AR | مقترح قانون الجنسية الإسبانية الجديد 2026 | `/ar/article/nueva-ley-nacionalidad-espanola-propuesta-pp-requisitos-2026` | منشور (SEO/GEO) |
 | 42 | 2026-10-29 | AR | أسباب رفض الإقامة غير الربحية في إسبانيا وكيفية تفاديها: دليل الطعن الإداري والتظلم القنصلي 2026 | `/ar/article/motivos-denegacion-visado-residencia-no-lucrativa-espana-recursos` | منشور (SEO/GEO) |
 | 43 | 2026-10-29 | AR | دليل كشف الحساب البنكي ومصادر الدخل السلبي للإقامة غير الربحية في إسبانيا 2026: حساب مؤشر IPREM للعائلات | `/ar/article/guia-demostracion-fondos-ingresos-pasivos-residencia-no-lucrativa` | منشور (SEO/GEO) |
+| 44 | 2026-11-12 | AR/EN | قصة نجاح معتمدة: صدور قرار موافقة إقامة الرحل الرقميين بالصمت الإداري الإيجابي | `/ar/article/aprobacion-nomada-digital-espana-silencio-administrativo-positivo` | منشور (Success Story) |
+| 45 | 2026-11-17 | AR/EN | قصة نجاح معتمدة: صدور موافقة إقامة أفراد عائلة الرحالة الرقمي حتى 2029 | `/ar/article/aprobacion-residencia-familiares-teletrabajador-nomada-digital-espana` | منشور (Success Story) |
+| 46 | 2026-11-18 | AR/EN | دراسة الماجستير في إسبانيا 2026: الفرق بين الماجستير الرسمي والخاص | `/ar/article/master-degree-spain-guide-2026` | منشور (SEO/GEO) |
+| 47 | 2026-11-18 | AR/EN | دليل القبول الجامعي للبكالوريوس في إسبانيا 2026: اختبارات PCE وUNEDasiss | `/ar/article/undergraduate-admission-pce-unedasiss-spain-2026` | منشور (SEO/GEO) |
+| 48 | 2026-11-18 | AR/EN | دراسة البكالوريوس والماجستير باللغة الإنجليزية في إسبانيا 2026 | `/ar/article/english-taught-degrees-spain-universities-2026` | منشور (SEO/GEO) |
+| 49 | 2026-11-18 | AR/EN | تكاليف الدراسة الجامعية والمعيشة في إسبانيا 2026 وحساب IPREM | `/ar/article/university-study-costs-living-expenses-spain-2026` | منشور (SEO/GEO) |
+| 50 | 2026-11-18 | AR/EN | تأشيرة البحث عن عمل بعد التخرج من الجامعة في إسبانيا 2026 | `/ar/article/post-study-job-search-residence-permit-spain-2026` | منشور (SEO/GEO) |
+| 51 | 2026-12-17 | AR/EN | عاجل ورسمي: رفع الحد الأدنى للأجور (SMI 2027) وراتب فيزا الرحل الرقميين إلى 3,001€ | `/ar/article/spain-smi-2027-digital-nomad-visa-income-update` | منشور (News / SEO/GEO) |
+| 52 | 2026-12-17 | AR/EN | أخبار الجريدة الرسمية وقوانين الهجرة في إسبانيا (نهاية 2026 – مطلع 2027) | `/ar/article/spain-immigration-law-boe-update-late-2026-2027` | منشور (News / SEO/GEO) |
+| 54 | 2026-12-17 | AR/EN | التكوين المهني في إسبانيا بدون لغة؟ شروط اللغة والتخصصات الأكثر طلباً 2026–2027 | `/ar/article/vocational-training-fp-spain-language-requirements-in-demand-majors` | منشور (SEO/GEO) |
+| 55 | 2026-12-17 | AR/EN | أسباب رفض تجديد الإقامة في إسبانيا وكيفية تفاديها ودليل الطعون وبطاقة TIE | `/ar/article/spain-residency-renewal-rejection-reasons-appeals-guide` | منشور (SEO/GEO) |
 
 
 ---

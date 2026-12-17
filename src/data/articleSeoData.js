@@ -278,6 +278,30 @@ export const articleSeoMeta = {
     descAr: "دليل تصريح إقامة البحث عن عمل لخريجي الجامعات الإسبانية 2026: الشروط، مهلة التقديم، والتحويل المباشر لإقامة وعمل بموجب القانون 14/2013.",
     descEn: "Complete legal guide to Spain's Post-Study Job Search Residence Permit 2026: Eligibility, strict deadlines, and switching directly to a work permit.",
   },
+  51: {
+    titleAr: "رفع الحد الأدنى للأجور 2027 وراتب النوماد | CrossWorld",
+    titleEn: "Spain 2027 SMI Hike & Nomad Income Rules | CrossWorld",
+    descAr: "رفع الحد الأدنى للأجور في إسبانيا لعام 2027 بموجب المرسوم 1013/2026 إلى 1,286 يورو وزيادة شرط راتب فيزا الرحل الرقميين إلى 3,001 يورو شهرياً.",
+    descEn: "Spain's Royal Decree 1013/2026 raises the 2027 minimum wage to €1,286/mo, lifting Digital Nomad Visa income thresholds to €3,000.67/mo in Jan 2027.",
+  },
+  52: {
+    titleAr: "أخبار قوانين الهجرة في إسبانيا 2026-2027 | CrossWorld",
+    titleEn: "Spain Immigration & BOE Updates Late 2026 | CrossWorld",
+    descAr: "رصد إخباري لمستجدات الهجرة في إسبانيا بنهاية 2026: وضع التسوية الاستثنائية بعد إغلاقها، إخطارات الجريدة الرسمية ومعايير اللائحة الجديدة.",
+    descEn: "Verified Q4 2026 Spain immigration news: closed RD 316/2026 regularization status, BOE notification deadlines, and RD 1155/2024 criteria.",
+  },
+  54: {
+    titleAr: "التكوين المهني بإسبانيا بدون لغة والتخصصات | CrossWorld",
+    titleEn: "FP in Spain: Language Rules & Top Majors | CrossWorld",
+    descAr: "دليل دراسة التكوين المهني في إسبانيا بدون لغة: حقيقة شروط اللغة، المسارات ثنائية اللغة، وأكثر التخصصات المهنية طلباً للتوظيف 2026-2027.",
+    descEn: "Study Vocational Training (FP) in Spain without Spanish? Explore language rules (B1/B2), bilingual tracks, bridging courses, and top-hiring majors.",
+  },
+  55: {
+    titleAr: "أسباب رفض تجديد الإقامة بإسبانيا والطعن | CrossWorld",
+    titleEn: "Spain Residency Renewal Rejection & Appeals | CrossWorld",
+    descAr: "تعرّف على أبرز 6 أسباب لرفض تجديد الإقامة في إسبانيا (الغياب، الملاءة المالية، الضرائب، السوابق)، مواعيد التجديد الآمنة، وطرق الطعن القانونية.",
+    descEn: "Prevent Spanish residency renewal refusals in 2026–2027: top 6 rejection reasons (absences, income, taxes), appeal deadlines, and EX-17 TIE steps.",
+  },
 
 };
 

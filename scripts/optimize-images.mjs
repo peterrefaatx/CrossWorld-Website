@@ -53,6 +53,10 @@ const ARTICLE_IMAGE_FILES = [
   "/images/articles/v2-english-taught-degrees-spain.jpg",
   "/images/articles/v2-university-costs-living-spain.jpg",
   "/images/articles/v2-post-study-job-search-spain.jpg",
+  "/images/articles/v2-spain-smi-2027-nomad-update.jpg",
+  "/images/articles/v2-spain-immigration-boe-update-2026.jpg",
+  "/images/articles/v2-fp-language-majors-spain.jpg",
+  "/images/articles/v2-spain-residency-renewal-rejections.jpg",
   "/images/spanish_citizenship_requirements_process_2026.jpg",
 ];
 

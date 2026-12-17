@@ -57,12 +57,17 @@ export default function RichArticleBody({
   const renderFormattedText = (text, depth = 0) => {
     if (!text) return null;
 
-    // Order matters: links and URLs first, then `code`, ***bold+italic***, **bold**, *italic*, then RTL BiDi helpers
-    const tokenRegex = /(\[[^\]]+\]\([^)]+\)|https?:\/\/[^\s]+|`[^`\n]+`|\*\*\*(?:(?!\*\*\*).)+\*\*\*|\*\*(?:(?!\*\*).)+\*\*|\*[^\s*](?:[^*\n]*[^\s*])?\*|\([A-Za-z0-9\s\-_+%/€.,&\u200E]+\)|\b[A-Z]\.(?:\u200E)?)/g;
+    // Order matters: links and URLs first, then `code`, ***bold+italic***, **bold**, *italic*, <br>, then RTL BiDi helpers
+    const tokenRegex = /(\[[^\]]+\]\([^)]+\)|https?:\/\/[^\s]+|`[^`\n]+`|\*\*\*(?:(?!\*\*\*).)+\*\*\*|\*\*(?:(?!\*\*).)+\*\*|\*[^\s*](?:[^*\n]*[^\s*])?\*|<br\s*\/?>|\([A-Za-z0-9\s\-_+%/€.,&\u200E]+\)|\b[A-Z]\.(?:\u200E)?)/gi;
     const parts = text.split(tokenRegex);
 
     return parts.map((part, index) => {
       if (!part) return null;
+
+      // Line break <br>
+      if (/^<br\s*\/?>$/i.test(part)) {
+        return <br key={index} />;
+      }
 
       // Inline code `code`
       const codeMatch = part.match(/^`([^`\n]+)`$/);
@@ -565,7 +570,7 @@ export default function RichArticleBody({
                             <th
                               key={hIdx}
                               dir={isRTL ? 'rtl' : 'ltr'}
-                              className={`py-3.5 px-4 font-bold tracking-tight whitespace-nowrap ${
+                              className={`py-3.5 px-4 font-bold tracking-tight min-w-[130px] sm:min-w-[145px] whitespace-normal ${
                                 align === 'center' ? 'text-center' : isRTL ? 'text-right' : 'text-left'
                               }`}
                               style={{ textAlign: align, unicodeBidi: 'plaintext' }}
@@ -590,7 +595,7 @@ export default function RichArticleBody({
                               <td
                                 key={cIdx}
                                 dir={isRTL ? 'rtl' : 'ltr'}
-                                className={`py-3 px-4 text-[#032C48]/85 leading-relaxed font-normal align-middle ${
+                                className={`py-3.5 px-4 text-[#032C48]/85 leading-relaxed font-normal align-top min-w-[130px] sm:min-w-[145px] ${
                                   align === 'center' ? 'text-center' : isRTL ? 'text-right' : 'text-left'
                                 }`}
                                 style={{ textAlign: align, unicodeBidi: 'plaintext' }}

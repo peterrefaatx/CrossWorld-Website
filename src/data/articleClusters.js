@@ -3,7 +3,7 @@
 export const ARTICLE_CLUSTERS = {
   digital_nomad: {
     key: 'digital_nomad',
-    ids: [10, 11, 12, 13, 14, 15, 17, 18, 29, 30, 31, 32, 33, 38, 40, 44, 45],
+    ids: [10, 11, 12, 13, 14, 15, 17, 18, 29, 30, 31, 32, 33, 38, 40, 44, 45, 51],
     hubPath: 'nomadas-digitales',
     serviceParam: 'digital-nomad',
     categoryEn: 'Digital Nomad Visa',
@@ -30,7 +30,7 @@ export const ARTICLE_CLUSTERS = {
   },
   vocational_fp: {
     key: 'vocational_fp',
-    ids: [35, 36, 37],
+    ids: [35, 36, 37, 54],
     hubPath: 'formacion-profesional',
     serviceParam: 'formacion-profesional',
     categoryEn: 'Vocational Training (FP)',
@@ -111,7 +111,7 @@ export const ARTICLE_CLUSTERS = {
   },
   arraigo_regularization: {
     key: 'arraigo_regularization',
-    ids: [1, 3, 4, 5, 34, 39, 41],
+    ids: [1, 3, 4, 5, 34, 39, 41, 52, 55],
     hubPath: 'arraigo-sociolaboral',
     serviceParam: 'arraigo-sociolaboral',
     categoryEn: 'Residency, Arraigo & Nationality',

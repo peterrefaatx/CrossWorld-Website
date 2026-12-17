@@ -7,7 +7,7 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.crossworldspain.com/ar/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.crossworldspain.com/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.crossworldspain.com/ar/" />
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -17,7 +17,7 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.crossworldspain.com/ar/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.crossworldspain.com/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.crossworldspain.com/ar/" />
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -207,7 +207,7 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.crossworldspain.com/ar/articles/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.crossworldspain.com/en/articles/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.crossworldspain.com/ar/articles/" />
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -217,7 +217,7 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.crossworldspain.com/ar/articles/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.crossworldspain.com/en/articles/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.crossworldspain.com/ar/articles/" />
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
   </url>
@@ -1158,6 +1158,86 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.crossworldspain.com/en/article/post-study-job-search-residence-permit-spain-2026/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.crossworldspain.com/ar/article/post-study-job-search-residence-permit-spain-2026/" />
     <lastmod>2026-11-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+
+  <url>
+    <loc>https://www.crossworldspain.com/ar/article/spain-smi-2027-digital-nomad-visa-income-update/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.crossworldspain.com/ar/article/spain-smi-2027-digital-nomad-visa-income-update/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.crossworldspain.com/en/article/spain-smi-2027-digital-nomad-visa-income-update/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.crossworldspain.com/ar/article/spain-smi-2027-digital-nomad-visa-income-update/" />
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <url>
+    <loc>https://www.crossworldspain.com/en/article/spain-smi-2027-digital-nomad-visa-income-update/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.crossworldspain.com/ar/article/spain-smi-2027-digital-nomad-visa-income-update/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.crossworldspain.com/en/article/spain-smi-2027-digital-nomad-visa-income-update/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.crossworldspain.com/ar/article/spain-smi-2027-digital-nomad-visa-income-update/" />
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+
+  <url>
+    <loc>https://www.crossworldspain.com/ar/article/spain-immigration-law-boe-update-late-2026-2027/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.crossworldspain.com/ar/article/spain-immigration-law-boe-update-late-2026-2027/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.crossworldspain.com/en/article/spain-immigration-law-boe-update-late-2026-2027/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.crossworldspain.com/ar/article/spain-immigration-law-boe-update-late-2026-2027/" />
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <url>
+    <loc>https://www.crossworldspain.com/en/article/spain-immigration-law-boe-update-late-2026-2027/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.crossworldspain.com/ar/article/spain-immigration-law-boe-update-late-2026-2027/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.crossworldspain.com/en/article/spain-immigration-law-boe-update-late-2026-2027/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.crossworldspain.com/ar/article/spain-immigration-law-boe-update-late-2026-2027/" />
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+
+  <url>
+    <loc>https://www.crossworldspain.com/ar/article/vocational-training-fp-spain-language-requirements-in-demand-majors/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.crossworldspain.com/ar/article/vocational-training-fp-spain-language-requirements-in-demand-majors/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.crossworldspain.com/en/article/vocational-training-fp-spain-language-requirements-in-demand-majors/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.crossworldspain.com/ar/article/vocational-training-fp-spain-language-requirements-in-demand-majors/" />
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <url>
+    <loc>https://www.crossworldspain.com/en/article/vocational-training-fp-spain-language-requirements-in-demand-majors/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.crossworldspain.com/ar/article/vocational-training-fp-spain-language-requirements-in-demand-majors/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.crossworldspain.com/en/article/vocational-training-fp-spain-language-requirements-in-demand-majors/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.crossworldspain.com/ar/article/vocational-training-fp-spain-language-requirements-in-demand-majors/" />
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+
+  <url>
+    <loc>https://www.crossworldspain.com/ar/article/spain-residency-renewal-rejection-reasons-appeals-guide/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.crossworldspain.com/ar/article/spain-residency-renewal-rejection-reasons-appeals-guide/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.crossworldspain.com/en/article/spain-residency-renewal-rejection-reasons-appeals-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.crossworldspain.com/ar/article/spain-residency-renewal-rejection-reasons-appeals-guide/" />
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <url>
+    <loc>https://www.crossworldspain.com/en/article/spain-residency-renewal-rejection-reasons-appeals-guide/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.crossworldspain.com/ar/article/spain-residency-renewal-rejection-reasons-appeals-guide/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.crossworldspain.com/en/article/spain-residency-renewal-rejection-reasons-appeals-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.crossworldspain.com/ar/article/spain-residency-renewal-rejection-reasons-appeals-guide/" />
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
