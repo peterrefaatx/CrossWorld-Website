@@ -1,6 +1,6 @@
 // CrossWorld Study Data Center Service Worker (Static-Feel Mobile Cache & Offline Shell)
-// v8: Added /datacenter/cutoffs + Midnight Navy shell + SWR app-shell navigation, Cache-first hashed /assets/*, Network-only /api/ & /auth/
-const CACHE_NAME = 'cw-datacenter-v8';
+// v9: Rebranded logo SVGs/PNGs (pure vector, SPAIN SOLUTIONS)
+const CACHE_NAME = 'cw-datacenter-v9';
 
 const KNOWN_DATACENTER_PATHS = new Set([
   '/datacenter',

@@ -182,16 +182,16 @@
     var path = window.location.pathname;
     if (path.indexOf('/team') === 0) {
       var touch = document.querySelector('link[rel="apple-touch-icon"]');
-      if (touch) touch.setAttribute('href', '/team-apple-touch-icon.png?v=20');
+      if (touch) touch.setAttribute('href', '/team-apple-touch-icon.png?v=21');
       var manifest = document.querySelector('link[rel="manifest"]');
-      if (manifest) manifest.setAttribute('href', '/team.webmanifest?v=20');
+      if (manifest) manifest.setAttribute('href', '/team.webmanifest?v=21');
       var title = document.querySelector('meta[name="apple-mobile-web-app-title"]');
       if (title) title.setAttribute('content', 'CrossWorld Tasks');
     } else if (path.indexOf('/islamworld') === 0) {
       var touchAdmin = document.querySelector('link[rel="apple-touch-icon"]');
-      if (touchAdmin) touchAdmin.setAttribute('href', '/admin-apple-touch-icon.png?v=20');
+      if (touchAdmin) touchAdmin.setAttribute('href', '/admin-apple-touch-icon.png?v=21');
       var manifestAdmin = document.querySelector('link[rel="manifest"]');
-      if (manifestAdmin) manifestAdmin.setAttribute('href', '/admin.webmanifest?v=20');
+      if (manifestAdmin) manifestAdmin.setAttribute('href', '/admin.webmanifest?v=21');
       var titleAdmin = document.querySelector('meta[name="apple-mobile-web-app-title"]');
       if (titleAdmin) titleAdmin.setAttribute('content', 'CrossWorld Admin');
     }

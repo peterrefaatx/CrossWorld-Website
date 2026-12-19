@@ -1351,11 +1351,11 @@ export function prerender() {
     .replace(/<link rel="canonical"[^>]*>/i, '')
     .replace(
       /<link rel="apple-touch-icon"[^>]*>/i,
-      '<link rel="apple-touch-icon" sizes="180x180" href="/team-apple-touch-icon.png?v=20" />'
+      '<link rel="apple-touch-icon" sizes="180x180" href="/team-apple-touch-icon.png?v=21" />'
     )
     .replace(
       /<link rel="manifest"[^>]*>/i,
-      '<link rel="manifest" href="/team.webmanifest?v=20" />'
+      '<link rel="manifest" href="/team.webmanifest?v=21" />'
     )
     .replace(
       /<meta name="apple-mobile-web-app-title"[^>]*>/i,
@@ -1385,11 +1385,11 @@ export function prerender() {
     .replace(/<link rel="canonical"[^>]*>/i, '')
     .replace(
       /<link rel="apple-touch-icon"[^>]*>/i,
-      '<link rel="apple-touch-icon" sizes="180x180" href="/admin-apple-touch-icon.png?v=20" />'
+      '<link rel="apple-touch-icon" sizes="180x180" href="/admin-apple-touch-icon.png?v=21" />'
     )
     .replace(
       /<link rel="manifest"[^>]*>/i,
-      '<link rel="manifest" href="/admin.webmanifest?v=20" />'
+      '<link rel="manifest" href="/admin.webmanifest?v=21" />'
     )
     .replace(
       /<meta name="apple-mobile-web-app-title"[^>]*>/i,

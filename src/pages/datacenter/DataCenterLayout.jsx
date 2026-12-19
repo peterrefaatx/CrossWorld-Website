@@ -190,11 +190,11 @@ function DataCenterShell() {
 
     const manifest = document.querySelector('link[rel="manifest"]');
     const prevManifest = manifest ? manifest.getAttribute("href") : null;
-    if (manifest) manifest.setAttribute("href", "/datacenter.webmanifest?v=2");
+    if (manifest) manifest.setAttribute("href", "/datacenter.webmanifest?v=3");
 
     const touchIcon = document.querySelector('link[rel="apple-touch-icon"]');
     const prevTouch = touchIcon ? touchIcon.getAttribute("href") : null;
-    if (touchIcon) touchIcon.setAttribute("href", "/team-apple-touch-icon.png?v=20");
+    if (touchIcon) touchIcon.setAttribute("href", "/team-apple-touch-icon.png?v=21");
 
     const appTitle = document.querySelector('meta[name="apple-mobile-web-app-title"]');
     const prevAppTitle = appTitle ? appTitle.getAttribute("content") : null;
