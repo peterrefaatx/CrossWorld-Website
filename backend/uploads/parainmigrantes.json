@@ -7,6 +7,23 @@
   },
   "articles": [
     {
+      "id": "https://www.parainmigrantes.info/?p=25415",
+      "titleOriginal": "España necesita más trabajadores extranjeros",
+      "descriptionOriginal": "EL PP quiere construir 1 millón de viviendas, por lo que se necesitará más trabajadores. Te lo cuento aquí.",
+      "content": "EL PP quiere construir 1 millón de viviendas, por lo que se necesitará más trabajadores. Te lo cuento aquí.",
+      "link": "https://www.parainmigrantes.info/espana-seguira-necesitando-trabajadores-extranjeros-751/",
+      "pubDate": "Mon, 21 Dec 2026 08:50:00 +0000",
+      "image": null,
+      "source": "parainmigrantes.info",
+      "author": "Para Inmigrantes",
+      "title": "إسبانيا تحتاج إلى المزيد من العمال الأجانب",
+      "titleEs": "España necesita más trabajadores extranjeros",
+      "titleEn": "Spain needs more foreign workers",
+      "description": "يريد حزب الشعب بناء مليون منزل، لذلك ستكون هناك حاجة إلى المزيد من العمال. أقول لك هنا.",
+      "descriptionEs": "EL PP quiere construir 1 millón de viviendas, por lo que se necesitará más trabajadores. Te lo cuento aquí.",
+      "descriptionEn": "The PP wants to build 1 million homes, so more workers will be needed. I tell you here."
+    },
+    {
       "id": "https://www.parainmigrantes.info/?p=351302",
       "titleOriginal": "Regularización: ¿Cuándo me toca modificar?",
       "descriptionOriginal": "Si solicitaste un permiso de residencia gracias a la Regularización Extraordinaria de 2026, debes saber que ya se acerca el momento de comenzar a pensar en la modificación. ¿Quieres saber cuándo podrá...",
@@ -328,24 +345,7 @@
       "description": "إذا كنت قد حصلت بالفعل على إقامتك من خلال عملية التنظيم، فإننا نوضح لك أفراد العائلة الذين ستتمكن من لم شملهم معهم وإحضارهم معك إلى إسبانيا.",
       "descriptionEs": "Si tienes ya tu residencia concedida por el proceso de Regularización, te explicamos cuáles son los familiares a los que vas a poder reagrupar y traer contigo a España.",
       "descriptionEn": "If you already have your residence granted through the Regularization process, we explain which family members you will be able to reunite with and bring with you to Spain."
-    },
-    {
-      "id": "https://www.parainmigrantes.info/?p=271812",
-      "titleOriginal": "Cómo traer a tus padres a España en 2026",
-      "descriptionOriginal": "Si ya eres español y quieres traer a tus padres a España o ya están aquí y no tienen papeles, estos son los requisitos y documentos que necesitas para conseguirles un permiso de residencia.",
-      "content": "Si ya eres español y quieres traer a tus padres a España o ya están aquí y no tienen papeles, estos son los requisitos y documentos que necesitas para conseguirles un permiso de residencia.",
-      "link": "https://www.parainmigrantes.info/como-traer-a-mis-padres-a-espan%cc%83a-en-2022/",
-      "pubDate": "Wed, 11 Nov 2026 07:15:00 +0000",
-      "image": "https://www.parainmigrantes.info/wp-content/uploads/2025/10/d7cdo39wwxo.jpg",
-      "source": "parainmigrantes.info",
-      "author": "Estefanía Parainmigrantes",
-      "title": "كيفية إحضار والديك إلى إسبانيا في عام 2026",
-      "titleEs": "Cómo traer a tus padres a España en 2026",
-      "titleEn": "How to bring your parents to Spain in 2026",
-      "description": "إذا كنت إسبانيًا بالفعل وترغب في إحضار والديك إلى إسبانيا أو أنهما موجودان هنا بالفعل وليس لديهما أوراق، فهذه هي المتطلبات والمستندات التي تحتاجها للحصول على تصريح إقامة لهم.",
-      "descriptionEs": "Si ya eres español y quieres traer a tus padres a España o ya están aquí y no tienen papeles, estos son los requisitos y documentos que necesitas para conseguirles un permiso de residencia.",
-      "descriptionEn": "If you are already Spanish and want to bring your parents to Spain or they are already here and do not have papers, these are the requirements and documents you need to get them a residence permit."
     }
   ],
-  "cachedAt": "2026-12-19T20:25:13.787Z"
+  "cachedAt": "2026-12-21T11:33:13.634Z"
 }

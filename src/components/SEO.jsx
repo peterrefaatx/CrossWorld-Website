@@ -198,10 +198,13 @@ export default function SEO({
   schema = null,
   breadcrumbs = null,
   articleMeta = null,
+  langOverride = null,
 } = {}) {
   const { t, i18n } = useTranslation();
   const location = useLocation();
-  const currentLang = i18n?.language === 'en' ? 'en' : 'ar';
+  const currentLang = langOverride === 'en' || langOverride === 'ar'
+    ? langOverride
+    : (i18n?.language === 'en' ? 'en' : 'ar');
 
   useEffect(() => {
     // 1. Resolve localized title

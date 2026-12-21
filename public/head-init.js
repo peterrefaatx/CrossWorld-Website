@@ -3,6 +3,7 @@
   try {
     var p = window.location.pathname;
     var isContact = p.indexOf('/contact') !== -1;
+    var isLinktree = p.indexOf('/linktree') !== -1;
     var isTeam = p.indexOf('/team') !== -1 || p.indexOf('/datacenter') !== -1;
     var isAdmin = p.indexOf('/islamworld') !== -1;
     var isApp = isTeam || isAdmin;
@@ -12,7 +13,7 @@
 
     var isDark = isApp
       ? (savedAdminTheme !== 'zinc')
-      : (!isContact && savedTheme !== 'light');
+      : (!isContact && !isLinktree && savedTheme !== 'light');
 
     var root = document.documentElement;
     if (isTeam) {
@@ -31,6 +32,12 @@
       root.style.colorScheme = 'light';
       themeColor = '#ffffff';
       bgColor = '#F8FAFB';
+    } else if (isLinktree) {
+      root.classList.remove('contact-active');
+      root.classList.remove('dark');
+      root.style.colorScheme = 'light';
+      themeColor = '#ffffff';
+      bgColor = '#ffffff';
     } else if (isApp) {
       root.classList.remove('contact-active');
       if (isDark) {
