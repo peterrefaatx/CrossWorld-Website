@@ -144,6 +144,7 @@
 | 52 | 2026-12-17 | AR/EN | أخبار الجريدة الرسمية وقوانين الهجرة في إسبانيا (نهاية 2026 – مطلع 2027) | `/ar/article/spain-immigration-law-boe-update-late-2026-2027` | منشور (News / SEO/GEO) |
 | 54 | 2026-12-17 | AR/EN | التكوين المهني في إسبانيا بدون لغة؟ شروط اللغة والتخصصات الأكثر طلباً 2026–2027 | `/ar/article/vocational-training-fp-spain-language-requirements-in-demand-majors` | منشور (SEO/GEO) |
 | 55 | 2026-12-17 | AR/EN | أسباب رفض تجديد الإقامة في إسبانيا وكيفية تفاديها ودليل الطعون وبطاقة TIE | `/ar/article/spain-residency-renewal-rejection-reasons-appeals-guide` | منشور (SEO/GEO) |
+| 56 | 2026-12-21 | AR/EN | قصة نجاح معتمدة: موافقة رسمية لإقامة الرحل الرقميين حتى ديسمبر 2029 لمستقل مصري (Autónomo) | `/ar/article/aprobacion-nomada-digital-espana-egipto-autonomo-diciembre-2026` | منشور (Success Story) |
 
 
 ---

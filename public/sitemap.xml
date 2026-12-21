@@ -7,7 +7,7 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.crossworldspain.com/ar/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.crossworldspain.com/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.crossworldspain.com/ar/" />
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -17,7 +17,7 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.crossworldspain.com/ar/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.crossworldspain.com/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.crossworldspain.com/ar/" />
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -207,7 +207,7 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.crossworldspain.com/ar/articles/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.crossworldspain.com/en/articles/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.crossworldspain.com/ar/articles/" />
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -217,7 +217,7 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.crossworldspain.com/ar/articles/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.crossworldspain.com/en/articles/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.crossworldspain.com/ar/articles/" />
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
   </url>
@@ -1238,6 +1238,26 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.crossworldspain.com/en/article/spain-residency-renewal-rejection-reasons-appeals-guide/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.crossworldspain.com/ar/article/spain-residency-renewal-rejection-reasons-appeals-guide/" />
     <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+
+  <url>
+    <loc>https://www.crossworldspain.com/ar/article/aprobacion-nomada-digital-espana-egipto-autonomo-diciembre-2026/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.crossworldspain.com/ar/article/aprobacion-nomada-digital-espana-egipto-autonomo-diciembre-2026/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.crossworldspain.com/en/article/spain-digital-nomad-visa-approved-egypt-autonomo-december-2026/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.crossworldspain.com/ar/article/aprobacion-nomada-digital-espana-egipto-autonomo-diciembre-2026/" />
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <url>
+    <loc>https://www.crossworldspain.com/en/article/spain-digital-nomad-visa-approved-egypt-autonomo-december-2026/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.crossworldspain.com/ar/article/aprobacion-nomada-digital-espana-egipto-autonomo-diciembre-2026/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.crossworldspain.com/en/article/spain-digital-nomad-visa-approved-egypt-autonomo-december-2026/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.crossworldspain.com/ar/article/aprobacion-nomada-digital-espana-egipto-autonomo-diciembre-2026/" />
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
