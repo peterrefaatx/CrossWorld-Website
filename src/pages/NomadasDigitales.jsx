@@ -178,6 +178,22 @@ function NomadasDigitales() {
   const clientProofs = useMemo(
     () => [
       {
+        id: "nomad-autonomo-dec-2026",
+        tag: isRTL ? "موافقة صريحة · UGE مدريد" : "Explicit Approval · UGE Madrid",
+        title: isRTL
+          ? "موافقة إقامة ٣ سنوات حتى ديسمبر ٢٠٢٩ (Autónomo)"
+          : "3-Year Residence Approval: Remote Freelancer (Dec 2029)",
+        image: "/images/articles/approval-digital-nomad-egypt-autonomo-2029.jpg",
+        alt: isRTL
+          ? "قرار موافقة رسمي لإقامة الرحل الرقميين في إسبانيا حتى ديسمبر 2029 لمستقل مصري"
+          : "Official Spain Digital Nomad 3-Year Residence Approval Until December 2029 for Egyptian Freelancer",
+        authority: "UGE-CE (Madrid)",
+        validity: isRTL ? "٣ سنوات حتى ٢٠٢٩" : "3 Years (Dec 2029)",
+        articleSlug: isRTL
+          ? "aprobacion-nomada-digital-espana-egipto-autonomo-diciembre-2026"
+          : "spain-digital-nomad-visa-approved-egypt-autonomo-december-2026",
+      },
+      {
         id: "nomad-silencio-positivo",
         tag: isRTL ? "صمت إداري إيجابي · UGE مدريد" : "Positive Silence · UGE Madrid",
         title: isRTL
