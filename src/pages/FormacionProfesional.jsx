@@ -3,162 +3,60 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   GraduationCap,
-  BookOpen,
-  ShieldCheck,
   Globe,
   Award,
-  AlertTriangle,
-  FileCheck2,
-  Calendar,
-  DollarSign,
-  Clock,
   Briefcase,
-  ChevronDown,
-  CheckCircle2,
-  MessageCircle,
-  Mail,
-  MapPin,
-  HelpCircle,
   ArrowUpRight,
   Lightbulb,
   Wrench,
-  Sparkles,
-  Building2,
   School,
-  Hourglass,
   BadgeCheck,
   TrendingUp,
+  Check,
 } from "lucide-react";
 import SEO from "../components/SEO";
 import ServiceHero from "../components/services/ServiceHero";
 import ServiceStatsBar from "../components/services/ServiceStatsBar";
-import { CONTACT, getWhatsAppUrl } from "@/config/constants";
-
-// Sticky Sidebar matching brand architectural design
-const Sidebar = memo(() => {
-  const { t, i18n } = useTranslation();
-  const currentLang = i18n.language || "ar";
-  const isRTL = currentLang === "ar" || currentLang.startsWith("ar");
-
-  const whatsappUrl = getWhatsAppUrl("formacionProfesional", isRTL);
-
-  const tocItems = [
-    { id: "what-is", label: isRTL ? "ما هو التكوين المهني (FP)؟" : "What is Vocational Training (FP)?" },
-    { id: "our-services", label: isRTL ? "خدمات CrossWorld (معادلة، قبول، تأشيرة)" : "CrossWorld Services (Homologation, Admission, Visa)" },
-    { id: "timeline-alert", label: isRTL ? "الجدول الزمني (البدء قبل 8 أشهر)" : "Recommended 8-Month Timeline" },
-    { id: "facts", label: isRTL ? "نظرة سريعة ومعايير ٢٠٢٦" : "Quick Facts & 2026 Standards" },
-    { id: "specialties", label: isRTL ? "التخصصات الأكثر طلباً للتوظيف" : "High-Demand Job Specialties" },
-    { id: "public-vs-private", label: isRTL ? "مقارنة FP الحكومي مقابل الخاص" : "Public vs Private FP Comparison" },
-    { id: "guides", label: isRTL ? "أدلة ومقالات التكوين المهني" : "FP In-Depth Guides" },
-    { id: "faq", label: isRTL ? "الأسئلة الشائعة" : "Frequently Asked Questions" },
-  ];
-
-  return (
-    <aside className="space-y-6 lg:sticky lg:top-24 self-start hidden lg:block">
-      {/* Primary Action Card */}
-      <div className="bg-[#032C48] text-white p-7 rounded-2xl border-0 shadow-xl relative overflow-hidden">
-        {/* Subtle Stencil Watermark */}
-        <div
-          className="absolute -bottom-10 -right-10 rtl:-left-10 rtl:right-auto w-40 h-40 opacity-10 pointer-events-none select-none"
-          aria-hidden="true"
-        >
-          <img
-            src="/images/logostencil.svg"
-            alt=""
-            className="w-full h-full object-contain"
-          />
-        </div>
-
-        <div className="relative z-10">
-          <h3 className="text-xl font-bold text-white mb-2 leading-snug">
-            {isRTL ? "هل تخطط لدراسة FP في إسبانيا؟" : "Planning to Study FP in Spain?"}
-          </h3>
-
-          <p className="text-sm text-white/80 leading-relaxed mb-6">
-            {isRTL
-              ? "فريقنا القانوني والأكاديمي في مدريد يتولى معادلة شهادتك، تأمين قبولك المعتمد، واستخراج تأشيرتك وإقامتك مع حق العمل القانوني."
-              : "Our bilingual team in Madrid handles your degree homologation, certified institute admission, and complete student visa file with work rights."}
-          </p>
-
-          <div className="space-y-3">
-            <Link
-              to={`/${currentLang}/contact/?service=fp`}
-              className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-sm transition-colors rounded-full shadow-md hover:-translate-y-0.5"
-            >
-              <span>{isRTL ? "احجز استشارتك الأكاديمية" : "Book Free Consultation"}</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
-
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-white/10 hover:bg-white/15 text-white border border-white/20 backdrop-blur-xs font-bold text-sm transition-all rounded-full shadow-xs hover:-translate-y-0.5 active:scale-98"
-            >
-              <MessageCircle className="w-4 h-4 text-[#25D366]" />
-              <span>{isRTL ? "تواصل عبر واتساب" : "Chat on WhatsApp"}</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* Table of Contents */}
-      <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
-        <h4 className="text-sm font-bold text-[#032C48] mb-4 pb-3 border-b border-slate-100 flex items-center justify-between">
-          <span>{isRTL ? "محتويات الدليل" : "Guide Contents"}</span>
-          <span className="w-2 h-2 rounded-full bg-[#F15F22]" />
-        </h4>
-        <ul className="space-y-2">
-          {tocItems.map((item) => (
-            <li key={item.id}>
-              <a
-                href={`#${item.id}`}
-                className="flex items-center gap-2.5 px-3 py-2 text-xs sm:text-[13px] text-[#032C48]/75 hover:text-[#F15F22] hover:bg-[#EEF4F8] transition-colors rounded-xl font-medium"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#032C48]/30 shrink-0" />
-                <span className="truncate">{item.label}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      {/* Madrid Headquarters Contacts */}
-      <div className="bg-[#F8FAFC] p-6 rounded-2xl border border-slate-200/80 shadow-xs text-xs space-y-3.5">
-        <div className="flex items-center gap-2 font-bold text-sm text-[#032C48] pb-3 border-b border-slate-200/60">
-          <MapPin className="w-4 h-4 text-[#F15F22]" />
-          <span>{isRTL ? "مكتب مدريد الرسمي" : "Madrid Headquarters"}</span>
-        </div>
-        <p className="text-[#032C48]/75 leading-relaxed">
-          {CONTACT.address}
-        </p>
-        <div className="flex items-center gap-2 text-[#032C48]/80">
-          <Clock className="w-3.5 h-3.5 text-[#F15F22]" />
-          <span>{isRTL ? CONTACT.workingHours : CONTACT.workingHoursEn}</span>
-        </div>
-        <div className="flex items-center gap-2 text-[#032C48]/80">
-          <Mail className="w-3.5 h-3.5 text-[#F15F22]" />
-          <a href={`mailto:${CONTACT.email}`} className="hover:text-[#F15F22] transition-colors">
-            {CONTACT.email}
-          </a>
-        </div>
-      </div>
-    </aside>
-  );
-});
-
-Sidebar.displayName = "Sidebar";
+import {
+  ServiceDossierShell,
+  EditorialHeading,
+  SnapshotLedger,
+  OpenBenefitsList,
+  CalmNotice,
+  DossierStepsList,
+  ServiceMobileCta,
+  HairlineFaq,
+  GuidesShelf,
+  CheckBullet,
+} from "../components/services/ServiceDossier";
+import { getWhatsAppUrl } from "@/config/constants";
 
 function FormacionProfesional() {
-  const { t, i18n } = useTranslation();
+  const { i18n } = useTranslation();
   const currentLang = i18n.language || "ar";
   const isRTL = currentLang === "ar" || currentLang.startsWith("ar");
 
-  const [openFaq, setOpenFaq] = useState(null);
+  const [openFaq, setOpenFaq] = useState(0);
 
   const toggleFaq = (index) => {
     setOpenFaq((prev) => (prev === index ? null : index));
   };
+
+  const whatsappUrl = getWhatsAppUrl("formacionProfesional", isRTL);
+  const contactUrl = `/${currentLang}/contact/?service=fp`;
+
+  const tocItems = useMemo(
+    () => [
+      { id: "what-is", label: isRTL ? "ما هو التكوين المهني؟" : "What is FP?" },
+      { id: "our-services", label: isRTL ? "خدماتنا والجدول الزمني" : "Services & timeline" },
+      { id: "facts", label: isRTL ? "الأرقام والمعايير" : "Key terms" },
+      { id: "specialties", label: isRTL ? "التخصصات المطلوبة" : "Top specialties" },
+      { id: "public-vs-private", label: isRTL ? "الحكومي مقابل الخاص" : "Public vs Private" },
+      { id: "guides", label: isRTL ? "أدلة FP" : "FP guides" },
+      { id: "faq", label: isRTL ? "الأسئلة الشائعة" : "FAQ" },
+    ],
+    [isRTL]
+  );
 
   // 4 Key Metrics Bar
   const keyStats = useMemo(
@@ -171,32 +69,48 @@ function FormacionProfesional() {
     [isRTL]
   );
 
-  // Core Pillars / FP Benefits Bento Cards
+  // Core Pillars / FP Benefits (open-canvas hairline list)
   const pillars = useMemo(
     () => [
       {
         icon: Award,
         title: isRTL ? "شهادة فنية أوروبية رسمية" : "Official European Technical Degree",
-        desc: isRTL
-          ? "تمنحك برامج FP شهادة رسمية صادرة ومعتمدة من وزارة التعليم الإسبانية (Título de Técnico أو Técnico Superior) معترف بها عبر كافة دول الاتحاد الأوروبي وسوق العمل العالمي."
-          : "Official state diplomas accredited by Spain's Ministry of Education, recognized throughout the EU and global technical labor markets.",
-        bg: "bg-[#EEF4F8]",
+        desc: isRTL ? (
+          <>
+            تمنحك برامج <bdi dir="ltr">FP</bdi> شهادة رسمية صادرة ومعتمدة من وزارة التعليم الإسبانية (
+            <bdi dir="ltr">Título de Técnico</bdi> أو <bdi dir="ltr">Técnico Superior</bdi>) معترف بها
+            عبر كافة دول الاتحاد الأوروبي وسوق العمل العالمي.
+          </>
+        ) : (
+          "Official state diplomas accredited by Spain's Ministry of Education, recognized throughout the EU and global technical labor markets."
+        ),
       },
       {
         icon: Briefcase,
         title: isRTL ? "حق العمل المباشر ٣٠ ساعة" : "Direct 30h/Week Work Permission",
-        desc: isRTL
-          ? "تمنحك بطاقة إقامة الطالب (TIE) لحاملي برامج التكوين المهني ترخيصاً تلقائياً لممارسة العمل القانوني بما يصل إلى ٣٠ ساعة أسبوعياً بعقد عمل متزامن مع دراستك."
-          : "Your student residence card (TIE) includes automatic legal authorization to work up to 30 hours per week under official employment contracts.",
-        bg: "bg-[#EAEFF5]",
+        desc: isRTL ? (
+          <>
+            تمنحك بطاقة إقامة الطالب (<bdi dir="ltr">TIE</bdi>) لحاملي برامج التكوين المهني ترخيصاً
+            تلقائياً لممارسة العمل القانوني بما يصل إلى <span className="tabular-nums">30</span> ساعة
+            أسبوعياً بعقد عمل متزامن مع دراستك.
+          </>
+        ) : (
+          "Your student residence card (TIE) includes automatic legal authorization to work up to 30 hours per week under official employment contracts."
+        ),
       },
       {
         icon: Wrench,
         title: isRTL ? "تدريب عملي إلزامي FCT في شركات إسبانية" : "Mandatory Company Training (FCT)",
-        desc: isRTL
-          ? "يشتمل كل برنامج FP على ما بين ٣٥٠ إلى ٤٠٠ ساعة تدريب ميداني إلزامي في شركات رائدة في إسبانيا، مما يمنحك خبرة أوروبية حقيقية وفرصة مباشرة للحصول على عقد عمل رسمي."
-          : "Every curriculum integrates 350-400 mandatory hours at Spanish companies, providing verified real-world European work experience and direct hiring channels.",
-        bg: "bg-[#E4ECE7]",
+        desc: isRTL ? (
+          <>
+            يشتمل كل برنامج <bdi dir="ltr">FP</bdi> على ما بين{" "}
+            <span className="tabular-nums">350</span> إلى <span className="tabular-nums">400</span>{" "}
+            ساعة تدريب ميداني إلزامي في شركات رائدة في إسبانيا، مما يمنحك خبرة أوروبية حقيقية وفرصة
+            مباشرة للحصول على عقد عمل رسمي.
+          </>
+        ) : (
+          "Every curriculum integrates 350-400 mandatory hours at Spanish companies, providing verified real-world European work experience and direct hiring channels."
+        ),
       },
       {
         icon: TrendingUp,
@@ -204,15 +118,19 @@ function FormacionProfesional() {
         desc: isRTL
           ? "بموجب إصلاحات قانون الهجرة الإسباني، يمكنك تعديل إقامة الطالب فور التخرج والحصول على عقد عمل إلى إقامة وعمل نظامية دون الحاجة للانتظار ٣ سنوات السابقة."
           : "Under Spain's latest immigration reforms, graduates can modify directly to full employment residency (Cuenta Ajena) upon securing a contract, with zero waiting years.",
-        bg: "bg-[#EDEFEA]",
       },
       {
         icon: School,
         title: isRTL ? "بوابة مباشرة للجامعة بدون Selectividad" : "Direct University Path Without Selectividad",
-        desc: isRTL
-          ? "خريجو Grado Superior مؤهلون للالتحاق المباشر بالجامعات الإسبانية لدراسة البكالوريوس بدون خوض اختبارات القبول المعقدة (Selectividad)، مع معادلة ساعات دراسية معتمدة."
-          : "Grado Superior graduates enter Spanish university Bachelor degrees directly without taking entrance examinations (Selectividad), transferring credit hours.",
-        bg: "bg-[#DFE9F4]",
+        desc: isRTL ? (
+          <>
+            خريجو <bdi dir="ltr">Grado Superior</bdi> مؤهلون للالتحاق المباشر بالجامعات الإسبانية
+            لدراسة البكالوريوس بدون خوض اختبارات القبول المعقدة (
+            <bdi dir="ltr">Selectividad</bdi>)، مع معادلة ساعات دراسية معتمدة.
+          </>
+        ) : (
+          "Grado Superior graduates enter Spanish university Bachelor degrees directly without taking entrance examinations (Selectividad), transferring credit hours."
+        ),
       },
       {
         icon: Globe,
@@ -220,165 +138,299 @@ function FormacionProfesional() {
         desc: isRTL
           ? "تتيح لك بطاقة الإقامة الدراسية الإسبانية السفر والتنقل بحرية تامة دون تأشيرة عبر ٢٩ دولة في منطقة الشنغن طوال فترة دراستك وتدريبك المهني."
           : "Enjoy full visa-free travel throughout 29 European Schengen member states for the entire validity of your Spanish academic stay.",
-        bg: "bg-[#EAEFF5]",
       },
     ],
     [isRTL]
   );
 
-  // Quick Facts Grid
+  // 3 Sequential CrossWorld Services
+  const serviceSteps = useMemo(
+    () => [
+      {
+        title: isRTL ? "معادلة الشهادة (Homologación)" : "Diploma Homologation",
+        desc: isRTL
+          ? "معادلة شهادة الثانوية العامة أو الفنية لدى وزارة التعليم الإسبانية، مراجعة تصديقات الأبوستيل، الترجمة المحلفة الرسمية، واستخراج وثيقة (Volante Condicional) التي تتيح لك التسجيل الفوري — إلزامية للتسجيل والحصول على المقعد."
+          : "Official diploma recognition via Spain's Ministry of Education, Hague Apostille audit, certified sworn Spanish translation, and fast-track Volante issuance — essential for official registration.",
+      },
+      {
+        title: isRTL ? "القبول الدراسي (Admisión)" : "Academic Admission",
+        desc: isRTL
+          ? "مساعدتك في اختيار تخصص Grado Superior الأكثر طلباً، التقديم عبر المنصات الإقليمية للمراكز الحكومية، أو تأمين القبول الفوري في المعاهد الخاصة المعتمدة رسمياً، واستخراج خطاب القبول (Carta de Admisión) المعتمد للسفارة."
+          : "Selecting high-demand vocational programs, submitting files through regional public admission portals, or securing guaranteed placement at certified private institutes with a visa-ready acceptance letter.",
+      },
+      {
+        title: isRTL ? "التأشيرة وإقامة الطالب" : "Student Visa & Residency",
+        desc: isRTL
+          ? "تجهيز ملف التأشيرة كاملاً للسفارة الإسبانية في بلدك (الملاءة المالية IPREM، التأمين الطبي الإسباني Sin Copago، الفحص الطبي والسوابق)، أو التقديم الإلكتروني المباشر من داخل إسبانيا خلال أول 60 يوماً."
+          : "Full visa file compilation for the Spanish Embassy (financial solvency IPREM, compliant health insurance Sin Copago, background clearances), or direct in-Spain 60-day filing.",
+      },
+    ],
+    [isRTL]
+  );
+
+  // Quick Facts Ledger (6 balanced 3x2 items; remaining 2 rendered cleanly below)
   const quickFacts = useMemo(
     () => [
       {
         label: isRTL ? "المدة الإجمالية للبرنامج" : "Total Program Duration",
-        value: isRTL ? "سنتان أكاديميتان (٢٠٠٠ ساعة إجمالية)" : "2 Academic Years (2000 total hours)",
-        icon: Calendar,
+        value: isRTL ? "سنتان أكاديميتان" : "2 Academic Years",
+        note: isRTL ? "2,000 ساعة دراسية إجمالية" : "2,000 total hours",
       },
       {
         label: isRTL ? "تكلفة FP الحكومي" : "Public FP Tuition",
-        value: isRTL ? "رسوم تسجيل رمزية ومنخفضة" : "Nominal / low registration fees",
-        icon: DollarSign,
+        value: isRTL ? "رسوم رمزية" : "Nominal fees",
+        note: isRTL ? "رسوم تسجيل رمزية ومنخفضة" : "Low registration fees",
       },
       {
         label: isRTL ? "تكلفة FP الخاص المعتمد" : "Private Authorized FP Tuition",
-        value: isRTL ? "رسوم دراسية معقولة تختلف حسب التخصص والمركز (مع خطط سداد ميسرة)" : "Moderate tuition fees varying by program & center (flexible plans)",
-        icon: Building2,
+        value: isRTL ? "رسوم معقولة" : "Moderate tuition",
+        note: isRTL
+          ? "تختلف حسب التخصص والمركز مع خطط سداد ميسرة"
+          : "Varies by program & center (flexible plans)",
       },
       {
         label: isRTL ? "ساعات العمل القانونية المسموحة" : "Permitted Work Hours",
-        value: isRTL ? "حتى ٣٠ ساعة أسبوعياً بتصريح تلقائي" : "Up to 30h/week automatic work rights",
-        icon: Briefcase,
+        value: isRTL ? "حتى 30 ساعة" : "Up to 30h/week",
+        note: isRTL ? "أسبوعياً بتصريح تلقائي" : "Automatic work rights",
       },
       {
-        label: isRTL ? "ساعات التدريب العملي FCT" : "Internship Hours (FCT)",
-        value: isRTL ? "٤٠٠ ساعة إلزامية داخل شركات إسبانية" : "400 mandatory hours at Spanish companies",
-        icon: Wrench,
+        label: isRTL ? "ساعات التدريب العملي (FCT)" : "Internship Hours (FCT)",
+        value: isRTL ? "400 ساعة" : "400 hours",
+        note: isRTL
+          ? "إلزامية داخل شركات إسبانية"
+          : "Mandatory at Spanish companies",
       },
       {
-        label: isRTL ? "معادلة الشهادة (Homologación)" : "Diploma Homologation",
-        value: isRTL ? "إلزامية للثانوية العامة عبر وزارة التعليم" : "Mandatory via Ministry of Education",
-        icon: BookOpen,
-      },
-      {
-        label: isRTL ? "مستوى اللغة الإسبانية المطلوب" : "Spanish Language Standard",
-        value: isRTL ? "مستوى B1 إلى B2 للدراسة والاندماج" : "B1 to B2 for classes and workplace",
-        icon: Globe,
-      },
-      {
-        label: isRTL ? "التأمين الصحي الإسباني" : "Spanish Health Insurance",
-        value: isRTL ? "تأمين خاص شامل بدون مدفوعات مشتركة (Sin Copago)" : "Full private insurance with no copay",
-        icon: ShieldCheck,
+        label: isRTL ? "معادلة الشهادة" : "Diploma Homologation",
+        value: isRTL ? "إلزامية للثانوية" : "Mandatory",
+        note: isRTL ? (
+          <>
+            عبر وزارة التعليم (<bdi dir="ltr">Homologación</bdi>)
+          </>
+        ) : (
+          "Via Ministry of Education"
+        ),
       },
     ],
     [isRTL]
   );
 
-  // In-Demand FP Specialties
+  // In-Demand FP Specialties (all 6 groups preserved)
   const specialties = useMemo(
     () => [
       {
+        key: "it",
         category: isRTL ? "تكنولوجيا المعلومات والبرمجيات" : "IT & Software Development",
-        grade: isRTL ? "Grado Superior" : "Grado Superior",
+        grade: "Grado Superior",
         programs: isRTL
           ? [
-              "تطوير تطبيقات الويب (DAW - Desarrollo de Aplicaciones Web)",
-              "تطوير التطبيقات متعددة المنصات (DAM - Desarrollo de Aplicaciones Multiplataforma)",
-              "إدارة نظم الشبكات الحاسوبية (ASIR)",
+              { ar: "تطوير تطبيقات الويب", es: "DAW - Desarrollo de Aplicaciones Web" },
+              { ar: "تطوير التطبيقات متعددة المنصات", es: "DAM - Desarrollo de Aplicaciones Multiplataforma" },
+              { ar: "إدارة نظم الشبكات الحاسوبية", es: "ASIR" },
             ]
           : [
-              "Web Application Development (DAW)",
-              "Multi-Platform Application Development (DAM)",
-              "Network Systems Administration (ASIR)",
+              { text: "Web Application Development (DAW)" },
+              { text: "Multi-Platform Application Development (DAM)" },
+              { text: "Network Systems Administration (ASIR)" },
             ],
-        rate: isRTL ? "نسبة التوظيف: ٩٢٪" : "Employment Rate: 92%",
+        rate: isRTL ? "نسبة التوظيف: 92%" : "Employment Rate: 92%",
         highlight: true,
       },
       {
+        key: "health",
         category: isRTL ? "الرعاية الصحية والتحاليل الطبية" : "Healthcare & Clinical Sciences",
-        grade: isRTL ? "Grado Superior" : "Grado Superior",
+        grade: "Grado Superior",
         programs: isRTL
           ? [
-              "المختبرات والتشخيص السريري (Laboratorio Clínico y Biomédico)",
-              "التصوير التشخيصي والطب النووي (Imagen para el Diagnóstico)",
-              "النظافة الصحية للفم والأسنان (Higiene Bucodental)",
+              { ar: "المختبرات والتشخيص السريري", es: "Laboratorio Clínico y Biomédico" },
+              { ar: "التصوير التشخيصي والطب النووي", es: "Imagen para el Diagnóstico" },
+              { ar: "النظافة الصحية للفم والأسنان", es: "Higiene Bucodental" },
             ]
           : [
-              "Clinical & Biomedical Laboratory (Grado Superior)",
-              "Diagnostic Imaging & Nuclear Medicine (Grado Superior)",
-              "Dental Hygiene & Oral Health (Grado Superior)",
+              { text: "Clinical & Biomedical Laboratory (Grado Superior)" },
+              { text: "Diagnostic Imaging & Nuclear Medicine (Grado Superior)" },
+              { text: "Dental Hygiene & Oral Health (Grado Superior)" },
             ],
-        rate: isRTL ? "نسبة التوظيف: ٩٠٪" : "Employment Rate: 90%",
+        rate: isRTL ? "نسبة التوظيف: 90%" : "Employment Rate: 90%",
         highlight: false,
       },
       {
+        key: "business",
         category: isRTL ? "إدارة الأعمال والمالية" : "Business & Finance",
-        grade: isRTL ? "Grado Superior" : "Grado Superior",
+        grade: "Grado Superior",
         programs: isRTL
           ? [
-              "الإدارة والمالية (Administración y Finanzas)",
-              "المساعدة في إدارة الأعمال (Asistencia a la Dirección)",
+              { ar: "الإدارة والمالية", es: "Administración y Finanzas" },
+              { ar: "المساعدة في إدارة الأعمال", es: "Asistencia a la Dirección" },
             ]
           : [
-              "Administration & Corporate Finance",
-              "Executive Management Assistance",
+              { text: "Administration & Corporate Finance" },
+              { text: "Executive Management Assistance" },
             ],
-        rate: isRTL ? "نسبة التوظيف: ٨٥٪" : "Employment Rate: 85%",
+        rate: isRTL ? "نسبة التوظيف: 85%" : "Employment Rate: 85%",
         highlight: false,
       },
       {
+        key: "trade",
         category: isRTL ? "التجارة الدولية واللوجستيك" : "International Trade & Logistics",
-        grade: isRTL ? "Grado Superior" : "Grado Superior",
+        grade: "Grado Superior",
         programs: isRTL
           ? [
-              "التجارة الدولية (Comercio Internacional)",
-              "النقل واللوجستيك وسلاسل الإمداد (Transporte y Logística)",
+              { ar: "التجارة الدولية", es: "Comercio Internacional" },
+              { ar: "النقل واللوجستيك وسلاسل الإمداد", es: "Transporte y Logística" },
             ]
           : [
-              "International Trade & Global Logistics",
-              "Freight Forwarding & Supply Chain Management",
+              { text: "International Trade & Global Logistics" },
+              { text: "Freight Forwarding & Supply Chain Management" },
             ],
-        rate: isRTL ? "نسبة التوظيف: ٨٨٪" : "Employment Rate: 88%",
+        rate: isRTL ? "نسبة التوظيف: 88%" : "Employment Rate: 88%",
         highlight: false,
       },
       {
+        key: "energy",
         category: isRTL ? "الطاقات المتجددة والأنظمة الكهرتقنية" : "Renewable Energy & Electrotechnics",
-        grade: isRTL ? "Grado Superior" : "Grado Superior",
+        grade: "Grado Superior",
         programs: isRTL
           ? [
-              "الطاقة المتجددة وكفاءة الطاقة (Energías Renovables)",
-              "الأنظمة الكهرتقنية والآلية (Sistemas Electrotécnicos y Automatizados)",
-              "صيانة المنشآت الحرارية والتحكم (Mantenimiento de Instalaciones Térmicas)",
+              { ar: "الطاقة المتجددة وكفاءة الطاقة", es: "Energías Renovables" },
+              { ar: "الأنظمة الكهرتقنية والآلية", es: "Sistemas Electrotécnicos y Automatizados" },
+              { ar: "صيانة المنشآت الحرارية والتحكم", es: "Mantenimiento de Instalaciones Térmicas" },
             ]
           : [
-              "Renewable Energy & Energy Efficiency (Grado Superior)",
-              "Electrotechnical & Automated Systems (Grado Superior)",
-              "Thermal Systems Maintenance & Automation (Grado Superior)",
+              { text: "Renewable Energy & Energy Efficiency (Grado Superior)" },
+              { text: "Electrotechnical & Automated Systems (Grado Superior)" },
+              { text: "Thermal Systems Maintenance & Automation (Grado Superior)" },
             ],
-        rate: isRTL ? "نسبة التوظيف: ٨٧٪" : "Employment Rate: 87%",
+        rate: isRTL ? "نسبة التوظيف: 87%" : "Employment Rate: 87%",
         highlight: false,
       },
       {
+        key: "tourism",
         category: isRTL ? "إدارة السياحة والضيافة الدولية" : "International Tourism & Hospitality",
-        grade: isRTL ? "Grado Superior" : "Grado Superior",
+        grade: "Grado Superior",
         programs: isRTL
           ? [
-              "إدارة الفنادق والإيواء السياحي (Gestión de Alojamientos Turísticos)",
-              "وكالات السفر وإدارة الفعاليات والمؤتمرات (Agencias de Viajes y Gestión de Eventos)",
-              "الإرشاد والتوجيه السياحي (Guía, Información y Asistencias Turísticas)",
+              { ar: "إدارة الفنادق والإيواء السياحي", es: "Gestión de Alojamientos Turísticos" },
+              { ar: "وكالات السفر وإدارة الفعاليات والمؤتمرات", es: "Agencias de Viajes y Gestión de Eventos" },
+              { ar: "الإرشاد والتوجيه السياحي", es: "Guía, Información y Asistencias Turísticas" },
             ]
           : [
-              "Hotel & Accommodation Management (Grado Superior)",
-              "Travel Agencies & Events Management (Grado Superior)",
-              "Tourism Guidance & Assistance (Grado Superior)",
+              { text: "Hotel & Accommodation Management (Grado Superior)" },
+              { text: "Travel Agencies & Events Management (Grado Superior)" },
+              { text: "Tourism Guidance & Assistance (Grado Superior)" },
             ],
-        rate: isRTL ? "نسبة التوظيف: ٨٤٪" : "Employment Rate: 84%",
+        rate: isRTL ? "نسبة التوظيف: 84%" : "Employment Rate: 84%",
         highlight: false,
       },
     ],
     [isRTL]
   );
 
-  // FAQs
+  // Public vs Private FP Comparison Rows
+  const comparisonRows = useMemo(
+    () => [
+      {
+        key: "diploma",
+        aspect: isRTL ? "الشهادة والاعتماد" : "Diploma Status",
+        publicVal: isRTL ? "شهادة رسمية صادرة من الوزارة" : "Official Ministry Degree",
+        privateVal: isRTL ? "نفس الشهادة الرسمية تماماً" : "Identical Official Degree",
+      },
+      {
+        key: "fees",
+        aspect: isRTL ? "التكلفة والرسوم الدراسية" : "Tuition & Fees",
+        publicVal: isRTL ? "رسوم تسجيل رمزية ومنخفضة" : "Nominal / low registration fees",
+        privateVal: isRTL
+          ? "رسوم دراسية تختلف باختلاف التخصص والمركز (مع خطط سداد ميسرة)"
+          : "Tuition varies by specialty & center (flexible installments)",
+      },
+      {
+        key: "seat",
+        aspect: isRTL ? "ضمان القبول والمقاعد" : "Seat Guarantee",
+        publicVal: isRTL ? "مفاضلة ومقاعد محدودة جداً" : "Competitive quota system",
+        privateVal: isRTL ? "قبول مؤكد ومقعد محجوز فورياً" : "Guaranteed seat placement",
+      },
+      {
+        key: "timing",
+        aspect: isRTL ? "مواعيد التقديم" : "Application Timing",
+        publicVal: isRTL ? "فترة محددة وصارمة (يونيو-يوليو)" : "Strict window (June-July)",
+        privateVal: isRTL ? "مرونة على مدار العام" : "Flexible throughout the year",
+      },
+      {
+        key: "format",
+        aspect: isRTL ? "أنماط الدراسة المتاحة" : "Study Formats",
+        publicVal: isRTL ? "حضوري إلزامي بدوام كامل" : "Mandatory on-campus",
+        privateVal: isRTL
+          ? "حضوري أو مدمج أو عن بُعد (Online)"
+          : "On-campus, hybrid or online",
+      },
+      {
+        key: "visa",
+        aspect: isRTL ? "سرعة إنجاز خطاب التأشيرة" : "Visa Letter Speed",
+        publicVal: isRTL ? "يتأخر حتى نهاية يوليو/سبتمبر" : "Late (end of July/September)",
+        privateVal: isRTL ? "فوري وسريع لتقديم السفارة" : "Fast & early for consulate",
+      },
+    ],
+    [isRTL]
+  );
+
+  // In-depth Guides (all 5 preserved; shadowed duplicate desc key removed)
+  const guides = useMemo(
+    () => [
+      {
+        slug: "formacion-profesional-publica-espana-guia-completa-2026",
+        tag: isRTL ? "FP الحكومي" : "Public FP",
+        title: isRTL
+          ? "دليل التكوين المهني الحكومي في إسبانيا 2026: التخصصات، التسجيل، والتكاليف للطلاب الأجانب"
+          : "Public Vocational Training in Spain 2026: Degrees, Admissions & Costs",
+        desc: isRTL
+          ? "شروط التسجيل المجاني، المستويات الثلاثة، نسب التوظيف SEPE، ومواعيد التقديم الإقليمية."
+          : "Free public enrollment rules, SEPE job metrics, and regional admission calendars.",
+      },
+      {
+        slug: "formacion-profesional-privada-espana-centros-autorizados-costes",
+        tag: isRTL ? "FP الخاص المعتمد" : "Private FP",
+        title: isRTL
+          ? "التكوين المهني الخاص في إسبانيا: المراكز المعتمدة، التكاليف، وكيف تختار البرنامج المناسب"
+          : "Private Vocational Training in Spain: Certified Centers, Costs & Selection",
+        desc: isRTL
+          ? "الفرق بين المراكز المعتمدة وغير المعتمدة، متوسط الرسوم في مدريد وبرشلونة، وضمان القبول."
+          : "Official center verification (Código de Centro), tuition rates, and guaranteed seats.",
+      },
+      {
+        slug: "formacion-profesional-residencia-trabajo-estudiantes-espana",
+        tag: isRTL ? "الإقامة والعمل" : "Residency & Work",
+        title: isRTL
+          ? "من التكوين المهني إلى الإقامة والعمل في إسبانيا للطلاب الدوليين: حق العمل 30 ساعة والتحويل المباشر بعد التخرج"
+          : "From Vocational Training to Residency & Work in Spain for International Students",
+        desc: isRTL
+          ? "شروط Arraigo Socioformativo، العمل 30 ساعة، وتعديل إقامة الطالب لعقد عمل بعد التخرج."
+          : "Arraigo Socioformativo rules, 30h student work permissions, and post-grad transition.",
+      },
+      {
+        slug: "homologacion-titulos-universitarios-bachillerato-espana",
+        tag: isRTL ? "معادلة الشهادات" : "Homologation",
+        title: isRTL
+          ? "دليل معادلة الشهادات الثانوية والجامعية في إسبانيا: الخطوات، الأبوستيل، والمترجم المحلف"
+          : "Degree Homologation Guide in Spain: High School & University Qualifications",
+        desc: isRTL
+          ? "خطوات استخراج وثيقة Volante Condicional للتسجيل الفوري في معاهد التكوين المهني."
+          : "Provisional Volante documentation for immediate vocational enrollment.",
+      },
+      {
+        slug: "student-work-rights-spain-30-hours-law",
+        tag: isRTL ? "عمل الطلاب" : "Student Work",
+        title: isRTL
+          ? "حقوق عمل الطلاب في إسبانيا: كيف تعمل 30 ساعة أسبوعياً وفق التعديل الجديد؟"
+          : "Student Work Rights in Spain: Working 30 Hours Weekly Under the New Law",
+        desc: isRTL
+          ? "التصريح التلقائي للعمل على بطاقة TIE للطلاب ومتوسط دخل الطالب في إسبانيا."
+          : "Automatic work permissions on student TIE and typical student wages in Spain.",
+      },
+    ],
+    [isRTL]
+  );
+
+  // FAQs (all 7 preserved verbatim for FAQPage schema parity)
   const faqs = useMemo(
     () => [
       {
@@ -445,34 +497,53 @@ function FormacionProfesional() {
     () => [
       {
         "@type": "Service",
-        "name": isRTL ? "دراسة التكوين المهني في إسبانيا (Formación Profesional)" : "Vocational Training in Spain (Formación Profesional)",
-        "serviceType": "Vocational Training, Homologation & Student Visa Services",
-        "provider": {
+        name: isRTL
+          ? "دراسة التكوين المهني في إسبانيا (Formación Profesional)"
+          : "Vocational Training in Spain (Formación Profesional)",
+        serviceType: "Vocational Training, Homologation & Student Visa Services",
+        provider: {
           "@type": "Organization",
-          "name": "CrossWorld",
-          "url": "https://www.crossworldspain.com",
+          name: "CrossWorld",
+          url: "https://www.crossworldspain.com",
         },
-        "areaServed": {
+        areaServed: {
           "@type": "Country",
-          "name": "Spain",
+          name: "Spain",
         },
-        "description": isRTL
+        description: isRTL
           ? "خدمات متكاملة لدراسة التكوين المهني الحكومي والخاص في إسبانيا: معادلة الشهادة، القبول الدراسي المعتمد، وتأشيرة الطالب مع حق العمل ٣٠ ساعة."
           : "Complete legal and educational guidance for Spanish Vocational Training (FP): diploma homologation, certified admission, and student visa with 30-hour work rights.",
       },
       {
         "@type": "FAQPage",
-        "mainEntity": faqs.map((faq) => ({
+        mainEntity: faqs.map((faq) => ({
           "@type": "Question",
-          "name": faq.q,
-          "acceptedAnswer": {
+          name: faq.q,
+          acceptedAnswer: {
             "@type": "Answer",
-            "text": faq.a,
+            text: faq.a,
           },
         })),
       },
     ],
     [faqs, isRTL]
+  );
+
+  const sidebarProps = useMemo(
+    () => ({
+      ctaTitle: isRTL
+        ? "هل تخطط لدراسة FP في إسبانيا؟"
+        : "Planning to Study FP in Spain?",
+      ctaDesc: isRTL
+        ? "فريقنا القانوني والأكاديمي في مدريد يتولى معادلة شهادتك، تأمين قبولك المعتمد، واستخراج تأشيرتك وإقامتك مع حق العمل القانوني."
+        : "Our bilingual team in Madrid handles your degree homologation, certified institute admission, and complete student visa file with work rights.",
+      ctaLabel: isRTL ? "احجز استشارتك الأكاديمية" : "Book Free Consultation",
+      ctaTo: contactUrl,
+      whatsappUrl,
+      whatsappLabel: isRTL ? "تواصل عبر واتساب" : "Chat on WhatsApp",
+      timeframeLabel: isRTL ? "ابدأ قبل 8 أشهر" : "Start 8 months early",
+    }),
+    [isRTL, contactUrl, whatsappUrl]
   );
 
   return (
@@ -508,549 +579,443 @@ function FormacionProfesional() {
 
       <ServiceStatsBar stats={keyStats} />
 
-      {/* ─────────────────────────────────────────────────────────────
-          4. Main Content & Sticky Sidebar Grid
-         ───────────────────────────────────────────────────────────── */}
-      <section className="py-12 sm:py-16 lg:py-20 bg-[#F8FAFB] relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-14 items-start">
-            
-            {/* Main Content Column (8 cols) */}
-            <div className="lg:col-span-8 space-y-12 sm:space-y-16">
+      <ServiceDossierShell tocItems={tocItems} sidebarProps={sidebarProps} isRTL={isRTL}>
+        {/* ═══ 1. WHAT IS FORMACIÓN PROFESIONAL ═══ */}
+        <div id="what-is" className="scroll-mt-28 space-y-6 py-10 sm:py-12 first:pt-0 last:pb-0">
+          <EditorialHeading
+            title={
+              isRTL ? (
+                <>
+                  ما هو نظام التكوين المهني (<bdi dir="ltr">Formación Profesional</bdi>) في إسبانيا؟
+                </>
+              ) : (
+                "What is Vocational Training (Formación Profesional) in Spain?"
+              )
+            }
+            isRTL={isRTL}
+          />
 
-              {/* ─── SECTION: What is Formación Profesional? ─── */}
-              <div id="what-is" className="scroll-mt-28 space-y-6">
-                <div>
-                  <h2 className={`text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight ${isRTL ? "font-cairo" : ""}`}>
-                    {isRTL
-                      ? "ما هو نظام التكوين المهني (Formación Profesional) في إسبانيا؟"
-                      : "What is Vocational Training (Formación Profesional) in Spain?"}
-                  </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
-                </div>
+          <div
+            className="max-w-[66ch] text-base sm:text-[17px] text-[#334155] leading-[1.8] space-y-4"
+            style={{ textWrap: "pretty" }}
+          >
+            <p>
+              {isRTL ? (
+                <>
+                  التكوين المهني في إسبانيا، المعروف اختصاراً بـ (<bdi dir="ltr">FP</bdi>)، هو
+                  المنظومة التعليمية الرسمية الأكثر تطوراً في النظام التعليمي الإسباني والأوروبي،
+                  وتخضع لإشراف مباشر من وزارة التعليم والتكوين المهني والرياضة{" "}
+                  <bdi dir="ltr">
+                    (Ministerio de Educación, Formación Profesional y Deportes)
+                  </bdi>{" "}
+                  بموجب القانون العضوي <bdi dir="ltr">Ley Orgánica 3/2022</bdi>.
+                </>
+              ) : (
+                "Vocational Training in Spain (Formación Profesional - FP) is the most sought-after practical education model in Spain and Europe, supervised directly by Spain's Ministry of Education under Ley Orgánica 3/2022."
+              )}
+            </p>
+            <p>
+              {isRTL ? (
+                <>
+                  يتميز التكوين المهني بتركيزه التطبيقي المباشر على احتياجات سوق العمل الفعلية وسرعة
+                  توظيف خريجيه مقارنة بالشهادات الأكاديمية التقليدية؛ إذ يقضي الطالب{" "}
+                  <span className="tabular-nums">2,000</span> ساعة دراسية تتضمن{" "}
+                  <span className="tabular-nums">400</span> ساعة تدريب عملي إلزامي (
+                  <bdi dir="ltr">FCT</bdi>) داخل شركات ومؤسسات إسبانية حقيقية، مما يمنحه خبرة أوروبية
+                  مباشرة تؤهله للحصول على عقد عمل وإقامة قانونية.
+                </>
+              ) : (
+                "FP stands out for its high employment rate and hands-on training built around real industry needs. Across 2,000 academic hours, students complete 400 mandatory on-the-job training hours (FCT) in Spanish companies, opening a direct route to full employment residency."
+              )}
+            </p>
+          </div>
 
-                <div className="text-base sm:text-lg text-[#1E293B] leading-relaxed sm:leading-loose space-y-4">
-                  <p>
-                    {isRTL
-                      ? "التكوين المهني في إسبانيا، المعروف اختصاراً بـ (FP)، هو المنظومة التعليمية الرسمية الأكثر نجاحاً وتطوراً في النظام التعليمي الإسباني والأوروبي، وتخضع لإشراف مباشر من وزارة التعليم والتكوين المهني والرياضة (Ministerio de Educación, Formación Profesional y Deportes) بموجب القانون العضوي Ley Orgánica 3/2022."
-                      : "Vocational Training in Spain (Formación Profesional - FP) is the most sought-after practical education model in Spain and Europe, supervised directly by Spain's Ministry of Education under Ley Orgánica 3/2022."}
-                  </p>
-                  <p className="text-[#032C48]/85">
-                    {isRTL
-                      ? "يتميز التكوين المهني بتركيزه التطبيقي المباشر على احتياجات سوق العمل الفعلية وسرعة توظيف خريجيه مقارنة بالشهادات الأكاديمية التقليدية؛ حيث يقضي الطالب 2000 ساعة دراسية تتضمن 400 ساعة تدريب عملي إلزامي (FCT) داخل شركات ومؤسسات إسبانية حقيقية، مما يمنحه خبرة أوروبية مباشرة تؤهله للحصول على عقد عمل وإقامة قانونية."
-                      : "FP stands out for its high employment rate and hands-on training built around real industry needs. Across 2,000 academic hours, students complete 400 mandatory on-the-job training hours (FCT) in Spanish companies, opening a direct route to full employment residency."}
-                  </p>
-                </div>
-
-                {/* Grado Superior Exclusive Spotlight (Minimal & Clean) */}
-                <div className="p-6 sm:p-7 bg-white rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-bold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-800 border border-slate-200/60 uppercase tracking-wider">
-                      {isRTL ? "المستوى الأعلى والأكثر طلباً: Grado Superior" : "Higher Vocational Education: Grado Superior"}
-                    </span>
-                    <span className="text-xs text-[#032C48]/70 font-semibold">
-                      {isRTL ? "سنتان أكاديميتان (٢٠٠٠ ساعة معتمدة)" : "2 Academic Years (2000 Hours)"}
-                    </span>
-                  </div>
-
-                  <h3 className="text-lg sm:text-xl font-bold text-[#032C48] leading-snug">
-                    {isRTL
-                      ? "ما هو نظام Grado Superior (التكوين المهني العالي) ولماذا هو خيارك الأفضل في إسبانيا؟"
-                      : "What is Grado Superior (Higher FP) and Why is it the Best Option in Spain?"}
-                  </h3>
-
-                  <div className="text-xs sm:text-sm text-[#032C48]/85 leading-relaxed space-y-2.5">
-                    <p>
-                      {isRTL
-                        ? "برامج Grado Superior هي المستوى المهني والتقني المتقدم في المنظومة التعليمية الإسبانية، والمخصص للطلاب الحاصلين على شهادة الثانوية العامة (أو ما يعادلها دولياً عبر إجراءات المعادلة Homologación). يمنح البرنامج خريجيه اللقب الفني الرسمي المعتمد أوروبياً (Título de Técnico Superior)."
-                        : "Grado Superior represents the advanced vocational and technical tier in Spain's education system, designed for students holding a high school diploma (or international equivalent via Homologación). Graduates receive the official European degree (Título de Técnico Superior)."}
-                    </p>
-                    <p>
-                      {isRTL
-                        ? "يتميز Grado Superior بتركيزه الكامل على التدريب العملي والتطبيقي المباشر مع نسب توظيف تتجاوز ٩٠٪ في كبرى الشركات الإسبانية، كما يمنح الخريج حق التحويل المباشر للالتحاق بالجامعات الإسبانية لدراسة البكالوريوس دون الحاجة لاجتياز اختبارات القدرات (Selectividad)، مع احتساب ومعادلة ساعات دراسية معتمدة من دبلوم الـ FP."
-                        : "Grado Superior focuses on direct practical industry readiness with over 90% employment rates at leading Spanish enterprises. It also provides a direct pathway into Spanish university Bachelor degrees without entrance exams (Selectividad), transferring accredited university credits."}
-                    </p>
-                  </div>
-
-                  <div className="pt-2 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                    <div className="p-3.5 bg-[#F8FAFC] rounded-xl border border-slate-200/80 space-y-1">
-                      <span className="font-bold text-[#F15F22] block text-xs">✓ {isRTL ? "شرط القبول" : "Admission Rule"}</span>
-                      <span className="text-[#032C48]/80 text-xs block leading-relaxed">{isRTL ? "معادلة شهادة الثانوية العامة (Homologación)" : "High school Bachillerato homologation"}</span>
-                    </div>
-                    <div className="p-3.5 bg-[#F8FAFC] rounded-xl border border-slate-200/80 space-y-1">
-                      <span className="font-bold text-[#F15F22] block text-xs">★ {isRTL ? "حق العمل المباشر" : "Legal Work Rights"}</span>
-                      <span className="text-[#032C48]/80 text-xs block leading-relaxed">{isRTL ? "٣٠ ساعة أسبوعياً بتصريح تلقائي على بطاقة TIE" : "30h/week automatic permission on TIE"}</span>
-                    </div>
-                    <div className="p-3.5 bg-[#F8FAFC] rounded-xl border border-slate-200/80 space-y-1">
-                      <span className="font-bold text-[#F15F22] block text-xs">🎓 {isRTL ? "العبور للجامعة" : "Direct University"}</span>
-                      <span className="text-[#032C48]/80 text-xs block leading-relaxed">{isRTL ? "دخول البكالوريوس بدون Selectividad" : "Bachelor entry without Selectividad exams"}</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Pillars Bento Cards */}
-                <div className="grid grid-cols-2 gap-2.5 sm:gap-4 pt-3">
-                  {pillars.map((pillar, idx) => {
-                    const Icon = pillar.icon;
-                    return (
-                      <div
-                        key={idx}
-                        className={`p-3 sm:p-5 ${pillar.bg} rounded-2xl border-0 shadow-xs flex flex-col justify-between hover:shadow-md transition-all duration-300`}
-                      >
-                        <div>
-                          <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-white text-[#F15F22] flex items-center justify-center mb-2 sm:mb-3 shadow-xs">
-                            <Icon className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
-                          </div>
-                          <h3 className="text-xs sm:text-base font-bold text-[#032C48] mb-1 leading-snug">
-                            {pillar.title}
-                          </h3>
-                          <p className="text-[11px] sm:text-xs text-[#032C48]/75 leading-relaxed">
-                            {pillar.desc}
-                          </p>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* ─── SECTION: Our Dedicated Services (خدماتنا) ─── */}
-              <div id="our-services" className="scroll-mt-28 space-y-6">
-                <div>
-                  <h2 className={`text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight mt-1 ${isRTL ? "font-cairo" : ""}`}>
-                    {isRTL ? "خدمات CrossWorld لدراسة التكوين المهني" : "CrossWorld Services for Vocational Studies"}
-                  </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
-                </div>
-
-                <p className="text-base sm:text-lg text-[#1E293B] leading-relaxed">
-                  {isRTL
-                    ? "نقدم لك في CrossWorld باقة دعم شاملة من البداية حتى وصولك واستقرارك في إسبانيا، تشمل 3 خدمات رئيسية متكاملة تضمن قبولك وتأشيرتك:"
-                    : "At CrossWorld, our legal and academic teams in Madrid provide an end-to-end service across 3 essential pillars:"}
-                </p>
-
-                {/* 3 Core Services Cards (Horizontal on Mobile, Grid on Tablet/Desktop) */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
-                  {/* Service 1: Homologation */}
-                  <div className="p-4 sm:p-6 bg-white rounded-2xl border-t-0 sm:border-t-4 border-l-4 sm:border-l rtl:border-l-0 rtl:border-r-4 rtl:sm:border-r border-[#032C48] sm:border-[#032C48]/10 sm:border-t-[#032C48] shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow">
-                    <div className="flex items-start gap-3.5 sm:flex-col sm:gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-[#EEF4F8] text-[#032C48] flex items-center justify-center shrink-0">
-                        <FileCheck2 className="w-5 h-5 text-[#F15F22]" />
-                      </div>
-                      <div className="min-w-0 flex-1 space-y-1 sm:space-y-2">
-                        <h3 className="text-base sm:text-lg font-bold text-[#032C48] leading-snug">
-                          {isRTL ? "معادلة الشهادة (Homologación)" : "Diploma Homologation"}
-                        </h3>
-                        <p className="text-xs sm:text-sm text-[#032C48]/80 leading-relaxed">
-                          {isRTL
-                            ? "معادلة شهادة الثانوية العامة أو الفنية لدى وزارة التعليم الإسبانية، مراجعة تصديقات الأبوستيل، الترجمة المحلفة الرسمية، واستخراج وثيقة (Volante Condicional) التي تتيح لك التسجيل الفوري."
-                            : "Official diploma recognition via Spain's Ministry of Education, Hague Apostille audit, certified sworn Spanish translation, and fast-track Volante issuance."}
-                        </p>
-                      </div>
-                    </div>
-                    <div className="mt-3 sm:mt-4 pt-2.5 sm:pt-3 border-t border-slate-100 text-xs font-semibold text-[#032C48]">
-                      ✓ {isRTL ? "إلزامية للتسجيل والحصول على المقعد" : "Essential for official registration"}
-                    </div>
-                  </div>
-
-                  {/* Service 2: Academic Admission */}
-                  <div className="p-4 sm:p-6 bg-white rounded-2xl border-t-0 sm:border-t-4 border-l-4 sm:border-l rtl:border-l-0 rtl:border-r-4 rtl:sm:border-r border-[#F15F22] sm:border-[#032C48]/10 sm:border-t-[#F15F22] shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow">
-                    <div className="flex items-start gap-3.5 sm:flex-col sm:gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-[#EEF4F8] text-[#032C48] flex items-center justify-center shrink-0">
-                        <GraduationCap className="w-5 h-5 text-[#F15F22]" />
-                      </div>
-                      <div className="min-w-0 flex-1 space-y-1 sm:space-y-2">
-                        <h3 className="text-base sm:text-lg font-bold text-[#032C48] leading-snug">
-                          {isRTL ? "القبول الدراسي (Admisión)" : "Academic Admission"}
-                        </h3>
-                        <p className="text-xs sm:text-sm text-[#032C48]/80 leading-relaxed">
-                          {isRTL
-                            ? "مساعدتك في اختيار تخصص Grado Superior الأكثر طلباً، التقديم عبر المنصات الإقليمية للمراكز الحكومية، أو تأمين القبول الفوري في المعاهد الخاصة المعتمدة رسمياً، واستخراج خطاب القبول (Carta de Admisión)."
-                            : "Selecting high-demand vocational programs, submitting files through regional public admission portals, or securing guaranteed placement at certified private institutes."}
-                        </p>
-                      </div>
-                    </div>
-                    <div className="mt-3 sm:mt-4 pt-2.5 sm:pt-3 border-t border-slate-100 text-xs font-semibold text-[#F15F22]">
-                      ★ {isRTL ? "خطاب قبول رسمي معتمد للسفارة" : "Official visa-ready acceptance letter"}
-                    </div>
-                  </div>
-
-                  {/* Service 3: Visa File */}
-                  <div className="p-4 sm:p-6 bg-white rounded-2xl border-t-0 sm:border-t-4 border-l-4 sm:border-l rtl:border-l-0 rtl:border-r-4 rtl:sm:border-r border-[#032C48] sm:border-[#032C48]/10 sm:border-t-[#032C48] shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow">
-                    <div className="flex items-start gap-3.5 sm:flex-col sm:gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-[#EEF4F8] text-[#032C48] flex items-center justify-center shrink-0">
-                        <ShieldCheck className="w-5 h-5 text-[#F15F22]" />
-                      </div>
-                      <div className="min-w-0 flex-1 space-y-1 sm:space-y-2">
-                        <h3 className="text-base sm:text-lg font-bold text-[#032C48] leading-snug">
-                          {isRTL ? "التأشيرة وإقامة الطالب" : "Student Visa & Residency"}
-                        </h3>
-                        <p className="text-xs sm:text-sm text-[#032C48]/80 leading-relaxed">
-                          {isRTL
-                            ? "تجهيز ملف التأشيرة كاملاً للسفارة الإسبانية في بلدك (الملاءة المالية IPREM، التأمين الطبي الإسباني Sin Copago، الفحص الطبي والسوابق)، أو التقديم الإلكتروني المباشر من داخل إسبانيا خلال أول 60 يوماً."
-                            : "Full visa file compilation for the Spanish Embassy (financial solvency IPREM, compliant health insurance Sin Copago, background clearances), or direct in-Spain 60-day filing."}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* ─── TIMELINE ALERT: 8 MONTHS RECOMMENDATION ─── */}
-                <div
-                  id="timeline-alert"
-                  className="bg-[#FFF8F0] border-l-4 rtl:border-l-0 rtl:border-r-4 border-[#F15F22] p-6 sm:p-7 rounded-2xl shadow-xs border border-orange-200/60 space-y-3"
-                >
-                  <div className="flex items-center gap-3">
-                    <Hourglass className="w-6 h-6 text-[#F15F22] shrink-0 animate-pulse" />
-                    <h3 className="text-base sm:text-lg font-bold text-[#032C48]">
-                      {isRTL
-                        ? "توصية حاسمة: ينصح بالبدء قبل 8 شهور من موعد الدراسة"
-                        : "Critical Timeline Advice: Start 8 Months Prior to Intake"}
-                    </h3>
-                  </div>
-                  <div className="text-sm sm:text-base text-[#032C48]/85 leading-relaxed space-y-2">
-                    <p>
-                      {isRTL
-                        ? "تبدأ الدراسة في المعاهد الإسبانية (الحكومية والخاصة) سنوياً في منتصف شهر سبتمبر. نظراً لأن إجراءات معادلة الشهادة الأجنبية وتوثيق الأوراق بالقنصليات تتطلب ما بين 3 إلى 5 أشهر لاستخراج وثيقة الـ Volante، تليها فترة المفاضلة وحجز المقاعد (مايو - يوليو)، ثم إجراءات حجز موعد واستخراج تأشيرة السفارة الإسبانية (شهر إلى شهرين):"
-                        : "Spanish FP programs start annually in mid-September. High school homologation and certified translations take 3-5 months to produce the registration Volante, followed by seat allocation windows (May-July) and consular visa appointments (1-2 months):"}
-                    </p>
-                    <div className="p-3.5 bg-white/80 rounded-xl border border-[#F15F22]/20 font-semibold text-xs sm:text-sm text-[#032C48] flex items-center gap-2">
-                      <BadgeCheck className="w-4 h-4 text-[#F15F22] shrink-0" />
-                      <span>
-                        {isRTL
-                          ? "التوقيت المثالي للبدء: من شهر نوفمبر في السنة السابقة لضمان إنهاء ملفك مبكراً وحجز مقعدك دون أي مخاطرة بتفويت العام الدراسي."
-                          : "Recommended Start Window: Starting from November of the previous year to secure guaranteed seats, complete homologation, and avoid intake delays."}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* ─── SECTION: Quick Facts Grid ─── */}
-              <div id="facts" className="scroll-mt-28 space-y-6">
-                <div>
-                  <h2 className={`text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight ${isRTL ? "font-cairo" : ""}`}>
-                    {isRTL
-                      ? "نظرة سريعة ومعايير أساسية في التكوين المهني ٢٠٢٦"
-                      : "Quick Facts & Core Standards (FP 2026)"}
-                  </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
-                </div>
-
-                <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
-                  {quickFacts.map((fact, idx) => {
-                    const Icon = fact.icon;
-                    return (
-                      <div
-                        key={idx}
-                        className="p-4 sm:p-5 bg-white rounded-2xl border border-slate-200/80 shadow-xs flex flex-col sm:flex-row items-start gap-2 sm:gap-3.5 hover:border-[#032C48]/25 transition-colors"
-                      >
-                        <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#EEF4F8] text-[#032C48] flex items-center justify-center shrink-0">
-                          <Icon className="w-3.5 h-3.5 sm:w-4.5 sm:h-4.5 text-[#F15F22]" />
-                        </div>
-                        <div className="min-w-0 flex-1 w-full">
-                          <div className="text-[10px] sm:text-xs font-semibold text-[#032C48]/70 uppercase tracking-wider break-words leading-tight">
-                            {fact.label}
-                          </div>
-                          <div className="text-xs sm:text-sm font-bold text-[#032C48] mt-0.5 leading-snug">
-                            {fact.value}
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* ─── SECTION: In-Demand Specialties ─── */}
-              <div id="specialties" className="scroll-mt-28 space-y-6">
-                <div>
-                  <h2 className={`text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight ${isRTL ? "font-cairo" : ""}`}>
-                    {isRTL
-                      ? "التخصصات الأكثر طلباً في سوق العمل الإسباني ٢٠٢٦"
-                      : "Highest-Demand FP Specialties in Spain 2026"}
-                  </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
-                </div>
-
-                <p className="text-base sm:text-lg text-[#1E293B] leading-relaxed">
-                  {isRTL
-                    ? "وفقاً لتقارير مرصد الوظائف التابع لوزارة العمل الإسبانية (SEPE)، تحقق التخصصات الفنية التالية أعلى معدلات توظيف فوري برواتب تنافسية:"
-                    : "Based on official labor market data from Spain's State Public Employment Service (SEPE), the following vocational families boast the highest hiring rates:"}
-                </p>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {specialties.map((spec, idx) => (
-                    <div
-                      key={idx}
-                      className={`p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col justify-between ${
-                        spec.highlight
-                          ? "bg-[#EEF4F8] border-[#032C48]/25 ring-1 ring-[#032C48]/10"
-                          : "bg-white border-[#032C48]/10"
-                      }`}
-                    >
-                      <div className="space-y-3">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-bold text-[#032C48] bg-white px-2.5 py-0.5 rounded-md border border-slate-200/60">
-                            {spec.grade}
-                          </span>
-                          <span className="text-xs font-bold text-[#F15F22]">
-                            {spec.rate}
-                          </span>
-                        </div>
-                        <h3 className="font-bold text-base text-[#032C48]">
-                          {spec.category}
-                        </h3>
-                        <ul className="space-y-2 text-xs text-[#032C48]/85 leading-relaxed">
-                          {spec.programs.map((prog, pIdx) => (
-                            <li key={pIdx} className="flex items-start gap-2">
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#F15F22] mt-1.5 shrink-0" />
-                              <span className="break-words flex-1 leading-snug">{prog}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* ─── SECTION: Public vs Private FP Comparison ─── */}
-              <div id="public-vs-private" className="scroll-mt-28 space-y-6">
-                <div>
-                  <h2 className={`text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight ${isRTL ? "font-cairo" : ""}`}>
-                    {isRTL
-                      ? "مقارنة تفصيلية: التكوين المهني الحكومي مقابل الخاص"
-                      : "Detailed Comparison: Public vs. Private FP"}
-                  </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
-                </div>
-
-                <div className="rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs">
-                  <div className="grid grid-cols-3 bg-[#032C48] text-white p-3.5 text-xs sm:text-sm font-bold text-center">
-                    <div>{isRTL ? "وجه المقارنة" : "Feature"}</div>
-                    <div>{isRTL ? "FP الحكومي (Público)" : "Public FP"}</div>
-                    <div>{isRTL ? "FP الخاص المعتمد (Privado)" : "Private FP"}</div>
-                  </div>
-
-                  {[
-                    {
-                      aspect: isRTL ? "الشهادة والاعتماد" : "Diploma Status",
-                      publicVal: isRTL ? "شهادة رسمية صادرة من الوزارة" : "Official Ministry Degree",
-                      privateVal: isRTL ? "نفس الشهادة الرسمية تماماً" : "Identical Official Degree",
-                    },
-                    {
-                      aspect: isRTL ? "التكلفة والرسوم الدراسية" : "Tuition & Fees",
-                      publicVal: isRTL ? "رسوم تسجيل رمزية ومنخفضة" : "Nominal / low registration fees",
-                      privateVal: isRTL ? "رسوم دراسية تختلف باختلاف التخصص والمركز (مع خطط سداد ميسرة)" : "Tuition varies by specialty & center (flexible installments)",
-                    },
-                    {
-                      aspect: isRTL ? "ضمان القبول والمقاعد" : "Seat Guarantee",
-                      publicVal: isRTL ? "مفاضلة ومقاعد محدودة جداً" : "Competitive quota system",
-                      privateVal: isRTL ? "قبول مؤكد ومقعد محجوز فورياً" : "Guaranteed seat placement",
-                    },
-                    {
-                      aspect: isRTL ? "مواعيد التقديم" : "Application Timing",
-                      publicVal: isRTL ? "فترة محددة وصارمة (يونيو-يوليو)" : "Strict window (June-July)",
-                      privateVal: isRTL ? "مرونة على مدار العام" : "Flexible throughout the year",
-                    },
-                    {
-                      aspect: isRTL ? "أنماط الدراسة المتاحة" : "Study Formats",
-                      publicVal: isRTL ? "حضوري إلزامي بدوام كامل" : "Mandatory on-campus",
-                      privateVal: isRTL ? "حضوري أو مدمج أو عن بُعد (Online)" : "On-campus, hybrid or online",
-                    },
-                    {
-                      aspect: isRTL ? "سرعة إنجاز خطاب التأشيرة" : "Visa Letter Speed",
-                      publicVal: isRTL ? "يتأخر حتى نهاية يوليو/سبتمبر" : "Late (end of July/September)",
-                      privateVal: isRTL ? "فوري وسريع لتقديم السفارة" : "Fast & early for consulate",
-                    },
-                  ].map((row, i) => (
-                    <div
-                      key={i}
-                      className={`grid grid-cols-3 p-3.5 text-center text-xs sm:text-sm border-t border-slate-100 items-center ${
-                        i % 2 === 0 ? "bg-white" : "bg-[#F8FAFC]"
-                      }`}
-                    >
-                      <div className="font-semibold text-[#032C48] text-right rtl:text-right ltr:text-left ps-2">
-                        {row.aspect}
-                      </div>
-                      <div className="text-[#032C48]/85 text-xs sm:text-[13px]">{row.publicVal}</div>
-                      <div className="text-[#032C48]/85 text-xs sm:text-[13px]">{row.privateVal}</div>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="p-4 sm:p-5 bg-[#EEF4F8] rounded-xl border border-slate-200/80 text-xs sm:text-sm text-[#032C48]/85 font-medium flex items-start gap-3">
-                  <span className="p-1.5 rounded-lg bg-[#F15F22]/10 text-[#F15F22] shrink-0 mt-0.5 inline-flex items-center justify-center">
-                    <Lightbulb className="w-4 h-4" />
-                  </span>
-                  <p className="leading-relaxed">
-                    {isRTL
-                      ? "تحذير هام لطلابنا: يحرص فريق CrossWorld على تسجيلك حصرياً في المراكز الخاصة المعتمدة رسمياً (Centros Autorizados Homologados) المسجلة في سجل وزارة التعليم برقم مركز رسمي (Código de Centro)، وتجنب الأكاديميات التجارية غير المعتمدة التي تمنح شهادات حضور غير مؤهلة للإقامة أو التوظيف."
-                      : "Important Warning: CrossWorld enrolls candidates exclusively in certified private centers holding an official Ministry Center Code (Código de Centro), safeguarding you against non-accredited academies."}
-                  </p>
-                </div>
-              </div>
-
-              {/* ─── SECTION: In-depth Articles / Guides ─── */}
-              <div id="guides" className="scroll-mt-28 space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                  <div>
-                    <h2 className={`text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight ${isRTL ? "font-cairo" : ""}`}>
-                      {isRTL ? "أدلة وإرشادات التكوين المهني في إسبانيا" : "Practical FP In-Depth Guides"}
-                    </h2>
-                    <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
-                  </div>
-                  <Link
-                    to={`/${currentLang}/articles/`}
-                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#F15F22] hover:text-[#032C48] transition-colors"
-                  >
-                    <span>{isRTL ? "عرض جميع المقالات" : "View All Articles"}</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </Link>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-                  {[
-                    {
-                      slug: "formacion-profesional-publica-espana-guia-completa-2026",
-                      tag: isRTL ? "FP الحكومي" : "Public FP",
-                      title: isRTL
-                        ? "دليل التكوين المهني الحكومي في إسبانيا 2026: التخصصات، التسجيل، والتكاليف للطلاب الأجانب"
-                        : "Public Vocational Training in Spain 2026: Degrees, Admissions & Costs",
-                      desc: isRTL
-                        ? "شروط التسجيل المجاني، المستويات الثلاثة، نسب التوظيف SEPE، ومواعيد التقديم الإقليمية."
-                        : "Free public enrollment rules, SEPE job metrics, and regional admission calendars.",
-                    },
-                    {
-                      slug: "formacion-profesional-privada-espana-centros-autorizados-costes",
-                      tag: isRTL ? "FP الخاص المعتمد" : "Private FP",
-                      title: isRTL
-                        ? "التكوين المهني الخاص في إسبانيا: المراكز المعتمدة، التكاليف، وكيف تختار البرنامج المناسب"
-                        : "Private Vocational Training in Spain: Certified Centers, Costs & Selection",
-                      desc: isRTL
-                        ? "الفرق بين المراكز المعتمدة وغير المعتمدة، متوسط الرسوم في مدريد وبرشلونة، وضمان القبول."
-                        : "Official center verification (Código de Centro), tuition rates, and guaranteed seats.",
-                    },
-                    {
-                      slug: "formacion-profesional-residencia-trabajo-estudiantes-espana",
-                      tag: isRTL ? "الإقامة والعمل" : "Residency & Work",
-                      title: isRTL
-                        ? "من التكوين المهني إلى الإقامة والعمل في إسبانيا للطلاب الدوليين: حق العمل 30 ساعة والتحويل المباشر بعد التخرج"
-                        : "From Vocational Training to Residency & Work in Spain for International Students",
-                      desc: isRTL
-                        ? "دليل الطلاب الدوليين القادمين من الخارج: تأشيرة الطالب، حق العمل القانوني 30 ساعة، وتعديل الإقامة لعقد عمل فور التخرج."
-                        : "Roadmap for international students from abroad: student visa, 30h legal work rights, and direct work permit conversion upon graduation.",
-                      desc: isRTL
-                        ? "شروط Arraigo Socioformativo، العمل 30 ساعة، وتعديل إقامة الطالب لعقد عمل بعد التخرج."
-                        : "Arraigo Socioformativo rules, 30h student work permissions, and post-grad transition.",
-                    },
-                    {
-                      slug: "homologacion-titulos-universitarios-bachillerato-espana",
-                      tag: isRTL ? "معادلة الشهادات" : "Homologation",
-                      title: isRTL
-                        ? "دليل معادلة الشهادات الثانوية والجامعية في إسبانيا: الخطوات، الأبوستيل، والمترجم المحلف"
-                        : "Degree Homologation Guide in Spain: High School & University Qualifications",
-                      desc: isRTL
-                        ? "خطوات استخراج وثيقة Volante Condicional للتسجيل الفوري في معاهد التكوين المهني."
-                        : "Provisional Volante documentation for immediate vocational enrollment.",
-                    },
-                    {
-                      slug: "student-work-rights-spain-30-hours-law",
-                      tag: isRTL ? "عمل الطلاب" : "Student Work",
-                      title: isRTL
-                        ? "حقوق عمل الطلاب في إسبانيا: كيف تعمل 30 ساعة أسبوعياً وفق التعديل الجديد؟"
-                        : "Student Work Rights in Spain: Working 30 Hours Weekly Under the New Law",
-                      desc: isRTL
-                        ? "التصريح التلقائي للعمل على بطاقة TIE للطلاب ومتوسط دخل الطالب في إسبانيا."
-                        : "Automatic work permissions on student TIE and typical student wages in Spain.",
-                    },
-                  ].map((guide, idx) => (
-                    <Link
-                      key={idx}
-                      to={`/${currentLang}/article/${guide.slug}/`}
-                      className="group flex flex-col justify-between p-5 sm:p-6 bg-white rounded-2xl border border-slate-200/80 hover:border-[#F15F22] shadow-xs hover:shadow-md transition-all duration-200"
-                    >
-                      <div className="space-y-2.5">
-                        <div className="flex items-center justify-between">
-                          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-[#EEF4F8] text-[#032C48] group-hover:bg-[#F15F22] group-hover:text-white transition-colors">
-                            {guide.tag}
-                          </span>
-                          <span className="text-xs text-[#032C48]/40 group-hover:text-[#F15F22] transition-colors">
-                            <ArrowUpRight className="w-4 h-4" />
-                          </span>
-                        </div>
-                        <h3 className="font-bold text-sm sm:text-base text-[#032C48] group-hover:text-[#F15F22] transition-colors leading-snug font-cairo">
-                          {guide.title}
-                        </h3>
-                        <p className="text-xs sm:text-[13px] text-[#032C48]/75 leading-relaxed">
-                          {guide.desc}
-                        </p>
-                      </div>
-                      <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold text-[#F15F22]">
-                        <span>{isRTL ? "اقرأ الدليل الكامل" : "Read Full Guide"}</span>
-                        <span>←</span>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-
-              {/* ─── SECTION: Frequently Asked Questions ─── */}
-              <div id="faq" className="scroll-mt-28 space-y-6">
-                <div>
-                  <h2 className={`text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight ${isRTL ? "font-cairo" : ""}`}>
-                    {isRTL
-                      ? "الأسئلة الشائعة حول دراسة التكوين المهني في إسبانيا"
-                      : "Frequently Asked Questions About Spanish FP"}
-                  </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
-                </div>
-
-                <div className="space-y-3">
-                  {faqs.map((faq, idx) => {
-                    const isOpen = openFaq === idx;
-                    return (
-                      <div
-                        key={idx}
-                        className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs transition-colors"
-                      >
-                        <button
-                          type="button"
-                          onClick={() => toggleFaq(idx)}
-                          className="w-full p-5 sm:p-6 text-right rtl:text-right ltr:text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-[#032C48] hover:text-[#F15F22] transition-colors focus:outline-none"
-                        >
-                          <div className="flex items-center gap-3">
-                            <HelpCircle className="w-5 h-5 text-[#F15F22] shrink-0" />
-                            <span>{faq.q}</span>
-                          </div>
-                          <ChevronDown
-                            className={`w-5 h-5 text-[#032C48]/40 shrink-0 transition-transform duration-200 ${
-                              isOpen ? "rotate-180 text-[#F15F22]" : ""
-                            }`}
-                          />
-                        </button>
-                        {isOpen && (
-                          <div className="px-6 pb-6 pt-1 text-sm sm:text-base text-[#032C48]/80 leading-relaxed border-t border-slate-100">
-                            {faq.a}
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-
+          {/* Grado Superior Spotlight (Borderless soft mist well) */}
+          <div className="p-6 sm:p-7 bg-[#EEF4F8] rounded-lg space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+              <span className="text-[#C2410C]">
+                {isRTL ? (
+                  <>
+                    المستوى الأعلى والأكثر طلباً: <bdi dir="ltr">Grado Superior</bdi>
+                  </>
+                ) : (
+                  "Higher Vocational Education: Grado Superior"
+                )}
+              </span>
+              <span className="text-[#475569] tabular-nums">
+                {isRTL ? "سنتان أكاديميتان (2,000 ساعة معتمدة)" : "2 Academic Years (2,000 Hours)"}
+              </span>
             </div>
 
-            {/* Sticky Sidebar Column (4 cols) */}
-            <div className="lg:col-span-4">
-              <Sidebar />
+            <h3 className={`text-lg sm:text-xl font-bold text-[#032C48] leading-snug ${isRTL ? "font-cairo" : "font-heading"}`}>
+              {isRTL ? (
+                <>
+                  ما هو نظام <bdi dir="ltr">Grado Superior</bdi> (التكوين المهني العالي) ولماذا هو خيارك الأفضل في إسبانيا؟
+                </>
+              ) : (
+                "What is Grado Superior (Higher FP) and Why is it the Best Option in Spain?"
+              )}
+            </h3>
+
+            <div className="text-xs sm:text-sm text-[#334155] leading-relaxed space-y-2.5">
+              <p>
+                {isRTL ? (
+                  <>
+                    برامج <bdi dir="ltr">Grado Superior</bdi> هي المستوى المهني والتقني المتقدم في
+                    المنظومة التعليمية الإسبانية، والمخصص للطلاب الحاصلين على شهادة الثانوية العامة
+                    (أو ما يعادلها دولياً عبر إجراءات المعادلة <bdi dir="ltr">Homologación</bdi>).
+                    يمنح البرنامج خريجيه اللقب الفني الرسمي المعتمد أوروبياً (
+                    <bdi dir="ltr">Título de Técnico Superior</bdi>).
+                  </>
+                ) : (
+                  "Grado Superior represents the advanced vocational and technical tier in Spain's education system, designed for students holding a high school diploma (or international equivalent via Homologación). Graduates receive the official European degree (Título de Técnico Superior)."
+                )}
+              </p>
+              <p>
+                {isRTL ? (
+                  <>
+                    يتميز <bdi dir="ltr">Grado Superior</bdi> بتركيزه الكامل على التدريب العملي
+                    والتطبيقي المباشر مع نسب توظيف تتجاوز <span className="tabular-nums">90%</span>{" "}
+                    في كبرى الشركات الإسبانية، كما يمنح الخريج حق التحويل المباشر للالتحاق بالجامعات
+                    الإسبانية لدراسة البكالوريوس دون الحاجة لاجتياز اختبارات القدرات (
+                    <bdi dir="ltr">Selectividad</bdi>)، مع احتساب ومعادلة ساعات دراسية معتمدة من
+                    دبلوم الـ <bdi dir="ltr">FP</bdi>.
+                  </>
+                ) : (
+                  "Grado Superior focuses on direct practical industry readiness with over 90% employment rates at leading Spanish enterprises. It also provides a direct pathway into Spanish university Bachelor degrees without entrance exams (Selectividad), transferring accredited university credits."
+                )}
+              </p>
             </div>
 
+            <div className="pt-2 grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="p-4 bg-white rounded-lg space-y-1.5">
+                <div className="flex items-center gap-1.5 font-bold text-[#032C48] text-xs">
+                  <Check className="w-3.5 h-3.5 text-[#0E6245] shrink-0" aria-hidden="true" />
+                  <span>{isRTL ? "شرط القبول" : "Admission Rule"}</span>
+                </div>
+                <p className="text-[#475569] text-xs leading-relaxed">
+                  {isRTL ? (
+                    <>
+                      معادلة شهادة الثانوية العامة (<bdi dir="ltr">Homologación</bdi>)
+                    </>
+                  ) : (
+                    "High school Bachillerato homologation"
+                  )}
+                </p>
+              </div>
+              <div className="p-4 bg-white rounded-lg space-y-1.5">
+                <div className="flex items-center gap-1.5 font-bold text-[#032C48] text-xs">
+                  <Briefcase className="w-3.5 h-3.5 text-[#F15F22] shrink-0" aria-hidden="true" />
+                  <span>{isRTL ? "حق العمل المباشر" : "Legal Work Rights"}</span>
+                </div>
+                <p className="text-[#475569] text-xs leading-relaxed">
+                  {isRTL ? (
+                    <>
+                      <span className="tabular-nums">30</span> ساعة أسبوعياً بتصريح تلقائي على بطاقة{" "}
+                      <bdi dir="ltr">TIE</bdi>
+                    </>
+                  ) : (
+                    "30h/week automatic permission on TIE"
+                  )}
+                </p>
+              </div>
+              <div className="p-4 bg-white rounded-lg space-y-1.5">
+                <div className="flex items-center gap-1.5 font-bold text-[#032C48] text-xs">
+                  <GraduationCap className="w-3.5 h-3.5 text-[#F15F22] shrink-0" aria-hidden="true" />
+                  <span>{isRTL ? "العبور للجامعة" : "Direct University"}</span>
+                </div>
+                <p className="text-[#475569] text-xs leading-relaxed">
+                  {isRTL ? (
+                    <>
+                      دخول البكالوريوس بدون <bdi dir="ltr">Selectividad</bdi>
+                    </>
+                  ) : (
+                    "Bachelor entry without Selectividad exams"
+                  )}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <OpenBenefitsList items={pillars} />
+        </div>
+
+        {/* ═══ 2. CROSSWORLD SERVICES & 8-MONTH TIMELINE ═══ */}
+        <div id="our-services" className="scroll-mt-28 space-y-6 py-10 sm:py-12 first:pt-0 last:pb-0">
+          <EditorialHeading
+            title={
+              isRTL
+                ? "خدمات CrossWorld لدراسة التكوين المهني"
+                : "CrossWorld Services for Vocational Studies"
+            }
+            subtitle={
+              isRTL
+                ? "نقدم لك باقة دعم شاملة من البداية حتى وصولك واستقرارك في إسبانيا عبر 3 مراحل رئيسية متكاملة."
+                : "Our legal and academic teams in Madrid provide an end-to-end service across 3 essential pillars."
+            }
+            isRTL={isRTL}
+          />
+
+          <DossierStepsList steps={serviceSteps} isRTL={isRTL} />
+
+          <CalmNotice
+            id="timeline-alert"
+            title={
+              isRTL
+                ? "توصية حاسمة: ينصح بالبدء قبل 8 شهور من موعد الدراسة:"
+                : "Critical Timeline Advice: Start 8 Months Prior to Intake:"
+            }
+            text={
+              isRTL
+                ? "تبدأ الدراسة في المعاهد الإسبانية (الحكومية والخاصة) سنوياً في منتصف شهر سبتمبر. نظراً لأن إجراءات معادلة الشهادة الأجنبية وتوثيق الأوراق بالقنصليات تتطلب ما بين 3 إلى 5 أشهر لاستخراج وثيقة الـ Volante، تليها فترة المفاضلة وحجز المقاعد (مايو - يوليو)، ثم إجراءات حجز موعد واستخراج تأشيرة السفارة الإسبانية (شهر إلى شهرين)."
+                : "Spanish FP programs start annually in mid-September. High school homologation and certified translations take 3-5 months to produce the registration Volante, followed by seat allocation windows (May-July) and consular visa appointments (1-2 months)."
+            }
+            isRTL={isRTL}
+          >
+            <div className="p-3 bg-white rounded-lg border border-orange-200/70 font-semibold text-xs sm:text-[13px] text-[#032C48] flex items-start gap-2">
+              <BadgeCheck className="w-4 h-4 text-[#F15F22] shrink-0 mt-0.5" aria-hidden="true" />
+              <span>
+                {isRTL
+                  ? "التوقيت المثالي للبدء: من شهر نوفمبر في السنة السابقة لضمان إنهاء ملفك مبكراً وحجز مقعدك دون أي مخاطرة بتفويت العام الدراسي."
+                  : "Recommended Start Window: Starting from November of the previous year to secure guaranteed seats, complete homologation, and avoid intake delays."}
+              </span>
+            </div>
+          </CalmNotice>
+        </div>
+
+        {/* ═══ 3. QUICK FACTS LEDGER ═══ */}
+        <div id="facts" className="scroll-mt-28 space-y-6 py-10 sm:py-12 first:pt-0 last:pb-0">
+          <EditorialHeading
+            title={
+              isRTL
+                ? "نظرة سريعة ومعايير أساسية في التكوين المهني ٢٠٢٦"
+                : "Quick Facts & Core Standards (FP 2026)"
+            }
+            isRTL={isRTL}
+          />
+
+          <SnapshotLedger items={quickFacts} />
+
+          {/* Remaining 2 criteria cleanly paired beneath ledger */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+            <CheckBullet
+              title={isRTL ? "مستوى اللغة الإسبانية المطلوب" : "Spanish Language Standard"}
+            >
+              {isRTL ? (
+                <>
+                  مستوى <bdi dir="ltr">B1</bdi> إلى <bdi dir="ltr">B2</bdi> للدراسة والاندماج
+                </>
+              ) : (
+                "B1 to B2 for classes and workplace"
+              )}
+            </CheckBullet>
+            <CheckBullet title={isRTL ? "التأمين الصحي الإسباني" : "Spanish Health Insurance"}>
+              {isRTL ? (
+                <>
+                  تأمين خاص شامل بدون مدفوعات مشتركة (<bdi dir="ltr">Sin Copago</bdi>)
+                </>
+              ) : (
+                "Full private insurance with no copay"
+              )}
+            </CheckBullet>
           </div>
         </div>
-      </section>
+
+        {/* ═══ 4. IN-DEMAND SPECIALTIES ═══ */}
+        <div id="specialties" className="scroll-mt-28 space-y-6 py-10 sm:py-12 first:pt-0 last:pb-0">
+          <EditorialHeading
+            title={
+              isRTL
+                ? "التخصصات الأكثر طلباً في سوق العمل الإسباني ٢٠٢٦"
+                : "Highest-Demand FP Specialties in Spain 2026"
+            }
+            subtitle={
+              isRTL ? (
+                <>
+                  وفقاً لتقارير مرصد الوظائف التابع لوزارة العمل الإسبانية (
+                  <bdi dir="ltr">SEPE</bdi>)، تحقق التخصصات الفنية التالية أعلى معدلات توظيف فوري
+                  برواتب تنافسية.
+                </>
+              ) : (
+                "Based on official labor market data from Spain's State Public Employment Service (SEPE), the following vocational families boast the highest hiring rates."
+              )
+            }
+            isRTL={isRTL}
+          />
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
+            {specialties.map((spec) => (
+              <div
+                key={spec.key}
+                className={`p-5 sm:p-6 rounded-lg space-y-3 ${
+                  spec.highlight ? "bg-[#EEF4F8]" : "bg-[#F8FAFC]"
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2 text-xs font-bold">
+                  <span className="text-[#475569]">
+                    <bdi dir="ltr">{spec.grade}</bdi>
+                  </span>
+                  <span className="text-[#C2410C] tabular-nums">{spec.rate}</span>
+                </div>
+                <h3 className={`font-bold text-base text-[#032C48] leading-snug ${isRTL ? "font-cairo" : "font-heading"}`}>
+                  {spec.category}
+                </h3>
+                <ul className="space-y-2 text-xs sm:text-[13px] text-[#334155] leading-relaxed">
+                  {spec.programs.map((prog) => (
+                    <li key={prog.es || prog.text} className="flex items-start gap-2">
+                      <span
+                        className="w-1.5 h-1.5 rounded-full bg-[#F15F22] mt-2 shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span className="break-words flex-1 leading-snug">
+                        {prog.ar ? (
+                          <>
+                            {prog.ar}{" "}
+                            <bdi dir="ltr" className="text-[#475569]">
+                              ({prog.es})
+                            </bdi>
+                          </>
+                        ) : (
+                          prog.text
+                        )}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* ═══ 5. PUBLIC VS PRIVATE FP COMPARISON ═══ */}
+        <div id="public-vs-private" className="scroll-mt-28 space-y-6 py-10 sm:py-12 first:pt-0 last:pb-0">
+          <EditorialHeading
+            title={
+              isRTL
+                ? "مقارنة تفصيلية: التكوين المهني الحكومي مقابل الخاص"
+                : "Detailed Comparison: Public vs. Private FP"
+            }
+            isRTL={isRTL}
+          />
+
+          <div className="rounded-lg border border-[#E2E8F0] overflow-x-auto">
+            <table className="w-full text-xs sm:text-sm border-collapse">
+              <thead>
+                <tr className="bg-[#F1F5F9] text-[#475569]">
+                  <th scope="col" className="py-3 px-4 sm:px-5 text-start font-semibold">
+                    {isRTL ? "وجه المقارنة" : "Feature"}
+                  </th>
+                  <th scope="col" className="py-3 px-4 text-center font-semibold">
+                    {isRTL ? (
+                      <>
+                        <bdi dir="ltr">FP</bdi> الحكومي (<bdi dir="ltr">Público</bdi>)
+                      </>
+                    ) : (
+                      "Public FP"
+                    )}
+                  </th>
+                  <th scope="col" className="py-3 px-4 sm:px-5 text-center font-semibold">
+                    {isRTL ? (
+                      <>
+                        <bdi dir="ltr">FP</bdi> الخاص المعتمد (<bdi dir="ltr">Privado</bdi>)
+                      </>
+                    ) : (
+                      "Private FP"
+                    )}
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E2E8F0]">
+                {comparisonRows.map((row) => (
+                  <tr key={row.key} className="bg-white">
+                    <td className="py-3.5 px-4 sm:px-5 font-semibold text-[#032C48]">
+                      {row.aspect}
+                    </td>
+                    <td className="py-3.5 px-4 text-center text-[#334155]">
+                      {row.publicVal}
+                    </td>
+                    <td className="py-3.5 px-4 sm:px-5 text-center text-[#334155]">
+                      {row.privateVal}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="flex items-start gap-3 p-4 sm:p-5 rounded-lg bg-[#FFF8F0] border border-orange-200/80 text-xs sm:text-[13px] text-[#334155]">
+            <Lightbulb className="w-4 h-4 text-[#F15F22] shrink-0 mt-0.5" aria-hidden="true" />
+            <p className="leading-relaxed">
+              {isRTL ? (
+                <>
+                  تحذير هام لطلابنا: يحرص فريق <bdi dir="ltr">CrossWorld</bdi> على تسجيلك حصرياً في
+                  المراكز الخاصة المعتمدة رسمياً (<bdi dir="ltr">Centros Autorizados Homologados</bdi>)
+                  المسجلة في سجل وزارة التعليم برقم مركز رسمي (<bdi dir="ltr">Código de Centro</bdi>)،
+                  وتجنب الأكاديميات التجارية غير المعتمدة التي تمنح شهادات حضور غير مؤهلة للإقامة أو
+                  التوظيف.
+                </>
+              ) : (
+                "Important Warning: CrossWorld enrolls candidates exclusively in certified private centers holding an official Ministry Center Code (Código de Centro), safeguarding you against non-accredited academies."
+              )}
+            </p>
+          </div>
+
+          <ServiceMobileCta
+            title={
+              isRTL
+                ? "هل تخطط لدراسة FP في إسبانيا؟"
+                : "Planning to Study FP in Spain?"
+            }
+            desc={
+              isRTL
+                ? "نتولى المعادلة والقبول المعتمد وتجهيز ملف تأشيرة الطالب."
+                : "We handle homologation, certified admission, and your student visa file."
+            }
+            ctaLabel={isRTL ? "احجز استشارة" : "Book consultation"}
+            ctaTo={contactUrl}
+            whatsappUrl={whatsappUrl}
+            whatsappLabel={isRTL ? "واتساب" : "WhatsApp"}
+            isRTL={isRTL}
+          />
+        </div>
+
+        {/* ═══ 6. RELATED GUIDES ═══ */}
+        <div id="guides" className="scroll-mt-28 space-y-6 py-10 sm:py-12 first:pt-0 last:pb-0">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <EditorialHeading
+              title={
+                isRTL
+                  ? "أدلة وإرشادات التكوين المهني في إسبانيا"
+                  : "Practical FP In-Depth Guides"
+              }
+              isRTL={isRTL}
+            />
+            <Link
+              to={`/${currentLang}/articles/`}
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#C2410C] hover:text-[#032C48] transition-colors shrink-0"
+            >
+              <span>{isRTL ? "عرض جميع المقالات" : "View All Articles"}</span>
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <GuidesShelf isRTL={isRTL} currentLang={currentLang} guides={guides} />
+        </div>
+
+        {/* ═══ 7. FAQ ═══ */}
+        <div id="faq" className="scroll-mt-28 space-y-6 py-10 sm:py-12 first:pt-0 last:pb-0">
+          <EditorialHeading
+            title={
+              isRTL
+                ? "الأسئلة الشائعة حول دراسة التكوين المهني في إسبانيا"
+                : "Frequently Asked Questions About Spanish FP"
+            }
+            isRTL={isRTL}
+          />
+
+          <HairlineFaq faqs={faqs} openFaq={openFaq} onToggle={toggleFaq} isRTL={isRTL} />
+        </div>
+      </ServiceDossierShell>
     </div>
   );
 }
