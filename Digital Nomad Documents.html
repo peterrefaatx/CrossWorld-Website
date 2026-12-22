@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Nomad Residence — CrossWorld</title>
+    <link rel="icon" type="image/svg+xml" href="public/favicon-light.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Open+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        :root {
+            --cw-navy: #032C48;
+            --cw-navy-deep: #021A2B;
+            --cw-navy-light: #0d4268;
+            --cw-orange: #F15F22;
+            --cw-orange-text: #C2410C;
+            --cw-orange-tint: rgba(241, 95, 34, 0.13);
+            --cw-canvas: #E8EFF5;
+            --cw-surface: #FFFFFF;
+            --cw-surface-subtle: #F8FAFB;
+            --cw-surface-tint: #EEF2F6;
+            --cw-hairline: #E2E8F0;
+            --cw-hairline-soft: #EDF2F7;
+            --cw-ink-body: #334155;
+            --cw-ink-muted: #526277;
+            --cw-ink-subtle: #64748B;
+            --cw-font-latin: 'Open Sans', 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --cw-font-arabic: 'Cairo', 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --cw-font-display: 'Space Grotesk', 'Open Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        ::selection {
+            background: rgba(241, 95, 34, 0.18);
+            color: var(--cw-navy);
+        }
+
+        html {
+            scrollbar-color: #CBD5E1 transparent;
+            scrollbar-width: thin;
+        }
+
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 999px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+
+        body {
+            font-family: var(--cw-font-latin);
+            background: var(--cw-canvas);
+            color: var(--cw-ink-body);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 28px 20px;
+            gap: 28px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        a:focus-visible {
+            outline: 2px solid var(--cw-orange);
+            outline-offset: 2px;
+            border-radius: 2px;
+        }
+
+        .document {
+            width: 210mm;
+            height: 297mm;
+            background: var(--cw-surface);
+            box-shadow: 0 18px 50px -18px rgba(3, 44, 72, 0.24), 0 2px 8px rgba(3, 44, 72, 0.06);
+            border-radius: 3px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .document:not(:last-of-type) {
+            page-break-after: always;
+            break-after: page;
+        }
+
+        /* Signature CrossWorld half-navy / half-orange accent strip */
+        .left-stripe {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 5px;
+            background: linear-gradient(180deg, var(--cw-navy) 0%, var(--cw-navy) 50%, var(--cw-orange) 50%, var(--cw-orange) 100%);
+            z-index: 10;
+        }
+
+        /* CrossWorld default logo icon watermark at low opacity */
+        .watermark-logo {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 390px;
+            height: auto;
+            opacity: 0.045;
+            pointer-events: none;
+            user-select: none;
+            z-index: 0;
+        }
+
+        /* === HEADER === */
+        .header {
+            padding: 20px 56px 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--cw-surface);
+            border-bottom: 1px solid var(--cw-hairline);
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+            min-height: 140px;
+            z-index: 2;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-img {
+            height: 108px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        /* === HERO === */
+        .hero {
+            padding: 30px 56px 26px;
+            position: relative;
+            flex-shrink: 0;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .hero-bg-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: var(--cw-font-display);
+            font-size: 118px;
+            font-weight: 700;
+            color: rgba(3, 44, 72, 0.04);
+            line-height: 0.9;
+            letter-spacing: 0.06em;
+            pointer-events: none;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        .hero-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-title {
+            font-family: var(--cw-font-latin);
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--cw-navy);
+            letter-spacing: -0.025em;
+            line-height: 1.15;
+            margin-bottom: 5px;
+        }
+
+        .hero-title-ar {
+            font-family: var(--cw-font-arabic);
+            font-size: 23px;
+            font-weight: 800;
+            color: var(--cw-navy);
+            line-height: 1.35;
+            direction: rtl;
+            margin-bottom: 12px;
+        }
+
+        .hero-descs {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .hero-desc {
+            font-family: var(--cw-font-latin);
+            font-size: 10.8px;
+            font-weight: 400;
+            line-height: 1.6;
+            color: var(--cw-ink-muted);
+        }
+
+        .hero-desc-ar {
+            font-family: var(--cw-font-arabic);
+            font-size: 11.2px;
+            font-weight: 500;
+            line-height: 1.7;
+            color: var(--cw-ink-body);
+            direction: rtl;
+        }
+
+        /* === DOCUMENTS === */
+        .docs-section {
+            padding: 0 56px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .docs-section--continued {
+            padding-top: 48px;
+        }
+
+        .docs-heading {
+            font-family: var(--cw-font-latin);
+            font-size: 8.5px;
+            font-weight: 700;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--cw-navy);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-shrink: 0;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--cw-hairline);
+            margin-bottom: 4px;
+        }
+
+        .docs-heading::before {
+            content: '';
+            width: 18px;
+            height: 2px;
+            background: var(--cw-orange);
+            flex-shrink: 0;
+            border-radius: 2px;
+        }
+
+        .doc-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .doc-item {
+            display: flex;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--cw-hairline-soft);
+            align-items: flex-start;
+        }
+
+        .docs-section--continued .doc-item {
+            padding: 20px 0;
+        }
+
+        .doc-item:last-child {
+            border-bottom: none;
+        }
+
+        .doc-num {
+            font-family: var(--cw-font-display);
+            font-size: 22px;
+            font-weight: 300;
+            color: var(--cw-navy);
+            line-height: 1.05;
+            min-width: 32px;
+            padding-top: 2px;
+            font-variant-numeric: tabular-nums;
+            opacity: 0.85;
+            flex-shrink: 0;
+        }
+
+        .doc-columns {
+            flex: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: stretch;
+            gap: 28px;
+            min-width: 0;
+        }
+
+        .doc-left {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .doc-name {
+            font-family: var(--cw-font-latin);
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--cw-navy);
+            letter-spacing: -0.01em;
+            line-height: 1.35;
+            margin-bottom: 4px;
+        }
+
+        .doc-detail {
+            font-family: var(--cw-font-latin);
+            font-size: 10px;
+            font-weight: 400;
+            line-height: 1.62;
+            color: var(--cw-ink-muted);
+        }
+
+        .doc-highlight {
+            display: inline;
+            white-space: nowrap;
+            font-weight: 600;
+            color: var(--cw-navy);
+            background: linear-gradient(180deg, transparent 58%, var(--cw-orange-tint) 58%);
+            padding: 0 2px;
+        }
+
+        .doc-badge-en {
+            display: inline-block;
+            font-family: var(--cw-font-latin);
+            font-size: 7px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            padding: 3px 9px;
+            margin-top: auto;
+            border-radius: 4px;
+            line-height: 1.2;
+        }
+
+        .doc-badge-en.required {
+            background: var(--cw-navy);
+            color: #FFFFFF;
+        }
+
+        .doc-right {
+            flex: 1;
+            text-align: right;
+            direction: rtl;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .doc-left .doc-detail,
+        .doc-right .doc-detail-ar {
+            margin-bottom: 9px;
+        }
+
+        .doc-name-ar {
+            font-family: var(--cw-font-arabic);
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--cw-navy);
+            line-height: 1.42;
+            margin-bottom: 4px;
+        }
+
+        .doc-detail-ar {
+            font-family: var(--cw-font-arabic);
+            font-size: 10.3px;
+            font-weight: 400;
+            line-height: 1.7;
+            color: var(--cw-ink-body);
+        }
+
+        .doc-badge-ar {
+            display: inline-block;
+            font-family: var(--cw-font-arabic);
+            font-size: 8px;
+            font-weight: 700;
+            padding: 2.5px 10px;
+            margin-top: auto;
+            border-radius: 4px;
+            line-height: 1.3;
+        }
+
+        .doc-badge-ar.required {
+            background: var(--cw-navy);
+            color: #FFFFFF;
+        }
+
+        /* === PAGE 2 QR CODE STRIP === */
+        .qr-strip {
+            margin: 0 56px 20px;
+            padding: 14px 22px;
+            background: var(--cw-surface-subtle);
+            border: 1px solid var(--cw-hairline);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .qr-frame {
+            width: 84px;
+            height: 84px;
+            padding: 5px;
+            background: #FFFFFF;
+            border: 1px solid var(--cw-hairline);
+            border-radius: 5px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qr-img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: contain;
+        }
+
+        .qr-content {
+            flex: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+            min-width: 0;
+        }
+
+        .qr-left {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .qr-title {
+            font-family: var(--cw-font-latin);
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--cw-navy);
+            margin-bottom: 3px;
+        }
+
+        .qr-desc {
+            font-family: var(--cw-font-latin);
+            font-size: 9.5px;
+            color: var(--cw-ink-muted);
+            line-height: 1.5;
+            margin-bottom: 4px;
+        }
+
+        .qr-url {
+            font-family: var(--cw-font-latin);
+            font-size: 9.5px;
+            font-weight: 600;
+            color: var(--cw-orange-text);
+            transition: color 150ms ease;
+        }
+
+        .qr-url:hover {
+            color: var(--cw-navy);
+        }
+
+        .qr-right {
+            flex: 1;
+            text-align: right;
+            direction: rtl;
+            min-width: 0;
+        }
+
+        .qr-title-ar {
+            font-family: var(--cw-font-arabic);
+            font-size: 11.8px;
+            font-weight: 700;
+            color: var(--cw-navy);
+            line-height: 1.4;
+            margin-bottom: 2px;
+        }
+
+        .qr-desc-ar {
+            font-family: var(--cw-font-arabic);
+            font-size: 9.8px;
+            color: var(--cw-ink-body);
+            line-height: 1.65;
+        }
+
+        /* === FOOTER === */
+        .footer {
+            margin-top: auto;
+            border-top: 1px solid var(--cw-hairline);
+            flex-shrink: 0;
+            position: relative;
+            z-index: 2;
+            background: var(--cw-surface);
+        }
+
+        .footer-main {
+            padding: 16px 56px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .footer-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .contact-block {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .contact-unit {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .contact-unit-label {
+            font-family: var(--cw-font-latin);
+            font-size: 7.5px;
+            font-weight: 700;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--cw-ink-subtle);
+        }
+
+        .contact-unit-value {
+            font-family: var(--cw-font-latin);
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--cw-navy);
+            letter-spacing: 0.01em;
+            font-variant-numeric: tabular-nums;
+            transition: color 150ms ease;
+        }
+
+        a.contact-unit-value:hover {
+            color: var(--cw-orange-text);
+        }
+
+        .contact-divider {
+            width: 1px;
+            height: 24px;
+            background: var(--cw-hairline);
+        }
+
+        .footer-page {
+            font-family: var(--cw-font-display);
+            font-size: 8.5px;
+            font-weight: 500;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--cw-ink-subtle);
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        .footer-bar {
+            padding: 11px 56px;
+            background: var(--cw-navy);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-bar-text {
+            font-family: var(--cw-font-latin);
+            font-size: 8px;
+            font-weight: 600;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.88);
+        }
+
+        .footer-bar-dot {
+            width: 5px;
+            height: 5px;
+            background: var(--cw-orange);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* === PRINT === */
+        @media print {
+            body {
+                background: #FFFFFF;
+                padding: 0;
+                gap: 0;
+                min-height: 0;
+            }
+
+            .document {
+                box-shadow: none;
+                border-radius: 0;
+                width: 210mm;
+                height: 297mm;
+            }
+
+            a.contact-unit-value:hover {
+                color: var(--cw-navy);
+            }
+            a.qr-url:hover {
+                color: var(--cw-orange-text);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<main class="document">
+
+    <div class="left-stripe" aria-hidden="true"></div>
+    <img src="public/images/Navbarlogo.svg" alt="" aria-hidden="true" class="watermark-logo">
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <img src="public/images/logo last.svg" alt="CrossWorld Spain Solutions" class="logo-img">
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-bg-text" aria-hidden="true">DNV</div>
+        <div class="hero-stack">
+            <h1 class="hero-title" lang="en" dir="ltr">Digital Nomad Residence</h1>
+            <div class="hero-title-ar" lang="ar" dir="rtl">إقامة الرحل الرقميين</div>
+            <div class="hero-descs">
+                <p class="hero-desc" lang="en" dir="ltr">Required documents for applicants applying personally from within Spain.</p>
+                <p class="hero-desc-ar" lang="ar" dir="rtl">المستندات المطلوبة من المتقدم شخصيًا.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Documents -->
+    <section class="docs-section" aria-labelledby="docs-heading-1">
+        <h2 id="docs-heading-1" class="docs-heading">Required Documents</h2>
+
+        <div class="doc-list">
+            <!-- Doc 1 -->
+            <div class="doc-item">
+                <div class="doc-num">01</div>
+                <div class="doc-columns">
+                    <div class="doc-left" lang="en" dir="ltr">
+                        <div class="doc-name">Valid Schengen Visa</div>
+                        <div class="doc-detail">Valid Schengen visa allowing legal entry into Spain.</div>
+                        <span class="doc-badge-en required">Required</span>
+                    </div>
+                    <div class="doc-right" lang="ar" dir="rtl">
+                        <div class="doc-name-ar">تأشيرة شنغن سارية المفعول</div>
+                        <div class="doc-detail-ar">تأشيرة شنغن سارية المفعول تتيح الدخول القانوني إلى إسبانيا.</div>
+                        <span class="doc-badge-ar required">مطلوب</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Doc 2 -->
+            <div class="doc-item">
+                <div class="doc-num">02</div>
+                <div class="doc-columns">
+                    <div class="doc-left" lang="en" dir="ltr">
+                        <div class="doc-name">Valid Passport</div>
+                        <div class="doc-detail">Valid passport (clear and complete copy of all pages).</div>
+                        <span class="doc-badge-en required">Required</span>
+                    </div>
+                    <div class="doc-right" lang="ar" dir="rtl">
+                        <div class="doc-name-ar">جواز سفر ساري المفعول</div>
+                        <div class="doc-detail-ar">جواز سفر ساري المفعول (صورة كاملة وواضحة لجميع الصفحات).</div>
+                        <span class="doc-badge-ar required">مطلوب</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Doc 3 -->
+            <div class="doc-item">
+                <div class="doc-num">03</div>
+                <div class="doc-columns">
+                    <div class="doc-left" lang="en" dir="ltr">
+                        <div class="doc-name">Employment Contract or Professional Relationship</div>
+                        <div class="doc-detail">Employment contract or proof of professional relationship with one or more foreign companies, with the relationship being continuous for at least <span class="doc-highlight">3 months</span> (100% online – no physical presence required).</div>
+                        <span class="doc-badge-en required">Required</span>
+                    </div>
+                    <div class="doc-right" lang="ar" dir="rtl">
+                        <div class="doc-name-ar">عقد عمل أو علاقة مهنية</div>
+                        <div class="doc-detail-ar">عقد عمل أو إثبات علاقة مهنية مع شركة أو أكثر من الشركات الأجنبية، على أن تكون العلاقة مستمرة منذ ما لا يقل عن <span class="doc-highlight"><bdi>3 أشهر</bdi></span> مع (<bdi>100٪</bdi> أونلاين – ليس مطلوب الحضور للشركة).</div>
+                        <span class="doc-badge-ar required">مطلوب</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Doc 4 -->
+            <div class="doc-item">
+                <div class="doc-num">04</div>
+                <div class="doc-columns">
+                    <div class="doc-left" lang="en" dir="ltr">
+                        <div class="doc-name">Company Activity Proof</div>
+                        <div class="doc-detail">Proof that the foreign company has been actively and continuously operating for at least one year (such as commercial registry or tax reports).</div>
+                        <span class="doc-badge-en required">Required</span>
+                    </div>
+                    <div class="doc-right" lang="ar" dir="rtl">
+                        <div class="doc-name-ar">إثبات نشاط الشركة</div>
+                        <div class="doc-detail-ar">إثبات أن الشركة الأجنبية تمارس نشاطًا فعليًا ومستمرًا منذ سنة واحدة على الأقل (مثل السجل التجاري أو التقارير الضريبية).</div>
+                        <span class="doc-badge-ar required">مطلوب</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Doc 5 -->
+            <div class="doc-item">
+                <div class="doc-num">05</div>
+                <div class="doc-columns">
+                    <div class="doc-left" lang="en" dir="ltr">
+                        <div class="doc-name">Official Company Letter</div>
+                        <div class="doc-detail">Official letter from the company authorizing remote work from within Spain, specifying the job title and income or salary level.</div>
+                        <span class="doc-badge-en required">Required</span>
+                    </div>
+                    <div class="doc-right" lang="ar" dir="rtl">
+                        <div class="doc-name-ar">خطاب رسمي من الشركة</div>
+                        <div class="doc-detail-ar">خطاب رسمي من الشركة يصرّح بالسماح بالعمل عن بُعد من داخل إسبانيا، موضحًا المسمّى الوظيفي ومستوى الدخل أو الراتب.</div>
+                        <span class="doc-badge-ar required">مطلوب</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-main">
+            <div class="footer-row">
+                <div class="contact-block">
+                    <div class="contact-unit">
+                        <span class="contact-unit-label">Email</span>
+                        <a href="mailto:info@crossworldspain.com" class="contact-unit-value">info@crossworldspain.com</a>
+                    </div>
+                    <div class="contact-divider" aria-hidden="true"></div>
+                    <div class="contact-unit">
+                        <span class="contact-unit-label">Whatsapp</span>
+                        <a href="https://wa.me/34624783598" class="contact-unit-value" dir="ltr">+34 624 783 598</a>
+                    </div>
+                    <div class="contact-divider" aria-hidden="true"></div>
+                    <div class="contact-unit">
+                        <span class="contact-unit-label">Website</span>
+                        <a href="https://www.crossworldspain.com" class="contact-unit-value" dir="ltr">crossworldspain.com</a>
+                    </div>
+                </div>
+                <div class="footer-page">Page 1 of 2</div>
+            </div>
+        </div>
+        <div class="footer-bar">
+            <span class="footer-bar-text">CrossWorld</span>
+            <div class="footer-bar-dot" aria-hidden="true"></div>
+            <span class="footer-bar-text">Madrid</span>
+        </div>
+    </footer>
+
+</main>
+
+<!-- PAGE 2 -->
+<section class="document" aria-label="Digital Nomad Residence — Page 2">
+
+    <div class="left-stripe" aria-hidden="true"></div>
+    <img src="public/images/Navbarlogo.svg" alt="" aria-hidden="true" class="watermark-logo">
+
+    <!-- Documents Continued -->
+    <section class="docs-section docs-section--continued" aria-labelledby="docs-heading-2">
+        <h2 id="docs-heading-2" class="docs-heading">Required Documents (Continued)</h2>
+
+        <div class="doc-list">
+            <!-- Doc 6 -->
+            <div class="doc-item">
+                <div class="doc-num">06</div>
+                <div class="doc-columns">
+                    <div class="doc-left" lang="en" dir="ltr">
+                        <div class="doc-name">Official Registration as Freelancer</div>
+                        <div class="doc-detail">Proof of official registration as a freelancer or self-employed in the country of origin within the scope of the job specified in the employment contract, proving registration in the tax or social security system (tax card/insurance/individual commercial registry).</div>
+                        <span class="doc-badge-en required">Required</span>
+                    </div>
+                    <div class="doc-right" lang="ar" dir="rtl">
+                        <div class="doc-name-ar">التسجيل الرسمي كمستقل</div>
+                        <div class="doc-detail-ar">إثبات التسجيل الرسمي كنشاط او مهنة حرة في بلد المنشأ ضمن نطاق الوظيفة الموضحة في عقد العمل يُثبت تسجيلك في نظام الضرائب أو الضمان الاجتماعي (بطاقة ضريبية/تأمينات/سجل تجاري فردي).</div>
+                        <span class="doc-badge-ar required">مطلوب</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Doc 7 -->
+            <div class="doc-item">
+                <div class="doc-num">07</div>
+                <div class="doc-columns">
+                    <div class="doc-left" lang="en" dir="ltr">
+                        <div class="doc-name">Academic Certificate or Professional Experience</div>
+                        <div class="doc-detail">Academic certificate or proof of equivalent professional experience in the same field, with a minimum of <span class="doc-highlight">3 years</span> of practical experience.</div>
+                        <span class="doc-badge-en required">Required</span>
+                    </div>
+                    <div class="doc-right" lang="ar" dir="rtl">
+                        <div class="doc-name-ar">شهادة دراسية أو خبرة مهنية</div>
+                        <div class="doc-detail-ar">شهادة دراسية أو إثبات خبرة مهنية مكافئة في نفس المجال، بحد أدنى <span class="doc-highlight"><bdi>3 سنوات</bdi></span> من الخبرة العملية.</div>
+                        <span class="doc-badge-ar required">مطلوب</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Doc 8 -->
+            <div class="doc-item">
+                <div class="doc-num">08</div>
+                <div class="doc-columns">
+                    <div class="doc-left" lang="en" dir="ltr">
+                        <div class="doc-name">Criminal Record Certificate</div>
+                        <div class="doc-detail">Criminal record certificate issued from the country of residence during the last <span class="doc-highlight">two years</span>, in addition to a self-declaration of no criminal record.</div>
+                        <span class="doc-badge-en required">Required</span>
+                    </div>
+                    <div class="doc-right" lang="ar" dir="rtl">
+                        <div class="doc-name-ar">شهادة السجل الجنائي</div>
+                        <div class="doc-detail-ar">شهادة سجل جنائي صادرة من بلد الإقامة خلال آخر <span class="doc-highlight">سنتين</span>، بالإضافة إلى إقرار ذاتي بعدم وجود سوابق جنائية.</div>
+                        <span class="doc-badge-ar required">مطلوب</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Doc 9 -->
+            <div class="doc-item">
+                <div class="doc-num">09</div>
+                <div class="doc-columns">
+                    <div class="doc-left" lang="en" dir="ltr">
+                        <div class="doc-name">Proof of Sufficient Financial Resources</div>
+                        <div class="doc-detail">Proof of sufficient financial resources, such as a recent bank statement.</div>
+                        <span class="doc-badge-en required">Required</span>
+                    </div>
+                    <div class="doc-right" lang="ar" dir="rtl">
+                        <div class="doc-name-ar">إثبات الموارد المالية</div>
+                        <div class="doc-detail-ar">إثبات الموارد المالية الكافية، مثل كشف حساب بنكي حديث.</div>
+                        <span class="doc-badge-ar required">مطلوب</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Doc 10 -->
+            <div class="doc-item">
+                <div class="doc-num">10</div>
+                <div class="doc-columns">
+                    <div class="doc-left" lang="en" dir="ltr">
+                        <div class="doc-name">Professional Resume (CV)</div>
+                        <div class="doc-detail">Professional resume for career history (CV).</div>
+                        <span class="doc-badge-en required">Required</span>
+                    </div>
+                    <div class="doc-right" lang="ar" dir="rtl">
+                        <div class="doc-name-ar">سيرة ذاتية مهنية</div>
+                        <div class="doc-detail-ar">سيرة ذاتية للحياة المهنية (<bdi dir="ltr">CV</bdi>).</div>
+                        <span class="doc-badge-ar required">مطلوب</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Official Links QR Code -->
+    <aside class="qr-strip" aria-label="Scan QR code for CrossWorld official links">
+        <a href="https://www.crossworldspain.com/linktree" class="qr-frame" aria-label="Open CrossWorld official links">
+            <img src="public/images/crossworld_qr.svg" alt="QR code linking to crossworldspain.com/linktree" class="qr-img">
+        </a>
+        <div class="qr-content">
+            <div class="qr-left" lang="en" dir="ltr">
+                <div class="qr-title">Scan for Official Links</div>
+                <div class="qr-desc">Direct access to our website, WhatsApp, email, and Madrid office.</div>
+                <a href="https://www.crossworldspain.com/linktree" class="qr-url">crossworldspain.com/linktree</a>
+            </div>
+            <div class="qr-right" lang="ar" dir="rtl">
+                <div class="qr-title-ar">امسح الرمز للروابط الرسمية</div>
+                <div class="qr-desc-ar">وصول مباشر للموقع الإلكتروني، واتساب، البريد ومكتب مدريد.</div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-main">
+            <div class="footer-row">
+                <div class="contact-block">
+                    <div class="contact-unit">
+                        <span class="contact-unit-label">Email</span>
+                        <a href="mailto:info@crossworldspain.com" class="contact-unit-value">info@crossworldspain.com</a>
+                    </div>
+                    <div class="contact-divider" aria-hidden="true"></div>
+                    <div class="contact-unit">
+                        <span class="contact-unit-label">Whatsapp</span>
+                        <a href="https://wa.me/34624783598" class="contact-unit-value" dir="ltr">+34 624 783 598</a>
+                    </div>
+                    <div class="contact-divider" aria-hidden="true"></div>
+                    <div class="contact-unit">
+                        <span class="contact-unit-label">Website</span>
+                        <a href="https://www.crossworldspain.com" class="contact-unit-value" dir="ltr">crossworldspain.com</a>
+                    </div>
+                </div>
+                <div class="footer-page">Page 2 of 2</div>
+            </div>
+        </div>
+        <div class="footer-bar">
+            <span class="footer-bar-text">CrossWorld</span>
+            <div class="footer-bar-dot" aria-hidden="true"></div>
+            <span class="footer-bar-text">Madrid</span>
+        </div>
+    </footer>
+
+</section>
+
+</body>
+</html>

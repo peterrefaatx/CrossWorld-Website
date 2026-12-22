@@ -466,9 +466,9 @@ In this practical 2026 guide, we break down updated income thresholds, acceptabl
 Under Spanish immigration law, the main applicant must demonstrate a monthly income of at least 200% of Spain's official minimum wage (Salario Mínimo Interprofesional - SMI).
 
 **2026 Required Amounts Breakdown:**
-• Main Applicant: Minimum €2,849 per month (gross / bruto), equivalent to €34,188 annually.
-• Accompanying Spouse / Partner: An additional 75% of SMI (approx. €1,069/month).
-• Each Dependent Child: An additional 25% of SMI (approx. €357/month per child).
+• Main Applicant: Minimum €3,001 per month (gross / bruto), equivalent to €36,008 annually.
+• Accompanying Spouse / Partner: An additional 75% of SMI (approx. €1,125/month).
+• Each Dependent Child: An additional 25% of SMI (approx. €375/month per child).
 
 **Proof of Financial Solvency:**
 • Bank statements for the last 3 to 6 months showing regular payment receipts and sufficient balances.
@@ -514,7 +514,7 @@ Before applying, you can have your contracts and bank records reviewed by our Ma
 ## Frequently Asked Questions (FAQ)
 
 Q: Is the minimum income calculated gross or net?
-A: Spanish immigration law calculates the €2,849/month requirement as gross income (bruto) before foreign local taxes.
+A: Spanish immigration law calculates the €3,001/month requirement as gross income (bruto) before foreign local taxes.
 
 Q: Can my spouse work in Spain with this visa?
 A: Yes! Accompanying family members receive full residency and unrestricted work permits in Spain.
@@ -531,7 +531,7 @@ A: No, there is no Spanish language requirement to qualify for the Digital Nomad
     faqs: [
       {
             "question": "Is the minimum income calculated gross or net?",
-            "answer": "Spanish immigration law calculates the €2,849/month requirement as gross income (bruto) before foreign local taxes."
+            "answer": "Spanish immigration law calculates the €3,001/month requirement as gross income (bruto) before foreign local taxes."
       },
       {
             "question": "Can my spouse work in Spain with this visa?",
@@ -992,7 +992,7 @@ Under Spanish administrative immigration law, renewal applications must be submi
 ---
 
 ## 2. Core Eligibility Criteria for the 2-Year Residency Extension
-1. Maintained Financial Solvency: Proving ongoing income meeting 200% of the updated SMI threshold (minimum €2,849/month for single applicants in 2026).
+1. Maintained Financial Solvency: Proving ongoing income meeting 200% of the updated SMI threshold (minimum €3,001/month for single applicants in 2026).
 2. Ongoing Remote Work Relationship: Active employment contract with a foreign company or ongoing international client invoices for freelancers (Autónomos).
 3. Tax Compliance Certificate: Official clearance from the Spanish Tax Agency (Certificado de estar al corriente con la Agencia Tributaria) proving proper tax return submissions.
 4. Social Security Clearance: Certificate from the TGSS confirming zero outstanding social security debt.
@@ -1379,7 +1379,7 @@ While both grant legal residency and full Schengen travel freedom, their legal r
 | Remote Work Rights | Strictly Prohibited (Passive income only) | Fully Authorized 100% |
 | Application Location | Spanish Consulate in home country only | Consulate or In-Country UGE (3 Years directly) |
 | Initial Permit Validity | 1 Year | 3 Years directly (if applied in Spain) |
-| Minimum Financial Threshold | 400% IPREM (~€2,400/month or €28,800/yr) | 200% SMI (~€2,849/month or €34,188/yr) |
+| Minimum Financial Threshold | 400% IPREM (~€2,400/month or €28,800/yr) | 200% SMI (~€3,001/month or €36,008/yr) |
 | Tax Framework | Progressive IRPF (up to 47%-50%) | Beckham Law Eligible (Flat 24% rate) |
 | Spouse Work Rights | No work authorization during Year 1 | Immediate, unrestricted work rights |
 
@@ -1911,15 +1911,15 @@ Under Article 69 of the Spanish Entrepreneurial Support Act and its amendments, 
 
 ## 2. Financial Requirements & Calculating Minimum Wage (SMI 2026)
 The Large Business and Strategic Groups Unit (UGE-CE) calculates income requirements based on the Spanish Interprofessional Minimum Wage (Salario Mínimo Interprofesional - SMI):
-• Primary Applicant: 200% of SMI (minimum €2,849/month).
-• First Dependent (usually the spouse/partner): Additional 75% of SMI (approx. €1,069/month).
-• Each Additional Dependent (children): Additional 25% of SMI per child (approx. €357/month).
+• Primary Applicant: 200% of SMI (minimum €3,001/month).
+• First Dependent (usually the spouse/partner): Additional 75% of SMI (approx. €1,125/month).
+• Each Additional Dependent (children): Additional 25% of SMI per child (approx. €375/month).
 
 **Practical Family Budget Example:**
 • Family of three (Applicant + Spouse + 1 Child):
-  - Primary applicant: €2,849
-  - Spouse: €1,069
-  - Child: €357
+  - Primary applicant: €3,001
+  - Spouse: €1,125
+  - Child: €375
   - Total monthly requirement: €4,275/month (approx. €51,300/year).
 This threshold can be proven via active employment or service contracts, bank statements from the last 3-6 months, or complemented with liquid savings in a personal bank account.
 
@@ -2736,7 +2736,7 @@ Learn more on our [Vocational Training Service Page](/en/formacion-profesional/)
       },
       {
             "question": "What is the minimum income requirement for Spain's Digital Nomad Visa in 2026?",
-            "answer": "The baseline monthly income requirement in 2026 is €2,849 (200% of Spain's Minimum Interprofessional Wage - SMI). For dependent family members, add €1,068/month (+75% SMI) for a spouse and €356/month (+25% SMI) per dependent child."
+            "answer": "The baseline monthly income requirement in 2026 is €3,001 (200% of Spain's Minimum Interprofessional Wage - SMI). For dependent family members, add €1,125/month (+75% SMI) for a spouse and €375/month (+25% SMI) per dependent child."
       },
       {
             "question": "Can I apply for Spain's digital nomad visa directly from inside Spain on a tourist visa?",
@@ -2751,7 +2751,7 @@ Learn more on our [Vocational Training Service Page](/en/formacion-profesional/)
             "answer": "Yes. Spain's digital nomad authorization is a full legal residence permit (Residencia Legal). Every year counts 100% towards permanent residency (after 5 years) and Spanish citizenship (after 2 years for Latin American nationals, or 10 years standard)."
       }
 ],
-    content: `**Spain** officially ranks as the world's premier digital nomad destination on the **VisaGuide Digital Nomad Index 2026**, outperforming Portugal, Malta, Greece, and Dubai. Driven by the landmark **Spanish Startup Act (Ley 28/2022)**, the **Spain Digital Nomad Program** delivers an unmatched initial **3-year renewable residency authorization** when submitted directly from within Spain, alongside a stable monthly threshold of **€2,849** (200% of Spain's statutory SMI), preferential taxation through the **Beckham Law (24% flat income tax)**, and an unobstructed legal pathway toward European permanent residency and citizenship.
+    content: `**Spain** officially ranks as the world's premier digital nomad destination on the **VisaGuide Digital Nomad Index 2026**, outperforming Portugal, Malta, Greece, and Dubai. Driven by the landmark **Spanish Startup Act (Ley 28/2022)**, the **Spain Digital Nomad Program** delivers an unmatched initial **3-year renewable residency authorization** when submitted directly from within Spain, alongside a stable monthly threshold of **€3,001** (200% of Spain's statutory SMI), preferential taxation through the **Beckham Law (24% flat income tax)**, and an unobstructed legal pathway toward European permanent residency and citizenship.
 
 In this comparative analysis by the CrossWorld team in Madrid, we benchmark the **world's top digital nomad visa programs in 2026**, dissecting income rules, administrative processing, tax models, and why Spain represents the ultimate European hub for remote professionals and independent contractors.
 
@@ -2763,7 +2763,7 @@ The following matrix compares the core legal and financial parameters across lea
 
 | Evaluation Metric | 🇪🇸 Spain (Digital Nomad Visa) | 🇵🇹 Portugal (D8 Digital Nomad) | 🇲🇹 Malta (Nomad Residence) | 🇬🇷 Greece (Digital Nomad) | 🇦🇪 Dubai (Remote Work Visa) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Minimum Monthly Income (2026)** | **€2,849** (200% SMI) | €3,280 (4x min. wage) | €3,500/month | €3,500/month | $3,500/month |
+| **Minimum Monthly Income (2026)** | **€3,001** (200% SMI) | €3,280 (4x min. wage) | €3,500/month | €3,500/month | $3,500/month |
 | **Initial Permit Duration** | **3 Years** (in-country) / 1 Yr (consulate) | 2 Years | 1 Year | 2 Years | 1 Year |
 | **In-Country Tourist Transition** | **Fully Legal & Direct** via UGE | Severe backlogs & delays | Advance approval required | Conditional entry rules | Available in-country |
 | **Government Processing Speed** | **20 Business Days (Positive Silence)** | 6 to 9 Months (AIMA backlog) | 8 to 12 Weeks | 2 to 3 Months | 1 to 2 Weeks |
@@ -2799,9 +2799,9 @@ From Madrid and Barcelona to Valencia, Málaga, and Seville, Spain boasts world-
 To obtain approval from Spain's Ministry of Migration, applicants must satisfy five legal pillars:
 
 1. **Demonstrated Financial Solvency (2026 SMI Baseline):**
-   * **Primary Applicant:** Verified monthly income of at least **€2,849** (or equivalent liquid bank balances covering the full authorization period).
-   * **Accompanying Spouse:** Add 75% of statutory SMI (+**€1,068/month**).
-   * **Each Dependent Child:** Add 25% of statutory SMI (+**€356/month**).
+   * **Primary Applicant:** Verified monthly income of at least **€3,001** (or equivalent liquid bank balances covering the full authorization period).
+   * **Accompanying Spouse:** Add 75% of statutory SMI (+**€1,125/month**).
+   * **Each Dependent Child:** Add 25% of statutory SMI (+**€375/month**).
 2. **Qualifying Remote Employment or Freelance Contracts:**
    * **Remote Employees:** An active employment contract with a company headquartered outside Spain with at least 1 year of continuous operation, accompanied by an explicit employer telework authorization letter.
    * **Independent Contractors / Freelancers:** Minimum 3-month contractual relationship with foreign clients. The law permits invoicing Spanish entities, provided domestic revenue **does not exceed 20%** of total billings.
@@ -2839,7 +2839,7 @@ Portugal pioneered digital nomad visas via the D8 scheme, but regulatory shifts 
 Spain officially ranks as the #1 digital nomad visa destination in 2026 according to the VisaGuide Digital Nomad Index. Spain offers a 3-year initial residence permit when applying from within the country, a fast 20-working-day review via UGE-CE with positive administrative silence, access to the Beckham Law (24% flat tax rate), and a direct pathway to EU permanent residency and Spanish citizenship.
 
 ### What is the minimum income requirement for Spain's Digital Nomad Visa in 2026?
-The baseline monthly income requirement in 2026 is €2,849 (200% of Spain's Minimum Interprofessional Wage - SMI). For dependent family members, add €1,068/month (+75% SMI) for a spouse and €356/month (+25% SMI) per dependent child.
+The baseline monthly income requirement in 2026 is €3,001 (200% of Spain's Minimum Interprofessional Wage - SMI). For dependent family members, add €1,125/month (+75% SMI) for a spouse and €375/month (+25% SMI) per dependent child.
 
 ### Can I apply for Spain's digital nomad visa directly from inside Spain on a tourist visa?
 Yes, this is Spain's single greatest procedural advantage. You can enter Spain on a standard 90-day Schengen tourist visa and submit your application digitally to the Large Business Unit (UGE-CE). In-country approvals grant a direct 3-year residence permit, compared to a 1-year visa issued by consulates abroad.
@@ -3568,9 +3568,9 @@ Spain's Entrepreneurs Act provides an expansive definition of eligible dependent
 To secure guaranteed approval before UGE-CE, the principal applicant must satisfy established economic and documentary standards:
 
 ### A) Economic Solvency Benchmarks (Minimum Wage SMI)
-* **Principal Nomad Applicant:** 200% of Spain's statutory SMI (minimum **€2,849/month** or €34,188/year).
-* **First Family Dependent (Spouse):** An additional **75%** of SMI (approx. **€1,068/month**).
-* **Each Subsequent Dependent (Children):** An additional **25%** of SMI (approx. **€356/month** per child).
+* **Principal Nomad Applicant:** 200% of Spain's statutory SMI (minimum **€3,001/month** or €36,008/year).
+* **First Family Dependent (Spouse):** An additional **75%** of SMI (approx. **€1,125/month**).
+* **Each Subsequent Dependent (Children):** An additional **25%** of SMI (approx. **€375/month** per child).
 * *These thresholds are proven through sustained remote employment/freelance income and verifiable bank liquidity.*
 
 ### B) Mandatory Documentation per Family Member
@@ -3623,7 +3623,7 @@ A: Family authorizations mirror the validity of the principal nomad's permit. In
 A: Yes. Spanish law allows simultaneous electronic filing (*Presentación conjunta*) inside Spain directly with UGE-CE, granting 3-year initial residence permits for the entire family unit at once.
 
 ### Q: What are the financial solvency (SMI) thresholds for family members?
-A: The principal applicant must demonstrate 200% of Spain's statutory SMI (€2,849/month in 2026), plus 75% of SMI for the first dependent (spouse, approx. €1,068/month) and 25% of SMI for each dependent child (approx. €356/month), supported by contracts and regular bank statements.
+A: The principal applicant must demonstrate 200% of Spain's statutory SMI (€3,001/month in 2026), plus 75% of SMI for the first dependent (spouse, approx. €1,125/month) and 25% of SMI for each dependent child (approx. €375/month), supported by contracts and regular bank statements.
 
 ### Q: What is the required next step after receiving the CONCEDER resolution?
 A: Beneficiaries must book a fingerprint appointment (*Toma de huellas*) at the National Police within 30 days of notification to obtain their physical Foreigner Identity Card (TIE).
@@ -3650,7 +3650,7 @@ A: Beneficiaries must book a fingerprint appointment (*Toma de huellas*) at the 
       },
       {
         question: "What are the financial solvency (SMI) thresholds for family members?",
-        answer: "The principal applicant must demonstrate 200% of statutory SMI (€2,849/month in 2026), plus 75% of SMI for the first dependent (spouse, approx. €1,068/month) and 25% of SMI for each dependent child (approx. €356/month)."
+        answer: "The principal applicant must demonstrate 200% of statutory SMI (€3,001/month in 2026), plus 75% of SMI for the first dependent (spouse, approx. €1,125/month) and 25% of SMI for each dependent child (approx. €375/month)."
       },
       {
         question: "What is the required next step after receiving the CONCEDER resolution?",

@@ -1,23 +1,12 @@
-import React, { memo, useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
-  Globe,
-  Calendar,
-  Clock,
-  ChevronDown,
-  CheckCircle2,
-  MessageCircle,
-  Mail,
-  MapPin,
-  HelpCircle,
   ArrowUpRight,
   Plane,
   Hotel,
-  HeartPulse,
   FileText,
   Stamp,
-  AlertTriangle,
   BadgeCheck,
   ClipboardList,
   Building2,
@@ -29,131 +18,61 @@ import {
 import SEO from "../components/SEO";
 import ServiceHero from "../components/services/ServiceHero";
 import ServiceStatsBar from "../components/services/ServiceStatsBar";
-import { CONTACT, getWhatsAppUrl } from "@/config/constants";
-
-// Sticky Architectural Sidebar
-const Sidebar = memo(() => {
-  const { t, i18n } = useTranslation();
-  const currentLang = i18n.language || "ar";
-  const isRTL = currentLang === "ar" || currentLang.startsWith("ar");
-
-  const whatsappUrl = getWhatsAppUrl("schengenVisa", isRTL);
-
-  const tocItems = [
-    { id: "what-is", label: isRTL ? "ما هي خدمة تجهيز ملف الشنغن؟" : "What is Schengen File Preparation?" },
-    { id: "benefits", label: isRTL ? "ماذا تشمل الباقة؟" : "What's Included?" },
-    { id: "documents", label: isRTL ? "المستندات المطلوبة منك" : "Documents You Need" },
-    { id: "process", label: isRTL ? "خطوات العمل" : "Our Process" },
-    { id: "facts", label: isRTL ? "معلومات سريعة عن الشنغن" : "Schengen Quick Facts" },
-    { id: "notes", label: isRTL ? "إرشادات وملاحظات مهمة" : "Important Notes" },
-    { id: "guides", label: isRTL ? "أدلة وإرشادات التأشيرة" : "Visa Guides" },
-    { id: "faq", label: isRTL ? "الأسئلة الشائعة" : "FAQ" },
-  ];
-
-  return (
-    <aside className="space-y-6 lg:sticky lg:top-24 self-start hidden lg:block">
-      {/* Primary Action Card */}
-      <div className="bg-[#032C48] text-white p-7 rounded-2xl border-0 shadow-xl relative overflow-hidden">
-        {/* Subtle Watermark */}
-        <div
-          className="absolute -bottom-10 -right-10 rtl:-left-10 rtl:right-auto w-40 h-40 opacity-10 pointer-events-none select-none"
-          aria-hidden="true"
-        >
-          <img
-            src="/images/logostencil.svg"
-            alt=""
-            className="w-full h-full object-contain"
-          />
-        </div>
-
-        <div className="relative z-10">
-          <h3 className="text-xl font-bold text-white mb-2 leading-snug">
-            {isRTL ? "جهّز ملفك بثقة" : "Prepare Your File with Confidence"}
-          </h3>
-
-          <p className="text-sm text-white/80 leading-relaxed mb-6">
-            {isRTL
-              ? "فريق متخصص يجهز لك ملف شنغن احترافي ومتكامل يعزّز فرص قبولك ويغنيك عن التعقيدات."
-              : "Our specialized team prepares a professional, complete Schengen dossier that maximizes your approval chances."}
-          </p>
-
-          <div className="space-y-3">
-            <Link
-              to={`/${currentLang}/contact/?service=schengen-visa`}
-              className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-sm transition-colors rounded-full shadow-md hover:-translate-y-0.5"
-            >
-              <span>{isRTL ? "ابدأ تجهيز ملفك الآن" : "Start Your File Now"}</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
-
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-white/10 hover:bg-white/15 text-white border border-white/20 backdrop-blur-xs font-bold text-sm transition-all rounded-full shadow-xs hover:-translate-y-0.5 active:scale-98"
-            >
-              <MessageCircle className="w-4 h-4 text-[#25D366]" />
-              <span>{isRTL ? "تواصل عبر واتساب" : "Chat on WhatsApp"}</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* Table of Contents */}
-      <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
-        <h4 className="text-sm font-bold text-[#032C48] mb-4 pb-3 border-b border-slate-100 flex items-center justify-between">
-          <span>{isRTL ? "محتويات الدليل" : "Guide Contents"}</span>
-          <span className="w-2 h-2 rounded-full bg-[#F15F22]" />
-        </h4>
-        <ul className="space-y-2">
-          {tocItems.map((item) => (
-            <li key={item.id}>
-              <a
-                href={`#${item.id}`}
-                className="flex items-center gap-2.5 px-3 py-2 text-xs sm:text-[13px] text-[#032C48]/75 hover:text-[#F15F22] hover:bg-[#EEF4F8] transition-colors rounded-xl font-medium"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#032C48]/30 shrink-0" />
-                <span className="truncate">{item.label}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      {/* Madrid Headquarters Contacts */}
-      <div className="bg-[#F8FAFC] p-6 rounded-2xl border border-slate-200/80 shadow-xs text-xs space-y-3.5">
-        <div className="flex items-center gap-2 font-bold text-sm text-[#032C48] pb-3 border-b border-slate-200/60">
-          <MapPin className="w-4 h-4 text-[#F15F22]" />
-          <span>{isRTL ? "مكتب مدريد الرسمي" : "Madrid Headquarters"}</span>
-        </div>
-        <p className="text-[#032C48]/75 leading-relaxed">
-          {CONTACT.address}
-        </p>
-        <div className="flex items-center gap-2 text-[#032C48]/80">
-          <Clock className="w-3.5 h-3.5 text-[#F15F22]" />
-          <span>{isRTL ? CONTACT.workingHours : CONTACT.workingHoursEn}</span>
-        </div>
-        <div className="flex items-center gap-2 text-[#032C48]/80">
-          <Mail className="w-3.5 h-3.5 text-[#F15F22]" />
-          <span dir="ltr">{CONTACT.email}</span>
-        </div>
-      </div>
-    </aside>
-  );
-});
-
-Sidebar.displayName = "Sidebar";
+import {
+  ServiceDossierShell,
+  EditorialHeading,
+  SnapshotLedger,
+  OpenBenefitsList,
+  CalmNotice,
+  DossierStepsList,
+  ServiceMobileCta,
+  HairlineFaq,
+  GuidesShelf,
+  CheckBullet,
+} from "../components/services/ServiceDossier";
+import { getWhatsAppUrl } from "@/config/constants";
 
 function SchengenVisa() {
-  const { t, i18n } = useTranslation();
+  const { i18n } = useTranslation();
   const currentLang = i18n.language || "ar";
   const isRTL = currentLang === "ar" || currentLang.startsWith("ar");
 
-  const [openFaq, setOpenFaq] = useState(null);
+  const [openFaq, setOpenFaq] = useState(0);
 
   const toggleFaq = (index) => {
     setOpenFaq((prev) => (prev === index ? null : index));
   };
+
+  const whatsappUrl = getWhatsAppUrl("schengenVisa", isRTL);
+
+  const tocItems = useMemo(
+    () => [
+      { id: "what-is", label: isRTL ? "نظرة عامة" : "Overview" },
+      { id: "benefits", label: isRTL ? "محتويات الباقة" : "Package scope" },
+      { id: "documents", label: isRTL ? "المستندات المطلوبة" : "Required docs" },
+      { id: "process", label: isRTL ? "خطوات العمل" : "Our process" },
+      { id: "facts", label: isRTL ? "معلومات سريعة" : "Quick facts" },
+      { id: "notes", label: isRTL ? "ملاحظات مهمة" : "Key tips" },
+      { id: "faq", label: isRTL ? "الأسئلة الشائعة" : "FAQ" },
+      { id: "guides", label: isRTL ? "الأدلة الكاملة" : "Guides library" },
+    ],
+    [isRTL]
+  );
+
+  const sidebarProps = useMemo(
+    () => ({
+      ctaTitle: isRTL ? "جهّز ملفك بثقة" : "Prepare Your File with Confidence",
+      ctaDesc: isRTL
+        ? "فريق متخصص يجهز لك ملف شنغن احترافي ومتكامل يعزّز فرص قبولك ويغنيك عن التعقيدات."
+        : "Our specialized team prepares a professional, complete Schengen dossier that maximizes your approval chances.",
+      ctaLabel: isRTL ? "ابدأ تجهيز ملفك الآن" : "Start Your File Now",
+      ctaTo: `/${currentLang}/contact/?service=schengen-visa`,
+      whatsappUrl,
+      whatsappLabel: isRTL ? "تواصل عبر واتساب" : "Chat on WhatsApp",
+      timeframeLabel: isRTL ? "٣–٥ أيام عمل" : "3–5 business days",
+    }),
+    [currentLang, whatsappUrl, isRTL]
+  );
 
   // 4 Key Stats
   const keyStats = useMemo(
@@ -175,7 +94,6 @@ function SchengenVisa() {
         desc: isRTL
           ? "تعبئة دقيقة واحترافية لاستمارة تأشيرة شنغن الموحدة مع مراجعة كل بيان قبل التقديم."
           : "Precise professional completion of the unified Schengen visa application form with thorough review.",
-        bg: "bg-[#EEF4F8]",
       },
       {
         icon: Plane,
@@ -183,7 +101,6 @@ function SchengenVisa() {
         desc: isRTL
           ? "حجوزات طيران مبدئية مؤكدة ومعتمدة لغرض التأشيرة (ذهاب وعودة) دون الحاجة لشراء التذاكر مسبقاً."
           : "Confirmed preliminary flight reservations (round-trip) accepted by consulates without upfront ticket purchase.",
-        bg: "bg-[#EAEFF5]",
       },
       {
         icon: Hotel,
@@ -191,7 +108,6 @@ function SchengenVisa() {
         desc: isRTL
           ? "حجوزات فندقية مؤكدة تغطي كامل فترة الإقامة المطلوبة ومطابقة لخطة الرحلة المقدمة."
           : "Confirmed hotel bookings covering your entire stay, matched to your submitted travel itinerary.",
-        bg: "bg-[#E4ECE7]",
       },
       {
         icon: FileText,
@@ -199,15 +115,18 @@ function SchengenVisa() {
         desc: isRTL
           ? "صياغة خطاب تغطية احترافي مخصص يبرز الغرض من السفر وروابط العودة لمصر، مع خطة رحلة يومية مفصّلة."
           : "Professional personalized cover letter highlighting travel purpose and ties to Egypt, plus a detailed day-by-day itinerary.",
-        bg: "bg-[#DFE9F4]",
       },
       {
         icon: BadgeCheck,
         title: isRTL ? "تدقيق ومراجعة الملف الكامل" : "Full Dossier Review & Audit",
-        desc: isRTL
-          ? "مراجعة شاملة ودقيقة لكل مستنداتك (كشف حساب بنكي، خطاب HR، سجل تجاري، بطاقة ضريبية) لضمان التناسق والاكتمال قبل التقديم."
-          : "Thorough review of all your documents (bank statements, HR letter, commercial register, tax card) ensuring consistency and completeness.",
-        bg: "bg-[#EAEFF3]",
+        desc: isRTL ? (
+          <>
+            مراجعة شاملة ودقيقة لكل مستنداتك (كشف حساب بنكي، خطاب <bdi dir="ltr">HR</bdi>، سجل تجاري،
+            بطاقة ضريبية) لضمان التناسق والاكتمال قبل التقديم.
+          </>
+        ) : (
+          "Thorough review of all your documents (bank statements, HR letter, commercial register, tax card) ensuring consistency and completeness."
+        ),
       },
     ],
     [isRTL]
@@ -240,9 +159,14 @@ function SchengenVisa() {
       {
         icon: Building2,
         title: isRTL ? "إثبات الوضع الوظيفي" : "Employment Proof",
-        desc: isRTL
-          ? "خطاب HR معتمد من جهة العمل يوضح المسمى الوظيفي والراتب وتاريخ الالتحاق والإجازة الممنوحة."
-          : "HR letter from employer stating job title, salary, joining date, and approved leave.",
+        desc: isRTL ? (
+          <>
+            خطاب <bdi dir="ltr">HR</bdi> معتمد من جهة العمل يوضح المسمى الوظيفي والراتب وتاريخ
+            الالتحاق والإجازة الممنوحة.
+          </>
+        ) : (
+          "HR letter from employer stating job title, salary, joining date, and approved leave."
+        ),
       },
       {
         icon: CreditCard,
@@ -266,69 +190,136 @@ function SchengenVisa() {
   const processSteps = useMemo(
     () => [
       {
-        step: isRTL ? "١" : "1",
         title: isRTL ? "التواصل والإستشارة المجانية" : "Free Consultation",
         desc: isRTL
           ? "تواصل معنا عبر الواتساب أو نموذج التواصل وأخبرنا بالدولة والغرض من السفر وموعد الرحلة المتوقع."
           : "Contact us via WhatsApp or our form. Share your target country, travel purpose, and expected dates.",
       },
       {
-        step: isRTL ? "٢" : "2",
         title: isRTL ? "إرسال المستندات الأساسية" : "Submit Your Documents",
         desc: isRTL
           ? "أرسل لنا صوراً واضحة من جواز السفر وكشف الحساب البنكي وإثبات العمل وبقية الأوراق المطلوبة."
           : "Send us clear copies of your passport, bank statement, employment proof, and other required documents.",
       },
       {
-        step: isRTL ? "٣" : "3",
         title: isRTL ? "تجهيز الملف الاحترافي" : "Professional File Preparation",
         desc: isRTL
           ? "نقوم بتجهيز ملفك الكامل: حجوزات الطيران والفنادق، خطاب التغطية، خطة الرحلة، وتعبئة الاستمارة."
           : "We prepare your complete dossier: flights, hotels, cover letter, itinerary, and application form.",
       },
       {
-        step: isRTL ? "٤" : "4",
         title: isRTL ? "مراجعة نهائية وتسليم" : "Final Review & Delivery",
-        desc: isRTL
-          ? "مراجعة شاملة للملف بالكامل ثم تسليمه لك جاهزاً ومنظماً للتقديم في مركز التأشيرات (BLS / VFS / TLS)."
-          : "Full review of the complete file, then delivered to you organized and ready for submission at the visa center (BLS / VFS / TLS).",
+        desc: isRTL ? (
+          <>
+            مراجعة شاملة للملف بالكامل ثم تسليمه لك جاهزاً ومنظماً للتقديم في مركز التأشيرات (
+            <bdi dir="ltr">BLS / VFS / TLS</bdi>).
+          </>
+        ) : (
+          "Full review of the complete file, then delivered to you organized and ready for submission at the visa center (BLS / VFS / TLS)."
+        ),
       },
     ],
     [isRTL]
   );
 
-  // Quick Facts
+  // Quick Facts Ledger
   const quickFacts = useMemo(
     () => [
       {
         label: isRTL ? "مدة التأشيرة القصوى" : "Max Visa Duration",
-        value: isRTL ? "٩٠ يوماً خلال ١٨٠ يوم" : "90 days within 180 days",
-        icon: Calendar,
+        value: isRTL ? "90 / 180 يوماً" : "90 / 180 days",
+        note: isRTL ? "٩٠ يوماً خلال ١٨٠ يوم" : "90 days within 180 days",
       },
       {
         label: isRTL ? "التأمين الطبي المطلوب" : "Insurance Required",
-        value: isRTL ? "تغطية لا تقل عن ٣٠,٠٠٠€" : "Minimum €30,000 coverage",
-        icon: HeartPulse,
+        value: isRTL ? "30,000 €" : "€30,000",
+        dir: "ltr",
+        note: isRTL ? "تغطية لا تقل عن ٣٠,٠٠٠€" : "Minimum €30,000 coverage",
       },
       {
         label: isRTL ? "مدة دراسة الطلب" : "Processing Time",
-        value: isRTL ? "١٥ يوم عمل تقريباً" : "Approx. 15 working days",
-        icon: Clock,
+        value: isRTL ? "15 يوم عمل" : "15 working days",
+        note: isRTL ? "١٥ يوم عمل تقريباً" : "Approx. 15 working days",
       },
       {
         label: isRTL ? "أنواع التأشيرة المتاحة" : "Visa Types",
-        value: isRTL ? "سياحية • أعمال • زيارة عائلية" : "Tourist • Business • Family Visit",
-        icon: Globe,
+        value: isRTL ? "3 أغراض" : "3 categories",
+        note: isRTL ? "سياحية • أعمال • زيارة عائلية" : "Tourist • Business • Family Visit",
       },
       {
         label: isRTL ? "مراكز التقديم في مصر" : "Visa Centers in Egypt",
-        value: isRTL ? "BLS • VFS Global • TLScontact" : "BLS • VFS Global • TLScontact",
-        icon: Building2,
+        value: "BLS · VFS · TLS",
+        dir: "ltr",
+        note: isRTL ? "BLS • VFS Global • TLScontact" : "BLS • VFS Global • TLScontact",
       },
       {
         label: isRTL ? "الدول الأكثر طلباً" : "Most Requested Countries",
-        value: isRTL ? "إسبانيا • إيطاليا • فرنسا • ألمانيا" : "Spain • Italy • France • Germany",
-        icon: Plane,
+        value: isRTL ? "29 دولة" : "29 countries",
+        note: isRTL ? "إسبانيا • إيطاليا • فرنسا • ألمانيا" : "Spain • Italy • France • Germany",
+      },
+    ],
+    [isRTL]
+  );
+
+  // Important Notes
+  const importantNotes = useMemo(
+    () => [
+      isRTL
+        ? "ابدأ تجهيز ملفك قبل موعد السفر بشهر ونصف إلى شهرين على الأقل لضمان حجز موعد مناسب في مركز التأشيرات."
+        : "Start preparing your file at least 6-8 weeks before your travel date to secure a suitable visa center appointment.",
+      isRTL
+        ? "تأكد من أن كشف حسابك البنكي يظهر حركة منتظمة وليس إيداعات مفاجئة كبيرة قبل التقديم مباشرة."
+        : "Ensure your bank statement shows regular activity, not large sudden deposits right before application.",
+      isRTL
+        ? "احتفظ بنسخ أصلية ورقمية من كل مستند مقدم. القنصلية قد تطلب أصل أي وثيقة."
+        : "Keep both original and digital copies of every submitted document. The consulate may request originals.",
+      isRTL
+        ? "في حال زيارة أكثر من دولة شنغن، قدّم على قنصلية الدولة التي ستقضي فيها أطول فترة (وليس الدولة الأولى في خط سيرك)."
+        : "When visiting multiple Schengen countries, apply at the consulate of the country where you'll spend the longest period (not the first country in your itinerary).",
+      isRTL
+        ? "إذا كان لديك تاريخ سفر سابق لدول شنغن، أرفق صور التأشيرات السابقة لأنها تعزز ملفك بشكل كبير."
+        : "If you have previous Schengen travel history, include copies of past visas since they strengthen your file.",
+    ],
+    [isRTL]
+  );
+
+  // Related Guides
+  const relatedGuides = useMemo(
+    () => [
+      {
+        slug: "reasons-schengen-visa-rejection-egypt-solutions",
+        tag: isRTL ? "أسباب الرفض والتظلمات" : "Rejections & Appeals",
+        title: isRTL ? (
+          <>
+            أسباب رفض تأشيرة شنغن من مصر: شرح البندين <bdi dir="ltr">10</bdi> و{" "}
+            <bdi dir="ltr">13</bdi> وكيفية تقديم تظلم ناجح
+          </>
+        ) : (
+          "Schengen Visa Refusal from Egypt: Clauses 10 & 13 and Successful Appeals"
+        ),
+        desc: isRTL
+          ? "تفكيك أسباب الشك القنصلي، إثبات الروابط بمصر، وصياغة التظلم الرسمي للقنصل العام."
+          : "Understanding consular doubt reasons, proving ties to Egypt, and submitting legal appeals.",
+      },
+      {
+        slug: "bank-statement-schengen-visa-egypt-guide-2026",
+        tag: isRTL ? "الحساب البنكي والملاءة" : "Bank Statements",
+        title: isRTL ? (
+          <>
+            دليل إعداد كشف الحساب البنكي لتأشيرة شنغن من مصر: شروط الحركة والحد الأدنى{" "}
+            <bdi dir="ltr">2026</bdi>
+          </>
+        ) : (
+          "Bank Statement Guide for Schengen Egypt: Financial Movement & 2026 Minimums"
+        ),
+        desc: isRTL ? (
+          <>
+            حساب الحد الأدنى لليوم (<bdi dir="ltr">113.40€</bdi>)، تجنب فخ الإيداع المفاجئ، وضوابط
+            كشف الـ <bdi dir="ltr">6</bdi> أشهر.
+          </>
+        ) : (
+          "Calculating the €113.40 daily requirement, avoiding lump-sum red flags, and 6-month rules."
+        ),
       },
     ],
     [isRTL]
@@ -443,372 +434,166 @@ function SchengenVisa() {
 
       <ServiceStatsBar stats={keyStats} />
 
-      {/* ─────────────────────────────────────────────────────────────
-          4. Main Content & Sticky Sidebar Grid
-         ───────────────────────────────────────────────────────────── */}
-      <section className="py-14 sm:py-20 lg:py-24 bg-[#F8FAFB] relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-14 items-start">
-            
-            {/* Main Content Column (8 cols) */}
-            <div className="lg:col-span-8 space-y-14 sm:space-y-18">
+      <ServiceDossierShell tocItems={tocItems} sidebarProps={sidebarProps} isRTL={isRTL}>
+        {/* ─── SECTION: What is this service? ─── */}
+        <div id="what-is" className="scroll-mt-28 space-y-6 py-10 sm:py-12 first:pt-0 last:pb-0">
+          <EditorialHeading
+            title={isRTL ? "ما هي خدمة تجهيز ملف الشنغن؟" : "What is Schengen File Preparation?"}
+            isRTL={isRTL}
+          />
 
-              {/* ─── SECTION: What is this service? ─── */}
-              <div id="what-is" className="scroll-mt-28 space-y-6">
-                <div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
-                    {isRTL ? "ما هي خدمة تجهيز ملف الشنغن؟" : "What is Schengen File Preparation?"}
-                  </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
-                </div>
-
-                <div className="text-base sm:text-lg text-[#1E293B] leading-relaxed sm:leading-loose space-y-4">
-                  <p>
-                    {isRTL
-                      ? "خدمة متخصصة لتجهيز ملف تأشيرة شنغن من مصر لأي دولة أوروبية في منطقة الشنغن. نتولى إعداد كل ما يلزم من حجوزات الطيران والفنادق والتأمين الطبي وخطاب التغطية والاستمارة الرسمية، مع مراجعة كاملة لجميع مستنداتك لتجهيز ملف قوي ومقنع."
-                      : "A focused, specialized service for preparing Schengen visa files from Egypt for any European country in the Schengen zone. We handle everything from flight and hotel reservations to medical insurance, cover letter, and official form, with thorough review of all your documents to prepare a clear, convincing dossier."}
-                  </p>
-                  <p className="text-[#032C48]/80">
-                    {isRTL
-                      ? "مع تزايد نسب الرفض بسبب أخطاء شائعة في تجهيز الأوراق، كعدم تناسق كشف الحساب مع خطة الرحلة أو غياب خطاب التغطية المقنع أو نقص المستندات، نوفر لك ملفاً احترافياً كاملاً يعكس جدية طلبك ويعالج كافة الثغرات التي تؤدي للرفض."
-                      : "With rising rejection rates due to common file preparation mistakes, such as bank statement mismatches with your travel plan, weak cover letters, or incomplete documentation, we provide a complete, structured dossier that reflects your travel intent clearly and fixes every common refusal gap."}
-                  </p>
-                  <p>
-                    {isRTL
-                      ? "الخدمة متاحة لجميع أنواع تأشيرات شنغن: السياحية، وزيارة العائلة أو الأصدقاء (مع أو بدون دعوة)، وتأشيرة الأعمال والمؤتمرات. نخدم المواطنين والمقيمين في مصر من القاهرة والإسكندرية وكافة المحافظات."
-                      : "The service covers all Schengen visa types: tourism, family/friend visits (with or without invitation), and business/conference visas. We serve citizens and residents in Egypt from Cairo, Alexandria, and all governorates."}
-                  </p>
-                </div>
-              </div>
-
-              {/* ─── SECTION: Package Inclusions ─── */}
-              <div id="benefits" className="scroll-mt-28 space-y-6">
-                <div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
-                    {isRTL ? "ماذا تشمل الباقة الشاملة؟" : "What Does the Full Package Include?"}
-                  </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
-                </div>
-
-                <div className="grid grid-cols-2 gap-2.5 sm:gap-4 pt-3">
-                  {packageItems.map((item, idx) => {
-                    const Icon = item.icon;
-                    return (
-                      <div
-                        key={idx}
-                        className={`p-3 sm:p-6 ${item.bg} rounded-2xl border-0 shadow-xs flex flex-col justify-between hover:shadow-md transition-all duration-300`}
-                      >
-                        <div>
-                          <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-white text-[#F15F22] flex items-center justify-center mb-2 sm:mb-4 shadow-xs">
-                            <Icon className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
-                          </div>
-                          <h3 className="text-xs sm:text-lg font-bold text-[#032C48] mb-1 sm:mb-2 leading-snug">
-                            {item.title}
-                          </h3>
-                          <p className="text-[11px] sm:text-sm text-[#032C48]/75 leading-snug sm:leading-relaxed">
-                            {item.desc}
-                          </p>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* ─── SECTION: Legal Alert Banner ─── */}
-              <div
-                id="alert"
-                className="bg-[#FFF8F0] border-l-4 rtl:border-l-0 rtl:border-r-4 border-[#F15F22] p-6 sm:p-7 rounded-2xl shadow-xs border border-orange-200/60"
-              >
-                <div className="flex items-center gap-3 mb-2.5">
-                  <AlertTriangle className="w-5 h-5 text-[#F15F22] shrink-0" />
-                  <h3 className="text-sm sm:text-base font-bold text-[#032C48] uppercase tracking-wider">
-                    {isRTL ? "تنويه قانوني شفاف" : "Transparent Legal Disclaimer"}
-                  </h3>
-                </div>
-                <p className="text-sm sm:text-base text-[#032C48]/85 leading-relaxed">
-                  {isRTL
-                    ? "نضمن تجهيز ملف تأشيرة احترافي ومتكامل بأعلى معايير القبول. قرار منح التأشيرة أو رفضها هو قرار سيادي خاص بالقنصلية ولا يمكن لأي جهة التحكم فيه. ملفنا المحترف يعزّز فرصك بشكل كبير ويتجنب أسباب الرفض الشائعة."
-                    : "We guarantee a professional, complete visa dossier prepared to the highest acceptance standards. The decision to grant or deny a visa is a sovereign consular decision that no entity can control. Our professional dossier significantly boosts your chances and avoids common rejection reasons."}
-                </p>
-              </div>
-
-              {/* ─── SECTION: Documents Required ─── */}
-              <div id="documents" className="scroll-mt-28 space-y-6">
-                <div>
-                  <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
-                    {isRTL ? "المستندات المطلوبة منك" : "Documents You Need to Provide"}
-                  </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-4">
-                  {requiredDocs.map((doc, idx) => {
-                    const Icon = doc.icon;
-                    return (
-                      <div
-                        key={idx}
-                        className="p-5 sm:p-6 bg-white rounded-2xl border border-slate-200/80 shadow-xs flex items-start gap-3 sm:gap-4 hover:border-slate-300 transition-colors"
-                      >
-                        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#EEF4F8] text-[#F15F22] flex items-center justify-center shrink-0">
-                          <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
-                        </div>
-                        <div className="min-w-0">
-                          <h4 className="text-sm sm:text-base font-bold text-[#032C48] mb-0.5">
-                            {doc.title}
-                          </h4>
-                          <p className="text-xs sm:text-sm text-[#032C48]/70 leading-relaxed">
-                            {doc.desc}
-                          </p>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* ─── SECTION: Our Process Steps ─── */}
-              <div id="process" className="scroll-mt-28 space-y-6">
-                <div>
-                  <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
-                    {isRTL ? "خطوات العمل" : "Our Process"}
-                  </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
-                </div>
-
-                <div className="space-y-4">
-                  {processSteps.map((step, idx) => (
-                    <div
-                      key={idx}
-                      className="flex gap-4 sm:gap-5 items-start"
-                    >
-                      <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#032C48] text-white flex items-center justify-center font-black text-base sm:text-lg shrink-0 shadow-md">
-                        {step.step}
-                      </div>
-                      <div className="pt-1 min-w-0">
-                        <h4 className="text-base sm:text-lg font-bold text-[#032C48] mb-1">
-                          {step.title}
-                        </h4>
-                        <p className="text-sm sm:text-base text-[#032C48]/75 leading-relaxed">
-                          {step.desc}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* ─── SECTION: Quick Facts Grid ─── */}
-              <div id="facts" className="scroll-mt-28 space-y-6">
-                <div>
-                  <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
-                    {isRTL ? "معلومات سريعة عن تأشيرة شنغن" : "Schengen Visa Quick Facts"}
-                  </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
-                </div>
-
-                <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
-                  {quickFacts.map((fact, idx) => {
-                    const Icon = fact.icon;
-                    return (
-                      <div
-                        key={idx}
-                        className="p-5 sm:p-6 bg-white rounded-2xl border border-slate-200/80 shadow-xs flex flex-col sm:flex-row items-start gap-2 sm:gap-4 hover:border-[#032C48]/25 transition-colors"
-                      >
-                        <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-[#EEF4F8] text-[#F15F22] flex items-center justify-center shrink-0">
-                          <Icon className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
-                        </div>
-                        <div className="min-w-0">
-                          <p className="text-[10px] sm:text-xs text-[#032C48]/60 font-semibold uppercase tracking-wider mb-0.5 sm:mb-1 truncate">
-                            {fact.label}
-                          </p>
-                          <p className="text-xs sm:text-base font-bold text-[#032C48] leading-snug">
-                            {fact.value}
-                          </p>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* ─── SECTION: Important Notes ─── */}
-              <div id="notes" className="scroll-mt-28 space-y-6">
-                <div>
-                  <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
-                    {isRTL ? "إرشادات وملاحظات مهمة" : "Important Notes & Tips"}
-                  </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
-                </div>
-
-                <div className="space-y-3">
-                  {[
-                    isRTL
-                      ? "ابدأ تجهيز ملفك قبل موعد السفر بشهر ونصف إلى شهرين على الأقل لضمان حجز موعد مناسب في مركز التأشيرات."
-                      : "Start preparing your file at least 6-8 weeks before your travel date to secure a suitable visa center appointment.",
-                    isRTL
-                      ? "تأكد من أن كشف حسابك البنكي يظهر حركة منتظمة وليس إيداعات مفاجئة كبيرة قبل التقديم مباشرة."
-                      : "Ensure your bank statement shows regular activity, not large sudden deposits right before application.",
-                    isRTL
-                      ? "احتفظ بنسخ أصلية ورقمية من كل مستند مقدم. القنصلية قد تطلب أصل أي وثيقة."
-                      : "Keep both original and digital copies of every submitted document. The consulate may request originals.",
-                    isRTL
-                      ? "في حال زيارة أكثر من دولة شنغن، قدّم على قنصلية الدولة التي ستقضي فيها أطول فترة (وليس الدولة الأولى في خط سيرك)."
-                      : "When visiting multiple Schengen countries, apply at the consulate of the country where you'll spend the longest period (not the first country in your itinerary).",
-                    isRTL
-                      ? "إذا كان لديك تاريخ سفر سابق لدول شنغن، أرفق صور التأشيرات السابقة لأنها تعزز ملفك بشكل كبير."
-                      : "If you have previous Schengen travel history, include copies of past visas since they strengthen your file.",
-                  ].map((note, idx) => (
-                    <div
-                      key={idx}
-                      className="flex items-start gap-3 p-4 sm:p-5 bg-white rounded-xl border border-slate-200/80 shadow-xs"
-                    >
-                      <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 text-[#F15F22] shrink-0 mt-0.5" />
-                      <p className="text-sm sm:text-base text-[#032C48]/85 leading-relaxed">
-                        {note}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* ─── SECTION: Related Legal Guides & In-depth Articles ─── */}
-              <div id="guides" className="scroll-mt-28 space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                  <div>
-                    <h2 className={`text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight ${isRTL ? "font-cairo" : "font-heading"}`}>
-                      {isRTL ? "أدلة وإرشادات تأشيرة شنغن" : "Practical Schengen Visa Guides"}
-                    </h2>
-                    <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
-                  </div>
-                  <Link
-                    to={`/${currentLang}/articles/`}
-                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#F15F22] hover:text-[#032C48] transition-colors"
-                  >
-                    <span>{isRTL ? "عرض جميع المقالات" : "View All Articles"}</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </Link>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-                  {[
-                    {
-                      slug: "reasons-schengen-visa-rejection-egypt-solutions",
-                      tag: isRTL ? "أسباب الرفض والتظلمات" : "Rejections & Appeals",
-                      title: isRTL
-                        ? "أسباب رفض تأشيرة شنغن من مصر: شرح البندين 10 و 13 وكيفية تقديم تظلم ناجح"
-                        : "Schengen Visa Refusal from Egypt: Clauses 10 & 13 and Successful Appeals",
-                      desc: isRTL
-                        ? "تفكيك أسباب الشك القنصلي، إثبات الروابط بمصر، وصياغة التظلم الرسمي للقنصل العام."
-                        : "Understanding consular doubt reasons, proving ties to Egypt, and submitting legal appeals.",
-                    },
-                    {
-                      slug: "bank-statement-schengen-visa-egypt-guide-2026",
-                      tag: isRTL ? "الحساب البنكي والملاءة" : "Bank Statements",
-                      title: isRTL
-                        ? "دليل إعداد كشف الحساب البنكي لتأشيرة شنغن من مصر: شروط الحركة والحد الأدنى 2026"
-                        : "Bank Statement Guide for Schengen Egypt: Financial Movement & 2026 Minimums",
-                      desc: isRTL
-                        ? "حساب الحد الأدنى لليوم (113.40€)، تجنب فخ الإيداع المفاجئ، وضوابط كشف الـ 6 أشهر."
-                        : "Calculating the €113.40 daily requirement, avoiding lump-sum red flags, and 6-month rules.",
-                    },
-                  ].map((guide, idx) => (
-                    <Link
-                      key={idx}
-                      to={`/${currentLang}/article/${guide.slug}/`}
-                      className="group flex flex-col justify-between p-5 sm:p-6 bg-white rounded-2xl border border-slate-200/80 hover:border-[#F15F22] shadow-xs hover:shadow-md transition-all duration-200"
-                    >
-                      <div className="space-y-2.5">
-                        <div className="flex items-center justify-between">
-                          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-[#EEF4F8] text-[#032C48] group-hover:bg-[#F15F22] group-hover:text-white transition-colors">
-                            {guide.tag}
-                          </span>
-                          <span className="text-xs text-[#032C48]/40 group-hover:text-[#F15F22] transition-colors">
-                            <ArrowUpRight className="w-4 h-4" />
-                          </span>
-                        </div>
-                        <h3 className="font-bold text-sm sm:text-base text-[#032C48] group-hover:text-[#F15F22] transition-colors leading-snug font-cairo">
-                          {guide.title}
-                        </h3>
-                        <p className="text-xs sm:text-[13px] text-[#032C48]/70 leading-relaxed line-clamp-2">
-                          {guide.desc}
-                        </p>
-                      </div>
-                      <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold text-[#F15F22]">
-                        <span>{isRTL ? "اقرأ الدليل الكامل" : "Read Full Guide"}</span>
-                        <span>←</span>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-
-              {/* ─── SECTION: FAQ ─── */}
-              <div id="faq" className="scroll-mt-28 space-y-6">
-                <div>
-                  <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
-                    {isRTL ? "الأسئلة الشائعة" : "Frequently Asked Questions"}
-                  </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
-                </div>
-
-                <div className="space-y-3">
-                  {faqs.map((faq, idx) => {
-                    const isOpen = openFaq === idx;
-                    return (
-                      <div
-                        key={idx}
-                        className={`rounded-2xl border transition-all duration-300 ${
-                          isOpen
-                            ? "border-[#F15F22]/30 shadow-md bg-white"
-                            : "border-[#032C48]/10 shadow-xs bg-white hover:border-[#032C48]/20"
-                        }`}
-                      >
-                        <button
-                          onClick={() => toggleFaq(idx)}
-                          className="w-full flex items-center justify-between px-4 sm:px-6 py-4 sm:py-5 text-start gap-3"
-                          aria-expanded={isOpen}
-                        >
-                          <div className="flex items-center gap-3 min-w-0">
-                            <HelpCircle
-                              className={`w-4 h-4 sm:w-5 sm:h-5 shrink-0 transition-colors ${
-                                isOpen ? "text-[#F15F22]" : "text-[#032C48]/40"
-                              }`}
-                            />
-                            <span className="text-sm sm:text-base font-bold text-[#032C48]">
-                              {faq.q}
-                            </span>
-                          </div>
-                          <ChevronDown
-                            className={`w-4 h-4 sm:w-5 sm:h-5 text-[#032C48]/50 shrink-0 transition-transform duration-300 ${
-                              isOpen ? "rotate-180" : ""
-                            }`}
-                          />
-                        </button>
-                        {isOpen && (
-                          <div className="px-4 sm:px-6 pb-5 sm:pb-6">
-                            <div className="h-px bg-[#032C48]/10 mb-4" />
-                            <p className="text-sm sm:text-base text-[#032C48]/80 leading-relaxed ps-7 sm:ps-8">
-                              {faq.a}
-                            </p>
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-
-            </div>
-
-            {/* Sidebar Column (4 cols) */}
-            <div className="lg:col-span-4">
-              <Sidebar />
-            </div>
+          <div
+            className="max-w-[66ch] text-base sm:text-[17px] text-[#334155] leading-[1.8] space-y-4"
+            style={{ textWrap: "pretty" }}
+          >
+            <p>
+              {isRTL
+                ? "خدمة متخصصة لتجهيز ملف تأشيرة شنغن من مصر لأي دولة أوروبية في منطقة الشنغن. نتولى إعداد كل ما يلزم من حجوزات الطيران والفنادق والتأمين الطبي وخطاب التغطية والاستمارة الرسمية، مع مراجعة كاملة لجميع مستنداتك لتجهيز ملف قوي ومقنع."
+                : "A focused, specialized service for preparing Schengen visa files from Egypt for any European country in the Schengen zone. We handle everything from flight and hotel reservations to medical insurance, cover letter, and official form, with thorough review of all your documents to prepare a clear, convincing dossier."}
+            </p>
+            <p>
+              {isRTL
+                ? "مع تزايد نسب الرفض بسبب أخطاء شائعة في تجهيز الأوراق، كعدم تناسق كشف الحساب مع خطة الرحلة أو غياب خطاب التغطية المقنع أو نقص المستندات، نوفر لك ملفاً احترافياً كاملاً يعكس جدية طلبك ويعالج كافة الثغرات التي تؤدي للرفض."
+                : "With rising rejection rates due to common file preparation mistakes, such as bank statement mismatches with your travel plan, weak cover letters, or incomplete documentation, we provide a complete, structured dossier that reflects your travel intent clearly and fixes every common refusal gap."}
+            </p>
+            <p>
+              {isRTL
+                ? "الخدمة متاحة لجميع أنواع تأشيرات شنغن: السياحية، وزيارة العائلة أو الأصدقاء (مع أو بدون دعوة)، وتأشيرة الأعمال والمؤتمرات. نخدم المواطنين والمقيمين في مصر من القاهرة والإسكندرية وكافة المحافظات."
+                : "The service covers all Schengen visa types: tourism, family/friend visits (with or without invitation), and business/conference visas. We serve citizens and residents in Egypt from Cairo, Alexandria, and all governorates."}
+            </p>
           </div>
         </div>
-      </section>
+
+        {/* ─── SECTION: Package Inclusions ─── */}
+        <div id="benefits" className="scroll-mt-28 space-y-6 py-10 sm:py-12 first:pt-0 last:pb-0">
+          <EditorialHeading
+            title={isRTL ? "ماذا تشمل الباقة الشاملة؟" : "What Does the Full Package Include?"}
+            isRTL={isRTL}
+          />
+
+          <OpenBenefitsList items={packageItems} />
+
+          <CalmNotice
+            id="alert"
+            isRTL={isRTL}
+            title={isRTL ? "تنويه قانوني شفاف" : "Transparent Legal Disclaimer"}
+            text={
+              isRTL
+                ? "نضمن تجهيز ملف تأشيرة احترافي ومتكامل بأعلى معايير القبول. قرار منح التأشيرة أو رفضها هو قرار سيادي خاص بالقنصلية ولا يمكن لأي جهة التحكم فيه. ملفنا المحترف يعزّز فرصك بشكل كبير ويتجنب أسباب الرفض الشائعة."
+                : "We guarantee a professional, complete visa dossier prepared to the highest acceptance standards. The decision to grant or deny a visa is a sovereign consular decision that no entity can control. Our professional dossier significantly boosts your chances and avoids common rejection reasons."
+            }
+          />
+        </div>
+
+        {/* ─── SECTION: Documents Required ─── */}
+        <div id="documents" className="scroll-mt-28 space-y-6 py-10 sm:py-12 first:pt-0 last:pb-0">
+          <EditorialHeading
+            title={isRTL ? "المستندات المطلوبة منك" : "Documents You Need to Provide"}
+            isRTL={isRTL}
+          />
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            {requiredDocs.map((doc) => {
+              const Icon = doc.icon;
+              return (
+                <div
+                  key={doc.title}
+                  className="p-4 sm:p-5 bg-[#F8FAFC] rounded-lg flex items-start gap-3.5"
+                >
+                  <span className="w-9 h-9 rounded-lg bg-[#EEF4F8] text-[#F15F22] flex items-center justify-center shrink-0 mt-0.5">
+                    <Icon className="w-4 h-4" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0 space-y-1">
+                    <h3 className={`text-sm sm:text-[15px] font-bold text-[#032C48] leading-snug ${isRTL ? "font-cairo" : "font-heading"}`}>
+                      {doc.title}
+                    </h3>
+                    <p className="text-xs sm:text-[13.5px] text-[#475569] leading-relaxed">
+                      {doc.desc}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* ─── SECTION: Our Process Steps ─── */}
+        <div id="process" className="scroll-mt-28 space-y-6 py-10 sm:py-12 first:pt-0 last:pb-0">
+          <EditorialHeading
+            title={isRTL ? "خطوات العمل" : "Our Process"}
+            isRTL={isRTL}
+          />
+
+          <DossierStepsList steps={processSteps} isRTL={isRTL} />
+
+          <ServiceMobileCta
+            title={isRTL ? "جاهز لبدء تجهيز ملفك؟" : "Ready to start your file?"}
+            desc={
+              isRTL
+                ? "أرسل وجهتك وتاريخ سفرك المتوقع ليراجع فريقنا متطلبات قنصليتك."
+                : "Share your destination and travel dates so our team can confirm consular requirements."
+            }
+            ctaLabel={isRTL ? "ابدأ تجهيز ملفك الآن" : "Start Your File Now"}
+            ctaTo={`/${currentLang}/contact/?service=schengen-visa`}
+            whatsappUrl={whatsappUrl}
+            whatsappLabel={isRTL ? "واتساب" : "WhatsApp"}
+            isRTL={isRTL}
+          />
+        </div>
+
+        {/* ─── SECTION: Quick Facts Ledger ─── */}
+        <div id="facts" className="scroll-mt-28 space-y-6 py-10 sm:py-12 first:pt-0 last:pb-0">
+          <EditorialHeading
+            title={isRTL ? "معلومات سريعة عن تأشيرة شنغن" : "Schengen Visa Quick Facts"}
+            isRTL={isRTL}
+          />
+
+          <SnapshotLedger items={quickFacts} />
+        </div>
+
+        {/* ─── SECTION: Important Notes ─── */}
+        <div id="notes" className="scroll-mt-28 space-y-6 py-10 sm:py-12 first:pt-0 last:pb-0">
+          <EditorialHeading
+            title={isRTL ? "إرشادات وملاحظات مهمة" : "Important Notes & Tips"}
+            isRTL={isRTL}
+          />
+
+          <div className="bg-[#F8FAFC] rounded-lg p-5 sm:p-6 space-y-4">
+            {importantNotes.map((note) => (
+              <CheckBullet key={note}>{note}</CheckBullet>
+            ))}
+          </div>
+        </div>
+
+        {/* ─── SECTION: FAQ ─── */}
+        <div id="faq" className="scroll-mt-28 space-y-6 py-10 sm:py-12 first:pt-0 last:pb-0">
+          <EditorialHeading
+            title={isRTL ? "الأسئلة الشائعة" : "Frequently Asked Questions"}
+            isRTL={isRTL}
+          />
+
+          <HairlineFaq faqs={faqs} openFaq={openFaq} onToggle={toggleFaq} isRTL={isRTL} />
+        </div>
+
+        {/* ─── SECTION: Related Legal Guides & In-depth Articles ─── */}
+        <div id="guides" className="scroll-mt-28 space-y-6 py-10 sm:py-12 first:pt-0 last:pb-0">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <EditorialHeading
+              title={isRTL ? "أدلة وإرشادات تأشيرة شنغن" : "Practical Schengen Visa Guides"}
+              isRTL={isRTL}
+            />
+            <Link
+              to={`/${currentLang}/articles/`}
+              className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#F15F22] hover:text-[#032C48] transition-colors shrink-0"
+            >
+              <span>{isRTL ? "عرض جميع المقالات" : "View All Articles"}</span>
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <GuidesShelf isRTL={isRTL} currentLang={currentLang} guides={relatedGuides} />
+        </div>
+      </ServiceDossierShell>
     </div>
   );
 }

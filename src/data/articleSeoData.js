@@ -41,8 +41,8 @@ export const articleSeoMeta = {
   10: {
     titleAr: "شروط فيزا الرحل الرقميين في إسبانيا 2026 | CrossWorld",
     titleEn: "Spain Digital Nomad Visa Requirements 2026 | CrossWorld",
-    descAr: "الدليل الكامل لشروط فيزا وإقامة الرحل الرقميين بإسبانيا 2026: الحد الأدنى للدخل 2850€ شهرياً، صيغ عقود العمل المعتمدة، والمستندات المطلوبة للقبول.",
-    descEn: "Spain Digital Nomad Visa requirements 2026: minimum monthly income of €2,850, qualifying remote contracts, and step-by-step document approval guide.",
+    descAr: "الدليل الكامل لشروط فيزا وإقامة الرحل الرقميين بإسبانيا 2026: الحد الأدنى للدخل 3001€ شهرياً، صيغ عقود العمل المعتمدة، والمستندات المطلوبة للقبول.",
+    descEn: "Spain Digital Nomad Visa requirements 2026: minimum monthly income of €3,001, qualifying remote contracts, and step-by-step document approval guide.",
   },
   11: {
     titleAr: "ضرائب الرحل الرقميين وقانون بيكهام بإسبانيا | CrossWorld",

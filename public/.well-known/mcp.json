@@ -6,7 +6,7 @@
   "tools": [
     {
       "name": "get_digital_nomad_info",
-      "description": "Explore requirements, income thresholds (€2,849/month in 2026), Beckham Law tax perks (24%), and UGE 20-day processing for Spain's Digital Nomad Visa.",
+      "description": "Explore requirements, income thresholds (€3,001/month in 2026), Beckham Law tax perks (24%), and UGE 20-day processing for Spain's Digital Nomad Visa.",
       "action": "digital_nomad",
       "target": "https://www.crossworldspain.com/ar/nomadas-digitales/",
       "method": "GET"

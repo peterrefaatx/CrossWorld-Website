@@ -276,7 +276,7 @@ const STATIC_SERVICES = [
       {
         title: 'شروط الدخل المالي وعقود العمل المطلوبة لعام 2026',
         content: `وفقاً للتحديثات الرسمية المنظمة لقانون الشركات الناشئة (Ley de Startups):
-• الحد الأدنى للدخل الشهري: يجب إثبات دخل شهري لا يقل عن 2,849 يورو (ما يعادل 200% من الحد الأدنى للأجور SMI في إسبانيا لعام 2026).
+• الحد الأدنى للدخل الشهري: يجب إثبات دخل شهري لا يقل عن 3,001 يورو (ما يعادل 200% من الحد الأدنى للأجور SMI في إسبانيا لعام 2026).
 • للموظف عن بعد: عقد عمل سارٍ مع شركة خارج إسبانيا وموافقة رسمية صريحة على أداء العمل عن بعد من إسبانيا.
 • للمستقل (Autónomo): عقود تعاقدية مع عملاء خارج إسبانيا تثبت استمرار التعامل التجاري لأكثر من 3 أشهر سابقة.
 • المؤهل العلمي أو الخبرة: شهادة جامعية أو خبرة مهنية موثقة لا تقل عن 3 سنوات في مجال عملك.`
@@ -293,7 +293,7 @@ const STATIC_SERVICES = [
       {
         title: '2026 Income Thresholds & Contract Criteria',
         content: `Under Spain's Startup Act (Law 28/2022 amending Law 14/2013):
-• Minimum Monthly Income: Prove at least €2,849/month (200% of Spain's 2026 SMI minimum wage).
+• Minimum Monthly Income: Prove at least €3,001/month (200% of Spain's 2026 SMI minimum wage).
 • Remote Employees: Active employment contract with a non-Spanish company plus explicit written authorization to work remotely from Spain.
 • Freelancers (Autónomos): Active B2B service agreements with international clients showing at least 3 months of ongoing collaboration (company must be active for 1+ year).
 • Qualifications: University degree or at least 3 years of documented professional experience in your field.`

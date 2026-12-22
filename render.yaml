@@ -727,6 +727,12 @@ services:
       - type: redirect
         source: /en/article/spain-residency-renewal-rejection-reasons-appeals-guide
         destination: /en/article/spain-residency-renewal-rejection-reasons-appeals-guide/
+      - type: redirect
+        source: /ar/article/aprobacion-nomada-digital-espana-egipto-autonomo-diciembre-2026
+        destination: /ar/article/aprobacion-nomada-digital-espana-egipto-autonomo-diciembre-2026/
+      - type: redirect
+        source: /en/article/spain-digital-nomad-visa-approved-egypt-autonomo-december-2026
+        destination: /en/article/spain-digital-nomad-visa-approved-egypt-autonomo-december-2026/
       - type: rewrite
         source: /team
         destination: /team.html

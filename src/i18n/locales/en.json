@@ -319,12 +319,12 @@
         "renewal": "Clear path to permanent residency and citizenship",
         "family": "Full family inclusion with work rights for spouses"
       },
-      "requirements": "To qualify, you must demonstrate ongoing remote work for foreign clients or employers, meet the statutory income threshold (€2,850/month), and maintain compliant private health insurance.",
+      "requirements": "To qualify, you must demonstrate ongoing remote work for foreign clients or employers, meet the statutory income threshold (€3,001/month), and maintain compliant private health insurance.",
       "conclusion": "Spain offers an unbeatable combination of safety, high internet speeds, dynamic international communities, and premier quality of life, making it Europe's #1 digital nomad destination."
     },
     "alert": {
       "title": "Legal Notice: 2026 Requirements Update",
-      "text": "The Spanish immigration authority strictly enforces the €2,850/mo minimum income and social coverage certification or Spanish Autónomo registration."
+      "text": "The Spanish immigration authority strictly enforces the €3,001/mo minimum income and social coverage certification or Spanish Autónomo registration."
     },
     "quickFacts": {
       "title": "Spain Digital Nomad Visa Key Facts & Benchmarks (2026)",
@@ -333,7 +333,7 @@
       "renewal": "Renewal",
       "renewalValue": "Extendable up to 5 years",
       "minIncome": "Minimum Income",
-      "minIncomeValue": "€2,850+ monthly (200% of minimum wage)",
+      "minIncomeValue": "€3,001+ monthly (200% of minimum wage)",
       "taxBenefit": "Tax Benefit",
       "taxBenefitValue": "Eligible for Beckham Law (24% fixed tax)",
       "processing": "Processing Time",
@@ -342,7 +342,7 @@
       "spanishClientsValue": "Allowed (up to 20% of total income)"
     },
     "eligibility": {
-      "title": "Spain Digital Nomad Visa Requirements & Income Criteria (€2,850/mo)",
+      "title": "Spain Digital Nomad Visa Requirements & Income Criteria (€3,001/mo)",
       "intro": "To qualify, you must satisfy two core pillars: professional credentials and documented financial solvency.",
       "professional": {
         "title": "1. Professional Profile and Experience",
@@ -361,7 +361,7 @@
           "spouse": "+ Spouse/Partner",
           "child": "+ Each Child"
         },
-        "tip": "Expert Tip: We recommend presenting verifiable bank statements showing at least €3,000 monthly for seamless approval."
+        "tip": "Expert Tip: We recommend presenting verifiable bank statements showing at least €3,200 monthly for seamless approval."
       }
     },
     "paths": {
@@ -423,7 +423,7 @@
       },
       "q6": {
         "q": "Does Spain accept remote contractor agreements from platforms like Deel and Upwork?",
-        "a": "Yes. The Spanish UGE officially recognizes remote contractor agreements, invoices, and payment summaries from platforms like Deel, Upwork, and foreign LLCs, provided contracts have been active for at least 3 months with bank statements proving income of at least €2,850/month."
+        "a": "Yes. The Spanish UGE officially recognizes remote contractor agreements, invoices, and payment summaries from platforms like Deel, Upwork, and foreign LLCs, provided contracts have been active for at least 3 months with bank statements proving income of at least €3,001/month."
       },
       "q7": {
         "q": "What private health insurance is required for Spain's Digital Nomad Visa?",
@@ -1466,8 +1466,8 @@
     },
     "digitalNomad": {
       "title": "Spain Digital Nomad Visa (2026 3-Year Guide) | CrossWorld",
-      "description": "Apply for Spain Digital Nomad Visa (3-year permit via UGE Madrid). Complete guide to €2,850 monthly income, remote contracts, Beckham Law 24%, and family.",
-      "desc": "Apply for Spain Digital Nomad Visa (3-year permit via UGE Madrid). Complete guide to €2,850 monthly income, remote contracts, Beckham Law 24%, and family."
+      "description": "Apply for Spain Digital Nomad Visa (3-year permit via UGE Madrid). Complete guide to €3,001 monthly income, remote contracts, Beckham Law 24%, and family.",
+      "desc": "Apply for Spain Digital Nomad Visa (3-year permit via UGE Madrid). Complete guide to €3,001 monthly income, remote contracts, Beckham Law 24%, and family."
     },
     "studySpain": {
       "title": "CrossWorld | Study in Spain",

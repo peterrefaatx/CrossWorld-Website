@@ -1,166 +1,62 @@
 import React, { memo, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
-  FileText,
-  ShieldCheck,
-  CheckCircle2,
   Clock,
   Globe2,
   Building2,
   Truck,
   Stamp,
-  Award,
-  HelpCircle,
-  ChevronDown,
-  ArrowRight,
-  ArrowLeft,
   Mail,
-  Send,
   FileCheck,
   MapPin,
-  Sparkles,
-  MessageCircle,
   Scale,
   Landmark,
-  BadgeCheck,
-  ArrowUpRight,
-  Lightbulb,
-  AlertTriangle
 } from "lucide-react";
 import SEO from "../components/SEO";
 import ServiceHero from "../components/services/ServiceHero";
 import ServiceStatsBar from "../components/services/ServiceStatsBar";
+import {
+  ServiceDossierShell,
+  EditorialHeading,
+  SnapshotLedger,
+  OpenBenefitsList,
+  CalmNotice,
+  DossierStepsList,
+  ServiceMobileCta,
+  HairlineFaq,
+  CheckBullet,
+} from "../components/services/ServiceDossier";
 import { CONTACT, getWhatsAppUrl } from "@/config/constants";
 
-// Sticky Architectural Sidebar matching exactly NomadasDigitales & SchengenVisa design
-const Sidebar = memo(() => {
-  const { t, i18n } = useTranslation();
+function TraduccionLegalizacion() {
+  const { i18n } = useTranslation();
   const currentLang = i18n.language || "ar";
   const isRTL = currentLang === "ar" || currentLang.startsWith("ar");
 
-  const whatsappUrl = getWhatsAppUrl("translationLegalization", isRTL);
-
-  const tocItems = [
-    { id: "what-is", label: isRTL ? "ما هي خدمة الترجمة والتوثيق؟" : "What is Translation & Legalization?" },
-    { id: "facts", label: isRTL ? "نظرة سريعة ومعايير الخدمة" : "Quick Facts & Standards" },
-    { id: "authorities", label: isRTL ? "الجهات الحكومية المعتمدة بمدريد" : "Covered Ministries & Consulates" },
-    { id: "door-to-door", label: isRTL ? "خدمة الشحن من الباب للباب" : "Door-to-Door Courier Delivery" },
-    { id: "process", label: isRTL ? "خطوات العمل (الرد خلال ٢٤ ساعة)" : "Workflow & 24h Assessment" },
-    { id: "documents", label: isRTL ? "المستندات التي نترجمها ونوثقها" : "Eligible Documents" },
-    { id: "faq", label: isRTL ? "الأسئلة الشائعة" : "Frequently Asked Questions" },
-  ];
-
-  return (
-    <aside className="space-y-6 lg:sticky lg:top-24 self-start hidden lg:block">
-      {/* Primary Action Card */}
-      <div className="bg-[#032C48] text-white p-7 rounded-2xl border-0 shadow-xl relative overflow-hidden">
-        {/* Subtle Stencil Watermark */}
-        <div
-          className="absolute -bottom-10 -right-10 rtl:-left-10 rtl:right-auto w-40 h-40 opacity-10 pointer-events-none select-none"
-          aria-hidden="true"
-        >
-          <img
-            src="/images/logostencil.svg"
-            alt=""
-            className="w-full h-full object-contain"
-          />
-        </div>
-
-        <div className="relative z-10">
-          <h3 className="text-xl font-bold text-white mb-2 leading-snug">
-            {isRTL ? "أرسل مستنداتك للفحص والتقييم" : "Submit Documents for Review"}
-          </h3>
-
-          <p className="text-sm text-white/80 leading-relaxed mb-6">
-            {isRTL
-              ? "ندرس ملفك ومستنداتك بدقة ونوافيك ببيان التكلفة ومدة التنفيذ الرسمية خلال ٢٤ ساعة عمل."
-              : "We review your files and provide an accurate quotation and completion timeline within 24 working hours."}
-          </p>
-
-          <div className="space-y-3">
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-sm transition-colors rounded-full shadow-md hover:-translate-y-0.5"
-            >
-              <span>{isRTL ? "إرسال الأوراق عبر واتساب" : "Send via WhatsApp"}</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
-
-            <a
-              href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(
-                isRTL ? "طلب ترجمة وتوثيق مستندات" : "Document Translation & Legalization Request"
-              )}`}
-              className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-white/10 hover:bg-white/15 text-white border border-white/20 backdrop-blur-xs font-bold text-sm transition-all rounded-full shadow-xs hover:-translate-y-0.5 active:scale-98"
-            >
-              <Mail className="w-4 h-4 text-white" />
-              <span>{isRTL ? "تواصل عبر الإيميل" : "Contact via Email"}</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* Table of Contents */}
-      <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
-        <h4 className="text-sm font-bold text-[#032C48] mb-4 pb-3 border-b border-slate-100 flex items-center justify-between">
-          <span>{isRTL ? "محتويات الدليل" : "Guide Contents"}</span>
-          <span className="w-2 h-2 rounded-full bg-[#F15F22]" />
-        </h4>
-        <ul className="space-y-2">
-          {tocItems.map((item) => (
-            <li key={item.id}>
-              <a
-                href={`#${item.id}`}
-                className="flex items-center gap-2.5 px-3 py-2 text-xs sm:text-[13px] text-[#032C48]/75 hover:text-[#F15F22] hover:bg-[#EEF4F8] transition-colors rounded-xl font-medium"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#032C48]/30 shrink-0" />
-                <span className="truncate">{item.label}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      {/* Madrid Headquarters Contacts */}
-      <div className="bg-[#F8FAFC] p-6 rounded-2xl border border-slate-200/80 shadow-xs text-xs space-y-3.5">
-        <div className="flex items-center gap-2 font-bold text-sm text-[#032C48] pb-3 border-b border-slate-200/60">
-          <MapPin className="w-4 h-4 text-[#F15F22]" />
-          <span>{isRTL ? "مكتب مدريد الرسمي" : "Madrid Headquarters"}</span>
-        </div>
-        <p className="text-[#032C48]/75 leading-relaxed">
-          {CONTACT.address}
-        </p>
-        <div className="flex items-center gap-2 text-[#032C48]/80">
-          <Clock className="w-3.5 h-3.5 text-[#F15F22]" />
-          <span>{isRTL ? CONTACT.workingHours : CONTACT.workingHoursEn}</span>
-        </div>
-        <div className="flex items-center gap-2 text-[#032C48]/80">
-          <Mail className="w-3.5 h-3.5 text-[#F15F22]" />
-          <a href={`mailto:${CONTACT.email}`} className="hover:text-[#F15F22] transition-colors">
-            {CONTACT.email}
-          </a>
-        </div>
-      </div>
-    </aside>
-  );
-});
-
-Sidebar.displayName = "Sidebar";
-
-export default function TraduccionLegalizacion() {
-  const { t, i18n } = useTranslation();
-  const currentLang = i18n.language || "ar";
-  const isRTL = currentLang === "ar" || currentLang.startsWith("ar");
-
-  const [openFaq, setOpenFaq] = useState(null);
+  const [openFaq, setOpenFaq] = useState(0);
 
   const toggleFaq = (index) => {
     setOpenFaq((prev) => (prev === index ? null : index));
   };
 
   const whatsappUrl = getWhatsAppUrl("translationLegalization", isRTL);
+  const contactUrl = `/${currentLang}/contact/?service=translation`;
+  const mailtoUrl = `mailto:${CONTACT.email}?subject=${encodeURIComponent(
+    isRTL ? "طلب ترجمة وتوثيق مستندات" : "Document Translation & Legalization Request"
+  )}`;
+
+  const tocItems = useMemo(
+    () => [
+      { id: "what-is", label: isRTL ? "نظرة عامة" : "Overview" },
+      { id: "facts", label: isRTL ? "معايير الخدمة" : "Quick facts" },
+      { id: "authorities", label: isRTL ? "جهات التصديق" : "Authorities" },
+      { id: "door-to-door", label: isRTL ? "الشحن والتوصيل" : "Courier delivery" },
+      { id: "process", label: isRTL ? "خطوات العمل" : "How it works" },
+      { id: "documents", label: isRTL ? "المستندات المقبولة" : "Documents" },
+      { id: "faq", label: isRTL ? "الأسئلة الشائعة" : "FAQ" },
+    ],
+    [isRTL]
+  );
 
   // 4 Key Metrics Data (Directly beneath hero in light blue bar)
   const keyStats = useMemo(
@@ -173,16 +69,17 @@ export default function TraduccionLegalizacion() {
     [isRTL]
   );
 
-  // Pillars / Benefits Bento Cards
+  // Pillars / Benefits (open canvas hairline list)
   const pillars = useMemo(
     () => [
       {
         icon: Stamp,
-        title: isRTL ? "ترجمة محلفة رسمية (MAEC)" : "Official Sworn Translation (MAEC)",
+        title: isRTL
+          ? "ترجمة محلفة رسمية (MAEC)"
+          : "Official Sworn Translation (MAEC)",
         desc: isRTL
           ? "ترجمة معتمدة رسمياً بختم وتوقيع ورقم قيد المترجم المحلف المعتمد من وزارة الخارجية الإسبانية، مقبولة أمام كافة مكاتب الهجرة والجامعات والمحاكم."
           : "Certified translations bearing the official seal, signature, and registration number of MAEC sworn translators, valid before all Spanish public entities.",
-        bg: "bg-[#EEF4F8]",
       },
       {
         icon: Landmark,
@@ -190,7 +87,6 @@ export default function TraduccionLegalizacion() {
         desc: isRTL
           ? "نقوم بتمثيلك وإتمام كافة التصديقات الحكومية حضورياً بمدريد لدى وزارة العدل، وزارة الخارجية، وسفارة جمهورية مصر العربية دون الحاجة لسفرك."
           : "Direct in-person legalization at the Ministry of Justice, Foreign Affairs (MAEC), and the Egyptian Embassy in Madrid without requiring your presence.",
-        bg: "bg-[#EAEFF5]",
       },
       {
         icon: Truck,
@@ -198,15 +94,21 @@ export default function TraduccionLegalizacion() {
         desc: isRTL
           ? "خدمة شحن سريعة ومؤمنة تستلم أوراقك من عنوانك وتعيد تسليمها لك بعد إتمام التوثيق والترجمة في أي مدينة داخل إسبانيا أو دولياً."
           : "Secured express door-to-door courier picking up your papers and returning them authenticated to any address across Spain or globally.",
-        bg: "bg-[#E4ECE7]",
       },
       {
         icon: FileCheck,
-        title: isRTL ? "نسخة رقمية معتمدة بالتوقيع الإلكتروني" : "Certified Digital PDF (CSV)",
-        desc: isRTL
-          ? "تسليم فوري لنسخة إلكترونية معتمدة تحمل التوقيع الرقمي الرسمي ورمز التحقق الآمن (CSV) صالحة للتقديم المباشر عبر منصات الهجرة (Mercurio)."
-          : "Instant issuance of digitally signed PDFs bearing official verification codes (CSV) for direct upload on online immigration and university portals.",
-        bg: "bg-[#EDEFEA]",
+        title: isRTL
+          ? "نسخة رقمية معتمدة بالتوقيع الإلكتروني (CSV)"
+          : "Certified Digital PDF (CSV)",
+        desc: isRTL ? (
+          <>
+            تسليم فوري لنسخة إلكترونية معتمدة تحمل التوقيع الرقمي الرسمي ورمز التحقق الآمن (
+            <bdi dir="ltr">CSV</bdi>) صالحة للتقديم المباشر عبر منصات الهجرة (
+            <bdi dir="ltr">Mercurio</bdi>).
+          </>
+        ) : (
+          "Instant issuance of digitally signed PDFs bearing official verification codes (CSV) for direct upload on online immigration and university portals."
+        ),
       },
       {
         icon: Globe2,
@@ -214,7 +116,6 @@ export default function TraduccionLegalizacion() {
         desc: isRTL
           ? "ترجمة متخصصة لمستندات الحالة المدنية، الشهادات الدراسية، السجلات التجارية، والتوكيلات القانونية من وإلى الإسبانية، العربية، والإنجليزية وغيرها."
           : "Specialized certified translation for civil status, academic diplomas, corporate registers, and powers of attorney across Spanish, Arabic, English, and more.",
-        bg: "bg-[#DFE9F4]",
       },
       {
         icon: Clock,
@@ -222,44 +123,125 @@ export default function TraduccionLegalizacion() {
         desc: isRTL
           ? "ندرس ملفك ونوافيك بخطة التوثيق والترجمة وتكلفة المعاملة بدقة خلال ٢٤ ساعة عمل من استلام المستندات دون تأخير."
           : "We review your files and provide a complete authentication plan and quote within 24 working hours from document receipt.",
-        bg: "bg-[#EAEFF3]",
       },
     ],
     [isRTL]
   );
 
-  // Quick Facts Data
+  // Quick Facts Ledger Data (preserving all original details in value + note)
   const quickFacts = useMemo(
     () => [
       {
         label: isRTL ? "الاعتماد القانوني" : "Legal Certification",
-        value: isRTL ? "مترجم محلف معتمد من وزارة الخارجية الإسبانية (MAEC)" : "MAEC Spanish Sworn Translator Certified",
-        icon: Stamp,
+        value: "MAEC",
+        note: isRTL
+          ? "مترجم محلف معتمد من وزارة الخارجية الإسبانية"
+          : "Spanish Sworn Translator Certified",
+        dir: "ltr",
       },
       {
         label: isRTL ? "مدة الرد والتسعير" : "Review & Assessment",
-        value: isRTL ? "خلال ٢٤ ساعة عمل من إرسال المستندات" : "Within 24 working hours from file submission",
-        icon: Clock,
+        value: isRTL ? "24 ساعة عمل" : "24 working hours",
+        note: isRTL
+          ? "من إرسال المستندات"
+          : "From file submission",
       },
       {
         label: isRTL ? "التوثيقات المتاحة" : "Available Legalizations",
-        value: isRTL ? "وزارة العدل • وزارة الخارجية • السفارة المصرية والقنصليات" : "Ministry of Justice • MAEC • Egyptian Embassy & Consulates",
-        icon: Landmark,
+        value: isRTL ? "العدل · الخارجية · السفارة" : "Justice · MAEC · Embassy",
+        note: isRTL
+          ? "وزارة العدل • وزارة الخارجية • السفارة المصرية والقنصليات"
+          : "Ministry of Justice • MAEC • Egyptian Embassy & Consulates",
       },
       {
         label: isRTL ? "نطاق التوصيل" : "Delivery Scope",
-        value: isRTL ? "من الباب للباب لكافة مدن إسبانيا وشحن دولي لمصر والعالم" : "Door-to-door across all Spain & international courier",
-        icon: Truck,
+        value: isRTL ? "من الباب للباب" : "Door-to-door",
+        note: isRTL
+          ? "لكافة مدن إسبانيا وشحن دولي لمصر والعالم"
+          : "Across all Spain & international courier",
       },
       {
         label: isRTL ? "صيغ التسليم" : "Delivery Formats",
-        value: isRTL ? "نسخة رقمية معتمدة فورية (Firma Digital) + أصول ورقية" : "Instant certified digital PDF + original physical copies",
-        icon: FileCheck,
+        value: isRTL ? "رقمي فوري + ورقي" : "Digital + Originals",
+        note: isRTL ? (
+          <>
+            نسخة رقمية معتمدة فورية (<bdi dir="ltr">Firma Digital</bdi>) + أصول ورقية
+          </>
+        ) : (
+          "Instant certified digital PDF + original physical copies"
+        ),
       },
       {
         label: isRTL ? "الجهة المستلمة" : "Target Acceptance",
-        value: isRTL ? "مكاتب الهجرة (Extranjería) • الجامعات • المحاكم والسفارات" : "Immigration offices • Universities • Courts & Embassies",
+        value: isRTL ? "قبول رسمي شامل" : "Official Acceptance",
+        note: isRTL ? (
+          <>
+            مكاتب الهجرة (<bdi dir="ltr">Extranjería</bdi>) • الجامعات • المحاكم والسفارات
+          </>
+        ) : (
+          "Immigration offices • Universities • Courts & Embassies"
+        ),
+      },
+    ],
+    [isRTL]
+  );
+
+  // Authorities Covered in Madrid
+  const authorities = useMemo(
+    () => [
+      {
+        icon: Scale,
+        featured: false,
+        title: isRTL ? (
+          <>
+            وزارة العدل الإسبانية (<bdi dir="ltr">Ministerio de Justicia</bdi>)
+          </>
+        ) : (
+          "Spanish Ministry of Justice (Apostille)"
+        ),
+        desc: isRTL ? (
+          <>
+            استخراج أختام أبوستيل لاهاي (<bdi dir="ltr">Apostilla de La Haya</bdi>) للأحكام
+            القضائية، شهادات السجل العدلي الإسباني، والوثائق الصادرة عن المحاكم والسجلات المدنية.
+          </>
+        ) : (
+          "Obtaining Hague Apostille stamps on Spanish court rulings, criminal records, and civil registry certificates."
+        ),
+      },
+      {
         icon: Building2,
+        featured: false,
+        title: isRTL ? (
+          <>
+            وزارة الشؤون الخارجية الإسبانية (<bdi dir="ltr">MAEC</bdi>)
+          </>
+        ) : (
+          "Spanish Ministry of Foreign Affairs (MAEC)"
+        ),
+        desc: isRTL
+          ? "تصديق وتأشير الوثائق التجارية، شهادات الدراسة، والوثائق الرسمية الموجهة للاستخدام خارج إسبانيا أو الصادرة عن السفارات المعتمدة."
+          : "Diplomatic authentications for commercial, academic, and civil status documents destined for cross-border use.",
+      },
+      {
+        icon: Landmark,
+        featured: true,
+        badge: isRTL ? "خدمة خاصة" : "Featured",
+        title: isRTL
+          ? "سفارة وقنصلية جمهورية مصر العربية بمدريد 🇪🇬"
+          : "Embassy & Consulate of Egypt in Madrid 🇪🇬",
+        desc: isRTL
+          ? "توثيق التوكيلات الرسمية، عقود الزواج، شهادات الميلاد، الشهادات الجامعية، وتصديق المستندات التجارية والمصادقات القنصلية بالكامل دون تكبد مشقة السفر لمدريد."
+          : "Complete consular legalizations for powers of attorney, marriage contracts, birth certificates, university degrees, and commercial records.",
+      },
+      {
+        icon: Globe2,
+        featured: false,
+        title: isRTL
+          ? "القنصليات العربية والأجنبية المعتمدة في إسبانيا"
+          : "Arab & International Consulates in Spain",
+        desc: isRTL
+          ? "إجراءات التصديق والتأشير القنصلي لدى سائر القنصليات العربية (المغرب، السعودية، الإمارات، قطر، وغيرها) بحسب بلد تقديم المستند النهائي."
+          : "Consular authentications before Arab and international embassies based in Madrid according to target destination.",
       },
     ],
     [isRTL]
@@ -269,32 +251,81 @@ export default function TraduccionLegalizacion() {
   const processSteps = useMemo(
     () => [
       {
-        step: isRTL ? "١" : "1",
         title: isRTL ? "إرسال صور أو ملفات المستندات" : "Submit Scanned Documents",
-        desc: isRTL
-          ? "أرسل صوراً أو نسخ PDF واضحة لمستنداتك عبر واتساب أو البريد الإلكتروني مع توضيح الجهة المطلوبة ومقر إقامتك."
-          : "Send clear scans or photos of your documents via WhatsApp or email, noting your destination authority and city.",
+        desc: isRTL ? (
+          <>
+            أرسل صوراً أو نسخ <bdi dir="ltr">PDF</bdi> واضحة لمستنداتك عبر واتساب أو البريد
+            الإلكتروني مع توضيح الجهة المطلوبة ومقر إقامتك.
+          </>
+        ) : (
+          "Send clear scans or photos of your documents via WhatsApp or email, noting your destination authority and city."
+        ),
       },
       {
-        step: isRTL ? "٢" : "2",
         title: isRTL ? "فحص المستندات والرد خلال ٢٤ ساعة" : "Review & Quote within 24h",
         desc: isRTL
           ? "يفحص خبراؤنا ومترجمونا الأوراق بدقة ونوافيك ببيان التكلفة وخطة التوثيق والمدة الزمنية في غضون ٢٤ ساعة عمل."
           : "Our team audits your files and delivers a complete cost assessment and timeline within 24 business hours.",
       },
       {
-        step: isRTL ? "٣" : "3",
         title: isRTL ? "الترجمة المحلفة والتصديق بمدريد" : "Sworn Translation & Madrid Legalization",
         desc: isRTL
           ? "يبدأ المترجم المحلف بالترجمة الرسمية، ويتولى مندوبنا في مدريد إنهاء تصديقات وزارة العدل، الخارجية، والسفارة المصرية."
           : "Our sworn translator executes the official translation while our Madrid concierges handle ministry and embassy authentications.",
       },
       {
-        step: isRTL ? "٤" : "4",
         title: isRTL ? "التسليم حتى باب منزلك مع كود التتبع" : "Doorstep Delivery with Live Tracking",
         desc: isRTL
           ? "تستلم النسخة الرقمية المعتمدة فوراً، ويتم تسليم أصول الأوراق إلى يدك عبر البريد السريع داخل إسبانيا أو حول العالم."
           : "Receive the certified electronic PDF instantly, with physical authenticated dossiers delivered to your door via express courier.",
+      },
+    ],
+    [isRTL]
+  );
+
+  // Eligible documents
+  const eligibleDocuments = useMemo(
+    () => [
+      {
+        title: isRTL ? "الشهادات الأكاديمية والجامعية" : "Academic & University Degrees",
+        desc: isRTL ? (
+          <>
+            شهادات البكالوريوس، الماجستير، الثانوية العامة، كشوف الدرجات، والخطط الدراسية لمعادلة
+            الشهادات (<bdi dir="ltr">Homologación</bdi>).
+          </>
+        ) : (
+          "Bachelor's, Master's, high school diplomas, academic transcripts, and course syllabi for official homologation."
+        ),
+      },
+      {
+        title: isRTL ? "شهادات الحالة المدنية والأحوال الشخصية" : "Civil Registry & Vital Records",
+        desc: isRTL
+          ? "شهادات الميلاد، عقود الزواج، وثائق الطلاق، وشهادات القيد الفردي والعائلي لمعاملات الإقامة ولم الشمل."
+          : "Birth certificates, marriage licenses, divorce decrees, and family registries for residency and family reunification.",
+      },
+      {
+        title: isRTL ? "الصحيفة الجنائية (الفيش والتشبيه)" : "Criminal Background Checks",
+        desc: isRTL
+          ? "الصحف الجنائية الصادرة من مصر أو أي دولة عربية وأجنبية، مع تصديق الخارجية والأبوستيل لفيزا وإقامة إسبانيا."
+          : "Police clearance records from Egypt and worldwide jurisdictions with Hague Apostille and consular seals.",
+      },
+      {
+        title: isRTL ? "التوكيلات والعقود التجارية والشركات" : "Powers of Attorney & Corporate Files",
+        desc: isRTL
+          ? "التوكيلات الرسمية الصادرة للأفراد والمحامين، السجلات التجارية، البطاقات الضريبية، والاتفاقيات الدولية."
+          : "Notarial powers of attorney, commercial registries, tax certificates, and cross-border commercial agreements.",
+      },
+      {
+        title: isRTL ? "كشوف الحسابات والوثائق المالية" : "Bank Statements & Financial Proofs",
+        desc: isRTL
+          ? "كشوف الحسابات البنكية، خطابات جهة العمل، إثباتات الدخل السلبي لفيزا الإقامة غير الربحية ونوماد إسبانيا."
+          : "Bank statements, employment contracts, and passive income proofs for Non-Lucrative and Digital Nomad visas.",
+      },
+      {
+        title: isRTL ? "التقارير الطبية وشهادات اللياقة" : "Medical Records & Health Certificates",
+        desc: isRTL
+          ? "الشهادات الطبية الرسمية الخالية من الأمراض السارية وفق اللائحة الصحية الدولية الصادرة للتقديم على التأشيرات."
+          : "Official medical certificates confirming compliance with International Health Regulations for visa filings.",
       },
     ],
     [isRTL]
@@ -345,6 +376,21 @@ export default function TraduccionLegalizacion() {
       },
     ],
     [isRTL]
+  );
+
+  const sidebarProps = useMemo(
+    () => ({
+      ctaTitle: isRTL ? "أرسل مستنداتك للفحص والتقييم" : "Submit Documents for Review",
+      ctaDesc: isRTL
+        ? "ندرس ملفك ومستنداتك بدقة ونوافيك ببيان التكلفة ومدة التنفيذ الرسمية خلال ٢٤ ساعة عمل."
+        : "We review your files and provide an accurate quotation and completion timeline within 24 working hours.",
+      ctaLabel: isRTL ? "اطلب تقييم مستنداتك" : "Request Document Review",
+      ctaTo: contactUrl,
+      whatsappUrl,
+      whatsappLabel: isRTL ? "إرسال الأوراق عبر واتساب" : "Send via WhatsApp",
+      timeframeLabel: isRTL ? "الرد خلال ٢٤ ساعة" : "24h review",
+    }),
+    [isRTL, contactUrl, whatsappUrl]
   );
 
   const structuredData = useMemo(
@@ -423,435 +469,290 @@ export default function TraduccionLegalizacion() {
 
       <ServiceStatsBar stats={keyStats} />
 
-      {/* ─────────────────────────────────────────────────────────────
-          4. Main Content & Sticky Sidebar Grid
-         ───────────────────────────────────────────────────────────── */}
-      <section className="py-14 sm:py-20 lg:py-24 bg-[#F8FAFB] relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-14 items-start">
-            
-            {/* Main Content Column (8 cols) */}
-            <div className="lg:col-span-8 space-y-14 sm:space-y-18">
+      <ServiceDossierShell tocItems={tocItems} sidebarProps={sidebarProps} isRTL={isRTL}>
+        {/* ─── SECTION: What is this service? ─── */}
+        <div id="what-is" className="scroll-mt-28 space-y-6 py-10 sm:py-12 first:pt-0 last:pb-0">
+          <EditorialHeading
+            title={
+              isRTL
+                ? "خدمة متكاملة للترجمة والتوثيق من الباب للباب"
+                : "Complete Door-to-Door Legalization Service"
+            }
+            isRTL={isRTL}
+          />
 
-              {/* ─── SECTION: What is this service? ─── */}
-              <div id="what-is" className="scroll-mt-28 space-y-6">
-                <div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
-                    {isRTL ? "خدمة متكاملة للترجمة والتوثيق من الباب للباب" : "Complete Door-to-Door Legalization Service"}
-                  </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
-                </div>
+          <div
+            className="max-w-[66ch] text-base sm:text-[17px] text-[#334155] leading-[1.8] space-y-4"
+            style={{ textWrap: "pretty" }}
+          >
+            <p>
+              {isRTL ? (
+                <>
+                  نقدم في <bdi dir="ltr">CrossWorld</bdi> منظومة شاملة لترجمة جميع أنواع المستندات
+                  والشهادات ترجمة محلفة معتمدة رسمياً من وزارة الشؤون الخارجية والتعاون الإسبانية (
+                  <bdi dir="ltr">MAEC</bdi>)، مع إرسالها وشحنها لكافة أنحاء إسبانيا ومختلف دول
+                  العالم.
+                </>
+              ) : (
+                "CrossWorld provides an end-to-end concierge for official sworn translations certified by Spain's Ministry of Foreign Affairs (MAEC), with direct insured courier delivery across all Spanish provinces and worldwide."
+              )}
+            </p>
+            <p>
+              {isRTL ? (
+                <>
+                  بجانب الترجمة، نتولى تمثيلك القانوني وإنهاء كافة معاملات التوثيق والتصديق الحكومي
+                  حضورياً في مدريد: وزارة العدل (أبوستيل لاهاي)، وزارة الخارجية الإسبانية (
+                  <bdi dir="ltr">MAEC</bdi>)، وسفارة وقنصلية جمهورية مصر العربية بمدريد دون أن تضطر
+                  للسفر وتكبد عناء المواعيد والانتقال.
+                </>
+              ) : (
+                "In addition to translation, we handle all physical government legalizations in Madrid on your behalf: Ministry of Justice (Hague Apostille), Ministry of Foreign Affairs (MAEC), and the Egyptian Embassy and Consulates in Madrid."
+              )}
+            </p>
+            <p>
+              {isRTL
+                ? "كل ما عليك هو إرسال نسخة من أوراقك، وخلال ٢٤ ساعة عمل نراجع المستندات ونوافيك ببيان التكلفة ومدة التنفيذ وخطة التوثيق بدقة وشفافية كاملة."
+                : "Simply send us your documents. Within 24 business hours, our team evaluates your files and provides a complete cost assessment and timeline with total transparency."}
+            </p>
+          </div>
 
-                <div className="text-base sm:text-lg text-[#1E293B] leading-relaxed sm:leading-loose space-y-4">
-                  <p>
-                    {isRTL
-                      ? "نقدم في CrossWorld منظومة شاملة لترجمة جميع أنواع المستندات والشهادات ترجمة محلفة معتمدة رسمياً من وزارة الشؤون الخارجية والتعاون الإسبانية (MAEC)، مع إرسالها وشحنها لكافة أنحاء إسبانيا ومختلف دول العالم."
-                      : "CrossWorld provides an end-to-end concierge for official sworn translations certified by Spain's Ministry of Foreign Affairs (MAEC), with direct insured courier delivery across all Spanish provinces and worldwide."}
-                  </p>
-                  <p className="text-[#032C48]/80">
-                    {isRTL
-                      ? "بجانب الترجمة، نتولى تمثيلك القانوني وإنهاء كافة معاملات التوثيق والتصديق الحكومي حضورياً في مدريد: وزارة العدل (أبوستيل لاهاي)، وزارة الخارجية الإسبانية (MAEC)، وسفارة وقنصلية جمهورية مصر العربية بمدريد دون أن تضطر للسفر وتكبد عناء المواعيد والانتقال."
-                      : "In addition to translation, we handle all physical government legalizations in Madrid on your behalf: Ministry of Justice (Hague Apostille), Ministry of Foreign Affairs (MAEC), and the Egyptian Embassy and Consulates in Madrid."}
-                  </p>
-                  <p>
-                    {isRTL
-                      ? "كل ما عليك هو إرسال نسخة من أوراقك، وخلال ٢٤ ساعة عمل نراجع المستندات ونوافيك ببيان التكلفة ومدة التنفيذ وخطة التوثيق بدقة وشفافية كاملة."
-                      : "Simply send us your documents. Within 24 business hours, our team evaluates your files and provides a complete cost assessment and timeline with total transparency."}
-                  </p>
-                </div>
+          <OpenBenefitsList items={pillars} />
 
-                {/* Benefits Bento Cards Grid */}
-                <div className="grid grid-cols-2 gap-2.5 sm:gap-4 pt-3">
-                  {pillars.map((pillar, idx) => {
-                    const Icon = pillar.icon;
-                    return (
-                      <div
-                        key={idx}
-                        className={`p-3 sm:p-6 ${pillar.bg} rounded-2xl border-0 shadow-xs flex flex-col justify-between hover:shadow-md transition-all duration-300`}
-                      >
-                        <div>
-                          <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-white text-[#F15F22] flex items-center justify-center mb-2 sm:mb-4 shadow-xs">
-                            <Icon className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
-                          </div>
-                          <h3 className="text-xs sm:text-lg font-bold text-[#032C48] mb-1 sm:mb-2 leading-snug">
-                            {pillar.title}
-                          </h3>
-                          <p className="text-[11px] sm:text-sm text-[#032C48]/75 leading-snug sm:leading-relaxed">
-                            {pillar.desc}
-                          </p>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
+          <CalmNotice
+            id="alert"
+            title={
+              isRTL
+                ? "التزام زمني: دراسة الملف والرد خلال ٢٤ ساعة"
+                : "24-Hour Review & Quotation Commitment"
+            }
+            text={
+              isRTL
+                ? "نظراً لاختلاف تسعير الترجمة بحسب لغة المستند وعدد الكلمات ونوع التوثيقات القنصلية المطلوبة، يلتزم فريقنا القانوني بدراسة ملفك والرد عليك ببيان التكلفة ومدة التنفيذ الرسمية في غضون ٢٤ ساعة عمل من استلام المستندات."
+                : "Because translation and legalization fees vary based on source language, word count, and required consular stamps, our legal team audits your dossier and delivers a binding quote and schedule within 24 working hours."
+            }
+            isRTL={isRTL}
+          >
+            <a
+              href={mailtoUrl}
+              className="inline-flex items-center gap-1.5 font-bold text-[#032C48] hover:text-[#F15F22] transition-colors"
+            >
+              <Mail className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>{isRTL ? "تواصل عبر الإيميل" : "Contact via Email"}</span>
+              <bdi dir="ltr" className="font-medium text-[#64748B]">
+                ({CONTACT.email})
+              </bdi>
+            </a>
+          </CalmNotice>
+        </div>
 
-              {/* ─── SECTION: 24h Legal Commitment Alert Banner ─── */}
-              <div
-                id="alert"
-                className="bg-[#FFF8F0] border-l-4 rtl:border-l-0 rtl:border-r-4 border-[#F15F22] p-6 sm:p-7 rounded-2xl shadow-xs border border-orange-200/60"
-              >
-                <div className="flex items-center gap-3 mb-2.5">
-                  <Clock className="w-5 h-5 text-[#F15F22] shrink-0" />
-                  <h3 className="text-sm sm:text-base font-bold text-[#032C48] uppercase tracking-wider">
-                    {isRTL ? "التزام زمني: دراسة الملف والرد خلال ٢٤ ساعة" : "24-Hour Review & Quotation Commitment"}
-                  </h3>
-                </div>
-                <p className="text-sm sm:text-base text-[#032C48]/85 leading-relaxed">
-                  {isRTL
-                    ? "نظراً لاختلاف تسعير الترجمة بحسب لغة المستند وعدد الكلمات ونوع التوثيقات القنصلية المطلوبة، يلتزم فريقنا القانوني بدراسة ملفك والرد عليك ببيان التكلفة ومدة التنفيذ الرسمية في غضون ٢٤ ساعة عمل من استلام المستندات."
-                    : "Because translation and legalization fees vary based on source language, word count, and required consular stamps, our legal team audits your dossier and delivers a binding quote and schedule within 24 working hours."}
-                </p>
-              </div>
+        {/* ─── SECTION: Quick Facts Ledger ─── */}
+        <div id="facts" className="scroll-mt-28 space-y-6 py-10 sm:py-12 first:pt-0 last:pb-0">
+          <EditorialHeading
+            title={isRTL ? "نظرة سريعة على الخدمة" : "Quick Facts & Standards"}
+            isRTL={isRTL}
+          />
+          <SnapshotLedger items={quickFacts} />
+        </div>
 
-              {/* ─── SECTION: Quick Facts Bento Grid ─── */}
-              <div id="facts" className="scroll-mt-28 space-y-6">
-                <div>
-                  <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#032C48] tracking-tight leading-tight whitespace-nowrap">
-                    {isRTL ? "نظرة سريعة على الخدمة" : "Quick Facts & Standards"}
-                  </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
-                </div>
+        {/* ─── SECTION: Authorities Covered in Madrid ─── */}
+        <div id="authorities" className="scroll-mt-28 space-y-6 py-10 sm:py-12 first:pt-0 last:pb-0">
+          <EditorialHeading
+            title={
+              isRTL
+                ? "الجهات الحكومية والقنصلية المعتمدة بمدريد"
+                : "Accredited Ministries & Consulates in Madrid"
+            }
+            subtitle={
+              isRTL
+                ? "يتولى فريقنا التنفيذي في العاصمة الإسبانية مدريد إنهاء كافة جولات التصديق شخصياً أمام الجهات المختصة:"
+                : "Our Madrid team handles all physical, in-person legalization circuits across competent authorities:"
+            }
+            isRTL={isRTL}
+          />
 
-                <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
-                  {quickFacts.map((fact, idx) => {
-                    const Icon = fact.icon;
-                    return (
-                      <div
-                        key={idx}
-                        className="p-5 sm:p-6 bg-white rounded-2xl border border-slate-200/80 shadow-xs flex flex-col sm:flex-row items-start gap-2 sm:gap-4 hover:border-[#032C48]/25 transition-colors"
-                      >
-                        <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-[#EEF4F8] text-[#032C48] flex items-center justify-center shrink-0">
-                          <Icon className="w-3.5 h-3.5 sm:w-5 sm:h-5 text-[#F15F22]" />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <div className="text-[10px] sm:text-xs font-semibold text-[#032C48]/60 uppercase tracking-wider">
-                            {fact.label}
-                          </div>
-                          <div className="text-xs sm:text-base font-bold text-[#032C48] mt-0.5 sm:mt-1 leading-snug">
-                            {fact.value}
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* ─── SECTION: Authorities Covered in Madrid ─── */}
-              <div id="authorities" className="scroll-mt-28 space-y-6">
-                <div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
-                    {isRTL ? "الجهات الحكومية والقنصلية المعتمدة بمدريد" : "Accredited Ministries & Consulates in Madrid"}
-                  </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
-                </div>
-
-                <p className="text-base sm:text-lg text-[#1E293B] leading-relaxed">
-                  {isRTL
-                    ? "يتولى فريقنا التنفيذي في العاصمة الإسبانية مدريد إنهاء كافة جولات التصديق شخصياً أمام الجهات المختصة:"
-                    : "Our Madrid team handles all physical, in-person legalization circuits across competent authorities:"}
-                </p>
-
-                <div className="space-y-4">
-                  {/* Ministry of Justice */}
-                  <div className="p-5 sm:p-6 bg-white rounded-2xl border border-slate-200/80 shadow-xs flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-xl bg-[#EEF4F8] text-[#032C48] flex items-center justify-center shrink-0">
-                      <Scale className="w-5 h-5 text-[#F15F22]" />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-base sm:text-lg text-[#032C48] mb-1">
-                        {isRTL ? "وزارة العدل الإسبانية (Ministerio de Justicia)" : "Spanish Ministry of Justice (Apostille)"}
-                      </h3>
-                      <p className="text-sm text-[#032C48]/75 leading-relaxed">
-                        {isRTL
-                          ? "استخراج أختام أبوستيل لاهاي (Apostilla de La Haya) للأحكام القضائية، شهادات السجل العدلي الإسباني، والوثائق الصادرة عن المحاكم والسجلات المدنية."
-                          : "Obtaining Hague Apostille stamps on Spanish court rulings, criminal records, and civil registry certificates."}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* MAEC */}
-                  <div className="p-5 sm:p-6 bg-white rounded-2xl border border-slate-200/80 shadow-xs flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-xl bg-[#EEF4F8] text-[#032C48] flex items-center justify-center shrink-0">
-                      <Building2 className="w-5 h-5 text-[#F15F22]" />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-base sm:text-lg text-[#032C48] mb-1">
-                        {isRTL ? "وزارة الشؤون الخارجية الإسبانية (MAEC)" : "Spanish Ministry of Foreign Affairs (MAEC)"}
-                      </h3>
-                      <p className="text-sm text-[#032C48]/75 leading-relaxed">
-                        {isRTL
-                          ? "تصديق وتأشير الوثائق التجارية، شهادات الدراسة، والوثائق الرسمية الموجهة للاستخدام خارج إسبانيا أو الصادرة عن السفارات المعتمدة."
-                          : "Diplomatic authentications for commercial, academic, and civil status documents destined for cross-border use."}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Egyptian Embassy in Madrid */}
-                  <div className="p-5 sm:p-6 bg-white rounded-2xl border-2 border-[#F15F22]/20 shadow-xs flex items-start gap-4 bg-[#FFFBF8]">
-                    <div className="w-10 h-10 rounded-xl bg-[#F15F22]/10 text-[#F15F22] flex items-center justify-center shrink-0">
-                      <Landmark className="w-5 h-5 text-[#F15F22]" />
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2 mb-1">
-                        <h3 className="font-bold text-base sm:text-lg text-[#032C48]">
-                          {isRTL ? "سفارة وقنصلية جمهورية مصر العربية بمدريد 🇪🇬" : "Embassy & Consulate of Egypt in Madrid 🇪🇬"}
-                        </h3>
-                        <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-[#F15F22] text-white">
-                          {isRTL ? "خدمة خاصة" : "Featured"}
-                        </span>
-                      </div>
-                      <p className="text-sm text-[#032C48]/75 leading-relaxed">
-                        {isRTL
-                          ? "توثيق التوكيلات الرسمية، عقود الزواج، شهادات الميلاد، الشهادات الجامعية، وتصديق المستندات التجارية والمصادقات القنصلية بالكامل دون تكبد مشقة السفر لمدريد."
-                          : "Complete consular legalizations for powers of attorney, marriage contracts, birth certificates, university degrees, and commercial records."}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Arab & International Consulates */}
-                  <div className="p-5 sm:p-6 bg-white rounded-2xl border border-slate-200/80 shadow-xs flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-xl bg-[#EEF4F8] text-[#032C48] flex items-center justify-center shrink-0">
-                      <Globe2 className="w-5 h-5 text-[#F15F22]" />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-base sm:text-lg text-[#032C48] mb-1">
-                        {isRTL ? "القنصليات العربية والأجنبية المعتمدة في إسبانيا" : "Arab & International Consulates in Spain"}
-                      </h3>
-                      <p className="text-sm text-[#032C48]/75 leading-relaxed">
-                        {isRTL
-                          ? "إجراءات التصديق والتأشير القنصلي لدى سائر القنصليات العربية (المغرب، السعودية، الإمارات، قطر، وغيرها) بحسب بلد تقديم المستند النهائي."
-                          : "Consular authentications before Arab and international embassies based in Madrid according to target destination."}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* ─── SECTION: Door-to-Door Delivery ─── */}
-              <div id="door-to-door" className="scroll-mt-28 space-y-6">
-                <div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
-                    {isRTL ? "خدمة الشحن والتوصيل من الباب للباب" : "Door-to-Door Delivery Across Spain & Worldwide"}
-                  </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
-                </div>
-
-                <p className="text-base sm:text-lg text-[#1E293B] leading-relaxed">
-                  {isRTL
-                    ? "نضمن وصول مستنداتك الأصلية والمترجمة إلى يدك أينما كنت بأقصى درجات الأمان والسرعة:"
-                    : "We guarantee the safe, expedited transit of your vital records right to your hands, wherever you reside:"}
-                </p>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="p-6 bg-white rounded-2xl border border-slate-200/80 shadow-xs">
-                    <div className="flex items-center gap-2 text-[#032C48] font-bold mb-2">
-                      <MapPin className="w-5 h-5 text-[#F15F22]" />
-                      <span>{isRTL ? "داخل إسبانيا" : "Inside Spain"}</span>
-                    </div>
-                    <p className="text-sm text-[#032C48]/75 leading-relaxed mb-3">
-                      {isRTL
-                        ? "شحن سريع إلى كافة المدن والمقاطعات الإسبانية (برشلونة، فالنسيا، مالقة، إشبيلية، جزر الكناري والباليار) مع إمكانية استلام الأوراق من منزلك."
-                        : "Express courier to all Spanish provinces (Barcelona, Valencia, Málaga, Seville, Canary & Balearic Islands) with home pickup."}
-                    </p>
-                    <span className="inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-[#032C48]">
-                      {isRTL ? "تسليم خلال ٢٤ - ٤٨ ساعة" : "24 - 48h Courier"}
-                    </span>
-                  </div>
-
-                  <div className="p-6 bg-white rounded-2xl border border-slate-200/80 shadow-xs">
-                    <div className="flex items-center gap-2 text-[#032C48] font-bold mb-2">
-                      <Globe2 className="w-5 h-5 text-[#F15F22]" />
-                      <span>{isRTL ? "حول العالم (دولي)" : "Worldwide Courier"}</span>
-                    </div>
-                    <p className="text-sm text-[#032C48]/75 leading-relaxed mb-3">
-                      {isRTL
-                        ? "شحن دولي مؤمّن وموثوق عبر DHL أو FedEx إلى مصر، دول الخليج العربي، أوروبا، وأمريكا الشمالية مع رقم تتبع فوري حتى باب بيتك."
-                        : "Secured international express air courier via DHL or FedEx to Egypt, the GCC, Europe, and North America with live parcel tracking."}
-                    </p>
-                    <span className="inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-[#032C48]">
-                      {isRTL ? "شحن دولي مؤمن ومغلق" : "Insured International Express"}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Digital Delivery Callout */}
-                <div className="p-4 sm:p-5 bg-[#EEF4F8] rounded-xl border border-slate-200/80 text-xs sm:text-sm text-[#032C48]/85 font-medium flex items-start gap-3">
-                  <span className="p-1.5 rounded-lg bg-[#F15F22]/10 text-[#F15F22] shrink-0 mt-0.5 inline-flex items-center justify-center">
-                    <Lightbulb className="w-4 h-4" />
-                  </span>
-                  <p className="leading-relaxed">
-                    <strong>{isRTL ? "التسليم الرقمي الفوري: " : "Instant Certified PDF: "}</strong>
-                    {isRTL
-                      ? "بجانب الأصول الورقية، نرسل لك نسخة رقمية معتمدة بالتوقيع الإلكتروني الرسمي للمترجم المحلف كود التحقق الآمن (CSV)، وهي صالحة للتقديم الفوري عبر منصات الهجرة دون انتظار الشحنة."
-                      : "Alongside physical paper sets, we issue certified electronic PDFs signed digitally with secure verification codes (CSV), ready for immediate online upload."}
-                  </p>
-                </div>
-              </div>
-
-              {/* ─── SECTION: Workflow Process ─── */}
-              <div id="process" className="scroll-mt-28 space-y-6">
-                <div>
-                  <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#032C48] tracking-tight leading-tight whitespace-nowrap">
-                    {isRTL ? "خطوات العمل: الرد خلال ٢٤ ساعة" : "How It Works: 24h Assessment"}
-                  </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
-                </div>
-
-                <div className="space-y-4">
-                  {processSteps.map((st, idx) => (
-                    <div
-                      key={idx}
-                      className="p-5 sm:p-6 bg-white rounded-2xl border border-slate-200/80 shadow-xs flex items-start gap-4 hover:border-[#032C48]/25 transition-colors"
-                    >
-                      <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#032C48] text-white flex items-center justify-center font-bold text-sm sm:text-base shrink-0 shadow-xs">
-                        {st.step}
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <h3 className="font-bold text-sm sm:text-base text-[#032C48] mb-1">
-                          {st.title}
-                        </h3>
-                        <p className="text-xs sm:text-sm text-[#032C48]/75 leading-relaxed">
-                          {st.desc}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* ─── SECTION: Eligible Documents ─── */}
-              <div id="documents" className="scroll-mt-28 space-y-6">
-                <div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
-                    {isRTL ? "المستندات التي نترجمها ونوثقها بانتظام" : "Eligible Documents We Regularly Translate & Legalize"}
-                  </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {[
-                    {
-                      titleAr: "الشهادات الأكاديمية والجامعية",
-                      titleEn: "Academic & University Degrees",
-                      descAr: "شهادات البكالوريوس، الماجستير، الثانوية العامة، كشوف الدرجات، والخطط الدراسية لمعادلة الشهادات (Homologación).",
-                      descEn: "Bachelor's, Master's, high school diplomas, academic transcripts, and course syllabi for official homologation."
-                    },
-                    {
-                      titleAr: "شهادات الحالة المدنية والأحوال الشخصية",
-                      titleEn: "Civil Registry & Vital Records",
-                      descAr: "شهادات الميلاد، عقود الزواج، وثائق الطلاق، وشهادات القيد الفردي والعائلي لمعاملات الإقامة ولم الشمل.",
-                      descEn: "Birth certificates, marriage licenses, divorce decrees, and family registries for residency and family reunification."
-                    },
-                    {
-                      titleAr: "الصحيفة الجنائية (الفيش والتشبيه)",
-                      titleEn: "Criminal Background Checks",
-                      descAr: "الصحف الجنائية الصادرة من مصر أو أي دولة عربية وأجنبية، مع تصديق الخارجية والأبوستيل لفيزا وإقامة إسبانيا.",
-                      descEn: "Police clearance records from Egypt and worldwide jurisdictions with Hague Apostille and consular seals."
-                    },
-                    {
-                      titleAr: "التوكيلات والعقود التجارية والشركات",
-                      titleEn: "Powers of Attorney & Corporate Files",
-                      descAr: "التوكيلات الرسمية الصادرة للأفراد والمحامين، السجلات التجارية، البطاقات الضريبية، والاتفاقيات الدولية.",
-                      descEn: "Notarial powers of attorney, commercial registries, tax certificates, and cross-border commercial agreements."
-                    },
-                    {
-                      titleAr: "كشوف الحسابات والوثائق المالية",
-                      titleEn: "Bank Statements & Financial Proofs",
-                      descAr: "كشوف الحسابات البنكية، خطابات جهة العمل، إثباتات الدخل السلبي لفيزا الإقامة غير الربحية ونوماد إسبانيا.",
-                      descEn: "Bank statements, employment contracts, and passive income proofs for Non-Lucrative and Digital Nomad visas."
-                    },
-                    {
-                      titleAr: "التقارير الطبية وشهادات اللياقة",
-                      titleEn: "Medical Records & Health Certificates",
-                      descAr: "الشهادات الطبية الرسمية الخالية من الأمراض السارية وفق اللائحة الصحية الدولية الصادرة للتقديم على التأشيرات.",
-                      descEn: "Official medical certificates confirming compliance with International Health Regulations for visa filings."
-                    }
-                  ].map((doc, idx) => (
-                    <div key={idx} className="p-5 bg-white rounded-2xl border border-slate-200/80 shadow-xs">
-                      <div className="flex items-center gap-2 font-bold text-[#032C48] mb-1.5 text-sm sm:text-base">
-                        <CheckCircle2 className="w-4 h-4 text-[#F15F22] shrink-0" />
-                        <span>{isRTL ? doc.titleAr : doc.titleEn}</span>
-                      </div>
-                      <p className="text-xs sm:text-sm text-[#032C48]/75 leading-relaxed">
-                        {isRTL ? doc.descAr : doc.descEn}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* ─── SECTION: FAQ ─── */}
-              <div id="faq" className="scroll-mt-28 space-y-6">
-                <div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-[#032C48] tracking-tight leading-tight">
-                    {isRTL ? "الأسئلة الشائعة" : "Frequently Asked Questions"}
-                  </h2>
-                  <div className="h-1 w-12 bg-[#F15F22] mt-3 rounded-full" />
-                </div>
-
-                <div className="space-y-3">
-                  {faqs.map((faq, index) => {
-                    const isOpen = openFaq === index;
-                    return (
-                      <div
-                        key={index}
-                        className="rounded-2xl border border-slate-200/80 bg-white overflow-hidden shadow-xs transition"
-                      >
-                        <button
-                          onClick={() => toggleFaq(index)}
-                          className="w-full flex items-center justify-between p-4 sm:p-5 text-start hover:bg-[#EEF4F8]/40 transition gap-4"
-                        >
-                          <span className="font-bold text-sm sm:text-base text-[#032C48]">
-                            {faq.q}
-                          </span>
-                          <ChevronDown
-                            className={`w-5 h-5 text-[#032C48]/50 transition-transform shrink-0 ${
-                              isOpen ? "rotate-180 text-[#F15F22]" : ""
-                            }`}
-                          />
-                        </button>
-                        {isOpen && (
-                          <div className="p-4 sm:p-5 pt-0 text-xs sm:text-sm text-[#032C48]/80 leading-relaxed border-t border-slate-100 bg-white">
-                            {faq.a}
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Mobile CTA Card */}
-              <div className="block lg:hidden bg-[#032C48] text-white p-7 rounded-2xl shadow-xl text-center space-y-3">
-                <h3 className="text-lg font-bold">
-                  {isRTL ? "هل لديك مستندات ترغب بترجمتها وتوثيقها؟" : "Have Documents to Translate & Legalize?"}
-                </h3>
-                <p className="text-sm text-white/80">
-                  {isRTL ? "أرسلها الآن واستلم تقييماً رسمياً شاملاً خلال ٢٤ ساعة عمل." : "Submit today to receive your full assessment within 24 working hours."}
-                </p>
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-[#F15F22] text-white font-bold text-sm rounded-full shadow-md hover:-translate-y-0.5"
+          <div className="space-y-3">
+            {authorities.map((auth, idx) => {
+              const Icon = auth.icon;
+              return (
+                <div
+                  key={idx}
+                  className={`p-5 sm:p-6 rounded-lg flex items-start gap-4 ${
+                    auth.featured ? "bg-[#EEF4F8]" : "bg-[#F8FAFC]"
+                  }`}
                 >
-                  <MessageCircle className="w-4 h-4 text-white" />
-                  <span>{isRTL ? "إرسال المستندات عبر واتساب" : "Send via WhatsApp"}</span>
-                </a>
-              </div>
-
-            </div>
-
-            {/* Sidebar Desktop Column (4 cols) */}
-            <div className="lg:col-span-4">
-              <Sidebar />
-            </div>
-
+                  <div className="w-9 h-9 rounded-lg bg-white text-[#F15F22] flex items-center justify-center shrink-0">
+                    <Icon className="w-4 h-4" aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className={`font-bold text-sm sm:text-base text-[#032C48] leading-snug ${isRTL ? "font-cairo" : "font-heading"}`}>
+                        {auth.title}
+                      </h3>
+                      {auth.badge && (
+                        <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-[#FCEEE7] border border-orange-200/80 text-[#C2410C]">
+                          {auth.badge}
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-xs sm:text-[13.5px] text-[#475569] leading-relaxed">
+                      {auth.desc}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
-      </section>
+
+        {/* ─── SECTION: Door-to-Door Delivery ─── */}
+        <div id="door-to-door" className="scroll-mt-28 space-y-6 py-10 sm:py-12 first:pt-0 last:pb-0">
+          <EditorialHeading
+            title={
+              isRTL
+                ? "خدمة الشحن والتوصيل من الباب للباب"
+                : "Door-to-Door Delivery Across Spain & Worldwide"
+            }
+            subtitle={
+              isRTL
+                ? "نضمن وصول مستنداتك الأصلية والمترجمة إلى يدك أينما كنت بأقصى درجات الأمان والسرعة:"
+                : "We guarantee the safe, expedited transit of your vital records right to your hands, wherever you reside:"
+            }
+            isRTL={isRTL}
+          />
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
+            {/* Inside Spain — Calm Flat Well */}
+            <div className="p-6 sm:p-7 bg-[#F8FAFC] rounded-lg flex flex-col justify-between gap-5">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 text-[#032C48] font-bold text-base">
+                    <MapPin className="w-4 h-4 text-[#F15F22] shrink-0" aria-hidden="true" />
+                    <span>{isRTL ? "داخل إسبانيا" : "Inside Spain"}</span>
+                  </div>
+                  <span className="text-xs font-bold px-2.5 py-1 rounded-lg bg-[#F1F5F9] text-[#64748B] tabular-nums whitespace-nowrap">
+                    {isRTL ? "٢٤ - ٤٨ ساعة" : "24 - 48h"}
+                  </span>
+                </div>
+                <p className="text-sm text-[#475569] leading-relaxed">
+                  {isRTL
+                    ? "شحن سريع إلى كافة المدن والمقاطعات الإسبانية (برشلونة، فالنسيا، مالقة، إشبيلية، جزر الكناري والباليار) مع إمكانية استلام الأوراق من منزلك."
+                    : "Express courier to all Spanish provinces (Barcelona, Valencia, Málaga, Seville, Canary & Balearic Islands) with home pickup."}
+                </p>
+              </div>
+              <div className="pt-4 border-t border-[#E2E8F0] text-xs font-semibold text-[#334155]">
+                {isRTL ? "تسليم خلال ٢٤ - ٤٨ ساعة" : "24 - 48h Courier"}
+              </div>
+            </div>
+
+            {/* Worldwide Courier — Featured Soft Mist Well */}
+            <div className="p-6 sm:p-7 bg-[#EEF4F8] rounded-lg flex flex-col justify-between gap-5">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 text-[#032C48] font-bold text-base">
+                    <Globe2 className="w-4 h-4 text-[#F15F22] shrink-0" aria-hidden="true" />
+                    <span>{isRTL ? "حول العالم (دولي)" : "Worldwide Courier"}</span>
+                  </div>
+                  <span className="text-xs font-bold px-2.5 py-1 rounded-lg bg-[#E9F5F0] text-[#0E6245] whitespace-nowrap">
+                    {isRTL ? "مؤمن ومغلق" : "Insured"}
+                  </span>
+                </div>
+                <p className="text-sm text-[#334155] leading-relaxed">
+                  {isRTL ? (
+                    <>
+                      شحن دولي مؤمّن وموثوق عبر <bdi dir="ltr">DHL</bdi> أو{" "}
+                      <bdi dir="ltr">FedEx</bdi> إلى مصر، دول الخليج العربي، أوروبا، وأمريكا
+                      الشمالية مع رقم تتبع فوري حتى باب بيتك.
+                    </>
+                  ) : (
+                    "Secured international express air courier via DHL or FedEx to Egypt, the GCC, Europe, and North America with live parcel tracking."
+                  )}
+                </p>
+              </div>
+              <div className="pt-4 border-t border-[#CBD5E1]/70 text-xs font-semibold text-[#032C48]">
+                {isRTL ? "شحن دولي مؤمن ومغلق" : "Insured International Express"}
+              </div>
+            </div>
+          </div>
+
+          <CalmNotice
+            title={isRTL ? "التسليم الرقمي الفوري:" : "Instant Certified PDF:"}
+            text={
+              isRTL ? (
+                <>
+                  بجانب الأصول الورقية، نرسل لك نسخة رقمية معتمدة بالتوقيع الإلكتروني الرسمي
+                  للمترجم المحلف كود التحقق الآمن (<bdi dir="ltr">CSV</bdi>)، وهي صالحة للتقديم
+                  الفوري عبر منصات الهجرة دون انتظار الشحنة.
+                </>
+              ) : (
+                "Alongside physical paper sets, we issue certified electronic PDFs signed digitally with secure verification codes (CSV), ready for immediate online upload."
+              )
+            }
+            isRTL={isRTL}
+          />
+
+          <ServiceMobileCta
+            title={
+              isRTL
+                ? "هل لديك مستندات ترغب بترجمتها وتوثيقها؟"
+                : "Have Documents to Translate & Legalize?"
+            }
+            desc={
+              isRTL
+                ? "أرسلها الآن واستلم تقييماً رسمياً شاملاً خلال ٢٤ ساعة عمل."
+                : "Submit today to receive your full assessment within 24 working hours."
+            }
+            ctaLabel={isRTL ? "اطلب تقييم مستنداتك" : "Request Review"}
+            ctaTo={contactUrl}
+            whatsappUrl={whatsappUrl}
+            whatsappLabel={isRTL ? "إرسال عبر واتساب" : "Send via WhatsApp"}
+            isRTL={isRTL}
+          />
+        </div>
+
+        {/* ─── SECTION: Workflow Process ─── */}
+        <div id="process" className="scroll-mt-28 space-y-6 py-10 sm:py-12 first:pt-0 last:pb-0">
+          <EditorialHeading
+            title={
+              isRTL
+                ? "خطوات العمل: الرد خلال ٢٤ ساعة"
+                : "How It Works: 24h Assessment"
+            }
+            isRTL={isRTL}
+          />
+          <DossierStepsList steps={processSteps} isRTL={isRTL} />
+        </div>
+
+        {/* ─── SECTION: Eligible Documents ─── */}
+        <div id="documents" className="scroll-mt-28 space-y-6 py-10 sm:py-12 first:pt-0 last:pb-0">
+          <EditorialHeading
+            title={
+              isRTL
+                ? "المستندات التي نترجمها ونوثقها بانتظام"
+                : "Eligible Documents We Regularly Translate & Legalize"
+            }
+            isRTL={isRTL}
+          />
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {eligibleDocuments.map((doc, idx) => (
+              <div key={idx} className="p-5 bg-[#F8FAFC] rounded-lg">
+                <CheckBullet title={doc.title}>{doc.desc}</CheckBullet>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* ─── SECTION: FAQ ─── */}
+        <div id="faq" className="scroll-mt-28 space-y-6 py-10 sm:py-12 first:pt-0 last:pb-0">
+          <EditorialHeading
+            title={isRTL ? "الأسئلة الشائعة" : "Frequently Asked Questions"}
+            isRTL={isRTL}
+          />
+          <HairlineFaq faqs={faqs} openFaq={openFaq} onToggle={toggleFaq} isRTL={isRTL} />
+        </div>
+      </ServiceDossierShell>
     </div>
   );
 }
+
+export default memo(TraduccionLegalizacion);
