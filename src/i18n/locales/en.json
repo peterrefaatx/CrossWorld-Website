@@ -1685,16 +1685,19 @@
     "copyright": "© {{year}} CrossWorld. All rights reserved."
   },
   "cookies": {
-    "text": "By clicking Accept or continuing to use our site you agree to the use of cookies to analyze site usage and to enhance your browsing experience on our website.",
-    "learnMore": "Learn More",
+    "text": "We use essential cookies to run this site, and optional analytics and advertising cookies only with your consent.",
+    "learnMore": "Settings",
     "decline": "Decline",
-    "accept": "Accept",
-    "modalTitle": "Cookie Policy & Preferences",
-    "modalDesc": "We use cookies and similar technologies to ensure our website functions securely and reliably, and to analyze traffic so we can provide you with the best possible immigration consulting experience.",
+    "accept": "Accept All",
+    "save": "Save Preferences",
+    "modalTitle": "Cookie Preferences",
+    "modalDesc": "Choose which optional cookies you allow. Analytics and advertising remain off until you opt in. Full details are in our",
     "essentialTitle": "Strictly Necessary Cookies",
-    "essentialDesc": "These cookies are required for basic site functionality, such as security, language preferences, and form submissions. They cannot be disabled.",
+    "essentialDesc": "Required for basic site functionality such as security, language preferences, and form submissions. Always active.",
     "analyticsTitle": "Analytics & Performance",
-    "analyticsDesc": "Help us understand how visitors interact with our pages to improve our content, services, and overall navigation experience.",
+    "analyticsDesc": "Help us understand how visitors interact with our pages to improve our content and navigation.",
+    "adsTitle": "Advertising & Measurement",
+    "adsDesc": "Used to measure campaign effectiveness and personalize relevant ads.",
     "close": "Close"
   }
 }
