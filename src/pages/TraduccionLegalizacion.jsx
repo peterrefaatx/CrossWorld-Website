@@ -589,7 +589,7 @@ function TraduccionLegalizacion() {
                         {auth.title}
                       </h3>
                       {auth.badge && (
-                        <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-[#FCEEE7] border border-orange-200/80 text-[#C2410C]">
+                        <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-[#FCEEE7] border border-orange-200/80 text-[#F15F22]">
                           {auth.badge}
                         </span>
                       )}

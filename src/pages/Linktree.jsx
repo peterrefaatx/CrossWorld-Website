@@ -108,7 +108,7 @@ const SERVICE_TILES = [
     sublabel: "Study",
     ariaLabel: "FP Study in Spain",
     to: "/en/formacion-profesional/",
-    colorClass: "text-[#c2410c]",
+    colorClass: "text-[#F15F22]",
   },
 ];
 

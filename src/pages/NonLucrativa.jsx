@@ -530,7 +530,7 @@ function NonLucrativa() {
 
           <div className="p-6 sm:p-7 bg-[#EEF4F8] rounded-lg space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center px-3 py-1 text-xs font-bold text-[#C2410C] bg-[#FCEEE7] border border-orange-200/80 rounded-lg">
+              <span className="inline-flex items-center px-3 py-1 text-xs font-bold text-[#F15F22] bg-[#FCEEE7] border border-orange-200/80 rounded-lg">
                 {t("nonLucrativa.paths.only.label", "المسار القنصلي الإلزامي")}
               </span>
               <span className="text-xs font-bold text-[#032C48] tabular-nums">
@@ -556,7 +556,7 @@ function NonLucrativa() {
               </span>
               <Link
                 to={`/${currentLang}/contact/?service=non-lucrativa`}
-                className="font-bold text-[#C2410C] hover:text-[#032C48] inline-flex items-center gap-0.5 transition-colors shrink-0"
+                className="font-bold text-[#F15F22] hover:text-[#032C48] inline-flex items-center gap-0.5 transition-colors shrink-0"
               >
                 <span>{isRTL ? "ابدأ الآن" : "Get started"}</span>
                 <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />

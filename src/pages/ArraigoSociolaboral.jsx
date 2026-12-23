@@ -584,7 +584,7 @@ function ArraigoSociolaboral() {
             {/* Featured Current Pathway — Soft Mist, borderless */}
             <div className="p-6 bg-[#EEF4F8] rounded-lg flex flex-col justify-between gap-5">
               <div className="space-y-3">
-                <span className="inline-block text-xs font-bold text-[#C2410C] bg-[#FCEEE7] border border-orange-200/80 px-2.5 py-1 rounded-lg">
+                <span className="inline-block text-xs font-bold text-[#F15F22] bg-[#FCEEE7] border border-orange-200/80 px-2.5 py-1 rounded-lg">
                   {isRTL ? "المسار الحالي الأكثر طلباً" : "Most Popular"}
                 </span>
                 <h3
@@ -608,7 +608,7 @@ function ArraigoSociolaboral() {
               <div className="pt-4 border-t border-[#CBD5E1]/70">
                 <Link
                   to={contactUrl}
-                  className="text-xs font-bold text-[#C2410C] hover:text-[#032C48] inline-flex items-center gap-1 transition-colors"
+                  className="text-xs font-bold text-[#F15F22] hover:text-[#032C48] inline-flex items-center gap-1 transition-colors"
                 >
                   <span>{isRTL ? "ابدأ الآن" : "Get started"}</span>
                   <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />

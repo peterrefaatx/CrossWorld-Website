@@ -573,7 +573,7 @@ function EstudiosEspana() {
                   {ipremRows.map((row) => (
                     <tr key={row.key} className="bg-white">
                       <td className="py-3.5 px-5 font-semibold text-[#032C48]">{row.label}</td>
-                      <td className="py-3.5 px-4 text-center font-bold text-[#C2410C] tabular-nums whitespace-nowrap">
+                      <td className="py-3.5 px-4 text-center font-bold text-[#F15F22] tabular-nums whitespace-nowrap">
                         <bdi dir="ltr">{row.monthly}</bdi>
                       </td>
                       <td className="py-3.5 px-5 text-end font-bold text-[#032C48] tabular-nums whitespace-nowrap">
@@ -636,7 +636,7 @@ function EstudiosEspana() {
             {/* Path B - Borderless soft mist well */}
             <div className="p-6 bg-[#EEF4F8] rounded-lg flex flex-col justify-between gap-5">
               <div className="space-y-2.5">
-                <span className="text-xs font-bold text-[#C2410C] block">
+                <span className="text-xs font-bold text-[#F15F22] block">
                   {isRTL ? "المسار ب · الأكثر سرعة" : "Pathway B · Direct in Spain"}
                 </span>
                 <h3 className={`text-lg sm:text-[19px] font-bold text-[#032C48] leading-snug ${isRTL ? "font-cairo" : "font-heading"}`}>
@@ -654,8 +654,8 @@ function EstudiosEspana() {
                   )}
                 </p>
               </div>
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#C2410C] pt-3 border-t border-[#CBD5E1]/70">
-                <Check className="w-4 h-4 text-[#C2410C] shrink-0" aria-hidden="true" />
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#F15F22] pt-3 border-t border-[#CBD5E1]/70">
+                <Check className="w-4 h-4 text-[#F15F22] shrink-0" aria-hidden="true" />
                 <span>
                   {isRTL
                     ? "معالجة أسرع وتفادي مواعيد القنصليات المعقدة"
@@ -703,7 +703,7 @@ function EstudiosEspana() {
           <div className="p-6 sm:p-8 bg-[#EEF4F8] rounded-lg">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
               <div className="md:col-span-8 space-y-2.5">
-                <span className="text-xs font-bold text-[#C2410C] block">
+                <span className="text-xs font-bold text-[#F15F22] block">
                   {isRTL ? "ميزة التعديل القانوني الفوري" : "Instant Modification Benefit"}
                 </span>
                 <h3 className={`text-xl sm:text-[22px] font-bold text-[#032C48] leading-snug ${isRTL ? "font-cairo" : "font-heading"}`}>
@@ -743,7 +743,7 @@ function EstudiosEspana() {
             />
             <Link
               to={`/${currentLang}/articles/`}
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#C2410C] hover:text-[#032C48] transition-colors shrink-0"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#F15F22] hover:text-[#032C48] transition-colors shrink-0"
             >
               <span>{isRTL ? "عرض جميع المقالات" : "View All Articles"}</span>
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />

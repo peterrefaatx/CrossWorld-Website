@@ -244,15 +244,15 @@ export default function NavbarServices() {
                                       onClick={handleLinkClick}
                                       className={`px-3.5 py-2.5 rounded-lg transition-colors flex items-center justify-between gap-4 text-[13px] font-bold group whitespace-nowrap ${
                                         isCurrent
-                                          ? "bg-[#EEF4F8] text-[#C2410C]"
-                                          : "text-[#032C48] hover:bg-[#F8FAFC] hover:text-[#C2410C]"
+                                          ? "bg-[#EEF4F8] text-[#F15F22]"
+                                          : "text-[#032C48] hover:bg-[#F8FAFC] hover:text-[#F15F22]"
                                       }`}
                                     >
                                       <span>{item.label}</span>
                                       {isRTL ? (
-                                        <ArrowLeft className="w-3.5 h-3.5 text-[#032C48]/30 group-hover:text-[#C2410C] group-hover:-translate-x-0.5 transition-transform shrink-0" aria-hidden="true" />
+                                        <ArrowLeft className="w-3.5 h-3.5 text-[#032C48]/30 group-hover:text-[#F15F22] group-hover:-translate-x-0.5 transition-transform shrink-0" aria-hidden="true" />
                                       ) : (
-                                        <ArrowRight className="w-3.5 h-3.5 text-[#032C48]/30 group-hover:text-[#C2410C] group-hover:translate-x-0.5 transition-transform shrink-0" aria-hidden="true" />
+                                        <ArrowRight className="w-3.5 h-3.5 text-[#032C48]/30 group-hover:text-[#F15F22] group-hover:translate-x-0.5 transition-transform shrink-0" aria-hidden="true" />
                                       )}
                                     </Link>
                                   );

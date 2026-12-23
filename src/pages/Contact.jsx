@@ -2061,7 +2061,7 @@ function Contact() {
                           href={CONTACT.googleMapsUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-[#C2410C] hover:text-[#9A3412] hover:underline font-bold text-xs"
+                          className="inline-flex items-center gap-1 text-[#F15F22] hover:text-[#d94f18] hover:underline font-bold text-xs"
                         >
                           <span>{isRTL ? "عرض الموقع على خرائط Google" : "View on Google Maps"}</span>
                           <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />

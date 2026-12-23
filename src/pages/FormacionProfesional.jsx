@@ -633,7 +633,7 @@ function FormacionProfesional() {
           {/* Grado Superior Spotlight (Borderless soft mist well) */}
           <div className="p-6 sm:p-7 bg-[#EEF4F8] rounded-lg space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
-              <span className="text-[#C2410C]">
+              <span className="text-[#F15F22]">
                 {isRTL ? (
                   <>
                     المستوى الأعلى والأكثر طلباً: <bdi dir="ltr">Grado Superior</bdi>
@@ -855,7 +855,7 @@ function FormacionProfesional() {
                   <span className="text-[#475569]">
                     <bdi dir="ltr">{spec.grade}</bdi>
                   </span>
-                  <span className="text-[#C2410C] tabular-nums">{spec.rate}</span>
+                  <span className="text-[#F15F22] tabular-nums">{spec.rate}</span>
                 </div>
                 <h3 className={`font-bold text-base text-[#032C48] leading-snug ${isRTL ? "font-cairo" : "font-heading"}`}>
                   {spec.category}
@@ -992,7 +992,7 @@ function FormacionProfesional() {
             />
             <Link
               to={`/${currentLang}/articles/`}
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#C2410C] hover:text-[#032C48] transition-colors shrink-0"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#F15F22] hover:text-[#032C48] transition-colors shrink-0"
             >
               <span>{isRTL ? "عرض جميع المقالات" : "View All Articles"}</span>
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />

@@ -83,7 +83,7 @@ export async function exportConsultationPdf({
           .map(
             (line) => `
               <div style="display:flex;align-items:flex-start;gap:8px;margin:0 0 6px 0;font-size:12.5px;line-height:1.7;color:#1E293B;">
-                <span style="color:#EA580C;font-weight:700;flex-shrink:0;">•</span>
+                <span style="color:#F15F22;font-weight:700;flex-shrink:0;">•</span>
                 <div style="flex:1;min-width:0;">${isRtl ? formatBidiLine(line) : escapeHtml(line)}</div>
               </div>
             `
