@@ -1,7 +1,7 @@
 import { useMemo, useEffect, useState, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { useParams, useLocation } from "react-router-dom";
-import { Hero } from "@/components/ui/hero-with-group-of-images-text-and-two-buttons";
+import { Hero } from "@/components/ui/Hero";
 import SEO from "../components/SEO";
 
 import FollowUsSection from "../components/home/FollowUsSection";
