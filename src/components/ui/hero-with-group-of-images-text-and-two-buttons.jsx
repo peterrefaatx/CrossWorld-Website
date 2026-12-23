@@ -19,7 +19,7 @@ function Hero({
   return (
     <div
       data-hero-section="true"
-      className="w-full min-h-[82svh] sm:min-h-[90svh] lg:min-h-[100dvh] pt-28 sm:pt-36 pb-8 sm:pb-14 lg:pb-20 flex flex-col justify-end relative overflow-hidden font-opensans px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20"
+      className="w-full min-h-[100svh] lg:min-h-[100dvh] pt-28 sm:pt-36 pb-10 sm:pb-14 lg:pb-20 flex flex-col justify-end relative overflow-hidden font-opensans px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20"
       dir={isRTL ? "rtl" : "ltr"}
     >
       {/* Top scrim so white mobile/desktop navbar controls stay readable over bright sky */}
