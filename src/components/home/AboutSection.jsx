@@ -25,13 +25,13 @@ function AboutSection() {
       id="about-crossworld"
       dir={isRTL ? "rtl" : "ltr"}
       aria-label={title}
-      className="py-16 sm:py-20 lg:py-24 bg-[#F8FAFC] text-[#032C48] relative overflow-hidden border-t border-slate-200/60"
+      className="py-16 sm:py-20 lg:py-24 bg-[#F8FAFB] text-[#032C48] relative overflow-hidden border-t border-[#E2E8F0]"
     >
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Mobile View (< lg) */}
         <div className="lg:hidden flex flex-col">
           {/* Top Photo */}
-          <div className="w-full aspect-[5/4] overflow-hidden bg-neutral-100 mb-6 sm:mb-8 rounded-2xl border border-slate-200/80 shadow-sm">
+          <div className="w-full aspect-[5/4] overflow-hidden bg-[#EEF4F8] mb-6 sm:mb-8 rounded-lg">
             <img
               src="/images/about-us-advisor-handshake.webp"
               alt={title}
@@ -43,14 +43,15 @@ function AboutSection() {
           </div>
 
           {/* Heading */}
-          <div className="mb-4 sm:mb-5">
+          <div className="mb-4 sm:mb-5 space-y-2.5">
             <h2
-              className={`text-[#032C48] text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight text-start ${
-                isRTL ? "font-cairo" : "font-heading uppercase"
+              className={`text-[#032C48] text-2xl sm:text-[26px] font-bold tracking-[-0.01em] leading-tight text-start ${
+                isRTL ? "font-cairo" : "font-heading"
               }`}
             >
               {title}
             </h2>
+            <div className="h-[3px] w-10 bg-[#F15F22] rounded-lg" aria-hidden="true" />
           </div>
 
           {/* Pure Text Editorial Paragraphs (Concise) */}
@@ -92,7 +93,7 @@ function AboutSection() {
         <div className="hidden lg:grid lg:grid-cols-12 gap-10 xl:gap-14 items-stretch">
           {/* Photo Column */}
           <div className="lg:col-span-4 xl:col-span-4 order-1 flex">
-            <div className="w-full h-full overflow-hidden bg-neutral-100 shadow-sm rounded-2xl border border-slate-200/80 shadow-sm">
+            <div className="w-full h-full overflow-hidden bg-[#EEF4F8] rounded-lg">
               <img
                 src="/images/about-us-advisor-handshake.webp"
                 alt={title}
@@ -108,14 +109,15 @@ function AboutSection() {
           <div className="lg:col-span-8 xl:col-span-8 order-2 flex flex-col justify-between text-start py-2">
             <div>
               {/* Title */}
-              <div className="mb-5 xl:mb-6">
+              <div className="mb-5 xl:mb-6 space-y-2.5">
                 <h2
-                  className={`text-[#032C48] text-2xl sm:text-3xl xl:text-4xl font-extrabold tracking-tight leading-tight text-start ${
-                    isRTL ? "font-cairo" : "font-heading uppercase"
+                  className={`text-[#032C48] text-2xl sm:text-[26px] xl:text-[30px] font-bold tracking-[-0.01em] leading-tight text-start ${
+                    isRTL ? "font-cairo" : "font-heading"
                   }`}
                 >
                   {title}
                 </h2>
+                <div className="h-[3px] w-10 bg-[#F15F22] rounded-lg" aria-hidden="true" />
               </div>
 
               {/* Pure Editorial Text Paragraphs (Concise) */}
@@ -143,13 +145,13 @@ function AboutSection() {
             </div>
 
             {/* CTA Link */}
-            <div className="pt-2 flex justify-start">
+            <div className="pt-4 border-t border-[#E2E8F0] flex justify-start">
               <Link
                 to={`/${currentLang}/contact/`}
-                className="inline-flex items-center gap-2 text-sm sm:text-base font-bold text-[#032C48] hover:text-[#F15F22] transition-colors group select-none"
+                className="inline-flex items-center gap-2 text-sm sm:text-base font-bold text-[#032C48] hover:text-[#C2410C] transition-colors group select-none"
               >
                 <span>{ctaText}</span>
-                <ArrowIcon className="w-4 h-4 text-[#F15F22] group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform" />
+                <ArrowIcon className="w-4 h-4 text-[#F15F22] group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform" aria-hidden="true" />
               </Link>
             </div>
           </div>

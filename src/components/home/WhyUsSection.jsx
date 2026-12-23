@@ -20,7 +20,7 @@ function WhyUsSection() {
     lng: currentLang,
     defaultValue: isRTL
       ? "مستشارك القانوني الموثوق لكافة مسارات الإقامة والاستقرار في إسبانيا"
-      : "YOUR TRUSTED LEGAL ADVISOR FOR ALL RESIDENCY & SETTLEMENT PATHWAYS IN SPAIN",
+      : "Your trusted legal advisor for residency and settlement in Spain",
   });
 
   const points = [
@@ -83,120 +83,66 @@ function WhyUsSection() {
       id="why-us"
       dir={isRTL ? "rtl" : "ltr"}
       aria-label={isRTL ? "لماذا نحن" : "Why Choose Us"}
-      className="py-16 sm:py-20 lg:py-24 bg-white relative overflow-hidden border-t border-slate-200/60"
+      className="py-16 sm:py-20 lg:py-24 bg-white relative overflow-hidden border-t border-[#E2E8F0]"
     >
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Mobile View (< lg):
-            1. Photo at the top in 5:4 aspect ratio with 3 rounded corners (7px), bottom-left sharp
-            2. Big Title in Cairo font for Arabic
-            3. 4 Points arranged in 2 lines (2x2 grid) */}
-        <div className="lg:hidden flex flex-col">
-          {/* Top Photo in 5:4 ratio on mobile, rounded 7px on 3 corners (bottom-left kept sharp) */}
-          <div className="w-full aspect-[5/4] overflow-hidden bg-neutral-100 mb-6 sm:mb-8 rounded-2xl border border-slate-200/80 shadow-sm">
-            <img
-              src="/images/why-us-family-future.webp"
-              alt={isRTL ? "لماذا تختار كروس وورلد - حرية وأمان عائلي" : "Why Choose CrossWorld - Family Freedom"}
-              width="600"
-              height="480"
-              loading="lazy"
-              className="w-full h-full object-cover object-center grayscale contrast-[1.05]"
-            />
-          </div>
-
-          {/* Big Title on Mobile with Cairo for Arabic */}
-          <h2
-            className={`text-[#032C48] mb-8 text-start border-s-4 border-[#F15F22] ps-3.5 sm:ps-4 rtl:border-r-4 rtl:pr-3.5 rtl:sm:pr-4 ltr:border-l-4 ltr:pl-3.5 ltr:sm:pl-4 ${
-              isRTL
-                ? "font-cairo text-2xl sm:text-3xl font-black font-[900] leading-[1.42] sm:leading-[1.38]"
-                : "font-heading uppercase tracking-tight text-xl sm:text-2xl font-bold leading-snug"
-            }`}
-          >
-            <span className="block">
-              {mainTitle}
-            </span>
-          </h2>
-
-          {/* 4 Points: Arranged in 2 lines (2x2 grid) on mobile */}
-          <div className="grid grid-cols-2 gap-x-4 sm:gap-x-6 gap-y-6 sm:gap-y-8">
-            {points.map((pt, idx) => {
-              const IconComponent = pt.icon;
-              return (
-                <div key={idx} className="flex flex-col items-center text-center">
-                  {/* Circular Light-Blue Badge */}
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#8faec4] flex items-center justify-center text-white mb-2.5 sm:mb-3 shadow-xs shrink-0">
-                    <IconComponent className="w-5 h-5 sm:w-6 sm:h-6 text-white stroke-[2.2]" />
-                  </div>
-                  <h3
-                    className={`font-bold text-[#032C48] mb-1 sm:mb-1.5 ${
-                      isRTL
-                        ? "font-cairo text-sm sm:text-base"
-                        : "uppercase tracking-wider text-xs sm:text-sm"
-                    }`}
-                  >
-                    {pt.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#032C48]/75 leading-relaxed font-normal">
-                    {pt.desc}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Desktop View (lg+):
-            Left Column: Vertical B&W Photo of family future in Spain (height matches text next to it)
-            Right Column: Big Title in Cairo font + 2x2 Grid with circular light-blue icons */}
-        <div className="hidden lg:grid lg:grid-cols-12 gap-10 xl:gap-14 items-stretch">
-          {/* Text Column: Order 1 (Left in English LTR, Right in Arabic RTL) */}
-          <div className="lg:col-span-8 xl:col-span-8 order-1 flex flex-col justify-between text-start">
-            {/* Big Title matching screenshot with Cairo font for Arabic */}
-            <h2
-              className={`text-[#032C48] mb-8 xl:mb-10 text-start border-s-4 sm:border-s-[5px] border-[#F15F22] ps-4 sm:ps-5 rtl:border-r-4 rtl:sm:border-r-[5px] rtl:pr-4 rtl:sm:pr-5 ltr:border-l-4 ltr:sm:border-l-[5px] ltr:pl-4 ltr:sm:pl-5 ${
-                isRTL
-                  ? "font-cairo text-2xl xl:text-[34px] font-black font-[900] leading-[1.4] xl:leading-[1.4]"
-                  : "font-heading uppercase tracking-tight text-2xl xl:text-[32px] font-bold leading-tight"
-              }`}
-            >
-              <span className="block">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-14 items-stretch">
+          {/* Text Column */}
+          <div className="lg:col-span-8 order-2 lg:order-1 flex flex-col justify-between gap-8 text-start">
+            <div className="space-y-3">
+              <h2
+                className={`text-[#032C48] text-2xl sm:text-[26px] xl:text-[30px] font-bold leading-[1.35] tracking-[-0.01em] ${
+                  isRTL ? "font-cairo" : "font-heading"
+                }`}
+                style={{ textWrap: "balance" }}
+              >
                 {mainTitle}
-              </span>
-            </h2>
+              </h2>
+              <div className="h-[3px] w-10 bg-[#F15F22] rounded-lg" aria-hidden="true" />
+            </div>
 
-            {/* 4 Points in a 2x2 Grid on Desktop */}
-            <div className="grid grid-cols-2 gap-x-8 gap-y-8 xl:gap-x-12 xl:gap-y-10">
+            {/* 4 Points in borderless tonal wells (zero side-tabs, zero circular washed discs) */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
               {points.map((pt, idx) => {
                 const IconComponent = pt.icon;
                 return (
-                  <div key={idx} className="flex flex-col text-start">
-                    {/* Circular Light-Blue Badge matching screenshot */}
-                    <div className="w-12 h-12 rounded-full bg-[#8faec4] flex items-center justify-center text-white mb-3.5 shadow-xs shrink-0">
-                      <IconComponent className="w-6 h-6 text-white stroke-[2.2]" />
+                  <div
+                    key={pt.title}
+                    className={`p-5 sm:p-6 rounded-lg space-y-3 ${
+                      idx === 0 || idx === 3 ? "bg-[#F8FAFC]" : "bg-[#EEF4F8]"
+                    }`}
+                  >
+                    <div className="w-9 h-9 rounded-lg bg-white text-[#F15F22] flex items-center justify-center shrink-0">
+                      <IconComponent className="w-5 h-5" aria-hidden="true" />
                     </div>
-                    <h3
-                      className={`font-bold text-[#032C48] mb-2 ${
-                        isRTL
-                          ? "font-cairo text-base xl:text-lg"
-                          : "uppercase tracking-wider text-base xl:text-lg"
-                      }`}
-                    >
-                      {pt.title}
-                    </h3>
-                    <p className="text-xs sm:text-[13.5px] xl:text-[14px] text-[#032C48]/75 leading-relaxed font-normal">
-                      {pt.desc}
-                    </p>
+                    <div className="space-y-1.5">
+                      <h3
+                        className={`font-bold text-[#032C48] text-base leading-snug ${
+                          isRTL ? "font-cairo" : "font-heading"
+                        }`}
+                      >
+                        {pt.title}
+                      </h3>
+                      <p className="text-xs sm:text-[13.5px] text-[#475569] leading-relaxed">
+                        {pt.desc}
+                      </p>
+                    </div>
                   </div>
                 );
               })}
             </div>
           </div>
 
-          {/* Photo Column: Order 2 (Right in English LTR, Left in Arabic RTL) */}
-          <div className="lg:col-span-4 xl:col-span-4 order-2 flex">
-            <div className="w-full h-full overflow-hidden bg-neutral-100 shadow-none rounded-2xl border border-slate-200/80 shadow-sm">
+          {/* Photo Column (borderless rounded-lg, zero overlays) */}
+          <div className="lg:col-span-4 order-1 lg:order-2 flex">
+            <div className="w-full aspect-[5/4] lg:aspect-auto lg:h-full overflow-hidden bg-[#EEF4F8] rounded-lg">
               <img
                 src="/images/why-us-family-future.webp"
-                alt={isRTL ? "لماذا تختار كروس وورلد - حرية وأمان عائلي" : "Why Choose CrossWorld - Family Freedom"}
+                alt={
+                  isRTL
+                    ? "لماذا تختار كروس وورلد - حرية وأمان عائلي"
+                    : "Why Choose CrossWorld - Family Freedom"
+                }
                 width="600"
                 height="480"
                 loading="lazy"

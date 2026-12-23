@@ -70,7 +70,7 @@ function FollowUsSection() {
     <section
       id="follow-us"
       aria-label="Location and Social Media"
-      className="py-3 sm:py-3.5 bg-white border-b border-slate-200/60 shadow-xs"
+      className="py-3 sm:py-3.5 bg-white border-b border-[#E2E8F0]"
     >
       <div
         dir="ltr"
@@ -96,7 +96,7 @@ function FollowUsSection() {
 
         {/* Subtle divider */}
         <span
-          className={`w-px h-5 bg-gray-200 hidden sm:inline-block ${
+          className={`w-px h-5 bg-[#E2E8F0] hidden sm:inline-block ${
             isRTL ? "order-2" : "order-2"
           }`}
           aria-hidden="true"
@@ -123,7 +123,7 @@ function FollowUsSection() {
                 rel="noopener noreferrer"
                 aria-label={label}
                 title={label}
-                className="p-2 sm:p-2.5 rounded-full text-[#032C48]/75 hover:text-[#F15F22] hover:bg-[#032C48]/5 transition-all duration-200 flex items-center justify-center focus:outline-none"
+                className="p-2 sm:p-2.5 rounded-lg text-[#032C48]/75 hover:text-[#F15F22] hover:bg-[#EEF4F8] transition-colors duration-200 flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F15F22]"
               >
                 <IconComponent className="w-5 h-5 sm:w-[22px] sm:h-[22px] transition-transform duration-200 hover:scale-110" />
               </a>

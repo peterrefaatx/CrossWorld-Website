@@ -159,10 +159,10 @@ export default function Home() {
         }
         description={
           isRTL
-            ? "إستشارات وخدمات متكاملة للإقامة والإنتقال إلى إسبانيا, من إختيار المسار المناسب وتجهيز ملفك، إلى القبول والتأشيرة والإجراءات القانونية."
+            ? "استشارات وخدمات متكاملة للإقامة والانتقال إلى إسبانيا، من اختيار المسار المناسب وتجهيز ملفك، إلى القبول والتأشيرة والإجراءات القانونية."
             : "Direct residency and relocation legal services for Spain, from picking the right permit and preparing your file, to approval, visa, and local registration."
         }
-        primaryCtaText={isRTL ? "تعرّف على المزيد" : "Learn More"}
+        primaryCtaText={isRTL ? "استكشف المسارات" : "Explore Pathways"}
         primaryCtaLink="#services"
         onPrimaryCtaClick={(e) => {
           e?.preventDefault();
@@ -171,7 +171,7 @@ export default function Home() {
             target.scrollIntoView({ behavior: "smooth" });
           }
         }}
-        secondaryCtaText={isRTL ? "احجز إستشارة هاتفية" : "Book a call"}
+        secondaryCtaText={isRTL ? "احجز استشارة هاتفية" : "Book a call"}
         secondaryCtaLink={`/${currentLang}/contact/`}
         isRTL={isRTL}
       />

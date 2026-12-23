@@ -148,7 +148,7 @@ function Footer() {
               <div className="flex-shrink-0">
                 <Link
                   to={`/${currentLang}/contact/`}
-                  className="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-white text-[#032C48] hover:bg-[#F15F22] hover:text-white font-semibold text-sm sm:text-base shadow-md transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 group focus:outline-none px-9 py-4"
+                  className="inline-flex items-center justify-center gap-2.5 px-9 py-4 rounded-lg bg-white text-[#032C48] hover:bg-[#F15F22] hover:text-white font-semibold text-sm sm:text-base shadow-md transition-[background-color,color,transform] duration-200 hover:-translate-y-0.5 active:translate-y-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#032C48]"
                 >
                   <span>{isRTL ? "إستشارة مجانية" : "Free Consultation"}</span>
                   <ArrowHeadIcon className="w-4 h-4 text-[#F15F22] group-hover:text-white transition-colors" />
@@ -218,7 +218,7 @@ function Footer() {
                 rel="noopener noreferrer"
                 aria-label="Instagram"
                 title="Instagram"
-                className="w-9 h-9 rounded-full bg-white text-[#032C48]/75 hover:text-white hover:bg-[#F15F22] border border-[#032C48]/10 hover:border-[#F15F22] shadow-xs flex items-center justify-center transition-all duration-200 hover:scale-105"
+                className="w-9 h-9 rounded-lg bg-white text-[#032C48]/75 hover:text-white hover:bg-[#F15F22] border border-[#E2E8F0] hover:border-[#F15F22] flex items-center justify-center transition-colors duration-200"
               >
                 <InstagramIcon className="w-4 h-4" />
               </a>
@@ -228,7 +228,7 @@ function Footer() {
                 rel="noopener noreferrer"
                 aria-label="Facebook"
                 title="Facebook"
-                className="w-9 h-9 rounded-full bg-white text-[#032C48]/75 hover:text-white hover:bg-[#F15F22] border border-[#032C48]/10 hover:border-[#F15F22] shadow-xs flex items-center justify-center transition-all duration-200 hover:scale-105"
+                className="w-9 h-9 rounded-lg bg-white text-[#032C48]/75 hover:text-white hover:bg-[#F15F22] border border-[#E2E8F0] hover:border-[#F15F22] flex items-center justify-center transition-colors duration-200"
               >
                 <FacebookIcon className="w-4 h-4" />
               </a>
@@ -238,7 +238,7 @@ function Footer() {
                 rel="noopener noreferrer"
                 aria-label="Facebook Group"
                 title="Facebook Group"
-                className="w-9 h-9 rounded-full bg-white text-[#032C48]/75 hover:text-white hover:bg-[#F15F22] border border-[#032C48]/10 hover:border-[#F15F22] shadow-xs flex items-center justify-center transition-all duration-200 hover:scale-105"
+                className="w-9 h-9 rounded-lg bg-white text-[#032C48]/75 hover:text-white hover:bg-[#F15F22] border border-[#E2E8F0] hover:border-[#F15F22] flex items-center justify-center transition-colors duration-200"
               >
                 <FacebookGroupIcon className="w-4 h-4" />
               </a>
@@ -246,7 +246,7 @@ function Footer() {
                 href={`mailto:${CONTACT.email}`}
                 aria-label="Email"
                 title={CONTACT.email}
-                className="w-9 h-9 rounded-full bg-white text-[#032C48]/75 hover:text-white hover:bg-[#F15F22] border border-[#032C48]/10 hover:border-[#F15F22] shadow-xs flex items-center justify-center transition-all duration-200 hover:scale-105"
+                className="w-9 h-9 rounded-lg bg-white text-[#032C48]/75 hover:text-white hover:bg-[#F15F22] border border-[#E2E8F0] hover:border-[#F15F22] flex items-center justify-center transition-colors duration-200"
               >
                 <Mail className="w-4 h-4" />
               </a>

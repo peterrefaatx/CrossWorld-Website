@@ -5,6 +5,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import LanguageSwitcher from "../LanguageSwitcher";
 import { useTranslation } from "react-i18next";
 
+const stripFlagEmoji = (value = "") => value.replace(/\s*\uD83C\uDDEA\uD83C\uDDEC/g, "").trim();
+
 // Navigation links generated from translations
 const getNavLinks = (t, lang) => [
   { id: 'home', label: t("nav.home", "الرئيسية"), path: `/${lang}/` },
@@ -51,7 +53,7 @@ const getNavLinks = (t, lang) => [
         path: `/${lang}/traduccion-jurada-legalizacion/`,
       },
       {
-        label: t("services.schengenVisa.title", "تأشيرة شنجن (مصر 🇪🇬)"),
+        label: stripFlagEmoji(t("services.schengenVisa.title", "تأشيرة شنجن (مصر)")),
         path: `/${lang}/schengen-visa-egypt/`,
       },
     ],
@@ -79,6 +81,7 @@ export default function NavbarServices() {
   const isServicesCategoryPage = Boolean(
     location.pathname.includes("estudiar-en-espana") ||
     location.pathname.includes("formacion-profesional") ||
+    location.pathname.includes("traduccion-jurada-legalizacion") ||
     location.pathname.includes("schengen-visa-egypt")
   );
 
@@ -99,15 +102,24 @@ export default function NavbarServices() {
     setMobileOpenDropdown(getInitialActiveCategory());
   }, [location.pathname, getInitialActiveCategory]);
 
-  // Lock body scroll when mobile menu is open
+  // Lock body scroll and close on Escape when mobile menu is open
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape" && mobileOpen) {
+        setMobileOpen(false);
+      }
+    };
+    if (mobileOpen) {
+      document.addEventListener("keydown", handleKeyDown);
+    }
     return () => {
       document.body.style.overflow = "";
+      document.removeEventListener("keydown", handleKeyDown);
     };
   }, [mobileOpen]);
 
-  // Close dropdown when clicking outside
+  // Close dropdown when clicking outside or pressing Escape
   useEffect(() => {
     if (!activeDropdown) return;
     const handleOutside = (e) => {
@@ -115,8 +127,17 @@ export default function NavbarServices() {
         setActiveDropdown(null);
       }
     };
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setActiveDropdown(null);
+      }
+    };
     document.addEventListener("mousedown", handleOutside);
-    return () => document.removeEventListener("mousedown", handleOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, [activeDropdown]);
 
   const toggleDropdown = useCallback((id) => {
@@ -183,8 +204,10 @@ export default function NavbarServices() {
                       >
                         <button
                           type="button"
+                          aria-expanded={isOpen}
+                          aria-haspopup="menu"
                           onClick={() => toggleDropdown(menuId)}
-                          className={`flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-[13px] lg:text-sm font-semibold rounded-[5px] transition-colors whitespace-nowrap cursor-pointer ${
+                          className={`flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-[13px] lg:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                             isButtonActive
                               ? "text-[#F15F22] font-bold"
                               : "text-[#032C48] hover:text-[#F15F22]"
@@ -195,6 +218,7 @@ export default function NavbarServices() {
                             className={`w-3.5 h-3.5 transition-transform duration-200 ${
                               isOpen ? "rotate-180 text-[#F15F22]" : "text-[#032C48]/70"
                             }`}
+                            aria-hidden="true"
                           />
                         </button>
 
@@ -206,7 +230,7 @@ export default function NavbarServices() {
                               animate={{ opacity: 1, y: 0, scale: 1 }}
                               exit={{ opacity: 0, y: 4, scale: 0.98 }}
                               transition={{ duration: 0.15 }}
-                              className={`absolute top-full mt-1.5 w-64 sm:w-72 bg-white border border-[#032C48]/10 rounded-[5px] shadow-xl overflow-hidden z-50 p-1.5 ${
+                              className={`absolute top-full mt-2 min-w-[300px] w-max max-w-[360px] bg-white border border-[#E2E8F0] rounded-lg shadow-xl overflow-hidden z-50 p-1.5 ${
                                 isRTL ? "right-0" : "left-0"
                               }`}
                             >
@@ -218,17 +242,17 @@ export default function NavbarServices() {
                                       key={item.path}
                                       to={item.path}
                                       onClick={handleLinkClick}
-                                      className={`px-3.5 py-2.5 rounded-[5px] transition-all flex items-center justify-between text-xs sm:text-[13px] font-bold group ${
+                                      className={`px-3.5 py-2.5 rounded-lg transition-colors flex items-center justify-between gap-4 text-[13px] font-bold group whitespace-nowrap ${
                                         isCurrent
-                                          ? "bg-[#EEF4F8] text-[#F15F22]"
-                                          : "text-[#032C48] hover:bg-[#F8FAFB] hover:text-[#F15F22]"
+                                          ? "bg-[#EEF4F8] text-[#C2410C]"
+                                          : "text-[#032C48] hover:bg-[#F8FAFC] hover:text-[#C2410C]"
                                       }`}
                                     >
-                                      <span className="truncate">{item.label}</span>
+                                      <span>{item.label}</span>
                                       {isRTL ? (
-                                        <ArrowLeft className="w-3.5 h-3.5 text-[#032C48]/30 group-hover:text-[#F15F22] group-hover:-translate-x-0.5 transition-all shrink-0 ms-2" />
+                                        <ArrowLeft className="w-3.5 h-3.5 text-[#032C48]/30 group-hover:text-[#C2410C] group-hover:-translate-x-0.5 transition-transform shrink-0" aria-hidden="true" />
                                       ) : (
-                                        <ArrowRight className="w-3.5 h-3.5 text-[#032C48]/30 group-hover:text-[#F15F22] group-hover:translate-x-0.5 transition-all shrink-0 ms-2" />
+                                        <ArrowRight className="w-3.5 h-3.5 text-[#032C48]/30 group-hover:text-[#C2410C] group-hover:translate-x-0.5 transition-transform shrink-0" aria-hidden="true" />
                                       )}
                                     </Link>
                                   );
@@ -267,7 +291,7 @@ export default function NavbarServices() {
               <Link
                 to={`/${currentLang}/contact/`}
                 onClick={handleLinkClick}
-                className="inline-flex items-center justify-center px-5 sm:px-6 py-2 sm:py-2.5 bg-[#032C48] hover:bg-[#F15F22] text-white text-xs sm:text-sm font-bold tracking-wide rounded-[5px] shadow-sm hover:shadow-md transition-all whitespace-nowrap"
+                className="inline-flex items-center justify-center px-5 sm:px-6 py-2 sm:py-2.5 bg-[#032C48] hover:bg-[#F15F22] text-white text-xs sm:text-sm font-bold tracking-wide rounded-lg transition-colors whitespace-nowrap"
               >
                 <span>{t("nav.freeConsultation", "احجز إستشارة مجانية")}</span>
               </Link>
@@ -279,7 +303,7 @@ export default function NavbarServices() {
               <button
                 type="button"
                 onClick={toggleMobile}
-                className="w-9.5 h-9.5 rounded-[5px] border border-[#032C48]/15 bg-[#F8FAFB] flex items-center justify-center text-[#032C48] hover:bg-[#EEF4F8] active:scale-95 transition-all shadow-2xs cursor-pointer"
+                className="w-10 h-10 rounded-lg border border-[#E2E8F0] bg-[#F8FAFB] flex items-center justify-center text-[#032C48] hover:bg-[#EEF4F8] active:scale-95 transition-colors cursor-pointer"
                 aria-label={mobileOpen ? "Close menu" : "Open menu"}
               >
                 {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -298,7 +322,7 @@ export default function NavbarServices() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 bg-[#032C48]/60 backdrop-blur-xs lg:hidden"
+            className="fixed inset-0 z-[100000] bg-[#032C48]/55 backdrop-blur-sm lg:hidden"
             onClick={toggleMobile}
           >
             <motion.div
@@ -309,11 +333,11 @@ export default function NavbarServices() {
               dir={isRTL ? "rtl" : "ltr"}
               className={`fixed top-0 bottom-0 ${
                 isRTL ? "right-0" : "left-0"
-              } w-[88vw] max-w-sm bg-white shadow-2xl flex flex-col justify-between overflow-hidden z-50 border-s border-[#032C48]/10`}
+              } w-[86vw] max-w-sm bg-white shadow-2xl flex flex-col justify-between overflow-hidden border-e border-[#E2E8F0]`}
               onClick={(e) => e.stopPropagation()}
             >
               {/* Drawer Header */}
-              <div className="p-4 sm:p-5 flex items-center justify-between border-b border-[#032C48]/10 bg-[#FAFCFD]">
+              <div className="p-4 sm:p-5 flex items-center justify-between border-b border-[#E2E8F0] bg-[#F8FAFB]">
                 <Link
                   to={`/${currentLang}/`}
                   onClick={handleLinkClick}
@@ -330,15 +354,15 @@ export default function NavbarServices() {
                 <button
                   type="button"
                   onClick={toggleMobile}
-                  className="w-8 h-8 rounded-[5px] border border-[#032C48]/15 flex items-center justify-center text-[#032C48] hover:bg-[#EEF4F8] transition-colors"
+                  className="w-9 h-9 rounded-lg border border-[#E2E8F0] bg-white flex items-center justify-center text-[#032C48] hover:bg-[#EEF4F8] transition-colors cursor-pointer"
                   aria-label="Close menu"
                 >
-                  <X className="w-4.5 h-4.5" />
+                  <X className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
 
               {/* Drawer Links Body (Scrollable) */}
-              <div className="p-4 sm:p-5 space-y-2 flex-1 overflow-y-auto">
+              <div className="p-4 sm:p-5 space-y-2 flex-1 overflow-y-auto overscroll-contain">
                 {navLinks.map((link) => {
                   const menuId = link.id || link.label;
                   if (link.megaMenu) {
@@ -393,9 +417,9 @@ export default function NavbarServices() {
                                       key={item.path}
                                       to={item.path}
                                       onClick={handleLinkClick}
-                                      className={`px-3 py-2 rounded-[5px] transition-all flex items-center justify-between text-xs sm:text-[13px] font-bold group ${
+                                      className={`px-3 py-2 rounded-lg transition-colors flex items-center justify-between text-xs sm:text-[13px] font-bold group ${
                                         isItemActive
-                                          ? "bg-[#032C48] text-white shadow-xs"
+                                          ? "bg-[#032C48] text-white"
                                           : "text-[#032C48] hover:bg-white hover:text-[#F15F22]"
                                       }`}
                                     >
@@ -449,7 +473,7 @@ export default function NavbarServices() {
                 <Link
                   to={`/${currentLang}/contact/`}
                   onClick={handleLinkClick}
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 sm:py-3.5 bg-[#032C48] hover:bg-[#F15F22] text-white font-bold text-sm rounded-[5px] shadow-sm transition-colors active:scale-[0.99]"
+                  className="w-full inline-flex items-center justify-center gap-2 py-3 sm:py-3.5 bg-[#032C48] hover:bg-[#F15F22] text-white font-bold text-sm rounded-lg transition-colors active:scale-[0.99]"
                 >
                   <span>{t("nav.freeConsultation", "احجز إستشارة مجانية")}</span>
                   {isRTL ? <ArrowLeft className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
@@ -459,7 +483,7 @@ export default function NavbarServices() {
                   href="https://wa.me/34680872658"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-3 bg-white hover:bg-[#032C48]/5 text-[#032C48] border border-[#032C48]/15 font-bold text-xs rounded-[5px] shadow-xs transition-colors active:scale-98"
+                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-3 bg-white hover:bg-[#F8FAFC] text-[#032C48] border border-[#E2E8F0] font-bold text-xs rounded-lg transition-colors active:scale-[0.98]"
                 >
                   <MessageCircle className="w-4 h-4 text-[#25D366]" />
                   <span>{isRTL ? "محادثة فورية عبر واتساب" : "Instant WhatsApp Chat"}</span>

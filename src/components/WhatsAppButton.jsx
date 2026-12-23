@@ -35,8 +35,35 @@ export default function WhatsAppButton() {
   const isRTL = currentLang === "ar";
   const isReadingSurface =
     location.pathname.includes("/articles") || location.pathname.includes("/article/");
+  const isHomeRoute = /^\/(ar|en)?\/?$/.test(location.pathname);
+  const [isOverHero, setIsOverHero] = useState(isHomeRoute);
 
   const whatsappUrl = getWhatsAppUrl("default", isRTL);
+
+  // Hide floating WhatsApp button while viewing the homepage hero section
+  useEffect(() => {
+    const checkHeroVisibility = () => {
+      const heroEl = document.querySelector('[data-hero-section="true"]');
+      if (!heroEl) {
+        setIsOverHero(isHomeRoute && window.scrollY < window.innerHeight * 0.6);
+        return;
+      }
+      const rect = heroEl.getBoundingClientRect();
+      setIsOverHero(rect.bottom > 180);
+    };
+
+    checkHeroVisibility();
+    window.addEventListener("scroll", checkHeroVisibility, { passive: true });
+    window.addEventListener("resize", checkHeroVisibility, { passive: true });
+    const timer = setTimeout(checkHeroVisibility, 250);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("scroll", checkHeroVisibility);
+      window.removeEventListener("resize", checkHeroVisibility);
+    };
+  }, [location.pathname, isHomeRoute]);
+
+  const hideWhileOnHero = isOverHero && !isOpen;
 
   // Handle open/close toggle with spin animation
   const toggleOpen = () => {
@@ -79,7 +106,12 @@ export default function WhatsAppButton() {
   return (
     <div
       dir={isRTL ? "rtl" : "ltr"}
-      className="whatsapp-floating-container fixed z-[9990] select-none"
+      aria-hidden={hideWhileOnHero}
+      className={`whatsapp-floating-container fixed z-[9990] select-none transition-[opacity,transform] duration-300 ${
+        hideWhileOnHero
+          ? "opacity-0 translate-y-4 pointer-events-none"
+          : "opacity-100 translate-y-0 pointer-events-auto"
+      }`}
       style={{
         bottom: "14px",
         ...(isRTL ? { right: "14px" } : { left: "14px" }),
@@ -109,6 +141,7 @@ export default function WhatsAppButton() {
       <button
         type="button"
         onClick={toggleOpen}
+        tabIndex={hideWhileOnHero ? -1 : 0}
         aria-label={isOpen ? "Close WhatsApp chat" : "Open WhatsApp chat"}
         className={`whatsapp-main-trigger ${
           isReadingSurface ? "w-12 h-12 sm:w-[56px] sm:h-[56px]" : "w-[60px] h-[60px]"

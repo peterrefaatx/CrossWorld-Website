@@ -1,10 +1,16 @@
-import React from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { MessageSquarePlus } from "lucide-react";
-import { TestimonialsColumn } from "@/components/ui/testimonials-columns-1";
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  MoveLeft,
+  MoveRight,
+  ArrowUpLeft,
+  ArrowUpRight,
+  Star,
+} from "lucide-react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
-import TrustpilotWidget from "@/components/TrustpilotWidget";
+import { getOptimizedImageUrl } from "@/utils/imageOptimizer";
 
 export interface TestimonialData {
   text: string;
@@ -12,68 +18,8 @@ export interface TestimonialData {
   photo?: string;
   name: string;
   role?: string;
+  rating?: number;
 }
-
-const testimonials: TestimonialData[] = [
-  {
-    text: "This ERP revolutionized our operations, streamlining finance and inventory. The cloud-based platform keeps us productive, even remotely.",
-    image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face",
-    name: "Briana Patton",
-    role: "Operations Manager",
-  },
-  {
-    text: "Implementing this ERP was smooth and quick. The customizable, user-friendly interface made team training effortless.",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face",
-    name: "Bilal Ahmed",
-    role: "IT Manager",
-  },
-  {
-    text: "The support team is exceptional, guiding us through setup and providing ongoing assistance, ensuring our satisfaction.",
-    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&h=150&fit=crop&crop=face",
-    name: "Saman Malik",
-    role: "Customer Support Lead",
-  },
-  {
-    text: "This ERP's seamless integration enhanced our business operations and efficiency. Highly recommend for its intuitive interface.",
-    image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop&crop=face",
-    name: "Omar Raza",
-    role: "CEO",
-  },
-  {
-    text: "Its robust features and quick support have transformed our workflow, making us significantly more efficient.",
-    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&h=150&fit=crop&crop=face",
-    name: "Zainab Hussain",
-    role: "Project Manager",
-  },
-  {
-    text: "The smooth implementation exceeded expectations. It streamlined processes, improving overall business performance.",
-    image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&h=150&fit=crop&crop=face",
-    name: "Aliza Khan",
-    role: "Business Analyst",
-  },
-  {
-    text: "Our business functions improved with a user-friendly design and positive customer feedback.",
-    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face",
-    name: "Farhan Siddiqui",
-    role: "Marketing Director",
-  },
-  {
-    text: "They delivered a solution that exceeded expectations, understanding our needs and enhancing our operations.",
-    image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&h=150&fit=crop&crop=face",
-    name: "Sana Sheikh",
-    role: "Sales Manager",
-  },
-  {
-    text: "Using this ERP, our online presence and conversions significantly improved, boosting business performance.",
-    image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150&h=150&fit=crop&crop=face",
-    name: "Hassan Ali",
-    role: "E-commerce Manager",
-  },
-];
-
-const firstColumn = testimonials.slice(0, 3);
-const secondColumn = testimonials.slice(3, 6);
-const thirdColumn = testimonials.slice(6, 9);
 
 export interface TestimonialsProps {
   testimonials?: TestimonialData[];
@@ -92,14 +38,70 @@ export interface TestimonialsProps {
   shareText?: string;
 }
 
+const AUTO_ADVANCE_MS = 4000;
+const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
+const isArabic = (str?: string) => Boolean(str && /[\u0600-\u06FF]/.test(str));
+
+const getInitials = (name = "") => {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return "CW";
+  if (parts.length === 1) return parts[0].slice(0, 2);
+  return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
+};
+
+const ClientAvatar = ({
+  src,
+  name,
+  sizeClass = "w-11 h-11 text-sm",
+  fallbackClass = "bg-[#032C48] text-white",
+}: {
+  src?: string;
+  name: string;
+  sizeClass?: string;
+  fallbackClass?: string;
+}) => {
+  const [failed, setFailed] = useState(!src);
+
+  useEffect(() => {
+    setFailed(!src);
+  }, [src]);
+
+  if (failed || !src) {
+    return (
+      <div
+        aria-hidden="true"
+        className={`${sizeClass} rounded-lg ${fallbackClass} font-bold flex items-center justify-center shrink-0`}
+      >
+        {getInitials(name)}
+      </div>
+    );
+  }
+
+  return (
+    <img
+      width={44}
+      height={44}
+      src={getOptimizedImageUrl(src, {
+        width: 96,
+        height: 96,
+        crop: "fill",
+        faceGravity: true,
+      })}
+      alt={name}
+      onError={() => setFailed(true)}
+      className={`${sizeClass} rounded-lg object-cover shrink-0 bg-white`}
+      loading="lazy"
+      decoding="async"
+    />
+  );
+};
+
 export const Testimonials = ({
-  testimonials: customTestimonials,
-  duration = 20,
+  testimonials: customTestimonials = [],
   title = "Client Reviews",
   subtitle = null,
   description = null,
-  tag = null,
-  badge = null,
   id = "testimonials",
   className = "",
   titleClassName = "",
@@ -111,18 +113,82 @@ export const Testimonials = ({
   const { t, i18n } = useTranslation();
   const currentLang = i18n.language || "ar";
   const isRTL = currentLang === "ar" || currentLang.startsWith("ar");
+  const prefersReducedMotion = useReducedMotion();
 
-  const activeTestimonials =
-    customTestimonials && customTestimonials.length >= 3
-      ? customTestimonials
-      : testimonials;
+  const items = customTestimonials.filter(
+    (item) => item && item.text && item.name
+  );
+  const count = items.length;
 
-  const colSize = Math.ceil(activeTestimonials.length / 3);
-  const col1 = activeTestimonials.slice(0, colSize);
-  const col2 = activeTestimonials.slice(colSize, colSize * 2);
-  const col3 = activeTestimonials.slice(colSize * 2);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [progressKey, setProgressKey] = useState(0);
+  const swipeStartX = useRef<number | null>(null);
 
-  const activeBadge = badge || tag;
+  const safeIndex = count > 0 ? activeIndex % count : 0;
+  const activeItem = items[safeIndex];
+
+  const selectIndex = useCallback(
+    (next: number) => {
+      if (count === 0) return;
+      const wrapped = ((next % count) + count) % count;
+      setActiveIndex(wrapped);
+      setProgressKey((k) => k + 1);
+    },
+    [count]
+  );
+
+  const goPrev = useCallback(() => {
+    selectIndex(safeIndex - 1);
+  }, [safeIndex, selectIndex]);
+
+  const goNext = useCallback(() => {
+    selectIndex(safeIndex + 1);
+  }, [safeIndex, selectIndex]);
+
+  // Auto-advance (disabled when paused, reduced motion, or single item)
+  useEffect(() => {
+    if (prefersReducedMotion || isPaused || count <= 1) return undefined;
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % count);
+      setProgressKey((k) => k + 1);
+    }, AUTO_ADVANCE_MS);
+    return () => window.clearInterval(timer);
+  }, [prefersReducedMotion, isPaused, count, progressKey]);
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      if (isRTL) goNext();
+      else goPrev();
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      if (isRTL) goPrev();
+      else goNext();
+    }
+  };
+
+  const handlePointerDown = (e: React.PointerEvent) => {
+    swipeStartX.current = e.clientX;
+  };
+
+  const handlePointerUp = (e: React.PointerEvent) => {
+    if (swipeStartX.current === null) return;
+    const dx = e.clientX - swipeStartX.current;
+    swipeStartX.current = null;
+    if (Math.abs(dx) < 45) return;
+    if (isRTL) {
+      if (dx > 0) goNext();
+      else goPrev();
+    } else {
+      if (dx < 0) goNext();
+      else goPrev();
+    }
+  };
+
+  if (count === 0 || !activeItem) {
+    return null;
+  }
 
   const finalDescription =
     description ||
@@ -134,79 +200,192 @@ export const Testimonials = ({
         : "More than 100 clients trusted us on their journey to residency in Spain"
     );
 
+  const rating = activeItem.rating || 5;
+
   return (
     <section
       id={id}
-      dir={dir}
-      className={`bg-white py-16 sm:py-24 relative overflow-hidden border-t border-slate-200/60 ${className}`}
+      dir={dir || (isRTL ? "rtl" : "ltr")}
+      className={`bg-white py-16 sm:py-24 relative overflow-hidden border-t border-[#E2E8F0] ${className}`}
     >
-      {/* Soft luminous light ambient gradient */}
-      {/* Clean solid white header canvas */}
-
-      {/* Main Container */}
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Minimal Clean Center Stage Header */}
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10">
+        {/* Centered Header + Trustpilot */}
         <ScrollReveal
-          y={20}
+          y={16}
           rootMargin="120px 0px"
-          className="w-full max-w-3xl mx-auto flex flex-col items-center text-center mb-10 sm:mb-14 px-4"
+          className="w-full max-w-3xl mx-auto flex flex-col items-center text-center px-4"
         >
-          {/* Heading */}
           {title ? (
-            <h2
-              className={`text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-[#032C48] leading-tight rtl:font-cairo ${titleClassName}`}
-            >
-              {title}
-            </h2>
+            <>
+              <h2
+                className={`text-2xl sm:text-[28px] lg:text-[32px] font-bold tracking-[-0.015em] text-[#032C48] leading-tight rtl:font-cairo ${titleClassName}`}
+              >
+                {title}
+              </h2>
+              <div
+                className="h-[3px] w-10 bg-[#F15F22] rounded-lg mt-2.5"
+                aria-hidden="true"
+              />
+            </>
           ) : null}
 
-          {/* Subtitle / Description Text */}
           {finalDescription ? (
-            <p className="text-sm sm:text-base text-[#032C48]/75 leading-relaxed max-w-xl mx-auto mt-2.5 font-opensans">
+            <p className="text-sm sm:text-base text-[#475569] leading-relaxed max-w-xl mx-auto mt-3 font-opensans">
               {finalDescription}
             </p>
           ) : null}
-
-          {/* Centered Official Trustpilot Widget */}
-          <div className="mt-3.5 w-full max-w-[260px] flex items-center justify-center">
-            <TrustpilotWidget height="42px" width="100%" />
-          </div>
         </ScrollReveal>
 
-        {/* 2-Column Marquee on Mobile, 3-Column on Desktop: GPU-Friendly Overlays */}
-        <div className="relative flex justify-center gap-3 sm:gap-6 mt-6 max-h-[720px] overflow-hidden w-full">
-          {/* Top and Bottom soft gradient fade overlays (0 GPU mask penalty) */}
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-white to-transparent z-10" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white to-transparent z-10" />
+        {/* Editorial Spotlight Stage (no selector cards; slim bottom progress line) */}
+        <div
+          role="region"
+          aria-roledescription="carousel"
+          aria-label={isRTL ? "آراء العملاء" : "Client reviews"}
+          onKeyDown={handleKeyDown}
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onFocusCapture={() => setIsPaused(true)}
+          onBlurCapture={() => setIsPaused(false)}
+          className="max-w-5xl mx-auto"
+        >
+          <div
+            onPointerDown={handlePointerDown}
+            onPointerUp={handlePointerUp}
+            className="relative bg-[#EEF4F8] rounded-lg px-6 py-6 sm:px-10 sm:py-8 lg:px-12 lg:py-9 overflow-hidden touch-pan-y select-text"
+          >
+            <div className="flex items-center justify-between gap-4 mb-6">
+              <div className="flex items-center gap-1" dir="ltr">
+                {Array.from({ length: 5 }).map((_, starIdx) => (
+                  <Star
+                    key={starIdx}
+                    aria-hidden="true"
+                    className={`w-4 h-4 ${starIdx < rating
+                      ? "text-[#F15F22] fill-[#F15F22]"
+                      : "text-[#CBD5E1]"
+                      }`}
+                  />
+                ))}
+              </div>
 
-          <TestimonialsColumn
-            testimonials={col1.length ? col1 : firstColumn}
-            duration={duration}
-            className="flex-1 min-w-0"
-          />
-          <TestimonialsColumn
-            testimonials={col2.length ? col2 : secondColumn}
-            duration={duration}
-            className="flex-1 min-w-0"
-          />
-          <TestimonialsColumn
-            testimonials={col3.length ? col3 : thirdColumn}
-            className="hidden lg:block flex-1 min-w-0"
-            duration={duration}
-          />
+              <div className="flex items-center gap-3">
+                <span className="text-xs font-semibold text-[#64748B] tabular-nums me-1">
+                  <bdi dir="ltr">{safeIndex + 1} / {count}</bdi>
+                </span>
+                <button
+                  type="button"
+                  onClick={goPrev}
+                  aria-label={isRTL ? "الشهادة السابقة" : "Previous review"}
+                  className="p-1.5 text-[#032C48]/65 hover:text-[#F15F22] hover:translate-x-0.5 rtl:hover:translate-x-0.5 ltr:hover:-translate-x-0.5 transition-[color,transform] duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F15F22] rounded-lg"
+                >
+                  {isRTL ? (
+                    <MoveRight className="w-6 h-6" strokeWidth={1.5} aria-hidden="true" />
+                  ) : (
+                    <MoveLeft className="w-6 h-6" strokeWidth={1.5} aria-hidden="true" />
+                  )}
+                </button>
+                <button
+                  type="button"
+                  onClick={goNext}
+                  aria-label={isRTL ? "الشهادة التالية" : "Next review"}
+                  className="p-1.5 text-[#032C48]/65 hover:text-[#F15F22] rtl:hover:-translate-x-0.5 ltr:hover:translate-x-0.5 transition-[color,transform] duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F15F22] rounded-lg"
+                >
+                  {isRTL ? (
+                    <MoveLeft className="w-6 h-6" strokeWidth={1.5} aria-hidden="true" />
+                  ) : (
+                    <MoveRight className="w-6 h-6" strokeWidth={1.5} aria-hidden="true" />
+                  )}
+                </button>
+              </div>
+            </div>
+
+            {/* Zero-CLS grid stack: every review reserves the exact tallest slide height */}
+            <div className="grid">
+              {items.map((item, idx) => {
+                const isActive = idx === safeIndex;
+                const slideRtl = isArabic(item.text);
+                return (
+                  <motion.div
+                    key={`${idx}-${item.name}`}
+                    initial={false}
+                    animate={{
+                      opacity: isActive ? 1 : 0,
+                      y: isActive || prefersReducedMotion ? 0 : 8,
+                    }}
+                    transition={{
+                      duration: prefersReducedMotion ? 0.12 : 0.22,
+                      ease: EASE_OUT_EXPO,
+                    }}
+                    aria-hidden={!isActive}
+                    aria-live={isActive ? "polite" : "off"}
+                    className={`col-start-1 row-start-1 flex flex-col justify-between gap-6 ${isActive
+                      ? "pointer-events-auto z-10"
+                      : "pointer-events-none select-none invisible z-0"
+                      }`}
+                  >
+                    <div className="flex-1 flex items-center py-1">
+                      <blockquote
+                        dir={slideRtl ? "rtl" : "ltr"}
+                        className={`w-full text-[15px] sm:text-lg lg:text-[19px] text-[#032C48] leading-[1.7] font-medium ${slideRtl ? "font-cairo text-right" : "font-heading text-left"
+                          }`}
+                      >
+                        “{item.text}”
+                      </blockquote>
+                    </div>
+
+                    <div
+                      dir={isRTL ? "rtl" : "ltr"}
+                      className="flex items-center gap-3.5 pt-4 border-t border-[#CBD5E1]/80 mt-auto"
+                    >
+                      <ClientAvatar
+                        src={item.image || item.photo}
+                        name={item.name}
+                        sizeClass="w-11 h-11 text-sm"
+                      />
+                      <div className={`min-w-0 ${isRTL ? "text-right" : "text-left"}`}>
+                        <div className="font-bold text-sm sm:text-base text-[#032C48] leading-snug truncate">
+                          {item.name}
+                        </div>
+                        {item.role && (
+                          <div className="text-xs sm:text-[13px] text-[#475569] font-medium truncate mt-0.5">
+                            {item.role}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
         </div>
 
-        {/* Call to Action Button: Add Your Experience */}
+        {/* Quiet editorial link: Add Your Experience */}
         {showShareButton && (
-          <div className="flex justify-center mt-8 sm:mt-10 relative z-20">
+          <div className="flex justify-center pt-1 relative z-20">
             <Link
               to={shareUrl || `/${currentLang}/share-experience/`}
-              className="inline-flex items-center gap-2.5 px-6 sm:px-8 py-3 sm:py-3.5 rounded-full bg-[#032C48] text-white hover:bg-[#F15F22] active:scale-98 text-sm sm:text-base font-semibold shadow-sm hover:shadow-md transition-all duration-300 group font-cairo cursor-pointer px-7 sm:px-9"
+              className="group inline-flex items-center gap-1.5 pb-1 border-b border-[#032C48]/30 hover:border-[#F15F22] text-xs sm:text-sm font-semibold text-[#032C48] hover:text-[#C2410C] transition-colors duration-200 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F15F22] focus-visible:ring-offset-4"
             >
-              <MessageSquarePlus className="w-4 h-4 text-[#F15F22] group-hover:text-white transition-colors duration-300" />
               <span>
-                {shareText || t("testimonials.shareBtn", isRTL ? "أضف تجربتك معنا" : "Add Your Experience")}
+                {shareText ||
+                  t(
+                    "testimonials.shareBtn",
+                    isRTL ? "أضف تجربتك معنا" : "Share your experience"
+                  )}
               </span>
+              {isRTL ? (
+                <ArrowUpLeft
+                  className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+              ) : (
+                <ArrowUpRight
+                  className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+              )}
             </Link>
           </div>
         )}
