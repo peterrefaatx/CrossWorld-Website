@@ -82,7 +82,7 @@ function Footer() {
 
   const otherServices = [
     {
-      title: t("services.schengenVisa.title", isRTL ? "تأشيرة شنجن (مصر 🇪🇬)" : "Schengen Visa (Egypt)"),
+      title: t("services.schengenVisa.title", isRTL ? "تأشيرة شنغن (مصر)" : "Schengen Visa (Egypt)"),
       path: `/${currentLang}/schengen-visa-egypt/`,
     },
     {

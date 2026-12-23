@@ -171,7 +171,7 @@ export const sendSubmissionNotification = async (submission) => {
         </div>
         <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse: collapse; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px;">
           ${nomad.currentJob ? `<tr><td style="padding: 8px 0; color: #71717a; width: 44%; border-bottom: 1px solid #f0f0f2;">Current Profession</td><td style="padding: 8px 0; color: #18181b; font-weight: 600; border-bottom: 1px solid #f0f0f2;">${escapeHtml(nomad.currentJob)}</td></tr>` : ''}
-          ${nomad.salary3000 ? `<tr><td style="padding: 8px 0; color: #71717a; border-bottom: 1px solid #f0f0f2;">Monthly Income ≥ €3,000</td><td style="padding: 8px 0; color: #18181b; font-weight: 600; border-bottom: 1px solid #f0f0f2;">${escapeHtml(nomad.salary3000)}</td></tr>` : ''}
+          ${nomad.salary3000 ? `<tr><td style="padding: 8px 0; color: #71717a; border-bottom: 1px solid #f0f0f2;">Monthly Income ≥ €3,001</td><td style="padding: 8px 0; color: #18181b; font-weight: 600; border-bottom: 1px solid #f0f0f2;">${escapeHtml(nomad.salary3000)}</td></tr>` : ''}
           ${nomad.hasSchengen ? `<tr><td style="padding: 8px 0; color: #71717a; border-bottom: 1px solid #f0f0f2;">Valid Schengen Visa</td><td style="padding: 8px 0; color: #18181b; font-weight: 600; border-bottom: 1px solid #f0f0f2;">${escapeHtml(nomad.hasSchengen)}</td></tr>` : ''}
           ${nomad.hasCommercialRegister ? `<tr><td style="padding: 8px 0; color: #71717a; border-bottom: 1px solid #f0f0f2;">Commercial Register / Syndicate</td><td style="padding: 8px 0; color: #18181b; font-weight: 600; border-bottom: 1px solid #f0f0f2;">${escapeHtml(nomad.hasCommercialRegister)}</td></tr>` : ''}
           ${nomad.hasDegreeOrExperience ? `<tr><td style="padding: 8px 0; color: #71717a;">Degree or 5+ Yrs Experience</td><td style="padding: 8px 0; color: #18181b; font-weight: 600;">${escapeHtml(nomad.hasDegreeOrExperience)}</td></tr>` : ''}
@@ -181,7 +181,7 @@ export const sendSubmissionNotification = async (submission) => {
     questionnaireText = `
 Nomad Questionnaire:
 - Profession: ${nomad.currentJob || 'N/A'}
-- Income ≥ €3,000: ${nomad.salary3000 || 'N/A'}
+- Income ≥ €3,001: ${nomad.salary3000 || 'N/A'}
 - Schengen Visa: ${nomad.hasSchengen || 'N/A'}
 - Commercial Register: ${nomad.hasCommercialRegister || 'N/A'}
 - Degree/Experience: ${nomad.hasDegreeOrExperience || 'N/A'}
@@ -349,7 +349,7 @@ ${campaignDisplay ? `- Campaign: ${campaignDisplay}\n` : ''}${landingDisplay ? `
                       <span style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #a1a1aa; display: block;">Email Updates</span>
                     </td>
                     <td style="padding: 13px 0; border-bottom: 1px solid #f4f4f5; vertical-align: top;">
-                      ${submission.marketingConsent !== false && submission.marketingConsent !== 'false'
+                      ${submission.marketingConsent === true || submission.marketingConsent === 'true'
                         ? '<span style="font-family: -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, sans-serif; font-size: 13px; color: #16a34a; font-weight: 600;">✓ Agreed to future updates &amp; offers</span>'
                         : '<span style="font-family: -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, sans-serif; font-size: 13px; color: #71717a;">Not opted in</span>'}
                     </td>

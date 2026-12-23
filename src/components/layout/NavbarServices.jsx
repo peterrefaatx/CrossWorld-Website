@@ -156,7 +156,7 @@ export default function NavbarServices() {
       <header
         role="banner"
         dir={isRTL ? "rtl" : "ltr"}
-        className="fixed top-0 inset-x-0 z-50 bg-white/[0.98] border-b border-[#032C48]/10 shadow-[0_2px_12px_rgba(3,44,72,0.04)] transition-colors duration-200"
+        className="fixed top-0 inset-x-0 z-50 bg-white border-b border-[#032C48]/10 shadow-[0_2px_12px_rgba(3,44,72,0.04)] transition-colors duration-200"
       >
         {/* Slim Signature Brand Accent Strip: Half Navy (#032C48) & Half Orange (#F15F22) */}
         <div className="w-full h-[2px] sm:h-[2.5px] flex select-none overflow-hidden" aria-hidden="true">

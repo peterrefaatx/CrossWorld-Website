@@ -866,16 +866,18 @@ html.contact-active body,
 .contact-form-light input,
 .contact-form-light textarea,
 .contact-form-light select {
-  background-color: #ffffff !important;
-  color: #032C48 !important;
-  border-color: rgba(3, 44, 72, 0.15) !important;
-  -webkit-text-fill-color: #032C48 !important;
+  background-color: #ffffff;
+  color: #032C48;
+  -webkit-text-fill-color: #032C48;
 }
 
 .contact-form-light input::placeholder,
 .contact-form-light textarea::placeholder {
-  color: rgba(3, 44, 72, 0.4) !important;
-  -webkit-text-fill-color: rgba(3, 44, 72, 0.4) !important;
+  color: #64748B;
+  -webkit-text-fill-color: #64748B;
+  font-size: 0.75rem;
+  font-weight: 400;
+  opacity: 1;
 }
 
 .contact-form-light input:-webkit-autofill,

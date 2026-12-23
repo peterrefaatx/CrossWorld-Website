@@ -35,6 +35,7 @@ export default function WhatsAppButton() {
   const isRTL = currentLang === "ar";
   const isReadingSurface =
     location.pathname.includes("/articles") || location.pathname.includes("/article/");
+  const isContactRoute = location.pathname.includes("/contact");
   const isHomeRoute = /^\/(ar|en)?\/?$/.test(location.pathname);
   const [isOverHero, setIsOverHero] = useState(isHomeRoute);
 
@@ -102,6 +103,8 @@ export default function WhatsAppButton() {
     hour: "2-digit",
     minute: "2-digit",
   });
+
+  if (isContactRoute) return null;
 
   return (
     <div

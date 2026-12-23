@@ -45,8 +45,8 @@
       "description": "Second chance for those who lost their previous residence, multiple pathways to obtain new residence."
     },
     "schengenVisa": {
-      "title": "Schengen Visa (Egypt 🇪🇬)",
-      "fullTitle": "Schengen Visa Dossier (Egypt 🇪🇬)",
+      "title": "Schengen Visa (Egypt)",
+      "fullTitle": "Schengen Visa Dossier (Egypt)",
       "description": "Full Schengen visa file preparation from Egypt for any European destination."
     },
     "regularizacion": {
@@ -263,9 +263,9 @@
     },
     "hours": {
       "title": "Working Hours",
-      "weekdays": "Sunday - Thursday",
+      "weekdays": "Monday - Friday",
       "weekdaysTime": "10:00 - 19:00",
-      "weekend": "Friday - Saturday",
+      "weekend": "Saturday - Sunday",
       "weekendTime": "Closed"
     },
     "form": {
@@ -278,7 +278,7 @@
       "message": "Inquiry Details",
       "selectService": "Choose Service",
       "required": "*",
-      "submit": "Send Request",
+      "submit": "Book Free Consultation",
       "sending": "Sending...",
       "sent": "Sent Successfully",
       "errors": {

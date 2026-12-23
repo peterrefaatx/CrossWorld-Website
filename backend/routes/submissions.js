@@ -84,7 +84,7 @@ router.post('/', async (req, res) => {
     email,
     message,
     status: 'new', // Force initial status server-side
-    marketingConsent: body.marketingConsent === undefined ? true : Boolean(body.marketingConsent),
+    marketingConsent: body.marketingConsent === true || body.marketingConsent === 'true',
   };
 
   for (const [field, maxLen] of SUBMISSION_STRING_FIELDS) {
