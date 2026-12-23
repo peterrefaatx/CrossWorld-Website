@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { useTranslation } from "react-i18next";
 import {
   LayoutDashboard,
   Newspaper,
@@ -14,7 +13,6 @@ import {
   Globe,
   ExternalLink,
 } from "lucide-react";
-import { useAdminTheme } from "@/lib/AdminThemeContext";
 
 export const adminNavItems = [
   {
@@ -79,16 +77,11 @@ export const adminNavItems = [
 export function AdminSidebar({
   isCollapsed,
   onToggleCollapse,
-  onOpen,
-  onClose,
   mobileOpen,
   onCloseMobile,
   user,
-  onLogout,
 }) {
   const location = useLocation();
-  const { t } = useTranslation();
-  const { isDark } = useAdminTheme();
 
   // Collapsible section dropdowns (opened by default)
   const [openSections, setOpenSections] = useState({
@@ -123,7 +116,6 @@ export function AdminSidebar({
     (item) => !item.roles || item.roles.includes(user?.role)
   );
 
-  const isExpandedVisual = !isCollapsed || mobileOpen;
   const isCollapsedVisual = isCollapsed && !mobileOpen;
 
   const handleNavClick = () => {

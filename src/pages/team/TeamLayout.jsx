@@ -1,13 +1,8 @@
 import React, { useState, useEffect, useMemo, Suspense } from "react";
 import { Outlet, useNavigate, Navigate, useLocation } from "react-router-dom";
 import {
-  FolderKanban,
   CheckSquare,
   Users,
-  Plus,
-  X,
-  LogOut,
-  ChevronDown,
   Shield,
   Briefcase,
   Pin,
@@ -16,11 +11,6 @@ import {
   User,
   AlertCircle,
   AlertTriangle,
-  Sun,
-  Moon,
-  Building2,
-  Lock,
-  Settings,
 } from "lucide-react";
 import { useTeamData, INITIAL_PROGRAMS } from "./teamStore";
 import { TeamTopbar } from "./TeamTopbar";
@@ -34,7 +24,6 @@ import {
   AdminButton,
   AdminModal,
   AdminInput,
-  AdminSelect,
   AdminDropdown,
   AdminTextarea,
   AdminShortcutsModal,
@@ -113,7 +102,6 @@ function TeamLayoutContent() {
   }, [tasks, currentUser]);
 
   const [quickAddOpen, setQuickAddOpen] = useState(false);
-  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [newType, setNewType] = useState("task"); // 'task' | 'client'
 
   // New Client Form State
@@ -208,31 +196,7 @@ function TeamLayoutContent() {
     document.documentElement.lang = "en";
   }, []);
 
-  // Close profile dropdown on navigation
-  useEffect(() => {
-    setProfileMenuOpen(false);
-  }, [location.pathname]);
-
   // Filter standard tasks belonging to current user (reminders separated)
-  const standardTasks = tasks.filter(
-    (t) => !Boolean(t && (t.isReminder || t.assignedToId === "reminder"))
-  );
-  const userTasks = currentUser
-    ? standardTasks.filter(
-        (t) => currentUser.isAdmin || t.assignedToId === currentUser.id || t.assignedToId === "all"
-      )
-    : [];
-  const pendingTasksCount = userTasks.filter((t) => t.status !== "done").length;
-  const urgentTasksCount = userTasks.filter(
-    (t) => t.status !== "done" && t.priority === "urgent"
-  ).length;
-
-  const remindersCount = tasks.filter(
-    (t) =>
-      Boolean(t && (t.isReminder || t.assignedToId === "reminder")) &&
-      t.status !== "done"
-  ).length;
-
   const handleLogout = () => {
     syncAppBadge(0);
     authLogout();
@@ -416,10 +380,6 @@ function TeamLayoutContent() {
     const back = encodeURIComponent(`${location.pathname}${location.search || ""}`);
     return <Navigate to={`/team/login?redirect=${back}`} replace />;
   }
-
-  const toggleTheme = () => {
-    setAdminTheme(isDark ? "zinc" : "dark");
-  };
 
   const themeBgMap = {
     zinc: "bg-[#F0F4F9] text-[#202124]",

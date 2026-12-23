@@ -103,7 +103,7 @@ function LoginContent({ defaultPortal = "admin" }) {
   const { user, login, verify2FA, isAuthenticated, isLoadingAuth } = useAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const { adminTheme, setAdminTheme, isDark } = useAdminTheme();
+  const { setAdminTheme, isDark } = useAdminTheme();
   const redirectParam = searchParams.get("redirect");
 
   // Step state: 'password' | '2fa'

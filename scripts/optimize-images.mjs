@@ -64,15 +64,6 @@ const WEBP_RECOMPRESS_TARGETS = [
   { rel: "/images/why-us-family-future.webp", maxWidth: 720, quality: 74 },
   { rel: "/images/services/non-lucrativa.webp", maxWidth: 640, quality: 75 },
   { rel: "/images/services/formacion-profesional.webp", maxWidth: 800, quality: 76 },
-  { rel: "/images/services/formacion-profesional-privada.webp", maxWidth: 960, quality: 76 },
-  { rel: "/images/services/formacion-profesional-residencia.webp", maxWidth: 960, quality: 76 },
-];
-
-const THUMB_WEBP_ALSO = [
-  "/images/services/formacion-profesional.webp",
-  "/images/services/formacion-profesional-privada.webp",
-  "/images/services/formacion-profesional-residencia.webp",
-  "/images/services/degree-homologation-desk.webp",
 ];
 
 function stripExt(relPath) {
@@ -137,20 +128,6 @@ async function run() {
     } else {
       console.log(`  ${item.rel}: already optimal (${(origSize / 1024).toFixed(1)} KB)`);
     }
-  }
-
-  console.log("\n3. Creating -thumb.webp variants for service images used in article feeds...");
-  for (const rel of THUMB_WEBP_ALSO) {
-    const srcPath = path.join(PUBLIC_DIR, rel.slice(1));
-    if (!fs.existsSync(srcPath)) continue;
-    const thumbWebpPath = `${stripExt(srcPath)}-thumb.webp`;
-    await sharp(srcPath)
-      .rotate()
-      .resize({ width: 520, withoutEnlargement: true })
-      .webp({ quality: 75, effort: 6 })
-      .toFile(thumbWebpPath);
-    const thumbSize = fs.statSync(thumbWebpPath).size;
-    console.log(`  ${path.basename(thumbWebpPath)}: ${(thumbSize / 1024).toFixed(1)} KB`);
   }
 
   console.log(`\nDone! Estimated savings per full card load: ${(savedBytes / 1024).toFixed(1)} KB`);

@@ -1,6 +1,5 @@
 import React from "react";
 import { Loader2 } from "lucide-react";
-import { useAdminTheme } from "@/lib/AdminThemeContext";
 
 export const AdminButton = React.forwardRef(function AdminButton(
   {
@@ -17,8 +16,6 @@ export const AdminButton = React.forwardRef(function AdminButton(
   },
   ref
 ) {
-  const { isDark } = useAdminTheme();
-
   const variantClasses = {
     primary:
       "bg-[#1A73E8] hover:bg-[#1557B0] active:bg-[#174EA6] text-white shadow-[0_1px_2px_rgba(60,64,67,0.3)] font-medium",

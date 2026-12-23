@@ -8,11 +8,9 @@ import {
   Newspaper,
   Menu,
 } from "lucide-react";
-import { useAdminTheme } from "@/lib/AdminThemeContext";
 
 export function AdminMobileNav({ onOpenDrawer }) {
   const location = useLocation();
-  const { isDark } = useAdminTheme();
 
   const navItems = [
     {

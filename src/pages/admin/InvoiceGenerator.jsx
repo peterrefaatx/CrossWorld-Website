@@ -8,10 +8,7 @@ import {
   Trash2,
   RotateCcw,
   CreditCard,
-  Building2,
-  User,
   Calendar,
-  DollarSign,
   Sliders,
   ChevronDown,
   ChevronLeft,
@@ -25,7 +22,6 @@ import {
   Search,
   X,
   Save,
-  CheckCircle2,
   BookmarkPlus,
   Package,
   Edit2,
@@ -238,7 +234,7 @@ const SAMPLE_INVOICE = {
 };
 
 export default function InvoiceGenerator() {
-  const { adminTheme, isDark } = useAdminTheme();
+  const { isDark } = useAdminTheme();
 
   const themeStyles = {
     card: isDark

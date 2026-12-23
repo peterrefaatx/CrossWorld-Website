@@ -841,7 +841,6 @@ function CountryDetailBody({
   lang = "ar",
 }) {
   const isDiplomatic = country.legalizationType === "diplomatic";
-  const isEu = country.legalizationType === "eu_exempt";
 
   return (
     <div className="space-y-3">

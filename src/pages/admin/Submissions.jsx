@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { api } from "@/api/apiClient";
 import {
@@ -21,17 +21,7 @@ import {
   RotateCw,
   Wallet,
   Users,
-  Download,
-  X,
-  Send,
   CheckCircle2,
-  Filter,
-  Sparkles,
-  Edit3,
-  Loader2,
-  AtSign,
-  AlertCircle,
-  Palette,
   Globe,
   Plane,
   Compass,
@@ -42,8 +32,6 @@ import { useTranslation } from "react-i18next";
 import { useAdminTheme } from "@/lib/AdminThemeContext";
 import {
   AdminPageHeader,
-  AdminCard,
-  AdminButton,
   AdminInput,
   AdminTableSkeleton,
   AdminEmptyState,
@@ -823,7 +811,7 @@ export default function Submissions() {
   }, [searchParams, list]);
 
   // Theme Context for table styling
-  const { adminTheme, isDark } = useAdminTheme();
+  const { adminTheme } = useAdminTheme();
   const th = MODAL_THEMES[adminTheme] || MODAL_THEMES.zinc;
 
   const [refreshing, setRefreshing] = useState(false);
@@ -837,7 +825,7 @@ export default function Submissions() {
     try {
       const data = await api.submissions.getAll({ skipCache });
       setList(Array.isArray(data) ? data : []);
-    } catch (error) {
+    } catch {
       toast.error("Failed to load submissions");
     }
     setLoading(false);
@@ -892,7 +880,7 @@ export default function Submissions() {
     try {
       await api.submissions.updateStatus(id, newStatus);
       toast.success("Status updated");
-    } catch (error) {
+    } catch {
       toast.error("Failed to update status");
       load();
     }
@@ -910,7 +898,7 @@ export default function Submissions() {
     try {
       await api.submissions.delete(id);
       toast.success(t("admin.deletedSuccess", "Deleted successfully"));
-    } catch (error) {
+    } catch {
       toast.error("Failed to delete submission");
       load();
     }

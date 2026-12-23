@@ -17,7 +17,6 @@ import { useAuth } from "@/lib/AuthContext";
 import { useTranslation } from "react-i18next";
 import {
   AdminStatCard,
-  AdminBadge,
   AdminButton,
   AdminTableSkeleton,
   AdminEmptyState,
@@ -26,7 +25,6 @@ import {
 } from "@/components/admin";
 import { SUBMISSION_STATUS_OPTIONS } from "./Submissions";
 import { toast } from "sonner";
-import { useAdminTheme } from "@/lib/AdminThemeContext";
 import { logger } from "@/lib/logger";
 
 export function formatDateTime(rawDate, lang = "en") {
@@ -54,7 +52,6 @@ export default function Dashboard() {
   const { user } = useAuth();
   const { i18n } = useTranslation();
   const navigate = useNavigate();
-  const { isDark } = useAdminTheme();
 
   const [stats, setStats] = useState({
     submissions: 0,

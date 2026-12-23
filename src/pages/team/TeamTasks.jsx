@@ -14,8 +14,6 @@ import {
   CheckCircle2,
   Pin,
   Shield,
-  Layers,
-  Bell,
   User,
   Users,
   Search,
@@ -34,7 +32,6 @@ import {
   AdminButton,
   AdminBadge,
   AdminInput,
-  AdminSelect,
   AdminDropdown,
   AdminActionMenu,
   AdminTextarea,
@@ -459,20 +456,6 @@ export default function TeamTasks() {
     [teamMembers, currentUser]
   );
 
-  const reminderTargetOptions = useMemo(
-    () => [
-      { value: "all", label: "Whole Team (Everyone)", icon: Users },
-      ...(teamMembers || [])
-        .filter(Boolean)
-        .map((m) => ({
-          value: m.id,
-          label: `${m.name || "Member"}${m.id === currentUser?.id ? " (You)" : ""}`,
-          icon: User,
-        })),
-    ],
-    [teamMembers, currentUser]
-  );
-
   const priorityOptions = useMemo(
     () => [
       { value: "urgent", label: "Urgent", icon: AlertCircle, dot: "bg-red-500" },
@@ -751,7 +734,7 @@ export default function TeamTasks() {
                               Subtasks • {completedCount} / {totalCount}
                             </legend>
 
-                            {task.checklist.map((item, idx) => (
+                            {task.checklist.map((item) => (
                               <label key={item.id} className="aether-check group">
                                 <input
                                   type="checkbox"

@@ -12,8 +12,6 @@ import PageTransition from './components/PageTransition';
 import './i18n/config'; // Initialize i18n
 import { useTranslation } from 'react-i18next';
 
-// Lazy load non-critical toaster
-const Toaster = lazyWithRetry(() => import("@/components/ui/toaster").then(m => ({ default: m.Toaster })));
 import { Toaster as SonnerToaster } from "sonner";
 
 // Statically import Home for instant initial render without round-trip delay
@@ -247,9 +245,6 @@ function App() {
           <PageTransition />
           <AuthenticatedApp />
         </Router>
-        <Suspense fallback={null}>
-          <Toaster />
-        </Suspense>
         <SonnerToaster
           position="bottom-right"
           dir="ltr"

@@ -224,7 +224,7 @@ export default function Articles() {
       }
       setView("list");
       load();
-    } catch (error) {
+    } catch {
       toast.error("Failed to save article");
     }
     setSaving(false);
@@ -248,7 +248,7 @@ export default function Articles() {
       await api.articles.delete(id);
       toast.success(t("admin.deletedSuccess", "Deleted successfully"));
       load();
-    } catch (error) {
+    } catch {
       toast.error("Failed to delete article");
     }
   };
@@ -261,7 +261,7 @@ export default function Articles() {
         a.published ? "Article moved to drafts" : "Article published"
       );
       load();
-    } catch (error) {
+    } catch {
       toast.error("Failed to update article status");
     }
   };

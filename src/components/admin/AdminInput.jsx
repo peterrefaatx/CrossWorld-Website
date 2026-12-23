@@ -1,5 +1,4 @@
 import React, { forwardRef } from "react";
-import { useAdminTheme } from "@/lib/AdminThemeContext";
 import { useAdminModal } from "./AdminModalContext";
 
 export const AdminInput = forwardRef(

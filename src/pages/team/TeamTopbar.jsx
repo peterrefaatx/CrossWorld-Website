@@ -12,10 +12,6 @@ import {
   Plus,
   FolderKanban,
   CheckSquare,
-  Shield,
-  Lock,
-  ArrowRight,
-  User,
   HelpCircle,
   Command,
   Menu,
@@ -24,7 +20,7 @@ import {
 } from "lucide-react";
 import { useAdminTheme } from "@/lib/AdminThemeContext";
 import { useBodyScrollLock } from "@/lib/useBodyScrollLock";
-import { AdminButton, AdminModal } from "@/components/admin";
+import { AdminModal } from "@/components/admin";
 
 export function TeamTopbar({
   clients = [],
@@ -37,7 +33,7 @@ export function TeamTopbar({
   onLogout,
 }) {
   const navigate = useNavigate();
-  const { adminTheme, setAdminTheme, isDark } = useAdminTheme();
+  const { setAdminTheme, isDark } = useAdminTheme();
 
   const [searchQuery, setSearchQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);

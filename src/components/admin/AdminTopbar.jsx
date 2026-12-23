@@ -1,6 +1,5 @@
 import React, { useState, useRef, useEffect, useMemo } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useTranslation } from "react-i18next";
 import {
   Search,
   HelpCircle,
@@ -10,8 +9,6 @@ import {
   ExternalLink,
   LogOut,
   Menu,
-  Check,
-  User,
   Settings,
   ArrowLeft,
   X,
@@ -29,15 +26,13 @@ import { useBodyScrollLock } from "@/lib/useBodyScrollLock";
 import { api } from "@/api/apiClient";
 
 export function AdminTopbar({
-  onOpenMobile,
   onToggleSidebar,
   onOpenShortcuts,
   user,
   onLogout,
 }) {
-  const { t } = useTranslation();
   const navigate = useNavigate();
-  const { adminTheme, setAdminTheme, isDark } = useAdminTheme();
+  const { setAdminTheme, isDark } = useAdminTheme();
 
   const [searchQuery, setSearchQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);

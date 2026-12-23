@@ -1,6 +1,6 @@
 import React, { memo, useState, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { Testimonials } from "@/components/ui/demo";
+import { Testimonials } from "@/components/home/TestimonialsCarousel";
 import staticTestimonials from "@/data/testimonials";
 import { testimonials as apiTestimonials } from "@/api/apiClient";
 
@@ -42,7 +42,7 @@ function TestimonialsSection() {
         if (isMounted && live && live.length > 0) {
           setTestimonialsData(live);
         }
-      } catch (err) {
+      } catch {
         // Silently fallback to staticTestimonials
       }
     };

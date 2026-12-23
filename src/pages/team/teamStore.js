@@ -84,7 +84,6 @@ let cachedUsers = null;
 let cachedClients = null;
 let cachedTasks = null;
 let cachedPrograms = null;
-let cachedCurrentUser = null;
 
 // Local mutation tracking to prevent stale server sync responses from overwriting fresh local actions
 const pendingTaskMutations = new Map(); // taskId -> { timestamp: number, task: object }
@@ -990,7 +989,6 @@ export const teamStore = {
 
     const current = teamStore.getCurrentUser();
     if (current && current.id === id) {
-      cachedCurrentUser = updatedUser;
       localStorage.setItem(STORAGE_AUTH_SESSION, JSON.stringify(updatedUser));
       notifyListeners();
     }
@@ -1006,7 +1004,6 @@ export const teamStore = {
           teamStore.saveUsers(prevUsersSnapshot, false);
           const cur = teamStore.getCurrentUser();
           if (cur && cur.id === id) {
-            cachedCurrentUser = prevUserSnapshot;
             localStorage.setItem(STORAGE_AUTH_SESSION, JSON.stringify(prevUserSnapshot));
             notifyListeners();
           }
@@ -1095,7 +1092,6 @@ export const teamStore = {
         const data = await resp.json();
         if (resp.ok && data.success && data.user) {
           const { password: _pwd, trusted_devices: _td, ...safeUser } = data.user;
-          cachedCurrentUser = safeUser;
           localStorage.setItem(STORAGE_AUTH_SESSION, JSON.stringify(safeUser));
           if (data.token) {
             localStorage.setItem("cw_team_jwt", data.token);
@@ -1128,7 +1124,6 @@ export const teamStore = {
     if (teamStore._isLoggingOut) return;
     teamStore._isLoggingOut = true;
     try {
-      cachedCurrentUser = null;
       cachedUsers = null;
       cachedClients = null;
       cachedTasks = null;
@@ -1192,7 +1187,6 @@ export const teamStore = {
         const users = teamStore.getUsers();
         const active = users.find((u) => u.id === parsed.id);
         if (active) {
-          cachedCurrentUser = active;
           return active;
         }
         return parsed;
@@ -1884,7 +1878,6 @@ export const startRealtimeSync = () => {
     teamStore.logout({ silent: true });
   };
   const onAuthSwitched = () => {
-    cachedCurrentUser = null;
     teamStore.syncWithBackend({ force: true });
   };
 

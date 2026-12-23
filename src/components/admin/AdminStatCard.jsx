@@ -1,5 +1,4 @@
 import React from "react";
-import { useAdminTheme } from "@/lib/AdminThemeContext";
 
 export function AdminStatCard({
   label,
@@ -13,8 +12,6 @@ export function AdminStatCard({
   onClick,
   className = "",
 }) {
-  const { isDark } = useAdminTheme();
-
   const accentDashMap = {
     blue: "bg-[#1A73E8] dark:bg-[#8AB4F8]",
     green: "bg-[#1E8E3E] dark:bg-[#81C995]",

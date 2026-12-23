@@ -1,7 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Filter, RotateCcw } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useAdminTheme } from "@/lib/AdminThemeContext";
 import { AdminDropdown } from "./AdminDropdown";
 
 export function AdminFiltersPopover({
@@ -11,7 +10,6 @@ export function AdminFiltersPopover({
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef(null);
-  const { isDark } = useAdminTheme();
 
   // Calculate active filter count (how many filters differ from defaultValue)
   const activeCount = filters.filter((f) => {

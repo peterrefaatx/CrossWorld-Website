@@ -9,7 +9,6 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
-      'next/image': path.resolve(__dirname, './src/components/ui/NextImageShim.jsx'),
     },
   },
   esbuild: {
@@ -37,16 +36,6 @@ export default defineConfig({
           }
           if (normalized.includes('/node_modules/lucide-react/')) {
             return 'ui-vendor';
-          }
-          if (normalized.includes('/node_modules/@radix-ui/')) {
-            return 'radix-vendor';
-          }
-          if (
-            normalized.includes('/node_modules/react-hook-form/') ||
-            normalized.includes('/node_modules/@hookform/resolvers/') ||
-            normalized.includes('/node_modules/zod/')
-          ) {
-            return 'form-vendor';
           }
         },
       }

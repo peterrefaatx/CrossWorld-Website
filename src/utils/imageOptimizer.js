@@ -54,10 +54,6 @@ const OPTIMIZED_LOCAL_BASES = new Set([
   "/images/articles/approval-nomada-digital-familiares-espana",
   "/images/articles/approval-residencia-menor-nacido-espana",
   "/images/spanish_citizenship_requirements_process_2026",
-  "/images/services/formacion-profesional",
-  "/images/services/formacion-profesional-privada",
-  "/images/services/formacion-profesional-residencia",
-  "/images/services/degree-homologation-desk",
 ]);
 
 /**

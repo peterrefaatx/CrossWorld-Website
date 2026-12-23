@@ -81,7 +81,6 @@ export default function Testimonials() {
   const th = themeTabs[adminTheme] || themeTabs.zinc;
 
   const [list, setList] = useState([]);
-  const [loading, setLoading] = useState(true);
   const [form, setForm] = useState(emptyForm);
   const [editId, setEditId] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -104,14 +103,12 @@ export default function Testimonials() {
   };
 
   const load = async () => {
-    setLoading(true);
     try {
       const data = await api.testimonials.getAllAdmin();
       setList(Array.isArray(data) ? data : []);
-    } catch (error) {
+    } catch {
       toast.error("Failed to load testimonials");
     }
-    setLoading(false);
   };
 
   useEffect(() => {
@@ -216,7 +213,7 @@ export default function Testimonials() {
       setForm(emptyForm);
       setEditId(null);
       load();
-    } catch (error) {
+    } catch {
       toast.error("Failed to save testimonial");
     }
     setSaving(false);
@@ -231,7 +228,7 @@ export default function Testimonials() {
       await api.testimonials.delete(id);
       toast.success(t("admin.deletedSuccess", "Deleted successfully"));
       load();
-    } catch (error) {
+    } catch {
       toast.error("Failed to delete testimonial");
     }
   };

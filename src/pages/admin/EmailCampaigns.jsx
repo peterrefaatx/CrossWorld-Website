@@ -1,8 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo } from "react";
-import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
-  Mail,
   Send,
   Users,
   UserPlus,
@@ -10,21 +8,17 @@ import {
   AlertCircle,
   Copy,
   Check,
-  RotateCw,
   ExternalLink,
   Search,
   Smartphone,
   Monitor,
-  Trash2,
   X,
   Layers,
-  ArrowRight,
   ChevronDown,
   Eye,
   AtSign,
 } from "lucide-react";
 import { api } from "@/api/apiClient";
-import { useAdminTheme } from "@/lib/AdminThemeContext";
 import {
 
   AdminCard,
@@ -32,9 +26,7 @@ import {
   AdminCardContent,
   AdminCardSubStrip,
   AdminButton,
-  AdminInput,
   AdminDropdown,
-  AdminEmptyState,
   AdminConfirmModal,
 } from "@/components/admin";
 import { toast } from "sonner";
@@ -46,13 +38,10 @@ import {
 } from "./Submissions";
 
 export default function EmailCampaigns() {
-  const { t, i18n } = useTranslation();
-  const navigate = useNavigate();
-  const { adminTheme, isDark } = useAdminTheme();
+  const { i18n } = useTranslation();
 
   // All submissions loaded from backend for lead segmentation
   const [submissions, setSubmissions] = useState([]);
-  const [loadingLeads, setLoadingLeads] = useState(true);
 
   // Audience Mode: "direct" (anybody) | "service" (website inquiries by category) | "all" (all inquiries)
   const [audienceMode, setAudienceMode] = useState("direct");
@@ -74,7 +63,7 @@ export default function EmailCampaigns() {
   const [selectedTemplateKey, setSelectedTemplateKey] = useState("custom");
   const [showCtaButton, setShowCtaButton] = useState(false);
   const [showWhatsappButton, setShowWhatsappButton] = useState(false);
-  const [whatsappNumber, setWhatsappNumber] = useState("34624783598");
+  const [whatsappNumber] = useState("34624783598");
 
   // Delivery Execution State
   const [testEmail, setTestEmail] = useState("info.crossworldspain@gmail.com");
@@ -104,11 +93,9 @@ export default function EmailCampaigns() {
         const data = await api.submissions.getAll();
         if (mounted) {
           setSubmissions(Array.isArray(data) ? data : []);
-          setLoadingLeads(false);
         }
       } catch (err) {
         console.error("Failed to load submissions for campaigns:", err);
-        if (mounted) setLoadingLeads(false);
       }
     };
     fetchLeads();

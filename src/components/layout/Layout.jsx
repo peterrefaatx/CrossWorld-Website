@@ -9,9 +9,6 @@ const NavbarServices = lazyWithRetry(() => import("./NavbarServices"));
 const WhatsAppButton = lazyWithRetry(() => import("../WhatsAppButton"));
 const CookieConsent = lazyWithRetry(() => import("../CookieConsent"));
 
-// No nested loader under the main page loader
-const PageContentLoader = () => null;
-
 export default function Layout() {
   const location = useLocation();
 

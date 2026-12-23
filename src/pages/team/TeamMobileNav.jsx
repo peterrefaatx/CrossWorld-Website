@@ -7,7 +7,6 @@ import {
   Settings,
   Menu,
 } from "lucide-react";
-import { useAdminTheme } from "@/lib/AdminThemeContext";
 
 export function TeamMobileNav({
   onOpenDrawer,
@@ -15,7 +14,6 @@ export function TeamMobileNav({
   tasks = [],
 }) {
   const location = useLocation();
-  const { isDark } = useAdminTheme();
 
   const openedFilesCount = (clients || []).length;
   const pendingTasksCount = (tasks || []).filter(

@@ -29,9 +29,9 @@ import {
 } from "@/components/admin";
 
 export default function AdminSettings() {
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
   const { t } = useTranslation();
-  const { adminTheme, isDark } = useAdminTheme();
+  const { isDark } = useAdminTheme();
   const [users, setUsers] = useState([]);
   const [showUserModal, setShowUserModal] = useState(false);
   const [editingUser, setEditingUser] = useState(null);
@@ -187,7 +187,7 @@ export default function AdminSettings() {
   };
 
   const handleConfirmDeleteUser = async () => {
-    const { id, email } = confirmDelete;
+    const { id } = confirmDelete;
     setConfirmDelete(null);
     try {
       await api.auth.deleteUser(id);

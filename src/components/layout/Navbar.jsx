@@ -67,28 +67,11 @@ export default function Navbar() {
   const currentLang = lang || i18n.language || 'ar';
   const isRTL = currentLang === 'ar';
   const navLinks = getNavLinks(t, currentLang);
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
   const [mobileOpenDropdown, setMobileOpenDropdown] = useState(null);
   const location = useLocation();
   const navContainerRef = useRef(null);
-
-  // Throttled scroll detection
-  useEffect(() => {
-    let ticking = false;
-    const onScroll = () => {
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          setScrolled(window.scrollY > 30);
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   // Close menus on route change
   useEffect(() => {

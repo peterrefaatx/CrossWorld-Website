@@ -6,28 +6,19 @@ import {
   Bell,
   Settings,
   ChevronDown,
-  ExternalLink,
-  LogOut,
-  Users,
 } from "lucide-react";
-import { useAdminTheme } from "@/lib/AdminThemeContext";
 import { useOverlayHistory } from "@/lib/useOverlayHistory";
 import { useSwipeDismiss } from "@/lib/useSwipeDismiss";
 
 export function TeamSidebar({
   isCollapsed,
-  onToggleCollapse,
-  onOpen,
-  onClose,
   mobileOpen,
   onCloseMobile,
   clients = [],
   tasks = [],
   currentUser,
-  onLogout,
 }) {
   const location = useLocation();
-  const { isDark } = useAdminTheme();
   const drawerRef = useRef(null);
   const backdropRef = useRef(null);
 
@@ -64,7 +55,6 @@ export function TeamSidebar({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [mobileOpen, onCloseMobile]);
 
-  const isExpandedVisual = !isCollapsed || mobileOpen;
   const isCollapsedVisual = isCollapsed && !mobileOpen;
 
   const handleNavClick = () => {

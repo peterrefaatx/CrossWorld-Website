@@ -83,14 +83,12 @@ export function extractArticleSections(content, steps = [], faqs = [], isRTL = t
 
   // Check if article uses explicit markdown headings (## or ###)
   const hasExplicitMdHeadings = lines.some((l) => /^(?:#{2,3})\s+/.test(l.trim()));
-  let hasFaqInContent = false;
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i].trim();
     if (!line) continue;
 
     if (isFaqLine(line)) {
-      hasFaqInContent = true;
       continue;
     }
 
@@ -108,7 +106,6 @@ export function extractArticleSections(content, steps = [], faqs = [], isRTL = t
       const isFaqHeading = /^(?:الأسئلة الشائعة|الأسئلة المتكررة|Frequently Asked Questions|FAQ)/i.test(titleCandidate);
 
       if (isFaqHeading) {
-        hasFaqInContent = true;
         sections.push({
           id: 'sec-faqs',
           raw: line,
@@ -185,7 +182,6 @@ export function extractArticleSections(content, steps = [], faqs = [], isRTL = t
       if (
         /^(?:الأسئلة الشائعة|الأسئلة المتكررة|Frequently Asked Questions|FAQ)/i.test(cleanTitle)
       ) {
-        hasFaqInContent = true;
         sections.push({
           id: 'sec-faqs',
           raw: line,

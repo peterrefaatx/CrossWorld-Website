@@ -11,11 +11,6 @@ import {
 import {
   Calendar,
   TrendingUp,
-  Filter,
-  CheckCircle2,
-  Clock,
-  Sparkles,
-  ChevronDown,
 } from "lucide-react";
 import { useAdminTheme } from "@/lib/AdminThemeContext";
 
@@ -251,7 +246,7 @@ export function AdminLeadsChart({ submissions = [], loading = false }) {
   }, [parsedSubmissions, range, customStart, customEnd, activeMetric]);
 
   // Custom Google-style Tooltip
-  const CustomTooltip = ({ active, payload, label }) => {
+  const CustomTooltip = ({ active, payload }) => {
     if (active && payload && payload.length) {
       const dataPoint = payload[0].payload;
       return (

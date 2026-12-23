@@ -19,7 +19,7 @@ function CookieConsent() {
       try {
         localStorage.removeItem(COOKIE_STORAGE_KEY);
         localStorage.removeItem("crossworld_cookie_consent");
-      } catch (e) {}
+      } catch {}
       setIsVisible(true);
     };
 
@@ -29,7 +29,7 @@ function CookieConsent() {
       try {
         localStorage.removeItem(COOKIE_STORAGE_KEY);
         localStorage.removeItem("crossworld_cookie_consent");
-      } catch (e) {}
+      } catch {}
       setIsVisible(true);
       return;
     }
@@ -44,7 +44,7 @@ function CookieConsent() {
         }, 500);
         return () => clearTimeout(timer);
       }
-    } catch (e) {
+    } catch {
       // In case localStorage is blocked
       setIsVisible(true);
     }
@@ -65,7 +65,7 @@ function CookieConsent() {
   const handleAccept = () => {
     try {
       localStorage.setItem(COOKIE_STORAGE_KEY, "accepted");
-    } catch (e) {
+    } catch {
       // Ignore localStorage errors
     }
     if (typeof window !== "undefined" && typeof window.gtag === "function") {
@@ -83,7 +83,7 @@ function CookieConsent() {
   const handleDecline = () => {
     try {
       localStorage.setItem(COOKIE_STORAGE_KEY, "declined");
-    } catch (e) {
+    } catch {
       // Ignore localStorage errors
     }
     if (typeof window !== "undefined" && typeof window.gtag === "function") {

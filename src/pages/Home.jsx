@@ -5,7 +5,6 @@ import { Hero } from "@/components/ui/hero-with-group-of-images-text-and-two-but
 import SEO from "../components/SEO";
 
 import FollowUsSection from "../components/home/FollowUsSection";
-import PartnershipSection from "../components/home/PartnershipSection";
 import NewsSection from "../components/home/NewsSection";
 import ServicesSection from "../components/home/ServicesSection";
 import WhyUsSection from "../components/home/WhyUsSection";
@@ -178,9 +177,6 @@ export default function Home() {
 
       {/* Follow Us Social Icons (B&W Minimal) */}
       <FollowUsSection />
-
-      {/* Official Partnerships & Accreditations Section */}
-      <PartnershipSection isRTL={isRTL} />
 
       {/* Below-the-fold Sections */}
       <div id="services-new">

@@ -1,5 +1,4 @@
 import React from "react";
-import { useAdminTheme } from "@/lib/AdminThemeContext";
 
 export function AdminCard({ children, className = "", ...props }) {
   return (
