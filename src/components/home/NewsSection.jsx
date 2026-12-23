@@ -308,7 +308,7 @@ function NewsSection() {
                           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#64748B]">
                             {getArticleSourceLabel(featuredArticle) && (
                               <>
-                                <span className="font-bold text-[#C2410C]">
+                                <span className="font-bold text-[#F15F22]">
                                   {getArticleSourceLabel(featuredArticle)}
                                 </span>
                                 <span aria-hidden="true">·</span>
@@ -320,7 +320,7 @@ function NewsSection() {
                             </span>
                           </div>
                           <h3
-                            className={`text-xl sm:text-2xl font-bold text-[#032C48] group-hover:text-[#C2410C] transition-colors leading-snug line-clamp-2 ${
+                            className={`text-xl sm:text-2xl font-bold text-[#032C48] group-hover:text-[#F15F22] transition-colors leading-snug line-clamp-2 ${
                               isRTL ? "font-cairo" : "font-heading"
                             }`}
                           >
@@ -331,7 +331,7 @@ function NewsSection() {
                           </p>
                         </div>
 
-                        <div className="pt-3.5 border-t border-[#E2E8F0] inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-bold text-[#032C48] group-hover:text-[#C2410C] transition-colors">
+                        <div className="pt-3.5 border-t border-[#E2E8F0] inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-bold text-[#032C48] group-hover:text-[#F15F22] transition-colors">
                           <span>{t("services.readMore")}</span>
                           {isRTL ? (
                             <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-x-1" aria-hidden="true" />
@@ -393,7 +393,7 @@ function NewsSection() {
                           <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-[#64748B]">
                             {getArticleSourceLabel(article) && (
                               <>
-                                <span className="font-bold text-[#C2410C] truncate">
+                                <span className="font-bold text-[#F15F22] truncate">
                                   {getArticleSourceLabel(article)}
                                 </span>
                                 <span aria-hidden="true">·</span>
@@ -406,7 +406,7 @@ function NewsSection() {
                           </div>
 
                           <h3
-                            className={`text-sm sm:text-[15px] font-bold text-[#032C48] group-hover:text-[#C2410C] line-clamp-2 leading-snug transition-colors ${
+                            className={`text-sm sm:text-[15px] font-bold text-[#032C48] group-hover:text-[#F15F22] line-clamp-2 leading-snug transition-colors ${
                               isRTL ? "font-cairo" : "font-heading"
                             }`}
                           >
@@ -456,7 +456,7 @@ function NewsSection() {
                             <div className="flex flex-wrap items-center gap-x-2 text-[11px] text-[#64748B]">
                               {getArticleSourceLabel(article) && (
                                 <>
-                                  <span className="font-bold text-[#C2410C]">
+                                  <span className="font-bold text-[#F15F22]">
                                     {getArticleSourceLabel(article)}
                                   </span>
                                   <span aria-hidden="true">·</span>
@@ -469,7 +469,7 @@ function NewsSection() {
                             </div>
 
                             <h3
-                              className={`text-base font-bold text-[#032C48] group-hover:text-[#C2410C] transition-colors leading-snug line-clamp-2 ${
+                              className={`text-base font-bold text-[#032C48] group-hover:text-[#F15F22] transition-colors leading-snug line-clamp-2 ${
                                 isRTL ? "font-cairo" : "font-heading"
                               }`}
                             >
@@ -481,7 +481,7 @@ function NewsSection() {
                             </p>
                           </div>
 
-                          <div className="pt-3 border-t border-[#E2E8F0] inline-flex items-center gap-1.5 text-xs font-bold text-[#032C48] group-hover:text-[#C2410C] transition-colors">
+                          <div className="pt-3 border-t border-[#E2E8F0] inline-flex items-center gap-1.5 text-xs font-bold text-[#032C48] group-hover:text-[#F15F22] transition-colors">
                             <span>{t("services.readMore")}</span>
                             {isRTL ? (
                               <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-x-1" aria-hidden="true" />
@@ -502,7 +502,7 @@ function NewsSection() {
             <div className="pt-2 flex justify-end">
               <Link
                 to={`/${currentLang}/articles/`}
-                className="group inline-flex items-center gap-1.5 text-sm font-bold text-[#032C48] hover:text-[#C2410C] transition-colors duration-200 cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F15F22] rounded-lg px-2 py-1"
+                className="group inline-flex items-center gap-1.5 text-sm font-bold text-[#032C48] hover:text-[#F15F22] transition-colors duration-200 cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F15F22] rounded-lg px-2 py-1"
               >
                 <span>{isRTL ? "عرض جميع المقالات" : "View All Articles"}</span>
                 {isRTL ? (

@@ -148,7 +148,7 @@ function AboutSection() {
             <div className="pt-4 border-t border-[#E2E8F0] flex justify-start">
               <Link
                 to={`/${currentLang}/contact/`}
-                className="inline-flex items-center gap-2 text-sm sm:text-base font-bold text-[#032C48] hover:text-[#C2410C] transition-colors group select-none"
+                className="inline-flex items-center gap-2 text-sm sm:text-base font-bold text-[#032C48] hover:text-[#F15F22] transition-colors group select-none"
               >
                 <span>{ctaText}</span>
                 <ArrowIcon className="w-4 h-4 text-[#F15F22] group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform" aria-hidden="true" />

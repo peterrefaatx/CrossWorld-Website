@@ -243,11 +243,11 @@ function ServicesSection() {
                 </div>
                 <div className="md:col-span-6 p-6 sm:p-7 flex flex-col justify-between gap-5">
                   <div className="space-y-2.5">
-                    <div className="text-xs font-bold text-[#C2410C] tabular-nums">
+                    <div className="text-xs font-bold text-[#F15F22] tabular-nums">
                       <bdi dir={isRTL ? "rtl" : "ltr"}>{featuredResidency.meta}</bdi>
                     </div>
                     <h4
-                      className={`text-xl sm:text-[22px] font-bold text-[#032C48] group-hover:text-[#C2410C] transition-colors leading-snug ${
+                      className={`text-xl sm:text-[22px] font-bold text-[#032C48] group-hover:text-[#F15F22] transition-colors leading-snug ${
                         isRTL ? "font-cairo" : "font-heading"
                       }`}
                     >
@@ -258,7 +258,7 @@ function ServicesSection() {
                     </p>
                   </div>
 
-                  <div className="pt-3.5 border-t border-[#CBD5E1]/70 flex items-center justify-between text-xs sm:text-[13px] font-bold text-[#032C48] group-hover:text-[#C2410C] transition-colors">
+                  <div className="pt-3.5 border-t border-[#CBD5E1]/70 flex items-center justify-between text-xs sm:text-[13px] font-bold text-[#032C48] group-hover:text-[#F15F22] transition-colors">
                     <span>{isRTL ? "استكشف المسار" : "Explore pathway"}</span>
                     <ArrowIcon
                       className="w-4 h-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5"
@@ -296,7 +296,7 @@ function ServicesSection() {
                   <div className="p-5 flex flex-col flex-1 justify-between gap-4">
                     <div className="space-y-1.5">
                       <h4
-                        className={`text-base sm:text-[17px] font-bold text-[#032C48] group-hover:text-[#C2410C] transition-colors leading-snug ${
+                        className={`text-base sm:text-[17px] font-bold text-[#032C48] group-hover:text-[#F15F22] transition-colors leading-snug ${
                           isRTL ? "font-cairo" : "font-heading"
                         }`}
                       >
@@ -306,7 +306,7 @@ function ServicesSection() {
                         {service.description}
                       </p>
                     </div>
-                    <div className="pt-3 border-t border-[#E2E8F0] flex items-center justify-between text-xs font-bold text-[#032C48] group-hover:text-[#C2410C] transition-colors">
+                    <div className="pt-3 border-t border-[#E2E8F0] flex items-center justify-between text-xs font-bold text-[#032C48] group-hover:text-[#F15F22] transition-colors">
                       <span>{isRTL ? "عرض التفاصيل" : "View details"}</span>
                       <ArrowIcon
                         className="w-4 h-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5"
@@ -361,7 +361,7 @@ function ServicesSection() {
                   <div className="p-5 flex flex-col flex-1 justify-between gap-4">
                     <div className="space-y-1.5">
                       <h4
-                        className={`text-base font-bold text-[#032C48] group-hover:text-[#C2410C] transition-colors leading-snug ${
+                        className={`text-base font-bold text-[#032C48] group-hover:text-[#F15F22] transition-colors leading-snug ${
                           isRTL ? "font-cairo" : "font-heading"
                         }`}
                       >
@@ -371,7 +371,7 @@ function ServicesSection() {
                         {service.description}
                       </p>
                     </div>
-                    <div className="pt-3 border-t border-[#E2E8F0] flex items-center justify-between text-xs font-bold text-[#032C48] group-hover:text-[#C2410C] transition-colors">
+                    <div className="pt-3 border-t border-[#E2E8F0] flex items-center justify-between text-xs font-bold text-[#032C48] group-hover:text-[#F15F22] transition-colors">
                       <span>{isRTL ? "عرض التفاصيل" : "View details"}</span>
                       <ArrowIcon
                         className="w-4 h-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5"

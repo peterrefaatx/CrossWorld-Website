@@ -364,7 +364,7 @@ export const Testimonials = ({
           <div className="flex justify-center pt-1 relative z-20">
             <Link
               to={shareUrl || `/${currentLang}/share-experience/`}
-              className="group inline-flex items-center gap-1.5 pb-1 border-b border-[#032C48]/30 hover:border-[#F15F22] text-xs sm:text-sm font-semibold text-[#032C48] hover:text-[#C2410C] transition-colors duration-200 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F15F22] focus-visible:ring-offset-4"
+              className="group inline-flex items-center gap-1.5 pb-1 border-b border-[#032C48]/30 hover:border-[#F15F22] text-xs sm:text-sm font-semibold text-[#032C48] hover:text-[#F15F22] transition-colors duration-200 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F15F22] focus-visible:ring-offset-4"
             >
               <span>
                 {shareText ||

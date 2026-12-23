@@ -356,7 +356,7 @@ export default function Navbar() {
                       onClick={() => setMobileOpenDropdown((prev) => (prev === menuId ? null : menuId))}
                       className={`w-full flex items-center justify-between px-3.5 py-3 rounded-lg font-bold text-sm transition-colors cursor-pointer ${
                         isSubActive
-                          ? "text-[#C2410C] bg-[#EEF4F8]"
+                          ? "text-[#F15F22] bg-[#EEF4F8]"
                           : "text-[#032C48] hover:bg-[#F8FAFC]"
                       }`}
                     >
@@ -383,7 +383,7 @@ export default function Navbar() {
                               onClick={handleLinkClick}
                               className={`block px-3.5 py-2.5 text-[13px] font-semibold rounded-lg transition-colors ${
                                 isCurrent
-                                  ? "bg-[#EEF4F8] text-[#C2410C] font-bold"
+                                  ? "bg-[#EEF4F8] text-[#F15F22] font-bold"
                                   : "text-[#475569] hover:text-[#032C48] hover:bg-[#F8FAFC]"
                               }`}
                             >
@@ -409,8 +409,8 @@ export default function Navbar() {
                   onClick={handleLinkClick}
                   className={`block px-3.5 py-3 rounded-lg font-bold text-sm transition-colors ${
                     isLinkActive
-                      ? "bg-[#EEF4F8] text-[#C2410C]"
-                      : "text-[#032C48] hover:bg-[#F8FAFC] hover:text-[#C2410C]"
+                      ? "bg-[#EEF4F8] text-[#F15F22]"
+                      : "text-[#032C48] hover:bg-[#F8FAFC] hover:text-[#F15F22]"
                   }`}
                 >
                   {link.label}
