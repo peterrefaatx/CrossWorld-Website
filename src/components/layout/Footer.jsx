@@ -147,7 +147,7 @@ function Footer() {
               <div className="w-full sm:w-auto shrink-0">
                 <Link
                   to={`/${currentLang}/contact/`}
-                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2.5 px-7 py-3.5 min-h-[48px] rounded-lg bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-sm sm:text-[15px] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#032C48] whitespace-nowrap"
+                  className="cta-hover inline-flex w-full sm:w-auto items-center justify-center gap-2.5 px-7 py-3.5 min-h-[48px] rounded-lg bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-sm sm:text-[15px] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#032C48] whitespace-nowrap"
                 >
                   <span>{isRTL ? "احجز استشارتك المجانية" : "Book Free Consultation"}</span>
                   <ArrowHeadIcon className="w-4 h-4 shrink-0" aria-hidden="true" />

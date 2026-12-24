@@ -1,8 +1,8 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useLayoutEffect, useRef, useCallback } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 
 /**
- * PageTransition — Classy frosted-navy (#032C48/70) editorial curtain.
+ * PageTransition — Frosted-navy (#032C48/75) editorial curtain.
  *
  * - Initial page load renders immediately without blocking LCP.
  * - Choreographed 3-phase motion (enter 360ms -> brief 160ms hold -> exit 340ms)
@@ -16,7 +16,7 @@ const ENTER_MS = 360;
 const MIN_HOLD_MS = 160;
 const EXIT_MS = 340;
 const CHUNK_POLL_MS = 25;
-const CHUNK_MAX_ATTEMPTS = 80; // 2s safety ceiling
+const CHUNK_MAX_ATTEMPTS = 120; // 3s safety ceiling
 const CURTAIN_EASE = "cubic-bezier(0.76, 0, 0.24, 1)";
 
 const isInternalRoute = (pathname = "") =>
@@ -65,7 +65,9 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 function PageTransitionController() {
   const navigate = useNavigate();
+  const location = useLocation();
   const navigateRef = useRef(navigate);
+  const locationRef = useRef(location);
   const isTransitioning = useRef(false);
   // phase: "idle" | "pre" | "cover" | "exit"
   const [phase, setPhase] = useState("idle");
@@ -73,6 +75,10 @@ function PageTransitionController() {
   useEffect(() => {
     navigateRef.current = navigate;
   }, [navigate]);
+
+  useLayoutEffect(() => {
+    locationRef.current = location;
+  }, [location]);
 
   useEffect(() => {
     if ("scrollRestoration" in window.history) {
@@ -100,14 +106,22 @@ function PageTransitionController() {
       await new Promise((r) => requestAnimationFrame(r));
 
       setPhase("cover");
-      await wait(ENTER_MS);
+      // Wait one frame for the cover transition to begin so navigation never fires early
+      await new Promise((r) => requestAnimationFrame(r));
+      await wait(ENTER_MS + 40);
 
       const holdStart = performance.now();
+      const prevLocationKey = locationRef.current.key;
       navigateRef.current(targetPath);
 
-      await new Promise((r) => requestAnimationFrame(r));
+      // v7_startTransition keeps the old page mounted (without rendering Suspense
+      // fallbacks) while a lazy chunk loads, so wait for location.key to commit too.
       let attempts = 0;
-      while (document.querySelector('[data-page-loading="true"]') && attempts < CHUNK_MAX_ATTEMPTS) {
+      while (
+        (locationRef.current.key === prevLocationKey ||
+          document.querySelector('[data-page-loading="true"]')) &&
+        attempts < CHUNK_MAX_ATTEMPTS
+      ) {
         await wait(CHUNK_POLL_MS);
         attempts++;
       }
@@ -123,13 +137,18 @@ function PageTransitionController() {
         window.scrollTo({ top: 0, left: 0, behavior: "instant" });
       }
 
+      // Let the committed new page settle and paint behind the curtain before lifting
+      await new Promise((r) => requestAnimationFrame(r));
+      await new Promise((r) => requestAnimationFrame(r));
+
       const elapsed = performance.now() - holdStart;
       if (elapsed < MIN_HOLD_MS) {
         await wait(MIN_HOLD_MS - elapsed);
       }
 
       setPhase("exit");
-      await wait(EXIT_MS);
+      await new Promise((r) => requestAnimationFrame(r));
+      await wait(EXIT_MS + 40);
     } catch {
       setPhase("exit");
     } finally {
@@ -176,7 +195,7 @@ function PageTransitionController() {
   return (
     <div
       data-page-curtain="true"
-      className="fixed inset-0 z-[99999] flex items-center justify-center bg-[#032C48]/70 backdrop-blur-md"
+      className="fixed inset-0 z-[99999] flex items-center justify-center bg-[#032C48]/75 backdrop-blur-md"
       style={{
         transform: isCovered ? "translate3d(0, 0%, 0)" : "translate3d(0, -100%, 0)",
         transition:

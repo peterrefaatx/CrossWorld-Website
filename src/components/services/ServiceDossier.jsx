@@ -181,7 +181,7 @@ export function ServiceMobileCta({
       <div className="flex flex-wrap items-center gap-2.5 shrink-0">
         <Link
           to={ctaTo}
-          className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#F15F22] hover:bg-[#d94f18] text-white text-xs font-bold rounded-lg transition-colors"
+          className="cta-hover inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#F15F22] hover:bg-[#d94f18] text-white text-xs font-bold rounded-lg"
         >
           <span>{ctaLabel}</span>
           <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -190,7 +190,7 @@ export function ServiceMobileCta({
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-white hover:bg-[#F8FAFC] text-[#032C48] border border-[#E2E8F0] text-xs font-bold rounded-lg transition-colors"
+          className="cta-hover inline-flex items-center gap-1.5 px-4 py-2.5 bg-white hover:bg-[#F8FAFC] text-[#032C48] border border-[#E2E8F0] text-xs font-bold rounded-lg"
         >
           <WhatsAppIcon className="w-4 h-4 text-[#25D366] shrink-0" />
           <span>{whatsappLabel || (isRTL ? "تحدث معنا" : "Chat with us")}</span>
@@ -581,7 +581,7 @@ export const ServiceSidebar = memo(function ServiceSidebar({
           <div className="space-y-2.5">
             <Link
               to={ctaTo}
-              className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-sm transition-colors rounded-lg shadow-[0_8px_20px_-6px_rgba(241,95,34,0.6)] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#032C48]"
+              className="cta-hover w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-sm rounded-lg shadow-[0_8px_20px_-6px_rgba(241,95,34,0.6)] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#032C48]"
             >
               <span>{ctaLabel}</span>
               <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -591,7 +591,7 @@ export const ServiceSidebar = memo(function ServiceSidebar({
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-sm transition-colors rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="cta-hover w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-sm rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               <WhatsAppIcon className="w-4 h-4 text-[#25D366] shrink-0" />
               <span>{whatsappLabel || (isRTL ? "تحدث معنا" : "Chat with us")}</span>

@@ -869,7 +869,7 @@ export default function RichArticleBody({
                     lang: currentLang,
                   })
                 }
-                className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-xs shadow-sm transition-colors text-center whitespace-nowrap"
+                className="cta-hover w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-xs shadow-sm text-center whitespace-nowrap"
               >
                 <span>{isRTL ? articleCluster.hubBtnAr : articleCluster.hubBtnEn}</span>
                 <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
@@ -885,7 +885,7 @@ export default function RichArticleBody({
                     lang: currentLang,
                   })
                 }
-                className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs transition-colors text-center whitespace-nowrap"
+                className="cta-hover w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs text-center whitespace-nowrap"
               >
                 <span>{isRTL ? "تقييم مجاني لملفك" : "Free Case Check"}</span>
               </Link>
@@ -905,7 +905,7 @@ export default function RichArticleBody({
                     lang: currentLang,
                   });
                 }}
-                className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs border border-white/20 transition-colors text-center whitespace-nowrap"
+                className="cta-hover w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs border border-white/20 text-center whitespace-nowrap"
               >
                 <WhatsAppIcon className="w-4 h-4 text-[#25D366] shrink-0" />
                 <span>{isRTL ? articleCluster.waBtnAr : articleCluster.waBtnEn}</span>

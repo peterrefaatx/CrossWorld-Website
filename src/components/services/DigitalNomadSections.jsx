@@ -631,7 +631,7 @@ export function TailoredTrackTabs({ isRTL = true, tracks = [], whatsappUrl, proo
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#032C48] hover:bg-[#083D61] text-white text-xs sm:text-sm font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F15F22] focus-visible:ring-offset-2"
+              className="cta-hover inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#032C48] hover:bg-[#083D61] text-white text-xs sm:text-sm font-bold focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F15F22] focus-visible:ring-offset-2"
             >
               <WhatsAppIcon className="w-4 h-4 text-[#25D366] shrink-0" />
               <span>{active.ctaLabel}</span>

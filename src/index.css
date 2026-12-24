@@ -111,6 +111,28 @@
     scrollbar-width: none;
   }
 
+  /* ─── Unified subtle hover motion for CTA buttons (preserves colors) ─── */
+  .cta-hover {
+    transition-property: transform, background-color, border-color, color, box-shadow;
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .cta-hover:hover:not(:disabled) {
+    transform: translate3d(0, -2px, 0);
+  }
+
+  .cta-hover:active:not(:disabled) {
+    transform: translate3d(0, 0, 0) scale(0.985);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cta-hover:hover:not(:disabled),
+    .cta-hover:active:not(:disabled) {
+      transform: none;
+    }
+  }
+
   /* ─── Uiverse.io Aether Checkset (Subtasks Checklist) ─── */
   .aether-checkset {
     --aether-ink: #111827;

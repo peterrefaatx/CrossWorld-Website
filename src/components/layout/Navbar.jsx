@@ -261,15 +261,13 @@ export default function Navbar() {
                 {/* CTA & Language Switcher - Positioned Near Edge (#FBF7F4) */}
                 <div className="hidden lg:flex items-center gap-3 ms-auto justify-end z-20">
                   <LanguageSwitcher className="text-[#FBF7F4] hover:text-white" />
-                  <div className="transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98]">
-                    <Link
-                      to={`/${currentLang}/contact/`}
-                      onClick={handleLinkClick}
-                      className="inline-flex items-center justify-center px-5 sm:px-6 py-2.5 bg-[#032C48] text-[#FBF7F4] hover:text-[#F15F22] text-sm font-semibold tracking-wide rounded-lg shadow-md border border-white/15 transition-[background-color,border-color,color] duration-200 hover:border-white/30 hover:bg-[#04375a]"
-                    >
-                      <span>{t('nav.freeConsultation')}</span>
-                    </Link>
-                  </div>
+                  <Link
+                    to={`/${currentLang}/contact/`}
+                    onClick={handleLinkClick}
+                    className="cta-hover inline-flex items-center justify-center px-5 sm:px-6 py-2.5 bg-[#032C48] text-[#FBF7F4] hover:text-[#F15F22] text-sm font-semibold tracking-wide rounded-lg shadow-md border border-white/15 hover:border-white/30 hover:bg-[#04375a]"
+                  >
+                    <span>{t('nav.freeConsultation')}</span>
+                  </Link>
                 </div>
 
                 {/* Mobile Header Controls */}
@@ -410,7 +408,7 @@ export default function Navbar() {
             <Link
               to={`/${currentLang}/contact/`}
               onClick={handleLinkClick}
-              className="w-full inline-flex items-center justify-center py-3.5 px-5 bg-[#032C48] hover:bg-[#F15F22] text-white font-bold text-sm rounded-lg transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F15F22]"
+              className="cta-hover w-full inline-flex items-center justify-center py-3.5 px-5 bg-[#032C48] hover:bg-[#F15F22] text-white font-bold text-sm rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F15F22]"
             >
               <span>{t('nav.freeConsultation')}</span>
             </Link>

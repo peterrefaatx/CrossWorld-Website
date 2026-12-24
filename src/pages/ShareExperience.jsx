@@ -203,13 +203,13 @@ export default function ShareExperience() {
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <button
                     onClick={handleShareAnother}
-                    className="px-6 py-3 bg-[#032C48] text-white font-semibold rounded-[7px] hover:bg-[#032C48]/90 transition-colors"
+                    className="cta-hover px-6 py-3 bg-[#032C48] text-white font-semibold rounded-[7px] hover:bg-[#032C48]/90"
                   >
                     {t('shareExperience.success.shareAnother')}
                   </button>
                   <Link
                     to={`/${currentLang}/`}
-                    className="px-6 py-3 bg-white border border-[#032C48]/20 text-[#032C48] font-semibold rounded-[7px] hover:bg-[#F8FAFB] transition-colors inline-flex items-center justify-center gap-2"
+                    className="cta-hover px-6 py-3 bg-white border border-[#032C48]/20 text-[#032C48] font-semibold rounded-[7px] hover:bg-[#F8FAFB] inline-flex items-center justify-center gap-2"
                   >
                     {t('shareExperience.success.backHome')}
                     {isRTL ? <ArrowLeft className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
@@ -370,7 +370,7 @@ export default function ShareExperience() {
                 <button
                   type="submit"
                   disabled={loading || !isTextValid}
-                  className="w-full py-4 bg-[#032C48] text-white font-bold rounded-[7px] hover:bg-[#032C48]/90 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2 shadow-sm"
+                  className="cta-hover w-full py-4 bg-[#032C48] text-white font-bold rounded-[7px] hover:bg-[#032C48]/90 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-sm"
                 >
                   {loading ? (
                     <>

@@ -1975,9 +1975,9 @@ function Contact() {
                   <button
                     type="submit"
                     disabled={loading || sent}
-                    className={`w-full min-h-[48px] py-3.5 px-6 rounded-lg font-bold text-sm sm:text-base transition-[background-color,transform] duration-200 flex items-center justify-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F15F22]/40 ${sent
+                    className={`cta-hover w-full min-h-[48px] py-3.5 px-6 rounded-lg font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F15F22]/40 ${sent
                       ? "bg-emerald-600 text-white cursor-default"
-                      : "bg-[#F15F22] hover:bg-[#d94f18] text-white cursor-pointer active:scale-[0.99]"
+                      : "bg-[#F15F22] hover:bg-[#d94f18] text-white cursor-pointer"
                       } disabled:opacity-75`}
                   >
                     {loading ? (
@@ -2123,7 +2123,7 @@ function Contact() {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full min-h-[44px] inline-flex items-center justify-center gap-2.5 py-3 px-5 bg-white hover:bg-[#F8FAFC] text-[#032C48] font-bold text-sm transition-colors duration-200 rounded-lg mt-2"
+                    className="cta-hover w-full min-h-[44px] inline-flex items-center justify-center gap-2.5 py-3 px-5 bg-white hover:bg-[#F8FAFC] text-[#032C48] font-bold text-sm rounded-lg mt-2"
                   >
                     <WhatsAppIcon className="w-[18px] h-[18px] text-[#25D366] shrink-0" />
                     <span>{isRTL ? "تحدث معنا" : "Chat with us"}</span>

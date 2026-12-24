@@ -122,10 +122,7 @@ export default function ArticlesList() {
 
   const [currentPage, setCurrentPage] = useState(() => {
     const pageFromUrl = parseInt(searchParams.get("page") || "", 10);
-    if (!isNaN(pageFromUrl) && pageFromUrl >= 1) return pageFromUrl;
-    const stored = parseInt(sessionStorage.getItem("crossworld_last_articles_page") || "", 10);
-    if (!isNaN(stored) && stored >= 1) return stored;
-    return 1;
+    return !isNaN(pageFromUrl) && pageFromUrl >= 1 ? pageFromUrl : 1;
   });
   const [viewMode, setViewMode] = useState("grid"); // "grid" | "list"
   const articlesPerPage = 12;
@@ -141,31 +138,14 @@ export default function ArticlesList() {
 
   useEffect(() => {
     const pageFromUrl = parseInt(searchParams.get("page") || "", 10);
-    if (!isNaN(pageFromUrl) && pageFromUrl >= 1) {
-      if (pageFromUrl !== currentPage) setCurrentPage(pageFromUrl);
-      sessionStorage.setItem("crossworld_last_articles_page", pageFromUrl.toString());
+    const nextPage = !isNaN(pageFromUrl) && pageFromUrl >= 1 ? pageFromUrl : 1;
+    setCurrentPage(nextPage);
+    if (nextPage > 1) {
+      sessionStorage.setItem("crossworld_last_articles_page", nextPage.toString());
     } else {
-      const stored = parseInt(sessionStorage.getItem("crossworld_last_articles_page") || "", 10);
-      setCurrentPage(!isNaN(stored) && stored > 1 ? stored : 1);
+      sessionStorage.removeItem("crossworld_last_articles_page");
     }
   }, [searchParams]);
-
-  useEffect(() => {
-    const pageFromUrl = parseInt(searchParams.get("page") || "", 10);
-    const stored = parseInt(sessionStorage.getItem("crossworld_last_articles_page") || "", 10);
-    const targetPage =
-      !isNaN(pageFromUrl) && pageFromUrl > 1
-        ? pageFromUrl
-        : !isNaN(stored) && stored > 1
-        ? stored
-        : 1;
-
-    if (targetPage > 1) {
-      setTimeout(() => {
-        document.getElementById("articles-main-section")?.scrollIntoView({ behavior: "smooth" });
-      }, 150);
-    }
-  }, []);
 
   useEffect(() => {
     const loadAllData = async () => {
@@ -661,7 +641,7 @@ export default function ArticlesList() {
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
           <Link
             to={`/${currentLang}/contact/`}
-            className="inline-flex items-center justify-center gap-2 min-h-[44px] py-2.5 px-6 bg-[#F15F22] hover:bg-[#d94f18] text-white font-semibold text-sm rounded-[var(--articles-radius-control)] shadow-md transition-[background-color,transform] duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="cta-hover inline-flex items-center justify-center gap-2 min-h-[44px] py-2.5 px-6 bg-[#F15F22] hover:bg-[#d94f18] text-white font-semibold text-sm rounded-[var(--articles-radius-control)] shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             <span>{isRTL ? "احجز استشارتك المجانية" : "Book Free Consultation"}</span>
             <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -671,7 +651,7 @@ export default function ArticlesList() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 min-h-[44px] py-2.5 px-5 bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-sm rounded-[var(--articles-radius-control)] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="cta-hover inline-flex items-center justify-center gap-2 min-h-[44px] py-2.5 px-5 bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-sm rounded-[var(--articles-radius-control)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             <WhatsAppIcon className="w-4 h-4 text-[#25D366] shrink-0" />
             <span>{isRTL ? "تحدث معنا" : "Chat with us"}</span>

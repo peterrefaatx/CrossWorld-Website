@@ -54,7 +54,7 @@ export default function ConsultationCard({
           <Link
             to={`/${currentLang}/${cluster.hubPath}/`}
             onClick={trackHubClick}
-            className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 bg-[#F15F22] hover:bg-[#d94f18] text-white font-semibold text-xs rounded-[5px] transition-colors shadow-2xs group"
+            className="cta-hover w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 bg-[#F15F22] hover:bg-[#d94f18] text-white font-semibold text-xs rounded-[5px] shadow-2xs group"
           >
             <span>{isRTL ? cluster.hubBtnAr : cluster.hubBtnEn}</span>
             <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5" />
@@ -63,7 +63,7 @@ export default function ConsultationCard({
           <Link
             to={`/${currentLang}/contact/?service=${cluster.serviceParam}`}
             onClick={trackHubClick}
-            className="w-full inline-flex items-center justify-center gap-2 py-2 px-4 bg-[#032C48] hover:bg-[#021D30] text-white font-semibold text-xs rounded-[5px] transition-colors shadow-2xs"
+            className="cta-hover w-full inline-flex items-center justify-center gap-2 py-2 px-4 bg-[#032C48] hover:bg-[#021D30] text-white font-semibold text-xs rounded-[5px] shadow-2xs"
           >
             <span>{isRTL ? 'احجز تقييم ملفك مجاناً' : 'Book Free Case Assessment'}</span>
           </Link>
@@ -73,7 +73,7 @@ export default function ConsultationCard({
             target="_blank"
             rel="noopener noreferrer"
             onClick={trackWa}
-            className="w-full inline-flex items-center justify-center gap-2 py-2 px-4 bg-white hover:bg-[#EEF4F8] text-[#032C48] font-semibold text-xs rounded-[5px] transition-colors border border-[#032C48]/15 shadow-2xs"
+            className="cta-hover w-full inline-flex items-center justify-center gap-2 py-2 px-4 bg-white hover:bg-[#EEF4F8] text-[#032C48] font-semibold text-xs rounded-[5px] border border-[#032C48]/15 shadow-2xs"
           >
             <WhatsAppIcon className="w-4 h-4 text-[#25D366] shrink-0" />
             <span>{isRTL ? cluster.waBtnAr : cluster.waBtnEn}</span>

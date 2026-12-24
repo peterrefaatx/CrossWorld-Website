@@ -44,6 +44,18 @@ const HEX_ID_TO_SLUG = {
   "concesion-nomada-digital-autonomo-madrid-2026": "concesion-oficial-residencia-nomada-digital-egipto-autonomo-madrid",
 };
 
+const matchesArticleId = (a, targetId) => {
+  if (!a || !targetId) return false;
+  return (
+    a.slug === targetId ||
+    a.slug_ar === targetId ||
+    a.slug_en === targetId ||
+    a.slugEn === targetId ||
+    a.id?.toString() === targetId ||
+    a._id?.toString() === targetId
+  );
+};
+
 export default function Article() {
   const { id, lang } = useParams();
   const currentLang = lang || "ar";
@@ -245,16 +257,16 @@ export default function Article() {
 
   const currentSlug = isRTL ? arSlug : enSlug;
 
-  // Canonical SEO URL redirect: if accessed via alternate language slug or raw hex ObjectId, redirect to canonical slug
+  // Canonical SEO URL redirect: only run once the loaded article matches the current route id
   useEffect(() => {
-    if (!article || !id) return;
+    if (loading || !article || !id || !matchesArticleId(article, id)) return;
     const targetSlug = isRTL
       ? (article.slug_ar || article.slug)
       : (article.slug_en || article.slugEn || article.slug);
     if (targetSlug && id !== targetSlug) {
       navigate(`/${currentLang}/article/${targetSlug}/`, { replace: true });
     }
-  }, [article, id, isRTL, currentLang, navigate]);
+  }, [article, id, loading, isRTL, currentLang, navigate]);
 
 
 
@@ -423,7 +435,7 @@ export default function Article() {
           </p>
           <Link
             to={backToArticlesUrl}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#032C48] hover:bg-[#F15F22] text-white text-xs font-bold rounded-[5px] transition-colors"
+            className="cta-hover inline-flex items-center gap-2 px-5 py-2.5 bg-[#032C48] hover:bg-[#F15F22] text-white text-xs font-bold rounded-[5px]"
           >
             {isRTL ? <ArrowRight className="w-4 h-4" /> : <ArrowLeft className="w-4 h-4" />}
             <span>{isRTL ? "العودة لقائمة الأخبار" : "Back to News"}</span>
@@ -600,7 +612,7 @@ export default function Article() {
             <div className="pt-2 flex justify-start">
               <Link
                 to={backToArticlesUrl}
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#032C48] hover:bg-[#F15F22] text-white text-xs sm:text-sm font-bold rounded-[5px] shadow-xs transition-colors"
+                className="cta-hover inline-flex items-center gap-2 px-5 py-2.5 bg-[#032C48] hover:bg-[#F15F22] text-white text-xs sm:text-sm font-bold rounded-[5px] shadow-xs"
               >
                 {isRTL ? <ArrowRight className="w-4 h-4" /> : <ArrowLeft className="w-4 h-4" />}
                 <span>{isRTL ? "العودة لجميع المقالات" : "Back to All Articles"}</span>
@@ -677,7 +689,7 @@ export default function Article() {
                   lang: currentLang,
                 })
               }
-              className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-xs shadow-xs transition-colors"
+              className="cta-hover flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-xs shadow-xs"
             >
               <span>{isRTL ? articleCluster.stickyBtnAr : articleCluster.stickyBtnEn}</span>
             </Link>
@@ -697,7 +709,7 @@ export default function Article() {
                   lang: currentLang,
                 });
               }}
-              className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3.5 rounded-lg bg-[#032C48] hover:bg-[#021D30] text-white font-bold text-xs shadow-xs transition-colors shrink-0"
+              className="cta-hover inline-flex items-center justify-center gap-1.5 py-2.5 px-3.5 rounded-lg bg-[#032C48] hover:bg-[#021D30] text-white font-bold text-xs shadow-xs shrink-0"
             >
               <WhatsAppIcon className="w-4 h-4 text-[#25D366] shrink-0" />
               <span>{isRTL ? "تحدث معنا" : "Chat with us"}</span>

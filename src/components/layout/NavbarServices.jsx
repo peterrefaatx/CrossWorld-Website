@@ -288,7 +288,7 @@ export default function NavbarServices() {
               <Link
                 to={`/${currentLang}/contact/`}
                 onClick={handleLinkClick}
-                className="inline-flex items-center justify-center px-5 sm:px-6 py-2 sm:py-2.5 bg-[#032C48] hover:bg-[#F15F22] text-white text-xs sm:text-sm font-bold tracking-wide rounded-lg transition-colors whitespace-nowrap"
+                className="cta-hover inline-flex items-center justify-center px-5 sm:px-6 py-2 sm:py-2.5 bg-[#032C48] hover:bg-[#F15F22] text-white text-xs sm:text-sm font-bold tracking-wide rounded-lg whitespace-nowrap"
               >
                 <span>{t("nav.freeConsultation", "احجز إستشارة مجانية")}</span>
               </Link>
@@ -463,7 +463,7 @@ export default function NavbarServices() {
                 <Link
                   to={`/${currentLang}/contact/`}
                   onClick={handleLinkClick}
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 sm:py-3.5 bg-[#032C48] hover:bg-[#F15F22] text-white font-bold text-sm rounded-lg transition-colors active:scale-[0.99]"
+                  className="cta-hover w-full inline-flex items-center justify-center gap-2 py-3 sm:py-3.5 bg-[#032C48] hover:bg-[#F15F22] text-white font-bold text-sm rounded-lg"
                 >
                   <span>{t("nav.freeConsultation", "احجز استشارة مجانية")}</span>
                   {isRTL ? <ArrowLeft className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
@@ -473,7 +473,7 @@ export default function NavbarServices() {
                   href={getWhatsAppUrl("default", isRTL)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-3 bg-white hover:bg-[#F8FAFC] text-[#032C48] border border-[#E2E8F0] font-bold text-xs rounded-lg transition-colors active:scale-[0.98]"
+                  className="cta-hover w-full inline-flex items-center justify-center gap-2 py-2.5 px-3 bg-white hover:bg-[#F8FAFC] text-[#032C48] border border-[#E2E8F0] font-bold text-xs rounded-lg"
                 >
                   <WhatsAppIcon className="w-4 h-4 text-[#25D366] shrink-0" />
                   <span>{isRTL ? "تحدث معنا" : "Chat with us"}</span>

@@ -62,7 +62,7 @@ function Hero({
             >
               <Button
                 size="lg"
-                className="gap-2 sm:gap-3 rounded-lg bg-[#F15F22] hover:bg-[#d94f18] text-white shadow-md hover:shadow-lg font-semibold text-sm sm:text-lg h-11 sm:h-12 px-5 sm:px-8 transition-[background-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+                className="cta-hover gap-2 sm:gap-3 rounded-lg bg-[#F15F22] hover:bg-[#d94f18] text-white shadow-md hover:shadow-lg font-semibold text-sm sm:text-lg h-11 sm:h-12 px-5 sm:px-8 cursor-pointer"
               >
                 <span>{primaryCtaText}</span>
                 <MoveDown className="w-4 h-4 transition-transform group-hover:translate-y-0.5" aria-hidden="true" />
@@ -76,7 +76,7 @@ function Hero({
             >
               <Button
                 size="lg"
-                className="gap-2 sm:gap-3 rounded-lg border border-white/35 bg-[#01111d]/40 hover:bg-white/20 hover:border-white/70 backdrop-blur-md text-white font-semibold text-sm sm:text-lg h-11 sm:h-12 px-5 sm:px-8 transition-[background-color,border-color,transform] duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+                className="cta-hover gap-2 sm:gap-3 rounded-lg border border-white/35 bg-[#01111d]/40 hover:bg-white/20 hover:border-white/70 backdrop-blur-md text-white font-semibold text-sm sm:text-lg h-11 sm:h-12 px-5 sm:px-8 cursor-pointer"
                 variant="outline"
               >
                 <PhoneCall className="w-4 h-4 text-[#F15F22]" aria-hidden="true" />

@@ -233,7 +233,7 @@ export default function WhatsAppButton() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setIsOpen(false)}
-              className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl bg-[#075E54] hover:bg-[#054c44] text-white font-bold text-sm shadow-sm transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer border-0 outline-none"
+              className="cta-hover w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl bg-[#075E54] hover:bg-[#054c44] text-white font-bold text-sm shadow-sm cursor-pointer border-0 outline-none"
             >
               <WhatsAppIcon className="w-5 h-5 fill-current" />
               <span className={isRTL ? "font-cairo" : "font-heading"}>
