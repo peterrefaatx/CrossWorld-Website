@@ -68,7 +68,7 @@ function SchengenVisa() {
       ctaLabel: isRTL ? "ابدأ تجهيز ملفك الآن" : "Start Your File Now",
       ctaTo: `/${currentLang}/contact/?service=schengen-visa`,
       whatsappUrl,
-      whatsappLabel: isRTL ? "تواصل عبر واتساب" : "Chat on WhatsApp",
+      whatsappLabel: isRTL ? "تحدث معنا" : "Chat with us",
       timeframeLabel: isRTL ? "٣–٥ أيام عمل" : "3–5 business days",
     }),
     [currentLang, whatsappUrl, isRTL]
@@ -536,7 +536,7 @@ function SchengenVisa() {
             ctaLabel={isRTL ? "ابدأ تجهيز ملفك الآن" : "Start Your File Now"}
             ctaTo={`/${currentLang}/contact/?service=schengen-visa`}
             whatsappUrl={whatsappUrl}
-            whatsappLabel={isRTL ? "واتساب" : "WhatsApp"}
+            whatsappLabel={isRTL ? "تحدث معنا" : "Chat with us"}
             isRTL={isRTL}
           />
         </div>

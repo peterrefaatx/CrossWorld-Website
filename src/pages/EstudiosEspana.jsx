@@ -371,7 +371,7 @@ function EstudiosEspana() {
       ctaLabel: isRTL ? "احجز استشارتك المجانية" : "Book Free Consultation",
       ctaTo: contactUrl,
       whatsappUrl,
-      whatsappLabel: isRTL ? "تواصل عبر واتساب" : "Chat on WhatsApp",
+      whatsappLabel: isRTL ? "تحدث معنا" : "Chat with us",
       timeframeLabel: isRTL ? "60 يوماً من الداخل" : "60-day in-Spain window",
     }),
     [isRTL, contactUrl, whatsappUrl]
@@ -675,7 +675,7 @@ function EstudiosEspana() {
             ctaLabel={isRTL ? "احجز استشارة" : "Book consultation"}
             ctaTo={contactUrl}
             whatsappUrl={whatsappUrl}
-            whatsappLabel={isRTL ? "واتساب" : "WhatsApp"}
+            whatsappLabel={isRTL ? "تحدث معنا" : "Chat with us"}
             isRTL={isRTL}
           />
         </div>

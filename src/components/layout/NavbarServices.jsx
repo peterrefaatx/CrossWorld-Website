@@ -1,9 +1,11 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
-import { Menu, X, ChevronDown, ArrowLeft, ArrowRight, MessageCircle } from "lucide-react";
+import { Menu, X, ChevronDown, ArrowLeft, ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import LanguageSwitcher from "../LanguageSwitcher";
 import { useTranslation } from "react-i18next";
+import { getWhatsAppUrl } from "@/config/constants";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 
 const stripFlagEmoji = (value = "") => value.replace(/\s*\uD83C\uDDEA\uD83C\uDDEC/g, "").trim();
 
@@ -166,7 +168,7 @@ export default function NavbarServices() {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between relative h-14 sm:h-16">
-            
+
             {/* 1. Start Side: Clickable Logo with logofooter.svg */}
             <div className="flex items-center shrink-0 z-20">
               <Link
@@ -207,17 +209,15 @@ export default function NavbarServices() {
                           aria-expanded={isOpen}
                           aria-haspopup="menu"
                           onClick={() => toggleDropdown(menuId)}
-                          className={`flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-[13px] lg:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
-                            isButtonActive
-                              ? "text-[#F15F22] font-bold"
-                              : "text-[#032C48] hover:text-[#F15F22]"
-                          }`}
+                          className={`flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-[13px] lg:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${isButtonActive
+                            ? "text-[#F15F22] font-bold"
+                            : "text-[#032C48] hover:text-[#F15F22]"
+                            }`}
                         >
                           <span>{link.label}</span>
                           <ChevronDown
-                            className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                              isOpen ? "rotate-180 text-[#F15F22]" : "text-[#032C48]/70"
-                            }`}
+                            className={`w-3.5 h-3.5 transition-transform duration-200 ${isOpen ? "rotate-180 text-[#F15F22]" : "text-[#032C48]/70"
+                              }`}
                             aria-hidden="true"
                           />
                         </button>
@@ -230,9 +230,8 @@ export default function NavbarServices() {
                               animate={{ opacity: 1, y: 0, scale: 1 }}
                               exit={{ opacity: 0, y: 4, scale: 0.98 }}
                               transition={{ duration: 0.15 }}
-                              className={`absolute top-full mt-2 min-w-[300px] w-max max-w-[360px] bg-white border border-[#E2E8F0] rounded-lg shadow-xl overflow-hidden z-50 p-1.5 ${
-                                isRTL ? "right-0" : "left-0"
-                              }`}
+                              className={`absolute top-full mt-2 min-w-[300px] w-max max-w-[360px] bg-white border border-[#E2E8F0] rounded-lg shadow-xl overflow-hidden z-50 p-1.5 ${isRTL ? "right-0" : "left-0"
+                                }`}
                             >
                               <div className="flex flex-col space-y-0.5">
                                 {link.megaMenu.map((item) => {
@@ -242,11 +241,10 @@ export default function NavbarServices() {
                                       key={item.path}
                                       to={item.path}
                                       onClick={handleLinkClick}
-                                      className={`px-3.5 py-2.5 rounded-lg transition-colors flex items-center justify-between gap-4 text-[13px] font-bold group whitespace-nowrap ${
-                                        isCurrent
-                                          ? "bg-[#EEF4F8] text-[#F15F22]"
-                                          : "text-[#032C48] hover:bg-[#F8FAFC] hover:text-[#F15F22]"
-                                      }`}
+                                      className={`px-3.5 py-2.5 rounded-lg transition-colors flex items-center justify-between gap-4 text-[13px] font-bold group whitespace-nowrap ${isCurrent
+                                        ? "bg-[#EEF4F8] text-[#F15F22]"
+                                        : "text-[#032C48] hover:bg-[#F8FAFC] hover:text-[#F15F22]"
+                                        }`}
                                     >
                                       <span>{item.label}</span>
                                       {isRTL ? (
@@ -270,11 +268,10 @@ export default function NavbarServices() {
                       <Link
                         to={link.path}
                         onClick={handleLinkClick}
-                        className={`px-3 py-1.5 text-xs sm:text-[13px] lg:text-sm font-semibold rounded-[5px] transition-colors block whitespace-nowrap ${
-                          location.pathname === link.path
-                            ? "text-[#F15F22] font-bold"
-                            : "text-[#032C48] hover:text-[#F15F22]"
-                        }`}
+                        className={`px-3 py-1.5 text-xs sm:text-[13px] lg:text-sm font-semibold rounded-[5px] transition-colors block whitespace-nowrap ${location.pathname === link.path
+                          ? "text-[#F15F22] font-bold"
+                          : "text-[#032C48] hover:text-[#F15F22]"
+                          }`}
                       >
                         <span>{link.label}</span>
                       </Link>
@@ -331,9 +328,8 @@ export default function NavbarServices() {
               exit={{ x: isRTL ? "100%" : "-100%" }}
               transition={{ type: "spring", damping: 30, stiffness: 300 }}
               dir={isRTL ? "rtl" : "ltr"}
-              className={`fixed top-0 bottom-0 ${
-                isRTL ? "right-0" : "left-0"
-              } w-[86vw] max-w-sm bg-white shadow-2xl flex flex-col justify-between overflow-hidden border-e border-[#E2E8F0]`}
+              className={`fixed top-0 bottom-0 ${isRTL ? "right-0" : "left-0"
+                } w-[86vw] max-w-sm bg-white shadow-2xl flex flex-col justify-between overflow-hidden border-e border-[#E2E8F0]`}
               onClick={(e) => e.stopPropagation()}
             >
               {/* Drawer Header */}
@@ -377,20 +373,18 @@ export default function NavbarServices() {
                         <button
                           type="button"
                           onClick={() => setMobileOpenDropdown((prev) => (prev === menuId ? null : menuId))}
-                          className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-[5px] font-bold text-sm transition-all select-none cursor-pointer ${
-                            isSubActive
-                              ? "bg-[#EEF4F8] text-[#032C48]"
-                              : "text-[#032C48] hover:bg-[#F8FAFB] hover:text-[#F15F22]"
-                          }`}
+                          className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-[5px] font-bold text-sm transition-all select-none cursor-pointer ${isSubActive
+                            ? "bg-[#EEF4F8] text-[#032C48]"
+                            : "text-[#032C48] hover:bg-[#F8FAFB] hover:text-[#F15F22]"
+                            }`}
                         >
                           <span className="flex items-center gap-2">
                             <span className={`w-2 h-2 rounded-full ${isSubActive ? "bg-[#F15F22]" : "bg-[#032C48]"}`} />
                             <span>{link.label}</span>
                           </span>
                           <ChevronDown
-                            className={`w-4 h-4 transition-transform duration-200 ${
-                              isMobileMenuOpen ? "rotate-180 text-[#F15F22]" : "text-[#032C48]/70"
-                            }`}
+                            className={`w-4 h-4 transition-transform duration-200 ${isMobileMenuOpen ? "rotate-180 text-[#F15F22]" : "text-[#032C48]/70"
+                              }`}
                           />
                         </button>
 
@@ -417,55 +411,51 @@ export default function NavbarServices() {
                                       key={item.path}
                                       to={item.path}
                                       onClick={handleLinkClick}
-                                      className={`px-3 py-2 rounded-lg transition-colors flex items-center justify-between text-xs sm:text-[13px] font-bold group ${
-                                        isItemActive
-                                          ? "bg-[#032C48] text-white"
-                                          : "text-[#032C48] hover:bg-white hover:text-[#F15F22]"
-                                      }`}
+                                      className={`px-3 py-2 rounded-lg transition-colors flex items-center justify-between text-xs sm:text-[13px] font-bold group ${isItemActive
+                                        ? "bg-[#032C48] text-white"
+                                        : "text-[#032C48] hover:bg-white hover:text-[#F15F22]"
+                                        }`}
                                     >
-                                    <span className="truncate">{item.label}</span>
-                                    {isRTL ? (
-                                      <ArrowLeft
-                                        className={`w-3.5 h-3.5 shrink-0 ms-2 transition-transform group-hover:-translate-x-0.5 ${
-                                          isItemActive ? "text-white" : "text-[#032C48]/30 group-hover:text-[#F15F22]"
-                                        }`}
-                                      />
-                                    ) : (
-                                      <ArrowRight
-                                        className={`w-3.5 h-3.5 shrink-0 ms-2 transition-transform group-hover:translate-x-0.5 ${
-                                          isItemActive ? "text-white" : "text-[#032C48]/30 group-hover:text-[#F15F22]"
-                                        }`}
-                                      />
-                                    )}
-                                  </Link>
-                                );
-                              })}
-                            </div>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-                  );
-                }
-
-                    return (
-                      <Link
-                        key={link.label}
-                        to={link.path}
-                        onClick={handleLinkClick}
-                        className={`flex items-center justify-between px-3.5 py-2.5 rounded-[5px] font-bold text-sm transition-colors ${
-                          location.pathname === link.path
-                            ? "bg-[#EEF4F8] text-[#F15F22]"
-                            : "text-[#032C48] hover:bg-[#F8FAFB] hover:text-[#F15F22]"
-                        }`}
-                      >
-                        <span>{link.label}</span>
-                        {location.pathname === link.path && (
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#F15F22]" />
-                        )}
-                      </Link>
+                                      <span className="truncate">{item.label}</span>
+                                      {isRTL ? (
+                                        <ArrowLeft
+                                          className={`w-3.5 h-3.5 shrink-0 ms-2 transition-transform group-hover:-translate-x-0.5 ${isItemActive ? "text-white" : "text-[#032C48]/30 group-hover:text-[#F15F22]"
+                                            }`}
+                                        />
+                                      ) : (
+                                        <ArrowRight
+                                          className={`w-3.5 h-3.5 shrink-0 ms-2 transition-transform group-hover:translate-x-0.5 ${isItemActive ? "text-white" : "text-[#032C48]/30 group-hover:text-[#F15F22]"
+                                            }`}
+                                        />
+                                      )}
+                                    </Link>
+                                  );
+                                })}
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
                     );
-                  })}
+                  }
+
+                  return (
+                    <Link
+                      key={link.label}
+                      to={link.path}
+                      onClick={handleLinkClick}
+                      className={`flex items-center justify-between px-3.5 py-2.5 rounded-[5px] font-bold text-sm transition-colors ${location.pathname === link.path
+                        ? "bg-[#EEF4F8] text-[#F15F22]"
+                        : "text-[#032C48] hover:bg-[#F8FAFB] hover:text-[#F15F22]"
+                        }`}
+                    >
+                      <span>{link.label}</span>
+                      {location.pathname === link.path && (
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#F15F22]" />
+                      )}
+                    </Link>
+                  );
+                })}
               </div>
 
               {/* Drawer Bottom CTA & Quick Support */}
@@ -475,18 +465,18 @@ export default function NavbarServices() {
                   onClick={handleLinkClick}
                   className="w-full inline-flex items-center justify-center gap-2 py-3 sm:py-3.5 bg-[#032C48] hover:bg-[#F15F22] text-white font-bold text-sm rounded-lg transition-colors active:scale-[0.99]"
                 >
-                  <span>{t("nav.freeConsultation", "احجز إستشارة مجانية")}</span>
+                  <span>{t("nav.freeConsultation", "احجز استشارة مجانية")}</span>
                   {isRTL ? <ArrowLeft className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
                 </Link>
 
                 <a
-                  href="https://wa.me/34680872658"
+                  href={getWhatsAppUrl("default", isRTL)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-3 bg-white hover:bg-[#F8FAFC] text-[#032C48] border border-[#E2E8F0] font-bold text-xs rounded-lg transition-colors active:scale-[0.98]"
                 >
-                  <MessageCircle className="w-4 h-4 text-[#25D366]" />
-                  <span>{isRTL ? "محادثة فورية عبر واتساب" : "Instant WhatsApp Chat"}</span>
+                  <WhatsAppIcon className="w-4 h-4 text-[#25D366] shrink-0" />
+                  <span>{isRTL ? "تحدث معنا" : "Chat with us"}</span>
                 </a>
               </div>
             </motion.div>

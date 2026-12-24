@@ -8,10 +8,10 @@ import {
   ExternalLink,
   Lightbulb,
   AlertCircle,
-  ArrowUpRight,
-  MessageCircle
+  ArrowUpRight
 } from 'lucide-react';
 import { CONTACT } from '@/config/constants';
+import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 import { getOptimizedImageUrl } from '@/utils/imageOptimizer';
 import { detectArticleCluster } from '@/data/articleClusters';
 import { trackEvent, trackWhatsAppClick } from '@/lib/analytics';
@@ -907,7 +907,7 @@ export default function RichArticleBody({
                 }}
                 className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs border border-white/20 transition-colors text-center whitespace-nowrap"
               >
-                <MessageCircle className="w-3.5 h-3.5 text-[#25D366] shrink-0" />
+                <WhatsAppIcon className="w-4 h-4 text-[#25D366] shrink-0" />
                 <span>{isRTL ? articleCluster.waBtnAr : articleCluster.waBtnEn}</span>
               </a>
             </div>

@@ -310,14 +310,14 @@ function Linktree() {
               className="group flex min-h-[58px] w-full items-center gap-3 rounded-2xl border border-[#9fc0da]/15 bg-[var(--lt-sheet-card)] px-3.5 py-3 [touch-action:manipulation] [-webkit-tap-highlight-color:transparent] transition-[transform,background-color,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-[#9fc0da]/35 hover:bg-[var(--lt-sheet-card-hover)] active:translate-y-0 active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff824d] sm:gap-3.5 sm:px-4"
             >
               <span
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#f15f22]/[0.16] text-[var(--lt-saffron)] transition-[background-color,color] duration-200 ease-out group-hover:bg-[#f15f22]/[0.24] group-hover:text-[#ff9466]"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#25D366]/[0.14] text-[#25D366] transition-[background-color,color] duration-200 ease-out group-hover:bg-[#25D366]/[0.22]"
                 aria-hidden="true"
               >
                 <WhatsAppIcon className="h-[20px] w-[20px]" aria-hidden="true" />
               </span>
               <span className="min-w-0 flex-1 text-left">
                 <span className="block text-[15px] font-semibold leading-snug tracking-[-0.01em] text-[var(--lt-saffron)] transition-[color] duration-200 ease-out group-hover:text-[#ff9466]">
-                  Chat on WhatsApp
+                  Chat with us
                 </span>
                 <span className="block text-[12px] font-normal leading-snug text-[var(--lt-sheet-secondary)]">
                   Direct consultation · EN & AR

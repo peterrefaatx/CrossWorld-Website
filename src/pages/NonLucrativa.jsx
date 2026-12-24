@@ -65,7 +65,7 @@ function NonLucrativa() {
       ctaLabel: t("nonLucrativa.sidebar.cta.button", "احجز إستشارتك المجانية"),
       ctaTo: `/${currentLang}/contact/?service=non-lucrativa`,
       whatsappUrl,
-      whatsappLabel: t("nonLucrativa.sidebar.cta.whatsapp", "تواصل عبر واتساب"),
+      whatsappLabel: isRTL ? "تحدث معنا" : "Chat with us",
       timeframeLabel: isRTL ? "١–٣ أشهر" : "1–3 months",
     }),
     [t, currentLang, whatsappUrl, isRTL]
@@ -573,7 +573,7 @@ function NonLucrativa() {
             ctaLabel={t("nonLucrativa.sidebar.cta.button", "احجز إستشارتك المجانية")}
             ctaTo={`/${currentLang}/contact/?service=non-lucrativa`}
             whatsappUrl={whatsappUrl}
-            whatsappLabel={isRTL ? "واتساب" : "WhatsApp"}
+            whatsappLabel={isRTL ? "تحدث معنا" : "Chat with us"}
             isRTL={isRTL}
           />
         </div>

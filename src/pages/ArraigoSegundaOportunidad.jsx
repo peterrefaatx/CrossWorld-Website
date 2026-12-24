@@ -236,7 +236,7 @@ function ArraigoSegundaOportunidad() {
       ctaLabel: t("arraigoSegundaPage.sidebar.cta.button", "احجز إستشارتك المجانية"),
       ctaTo: contactUrl,
       whatsappUrl,
-      whatsappLabel: t("arraigoSegundaPage.sidebar.cta.whatsapp", "تواصل عبر واتساب"),
+      whatsappLabel: isRTL ? "تحدث معنا" : "Chat with us",
       timeframeLabel: isRTL ? "من داخل إسبانيا" : "In-Spain filing",
     }),
     [t, contactUrl, whatsappUrl, isRTL]
@@ -452,7 +452,7 @@ function ArraigoSegundaOportunidad() {
             ctaLabel={t("arraigoSegundaPage.sidebar.cta.button", "احجز إستشارتك المجانية")}
             ctaTo={contactUrl}
             whatsappUrl={whatsappUrl}
-            whatsappLabel={t("arraigoSegundaPage.sidebar.cta.whatsapp", "تواصل عبر واتساب")}
+            whatsappLabel={isRTL ? "تحدث معنا" : "Chat with us"}
             isRTL={isRTL}
           />
         </div>

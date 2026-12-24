@@ -10,8 +10,7 @@ import {
   MapPin,
   FileText,
   Home,
-  Share2,
-  MessageCircle
+  Share2
 } from "lucide-react";
 import { motion } from "framer-motion";
 import staticArticles from "@/data/articles";
@@ -20,6 +19,7 @@ import { detectArticleCluster } from "@/data/articleClusters";
 import { trackEvent, trackWhatsAppClick } from "@/lib/analytics";
 import { articles as apiArticles } from "@/api/apiClient";
 import { CONTACT } from "@/config/constants";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import RichArticleBody from "@/components/article/RichArticleBody";
 import ArticleIndex from "@/components/article/ArticleIndex";
 import ConsultationCard from "@/components/article/ConsultationCard";
@@ -699,8 +699,8 @@ export default function Article() {
               }}
               className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3.5 rounded-lg bg-[#032C48] hover:bg-[#021D30] text-white font-bold text-xs shadow-xs transition-colors shrink-0"
             >
-              <MessageCircle className="w-4 h-4 text-[#25D366]" />
-              <span>{isRTL ? "واتساب" : "WhatsApp"}</span>
+              <WhatsAppIcon className="w-4 h-4 text-[#25D366] shrink-0" />
+              <span>{isRTL ? "تحدث معنا" : "Chat with us"}</span>
             </a>
           </div>
         </div>

@@ -12,7 +12,6 @@ import {
   LayoutGrid,
   List,
   ExternalLink,
-  MessageCircle,
   Clock,
   Mail,
   MapPin,
@@ -27,6 +26,7 @@ import ScrollReveal from "@/components/ui/ScrollReveal";
 import staticArticles from "@/data/articles";
 import { articles as apiArticles, rss } from "@/api/apiClient";
 import { CONTACT, getWhatsAppUrl } from "@/config/constants";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { getOptimizedImageUrl } from "@/utils/imageOptimizer";
 import { safeHref } from "@/lib/utils";
 import { detectArticleCluster } from "@/data/articleClusters";
@@ -673,8 +673,8 @@ export default function ArticlesList() {
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 min-h-[44px] py-2.5 px-5 bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-sm rounded-[var(--articles-radius-control)] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
-            <MessageCircle className="w-4 h-4 text-[#25D366] shrink-0" aria-hidden="true" />
-            <span>{isRTL ? "واتساب مباشر" : "Chat on WhatsApp"}</span>
+            <WhatsAppIcon className="w-4 h-4 text-[#25D366] shrink-0" />
+            <span>{isRTL ? "تحدث معنا" : "Chat with us"}</span>
           </a>
         </div>
       </div>

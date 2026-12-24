@@ -6,7 +6,6 @@ import {
   Plus,
   Users,
   Info,
-  MessageCircle,
   Mail,
   MapPin,
   Clock,
@@ -14,6 +13,7 @@ import {
   ChevronDown,
 } from "lucide-react";
 import { CONTACT } from "@/config/constants";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 
 /**
  * Shared section heading matching the finalized Digital Nomad dossier system.
@@ -22,9 +22,8 @@ export function EditorialHeading({ title, subtitle, isRTL = true }) {
   return (
     <div className="space-y-2.5">
       <h2
-        className={`text-xl sm:text-[22px] lg:text-[24px] font-bold text-[#032C48] tracking-[-0.01em] leading-[1.3] ${
-          isRTL ? "font-cairo" : "font-heading"
-        }`}
+        className={`text-xl sm:text-[22px] lg:text-[24px] font-bold text-[#032C48] tracking-[-0.01em] leading-[1.3] ${isRTL ? "font-cairo" : "font-heading"
+          }`}
         style={{ textWrap: "balance" }}
       >
         {title}
@@ -193,8 +192,8 @@ export function ServiceMobileCta({
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-white hover:bg-[#F8FAFC] text-[#032C48] border border-[#E2E8F0] text-xs font-bold rounded-lg transition-colors"
         >
-          <MessageCircle className="w-3.5 h-3.5 text-[#0E6245]" aria-hidden="true" />
-          <span>{whatsappLabel || (isRTL ? "واتساب" : "WhatsApp")}</span>
+          <WhatsAppIcon className="w-4 h-4 text-[#25D366] shrink-0" />
+          <span>{whatsappLabel || (isRTL ? "تحدث معنا" : "Chat with us")}</span>
         </a>
       </div>
     </div>
@@ -222,16 +221,14 @@ export function HairlineFaq({ faqs = [], openFaq, onToggle, isRTL = true }) {
               <span className={`leading-snug ${isRTL ? "font-cairo" : "font-heading"}`}>{faq.q}</span>
               <span
                 aria-hidden="true"
-                className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 border transition-colors mt-0.5 ${
-                  isOpen
-                    ? "bg-[#032C48] border-[#032C48] text-white"
-                    : "bg-white border-[#CBD5E1] text-[#032C48]"
-                }`}
+                className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 border transition-colors mt-0.5 ${isOpen
+                  ? "bg-[#032C48] border-[#032C48] text-white"
+                  : "bg-white border-[#CBD5E1] text-[#032C48]"
+                  }`}
               >
                 <ChevronDown
-                  className={`w-4 h-4 transition-transform duration-200 motion-reduce:transition-none ${
-                    isOpen ? "rotate-180" : ""
-                  }`}
+                  className={`w-4 h-4 transition-transform duration-200 motion-reduce:transition-none ${isOpen ? "rotate-180" : ""
+                    }`}
                 />
               </span>
             </button>
@@ -276,11 +273,10 @@ export function GuidesShelf({ isRTL = true, currentLang = "ar", guides = [], fil
                 type="button"
                 aria-pressed={active}
                 onClick={() => setGroup(f.id)}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F15F22] ${
-                  active
-                    ? "bg-[#032C48] text-white"
-                    : "bg-white border border-[#E2E8F0] text-[#475569] hover:border-[#032C48] hover:text-[#032C48]"
-                }`}
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F15F22] ${active
+                  ? "bg-[#032C48] text-white"
+                  : "bg-white border border-[#E2E8F0] text-[#475569] hover:border-[#032C48] hover:text-[#032C48]"
+                  }`}
               >
                 {f.label}
               </button>
@@ -294,11 +290,9 @@ export function GuidesShelf({ isRTL = true, currentLang = "ar", guides = [], fil
           <Link
             key={guide.slug}
             to={`/${currentLang}/article/${guide.slug}/`}
-            className={`group flex items-start justify-between gap-3 p-4 sm:p-5 hover:bg-[#F8FAFC] transition-colors border-[#E2E8F0] ${
-              idx >= 1 ? "border-t" : ""
-            } ${idx === 1 ? "sm:border-t-0" : ""} ${
-              idx % 2 === 1 ? "sm:border-s" : ""
-            }`}
+            className={`group flex items-start justify-between gap-3 p-4 sm:p-5 hover:bg-[#F8FAFC] transition-colors border-[#E2E8F0] ${idx >= 1 ? "border-t" : ""
+              } ${idx === 1 ? "sm:border-t-0" : ""} ${idx % 2 === 1 ? "sm:border-s" : ""
+              }`}
           >
             <div className="min-w-0 space-y-1">
               {guide.tag && (
@@ -599,8 +593,8 @@ export const ServiceSidebar = memo(function ServiceSidebar({
               rel="noopener noreferrer"
               className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-sm transition-colors rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
-              <MessageCircle className="w-4 h-4 text-[#34D399] shrink-0" aria-hidden="true" />
-              <span>{whatsappLabel || (isRTL ? "راسلنا على واتساب" : "Message on WhatsApp")}</span>
+              <WhatsAppIcon className="w-4 h-4 text-[#25D366] shrink-0" />
+              <span>{whatsappLabel || (isRTL ? "تحدث معنا" : "Chat with us")}</span>
             </a>
           </div>
 
@@ -625,11 +619,10 @@ export const ServiceSidebar = memo(function ServiceSidebar({
                   <a
                     href={`#${item.id}`}
                     aria-current={isActive ? "location" : undefined}
-                    className={`block ps-4 py-1.5 -ms-px border-s-2 text-[13px] leading-snug transition-colors ${
-                      isActive
-                        ? "border-[#F15F22] text-[#032C48] font-bold"
-                        : "border-transparent text-[#64748B] hover:text-[#032C48] hover:border-[#032C48]/30 font-medium"
-                    }`}
+                    className={`block ps-4 py-1.5 -ms-px border-s-2 text-[13px] leading-snug transition-colors ${isActive
+                      ? "border-[#F15F22] text-[#032C48] font-bold"
+                      : "border-transparent text-[#64748B] hover:text-[#032C48] hover:border-[#032C48]/30 font-medium"
+                      }`}
                   >
                     {item.label}
                   </a>

@@ -15,12 +15,12 @@ import {
   ArrowUpRight,
   ShieldCheck,
   Building2,
-  MessageCircle,
   Phone,
   Home,
 } from "lucide-react";
 import { toast } from "sonner";
 import { CONTACT, VALIDATION, getWhatsAppUrl } from "@/config/constants";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { useTranslation } from "react-i18next";
 import { getTrafficAttribution } from "@/utils/trafficTracker";
 import { trackFormSubmit } from "@/lib/analytics";
@@ -422,20 +422,18 @@ function RadioOptionGroup({
               />
               <span
                 aria-hidden="true"
-                className={`w-[18px] h-[18px] rounded-[5px] border-[1.5px] flex items-center justify-center shrink-0 transition-colors ${
-                  isSelected
-                    ? "bg-[#F15F22] border-[#F15F22] text-white"
-                    : "bg-white border-[#94A3B8] group-hover:border-[#F15F22]"
-                }`}
+                className={`w-[18px] h-[18px] rounded-[5px] border-[1.5px] flex items-center justify-center shrink-0 transition-colors ${isSelected
+                  ? "bg-[#F15F22] border-[#F15F22] text-white"
+                  : "bg-white border-[#94A3B8] group-hover:border-[#F15F22]"
+                  }`}
               >
                 {isSelected && <Check className="w-3 h-3 stroke-[3] text-white" />}
               </span>
               <span
-                className={`text-xs sm:text-[13px] leading-snug transition-colors ${
-                  isSelected
-                    ? "font-bold text-[#032C48]"
-                    : "font-medium text-[#032C48]/85 group-hover:text-[#032C48]"
-                }`}
+                className={`text-xs sm:text-[13px] leading-snug transition-colors ${isSelected
+                  ? "font-bold text-[#032C48]"
+                  : "font-medium text-[#032C48]/85 group-hover:text-[#032C48]"
+                  }`}
               >
                 {opt.label}
               </span>
@@ -703,8 +701,8 @@ function Contact() {
             ? "نعم (3,001 يورو أو أكثر شهرياً)"
             : "Yes (€3,001 or more/month)"
           : isRTL
-          ? "لا (أقل من 3,001 يورو شهرياً)"
-          : "No (Less than €3,001/month)";
+            ? "لا (أقل من 3,001 يورو شهرياً)"
+            : "No (Less than €3,001/month)";
       const schengenText = getOptionText(options.dnvSchengen, form.hasSchengen, "submissionLabel");
       const regText = getOptionText(options.dnvRegistry, form.hasCommercialRegister, "submissionLabel");
       const degText = getOptionText(options.dnvDegree, form.hasDegreeOrExperience, "submissionLabel");
@@ -1002,9 +1000,8 @@ function Contact() {
     <div
       dir={isRTL ? "rtl" : "ltr"}
       style={{ colorScheme: "light" }}
-      className={`bg-[#F8FAFB] text-[#032C48] min-h-screen contact-page overflow-x-clip ${
-        isRTL ? "font-cairo" : "font-heading"
-      }`}
+      className={`bg-[#F8FAFB] text-[#032C48] min-h-screen contact-page overflow-x-clip ${isRTL ? "font-cairo" : "font-heading"
+        }`}
     >
       <SEO
         titleKey="seo.contact.title"
@@ -1066,9 +1063,8 @@ function Contact() {
 
           <div className="max-w-xl space-y-2 text-start">
             <h1
-              className={`text-2xl sm:text-3xl lg:text-[40px] font-black tracking-tight text-white leading-[1.2] ${
-                isRTL ? "font-cairo" : "font-heading"
-              }`}
+              className={`text-2xl sm:text-3xl lg:text-[40px] font-black tracking-tight text-white leading-[1.2] ${isRTL ? "font-cairo" : "font-heading"
+                }`}
             >
               {isRTL ? "تواصل معنا" : "Contact Us"}
             </h1>
@@ -1093,9 +1089,8 @@ function Contact() {
               >
                 <div className="mb-7 pb-6 border-b border-[#E2E8F0]">
                   <h2
-                    className={`text-2xl sm:text-[28px] font-black text-[#032C48] leading-tight mb-2 ${
-                      isRTL ? "font-cairo" : "font-heading"
-                    }`}
+                    className={`text-2xl sm:text-[28px] font-black text-[#032C48] leading-tight mb-2 ${isRTL ? "font-cairo" : "font-heading"
+                      }`}
                   >
                     {t("contact.form.title", "احجز استشارتك المجانية")}
                   </h2>
@@ -1139,9 +1134,8 @@ function Contact() {
                       aria-invalid={Boolean(errors.service)}
                       aria-describedby={errors.service ? "service-error" : undefined}
                       style={{ colorScheme: "light", backgroundColor: "#ffffff", color: "#032C48" }}
-                      className={`w-full h-11 px-4 text-[13px] rounded-lg bg-white text-[#032C48] border transition-colors flex items-center justify-between outline-none focus:border-[#F15F22] focus-visible:ring-2 focus-visible:ring-[#F15F22]/30 text-start cursor-pointer ${
-                        errors.service ? "border-red-500 bg-red-50/20" : "border-[#CBD5E1] hover:border-[#032C48]/50"
-                      }`}
+                      className={`w-full h-11 px-4 text-[13px] rounded-lg bg-white text-[#032C48] border transition-colors flex items-center justify-between outline-none focus:border-[#F15F22] focus-visible:ring-2 focus-visible:ring-[#F15F22]/30 text-start cursor-pointer ${errors.service ? "border-red-500 bg-red-50/20" : "border-[#CBD5E1] hover:border-[#032C48]/50"
+                        }`}
                     >
                       <span
                         className={
@@ -1151,13 +1145,12 @@ function Contact() {
                         {selectedServiceOption
                           ? selectedServiceOption.label
                           : isRTL
-                          ? "اختر نوع الخدمة التي تطلبها..."
-                          : "Select the service you need..."}
+                            ? "اختر نوع الخدمة التي تطلبها..."
+                            : "Select the service you need..."}
                       </span>
                       <ChevronDown
-                        className={`w-4 h-4 text-[#475569] shrink-0 ms-2 transition-transform duration-200 ${
-                          serviceDropdownOpen ? "rotate-180" : ""
-                        }`}
+                        className={`w-4 h-4 text-[#475569] shrink-0 ms-2 transition-transform duration-200 ${serviceDropdownOpen ? "rotate-180" : ""
+                          }`}
                         aria-hidden="true"
                       />
                     </button>
@@ -1194,13 +1187,12 @@ function Contact() {
                                     setServiceDropdownOpen(false);
                                     serviceBtnRef.current?.focus();
                                   }}
-                                  className={`w-full px-4 py-3 text-start transition-colors flex items-start justify-between gap-3 cursor-pointer ${
-                                    isSelected
-                                      ? "bg-[#EEF4F8] text-[#032C48]"
-                                      : isHighlighted
+                                  className={`w-full px-4 py-3 text-start transition-colors flex items-start justify-between gap-3 cursor-pointer ${isSelected
+                                    ? "bg-[#EEF4F8] text-[#032C48]"
+                                    : isHighlighted
                                       ? "bg-[#F8FAFC] text-[#032C48]"
                                       : "text-[#032C48] hover:bg-[#F8FAFC]"
-                                  }`}
+                                    }`}
                                 >
                                   <span className="flex flex-col min-w-0">
                                     <span className="text-xs sm:text-sm font-bold leading-snug">{opt.label}</span>
@@ -1244,9 +1236,8 @@ function Contact() {
                           dir={isRTL ? "rtl" : "ltr"}
                           aria-invalid={Boolean(errors.name)}
                           aria-describedby={errors.name ? "name-error" : undefined}
-                          className={`${INPUT_BASE} ${
-                            errors.name ? "border-red-500 bg-red-50/20" : "border-[#CBD5E1] hover:border-[#032C48]/50"
-                          }`}
+                          className={`${INPUT_BASE} ${errors.name ? "border-red-500 bg-red-50/20" : "border-[#CBD5E1] hover:border-[#032C48]/50"
+                            }`}
                         />
                         {errors.name && (
                           <p id="name-error" role="alert" className="text-xs text-red-600 mt-1.5 font-medium">
@@ -1260,7 +1251,7 @@ function Contact() {
                           htmlFor="phone"
                           className="block text-xs sm:text-sm font-bold text-[#032C48] mb-2"
                         >
-                          {t("contact.form.phone", "رقم الهاتف / واتساب")}{" "}
+                          {t("contact.form.phone", "رقم الهاتف")}{" "}
                           <span className="text-xs font-normal text-[#64748B]">
                             ({isRTL ? "اختياري" : "Optional"})
                           </span>
@@ -1277,9 +1268,8 @@ function Contact() {
                           dir="ltr"
                           aria-invalid={Boolean(errors.phone)}
                           aria-describedby={errors.phone ? "phone-error" : undefined}
-                          className={`${INPUT_BASE} tabular-nums ${
-                            errors.phone ? "border-red-500 bg-red-50/20" : "border-[#CBD5E1] hover:border-[#032C48]/50"
-                          }`}
+                          className={`${INPUT_BASE} tabular-nums ${errors.phone ? "border-red-500 bg-red-50/20" : "border-[#CBD5E1] hover:border-[#032C48]/50"
+                            }`}
                         />
                         {errors.phone && (
                           <p id="phone-error" role="alert" className="text-xs text-red-600 mt-1.5 font-medium">
@@ -1309,9 +1299,8 @@ function Contact() {
                         dir="ltr"
                         aria-invalid={Boolean(errors.email)}
                         aria-describedby={errors.email ? "email-error" : undefined}
-                        className={`${INPUT_BASE} ${
-                          errors.email ? "border-red-500 bg-red-50/20" : "border-[#CBD5E1] hover:border-[#032C48]/50"
-                        }`}
+                        className={`${INPUT_BASE} ${errors.email ? "border-red-500 bg-red-50/20" : "border-[#CBD5E1] hover:border-[#032C48]/50"
+                          }`}
                       />
                       {errors.email && (
                         <p id="email-error" role="alert" className="text-xs text-red-600 mt-1.5 font-medium">
@@ -1368,11 +1357,10 @@ function Contact() {
                             dir={isRTL ? "rtl" : "ltr"}
                             aria-invalid={Boolean(errors.currentJob)}
                             aria-describedby={errors.currentJob ? "currentJob-error" : undefined}
-                            className={`${INPUT_BASE} ${
-                              errors.currentJob
-                                ? "border-red-500 bg-red-50/20"
-                                : "border-[#CBD5E1] hover:border-[#032C48]/50"
-                            }`}
+                            className={`${INPUT_BASE} ${errors.currentJob
+                              ? "border-red-500 bg-red-50/20"
+                              : "border-[#CBD5E1] hover:border-[#032C48]/50"
+                              }`}
                           />
                           {errors.currentJob && (
                             <p id="currentJob-error" role="alert" className="text-xs text-red-600 mt-1.5 font-medium">
@@ -1562,8 +1550,8 @@ function Contact() {
                                 ? "تقييم القبول الجامعي وتأشيرة الطالب"
                                 : "University Admission & Student Visa Assessment"
                               : isRTL
-                              ? "تقييم دراسة التكوين المهني (FP)"
-                              : "Vocational Training (FP) Assessment"}
+                                ? "تقييم دراسة التكوين المهني (FP)"
+                                : "Vocational Training (FP) Assessment"}
                           </h3>
                           <p className="text-xs text-[#475569] mt-1">
                             {isRTL
@@ -1610,11 +1598,10 @@ function Contact() {
                             dir={isRTL ? "rtl" : "ltr"}
                             aria-invalid={Boolean(errors.fpEducationCountry)}
                             aria-describedby={errors.fpEducationCountry ? "fpEducationCountry-error" : undefined}
-                            className={`${INPUT_BASE} h-11 ${
-                              errors.fpEducationCountry
-                                ? "border-red-500 bg-red-50/20"
-                                : "border-[#CBD5E1] hover:border-[#032C48]/50"
-                            }`}
+                            className={`${INPUT_BASE} h-11 ${errors.fpEducationCountry
+                              ? "border-red-500 bg-red-50/20"
+                              : "border-[#CBD5E1] hover:border-[#032C48]/50"
+                              }`}
                           />
                           <div className="flex flex-wrap items-center gap-1.5">
                             <span className="text-[11px] text-[#475569] font-medium me-1">
@@ -1627,11 +1614,10 @@ function Contact() {
                                   key={chip.value}
                                   type="button"
                                   onClick={() => handleFieldChange("fpEducationCountry", chip.value)}
-                                  className={`px-3 py-1.5 text-xs rounded-lg border transition-colors cursor-pointer ${
-                                    isSelected
-                                      ? "bg-[#032C48] text-white border-[#032C48] font-bold"
-                                      : "bg-white text-[#032C48]/85 border-[#CBD5E1] hover:border-[#032C48]/50"
-                                  }`}
+                                  className={`px-3 py-1.5 text-xs rounded-lg border transition-colors cursor-pointer ${isSelected
+                                    ? "bg-[#032C48] text-white border-[#032C48] font-bold"
+                                    : "bg-white text-[#032C48]/85 border-[#CBD5E1] hover:border-[#032C48]/50"
+                                    }`}
                                 >
                                   {chip.value}
                                 </button>
@@ -1665,17 +1651,15 @@ function Contact() {
                               dir={isRTL ? "rtl" : "ltr"}
                               aria-invalid={Boolean(errors.fpAge)}
                               aria-describedby={errors.fpAge ? "fpAge-error" : undefined}
-                              className={`${INPUT_BASE} h-11 tabular-nums ${isRTL ? "pl-16 text-right" : "pr-16 text-left"} ${
-                                errors.fpAge
-                                  ? "border-red-500 bg-red-50/20"
-                                  : "border-[#CBD5E1] hover:border-[#032C48]/50"
-                              }`}
+                              className={`${INPUT_BASE} h-11 tabular-nums ${isRTL ? "pl-16 text-right" : "pr-16 text-left"} ${errors.fpAge
+                                ? "border-red-500 bg-red-50/20"
+                                : "border-[#CBD5E1] hover:border-[#032C48]/50"
+                                }`}
                             />
                             <span
                               aria-hidden="true"
-                              className={`absolute inset-y-0 ${
-                                isRTL ? "left-3.5" : "right-3.5"
-                              } flex items-center text-xs font-semibold text-[#64748B] pointer-events-none`}
+                              className={`absolute inset-y-0 ${isRTL ? "left-3.5" : "right-3.5"
+                                } flex items-center text-xs font-semibold text-[#64748B] pointer-events-none`}
                             >
                               {isRTL ? "سنة" : "years"}
                             </span>
@@ -1691,11 +1675,10 @@ function Contact() {
                                   key={quickAge}
                                   type="button"
                                   onClick={() => handleFieldChange("fpAge", String(quickAge))}
-                                  className={`px-3 py-1.5 text-xs rounded-lg border tabular-nums transition-colors cursor-pointer ${
-                                    isSelected
-                                      ? "bg-[#032C48] text-white border-[#032C48] font-bold"
-                                      : "bg-white text-[#032C48]/85 border-[#CBD5E1] hover:border-[#032C48]/50"
-                                  }`}
+                                  className={`px-3 py-1.5 text-xs rounded-lg border tabular-nums transition-colors cursor-pointer ${isSelected
+                                    ? "bg-[#032C48] text-white border-[#032C48] font-bold"
+                                    : "bg-white text-[#032C48]/85 border-[#CBD5E1] hover:border-[#032C48]/50"
+                                    }`}
                                 >
                                   {quickAge}
                                 </button>
@@ -1828,8 +1811,8 @@ function Contact() {
                                   ? "الجامعة المفضلة أو تفاصيل خطتك الأكاديمية..."
                                   : "Preferred university or academic details..."
                                 : isRTL
-                                ? "المدينة المفضلة أو أي تفاصيل أخرى..."
-                                : "Preferred city or any other details..."
+                                  ? "المدينة المفضلة أو أي تفاصيل أخرى..."
+                                  : "Preferred city or any other details..."
                             }
                             dir={isRTL ? "rtl" : "ltr"}
                             className="w-full p-3.5 text-[13px] rounded-lg bg-white text-[#032C48] border border-[#CBD5E1] hover:border-[#032C48]/50 transition-colors outline-none focus:border-[#F15F22] focus-visible:ring-2 focus-visible:ring-[#F15F22]/30 placeholder:text-xs placeholder:font-normal placeholder:text-[#64748B] resize-none"
@@ -1941,11 +1924,10 @@ function Contact() {
                           dir={isRTL ? "rtl" : "ltr"}
                           aria-invalid={Boolean(errors.message)}
                           aria-describedby={errors.message ? "message-error" : undefined}
-                          className={`w-full p-3.5 text-[13px] rounded-lg bg-white text-[#032C48] border transition-colors outline-none focus:border-[#F15F22] focus-visible:ring-2 focus-visible:ring-[#F15F22]/30 placeholder:text-xs placeholder:font-normal placeholder:text-[#64748B] resize-none ${
-                            errors.message
-                              ? "border-red-500 bg-red-50/20"
-                              : "border-[#CBD5E1] hover:border-[#032C48]/50"
-                          }`}
+                          className={`w-full p-3.5 text-[13px] rounded-lg bg-white text-[#032C48] border transition-colors outline-none focus:border-[#F15F22] focus-visible:ring-2 focus-visible:ring-[#F15F22]/30 placeholder:text-xs placeholder:font-normal placeholder:text-[#64748B] resize-none ${errors.message
+                            ? "border-red-500 bg-red-50/20"
+                            : "border-[#CBD5E1] hover:border-[#032C48]/50"
+                            }`}
                         />
                         {errors.message && (
                           <p id="message-error" role="alert" className="text-xs text-red-600 mt-1.5 font-medium">
@@ -1973,11 +1955,10 @@ function Contact() {
                         />
                         <span
                           aria-hidden="true"
-                          className={`w-[18px] h-[18px] rounded-[5px] border-[1.5px] flex items-center justify-center transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-[#F15F22]/40 ${
-                            form.marketingConsent
-                              ? "bg-[#F15F22] border-[#F15F22] text-white"
-                              : "bg-white border-[#94A3B8] group-hover:border-[#F15F22]"
-                          }`}
+                          className={`w-[18px] h-[18px] rounded-[5px] border-[1.5px] flex items-center justify-center transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-[#F15F22]/40 ${form.marketingConsent
+                            ? "bg-[#F15F22] border-[#F15F22] text-white"
+                            : "bg-white border-[#94A3B8] group-hover:border-[#F15F22]"
+                            }`}
                         >
                           {form.marketingConsent && <Check className="w-3 h-3 stroke-[3] text-white" />}
                         </span>
@@ -1994,11 +1975,10 @@ function Contact() {
                   <button
                     type="submit"
                     disabled={loading || sent}
-                    className={`w-full min-h-[48px] py-3.5 px-6 rounded-lg font-bold text-sm sm:text-base transition-[background-color,transform] duration-200 flex items-center justify-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F15F22]/40 ${
-                      sent
-                        ? "bg-emerald-600 text-white cursor-default"
-                        : "bg-[#F15F22] hover:bg-[#d94f18] text-white cursor-pointer active:scale-[0.99]"
-                    } disabled:opacity-75`}
+                    className={`w-full min-h-[48px] py-3.5 px-6 rounded-lg font-bold text-sm sm:text-base transition-[background-color,transform] duration-200 flex items-center justify-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F15F22]/40 ${sent
+                      ? "bg-emerald-600 text-white cursor-default"
+                      : "bg-[#F15F22] hover:bg-[#d94f18] text-white cursor-pointer active:scale-[0.99]"
+                      } disabled:opacity-75`}
                   >
                     {loading ? (
                       <>
@@ -2132,7 +2112,7 @@ function Contact() {
                 </div>
                 <div className="relative z-10 space-y-4">
                   <h3 className="text-lg font-bold text-white leading-snug">
-                    {isRTL ? "هل تفضل التواصل عبر واتساب؟" : "Prefer Instant WhatsApp Chat?"}
+                    {isRTL ? "هل تفضل المحادثة المباشرة؟" : "Prefer Direct Messaging?"}
                   </h3>
                   <p className="text-xs sm:text-sm text-white/80 leading-relaxed font-normal">
                     {isRTL
@@ -2145,8 +2125,8 @@ function Contact() {
                     rel="noopener noreferrer"
                     className="w-full min-h-[44px] inline-flex items-center justify-center gap-2.5 py-3 px-5 bg-white hover:bg-[#F8FAFC] text-[#032C48] font-bold text-sm transition-colors duration-200 rounded-lg mt-2"
                   >
-                    <MessageCircle className="w-4 h-4 text-[#25D366]" aria-hidden="true" />
-                    <span>{isRTL ? "تحدث معنا عبر واتساب" : "Chat on WhatsApp"}</span>
+                    <WhatsAppIcon className="w-[18px] h-[18px] text-[#25D366] shrink-0" />
+                    <span>{isRTL ? "تحدث معنا" : "Chat with us"}</span>
                   </a>
                 </div>
               </ScrollReveal>

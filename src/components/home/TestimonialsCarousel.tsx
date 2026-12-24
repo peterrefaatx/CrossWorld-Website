@@ -268,7 +268,7 @@ export const Testimonials = ({
               </div>
 
               <div className="flex items-center gap-3">
-                <span className="text-xs font-semibold text-[#64748B] tabular-nums me-1">
+                <span className="text-xs font-semibold text-[#475569] tabular-nums me-1">
                   <bdi dir="ltr">{safeIndex + 1} / {count}</bdi>
                 </span>
                 <button

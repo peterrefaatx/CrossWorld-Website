@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, MessageCircle } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { CONTACT } from '@/config/constants';
 import { detectArticleCluster } from '@/data/articleClusters';
 import { trackEvent, trackWhatsAppClick } from '@/lib/analytics';
+import WhatsAppIcon from '@/components/ui/WhatsAppIcon';
 
 export default function ConsultationCard({
   currentLang = 'ar',
@@ -74,7 +75,7 @@ export default function ConsultationCard({
             onClick={trackWa}
             className="w-full inline-flex items-center justify-center gap-2 py-2 px-4 bg-white hover:bg-[#EEF4F8] text-[#032C48] font-semibold text-xs rounded-[5px] transition-colors border border-[#032C48]/15 shadow-2xs"
           >
-            <MessageCircle className="w-3.5 h-3.5 text-[#25D366]" />
+            <WhatsAppIcon className="w-4 h-4 text-[#25D366] shrink-0" />
             <span>{isRTL ? cluster.waBtnAr : cluster.waBtnEn}</span>
           </a>
         </div>

@@ -11,7 +11,6 @@ import {
   Clock,
   ShieldCheck,
   ArrowUpRight,
-  MessageCircle,
   ZoomIn,
   ChevronDown,
   FileCheck2,
@@ -19,6 +18,7 @@ import {
   Building2,
 } from "lucide-react";
 import { getOptimizedImageUrl } from "@/utils/imageOptimizer";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 
 /**
  * Shared warm-editorial section heading (zero eyebrows/kickers, crisp underline rule).
@@ -633,7 +633,7 @@ export function TailoredTrackTabs({ isRTL = true, tracks = [], whatsappUrl, proo
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#032C48] hover:bg-[#083D61] text-white text-xs sm:text-sm font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F15F22] focus-visible:ring-offset-2"
             >
-              <MessageCircle className="w-4 h-4 text-[#34D399] shrink-0" aria-hidden="true" />
+              <WhatsAppIcon className="w-4 h-4 text-[#25D366] shrink-0" />
               <span>{active.ctaLabel}</span>
             </a>
           </div>

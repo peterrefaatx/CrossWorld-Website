@@ -540,7 +540,7 @@ function FormacionProfesional() {
       ctaLabel: isRTL ? "احجز استشارتك الأكاديمية" : "Book Free Consultation",
       ctaTo: contactUrl,
       whatsappUrl,
-      whatsappLabel: isRTL ? "تواصل عبر واتساب" : "Chat on WhatsApp",
+      whatsappLabel: isRTL ? "تحدث معنا" : "Chat with us",
       timeframeLabel: isRTL ? "ابدأ قبل 8 أشهر" : "Start 8 months early",
     }),
     [isRTL, contactUrl, whatsappUrl]
@@ -974,7 +974,7 @@ function FormacionProfesional() {
             ctaLabel={isRTL ? "احجز استشارة" : "Book consultation"}
             ctaTo={contactUrl}
             whatsappUrl={whatsappUrl}
-            whatsappLabel={isRTL ? "واتساب" : "WhatsApp"}
+            whatsappLabel={isRTL ? "تحدث معنا" : "Chat with us"}
             isRTL={isRTL}
           />
         </div>

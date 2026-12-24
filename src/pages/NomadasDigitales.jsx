@@ -9,7 +9,6 @@ import {
   Award,
   Clock,
   Check,
-  MessageCircle,
   Mail,
   MapPin,
   ArrowUpRight,
@@ -29,6 +28,7 @@ import {
   GuidesShelf,
 } from "../components/services/DigitalNomadSections";
 import { CONTACT, getWhatsAppUrl } from "@/config/constants";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { getOptimizedImageUrl } from "@/utils/imageOptimizer";
 
 const TOC_SECTION_IDS = [
@@ -92,8 +92,8 @@ const Sidebar = memo(({ tocItems, activeSection, currentLang, isRTL, whatsappUrl
               rel="noopener noreferrer"
               className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-sm transition-colors rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
-              <MessageCircle className="w-4 h-4 text-[#34D399] shrink-0" aria-hidden="true" />
-              <span>{isRTL ? "راسلنا على واتساب" : "Message on WhatsApp"}</span>
+              <WhatsAppIcon className="w-4 h-4 text-[#25D366] shrink-0" />
+              <span>{isRTL ? "تحدث معنا" : "Chat with us"}</span>
             </a>
           </div>
 
@@ -958,8 +958,8 @@ function NomadasDigitales() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-white hover:bg-[#F8FAFC] text-[#032C48] border border-[#E2E8F0] text-xs font-bold rounded-lg transition-colors"
                     >
-                      <MessageCircle className="w-3.5 h-3.5 text-[#0E6245]" aria-hidden="true" />
-                      <span>{isRTL ? "واتساب" : "WhatsApp"}</span>
+                      <WhatsAppIcon className="w-4 h-4 text-[#25D366] shrink-0" />
+                      <span>{isRTL ? "تحدث معنا" : "Chat with us"}</span>
                     </a>
                   </div>
                 </div>

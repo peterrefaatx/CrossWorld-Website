@@ -93,6 +93,10 @@ function Footer() {
       title: t("services.formacionProfesional.title", isRTL ? "التكوين المهني (FP)" : "Vocational Training (FP)"),
       path: `/${currentLang}/formacion-profesional/`,
     },
+    {
+      title: isRTL ? "الترجمة المحلفة وتوثيق المستندات" : "Certified Translation & Legalization",
+      path: `/${currentLang}/traduccion-jurada-legalizacion/`,
+    },
   ];
 
   const quickLinks = [
@@ -110,48 +114,43 @@ function Footer() {
         <section
           id="pre-footer-cta"
           dir={isRTL ? "rtl" : "ltr"}
-          aria-label={isRTL ? "إستشارة مجانية" : "Free Consultation"}
-          className={`bg-[#032C48] text-white py-14 sm:py-16 lg:py-20 relative overflow-hidden ${
-            isRTL ? "font-baloo" : "font-roboto"
-          }`}
+          aria-label={isRTL ? "احجز استشارتك المجانية" : "Book Free Consultation"}
+          className={`bg-[#032C48] text-white py-14 sm:py-16 lg:py-20 relative overflow-hidden ${isRTL ? "font-cairo" : "font-heading"}`}
         >
-          {/* Architectural Background Scrim (no AI radial glows) */}
-          <div className="absolute inset-0 bg-gradient-to-r from-black/25 via-transparent to-black/15 pointer-events-none" aria-hidden="true" />
-
-          {/* Logo Stencil Watermark */}
+          {/* Logo Stencil Watermark (desktop only so mobile copy stays crisp) */}
           <div
-            className="absolute -bottom-14 -right-14 rtl:-left-14 rtl:right-auto sm:top-1/2 sm:-translate-y-1/2 sm:-right-10 sm:rtl:-left-10 sm:rtl:right-auto w-64 h-64 sm:w-80 sm:h-80 lg:w-[420px] lg:h-[420px] pointer-events-none select-none z-0 opacity-10"
+            className="hidden sm:block absolute top-1/2 -translate-y-1/2 ltr:-right-12 rtl:-left-12 w-72 h-72 lg:w-[380px] lg:h-[380px] pointer-events-none select-none z-0 opacity-[0.07]"
             aria-hidden="true"
           >
             <img
               src="/images/logostencil.svg"
               alt=""
-              width="420"
-              height="420"
+              width="380"
+              height="380"
               className="w-full h-full object-contain"
             />
           </div>
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="flex flex-col lg:flex-row items-center lg:justify-start gap-6 sm:gap-8 lg:gap-20 xl:gap-28 text-center rtl:lg:text-right ltr:lg:text-left">
-              <div className="max-w-2xl">
-                <h2 className={`text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white leading-tight mb-2 sm:mb-3 ${isRTL ? "font-cairo" : "font-roboto"}`}>
-                  {isRTL ? "احصل على إستشارة مجانية" : "Get a free Consultation"}
+            <div className="flex flex-col lg:flex-row items-center lg:justify-between gap-7 sm:gap-8 lg:gap-12 text-center rtl:lg:text-right ltr:lg:text-left">
+              <div className="max-w-xl">
+                <h2 className={`text-2xl sm:text-3xl lg:text-[34px] font-black tracking-tight text-white leading-[1.25] mb-2.5 ${isRTL ? "font-cairo" : "font-heading"}`}>
+                  {isRTL ? "جاهز للبدء في ملف إقامتك؟" : "Ready to start your Spain residency?"}
                 </h2>
-                <p className="text-sm sm:text-base text-white/85 leading-relaxed">
+                <p className="text-sm sm:text-base text-white/80 leading-relaxed">
                   {isRTL
-                    ? "تواصل مع مكتبنا في مدريد لمراجعة أوراقك وتحديد مسارك القانوني."
+                    ? "تواصل مع مكتبنا في مدريد لمراجعة أوراقك وتحديد أنسب مسار قانوني."
                     : "Speak with our Madrid office to check your eligibility and next steps."}
                 </p>
               </div>
 
-              <div className="flex-shrink-0">
+              <div className="w-full sm:w-auto shrink-0">
                 <Link
                   to={`/${currentLang}/contact/`}
-                  className="inline-flex items-center justify-center gap-2.5 px-9 py-4 rounded-lg bg-white text-[#032C48] hover:bg-[#F15F22] hover:text-white font-semibold text-sm sm:text-base shadow-md transition-[background-color,color,transform] duration-200 hover:-translate-y-0.5 active:translate-y-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#032C48]"
+                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2.5 px-7 py-3.5 min-h-[48px] rounded-lg bg-[#F15F22] hover:bg-[#d94f18] text-white font-bold text-sm sm:text-[15px] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#032C48] whitespace-nowrap"
                 >
-                  <span>{isRTL ? "إستشارة مجانية" : "Free Consultation"}</span>
-                  <ArrowHeadIcon className="w-4 h-4 text-[#F15F22] group-hover:text-white transition-colors" />
+                  <span>{isRTL ? "احجز استشارتك المجانية" : "Book Free Consultation"}</span>
+                  <ArrowHeadIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
                 </Link>
               </div>
             </div>
@@ -163,205 +162,203 @@ function Footer() {
       <footer
         dir={isRTL ? "rtl" : "ltr"}
         aria-label="Footer"
-        className={`bg-[#E8EFF5] text-[#032C48] border-t border-[#032C48]/10 relative overflow-hidden ${
-          isRTL ? "font-baloo" : "font-roboto"
-        }`}
+        className={`bg-[#E8EFF5] text-[#032C48] border-t border-[#032C48]/10 relative overflow-hidden ${isRTL ? "font-cairo" : "font-heading"}`}
       >
-      {/* Clean Architectural Light Surface */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#032C48]/[0.02] to-transparent pointer-events-none" aria-hidden="true" />
+        {/* Clean Architectural Light Surface */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#032C48]/[0.02] to-transparent pointer-events-none" aria-hidden="true" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-12 sm:pt-16 pb-12 sm:pb-16">
-        <div className="flex flex-col lg:flex-row items-start justify-between gap-10 lg:gap-12 xl:gap-16">
-          {/* Column 1: Brand & Headquarters */}
-          <div className="w-full lg:w-4/12 xl:w-[32%] flex flex-col justify-between space-y-6 shrink-0">
-            <div>
-              <Link to={`/${currentLang}/`} className="inline-flex items-center gap-3 mb-5">
-                <img
-                  src="/images/logofooter.svg"
-                  alt="CrossWorld"
-                  width="180"
-                  height="44"
-                  className="h-9 sm:h-11 w-auto object-contain hover:opacity-90 transition-opacity"
-                />
-              </Link>
-              <p className="text-sm text-[#032C48]/75 leading-relaxed max-w-md mb-6">
-                {t(
-                  "footer.description",
-                  "مكتب إستشارات قانونية وخدمات هجرة متكاملة للإقامة والانتقال إلى إسبانيا من مدريد إلى جميع أنحاء العالم. نرافقك في كافة الإجراءات الرسمية."
-                )}
-              </p>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-12 sm:pt-16 pb-12 sm:pb-16">
+          <div className="flex flex-col lg:flex-row items-start justify-between gap-10 lg:gap-12 xl:gap-16">
+            {/* Column 1: Brand & Headquarters */}
+            <div className="w-full lg:w-4/12 xl:w-[32%] flex flex-col justify-between space-y-6 shrink-0">
+              <div>
+                <Link to={`/${currentLang}/`} className="inline-flex items-center gap-3 mb-5">
+                  <img
+                    src="/images/logofooter.svg"
+                    alt="CrossWorld"
+                    width="180"
+                    height="44"
+                    className="h-9 sm:h-11 w-auto object-contain hover:opacity-90 transition-opacity"
+                  />
+                </Link>
+                <p className="text-sm text-[#032C48]/75 leading-relaxed max-w-md mb-6">
+                  {t(
+                    "footer.description",
+                    "مكتب استشارات قانونية وخدمات هجرة متكاملة للإقامة والانتقال إلى إسبانيا من مدريد إلى جميع أنحاء العالم. نرافقك في كافة الإجراءات الرسمية."
+                  )}
+                </p>
 
-              {/* Office & Madrid Details */}
-              <div className="space-y-2.5 text-xs sm:text-sm text-[#032C48]/75">
+                {/* Office & Madrid Details */}
+                <div className="space-y-2.5 text-xs sm:text-sm text-[#032C48]/75">
+                  <a
+                    href={CONTACT.googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-start gap-2.5 group hover:text-[#F15F22] transition-colors"
+                    title={isRTL ? "عرض العنوان على خرائط Google" : "View on Google Maps"}
+                  >
+                    <MapPin className="w-4 h-4 text-[#F15F22] shrink-0 mt-0.5 group-hover:scale-110 transition-transform" />
+                    <span className="leading-snug">{CONTACT.address}</span>
+                  </a>
+                  <div className="flex items-center gap-2.5">
+                    <Clock className="w-4 h-4 text-[#F15F22] shrink-0" />
+                    <span>{isRTL ? CONTACT.workingHours : CONTACT.workingHoursEn}</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Social Channels Minimal */}
+              <div className="flex items-center gap-2 pt-2">
                 <a
-                  href={CONTACT.googleMapsUrl}
+                  href="https://www.instagram.com/crossworld.spain"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-start gap-2.5 group hover:text-[#F15F22] transition-colors"
-                  title={isRTL ? "عرض العنوان على خرائط Google" : "View on Google Maps"}
+                  aria-label="Instagram"
+                  title="Instagram"
+                  className="w-9 h-9 rounded-lg bg-white text-[#032C48]/75 hover:text-white hover:bg-[#F15F22] border border-[#E2E8F0] hover:border-[#F15F22] flex items-center justify-center transition-colors duration-200"
                 >
-                  <MapPin className="w-4 h-4 text-[#F15F22] shrink-0 mt-0.5 group-hover:scale-110 transition-transform" />
-                  <span className="leading-snug">{CONTACT.address}</span>
+                  <InstagramIcon className="w-4 h-4" />
                 </a>
-                <div className="flex items-center gap-2.5">
-                  <Clock className="w-4 h-4 text-[#F15F22] shrink-0" />
-                  <span>{isRTL ? CONTACT.workingHours : CONTACT.workingHoursEn}</span>
-                </div>
+                <a
+                  href="https://www.facebook.com/crossworldspain/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Facebook"
+                  title="Facebook"
+                  className="w-9 h-9 rounded-lg bg-white text-[#032C48]/75 hover:text-white hover:bg-[#F15F22] border border-[#E2E8F0] hover:border-[#F15F22] flex items-center justify-center transition-colors duration-200"
+                >
+                  <FacebookIcon className="w-4 h-4" />
+                </a>
+                <a
+                  href="https://www.facebook.com/groups/808772868210091"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Facebook Group"
+                  title="Facebook Group"
+                  className="w-9 h-9 rounded-lg bg-white text-[#032C48]/75 hover:text-white hover:bg-[#F15F22] border border-[#E2E8F0] hover:border-[#F15F22] flex items-center justify-center transition-colors duration-200"
+                >
+                  <FacebookGroupIcon className="w-4 h-4" />
+                </a>
+                <a
+                  href={`mailto:${CONTACT.email}`}
+                  aria-label="Email"
+                  title={CONTACT.email}
+                  className="w-9 h-9 rounded-lg bg-white text-[#032C48]/75 hover:text-white hover:bg-[#F15F22] border border-[#E2E8F0] hover:border-[#F15F22] flex items-center justify-center transition-colors duration-200"
+                >
+                  <Mail className="w-4 h-4" />
+                </a>
               </div>
             </div>
 
-            {/* Social Channels Minimal */}
-            <div className="flex items-center gap-2 pt-2">
-              <a
-                href="https://www.instagram.com/crossworld.spain"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                title="Instagram"
-                className="w-9 h-9 rounded-lg bg-white text-[#032C48]/75 hover:text-white hover:bg-[#F15F22] border border-[#E2E8F0] hover:border-[#F15F22] flex items-center justify-center transition-colors duration-200"
-              >
-                <InstagramIcon className="w-4 h-4" />
-              </a>
-              <a
-                href="https://www.facebook.com/crossworldspain/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                title="Facebook"
-                className="w-9 h-9 rounded-lg bg-white text-[#032C48]/75 hover:text-white hover:bg-[#F15F22] border border-[#E2E8F0] hover:border-[#F15F22] flex items-center justify-center transition-colors duration-200"
-              >
-                <FacebookIcon className="w-4 h-4" />
-              </a>
-              <a
-                href="https://www.facebook.com/groups/808772868210091"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook Group"
-                title="Facebook Group"
-                className="w-9 h-9 rounded-lg bg-white text-[#032C48]/75 hover:text-white hover:bg-[#F15F22] border border-[#E2E8F0] hover:border-[#F15F22] flex items-center justify-center transition-colors duration-200"
-              >
-                <FacebookGroupIcon className="w-4 h-4" />
-              </a>
-              <a
-                href={`mailto:${CONTACT.email}`}
-                aria-label="Email"
-                title={CONTACT.email}
-                className="w-9 h-9 rounded-lg bg-white text-[#032C48]/75 hover:text-white hover:bg-[#F15F22] border border-[#E2E8F0] hover:border-[#F15F22] flex items-center justify-center transition-colors duration-200"
-              >
-                <Mail className="w-4 h-4" />
-              </a>
-            </div>
-          </div>
+            {/* Navigation Columns Container: 3 Symmetrical, Equal-Width Columns */}
+            <div className="w-full lg:w-8/12 xl:w-[64%] grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-6 lg:gap-8">
+              {/* Column 2: Residencies / الإقامات */}
+              <div>
+                <h3 className="text-xs font-mono font-bold tracking-widest text-[#032C48] uppercase mb-5">
+                  {t("footer.residencies", isRTL ? "الإقامات" : "Residencies")}
+                </h3>
+                <ul className="space-y-3 text-sm">
+                  {residencies.map((item, idx) => (
+                    <li key={idx}>
+                      <Link
+                        to={item.path}
+                        className="group inline-flex items-center gap-2 text-[#032C48]/80 hover:text-[#F15F22] transition-colors duration-150"
+                      >
+                        <ArrowHeadIcon className="w-3.5 h-3.5 text-[#F15F22]/75 group-hover:text-[#F15F22] group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 transition-transform shrink-0" />
+                        <span>{item.title}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
-          {/* Navigation Columns Container: 3 Symmetrical, Equal-Width Columns */}
-          <div className="w-full lg:w-8/12 xl:w-[64%] grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-6 lg:gap-8">
-            {/* Column 2: Residencies / الإقامات */}
-            <div>
-              <h3 className="text-xs font-mono font-bold tracking-widest text-[#032C48] uppercase mb-5">
-                {t("footer.residencies", isRTL ? "الإقامات" : "Residencies")}
-              </h3>
-              <ul className="space-y-3 text-sm">
-                {residencies.map((item, idx) => (
-                  <li key={idx}>
-                    <Link
-                      to={item.path}
-                      className="group inline-flex items-center gap-2 text-[#032C48]/80 hover:text-[#F15F22] transition-colors duration-150"
-                    >
-                      <ArrowHeadIcon className="w-3.5 h-3.5 text-[#F15F22]/75 group-hover:text-[#F15F22] group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 transition-transform shrink-0" />
-                      <span>{item.title}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+              {/* Column 3: Services / خدمات */}
+              <div>
+                <h3 className="text-xs font-mono font-bold tracking-widest text-[#032C48] uppercase mb-5">
+                  {t("footer.services", isRTL ? "خدمات" : "Services")}
+                </h3>
+                <ul className="space-y-3 text-sm">
+                  {otherServices.map((item, idx) => (
+                    <li key={idx}>
+                      <Link
+                        to={item.path}
+                        className="group inline-flex items-center gap-2 text-[#032C48]/80 hover:text-[#F15F22] transition-colors duration-150"
+                      >
+                        <ArrowHeadIcon className="w-3.5 h-3.5 text-[#F15F22]/75 group-hover:text-[#F15F22] group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 transition-transform shrink-0" />
+                        <span>{item.title}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
-            {/* Column 3: Services / خدمات */}
-            <div>
-              <h3 className="text-xs font-mono font-bold tracking-widest text-[#032C48] uppercase mb-5">
-                {t("footer.services", isRTL ? "خدمات" : "Services")}
-              </h3>
-              <ul className="space-y-3 text-sm">
-                {otherServices.map((item, idx) => (
-                  <li key={idx}>
-                    <Link
-                      to={item.path}
-                      className="group inline-flex items-center gap-2 text-[#032C48]/80 hover:text-[#F15F22] transition-colors duration-150"
-                    >
-                      <ArrowHeadIcon className="w-3.5 h-3.5 text-[#F15F22]/75 group-hover:text-[#F15F22] group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 transition-transform shrink-0" />
-                      <span>{item.title}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Column 4: Navigation & Standards / روابط سريعة */}
-            <div>
-              <h3 className="text-xs font-mono font-bold tracking-widest text-[#032C48] uppercase mb-5">
-                {t("footer.quickLinks", isRTL ? "روابط سريعة" : "Quick Links")}
-              </h3>
-              <ul className="space-y-3 text-sm">
-                {quickLinks.map((item, idx) => (
-                  <li key={idx}>
-                    <Link
-                      to={item.path}
-                      rel={item.rel}
-                      className="group inline-flex items-center gap-2 text-[#032C48]/80 hover:text-[#F15F22] transition-colors duration-150"
-                    >
-                      <ArrowHeadIcon className="w-3.5 h-3.5 text-[#F15F22]/75 group-hover:text-[#F15F22] group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 transition-transform shrink-0" />
-                      <span>{item.label}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              {/* Column 4: Navigation & Standards / روابط سريعة */}
+              <div>
+                <h3 className="text-xs font-mono font-bold tracking-widest text-[#032C48] uppercase mb-5">
+                  {t("footer.quickLinks", isRTL ? "روابط سريعة" : "Quick Links")}
+                </h3>
+                <ul className="space-y-3 text-sm">
+                  {quickLinks.map((item, idx) => (
+                    <li key={idx}>
+                      <Link
+                        to={item.path}
+                        rel={item.rel}
+                        className="group inline-flex items-center gap-2 text-[#032C48]/80 hover:text-[#F15F22] transition-colors duration-150"
+                      >
+                        <ArrowHeadIcon className="w-3.5 h-3.5 text-[#F15F22]/75 group-hover:text-[#F15F22] group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 transition-transform shrink-0" />
+                        <span>{item.label}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Bottom Colophon / Copyright Bar with Distinct Background */}
-      <div className="relative z-10 bg-[#DDE6EE] py-5 sm:py-6">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#032C48]/90">
-          <p className="text-center md:text-start font-semibold text-[#032C48]">
-            © {new Date().getFullYear()} CrossWorld. {t("footer.rights", "جميع الحقوق محفوظة.")}
-          </p>
+        {/* Bottom Colophon / Copyright Bar with Distinct Background */}
+        <div className="relative z-10 bg-[#DDE6EE] pt-5 pb-20 sm:py-6">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#032C48]/90">
+            <p className="text-center md:text-start font-semibold text-[#032C48]">
+              © {new Date().getFullYear()} CrossWorld. {t("footer.rights", "جميع الحقوق محفوظة.")}
+            </p>
 
-          {/* Payment Badges (Visa & Mastercard) */}
-          <div
-            className="flex items-center gap-2"
-            role="group"
-            title={isRTL ? "وسائل الدفع المقبولة: فيزا وماستركارد" : "Accepted Payment Methods: Visa & Mastercard"}
-            aria-label="Payment methods"
-          >
-            <VisaCardIcon className="h-6 sm:h-7 w-auto rounded transition-transform duration-200 hover:scale-105" />
-            <MasterCardIcon className="h-6 sm:h-7 w-auto rounded transition-transform duration-200 hover:scale-105" />
-          </div>
+            {/* Payment Badges (Visa & Mastercard) */}
+            <div
+              className="flex items-center gap-2"
+              role="group"
+              title={isRTL ? "وسائل الدفع المقبولة: فيزا وماستركارد" : "Accepted Payment Methods: Visa & Mastercard"}
+              aria-label="Payment methods"
+            >
+              <VisaCardIcon className="h-6 sm:h-7 w-auto rounded transition-transform duration-200 hover:scale-105" />
+              <MasterCardIcon className="h-6 sm:h-7 w-auto rounded transition-transform duration-200 hover:scale-105" />
+            </div>
 
-          <div className="flex items-center flex-wrap justify-center md:justify-end gap-3 sm:gap-6 font-medium">
-            <Link
-              to={`/${currentLang}/privacy-policy/`}
-              rel="nofollow"
-              className="hover:text-[#F15F22] transition-colors"
-            >
-              {isRTL ? "سياسة الخصوصية" : "Privacy Policy"}
-            </Link>
-            <Link
-              to={`/${currentLang}/refund-policy/`}
-              rel="nofollow"
-              className="hover:text-[#F15F22] transition-colors"
-            >
-              {isRTL ? "سياسة الاسترجاع" : "Refund Policy"}
-            </Link>
-            <Link
-              to={`/${currentLang}/contact/`}
-              className="hover:text-[#F15F22] transition-colors"
-            >
-              {t("nav.contact", "تواصل معنا")}
-            </Link>
+            <div className="flex items-center flex-wrap justify-center md:justify-end gap-3 sm:gap-6 font-medium">
+              <Link
+                to={`/${currentLang}/privacy-policy/`}
+                rel="nofollow"
+                className="hover:text-[#F15F22] transition-colors"
+              >
+                {isRTL ? "سياسة الخصوصية" : "Privacy Policy"}
+              </Link>
+              <Link
+                to={`/${currentLang}/refund-policy/`}
+                rel="nofollow"
+                className="hover:text-[#F15F22] transition-colors"
+              >
+                {isRTL ? "سياسة الاسترجاع" : "Refund Policy"}
+              </Link>
+              <Link
+                to={`/${currentLang}/contact/`}
+                className="hover:text-[#F15F22] transition-colors"
+              >
+                {t("nav.contact", "تواصل معنا")}
+              </Link>
+            </div>
           </div>
         </div>
-      </div>
-    </footer>
+      </footer>
     </>
   );
 }

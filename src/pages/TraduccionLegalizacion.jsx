@@ -387,7 +387,7 @@ function TraduccionLegalizacion() {
       ctaLabel: isRTL ? "اطلب تقييم مستنداتك" : "Request Document Review",
       ctaTo: contactUrl,
       whatsappUrl,
-      whatsappLabel: isRTL ? "إرسال الأوراق عبر واتساب" : "Send via WhatsApp",
+      whatsappLabel: isRTL ? "تحدث معنا" : "Chat with us",
       timeframeLabel: isRTL ? "الرد خلال ٢٤ ساعة" : "24h review",
     }),
     [isRTL, contactUrl, whatsappUrl]
@@ -704,7 +704,7 @@ function TraduccionLegalizacion() {
             ctaLabel={isRTL ? "اطلب تقييم مستنداتك" : "Request Review"}
             ctaTo={contactUrl}
             whatsappUrl={whatsappUrl}
-            whatsappLabel={isRTL ? "إرسال عبر واتساب" : "Send via WhatsApp"}
+            whatsappLabel={isRTL ? "تحدث معنا" : "Chat with us"}
             isRTL={isRTL}
           />
         </div>

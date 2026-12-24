@@ -314,7 +314,7 @@ function ArraigoSocioformativo() {
       ctaLabel: t("arraigoSocioformativoPage.sidebar.cta.button", "احجز إستشارتك المجانية"),
       ctaTo: contactUrl,
       whatsappUrl,
-      whatsappLabel: t("arraigoSocioformativoPage.sidebar.cta.whatsapp", "تواصل عبر واتساب"),
+      whatsappLabel: isRTL ? "تحدث معنا" : "Chat with us",
       timeframeLabel: isRTL ? "3–6 أشهر" : "3–6 months",
     }),
     [t, contactUrl, whatsappUrl, isRTL]
@@ -549,10 +549,7 @@ function ArraigoSocioformativo() {
             )}
             ctaTo={contactUrl}
             whatsappUrl={whatsappUrl}
-            whatsappLabel={t(
-              "arraigoSocioformativoPage.sidebar.cta.whatsapp",
-              "تواصل عبر واتساب"
-            )}
+            whatsappLabel={isRTL ? "تحدث معنا" : "Chat with us"}
             isRTL={isRTL}
           />
         </div>

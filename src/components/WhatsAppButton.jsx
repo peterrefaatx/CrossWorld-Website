@@ -21,7 +21,6 @@ export default function WhatsAppButton() {
   const { i18n } = useTranslation();
   const location = useLocation();
   const [isOpen, setIsOpen] = useState(false);
-  const [isSpinning, setIsSpinning] = useState(false);
   const chatboxRef = useRef(null);
 
   // Detect language directly from URL path or i18n
@@ -66,10 +65,7 @@ export default function WhatsAppButton() {
 
   const hideWhileOnHero = isOverHero && !isOpen;
 
-  // Handle open/close toggle with spin animation
   const toggleOpen = () => {
-    setIsSpinning(true);
-    setTimeout(() => setIsSpinning(false), 550);
     setIsOpen((prev) => !prev);
   };
 
@@ -124,7 +120,7 @@ export default function WhatsAppButton() {
       {!isOpen && !isReadingSurface && (
         <div
           onClick={toggleOpen}
-          className={`absolute bottom-2.5 flex items-center gap-1.5 py-2 px-3.5 bg-[#f3f4f6] hover:bg-[#e5e7eb] text-[#1f2937] text-xs font-semibold rounded-full border-0 shadow-md cursor-pointer whitespace-nowrap transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 select-none ${
+          className={`whatsapp-tooltip absolute bottom-2.5 flex items-center gap-1.5 py-2 px-3.5 bg-[#f3f4f6] hover:bg-[#e5e7eb] text-[#1f2937] text-xs font-semibold rounded-full border-0 shadow-md cursor-pointer whitespace-nowrap transition-[background-color,transform] duration-200 hover:-translate-y-0.5 active:translate-y-0 select-none ${
             isRTL ? "right-[72px]" : "left-[72px]"
           }`}
         >
@@ -145,14 +141,23 @@ export default function WhatsAppButton() {
         type="button"
         onClick={toggleOpen}
         tabIndex={hideWhileOnHero ? -1 : 0}
+        aria-expanded={isOpen}
         aria-label={isOpen ? "Close WhatsApp chat" : "Open WhatsApp chat"}
         className={`whatsapp-main-trigger ${
           isReadingSurface ? "w-12 h-12 sm:w-[56px] sm:h-[56px]" : "w-[60px] h-[60px]"
-        } rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white flex items-center justify-center shadow-[0_4px_16px_rgba(37,211,102,0.4)] hover:shadow-[0_6px_20px_rgba(37,211,102,0.5)] transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer relative z-10 border-0 outline-none focus:outline-none ring-0 focus:ring-0 ${
-          isSpinning ? "whatsapp-spin-anim" : ""
-        }`}
+        } rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white flex items-center justify-center shadow-[0_4px_16px_rgba(37,211,102,0.4)] hover:shadow-[0_8px_22px_rgba(37,211,102,0.45)] transition-[background-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 active:scale-[0.94] cursor-pointer relative z-10 border-0 outline-none focus:outline-none ring-0 focus:ring-0`}
       >
-        <WhatsAppIcon className={`${isReadingSurface ? "w-6 h-6 sm:w-7 sm:h-7" : "w-8 h-8"} fill-white`} />
+        <WhatsAppIcon
+          className={`${isReadingSurface ? "w-6 h-6 sm:w-7 sm:h-7" : "w-8 h-8"} fill-white absolute transition-[opacity,transform] duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            isOpen ? "opacity-0 scale-50 rotate-90" : "opacity-100 scale-100 rotate-0"
+          }`}
+        />
+        <X
+          className={`${isReadingSurface ? "w-5 h-5 sm:w-6 sm:h-6" : "w-7 h-7"} text-white absolute transition-[opacity,transform] duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            isOpen ? "opacity-100 scale-100 rotate-0" : "opacity-0 scale-50 -rotate-90"
+          }`}
+          aria-hidden="true"
+        />
       </button>
 
       {/* 3. WhatsApp Chat Box */}
@@ -162,7 +167,7 @@ export default function WhatsAppButton() {
           role="dialog"
           aria-modal="true"
           aria-label="WhatsApp Chatbox"
-          className={`absolute bottom-[72px] w-[350px] max-w-[calc(100vw-28px)] bg-white rounded-2xl shadow-[0_12px_36px_rgba(0,0,0,0.25)] border-0 overflow-hidden flex flex-col z-20 animate-in fade-in-0 zoom-in-95 duration-200 ${
+          className={`whatsapp-card-enter absolute bottom-[72px] w-[350px] max-w-[calc(100vw-28px)] bg-white rounded-2xl shadow-[0_12px_36px_rgba(0,0,0,0.25)] border-0 overflow-hidden flex flex-col z-20 ${
             isRTL ? "right-0" : "left-0"
           }`}
         >
@@ -239,16 +244,32 @@ export default function WhatsAppButton() {
         </div>
       )}
 
-      {/* Inline styles for spin animation & cookie consent suppression */}
+      {/* Inline styles for smooth icon morph, card rise & cookie consent suppression */}
       <style>{`
-        @keyframes whatsapp-spin-anim-kf {
-          0% { transform: rotate(0deg) scale(1); }
-          40% { transform: rotate(180deg) scale(0.9); }
-          80% { transform: rotate(375deg) scale(1.08); }
-          100% { transform: rotate(360deg) scale(1); }
+        @keyframes whatsapp-card-rise {
+          0% { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.97); }
+          100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
         }
-        .whatsapp-spin-anim {
-          animation: whatsapp-spin-anim-kf 0.55s cubic-bezier(0.25, 1, 0.5, 1) !important;
+        @keyframes whatsapp-tooltip-glide {
+          0% { opacity: 0; transform: translate3d(6px, 0, 0); }
+          100% { opacity: 1; transform: translate3d(0, 0, 0); }
+        }
+        .whatsapp-card-enter {
+          animation: whatsapp-card-rise 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+          transform-origin: bottom;
+        }
+        .whatsapp-tooltip {
+          animation: whatsapp-tooltip-glide 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .whatsapp-card-enter,
+          .whatsapp-tooltip {
+            animation: none !important;
+          }
+          .whatsapp-main-trigger,
+          .whatsapp-main-trigger svg {
+            transition: none !important;
+          }
         }
         .whatsapp-main-trigger {
           border: none !important;
