@@ -64,8 +64,8 @@ const NavbarFriendlySuspense = ({ children, fallback }) => {
   );
 };
 
-// No nested loader under PageLoader
-const RouteLoader = () => <div data-page-loading="true" className="hidden" />;
+// Lightweight fallback matching the public light canvas while lazy chunks resolve
+const RouteLoader = () => <div data-page-loading="true" className="min-h-screen bg-[#F8FAFB]" />;
 
 // Redirect /services and /:lang/services to home page #services section
 const ServicesRedirect = () => {

@@ -39,7 +39,7 @@ export default function Layout() {
     <div className="min-h-screen flex flex-col relative">
       {!isPlainLegalPage && (
         isServicePage ? (
-          <Suspense fallback={null}>
+          <Suspense fallback={<div className="h-14 sm:h-16 bg-white border-b border-[#032C48]/10" aria-hidden="true" />}>
             <NavbarServices />
           </Suspense>
         ) : (
@@ -47,7 +47,7 @@ export default function Layout() {
         )
       )}
       <main id="main-content" className="flex-1 min-h-screen" role="main">
-        <Suspense fallback={<div data-page-loading="true" className="min-h-screen bg-transparent" />}>
+        <Suspense fallback={<div data-page-loading="true" className="min-h-screen bg-[#F8FAFB]" />}>
           <Outlet />
         </Suspense>
       </main>

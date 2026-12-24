@@ -111,12 +111,18 @@
 
   try {
     var savedConsent = localStorage.getItem('crossworld_cookie_consent_v2');
-    var consentGranted = savedConsent === 'accepted';
+    var analyticsGranted = savedConsent === 'accepted';
+    var adsGranted = savedConsent === 'accepted';
+    if (savedConsent && savedConsent.charAt(0) === '{') {
+      var parsedConsent = JSON.parse(savedConsent);
+      analyticsGranted = Boolean(parsedConsent.analytics);
+      adsGranted = Boolean(parsedConsent.ads);
+    }
     gtag('consent', 'default', {
-      analytics_storage: consentGranted ? 'granted' : 'denied',
-      ad_storage: consentGranted ? 'granted' : 'denied',
-      ad_user_data: consentGranted ? 'granted' : 'denied',
-      ad_personalization: consentGranted ? 'granted' : 'denied'
+      analytics_storage: analyticsGranted ? 'granted' : 'denied',
+      ad_storage: adsGranted ? 'granted' : 'denied',
+      ad_user_data: adsGranted ? 'granted' : 'denied',
+      ad_personalization: adsGranted ? 'granted' : 'denied'
     });
   } catch (e) {
     gtag('consent', 'default', {
