@@ -41,13 +41,37 @@ const TOPIC_FILTERS = [
   { key: "approvals", labelEn: "Approvals", labelAr: "الموافقات" },
 ];
 
-const APPROVAL_IDS = new Set([33, 34, 40, 44, 45]);
+const APPROVAL_IDS = new Set([33, 34, 40, 44, 45, 56]);
 
 function isApprovalArticle(article) {
   if (!article) return false;
   const numId = Number(article.id);
-  const slug = String(article.slug || article.slug_en || "");
-  return APPROVAL_IDS.has(numId) || slug.startsWith("approval-");
+  const slugs = [article.slug, article.slug_ar, article.slug_en, article.slugEn]
+    .filter(Boolean)
+    .map((s) => String(s).toLowerCase());
+  const category = [
+    article.category,
+    article.category_ar,
+    article.category_en,
+    article.categoryEn,
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+
+  return (
+    APPROVAL_IDS.has(numId) ||
+    slugs.some(
+      (s) =>
+        s.startsWith("approval-") ||
+        s.startsWith("aprobacion-") ||
+        s.startsWith("concesion-") ||
+        s.includes("-aprobacion-")
+    ) ||
+    category.includes("موافقات") ||
+    category.includes("official approvals") ||
+    category.includes("success stories")
+  );
 }
 
 function matchesTopicKey(article, topicKey) {
