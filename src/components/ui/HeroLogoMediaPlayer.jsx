@@ -63,9 +63,12 @@ export function HeroLogoMediaPlayer({ isRTL = false, onVideoReady }) {
         .then(() => {
           if (onStarted) onStarted();
         })
-        .catch(() => {
-          // Do not latch playbackBlockedRef on NotAllowedError: a rejected play()
-          // does not open fullscreen, and WebViews often allow playback once loaded or focused.
+        .catch((err) => {
+          // Stop retrying on scroll/focus when autoplay or inline playback is blocked
+          // so restricted WebViews don't launch the native fullscreen player.
+          if (err?.name === "NotAllowedError") {
+            playbackBlockedRef.current = true;
+          }
         });
     } else if (onStarted) {
       onStarted();
@@ -231,7 +234,10 @@ export function HeroLogoMediaPlayer({ isRTL = false, onVideoReady }) {
     if (playPromise !== undefined) {
       playPromise
         .then(doSwitch)
-        .catch(() => {
+        .catch((err) => {
+          if (err?.name === "NotAllowedError") {
+            playbackBlockedRef.current = true;
+          }
           isTransitioningRef.current = false;
         });
     } else {
